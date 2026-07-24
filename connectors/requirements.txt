@@ -1,0 +1,4 @@
+# Python dependencies for the data connectors.
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r connectors/requirements.txt
+requests>=2.31.0

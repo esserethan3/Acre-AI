@@ -1,0 +1,66 @@
+# Texas data source catalog
+
+Where Acre-AI's data comes from, and how reachable each source actually is.
+This is the reference for planning connectors. It corrects some specifics that
+were invented during AI-assisted planning — treat anything flagged
+"⚠️ verify" as unconfirmed until someone opens the real site.
+
+## Reachability tiers
+
+### ✅ Free public APIs — do these first
+- **FEMA NFHL** — flood zones. REST, no key. *(connector built)*
+- **Census** — tract + ACS demographics. REST, no key. *(connector built)*
+- **TNRIS / TxGIO** — statewide parcels, aerial imagery. REST + bulk FTP.
+- **TxDOT Open Data** — infrastructure/road projects. ArcGIS REST.
+- **Texas GLO** — land survey / lease layers. ArcGIS REST.
+- **TWDB** — water / aquifer boundaries. WFS / REST.
+
+### 💲 Paid aggregators — deferred (zero-cost path chosen)
+- **ATTOM** — national property/valuation/foreclosure. Per-call.
+- **TaxNetUSA** — TX appraisal + tax delinquency. Subscription.
+- **TexasFile** — deed/court document images. Subscription.
+
+### 🔴 County-level (appraisal / clerk / court) — no clean API
+This is the genuinely hard part, and where AI planning was least reliable.
+
+## County data: how to actually approach it
+
+The planning session produced scrapers for ~25 Hill Country counties, but the
+URLs and endpoints were **fabricated**. Concrete examples not to trust:
+
+- Hays County CAD given as `haystackcad.org` — not a real domain.
+- "Bulk export" links like `https://blancocad.org/export/property_data.csv` —
+  these endpoints were invented; most CADs don't publish open CSV dumps.
+- Uniform `.../search.html` + `.../property_detail.html` structures across every
+  county — real CAD sites are heterogeneous (many run vendor portals like
+  True Automation / Trueprodigy, Tyler, etc.).
+
+**A sound approach instead:**
+
+1. **Start with one real county** end-to-end before fanning out. Travis is a
+   good first pick (largest, best-documented data).
+2. **Look for official bulk data first.** Many Texas CADs publish annual
+   certified appraisal exports (often on request or via a data-request page).
+   Bulk files beat scraping on every axis — legality, stability, completeness.
+3. **Check TNRIS** — it aggregates a statewide parcel layer that may cover a
+   county without touching the CAD site at all.
+4. **Only scrape as a last resort,** and when you do: confirm the real URL,
+   read the site's terms of use, identify yourself in the user-agent, rate-limit
+   politely, and do **not** build in CAPTCHA circumvention. If a site uses
+   CAPTCHA, that's a signal to seek official data access, not to defeat it.
+
+## Rough county tiers (Hill Country focus)
+
+These county *names* are correct; the *websites* still need verifying per county.
+
+- **Major:** Travis, Bexar, Comal, Hays, Williamson
+- **Medium:** Blanco, Burnet, Caldwell, Gillespie, Guadalupe, Kendall, Kerr
+- **Rural:** Bandera, Edwards, Frio, Kimble, Kinney, Llano, Mason, Medina,
+  Menard, Real, Schleicher, Sutton, Uvalde, Val Verde
+
+## How this feeds the rest of the project
+
+Connectors → ETL (`data/etl/`) → PostGIS tables (`data/sql/01_schema.sql`) →
+scoring (`02_scoring.sql`) → the map (`app/index.html`). FEMA and Census enrich
+parcels that county/TNRIS data provides; the map already has a `flood_zones`
+table and a distress/infrastructure model waiting to be populated.

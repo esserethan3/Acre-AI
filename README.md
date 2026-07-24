@@ -18,9 +18,19 @@ Acre-AI/
 │   │   ├── 01_schema.sql     # Tables + spatial indexes
 │   │   ├── 02_scoring.sql    # calculate_opportunity_scores() function
 │   │   └── 03_sample_data.sql# A few demo parcels so nothing is empty
-│   └── etl/                  # (future) loaders for real Texas data
-└── docs/                     # Notes and reference material
+│   └── etl/                  # (future) loaders that write source data → tables
+├── connectors/               # Pull external data (returns dicts; no DB writes)
+│   ├── fema_flood.py         # FEMA flood zones  (real, free API)
+│   ├── census_acs.py         # Census tract + demographics (real, free API)
+│   └── registry/schema.sql   # Source Registry control-plane schema (scaffold)
+└── docs/
+    ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
+    └── architecture/         # Design standards + Texas data source catalog
 ```
+
+**How the pieces connect:** `connectors/` fetch external data → `data/etl/`
+writes it into the PostGIS tables in `data/sql/` → scoring ranks parcels → the
+`app/` map shows the result.
 
 ## Quick start
 

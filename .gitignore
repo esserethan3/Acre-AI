@@ -1,0 +1,29 @@
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Data (large / generated GIS files — keep these out of git)
+data/raw/
+data/downloads/
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.geojson.gz
+
+# Database dumps
+*.sql.bak
+backup*.sql
+
+# Logs
+*.log

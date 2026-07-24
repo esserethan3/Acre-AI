@@ -1,0 +1,3 @@
+# ETL scripts go here (loaders for TNRIS parcels, county appraisal data,
+# FEMA flood layers, TxDOT projects, distress signals, etc.).
+# This placeholder keeps the folder in git until real scripts exist.

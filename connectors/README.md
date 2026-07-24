@@ -10,16 +10,24 @@ what will write those into the PostGIS tables from `../data/sql/`.
 |------|--------|--------|------|
 | `fema_flood.py` | FEMA flood zones (NFHL) | ✅ Real, working | Free |
 | `census_acs.py` | Census tract + ACS demographics | ✅ Real, working | Free |
+| `glo_energy.py` | Texas GLO oil & gas / mineral leases | ✅ Real, working | Free |
 
-Both hit **real, public, no-key APIs**, which is why they're the starting point
-for the zero-cost MVP. Run either file directly to smoke-test it:
+All hit **real, public, no-key APIs**, which is why they're the starting point
+for the zero-cost MVP. Smoke-test:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r connectors/requirements.txt
 python connectors/fema_flood.py
 python connectors/census_acs.py
+# GLO: Oil & Gas leases in Burnet + Llano counties -> GeoJSON + CSV
+python -m connectors.glo_energy --layer 1 --counties Burnet,Llano --out glo_oil_gas.geojson --csv
 ```
+
+The GLO connector carries the **authoritative layer map** (Oil & Gas = layer 1,
+Hard Mineral Leases = 6, Patent Mineral Lands = 19), verified against the live
+service, and pages past the 2000-row cap. See its module docstring for the
+gotchas (disabled service directory; older AI scripts mislabeled the layers).
 
 > ⚠️ Each connector has a note at the top about the one or two values worth
 > verifying against the live service (a FEMA layer number, an ACS vintage year).

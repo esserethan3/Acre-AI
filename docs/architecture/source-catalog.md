@@ -12,8 +12,37 @@ were invented during AI-assisted planning — treat anything flagged
 - **Census** — tract + ACS demographics. REST, no key. *(connector built)*
 - **TNRIS / TxGIO** — statewide parcels, aerial imagery. REST + bulk FTP.
 - **TxDOT Open Data** — infrastructure/road projects. ArcGIS REST.
-- **Texas GLO** — land survey / lease layers. ArcGIS REST.
+- **Texas GLO (Energy Resources)** — oil & gas + mineral leases. ArcGIS REST,
+  **no key**. *(connector built — `connectors/glo_energy.py`)* See below.
 - **TWDB** — water / aquifer boundaries. WFS / REST.
+
+## Texas GLO Energy Resources — verified reference
+
+Service (JSON endpoints work even though the browsable directory returns 403):
+`https://gisweb.glo.texas.gov/arcgis/rest/services/Rebuild/EnergyResources/MapServer`
+
+Authoritative layer map (read from the live service 2026-07-24). ★ = relevant to
+oil & gas leases + mineral rights:
+
+| id | layer | | id | layer |
+|----|-------|-|----|-------|
+| 0 | GLO Well Inventory | | 10 | Lease Sale Nominated Tracts |
+| **1** | **Oil & Gas** ★ | | **11** | **Historical Oil & Gas Leases** ★ |
+| 3 | Pooling Agreements | | **19** | **Patent Mineral Lands** ★ |
+| **6** | **Hard Mineral Leases** ★ | | 20 | Renewable Energy Lease |
+| 7 | Communitized Leases | | 22 | Historical Hard Mineral Leases |
+| 8 / 9 | ODA / PSA | | 23 | Groundwater Lease |
+
+Gotchas (so nobody rediscovers them):
+- Page-size cap is **2000** rows — page with `resultOffset` or you silently get
+  only the first 2000 features. (The "1000 cap" seen earlier was a script's own
+  `resultRecordCount` setting, not the service limit.)
+- The county field is literally `COUNTY` (string); filter with
+  `UPPER(COUNTY) IN ('BURNET','LLANO')`.
+- **Older AI-written scripts mislabeled the layers** (e.g. called layer 0 "Oil &
+  Gas Leases" when 0 is the Well Inventory and 1 is Oil & Gas). Any GeoJSON files
+  produced by those scripts may not match their filenames — re-pull with the
+  connector, which has the correct map.
 
 ### 💲 Paid aggregators — deferred (zero-cost path chosen)
 - **ATTOM** — national property/valuation/foreclosure. Per-call.

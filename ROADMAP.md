@@ -48,9 +48,12 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    to CITY OF NEW BRAUNFELS CCN #10677 — water sub-score 50→85 and yield unlocks
    Comal's 1.0-ac public-water tier instead of the 5.01-ac well tier.
    *Source:* PUC CCN Water (TWDB ArcGIS).
-4. **Geocode + drive-time** → real `location.isochrone_minutes`, replacing the
-   estimator. *Source:* a routing engine (self-host OSRM or a free tier). *Done =*
-   location confidence rises above the estimator's 0.62.
+4. **Drive-time routing** → real `location.isochrone_minutes`. **LIVE**
+   (`landingest.py`). One OSRM table call routes the parcel to all 15 job centers,
+   bypassing the haversine estimator. A Wimberley parcel went 60.4 (conf 0.62) →
+   71.5 (conf 0.78) — the estimator was *underrating* it by 11 points. *Production
+   note:* runs against the public OSRM demo server; point `OsrmDriveTimeConnector.BASE`
+   at a self-hosted OSRM for real volume (one line).
 
 ## Phase 2 — The ownership stack (turns a filter into a pipeline)
 5. **County CAD** (start Comal + Travis) → acreage, frontage, ag exemption, absentee/

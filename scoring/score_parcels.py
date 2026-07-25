@@ -20,7 +20,7 @@ to other parcels of similar size, not to the whole county.
 Usage:
     python scoring/score_parcels.py tx_burnet.csv
     python scoring/score_parcels.py tx_burnet.csv --profile landbank --out scored.csv
-    python scoring/score_parcels.py tx_burnet.csv --bands 5,50,500,5000
+    python scoring/score_parcels.py tx_burnet.csv --bands 10,100,1000,10000
     python scoring/score_parcels.py tx_llano.csv --local-cities "llano,kingsland,horseshoe bay"
 
 Stdlib only. Run it anywhere Python runs (including Google Colab).
@@ -46,8 +46,8 @@ FLOOD_ZONES = {"A", "AE", "AO", "AH", "V", "VE"}
 
 # Size bands (upper acreage edges). Parcels are grouped and ranked within these.
 # Edit here or override with --bands. Default gives:
-#   0–5, 5–50, 50–500, 500–5,000, 5,000+ acres
-DEFAULT_BAND_EDGES = [5, 50, 500, 5000]
+#   0–10, 10–100, 100–1,000, 1,000–10,000, 10,000+ acres
+DEFAULT_BAND_EDGES = [10, 100, 1000, 10000]
 
 # Local towns count as "owner lives near the property" (not absentee). Defaults
 # cover the Burnet/Llano Hill Country area; override with --local-cities.

@@ -35,6 +35,29 @@ Burnet/Llano area — override for other counties with
 > Use this one for quick scoring of a Regrid file; use the SQL model when the
 > full database is running and you're combining many data sources.
 
+## Whole free county, end to end (StratMap)
+
+Score an entire county from the free TxGIO StratMap file — no Regrid, no paid
+data (just a free Census key). Proven on all **50,138 Burnet County parcels**.
+
+```bash
+pip install -r scoring/requirements-gis.txt          # geopandas, pyogrio (this path only)
+
+# 1. StratMap download (the .shp inside the zip's shp/ folder) -> CSV + lat/lon
+python scoring/stratmap_to_csv.py shp/stratmap25-landparcels_48053_burnet.shp --out burnet.csv
+
+# 2. Batch-enrich growth for the whole county (~4 API calls, not one per parcel)
+python scoring/enrich_batch.py burnet.csv --state 48 --county 053 --census-key KEY --out burnet_enriched.csv
+
+# 3. Score
+python scoring/score_parcels.py burnet_enriched.csv
+```
+
+`enrich_batch.py` scales: it pulls the county's census-tract boundaries + all
+tract incomes + county population growth in a handful of calls, then does a local
+spatial join — so 50k parcels enrich as fast as 50. (FEMA flood is still
+per-point via `enrich_parcels.py`, or a future batch polygon join.)
+
 ## Enrichment (add flood + growth to free data)
 
 `enrich_parcels.py` adds the two signals a StratMap/CAD file lacks — **FEMA

@@ -35,9 +35,12 @@ Work the list top-down. "Done =" is the acceptance test for each item.
      connector reports blocked and keeps the verified spec value (EMERGENCY).
    - [ ] **BSEACD** and the remaining districts — `parser_id`s exist in the spec;
      register a parser per source (backlog).
-2. **FEMA NFHL** connector → `parcel.sfha_fraction`. *Source:* FEMA National Flood
-   Hazard Layer ArcGIS REST (public). *Done =* `fema_nfhl.available()` is True and a
-   known-flood test parcel returns a sane fraction.
+2. **FEMA NFHL** connector → `parcel.sfha_fraction`. **LIVE** (`landingest.py`).
+   From a point + acreage it queries flood-hazard layer 28 over a parcel-sized box
+   and grid-samples the Special Flood Hazard Area polygons; a Guadalupe-River test
+   parcel returns ~0.49, dropping its physical sub-score as it should. *Upgrade path:*
+   replace the box estimate with an exact polygon clip once the CAD connector (item 5)
+   supplies real parcel geometry. *Source:* FEMA National Flood Hazard Layer ArcGIS REST.
 3. **TCEQ CCN service areas** → `parcel.water_strategy` (public_water_ccn vs well).
    *Source:* TCEQ GIS CCN layer. *Done =* a parcel inside a water CCN is detected.
 4. **Geocode + drive-time** → real `location.isochrone_minutes`, replacing the

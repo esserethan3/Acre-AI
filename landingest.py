@@ -25,11 +25,57 @@ Run:  python3 landingest.py        # shows the connector registry + coverage
 """
 
 from __future__ import annotations
+import json, math, ssl
 from dataclasses import dataclass, fields as dc_fields
+from datetime import date
 from typing import Any
+from urllib.parse import urlencode
+from urllib.request import build_opener, ProxyHandler, HTTPSHandler, Request, getproxies
+from urllib.error import URLError, HTTPError
 
 from landspec import Parcel, Ownership
 from landlocation import LocationInputs
+
+_CA = "/root/.ccr/ca-bundle.crt"
+
+
+def _http_get_json(url: str, params: dict, timeout: int = 45) -> dict | None:
+    """GET JSON through the environment proxy. None on any failure — the caller
+    treats None as 'connector could not resolve', never as an empty result."""
+    try:
+        ctx = ssl.create_default_context(cafile=_CA)
+    except Exception:
+        ctx = ssl.create_default_context()
+    opener = build_opener(ProxyHandler(getproxies()), HTTPSHandler(context=ctx))
+    full = url + "?" + urlencode(params)
+    try:
+        with opener.open(Request(full, headers={"User-Agent": "landingest/1.0"}), timeout=timeout) as r:
+            if r.getcode() != 200:
+                return None
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except (URLError, HTTPError, TimeoutError, OSError, ValueError):
+        return None
+
+
+def _inside_any(px: float, py: float, polygons: list) -> bool:
+    """Even-odd point-in-polygon across each feature's rings (holes handled)."""
+    for rings in polygons:
+        inside = False
+        for ring in rings:
+            n = len(ring)
+            if n < 3:
+                continue
+            j = n - 1
+            for i in range(n):
+                xi, yi = ring[i][0], ring[i][1]
+                xj, yj = ring[j][0], ring[j][1]
+                if ((yi > py) != (yj > py)) and \
+                   (px < (xj - xi) * (py - yi) / ((yj - yi) or 1e-12) + xi):
+                    inside = not inside
+                j = i
+        if inside:
+            return True
+    return False
 
 
 # --------------------------------------------------------------- primitives ---
@@ -51,6 +97,7 @@ class ParcelRef:
     address: str | None = None
     lat: float | None = None
     lon: float | None = None
+    acres: float | None = None       # sizes the flood-sampling box until CAD geometry exists
 
 
 # dotted field names a connector may fill, validated against the dataclasses so
@@ -110,11 +157,55 @@ class ManualConnector(Connector):
 
 class FemaNfhlConnector(Connector):
     """FEMA National Flood Hazard Layer (public ArcGIS REST). Fills the SFHA
-    fraction that drives the floodplain gate and the physical sub-score."""
+    fraction that drives the floodplain gate and the physical sub-score.
+
+    LIVE. With only a point (lat/lon) and acreage, it queries the flood-hazard
+    layer over a parcel-sized box and grid-samples the returned Special Flood
+    Hazard Area polygons to estimate the fraction. That estimate upgrades to an
+    exact clip once real parcel geometry arrives from the CAD connector."""
     name = "fema_nfhl"
-    source = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL"
+    source = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     fills = ("parcel.sfha_fraction",)
-    def available(self) -> bool: return False
+    QUERY = source + "/query"
+    GRID = 9
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}                       # no point -> cannot resolve; stays unknown
+        acres = ref.acres or 40.0
+        side_m = math.sqrt(max(acres, 1.0) * 4046.86)
+        hlat = (side_m / 2) / 111320.0
+        hlon = (side_m / 2) / (111320.0 * max(math.cos(math.radians(ref.lat)), 0.1))
+        xmin, xmax = ref.lon - hlon, ref.lon + hlon
+        ymin, ymax = ref.lat - hlat, ref.lat + hlat
+        d = _http_get_json(self.QUERY, {
+            "geometry": f"{xmin},{ymin},{xmax},{ymax}",
+            "geometryType": "esriGeometryEnvelope",
+            "inSR": "4326", "outSR": "4326",
+            "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "SFHA_TF", "returnGeometry": "true",
+            "maxAllowableOffset": "0.00005", "geometryPrecision": "6", "f": "json"})
+        if not d or "features" not in d:
+            return {}
+        polys = [f["geometry"]["rings"] for f in d["features"]
+                 if f.get("attributes", {}).get("SFHA_TF") == "T"
+                 and f.get("geometry", {}).get("rings")]
+        n = self.GRID
+        hits = tot = 0
+        for a in range(n):
+            for b in range(n):
+                px = xmin + (xmax - xmin) * (a + 0.5) / n
+                py = ymin + (ymax - ymin) * (b + 0.5) / n
+                tot += 1
+                if _inside_any(px, py, polys):
+                    hits += 1
+        frac = round(hits / tot, 3)
+        return {"parcel.sfha_fraction": FieldValue(
+            frac, "FEMA NFHL layer 28 (parcel-box sampled; exact fraction pending CAD geometry)",
+            date.today().isoformat(), 0.7)}
 
 
 class TceqCcnConnector(Connector):
@@ -190,6 +281,8 @@ def assemble(ref: ParcelRef, connectors: list[Connector]) -> Assembled:
         if not conn.available():
             unresolved.extend(f for f in conn.fills if f not in resolved)
             continue
+        if conn.fills and all(f in resolved for f in conn.fills):
+            continue                        # already known (e.g. hand-keyed) — skip the network call
         for key, fv in conn.fetch(ref).items():
             _check(key)
             if key not in resolved and fv.value is not None:

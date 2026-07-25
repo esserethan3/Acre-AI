@@ -78,8 +78,11 @@ def run(doc: dict, strategy: str) -> dict:
     if county is None:
         raise SystemExit(f"county '{doc['county']}' not in spec")
 
-    ref = ParcelRef(county=doc["county"], apn=doc.get("apn"), address=doc.get("address"))
-    manual = ManualConnector(doc.get("fields", {}))
+    f = doc.get("fields", {})
+    ref = ParcelRef(county=doc["county"], apn=doc.get("apn"), address=doc.get("address"),
+                    lat=f.get("location.lat"), lon=f.get("location.lon"),
+                    acres=f.get("parcel.gross_acres"))
+    manual = ManualConnector(f)
     asm = assemble(ref, [manual] + DECLARED)     # manual wins ties; rest are backlog
 
     result = score(spec, county, asm.parcel, strategy)

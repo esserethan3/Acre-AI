@@ -25,7 +25,7 @@ Run:  python3 landingest.py        # shows the connector registry + coverage
 """
 
 from __future__ import annotations
-import json, math, ssl
+import json, math, re, ssl
 from dataclasses import dataclass, fields as dc_fields
 from datetime import date
 from typing import Any
@@ -281,17 +281,93 @@ class OsrmDriveTimeConnector(Connector):
             date.today().isoformat(), 0.9)}
 
 
+_ENTITY_TOKENS = ("LLC", "L.L.C", "INC", "LTD", " LP", "L.P", "CORP", "COMPANY",
+                  " CO ", "CO.", "TRUST", "PARTNERS", "HOLDINGS", "PROPERTIES",
+                  "ENTERPRISES", "BANK", "TELEPHONE", "RAILROAD", "INVESTMENTS")
+
+
+def _looks_entity(name: str) -> bool:
+    u = f" {name.upper()} "
+    return any(tok in u for tok in _ENTITY_TOKENS)
+
+
+def _state_from_addr(addr: str) -> str | None:
+    m = re.search(r"\b([A-Z]{2})\s+\d{5}(?:-\d{4})?\s*$", addr.strip())
+    return m.group(1) if m else None
+
+
 class CountyCadConnector(Connector):
-    """County Central Appraisal District parcel + owner records. The workhorse:
-    acreage, road frontage from geometry, ag exemption, owner address (absentee /
-    out-of-state), and deed-date tenure. Per-county endpoint; no single API."""
+    """County Central Appraisal District parcel + owner records. The workhorse of
+    the ownership stack: acreage, ag exemption, owner mailing address (absentee /
+    out-of-state), entity vs. individual, and deed-date tenure. Endpoints are
+    per-county — there is no single statewide API — so counties are wired one at a
+    time. Travis is live; the others report as not-yet-mapped rather than guess."""
     name = "county_cad"
-    source = "per-county CAD / GIS (e.g. Comal, Travis, Hays CAD parcel layers)"
-    fills = ("parcel.gross_acres", "parcel.road_frontage_ft",
-             "ownership.tenure_years", "ownership.owner_occupied",
-             "ownership.owner_out_of_state", "ownership.owner_is_entity",
-             "ownership.ag_exempt", "location.lat", "location.lon")
-    def available(self) -> bool: return False
+    source = "per-county CAD parcel layers (Travis TCAD live; others queued)"
+    fills = ("parcel.gross_acres", "ownership.tenure_years", "ownership.owner_occupied",
+             "ownership.owner_out_of_state", "ownership.owner_is_entity", "ownership.ag_exempt")
+
+    ENDPOINTS = {
+        "Travis": {
+            "url": "https://gis.traviscountytx.gov/server1/rest/services/"
+                   "Boundaries_and_Jurisdictions/TCAD/MapServer/0/query",
+            "acres": "tcad_acres", "owner": "py_owner_name", "owner_addr": "py_address",
+            "deed": "deed_date", "land_cd": "land_state_cd", "land_desc": "land_type_desc",
+        },
+    }
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        cfg = self.ENDPOINTS.get(ref.county)
+        if not cfg or ref.lat is None or ref.lon is None:
+            return {}                       # county not wired, or no point to query
+        d = _http_get_json(cfg["url"], {
+            "geometry": f"{ref.lon},{ref.lat}", "geometryType": "esriGeometryPoint",
+            "inSR": "4326", "spatialRel": "esriSpatialRelIntersects",
+            "outFields": ",".join(cfg[k] for k in ("acres", "owner", "owner_addr",
+                                                   "deed", "land_cd", "land_desc")),
+            "returnGeometry": "false", "f": "json"})
+        if not d or not d.get("features"):
+            return {}
+        a = d["features"][0].get("attributes", {})
+        src = f"{ref.county} CAD"
+        today = date.today().isoformat()
+        out: dict[str, FieldValue] = {}
+
+        acres = a.get(cfg["acres"])
+        if isinstance(acres, (int, float)) and acres > 0:
+            out["parcel.gross_acres"] = FieldValue(round(float(acres), 2), src, today, 0.9)
+
+        owner = a.get(cfg["owner"]) or ""
+        if owner:
+            out["ownership.owner_is_entity"] = FieldValue(_looks_entity(owner), src, today, 0.75)
+
+        addr = a.get(cfg["owner_addr"]) or ""
+        st = _state_from_addr(addr)
+        if st:
+            oos = st != "TX"
+            out["ownership.owner_out_of_state"] = FieldValue(oos, src, today, 0.85)
+            if oos:                          # out-of-state necessarily not owner-occupied
+                out["ownership.owner_occupied"] = FieldValue(False, src, today, 0.8)
+
+        deed = a.get(cfg["deed"])
+        if isinstance(deed, (int, float)):
+            try:
+                yrs = (date.today() - date.fromtimestamp(deed / 1000)).days / 365.25
+                if 0 <= yrs < 200:
+                    out["ownership.tenure_years"] = FieldValue(round(yrs, 1), src, today, 0.85)
+            except (OverflowError, OSError, ValueError):
+                pass
+
+        land_cd = str(a.get(cfg["land_cd"]) or "")
+        land_desc = str(a.get(cfg["land_desc"]) or "").upper()
+        if land_cd:
+            ag = land_cd.upper().startswith("D") or "AG" in land_desc or "TIMBER" in land_desc
+            out["ownership.ag_exempt"] = FieldValue(ag, src, today, 0.7)
+
+        return out
 
 
 class CountyClerkConnector(Connector):

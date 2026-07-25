@@ -23,11 +23,18 @@ Work the list top-down. "Done =" is the acceptance test for each item.
   `--strategy all`; loud failure on unknown fields.
 
 ## Phase 1 — Wire the feeds that are free, public, and gate live decisions
-1. **Drought / critical-period feeds** → refresh `county_rules.yaml` `live_feed`
-   stages for HTGCD, EAA CPM, BSEACD. *Why:* immediately lifts water-score
-   confidence on Travis/Comal/Hays (today 0.45). *Source:* district status pages
-   (no API — scrape the published stage). *Done =* `landspec` shows a non-null,
-   fresh stage for those districts and water confidence rises.
+1. **Drought / critical-period feeds** (`landfeeds.py`, live-overlay layer). Live
+   readings merge onto the spec in memory via `feed_state.json`; the curated YAML
+   stays pristine. Poll: `python3 landfeeds.py --write`.
+   - [x] **EAA CPM** (`eaa_cpm_v1`) — LIVE. San Antonio pool stage from the
+     current-reduction widget; refreshes all 5 EAA counties. Lifted Comal water
+     confidence 0.45 → 0.72.
+   - [ ] **HTGCD** (`htgcd_drought_v1`) — parser built and fixture-tested, but the
+     site returns an HTTP 202 bot-challenge to plain fetch. Needs a headless-browser
+     fetch (Playwright is available) or an official data endpoint. Until then the
+     connector reports blocked and keeps the verified spec value (EMERGENCY).
+   - [ ] **BSEACD** and the remaining districts — `parser_id`s exist in the spec;
+     register a parser per source (backlog).
 2. **FEMA NFHL** connector → `parcel.sfha_fraction`. *Source:* FEMA National Flood
    Hazard Layer ArcGIS REST (public). *Done =* `fema_nfhl.available()` is True and a
    known-flood test parcel returns a sane fraction.

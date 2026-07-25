@@ -69,9 +69,19 @@ county_rules.yaml ─→ landspec ─→ landcost ─→ landfinance ─→ land
   Run: `python3 landlocation.py`
 - **`landscore.py`** — composes the six sub-scores into a 0–100, weighted by
   strategy profile, with confidence bands. Run: `python3 landscore.py`
+- **`landingest.py`** — the connector layer. Turns a parcel reference into a
+  populated parcel with per-field provenance, and declares the real data sources
+  still to be wired. Run: `python3 landingest.py`
+- **`score_parcel.py`** — the product front door. Scores one real parcel from a
+  JSON file: gates, six sub-scores, composite + band, and the source of every
+  attribute used. Run: `python3 score_parcel.py` (built-in example).
 
 ### Generated view + working docs
 - **`dashboard_data.json`** — model output the dashboard reads.
+- **`ROADMAP.md`** — the prioritized path from engine to sellable product; the
+  source of truth for what gets built next.
+- **`AUTONOMY.md`** — how the build proceeds without sign-off on every step, and
+  the bright lines that always require yours.
 - **`gap_closure_protocol.md`** — how to close the remaining data gaps.
 - **`CONTINUE_HERE.md`** — a cold-start brief so any fresh session picks up here.
 

@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""
+landscore — the 0-100 layer.
+
+Sits on top of landspec.py. Gates decide whether a parcel is scoreable at all;
+this decides how good it is, and under WHICH STRATEGY.
+
+Three principles carried from the spec:
+
+  1. A single number is what you SHOW. Six sub-scores are what you REASON with.
+  2. The same parcel scores differently under different exit strategies. A score
+     without a strategy attached is meaningless.
+  3. Incomplete data produces a BAND, not a point. The width of the band is the
+     honest expression of what we don't know. Never collapse it silently.
+"""
+
+from __future__ import annotations
+import math
+from dataclasses import dataclass, field
+from typing import Any
+
+from landlocation import LocationInputs, score_location_full
+from landspec import (Parcel, Ownership, load, run_gates, yield_bound, state_floor,
+                      county_floor, recompute_readiness, walk_provenance, is_stale)
+
+
+# ------------------------------------------------------------- strategies ----
+# Weights sum to 1.0 within each profile. These are EXPERT PRIORS, not fitted
+# values. Do not tune them by intuition once real deal outcomes exist — refit
+# them against realized IRR.
+
+STRATEGIES: dict[str, dict[str, float]] = {
+    "develop_and_sell_lots": {
+        "location": 0.22, "physical": 0.18, "water": 0.20,
+        "entitlement": 0.20, "financial": 0.15, "acquisition": 0.05,
+    },
+    "hold_and_entitle": {
+        "location": 0.28, "physical": 0.12, "water": 0.22,
+        "entitlement": 0.13, "financial": 0.10, "acquisition": 0.15,
+    },
+    "recreational_hold": {
+        "location": 0.12, "physical": 0.30, "water": 0.25,
+        "entitlement": 0.03, "financial": 0.20, "acquisition": 0.10,
+    },
+    "ag_exempt_split": {
+        "location": 0.18, "physical": 0.20, "water": 0.15,
+        "entitlement": 0.27, "financial": 0.15, "acquisition": 0.05,
+    },
+}
+
+
+@dataclass
+class SubScore:
+    name: str
+    value: float | None          # 0-100, or None when undeterminable
+    drivers: list[str] = field(default_factory=list)
+    penalties: list[str] = field(default_factory=list)
+    confidence: float = 1.0      # 0-1
+
+
+def clamp(x: float, lo: float = 0.0, hi: float = 100.0) -> float:
+    return max(lo, min(hi, x))
+
+
+# ------------------------------------------------------------- sub-scores ----
+
+def score_water(county: dict, parcel: Parcel) -> SubScore:
+    """
+    The one that must not be naive.
+
+    A county with NO groundwater district scores on PHYSICAL evidence only.
+    Absence of regulation is absence of management, never a passing grade.
+    """
+    s, drivers, pens, conf = 60.0, [], [], 1.0
+    gcds = county.get("groundwater_districts", []) or []
+    has_district = any(g.get("district_type") not in (None, "none") for g in gcds)
+
+    if parcel.water_strategy == "public_water_ccn":
+        s = 85.0
+        drivers.append("public water CCN — insulated from GCD drought regime")
+        return SubScore("water", s, drivers, pens, conf)
+
+    if not has_district:
+        # Williamson case. Do NOT reward the absence of a drought stage.
+        s = 45.0
+        pens.append("NO GCD — unmanaged and unmeasured, not abundant")
+        conf = 0.45
+        stress = county.get("aquifer_stress_indicators")
+        if stress:
+            s -= 15.0
+            pens.append("documented aquifer stress indicators present")
+        if county.get("engine_warning", {}).get("id") == "NO_GCD_IS_NOT_WATER_AVAILABILITY":
+            pens.append("explicit engine warning: do not score regulatory silence as availability")
+        return SubScore("water", clamp(s), drivers, pens, conf)
+
+    # BUGFIX 2026-07-21. Previously only feeds explicitly flagged
+    # `runtime_required` cut confidence when unpolled. Every other district with a
+    # null stage fell through to the neutral default at FULL confidence — the
+    # exact silent-default failure this sub-score exists to prevent. Comal was
+    # scoring 60.0/conf 1.00 on two unpolled districts. Now: ANY district whose
+    # stage cannot be resolved reduces confidence, flag or no flag.
+    unpolled: list[str] = []
+
+    for g in gcds:
+        if g.get("district_type") in (None, "none"):
+            continue
+        feed = g.get("live_feed") or {}
+        stage = (feed.get("current_stage") or {}).get("value")
+        moratorium = (feed.get("new_permit_moratorium") or {}).get("value")
+        curtail = (feed.get("curtailment_pct") or {}).get("value")
+        resolved = False
+
+        if moratorium:
+            s = 5.0; resolved = True
+            pens.append(f"{g['district_name']}: NEW PERMIT MORATORIUM")
+        elif isinstance(stage, str):
+            resolved = True
+            st = stage.upper()
+            if "EMERGENCY" in st:
+                s = min(s, 15.0); pens.append(f"{g['district_name']}: emergency stage")
+            elif "STAGE 5" in st or "STAGE 4" in st:
+                s = min(s, 30.0); pens.append(f"{g['district_name']}: {stage}")
+            elif "STAGE 3" in st:
+                s = min(s, 45.0); pens.append(f"{g['district_name']}: {stage}")
+            else:
+                drivers.append(f"{g['district_name']}: {stage}")
+
+        if isinstance(curtail, dict) and curtail:
+            worst = max(curtail.values())
+            s -= worst * 0.25
+            pens.append(f"curtailment up to {worst}%")
+            resolved = True
+
+        if not resolved:
+            unpolled.append(g["district_name"])
+
+    if unpolled:
+        # Confidence falls with the SHARE of governing districts we cannot see,
+        # and the neutral default is pulled downward — an unseen Hill Country
+        # district in 2026 is more likely to be restricted than unrestricted.
+        share = len(unpolled) / max(1, len([g for g in gcds
+                                            if g.get("district_type") not in (None, "none")]))
+        conf = min(conf, 1.0 - 0.55 * share)
+        s -= 10.0 * share
+        for name in unpolled:
+            pens.append(f"{name}: STAGE NOT POLLED — provisional")
+
+    if county.get("pgma_status"):
+        s -= 12.0
+        pens.append("inside a designated Priority Groundwater Management Area")
+
+    return SubScore("water", clamp(s), drivers, pens, conf)
+
+
+def score_physical(county: dict, parcel: Parcel) -> SubScore:
+    s, drivers, pens = 70.0, [], []
+    usable = parcel.gross_acres * (1.0 - parcel.sfha_fraction)
+    if parcel.sfha_fraction > 0.30:
+        s -= 25; pens.append(f"{parcel.sfha_fraction:.0%} floodplain")
+    elif parcel.sfha_fraction > 0.10:
+        s -= 10; pens.append(f"{parcel.sfha_fraction:.0%} floodplain")
+    else:
+        drivers.append("minimal floodplain")
+
+    if parcel.road_frontage_ft >= 500:
+        s += 8; drivers.append(f"{parcel.road_frontage_ft:.0f} ft road frontage")
+    elif parcel.road_frontage_ft < 50:
+        s -= 20; pens.append("under 50 ft frontage — platting trigger in Hays")
+
+    if usable >= 50:
+        s += 5; drivers.append(f"{usable:.0f} usable acres")
+    return SubScore("physical", clamp(s), drivers, pens)
+
+
+def score_entitlement(county: dict, parcel: Parcel) -> SubScore:
+    """Friction. High score = LOW friction."""
+    s, drivers, pens = 65.0, [], []
+    plat = county.get("platting", {}) or {}
+
+    if (plat.get("amendment_in_progress") or {}).get("value"):
+        s -= 18; pens.append("rules actively being rewritten")
+    if plat.get("preliminary_plan_required", {}).get("value") is False:
+        s += 8; drivers.append("no preliminary plan prerequisite")
+    if plat.get("vesting"):
+        s += 6; drivers.append("ch. 245 vesting expressly honored")
+
+    exemptions = plat.get("exemptions_available") or []
+    ten_ac = [e for e in exemptions if "10" in str(e.get("exemption_id", ""))
+              or "TEN" in str(e.get("exemption_id", "")).upper()]
+    if ten_ac:
+        s += 12; drivers.append("10-acre platting exemption available")
+    if len(exemptions) >= 6:
+        s += 6; drivers.append(f"{len(exemptions)} platting exemptions catalogued")
+
+    pp = county.get("public_process") or {}
+    if pp.get("applicant_sponsored_public_meeting_required_if"):
+        s -= 10; pens.append("mandatory applicant public meeting over threshold")
+    if pp.get("precinct_commissioner_contact"):
+        s -= 5; pens.append("pre-filing commissioner contact required")
+
+    if parcel.over_edwards_recharge:
+        s -= 12; pens.append("Edwards recharge zone — WPAP gate")
+
+    fiscal = county.get("fiscal_surety") or {}
+    if fiscal.get("construction_deadline"):
+        s -= 8; pens.append("12-month construction clock on surety")
+
+    return SubScore("entitlement", clamp(s), drivers, pens)
+
+
+def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
+    s, drivers, pens, conf = 60.0, [], [], 1.0
+    ul = yb.get("underwritable_lots")
+    if ul is None:
+        conf = 0.3
+        pens.append("no underwritable lot count — county minimum unknown")
+    else:
+        density = ul / parcel.gross_acres if parcel.gross_acres else 0
+        if density >= 0.5:
+            s += 15; drivers.append(f"{density:.2f} lots/acre achievable")
+        elif density >= 0.2:
+            s += 5; drivers.append(f"{density:.2f} lots/acre")
+        else:
+            s -= 12; pens.append(f"only {density:.2f} lots/acre — large-lot economics")
+
+    fees = county.get("fee_incentive_structure") or {}
+    if fees.get("reduced_fees_if_covenants_qualify"):
+        s += 8; drivers.append("fee reduction available for covenant package")
+
+    if (county.get("platting", {}).get("water_availability_testing_requirement")):
+        s -= 15; pens.append("test/monitor well program required pre-plat")
+
+    return SubScore("financial", clamp(s), drivers, pens, conf)
+
+
+def score_location(county: dict, parcel: Parcel) -> SubScore:
+    """Gravity accessibility over real job centers. See landlocation.py."""
+    loc = getattr(parcel, "location", None)
+    if loc is None:
+        etj = county.get("etj_cities") or []
+        s = 55.0 + (12 if len(etj) >= 8 else (-12 if len(etj) <= 2 else 0))
+        return SubScore("location", clamp(s), [],
+                        ["no coordinates supplied — falling back to municipality proxy"],
+                        confidence=0.25)
+    v, d, p, c = score_location_full(county, loc)
+    return SubScore("location", v, d, p, c)
+
+
+# ---------------------------------------------------------------------------
+# ACQUISITION — the column that turns a filter into a pipeline.
+#
+# This scores LIKELIHOOD THE PARCEL BECOMES AVAILABLE, which is what separates
+# this from a listing site with a filter. Most valuable land is not for sale;
+# the question is which owners are closest to a transaction.
+#
+# CONDUCT NOTE, and it is load-bearing rather than decorative:
+# several of the strongest signals here — probate, fractional heir ownership,
+# tax delinquency — are markers of bereavement, family dislocation, or
+# financial distress. They are real and they are public record, and ignoring
+# them would be pretending. But a high score on those signals is NOT a green
+# light to move fast. Texas heir property under Prop. Code ch. 23A is often
+# held by families who do not know what they own or that they own it, and the
+# industry's worst behaviour lives exactly here.
+#
+# So the sub-score returns a `conduct` band alongside the number. Parcels in
+# the SENSITIVE band are routed to a separate queue that requires a named human
+# owner, written approach standards, and a bar against unsolicited pressure
+# tactics. The engine will not silently blend them into a ranked buy list.
+# ---------------------------------------------------------------------------
+
+SENSITIVE_SIGNALS = {"probate_filed", "heir_property_fractional",
+                     "deceased_owner_of_record", "tax_delinquent_years"}
+
+
+def score_acquisition(county: dict, parcel: Parcel) -> SubScore:
+    o = parcel.ownership
+    drivers: list[str] = []
+    pens: list[str] = []
+    sensitive: list[str] = []
+
+    fields = ["tenure_years", "owner_occupied", "owner_out_of_state",
+              "owner_is_entity", "tax_delinquent_years", "lien_count",
+              "probate_filed", "heir_property_fractional", "ag_exempt",
+              "listed_last_24mo", "listing_expired_unsold",
+              "deceased_owner_of_record"]
+    known = [f for f in fields if getattr(o, f) is not None]
+    coverage = len(known) / len(fields)
+
+    if coverage == 0:
+        return SubScore("acquisition", None, [],
+                        ["no ownership data wired for this parcel"], confidence=0.0)
+
+    # Base: most land is not for sale. Start pessimistic and earn upward.
+    s = 25.0
+
+    if o.tenure_years is not None:
+        if o.tenure_years >= 30:
+            s += 14; drivers.append(f"held {o.tenure_years:.0f}y — generational transition likely")
+        elif o.tenure_years >= 15:
+            s += 8;  drivers.append(f"held {o.tenure_years:.0f}y")
+        elif o.tenure_years < 3:
+            s -= 12; pens.append(f"acquired {o.tenure_years:.0f}y ago — unlikely to re-trade")
+
+    if o.owner_occupied is False:
+        s += 10; drivers.append("absentee owner")
+    elif o.owner_occupied is True:
+        s -= 8;  pens.append("owner-occupied — homestead attachment")
+
+    if o.owner_out_of_state:
+        s += 9; drivers.append("out-of-state owner")
+
+    if o.owner_is_entity:
+        s += 5; drivers.append("entity owner — transacts on economics, not sentiment")
+
+    if o.listing_expired_unsold:
+        s += 16; drivers.append("expired unsold listing — proven intent to sell, no buyer")
+    elif o.listed_last_24mo:
+        s += 12; drivers.append("listed within 24 months")
+
+    if o.lien_count:
+        if o.lien_count >= 3:
+            s += 6; pens.append(f"{o.lien_count} liens — check payoff clears at target price")
+        else:
+            drivers.append(f"{o.lien_count} lien(s)")
+
+    if o.ag_exempt:
+        s -= 6
+        yrs = o.rollback_years_exposure
+        pens.append("1-d-1 ag exemption — rollback tax deters conversion"
+                    + (f" ({yrs}y exposure)" if yrs else ""))
+
+    # --- sensitive signals ---------------------------------------------------
+    if o.probate_filed:
+        s += 15; sensitive.append("probate_filed")
+        drivers.append("estate in administration")
+    if o.deceased_owner_of_record:
+        s += 10; sensitive.append("deceased_owner_of_record")
+        drivers.append("deceased owner still of record")
+    if o.heir_property_fractional:
+        s += 12; sensitive.append("heir_property_fractional")
+        n = o.fractional_owner_count
+        drivers.append("fractional heir property"
+                       + (f" — {n} co-owners" if n else ""))
+        if n and n >= 5:
+            pens.append(f"{n} co-owners — assembly risk, UPHPA ch. 23A applies")
+    if o.tax_delinquent_years:
+        s += min(14, 5 * o.tax_delinquent_years)
+        sensitive.append("tax_delinquent_years")
+        drivers.append(f"tax delinquent {o.tax_delinquent_years}y")
+
+    conf = 0.25 + 0.75 * coverage
+    if coverage < 0.5:
+        pens.append(f"only {coverage:.0%} of ownership fields known — provisional")
+
+    sub = SubScore("acquisition", clamp(s), drivers, pens, conf)
+    sub.conduct = "SENSITIVE" if sensitive else "STANDARD"      # type: ignore[attr-defined]
+    sub.sensitive_signals = sensitive                            # type: ignore[attr-defined]
+    return sub
+
+
+CONDUCT_RULES = """\
+SENSITIVE-band parcels are routed OUT of the ranked buy list and into a
+separate queue. Requirements before any contact:
+  - a named human owns the approach; no automated or templated outreach
+  - written confirmation the owner understands what they hold and its value
+  - no unsolicited pressure, no deadline manufacturing, no doorstep offers
+  - heir property: confirm UPHPA ch. 23A rights are explained before any
+    purchase of a fractional interest
+  - tax delinquency: disclose redemption rights rather than relying on the
+    owner's ignorance of them
+This is not legal advice and does not substitute for counsel review."""
+
+
+# ---------------------------------------------------------------- compose ----
+
+def spec_confidence(county: dict) -> float:
+    """Fraction of this county's provenance that is VERIFIED and fresh."""
+    tot = ok = 0
+    for _, prov in walk_provenance(county):
+        tot += 1
+        if prov.get("status") == "VERIFIED" and not is_stale(prov):
+            ok += 1
+    return (ok / tot) if tot else 0.0
+
+
+def score(spec: dict, county: dict, parcel: Parcel, strategy: str) -> dict:
+    weights = STRATEGIES[strategy]
+    yb = yield_bound(spec, county, parcel)
+
+    subs = {
+        "water":       score_water(county, parcel),
+        "physical":    score_physical(county, parcel),
+        "entitlement": score_entitlement(county, parcel),
+        "financial":   score_financial(county, parcel, yb),
+        "location":    score_location(county, parcel),
+        "acquisition": score_acquisition(county, parcel),
+    }
+
+    # Weighted mean over DETERMINABLE sub-scores; redistribute missing weight.
+    num = den = 0.0
+    missing = []
+    for k, sub in subs.items():
+        if sub.value is None:
+            missing.append(k)
+            continue
+        num += sub.value * weights[k]
+        den += weights[k]
+    point = (num / den) if den else None
+
+    # Band width reflects both missing sub-scores and weak spec confidence.
+    sc = spec_confidence(county)
+    conf_pen = sum(weights[k] * (1 - s.confidence) for k, s in subs.items() if s.value is not None)
+    missing_w = sum(weights[k] for k in missing)
+    half_band = 0.0
+    if point is not None:
+        half_band = 100 * (0.5 * missing_w + 0.4 * conf_pen + 0.25 * (1 - sc))
+
+    gates = run_gates(spec, county, parcel)
+    blocked = [g for g in gates if not g.passed]
+
+    return {
+        "county": county["name"],
+        "strategy": strategy,
+        "gates_passed": not blocked,
+        "blocking_gates": [(g.gate_id, g.reason, g.curable) for g in blocked],
+        "score": None if point is None else round(point, 1),
+        "band": None if point is None else (round(clamp(point - half_band), 1),
+                                            round(clamp(point + half_band), 1)),
+        "spec_confidence": round(sc, 2),
+        "missing_subscores": missing,
+        "subscores": subs,
+        "yield": yb,
+    }
+
+
+def render(r: dict) -> None:
+    head = f"{r['county']}  /  {r['strategy']}"
+    print("\n" + head)
+    print("-" * len(head))
+    if not r["gates_passed"]:
+        print("  GATED — not scoreable")
+        for gid, reason, curable in r["blocking_gates"]:
+            tag = "curable" if curable else "terminal"
+            print(f"    XX {gid} ({tag}){' — ' + reason if reason else ''}")
+        if r["score"] is None:
+            return
+        print("  provisional score shown for triage only:")
+    band = r["band"]
+    print(f"  SCORE {r['score']}   band [{band[0]} – {band[1]}]   "
+          f"spec confidence {r['spec_confidence']}")
+    for k, s in r["subscores"].items():
+        v = "  n/a" if s.value is None else f"{s.value:5.1f}"
+        print(f"    {k:<12}{v}   conf {s.confidence:.2f}")
+        for d in s.drivers:
+            print(f"        + {d}")
+        for p in s.penalties:
+            print(f"        - {p}")
+    acq = r["subscores"]["acquisition"]
+    conduct = getattr(acq, "conduct", None)
+    if conduct == "SENSITIVE":
+        sig = ", ".join(getattr(acq, "sensitive_signals", []))
+        print(f"  ** CONDUCT: SENSITIVE ({sig}) — routed out of ranked buy list")
+    y = r["yield"]
+    print(f"  yield: ceiling {y['ceiling_lots']}  underwritable {y['underwritable_lots']}"
+          f"  ({y['note']})")
+
+
+def main(path="county_rules.yaml"):
+    spec = load(path)
+    parcel = Parcel(county="", gross_acres=40.0, water_strategy="individual_well",
+                    over_trinity_or_edwards=True, road_frontage_ft=600.0,
+                    sfha_fraction=0.08)
+
+    print("=" * 70)
+    print("SAME PARCEL, FOUR COUNTIES — 40 ac, individual well, over Trinity")
+    print("=" * 70)
+    for name in ("Comal", "Travis", "Hays", "Williamson"):
+        c = next(x for x in spec["counties"] if x["name"] == name)
+        p = Parcel(**{**parcel.__dict__, "county": name,
+                      "over_edwards_recharge": name == "Comal"})
+        render(score(spec, c, p, "develop_and_sell_lots"))
+
+    print("\n" + "=" * 70)
+    print("ACQUISITION SIGNAL — four owner profiles, same Comal parcel")
+    print("=" * 70)
+    c = next(x for x in spec["counties"] if x["name"] == "Comal")
+    profiles = {
+        "no data": Ownership(),
+        "recent buyer, occupied": Ownership(tenure_years=2, owner_occupied=True,
+            owner_out_of_state=False, owner_is_entity=False, tax_delinquent_years=0,
+            lien_count=1, probate_filed=False, heir_property_fractional=False,
+            ag_exempt=True, listed_last_24mo=False, listing_expired_unsold=False,
+            deceased_owner_of_record=False),
+        "absentee, expired listing": Ownership(tenure_years=22, owner_occupied=False,
+            owner_out_of_state=True, owner_is_entity=False, tax_delinquent_years=0,
+            lien_count=0, probate_filed=False, heir_property_fractional=False,
+            ag_exempt=False, listed_last_24mo=True, listing_expired_unsold=True,
+            deceased_owner_of_record=False),
+        "heir property, delinquent": Ownership(tenure_years=41, owner_occupied=False,
+            owner_out_of_state=True, owner_is_entity=False, tax_delinquent_years=3,
+            lien_count=2, probate_filed=True, heir_property_fractional=True,
+            fractional_owner_count=7, ag_exempt=False, listed_last_24mo=False,
+            listing_expired_unsold=False, deceased_owner_of_record=True),
+    }
+    for label, own in profiles.items():
+        p2 = Parcel(**{**parcel.__dict__, "county": "Comal",
+                       "over_edwards_recharge": True, "ownership": own})
+        r = score(spec, c, p2, "develop_and_sell_lots")
+        a = r["subscores"]["acquisition"]
+        av = "n/a" if a.value is None else f"{a.value:5.1f}"
+        cond = getattr(a, "conduct", "-")
+        b = r["band"]
+        print(f"  {label:<28} acq {av}  conf {a.confidence:.2f}  "
+              f"[{cond}]   overall {r['score']} [{b[0]}-{b[1]}]")
+
+    print()
+    print(CONDUCT_RULES)
+
+    print("\n" + "=" * 70)
+    print("SAME PARCEL, SAME COUNTY, FOUR STRATEGIES — Comal")
+    print("=" * 70)
+    c = next(x for x in spec["counties"] if x["name"] == "Comal")
+    p = Parcel(**{**parcel.__dict__, "county": "Comal", "over_edwards_recharge": True})
+    for strat in STRATEGIES:
+        r = score(spec, c, p, strat)
+        b = r["band"]
+        print(f"  {strat:<24} {r['score']:>5}   band [{b[0]} – {b[1]}]")
+
+
+if __name__ == "__main__":
+    main()

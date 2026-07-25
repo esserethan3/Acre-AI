@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://internal/landspec/county_rules.schema.json",
+  "title": "Texas County Land Development Rules Spec",
+  "description": "Machine-consumable ruleset for parcel gating and yield modeling. Every asserted fact carries provenance. The engine MUST refuse to score a parcel whose governing county record contains an unresolved BLOCKING-severity unverified field.",
+  "type": "object",
+  "required": ["spec_version", "generated_at", "jurisdiction_precedence", "counties"],
+  "properties": {
+    "spec_version": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date" },
+
+    "jurisdiction_precedence": {
+      "description": "Order of rule application. Later entries may only make a constraint MORE restrictive, never less. Engine asserts monotonicity at load time.",
+      "type": "array",
+      "items": { "enum": ["state_statute", "special_district", "gcd", "county", "city_etj", "private_restriction"] }
+    },
+
+    "$defs": {
+      "Provenance": {
+        "type": "object",
+        "required": ["status", "as_of"],
+        "properties": {
+          "status": {
+            "enum": ["VERIFIED", "UNVERIFIED", "IN_FLUX", "STALE", "NOT_APPLICABLE"],
+            "description": "VERIFIED: read from primary source. UNVERIFIED: not confirmed; treat per severity. IN_FLUX: rule is actively being amended, re-check before underwriting. STALE: past ttl_days."
+          },
+          "severity": {
+            "enum": ["BLOCKING", "MATERIAL", "ADVISORY"],
+            "description": "BLOCKING: engine will not emit a score. MATERIAL: score emitted with confidence penalty and flag. ADVISORY: informational."
+          },
+          "source_url": { "type": "string" },
+          "source_type": { "enum": ["primary_ordinance", "primary_agency", "statute", "news", "secondary", "none"] },
+          "as_of": { "type": "string", "format": "date" },
+          "ttl_days": { "type": "integer", "default": 180 },
+          "note": { "type": "string" }
+        }
+      },
+
+      "Fact": {
+        "type": "object",
+        "required": ["value", "provenance"],
+        "properties": {
+          "value": {},
+          "unit": { "type": "string" },
+          "provenance": { "$ref": "#/$defs/Provenance" }
+        }
+      },
+
+      "Gate": {
+        "description": "Binary pass/fail evaluated BEFORE scoring. A failed gate short-circuits; parcel is excluded with a reason code.",
+        "type": "object",
+        "required": ["gate_id", "evaluation", "on_fail"],
+        "properties": {
+          "gate_id": { "type": "string" },
+          "description": { "type": "string" },
+          "evaluation": {
+            "type": "object",
+            "description": "Predicate over parcel attributes + live feeds.",
+            "properties": {
+              "expression": { "type": "string" },
+              "inputs": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "on_fail": {
+            "type": "object",
+            "properties": {
+              "action": { "enum": ["EXCLUDE", "EXCLUDE_UNLESS_OVERRIDE", "FLAG_ONLY"] },
+              "reason_code": { "type": "string" },
+              "curable": { "type": "boolean", "description": "Can the condition be cured by the buyer (e.g. ETJ release, CCN request)? Curable failures route to the 'value-creation' queue rather than the discard pile." },
+              "cure_path_ref": { "type": "string" }
+            }
+          },
+          "provenance": { "$ref": "#/$defs/Provenance" }
+        }
+      },
+
+      "LotSizeRule": {
+        "description": "Minimum lot area. Engine takes the MAX across all applicable rules.",
+        "type": "object",
+        "properties": {
+          "water_source": { "enum": ["individual_well", "centralized_groundwater", "public_water_ccn", "surface_water", "rainwater_only", "any"] },
+          "sewer_source": { "enum": ["ossf_septic", "public_sewer", "centralized_wwtp", "any"] },
+          "overlay": { "type": "string", "description": "e.g. edwards_recharge_zone, trinity_western_watershed, null" },
+          "min_lot_acres": { "$ref": "#/$defs/Fact" },
+          "density_formula": { "type": "string", "description": "Alternative expression, e.g. 'max_lots = floor(gross_acres / 4)'" },
+          "measured_on": { "enum": ["gross", "net_of_easements", "net_developable"], "default": "gross" }
+        }
+      },
+
+      "ImperviousCoverRule": {
+        "type": "object",
+        "properties": {
+          "overlay": { "type": "string" },
+          "use_class": { "enum": ["residential", "commercial", "any"] },
+          "max_pct": { "$ref": "#/$defs/Fact" },
+          "exceptions": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+
+      "GroundwaterDistrict": {
+        "type": "object",
+        "required": ["district_name", "coverage"],
+        "properties": {
+          "district_name": { "type": "string" },
+          "district_type": { "enum": ["gcd_ch36", "special_act_authority", "river_authority_gwd", "none"] },
+          "coverage": { "enum": ["countywide", "partial", "overlay", "none", "unknown"] },
+          "coverage_note": { "type": "string" },
+          "live_feed": {
+            "type": "object",
+            "description": "Scraper target for drought stage / permit moratorium. No API exists for any of these; all are HTML or PDF scrapes.",
+            "properties": {
+              "url": { "type": "string" },
+              "poll_frequency_hours": { "type": "integer", "default": 24 },
+              "parser_id": { "type": "string" },
+              "current_stage": { "$ref": "#/$defs/Fact" },
+              "new_permit_moratorium": { "$ref": "#/$defs/Fact" },
+              "curtailment_pct": { "$ref": "#/$defs/Fact" }
+            }
+          },
+          "exempt_well_threshold": { "$ref": "#/$defs/Fact" },
+          "provenance": { "$ref": "#/$defs/Provenance" }
+        }
+      },
+
+      "PlattingRegime": {
+        "type": "object",
+        "properties": {
+          "authority_statute": { "type": "string", "default": "Tex. Loc. Gov't Code ch. 232" },
+          "regulations_url": { "type": "string" },
+          "last_amended": { "$ref": "#/$defs/Fact" },
+          "amendment_in_progress": { "$ref": "#/$defs/Fact" },
+          "groundwater_cert_required": { "$ref": "#/$defs/Fact" },
+          "exemptions_available": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exemption_id": { "type": "string" },
+                "statute_cite": { "type": "string" },
+                "description": { "type": "string" },
+                "enables_strategy": { "type": "string" }
+              }
+            }
+          },
+          "shot_clock_days": { "$ref": "#/$defs/Fact", "description": "Statutory plat approval deadline, LGC 232.0025" },
+          "provenance": { "$ref": "#/$defs/Provenance" }
+        }
+      },
+
+      "County": {
+        "type": "object",
+        "required": ["fips", "name", "gates", "groundwater_districts", "platting"],
+        "properties": {
+          "fips": { "type": "string" },
+          "name": { "type": "string" },
+          "trerc_region": { "type": "integer" },
+          "primary_aquifers": { "type": "array", "items": { "type": "string" } },
+          "groundwater_districts": { "type": "array", "items": { "$ref": "#/$defs/GroundwaterDistrict" } },
+          "special_district_overlays": { "type": "array", "items": { "type": "string" } },
+          "platting": { "$ref": "#/$defs/PlattingRegime" },
+          "lot_size_rules": { "type": "array", "items": { "$ref": "#/$defs/LotSizeRule" } },
+          "impervious_cover_rules": { "type": "array", "items": { "$ref": "#/$defs/ImperviousCoverRule" } },
+          "gates": { "type": "array", "items": { "$ref": "#/$defs/Gate" } },
+          "etj_cities": { "type": "array", "items": { "type": "string" } },
+          "data_sources": {
+            "type": "object",
+            "properties": {
+              "cad_name": { "type": "string" },
+              "cad_url": { "type": "string" },
+              "cad_ingest_method": { "enum": ["shapefile_download", "arcgis_rest", "vendor_portal", "pdf_only", "manual_request", "unknown"] },
+              "clerk_records_url": { "type": "string" },
+              "clerk_online_deeds": { "type": "boolean" },
+              "foreclosure_posting_url": { "type": "string" }
+            }
+          },
+          "underwriting_flags": { "type": "array", "items": { "type": "string" } },
+          "completeness": {
+            "type": "object",
+            "properties": {
+              "pct_verified": { "type": "number" },
+              "blocking_unverified": { "type": "array", "items": { "type": "string" } },
+              "ready_to_score": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+
+    "counties": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/County" }
+    }
+  }
+}

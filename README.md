@@ -25,6 +25,7 @@ Acre-AI/
 │   └── registry/schema.sql   # Source Registry control-plane schema (scaffold)
 └── docs/
     ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
+    ├── scoring-model.md      # How the Opportunity Score works (plain English)
     └── architecture/         # Design standards + Texas data source catalog
 ```
 

@@ -89,10 +89,12 @@ CREATE TABLE IF NOT EXISTS opportunity_scores (
     score_id             SERIAL PRIMARY KEY,
     parcel_id            INTEGER REFERENCES parcels(parcel_id),
     score_date           DATE DEFAULT CURRENT_DATE,
-    location_score       DECIMAL(5,2),
-    distress_score       DECIMAL(5,2),
-    infrastructure_score DECIMAL(5,2),
-    market_score         DECIMAL(5,2),
+    score_profile        VARCHAR(30) DEFAULT 'balanced',
+    motivation_score     DECIMAL(5,2),  -- seller likely to sell
+    growth_score         DECIMAL(5,2),  -- development upside
+    developability_score DECIMAL(5,2),  -- room to build / raw-land share
+    price_score          DECIMAL(5,2),  -- undervalued vs county comps
+    penalty              DECIMAL(5,2),  -- deal-killers (flood)
     total_score          DECIMAL(5,2),
     rank                 INTEGER
 );

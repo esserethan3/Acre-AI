@@ -35,5 +35,27 @@ Burnet/Llano area — override for other counties with
 > Use this one for quick scoring of a Regrid file; use the SQL model when the
 > full database is running and you're combining many data sources.
 
+## Enrichment (add flood + growth to free data)
+
+`enrich_parcels.py` adds the two signals a StratMap/CAD file lacks — **FEMA
+flood zone** and a **growth score** — from free, no-Regrid sources, so the free
+path can score on all five components:
+
+```bash
+# get a free Census key (2 min): https://api.census.gov/data/key_signup.html
+python scoring/enrich_parcels.py stratmap_burnet.geojson --out enriched.csv --census-key YOUR_KEY
+python scoring/score_parcels.py enriched.csv
+```
+
+- **flood** — FEMA National Flood Hazard Layer at each parcel point → adds
+  `fema_flood_zone` (the scorer's flood penalty). FEMA is public/no-key, but some
+  networks block it; use `--no-fema` there.
+- **growth** — Census county 5-yr population growth + tract median income →
+  `growth_score` (0–100), which the scorer uses directly. Needs a free Census
+  key (the data API now enforces it).
+
+Input needs coordinates: a CSV with `lat`/`lon` columns, or a GeoJSON (a parcel
+centroid is used).
+
 **Note:** purchased Regrid data is licensed — it's git-ignored on purpose. Keep
 parcel CSVs out of the repo.

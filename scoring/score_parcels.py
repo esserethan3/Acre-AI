@@ -55,6 +55,7 @@ FIELDS = {
     "total":         ["parval", "mkt_value", "total_value", "market_val", "appr_val"],
     "saledate":      ["saledate", "sale_date", "last_ownership_transfer_date"],
     "flood":         ["fema_flood_zone"],
+    "growth_score":  ["growth_score"],   # precomputed 0–100 (from enrich_parcels.py)
     "housing_grow":  ["housing_growth_next_5_years"],
     "pop_grow":      ["population_growth_next_5_years"],
 }
@@ -150,11 +151,16 @@ def score_rows(rows, weights, home_state, local_cities, band_edges):
         tenure = max(0, min(30, (year - sale_year - 5) * 1.5)) if sale_year else 0
         motivation = min(100, absentee + tenure)
 
-        # ---- Growth (Regrid projections if present, else neutral) ----
+        # ---- Growth ----
+        # Prefer a precomputed growth_score (our own Census enrichment); then
+        # Regrid's projections; otherwise neutral.
+        gs = num(pick(r, "growth_score"))
         hg = num(pick(r, "housing_grow"))
         pg = num(pick(r, "pop_grow"))
-        if hg is None and pg is None:
-            growth = 40                      # no growth data → neutral
+        if gs is not None:
+            growth = max(0, min(100, gs))
+        elif hg is None and pg is None:
+            growth = 40
         else:
             growth = max(0, min(100, 40 + (hg or 0) * 6 + (pg or 0) * 3))
 

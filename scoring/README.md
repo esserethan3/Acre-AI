@@ -19,6 +19,13 @@ flood penalty) is computed directly from the file.
 Same **lenses** as the SQL model — re-rank without changing anything:
 `--profile balanced | subdivide | landbank | flip`.
 
+**Size bands.** Parcels are grouped into acreage tiers and ranked *within* each
+tier, so small lots compete with small lots and big tracts with big tracts. The
+"price/bargain" signal is also computed within the band (a parcel's price-per-
+acre is compared to other similar-sized parcels, not the whole county). Default
+tiers are 0–5, 5–50, 50–500, 500–5,000, 5,000+ acres; change them with
+`--bands 5,50,500,5000`.
+
 Absentee detection: out-of-state owners always count; in-state owners count as
 absentee if their mailing town isn't in the local set (defaults cover the
 Burnet/Llano area — override for other counties with

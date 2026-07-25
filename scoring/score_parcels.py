@@ -12,10 +12,16 @@ Same five components and the same "lens" weights as the SQL model:
     motivation, growth, developability, price, minus a flood penalty.
 Per the acquisition profile: no size penalty, no mineral penalty.
 
+Results are grouped into SIZE BANDS and ranked WITHIN each band, so small lots
+compete with small lots and big tracts with big tracts. The "price" (bargain)
+signal is also computed within the band — a parcel's price-per-acre is compared
+to other parcels of similar size, not to the whole county.
+
 Usage:
     python scoring/score_parcels.py tx_burnet.csv
-    python scoring/score_parcels.py tx_burnet.csv --profile landbank --out scored.csv --top 25
-    python scoring/score_parcels.py tx_llano.csv --local-cities "llano,kingsland,horseshoe bay,sunrise beach,buchanan dam,tow"
+    python scoring/score_parcels.py tx_burnet.csv --profile landbank --out scored.csv
+    python scoring/score_parcels.py tx_burnet.csv --bands 5,50,500,5000
+    python scoring/score_parcels.py tx_llano.csv --local-cities "llano,kingsland,horseshoe bay"
 
 Stdlib only. Run it anywhere Python runs (including Google Colab).
 """
@@ -37,6 +43,11 @@ PROFILES = {
 }
 
 FLOOD_ZONES = {"A", "AE", "AO", "AH", "V", "VE"}
+
+# Size bands (upper acreage edges). Parcels are grouped and ranked within these.
+# Edit here or override with --bands. Default gives:
+#   0–5, 5–50, 50–500, 500–5,000, 5,000+ acres
+DEFAULT_BAND_EDGES = [5, 50, 500, 5000]
 
 # Local towns count as "owner lives near the property" (not absentee). Defaults
 # cover the Burnet/Llano Hill Country area; override with --local-cities.
@@ -62,21 +73,42 @@ def first(row, *keys):
     return None
 
 
-def score_rows(rows, weights, home_state, local_cities):
+def _fmt_acres(x):
+    return f"{int(x):,}" if float(x).is_integer() else f"{x:,g}"
+
+
+def band_index(acres, edges):
+    for i, e in enumerate(edges):
+        if acres < e:
+            return i
+    return len(edges)
+
+
+def band_label(idx, edges):
+    lo = 0 if idx == 0 else edges[idx - 1]
+    if idx == len(edges):
+        return f"{_fmt_acres(lo)}+ ac"
+    return f"{_fmt_acres(lo)}–{_fmt_acres(edges[idx])} ac"
+
+
+def score_rows(rows, weights, home_state, local_cities, band_edges):
     year = datetime.date.today().year
 
-    # county median value-per-acre, for the price comparison
-    vpas = []
-    for r in rows:
-        ac = num(first(r, "ll_gisacre", "gisacre", "deeded_acres"))
-        pv = num(r.get("parval"))
-        if ac and ac > 0 and pv and pv > 0:
-            vpas.append(pv / ac)
-    median_vpa = statistics.median(vpas) if vpas else None
-
-    scored = []
+    # Pass 1: attach acreage + size band, and collect value-per-acre PER BAND so
+    # the price/bargain signal compares like-sized parcels.
+    parsed = []
+    band_vpas: dict[int, list[float]] = {}
     for r in rows:
         acres = num(first(r, "ll_gisacre", "gisacre", "deeded_acres")) or 0
+        bidx = band_index(acres, band_edges)
+        parsed.append((r, acres, bidx))
+        pv = num(r.get("parval"))
+        if acres > 0 and pv and pv > 0:
+            band_vpas.setdefault(bidx, []).append(pv / acres)
+    band_median = {b: statistics.median(v) for b, v in band_vpas.items() if v}
+
+    scored = []
+    for r, acres, bidx in parsed:
         landval = num(r.get("landval")) or 0
         parval = num(r.get("parval")) or 0
         improvval = num(r.get("improvval"))
@@ -103,9 +135,10 @@ def score_rows(rows, weights, home_state, local_cities):
         # ---- Developability: share of value that is raw land ----
         develop = max(0, min(100, landval / parval * 100)) if parval > 0 else 50
 
-        # ---- Price: cheaper per acre than county median = higher ----
-        if acres > 0 and parval > 0 and median_vpa:
-            price = max(0, min(100, 100 * (1.5 - (parval / acres) / median_vpa)))
+        # ---- Price: cheaper per acre than similar-sized parcels = higher ----
+        med = band_median.get(bidx)
+        if acres > 0 and parval > 0 and med:
+            price = max(0, min(100, 100 * (1.5 - (parval / acres) / med)))
         else:
             price = 50
 
@@ -121,6 +154,8 @@ def score_rows(rows, weights, home_state, local_cities):
             - penalty))
 
         scored.append({
+            "size_band": band_label(bidx, band_edges),
+            "_bidx": bidx,
             "parcelnumb": first(r, "parcelnumb", "geoid", "ll_uuid"),
             "owner": r.get("owner"),
             "mail_city": r.get("mail_city"),
@@ -136,9 +171,12 @@ def score_rows(rows, weights, home_state, local_cities):
             "total_score": round(total, 1),
         })
 
-    scored.sort(key=lambda x: -x["total_score"])
-    for i, s in enumerate(scored, 1):
-        s["rank"] = i
+    # Rank within each band (smaller bands first for display).
+    scored.sort(key=lambda x: (x["_bidx"], -x["total_score"]))
+    per_band_counter: dict[int, int] = {}
+    for s in scored:
+        per_band_counter[s["_bidx"]] = per_band_counter.get(s["_bidx"], 0) + 1
+        s["band_rank"] = per_band_counter[s["_bidx"]]
     return scored
 
 
@@ -148,35 +186,46 @@ def main():
     ap.add_argument("--profile", default="balanced", choices=list(PROFILES),
                     help="Weighting lens (default: balanced)")
     ap.add_argument("--out", help="Write the full scored table to this CSV")
-    ap.add_argument("--top", type=int, default=20, help="How many rows to print (default 20)")
-    ap.add_argument("--home-state", default="TX", help="Owner's mailing state that counts as local (default TX)")
-    ap.add_argument("--local-cities", help="Comma-separated local town names (overrides the built-in Hill Country set)")
+    ap.add_argument("--top", type=int, default=10, help="Rows to print per size band (default 10)")
+    ap.add_argument("--bands", help="Comma-separated acreage edges, e.g. '5,50,500,5000'")
+    ap.add_argument("--home-state", default="TX", help="Mailing state that counts as local (default TX)")
+    ap.add_argument("--local-cities", help="Comma-separated local town names (overrides the built-in set)")
     args = ap.parse_args()
 
+    band_edges = ([float(x) for x in args.bands.split(",")] if args.bands else DEFAULT_BAND_EDGES)
     local = ({c.strip().lower() for c in args.local_cities.split(",")}
              if args.local_cities else DEFAULT_LOCAL_CITIES)
     rows = list(csv.DictReader(open(args.csv, encoding="utf-8")))
-    scored = score_rows(rows, PROFILES[args.profile], args.home_state.upper(), local)
+    scored = score_rows(rows, PROFILES[args.profile], args.home_state.upper(), local, band_edges)
 
-    print(f"\nProfile: {args.profile}   Parcels: {len(scored)}\n")
-    print(f"{'#':>2} {'score':>5} {'owner':28} {'mail city':14} {'ac':>7} {'value':>11}  M   G   D   P")
-    for s in scored[:args.top]:
+    print(f"\nProfile: {args.profile}   Parcels: {len(scored)}   "
+          f"(price compared within each size band)")
+
+    current = None
+    for s in scored:
+        if s["size_band"] != current:
+            current = s["size_band"]
+            n = sum(1 for x in scored if x["size_band"] == current)
+            print(f"\n===== SIZE BAND: {current}   ({n} parcels) =====")
+            print(f"{'#':>2} {'score':>5} {'owner':28} {'mail city':14} {'ac':>8} {'value':>11}  M   G   D   P")
+        if s["band_rank"] > args.top:
+            continue
         note = []
         if s["mail_state"] and s["mail_state"] != args.home_state.upper():
             note.append(f"OUT-OF-STATE({s['mail_state']})")
         if s["vacant"]:
             note.append("vacant")
-        print(f"{s['rank']:>2} {s['total_score']:>5} {(s['owner'] or '')[:28]:28} "
-              f"{(s['mail_city'] or '')[:14]:14} {s['acres']:>7.1f} ${s['parval']:>10,.0f}  "
+        print(f"{s['band_rank']:>2} {s['total_score']:>5} {(s['owner'] or '')[:28]:28} "
+              f"{(s['mail_city'] or '')[:14]:14} {s['acres']:>8.1f} ${s['parval']:>10,.0f}  "
               f"{s['motivation']:>3.0f} {s['growth']:>3.0f} {s['developability']:>3.0f} {s['price']:>3.0f}  "
               f"{' '.join(note)}")
 
     if args.out:
-        fields = ["rank", "total_score", "parcelnumb", "owner", "mail_city", "mail_state",
-                  "acres", "parval", "vacant", "motivation", "growth", "developability",
-                  "price", "penalty"]
+        fields = ["size_band", "band_rank", "total_score", "parcelnumb", "owner", "mail_city",
+                  "mail_state", "acres", "parval", "vacant", "motivation", "growth",
+                  "developability", "price", "penalty"]
         with open(args.out, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=fields)
+            w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
             w.writeheader()
             w.writerows(scored)
         print(f"\nWrote scored table -> {args.out}")

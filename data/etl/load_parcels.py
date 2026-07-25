@@ -37,17 +37,20 @@ import sys
 # Left = column in the `parcels` table. Right = candidate property names in the
 # GeoJSON (first one found wins, case-insensitive). Run --inspect first, then
 # fix these to match your file. `geoid` is required and must be unique.
+# Candidates are matched case-insensitively; the first one present wins.
+# Regrid's standardized column names are listed FIRST so a Regrid export loads
+# with no editing; the later names cover TNRIS / county appraisal exports.
 FIELD_MAP = {
-    "geoid":             ["GEOID", "PROP_ID", "PROPID", "PARCEL_ID", "OBJECTID"],
-    "county":            ["COUNTY", "CAD"],
-    "owner_name":        ["OWNER_NAME", "OWNER", "NAME_CARE"],
-    "owner_address":     ["OWNER_ADDR", "MAIL_ADDR", "OWNER_ADDRESS"],
-    "acres":             ["ACRES", "GIS_ACRES", "LEGAL_ACRE"],
-    "land_value":        ["LAND_VAL", "LAND_VALUE", "MKT_LAND"],
-    "improvement_value": ["IMP_VAL", "IMPROVEMENT_VALUE", "MKT_IMP"],
-    "total_value":       ["MKT_VAL", "TOTAL_VALUE", "MARKET_VAL", "APPR_VAL"],
-    "last_sale_date":    ["SALE_DATE", "DEED_DATE"],
-    "last_sale_price":   ["SALE_PRICE", "SALE_AMT"],
+    "geoid":             ["parcelnumb", "ll_uuid", "GEOID", "PROP_ID", "PROPID", "PARCEL_ID", "OBJECTID"],
+    "county":            ["county", "COUNTY", "CAD"],
+    "owner_name":        ["owner", "OWNER_NAME", "OWNER", "NAME_CARE"],
+    "owner_address":     ["mail_address3", "mailadd", "OWNER_ADDR", "MAIL_ADDR", "OWNER_ADDRESS"],
+    "acres":             ["ll_gisacre", "gisacre", "deededacres", "ACRES", "GIS_ACRES", "LEGAL_ACRE"],
+    "land_value":        ["landval", "LAND_VAL", "LAND_VALUE", "MKT_LAND"],
+    "improvement_value": ["improvval", "IMP_VAL", "IMPROVEMENT_VALUE", "MKT_IMP"],
+    "total_value":       ["parval", "MKT_VAL", "TOTAL_VALUE", "MARKET_VAL", "APPR_VAL"],
+    "last_sale_date":    ["saledate", "SALE_DATE", "DEED_DATE"],
+    "last_sale_price":   ["saleprice", "SALE_PRICE", "SALE_AMT"],
 }
 
 

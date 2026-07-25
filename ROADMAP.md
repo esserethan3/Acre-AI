@@ -1,0 +1,70 @@
+# Roadmap — from engine to sellable product
+
+**The honest state of the build.** The scoring *brain* is done: `score_parcel.py`
+takes one named parcel and returns gates + six sub-scores + a composite with a
+confidence band, under a chosen strategy. What the brain lacks is **data** — every
+attribute is hand-keyed today, and the water sub-score literally caps its own
+confidence because drought stages are "NOT POLLED." So the path to a product a
+buyer would pay for is *connectors*, in priority order of (value × how cleanly we
+can build it). This is the "connectors to the furthest extent" question from day one,
+now expressed as code you can run: `python3 landingest.py`.
+
+The engine works this out from two ready counties (Travis, Comal). The rule stays:
+**prove and enrich the score on those two before widening to more counties.**
+
+Work the list top-down. "Done =" is the acceptance test for each item.
+
+---
+
+## Phase 0 — Product front door  ✅ done
+- [x] Connector layer (`landingest.py`): typed field targets, per-field provenance
+  and confidence, unknown-stays-None discipline, a declared backlog of real sources.
+- [x] `score_parcel.py`: score one parcel from a JSON file; human + `--json` output;
+  `--strategy all`; loud failure on unknown fields.
+
+## Phase 1 — Wire the feeds that are free, public, and gate live decisions
+1. **Drought / critical-period feeds** → refresh `county_rules.yaml` `live_feed`
+   stages for HTGCD, EAA CPM, BSEACD. *Why:* immediately lifts water-score
+   confidence on Travis/Comal/Hays (today 0.45). *Source:* district status pages
+   (no API — scrape the published stage). *Done =* `landspec` shows a non-null,
+   fresh stage for those districts and water confidence rises.
+2. **FEMA NFHL** connector → `parcel.sfha_fraction`. *Source:* FEMA National Flood
+   Hazard Layer ArcGIS REST (public). *Done =* `fema_nfhl.available()` is True and a
+   known-flood test parcel returns a sane fraction.
+3. **TCEQ CCN service areas** → `parcel.water_strategy` (public_water_ccn vs well).
+   *Source:* TCEQ GIS CCN layer. *Done =* a parcel inside a water CCN is detected.
+4. **Geocode + drive-time** → real `location.isochrone_minutes`, replacing the
+   estimator. *Source:* a routing engine (self-host OSRM or a free tier). *Done =*
+   location confidence rises above the estimator's 0.62.
+
+## Phase 2 — The ownership stack (turns a filter into a pipeline)
+5. **County CAD** (start Comal + Travis) → acreage, frontage, ag exemption, absentee/
+   out-of-state owner, deed-date tenure, coords. *Done =* an APN in either county
+   auto-fills those fields with provenance.
+6. **County Clerk** → liens, probate, heirship, deceased owner. **Feeds the SENSITIVE
+   conduct band** — surfaced for triage only; any real-owner outreach stays behind the
+   conduct rules and is a human decision.
+7. **Tax delinquency** → `ownership.tax_delinquent_years`.
+
+## Phase 3 — Prove the number means something
+8. **Backtest**: assemble a handful of broker-verified parcels, compare score/band to
+   what a human who knows the ground would say; recalibrate the bands. Pairs with the
+   two phone calls (well-driller cost, broker price bands) — *those calls are yours.*
+9. **Model the terrain deduction**: add a slope/usable-fraction field to `Parcel` fed
+   from lidar (StratMap DEM). *Done =* steep Hill Country parcels lose net yield.
+
+## Phase 4 — Widen and package
+10. Close the 8 county lot-size gaps (parse, per `CONTINUE_HERE.md` Track A) so more
+    than two counties score.
+11. **Batch scan + ranked buy list** per county from the acquisition sub-score.
+12. **Product UI**: enter an address → scorecard. Evolve the plat-sheet dashboard from
+    a static view into an operable tool.
+
+---
+
+### Standing discipline (never dropped for speed)
+- Primary source beats summary; archive every fetched doc; re-verify on TTL.
+- Unknown lowers confidence — it is never assumed to a value.
+- SENSITIVE acquisition signals (probate, heirship, delinquency) route to conduct
+  handling, never a silent buy list.
+- Counsel sign-off before any capital moves. Nothing here is legal or financial advice.

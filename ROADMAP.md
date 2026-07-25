@@ -30,9 +30,12 @@ Work the list top-down. "Done =" is the acceptance test for each item.
      current-reduction widget; refreshes all 5 EAA counties. Lifted Comal water
      confidence 0.45 → 0.72.
    - [ ] **HTGCD** (`htgcd_drought_v1`) — parser built and fixture-tested, but the
-     site returns an HTTP 202 bot-challenge to plain fetch. Needs a headless-browser
-     fetch (Playwright is available) or an official data endpoint. Until then the
-     connector reports blocked and keeps the verified spec value (EMERGENCY).
+     whole site sits behind a SiteGround captcha on every path (HTML *and* wp-json),
+     and headless egress is blocked in this environment. Legitimate routes attempted
+     (real browser, WordPress REST); defeating the captcha is out of bounds. Resolution
+     is an official HTGCD data endpoint if one exists, running the poller from an
+     environment with normal browser egress, or manual/phone entry (the verified value
+     is already EMERGENCY). The connector reports blocked and keeps that value.
    - [ ] **BSEACD** and the remaining districts — `parser_id`s exist in the spec;
      register a parser per source (backlog).
 2. **FEMA NFHL** connector → `parcel.sfha_fraction`. **LIVE** (`landingest.py`).
@@ -56,12 +59,16 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    at a self-hosted OSRM for real volume (one line).
 
 ## Phase 2 — The ownership stack (turns a filter into a pipeline)
-5. **County CAD** (start Comal + Travis) → acreage, frontage, ag exemption, absentee/
-   out-of-state owner, deed-date tenure, coords. *Done =* an APN in either county
-   auto-fills those fields with provenance.
+5. **County CAD** → acreage, ag exemption, absentee/out-of-state owner, entity vs.
+   individual, deed-date tenure. **Travis LIVE** (`CountyCadConnector`, TCAD parcel
+   layer): a point query returns real owner + acreage and drives the acquisition
+   sub-score (a Bell Telephone parcel resolved to out-of-state entity owner, acquisition
+   25→49). *Queued:* wire Comal's appraisal-district endpoint the same way; endpoints
+   are per-county, so this is one-at-a-time, not a single API.
 6. **County Clerk** → liens, probate, heirship, deceased owner. **Feeds the SENSITIVE
    conduct band** — surfaced for triage only; any real-owner outreach stays behind the
-   conduct rules and is a human decision.
+   conduct rules and is a human decision. (Many clerk portals are captcha-walled; expect
+   the same access limits hit on HTGCD.)
 7. **Tax delinquency** → `ownership.tax_delinquent_years`.
 
 ## Phase 3 — Prove the number means something

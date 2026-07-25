@@ -37,7 +37,8 @@ from __future__ import annotations
 import json, sys, argparse
 
 from landspec import load
-from landingest import ParcelRef, ManualConnector, DECLARED, assemble, FieldValue
+from landingest import ParcelRef, ManualConnector, DECLARED, assemble
+from landfeeds import apply_overlay, load_state
 from landscore import score, render, STRATEGIES
 
 
@@ -72,6 +73,7 @@ def load_parcel(path: str | None) -> dict:
 
 def run(doc: dict, strategy: str) -> dict:
     spec = load("county_rules.yaml")
+    fed = apply_overlay(spec, load_state())          # merge live drought/CPM feeds
     county = next((c for c in spec["counties"] if c["name"] == doc["county"]), None)
     if county is None:
         raise SystemExit(f"county '{doc['county']}' not in spec")

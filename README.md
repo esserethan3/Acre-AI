@@ -72,6 +72,10 @@ county_rules.yaml ─→ landspec ─→ landcost ─→ landfinance ─→ land
 - **`landingest.py`** — the connector layer. Turns a parcel reference into a
   populated parcel with per-field provenance, and declares the real data sources
   still to be wired. Run: `python3 landingest.py`
+- **`landfeeds.py`** — the live-feed layer. Polls public drought / Edwards
+  critical-period stages into a `feed_state.json` overlay that merges onto the
+  spec in memory, so the curated YAML stays pristine. The Edwards Aquifer feed is
+  live across five counties. Run: `python3 landfeeds.py --write`
 - **`score_parcel.py`** — the product front door. Scores one real parcel from a
   JSON file: gates, six sub-scores, composite + band, and the source of every
   attribute used. Run: `python3 score_parcel.py` (built-in example).

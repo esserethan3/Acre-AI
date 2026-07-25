@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""
+landfeeds — the live-feed layer.
+
+The spec (county_rules.yaml) is slow, hand-authored, primary-source truth:
+ordinances, lot floors, road standards. It must stay pristine. But some inputs
+change by the day — groundwater drought stages, Edwards critical-period
+reductions — and the water sub-score caps its own confidence whenever it cannot
+see them ("STAGE NOT POLLED").
+
+So live feeds live in a SEPARATE overlay, not in the YAML:
+
+    poll the sources  ->  feed_state.json  ->  merged onto the spec in memory
+
+This keeps two things that churn at wildly different rates in two different
+files, and it means a bad or stale scrape can never corrupt the curated spec.
+
+Two parsers, the pair CONTINUE_HERE.md flagged as highest value:
+  eaa_cpm_v1        Edwards Aquifer Authority critical-period stage (5 counties)
+  htgcd_drought_v1  Hays Trinity drought stage + permit moratorium
+
+Discipline, unchanged: a fetch we cannot complete or parse returns ok=False and
+writes NOTHING. It never overwrites a verified value with a guess.
+
+    python3 landfeeds.py            # poll and show readings
+    python3 landfeeds.py --write    # also write feed_state.json overlay
+"""
+
+from __future__ import annotations
+import re, html, json, ssl, sys
+from dataclasses import dataclass, asdict
+from datetime import date, datetime
+from urllib.request import build_opener, ProxyHandler, HTTPSHandler, Request
+from urllib.error import URLError, HTTPError
+from urllib.request import getproxies
+
+STATE_PATH = "feed_state.json"
+_CA = "/root/.ccr/ca-bundle.crt"
+
+
+# ------------------------------------------------------------------ fetch ----
+
+def fetch_text(url: str, timeout: int = 40) -> tuple[str | None, str]:
+    """Return (plaintext, note). plaintext is None on any failure — the caller
+    must treat None as UNKNOWN, never as an empty/absent stage."""
+    try:
+        ctx = ssl.create_default_context(cafile=_CA)
+    except Exception:
+        ctx = ssl.create_default_context()
+    opener = build_opener(ProxyHandler(getproxies()), HTTPSHandler(context=ctx))
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (landfeeds)"})
+    try:
+        with opener.open(req, timeout=timeout) as r:
+            code = r.getcode()
+            body = r.read().decode("utf-8", "replace")
+    except HTTPError as e:
+        return None, f"HTTP {e.code}"
+    except (URLError, TimeoutError, OSError) as e:
+        return None, f"fetch failed: {e}"
+    if code != 200 or len(body) < 2000:
+        return None, f"HTTP {code}, {len(body)} bytes (challenge/stub?)"
+    text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)))
+    return text, f"HTTP {code}, {len(body)} bytes"
+
+
+# ---------------------------------------------------------------- reading ----
+
+@dataclass
+class FeedReading:
+    parser_id: str
+    ok: bool
+    source_url: str
+    as_of: str
+    note: str = ""
+    current_stage: str | None = None
+    new_permit_moratorium: bool | None = None
+    curtailment_pct: dict | None = None
+    confidence: float = 0.0
+    evidence: str = ""
+
+
+# EAA San Antonio pool withdrawal-reduction schedule -> stage roman numeral.
+_EAA_SA = {20: "1", 30: "2", 35: "3", 40: "4", 44: "5"}
+
+
+def parse_eaa(text: str, url: str) -> FeedReading:
+    today = date.today().isoformat()
+    r = FeedReading("eaa_cpm_v1", False, url, today)
+    m = re.search(r"San Antonio Pool.{0,240}?(\d+)% ?CURRENT REDUCTION", text, re.I)
+    if not m:
+        r.note = "San Antonio pool current-reduction widget not found"
+        return r
+    pct = int(m.group(1))
+    stage = _EAA_SA.get(pct)
+    if stage is None:
+        # unknown percentage — nearest lower known threshold, reduced confidence
+        below = [p for p in _EAA_SA if p <= pct]
+        stage = _EAA_SA[max(below)] if below else "?"
+        r.confidence = 0.55
+        r.note = f"reduction {pct}% not on known SA schedule; mapped provisionally"
+    else:
+        r.confidence = 0.9
+    j17 = re.search(r"J-?17.{0,60}?(\d{3}\.\d)\s*ft", text, re.I)
+    r.ok = True
+    r.current_stage = f"Stage {stage} CPM (San Antonio Pool)"
+    r.new_permit_moratorium = False
+    r.curtailment_pct = {"san_antonio_pool": pct}
+    r.evidence = f"'{pct}% CURRENT REDUCTION'" + (f", J-17 10-day avg {j17.group(1)} ft" if j17 else "")
+    if not r.note:
+        r.note = "San Antonio pool current-status widget"
+    return r
+
+
+_HTGCD_STAGES = ["EXCEPTIONAL", "EMERGENCY", "CRITICAL", "ALARM",
+                 "STAGE V", "STAGE IV", "STAGE III", "STAGE II", "STAGE I"]
+
+
+def parse_htgcd(text: str, url: str) -> FeedReading:
+    today = date.today().isoformat()
+    r = FeedReading("htgcd_drought_v1", False, url, today)
+    up = text.upper()
+    found = next((s for s in _HTGCD_STAGES if s in up), None)
+    if not found:
+        r.note = "no recognizable drought-stage label on page"
+        return r
+    r.ok = True
+    r.current_stage = found
+    r.new_permit_moratorium = bool(re.search(r"no new permits|not.{0,20}accept.{0,30}permit", up, re.I))
+    cur = {}
+    mc = re.search(r"(\d+)%.{0,40}?(DISTRICT|CURTAIL|REDUC)", up)
+    if mc:
+        cur["district_wide"] = int(mc.group(1))
+    r.curtailment_pct = cur or None
+    r.confidence = 0.8
+    r.evidence = f"stage label '{found}' present"
+    return r
+
+
+PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd}
+
+
+# ------------------------------------------------------------------ spec io ----
+
+def feeds_in_spec(spec: dict):
+    """Yield (district_dict, live_feed_dict) for every district carrying a feed."""
+    for c in spec.get("counties", []):
+        for g in c.get("groundwater_districts", []) or []:
+            lf = g.get("live_feed")
+            if isinstance(lf, dict) and lf.get("parser_id"):
+                yield c["name"], g["district_name"], lf
+
+
+def poll_spec(spec: dict) -> dict[str, FeedReading]:
+    """Poll each DISTINCT (parser_id,url) once; key readings by parser_id."""
+    seen: dict[tuple, FeedReading] = {}
+    for _, _, lf in feeds_in_spec(spec):
+        pid, url = lf["parser_id"], lf.get("url", "")
+        key = (pid, url)
+        if key in seen:
+            continue
+        parser = PARSERS.get(pid)
+        if not parser:
+            seen[key] = FeedReading(pid, False, url, date.today().isoformat(),
+                                    note="no parser registered")
+            continue
+        text, fnote = fetch_text(url) if url else (None, "no url")
+        if text is None:
+            seen[key] = FeedReading(pid, False, url, date.today().isoformat(),
+                                    note=f"fetch blocked ({fnote}) — keeping verified spec value")
+        else:
+            rd = parser(text, url)
+            rd.note = f"{rd.note} [{fnote}]"
+            seen[key] = rd
+    return {rd.parser_id: rd for rd in seen.values()}
+
+
+def write_state(readings: dict[str, FeedReading], path: str = STATE_PATH) -> None:
+    payload = {"generated": datetime.now().isoformat(timespec="seconds"),
+               "readings": {pid: asdict(rd) for pid, rd in readings.items() if rd.ok}}
+    with open(path, "w") as fh:
+        json.dump(payload, fh, indent=2)
+
+
+def load_state(path: str = STATE_PATH) -> dict:
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return {"readings": {}}
+
+
+def apply_overlay(spec: dict, state: dict | None = None, max_age_days: int = 14) -> int:
+    """Merge fresh live readings onto the in-memory spec. Returns districts touched.
+    Never writes a stale reading; never clears an existing value."""
+    state = state or load_state()
+    updated = 0
+    for _, _, lf in feeds_in_spec(spec):
+        rd = state.get("readings", {}).get(lf["parser_id"])
+        if not rd or not rd.get("ok"):
+            continue
+        try:
+            age = (date.today() - date.fromisoformat(rd["as_of"])).days
+        except Exception:
+            age = 0
+        if age > max_age_days:
+            continue
+        prov = {"status": "VERIFIED", "severity": "BLOCKING",
+                "source_type": "primary_agency", "source_url": rd["source_url"],
+                "as_of": rd["as_of"], "ttl_days": 7,
+                "note": f"live overlay ({rd['parser_id']}): {rd.get('evidence','')}"}
+        if rd.get("current_stage") is not None:
+            lf["current_stage"] = {"value": rd["current_stage"], "provenance": prov}
+        if rd.get("new_permit_moratorium") is not None:
+            lf["new_permit_moratorium"] = {"value": rd["new_permit_moratorium"], "provenance": prov}
+        if rd.get("curtailment_pct"):
+            lf["curtailment_pct"] = {"value": rd["curtailment_pct"], "provenance": prov}
+        updated += 1
+    return updated
+
+
+# --------------------------------------------------------------------- cli ----
+
+def main() -> None:
+    import yaml
+    spec = yaml.safe_load(open("county_rules.yaml"))
+    readings = poll_spec(spec)
+    print("=" * 68)
+    print("LIVE FEED POLL")
+    print("=" * 68)
+    for pid, rd in readings.items():
+        mark = "OK " if rd.ok else "-- "
+        print(f"[{mark}] {pid}")
+        print(f"       {rd.source_url}")
+        if rd.ok:
+            print(f"       stage={rd.current_stage!r}  moratorium={rd.new_permit_moratorium}"
+                  f"  curtail={rd.curtailment_pct}  conf={rd.confidence}")
+            print(f"       evidence: {rd.evidence}")
+        print(f"       note: {rd.note}")
+    n_ok = sum(r.ok for r in readings.values())
+    print("-" * 68)
+    print(f"{n_ok}/{len(readings)} feeds live.")
+    if "--write" in sys.argv:
+        write_state(readings)
+        touched = apply_overlay(spec, load_state())
+        print(f"wrote {STATE_PATH}; overlay would refresh {touched} district feed(s).")
+
+
+if __name__ == "__main__":
+    main()

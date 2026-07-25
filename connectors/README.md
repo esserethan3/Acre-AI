@@ -29,6 +29,11 @@ Hard Mineral Leases = 6, Patent Mineral Lands = 19), verified against the live
 service, and pages past the 2000-row cap. See its module docstring for the
 gotchas (disabled service directory; older AI scripts mislabeled the layers).
 
+> **No local Python?** `../notebooks/glo_pull_colab.ipynb` does the same GLO
+> pull in Google Colab — open it in the browser, Run all, and it downloads the
+> CSV/GeoJSON. No install, no command line. (GLO's server is slow with automated
+> requests, so a pull can take a minute; that's the server, not you.)
+
 > ⚠️ Each connector has a note at the top about the one or two values worth
 > verifying against the live service (a FEMA layer number, an ACS vintage year).
 > APIs drift; confirm before trusting a batch run.

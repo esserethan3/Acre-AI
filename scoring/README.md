@@ -31,6 +31,16 @@ absentee if their mailing town isn't in the local set (defaults cover the
 Burnet/Llano area — override for other counties with
 `--local-cities "town1,town2,..."`).
 
+**Owner exclusion.** Owners that won't sell — government (federal/state/county/
+city, ISDs, MUDs, LCRA, wildlife refuges), churches, HOAs/POAs, conservation
+nonprofits, cemeteries, and utilities/railroads — are dropped *before* ranking,
+so band ranks number only real acquisition targets. (On the full Burnet county
+this removes ~1,100 parcels, including the Balcones Canyonlands refuge that
+otherwise topped every band.) The matcher is tuned to avoid hitting private
+names — e.g. a *family* land trust or a firm like "USA Acquisitions" stays in.
+Each excluded row is tagged with its reason (`exclude_reason` in `--out`). Pass
+`--include-excluded` to keep them in the ranking.
+
 > This script and the SQL model are two front-ends to the *same* scoring logic.
 > Use this one for quick scoring of a Regrid file; use the SQL model when the
 > full database is running and you're combining many data sources.

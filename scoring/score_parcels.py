@@ -67,6 +67,66 @@ DEFAULT_LOCAL_CITIES = {
     "buchanan dam", "tow", "bluffton",
 }
 
+# Owners that aren't real acquisition targets (won't sell). Parcels owned by
+# these are excluded from the ranking by default (--include-excluded keeps them).
+# Matched as uppercase substrings, tuned to avoid false hits on private names
+# (e.g. NOT bare "STATE OF", which is inside "ESTATE OF"; NOT bare "NATIONAL",
+# inside "INTERNATIONAL"; NOT bare "TRUST", which is usually a family trust).
+EXCLUDE_TERMS = {
+    "government": [
+        "UNITED STATES", "US FISH", "U S FISH", "FISH AND WILDLIFE", "FISH & WILDLIFE",
+        "NATIONAL PARK", "NATIONAL FOREST", "NATIONAL WILDLIFE", "BUREAU OF LAND",
+        "STATE OF TEXAS", "STATE OF TX", "TEXAS PARKS", "PARKS AND WILDLIFE",
+        "PARKS & WILDLIFE", "GENERAL LAND OFFICE", "VETERANS LAND", "TEXAS DEPT",
+        "TEXAS DEPARTMENT", "DEPT OF TRANSPORTATION", "DEPARTMENT OF TRANSPORTATION",
+        "COUNTY OF", "CITY OF", "TOWN OF", "VILLAGE OF", "WATER DISTRICT",
+        "UTILITY DISTRICT", "IMPROVEMENT DISTRICT", "MUNICIPAL UTILITY",
+        "RIVER AUTHORITY", "HOUSING AUTHORITY", "CONSERVATION DISTRICT",
+        "SCHOOL DIST", "SCHOOL DISTRICT", "UNIVERSITY", " COLLEGE",
+    ],
+    "religious": [
+        "BAPTIST", "METHODIST", "CATHOLIC", "LUTHERAN", "PRESBYTERIAN", "EPISCOPAL",
+        "CHURCH OF", "COMMUNITY CHURCH", "BIBLE CHURCH", "FELLOWSHIP CHURCH",
+        "MINISTRIES", "CONGREGATION", "DIOCESE",
+    ],
+    "nonprofit": [
+        # NB: not bare "LAND TRUST" — that hits private *family* land trusts,
+        # which are real targets. Conservation orgs are caught by CONSERVANCY /
+        # CONSERVATION / NATURE / PRESERVE / FOUNDATION instead.
+        "CONSERVANCY", "CONSERVATION", "NATURE CONSERV", "NATURE PRESERVE",
+        "FOUNDATION", "CHARITABLE", "CEMETERY", "MEMORIAL PARK", "BOY SCOUTS",
+        "GIRL SCOUTS", "ROTARY", "LIONS CLUB", "AMERICAN LEGION",
+    ],
+    "utility": [
+        "ELECTRIC COOP", "ELECTRIC COOPERATIVE", "PEDERNALES ELECTRIC", "PIPELINE",
+        "TRANSMISSION", "RAILROAD", "TELEPHONE COOP",
+    ],
+    "hoa": ["HOMEOWNERS", "OWNERS ASSOCIATION", "OWNERS ASSN", "PROPERTY OWNERS ASSOC"],
+}
+# Short tokens matched on word boundaries (so "MUD" doesn't hit "MUDDY", etc.).
+_TOKEN_RE = {
+    # NB: not bare "USA" — hits private firms like "USA ACQUISITIONS LLC". The
+    # federal refuge is already caught by "UNITED STATES" / "FISH & WILDLIFE".
+    "government": re.compile(r"\b(ISD|CISD|MUD|LCRA|TXDOT)\b"),
+    "hoa": re.compile(r"\b(HOA|POA)\b"),
+    "nonprofit": re.compile(r"\b(VFW|YMCA)\b"),
+}
+
+
+def owner_exclusion(owner):
+    """Return an exclusion category (e.g. 'government') if this owner isn't a
+    real acquisition target, else None."""
+    if not owner:
+        return None
+    o = str(owner).upper()
+    for cat, terms in EXCLUDE_TERMS.items():
+        if any(t in o for t in terms):
+            return cat
+    for cat, rx in _TOKEN_RE.items():
+        if rx.search(o):
+            return cat
+    return None
+
 
 def num(v):
     try:
@@ -115,7 +175,7 @@ def owner_location(row_l):
     return state, city
 
 
-def score_rows(rows, weights, home_state, local_cities, band_edges):
+def score_rows(rows, weights, home_state, local_cities, band_edges, include_excluded=False):
     year = datetime.date.today().year
     lrows = [{k.lower(): v for k, v in r.items()} for r in rows]
 
@@ -188,14 +248,21 @@ def score_rows(rows, weights, home_state, local_cities, band_edges):
             "motivation": round(motivation, 1), "growth": round(growth, 1),
             "developability": round(develop, 1), "price": round(price, 1),
             "penalty": round(penalty, 1), "total_score": round(total, 1),
+            "exclude_reason": owner_exclusion(pick(r, "owner")),
         })
+
+    # Drop non-acquirable owners (government, churches, HOAs, ...) before ranking,
+    # so band ranks number only real targets. --include-excluded keeps them.
+    n_excluded = sum(1 for s in scored if s["exclude_reason"])
+    if not include_excluded:
+        scored = [s for s in scored if not s["exclude_reason"]]
 
     scored.sort(key=lambda x: (x["_bidx"], -x["total_score"]))
     seen: dict[int, int] = {}
     for s in scored:
         seen[s["_bidx"]] = seen.get(s["_bidx"], 0) + 1
         s["band_rank"] = seen[s["_bidx"]]
-    return scored
+    return scored, n_excluded
 
 
 def main():
@@ -207,15 +274,20 @@ def main():
     ap.add_argument("--bands", help="Comma-separated acreage edges, e.g. '10,100,1000,10000'")
     ap.add_argument("--home-state", default="TX")
     ap.add_argument("--local-cities", help="Comma-separated local town names")
+    ap.add_argument("--include-excluded", action="store_true",
+                    help="Keep non-acquirable owners (government, churches, HOAs, ...) in the ranking")
     args = ap.parse_args()
 
     band_edges = ([float(x) for x in args.bands.split(",")] if args.bands else DEFAULT_BAND_EDGES)
     local = ({c.strip().lower() for c in args.local_cities.split(",")}
              if args.local_cities else DEFAULT_LOCAL_CITIES)
     rows = list(csv.DictReader(open(args.csv, encoding="utf-8-sig")))
-    scored = score_rows(rows, PROFILES[args.profile], args.home_state.upper(), local, band_edges)
+    scored, n_excluded = score_rows(rows, PROFILES[args.profile], args.home_state.upper(),
+                                    local, band_edges, include_excluded=args.include_excluded)
 
-    print(f"\nProfile: {args.profile}   Parcels: {len(scored)}   (price compared within each size band)")
+    excl_note = (f"   Excluded (non-acquirable owners): {n_excluded:,}"
+                 if not args.include_excluded else f"   (including {n_excluded:,} non-acquirable owners)")
+    print(f"\nProfile: {args.profile}   Parcels: {len(scored)}{excl_note}   (price compared within each size band)")
     current = None
     for s in scored:
         if s["size_band"] != current:
@@ -238,7 +310,7 @@ def main():
     if args.out:
         fields = ["size_band", "band_rank", "total_score", "parcelnumb", "owner", "mail_city",
                   "mail_state", "acres", "parval", "vacant", "motivation", "growth",
-                  "developability", "price", "penalty"]
+                  "developability", "price", "penalty", "exclude_reason"]
         with open(args.out, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
             w.writeheader()

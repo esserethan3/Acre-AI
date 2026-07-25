@@ -1,0 +1,5 @@
+# Python dependencies for the connectors and ETL loaders.
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r connectors/requirements.txt
+requests>=2.31.0
+psycopg2-binary>=2.9.9   # used by data/etl/load_parcels.py

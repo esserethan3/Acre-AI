@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""
+landspec — loader, validator, and gate evaluator for county_rules.yaml
+
+Deliberately small. Does four things:
+  1. Loads the spec and reports structural health
+  2. Ages every fact against its TTL and marks STALE
+  3. Recomputes ready_to_score from actual provenance, not the stored flag
+  4. Runs a parcel through the gates and returns a yield BOUND, never a point estimate
+
+Design rule carried from the spec: refuse rather than guess.
+"""
+
+from __future__ import annotations
+import sys, math, yaml
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from typing import Any
+
+TODAY = date(2026, 7, 21)
+DEFAULT_TTL = 180
+
+
+# ---------------------------------------------------------------- loading ----
+
+def load(path: str) -> dict:
+    with open(path) as fh:
+        return yaml.safe_load(fh)
+
+
+def walk_provenance(node: Any, path: str = ""):
+    """Yield (path, provenance_dict) for every provenance block in the tree."""
+    if isinstance(node, dict):
+        if "provenance" in node and isinstance(node["provenance"], dict):
+            yield path, node["provenance"]
+        for k, v in node.items():
+            yield from walk_provenance(v, f"{path}.{k}" if path else k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from walk_provenance(v, f"{path}[{i}]")
+
+
+def age_days(prov: dict) -> int | None:
+    raw = prov.get("as_of")
+    if not raw:
+        return None
+    d = raw if isinstance(raw, date) else datetime.strptime(str(raw), "%Y-%m-%d").date()
+    return (TODAY - d).days
+
+
+def is_stale(prov: dict) -> bool:
+    a = age_days(prov)
+    if a is None:
+        return False
+    return a > prov.get("ttl_days", DEFAULT_TTL)
+
+
+# ------------------------------------------------------------- validation ----
+
+@dataclass
+class Health:
+    counties: int = 0
+    facts: int = 0
+    verified: int = 0
+    unverified: int = 0
+    in_flux: int = 0
+    stale: list = field(default_factory=list)
+    blocking_open: list = field(default_factory=list)
+
+
+def audit(spec: dict) -> Health:
+    h = Health(counties=len(spec.get("counties", [])))
+    for path, prov in walk_provenance(spec):
+        h.facts += 1
+        st = prov.get("status")
+        if st == "VERIFIED":
+            h.verified += 1
+        elif st == "UNVERIFIED":
+            h.unverified += 1
+            if prov.get("severity") == "BLOCKING":
+                h.blocking_open.append(path)
+        elif st == "IN_FLUX":
+            h.in_flux += 1
+        if is_stale(prov):
+            h.stale.append((path, age_days(prov), prov.get("ttl_days", DEFAULT_TTL)))
+    return h
+
+
+def recompute_readiness(county: dict) -> tuple[bool, list[str]]:
+    """Derive readiness from provenance rather than trusting the stored flag."""
+    reasons = []
+    for path, prov in walk_provenance(county):
+        if prov.get("severity") != "BLOCKING":
+            continue
+        if prov.get("status") == "UNVERIFIED":
+            reasons.append(f"UNVERIFIED::{path}")
+        elif is_stale(prov):
+            reasons.append(f"STALE::{path} ({age_days(prov)}d)")
+    # a null lot-size minimum is disqualifying regardless of provenance wording
+    for i, rule in enumerate(county.get("lot_size_rules", []) or []):
+        mla = (rule.get("min_lot_acres") or {})
+        if mla.get("value") is None:
+            reasons.append(f"NO_LOT_MINIMUM::lot_size_rules[{i}]")
+    return (len(reasons) == 0), reasons
+
+
+# ------------------------------------------------------------------ gates ----
+
+@dataclass
+class Ownership:
+    """
+    Inputs for the acquisition sub-score. Every field is Optional on purpose:
+    None means UNKNOWN, and unknown must reduce confidence rather than quietly
+    score as a negative. This is the lesson from the unpolled-feed bug.
+
+    Sources: county CAD (tenure, owner address, ag exemption), county clerk
+    (deeds, deeds of trust, liens, probate, affidavits of heirship), tax
+    assessor-collector (delinquency), MLS/IDX (listing history).
+    """
+    tenure_years: float | None = None
+    owner_occupied: bool | None = None
+    owner_out_of_state: bool | None = None
+    owner_is_entity: bool | None = None
+    tax_delinquent_years: int | None = None
+    lien_count: int | None = None
+    probate_filed: bool | None = None
+    heir_property_fractional: bool | None = None
+    fractional_owner_count: int | None = None
+    ag_exempt: bool | None = None
+    rollback_years_exposure: int | None = None
+    listed_last_24mo: bool | None = None
+    listing_expired_unsold: bool | None = None
+    deceased_owner_of_record: bool | None = None
+
+
+@dataclass
+class Parcel:
+    county: str
+    gross_acres: float
+    water_strategy: str = "individual_well"     # individual_well | public_water_ccn | centralized_groundwater
+    sewer_strategy: str = "ossf_septic"
+    over_trinity_or_edwards: bool = False
+    over_edwards_recharge: bool = False
+    sfha_fraction: float = 0.0
+    road_frontage_ft: float = 0.0
+    recorded_access_easement: bool = False
+    gcd: str | None = None
+    ownership: "Ownership" = field(default_factory=lambda: Ownership())
+    location: object | None = None   # landlocation.LocationInputs
+
+
+@dataclass
+class GateResult:
+    gate_id: str
+    passed: bool
+    reason: str = ""
+    curable: bool | None = None
+
+
+def state_floor(parcel: Parcel) -> float:
+    """30 TAC 285.4(a)(1). Applies everywhere; counties may only go stricter."""
+    if parcel.sewer_strategy != "ossf_septic":
+        return 0.0
+    return 0.5 if parcel.water_strategy == "public_water_ccn" else 1.0
+
+
+def county_floor(county: dict, parcel: Parcel) -> tuple[float | None, str]:
+    """Highest applicable county minimum, or None if unknown."""
+    best, src = None, ""
+    for rule in county.get("lot_size_rules", []) or []:
+        ws = rule.get("water_source")
+        if ws not in ("any", parcel.water_strategy):
+            continue
+        val = (rule.get("min_lot_acres") or {}).get("value")
+        if val is None:
+            continue
+        if best is None or val > best:
+            best, src = val, f"{county['name']} {ws}"
+    return best, src
+
+
+def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
+    out: list[GateResult] = []
+
+    # --- universal: spec completeness -------------------------------------
+    ready, why = recompute_readiness(county)
+    out.append(GateResult("SPEC_INCOMPLETE", ready,
+                          "" if ready else f"{len(why)} blocking issue(s)", curable=True))
+
+    # --- universal: GCD permit moratorium ---------------------------------
+    moratorium = False
+    for gcd in county.get("groundwater_districts", []) or []:
+        feed = gcd.get("live_feed") or {}
+        npm = (feed.get("new_permit_moratorium") or {}).get("value")
+        if npm and parcel.water_strategy in ("individual_well", "centralized_groundwater"):
+            moratorium = True
+            out.append(GateResult("GCD_PERMIT_MORATORIUM", False,
+                                  f"{gcd['district_name']} not issuing permits", curable=True))
+    if not moratorium:
+        out.append(GateResult("GCD_PERMIT_MORATORIUM", True))
+
+    # --- universal: legal access ------------------------------------------
+    access_ok = parcel.road_frontage_ft > 0 or parcel.recorded_access_easement
+    out.append(GateResult("NO_LEGAL_ACCESS", access_ok,
+                          "" if access_ok else "landlocked", curable=True))
+
+    # --- universal: floodplain dominance ----------------------------------
+    fp_ok = parcel.sfha_fraction <= 0.60
+    out.append(GateResult("FLOODPLAIN_DOMINANT", fp_ok,
+                          "" if fp_ok else f"{parcel.sfha_fraction:.0%} in SFHA", curable=False))
+
+    # --- county: Travis aquifer lot floor ---------------------------------
+    if county["name"] == "Travis" and parcel.over_trinity_or_edwards:
+        need = 5.0 if parcel.water_strategy == "individual_well" else 3.0
+        ok = parcel.gross_acres >= need
+        out.append(GateResult("TRAVIS_AQUIFER_LOT_FLOOR", ok,
+                              "" if ok else f"needs >= {need} ac/lot", curable=True))
+
+    # --- county: Comal WPAP + maintained access ---------------------------
+    if county["name"] == "Comal":
+        if parcel.over_edwards_recharge:
+            out.append(GateResult("COMAL_WPAP_REQUIRED", True,
+                                  "WPAP application required; final plat contingent on approval",
+                                  curable=True))
+        out.append(GateResult("COMAL_ACCESS_FROM_MAINTAINED_ROAD",
+                              parcel.road_frontage_ft > 0,
+                              "" if parcel.road_frontage_ft > 0 else "no maintained road access",
+                              curable=True))
+    return out
+
+
+def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
+    """
+    Returns a BOUND, not a point estimate.
+      ceiling      = using state floor only (most optimistic; triage use only)
+      underwritable = using the county rule (None if county rule unknown)
+    """
+    sf = state_floor(parcel)
+    cf, src = county_floor(county, parcel)
+    ceiling = math.floor(parcel.gross_acres / sf) if sf else None
+    underwritable = math.floor(parcel.gross_acres / cf) if cf else None
+    return {
+        "state_floor_ac": sf,
+        "county_floor_ac": cf,
+        "county_floor_source": src,
+        "ceiling_lots": ceiling,
+        "underwritable_lots": underwritable,
+        "note": ("county minimum unknown — ceiling only, DO NOT BID"
+                 if cf is None else f"binding constraint: {src} @ {cf} ac"),
+    }
+
+
+# ------------------------------------------------------------------- main ----
+
+def main(path="county_rules.yaml"):
+    spec = load(path)
+    h = audit(spec)
+
+    print("=" * 66)
+    print("SPEC HEALTH")
+    print("=" * 66)
+    print(f"counties            {h.counties}")
+    print(f"provenance blocks   {h.facts}")
+    print(f"  VERIFIED          {h.verified}")
+    print(f"  UNVERIFIED        {h.unverified}  (of which BLOCKING: {len(h.blocking_open)})")
+    print(f"  IN_FLUX           {h.in_flux}")
+    print(f"stale (past TTL)    {len(h.stale)}")
+    for p, a, t in h.stale[:5]:
+        print(f"    {p}  {a}d old, ttl {t}d")
+
+    print()
+    print("=" * 66)
+    print("READINESS  (recomputed from provenance, not the stored flag)")
+    print("=" * 66)
+    for c in spec["counties"]:
+        ready, why = recompute_readiness(c)
+        stored = c.get("completeness", {}).get("ready_to_score")
+        flag = "OK " if ready == bool(stored) else "!! "
+        print(f"{flag}{c['name']:<12} derived={str(ready):<5} stored={str(stored):<5} "
+              f"blockers={len(why)}")
+        if why and len(why) <= 3:
+            for w in why:
+                print(f"      - {w}")
+
+    print()
+    print("=" * 66)
+    print("GATE RUN — sample parcel, 40 ac, individual well, over Trinity")
+    print("=" * 66)
+    for name in ("Travis", "Comal", "Hays"):
+        county = next(c for c in spec["counties"] if c["name"] == name)
+        p = Parcel(county=name, gross_acres=40.0, water_strategy="individual_well",
+                   over_trinity_or_edwards=True, over_edwards_recharge=(name == "Comal"),
+                   road_frontage_ft=300.0, sfha_fraction=0.10)
+        results = run_gates(spec, county, p)
+        failed = [r for r in results if not r.passed]
+        verdict = "PASS" if not failed else "EXCLUDED"
+        print(f"\n{name}: {verdict}")
+        for r in results:
+            mark = "  ok " if r.passed else "  XX "
+            extra = f" — {r.reason}" if r.reason else ""
+            cure = "  [curable]" if (not r.passed and r.curable) else ""
+            print(f"{mark}{r.gate_id}{extra}{cure}")
+        yb = yield_bound(spec, county, p)
+        print(f"  yield: ceiling={yb['ceiling_lots']} lots  "
+              f"underwritable={yb['underwritable_lots']}  ({yb['note']})")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "county_rules.yaml")

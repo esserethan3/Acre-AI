@@ -233,15 +233,6 @@ tr.dnp td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 .gap li{padding-left:15px;position:relative;margin-bottom:5px;color:var(--ink-soft)}
 .gap li::before{content:'—';position:absolute;left:0;color:var(--teal)}
 
-/* ---- engine / pipeline ---- */
-.pipe{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--ink);border-right:0;border-bottom:0}
-.node{flex:1 1 170px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
-  padding:15px 16px 14px;display:flex;flex-direction:column;gap:6px;background:var(--vellum)}
-.node .fn{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--teal)}
-.node .role{font-size:12.5px;color:var(--ink-soft);line-height:1.4}
-.node .tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:8.5px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--graphite);margin-top:auto;padding-top:6px}
-
 .caveat{border-left:3px solid var(--ochre);padding:14px 18px;background:var(--panel);
   margin-top:30px;font-size:14px;color:var(--ink-soft);max-width:78ch}
 .caveat strong{color:var(--ink)}
@@ -362,15 +353,6 @@ footer{margin-top:70px;padding-top:18px;border-top:1.5px solid var(--ink);
       <li>Pre-1988 platted lots carry density that cannot be recreated</li>
       <li>Chain of division, not just chain of title</li></ul></div>
   </div>
-</section>
-
-<section>
-  <div class="shead"><span class="idx">H</span><h2>The engine</h2>
-    <span class="note">the code behind this sheet · runs left to right, each stage consumes the last</span></div>
-  <div class="pipe" id="pipe"></div>
-  <div class="caveat">Every number on this sheet is pulled live from these files — the models were
-  run and their output dumped, not transcribed. Regenerate the whole sheet by rerunning the
-  pipeline; the view is a projection of the data, never a copy of it.</div>
 </section>
 
 <footer>
@@ -495,18 +477,6 @@ $('#loc').innerHTML = DATA.counties.slice().sort((a,b)=>(b.location||0)-(a.locat
 $('#parselist').innerHTML = DATA.counties.filter(c=>!c.ready&&c.blockers.length)
   .sort((a,b)=>b.pct-a.pct).slice(0,8)
   .map(c=>`<li>${c.name} — ${c.pct}%</li>`).join('');
-
-/* the engine — pipeline of code files */
-const PIPE = [
-  ['county_rules.yaml','13-county ruleset, every fact carrying provenance','data + contract'],
-  ['landspec.py','loader · TTL ageing · gate evaluator','gates'],
-  ['landcost.py','horizontal cost stack from county road standards','cost'],
-  ['landfinance.py','breakeven inversion for a non-disclosure state','revenue'],
-  ['landlocation.py','gravity accessibility over 15 job centres','location'],
-  ['landscore.py','six sub-scores → 0–100, weighted by strategy','score']
-];
-$('#pipe').innerHTML = PIPE.map(([fn,role,tag])=>`<div class="node">
-  <div class="fn">${fn}</div><div class="role">${role}</div><div class="tag">${tag}</div></div>`).join('');
 
 $('#f1').textContent = `Generated ${m.generated} · county_rules.yaml · landspec · landscore · landlocation · landcost · landfinance`;
 

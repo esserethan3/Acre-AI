@@ -41,8 +41,13 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    parcel returns ~0.49, dropping its physical sub-score as it should. *Upgrade path:*
    replace the box estimate with an exact polygon clip once the CAD connector (item 5)
    supplies real parcel geometry. *Source:* FEMA National Flood Hazard Layer ArcGIS REST.
-3. **TCEQ CCN service areas** → `parcel.water_strategy` (public_water_ccn vs well).
-   *Source:* TCEQ GIS CCN layer. *Done =* a parcel inside a water CCN is detected.
+3. **PUC/TCEQ water CCN service areas** → `parcel.water_strategy`. **LIVE**
+   (`landingest.py`). Point-in-CCN against the statewide PUC CCN layer (hosted by
+   TWDB). Asymmetric by design: a hit sets `public_water_ccn`; a miss fills nothing
+   (a city can serve its own limits without a CCN). A New Braunfels parcel resolves
+   to CITY OF NEW BRAUNFELS CCN #10677 — water sub-score 50→85 and yield unlocks
+   Comal's 1.0-ac public-water tier instead of the 5.01-ac well tier.
+   *Source:* PUC CCN Water (TWDB ArcGIS).
 4. **Geocode + drive-time** → real `location.isochrone_minutes`, replacing the
    estimator. *Source:* a routing engine (self-host OSRM or a free tier). *Done =*
    location confidence rises above the estimator's 0.62.

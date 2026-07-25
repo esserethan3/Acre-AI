@@ -209,13 +209,43 @@ class FemaNfhlConnector(Connector):
 
 
 class TceqCcnConnector(Connector):
-    """TCEQ water/sewer CCN service-area layer. Determines whether a parcel sits
-    inside a certificated water provider — the difference between public_water_ccn
-    and individual_well, which moves both the water gate and the lot floor."""
+    """Statewide PUC water-CCN service areas (hosted by TWDB). Determines whether
+    a parcel sits inside a certificated water provider — the difference between
+    public_water_ccn and individual_well, which moves both the water sub-score and
+    the lot floor.
+
+    LIVE, but asymmetric on purpose: a CCN HIT proves public water is available
+    and sets public_water_ccn. A MISS proves nothing — a municipality can serve
+    inside its own limits without a CCN — so a miss fills NOTHING and leaves the
+    parcel on its default/hand-keyed water strategy."""
     name = "tceq_ccn"
-    source = "https://www.tceq.texas.gov/gis (CCN service areas)"
+    source = ("https://services.twdb.texas.gov/arcgis/rest/services/PWS/"
+              "Public_Utility_Commission_CCN_Water/MapServer/0")
     fills = ("parcel.water_strategy",)
-    def available(self) -> bool: return False
+    QUERY = source + "/query"
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        d = _http_get_json(self.QUERY, {
+            "geometry": f"{ref.lon},{ref.lat}", "geometryType": "esriGeometryPoint",
+            "inSR": "4326", "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "UTILITY,CCN_NO,STATUS", "returnGeometry": "false", "f": "json"})
+        if not d or not d.get("features"):
+            return {}                       # miss proves nothing — leave water strategy alone
+        bad = ("REVOK", "DECERT", "CANCEL", "INACT")
+        for feat in d["features"]:
+            a = feat.get("attributes", {})
+            if any(b in str(a.get("STATUS", "")).upper() for b in bad):
+                continue
+            util, ccn = a.get("UTILITY", "?"), a.get("CCN_NO", "?")
+            return {"parcel.water_strategy": FieldValue(
+                "public_water_ccn", f"PUC water CCN #{ccn} {util}",
+                date.today().isoformat(), 0.85)}
+        return {}
 
 
 class CountyCadConnector(Connector):

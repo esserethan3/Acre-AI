@@ -70,9 +70,10 @@ county_rules.yaml ─→ landspec ─→ landcost ─→ landfinance ─→ land
 - **`landscore.py`** — composes the six sub-scores into a 0–100, weighted by
   strategy profile, with confidence bands. Run: `python3 landscore.py`
 - **`landingest.py`** — the connector layer. Turns a parcel reference into a
-  populated parcel with per-field provenance. The FEMA flood connector is live
-  (auto-fills floodplain % from a point); the county appraisal/clerk/tax sources
-  are declared and queued. Run: `python3 landingest.py`
+  populated parcel with per-field provenance. Live connectors: FEMA flood
+  (floodplain % from a point) and PUC/TCEQ water CCN (public-water vs. well). The
+  county appraisal/clerk/tax sources are declared and queued. Run:
+  `python3 landingest.py`
 - **`landfeeds.py`** — the live-feed layer. Polls public drought / Edwards
   critical-period stages into a `feed_state.json` overlay that merges onto the
   spec in memory, so the curated YAML stays pristine. The Edwards Aquifer feed is

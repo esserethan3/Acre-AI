@@ -29,6 +29,11 @@ Every number on the sheet is pulled **live from the models** below — the code
 was run and its output dumped, not transcribed. The dashboard is a view, not a
 copy; regenerate it by rerunning the pipeline.
 
+**`parcel_scorecards.html`** — the newer view: four real parcels scored end to end,
+with a *Live data* panel on each card tracing every attribute to its source (FEMA
+flood, PUC water CCN, OSRM routing, county appraisal). Regenerate with
+`python3 build_scorecards.py` then rebuild the page.
+
 The sheet reads top to bottom: the headline finding, county readiness, the
 scored parcels, whether each deal pencils, what drives cost, location, what
 remains, and the code pipeline itself.

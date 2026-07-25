@@ -1,0 +1,629 @@
+{
+  "generated": "2026-07-25",
+  "strategy": "develop_and_sell_lots",
+  "cards": [
+    {
+      "label": "In-town New Braunfels",
+      "county": "Comal",
+      "apn": "NB-DEMO",
+      "story": "TCEQ finds a public-water CCN \u2014 unlocks the 1-acre density tier.",
+      "score": 72.0,
+      "band": [
+        66.1,
+        77.9
+      ],
+      "strategy": "develop_and_sell_lots",
+      "gates_passed": true,
+      "blocking_gates": [],
+      "coverage": 0.39,
+      "unresolved": [
+        "ownership.deceased_owner_of_record",
+        "ownership.fractional_owner_count",
+        "ownership.heir_property_fractional",
+        "ownership.lien_count",
+        "ownership.probate_filed",
+        "ownership.tax_delinquent_years"
+      ],
+      "subscores": [
+        {
+          "name": "water",
+          "value": 85.0,
+          "confidence": 1.0,
+          "drivers": [
+            "public water CCN \u2014 insulated from GCD drought regime"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "physical",
+          "value": 70.0,
+          "confidence": 1.0,
+          "drivers": [
+            "minimal floodplain"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "entitlement",
+          "value": 45.0,
+          "confidence": 1.0,
+          "drivers": [
+            "10-acre platting exemption available",
+            "9 platting exemptions catalogued"
+          ],
+          "penalties": [
+            "rules actively being rewritten",
+            "Edwards recharge zone \u2014 WPAP gate"
+          ]
+        },
+        {
+          "name": "financial",
+          "value": 75.0,
+          "confidence": 1.0,
+          "drivers": [
+            "1.00 lots/acre achievable"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "location",
+          "value": 84.33632573009862,
+          "confidence": 0.78,
+          "drivers": [
+            "real isochrone drive times supplied",
+            "nearest employment: New Braunfels ~1min, San Antonio CBD ~41min, Austin CBD ~57min"
+          ],
+          "penalties": [
+            "no TEA school rating wired"
+          ]
+        },
+        {
+          "name": "acquisition",
+          "value": null,
+          "confidence": 0.0,
+          "drivers": [],
+          "penalties": [
+            "no ownership data wired for this parcel"
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "field": "location.isochrone_minutes",
+          "value": {
+            "Austin CBD": 56.7,
+            "North Austin / Domain": 71.5,
+            "Tesla Giga Texas": 66.2,
+            "Round Rock (Dell)": 77.1,
+            "Cedar Park": 80.8,
+            "Georgetown": 86.8,
+            "Samsung Taylor": 97.6,
+            "San Marcos": 24.6,
+            "New Braunfels": 0.7,
+            "San Antonio CBD": 40.6,
+            "Seguin": 25.0,
+            "Boerne": 60.0,
+            "Marble Falls": 96.5,
+            "Fredericksburg": 100.6,
+            "Kerrville": 94.6
+          },
+          "source": "OSRM routed drive times (demo server; self-host for production)",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.gross_acres",
+          "value": 10,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.over_edwards_recharge",
+          "value": true,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.over_trinity_or_edwards",
+          "value": true,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.road_frontage_ft",
+          "value": 200,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.sfha_fraction",
+          "value": 0.0,
+          "source": "FEMA NFHL layer 28 (parcel-box sampled; exact fraction pending CAD geometry)",
+          "confidence": 0.7
+        },
+        {
+          "field": "parcel.water_strategy",
+          "value": "public_water_ccn",
+          "source": "PUC water CCN #10677 CITY OF NEW BRAUNFELS",
+          "confidence": 0.85
+        }
+      ],
+      "conduct": "STANDARD",
+      "yield": {
+        "ceiling": 20,
+        "underwritable": 10,
+        "note": "binding constraint: Comal public_water_ccn @ 1.0 ac"
+      }
+    },
+    {
+      "label": "Guadalupe River tract",
+      "county": "Comal",
+      "apn": "GUAD-DEMO",
+      "story": "FEMA puts half of it in the floodway \u2014 physical score collapses.",
+      "score": 68.7,
+      "band": [
+        62.8,
+        74.6
+      ],
+      "strategy": "develop_and_sell_lots",
+      "gates_passed": true,
+      "blocking_gates": [],
+      "coverage": 0.39,
+      "unresolved": [
+        "ownership.deceased_owner_of_record",
+        "ownership.fractional_owner_count",
+        "ownership.heir_property_fractional",
+        "ownership.lien_count",
+        "ownership.probate_filed",
+        "ownership.tax_delinquent_years"
+      ],
+      "subscores": [
+        {
+          "name": "water",
+          "value": 85.0,
+          "confidence": 1.0,
+          "drivers": [
+            "public water CCN \u2014 insulated from GCD drought regime"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "physical",
+          "value": 53.0,
+          "confidence": 1.0,
+          "drivers": [
+            "500 ft road frontage"
+          ],
+          "penalties": [
+            "49% floodplain"
+          ]
+        },
+        {
+          "name": "entitlement",
+          "value": 45.0,
+          "confidence": 1.0,
+          "drivers": [
+            "10-acre platting exemption available",
+            "9 platting exemptions catalogued"
+          ],
+          "penalties": [
+            "rules actively being rewritten",
+            "Edwards recharge zone \u2014 WPAP gate"
+          ]
+        },
+        {
+          "name": "financial",
+          "value": 75.0,
+          "confidence": 1.0,
+          "drivers": [
+            "1.00 lots/acre achievable"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "location",
+          "value": 83.94927076880916,
+          "confidence": 0.78,
+          "drivers": [
+            "real isochrone drive times supplied",
+            "nearest employment: New Braunfels ~3min, San Antonio CBD ~41min, San Marcos ~24min"
+          ],
+          "penalties": [
+            "no TEA school rating wired"
+          ]
+        },
+        {
+          "name": "acquisition",
+          "value": null,
+          "confidence": 0.0,
+          "drivers": [],
+          "penalties": [
+            "no ownership data wired for this parcel"
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "field": "location.isochrone_minutes",
+          "value": {
+            "Austin CBD": 56.6,
+            "North Austin / Domain": 71.4,
+            "Tesla Giga Texas": 66.0,
+            "Round Rock (Dell)": 76.9,
+            "Cedar Park": 80.6,
+            "Georgetown": 86.6,
+            "Samsung Taylor": 97.4,
+            "San Marcos": 24.4,
+            "New Braunfels": 3.2,
+            "San Antonio CBD": 41.4,
+            "Seguin": 24.9,
+            "Boerne": 60.8,
+            "Marble Falls": 98.9,
+            "Fredericksburg": 101.4,
+            "Kerrville": 95.4
+          },
+          "source": "OSRM routed drive times (demo server; self-host for production)",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.gross_acres",
+          "value": 40,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.over_edwards_recharge",
+          "value": true,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.over_trinity_or_edwards",
+          "value": true,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.road_frontage_ft",
+          "value": 500,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.sfha_fraction",
+          "value": 0.494,
+          "source": "FEMA NFHL layer 28 (parcel-box sampled; exact fraction pending CAD geometry)",
+          "confidence": 0.7
+        },
+        {
+          "field": "parcel.water_strategy",
+          "value": "public_water_ccn",
+          "source": "PUC water CCN #10677 CITY OF NEW BRAUNFELS",
+          "confidence": 0.85
+        }
+      ],
+      "conduct": "STANDARD",
+      "yield": {
+        "ceiling": 80,
+        "underwritable": 40,
+        "note": "binding constraint: Comal public_water_ccn @ 1.0 ac"
+      }
+    },
+    {
+      "label": "Wimberley hill tract",
+      "county": "Hays",
+      "apn": "WIM-DEMO",
+      "story": "OSRM routes real drive times; Hays Trinity is in an emergency moratorium.",
+      "score": 65.9,
+      "band": [
+        56.3,
+        75.5
+      ],
+      "strategy": "develop_and_sell_lots",
+      "gates_passed": false,
+      "blocking_gates": [
+        "SPEC_INCOMPLETE"
+      ],
+      "coverage": 0.35,
+      "unresolved": [
+        "ownership.deceased_owner_of_record",
+        "ownership.fractional_owner_count",
+        "ownership.heir_property_fractional",
+        "ownership.lien_count",
+        "ownership.probate_filed",
+        "ownership.tax_delinquent_years"
+      ],
+      "subscores": [
+        {
+          "name": "water",
+          "value": 85.0,
+          "confidence": 1.0,
+          "drivers": [
+            "public water CCN \u2014 insulated from GCD drought regime"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "physical",
+          "value": 45.0,
+          "confidence": 1.0,
+          "drivers": [],
+          "penalties": [
+            "47% floodplain"
+          ]
+        },
+        {
+          "name": "entitlement",
+          "value": 64.0,
+          "confidence": 1.0,
+          "drivers": [
+            "no preliminary plan prerequisite",
+            "ch. 245 vesting expressly honored"
+          ],
+          "penalties": [
+            "mandatory applicant public meeting over threshold",
+            "pre-filing commissioner contact required"
+          ]
+        },
+        {
+          "name": "financial",
+          "value": 60.0,
+          "confidence": 0.3,
+          "drivers": [],
+          "penalties": [
+            "no underwritable lot count \u2014 county minimum unknown"
+          ]
+        },
+        {
+          "name": "location",
+          "value": 71.50093309450446,
+          "confidence": 0.78,
+          "drivers": [
+            "real isochrone drive times supplied",
+            "nearest employment: Austin CBD ~53min, San Marcos ~24min, North Austin / Domain ~65min"
+          ],
+          "penalties": [
+            "no TEA school rating wired"
+          ]
+        },
+        {
+          "name": "acquisition",
+          "value": null,
+          "confidence": 0.0,
+          "drivers": [],
+          "penalties": [
+            "no ownership data wired for this parcel"
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "field": "location.isochrone_minutes",
+          "value": {
+            "Austin CBD": 53.3,
+            "North Austin / Domain": 65.1,
+            "Tesla Giga Texas": 62.7,
+            "Round Rock (Dell)": 73.7,
+            "Cedar Park": 75.5,
+            "Georgetown": 83.3,
+            "Samsung Taylor": 94.2,
+            "San Marcos": 24.4,
+            "New Braunfels": 43.7,
+            "San Antonio CBD": 78.4,
+            "Seguin": 53.6,
+            "Boerne": 74.6,
+            "Marble Falls": 80.6,
+            "Fredericksburg": 91.2,
+            "Kerrville": 102.0
+          },
+          "source": "OSRM routed drive times (demo server; self-host for production)",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.gross_acres",
+          "value": 40,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.over_trinity_or_edwards",
+          "value": true,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.road_frontage_ft",
+          "value": 300,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.sfha_fraction",
+          "value": 0.469,
+          "source": "FEMA NFHL layer 28 (parcel-box sampled; exact fraction pending CAD geometry)",
+          "confidence": 0.7
+        },
+        {
+          "field": "parcel.water_strategy",
+          "value": "public_water_ccn",
+          "source": "PUC water CCN #10314 WIMBERLEY WSC",
+          "confidence": 0.85
+        }
+      ],
+      "conduct": "STANDARD",
+      "yield": {
+        "ceiling": 80,
+        "underwritable": null,
+        "note": "county minimum unknown \u2014 ceiling only, DO NOT BID"
+      }
+    },
+    {
+      "label": "West Travis parcel",
+      "county": "Travis",
+      "apn": "TCAD-DEMO",
+      "story": "Travis CAD names the owner: out-of-state entity \u2014 acquisition signal.",
+      "score": 72.5,
+      "band": [
+        62.8,
+        82.1
+      ],
+      "strategy": "develop_and_sell_lots",
+      "gates_passed": false,
+      "blocking_gates": [
+        "TRAVIS_AQUIFER_LOT_FLOOR"
+      ],
+      "coverage": 0.59,
+      "unresolved": [
+        "ownership.deceased_owner_of_record",
+        "ownership.fractional_owner_count",
+        "ownership.heir_property_fractional",
+        "ownership.lien_count",
+        "ownership.probate_filed",
+        "ownership.tax_delinquent_years"
+      ],
+      "subscores": [
+        {
+          "name": "water",
+          "value": 85.0,
+          "confidence": 1.0,
+          "drivers": [
+            "public water CCN \u2014 insulated from GCD drought regime"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "physical",
+          "value": 70.0,
+          "confidence": 1.0,
+          "drivers": [
+            "minimal floodplain"
+          ],
+          "penalties": []
+        },
+        {
+          "name": "entitlement",
+          "value": 65.0,
+          "confidence": 1.0,
+          "drivers": [],
+          "penalties": []
+        },
+        {
+          "name": "financial",
+          "value": 60.0,
+          "confidence": 0.3,
+          "drivers": [],
+          "penalties": [
+            "no underwritable lot count \u2014 county minimum unknown"
+          ]
+        },
+        {
+          "name": "location",
+          "value": 83.77513544890354,
+          "confidence": 0.78,
+          "drivers": [
+            "real isochrone drive times supplied",
+            "nearest employment: Austin CBD ~25min, North Austin / Domain ~30min, Tesla Giga Texas ~38min"
+          ],
+          "penalties": [
+            "no TEA school rating wired"
+          ]
+        },
+        {
+          "name": "acquisition",
+          "value": 49.0,
+          "confidence": 0.5,
+          "drivers": [
+            "absentee owner",
+            "out-of-state owner"
+          ],
+          "penalties": [
+            "only 33% of ownership fields known \u2014 provisional"
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "field": "location.isochrone_minutes",
+          "value": {
+            "Austin CBD": 24.8,
+            "North Austin / Domain": 30.0,
+            "Tesla Giga Texas": 38.5,
+            "Round Rock (Dell)": 41.4,
+            "Cedar Park": 35.5,
+            "Georgetown": 51.4,
+            "Samsung Taylor": 61.7,
+            "San Marcos": 52.4,
+            "New Braunfels": 71.1,
+            "San Antonio CBD": 105.8,
+            "Seguin": 82.1,
+            "Boerne": 107.1,
+            "Marble Falls": 43.9,
+            "Fredericksburg": 92.1,
+            "Kerrville": 120.6
+          },
+          "source": "OSRM routed drive times (demo server; self-host for production)",
+          "confidence": 0.9
+        },
+        {
+          "field": "ownership.ag_exempt",
+          "value": false,
+          "source": "Travis CAD",
+          "confidence": 0.7
+        },
+        {
+          "field": "ownership.owner_is_entity",
+          "value": true,
+          "source": "Travis CAD",
+          "confidence": 0.75
+        },
+        {
+          "field": "ownership.owner_occupied",
+          "value": false,
+          "source": "Travis CAD",
+          "confidence": 0.8
+        },
+        {
+          "field": "ownership.owner_out_of_state",
+          "value": true,
+          "source": "Travis CAD",
+          "confidence": 0.85
+        },
+        {
+          "field": "parcel.gross_acres",
+          "value": 0.69,
+          "source": "Travis CAD",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.over_trinity_or_edwards",
+          "value": true,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.road_frontage_ft",
+          "value": 300,
+          "source": "operator-supplied",
+          "confidence": 0.9
+        },
+        {
+          "field": "parcel.sfha_fraction",
+          "value": 0.0,
+          "source": "FEMA NFHL layer 28 (parcel-box sampled; exact fraction pending CAD geometry)",
+          "confidence": 0.7
+        },
+        {
+          "field": "parcel.water_strategy",
+          "value": "public_water_ccn",
+          "source": "PUC water CCN #13207 WEST TRAVIS COUNTY PUBLIC UTILITY AGENCY",
+          "confidence": 0.85
+        }
+      ],
+      "conduct": "STANDARD",
+      "yield": {
+        "ceiling": 1,
+        "underwritable": null,
+        "note": "county minimum unknown \u2014 ceiling only, DO NOT BID"
+      }
+    }
+  ]
+}

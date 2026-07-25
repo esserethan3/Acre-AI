@@ -34,7 +34,7 @@ from urllib.request import build_opener, ProxyHandler, HTTPSHandler, Request, ge
 from urllib.error import URLError, HTTPError
 
 from landspec import Parcel, Ownership
-from landlocation import LocationInputs
+from landlocation import LocationInputs, JOB_CENTERS
 
 _CA = "/root/.ccr/ca-bundle.crt"
 
@@ -248,6 +248,39 @@ class TceqCcnConnector(Connector):
         return {}
 
 
+class OsrmDriveTimeConnector(Connector):
+    """Real road drive times from the parcel to every job center, in one routing
+    call. Filling location.isochrone_minutes bypasses landlocation's haversine
+    estimator entirely and lifts the location sub-score off its 0.62 cap.
+
+    LIVE against the public OSRM demo server, which is fine for light use — for a
+    production pipeline point BASE at a self-hosted OSRM instance (one line)."""
+    name = "osrm_drivetime"
+    source = "OSRM table service (demo: router.project-osrm.org; self-host for production)"
+    fills = ("location.isochrone_minutes",)
+    BASE = "https://router.project-osrm.org"
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        names = list(JOB_CENTERS)
+        pts = [f"{ref.lon},{ref.lat}"] + [f"{lon},{lat}" for lat, lon, _w in JOB_CENTERS.values()]
+        url = f"{self.BASE}/table/v1/driving/{';'.join(pts)}"
+        d = _http_get_json(url, {"sources": "0", "annotations": "duration"}, timeout=30)
+        if not d or d.get("code") != "Ok" or not d.get("durations"):
+            return {}
+        secs = d["durations"][0][1:]            # [0] is parcel->parcel
+        iso = {n: round(s / 60.0, 1) for n, s in zip(names, secs) if s is not None}
+        if len(iso) < 0.6 * len(names):         # too sparse to trust
+            return {}
+        return {"location.isochrone_minutes": FieldValue(
+            iso, "OSRM routed drive times (demo server; self-host for production)",
+            date.today().isoformat(), 0.9)}
+
+
 class CountyCadConnector(Connector):
     """County Central Appraisal District parcel + owner records. The workhorse:
     acreage, road frontage from geometry, ag exemption, owner address (absentee /
@@ -283,8 +316,8 @@ class TaxCollectorConnector(Connector):
 
 # Registry, in precedence order. Manual is inserted ahead of these at assemble
 # time so a human observation always wins a tie.
-DECLARED = [FemaNfhlConnector(), TceqCcnConnector(), CountyCadConnector(),
-            CountyClerkConnector(), TaxCollectorConnector()]
+DECLARED = [FemaNfhlConnector(), TceqCcnConnector(), OsrmDriveTimeConnector(),
+            CountyCadConnector(), CountyClerkConnector(), TaxCollectorConnector()]
 
 
 # ---------------------------------------------------------------- assembly ---

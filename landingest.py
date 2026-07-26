@@ -365,6 +365,59 @@ def _deed_to_years(val, fmt: str = "auto") -> float | None:
         return None
 
 
+def _norm_district(name: str) -> str:
+    u = str(name).upper()
+    for tok in ("INDEPENDENT SCHOOL DISTRICT", "CONSOLIDATED INDEPENDENT SCHOOL DISTRICT",
+                "SCHOOL DISTRICT", " ISD", " CISD"):
+        u = u.replace(tok, "")
+    return re.sub(r"\s+", " ", u).strip()
+
+
+class SchoolRatingConnector(Connector):
+    """Location school quality. Two steps: the parcel's school district comes live
+    from the Census school-district boundary layer, and the district's TEA A–F rating
+    comes from a local table (`tea_ratings.json`) — TEA ratings have no clean point
+    API and have been litigated, so the current grade is a one-time public lookup you
+    drop in, exactly like the CAD exports. District fills always; rating lifts the
+    location sub-score off its no-school confidence cap once the table is populated."""
+    name = "school_rating"
+    source = "Census TIGERweb school districts (live) + tea_ratings.json (operator table)"
+    fills = ("location.school_district", "location.school_rating")
+    DISTRICT_QUERY = ("https://tigerweb.geo.census.gov/arcgis/rest/services/"
+                      "TIGERweb/School/MapServer/0/query")
+    RATINGS = "tea_ratings.json"
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        d = _http_get_json(self.DISTRICT_QUERY, {
+            "geometry": f"{ref.lon},{ref.lat}", "geometryType": "esriGeometryPoint",
+            "inSR": "4326", "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "NAME", "returnGeometry": "false", "f": "json"})
+        if not d or not d.get("features"):
+            return {}
+        name = d["features"][0].get("attributes", {}).get("NAME")
+        if not name:
+            return {}
+        today = date.today().isoformat()
+        out = {"location.school_district": FieldValue(name, "Census TIGERweb school districts", today, 0.9)}
+        try:
+            with open(self.RATINGS) as fh:
+                table = json.load(fh)
+        except (FileNotFoundError, ValueError, OSError):
+            return out                      # boundary only; rating awaits the table
+        core = _norm_district(name)
+        rating = table.get(name) or next((v for k, v in table.items()
+                                          if not k.startswith("_") and _norm_district(k) == core), None)
+        if isinstance(rating, str) and rating.upper()[:1] in "ABCDF":
+            out["location.school_rating"] = FieldValue(rating.upper()[:1],
+                                                       "TEA rating (tea_ratings.json)", today, 0.7)
+        return out
+
+
 class CountyCadConnector(Connector):
     """County Central Appraisal District parcel + owner records. The workhorse of
     the ownership stack: acreage, ag exemption, owner mailing address (absentee /
@@ -542,7 +595,8 @@ class TaxCollectorConnector(Connector):
 # Registry, in precedence order. Manual is inserted ahead of these at assemble
 # time so a human observation always wins a tie.
 DECLARED = [FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
-            OsrmDriveTimeConnector(), CountyCadConnector(), LocalCadConnector(),
+            OsrmDriveTimeConnector(), SchoolRatingConnector(),
+            CountyCadConnector(), LocalCadConnector(),
             CountyClerkConnector(), TaxCollectorConnector()]
 
 

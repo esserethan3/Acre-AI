@@ -63,7 +63,10 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    individual, deed-date tenure. **Travis LIVE** (`CountyCadConnector`, TCAD parcel
    layer): a point query returns real owner + acreage and drives the acquisition
    sub-score (a Bell Telephone parcel resolved to out-of-state entity owner, acquisition
-   25→49). *Queued:* wire other counties one at a time; endpoints are per-county.
+   25→49). **Travis + Hays + Williamson LIVE** — the connector carries a per-county config
+   (owner-state field vs. address parse, deed-date format, data vintage). Hays runs at
+   lower confidence (2019 San Marcos vintage); Williamson is daily. *Queued:* more counties
+   one at a time; endpoints are per-county.
    - **Comal CAD — blocked on public access.** The County Engineer's ArcGIS server
      (`cceo.co.comal.tx.us/arcgissrv/.../Layers/Land`) exposes only *county-owned*
      property (boat ramps, facilities), subdivision plats, and land surveys — not

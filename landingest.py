@@ -490,6 +490,12 @@ class CountyCadConnector(Connector):
             "acres": "STATEDAREA", "owner": "OWNERNME1", "owner_addr": "MailingAddress",
             "deed": "LGLSTARTDT", "deed_fmt": "auto", "use": "USEDSCRP",
             "exempt": "ExemptionList", "conf": 0.85},
+        "Llano": {   # public FeatureServer behind the county's Experience Builder viewer
+            "url": "https://utility.arcgis.com/usrsvcs/servers/"
+                   "7640f7024cff47a6be21f9632e1d94e7/rest/services/"
+                   "LlanoCADWebService/FeatureServer/0/query",
+            "acres": "legal_acreage", "owner": "file_as_name", "use": "legal_desc",
+            "conf": 0.8, "note": "county EXB viewer public FeatureServer"},
     }
 
     def available(self) -> bool:

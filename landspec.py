@@ -143,6 +143,7 @@ class Parcel:
     over_edwards_recharge: bool = False
     sfha_fraction: float = 0.0
     avg_slope_pct: float | None = None      # box relief from a DEM; drives the terrain deduction
+    water_frontage_ft: float | None = None  # shoreline frontage on a lake/river; premium driver
     road_frontage_ft: float = 0.0
     recorded_access_easement: bool = False
     gcd: str | None = None

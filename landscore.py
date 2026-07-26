@@ -186,6 +186,17 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     else:
         s += 3; drivers.append(f"gentle terrain ~{sl:.0f}%")
 
+    # Water frontage. On the Highland Lakes this is the dominant value driver, and
+    # the spec flags it (Burnet, Blanco) — model it as an explicit premium.
+    wf = parcel.water_frontage_ft
+    if wf is not None and wf > 0:
+        if wf >= 200:
+            s += 16; drivers.append(f"~{wf:.0f} ft water frontage — prime lakefront")
+        elif wf >= 75:
+            s += 10; drivers.append(f"~{wf:.0f} ft water frontage")
+        else:
+            s += 5; drivers.append(f"~{wf:.0f} ft water frontage (limited)")
+
     if usable >= 50:
         s += 5; drivers.append(f"{usable:.0f} usable acres")
     return SubScore("physical", clamp(s), drivers, pens, conf)

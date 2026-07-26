@@ -292,8 +292,29 @@ def _looks_entity(name: str) -> bool:
 
 
 def _state_from_addr(addr: str) -> str | None:
-    m = re.search(r"\b([A-Z]{2})\s+\d{5}(?:-\d{4})?\s*$", addr.strip())
+    m = re.search(r"\b([A-Z]{2})\s+\d{5}(?:-\d{4})?\s*$", (addr or "").strip())
     return m.group(1) if m else None
+
+
+def _deed_to_years(val, fmt: str = "auto") -> float | None:
+    """Acquisition date -> years held, across the formats CADs actually use:
+    epoch milliseconds (Travis), YYYYMM integers (Hays), ISO strings, or a guess."""
+    if val in (None, "", 0):
+        return None
+    try:
+        if fmt == "yyyymm" or (fmt == "auto" and isinstance(val, (int, float)) and 190000 <= val < 210013):
+            y, m = int(val) // 100, int(val) % 100
+            d = date(y, m if 1 <= m <= 12 else 1, 1)
+        elif isinstance(val, (int, float)) and val > 1e11:      # epoch ms
+            d = date.fromtimestamp(val / 1000)
+        elif isinstance(val, (int, float)) and val > 1e8:       # epoch s
+            d = date.fromtimestamp(val)
+        else:
+            d = date.fromisoformat(str(val)[:10])
+        yrs = (date.today() - d).days / 365.25
+        return yrs if 0 <= yrs < 200 else None
+    except (ValueError, OverflowError, OSError):
+        return None
 
 
 class CountyCadConnector(Connector):
@@ -303,17 +324,32 @@ class CountyCadConnector(Connector):
     per-county — there is no single statewide API — so counties are wired one at a
     time. Travis is live; the others report as not-yet-mapped rather than guess."""
     name = "county_cad"
-    source = "per-county CAD parcel layers (Travis TCAD live; others queued)"
+    source = "per-county CAD parcel layers (Travis, Hays, Williamson live; more queued)"
     fills = ("parcel.gross_acres", "ownership.tenure_years", "ownership.owner_occupied",
              "ownership.owner_out_of_state", "ownership.owner_is_entity", "ownership.ag_exempt")
 
+    # Per-county config. Field names and quirks differ, so each county maps its own:
+    #   owner_state = a direct 2-letter state field; owner_addr = an address to parse.
+    #   deed_fmt = how to read the acquisition date. conf/note carry data vintage.
     ENDPOINTS = {
         "Travis": {
             "url": "https://gis.traviscountytx.gov/server1/rest/services/"
                    "Boundaries_and_Jurisdictions/TCAD/MapServer/0/query",
             "acres": "tcad_acres", "owner": "py_owner_name", "owner_addr": "py_address",
-            "deed": "deed_date", "land_cd": "land_state_cd", "land_desc": "land_type_desc",
-        },
+            "deed": "deed_date", "deed_fmt": "epoch_ms", "use": "land_type_desc",
+            "land_cd": "land_state_cd", "conf": 0.85},
+        "Hays": {
+            "url": "https://smgis.sanmarcostx.gov/arcgis/rest/services/"
+                   "Planning/AppraisalData/MapServer/1/query",
+            "acres": "LegalAcres", "owner": "OWNER_NAME", "owner_state": "MAIL_STAT",
+            "deed": "DATE_ACQ", "deed_fmt": "yyyymm", "use": "LAND_USE",
+            "conf": 0.6, "note": "San Marcos AppraisalData, 2019 vintage"},
+        "Williamson": {
+            "url": "https://gis.wilco.org/arcgis/rest/services/"
+                   "public/county_wcad_parcels/MapServer/0/query",
+            "acres": "STATEDAREA", "owner": "OWNERNME1", "owner_addr": "MailingAddress",
+            "deed": "LGLSTARTDT", "deed_fmt": "auto", "use": "USEDSCRP",
+            "exempt": "ExemptionList", "conf": 0.85},
     }
 
     def available(self) -> bool:
@@ -323,49 +359,46 @@ class CountyCadConnector(Connector):
         cfg = self.ENDPOINTS.get(ref.county)
         if not cfg or ref.lat is None or ref.lon is None:
             return {}                       # county not wired, or no point to query
+        wanted = [cfg[k] for k in ("acres", "owner", "owner_state", "owner_addr",
+                                   "deed", "use", "land_cd", "exempt") if cfg.get(k)]
         d = _http_get_json(cfg["url"], {
             "geometry": f"{ref.lon},{ref.lat}", "geometryType": "esriGeometryPoint",
             "inSR": "4326", "spatialRel": "esriSpatialRelIntersects",
-            "outFields": ",".join(cfg[k] for k in ("acres", "owner", "owner_addr",
-                                                   "deed", "land_cd", "land_desc")),
-            "returnGeometry": "false", "f": "json"})
+            "outFields": ",".join(wanted), "returnGeometry": "false", "f": "json"})
         if not d or not d.get("features"):
             return {}
         a = d["features"][0].get("attributes", {})
-        src = f"{ref.county} CAD"
+        conf = cfg.get("conf", 0.8)
+        src = f"{ref.county} CAD" + (f" ({cfg['note']})" if cfg.get("note") else "")
         today = date.today().isoformat()
         out: dict[str, FieldValue] = {}
 
         acres = a.get(cfg["acres"])
         if isinstance(acres, (int, float)) and acres > 0:
-            out["parcel.gross_acres"] = FieldValue(round(float(acres), 2), src, today, 0.9)
+            out["parcel.gross_acres"] = FieldValue(round(float(acres), 2), src, today, conf)
 
         owner = a.get(cfg["owner"]) or ""
-        if owner:
-            out["ownership.owner_is_entity"] = FieldValue(_looks_entity(owner), src, today, 0.75)
+        if owner and str(owner).strip() not in ("", "1"):
+            out["ownership.owner_is_entity"] = FieldValue(_looks_entity(owner), src, today, conf - 0.1)
 
-        addr = a.get(cfg["owner_addr"]) or ""
-        st = _state_from_addr(addr)
-        if st:
-            oos = st != "TX"
-            out["ownership.owner_out_of_state"] = FieldValue(oos, src, today, 0.85)
+        st = a.get(cfg["owner_state"]) if cfg.get("owner_state") else _state_from_addr(a.get(cfg.get("owner_addr", ""), "") or "")
+        if st and re.fullmatch(r"[A-Z]{2}", str(st).strip().upper() or ""):
+            oos = str(st).strip().upper() != "TX"
+            out["ownership.owner_out_of_state"] = FieldValue(oos, src, today, conf)
             if oos:                          # out-of-state necessarily not owner-occupied
-                out["ownership.owner_occupied"] = FieldValue(False, src, today, 0.8)
+                out["ownership.owner_occupied"] = FieldValue(False, src, today, conf - 0.05)
 
-        deed = a.get(cfg["deed"])
-        if isinstance(deed, (int, float)):
-            try:
-                yrs = (date.today() - date.fromtimestamp(deed / 1000)).days / 365.25
-                if 0 <= yrs < 200:
-                    out["ownership.tenure_years"] = FieldValue(round(yrs, 1), src, today, 0.85)
-            except (OverflowError, OSError, ValueError):
-                pass
+        yrs = _deed_to_years(a.get(cfg["deed"]), cfg.get("deed_fmt", "auto"))
+        if yrs is not None:
+            out["ownership.tenure_years"] = FieldValue(round(yrs, 1), src, today, conf)
 
-        land_cd = str(a.get(cfg["land_cd"]) or "")
-        land_desc = str(a.get(cfg["land_desc"]) or "").upper()
-        if land_cd:
-            ag = land_cd.upper().startswith("D") or "AG" in land_desc or "TIMBER" in land_desc
-            out["ownership.ag_exempt"] = FieldValue(ag, src, today, 0.7)
+        use = str(a.get(cfg.get("use", "")) or "").upper()
+        land_cd = str(a.get(cfg.get("land_cd", "")) or "").upper()
+        exempt = str(a.get(cfg.get("exempt", "")) or "").upper()
+        if use or land_cd or exempt:
+            ag = (land_cd.startswith("D") or "AG" in use or "TIMBER" in use
+                  or "AG" in exempt or "1-D-1" in exempt or "TIMBER" in exempt)
+            out["ownership.ag_exempt"] = FieldValue(ag, src, today, conf - 0.15)
 
         return out
 

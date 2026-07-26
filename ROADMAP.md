@@ -114,8 +114,11 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    scoring change. **Calibration awaits** broker-verified verdicts: add a 0–100 expert read
    to a `Reference` and set `verified=True`, and it reports band coverage (is the band
    honest?) and mean error. Pairs with the two phone calls — *those calls are yours.*
-9. **Model the terrain deduction**: add a slope/usable-fraction field to `Parcel` fed
-   from lidar (StratMap DEM). *Done =* steep Hill Country parcels lose net yield.
+9. **Terrain deduction** — **DONE**. `Parcel.avg_slope_pct` fed live by `UsgsSlopeConnector`
+   (USGS 3DEP elevation, one getSamples call over the parcel box). `score_physical` now
+   applies a graded slope penalty and shrinks usable acres. Verified against real DEM:
+   Bandera 24.8% slope → physical 58 ("steep"), Guadalupe 1.4% → 73 ("gentle"). Box estimate
+   until exact CAD geometry lands (same upgrade path as FEMA).
 
 ## Phase 4 — Widen and package
 10. Close the 8 county lot-size gaps (parse, per `CONTINUE_HERE.md` Track A) so more

@@ -142,6 +142,7 @@ class Parcel:
     over_trinity_or_edwards: bool = False
     over_edwards_recharge: bool = False
     sfha_fraction: float = 0.0
+    avg_slope_pct: float | None = None      # box relief from a DEM; drives the terrain deduction
     road_frontage_ft: float = 0.0
     recorded_access_easement: bool = False
     gcd: str | None = None

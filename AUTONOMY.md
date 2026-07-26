@@ -13,6 +13,11 @@ schedule even while you're away, say so and I'll set a recurring trigger — oth
 stays checkpoint-per-go, which is the safer default for a build that will inform real
 purchases.
 
+## Parked by the operator (do not work on until told)
+- **Visual / UI work is deferred.** The dashboard and the parcel-scorecard page
+  stay as they are; no new visual features or polish until we're further down the
+  road and the operator reopens it. Effort goes to data, connectors, and scoring.
+
 ## Green light — I do these without asking
 - Write, run, refactor, and test code; run the models and the scorer.
 - Build connectors against data that is **free, public, and terms-permitting**.

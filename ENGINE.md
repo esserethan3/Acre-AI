@@ -1,0 +1,137 @@
+# How the engine scores — and what it still needs
+
+Two parts: exactly how a property becomes a 0–100 today, and the honest list of
+what's still missing to make that number bid-grade.
+
+---
+
+## Part 1 — How the engine scores a property
+
+### The shape of it: gate → six sub-scores → weighted composite → confidence band
+
+```
+parcel attributes ──► GATES ──► if any BLOCKING gate fails: refuse / provisional
+        │                       else:
+        └──► 6 SUB-SCORES ──► weighted by STRATEGY ──► 0–100 + confidence band
+```
+
+The core rule is **gate-then-score**: hard binary gates run *before* any number is
+emitted, so the engine refuses to score rather than guess. Every attribute the score
+uses carries **provenance** (source, as-of, confidence); unknown stays unknown and
+*widens the band* — it is never silently treated as a value.
+
+### The gates (binary, must pass to be "clean")
+- `SPEC_INCOMPLETE` — the county's ordinance rules aren't verified enough to trust.
+- `GCD_PERMIT_MORATORIUM` — the groundwater district isn't issuing well permits.
+- `NO_LEGAL_ACCESS` — landlocked (no road frontage, no recorded easement).
+- `FLOODPLAIN_DOMINANT` — more than 60% in the FEMA Special Flood Hazard Area.
+- County-specific — e.g. Travis aquifer lot floor, Comal WPAP + maintained-road access.
+
+A curable gate (ETJ status, missing access) routes to a value-creation queue; a
+terminal one (floodplain-dominant) kills it.
+
+### The six sub-scores (each 0–100, each with its own confidence)
+
+| Sub-score | What it measures | Fed live by | Key logic |
+|---|---|---|---|
+| **water** | can you legally get water, and is the source stressed | Edwards Aquifer + BSEACD drought feeds; TCEQ CCN | public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence |
+| **physical** | is the dirt buildable | FEMA flood, USGS 3DEP slope, water-frontage geometry | floodplain %, road frontage, slope deduction (>25% severe), **water-frontage premium** (≥200 ft → +16), usable-acre bonus |
+| **entitlement** | how much regulatory friction to develop | the county ordinance spec | high score = low friction; +10-ac exemption, +vesting, −amendment-in-progress, −WPAP, −12-month surety clock |
+| **financial** | does the yield support the economics | yield solver + county rules | lots/acre density, fee incentives, test-well burden. **Revenue side is still a placeholder** (see Part 2) |
+| **location** | access to jobs, schools, connectivity | OSRM routing, Census school district + TEA rating, FCC broadband | gravity accessibility over 15 job centers × terrain friction, then school/broadband/corridor modifiers |
+| **acquisition** | how likely the parcel becomes *available* | county CAD (owner, tenure, absentee, entity, ag) + distress signals | most land isn't for sale → starts at 25, earns up on absentee/out-of-state/expired-listing; **distress signals (probate, heirship, delinquency) route to a SENSITIVE conduct queue, never a ranked buy list** |
+
+### From six numbers to one
+- **Composite** = weighted mean over the sub-scores we can actually determine,
+  with any missing weight redistributed (a missing sub-score doesn't zero the score —
+  it widens the band).
+- **Strategy weights** — the same parcel scores differently by exit plan:
+
+  | Sub-score | develop_and_sell | hold_and_entitle | recreational_hold | ag_exempt_split |
+  |---|---|---|---|---|
+  | location | 0.22 | 0.28 | 0.12 | 0.18 |
+  | physical | 0.18 | 0.12 | **0.30** | 0.20 |
+  | water | 0.20 | 0.22 | 0.25 | 0.15 |
+  | entitlement | 0.20 | 0.13 | 0.03 | **0.27** |
+  | financial | 0.15 | 0.10 | 0.20 | 0.15 |
+  | acquisition | 0.05 | 0.15 | 0.10 | 0.05 |
+
+- **Confidence band** — half-width = `100 × (0.5·missing-weight + 0.4·confidence-penalty
+  + 0.25·(1 − spec-confidence))`. Wide band = we don't know enough. A parcel in an
+  unverified county (like Llano today) gets a very wide band on purpose.
+
+### The yield solver (feeds financial)
+`min_lot_acres = MAX(state floor 285.4, county minimum, GCD rule, city ETJ)` — and it
+returns a **bound** (optimistic ceiling vs. underwritable), never a single number, with
+per-county area-measurement rules.
+
+### The data layer underneath (what fills the attributes)
+Nine live connectors + a live-feed overlay, each stamping provenance and confidence, with
+higher-confidence sources winning precedence automatically: **FEMA flood, USGS slope, TCEQ
+water CCN, OSRM drive-time, Census school district, FCC broadband, county CAD** (Travis /
+Hays / Williamson / Llano live + free-download path for the rest), plus the **Edwards
+Aquifer / BSEACD drought feeds**. Hand-keyed values always override; unknown fields stay
+unknown.
+
+---
+
+## Part 2 — Everything still needed for a bid-grade engine
+
+Ordered by how much it moves the result.
+
+### A. The revenue gap (biggest — this is what makes "profitability" real)
+The financial sub-score today reasons about *cost* and *yield* well, but the **sale-price /
+comps side is a placeholder**. Texas is non-disclosure, so this needs one of:
+- a **broker MLS / IDX feed** (real closed prices — most accurate), or
+- **title-company data** (DataTree / First American — non-public sale data), or
+- an **AVM** (ATTOM / HouseCanary — 10%+ error here, a floor not a bid).
+Until this lands, "does it pencil" rests on the weakest input in the system.
+
+### B. Property discovery / listing layer
+The engine *scores* parcels; it doesn't *find* them or know what's **for sale**. We proved
+the free path (county-viewer FeatureServers, like Llano) and have the paid path (Regrid API).
+Still needed: a repeatable **candidate-enumeration + for-sale** source so a query like
+"best 25 on the water" runs without hand-assembly. MLS is the only real "for sale" signal.
+
+### C. County ordinance verification
+Most counties' lot-size / OSSF / platting rules are **unverified** (Llano is fully
+provisional; the corridor has ~22 open blocking gaps). This is the parsing + two-phone-calls
+work. Until done, those counties score with wide bands and can't clear `SPEC_INCOMPLETE`.
+
+### D. Exact parcel geometry (methodology fix the Kingsland run exposed)
+FEMA flood, slope, and waterfront are **box estimates** around the centroid. On small
+lakefront lots the box overlaps open water and **overstates flood**. The fix: clip each to
+the **actual parcel polygon** (we already pull the geometry). Biggest single accuracy win.
+
+### E. Calibration (proving the number)
+`landbacktest.py` runs 12 self-consistency checks today, but the **calibration half is empty**
+— it needs a handful of **broker-verified 0–100 verdicts** to prove the band is honest and
+measure error. This is the two phone calls, made concrete.
+
+### F. Model dimensions still thin
+- **Financial/revenue** rebuilt around real comps (see A).
+- **Waterfront / surface-water** — a basic frontage premium exists; lake counties may warrant
+  it as its own weighted component.
+- **Populate the BYO tables** — TEA school ratings, FCC broadband availability (mechanisms
+  built, data not loaded).
+
+### G. Connectors still to wire
+- **Paid:** Regrid API (clean nationwide ownership), a comps/MLS source (revenue),
+  distress + skip-trace (BatchData / PropStream) for the acquisition pipeline (SENSITIVE →
+  conduct-gated).
+- **Free:** RRC mineral/lease (the Atascosa severance gate), remaining small-district drought
+  feeds, and sweeping the other county viewers for public FeatureServers (the Llano technique).
+
+### H. Operational / scale
+- **Batch scoring at volume** — the Kingsland run did 34 parcels; thousands needs rate-limit
+  handling, a **self-hosted OSRM**, and result caching.
+- **Exact-geometry pipeline** feeding D across all connectors.
+- **Provenance TTLs / re-verification** on a schedule (drought 12–30 hr, ordinances 180 d).
+
+---
+
+### The one-line honest summary
+The engine is strong on **constraints** — water, flood, slope, access, entitlement, ownership,
+and conduct are real, data-fed, and gated. It is weak on **revenue** (comps) and **discovery**
+(what's for sale), both of which are data-access problems, not modeling problems — and the
+single most valuable next step remains the two phone calls, not more code.

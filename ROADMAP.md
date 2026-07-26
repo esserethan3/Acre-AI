@@ -71,6 +71,16 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    (owner-state field vs. address parse, deed-date format, data vintage). Hays runs at
    lower confidence (2019 San Marcos vintage); Williamson is daily. *Queued:* more counties
    one at a time; endpoints are per-county.
+   - **No statewide live shortcut.** The TxGIO statewide parcel service
+     (`feature.geographic.texas.gov/.../stratmap_land_parcels_48_most_recent`) advertises
+     Query but rejects every query op — it's map-tiles only. Guadalupe and most small
+     corridor counties have no discoverable public parcel REST (appraisal data sits on
+     vendor `esearch` sites).
+   - **The scalable path for the rest:** the same StratMap parcel data is a *free per-county
+     download*. `LocalCadConnector` now ingests that native common schema directly
+     (`owner_name`, `mail_stat`, `legal_area`, `date_acq` → entity / out-of-state / acreage /
+     tenure), so any county works by dropping its free export in `cad_local/<County>.json` —
+     no license, no per-county code. Live REST stays a nice-to-have where it exists.
    - **Comal CAD — blocked on public access.** The County Engineer's ArcGIS server
      (`cceo.co.comal.tx.us/arcgissrv/.../Layers/Land`) exposes only *county-owned*
      property (boat ramps, facilities), subdivision plats, and land surveys — not

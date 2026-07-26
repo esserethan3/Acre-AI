@@ -92,11 +92,20 @@ Work the list top-down. "Done =" is the acceptance test for each item.
      separately useful for the pre-1988 legacy-lot pipeline.
    - Next public-REST candidates to wire instead: Hays (San Marcos AppraisalData
      service) and Williamson, both of which publish parcel layers.
-6. **County Clerk** → liens, probate, heirship, deceased owner. **Feeds the SENSITIVE
-   conduct band** — surfaced for triage only; any real-owner outreach stays behind the
-   conduct rules and is a human decision. (Many clerk portals are captcha-walled; expect
-   the same access limits hit on HTGCD.)
-7. **Tax delinquency** → `ownership.tax_delinquent_years`.
+6. **County Clerk** → liens, probate, heirship, deceased owner. **Handled, deliberately
+   not by scraping.** These distress records sit behind captcha/login portals with
+   restrictive terms, and they are exactly the signals the conduct rules exist to protect
+   — scraping distress portals is both terms-violating and the wrong channel. So they are
+   sourced through the operator's legitimate records access (title company / records
+   subscription / the clerk's office) via the BYO local path (dotted `ownership.*` keys),
+   and the engine's job is the **quarantine**, which is now enforced end to end:
+   `score_acquisition` routes any distress signal to `conduct=SENSITIVE`, and that flag now
+   survives into every output — human (`BUY-LIST ELIGIBLE: NO`), JSON (`buy_list_eligible`,
+   `sensitive_signals`), and a `landbacktest` guard. Distress parcels cannot leak into a
+   ranked buy list.
+7. **Tax delinquency** → `ownership.tax_delinquent_years`. Same channel and same quarantine
+   (delinquency is a SENSITIVE signal). Public tax-suit / struck-off lists exist (law-firm
+   sites) as a future parse target, terms permitting; until then, BYO through records access.
 
 ## Phase 3 — Prove the number means something
 8. **Backtest** (`landbacktest.py`). Two halves: **self-consistency LIVE** — 8/8 checks

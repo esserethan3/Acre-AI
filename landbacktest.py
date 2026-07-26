@@ -104,6 +104,18 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     inside = lo_b <= r["score"] <= hi_b and hi_b > lo_b
     out.append(("band: score within band", inside, f"{r['score']} in [{lo_b}, {hi_b}]"))
 
+    # conduct quarantine: a distress signal must route to SENSITIVE, not a buy list
+    rp = score(SPEC, _county("Comal"),
+               Parcel(county="Comal", gross_acres=40.0, over_edwards_recharge=True,
+                      road_frontage_ft=500.0,
+                      ownership=Ownership(tenure_years=41, probate_filed=True,
+                                          heir_property_fractional=True, fractional_owner_count=6)),
+               STRAT)
+    conduct = getattr(rp["subscores"]["acquisition"], "conduct", "STANDARD")
+    eligible = rp["gates_passed"] and conduct != "SENSITIVE"
+    out.append(("conduct: probate/heir -> SENSITIVE, not buy-list", conduct == "SENSITIVE" and not eligible,
+                f"conduct={conduct} eligible={eligible}"))
+
     return out
 
 

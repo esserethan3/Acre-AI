@@ -111,6 +111,16 @@ def emit_human(doc: dict, strategy: str) -> None:
     for strat in strategies:
         render(run(doc, strat) if strat != strategies[0] else first)
 
+    acq = first["subscores"]["acquisition"]
+    conduct = getattr(acq, "conduct", "STANDARD")
+    eligible = first["gates_passed"] and conduct != "SENSITIVE"
+    print("\n  BUY-LIST ELIGIBLE:", "yes" if eligible else "NO", end="")
+    if not first["gates_passed"]:
+        print(" — gated", end="")
+    if conduct == "SENSITIVE":
+        print(" — SENSITIVE conduct queue (owner-approach rules apply, not a ranked buy)", end="")
+    print()
+
 
 def emit_json(doc: dict, strategy: str) -> None:
     strategies = list(STRATEGIES) if strategy == "all" else [strategy]
@@ -118,6 +128,13 @@ def emit_json(doc: dict, strategy: str) -> None:
     for strat in strategies:
         r = run(doc, strat)
         asm = r.pop("_assembled")
+        acq = r["subscores"]["acquisition"]
+        # The conduct quarantine MUST survive serialization: a downstream buy list
+        # built from this JSON has to see the SENSITIVE flag, or distress-signal
+        # parcels leak into a ranked list — exactly what the conduct rules forbid.
+        r["conduct"] = getattr(acq, "conduct", "STANDARD")
+        r["sensitive_signals"] = getattr(acq, "sensitive_signals", [])
+        r["buy_list_eligible"] = bool(r["gates_passed"]) and r["conduct"] != "SENSITIVE"
         r["subscores"] = {k: {"value": s.value, "confidence": s.confidence,
                               "drivers": s.drivers, "penalties": s.penalties}
                           for k, s in r["subscores"].items()}

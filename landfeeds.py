@@ -136,7 +136,30 @@ def parse_htgcd(text: str, url: str) -> FeedReading:
     return r
 
 
-PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd}
+def parse_bseacd(text: str, url: str) -> FeedReading:
+    today = date.today().isoformat()
+    r = FeedReading("bseacd_drought_v1", False, url, today)
+    m = re.search(r"District is in (Water Conservation|Stage\s+\d[A-Za-z ]*?Drought)", text, re.I)
+    if not m:
+        r.note = "current-stage sentence not found on page"
+        return r
+    stage = re.sub(r"\s+", " ", m.group(1)).strip()
+    eff = re.search(r"took effect ([A-Z][a-z]+ \d{1,2},? \d{4})", text)
+    r.ok = True
+    r.current_stage = stage
+    r.new_permit_moratorium = False
+    r.confidence = 0.9
+    r.evidence = f"'District is in {stage}'" + (f", effective {eff.group(1)}" if eff else "")
+    r.note = "drought-status page"
+    return r
+
+
+PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd,
+           "bseacd_drought_v1": parse_bseacd}
+
+# Some feeds live on a specific page, not the district's spec `url` homepage (where
+# the stage is only revealed by client-side JS). Override the fetch URL by parser.
+PARSER_URLS = {"bseacd_drought_v1": "https://bseacd.org/drought-status/"}
 
 
 # ------------------------------------------------------------------ spec io ----
@@ -154,7 +177,8 @@ def poll_spec(spec: dict) -> dict[str, FeedReading]:
     """Poll each DISTINCT (parser_id,url) once; key readings by parser_id."""
     seen: dict[tuple, FeedReading] = {}
     for _, _, lf in feeds_in_spec(spec):
-        pid, url = lf["parser_id"], lf.get("url", "")
+        pid = lf["parser_id"]
+        url = PARSER_URLS.get(pid) or lf.get("url", "")
         key = (pid, url)
         if key in seen:
             continue

@@ -36,8 +36,12 @@ Work the list top-down. "Done =" is the acceptance test for each item.
      is an official HTGCD data endpoint if one exists, running the poller from an
      environment with normal browser egress, or manual/phone entry (the verified value
      is already EMERGENCY). The connector reports blocked and keeps that value.
-   - [ ] **BSEACD** and the remaining districts — `parser_id`s exist in the spec;
-     register a parser per source (backlog).
+   - [x] **BSEACD** (`bseacd_drought_v1`) — LIVE. Reads the definitive stage sentence
+     from the drought-status page (a per-parser URL override, since the homepage only
+     reveals the stage via JS). Currently Stage 3 Exceptional Drought — lifts Travis
+     water confidence and correctly caps its water sub-score to 40. Touches Travis + Hays.
+   - [ ] The remaining small-district drought feeds — `parser_id`s exist in the spec;
+     register a parser per source (backlog; several are likely captcha-walled like HTGCD).
 2. **FEMA NFHL** connector → `parcel.sfha_fraction`. **LIVE** (`landingest.py`).
    From a point + acreage it queries flood-hazard layer 28 over a parcel-sized box
    and grid-samples the Special Flood Hazard Area polygons; a Guadalupe-River test

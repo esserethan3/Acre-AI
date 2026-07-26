@@ -1,0 +1,5 @@
+{
+  "_note": "100/20 Mbps fixed-broadband availability keyed by 15-digit census block FIPS (true/false). Rename to broadband_local.json and populate from the free FCC BDC download (bdc.fcc.gov -> 'Download the data', no key needed for the bulk files). Use 'county:<5-digit-fips>' for a coarse county-wide fallback.",
+  "482090108102005": true,
+  "county:48019": false
+}

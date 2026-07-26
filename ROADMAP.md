@@ -61,6 +61,11 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    71.5 (conf 0.78) — the estimator was *underrating* it by 11 points. *Production
    note:* runs against the public OSRM demo server; point `OsrmDriveTimeConnector.BASE`
    at a self-hosted OSRM for real volume (one line).
+   - **School quality wired** (`SchoolRatingConnector`): the parcel's district comes live
+     from the Census school-district boundary layer; the A–F grade comes from a local
+     `tea_ratings.json` (TEA ratings have no clean API and are litigated, so it's a one-time
+     public lookup you drop in). Populating it lifts the location sub-score off its
+     no-school 0.78 confidence cap — verified on Wimberley ISD (B) → location conf 0.78→0.88.
 
 ## Phase 2 — The ownership stack (turns a filter into a pipeline)
 5. **County CAD** → acreage, ag exemption, absentee/out-of-state owner, entity vs.

@@ -4,3 +4,5 @@ __pycache__/
 
 cad_local/*.json
 !cad_local/*.example.json
+
+tea_ratings.json

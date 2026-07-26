@@ -1,0 +1,7 @@
+{
+  "_note": "TEA A-F accountability ratings by school district. Rename to tea_ratings.json and populate from TEA's released ratings (rptsvr1.tea.texas.gov/perfreport/account/ or the School District Locator). Keys match the Census district NAME, or a short 'X ISD' form (normalized on lookup). One-time public lookup; refresh when TEA releases a new year.",
+  "_as_of": "REPLACE with the rating year, e.g. 2025",
+  "Wimberley Independent School District": "B",
+  "Dripping Springs ISD": "A",
+  "Comal ISD": "A"
+}

@@ -63,8 +63,16 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    individual, deed-date tenure. **Travis LIVE** (`CountyCadConnector`, TCAD parcel
    layer): a point query returns real owner + acreage and drives the acquisition
    sub-score (a Bell Telephone parcel resolved to out-of-state entity owner, acquisition
-   25→49). *Queued:* wire Comal's appraisal-district endpoint the same way; endpoints
-   are per-county, so this is one-at-a-time, not a single API.
+   25→49). *Queued:* wire other counties one at a time; endpoints are per-county.
+   - **Comal CAD — blocked on public access.** The County Engineer's ArcGIS server
+     (`cceo.co.comal.tx.us/arcgissrv/.../Layers/Land`) exposes only *county-owned*
+     property (boat ramps, facilities), subdivision plats, and land surveys — not
+     owner-attributed appraisal parcels. The Comal Appraisal District's owner/acreage
+     data appears to be vendor-hosted with no open REST endpoint. Resolution: a data
+     license/download from Comal AD, or confirmation of a hosted parcel layer. The
+     plats layer (Land/2) is separately useful for the pre-1988 legacy-lot pipeline.
+   - Next public-REST candidates to wire instead: Hays (San Marcos AppraisalData
+     service) and Williamson, both of which publish parcel layers.
 6. **County Clerk** → liens, probate, heirship, deceased owner. **Feeds the SENSITIVE
    conduct band** — surfaced for triage only; any real-owner outreach stays behind the
    conduct rules and is a human decision. (Many clerk portals are captcha-walled; expect
@@ -83,7 +91,8 @@ Work the list top-down. "Done =" is the acceptance test for each item.
     than two counties score.
 11. **Batch scan + ranked buy list** per county from the acquisition sub-score.
 12. **Product UI**: enter an address → scorecard. Evolve the plat-sheet dashboard from
-    a static view into an operable tool.
+    a static view into an operable tool. **PARKED** by the operator — visual work is a
+    future feature, not to be resumed until reopened. The two existing pages stand as-is.
 
 ---
 

@@ -71,9 +71,11 @@ Work the list top-down. "Done =" is the acceptance test for each item.
      (`cceo.co.comal.tx.us/arcgissrv/.../Layers/Land`) exposes only *county-owned*
      property (boat ramps, facilities), subdivision plats, and land surveys — not
      owner-attributed appraisal parcels. The Comal Appraisal District's owner/acreage
-     data appears to be vendor-hosted with no open REST endpoint. Resolution: a data
-     license/download from Comal AD, or confirmation of a hosted parcel layer. The
-     plats layer (Land/2) is separately useful for the pre-1988 legacy-lot pipeline.
+     data appears to be vendor-hosted with no open REST endpoint. **Wired anyway via
+     the bring-your-own-data path** (`LocalCadConnector`): license/export Comal AD data
+     to `cad_local/Comal.json` keyed by APN and the county scores like any other — the
+     data purchase is the only remaining human step. The plats layer (Land/2) is
+     separately useful for the pre-1988 legacy-lot pipeline.
    - Next public-REST candidates to wire instead: Hays (San Marcos AppraisalData
      service) and Williamson, both of which publish parcel layers.
 6. **County Clerk** → liens, probate, heirship, deceased owner. **Feeds the SENSITIVE
@@ -83,9 +85,12 @@ Work the list top-down. "Done =" is the acceptance test for each item.
 7. **Tax delinquency** → `ownership.tax_delinquent_years`.
 
 ## Phase 3 — Prove the number means something
-8. **Backtest**: assemble a handful of broker-verified parcels, compare score/band to
-   what a human who knows the ground would say; recalibrate the bands. Pairs with the
-   two phone calls (well-driller cost, broker price bands) — *those calls are yours.*
+8. **Backtest** (`landbacktest.py`). Two halves: **self-consistency LIVE** — 8/8 checks
+   that a better input never scores worse (public water ≥ well, dry ≥ flooded, near ≥ far,
+   good ≥ bad) plus gate discipline and band honesty; run it as a regression test after any
+   scoring change. **Calibration awaits** broker-verified verdicts: add a 0–100 expert read
+   to a `Reference` and set `verified=True`, and it reports band coverage (is the band
+   honest?) and mean error. Pairs with the two phone calls — *those calls are yours.*
 9. **Model the terrain deduction**: add a slope/usable-fraction field to `Parcel` fed
    from lidar (StratMap DEM). *Done =* steep Hill Country parcels lose net yield.
 

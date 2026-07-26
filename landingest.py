@@ -25,7 +25,7 @@ Run:  python3 landingest.py        # shows the connector registry + coverage
 """
 
 from __future__ import annotations
-import json, math, re, ssl
+import json, math, os, re, ssl
 from dataclasses import dataclass, fields as dc_fields
 from datetime import date
 from typing import Any
@@ -403,6 +403,46 @@ class CountyCadConnector(Connector):
         return out
 
 
+class LocalCadConnector(Connector):
+    """Bring-your-own-data CAD, for counties with no public REST endpoint — Comal,
+    whose appraisal data is vendor-hosted behind a license, is the case in point.
+
+    Drop a per-county export at cad_local/<County>.json, keyed by APN, using the
+    same dotted field names as a manual parcel file (parcel.* / ownership.* /
+    location.*). Obtaining/licensing the data is a human step (it costs money);
+    this wires it so the moment the file exists, that county scores like any other.
+    Unknown keys are skipped, not guessed."""
+    name = "local_cad"
+    source = "cad_local/<County>.json (operator-supplied export; e.g. licensed Comal AD data)"
+    fills = ()                              # dynamic — whatever the file provides
+    DIR = "cad_local"
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if not ref.apn:
+            return {}
+        try:
+            with open(os.path.join(self.DIR, f"{ref.county}.json")) as fh:
+                data = json.load(fh)
+        except (FileNotFoundError, ValueError, OSError):
+            return {}
+        rec = data.get(ref.apn) or data.get(str(ref.apn))
+        if not isinstance(rec, dict):
+            return {}
+        today = date.today().isoformat()
+        out: dict[str, FieldValue] = {}
+        for key, val in rec.items():
+            try:
+                _check(key)
+            except KeyError:
+                continue                    # ignore unknown columns
+            if val is not None:
+                out[key] = FieldValue(val, f"{ref.county} CAD (local export)", today, 0.85)
+        return out
+
+
 class CountyClerkConnector(Connector):
     """County Clerk official public records: liens, probate filings, affidavits
     of heirship, deceased owner of record. Feeds the SENSITIVE conduct band —
@@ -426,7 +466,8 @@ class TaxCollectorConnector(Connector):
 # Registry, in precedence order. Manual is inserted ahead of these at assemble
 # time so a human observation always wins a tie.
 DECLARED = [FemaNfhlConnector(), TceqCcnConnector(), OsrmDriveTimeConnector(),
-            CountyCadConnector(), CountyClerkConnector(), TaxCollectorConnector()]
+            CountyCadConnector(), LocalCadConnector(),
+            CountyClerkConnector(), TaxCollectorConnector()]
 
 
 # ---------------------------------------------------------------- assembly ---

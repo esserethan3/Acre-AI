@@ -86,6 +86,12 @@ county_rules.yaml ─→ landspec ─→ landcost ─→ landfinance ─→ land
 - **`score_parcel.py`** — the product front door. Scores one real parcel from a
   JSON file: gates, six sub-scores, composite + band, and the source of every
   attribute used. Run: `python3 score_parcel.py` (built-in example).
+- **`landbacktest.py`** — does the score mean anything? Self-consistency checks
+  (a better input must never score worse — runs today as a regression test) plus a
+  calibration scaffold that compares engine scores to broker-verified verdicts once
+  those exist. Run: `python3 landbacktest.py`
+- **`cad_local/`** — bring-your-own CAD data for counties with no public endpoint
+  (e.g. licensed Comal appraisal data). See `cad_local/README.md`.
 
 ### Generated view + working docs
 - **`dashboard_data.json`** — model output the dashboard reads.

@@ -72,6 +72,11 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     bad = _sub(_score("Comal", road_frontage_ft=30.0, gross_acres=40.0, over_edwards_recharge=True), "physical")
     chk("physical: frontage >= landlocked-ish", good, bad, "physical sub-score")
 
+    # physical: gentle terrain must not score below steep
+    flat = _sub(_score("Comal", avg_slope_pct=3.0, road_frontage_ft=500.0, gross_acres=40.0, over_edwards_recharge=True), "physical")
+    steep = _sub(_score("Comal", avg_slope_pct=28.0, road_frontage_ft=500.0, gross_acres=40.0, over_edwards_recharge=True), "physical")
+    chk("physical: flat >= steep", flat, steep, "physical sub-score")
+
     # location: closer drive times must not score below far
     n = _sub(_score("Comal", location=near, gross_acres=40.0, over_edwards_recharge=True), "location")
     f = _sub(_score("Comal", location=far, gross_acres=40.0, over_edwards_recharge=True), "location")

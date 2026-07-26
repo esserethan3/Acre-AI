@@ -208,6 +208,54 @@ class FemaNfhlConnector(Connector):
             date.today().isoformat(), 0.7)}
 
 
+class UsgsSlopeConnector(Connector):
+    """Terrain slope from the USGS 3DEP elevation model. Samples a grid over the
+    parcel box in one getSamples call and reports the box relief as a slope %,
+    which drives the physical sub-score's terrain deduction — the factor that
+    separates a buildable Hill Country tract from a merely scenic one.
+
+    LIVE. A box estimate until exact parcel geometry arrives from the CAD connector."""
+    name = "usgs_slope"
+    source = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+    fills = ("parcel.avg_slope_pct",)
+    QUERY = source + "/getSamples"
+    GRID = 3
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        acres = ref.acres or 40.0
+        side = math.sqrt(max(acres, 1.0) * 4046.86)
+        h = side / 2
+        dlat = h / 111320.0
+        dlon = h / (111320.0 * max(math.cos(math.radians(ref.lat)), 0.1))
+        n = self.GRID
+        pts = [[ref.lon - dlon + 2 * dlon * a / (n - 1), ref.lat - dlat + 2 * dlat * b / (n - 1)]
+               for a in range(n) for b in range(n)]
+        geom = json.dumps({"points": pts, "spatialReference": {"wkid": 4326}})
+        d = _http_get_json(self.QUERY, {
+            "geometry": geom, "geometryType": "esriGeometryMultipoint",
+            "returnFirstValueOnly": "false", "f": "json"})
+        if not d or "samples" not in d:
+            return {}
+        vals = []
+        for s in d["samples"]:
+            try:
+                v = float(s["value"])
+                if -500 < v < 9000:                 # drop DEM nodata sentinels
+                    vals.append(v)
+            except (TypeError, ValueError, KeyError):
+                pass
+        if len(vals) < 4:
+            return {}
+        slope = round((max(vals) - min(vals)) / side * 100, 1)
+        return {"parcel.avg_slope_pct": FieldValue(
+            slope, "USGS 3DEP elevation (parcel-box relief)", date.today().isoformat(), 0.75)}
+
+
 class TceqCcnConnector(Connector):
     """Statewide PUC water-CCN service areas (hosted by TWDB). Determines whether
     a parcel sits inside a certificated water provider — the difference between
@@ -493,8 +541,8 @@ class TaxCollectorConnector(Connector):
 
 # Registry, in precedence order. Manual is inserted ahead of these at assemble
 # time so a human observation always wins a tie.
-DECLARED = [FemaNfhlConnector(), TceqCcnConnector(), OsrmDriveTimeConnector(),
-            CountyCadConnector(), LocalCadConnector(),
+DECLARED = [FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
+            OsrmDriveTimeConnector(), CountyCadConnector(), LocalCadConnector(),
             CountyClerkConnector(), TaxCollectorConnector()]
 
 

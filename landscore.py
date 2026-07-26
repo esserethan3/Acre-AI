@@ -167,9 +167,28 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     elif parcel.road_frontage_ft < 50:
         s -= 20; pens.append("under 50 ft frontage — platting trigger in Hays")
 
+    # Terrain. In the Hill Country this is the deduction that separates a buildable
+    # tract from a scenic one you cannot cost-effectively develop.
+    conf = 1.0
+    sl = parcel.avg_slope_pct
+    if sl is None:
+        conf = 0.8
+        pens.append("slope not measured — terrain deduction not applied")
+    elif sl > 25:
+        s -= 22; usable *= 0.55
+        pens.append(f"severe slope ~{sl:.0f}% — heavy cut/fill, low net-developable")
+    elif sl > 15:
+        s -= 12; usable *= 0.72
+        pens.append(f"steep slope ~{sl:.0f}%")
+    elif sl > 8:
+        s -= 5; usable *= 0.88
+        pens.append(f"rolling terrain ~{sl:.0f}%")
+    else:
+        s += 3; drivers.append(f"gentle terrain ~{sl:.0f}%")
+
     if usable >= 50:
         s += 5; drivers.append(f"{usable:.0f} usable acres")
-    return SubScore("physical", clamp(s), drivers, pens)
+    return SubScore("physical", clamp(s), drivers, pens, conf)
 
 
 def score_entitlement(county: dict, parcel: Parcel) -> SubScore:

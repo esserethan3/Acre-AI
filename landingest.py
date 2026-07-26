@@ -432,14 +432,42 @@ class LocalCadConnector(Connector):
         if not isinstance(rec, dict):
             return {}
         today = date.today().isoformat()
+        src = f"{ref.county} CAD (local export)"
         out: dict[str, FieldValue] = {}
+
+        def put(key, val, conf=0.85, tag=""):
+            if key not in out and val is not None:
+                out[key] = FieldValue(val, src + tag, today, conf)
+
+        # 1) dotted keys pass straight through (parcel.* / ownership.* / location.*)
         for key, val in rec.items():
-            try:
-                _check(key)
-            except KeyError:
-                continue                    # ignore unknown columns
-            if val is not None:
-                out[key] = FieldValue(val, f"{ref.county} CAD (local export)", today, 0.85)
+            if "." in key:
+                try:
+                    _check(key)
+                except KeyError:
+                    continue
+                put(key, val)
+
+        # 2) raw CAD / TxGIO StratMap common-schema columns -> derived, so a free
+        #    county download works without reformatting.
+        low = {k.lower(): v for k, v in rec.items()}
+        if low.get("owner_name"):
+            put("ownership.owner_is_entity", _looks_entity(str(low["owner_name"])), 0.75, " [native]")
+        st = low.get("mail_stat") or _state_from_addr(str(low.get("mail_addr", "") or ""))
+        if st and re.fullmatch(r"[A-Za-z]{2}", str(st).strip() or ""):
+            oos = str(st).strip().upper() != "TX"
+            put("ownership.owner_out_of_state", oos, 0.85, " [native]")
+            if oos:
+                put("ownership.owner_occupied", False, 0.8, " [native]")
+        area = low.get("legal_area") if isinstance(low.get("legal_area"), (int, float)) else low.get("gis_area")
+        unit = str(low.get("lgl_area_unit", "") or "").upper()
+        if isinstance(area, (int, float)) and area > 0:
+            acres = area / 43560.0 if ("SF" in unit or "SQ" in unit or area > 100000) else float(area)
+            put("parcel.gross_acres", round(acres, 2), 0.85, " [native]")
+        yrs = _deed_to_years(low.get("date_acq"), "auto")
+        if yrs is not None:
+            put("ownership.tenure_years", round(yrs, 1), 0.8, " [native]")
+
         return out
 
 

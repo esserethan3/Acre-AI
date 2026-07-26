@@ -66,6 +66,11 @@ Work the list top-down. "Done =" is the acceptance test for each item.
      `tea_ratings.json` (TEA ratings have no clean API and are litigated, so it's a one-time
      public lookup you drop in). Populating it lifts the location sub-score off its
      no-school 0.78 confidence cap — verified on Wimberley ISD (B) → location conf 0.78→0.88.
+   - **Broadband wired** (`BroadbandConnector`): the parcel's census block is resolved live
+     and keylessly (FCC geo); 100/20 availability comes from a local `broadband_local.json`
+     (FCC availability is behind a key/bulk download — the bulk file is free). Lifts the last
+     location cap. **Location is now fully data-fed** — with routing + school + broadband its
+     confidence reaches 1.0 (Wimberley → location 83.1, conf 1.00).
 
 ## Phase 2 — The ownership stack (turns a filter into a pipeline)
 5. **County CAD** → acreage, ag exemption, absentee/out-of-state owner, entity vs.

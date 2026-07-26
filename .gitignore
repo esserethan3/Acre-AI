@@ -6,3 +6,4 @@ cad_local/*.json
 !cad_local/*.example.json
 
 tea_ratings.json
+broadband_local.json

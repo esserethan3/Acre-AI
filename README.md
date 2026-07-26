@@ -78,8 +78,9 @@ county_rules.yaml ─→ landspec ─→ landcost ─→ landfinance ─→ land
   populated parcel with per-field provenance. Live connectors: FEMA flood
   (floodplain %), USGS 3DEP slope (terrain deduction), PUC/TCEQ water CCN
   (public-water vs. well), OSRM drive-time routing (real isochrones to 15 job
-  centers), school district + TEA rating, and county CAD (Travis/Hays/Williamson live + a free-download path for
-  the rest). Run: `python3 landingest.py`
+  centers), school district + TEA rating, FCC broadband availability, and county
+  CAD (Travis/Hays/Williamson live + a free-download path for the rest). Run:
+  `python3 landingest.py`
 - **`landfeeds.py`** — the live-feed layer. Polls public drought / Edwards
   critical-period stages into a `feed_state.json` overlay that merges onto the
   spec in memory, so the curated YAML stays pristine. The Edwards Aquifer feed is

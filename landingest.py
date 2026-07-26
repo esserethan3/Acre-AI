@@ -418,6 +418,45 @@ class SchoolRatingConnector(Connector):
         return out
 
 
+class BroadbandConnector(Connector):
+    """100/20 Mbps fixed-broadband availability for the location sub-score. The
+    parcel's census block is resolved live and keylessly (FCC geo). Availability
+    itself sits behind an FCC API key / bulk download, so it comes from a local
+    `broadband_local.json` keyed by census-block FIPS (with a `county:<fips>`
+    coarse fallback), populated from the free FCC BDC export. Fills nothing it
+    can't source — unknown keeps the location confidence cap honest rather than
+    assuming service exists."""
+    name = "broadband_fcc"
+    source = "FCC geo census block (live) + broadband_local.json (free FCC BDC export)"
+    fills = ("location.broadband_100_20_available",)
+    GEO = "https://geo.fcc.gov/api/census/area"
+    TABLE = "broadband_local.json"
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        try:
+            with open(self.TABLE) as fh:
+                table = json.load(fh)
+        except (FileNotFoundError, ValueError, OSError):
+            return {}                       # no table -> block lookup would be pointless
+        d = _http_get_json(self.GEO, {"lat": ref.lat, "lon": ref.lon, "format": "json"})
+        res = (d or {}).get("results") or []
+        if not res:
+            return {}
+        block = res[0].get("block_fips")
+        val = table.get(block) if block else None
+        if val is None:
+            val = table.get(f"county:{res[0].get('county_fips')}")
+        if isinstance(val, bool):
+            return {"location.broadband_100_20_available": FieldValue(
+                val, f"FCC BDC (broadband_local.json, block {block})", date.today().isoformat(), 0.7)}
+        return {}
+
+
 class CountyCadConnector(Connector):
     """County Central Appraisal District parcel + owner records. The workhorse of
     the ownership stack: acreage, ag exemption, owner mailing address (absentee /
@@ -595,7 +634,7 @@ class TaxCollectorConnector(Connector):
 # Registry, in precedence order. Manual is inserted ahead of these at assemble
 # time so a human observation always wins a tie.
 DECLARED = [FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
-            OsrmDriveTimeConnector(), SchoolRatingConnector(),
+            OsrmDriveTimeConnector(), SchoolRatingConnector(), BroadbandConnector(),
             CountyCadConnector(), LocalCadConnector(),
             CountyClerkConnector(), TaxCollectorConnector()]
 

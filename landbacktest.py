@@ -89,6 +89,13 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
                      gross_acres=40.0, over_edwards_recharge=True), "location")
     chk("location: A-school >= F-school", la, lf, "location sub-score")
 
+    # location: broadband available must not score below no broadband
+    bb = _sub(_score("Comal", location=LocationInputs(isochrone_minutes=near.isochrone_minutes, broadband_100_20_available=True),
+                     gross_acres=40.0, over_edwards_recharge=True), "location")
+    nb = _sub(_score("Comal", location=LocationInputs(isochrone_minutes=near.isochrone_minutes, broadband_100_20_available=False),
+                     gross_acres=40.0, over_edwards_recharge=True), "location")
+    chk("location: broadband >= none", bb, nb, "location sub-score")
+
     # end-to-end: a good parcel must not score below a bad one
     g = _score("Comal", water_strategy="public_water_ccn", sfha_fraction=0.02,
                road_frontage_ft=600.0, location=near, gross_acres=40.0, over_edwards_recharge=True)

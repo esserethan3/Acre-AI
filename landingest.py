@@ -566,12 +566,21 @@ class LocalCadConnector(Connector):
     def available(self) -> bool:
         return True
 
+    _cache: dict = {}                       # {path: (mtime, data)} — county files can be 100k+ parcels
+
     def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
         if not ref.apn:
             return {}
+        path = os.path.join(self.DIR, f"{ref.county}.json")
         try:
-            with open(os.path.join(self.DIR, f"{ref.county}.json")) as fh:
-                data = json.load(fh)
+            mtime = os.path.getmtime(path)
+            cached = self._cache.get(path)
+            if cached and cached[0] == mtime:
+                data = cached[1]
+            else:
+                with open(path) as fh:
+                    data = json.load(fh)
+                self._cache[path] = (mtime, data)
         except (FileNotFoundError, ValueError, OSError):
             return {}
         rec = data.get(ref.apn) or data.get(str(ref.apn))

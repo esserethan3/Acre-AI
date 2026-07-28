@@ -8,30 +8,47 @@ score**, and shows the results on an interactive map.
 ## What's in here
 
 ```
-Acre-AI/
+platform/
 ├── docker-compose.yml        # Runs PostGIS + the web map locally
 ├── .env.example              # Copy to .env and fill in
+├── RUN.md                    # End-to-end run steps (start here)
 ├── app/
-│   └── index.html            # MapLibre GL web map (the dashboard)
-├── data/
-│   ├── sql/                  # Runs automatically when the DB first starts
-│   │   ├── 01_schema.sql     # Tables + spatial indexes
-│   │   ├── 02_scoring.sql    # calculate_opportunity_scores() function
-│   │   └── 03_sample_data.sql# A few demo parcels so nothing is empty
-│   └── etl/                  # (future) loaders that write source data → tables
+│   ├── index.html            # MapLibre GL web map (the dashboard)
+│   ├── datasets.json         # Dataset manifest — the map's dropdown
+│   └── scored_*.geojson      # Engine output, written by etl/export_scored.py
+├── db/
+│   └── schema.sql            # THE schema: parcels + parcel_scores (EPSG:4326)
+├── etl/                      # The engine ↔ database bridge
+│   ├── load_cad_local.py     # cad_local/*.json  → parcels
+│   ├── score_to_db.py        # parcels → engine → parcel_scores
+│   ├── export_scored.py      # parcels ⨝ parcel_scores → GeoJSON + manifest
+│   ├── import_deep_scan.py   # a deep-scan shortlist → GeoJSON + manifest
+│   └── test_etl.py           # offline unit tests (no DB, no network)
 ├── connectors/               # Pull external data (returns dicts; no DB writes)
 │   ├── fema_flood.py         # FEMA flood zones  (real, free API)
 │   ├── census_acs.py         # Census tract + demographics (real, free API)
 │   └── registry/schema.sql   # Source Registry control-plane schema (scaffold)
+├── data/                     # superseded by db/ + etl/ — see MERGE-PLAN.md
 └── docs/
     ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
     ├── scoring-model.md      # How the Opportunity Score works (plain English)
     └── architecture/         # Design standards + Texas data source catalog
 ```
 
-**How the pieces connect:** `connectors/` fetch external data → `data/etl/`
-writes it into the PostGIS tables in `data/sql/` → scoring ranks parcels → the
-`app/` map shows the result.
+**How the pieces connect:** the scoring engine at the repo root is the core;
+this directory is its datastore and front-end.
+
+    txgio_pull.py  →  cad_local/*.json  →  [load_cad_local]  →  parcels
+                                                                  ↓
+                                                          [score_to_db] → engine
+                                                                  ↓
+                                                            parcel_scores
+                                                                  ↓
+                                                    [export_scored] → the map
+
+The `parcels` table is the system of record; `db/schema.sql` defines it and is
+applied automatically on first database start. The older `data/sql/*.sql` is
+kept for reference only and is no longer mounted — see `MERGE-PLAN.md`.
 
 ## Quick start
 
@@ -55,22 +72,32 @@ Then open the map: **http://localhost:8080**
 
 To stop: `docker compose down` (add `-v` to also wipe the database).
 
+The database starts **empty** — there is no demo data. Load real parcels and
+score them by following **[RUN.md](RUN.md)**; the map reads whatever
+`etl/export_scored.py` has written. (The map also works with no database at
+all — see the DB-free path in RUN.md.)
+
 ## Testing the database
 
 ```bash
-# List the tables
+# List the tables (expect: parcels, parcel_scores)
 docker compose exec postgis psql -U postgres -d texas_land_gis -c "\dt"
 
 # Confirm PostGIS is installed
 docker compose exec postgis psql -U postgres -d texas_land_gis -c "SELECT postgis_version();"
 
-# Run the scoring function against the sample data
-docker compose exec postgis psql -U postgres -d texas_land_gis -c "SELECT * FROM calculate_opportunity_scores();"
+# How many parcels are loaded, and how many are scored?
+docker compose exec postgis psql -U postgres -d texas_land_gis \
+  -c "SELECT county, count(*) FROM parcels GROUP BY county ORDER BY 2 DESC;"
+docker compose exec postgis psql -U postgres -d texas_land_gis \
+  -c "SELECT strategy, count(*), round(avg(score),1) FROM parcel_scores GROUP BY strategy;"
 ```
 
-> The SQL files in `data/sql/` only run the **first** time the database is
-> created (i.e. on an empty volume). If you change them, re-run with a clean
-> database: `docker compose down -v && docker compose up -d`.
+Test the ETL transforms without a database or network: `python3 etl/test_etl.py`.
+
+> `db/schema.sql` only runs the **first** time the database is created (i.e. on
+> an empty volume). If you change it, re-run with a clean database:
+> `docker compose down -v && docker compose up -d`.
 
 ## Data sources (planned)
 

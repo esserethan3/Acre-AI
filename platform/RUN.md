@@ -33,11 +33,17 @@ directly and export straight to GeoJSON:
 ```bash
 python3 txgio_pull.py Llano                              # repo root -> cad_local/Llano.json
 cd platform
-python3 etl/export_scored.py --county Llano --from-cad   # -> app/scored_llano.geojson
+python3 etl/export_scored.py --county Llano --from-cad   # one county
+python3 etl/export_scored.py --all --from-cad            # every county pulled so far
+python3 -m http.server -d app 8080                       # then open localhost:8080
 ```
 
-Then open `app/index.html` (or serve `app/` on any static server) and pick the
-county from the dropdown.
+A deep-scan shortlist (from `kingsland_scan.py`) joins the same map:
+
+```bash
+python3 etl/import_deep_scan.py ../kingsland_top25.json \
+    --key kingsland --county Llano --label "Kingsland / Lake LBJ — waterfront top 25"
+```
 
 - **Schema** (`db/schema.sql`) is applied automatically on first DB start —
   `parcels` (system of record, EPSG:4326) + `parcel_scores` (engine output).
@@ -45,15 +51,32 @@ county from the dropdown.
   full county (100k+ parcels) loads without holding it all in memory.
 - **Scoring** (`etl/score_to_db.py`) is the bulk/baseline pass: it scores every
   parcel from stored attributes + the county ordinance spec (no per-parcel network),
-  so unknowns widen the confidence band honestly. Spec counties get tight bands;
-  unspecced counties score against statutory floors only (wide bands). The deep,
-  live-connector path (`score_parcel.py`) stays the per-parcel route for shortlists.
+  so unknowns widen the confidence band honestly. The deep, live-connector path
+  (`score_parcel.py`) stays the per-parcel route for shortlists.
 - **Export** (`etl/export_scored.py`) joins `parcels ⨝ parcel_scores`, keeps only
   gate-clean, non-SENSITIVE parcels (distress signals never enter the ranked map),
-  and writes the best-first to `app/scored_<county>.geojson`.
-- The map reads any exported county from its dropdown (`?county=<name>` also works)
-  and renders polygons or point centroids automatically.
+  writes the best-first to `app/scored_<key>.geojson`, and upserts the dataset into
+  `app/datasets.json` — the manifest the map's dropdown reads, so a new export
+  shows up with no code edit. It also prints *why* parcels were excluded, so a
+  thin or empty county reports a reason instead of looking broken.
 - The ETL transforms are pure and unit-tested offline: `python3 etl/test_etl.py`.
+
+### Verified spec vs. provisional
+
+Counties fall into two tiers, and the map labels which one you're looking at:
+
+| Tier | Basis | Bands |
+|---|---|---|
+| **verified county spec** | the real ordinance rules, provenance-checked | tight |
+| **provisional** | statutory floors only — no spec, or a stub spec | wide |
+
+Only a county whose spec passes `recompute_readiness` scores on the real rules.
+A **stub** spec (unverified lot minimums) degrades to the provisional basis for
+this triage pass — otherwise `SPEC_INCOMPLETE` would zero out the whole county
+while a county with *no* spec still returned results, an inversion that hides
+inventory. Degrading keeps every **verified** constraint: a live groundwater
+permit moratorium still gates parcels out. `SPEC_INCOMPLETE` is untouched on the
+underwriting path — provisional scores are triage, never bid-grade.
 
 Connection defaults match `docker-compose` (localhost / postgres / texas_land_gis);
 override with `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD` env vars.

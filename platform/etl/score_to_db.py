@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""
+Score parcels straight from PostGIS and write results back — the engine↔DB bridge.
+
+This is the BULK/baseline pass: it scores every parcel in a county from what's
+already in the `parcels` table (owner signals, acreage, centroid) plus the county
+ordinance spec — no per-parcel network calls, so it runs over 100k parcels fast.
+Unknowns (flood, slope, real drive time) stay unknown and simply widen the band;
+the deep, live-connector scoring (score_parcel.py) remains the per-parcel path for
+shortlisted deals.
+
+    cd platform
+    python3 etl/score_to_db.py --county Comal --strategy develop_and_sell_lots
+
+Reads `parcels`, writes `parcel_scores`. Needs: pip install psycopg2-binary.
+The scoring transform is pure (no DB) and unit-tested against cad_local.
+"""
+
+from __future__ import annotations
+import os, sys, argparse
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+from landspec import load, Parcel, Ownership          # noqa: E402
+from landscore import score, STRATEGIES               # noqa: E402
+from landlocation import LocationInputs               # noqa: E402
+
+
+def provisional_county(name: str) -> dict:
+    """Minimal county for scoring where the ordinance spec isn't verified yet
+    (statutory floors only). Bands come out wide — honestly."""
+    return {"name": name, "fips": None, "groundwater_districts": [], "platting": {},
+            "fiscal_surety": {}, "fee_incentive_structure": {}, "public_process": {},
+            "lot_size_rules": [], "etj_cities": []}
+
+
+def county_for(spec: dict, name: str, _cache: dict = {}):
+    if name not in _cache:
+        _cache[name] = next((c for c in spec["counties"] if c["name"] == name),
+                            provisional_county(name))
+    return _cache[name]
+
+
+# A DB row (or cad_local-derived row) -> Parcel. Bulk assumptions: platted access
+# (most appraisal parcels have road access), well water. Flood/slope unknown.
+def build_parcel(row: dict) -> Parcel:
+    own = Ownership(
+        owner_out_of_state=row.get("owner_out_of_state"),
+        owner_is_entity=row.get("owner_is_entity"),
+        owner_occupied=row.get("owner_occupied"),
+        tenure_years=row.get("tenure_years"))
+    loc = None
+    if row.get("lat") is not None and row.get("lon") is not None:
+        loc = LocationInputs(lat=row["lat"], lon=row["lon"])   # estimator, no OSRM
+    return Parcel(county=row["county"], gross_acres=row.get("gross_acres") or 0.0,
+                  water_strategy="individual_well", recorded_access_easement=True,
+                  ownership=own, location=loc)
+
+
+def score_row(spec: dict, row: dict, strategy: str) -> dict:
+    """Parcel row -> a parcel_scores record. Pure; no DB."""
+    county = county_for(spec, row["county"])
+    r = score(spec, county, build_parcel(row), strategy)
+    subs = r["subscores"]
+    lo, hi = (r["band"] or (None, None))
+    acq = subs["acquisition"]
+    return {
+        "apn": row["apn"], "strategy": strategy, "score": r["score"],
+        "band_lo": lo, "band_hi": hi, "gates_passed": r["gates_passed"],
+        "conduct": getattr(acq, "conduct", "STANDARD"),
+        "water": subs["water"].value, "physical": subs["physical"].value,
+        "entitlement": subs["entitlement"].value, "financial": subs["financial"].value,
+        "location": subs["location"].value, "acquisition": acq.value,
+    }
+
+
+# ---- DB I/O (psycopg2 lazy) --------------------------------------------------
+
+_SELECT = """SELECT apn, county, ST_X(geom) AS lon, ST_Y(geom) AS lat, gross_acres,
+             owner_out_of_state, owner_is_entity, owner_occupied, tenure_years
+             FROM parcels {where}"""
+
+_UPSERT = """
+INSERT INTO parcel_scores
+ (apn,strategy,score,band_lo,band_hi,gates_passed,conduct,
+  water,physical,entitlement,financial,location,acquisition,scored_at)
+VALUES %s
+ON CONFLICT (apn,strategy) DO UPDATE SET
+ score=EXCLUDED.score, band_lo=EXCLUDED.band_lo, band_hi=EXCLUDED.band_hi,
+ gates_passed=EXCLUDED.gates_passed, conduct=EXCLUDED.conduct,
+ water=EXCLUDED.water, physical=EXCLUDED.physical, entitlement=EXCLUDED.entitlement,
+ financial=EXCLUDED.financial, location=EXCLUDED.location, acquisition=EXCLUDED.acquisition,
+ scored_at=NOW();
+"""
+_COLS = ("apn", "strategy", "score", "band_lo", "band_hi", "gates_passed", "conduct",
+         "water", "physical", "entitlement", "financial", "location", "acquisition")
+
+
+def run(county: str | None, strategy: str, batch: int = 5000) -> int:
+    import psycopg2
+    from psycopg2.extras import RealDictCursor, execute_values
+    from load_cad_local import connect                      # reuse the env-based connection
+    spec = load(os.path.join(os.path.dirname(__file__), "..", "..", "county_rules.yaml"))
+    conn = connect(); rcur = conn.cursor(cursor_factory=RealDictCursor)
+    where = "WHERE county=%s" if county else ""
+    rcur.execute(_SELECT.format(where=where), (county,) if county else None)
+    wcur = conn.cursor(); n = 0; buf = []
+    for row in rcur:
+        rec = score_row(spec, dict(row), strategy)
+        buf.append(tuple(rec[c] for c in _COLS))
+        if len(buf) >= batch:
+            execute_values(wcur, _UPSERT, buf); conn.commit(); n += len(buf); buf = []
+            print(f"  scored {n:,}", end="\r")
+    if buf:
+        execute_values(wcur, _UPSERT, buf); conn.commit(); n += len(buf)
+    conn.close(); return n
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Bulk-score parcels from PostGIS.")
+    ap.add_argument("--county")
+    ap.add_argument("--strategy", default="develop_and_sell_lots", choices=list(STRATEGIES))
+    args = ap.parse_args()
+    print(f"\nscored {run(args.county, args.strategy):,} parcels into `parcel_scores`.")
+
+
+if __name__ == "__main__":
+    main()

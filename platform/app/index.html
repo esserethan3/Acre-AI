@@ -12,11 +12,15 @@
   #map{position:absolute;inset:0}
   .panel{position:absolute;background:#fff;border:1px solid #cdd3ce;border-radius:6px;
          box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:13px}
-  #title{top:12px;left:12px;padding:12px 15px;max-width:320px}
+  #title{top:12px;left:12px;padding:12px 15px;max-width:340px}
   #title h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:20px;
             text-transform:uppercase;letter-spacing:.01em;color:#17242B}
   #title p{font-size:12px;color:#6E7F84;margin-top:3px}
   #title .src{font-size:11px;color:#1F5560;margin-top:6px;font-weight:600}
+  #title label{display:block;margin-top:9px;font-size:11px;letter-spacing:.05em;
+               text-transform:uppercase;color:#6E7F84}
+  #county{margin-top:3px;width:100%;padding:5px 6px;font:inherit;font-size:13px;
+          border:1px solid #cdd3ce;border-radius:4px;background:#fff;color:#17242B}
   #legend{bottom:24px;left:12px;padding:10px 13px}
   #legend b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6E7F84}
   .row{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px}
@@ -27,76 +31,117 @@
   .pop .k{color:#6E7F84}
   .pop table{border-collapse:collapse;margin-top:6px;font-size:12px}
   .pop td{padding:1px 0}.pop td:first-child{color:#6E7F84;padding-right:12px}
+  .pop .subs{margin-top:6px;font-size:11px;color:#6E7F84}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="title" class="panel">
   <h1>Scored parcels</h1>
-  <p>Kingsland / Lake LBJ waterfront — the top 25, ranked by the Acre-AI engine
-     (gates, six sub-scores, confidence band).</p>
+  <p id="subtitle">Engine output — gates, six sub-scores, confidence band. Ranked best-first.</p>
   <p class="src">● engine output · real parcels · not sample data</p>
+  <label for="county">County / dataset</label>
+  <select id="county"></select>
 </div>
 <div id="legend" class="panel">
   <b>Opportunity score</b>
-  <div class="row"><span class="sw" style="background:#B8892F"></span>lower (~54)</div>
-  <div class="row"><span class="sw" style="background:#6E9F8E"></span>mid (~61)</div>
-  <div class="row"><span class="sw" style="background:#1F5560"></span>higher (~68)</div>
+  <div class="row"><span class="sw" style="background:#B8892F"></span>lower</div>
+  <div class="row"><span class="sw" style="background:#6E9F8E"></span>mid</div>
+  <div class="row"><span class="sw" style="background:#1F5560"></span>higher</div>
 </div>
 <script>
+// Exported datasets (etl/export_scored.py writes app/scored_<name>.geojson).
+// Add a row here after exporting a new county.
+const DATASETS = [
+  { key: 'kingsland', label: 'Kingsland / Lake LBJ — waterfront top 25',
+    note: 'The 25 best waterfront parcels, ranked by the Acre-AI engine.' },
+  { key: 'llano',     label: 'Llano County — top 400 (provisional spec)',
+    note: 'Bulk baseline: scored from stored attributes. Wide bands — spec unverified.' },
+];
+
 const map = new maplibregl.Map({
   container: 'map',
   style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
-  center: [-98.45, 30.65], zoom: 12
+  center: [-98.45, 30.65], zoom: 11
 });
 map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
-map.on('load', async () => {
-  const fc = await (await fetch('scored_kingsland.geojson')).json();
-  map.addSource('parcels', { type: 'geojson', data: fc });
+const sel = document.getElementById('county');
+DATASETS.forEach(d => {
+  const o = document.createElement('option'); o.value = d.key; o.textContent = d.label;
+  sel.appendChild(o);
+});
 
-  // fill colored by the engine's 0-100 score
-  map.addLayer({ id: 'parcels-fill', type: 'fill', source: 'parcels', paint: {
-    'fill-color': ['interpolate', ['linear'], ['get', 'score'],
-      54, '#B8892F', 61, '#6E9F8E', 68, '#1F5560'],
-    'fill-opacity': 0.75 }});
-  map.addLayer({ id: 'parcels-line', type: 'line', source: 'parcels', paint: {
-    'line-color': '#17242B', 'line-width': 1 }});
-  // rank label
-  map.addLayer({ id: 'parcels-rank', type: 'symbol', source: 'parcels',
-    layout: { 'text-field': ['to-string', ['get', 'rank']], 'text-size': 12,
-              'text-font': ['Open Sans Bold','Arial Unicode MS Bold'] },
-    paint: { 'text-color': '#fff', 'text-halo-color': '#17242B', 'text-halo-width': 1.2 }});
+const money = n => n==null ? '—' : '$' + Number(n).toLocaleString();
+let popup = null;
 
-  // fit to the data
+async function show(key) {
+  const ds = DATASETS.find(d => d.key === key) || DATASETS[0];
+  document.getElementById('subtitle').textContent = ds.note;
+  const fc = await (await fetch(`scored_${ds.key}.geojson`)).json();
+
+  if (map.getSource('parcels')) map.getSource('parcels').setData(fc);
+  else {
+    map.addSource('parcels', { type: 'geojson', data: fc });
+    const scoreColor = ['interpolate', ['linear'], ['get', 'score'],
+      45, '#B8892F', 58, '#6E9F8E', 70, '#1F5560'];
+    // polygon parcels (full boundaries)
+    map.addLayer({ id: 'parcels-fill', type: 'fill', source: 'parcels',
+      filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'fill-color': scoreColor, 'fill-opacity': 0.75 }});
+    map.addLayer({ id: 'parcels-line', type: 'line', source: 'parcels',
+      filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'line-color': '#17242B', 'line-width': 1 }});
+    // point parcels (centroids — bulk county exports)
+    map.addLayer({ id: 'parcels-dot', type: 'circle', source: 'parcels',
+      filter: ['==', ['geometry-type'], 'Point'],
+      paint: { 'circle-color': scoreColor, 'circle-radius': 6,
+               'circle-stroke-color': '#17242B', 'circle-stroke-width': 1,
+               'circle-opacity': 0.85 }});
+    map.addLayer({ id: 'parcels-rank', type: 'symbol', source: 'parcels',
+      layout: { 'text-field': ['to-string', ['get', 'rank']], 'text-size': 11,
+                'text-font': ['Open Sans Bold','Arial Unicode MS Bold'],
+                'text-allow-overlap': false },
+      paint: { 'text-color': '#fff', 'text-halo-color': '#17242B', 'text-halo-width': 1.2 }});
+
+    const openPopup = e => {
+      const p = e.features[0].properties;
+      if (popup) popup.remove();
+      popup = new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`
+        <div class="pop">
+          <h3>#${p.rank} · ${p.owner||''}</h3>
+          <div><span class="big">${p.score}</span><span class="k">/100 · band ${p.band_lo}–${p.band_hi}</span></div>
+          <table>
+            <tr><td>acres</td><td>${p.acres ?? '—'}</td></tr>
+            <tr><td>CAD land value</td><td>${money(p.land_val)}</td></tr>
+            <tr><td>APN</td><td>${p.apn||'—'}</td></tr>
+          </table>
+          <div class="subs">wtr ${p.water} · phys ${p.physical} · ent ${p.entitlement}
+               · fin ${p.financial} · loc ${p.location} · acq ${p.acquisition}</div>
+        </div>`).addTo(map);
+    };
+    ['parcels-fill','parcels-dot'].forEach(id => {
+      map.on('click', id, openPopup);
+      map.on('mouseenter', id, () => map.getCanvas().style.cursor='pointer');
+      map.on('mouseleave', id, () => map.getCanvas().style.cursor='');
+    });
+  }
+
+  // fit to the data (handles points and polygons)
   const b = new maplibregl.LngLatBounds();
   fc.features.forEach(f => {
     const walk = c => Array.isArray(c[0]) ? c.forEach(walk) : b.extend(c);
     walk(f.geometry.coordinates);
   });
-  map.fitBounds(b, { padding: 60 });
+  if (!b.isEmpty()) map.fitBounds(b, { padding: 60, maxZoom: 14 });
+}
 
-  const money = n => n==null ? '—' : '$' + Number(n).toLocaleString();
-  map.on('click', 'parcels-fill', e => {
-    const p = e.features[0].properties;
-    new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`
-      <div class="pop">
-        <h3>#${p.rank} · ${p.owner||''}</h3>
-        <div><span class="big">${p.score}</span><span class="k">/100 · band ${p.band_lo}–${p.band_hi}</span></div>
-        <table>
-          <tr><td>acres</td><td>${p.acres}</td></tr>
-          <tr><td>water frontage</td><td>${p.frontage_ft>0?Math.round(p.frontage_ft)+' ft':'—'}</td></tr>
-          <tr><td>CAD land value</td><td>${money(p.land_val)}</td></tr>
-          <tr><td>water</td><td>${p.water}</td></tr>
-          <tr><td>flood (FEMA)</td><td>${p.sfha!=null?Math.round(p.sfha*100)+'%':'—'}</td></tr>
-          <tr><td>slope</td><td>${p.slope!=null?p.slope+'%':'—'}</td></tr>
-          <tr><td>legal</td><td>${(p.legal||'').slice(0,42)}</td></tr>
-        </table>
-      </div>`).addTo(map);
-  });
-  map.on('mouseenter','parcels-fill',()=>map.getCanvas().style.cursor='pointer');
-  map.on('mouseleave','parcels-fill',()=>map.getCanvas().style.cursor='');
+map.on('load', () => {
+  const start = new URLSearchParams(location.search).get('county');
+  if (start && DATASETS.some(d => d.key === start)) sel.value = start;
+  show(sel.value);
 });
+sel.addEventListener('change', () => show(sel.value));
 </script>
 </body>
 </html>

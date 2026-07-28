@@ -1,0 +1,45 @@
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Data (large / generated GIS files — keep these out of git)
+data/raw/
+data/downloads/
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.geojson.gz
+
+# Licensed / purchased parcel data (Regrid, TNRIS, CAD exports) — never commit
+tx_*.csv
+*_parcels.csv
+*regrid*
+scored_*.csv
+ridge_*.zip
+
+# Database dumps
+*.sql.bak
+backup*.sql
+
+# Logs
+*.log
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Full-county intermediate/output CSVs
+*_full.csv
+*_enriched*.csv
+verify.csv

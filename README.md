@@ -92,8 +92,11 @@ county_rules.yaml ─→ landspec ─→ landcost ─→ landfinance ─→ land
   (a better input must never score worse — runs today as a regression test) plus a
   calibration scaffold that compares engine scores to broker-verified verdicts once
   those exist. Run: `python3 landbacktest.py`
-- **`cad_local/`** — bring-your-own CAD data for counties with no public endpoint
-  (e.g. licensed Comal appraisal data). See `cad_local/README.md`.
+- **`txgio_pull.py`** — download a county's parcels (owner, acreage, deed date,
+  centroid) free from the TxGIO DataHub straight into `cad_local/`. Any Texas
+  county, no license. Needs `pip install fiona`. Run: `python3 txgio_pull.py Comal`
+- **`cad_local/`** — bring-your-own CAD data for counties with no public endpoint;
+  populated by `txgio_pull.py` or by hand. See `cad_local/README.md`.
 
 ### Generated view + working docs
 - **`dashboard_data.json`** — model output the dashboard reads.

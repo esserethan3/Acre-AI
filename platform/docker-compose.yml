@@ -1,0 +1,44 @@
+# Texas Land Acquisition GIS MVP — local stack
+#
+#   docker compose up -d      # start everything
+#   docker compose ps         # check status
+#   docker compose logs -f    # watch logs
+#   docker compose down       # stop (keeps the database volume)
+#   docker compose down -v    # stop AND wipe the database
+#
+# After it's up, open http://localhost:8080
+
+services:
+  postgis:
+    image: postgis/postgis:15-3.3
+    container_name: texas-postgis
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-texas_land_gis}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis-data:/var/lib/postgresql/data
+      # Everything in data/sql runs automatically, in filename order,
+      # the FIRST time the database is created (empty volume).
+      - ./data/sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-texas_land_gis}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  webapp:
+    image: nginx:alpine
+    container_name: texas-webapp
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./app:/usr/share/nginx/html:ro
+    depends_on:
+      postgis:
+        condition: service_healthy
+
+volumes:
+  postgis-data:

@@ -17,10 +17,11 @@ The scoring transform is pure (no DB) and unit-tested against cad_local.
 """
 
 from __future__ import annotations
-import os, sys, argparse
+import os, sys, copy, argparse
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from landspec import load, Parcel, Ownership          # noqa: E402
+from landspec import (load, Parcel, Ownership,                      # noqa: E402
+                      recompute_readiness, walk_provenance)
 from landscore import score, STRATEGIES               # noqa: E402
 from landlocation import LocationInputs               # noqa: E402
 
@@ -33,10 +34,48 @@ def provisional_county(name: str) -> dict:
             "lot_size_rules": [], "etj_cities": []}
 
 
-def county_for(spec: dict, name: str, _cache: dict = {}):
+def degrade_county(entry: dict) -> dict:
+    """A stub county spec -> a triage-safe copy: statutory floors only, but every
+    VERIFIED real-world constraint preserved.
+
+    Critically this keeps `groundwater_districts`, so a live permit moratorium
+    still gates parcels out. A blank provisional county would silently discard
+    that — turning a verified 'you cannot get a well permit here' into a clean
+    score. What gets dropped is only the unverified material: lot-size rules we
+    can't stand behind, and the BLOCKING severity that (correctly) stops the
+    underwriting path but would otherwise zero out the whole county in triage."""
+    d = copy.deepcopy(entry)
+    d["lot_size_rules"] = []                 # unverified -> fall back to the state floor
+    for _path, prov in walk_provenance(d):
+        if prov.get("severity") == "BLOCKING" and prov.get("status") == "UNVERIFIED":
+            prov["severity"] = "ADVISORY"    # triage-only; the real spec is untouched
+    return d
+
+
+def county_for(spec: dict, name: str, _cache: dict = {}) -> tuple[dict, bool]:
+    """Returns (county, provisional). A county scores on its verified spec, or on
+    statutory floors only.
+
+    Three cases, two outcomes:
+      - no spec entry at all          -> provisional (bare statutory floors)
+      - spec entry that is a STUB     -> provisional (degraded copy: statutory
+        floors, but verified constraints like GCD moratoria still apply)
+        SPEC_INCOMPLETE would otherwise gate out every parcel in the county, so a
+        half-written spec would yield NOTHING while a county with no spec at all
+        yields results — an inversion that hides inventory. In this bulk TRIAGE
+        pass a stub degrades and is flagged `provisional` so it is never mistaken
+        for bid-grade.
+      - spec entry that is READY      -> scored on the real ordinance spec
+
+    SPEC_INCOMPLETE is NOT weakened for underwriting: the deep per-parcel path
+    (score_parcel.py) still runs the full county spec and still blocks."""
     if name not in _cache:
-        _cache[name] = next((c for c in spec["counties"] if c["name"] == name),
-                            provisional_county(name))
+        entry = next((c for c in spec["counties"] if c["name"] == name), None)
+        if entry is None:
+            _cache[name] = (provisional_county(name), True)
+        else:
+            ready, _ = recompute_readiness(entry)
+            _cache[name] = (entry, False) if ready else (degrade_county(entry), True)
     return _cache[name]
 
 
@@ -58,7 +97,7 @@ def build_parcel(row: dict) -> Parcel:
 
 def score_row(spec: dict, row: dict, strategy: str) -> dict:
     """Parcel row -> a parcel_scores record. Pure; no DB."""
-    county = county_for(spec, row["county"])
+    county, provisional = county_for(spec, row["county"])
     r = score(spec, county, build_parcel(row), strategy)
     subs = r["subscores"]
     lo, hi = (r["band"] or (None, None))
@@ -66,7 +105,9 @@ def score_row(spec: dict, row: dict, strategy: str) -> dict:
     return {
         "apn": row["apn"], "strategy": strategy, "score": r["score"],
         "band_lo": lo, "band_hi": hi, "gates_passed": r["gates_passed"],
-        "conduct": getattr(acq, "conduct", "STANDARD"),
+        "conduct": getattr(acq, "conduct", "STANDARD"), "provisional": provisional,
+        # diagnostics only (not DB columns) — lets the exporter explain drops
+        "blocking": [g[0] for g in r["blocking_gates"]],
         "water": subs["water"].value, "physical": subs["physical"].value,
         "entitlement": subs["entitlement"].value, "financial": subs["financial"].value,
         "location": subs["location"].value, "acquisition": acq.value,

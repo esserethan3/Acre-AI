@@ -85,7 +85,47 @@ check(all(spec_rec[k] is not None for k in
 # provisional_county has statutory floors only
 prov = s2d.provisional_county("Nowhere")
 check(prov["name"] == "Nowhere" and prov["groundwater_districts"] == [], "provisional county is minimal")
-check(s2d.county_for(SPEC, "Comal")["name"] == "Comal", "county_for finds spec county")
+
+# county_for: verified spec -> real county; stub or absent -> provisional basis.
+# A stub spec must NOT gate out an entire county (SPEC_INCOMPLETE would), because
+# that inverts against no-spec counties and hides inventory.
+from landspec import recompute_readiness                              # noqa: E402
+c_ready, p_ready = s2d.county_for(SPEC, "Comal")
+check(c_ready["name"] == "Comal" and p_ready is False, "verified spec -> real county, not provisional")
+
+c_none, p_none = s2d.county_for(SPEC, "Nowhere")
+check(p_none is True and c_none["lot_size_rules"] == [], "absent spec -> provisional")
+
+stubs = [c["name"] for c in SPEC["counties"] if not recompute_readiness(c)[0]]
+check(bool(stubs), "there is at least one stub county to exercise")
+
+# A stub WITHOUT a moratorium must still produce scored parcels.
+def has_moratorium(name):
+    entry = next(c for c in SPEC["counties"] if c["name"] == name)
+    return any(((g.get("live_feed") or {}).get("new_permit_moratorium") or {}).get("value")
+               for g in (entry.get("groundwater_districts") or []))
+
+open_stub = next((s for s in stubs if not has_moratorium(s)), None)
+if open_stub:
+    c_stub, p_stub = s2d.county_for(SPEC, open_stub)
+    check(p_stub is True, f"stub spec ({open_stub}) -> provisional, not a blanket gate-out")
+    rec = s2d.score_row(SPEC, row_from_rec(open_stub, "S-1", REC), "develop_and_sell_lots")
+    check(rec["gates_passed"] is True and rec["score"] is not None,
+          f"stub county ({open_stub}) still yields scored parcels")
+    check(rec["provisional"] is True, "stub county record flagged provisional")
+
+# THE important one: degrading a stub must NOT discard a verified real-world
+# blocker. A live GCD permit moratorium still gates out well-water parcels.
+mor_stub = next((s for s in stubs if has_moratorium(s)), None)
+if mor_stub:
+    c_mor, _ = s2d.county_for(SPEC, mor_stub)
+    check(bool(c_mor.get("groundwater_districts")),
+          f"degraded {mor_stub} keeps its groundwater districts")
+    rec = s2d.score_row(SPEC, row_from_rec(mor_stub, "M-1", REC), "develop_and_sell_lots")
+    check(rec["gates_passed"] is False,
+          f"verified moratorium still gates {mor_stub} (not silently cleared)")
+
+check(spec_rec["provisional"] is False, "verified county record not flagged provisional")
 
 # ---- feature_from -----------------------------------------------------------
 print("feature_from")
@@ -109,6 +149,45 @@ check(not ex._passes({"gates_passed": True, "conduct": "STANDARD", "score": None
 # ---- collection -------------------------------------------------------------
 fc = ex.collection([feat, feat])
 check(fc["type"] == "FeatureCollection" and len(fc["features"]) == 2, "collection wraps features")
+
+# ---- manifest round-trip ----------------------------------------------------
+print("manifest")
+import json, tempfile                                                # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    mpath = os.path.join(tmp, "datasets.json")
+    e1 = ex.manifest_entry("Llano", "develop_and_sell_lots", fc, True)
+    ex.update_manifest(mpath, e1)
+    ex.update_manifest(mpath, ex.manifest_entry("Comal", "develop_and_sell_lots", fc, False))
+    items = ex.update_manifest(mpath, e1)          # re-upsert the same key
+    check(len(items) == 2, "upsert replaces rather than duplicates a key")
+    check(all(i["key"] and i["label"] and "kind" in i for i in items), "entries are complete")
+    deep = ex.manifest_entry("Llano", "develop_and_sell_lots", fc, False,
+                             kind="deep", key="kingsland", label="K")
+    check(deep["kind"] == "deep" and deep["key"] == "kingsland", "deep entries keep their key")
+
+# ---- the map's data contract ------------------------------------------------
+# The map fetches datasets.json then scored_<key>.geojson. A manifest entry that
+# points at a missing or malformed file breaks the dashboard silently, so pin it.
+APP = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "app"))
+mf = os.path.join(APP, "datasets.json")
+if os.path.exists(mf):
+    print("published datasets")
+    with open(mf) as fh:
+        published = json.load(fh)
+    check(bool(published), "manifest is non-empty")
+    for item in published:
+        path = os.path.join(APP, f"scored_{item['key']}.geojson")
+        if not os.path.exists(path):
+            check(False, f"{item['key']}: scored_<key>.geojson exists")
+            continue
+        with open(path) as fh:
+            gj = json.load(fh)
+        ok = (gj.get("type") == "FeatureCollection"
+              and len(gj["features"]) == item["count"]
+              and all(f["geometry"] and f["properties"].get("rank") for f in gj["features"]))
+        check(ok, f"{item['key']}: {item['count']} features, geometry + rank present")
+else:
+    print("published datasets — none yet (run etl/export_scored.py)")
 
 print()
 if _fails:

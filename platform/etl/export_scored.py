@@ -2,7 +2,7 @@
 """
 Export scored parcels to GeoJSON for the map — parcels ⨝ parcel_scores.
 
-Two paths, one output shape (app/scored_<county>.geojson):
+Two paths, one output shape (app/scored_<key>.geojson):
 
   # from the live database (the real stack; needs psycopg2 + a loaded/scored DB)
   python3 etl/export_scored.py --county Comal --strategy develop_and_sell_lots
@@ -10,10 +10,19 @@ Two paths, one output shape (app/scored_<county>.geojson):
   # DB-free: score cad_local directly and export — no Docker/PostGIS needed,
   # so the map has real engine output the moment txgio_pull.py has run.
   python3 etl/export_scored.py --county Llano --from-cad
+  python3 etl/export_scored.py --all --from-cad          # every county pulled
 
 Both emit the best parcels first (gates passed, STANDARD conduct only — SENSITIVE
 distress signals stay OUT of the ranked map), capped by --limit so the map stays
-snappy. The feature builder is pure and unit-tested without a database.
+snappy.
+
+Each export also upserts a row into app/datasets.json, the manifest the map's
+dropdown reads — so a new county appears on the map with no code edit. The
+manifest records why parcels were excluded, letting a county that returns
+nothing say so (a gate that excluded everything is a finding, not a failure).
+
+The feature builder and manifest logic are pure and unit-tested without a
+database (etl/test_etl.py).
 """
 
 from __future__ import annotations
@@ -66,6 +75,63 @@ def collection(features: list[dict]) -> dict:
     return {"type": "FeatureCollection", "features": features}
 
 
+# ---- dataset manifest -------------------------------------------------------
+# The map reads app/datasets.json instead of a hand-edited list, so exporting a
+# new county makes it appear in the dropdown automatically.
+
+def manifest_entry(county: str, strategy: str, fc: dict, provisional: bool,
+                   kind: str = "bulk", key: str | None = None,
+                   label: str | None = None, note: str | None = None,
+                   drops: dict | None = None) -> dict:
+    """One dataset's manifest row.
+
+    `kind` distinguishes the two scoring passes, which carry different fields:
+      bulk — every parcel, scored from stored attributes; has the six sub-scores.
+      deep — a shortlist scored with live connectors; has flood/slope/frontage.
+    """
+    scores = [f["properties"]["score"] for f in fc["features"]
+              if f["properties"].get("score") is not None]
+    geom = {f["geometry"]["type"] for f in fc["features"]}
+    default_note = ("Bulk baseline: scored from stored attributes against statutory "
+                    "floors only — spec unverified, so bands are wide."
+                    if provisional else
+                    "Bulk baseline: scored against the verified county ordinance spec.")
+    return {
+        "key": key or dataset_key(county, strategy),
+        "county": county,
+        "strategy": strategy,
+        "kind": kind,
+        "label": label or f"{county} County — {strategy.replace('_', ' ')}",
+        "count": len(fc["features"]),
+        "score_min": round(min(scores), 1) if scores else None,
+        "score_max": round(max(scores), 1) if scores else None,
+        "geometry": "Polygon" if "Polygon" in geom else "Point",
+        "provisional": provisional,
+        "note": note or default_note,
+        # why parcels didn't make it — so an empty county explains itself on the map
+        "excluded": [{"reason": k, "count": v} for k, v in
+                     sorted((drops or {}).items(), key=lambda kv: -kv[1])[:3]],
+    }
+
+
+def dataset_key(county: str, strategy: str) -> str:
+    return f"{county.lower().replace(' ', '_')}_{strategy}"
+
+
+def update_manifest(path: str, entry: dict) -> list[dict]:
+    """Upsert one dataset into app/datasets.json, keeping the rest."""
+    try:
+        with open(path) as fh:
+            items = json.load(fh)
+    except (FileNotFoundError, ValueError):
+        items = []
+    items = [i for i in items if i.get("key") != entry["key"]] + [entry]
+    items.sort(key=lambda i: (i.get("county", ""), i.get("strategy", "")))
+    with open(path, "w") as fh:
+        json.dump(items, fh, indent=1)
+    return items
+
+
 def _passes(rec: dict) -> bool:
     """Ranked-map eligibility: gate-clean, not SENSITIVE, has a real score."""
     return bool(rec.get("gates_passed")) and rec.get("conduct") != "SENSITIVE" \
@@ -106,9 +172,13 @@ def export_from_db(county: str, strategy: str, limit: int) -> dict:
 
 # ---- DB-free path: score cad_local directly ---------------------------------
 
-def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str) -> dict:
+def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
+                    drops: dict | None = None) -> dict:
     """Score a county's cad_local parcels in memory and export the top N. Same
-    output as the DB path; lets the map show real engine output with no database."""
+    output as the DB path; lets the map show real engine output with no database.
+
+    `drops` (optional) is filled with a tally of why parcels were excluded, so a
+    zero-parcel county reports a reason instead of looking like a broken export."""
     from load_cad_local import record_to_row, COLUMNS
     from landspec import load
     import score_to_db as s2d
@@ -117,15 +187,24 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str) -> dic
     with open(path) as fh:
         data = json.load(fh)
 
+    d = drops if drops is not None else {}
     scored = []
     for apn, rec in data.items():
         if not isinstance(rec, dict):
             continue
         row = dict(zip(COLUMNS, record_to_row(county, apn, rec)))
         if row["lon"] is None or row["lat"] is None:
-            continue                                   # no centroid -> nothing to map
+            d["no centroid"] = d.get("no centroid", 0) + 1
+            continue                                   # nothing to map
         sc = s2d.score_row(spec, row, strategy)
         if not _passes(sc):
+            if sc.get("conduct") == "SENSITIVE":
+                d["conduct quarantine"] = d.get("conduct quarantine", 0) + 1
+            elif sc.get("score") is None:
+                d["no determinable score"] = d.get("no determinable score", 0) + 1
+            else:
+                for g in sc.get("blocking") or ["gate"]:
+                    d[f"gate:{g}"] = d.get(f"gate:{g}", 0) + 1
             continue
         merged = {**row, **sc, "owner_name": row.get("owner_name"),
                   "geometry": {"type": "Point", "coordinates": [row["lon"], row["lat"]]}}
@@ -138,30 +217,72 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str) -> dic
 
 # ---- CLI --------------------------------------------------------------------
 
+def counties_in(cad_dir: str) -> list[str]:
+    """Every county with a cad_local pull (excludes the checked-in example)."""
+    return sorted(os.path.splitext(os.path.basename(p))[0]
+                  for p in glob.glob(os.path.join(cad_dir, "*.json"))
+                  if not p.endswith(".example.json"))
+
+
+def is_provisional(county: str) -> bool:
+    """True when the county scores on statutory floors only — either it has no
+    spec entry, or its entry is still a stub. Same rule score_to_db applies."""
+    from landspec import load
+    import score_to_db as s2d
+    spec = load(os.path.join(os.path.dirname(__file__), "..", "..", "county_rules.yaml"))
+    return s2d.county_for(spec, county)[1]
+
+
 def main():
     ap = argparse.ArgumentParser(description="Export scored parcels to GeoJSON for the map.")
-    ap.add_argument("--county", required=True)
+    ap.add_argument("--county", help="one county (or --all for every cad_local pull)")
+    ap.add_argument("--all", action="store_true", help="export every county in cad_local")
     ap.add_argument("--strategy", default="develop_and_sell_lots")
     ap.add_argument("--limit", type=int, default=500, help="max parcels (best first)")
     ap.add_argument("--from-cad", action="store_true",
                     help="score cad_local directly instead of reading the database")
     ap.add_argument("--cad-dir", default=os.path.join(
         os.path.dirname(__file__), "..", "..", "cad_local"))
-    ap.add_argument("--out", help="output path (default app/scored_<county>.geojson)")
+    ap.add_argument("--out", help="output path (single county only)")
     args = ap.parse_args()
 
-    if args.from_cad:
-        fc = export_from_cad(args.county, args.strategy, args.limit,
-                             os.path.abspath(args.cad_dir))
+    cad_dir = os.path.abspath(args.cad_dir)
+    app_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "app"))
+    if args.all:
+        counties = counties_in(cad_dir)
+    elif args.county:
+        counties = [args.county]
     else:
-        fc = export_from_db(args.county, args.strategy, args.limit)
+        ap.error("need --county <name> or --all")
 
-    out = args.out or os.path.join(os.path.dirname(__file__), "..", "app",
-                                   f"scored_{args.county.lower()}.geojson")
-    out = os.path.abspath(out)
-    with open(out, "w") as fh:
-        json.dump(fc, fh)
-    print(f"wrote {len(fc['features'])} scored parcels -> {out}")
+    for county in counties:
+        drops: dict = {}
+        try:
+            fc = (export_from_cad(county, args.strategy, args.limit, cad_dir, drops)
+                  if args.from_cad else
+                  export_from_db(county, args.strategy, args.limit))
+        except (FileNotFoundError, ValueError) as e:
+            print(f"  skip {county}: {e}", file=sys.stderr)
+            continue
+
+        key = dataset_key(county, args.strategy)
+        out = os.path.abspath(args.out) if (args.out and len(counties) == 1) \
+            else os.path.join(app_dir, f"scored_{key}.geojson")
+        with open(out, "w") as fh:
+            json.dump(fc, fh)
+        entry = manifest_entry(county, args.strategy, fc, is_provisional(county), drops=drops)
+        update_manifest(os.path.join(app_dir, "datasets.json"), entry)
+        rng = (f"{entry['score_min']}–{entry['score_max']}"
+               if entry["score_min"] is not None else "no scores")
+        print(f"  {county:12} {len(fc['features']):>5} parcels  score {rng}"
+              f"{'  (provisional)' if entry['provisional'] else ''}")
+        # explain a thin/empty result rather than leaving it a mystery
+        if drops and len(fc["features"]) < args.limit:
+            top = sorted(drops.items(), key=lambda kv: -kv[1])[:3]
+            print("               excluded: " +
+                  ", ".join(f"{k} × {v:,}" for k, v in top))
+
+    print(f"\nmanifest -> {os.path.join(app_dir, 'datasets.json')}")
 
 
 if __name__ == "__main__":

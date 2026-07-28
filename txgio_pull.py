@@ -116,7 +116,9 @@ def convert(gdb: str, county: str) -> dict:
     with fiona.open(gdb, layer=layer) as src:
         for f in src:
             p = f["properties"]
-            apn = p.get("GEO_ID") or p.get("Prop_ID") or p.get("PROP_ID")
+            apn = ((p.get("GEO_ID") or "").strip()          # some counties store ' ' here
+                   or str(p.get("Prop_ID") or "").strip()
+                   or str(p.get("PROP_ID") or "").strip())
             if not apn:
                 continue
             rec = {"_owner": p.get("OWNER_NAME"), "_situs": p.get("SITUS_ADDR")}

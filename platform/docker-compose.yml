@@ -20,9 +20,10 @@ services:
       - "5432:5432"
     volumes:
       - postgis-data:/var/lib/postgresql/data
-      # Everything in data/sql runs automatically, in filename order,
-      # the FIRST time the database is created (empty volume).
-      - ./data/sql:/docker-entrypoint-initdb.d
+      # The engine schema (db/schema.sql) is applied automatically the FIRST
+      # time the database is created (empty volume). The old data/sql/*.sql are
+      # kept for reference but superseded by the engine — see MERGE-PLAN.md.
+      - ./db:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-texas_land_gis}"]
       interval: 10s

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""
+Load cad_local/*.json (the engine's free per-county parcel data) into the PostGIS
+`parcels` table — the unified system of record.
+
+Workflow:
+    python3 txgio_pull.py Comal              # (repo root) fills cad_local/Comal.json
+    cd platform && docker compose up -d      # PostGIS up, schema applied
+    python3 etl/load_cad_local.py --county Comal      # this script
+
+Connection comes from env (same names as docker-compose / .env), defaulting to
+the local stack. Idempotent: re-loading a county upserts by APN.
+
+Needs: pip install psycopg2-binary   (only for the actual load; the transform
+below is pure-Python and unit-tested without a database).
+"""
+
+from __future__ import annotations
+import os, sys, json, glob, argparse
+
+
+# ---- pure transform (no DB, unit-tested) ------------------------------------
+
+COLUMNS = ("apn", "county", "lon", "lat", "gross_acres", "owner_name",
+           "owner_out_of_state", "owner_is_entity", "owner_occupied",
+           "tenure_years", "land_value")
+
+
+def record_to_row(county: str, apn: str, rec: dict) -> tuple:
+    """One cad_local record -> a row tuple in COLUMNS order. lon/lat may be None
+    (some parcels have no centroid) -> the row still loads, with NULL geometry."""
+    return (
+        str(apn), county,
+        rec.get("location.lon"), rec.get("location.lat"),
+        rec.get("parcel.gross_acres"),
+        rec.get("_owner"),
+        rec.get("ownership.owner_out_of_state"),
+        rec.get("ownership.owner_is_entity"),
+        rec.get("ownership.owner_occupied"),
+        rec.get("ownership.tenure_years"),
+        rec.get("parcel.land_value"),        # not in cad_local yet -> NULL
+    )
+
+
+def iter_rows(cad_dir: str, county: str | None = None):
+    """Yield (county, row-tuple) for every parcel in the requested county files."""
+    files = ([os.path.join(cad_dir, f"{county}.json")] if county
+             else [f for f in glob.glob(os.path.join(cad_dir, "*.json"))
+                   if not f.endswith(".example.json")])
+    for path in files:
+        cty = os.path.splitext(os.path.basename(path))[0]
+        try:
+            with open(path) as fh:
+                data = json.load(fh)
+        except (FileNotFoundError, ValueError) as e:
+            print(f"  skip {path}: {e}", file=sys.stderr)
+            continue
+        for apn, rec in data.items():
+            if isinstance(rec, dict):
+                yield cty, record_to_row(cty, apn, rec)
+
+
+# ---- DB load (psycopg2, imported lazily) ------------------------------------
+
+_INSERT = """
+INSERT INTO parcels
+  (apn, county, geom, gross_acres, owner_name,
+   owner_out_of_state, owner_is_entity, owner_occupied, tenure_years, land_value,
+   source, as_of, updated_at)
+VALUES %s
+ON CONFLICT (apn) DO UPDATE SET
+  county=EXCLUDED.county, geom=EXCLUDED.geom, gross_acres=EXCLUDED.gross_acres,
+  owner_name=EXCLUDED.owner_name, owner_out_of_state=EXCLUDED.owner_out_of_state,
+  owner_is_entity=EXCLUDED.owner_is_entity, owner_occupied=EXCLUDED.owner_occupied,
+  tenure_years=EXCLUDED.tenure_years, updated_at=NOW();
+"""
+
+# geometry built in-SQL from lon/lat; NULL lon/lat -> NULL geom.
+_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,"
+             "'txgio_stratmap', CURRENT_DATE, NOW())")
+
+
+def connect():
+    import psycopg2
+    return psycopg2.connect(
+        host=os.getenv("DB_HOST", "localhost"), port=os.getenv("DB_PORT", "5432"),
+        dbname=os.getenv("DB_NAME", os.getenv("POSTGRES_DB", "texas_land_gis")),
+        user=os.getenv("DB_USER", os.getenv("POSTGRES_USER", "postgres")),
+        password=os.getenv("DB_PASSWORD", os.getenv("POSTGRES_PASSWORD", "postgres")))
+
+
+def load(cad_dir: str, county: str | None, batch: int = 5000) -> int:
+    from psycopg2.extras import execute_values
+    conn = connect(); cur = conn.cursor()
+    n = 0; buf = []
+    for _, row in iter_rows(cad_dir, county):
+        buf.append(row)
+        if len(buf) >= batch:
+            execute_values(cur, _INSERT, buf, template=_TEMPLATE); conn.commit()
+            n += len(buf); buf = []; print(f"  loaded {n:,}", end="\r")
+    if buf:
+        execute_values(cur, _INSERT, buf, template=_TEMPLATE); conn.commit(); n += len(buf)
+    cur.close(); conn.close()
+    return n
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Load cad_local parcels into PostGIS.")
+    ap.add_argument("--county", help="one county (default: all cad_local files)")
+    ap.add_argument("--cad-dir", default=os.path.join(
+        os.path.dirname(__file__), "..", "..", "cad_local"))
+    args = ap.parse_args()
+    total = load(os.path.abspath(args.cad_dir), args.county)
+    print(f"\nloaded {total:,} parcels into `parcels`.")
+
+
+if __name__ == "__main__":
+    main()

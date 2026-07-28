@@ -224,9 +224,13 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
             out.append(GateResult("COMAL_WPAP_REQUIRED", True,
                                   "WPAP application required; final plat contingent on approval",
                                   curable=True))
+        # Maintained-road access is satisfied by frontage OR a recorded easement
+        # — the same definition of legal access the universal gate uses. A deep
+        # connector that confirms neither (frontage 0, no easement) still blocks.
+        comal_access = parcel.road_frontage_ft > 0 or parcel.recorded_access_easement
         out.append(GateResult("COMAL_ACCESS_FROM_MAINTAINED_ROAD",
-                              parcel.road_frontage_ft > 0,
-                              "" if parcel.road_frontage_ft > 0 else "no maintained road access",
+                              comal_access,
+                              "" if comal_access else "no maintained road access",
                               curable=True))
     return out
 

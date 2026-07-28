@@ -77,11 +77,23 @@ def download(url: str, dest: str):
 
 
 def centroid(geom):
-    """lon/lat centroid from a (Multi)Polygon's first exterior ring."""
-    c = geom["coordinates"]
-    ring = c[0][0] if geom["type"] == "MultiPolygon" else c[0]
-    xs = [p[0] for p in ring]; ys = [p[1] for p in ring]
-    return round(sum(xs) / len(xs), 6), round(sum(ys) / len(ys), 6)
+    """lon/lat centroid from a (Multi)Polygon's first exterior ring, or None."""
+    if not geom:
+        return None
+    c = geom.get("coordinates")
+    try:
+        if geom.get("type") == "MultiPolygon":
+            ring = c[0][0]
+        elif geom.get("type") == "Polygon":
+            ring = c[0]
+        else:
+            return None
+        if not ring:
+            return None
+        xs = [p[0] for p in ring]; ys = [p[1] for p in ring]
+        return round(sum(xs) / len(xs), 6), round(sum(ys) / len(ys), 6)
+    except (IndexError, TypeError, KeyError):
+        return None
 
 
 def tenure_years(date_acq):
@@ -121,9 +133,9 @@ def convert(gdb: str, county: str) -> dict:
             ty = tenure_years(p.get("DATE_ACQ"))
             if ty is not None:
                 rec["ownership.tenure_years"] = ty
-            if f.get("geometry"):
-                lon, lat = centroid(f["geometry"])
-                rec["location.lon"] = lon; rec["location.lat"] = lat
+            cen = centroid(f.get("geometry"))
+            if cen:
+                rec["location.lon"], rec["location.lat"] = cen
             out[str(apn)] = rec
             n += 1
     print(f"converted {n} parcels")

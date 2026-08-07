@@ -837,11 +837,53 @@ counties:
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/members/current-members/district-members/", as_of: "2026-07-21" }
   platting:
-    regulations_url: "https://www.burnetcountytexas.org/upload/page/0119/SUBDIVISION%20REGULATIONS-08082019.pdf"
-    document_title: "Burnet County Subdivision Regulations"
-    last_amended: { value: "2019-08-08", provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21", note: "Oldest current regulations in the set apart from Atascosa. Confirm no later amendment." } }
+    regulations_url: "https://burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF"
+    document_title: "Burnet County Subdivision and Development Regulations"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, subch. E"
+    last_amended:
+      value: "2011-01-11"
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF"
+        as_of: "2026-08-07"
+        note: >
+          The LIVE document carries only the original adopting order ("So be it ordered
+          this 11th day of January, 2011") and no later revision marker. The previously
+          recorded 2019-08-08 came from a filename on the county's old CMS; that URL now
+          404s and could not be re-verified. Value is the order date actually in the text;
+          status left UNVERIFIED because a later un-marked amendment cannot be ruled out.
+          MATERIAL, not BLOCKING — it does not gate scoring.
+    preliminary_plan_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF"
+        as_of: "2026-08-07"
+        note: >
+          Art. 2 §B — "A completed Preliminary Plat and application, with two copies,
+          must be on file in the Development Services Office and all fees paid thirty (30)
+          days prior to Preliminary Plat Hearing." Final Plat hearing is 14 days after the
+          Preliminary Plat hearing, and in no event more than 60 days from filing.
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-07-21" } }
-    separate_ossf_order: "Burnet County Regulations for On-Site Sewage Facilities — separate document, NOT YET RETRIEVED. Lot sizing lives here."
+    road_frontage_min_ft:
+      value: 50
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF"
+        as_of: "2026-08-07"
+        note: 'Art. 3 §C.1 — "Flag lots are generally prohibited. All lots require 50'' of road or street frontage."'
+    separate_ossf_order: >
+      Burnet County On-Site Sewage Facility Regulations exist as a separate document and are
+      incorporated by Art. 3 §D. CORRECTION (2026-08-07): lot sizing does NOT live only there.
+      The subdivision regulations themselves set the residential lot minimums at Art. 3 §C.2,
+      which adopts 30 TAC 285.4 verbatim — those are the values now recorded below. The
+      separate OSSF order is still worth retrieving for permit-level detail.
     enforcement_hook:
       value: >
         No septic system permit and no development permit shall be issued by the
@@ -859,12 +901,65 @@ counties:
     fees: "Application and inspection fees per Appendix C; may vary by number of lots, acreage, type/extent of street and drainage improvements, or other reasonable criteria. Payable at submission, before review."
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
   lot_size_rules:
-    - water_source: any
+    - water_source: public_water_ccn
       sewer_source: ossf_septic
+      measured_on: gross
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
-        provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21", note: "Subdivision regs LOCATED; lot sizing is in the separate Burnet County OSSF Regulations. Retrieve that document." }
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF"
+          as_of: "2026-08-07"
+          note: >
+            Art. 3 §C.2.b — subdivisions platted after Jan 1 1988 "served by a public water
+            supply but utilizing individual OSSF methods for sewage disposal, shall provide
+            for individual lots having surface areas of at least one-half acre, or shall have
+            a site-specific sewage disposal plan submitted by a registered professional
+            engineer or Registered Professional Sanitarian and approved by the Permitting
+            Authority." Burnet ADOPTS the 30 TAC 285.4 state floor rather than exceeding it —
+            unlike Comal, which doubles it. The engineered alternative can go below this, so
+            treat 0.5 ac as the by-right floor, not an absolute one.
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF"
+          as_of: "2026-08-07"
+          note: >
+            Art. 3 §C.2.c — where each lot maintains an individual water supply well and an
+            OSSF, "each lot in a subdivision shall contain not less than one acre, or shall
+            have site-specific planning materials prepared by a Registered Professional
+            Engineer or a Registered Professional Sanitarian and approved by the Permitting
+            Authority." Also requires a 100-ft sanitary control easement around the well
+            shown on the plat, inside which no subsurface sewerage may be built. Again the
+            bare state floor — Burnet is materially denser-by-right than Comal (5.01 ac).
+  fiscal_surety:
+    instruments: ["corporate surety bond"]
+    maintenance_bond_pct: 15
+    maintenance_term_months: 24
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: "https://burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF"
+      as_of: "2026-08-07"
+      note: >
+        Art. 3 §A.2 — a Maintenance Bond replaces the Construction Bond at release, "equal to
+        fifteen percent (15%) of the estimated cost of all construction based on the cost of
+        construction to minimum county standards", derived from an engineer's estimate, and
+        guarantees repair "for a period of two years from the date of" release.
+    engine_directive: >
+      Burnet's carrying cost is the 24-month maintenance tail at 15%, not a 12-month
+      construction clock like Comal's. Model it as a longer, smaller drag.
   gates:
     - gate_id: BURNET_UNRECORDED_SUBDIVISION_BLOCK
       description: "No septic or development permit issues for property in an unrecorded subdivision."
@@ -880,11 +975,14 @@ counties:
   underwriting_flags:
     - "Lake frontage drives outsized value premium; model surface-water access as its own sub-score component."
   completeness:
-    pct_verified: 63
-    blocking_unverified:
-      - "Burnet County OSSF Regulations (separate document)"
-      - "LCRA Highland Lakes overlay standards"
-    ready_to_score: false
+    pct_verified: 88
+    blocking_unverified: []
+    material_unverified:
+      - "LCRA Highland Lakes overlay standards (MATERIAL — flags, does not block)"
+      - "current amendment date (live doc shows only the 2011 adopting order)"
+      - "separate Burnet County OSSF order (permit-level detail; lot sizing verified without it)"
+    ready_to_score: true
+    verified_on: "2026-08-07"
 
 # ------------------------------------------------------------- GILLESPIE -----
 - fips: "48171"

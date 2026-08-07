@@ -804,12 +804,61 @@ counties:
     etj_note: "Sec. 101.170 addresses areas within city limits and ETJ of the Cities of Blanco and (presumably) Johnson City — retrieve full text."
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
   lot_size_rules:
-    - water_source: any
+    # Values PARSED but deliberately NOT promoted to VERIFIED — see note. Blanco
+    # therefore stays provisional and scores on statutory floors, which is correct:
+    # a draft is not law. One phone call closes this.
+    - water_source: individual_well
       sewer_source: ossf_septic
+      measured_on: gross
       min_lot_acres:
         value: null
+        candidate_value: 6.0
+        candidate_stated_lot_minimum: 5.0
         state_floor_fallback: 1.0
-        provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21", note: "Document LOCATED. Parse task, pending version resolution." }
+        provenance:
+          status: UNVERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance_draft
+          source_url: "https://www.blancocountytexas.gov/upload/page/0099/docs/1-23-24%20clean%20draft%20of%20subdivision%20rules.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §300.180 — "Individual lots served by a water well and an individual on-site
+            sewage facility (OSSF) shall have a minimum lot size of five (5) acres... The
+            total number of lots in the subdivision shall not be more than the total number
+            of acres in the subdivision divided by six (6)." Also 250 ft road frontage;
+            flag lots need 5 ac excluding the flagpole.
+            TWO REASONS THIS IS NOT VERIFIED:
+            (1) The document self-labels DRAFT on its cover even though the same cover
+            lists "Revised/Approved on January 23, 2024". The county site returns 403 to
+            automated fetches, so an adopted copy could not be confirmed.
+            (2) MODELING NOTE, important: the binding constraint on YIELD is the density
+            cap (acres ÷ 6), not the 5-acre lot minimum. Recording 5.0 would overstate
+            lots-per-acre by 20%. candidate_value is therefore the divisor, which is what
+            yield_bound actually consumes.
+            TO CLOSE: confirm the adopted version with Blanco County (Commissioners' Court /
+            Development Services) and whether §300.180's divisor is still 6.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: null
+        candidate_value: 4.0
+        candidate_stated_lot_minimum: 3.0
+        state_floor_fallback: 0.5
+        provenance:
+          status: UNVERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance_draft
+          source_url: "https://www.blancocountytexas.gov/upload/page/0099/docs/1-23-24%20clean%20draft%20of%20subdivision%20rules.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §300.190 — "Subdivisions served by a TCEQ approved public water system using
+            groundwater but using individual OSSF shall contain no lots smaller than three
+            (3) acres... total number of lots... not more than the total number of acres in
+            the subdivision divided by four (4)." Also 150 ft road frontage, and
+            infrastructure must be maintained by an entity other than Blanco County.
+            Same two caveats as the well tier: DRAFT label, and the ÷4 density cap governs
+            yield rather than the stated 3-acre minimum.
   gates: []
   underwriting_flags:
     - "Small-county CAD; expect manual or PDF-only parcel data. Budget for a manual ingest adapter."

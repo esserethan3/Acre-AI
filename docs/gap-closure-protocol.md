@@ -5,6 +5,29 @@
 
 ---
 
+## Field notes from the first two closures (2026-08-07)
+
+Four things that cost time on Burnet and Blanco and will repeat on the other ten:
+
+1. **The stored URL is probably dead.** Burnet migrated to CivicPlus; every
+   recorded Burnet URL 404s. Navigate the county site fresh rather than trusting
+   the stored `regulations_url` — and update it when you do.
+2. **Lot sizing may not be where the last note said it was.** Burnet's note sent
+   us to a separate OSSF order; the minimums were in the subdivision regulations
+   themselves (Art. 3 §C.2). Search the main document before chasing a second one.
+3. **Watch for a density cap that beats the lot minimum.** Blanco states a
+   5-acre minimum *and* caps total lots at acres ÷ 6. The divisor governs yield —
+   recording the stated minimum would overstate lots by 20%. `yield_bound`
+   consumes the divisor, so record that.
+4. **A draft is not law.** Blanco's current document self-labels DRAFT while its
+   cover lists an approval date. Values were parsed and recorded as
+   `candidate_value` with status UNVERIFIED, so the county correctly keeps
+   scoring on statutory floors until a human confirms. Never promote a draft.
+
+**The fastest close is a phone call.** Ask one question: *"Which document and
+revision date are the county's currently adopted subdivision regulations, and
+what is the minimum lot size for a lot on an individual well with septic?"*
+
 ## The structural insight
 
 Of 29 gaps, **22 are the same two questions asked of 11 different counties:**

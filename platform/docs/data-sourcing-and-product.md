@@ -76,9 +76,9 @@ legitimate, ownable product.
 | Owner, value, acreage, sale | County CAD roll (PIR) | free public |
 | Flood zone | FEMA NFHL — `landingest.py` (FemaNfhlConnector) | ✅ built |
 | Demographics / growth | Census ACS — `landingest.py` (CensusAcsConnector) + our projection | ✅ built + our model |
-| Mineral / lease context | Texas GLO — `connectors/glo_energy.py` | ✅ built |
+| Mineral / lease context | Texas GLO — `landingest.GloMineralConnector` (per parcel) + `platform/bulk/glo_energy_bulk.py` | ✅ built |
 | Vacancy / deliverability | License USPS (CASS/DPV) directly, or skip | licensable |
-| **Opportunity Score** | **Our model** (`scoring/`, `data/sql/02_scoring.sql`) | ✅ **our IP** |
+| **Opportunity Score** | **Our model** — the engine (`landscore.py`, `county_rules.yaml`) | ✅ **our IP** |
 
 Nearly everything useful is reproducible from primary sources we control. The
 one thing we never need to copy is `insite_score` — because our Opportunity

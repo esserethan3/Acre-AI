@@ -7,7 +7,7 @@ paid Regrid file.
 > `txgio_pull.py` (repo root) → `cad_local/*.json` → `platform/etl/`. The
 > scripts this page originally referenced (`scoring/score_parcels.py`,
 > `data/etl/`) were a second, competing implementation and have been removed —
-> see `MERGE-PLAN.md` and `platform/RUN.md`. The source background below is
+> see `docs/MERGE-PLAN.md` and `platform/RUN.md`. The source background below is
 > still accurate and worth reading.
 
 ## The source: TxGIO StratMap Land Parcels

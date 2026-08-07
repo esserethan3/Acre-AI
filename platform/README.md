@@ -55,7 +55,7 @@ this directory is its datastore and front-end.
 
 The `parcels` table is the system of record; `db/schema.sql` defines it and is
 applied automatically on first database start. The older `data/sql/*.sql` is
-kept for reference only and is no longer mounted — see `MERGE-PLAN.md`.
+kept for reference only and is no longer mounted — see `docs/MERGE-PLAN.md`.
 
 ## Quick start
 
@@ -118,21 +118,24 @@ Test the ETL transforms without a database or network: `python3 etl/test_etl.py`
 | Probate / tax sale / foreclosure notices | Distress signals |
 
 Texas county data is fragmented: some counties offer clean GIS downloads or
-ArcGIS REST services, others only PDFs or paid exports. The plan is
-reusable connectors for statewide sources and per-county adapters for the rest,
-with loaders living in `data/etl/`.
+ArcGIS REST services, others only PDFs or paid exports. The approach is reusable
+connectors for statewide sources (in the engine's `landingest.py`) and, for the
+rest, the free per-county StratMap download that `txgio_pull.py` handles.
 
-## Roadmap
+## Status
 
-- [ ] Load real parcel data (start with one county) into the `parcels` table
-- [ ] Wire the web map to live PostGIS data instead of in-browser demo parcels
-- [ ] Add ETL loaders in `data/etl/` for TNRIS, FEMA, TxDOT, distress signals
-- [ ] Schedule the weekly scoring refresh
+- [x] Real parcel data in the `parcels` table — 1.2M parcels, 14 counties
+- [x] The map reads engine-scored parcels (no demo data anywhere)
+- [x] ETL: load → score → export, with offline tests (`etl/test_etl.py`)
+- [ ] Schedule a periodic scoring refresh
+- [ ] Address → scorecard search in the map
 
 ## Notes
 
-- The web map currently generates 100 random demo parcels in the browser so you
-  can see the UI working before real data is connected. Replace
-  `generateSampleData()` in `app/index.html` with a `fetch()` to your data
-  once it's being served from the database.
+- The map is **self-contained**: MapLibre is vendored in `app/vendor/`, and the
+  basemap is declared inline rather than fetched as a remote style. If the basemap
+  tiles are unreachable the parcels still render on a blank ground — the tool
+  degrades, it doesn't disappear.
+- Nothing in the map is generated or sampled. Every parcel shown is engine output
+  written by `etl/export_scored.py`.
 - `.env` is git-ignored on purpose — never commit real passwords or API keys.

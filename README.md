@@ -1,149 +1,154 @@
-# Hill Country Land Intelligence
+# Acre-AI — Texas land acquisition intelligence
 
-A parcel-scoring and subdivision-feasibility engine for a 13-county Austin /
-Hill Country / South Central Texas corridor: **Travis, Hays, Comal, Kendall,
-Blanco, Burnet, Gillespie, Bandera, Real, Medina, Atascosa, Williamson,
-Guadalupe.**
+A parcel-scoring engine for Texas land: it reads **1.2 million parcels** from free
+public records, disqualifies the ones that legally cannot work, ranks what
+survives 0–100, and shows the result on a map.
 
-It locates and ranks land by what it would actually take to develop or hold —
-water permitting, lot-size floors, legal access, cost to build, and whether a
-deal pencils in a non-disclosure state — and emits a **0–100 score** only for
-parcels where every blocking gate clears. The architecture is *gate-then-score*:
-the engine refuses to score rather than guess.
+The architecture is **gate-then-score**. Hard binary gates — water permitting,
+legal access, floodplain dominance, lot-size floors — run *before* any score is
+emitted. A parcel that fails a gate gets no score at all, not a mediocre one.
 
----
-
-## See the work — the site
-
-**`hill_country_dashboard.html`** is the visual. One self-contained file: no
-server, no build, no external dependencies (fonts are embedded, so it renders
-the same offline and online). It works in light "plat sheet" and dark
-"blueprint" themes — it follows your system setting, and the **Theme** button in
-the footer flips it.
-
-- **Open locally:** double-click the file, or `open hill_country_dashboard.html`.
-- **Hosted version (view from anywhere):**
-  https://claude.ai/code/artifact/ba792854-c48d-4d0e-9843-64205a462296
-
-Every number on the sheet is pulled **live from the models** below — the code
-was run and its output dumped, not transcribed. The dashboard is a view, not a
-copy; regenerate it by rerunning the pipeline.
-
-**`parcel_scorecards.html`** — the newer view: four real parcels scored end to end,
-with a *Live data* panel on each card tracing every attribute to its source (FEMA
-flood, PUC water CCN, OSRM routing, county appraisal). Regenerate with
-`python3 build_scorecards.py` then rebuild the page.
-
-The sheet reads top to bottom: the headline finding, county readiness, the
-scored parcels, whether each deal pencils, what drives cost, location, what
-remains, and the code pipeline itself.
+The second principle matters as much: **unknown stays unknown.** Every fact
+carries provenance and a confidence value, and missing data widens the
+confidence band instead of quietly scoring as a guess. A parcel scored 57 (56–58)
+and one scored 55 (7–87) are telling you very different things.
 
 ---
 
-## The code, and how it chains
+## Two halves, one system
 
-The pipeline runs left to right. Each file consumes the one before it.
+| | | |
+|---|---|---|
+| **The engine** | repo root | The brain: gates, six sub-scores, confidence bands, connectors. Python 3, stdlib + PyYAML. |
+| **The platform** | [`platform/`](platform/) | The body: PostGIS datastore, ETL, and the MapLibre map. |
 
 ```
-county_rules.yaml ─→ landspec ─→ landcost ─→ landfinance ─→ landscore ─→ dashboard
-                        │            │            │             │
-                     (gates)    (cost stack)  (uses cost)  (uses landlocation)
+txgio_pull.py ─→ cad_local/*.json ─→ [load_cad_local] ─→ parcels ─┐
+                                                                  │
+county_rules.yaml ─→ landspec (gates) ─→ landscore (six sub-scores)┤
+                          │                      │                 │
+                    landcost/landfinance   landlocation     [score_to_db]
+                                                                  ↓
+                                                           parcel_scores
+                                                                  ↓
+                                                      [export_scored] ─→ the map
 ```
 
-### Data + contract
-- **`county_rules.yaml`** — the ruleset. 13 counties, every fact carrying
-  provenance (status, severity, source URL, TTL). Primary county ordinances,
-  live groundwater-district status, and the extracted road standards, fee
-  schedules, and testing requirements that drive cost. This is the moat.
-- **`county_rules.schema.json`** — the JSON Schema the YAML validates against.
-  Defines the gate-then-score contract and the provenance discipline.
+## Quick start
 
-### Models — Python 3, only dependency is PyYAML
-- **`landspec.py`** — loader, validator, gate evaluator. Ages every fact against
-  its TTL, recomputes readiness from provenance rather than trusting a stored
-  flag, runs universal + county gates. Refuses to score incomplete counties.
-  Run: `python3 landspec.py county_rules.yaml`
-- **`landcost.py`** — horizontal development cost stack, built from each county's
-  own road cross-sections, fees, and surety terms, plus a sensitivity pass that
-  ranks which unit-cost assumptions actually matter. Run: `python3 landcost.py`
-- **`landfinance.py`** — the financial sub-score, inverted for a non-disclosure
-  state. Computes the price a lot **must** fetch to clear target margin, then
-  checks it against observed asking bands. Run: `python3 landfinance.py`
-- **`landlocation.py`** — location sub-score. Gravity accessibility over 15 real
-  job centers with per-county terrain-friction multipliers.
-  Run: `python3 landlocation.py`
-- **`landscore.py`** — composes the six sub-scores into a 0–100, weighted by
-  strategy profile, with confidence bands. Run: `python3 landscore.py`
-- **`landingest.py`** — the connector layer. Turns a parcel reference into a
-  populated parcel with per-field provenance. Live connectors: FEMA flood
-  (floodplain %), USGS 3DEP slope (terrain deduction), PUC/TCEQ water CCN
-  (public-water vs. well), OSRM drive-time routing (real isochrones to 15 job
-  centers), school district + TEA rating, FCC broadband availability, and county
-  CAD (Travis/Hays/Williamson live + a free-download path for the rest). Run:
-  `python3 landingest.py`
-- **`landfeeds.py`** — the live-feed layer. Polls public drought / Edwards
-  critical-period stages into a `feed_state.json` overlay that merges onto the
-  spec in memory, so the curated YAML stays pristine. The Edwards Aquifer feed is
-  live across five counties. Run: `python3 landfeeds.py --write`
-- **`score_parcel.py`** — the product front door. Scores one real parcel from a
-  JSON file: gates, six sub-scores, composite + band, and the source of every
-  attribute used. Run: `python3 score_parcel.py` (built-in example).
-- **`landbacktest.py`** — does the score mean anything? Self-consistency checks
-  (a better input must never score worse — runs today as a regression test) plus a
-  calibration scaffold that compares engine scores to broker-verified verdicts once
-  those exist. Run: `python3 landbacktest.py`
-- **`txgio_pull.py`** — download a county's parcels (owner, acreage, deed date,
-  centroid) free from the TxGIO DataHub straight into `cad_local/`. Any Texas
-  county, no license. Needs `pip install fiona`. Run: `python3 txgio_pull.py Comal`
-- **`cad_local/`** — bring-your-own CAD data for counties with no public endpoint;
-  populated by `txgio_pull.py` or by hand. See `cad_local/README.md`.
+**See the map with no database and no Docker** — this works from a fresh clone,
+because 15 scored datasets are checked in:
 
-### Generated view + working docs
-- **`dashboard_data.json`** — model output the dashboard reads.
-- **`ROADMAP.md`** — the prioritized path from engine to sellable product; the
-  source of truth for what gets built next.
-- **`AUTONOMY.md`** — how the build proceeds without sign-off on every step, and
-  the bright lines that always require yours.
-- **`gap_closure_protocol.md`** — how to close the remaining data gaps.
-- **`CONTINUE_HERE.md`** — a cold-start brief so any fresh session picks up here.
+```bash
+python3 -m http.server -d platform/app 8080     # then open localhost:8080
+```
 
-### Run it
+**Score one parcel end to end:**
+
 ```bash
 pip install pyyaml
-python3 landspec.py county_rules.yaml    # health + readiness
-python3 landscore.py                     # composite 0–100 scores
+python3 score_parcel.py            # gates, six sub-scores, band, every source
 ```
 
----
+**Pull and score a whole county for free:**
 
-## Where the project stands
+```bash
+pip install fiona
+python3 txgio_pull.py Burnet                            # → cad_local/Burnet.json
+python3 platform/etl/export_scored.py --county Burnet --from-cad
+```
 
-- 13 counties mapped; **101 of 126 facts verified** against primary sources
-- **2 counties ready to score today** (Travis 71, Comal 61); 11 have their
-  primary document located, so the rest is parsing, not hunting
-- **1 of the tested develop-and-sell deals pencils** on current evidence
-- 16 live-feed scraper targets defined (no public APIs exist for any of them)
+The full stack (PostGIS + map, 100k+ parcels a county) is in
+**[platform/RUN.md](platform/RUN.md)**.
 
-## Three findings that outlast any single parcel
+## How the score works
 
-1. **Five acres is the corridor's structural planning unit.** It traces to the
-   Model Subdivision Rules (31 TAC ch. 364). Every lot-size threshold sits on
+Six sub-scores, each 0–100 with its own confidence, weighted by the strategy you
+pick (subdivide / land bank / recreational / ag split):
+
+| Sub-score | Asks |
+|---|---|
+| **water** | Can you legally get water, and is the source stressed? |
+| **physical** | Is the dirt buildable — flood, slope, frontage, minerals? |
+| **entitlement** | How much regulatory friction to develop? |
+| **financial** | Does the yield support the economics? |
+| **location** | Access to jobs, schools, connectivity? |
+| **acquisition** | How likely is this parcel to become *available*? |
+
+Full detail — including why "no groundwater district" is not water availability,
+and how distress signals are quarantined — is in **[ENGINE.md](ENGINE.md)**.
+
+## The code
+
+**Engine (root)** — `county_rules.yaml` is the ruleset and the moat: every fact
+carries status, severity, source URL, and TTL.
+
+| File | Does |
+|---|---|
+| `landspec.py` | Loader, validator, gate evaluator. Ages facts against TTL; recomputes readiness from provenance rather than trusting a stored flag. |
+| `landscore.py` | Composes six sub-scores into 0–100 by strategy, with confidence bands. |
+| `landcost.py` / `landfinance.py` | Development cost stack; the price a lot *must* fetch to clear margin (a non-disclosure state inverts the usual math). |
+| `landlocation.py` | Gravity accessibility over 15 job centers with per-county terrain friction. |
+| `landingest.py` | The connector layer — parcel reference → populated parcel with per-field provenance. `python3 landingest.py` prints the registry. |
+| `landfeeds.py` | Live drought / Edwards critical-period stages, overlaid in memory so the curated YAML stays pristine. |
+| `score_parcel.py` | Front door: score one parcel, showing the source of every attribute. |
+| `landbacktest.py` | Regression suite (15 checks) + calibration scaffold awaiting broker verdicts. |
+| `txgio_pull.py` | Any Texas county's parcels, free, from TxGIO StratMap. |
+
+**Platform** — see [platform/README.md](platform/README.md).
+
+## Where this actually stands
+
+Honest state, because the confidence bands only mean something if the summary is
+honest too:
+
+- **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
+- **2 counties score against verified ordinance specs** (Travis, Comal). The
+  other 12 fall back to statutory floors only and are labeled **provisional** —
+  their bands run ±40 points. Verifying those specs is the highest-value work
+  left, and it is research, not engineering: see
+  [docs/gap-closure-protocol.md](docs/gap-closure-protocol.md).
+- **Hays returns 0 parcels** — all 115,534 excluded by a verified groundwater
+  permit moratorium. That is a correct answer, not a gap.
+- **The bulk pass scores from stored attributes only**, so flood, slope, and
+  mineral status are unknown for most parcels and the bands say so. The deep
+  per-parcel pass (live connectors) is what narrows them.
+- **Calibration has not happened.** `landbacktest.py` checks the engine is
+  self-consistent; nothing yet checks it against a broker's read of the same
+  parcel. Until that exists, treat scores as triage, never as a bid.
+
+### Three findings that outlast any single parcel
+
+1. **Five acres is the corridor's structural planning unit** — it traces to the
+   Model Subdivision Rules (31 TAC ch. 364), and every lot-size threshold sits on
    one side of that line or reacts to it.
 2. **No groundwater district is not water availability.** Williamson has no GCD,
    so a naive model scores it highest on water. That is backwards — it is
    unmanaged and unmeasured on the same stressed Trinity that is failing in Hays.
 3. **Development cost dominates land cost, and per-lot costs do not scale.** Land
-   was 14% of the tested Comal deal. Tripling project size barely moved cost per
+   was 14% of the tested Comal deal; tripling project size barely moved cost per
    lot, because wells and septic are per lot, not per project.
 
-## Two honest limits, kept visible
+### Limits kept visible
 
-- **The price bands are the weakest input** — asking-price observations, not
-  closed sales, at 0.20–0.45 confidence. The pencil / no-pencil verdicts are only
-  as good as those bands.
-- **Everything is planning-level, −20% / +35%.** Built to rank parcels and kill
-  bad ones, not to bid. The highest-value next step is two phone calls — a well
-  driller and a land broker — not more code.
+- **Price bands are the weakest input** — asking observations, not closed sales,
+  at 0.20–0.45 confidence. Every pencil / no-pencil verdict inherits that.
+- **Planning-level, −20% / +35%.** Built to rank parcels and kill bad ones, not
+  to bid.
+- **The GLO mineral connector sees state-owned minerals only.** A "no lease"
+  result means no *state* lease of record — privately severed minerals live in
+  county clerk records.
+
+## Docs
+
+| | |
+|---|---|
+| [ENGINE.md](ENGINE.md) | How scoring works, and what a bid-grade engine still needs |
+| [ROADMAP.md](ROADMAP.md) | What gets built next, in priority order |
+| [platform/RUN.md](platform/RUN.md) | Running the full stack end to end |
+| [docs/AUTONOMY.md](docs/AUTONOMY.md) | How the build proceeds without sign-off on every step |
+| [docs/gap-closure-protocol.md](docs/gap-closure-protocol.md) | Closing the county-spec gaps |
+| [docs/MERGE-PLAN.md](docs/MERGE-PLAN.md) | How the engine and platform branches were reconciled |
 
 Nothing here is legal or financial advice. Before capital moves, the statutory
 items flagged in the spec need review by a Texas land-use attorney.

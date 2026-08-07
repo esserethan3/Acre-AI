@@ -35,6 +35,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
+from landspec import attenuate
+
 
 # --------------------------------------------------------------- geography ---
 # (lat, lon, relative employment weight). Coordinates are real. Weights are
@@ -190,7 +192,7 @@ def score_location_full(county: dict, loc: LocationInputs):
         drivers.append("real isochrone drive times supplied")
     elif loc.lat is not None and loc.lon is not None:
         minutes = estimate_minutes(name, loc.lat, loc.lon)
-        conf = min(conf, 0.62)
+        conf = attenuate(conf, 0.62)
         f = TERRAIN_FRICTION.get(name, DEFAULT_FRICTION)
         pens.append(f"drive times ESTIMATED (haversine x {f} terrain friction), not routed")
     else:
@@ -229,7 +231,7 @@ def score_location_full(county: dict, loc: LocationInputs):
         tag = f"{loc.school_district or 'district'} TEA rating {loc.school_rating}"
         (drivers if pts >= 0 else pens).append(tag)
     else:
-        conf = min(conf, 0.78)
+        conf = attenuate(conf, 0.78)
         pens.append("no TEA school rating wired")
 
     if loc.broadband_100_20_available is True:
@@ -237,7 +239,7 @@ def score_location_full(county: dict, loc: LocationInputs):
     elif loc.broadband_100_20_available is False:
         delta -= 9; pens.append("no 100/20 broadband — material for exurban buyers")
     else:
-        conf = min(conf, 0.88)
+        conf = attenuate(conf, 0.88)
 
     if loc.on_growth_corridor:
         delta += 7; drivers.append("on a primary growth corridor")
@@ -253,7 +255,7 @@ def score_location_full(county: dict, loc: LocationInputs):
     # weights and the confidence trim when it's missing.
     mhv = loc.median_home_value
     if mhv is None:
-        conf = min(conf, 0.92)
+        conf = attenuate(conf, 0.92)
     elif mhv >= 500_000:
         delta += 6; drivers.append(f"area median home ${mhv:,.0f} — supports premium lots")
     elif mhv >= 300_000:

@@ -116,6 +116,9 @@ PostGIS  ← system of record: parcels + enrichments + scores
 
 ## 6. Migration sequence (phased, low-risk, reversible)
 
+> **Status: Phases 0–4 done** (on `claude/real-estate-scoring-platform-ncahlg`).
+> Phase 5 (unify docs, PR to `main`, retire the feature branches) is what's left.
+
 - **Phase 0 — Integration branch.** Cut `claude/merge-engine-platform` off Branch E. Bring
   Branch P's files in under non-colliding paths (`platform/`, `connectors/`, `db/`). Nothing
   overwrites E yet. Commit. *(Both originals stay intact on their branches.)*
@@ -135,19 +138,40 @@ PostGIS  ← system of record: parcels + enrichments + scores
 
 ## 7. What gets dropped (honestly)
 
-- P's `stratmap_to_csv.py` and `fema_flood.py` (E's are deeper/verified) — logic reviewed
-  first in case P handles an edge case E doesn't.
-- P's `03_sample_data.sql` (we have 1.2M real parcels).
-- P's standalone 5-component CSV scorer stays as an optional "quick mode," but the PostGIS
-  scoring function is replaced by the real engine (or a thin view over it).
+Done in Phase 4, after reading each file rather than deleting on sight:
 
-## 8. Decisions still needed from you
+- `stratmap_to_csv.py`, `fema_flood.py`, `census_acs.py`, `enrich_parcels.py` — duplicates of
+  `txgio_pull.py` / the engine's connectors. Removed.
+- `score_parcels.py` — the competing 5-component scorer. Removed (see decision 2).
+- `data/sql/01_schema.sql`, `02_scoring.sql`, `data/etl/load_parcels.py` — the old
+  `geoid`/EPSG:4269 schema and its loader, superseded by `db/schema.sql` + `etl/`. Removed.
+- `03_sample_data.sql`, `index.sample.html` — sample dots (removed in Phase 3).
+
+**Kept, because they are not duplicates** — both solve the problem that the bulk pass cannot
+make a network call per parcel, so they moved to `platform/bulk/` rather than being deleted:
+
+- `enrich_batch.py` → `bulk/census_growth_batch.py` — a whole county's Census enrichment in
+  ~4 calls plus a local tract join, instead of one call per parcel.
+- `glo_energy.py` → `bulk/glo_energy_bulk.py` — whole-layer GLO lease downloads. The engine's
+  new `GloMineralConnector` answers the per-parcel question; this one pre-computes an overlay.
+
+## 8. Decisions
+
+**Resolved in Phase 4:**
+
+2. ~~**Quick scorer**~~ — **resolved by building a better version of it.** Phase 3 gave the
+   *real* engine a no-database path (`export_scored.py --from-cad`), so the "quick mode" need
+   is met with gates, confidence bands, and provenance instead of a second 5-component model.
+   P's `score_parcels.py` was therefore deleted rather than kept: two scorers in one repo
+   eventually score the same parcel twice and disagree.
+3. ~~**Lens vs strategy names**~~ — **both.** The engine's key stays the identifier everywhere
+   (files, DB rows, CLI); friendly labels (Subdivide / Land bank / Recreational / Ag split) are
+   display-only, in `export_scored.STRATEGY_LABELS`. One vocabulary in the data, readable names
+   in the UI.
+
+**Still needed from you:**
 
 1. **Map hosting:** local Docker only, or also a deployable/shareable version later?
-2. **Quick scorer:** keep P's dependency-free CSV scorer as a "no-database quick mode," or go
-   all-in on the PostGIS engine?
-3. **Lens vs strategy names:** keep P's names (balanced/subdivide/landbank/flip) or E's
-   (develop_and_sell / hold_and_entitle / recreational_hold / ag_exempt_split)?
 4. **StagTech repo:** the transcript cloned `StagTechSolutions/texas-land-acquisition-gis-mvp`
    on your PC. Is that dead now that Acre-AI is home, or does it need to stay in sync?
 

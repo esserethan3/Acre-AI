@@ -457,6 +457,112 @@ class BroadbandConnector(Connector):
         return {}
 
 
+class GloMineralConnector(Connector):
+    """Active oil & gas / hard-mineral leases over the parcel, from the Texas GLO
+    Energy Resources service — real, free, keyless.
+
+    Texas splits surface from minerals and the mineral estate is dominant, so a
+    live lease is a surface-disturbance risk the buyer inherits. This asks the
+    narrow question the physical sub-score needs — *is there an active lease over
+    this point* — rather than downloading a county's leases in bulk.
+
+    Coverage caveat, stated honestly: GLO tracks leases on state-owned mineral
+    interests (PSF/permanent school fund lands, riverbeds, submerged tracts). A
+    *false* here means "no state lease of record over this point", NOT "minerals
+    are clear" — privately severed minerals live in the county clerk's records
+    (see CountyClerkConnector). Confidence is set accordingly."""
+    name = "glo_minerals"
+    source = "Texas GLO Energy Resources MapServer (layers 1 Oil & Gas, 6 Hard Mineral)"
+    fills = ("parcel.mineral_lease_active",)
+    BASE = ("https://gisweb.glo.texas.gov/arcgis/rest/services/Rebuild/"
+            "EnergyResources/MapServer")
+    LAYERS = (1, 6)                       # active O&G leases; active hard-mineral leases
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        hits, checked = 0, 0
+        for layer in self.LAYERS:
+            d = _http_get_json(f"{self.BASE}/{layer}/query", {
+                "geometry": f"{ref.lon},{ref.lat}", "geometryType": "esriGeometryPoint",
+                "inSR": "4326", "spatialRel": "esriSpatialRelIntersects",
+                "returnCountOnly": "true", "f": "json"})
+            if d is None or "count" not in d:
+                continue                   # layer unreachable -> don't fabricate a negative
+            checked += 1
+            hits += int(d["count"])
+        if not checked:
+            return {}                      # nothing answered: stay unknown
+        # A hit is definitive; a miss only covers the layers that actually answered,
+        # and only state-owned minerals at that.
+        conf = 0.9 if hits else (0.55 if checked == len(self.LAYERS) else 0.4)
+        return {"parcel.mineral_lease_active": FieldValue(
+            hits > 0, self.source + f" [{checked}/{len(self.LAYERS)} layers]",
+            date.today().isoformat(), conf)}
+
+
+class CensusAcsConnector(Connector):
+    """Tract-level market context from the Census ACS 5-year tables.
+
+    Resolves the parcel's census tract from its coordinate, then reads median home
+    value: the number that answers "what can a finished lot sell for around here".
+    Tract medians are a coarse proxy for a rural parcel, so confidence stays
+    moderate — it informs the location read, it does not drive underwriting.
+
+    KEY REQUIRED. The ACS API used to answer keyless for light use and no longer
+    does — it returns a "Missing Key" HTML page (verified 2026-08-07). A key is
+    free and instant: https://api.census.gov/data/key_signup.html. Set
+    CENSUS_API_KEY (or pass api_key=). Without one this reports itself
+    unavailable rather than silently filling nothing — the geocoding half still
+    works, but there is no point spending the call."""
+    name = "census_acs"
+    source = "US Census Geocoder + ACS 5-year (B25077_001E median home value)"
+    fills = ("location.median_home_value",)
+    GEO = "https://geocoding.geo.census.gov/geocoder/geographies/coordinates"
+    ACS = "https://api.census.gov/data/2022/acs/acs5"
+
+    def __init__(self, api_key: str | None = None):
+        self.api_key = api_key or os.environ.get("CENSUS_API_KEY")
+
+    def available(self) -> bool:
+        return bool(self.api_key)
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None or not self.api_key:
+            return {}
+        d = _http_get_json(self.GEO, {"x": ref.lon, "y": ref.lat,
+                                      "benchmark": "Public_AR_Current",
+                                      "vintage": "Current_Current", "format": "json"})
+        geos = (((d or {}).get("result") or {}).get("geographies") or {})
+        # The current vintage answers with "2020 Census Blocks", not "Census
+        # Tracts" — and a block record already carries its tract. Take whichever
+        # layer is present rather than depending on one label.
+        rec = next((g[0] for key, g in geos.items()
+                    if g and ("Census Tract" in key or "Census Block" in key)), None)
+        if not rec:
+            return {}
+        state, county, tract = rec.get("STATE"), rec.get("COUNTY"), rec.get("TRACT")
+        if not all((state, county, tract)):
+            return {}
+        rows = _http_get_json(self.ACS, {"get": "B25077_001E", "for": f"tract:{tract}",
+                                         "in": f"state:{state} county:{county}",
+                                         "key": self.api_key})
+        if not isinstance(rows, list) or len(rows) < 2:
+            return {}
+        try:
+            val = float(dict(zip(rows[0], rows[1]))["B25077_001E"])
+        except (KeyError, TypeError, ValueError):
+            return {}
+        if val < 0:                        # Census encodes "no data" as a negative
+            return {}
+        return {"location.median_home_value": FieldValue(
+            round(val), f"ACS 5-yr tract {state}{county}{tract}",
+            date.today().isoformat(), 0.75)}
+
+
 class CountyCadConnector(Connector):
     """County Central Appraisal District parcel + owner records. The workhorse of
     the ownership stack: acreage, ag exemption, owner mailing address (absentee /
@@ -650,6 +756,7 @@ class TaxCollectorConnector(Connector):
 # time so a human observation always wins a tie.
 DECLARED = [FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
             OsrmDriveTimeConnector(), SchoolRatingConnector(), BroadbandConnector(),
+            GloMineralConnector(), CensusAcsConnector(),
             CountyCadConnector(), LocalCadConnector(),
             CountyClerkConnector(), TaxCollectorConnector()]
 

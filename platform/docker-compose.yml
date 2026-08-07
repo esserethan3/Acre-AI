@@ -21,8 +21,9 @@ services:
     volumes:
       - postgis-data:/var/lib/postgresql/data
       # The engine schema (db/schema.sql) is applied automatically the FIRST
-      # time the database is created (empty volume). The old data/sql/*.sql are
-      # kept for reference but superseded by the engine — see MERGE-PLAN.md.
+      # time the database is created (empty volume). Keep db/ to schema files
+      # that SHOULD auto-run — anything else here executes at init too.
+      # (The Source Registry scaffold lives in scaffold/ for exactly that reason.)
       - ./db:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-texas_land_gis}"]

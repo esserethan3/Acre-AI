@@ -6,11 +6,11 @@
   "kind": "bulk",
   "label": "Atascosa County \u2014 Subdivide",
   "count": 400,
-  "score_min": 59.0,
-  "score_max": 60.6,
+  "score_min": 59.5,
+  "score_max": 61.3,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  },
  {
@@ -179,11 +179,11 @@
   "kind": "bulk",
   "label": "Real County \u2014 Subdivide",
   "count": 400,
-  "score_min": 43.1,
-  "score_max": 44.7,
+  "score_min": 41.3,
+  "score_max": 42.9,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  },
  {
@@ -212,11 +212,11 @@
   "kind": "bulk",
   "label": "Williamson County \u2014 Subdivide",
   "count": 400,
-  "score_min": 60.3,
-  "score_max": 60.8,
+  "score_min": 58.5,
+  "score_max": 59.0,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  }
 ]

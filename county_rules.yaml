@@ -1293,12 +1293,87 @@ counties:
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
   platting:
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-07-21" } }
-    provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21",
-                  note: "Real County may have minimal or no adopted subdivision regulations beyond statutory Ch. 232 minimums. VERIFY — a county with thin regs is either an opportunity or a sign the market isn't there." }
+    regulations_url: "https://www.co.real.tx.us/upload/page/0256/real_county_subdivision_rules_and_regulations_12_09_2024.pdf"
+    document_title: "Real County, Texas, Subdivision Rules and Regulations"
+    last_amended:
+      value: "2024-12-09"
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.co.real.tx.us/upload/page/0256/real_county_subdivision_rules_and_regulations_12_09_2024.pdf"
+        as_of: "2026-08-07"
+        note: >
+          Cover: "Effective as of The 9th day of DECEMBER, 2024 — Approved and Adopted by
+          REAL County Commissioners Court On this 9TH day of DECEMBER, 2024", signed by
+          County Judge Bella A. Rubio.
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: "https://www.co.real.tx.us/upload/page/0256/real_county_subdivision_rules_and_regulations_12_09_2024.pdf"
+      as_of: "2026-08-07"
+      note: >
+        HYPOTHESIS DISPROVED 2026-08-07. The prior note read: "Real County may have minimal
+        or no adopted subdivision regulations beyond statutory Ch. 232 minimums." It has a
+        full 113-page adopted code effective 2024-12-09 — one of the NEWEST in the corridor
+        and among the most restrictive (10 acres for a well+OSSF lot, matching Bandera and
+        Kendall). The "thin regs = opportunity" read was exactly backwards. Article Eight is
+        near-identical in structure and wording to Bandera's, which suggests a shared
+        drafting template across the western Hill Country — useful when approaching the
+        remaining small counties.
   lot_size_rules:
-    - water_source: any
+    - water_source: individual_well
       sewer_source: ossf_septic
-      min_lot_acres: { value: null, provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21" } }
+      measured_on: gross
+      min_lot_acres:
+        value: 10.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.real.tx.us/upload/page/0256/real_county_subdivision_rules_and_regulations_12_09_2024.pdf"
+          as_of: "2026-08-07"
+          note: >
+            Art. 8 §8.1.1 — "Any Subdivision Lot which is served by both an individual water
+            supply well and an individual on-site sewage system (OSSF) shall have a minimum
+            Lot size of ten acres", 200 ft road frontage. Checked for a density divisor:
+            none. §8.1.2 gives one acre with public water + OSSF and §8.1.3 one half acre
+            with public water + public sewer (recorded below). §8.1.5 allows an undersized
+            lot ONLY for exclusively commercial use, case by case before Commissioners Court
+            — not a residential yield lever.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.real.tx.us/upload/page/0256/real_county_subdivision_rules_and_regulations_12_09_2024.pdf"
+          as_of: "2026-08-07"
+          note: >
+            Art. 8 §8.1.2 — "Lots served by a public water supply and having an individual
+            on-site sewage facility (OSSF) shall have a minimum Lot size of one acre",
+            150 ft frontage.
+    - water_source: public_water_ccn
+      sewer_source: public_sewer
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.real.tx.us/upload/page/0256/real_county_subdivision_rules_and_regulations_12_09_2024.pdf"
+          as_of: "2026-08-07"
+          note: >
+            Art. 8 §8.1.3 — "Lots served by a public water supply and by a public sewage
+            disposal system shall have a minimum Lot size of one half acre", 100 ft frontage.
   gates: []
   underwriting_flags:
     - "STRATEGY MISMATCH WARNING: Real County population is very small and remote from any job center. Frio/Nueces river frontage drives recreational value, but there is effectively no finished-lot subdivision market. Score this county under 'recreational_hold' strategy weights only; suppress 'develop_and_sell_lots' entirely."
@@ -1605,9 +1680,29 @@ counties:
       live_feed: { url: "https://www.edwardsaquifer.org/", parser_id: eaa_cpm_v1 }
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: statute, as_of: "2026-07-21" }
   platting:
-    regulations_url: "https://www.atascosacounty.texas.gov/upload/page/5344/docs/Ordinances/atascosa%20county%20subdivision%20regulations_2011.pdf"
+    regulations_url: "https://co.atascosa.tx.us/wp-content/uploads/2026/01/2025-Atascosa-County-Subdivision-Regulations-1.pdf"
     division_registration_url: "https://co.atascosa.tx.us/wp-content/uploads/2026/01/Registration-for-Division-of-Land.pdf"
-    document_title: "Atascosa County Subdivision Regulations (2011) + Registration for Division of Land (adopted 6/27/2022)"
+    document_title: "Atascosa County Subdivision Regulations (current edition, revised 2024-08-26) + Registration for Division of Land (adopted 6/27/2022)"
+    url_error_note: >
+      CORRECTED 2026-08-07. The previously recorded 2011 PDF now 404s, and it was in any
+      case superseded: the county publishes a current edition whose Record of Changes runs
+      through 2023-10-10 with a 2024-08-26 revision marker. The AGE WARNING attached to the
+      old lot-size note is therefore resolved — these rules are current, not 2011-vintage.
+    preliminary_plat_required:
+      value: false
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://co.atascosa.tx.us/wp-content/uploads/2026/01/2025-Atascosa-County-Subdivision-Regulations-1.pdf"
+        as_of: "2026-08-07"
+        note: >
+          Record of Changes entry 004 (approved 2022-03-14) — "Updating the
+          Application/Checklist and removing all Preliminary Plat verbiage." Atascosa
+          deleted the preliminary-plat step outright, so it is a one-step plat county.
+          Materially lower entitlement friction than peers that require both.
+          (The fee schedule still lists a preliminary_plat line item; treat that as
+          vestigial and confirm at application.)
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-07-21" } }
     exemptions_available:
       - exemption_id: ATASCOSA_FAMILY_3RD_DEGREE
@@ -1653,12 +1748,46 @@ counties:
       in the 13-county set — look for analogues elsewhere.
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, source_url: "https://www.atascosacounty.texas.gov/upload/page/5345/docs/Permits/Atascosa County Subdivision Fees.pdf", as_of: "2026-07-21" }
   lot_size_rules:
-    - water_source: any
+    # Verified 2026-08-07 from §8.3 of the CURRENT edition (revised 2024-08-26), not
+    # the 2011 PDF previously linked. Atascosa states plain minimums with NO density
+    # divisor — the only county checked so far without one.
+    - water_source: individual_well
       sewer_source: ossf_septic
+      measured_on: gross
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
-        provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21", note: "2011 regulations located. AGE WARNING: this predates SB 2440 (2024 groundwater certification mandate) and much of the modern platting shot-clock regime. Confirm current adopted version before parsing." }
+        value: 2.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://co.atascosa.tx.us/wp-content/uploads/2026/01/2025-Atascosa-County-Subdivision-Regulations-1.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §8.3 Minimum Lot Size — "The Lot size (area) of each subdivision shall be not
+            less than the minimum stated in the following table, based on whether a public
+            water system and collective sewer service are provided to every Lot":
+            "Without public water and public sewer — 2.5 acres".
+            Checked for a density cap: there is none. Atascosa is the only county in the
+            verified set whose stated minimum IS the yield divisor.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.689
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://co.atascosa.tx.us/wp-content/uploads/2026/01/2025-Atascosa-County-Subdivision-Regulations-1.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §8.3 — "With either public water or public sewer — 30,000 sq. ft", i.e. 0.6887
+            acres (30,000 / 43,560). Rounded to 0.689. The third row, "With public water and
+            public sewer", sets NO minimum at all and is governed by frontage instead; it is
+            deliberately not encoded, since a zero floor would make yield unbounded rather
+            than merely large.
   gates: []
   underwriting_flags:
     - "OFF-THESIS: Atascosa is Eagle Ford country, not Hill Country. Carrizo-Wilcox water is generally more available than Trinity/Edwards — this county may score HIGH on water and LOW on location. Verify the scoring weights don't let water availability alone carry it."
@@ -2071,14 +2200,82 @@ counties:
         source_type: statute
         as_of: "2026-07-21"
         note: "Applies notwithstanding the absence of a GCD. LGC 232.0032 is triggered by groundwater being the supply source, not by district jurisdiction."
-    provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21" }
+    regulations_url: "https://public.destinyhosted.com/wilcomindocs/2021/COM/20210622_1614/1518_2021-06-17_-_Subdivision_Regulations_(2021_Update)_-_CLEAN.pdf"
+    document_title: "Williamson County Subdivision Regulations (2021 Update)"
+    last_amended:
+      value: "2021-06-22"
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://public.destinyhosted.com/wilcomindocs/2021/COM/20210622_1614/1518_2021-06-17_-_Subdivision_Regulations_(2021_Update)_-_CLEAN.pdf"
+        as_of: "2026-08-07"
+        note: 'Cover: "Williamson County Subdivision Regulations — Adopted and Effective as of June 22nd, 2021."'
+    lot_sizing_delegated_to: >
+      Appendix F1.3 — "For determining the area required for an on-site sewage facility, the
+      minimum lot size shall be in accordance with the current regulations of the Rules of the
+      Williamson County On-Site Sewage Facility Program". Williamson does NOT set lot minimums
+      in its subdivision regulations; it incorporates the OSSF Program rules by reference. That
+      is why the lot_size_rules below cite the OSSF documents rather than this one.
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: "https://public.destinyhosted.com/wilcomindocs/2021/COM/20210622_1614/1518_2021-06-17_-_Subdivision_Regulations_(2021_Update)_-_CLEAN.pdf"
+      as_of: "2026-08-07"
+      note: >
+        Retrieved and parsed 2026-08-07 from the adopted-and-effective 2021 Update.
   lot_size_rules:
-    - water_source: any
+    # Verified 2026-08-07. Williamson's subdivision regulations delegate lot sizing to
+    # the county OSSF Program rules (Appendix F1.3), so these cite the OSSF documents.
+    # NOTE ON SOURCING: the copy of the OSSF adopting order available online sits in a
+    # Commissioners Court agenda packet and its signature block is UNEXECUTED ("PASSED
+    # AND APPROVED THIS ___ DAY OF ___, 2017", blank). It is therefore not cited as the
+    # authority on its own. The operative citation is the county's live OSSF Subdivision
+    # Review Application on wilcotx.gov, which states the same two thresholds verbatim —
+    # two independently published county documents agreeing exactly.
+    - water_source: individual_well
       sewer_source: ossf_septic
+      measured_on: net_excluding_creeks_and_row
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
-        provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21" }
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.wilcotx.gov/DocumentCenter/View/3098/OSSF-Subdivision-Review-Application-PDF"
+          corroborating_source_url: "https://public.destinyhosted.com/wilcodocs/2021/COM/20210112_1578/25845_Williamson_County_Order_(Final_Revision)_.pdf"
+          as_of: "2026-08-07"
+          note: >
+            OSSF Subdivision Review Application item 14 (LOT SIZE) — "Lots that are NOT
+            supplied by organized water must be at least two (2) acres in size." The OSSF
+            Rules order §3 states the same: "For properties where each lot maintains an
+            individual water supply or is otherwise not served by a public water supply,
+            each lot shall contain at least two (2) acres in surface area."
+            NET-AREA QUALIFIER: "recognizable bed and banks of wet weather creeks, bodies of
+            water and dedicated public road easements shall be excluded from the overall
+            square footage of the lot" — so gross acreage overstates yield on any tract with
+            a creek or dedicated ROW. Same shape as Bandera's floodway exclusion.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_excluding_creeks_and_row
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.wilcotx.gov/DocumentCenter/View/3098/OSSF-Subdivision-Review-Application-PDF"
+          corroborating_source_url: "https://public.destinyhosted.com/wilcodocs/2021/COM/20210112_1578/25845_Williamson_County_Order_(Final_Revision)_.pdf"
+          as_of: "2026-08-07"
+          note: >
+            OSSF Subdivision Review Application item 14 — "All lots utilizing OSSFs must be
+            at least one (1) acre in size." OSSF Rules order §4 agrees: "For properties
+            receiving potable water from a public water supply and an individual water supply
+            is not present, each lot shall contain at least one (1) acre in surface area."
+            Same net-area exclusion applies.
   gates:
     - gate_id: WILCO_UNMANAGED_AQUIFER
       description: "West of I-35, Trinity-supplied parcels sit on an aquifer the county itself calls oversubscribed, with no district managing withdrawals."

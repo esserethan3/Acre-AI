@@ -148,6 +148,7 @@ honest too:
 | [platform/RUN.md](platform/RUN.md) | Running the full stack end to end |
 | [docs/AUTONOMY.md](docs/AUTONOMY.md) | How the build proceeds without sign-off on every step |
 | [docs/gap-closure-protocol.md](docs/gap-closure-protocol.md) | Closing the county-spec gaps |
+| [docs/county-call-sheet.md](docs/county-call-sheet.md) | The phone call that verifies a county — script + contacts |
 | [docs/MERGE-PLAN.md](docs/MERGE-PLAN.md) | How the engine and platform branches were reconciled |
 
 Nothing here is legal or financial advice. Before capital moves, the statutory

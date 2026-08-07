@@ -103,11 +103,15 @@ Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
 - **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
-- **2 counties score against verified ordinance specs** (Travis, Comal). The
-  other 12 fall back to statutory floors only and are labeled **provisional** —
+- **3 counties score against verified ordinance specs** (Travis, Comal, Burnet).
+  The other 11 fall back to statutory floors only and are labeled **provisional** —
   their bands run ±40 points. Verifying those specs is the highest-value work
-  left, and it is research, not engineering: see
-  [docs/gap-closure-protocol.md](docs/gap-closure-protocol.md).
+  left, and it is research plus a phone call, not engineering: see
+  [docs/county-call-sheet.md](docs/county-call-sheet.md).
+  What it buys: verifying Burnet tightened its band from 41.7 to 34.7 points and
+  turned yield from unknown into "80 lots on a 40-acre tract with public water" —
+  against 7 lots for the same tract in Comal. Neighboring counties, ~11x density,
+  now underwritable.
 - **Hays returns 0 parcels** — all 115,534 excluded by a verified groundwater
   permit moratorium. That is a correct answer, not a gap.
 - **The bulk pass scores from stored attributes only**, so flood, slope, and

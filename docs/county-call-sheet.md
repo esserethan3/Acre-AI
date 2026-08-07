@@ -1,8 +1,9 @@
 # County call sheet — closing the spec gaps
 
-**8 of 14 counties are verified.** Five still score on statutory floors because
-their lot minimums aren't confirmed. Each is closed by the same short call — this
-is that call.
+**11 of 14 counties are verified.** Only Blanco still needs closing — its
+published document self-labels DRAFT. (Hays is moot: a verified groundwater
+permit moratorium excludes every parcel regardless of lot size.) This is that
+call.
 
 **Why this is the bottleneck:** a county scoring on statutory floors carries
 ±40-point confidence bands. A verified spec tightens the band *and* unlocks real
@@ -91,10 +92,10 @@ a guarantee.
 | **Medina** | ✅ verified 2026-08-07 | Hondo | — |
 | **Guadalupe** | ✅ verified 2026-08-07 | Seguin | — |
 | **Blanco** | ⚠️ draft only — **call this one** | 101 E. Pecan, Johnson City 78636 | Clerk (830) 868-7357 · Judge (830) 868-4266 |
+| **Atascosa** | ✅ verified 2026-08-07 | Jourdanton | — |
+| **Real** | ✅ verified 2026-08-07 | Leakey | — |
+| **Williamson** | ✅ verified 2026-08-07 | Georgetown | — |
 | Hays | ✗ unverified (moratorium — see note) | San Marcos | — |
-| Atascosa | ✗ unverified | Jourdanton | — |
-| Real | ✗ unverified (+ platting) | Leakey | — |
-| Williamson | ✗ unverified (+ platting) | Georgetown | — |
 
 **Note on Hays:** verifying its spec will *not* make Hays parcels scoreable. A
 verified groundwater permit moratorium currently excludes all 115,534 of them —

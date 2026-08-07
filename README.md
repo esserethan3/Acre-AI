@@ -103,22 +103,23 @@ Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
 - **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
-- **8 of 14 counties score against verified ordinance specs** (Travis, Comal,
-  Burnet, Gillespie, Kendall, Bandera, Medina, Guadalupe). The remaining 6 fall
-  back to statutory floors and are labeled **provisional** — their bands run ±40
-  points. Closing them is research plus a phone call, not engineering: see
-  [docs/county-call-sheet.md](docs/county-call-sheet.md).
+- **11 of 14 counties score against verified ordinance specs.** Only Blanco
+  (its published document self-labels DRAFT — one phone call) and Hays (moot: a
+  verified permit moratorium excludes every parcel) remain, plus Real's few
+  MATERIAL gaps. See [docs/county-call-sheet.md](docs/county-call-sheet.md).
 
   **What verification buys.** The same 40-acre tract on a well, lots by right:
 
   | County | Floor | Lots |
   |---|---|---|
-  | Burnet / Guadalupe | 1.0 ac | **40** |
+  | Burnet, Guadalupe | 1.0 ac | **40** |
+  | Williamson | 2.0 ac | 20 |
+  | Atascosa | 2.5 ac | 16 |
   | Medina (outside Edwards) | 3.0 ac | 13 |
   | Travis | 5.0 ac | 8 |
   | Comal | 5.01 ac | 7 |
   | Gillespie | 8.0 ac | 5 |
-  | Kendall / Bandera | 10.0 ac | **4** |
+  | Bandera, Kendall, Real | 10.0 ac | **4** |
 
   A 10x swing on identical land, invisible until the ordinance is read. No vendor
   sells this table; it is the moat.

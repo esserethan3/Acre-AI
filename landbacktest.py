@@ -135,6 +135,34 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     out.append(("conduct: probate/heir -> SENSITIVE, not buy-list", conduct == "SENSITIVE" and not eligible,
                 f"conduct={conduct} eligible={eligible}"))
 
+    # An ACTIVE mineral lease must cost the parcel something. Texas mineral estate
+    # is dominant — the lessee may occupy the surface and the owner cannot refuse.
+    clear = _sub(_score("Comal", mineral_lease_active=False, avg_slope_pct=5.0, **base), "physical")
+    leased = _sub(_score("Comal", mineral_lease_active=True, avg_slope_pct=5.0, **base), "physical")
+    chk("physical: unleased >= active mineral lease", clear, leased, "physical sub-score")
+
+    # Confidence must COMPOUND across independent unknowns. This is a regression
+    # guard: these were once min() floors, which made every unknown after the
+    # first one free — two gaps scored exactly as confidently as one, so adding a
+    # new input to the model changed nothing and the band never widened.
+    def _pconf(**kw):
+        return _score("Comal", **{**base, **kw})["subscores"]["physical"].confidence
+    both_known = _pconf(avg_slope_pct=5.0, mineral_lease_active=False)
+    one_gap    = _pconf(avg_slope_pct=None, mineral_lease_active=False)
+    two_gaps   = _pconf(avg_slope_pct=None, mineral_lease_active=None)
+    out.append(("confidence: two unknowns < one unknown", two_gaps < one_gap < both_known,
+                f"{both_known:.2f} -> {one_gap:.2f} -> {two_gaps:.2f}"))
+
+    # ...and a wider band must follow from it, not just a lower number.
+    def _bandw(**kw):
+        r = _score("Comal", **{**base, **kw})
+        return (r["band"][1] - r["band"][0]) if r["band"] else 0.0
+    out.append(("band: more unknowns -> wider band",
+                _bandw(avg_slope_pct=None, mineral_lease_active=None)
+                > _bandw(avg_slope_pct=None, mineral_lease_active=False),
+                f"{_bandw(avg_slope_pct=None, mineral_lease_active=False):.1f}"
+                f" -> {_bandw(avg_slope_pct=None, mineral_lease_active=None):.1f}"))
+
     return out
 
 

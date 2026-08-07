@@ -156,6 +156,21 @@ class Parcel:
     location: object | None = None   # landlocation.LocationInputs
 
 
+def attenuate(conf: float, factor: float) -> float:
+    """Compose an INDEPENDENT unknown into a sub-score's confidence.
+
+    Use this instead of `conf = min(conf, factor)`. A floor makes every unknown
+    after the first one free: a parcel missing both slope and mineral status
+    scored exactly as confidently as one missing slope alone, so adding a new
+    input to the model changed nothing. Independent unknowns compound, so they
+    multiply — two 0.8-confidence gaps leave 0.64, not 0.8.
+
+    Only for unknowns that are genuinely independent. A penalty whose size
+    already scales with the thing being measured is not one of these — keep
+    using min() there so it doesn't get counted twice."""
+    return conf * factor
+
+
 @dataclass
 class GateResult:
     gate_id: str

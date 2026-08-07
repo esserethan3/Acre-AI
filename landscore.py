@@ -21,7 +21,8 @@ from typing import Any
 
 from landlocation import LocationInputs, score_location_full
 from landspec import (Parcel, Ownership, load, run_gates, yield_bound, state_floor,
-                      county_floor, recompute_readiness, walk_provenance, is_stale)
+                      county_floor, recompute_readiness, walk_provenance, is_stale,
+                      attenuate)
 
 
 # ------------------------------------------------------------- strategies ----
@@ -172,7 +173,7 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     conf = 1.0
     sl = parcel.avg_slope_pct
     if sl is None:
-        conf = 0.8
+        conf = attenuate(conf, 0.80)
         pens.append("slope not measured — terrain deduction not applied")
     elif sl > 25:
         s -= 22; usable *= 0.55
@@ -206,7 +207,7 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     # plan, not a title footnote. Unknown lowers confidence rather than scoring.
     ml = parcel.mineral_lease_active
     if ml is None:
-        conf = min(conf, 0.85)
+        conf = attenuate(conf, 0.85)
         pens.append("mineral lease status not checked")
     elif ml:
         s -= 14

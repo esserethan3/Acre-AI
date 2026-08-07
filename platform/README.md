@@ -24,16 +24,23 @@ platform/
 │   ├── export_scored.py      # parcels ⨝ parcel_scores → GeoJSON + manifest
 │   ├── import_deep_scan.py   # a deep-scan shortlist → GeoJSON + manifest
 │   └── test_etl.py           # offline unit tests (no DB, no network)
-├── connectors/               # Pull external data (returns dicts; no DB writes)
-│   ├── fema_flood.py         # FEMA flood zones  (real, free API)
-│   ├── census_acs.py         # Census tract + demographics (real, free API)
-│   └── registry/schema.sql   # Source Registry control-plane schema (scaffold)
-├── data/                     # superseded by db/ + etl/ — see MERGE-PLAN.md
+├── bulk/                     # County-scale precompute (the bulk pass can't
+│   ├── census_growth_batch.py#  make per-parcel calls: ~4 calls + local join)
+│   └── glo_energy_bulk.py    # download whole GLO lease layers
+├── scaffold/                 # Designed, not wired — deliberately NOT auto-run
+│   └── registry_schema.sql   # Source Registry control plane
+├── notebooks/                # Colab notebook for the GLO pull
 └── docs/
     ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
     ├── scoring-model.md      # How the Opportunity Score works (plain English)
     └── architecture/         # Design standards + Texas data source catalog
 ```
+
+**Per-parcel connectors live in the engine**, not here — `landingest.py` at the
+repo root holds them (FEMA flood, USGS slope, TCEQ water CCN, GLO minerals,
+Census ACS, school ratings, broadband, county CAD), each carrying provenance and
+a confidence score. `platform/bulk/` holds only the county-scale precompute
+tools, which exist because the bulk pass cannot make a network call per parcel.
 
 **How the pieces connect:** the scoring engine at the repo root is the core;
 this directory is its datastore and front-end.

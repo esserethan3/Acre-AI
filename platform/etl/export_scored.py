@@ -101,7 +101,7 @@ def manifest_entry(county: str, strategy: str, fc: dict, provisional: bool,
         "county": county,
         "strategy": strategy,
         "kind": kind,
-        "label": label or f"{county} County — {strategy.replace('_', ' ')}",
+        "label": label or f"{county} County — {strategy_label(strategy)}",
         "count": len(fc["features"]),
         "score_min": round(min(scores), 1) if scores else None,
         "score_max": round(max(scores), 1) if scores else None,
@@ -112,6 +112,22 @@ def manifest_entry(county: str, strategy: str, fc: dict, provisional: bool,
         "excluded": [{"reason": k, "count": v} for k, v in
                      sorted((drops or {}).items(), key=lambda kv: -kv[1])[:3]],
     }
+
+
+# Friendly UI names for the engine's strategy profiles. The engine key stays the
+# identifier everywhere (files, DB rows, CLI); these are display labels only, so
+# the map reads like the platform's original "lenses" without a second vocabulary
+# competing with the engine's.
+STRATEGY_LABELS = {
+    "develop_and_sell_lots": "Subdivide",
+    "hold_and_entitle":      "Land bank",
+    "recreational_hold":     "Recreational",
+    "ag_exempt_split":       "Ag split",
+}
+
+
+def strategy_label(strategy: str) -> str:
+    return STRATEGY_LABELS.get(strategy, strategy.replace("_", " "))
 
 
 def dataset_key(county: str, strategy: str) -> str:

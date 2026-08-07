@@ -1,7 +1,0 @@
-# Extra deps for the full free-county path only:
-#   stratmap_to_csv.py  (read StratMap .shp/.gdb)
-#   enrich_batch.py     (spatial-join parcels to census tracts)
-# The core scorer (score_parcels.py) needs NONE of these — it's stdlib-only.
-geopandas>=0.14
-pyogrio>=0.8
-requests>=2.31

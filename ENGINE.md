@@ -35,10 +35,10 @@ terminal one (floodplain-dominant) kills it.
 | Sub-score | What it measures | Fed live by | Key logic |
 |---|---|---|---|
 | **water** | can you legally get water, and is the source stressed | Edwards Aquifer + BSEACD drought feeds; TCEQ CCN | public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence |
-| **physical** | is the dirt buildable | FEMA flood, USGS 3DEP slope, water-frontage geometry | floodplain %, road frontage, slope deduction (>25% severe), **water-frontage premium** (≥200 ft → +16), usable-acre bonus |
+| **physical** | is the dirt buildable | FEMA flood, USGS 3DEP slope, water-frontage geometry, GLO mineral leases | floodplain %, road frontage, slope deduction (>25% severe), **water-frontage premium** (≥200 ft → +16), usable-acre bonus, **active mineral lease → −14** (Texas mineral estate is dominant: the lessee may occupy the surface and the owner cannot refuse) |
 | **entitlement** | how much regulatory friction to develop | the county ordinance spec | high score = low friction; +10-ac exemption, +vesting, −amendment-in-progress, −WPAP, −12-month surety clock |
 | **financial** | does the yield support the economics | yield solver + county rules | lots/acre density, fee incentives, test-well burden. **Revenue side is still a placeholder** (see Part 2) |
-| **location** | access to jobs, schools, connectivity | OSRM routing, Census school district + TEA rating, FCC broadband | gravity accessibility over 15 job centers × terrain friction, then school/broadband/corridor modifiers |
+| **location** | access to jobs, schools, connectivity | OSRM routing, Census school district + TEA rating, FCC broadband, ACS tract medians | gravity accessibility over 15 job centers × terrain friction, then school/broadband/corridor modifiers and an exit-price nudge from the ACS tract median home value |
 | **acquisition** | how likely the parcel becomes *available* | county CAD (owner, tenure, absentee, entity, ag) + distress signals | most land isn't for sale → starts at 25, earns up on absentee/out-of-state/expired-listing; **distress signals (probate, heirship, delinquency) route to a SENSITIVE conduct queue, never a ranked buy list** |
 
 ### From six numbers to one
@@ -119,8 +119,13 @@ measure error. This is the two phone calls, made concrete.
 - **Paid:** Regrid API (clean nationwide ownership), a comps/MLS source (revenue),
   distress + skip-trace (BatchData / PropStream) for the acquisition pipeline (SENSITIVE →
   conduct-gated).
-- **Free:** RRC mineral/lease (the Atascosa severance gate), remaining small-district drought
-  feeds, and sweeping the other county viewers for public FeatureServers (the Llano technique).
+- **Free:** RRC mineral/lease and **privately severed minerals from the county clerk** — the
+  GLO connector now covers *state-owned* mineral interests only, so a `false` means "no state
+  lease of record", not "minerals are clear" (the Atascosa severance gate needs the clerk side);
+  remaining small-district drought feeds; and sweeping the other county viewers for public
+  FeatureServers (the Llano technique).
+- **Keyed but free:** Census ACS now requires an API key (it stopped answering keyless —
+  verified 2026-08-07). `CENSUS_API_KEY` unlocks `census_acs`; the key is free and instant.
 
 ### H. Operational / scale
 - **Batch scoring at volume** — the Kingsland run did 34 parcels; thousands needs rate-limit

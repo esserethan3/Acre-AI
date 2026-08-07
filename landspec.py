@@ -146,6 +146,11 @@ class Parcel:
     water_frontage_ft: float | None = None  # shoreline frontage on a lake/river; premium driver
     road_frontage_ft: float = 0.0
     recorded_access_easement: bool = False
+    # Texas splits the surface estate from the mineral estate, and the mineral
+    # estate is DOMINANT — a lessee may use as much of the surface as reasonably
+    # necessary to produce. An active lease is therefore a real surface-disturbance
+    # risk (pads, roads, pipelines) that a buyer cannot refuse. None = unknown.
+    mineral_lease_active: bool | None = None
     gcd: str | None = None
     ownership: "Ownership" = field(default_factory=lambda: Ownership())
     location: object | None = None   # landlocation.LocationInputs

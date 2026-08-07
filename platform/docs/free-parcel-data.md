@@ -1,8 +1,14 @@
 # The owned, no-Regrid parcel data route
 
 How to feed the scoring model from **free, public** Texas data instead of a
-paid Regrid file. The pipeline (`scoring/score_parcels.py`, `data/etl/`) now
-reads these schemas natively, so a free file scores with zero editing.
+paid Regrid file.
+
+> **Updated after the engine/platform merge.** The runnable path is now
+> `txgio_pull.py` (repo root) → `cad_local/*.json` → `platform/etl/`. The
+> scripts this page originally referenced (`scoring/score_parcels.py`,
+> `data/etl/`) were a second, competing implementation and have been removed —
+> see `MERGE-PLAN.md` and `platform/RUN.md`. The source background below is
+> still accurate and worth reading.
 
 ## The source: TxGIO StratMap Land Parcels
 
@@ -42,10 +48,10 @@ For sale dates, exemptions, and the freshest values, request the roll directly
 ## The wired flow
 
 ```
-1. Download the Burnet StratMap parcel file (free) and export it to CSV/GeoJSON.
+1. Pull Burnet parcels for free: python3 txgio_pull.py Burnet   -> cad_local/Burnet.json
 2. Score it — no database, no editing:
-     python scoring/score_parcels.py stratmap_burnet.csv
-   (or load into PostGIS: python data/etl/load_parcels.py stratmap_burnet.geojson --county Burnet)
+     python3 platform/etl/export_scored.py --county Burnet --from-cad   # (see RUN.md)
+   (or load into PostGIS: python3 platform/etl/load_cad_local.py --county Burnet)
 3. Enrich later from our own free connectors: FEMA flood, Census growth, GLO leases.
 ```
 

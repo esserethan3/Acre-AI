@@ -199,6 +199,21 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
 
     if usable >= 50:
         s += 5; drivers.append(f"{usable:.0f} usable acres")
+
+    # Severed minerals. In Texas the mineral estate is dominant: an active lease
+    # lets the lessee occupy the surface as reasonably necessary to produce, and
+    # the surface owner cannot say no. That is a live constraint on a subdivision
+    # plan, not a title footnote. Unknown lowers confidence rather than scoring.
+    ml = parcel.mineral_lease_active
+    if ml is None:
+        conf = min(conf, 0.85)
+        pens.append("mineral lease status not checked")
+    elif ml:
+        s -= 14
+        pens.append("active mineral lease — dominant estate may occupy the surface")
+    else:
+        drivers.append("no active mineral lease of record")
+
     return SubScore("physical", clamp(s), drivers, pens, conf)
 
 

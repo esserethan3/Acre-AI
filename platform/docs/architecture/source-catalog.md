@@ -89,7 +89,17 @@ These county *names* are correct; the *websites* still need verifying per county
 
 ## How this feeds the rest of the project
 
-Connectors → ETL (`data/etl/`) → PostGIS tables (`data/sql/01_schema.sql`) →
-scoring (`02_scoring.sql`) → the map (`app/index.html`). FEMA and Census enrich
-parcels that county/TNRIS data provides; the map already has a `flood_zones`
-table and a distress/infrastructure model waiting to be populated.
+> **Updated after the engine/platform merge.** Per-parcel connectors now live in
+> the engine (`landingest.py` at the repo root), each carrying provenance and a
+> confidence score. The old `data/sql` + `data/etl` path was superseded and
+> removed — see `MERGE-PLAN.md`.
+
+Current pipeline:
+
+    txgio_pull.py → cad_local/*.json → platform/etl/load_cad_local.py → parcels
+                                     → platform/etl/score_to_db.py   → parcel_scores
+                                     → platform/etl/export_scored.py → the map
+
+County-scale precompute (whole-layer downloads, tract joins) lives in
+`platform/bulk/`, because the bulk scoring pass cannot make a network call per
+parcel. See `platform/RUN.md` for the runnable steps.

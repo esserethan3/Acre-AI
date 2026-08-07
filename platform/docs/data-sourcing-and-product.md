@@ -74,8 +74,8 @@ legitimate, ownable product.
 |---|---|---|
 | Parcel geometry | TNRIS StratMap / county GIS | free public |
 | Owner, value, acreage, sale | County CAD roll (PIR) | free public |
-| Flood zone | FEMA NFHL — `connectors/fema_flood.py` | ✅ built |
-| Demographics / growth | Census ACS — `connectors/census_acs.py` + our projection | ✅ built + our model |
+| Flood zone | FEMA NFHL — `landingest.py` (FemaNfhlConnector) | ✅ built |
+| Demographics / growth | Census ACS — `landingest.py` (CensusAcsConnector) + our projection | ✅ built + our model |
 | Mineral / lease context | Texas GLO — `connectors/glo_energy.py` | ✅ built |
 | Vacancy / deliverability | License USPS (CASS/DPV) directly, or skip | licensable |
 | **Opportunity Score** | **Our model** (`scoring/`, `data/sql/02_scoring.sql`) | ✅ **our IP** |

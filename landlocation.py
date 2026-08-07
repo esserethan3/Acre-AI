@@ -85,6 +85,7 @@ class LocationInputs:
     broadband_100_20_available: bool | None = None
     on_growth_corridor: bool | None = None    # IH-35, US-290, SH-130, IH-10
     frontage_road_class: str | None = None    # state_highway | fm_road | county_road
+    median_home_value: float | None = None    # ACS tract median — exit-price context
 
 
 # ------------------------------------------------------------------- math ----
@@ -245,6 +246,20 @@ def score_location_full(county: dict, loc: LocationInputs):
         delta += 4; drivers.append("state highway frontage")
     elif loc.frontage_road_class == "county_road":
         delta -= 3; pens.append("county road frontage only")
+
+    # Exit-price context. A finished lot sells into the surrounding housing
+    # market, so the tract median is a floor-level sanity check on what the land
+    # can support. A tract median is coarse for a rural parcel — hence the small
+    # weights and the confidence trim when it's missing.
+    mhv = loc.median_home_value
+    if mhv is None:
+        conf = min(conf, 0.92)
+    elif mhv >= 500_000:
+        delta += 6; drivers.append(f"area median home ${mhv:,.0f} — supports premium lots")
+    elif mhv >= 300_000:
+        delta += 3; drivers.append(f"area median home ${mhv:,.0f}")
+    elif mhv < 150_000:
+        delta -= 6; pens.append(f"area median home ${mhv:,.0f} — thin exit pricing")
 
     if delta >= 0:
         s = base + (100.0 - base) * (1.0 - math.exp(-delta / 25.0))

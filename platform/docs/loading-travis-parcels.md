@@ -1,3 +1,11 @@
+> **Superseded.** This page describes the original `data/etl/load_parcels.py`
+> route into the old `geoid`/EPSG:4269 schema, both of which were removed in the
+> engine/platform merge. Travis County parcels now load via
+> `txgio_pull.py Travis` → `platform/etl/load_cad_local.py --county Travis`.
+> See `platform/RUN.md`. Kept for the Travis-specific source notes.
+
+---
+
 # Loading Travis County parcels (first real data)
 
 Goal: get real Travis County parcels into the database and onto the map. This is

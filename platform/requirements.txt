@@ -1,0 +1,15 @@
+# Python dependencies for the platform (datastore + map).
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# The scoring engine itself (repo root) is stdlib-only — nothing here is needed
+# just to score a parcel.
+
+psycopg2-binary>=2.9.9   # etl/load_cad_local.py, etl/score_to_db.py (DB path only)
+
+# Bulk precompute tools (platform/bulk/) only:
+#   census_growth_batch.py  — spatial-join parcels to census tracts
+#   glo_energy_bulk.py      — download GLO lease layers
+requests>=2.31.0
+geopandas>=0.14
+pyogrio>=0.8

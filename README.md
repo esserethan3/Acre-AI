@@ -103,16 +103,24 @@ Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
 - **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
-- **6 counties score against verified ordinance specs** (Travis, Comal, Burnet,
-  Bandera, Medina, Guadalupe).
-  The other 8 fall back to statutory floors only and are labeled **provisional** —
-  their bands run ±40 points. Verifying those specs is the highest-value work
-  left, and it is research plus a phone call, not engineering: see
-  [docs/county-call-sheet.md](docs/county-call-sheet.md).
-  What it buys: verifying Burnet tightened its band from 41.7 to 34.7 points and
-  turned yield from unknown into "80 lots on a 40-acre tract with public water" —
-  against 7 lots for the same tract in Comal. Neighboring counties, ~11x density,
-  now underwritable.
+- **7 counties score against verified ordinance specs** (Travis, Comal, Burnet,
+  Kendall, Bandera, Medina, Guadalupe). The other 7 fall back to statutory floors
+  only and are labeled **provisional** — their bands run ±40 points. Verifying
+  those specs is the highest-value work left, and it is research plus a phone
+  call, not engineering: see [docs/county-call-sheet.md](docs/county-call-sheet.md).
+
+  **What verification buys.** The same 40-acre tract on a well, lots by right:
+
+  | County | Floor | Lots |
+  |---|---|---|
+  | Burnet / Guadalupe | 1.0 ac | **40** |
+  | Medina (outside Edwards) | 3.0 ac | 13 |
+  | Travis | 5.0 ac | 8 |
+  | Comal | 5.01 ac | 7 |
+  | Kendall / Bandera | 10.0 ac | **4** |
+
+  A 10x swing on identical land, invisible until the ordinance is read. No vendor
+  sells this table; it is the moat.
 - **Hays returns 0 parcels** — all 115,534 excluded by a verified groundwater
   permit moratorium. That is a correct answer, not a gap.
 - **The bulk pass scores from stored attributes only**, so flood, slope, and

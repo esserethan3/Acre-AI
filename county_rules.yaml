@@ -1127,48 +1127,69 @@ counties:
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
 
   lot_size_rules:
+    # Verified 2026-08-07 from Table 5-1 as amended and replaced by the 8/31/2023
+    # amendment (effective that date per §1.3). The table WAS in the amendment
+    # document all along — the previous note said it was not retrievable.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: null
-        state_floor_fallback: 0.5
+        value: 1.0
+        unit: acres
+        stated_min_lot_size: 1.0
+        max_density_acres_per_lot: 1
         provenance:
-          status: UNVERIFIED
+          status: VERIFIED
           severity: BLOCKING
-          source_type: none
-          as_of: "2026-07-21"
+          source_type: primary_ordinance
+          source_url: "https://www.kendallcountytx.gov/DocumentCenter/View/449/Development-Regulations-Amendment-8-31-23-PDF"
+          as_of: "2026-08-07"
           note: >
-            County table (Development Rules Table 5-1, amended and replaced
-            8/31/2023) not retrievable. Engine may use the 30 TAC 285.4 floor of
-            0.5 ac as a CEILING-yield estimate only. Kendall almost certainly
-            exceeds the state floor — every peer county in this set does.
+            Table 5-1, row "Public Water and OSSF": Min. Lot Size 1 ac., Min. Rd Frontage
+            100 ft, Max. Density 1 acre per lot. Minimum and density agree here, so 1.0 is
+            the floor either way.
     - water_source: individual_well
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
+        value: 10.0
+        unit: acres
+        stated_min_lot_size: 3.0
+        max_density_acres_per_lot: 10
         provenance:
-          status: UNVERIFIED
+          status: VERIFIED
           severity: BLOCKING
-          source_type: none
-          as_of: "2026-07-21"
-          note: "Same. State floor 1.0 ac is a lower bound, not the rule."
+          source_type: primary_ordinance
+          source_url: "https://www.kendallcountytx.gov/DocumentCenter/View/449/Development-Regulations-Amendment-8-31-23-PDF"
+          as_of: "2026-08-07"
+          note: >
+            Table 5-1, row "Well and OSSF": Min. Lot Size 3 ac., Min. Rd Frontage 250 ft,
+            Max. Density 10 acres per lot. THE DENSITY COLUMN GOVERNS YIELD, not the 3-acre
+            minimum — a 40-acre tract yields 4 lots, not 13. Encoding 3.0 here would
+            overstate lots by 3.3x. Same trap as Blanco's "divided by six".
+            Cross-check: Cordillera Ranch's realized ~1 lot / 4.3 ac (see market_reference)
+            sits between this 10 and the 1 for public water, as a mixed-regime community
+            should — an independent sanity check that these two rows are read correctly.
 
   observed_thresholds:
     - fragment: "...is less than 10 acres, or any lot is smaller than 3 acres"
+      resolved: true
       provenance:
-        status: UNVERIFIED
+        status: VERIFIED
         severity: MATERIAL
-        source_type: secondary
-        as_of: "2026-07-21"
+        source_type: primary_ordinance
+        source_url: "https://www.kendallcountytx.gov/DocumentCenter/View/449/Development-Regulations-Amendment-8-31-23-PDF"
+        as_of: "2026-08-07"
         note: >
-          Captured from a search-index excerpt of the 8/31/2023 amendment. Context
-          truncated — cannot tell whether this is an EXEMPTION trigger, an aquifer
-          testing trigger, or a lot-size rule. The 3-acre and 10-acre figures echo
-          thresholds used elsewhere in this corridor, so it is probably load-bearing.
-          DO NOT ENCODE UNTIL THE SENTENCE IS READ IN FULL.
+          RESOLVED 2026-08-07 by reading the full document, as the prior note required.
+          These are PLATTING-EXEMPTION triggers in §2.1 F, not lot-size rules:
+          "The property is at least twenty (20) acres before dividing, and the average size
+          of all parts after dividing is ten (10) acres and no part is less than three (3)
+          acres". So the 10/3 pair defines when a division escapes platting — a genuinely
+          useful acquisition play (buy 20+, split into 10-acre averages, avoid the plat),
+          NOT the minimum lot size. The real minimums are in Table 5-1 above.
+          Note §2.1 G, "EXCEPTIONS TO PLATTING REQUIREMENTS: AFFIDAVITS OF LAND LOCATION",
+          was struck in its entirety by the same amendment — that exemption path is gone.
 
   market_reference:
     cordillera_ranch:

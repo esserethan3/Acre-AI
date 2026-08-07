@@ -1,18 +1,35 @@
 # Roadmap — from engine to sellable product
 
-**The honest state of the build.** The scoring *brain* is done: `score_parcel.py`
-takes one named parcel and returns gates + six sub-scores + a composite with a
-confidence band, under a chosen strategy. What the brain lacks is **data** — every
-attribute is hand-keyed today, and the water sub-score literally caps its own
-confidence because drought stages are "NOT POLLED." So the path to a product a
-buyer would pay for is *connectors*, in priority order of (value × how cleanly we
-can build it). This is the "connectors to the furthest extent" question from day one,
-now expressed as code you can run: `python3 landingest.py`.
+**The honest state of the build.** The scoring brain is done and the data problem
+that dominated this roadmap is largely solved: nine connectors are live, and
+`txgio_pull.py` loads any Texas county's parcels for free — 1.2M across 14
+counties today. The engine reads them from PostGIS, scores them, and puts them on
+a map (`platform/`).
 
-The engine works this out from two ready counties (Travis, Comal). The rule stays:
-**prove and enrich the score on those two before widening to more counties.**
+**What now limits the product is not connectors. It is county specs.** Only Travis
+and Comal score against verified ordinance rules; the other twelve fall back to
+statutory floors and carry ±40-point bands. That is the gap between a screening
+tool and something you can bid off — and closing it is research, not engineering:
+`docs/gap-closure-protocol.md`.
 
 Work the list top-down. "Done =" is the acceptance test for each item.
+
+---
+
+## The current top of the list
+
+1. **Verify county ordinance specs** — Llano and Burnet first (Highland Lakes,
+   where the Kingsland shortlist already lives), then the remaining ten.
+   *Done =* `recompute_readiness` returns ready, so the county scores on its real
+   rules and its bands tighten.
+2. **Calibration** — a broker's 0–100 read on parcels the engine has scored, so
+   `landbacktest.py` can report band coverage and mean error. Without this the
+   engine is self-consistent but unvalidated. *Those calls are yours.*
+3. **Privately severed minerals** (county clerk) — the GLO connector covers only
+   state-owned mineral interests, so a "no lease" result is not "minerals clear."
+4. **Precompute a mineral + flood overlay** so the *bulk* pass can use them.
+   Per-parcel connector calls cannot run at 1.2M scale; `platform/bulk/` holds
+   the county-scale tools for exactly this.
 
 ---
 
@@ -131,12 +148,25 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    until exact CAD geometry lands (same upgrade path as FEMA).
 
 ## Phase 4 — Widen and package
-10. Close the 8 county lot-size gaps (parse, per `CONTINUE_HERE.md` Track A) so more
-    than two counties score.
-11. **Batch scan + ranked buy list** per county from the acquisition sub-score.
-12. **Product UI**: enter an address → scorecard. Evolve the plat-sheet dashboard from
-    a static view into an operable tool. **PARKED** by the operator — visual work is a
-    future feature, not to be resumed until reopened. The two existing pages stand as-is.
+10. Close the county lot-size gaps so more than two counties score on real rules.
+    **Still open — now the single highest-value item** (see the top of this file).
+    Protocol: `docs/gap-closure-protocol.md`.
+11. **Batch scan + ranked buy list** per county. **DONE.** `platform/etl/score_to_db.py`
+    scores a whole county from stored attributes; `platform/etl/export_scored.py` ranks and emits
+    the best-first, excluding gate-failures and quarantining SENSITIVE conduct.
+    Verified across 14 counties.
+12. **Product UI**: enter an address → scorecard. The map front-end now exists
+    (`platform/app/`) — dataset switcher, sub-score coloring, score filter, ranked
+    list, per-parcel popup — because the operator reopened this work by directing
+    the engine/platform merge. Address→scorecard search is still open.
+
+## Phase 5 — One system  ✅ done
+13. **Merged the engine and platform branches.** Engine as the core, PostGIS + map
+    bolted on as datastore and front-end. Duplicate implementations removed, the two
+    genuinely-additive bulk tools kept, docs unified. See `docs/MERGE-PLAN.md`.
+    Along the way: the confidence model was fixed so independent unknowns *compound*
+    rather than being capped at the single worst gap, and the map was made to survive
+    an unreachable basemap instead of rendering nothing.
 
 ---
 

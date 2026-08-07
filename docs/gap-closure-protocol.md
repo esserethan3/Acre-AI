@@ -190,6 +190,6 @@ Phases 1–2 are pure desk work and should be done before any calls. Half the ph
 1. `county_rules.yaml` — updated in place, every field with provenance
 2. `research_log.csv` — every call and document retrieval, timestamped
 3. `/sources/<county>/` — archived PDFs of every primary document, because county websites reorganize and links rot
-4. `open_questions.md` — anything a staffer couldn't answer, routed to counsel
+4. an open-questions note — anything a staffer couldn't answer, routed to counsel
 
 The archive in (3) matters more than it looks. When a county reorganizes its site in eighteen months, your `source_url` fields all break, and the archived PDF is the only thing standing between you and re-doing this entire exercise.

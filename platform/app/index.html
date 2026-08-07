@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Acre-AI — Scored Parcels</title>
-<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<!-- MapLibre GL 4.7.1, vendored (3-Clause BSD) so the map works offline and on a
+     locked-down network. Only the basemap TILES are remote; if they fail the
+     parcels still draw on a blank ground — see BASEMAP below. -->
+<link href="vendor/maplibre-gl.css" rel="stylesheet">
+<script src="vendor/maplibre-gl.js"></script>
 <style>
   :root{
     --ink:#17242B; --deep:#1F5560; --mid:#6E9F8E; --low:#B8892F;
@@ -24,6 +27,8 @@
   #note{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
   .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;
          text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-top:7px}
+  /* an explicit display: beats the UA [hidden] rule, so restate it */
+  .badge[hidden],#empty[hidden]{display:none}
   .badge.prov{background:#F6EBD5;color:#7A5B12;border:1px solid #E2C98E}
   .badge.spec{background:#E4EFEA;color:#1F5560;border:1px solid #A9CCBF}
   .badge.deep{background:#E7EDF0;color:#2A4A57;border:1px solid #AFC4CD;margin-left:4px}
@@ -127,9 +132,32 @@ const money = n => n==null ? '—' : '$' + Number(n).toLocaleString();
 
 let DATASETS = [], current = null, features = [], popup = null;
 
+/* The basemap is declared INLINE rather than fetched as a remote style.json.
+   A remote style is a hard dependency — if that one fetch fails, the map never
+   loads and you see nothing. Declaring raster tiles inline means a tile failure
+   costs you the backdrop, not the parcels. */
+const BASEMAP = {
+  version: 8,
+  // Needed by the rank-label layer. If it's unreachable the numbers simply don't
+  // draw — the parcels are unaffected, and the ranked list still shows them.
+  glyphs: 'https://basemaps.cartocdn.com/gl/positron-gl-style/{fontstack}/{range}.pbf',
+  sources: {
+    carto: {
+      type: 'raster', tileSize: 256, maxzoom: 19,
+      tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'],
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
+    }
+  },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#EFF2F0' } },
+    { id: 'carto', type: 'raster', source: 'carto' }
+  ]
+};
+
 const map = new maplibregl.Map({
-  container: 'map',
-  style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+  container: 'map', style: BASEMAP,
   center: [-98.45, 30.65], zoom: 9
 });
 map.addControl(new maplibregl.NavigationControl(), 'top-right');
@@ -230,6 +258,24 @@ function openPopup(lngLat, p) {
     </div>`).addTo(map);
 }
 
+/* Never gate the app on the map. If the basemap can't reach its tiles, the
+   'load' event may never arrive — and if the dropdown, the ranked list and the
+   data fetch all hang off that event, a missing backdrop silently costs you the
+   entire tool. Data loads immediately; only layer creation waits on the style.
+
+   NOTE: do not use map.isStyleLoaded() here. It stays false while tiles are
+   pending, so with an unreachable basemap it never flips — even though the style
+   spec is parsed and addSource/addLayer work fine. Test the spec instead. */
+function whenStyleReady() {
+  const ready = () => {
+    try { return (map.getStyle()?.layers || []).length > 0; } catch { return false; }
+  };
+  if (ready()) return Promise.resolve();
+  return new Promise(res => {
+    const t = setInterval(() => { if (ready()) { clearInterval(t); res(); } }, 50);
+  });
+}
+
 function ensureLayers() {
   if (map.getSource('parcels')) return;
   map.addSource('parcels', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -276,6 +322,7 @@ async function show(key) {
 
   const fc = await (await fetch(`scored_${ds.key}.geojson`)).json();
   features = fc.features;
+  await whenStyleReady();
   ensureLayers();
   map.getSource('parcels').setData(fc);
 
@@ -318,7 +365,7 @@ async function boot() {
 
 el('colorby').onchange = paint;
 el('minscore').oninput = () => { el('minval').textContent = el('minscore').value; paint(); };
-map.on('load', boot);
+boot();          // not map.on('load') — see whenStyleReady()
 </script>
 </body>
 </html>

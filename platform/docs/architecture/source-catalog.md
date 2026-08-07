@@ -8,12 +8,14 @@ were invented during AI-assisted planning — treat anything flagged
 ## Reachability tiers
 
 ### ✅ Free public APIs — do these first
-- **FEMA NFHL** — flood zones. REST, no key. *(connector built)*
-- **Census** — tract + ACS demographics. REST, no key. *(connector built)*
+- **FEMA NFHL** — flood zones. REST, no key. *(connector built — `landingest.FemaNfhlConnector`)*
+- **Census** — tract + ACS demographics. Geocoder is keyless; the **ACS API now
+  requires a free key** (verified 2026-08-07). *(connector built — `landingest.CensusAcsConnector`)*
 - **TNRIS / TxGIO** — statewide parcels, aerial imagery. REST + bulk FTP.
 - **TxDOT Open Data** — infrastructure/road projects. ArcGIS REST.
 - **Texas GLO (Energy Resources)** — oil & gas + mineral leases. ArcGIS REST,
-  **no key**. *(connector built — `connectors/glo_energy.py`)* See below.
+  **no key**. *(per-parcel connector: `landingest.GloMineralConnector`; bulk layer
+  downloads: `platform/bulk/glo_energy_bulk.py`)* See below.
 - **TWDB** — water / aquifer boundaries. WFS / REST.
 
 ## Texas GLO Energy Resources — verified reference
@@ -92,7 +94,7 @@ These county *names* are correct; the *websites* still need verifying per county
 > **Updated after the engine/platform merge.** Per-parcel connectors now live in
 > the engine (`landingest.py` at the repo root), each carrying provenance and a
 > confidence score. The old `data/sql` + `data/etl` path was superseded and
-> removed — see `MERGE-PLAN.md`.
+> removed — see `docs/MERGE-PLAN.md`.
 
 Current pipeline:
 

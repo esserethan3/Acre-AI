@@ -103,11 +103,11 @@ Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
 - **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
-- **7 counties score against verified ordinance specs** (Travis, Comal, Burnet,
-  Kendall, Bandera, Medina, Guadalupe). The other 7 fall back to statutory floors
-  only and are labeled **provisional** — their bands run ±40 points. Verifying
-  those specs is the highest-value work left, and it is research plus a phone
-  call, not engineering: see [docs/county-call-sheet.md](docs/county-call-sheet.md).
+- **8 of 14 counties score against verified ordinance specs** (Travis, Comal,
+  Burnet, Gillespie, Kendall, Bandera, Medina, Guadalupe). The remaining 6 fall
+  back to statutory floors and are labeled **provisional** — their bands run ±40
+  points. Closing them is research plus a phone call, not engineering: see
+  [docs/county-call-sheet.md](docs/county-call-sheet.md).
 
   **What verification buys.** The same 40-acre tract on a well, lots by right:
 
@@ -117,6 +117,7 @@ honest too:
   | Medina (outside Edwards) | 3.0 ac | 13 |
   | Travis | 5.0 ac | 8 |
   | Comal | 5.01 ac | 7 |
+  | Gillespie | 8.0 ac | 5 |
   | Kendall / Bandera | 10.0 ac | **4** |
 
   A 10x swing on identical land, invisible until the ordinance is read. No vendor

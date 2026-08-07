@@ -1047,14 +1047,13 @@ counties:
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
   platting:
-    regulations_url: null   # WRONG URL REMOVED 2026-08-07 — see note
+    regulations_url: "https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF"
+    document_title: "Subdivision and Manufactured Home Rental Community Regulations for Gillespie County"
     url_error_note: >
-      The URL previously recorded here (medinatx.gov .../Subdivision Rules - 2-10-25.pdf)
-      is MEDINA COUNTY's document, not Gillespie's. It was fetched and confirmed:
-      the cover reads "Medina County Subdivision Rules and Regulations, Adopted
-      February 10, 2025". It has been moved to the Medina entry, where it verified
-      that county. Gillespie's own regulations still need to be located — do NOT
-      reuse this link.
+      CORRECTED 2026-08-07. This entry previously pointed at medinatx.gov, which serves
+      MEDINA County's rules — the two counties' URLs were transposed in an earlier pass.
+      Both documents were fetched and identified from their covers before use. The real
+      Gillespie document was located via the county Engineering Department page.
     document_title: "Medina County Subdivision Rules and Regulations"
     last_amended: { value: "2025-02-10", provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21", note: "One of the most recently amended rulesets in the set. Good sign for data freshness." } }
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-07-21" } }
@@ -1066,12 +1065,71 @@ counties:
       - "Authority cited: LGC 232.101; Prop. Code 12.002 for recording; Gov't Code ch. 791 for interlocal agreements."
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
   lot_size_rules:
-    - water_source: any
+    # Verified 2026-08-07. IMPORTANT: base regulations effective 2022-12-19, AMENDED
+    # effective 2024-12-23 (Exhibit 1). The amendment raised the well tier from three
+    # acres to six and set the well density divisor at eight — reading the base
+    # document alone gives the superseded 3-acre figure.
+    - water_source: individual_well
       sewer_source: ossf_septic
+      measured_on: gross
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
-        provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21", note: "Document LOCATED and recent (2/10/2025). Parse task." }
+        value: 8.0
+        unit: acres
+        stated_min_lot_size: 6.0
+        max_density_divisor: 8
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF"
+          as_of: "2026-08-07"
+          note: >
+            Exhibit 1 (eff. 2024-12-23) §4.1(L)(4)(d)(i): "The total number of lots permitted
+            in a subdivision shall not exceed the total acreage in the subdivision divided by
+            eight (8) when individual water wells are planned to be the primary source of
+            potable water", and §4.1(L)(4)(d)(ii)(1): "Six (6) acres for lots where individual
+            water wells are planned to be the primary source of potable water".
+            The ÷8 divisor governs yield, so 8.0 is encoded, not the 6-acre lot minimum.
+            The amendment also binds REPLATS: a replat cannot drop the whole subdivision's
+            average below acreage ÷ 8 — the density is permanent, not a one-time test.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 3.0
+        unit: acres
+        stated_min_lot_size: 2.0
+        max_density_divisor: 3
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF"
+          as_of: "2026-08-07"
+          note: >
+            §4.1(L)(4)(d)(ii)(2) — "two (2) acres for lots served by a community or public
+            water system and an OSSF... and the total number of lots permitted will be the
+            total acreage divided by three (3)". Divisor governs, so 3.0 is encoded.
+            Untouched by the 2024 amendment, which only revised the well tier.
+    - water_source: public_water_ccn
+      sewer_source: public_sewer
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        stated_min_lot_size: 1.0
+        max_density_divisor: 2
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.gillespiecounty.gov/DocumentCenter/View/823/Subdivision-and-Manufactured-Home-Rental-Community-Regulations-for-Gillespie-County-Adopted-12-19-2022-Amended-December-23-2024-PDF"
+          as_of: "2026-08-07"
+          note: >
+            §4.1(L)(4)(d)(ii)(3) — "one (1) acre for lots served by a community or public
+            water system and a community or public sewage collection system. And the total
+            number of lots permitted will be the total acreage divided by two (2)."
+            Divisor governs, so 2.0 is encoded.
   gates: []
   underwriting_flags:
     - "Tourism/wine-country demand distorts comps upward vs. surrounding counties. Do not pull comps across the Gillespie line without adjustment."

@@ -76,11 +76,11 @@
   "kind": "bulk",
   "label": "Gillespie County \u2014 Subdivide",
   "count": 400,
-  "score_min": 55.4,
-  "score_max": 56.4,
+  "score_min": 53.6,
+  "score_max": 54.6,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  },
  {

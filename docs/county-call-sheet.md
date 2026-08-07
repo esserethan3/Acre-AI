@@ -1,7 +1,8 @@
 # County call sheet — closing the spec gaps
 
-Ten counties still score on statutory floors because their lot minimums aren't
-verified. Each one is closed by the same short phone call. This is that call.
+**8 of 14 counties are verified.** Five still score on statutory floors because
+their lot minimums aren't confirmed. Each is closed by the same short call — this
+is that call.
 
 **Why this is the bottleneck:** a county scoring on statutory floors carries
 ±40-point confidence bands. A verified spec tightens the band *and* unlocks real
@@ -30,9 +31,18 @@ shelf. That is how you end up with a draft. Ask them for *detail*; ask the Clerk
 3. **"For a lot on an individual water well with a septic system, what's the
    minimum lot size? And is there also a cap on the total number of lots based
    on the subdivision's total acreage?"**
-   The second half is not optional. Blanco states a 5-acre minimum *and* caps
-   lots at acres ÷ 6 — the divisor is what actually governs yield. Missing it
-   overstates lots by 20%, straight into a bid.
+
+   **The second half is the most important question on this sheet.** In every
+   single county checked so far that has both numbers, the *density divisor*
+   governs yield and is stricter than the stated lot minimum:
+
+   | County | Stated minimum | Actual divisor | Error if you only ask #1 |
+   |---|---|---|---|
+   | Blanco | 5 ac | ÷ 6 | 20% too many lots |
+   | Kendall | 3 ac | 10 ac/lot | **3.3x too many** |
+   | Gillespie | 6 ac | ÷ 8 | 33% too many |
+
+   Ask for both numbers, every time.
 4. **"Can you email me the PDF of the adopted version, or tell me where it's
    posted?"** Always get the document; the citation is the provenance.
 
@@ -75,16 +85,16 @@ a guarantee.
 | **Travis** | ✅ verified | Austin | — |
 | **Comal** | ✅ verified | New Braunfels | — |
 | **Burnet** | ✅ verified 2026-08-07 | 220 S. Pierce St, Burnet 78611 | Development Services (512) 756-5437 |
+| **Gillespie** | ✅ verified 2026-08-07 | 101 W. Main St, Fredericksburg | Engineering Dept |
+| **Kendall** | ✅ verified 2026-08-07 | Boerne | — |
+| **Bandera** | ✅ verified 2026-08-07 | Bandera | — |
+| **Medina** | ✅ verified 2026-08-07 | Hondo | — |
+| **Guadalupe** | ✅ verified 2026-08-07 | Seguin | — |
 | **Blanco** | ⚠️ draft only — **call this one** | 101 E. Pecan, Johnson City 78636 | Clerk (830) 868-7357 · Judge (830) 868-4266 |
-| Hays | ✗ unverified | San Marcos | — |
-| Gillespie | ✗ unverified | Fredericksburg | — |
-| Kendall | ✗ unverified (2 tiers) | Boerne | — |
-| Bandera | ✗ unverified | Bandera | — |
-| Medina | ✗ unverified | Hondo | — |
+| Hays | ✗ unverified (moratorium — see note) | San Marcos | — |
 | Atascosa | ✗ unverified | Jourdanton | — |
 | Real | ✗ unverified (+ platting) | Leakey | — |
 | Williamson | ✗ unverified (+ platting) | Georgetown | — |
-| Guadalupe | ✗ unverified (+ platting) | Seguin | — |
 
 **Note on Hays:** verifying its spec will *not* make Hays parcels scoreable. A
 verified groundwater permit moratorium currently excludes all 115,534 of them —
@@ -104,4 +114,4 @@ A draft is never promoted. A value without a section citation is never promoted.
 That discipline is the reason the scores mean anything.
 
 See `docs/gap-closure-protocol.md` for the batching strategy and the field notes
-from the Burnet and Blanco closures.
+from the Burnet, Blanco, Bandera, Medina, Guadalupe, Kendall and Gillespie work.

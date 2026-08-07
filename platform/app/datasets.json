@@ -48,11 +48,11 @@
   "kind": "bulk",
   "label": "Burnet County \u2014 Subdivide",
   "count": 400,
-  "score_min": 58.5,
-  "score_max": 59.6,
+  "score_min": 60.6,
+  "score_max": 61.8,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  },
  {

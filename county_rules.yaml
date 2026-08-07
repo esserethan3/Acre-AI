@@ -1047,7 +1047,14 @@ counties:
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
   platting:
-    regulations_url: "https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf"
+    regulations_url: null   # WRONG URL REMOVED 2026-08-07 — see note
+    url_error_note: >
+      The URL previously recorded here (medinatx.gov .../Subdivision Rules - 2-10-25.pdf)
+      is MEDINA COUNTY's document, not Gillespie's. It was fetched and confirmed:
+      the cover reads "Medina County Subdivision Rules and Regulations, Adopted
+      February 10, 2025". It has been moved to the Medina entry, where it verified
+      that county. Gillespie's own regulations still need to be located — do NOT
+      reuse this link.
     document_title: "Medina County Subdivision Rules and Regulations"
     last_amended: { value: "2025-02-10", provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21", note: "One of the most recently amended rulesets in the set. Good sign for data freshness." } }
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-07-21" } }
@@ -1277,12 +1284,65 @@ counties:
     engine_directive: "Another five-acre line. Inside Bandera's ETJ, 5 acres is the difference between individual wells and building a community water system — a very large cost-stack fork."
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
   lot_size_rules:
-    - water_source: any
+    # Verified 2026-08-07 from Art. 8. The prior single `any` placeholder with a
+    # null minimum was removed rather than kept: a null value trips
+    # NO_LOT_MINIMUM in recompute_readiness no matter what status it carries.
+    - water_source: individual_well
       sewer_source: ossf_septic
+      measured_on: gross
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
-        provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21", note: "Both primary documents now LOCATED (subdivision regs rev 1/11/2024 and the OSSF Order). Lot-size table not yet extracted. This is now a parse task, not a locate task." }
+        value: 10.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.banderacounty.org/page/open/1169/0/BanderaCountySubdivisionRegulationsRev01112024.pdf"
+          as_of: "2026-08-07"
+          note: >
+            Art. 8 §8.1.1 — "A Subdivision Lot served by an individual water supply well and
+            an individual on-site sewage system (OSSF) shall have a minimum Lot size of ten
+            acres." Minimum road/street frontage 200 ft. CRITICAL QUALIFIER: "the minimum
+            Lots size must be maintained exclusive of any floodway that may encroach on the
+            Lot" — floodway area does NOT count toward the minimum, so a parcel with
+            floodway needs MORE than 10 gross acres per lot. The engine's sfha_fraction is
+            the lever for that; treat 10.0 as the floor for a floodway-free tract.
+            The most restrictive well tier in the corridor — 10x Burnet, 2x Comal.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.banderacounty.org/page/open/1169/0/BanderaCountySubdivisionRegulationsRev01112024.pdf"
+          as_of: "2026-08-07"
+          note: >
+            Art. 8 §8.1.2 — "Lots served by a public water supply and having an individual
+            on-site sewage facility (OSSF) shall have a minimum Lot size of five acres."
+            150 ft frontage; same floodway-exclusive qualifier. §8.1.3 drops it to one-half
+            acre for lots with public water AND public sewer (100 ft frontage) — recorded
+            separately below, and rarely reachable in rural Bandera.
+    - water_source: public_water_ccn
+      sewer_source: public_sewer
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.banderacounty.org/page/open/1169/0/BanderaCountySubdivisionRegulationsRev01112024.pdf"
+          as_of: "2026-08-07"
+          note: >
+            Art. 8 §8.1.3 — "Lots served by a public water supply and by a public sewage
+            disposal system shall have a minimum Lot size of one half acre", 100 ft frontage,
+            floodway-exclusive. The 20x swing from §8.1.1 makes utility access the single
+            biggest yield lever in Bandera.
   gates: []
   underwriting_flags:
     - "BCRAGD is a combined river authority + groundwater district — it regulates BOTH surface and groundwater. Unusual dual authority; treat as a single point of failure for any water strategy."
@@ -1321,7 +1381,15 @@ counties:
       provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute,
                     source_url: "https://capitol.texas.gov/tlodocs/79R/billtext/html/SB01857E.htm", as_of: "2026-07-21" }
   platting:
-    regulations_url: "https://www.guadalupetx.gov/upload/page/0228/docs/subdivision_regulations-20240109.pdf"
+    regulations_url: "https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf"
+    document_title: "Medina County Subdivision Rules and Regulations (adopted 2025-02-10)"
+    url_error_note: >
+      CORRECTED 2026-08-07. This entry previously pointed at guadalupetx.gov, which
+      serves GUADALUPE County's regulations — the two counties' URLs were transposed
+      in an earlier pass. Both documents were fetched and identified from their cover
+      pages before either was used. Scoring Medina against Guadalupe's ordinance
+      would have applied a flat 1.0-acre floor instead of the correct 3-5 acre
+      Edwards-zone-dependent minimums.
     draft_url: "https://www.guadalupetx.gov/upload/page/0366/docs/Draft%20Subdivision%20Regs%20as%20of%202-13-2025%20-%20Redlined.pdf"
     document_title: "Guadalupe County Subdivision Regulations"
     last_amended: { value: "2024-01-09", provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" } }
@@ -1345,12 +1413,78 @@ counties:
     administering_department: "Guadalupe County Environmental Health Department (Director designated as agent and custodian of records)."
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
   lot_size_rules:
-    - water_source: any
+    # Verified 2026-08-07 from §9.5 "Minimum Average Lot Size" (adopted 2025-02-10).
+    # Medina scopes its minimums by EDWARDS AQUIFER ZONE, so each tier is tagged
+    # with `edwards_zone` and county_floor() selects on parcel.over_edwards_recharge.
+    # Note these are minimum AVERAGE lot areas across the subdivision, not hard
+    # per-lot floors — which is exactly what a yield divisor should be.
+    - water_source: individual_well
       sewer_source: ossf_septic
+      measured_on: gross
+      edwards_zone: false
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
-        provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21", note: "Document LOCATED plus a redlined draft. See 'Lot Restrictions' section. Parse both." }
+        value: 3.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §9.5 table "Not Within the Recharge or Contributing Zones of the Edwards
+            Aquifer" — "Without public water and public sewer: 3 acres". §9.5.1 defines the
+            average as (Area of all Lots in Plat + Net Conservation Area) / Number of Lots,
+            so it functions as a density divisor rather than a hard per-lot floor.
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      edwards_zone: true
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §9.5 table "Within the Recharge or Contributing Zones of the Edwards Aquifer" —
+            "Without public water and public sewer: 5 acres". The Edwards zone costs 67%
+            of the yield versus the same tract outside it.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      edwards_zone: false
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §9.5 — "With either public water or public sewer: 1 acre", outside the Edwards
+            recharge/contributing zones.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      edwards_zone: true
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf"
+          as_of: "2026-08-07"
+          note: >
+            §9.5 — "With either public water or public sewer: 2 acres", within the Edwards
+            recharge/contributing zones.
   gates:
     - gate_id: EAA_CPM_STAGE
       description: >
@@ -1901,12 +2035,53 @@ counties:
       live_feed: { url: "https://www.edwardsaquifer.org/", parser_id: eaa_cpm_v1 }
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: statute, as_of: "2026-07-21" }
   platting:
+    regulations_url: "https://www.guadalupetx.gov/upload/page/0228/docs/subdivision_regulations-20240109.pdf"
+    document_title: "Guadalupe County Subdivision Regulations"
+    authority_statute: "Tex. Loc. Gov't Code chs. 232 and 242; Tex. Transp. Code ch. 251; Tex. Prop. Code 12.002; Tex. Water Code 16.315"
+    last_amended:
+      value: "2024-01-09"
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.guadalupetx.gov/upload/page/0228/docs/subdivision_regulations-20240109.pdf"
+        as_of: "2026-08-07"
+        note: 'Cover page: "GUADALUPE COUNTY SUBDIVISION REGULATIONS — Amended January 9, 2024". No draft marking.'
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-07-21" } }
-    provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21" }
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: "https://www.guadalupetx.gov/upload/page/0228/docs/subdivision_regulations-20240109.pdf"
+      as_of: "2026-08-07"
+      note: >
+        Sec. I.A — "These Regulations have been adopted by Order of the Commissioners Court
+        acting in its capacity as the governing body of Guadalupe County, Texas" under LGC
+        chs. 232 and 242, Transp. Code ch. 251, Prop. Code 12.002 and Water Code 16.315.
+        Retrieved and parsed 2026-08-07. NOTE: this document was previously filed in this
+        spec under MEDINA — the two counties' URLs were transposed. See the Medina entry.
   lot_size_rules:
     - water_source: any
       sewer_source: ossf_septic
-      min_lot_acres: { value: null, provenance: { status: UNVERIFIED, severity: BLOCKING, source_type: none, as_of: "2026-07-21" } }
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.guadalupetx.gov/upload/page/0228/docs/subdivision_regulations-20240109.pdf"
+          as_of: "2026-08-07"
+          note: >
+            Sec. III "3. Lot Size Determination" (amended 2024-01-09) — for lots served
+            WITH public water the minimum is "None" with public sewer and "1.0 Acres"
+            with septic; for lots served "by other than Public Water Supply Systems" it
+            is 1.0 acre with either public sewer or septic. Septic anywhere in Guadalupe
+            therefore means 1.0 acre regardless of water source, which is why this is
+            scoped water_source `any` + ossf_septic. (The well+septic cell OCRs as
+            "1. O Acres"; it is 1.0 — consistent with the adjacent cell and the
+            30 TAC 285.4 floor.)
   gates: []
   underwriting_flags:
     - "I-10 / I-35 triangle. Flatter terrain and better water than the Hill Country counties — the lidar slope deduction will barely bite here, so yield modeling is closer to conventional tract development."

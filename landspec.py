@@ -193,11 +193,25 @@ def county_floor(county: dict, parcel: Parcel) -> tuple[float | None, str]:
         ws = rule.get("water_source")
         if ws not in ("any", parcel.water_strategy):
             continue
+        # Optional sewer qualifier. Absent means the rule applies to any sewer
+        # strategy; present, it must match.
+        ss = rule.get("sewer_source")
+        if ss not in (None, "any", parcel.sewer_strategy):
+            continue
+        # Optional Edwards-zone qualifier. Medina (adopted 2025-02-10) sets a
+        # HIGHER minimum inside the Edwards recharge/contributing zones than
+        # outside them, so a rule can be scoped to one side of that line.
+        # Without this, taking the max across rules would apply the recharge-zone
+        # floor to the whole county and understate yield everywhere else.
+        ez = rule.get("edwards_zone")
+        if ez is not None and bool(ez) != bool(parcel.over_edwards_recharge):
+            continue
         val = (rule.get("min_lot_acres") or {}).get("value")
         if val is None:
             continue
         if best is None or val > best:
-            best, src = val, f"{county['name']} {ws}"
+            zone = "" if ez is None else (" Edwards zone" if ez else " outside Edwards")
+            best, src = val, f"{county['name']} {ws}{zone}"
     return best, src
 
 

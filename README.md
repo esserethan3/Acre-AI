@@ -103,8 +103,9 @@ Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
 - **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
-- **3 counties score against verified ordinance specs** (Travis, Comal, Burnet).
-  The other 11 fall back to statutory floors only and are labeled **provisional** —
+- **6 counties score against verified ordinance specs** (Travis, Comal, Burnet,
+  Bandera, Medina, Guadalupe).
+  The other 8 fall back to statutory floors only and are labeled **provisional** —
   their bands run ±40 points. Verifying those specs is the highest-value work
   left, and it is research plus a phone call, not engineering: see
   [docs/county-call-sheet.md](docs/county-call-sheet.md).

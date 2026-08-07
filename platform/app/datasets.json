@@ -20,11 +20,11 @@
   "kind": "bulk",
   "label": "Bandera County \u2014 Subdivide",
   "count": 400,
-  "score_min": 53.5,
-  "score_max": 55.4,
+  "score_min": 51.7,
+  "score_max": 53.6,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  },
  {
@@ -90,11 +90,11 @@
   "kind": "bulk",
   "label": "Guadalupe County \u2014 Subdivide",
   "count": 400,
-  "score_min": 60.5,
-  "score_max": 61.2,
+  "score_min": 62.0,
+  "score_max": 63.4,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  },
  {
@@ -165,11 +165,11 @@
   "kind": "bulk",
   "label": "Medina County \u2014 Subdivide",
   "count": 400,
-  "score_min": 49.8,
-  "score_max": 51.3,
+  "score_min": 49.3,
+  "score_max": 52.1,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": []
  },
  {

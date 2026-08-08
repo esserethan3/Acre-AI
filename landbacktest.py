@@ -24,7 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from landspec import load, Parcel, Ownership
-from landscore import score
+from landscore import score, score_water
 from landlocation import LocationInputs
 
 SPEC = load("county_rules.yaml")
@@ -152,6 +152,30 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     two_gaps   = _pconf(avg_slope_pct=None, mineral_lease_active=None)
     out.append(("confidence: two unknowns < one unknown", two_gaps < one_gap < both_known,
                 f"{both_known:.2f} -> {one_gap:.2f} -> {two_gaps:.2f}"))
+
+    # Drillers'-report evidence: shallow+abundant must beat deep+scarce, and an
+    # existing well must beat none. This is the ONLY thing that should move a
+    # no-GCD county, whose score otherwise rests on regulatory silence.
+    wil = next(c for c in SPEC["counties"] if c["name"] == "Williamson")   # no GCD
+    def _w(**kw):
+        return score_water(wil, Parcel(county="Williamson", gross_acres=40.0, **kw))
+    shallow = _w(area_supply_well_count=40, area_well_median_depth_ft=120.0)
+    deep    = _w(area_supply_well_count=40, area_well_median_depth_ft=650.0)
+    chk("water: shallow wells >= deep wells", shallow.value, deep.value, "water sub-score")
+    withwell = _w(area_supply_well_count=40, area_well_median_depth_ft=120.0, existing_well=True)
+    chk("water: existing well >= none", withwell.value, shallow.value, "water sub-score")
+    out.append(("water: well evidence raises confidence", shallow.confidence > _w().confidence,
+                f"{_w().confidence:.2f} -> {shallow.confidence:.2f}"))
+
+    # A permit moratorium must stay dominant. No quantity of neighbouring wells
+    # makes a district issue a permit, so evidence must NOT lift a moratorium score.
+    hays = next(c for c in SPEC["counties"] if c["name"] == "Hays")
+    mor_bare = score_water(hays, Parcel(county="Hays", gross_acres=40.0))
+    mor_eviq = score_water(hays, Parcel(county="Hays", gross_acres=40.0, existing_well=True,
+                                        area_supply_well_count=200,
+                                        area_well_median_depth_ft=100.0))
+    out.append(("water: moratorium beats well evidence", mor_eviq.value <= mor_bare.value,
+                f"{mor_bare.value:.1f} vs {mor_eviq.value:.1f} with 200 wells"))
 
     # ...and a wider band must follow from it, not just a lower number.
     def _bandw(**kw):

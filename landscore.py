@@ -65,6 +65,58 @@ def clamp(x: float, lo: float = 0.0, hi: float = 100.0) -> float:
 
 # ------------------------------------------------------------- sub-scores ----
 
+def _apply_well_evidence(parcel: Parcel, s: float, conf: float,
+                         drivers: list, pens: list, no_district: bool) -> tuple[float, float]:
+    """Fold drillers'-report evidence into the water sub-score.
+
+    This is physical evidence — wells people actually drilled and completed —
+    so it is the right thing to move a score that otherwise rests on regulatory
+    posture. Deliberately modest: neighbours' wells tell you groundwater is
+    reachable, not that YOUR well will produce, and never that a permit will
+    issue. A moratorium still gates regardless of how many wells surround you.
+    """
+    n = parcel.area_supply_well_count
+    depth = parcel.area_well_median_depth_ft
+
+    if parcel.existing_well:
+        s += 12
+        drivers.append("existing water well of record on the parcel — proven supply, "
+                       "and a drilling cost already paid")
+    if n is None:
+        # No evidence either way. In a no-GCD county that ignorance is the whole
+        # problem, so leave the low confidence exactly where it is.
+        return s, conf
+
+    if n == 0:
+        s -= 6
+        pens.append("no completed supply wells on record within ~1 mile "
+                    "(reports begin 2001, so this is weak evidence, not proof)")
+    elif n >= 25:
+        s += 8
+        drivers.append(f"{n} completed supply wells within ~1 mile — groundwater "
+                       "demonstrably reachable here")
+    elif n >= 5:
+        s += 4
+        drivers.append(f"{n} completed supply wells within ~1 mile")
+
+    if depth is not None:
+        if depth >= 600:
+            s -= 10
+            pens.append(f"neighbouring wells median ~{depth:.0f} ft — deep, expensive, "
+                        "and typical of a stressed formation")
+        elif depth >= 350:
+            s -= 5
+            pens.append(f"neighbouring wells median ~{depth:.0f} ft")
+        elif depth <= 150:
+            s += 5
+            drivers.append(f"neighbouring wells median only ~{depth:.0f} ft — shallow "
+                           "and cheap to drill")
+        # Evidence raises confidence, but a county with no district still cannot
+        # tell you whether that water is MANAGED — cap accordingly.
+        conf = min(0.75, conf + 0.20) if no_district else min(1.0, conf + 0.10)
+    return s, conf
+
+
 def score_water(county: dict, parcel: Parcel) -> SubScore:
     """
     The one that must not be naive.
@@ -92,6 +144,10 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
             pens.append("documented aquifer stress indicators present")
         if county.get("engine_warning", {}).get("id") == "NO_GCD_IS_NOT_WATER_AVAILABILITY":
             pens.append("explicit engine warning: do not score regulatory silence as availability")
+        # Physical evidence is the ONLY thing that should move this case, and it is
+        # exactly what drillers' reports provide. Regulatory silence still earns
+        # nothing; actual completed supply wells nearby earn a little.
+        s, conf = _apply_well_evidence(parcel, s, conf, drivers, pens, no_district=True)
         return SubScore("water", clamp(s), drivers, pens, conf)
 
     # BUGFIX 2026-07-21. Previously only feeds explicitly flagged
@@ -149,6 +205,12 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     if county.get("pgma_status"):
         s -= 12.0
         pens.append("inside a designated Priority Groundwater Management Area")
+
+    # Drillers'-report evidence applies here too, but a moratorium has already
+    # driven s to 5.0 and must stay dominant: no number of neighbouring wells
+    # makes a permit issue. Skip the uplift when a district is refusing permits.
+    if s > 10.0:
+        s, conf = _apply_well_evidence(parcel, s, conf, drivers, pens, no_district=False)
 
     return SubScore("water", clamp(s), drivers, pens, conf)
 

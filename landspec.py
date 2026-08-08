@@ -151,6 +151,14 @@ class Parcel:
     # necessary to produce. An active lease is therefore a real surface-disturbance
     # risk (pads, roads, pipelines) that a buyer cannot refuse. None = unknown.
     mineral_lease_active: bool | None = None
+    # Groundwater EVIDENCE, from drillers' reports (TWDB/TDLR SDR).
+    # existing_well is asymmetric on purpose: True means a supply well is on
+    # record here, None means unknown. It is never set False, because the
+    # report database starts in Feb 2001 — an older well simply isn't in it, so
+    # absence is not proof of absence.
+    existing_well: bool | None = None
+    area_supply_well_count: int | None = None      # nearby wells drilled FOR WATER
+    area_well_median_depth_ft: float | None = None  # how deep you must drill here
     gcd: str | None = None
     ownership: "Ownership" = field(default_factory=lambda: Ownership())
     location: object | None = None   # landlocation.LocationInputs

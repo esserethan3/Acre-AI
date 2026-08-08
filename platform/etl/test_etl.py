@@ -195,6 +195,24 @@ check(sorted(p["redacted"]) == sorted(ex.ATTRIBUTE_PROPERTIES), "redaction names
 check(p["score"] == 71.2 and p["water"] == 55 and p["rank"] == 1,
       "engine output survives redaction — the derived score is ours to deliver")
 
+# The deep-scan importer is a second export path and must honour the same gate —
+# an export route that skips it is a hole in the whole scheme. Deep scans are
+# the likeliest first home for vendor data, since a shortlist is exactly what
+# you'd buy ownership data for.
+import import_deep_scan as ids                          # noqa: E402
+
+_rec = {"prop_id": "R9", "owner": "DOE RANCH LTD", "acres": 12.0, "land_val": 90000,
+        "lon": -98.4, "lat": 30.6, "score": 64.0, "band": [55.0, 73.0],
+        "sfha": 0.1, "slope": 8.0, "water": "public_water_ccn"}
+open_fc = ids.convert([dict(_rec)], restricted=False)
+cut_fc = ids.convert([dict(_rec)], restricted=True)
+check(open_fc["features"][0]["properties"]["owner"] == "DOE RANCH LTD",
+      "deep scan passes through when unrestricted")
+dp = cut_fc["features"][0]["properties"]
+check(dp["owner"] is None and dp["apn"] is None, "deep scan redacts attributes when restricted")
+check(dp["score"] == 64.0 and dp["sfha"] == 0.1 and dp["slope"] == 8.0,
+      "deep-scan evidence and score survive redaction")
+
 # Every connector must name its terms. This is the guard that makes the whole
 # scheme hold: add a connector without a license and the suite fails here
 # rather than silently treating vendor data as free.

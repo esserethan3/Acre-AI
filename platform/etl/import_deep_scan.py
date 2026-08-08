@@ -18,13 +18,23 @@ Note the key normalization: the deep scan's `water` is a water-supply *strategy*
 string ("public_water_ccn"), while the bulk pass's `water` is a numeric
 sub-score. Keeping both under one key would collide, so the string moves to
 `water_strategy`.
+
+A deep scan's *evidence* (flood, slope, frontage) comes from public-domain
+connectors, but its *attributes* (owner, APN, acres, land value) come from
+whatever source the shortlist was assembled from — so this path needs the same
+license gate the bulk exporter has. `--license` names those terms; a restricted
+one redacts the attribute values and keeps every score. Deep scans are the most
+likely place licensed data lands first, since a shortlist is exactly what you'd
+buy vendor ownership data for. See docs/data-licensing.md.
 """
 
 from __future__ import annotations
 import os, sys, json, argparse
 
 sys.path.insert(0, os.path.dirname(__file__))
-from export_scored import collection, manifest_entry, update_manifest   # noqa: E402
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+from export_scored import collection, manifest_entry, update_manifest, redact  # noqa: E402
+from landingest import LICENSE_CODES, PUBLIC_RECORD, UNKNOWN_LICENSE          # noqa: E402
 
 
 def to_feature(rec: dict, rank: int) -> dict:
@@ -56,9 +66,10 @@ def to_feature(rec: dict, rank: int) -> dict:
     }
 
 
-def convert(records: list[dict]) -> dict:
+def convert(records: list[dict], restricted: bool = False) -> dict:
     ranked = sorted(records, key=lambda r: (r.get("score") is None, -(r.get("score") or 0)))
-    return collection([to_feature(r, i + 1) for i, r in enumerate(ranked)])
+    return collection([redact(to_feature(r, i + 1), restricted)
+                       for i, r in enumerate(ranked)])
 
 
 def main():
@@ -69,6 +80,11 @@ def main():
     ap.add_argument("--strategy", default="develop_and_sell_lots")
     ap.add_argument("--label")
     ap.add_argument("--note")
+    ap.add_argument("--license", dest="license_code",
+                    help="terms on the shortlist's ATTRIBUTES (owner/APN/acres/land value): "
+                         f"{', '.join(sorted(LICENSE_CODES))}. Defaults to public_record. "
+                         "A restricted code withholds those values and keeps every score. "
+                         "An unrecognised code fails closed rather than passing through.")
     args = ap.parse_args()
 
     with open(args.source) as fh:
@@ -76,7 +92,9 @@ def main():
     if isinstance(records, dict):
         records = list(records.values())
 
-    fc = convert(records)
+    lic = (LICENSE_CODES.get(args.license_code, UNKNOWN_LICENSE)
+           if args.license_code else PUBLIC_RECORD)
+    fc = convert(records, restricted=not lic.redistributable)
     app_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "app"))
     out = os.path.join(app_dir, f"scored_{args.key}.geojson")
     with open(out, "w") as fh:
@@ -86,9 +104,11 @@ def main():
         args.county, args.strategy, fc, provisional=False, kind="deep",
         key=args.key, label=args.label or f"{args.county} — deep scan",
         note=args.note or ("Deep scan: shortlist scored with live connectors "
-                           "(FEMA flood, USGS slope, measured water frontage)."))
+                           "(FEMA flood, USGS slope, measured water frontage)."),
+        attributions=[lic.attribution] if lic.attribution else [])
     update_manifest(os.path.join(app_dir, "datasets.json"), entry)
-    print(f"wrote {len(fc['features'])} parcels -> {out}")
+    print(f"wrote {len(fc['features'])} parcels -> {out}"
+          + (f"  [attributes redacted: {lic.code}]" if entry["redacted"] else ""))
 
 
 if __name__ == "__main__":

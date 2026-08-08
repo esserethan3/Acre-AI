@@ -63,6 +63,38 @@ def feature_from(row: dict, rank: int) -> dict:
     }
 
 
+# ---- license gating ---------------------------------------------------------
+# An export is something we hand to a client, so it is where a data agreement
+# actually bites. The split below is the whole idea: the six sub-scores, the
+# composite, the band and the conduct flag are ENGINE OUTPUT — our own work
+# product, ours to deliver. Everything in ATTRIBUTE_PROPERTIES is a raw value
+# copied from a source, and a restricted source's values must not ride along.
+#
+# Redacting the attributes still leaves a usable map: a parcel keeps its rank,
+# its score, its band, and its six sub-scores. What it loses is the owner name
+# and the assessor figures — which is exactly the trade a vendor agreement asks
+# for, and the reason a restricted source doesn't have to mean no export.
+
+ATTRIBUTE_PROPERTIES = ("apn", "owner", "acres", "land_val")
+
+
+def redact(feature: dict, restricted: bool) -> dict:
+    """Null the raw attribute values on a feature, keeping engine output.
+
+    A no-op when `restricted` is False, so the common case (every county today)
+    passes through untouched. Records what it removed under `redacted`, because
+    a silently thinner export is indistinguishable from missing data."""
+    if not restricted:
+        return feature
+    props = feature["properties"]
+    removed = [k for k in ATTRIBUTE_PROPERTIES if props.get(k) is not None]
+    for k in removed:
+        props[k] = None
+    if removed:
+        props["redacted"] = removed
+    return feature
+
+
 def _round(v, n):
     return None if v is None else round(float(v), n) if n else int(round(float(v)))
 
@@ -82,7 +114,8 @@ def collection(features: list[dict]) -> dict:
 def manifest_entry(county: str, strategy: str, fc: dict, provisional: bool,
                    kind: str = "bulk", key: str | None = None,
                    label: str | None = None, note: str | None = None,
-                   drops: dict | None = None) -> dict:
+                   drops: dict | None = None,
+                   attributions: list[str] | None = None) -> dict:
     """One dataset's manifest row.
 
     `kind` distinguishes the two scoring passes, which carry different fields:
@@ -111,6 +144,11 @@ def manifest_entry(county: str, strategy: str, fc: dict, provisional: bool,
         # why parcels didn't make it — so an empty county explains itself on the map
         "excluded": [{"reason": k, "count": v} for k, v in
                      sorted((drops or {}).items(), key=lambda kv: -kv[1])[:3]],
+        # credits this dataset's sources require, and whether raw attribute
+        # values were withheld — both travel WITH the data, not in a side note
+        "attribution": attributions or [],
+        "redacted": bool(fc["features"]) and
+                    all(f["properties"].get("redacted") for f in fc["features"]),
     }
 
 
@@ -169,6 +207,11 @@ LIMIT %s
 
 
 def export_from_db(county: str, strategy: str, limit: int) -> dict:
+    # NOT license-gated, unlike the CAD path below: `parcels` has no per-field
+    # license column, so this cannot know whether a value is restricted. That is
+    # safe only because nothing licensed reaches the database today — every
+    # loader feeds it public-record CAD data. The column lands before that
+    # changes; until then, do not point a loader carrying vendor data at it.
     import psycopg2
     from psycopg2.extras import RealDictCursor
     from load_cad_local import connect
@@ -188,6 +231,21 @@ def export_from_db(county: str, strategy: str, limit: int) -> dict:
 
 # ---- DB-free path: score cad_local directly ---------------------------------
 
+def county_license(cad_dir: str, county: str):
+    """The terms on a county's local CAD export, from its optional `"_license"`
+    key. Same rule LocalCadConnector applies, so the map and the engine can
+    never disagree about what a county's data allows."""
+    from landingest import LICENSE_CODES, PUBLIC_RECORD, UNKNOWN_LICENSE
+    try:
+        with open(os.path.join(cad_dir, f"{county}.json")) as fh:
+            declared = json.load(fh).get("_license")
+    except (FileNotFoundError, ValueError, OSError):
+        return PUBLIC_RECORD
+    if declared is None:
+        return PUBLIC_RECORD
+    return LICENSE_CODES.get(declared, UNKNOWN_LICENSE)
+
+
 def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
                     drops: dict | None = None) -> dict:
     """Score a county's cad_local parcels in memory and export the top N. Same
@@ -202,6 +260,7 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
     path = os.path.join(cad_dir, f"{county}.json")
     with open(path) as fh:
         data = json.load(fh)
+    lic = county_license(cad_dir, county)
 
     d = drops if drops is not None else {}
     scored = []
@@ -227,7 +286,8 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
         scored.append(merged)
 
     scored.sort(key=lambda r: r["score"], reverse=True)
-    feats = [feature_from(r, i + 1) for i, r in enumerate(scored[:limit])]
+    feats = [redact(feature_from(r, i + 1), not lic.redistributable)
+             for i, r in enumerate(scored[:limit])]
     return collection(feats)
 
 
@@ -286,12 +346,16 @@ def main():
             else os.path.join(app_dir, f"scored_{key}.geojson")
         with open(out, "w") as fh:
             json.dump(fc, fh)
-        entry = manifest_entry(county, args.strategy, fc, is_provisional(county), drops=drops)
+        lic = county_license(cad_dir, county) if args.from_cad else None
+        entry = manifest_entry(county, args.strategy, fc, is_provisional(county),
+                               drops=drops,
+                               attributions=[lic.attribution] if lic and lic.attribution else [])
         update_manifest(os.path.join(app_dir, "datasets.json"), entry)
         rng = (f"{entry['score_min']}–{entry['score_max']}"
                if entry["score_min"] is not None else "no scores")
         print(f"  {county:12} {len(fc['features']):>5} parcels  score {rng}"
-              f"{'  (provisional)' if entry['provisional'] else ''}")
+              f"{'  (provisional)' if entry['provisional'] else ''}"
+              f"{'  [attributes redacted: ' + lic.code + ']' if entry['redacted'] else ''}")
         # explain a thin/empty result rather than leaving it a mystery
         if drops and len(fc["features"]) < args.limit:
             top = sorted(drops.items(), key=lambda kv: -kv[1])[:3]

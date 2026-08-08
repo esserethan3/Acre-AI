@@ -6,10 +6,15 @@ synthetic fixtures so it's safe in CI.
 
     cd platform && python3 etl/test_etl.py
 
-Covers the three transforms the loaders/exporters depend on:
+Covers the transforms the loaders/exporters depend on:
   load_cad_local.record_to_row  — cad_local record -> parcels row
   score_to_db.score_row         — parcels row -> parcel_scores record
   export_scored.feature_from     — joined row -> GeoJSON Feature
+
+plus the license gating, which is the one section here that is a COMPLIANCE
+guard rather than a correctness one: it fails the build if a connector is added
+without declaring its terms, or if a live connector ever carries data we are not
+allowed to redistribute. See docs/data-licensing.md.
 """
 
 from __future__ import annotations
@@ -164,6 +169,63 @@ with tempfile.TemporaryDirectory() as tmp:
     deep = ex.manifest_entry("Llano", "develop_and_sell_lots", fc, False,
                              kind="deep", key="kingsland", label="K")
     check(deep["kind"] == "deep" and deep["key"] == "kingsland", "deep entries keep their key")
+
+# ---- license gating ---------------------------------------------------------
+# An export is what a client actually receives, so it is where a data agreement
+# bites. The rule under test: restricted sources lose their raw attribute
+# VALUES, never their engine output — the score is our work product.
+print("license gating")
+import landingest as li                                 # noqa: E402
+
+_feat = lambda: ex.feature_from(
+    {"geometry": {"type": "Point", "coordinates": [-98.0, 30.0]}, "apn": "R1",
+     "owner_name": "SMITH FAMILY LP", "gross_acres": 40.0, "land_value": 250000,
+     "score": 71.2, "band_lo": 60.0, "band_hi": 82.0, "conduct": "STANDARD",
+     "water": 55, "physical": 70, "entitlement": 60, "financial": 50,
+     "location": 65, "acquisition": 30}, 1)
+
+clean = ex.redact(_feat(), False)
+check(clean["properties"]["owner"] == "SMITH FAMILY LP" and "redacted" not in clean["properties"],
+      "unrestricted export passes through untouched")
+
+cut = ex.redact(_feat(), True)
+p = cut["properties"]
+check(all(p[k] is None for k in ex.ATTRIBUTE_PROPERTIES), "restricted export nulls raw attributes")
+check(sorted(p["redacted"]) == sorted(ex.ATTRIBUTE_PROPERTIES), "redaction names what it removed")
+check(p["score"] == 71.2 and p["water"] == 55 and p["rank"] == 1,
+      "engine output survives redaction — the derived score is ours to deliver")
+
+# Every connector must name its terms. This is the guard that makes the whole
+# scheme hold: add a connector without a license and the suite fails here
+# rather than silently treating vendor data as free.
+check(all(c.license is not None for c in li.DECLARED), "every declared connector has a license")
+unnamed = [c.name for c in li.DECLARED if c.license.code == "unknown"]
+check(not unnamed, f"no connector left on the fail-closed default ({unnamed})")
+live_restricted = [c.name for c in li.DECLARED
+                   if c.available() and not c.license.redistributable]
+check(not live_restricted,
+      f"no live connector carries restricted data without an agreement ({live_restricted})")
+
+# Fail-closed: absence of a license is read as restriction, not permission.
+check(li.license_of(li.FieldValue(1, "s")) is li.UNKNOWN_LICENSE, "untagged value reads as UNKNOWN")
+check(not li.license_of(li.FieldValue(1, "s")).redistributable, "untagged value is not redistributable")
+check(li.LICENSE_CODES.get("proprietary:nope", li.UNKNOWN_LICENSE) is li.UNKNOWN_LICENSE,
+      "an unrecognised license code falls through to restricted, not to free")
+
+# Purge selects one vendor's fields and leaves everything else standing.
+prov = {"parcel.gross_acres": li.FieldValue(40.0, "cad", None, 0.9, li.PUBLIC_RECORD),
+        "location.drive_min_primary": li.FieldValue(35, "osrm", None, 0.9, li.OPEN_ODBL),
+        "ownership.owner_is_entity": li.FieldValue(True, "regrid", None, 0.9, li.REGRID)}
+kept = li.purge_licensed(prov, vendor="regrid")
+check(set(kept) == {"parcel.gross_acres", "location.drive_min_primary"},
+      "purge drops the named vendor's fields only")
+check(li.purge_licensed(prov, vendor="other") == prov, "purging a different vendor changes nothing")
+
+asm = li.Assembled(None, prov, [], 1.0)
+check(asm.restricted_fields() == ["ownership.owner_is_entity"], "restricted_fields finds the vendor field")
+check(asm.purgeable_fields() == ["ownership.owner_is_entity"], "purgeable_fields matches the agreement")
+check(set(asm.attributions()) == {"Parcel data © Regrid", "© OpenStreetMap contributors (ODbL)"},
+      "attributions collects every credit the export owes")
 
 # ---- the map's data contract ------------------------------------------------
 # The map fetches datasets.json then scored_<key>.geojson. A manifest entry that

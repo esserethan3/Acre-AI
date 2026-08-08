@@ -78,6 +78,61 @@ def _inside_any(px: float, py: float, polygons: list) -> bool:
     return False
 
 
+# ----------------------------------------------------------------- licenses ---
+# Provenance already answers "where did this come from" and "how much do we
+# trust it". It does not answer "what are we allowed to DO with it" — and that
+# is the question a data vendor's agreement asks. A value whose license we
+# cannot name is a value we can neither safely export nor provably purge, so
+# every connector declares one and the default fails CLOSED.
+#
+# This buys three concrete things:
+#   purge on termination — select the fields a contract says to destroy, drop
+#                          them, and leave public-source data untouched.
+#   export gating        — redact restricted attribute VALUES from a delivered
+#                          export while keeping the derived score, which is ours.
+#   attribution          — collect the credits an export is required to carry.
+
+@dataclass(frozen=True)
+class License:
+    """The terms attached to a value.
+
+    `redistributable` governs the raw VALUE appearing in something we hand to a
+    client — not the derived score, which is our own work product.
+    """
+    code: str
+    redistributable: bool
+    attribution: str | None = None
+    purge_on_termination: bool = False
+
+
+PUBLIC_DOMAIN = License("public_domain", True)      # federal/state open data
+PUBLIC_RECORD = License("public_record", True)      # county records, obtained from the county
+OPEN_ODBL     = License("open_odbl", True, attribution="© OpenStreetMap contributors (ODbL)")
+HAND_KEYED    = License("hand_keyed", True)         # our own observation
+# Fail-closed default: an untagged value is treated as the most restrictive
+# thing it could be, the same way an unknown attribute stays unknown.
+UNKNOWN_LICENSE = License("unknown", False, purge_on_termination=True)
+
+
+def proprietary(vendor: str, *, redistributable: bool = False,
+                attribution: str | None = None) -> License:
+    """A vendor license. Defaults to the conservative reading — the value may
+    not be redistributed and must be destroyed on termination — because that is
+    what both Regrid's and TexasFile's standard terms actually say. Widen it
+    only to match a signed agreement, never to match a sales conversation.
+    See docs/data-licensing.md."""
+    return License(f"proprietary:{vendor}", redistributable, attribution,
+                   purge_on_termination=True)
+
+
+REGRID = proprietary("regrid", attribution="Parcel data © Regrid")
+
+# Lookup by code, for the per-county `"_license"` key a bring-your-own-data CAD
+# export may carry (see LocalCadConnector).
+LICENSE_CODES = {lic.code: lic for lic in
+                 (PUBLIC_DOMAIN, PUBLIC_RECORD, OPEN_ODBL, HAND_KEYED, REGRID)}
+
+
 # --------------------------------------------------------------- primitives ---
 
 @dataclass
@@ -87,6 +142,7 @@ class FieldValue:
     source: str
     as_of: str | None = None
     confidence: float = 1.0
+    license: License | None = None      # stamped from the connector by assemble()
 
 
 @dataclass
@@ -117,10 +173,17 @@ def _check(dotted: str) -> tuple[str, str]:
 # ---------------------------------------------------------------- connectors ---
 
 class Connector:
-    """Base connector. Subclasses fill a fixed set of dotted fields."""
+    """Base connector. Subclasses fill a fixed set of dotted fields.
+
+    `license` is not optional in practice: the base declares the fail-closed
+    UNKNOWN_LICENSE so a connector added without one is treated as restricted
+    rather than free, and the license guards in platform/etl/test_etl.py fail
+    until it is declared.
+    """
     name: str = "base"
     source: str = ""
     fills: tuple[str, ...] = ()
+    license: License = UNKNOWN_LICENSE
 
     def available(self) -> bool:
         return True
@@ -137,6 +200,7 @@ class ManualConnector(Connector):
     """
     name = "manual"
     source = "operator-supplied"
+    license = HAND_KEYED
 
     def __init__(self, data: dict[str, Any], confidence: float = 0.9, as_of: str | None = None):
         self.data = data
@@ -165,6 +229,7 @@ class FemaNfhlConnector(Connector):
     exact clip once real parcel geometry arrives from the CAD connector."""
     name = "fema_nfhl"
     source = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
+    license = PUBLIC_DOMAIN
     fills = ("parcel.sfha_fraction",)
     QUERY = source + "/query"
     GRID = 9
@@ -217,6 +282,7 @@ class UsgsSlopeConnector(Connector):
     LIVE. A box estimate until exact parcel geometry arrives from the CAD connector."""
     name = "usgs_slope"
     source = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+    license = PUBLIC_DOMAIN
     fills = ("parcel.avg_slope_pct",)
     QUERY = source + "/getSamples"
     GRID = 3
@@ -269,6 +335,7 @@ class TceqCcnConnector(Connector):
     name = "tceq_ccn"
     source = ("https://services.twdb.texas.gov/arcgis/rest/services/PWS/"
               "Public_Utility_Commission_CCN_Water/MapServer/0")
+    license = PUBLIC_DOMAIN
     fills = ("parcel.water_strategy",)
     QUERY = source + "/query"
 
@@ -305,6 +372,7 @@ class OsrmDriveTimeConnector(Connector):
     production pipeline point BASE at a self-hosted OSRM instance (one line)."""
     name = "osrm_drivetime"
     source = "OSRM table service (demo: router.project-osrm.org; self-host for production)"
+    license = OPEN_ODBL
     fills = ("location.isochrone_minutes",)
     BASE = "https://router.project-osrm.org"
 
@@ -382,6 +450,7 @@ class SchoolRatingConnector(Connector):
     location sub-score off its no-school confidence cap once the table is populated."""
     name = "school_rating"
     source = "Census TIGERweb school districts (live) + tea_ratings.json (operator table)"
+    license = PUBLIC_DOMAIN
     fills = ("location.school_district", "location.school_rating")
     DISTRICT_QUERY = ("https://tigerweb.geo.census.gov/arcgis/rest/services/"
                       "TIGERweb/School/MapServer/0/query")
@@ -428,6 +497,7 @@ class BroadbandConnector(Connector):
     assuming service exists."""
     name = "broadband_fcc"
     source = "FCC geo census block (live) + broadband_local.json (free FCC BDC export)"
+    license = PUBLIC_DOMAIN
     fills = ("location.broadband_100_20_available",)
     GEO = "https://geo.fcc.gov/api/census/area"
     TABLE = "broadband_local.json"
@@ -492,6 +562,7 @@ class TwdbWellConnector(Connector):
     the water sub-score already models."""
     name = "twdb_wells"
     source = "TWDB/TDLR Submitted Driller's Reports (water wells, Feb 2001-present)"
+    license = PUBLIC_DOMAIN
     fills = ("parcel.existing_well", "parcel.area_supply_well_count",
              "parcel.area_well_median_depth_ft")
     URL = ("https://services.twdb.texas.gov/arcgis/rest/services/Public/"
@@ -569,6 +640,7 @@ class GloMineralConnector(Connector):
     (see CountyClerkConnector). Confidence is set accordingly."""
     name = "glo_minerals"
     source = "Texas GLO Energy Resources MapServer (layers 1 Oil & Gas, 6 Hard Mineral)"
+    license = PUBLIC_DOMAIN
     fills = ("parcel.mineral_lease_active",)
     BASE = ("https://gisweb.glo.texas.gov/arcgis/rest/services/Rebuild/"
             "EnergyResources/MapServer")
@@ -616,6 +688,7 @@ class CensusAcsConnector(Connector):
     works, but there is no point spending the call."""
     name = "census_acs"
     source = "US Census Geocoder + ACS 5-year (B25077_001E median home value)"
+    license = PUBLIC_DOMAIN
     fills = ("location.median_home_value",)
     GEO = "https://geocoding.geo.census.gov/geocoder/geographies/coordinates"
     ACS = "https://api.census.gov/data/2022/acs/acs5"
@@ -667,6 +740,7 @@ class CountyCadConnector(Connector):
     time. Travis is live; the others report as not-yet-mapped rather than guess."""
     name = "county_cad"
     source = "per-county CAD parcel layers (Travis, Hays, Williamson live; more queued)"
+    license = PUBLIC_RECORD
     fills = ("parcel.gross_acres", "ownership.tenure_years", "ownership.owner_occupied",
              "ownership.owner_out_of_state", "ownership.owner_is_entity", "ownership.ag_exempt")
 
@@ -759,9 +833,18 @@ class LocalCadConnector(Connector):
     same dotted field names as a manual parcel file (parcel.* / ownership.* /
     location.*). Obtaining/licensing the data is a human step (it costs money);
     this wires it so the moment the file exists, that county scores like any other.
-    Unknown keys are skipped, not guessed."""
+    Unknown keys are skipped, not guessed.
+
+    LICENSE: this is the one connector whose terms vary by file, because the
+    operator chose where each county's export came from. A free county download
+    is public record; a vendor-hosted export is not. A file may declare its own
+    terms with a top-level `"_license"` key holding a LICENSE_CODES code (e.g.
+    "proprietary:regrid"); absent that it is treated as PUBLIC_RECORD, which is
+    true of every county pulled so far. Tag the file when you buy the data —
+    that is the moment the information exists, and the moment it is cheap."""
     name = "local_cad"
     source = "cad_local/<County>.json (operator-supplied export; e.g. licensed Comal AD data)"
+    license = PUBLIC_RECORD
     fills = ()                              # dynamic — whatever the file provides
     DIR = "cad_local"
 
@@ -790,11 +873,18 @@ class LocalCadConnector(Connector):
             return {}
         today = date.today().isoformat()
         src = f"{ref.county} CAD (local export)"
+        # The file's own terms win over the connector default. An unrecognised
+        # code is NOT ignored — it falls through to UNKNOWN_LICENSE, which is
+        # restricted, so a typo fails closed instead of silently freeing data.
+        lic = self.license
+        declared = data.get("_license")
+        if declared is not None:
+            lic = LICENSE_CODES.get(declared, UNKNOWN_LICENSE)
         out: dict[str, FieldValue] = {}
 
         def put(key, val, conf=0.85, tag=""):
             if key not in out and val is not None:
-                out[key] = FieldValue(val, src + tag, today, conf)
+                out[key] = FieldValue(val, src + tag, today, conf, lic)
 
         # 1) dotted keys pass straight through (parcel.* / ownership.* / location.*)
         for key, val in rec.items():
@@ -834,6 +924,7 @@ class CountyClerkConnector(Connector):
     handled under the conduct rules in landscore, never blended silently."""
     name = "county_clerk"
     source = "per-county Clerk official public records search"
+    license = PUBLIC_RECORD
     fills = ("ownership.lien_count", "ownership.probate_filed",
              "ownership.heir_property_fractional", "ownership.fractional_owner_count",
              "ownership.deceased_owner_of_record")
@@ -844,7 +935,28 @@ class TaxCollectorConnector(Connector):
     """County tax assessor-collector delinquency records."""
     name = "tax_collector"
     source = "per-county tax assessor-collector"
+    license = PUBLIC_RECORD
     fills = ("ownership.tax_delinquent_years",)
+    def available(self) -> bool: return False
+
+
+class RegridConnector(Connector):
+    """Statewide normalized ownership + owner mailing address, one schema across
+    all 254 counties — what the per-county CAD connectors only give for the
+    handful with public endpoints. Absentee is DERIVED here (owner mailing
+    address vs. situs), because Regrid publishes no absentee field.
+
+    Deliberately NOT wired. Under the standard API terms the license is
+    non-sublicensable and bars processing the Data into derivative works outside
+    the app absent written approval — and a computed score is exactly that. This
+    connector stays unavailable until a signed agreement says otherwise; then
+    widen REGRID to match the agreement rather than editing it here.
+    See docs/data-licensing.md and docs/regrid-call-playbook.md."""
+    name = "regrid"
+    source = "Regrid Parcel API / bulk delivery (licensed — agreement required)"
+    license = REGRID
+    fills = ("ownership.owner_out_of_state", "ownership.owner_occupied",
+             "ownership.owner_is_entity", "ownership.tenure_years")
     def available(self) -> bool: return False
 
 
@@ -854,7 +966,7 @@ DECLARED = [FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
             OsrmDriveTimeConnector(), SchoolRatingConnector(), BroadbandConnector(),
             TwdbWellConnector(), GloMineralConnector(), CensusAcsConnector(),
             CountyCadConnector(), LocalCadConnector(),
-            CountyClerkConnector(), TaxCollectorConnector()]
+            CountyClerkConnector(), TaxCollectorConnector(), RegridConnector()]
 
 
 # ---------------------------------------------------------------- assembly ---
@@ -865,6 +977,51 @@ class Assembled:
     provenance: dict[str, FieldValue]
     unresolved: list[str]           # declared-but-unavailable fields, still None
     coverage: float                 # share of attempted fields that resolved
+
+    # --- compliance views over the same provenance ---------------------------
+    # These make a contract commitment demonstrable instead of promised. Each
+    # reads the license already stamped on every field; none of them needs a
+    # separate register that can drift out of sync with what was ingested.
+
+    def restricted_fields(self) -> list[str]:
+        """Fields whose VALUE may not appear in something handed to a client.
+        The derived score is unaffected — that is our own work product."""
+        return sorted(k for k, fv in self.provenance.items()
+                      if not license_of(fv).redistributable)
+
+    def purgeable_fields(self) -> list[str]:
+        """Fields a vendor agreement would require us to destroy on termination.
+        Everything else is public-source and stays."""
+        return sorted(k for k, fv in self.provenance.items()
+                      if license_of(fv).purge_on_termination)
+
+    def attributions(self) -> list[str]:
+        """Credits a delivered export is required to carry."""
+        return sorted({a for fv in self.provenance.values()
+                       if (a := license_of(fv).attribution)})
+
+
+def license_of(fv: FieldValue) -> License:
+    """A value with no license is treated as restricted, not as free. Same
+    discipline as an unknown attribute: absence is never read as permission."""
+    return fv.license or UNKNOWN_LICENSE
+
+
+def purge_licensed(provenance: dict[str, FieldValue],
+                   vendor: str | None = None) -> dict[str, FieldValue]:
+    """Drop the fields a termination clause covers, returning what survives.
+
+    `vendor` narrows the purge to one agreement's code (e.g. "regrid"), so
+    ending one contract doesn't destroy another vendor's data or our own.
+    Omit it to purge everything marked purge-on-termination."""
+    keep = {}
+    for k, fv in provenance.items():
+        lic = license_of(fv)
+        if lic.purge_on_termination and (vendor is None
+                                         or lic.code == f"proprietary:{vendor}"):
+            continue
+        keep[k] = fv
+    return keep
 
 
 def assemble(ref: ParcelRef, connectors: list[Connector]) -> Assembled:
@@ -886,6 +1043,11 @@ def assemble(ref: ParcelRef, connectors: list[Connector]) -> Assembled:
         for key, fv in conn.fetch(ref).items():
             _check(key)
             if key not in resolved and fv.value is not None:
+                # Stamp the connector's license unless the fetch set its own
+                # (LocalCad reads per-county terms from the file). Doing it here
+                # rather than in each fetch means a new connector cannot forget.
+                if fv.license is None:
+                    fv.license = conn.license
                 resolved[key] = fv
 
     buckets: dict[str, dict[str, Any]] = {"parcel": {}, "ownership": {}, "location": {}}
@@ -910,10 +1072,17 @@ def registry_report() -> str:
         state = "LIVE " if c.available() else "backlog"
         lines.append(f"  [{state}] {c.name:<14} -> {', '.join(c.fills)}")
         lines.append(f"            {c.source}")
+        lines.append(f"            license: {c.license.code}"
+                     f"{'' if c.license.redistributable else '  (values NOT redistributable)'}")
     live = sum(c.available() for c in DECLARED)
+    restricted = [c.name for c in DECLARED if not c.license.redistributable]
     lines.append("-" * 60)
     lines.append(f"  {live} live / {len(DECLARED)} declared. "
                  f"ManualConnector always available for hand-keyed input.")
+    lines.append(f"  Every live source is public-domain, public-record, ODbL, or hand-keyed — "
+                 f"nothing licensed is in the system today.")
+    if restricted:
+        lines.append(f"  Restricted (agreement required before wiring): {', '.join(restricted)}")
     return "\n".join(lines)
 
 

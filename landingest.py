@@ -457,6 +457,102 @@ class BroadbandConnector(Connector):
         return {}
 
 
+class TwdbWellConnector(Connector):
+    """Groundwater EVIDENCE from actual drillers' reports — real, free, keyless.
+
+    Source: TDLR's Submitted Driller's Report database, published by TWDB as the
+    layer behind the Groundwater Data Viewer. Every water well drilled in Texas
+    since Feb 2001 must be reported, with a location, a depth, and a stated use.
+
+    This answers the two questions a buyer actually asks about water:
+
+      1. "Is there already a well on this property?"  -> parcel.existing_well
+         Worth real money: a completed well is proven water plus a drilling cost
+         someone else already paid.
+      2. "Can I get water here, and how deep?"        -> area_* fields
+         Neighbouring completions are physical evidence. This matters most in a
+         county with NO groundwater district, where score_water otherwise has
+         nothing but the honest admission that it cannot tell.
+
+    TWO TRAPS, both handled:
+
+    * MOST REPORTED "WELLS" ARE NOT WATER WELLS. Around Kingsland, 123 of 282
+      reports in a 1.4-mile box are monitoring wells, injection wells and
+      environmental soil borings. Counting them as water evidence is badly
+      wrong — a 5-foot soil boring says nothing about supply, and a cluster of
+      monitor wells usually marks a contamination site, not abundance. Only
+      SUPPLY uses are counted.
+    * ABSENCE IS NOT ABSENCE. The database starts in Feb 2001. A 1980s domestic
+      well is simply not in it. So `existing_well` is only ever set True — never
+      False — the same asymmetry TceqCcnConnector uses for water CCNs.
+
+    Verified live 2026-08-07: Kingsland (Llano, Precambrian Granite) median
+    supply-well depth 100 ft; Wimberley (Hays, Trinity) 525 ft. Roughly a 5x
+    drilling-cost difference, and independent corroboration of the Trinity stress
+    the water sub-score already models."""
+    name = "twdb_wells"
+    source = "TWDB/TDLR Submitted Driller's Reports (water wells, Feb 2001-present)"
+    fills = ("parcel.existing_well", "parcel.area_supply_well_count",
+             "parcel.area_well_median_depth_ft")
+    URL = ("https://services.twdb.texas.gov/arcgis/rest/services/Public/"
+           "WellReports/MapServer/0/query")
+    # Uses that indicate somebody drilled here to GET WATER.
+    SUPPLY_USES = {"Domestic", "Irrigation", "Livestock", "Public Supply",
+                   "Industrial", "Rig Supply"}
+    AREA_DEG = 0.0145          # ~1 mile; the neighbourhood that predicts your well
+
+    def available(self) -> bool:
+        return True
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        d = self.AREA_DEG
+        data = _http_get_json(self.URL, {
+            "geometry": f"{ref.lon-d},{ref.lat-d},{ref.lon+d},{ref.lat+d}",
+            "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+            "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "ProposedUse,BoreholeDepthFt,LocationError",
+            "returnGeometry": "true", "outSR": "4326", "f": "json"})
+        feats = (data or {}).get("features")
+        if feats is None:
+            return {}                       # service unreachable -> stay unknown
+
+        today = date.today().isoformat()
+        # Parcel-sized radius for the on-site question, from acreage when known.
+        acres = ref.acres or 5.0
+        side_mi = math.sqrt(max(acres, 0.25) * 43560.0) / 5280.0
+        on_site_deg = (side_mi / 2.0) / 69.0
+
+        depths, on_site = [], False
+        for f in feats:
+            a = f.get("attributes") or {}
+            if a.get("ProposedUse") not in self.SUPPLY_USES:
+                continue                    # monitor / injection / soil boring
+            if a.get("LocationError"):
+                continue                    # flagged bad coordinate
+            dep = a.get("BoreholeDepthFt")
+            if dep:
+                depths.append(float(dep))
+            g = f.get("geometry") or {}
+            if g.get("x") is not None and abs(g["x"] - ref.lon) <= on_site_deg \
+                    and abs(g["y"] - ref.lat) <= on_site_deg:
+                on_site = True
+
+        out: dict[str, FieldValue] = {
+            "parcel.area_supply_well_count": FieldValue(
+                len(depths), self.source, today, 0.85)}
+        if depths:
+            depths.sort()
+            out["parcel.area_well_median_depth_ft"] = FieldValue(
+                depths[len(depths) // 2], self.source, today, 0.8)
+        if on_site:
+            # Only ever asserted positively — see the docstring.
+            out["parcel.existing_well"] = FieldValue(
+                True, self.source + " (report within the parcel footprint)", today, 0.7)
+        return out
+
+
 class GloMineralConnector(Connector):
     """Active oil & gas / hard-mineral leases over the parcel, from the Texas GLO
     Energy Resources service — real, free, keyless.
@@ -756,7 +852,7 @@ class TaxCollectorConnector(Connector):
 # time so a human observation always wins a tie.
 DECLARED = [FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
             OsrmDriveTimeConnector(), SchoolRatingConnector(), BroadbandConnector(),
-            GloMineralConnector(), CensusAcsConnector(),
+            TwdbWellConnector(), GloMineralConnector(), CensusAcsConnector(),
             CountyCadConnector(), LocalCadConnector(),
             CountyClerkConnector(), TaxCollectorConnector()]
 

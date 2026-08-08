@@ -34,7 +34,7 @@ terminal one (floodplain-dominant) kills it.
 
 | Sub-score | What it measures | Fed live by | Key logic |
 |---|---|---|---|
-| **water** | can you legally get water, and is the source stressed | Edwards Aquifer + BSEACD drought feeds; TCEQ CCN | public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence |
+| **water** | can you legally get water, and is the source stressed | Edwards Aquifer + BSEACD drought feeds; TCEQ CCN; TWDB/TDLR drillers' reports | public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence; **drillers'-report evidence** — nearby completed SUPPLY wells and their median depth — is the only thing that moves a no-GCD county, and a permit moratorium still beats any amount of it |
 | **physical** | is the dirt buildable | FEMA flood, USGS 3DEP slope, water-frontage geometry, GLO mineral leases | floodplain %, road frontage, slope deduction (>25% severe), **water-frontage premium** (≥200 ft → +16), usable-acre bonus, **active mineral lease → −14** (Texas mineral estate is dominant: the lessee may occupy the surface and the owner cannot refuse) |
 | **entitlement** | how much regulatory friction to develop | the county ordinance spec | high score = low friction; +10-ac exemption, +vesting, −amendment-in-progress, −WPAP, −12-month surety clock |
 | **financial** | does the yield support the economics | yield solver + county rules | lots/acre density, fee incentives, test-well burden. **Revenue side is still a placeholder** (see Part 2) |

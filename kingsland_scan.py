@@ -124,8 +124,11 @@ def main():
     for i, c in enumerate(short, 1):
         lat0 = c["lat"]
         c["frontage_ft"] = round(frontage_ft(c["rings"], lake_pts, lat0), 0)
+        # Pass the real boundary: flood and slope clip to the parcel instead of
+        # a square box around its centroid. On these narrow lakefront lots the
+        # box reached past the shoreline into open water and read 100% SFHA.
         ref = ParcelRef(county="Llano", apn=str(c["prop_id"]),
-                        lat=c["lat"], lon=c["lon"], acres=c["acres"])
+                        lat=c["lat"], lon=c["lon"], acres=c["acres"], rings=c["rings"])
         e = enrich(ref)
         from landlocation import LocationInputs
         loc = LocationInputs(isochrone_minutes=e.get("location.isochrone_minutes"),

@@ -170,6 +170,39 @@ with tempfile.TemporaryDirectory() as tmp:
                              kind="deep", key="kingsland", label="K")
     check(deep["kind"] == "deep" and deep["key"] == "kingsland", "deep entries keep their key")
 
+# ---- exact-geometry sampling ------------------------------------------------
+# Flood and slope used to be estimated over a square box of the parcel's area
+# around its centroid. On a thin lot that box reaches well past the side lines.
+# These pin the geometry math the polygon clip depends on; the connectors
+# themselves need the network, so the A/B against live layers lives outside CI.
+print("exact-geometry sampling")
+import landingest as _li                                # noqa: E402
+
+# 40 m x 400 m waterfront-shaped lot near lat 30.6 (~3.95 acres).
+THIN = [[[-98.4000, 30.6000], [-98.39958, 30.6000],
+         [-98.39958, 30.6036], [-98.4000, 30.6036], [-98.4000, 30.6000]]]
+_pts = _li._points_in_parcel(THIN)
+check(len(_pts) >= 12, f"thin lot yields interior samples ({len(_pts)})")
+check(all(_li._inside_any(x, y, [THIN]) for x, y in _pts),
+      "every sample lies inside the parcel — that is the whole point of the clip")
+
+_area = _li._ring_area_m2(THIN, 30.6)
+check(abs(_area / 4046.86 - 3.95) < 0.15, f"shoelace area matches the lot ({_area/4046.86:.2f} ac)")
+import math as _m                                       # noqa: E402
+_box_side = _m.sqrt(3.95 * 4046.86)
+check(_box_side > 3 * 40, f"the old box was over 3x the lot's width ({_box_side:.0f} m vs 40 m)")
+
+# A hole must subtract, or a donut parcel reads as solid.
+_outer = [[-98.40, 30.60], [-98.39, 30.60], [-98.39, 30.61], [-98.40, 30.61], [-98.40, 30.60]]
+_hole = [[-98.398, 30.602], [-98.392, 30.602], [-98.392, 30.608], [-98.398, 30.608], [-98.398, 30.602]]
+check(_li._ring_area_m2([_outer, _hole[::-1]], 30.6) < _li._ring_area_m2([_outer], 30.6),
+      "a reverse-wound inner ring subtracts as a hole")
+
+# Degenerate input must fall back, never fabricate.
+check(_li._points_in_parcel([[[0, 0], [0, 0], [0, 0]]]) == [], "zero-area sliver yields no samples")
+check(_li._rings_of(type("R", (), {"rings": None})()) is None, "missing geometry reads as absent")
+check(_li._rings_of(type("R", (), {"rings": []})()) is None, "empty geometry reads as absent")
+
 # ---- license gating ---------------------------------------------------------
 # An export is what a client actually receives, so it is where a data agreement
 # bites. The rule under test: restricted sources lose their raw attribute

@@ -116,10 +116,28 @@ Most counties' lot-size / OSSF / platting rules are **unverified** (Llano is ful
 provisional; the corridor has ~22 open blocking gaps). This is the parsing + two-phone-calls
 work. Until done, those counties score with wide bands and can't clear `SPEC_INCOMPLETE`.
 
-### D. Exact parcel geometry (methodology fix the Kingsland run exposed)
-FEMA flood, slope, and waterfront are **box estimates** around the centroid. On small
-lakefront lots the box overlaps open water and **overstates flood**. The fix: clip each to
-the **actual parcel polygon** (we already pull the geometry). Biggest single accuracy win.
+### D. Exact parcel geometry — **done for flood + slope**, and the result was not what we predicted
+FEMA flood and slope now **clip to the actual parcel polygon** when `ParcelRef.rings` is
+supplied, falling back to the old box (labelled as an estimate, lower confidence) when it
+isn't. Measured against the live layers on the 25 Kingsland parcels:
+
+- **Slope was the real problem.** Relief fell on **24 of 25** parcels once neighbouring
+  ground stopped counting — 15.6 → 10.6, 11.1 → 7.9, 3.3 → 1.7. A 40 m × 400 m waterfront
+  lot was being sampled over a 126 m square: **3.2× too wide, reaching 43 m past each side
+  line** onto the bluff behind the lot.
+- **Flood barely moved**, contrary to the standing hypothesis: mean SFHA 0.750 → 0.704, and
+  **17 parcels failed the terminal `FLOODPLAIN_DOMINANT` gate either way**. Those shoreline
+  lots really are in the floodplain; small lots being the flooded ones was a fact about Lake
+  LBJ, not an artifact. The clip is still right — it's the parcel's fraction, not a
+  neighbourhood's, and it moves individual parcels a lot (0.506 → 0.196 on a 12-acre tract).
+- **It found a data-quality bug worth more than either.** Parcel 14751 reports 0.271 acres
+  while its own rings span 190 acres — a 701× disagreement. Dividing geometry-sampled relief
+  by stated acreage reported **46% slope**; it now reports 3.3% with **confidence 0.35 and an
+  explicit warning**, because when two sources disagree that badly the honest output is a
+  wide band, not a confident pick.
+
+Still box-estimated: **waterfront frontage** (computed from real geometry only in the deep
+scan) and every connector on the bulk path, which has centroids but no polygons in PostGIS.
 
 ### E. Calibration (proving the number)
 `landbacktest.py` runs 19 self-consistency checks today, but the **calibration half is empty**
@@ -152,7 +170,8 @@ measure error. This is the two phone calls, made concrete.
 ### H. Operational / scale
 - **Batch scoring at volume** — the Kingsland run did 34 parcels; thousands needs rate-limit
   handling, a **self-hosted OSRM**, and result caching.
-- **Exact-geometry pipeline** feeding D across all connectors.
+- **Carry parcel polygons into the bulk path** so D's clip applies there too — the deep scan
+  has rings, PostGIS stores only centroids today, so every bulk parcel is still box-estimated.
 - **Provenance TTLs / re-verification** on a schedule (drought 12–30 hr, ordinances 180 d).
 
 ---

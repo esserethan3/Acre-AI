@@ -39,22 +39,32 @@ from landlocation import LocationInputs, JOB_CENTERS
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
-def _http_get_json(url: str, params: dict, timeout: int = 45) -> dict | None:
+def _http_get_json(url: str, params: dict, timeout: int = 45, retries: int = 1) -> dict | None:
     """GET JSON through the environment proxy. None on any failure — the caller
-    treats None as 'connector could not resolve', never as an empty result."""
+    treats None as 'connector could not resolve', never as an empty result.
+
+    One retry by default. A dropped request and a genuinely unknown answer are
+    different things that both arrive here as None, and the difference matters:
+    over the Kingsland run a single timeout silently cost one parcel its slope
+    reading entirely. Retrying once separates 'the network blinked' from 'the
+    source has nothing', without papering over a source that is really down."""
     try:
         ctx = ssl.create_default_context(cafile=_CA)
     except Exception:
         ctx = ssl.create_default_context()
     opener = build_opener(ProxyHandler(getproxies()), HTTPSHandler(context=ctx))
     full = url + "?" + urlencode(params)
-    try:
-        with opener.open(Request(full, headers={"User-Agent": "landingest/1.0"}), timeout=timeout) as r:
-            if r.getcode() != 200:
+    for attempt in range(retries + 1):
+        try:
+            with opener.open(Request(full, headers={"User-Agent": "landingest/1.0"}),
+                             timeout=timeout) as r:
+                if r.getcode() != 200:
+                    return None                 # a real answer we don't like — don't retry
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except (URLError, HTTPError, TimeoutError, OSError, ValueError):
+            if attempt >= retries:
                 return None
-            return json.loads(r.read().decode("utf-8", "replace"))
-    except (URLError, HTTPError, TimeoutError, OSError, ValueError):
-        return None
+    return None
 
 
 def _inside_any(px: float, py: float, polygons: list) -> bool:
@@ -438,9 +448,17 @@ class UsgsSlopeConnector(Connector):
             src = "USGS 3DEP elevation (parcel-BOX relief — estimate, no parcel geometry)"
             conf = 0.75
         geom = json.dumps({"points": pts, "spatialReference": {"wkid": 4326}})
+        # returnFirstValueOnly MUST be true. With it false the service answers
+        # from every overlapping raster — on a Kingsland lot that was 4 rasters
+        # at 1 m, 3 m, 10 m and 30 m resolution, 100 values for 25 points. The
+        # max-min across that mixture is partly disagreement BETWEEN elevation
+        # products, not relief across the ground: 2.99 m of spread collapsed to
+        # 1.68 m on the 1 m raster alone, slope 7.2% -> 4.1%. Worse, which
+        # rasters answer can vary between calls, so the old slope was not even
+        # reproducible run to run.
         d = _http_get_json(self.QUERY, {
             "geometry": geom, "geometryType": "esriGeometryMultipoint",
-            "returnFirstValueOnly": "false", "f": "json"})
+            "returnFirstValueOnly": "true", "f": "json"})
         if not d or "samples" not in d:
             return {}
         vals = []

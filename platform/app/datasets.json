@@ -149,20 +149,6 @@
   "redacted": false
  },
  {
-  "key": "kingsland",
-  "county": "Llano",
-  "strategy": "develop_and_sell_lots",
-  "kind": "deep",
-  "label": "Kingsland / Lake LBJ \u2014 waterfront top 25",
-  "count": 25,
-  "score_min": 54.4,
-  "score_max": 68.3,
-  "geometry": "Polygon",
-  "provisional": false,
-  "note": "Deep scan: shortlist scored with live connectors (FEMA flood, USGS slope, measured water frontage).",
-  "excluded": []
- },
- {
   "key": "llano_develop_and_sell_lots",
   "county": "Llano",
   "strategy": "develop_and_sell_lots",
@@ -174,6 +160,22 @@
   "geometry": "Point",
   "provisional": true,
   "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
+ },
+ {
+  "key": "kingsland",
+  "county": "Llano",
+  "strategy": "develop_and_sell_lots",
+  "kind": "deep",
+  "label": "Kingsland / Lake LBJ \u2014 waterfront top 25",
+  "count": 25,
+  "score_min": 54.4,
+  "score_max": 68.3,
+  "geometry": "Polygon",
+  "provisional": false,
+  "note": "Deep scan: shortlist scored with live connectors (FEMA flood, USGS slope, measured water frontage).",
   "excluded": [],
   "attribution": [],
   "redacted": false

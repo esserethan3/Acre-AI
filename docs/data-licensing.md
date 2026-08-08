@@ -1,0 +1,183 @@
+# Licensing parcel + records data — Regrid and TexasFile
+
+How to actually buy it, and the contract terms that matter for an engine whose
+product is a **derived score**. Verified against the vendors' published terms
+2026-08-08.
+
+> **The one thing to understand before either call.** Acre-AI does not resell
+> parcel data. It reads attributes, computes a 0–100, and delivers the score.
+> Under both vendors' *standard* terms that is a **derivative work**, and both
+> standard terms prohibit it. So the purchase is not "can I buy the data" —
+> it is "can I buy a license that permits derived output." Raise it in the
+> first call, in writing, before money moves. Discovering it at renewal or at
+> termination is the expensive version.
+
+---
+
+## Regrid
+
+Regrid publishes a standard license, which makes it the tractable one.
+
+### What the standard license says
+
+From `https://regrid.com/terms/api` (verbatim):
+
+| Topic | Clause |
+|---|---|
+| Grant | "a non-exclusive, **non-sublicensable**, non-transferable license, during the Term … to access, use the Services" |
+| Transfer | may not "sublicense, lease, rent, loan, distribute, or otherwise transfer the Software, API, or Documentation to any third party" |
+| Integration — **allowed** | "Integrate parcel data into Customer's apps, products, and services"; may "show parcel boundaries on Customer's Leaflet, Mapbox or ESRI, or other interactive map" |
+| **Derivative works** | may not "… extract or process the Data … in any derivative works other than the web and mobile applications" — requires "written approval from Company, and additional fees may be applicable" |
+| Termination | "must destroy all parcel records in accordance with Section 9" |
+
+Two readings of the derivative-works clause are live: a narrow one (you may
+derive, but only inside your app) and a broad one (any processing outside the
+app needs written approval). **A delivered PDF scorecard, a CSV export, or an
+emailed shortlist is outside the app under either reading.** Get it named
+explicitly.
+
+No attribution requirement appears in the grant section. Confirm anyway —
+attribution is cheap and worth trading for.
+
+### The four ways to buy
+
+| Path | Where | Fit |
+|---|---|---|
+| **County / state data store** | `app.regrid.com/store` — card or ACH, self-serve | Fastest. Standard license, no negotiation. Fine for internal evaluation. |
+| **Nationwide / state bulk** | `regrid.com/parcels` | Whole-state files; still standard terms unless negotiated |
+| **Self-serve API plans** | `app.regrid.com/api/plans` — monthly | Per-parcel lookups; standard API ToS |
+| **Enterprise** | `regrid.com/enterprise` form · `parcels@regrid.com` · (888) 4RE-GRID | **The only path where the derivative-works rider is negotiable.** Their stated process: consult → evaluate data in your workflow → delivery + support |
+
+Delivery formats: Shapefile, GeoPackage, GeoJSON, CSV, SQL, FileGDB, Parquet —
+via S3, SFTP, cloud delivery, Parcel API, or Esri Feature Service.
+
+### Leverage worth knowing
+
+**Acre-AI does not need Regrid for Texas parcels.** TxGIO StratMap publishes
+statewide parcels free, and the county-viewer FeatureServer path (the Llano
+technique) covers the rest. Regrid buys *convenience, normalization, and
+nationwide reach* — not a dependency. That matters twice: it is real
+negotiating position, and it caps the blast radius of the destroy-on-termination
+clause. Keep it that way — never let a licensed field become the only source
+for a gate.
+
+---
+
+## TexasFile
+
+Different animal. TexasFile is a **retail research service**, not a data vendor,
+and its terms are written accordingly.
+
+### What the standard terms say
+
+From `https://www.texasfile.com/about/tos/` (verbatim):
+
+- "information in or derived from the Website may not be copied, republished,
+  redistributed, transmitted, altered, edited or exploited"
+- "Information obtained from TexasFile may not be resold online or utilized for
+  building title abstract plants"
+- "Retrieving information by any automated means is specifically prohibited" —
+  naming screen scraping and bulk image download
+- "TexasFile has no obligation to store purchased information for customer for
+  future use"
+
+Note what is *absent*: **there is no affirmative license grant at all.** The
+document is a prohibition list over content offered "for informational purposes
+only," and it states no procedure for obtaining the written permission it
+requires. Also note the phrase "or **derived from**" — that is broader than
+Regrid's clause and squarely covers a computed score.
+
+### What this means operationally
+
+Until a negotiated agreement exists in writing, TexasFile is a **human research
+tool, not a connector.** A person may look up a deed to verify a severance or a
+lien and hand-key the finding — the same way county-clerk phone calls already
+enter `county_rules.yaml`. What must not happen is an automated fetch, a bulk
+pull, or a TexasFile-sourced field flowing into a delivered scorecard.
+
+That restriction is survivable because the records underneath are public. The
+county clerk is the source of record; TexasFile is a convenience layer over it.
+Where a clerk publishes an online index, that index carries the county's terms,
+not TexasFile's.
+
+### How to buy
+
+There is no enterprise or bulk-licensing page. The only path is direct:
+
+- **support@texasfile.com** · **(214) 705-6400**
+- Ask for whoever handles **data licensing / commercial use**, not support.
+- Ask for a **written data-use letter** naming Acre-AI, the use, and the output.
+  A support-ticket reply is not a license.
+
+Expect the answer to be scoped narrowly, or to be a referral to a title-data
+vendor. Both are useful outcomes — they tell you where to spend next.
+
+---
+
+## The six terms to nail down — either vendor
+
+Bring this list to the call. Get answers in the agreement, not the email thread.
+
+1. **Derived output.** Explicit right to compute, store, and deliver scores,
+   rankings, and reports derived from licensed attributes. Name the artifacts:
+   in-app view, PDF scorecard, CSV export, API response to your customer.
+2. **Display vs. redistribution.** May a client see a parcel boundary in the
+   map? May a lender receive a PDF containing licensed attribute values? These
+   are different permissions and vendors price them differently.
+3. **Caching and storage.** How long may attributes sit in PostGIS, and does a
+   refresh obligation attach? Get a number, not "reasonable."
+4. **Termination and destruction.** Exactly what must be destroyed. Negotiate a
+   **carve-out for derived output already delivered** — a scorecard sent to a
+   client eighteen months ago cannot be recalled, and a clause requiring it is
+   one you will breach by default. Also ask for a wind-down window.
+5. **Sublicensing / end-user pass-through.** Default on both is **no**. If your
+   customers hold the data — not just view it — you need an express pass-through
+   clause, or every customer needs their own license.
+6. **Attribution and audit.** What credit is required and where; what audit
+   rights the vendor holds and with what notice.
+
+Add, if you can get it: **carve-out for public-record-equivalent facts.** The
+fact that a parcel sits in Blanco County is not proprietary to anyone. A clause
+acknowledging that facts independently obtainable from public sources are not
+encumbered protects you from an argument that touching the licensed file taints
+a fact you could have gotten from the clerk.
+
+---
+
+## What the engine owes the contract
+
+Compliance has to be **provable**, not asserted — and the provenance discipline
+already in the engine is most of the way there. Every field already carries its
+source. The gap is that no field carries its **license**.
+
+The change that closes it: a `license` tag on `Connector` and on `FieldValue`
+(`landingest.py`), propagated the same way `source` and `confidence` already
+are. That buys three things at once:
+
+- **Purge on termination** — select licensed fields and drop them, provably,
+  without touching public-source data.
+- **Export gating** — `export_scored.py` can exclude or redact licensed
+  attribute values while keeping the derived score.
+- **A negotiating exhibit** — showing a vendor field-level license tracking and
+  a working purge path is a materially better position than promising it.
+
+Until that lands, the operating rule is the conservative one: **no licensed
+field feeds a gate, and no licensed attribute value appears in a delivered
+export.** Derived scores are fine; the underlying licensed values are not.
+
+---
+
+## Recommended sequence
+
+1. **Regrid enterprise call first.** They publish terms, they have a rider path,
+   and you have real leverage because Texas parcels are already free. Get the
+   derivative-works permission priced. Do not buy self-serve first — a standard
+   license on file weakens the ask.
+2. **Add the `license` tag** before any licensed data lands in PostGIS.
+   Retrofitting provenance after ingest is how compliance debt starts.
+3. **TexasFile stays manual** pending a written data-use letter. Keep using it
+   the way the county call sheet is used: a human reads, a human keys the
+   finding, provenance records the document.
+4. **Revisit comps separately.** Neither vendor solves the revenue gap
+   (`ENGINE.md` §A). TexasFile's ToS explicitly forecloses title-plant use,
+   which is the closest thing it has to a comps product.

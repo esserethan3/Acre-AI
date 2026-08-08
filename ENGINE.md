@@ -73,6 +73,24 @@ Hays / Williamson / Llano live + free-download path for the rest), plus the **Ed
 Aquifer / BSEACD drought feeds**. Hand-keyed values always override; unknown fields stay
 unknown.
 
+### Licensing (what we're allowed to do with a value)
+Provenance says where a value came from; a **license** says what we may do with it, and
+every connector declares one. The default fails closed — an untagged value is treated as
+restricted, never as free, the same way an unknown attribute is never read as a value.
+
+The split that matters: the **six sub-scores, the composite, the band and the conduct flag
+are engine output — our own work product**, ours to deliver. Raw attribute values (owner,
+APN, acres, assessor figures) belong to their source. So a restricted source doesn't mean
+no export — it means an export that keeps every score and withholds the raw values, with
+the required credits carried in the dataset manifest and shown on the map.
+
+That makes three contract commitments demonstrable rather than promised: **purge on
+termination** (`purge_licensed(prov, vendor=…)` selects one agreement's fields and leaves
+public-source data standing), **export gating** (`redact()`), and **attribution**. Today
+every live source is public-domain, public-record, ODbL or hand-keyed — **nothing licensed
+is in the system** — and a test fails the build if a connector is added without a license,
+or if a live connector ever carries restricted data. See `docs/data-licensing.md`.
+
 ---
 
 ## Part 2 — Everything still needed for a bid-grade engine
@@ -104,7 +122,7 @@ lakefront lots the box overlaps open water and **overstates flood**. The fix: cl
 the **actual parcel polygon** (we already pull the geometry). Biggest single accuracy win.
 
 ### E. Calibration (proving the number)
-`landbacktest.py` runs 12 self-consistency checks today, but the **calibration half is empty**
+`landbacktest.py` runs 19 self-consistency checks today, but the **calibration half is empty**
 — it needs a handful of **broker-verified 0–100 verdicts** to prove the band is honest and
 measure error. This is the two phone calls, made concrete.
 
@@ -116,7 +134,11 @@ measure error. This is the two phone calls, made concrete.
   built, data not loaded).
 
 ### G. Connectors still to wire
-- **Paid:** Regrid API (clean nationwide ownership), a comps/MLS source (revenue),
+- **Paid:** Regrid API — declared, deliberately unwired: the standard license is
+  non-sublicensable and bars processing the Data into derivative works outside the app
+  without written approval, and a computed score is exactly that. It stays unavailable
+  until an agreement says otherwise (`docs/regrid-call-playbook.md`). Also a comps/MLS
+  source (revenue),
   distress + skip-trace (BatchData / PropStream) for the acquisition pipeline (SENSITIVE →
   conduct-gated).
 - **Free:** RRC mineral/lease and **privately severed minerals from the county clerk** — the

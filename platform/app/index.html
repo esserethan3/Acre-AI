@@ -29,6 +29,7 @@
          text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-top:7px}
   /* an explicit display: beats the UA [hidden] rule, so restate it */
   .badge[hidden],#empty[hidden]{display:none}
+  .badge.lic{background:#EFE7F0;color:#5B3A63;border:1px solid #CDB4D4;margin-left:4px}
   .badge.prov{background:#F6EBD5;color:#7A5B12;border:1px solid #E2C98E}
   .badge.spec{background:#E4EFEA;color:#1F5560;border:1px solid #A9CCBF}
   .badge.deep{background:#E7EDF0;color:#2A4A57;border:1px solid #AFC4CD;margin-left:4px}
@@ -92,7 +93,7 @@
 <div id="controls" class="panel">
   <h1>Scored parcels</h1>
   <p id="note">Loading datasets…</p>
-  <div><span id="badge" class="badge"></span><span id="kindbadge" class="badge deep" hidden>deep scan</span></div>
+  <div><span id="badge" class="badge"></span><span id="kindbadge" class="badge deep" hidden>deep scan</span><span id="licbadge" class="badge lic" hidden>licensed source</span></div>
 
   <label for="dataset">Dataset</label>
   <select id="dataset"></select>
@@ -208,7 +209,7 @@ function renderList(visible) {
     d.className = 'item';
     d.innerHTML = `<span class="rank">${p.rank}</span>
                    <span class="sc">${p.score ?? '—'}</span>
-                   <span class="who">${p.owner || '—'}</span>
+                   <span class="who">${p.owner || (p.redacted ? 'withheld' : '—')}</span>
                    <span class="ac">${p.acres != null ? p.acres + ' ac' : ''}</span>`;
     d.onclick = () => {
       const c = center(f.geometry);
@@ -241,7 +242,7 @@ function openPopup(lngLat, p) {
 
   popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(lngLat).setHTML(`
     <div class="pop">
-      <h3>#${p.rank} · ${p.owner || 'owner unknown'}</h3>
+      <h3>#${p.rank} · ${p.owner || (p.redacted ? 'owner withheld (license)' : 'owner unknown')}</h3>
       <div><span class="big">${p.score ?? '—'}</span><span class="k">/100${
         p.band_lo != null ? ` · band ${p.band_lo}–${p.band_hi}` : ''}</span></div>
       <table>
@@ -253,6 +254,7 @@ function openPopup(lngLat, p) {
         ${row('water plan', p.water_strategy)}
         ${row('APN', p.apn)}
         ${row('legal', p.legal ? String(p.legal).slice(0, 40) : null)}
+        ${row('withheld', p.redacted ? p.redacted.join(', ') + ' — source license' : null)}
       </table>
       ${bars}
     </div>`).addTo(map);
@@ -315,10 +317,19 @@ async function show(key) {
     (why.length && ds.count === 0
       ? `<br><b>No parcels qualified.</b> Excluded: ${why.join(', ')}.`
       : why.length ? `<br><span style="color:#8a949a">Excluded: ${why.join(', ')}.</span>` : '');
+  // A licensed source's raw values are withheld from the export; the scores are
+  // ours and stay. Say which, and carry the credits the source requires — an
+  // attribution that only lives in the agreement is one nobody honours.
+  if (ds.redacted || (ds.attribution || []).length) {
+    el('note').innerHTML += '<br><span style="color:#8a949a">' +
+      (ds.redacted ? 'Owner and assessor values withheld under the source license — scores unaffected. ' : '') +
+      (ds.attribution || []).join(' · ') + '</span>';
+  }
   const badge = el('badge');
   badge.textContent = ds.provisional ? 'provisional spec — wide bands' : 'verified county spec';
   badge.className = 'badge ' + (ds.provisional ? 'prov' : 'spec');
   el('kindbadge').hidden = ds.kind !== 'deep';
+  el('licbadge').hidden = !ds.redacted;
 
   const fc = await (await fetch(`scored_${ds.key}.geojson`)).json();
   features = fc.features;

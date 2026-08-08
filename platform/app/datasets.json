@@ -11,7 +11,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "bandera_develop_and_sell_lots",
@@ -25,7 +27,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "blanco_develop_and_sell_lots",
@@ -39,7 +43,9 @@
   "geometry": "Point",
   "provisional": true,
   "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "burnet_develop_and_sell_lots",
@@ -53,7 +59,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "comal_develop_and_sell_lots",
@@ -67,7 +75,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "gillespie_develop_and_sell_lots",
@@ -81,7 +91,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "guadalupe_develop_and_sell_lots",
@@ -95,7 +107,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "hays_develop_and_sell_lots",
@@ -114,7 +128,9 @@
     "reason": "gate:GCD_PERMIT_MORATORIUM",
     "count": 115534
    }
-  ]
+  ],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "kendall_develop_and_sell_lots",
@@ -128,21 +144,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
- },
- {
-  "key": "llano_develop_and_sell_lots",
-  "county": "Llano",
-  "strategy": "develop_and_sell_lots",
-  "kind": "bulk",
-  "label": "Llano County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 55.3,
-  "score_max": 55.8,
-  "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "kingsland",
@@ -159,6 +163,22 @@
   "excluded": []
  },
  {
+  "key": "llano_develop_and_sell_lots",
+  "county": "Llano",
+  "strategy": "develop_and_sell_lots",
+  "kind": "bulk",
+  "label": "Llano County \u2014 Subdivide",
+  "count": 400,
+  "score_min": 55.3,
+  "score_max": 55.8,
+  "geometry": "Point",
+  "provisional": true,
+  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
+ },
+ {
   "key": "medina_develop_and_sell_lots",
   "county": "Medina",
   "strategy": "develop_and_sell_lots",
@@ -170,7 +190,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "real_develop_and_sell_lots",
@@ -184,7 +206,9 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "travis_develop_and_sell_lots",
@@ -203,7 +227,9 @@
     "reason": "no centroid",
     "count": 3
    }
-  ]
+  ],
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "williamson_develop_and_sell_lots",
@@ -217,6 +243,8 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": []
+  "excluded": [],
+  "attribution": [],
+  "redacted": false
  }
 ]

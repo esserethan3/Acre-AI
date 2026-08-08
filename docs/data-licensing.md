@@ -144,26 +144,55 @@ a fact you could have gotten from the clerk.
 
 ---
 
-## What the engine owes the contract
+## What the engine owes the contract — and what it now enforces
 
-Compliance has to be **provable**, not asserted — and the provenance discipline
-already in the engine is most of the way there. Every field already carries its
-source. The gap is that no field carries its **license**.
+Compliance has to be **provable**, not asserted. Provenance said where a value
+came from; a **license** says what we may do with it. Both now travel with every
+field.
 
-The change that closes it: a `license` tag on `Connector` and on `FieldValue`
-(`landingest.py`), propagated the same way `source` and `confidence` already
-are. That buys three things at once:
+`landingest.py` defines a `License` (`code`, `redistributable`, `attribution`,
+`purge_on_termination`), every `Connector` declares one, and `assemble()` stamps
+it onto each `FieldValue` alongside `source` and `confidence` — so a connector
+added later cannot forget. The default is **fail-closed**: an untagged value
+reads as `UNKNOWN_LICENSE`, which is not redistributable, exactly as an unknown
+attribute is never read as a value. An unrecognised license code falls through
+to the same place rather than being ignored.
 
-- **Purge on termination** — select licensed fields and drop them, provably,
-  without touching public-source data.
-- **Export gating** — `export_scored.py` can exclude or redact licensed
-  attribute values while keeping the derived score.
-- **A negotiating exhibit** — showing a vendor field-level license tracking and
-  a working purge path is a materially better position than promising it.
+The distinction the whole scheme rests on: **the six sub-scores, the composite,
+the band and the conduct flag are engine output — our own work product.** Raw
+attribute values (owner, APN, acres, assessor figures) belong to their source.
+So a restricted source does not mean no export; it means an export that keeps
+every score and withholds the raw values.
 
-Until that lands, the operating rule is the conservative one: **no licensed
-field feeds a gate, and no licensed attribute value appears in a delivered
-export.** Derived scores are fine; the underlying licensed values are not.
+That makes three commitments demonstrable:
+
+| Commitment | Mechanism |
+|---|---|
+| **Purge on termination** | `purge_licensed(prov, vendor="regrid")` — selects one agreement's fields, leaves other vendors and public-source data standing |
+| **Export gating** | `redact()` in `export_scored.py` nulls `ATTRIBUTE_PROPERTIES`, records what it removed, keeps engine output. The map says "owner withheld (license)", not "unknown" |
+| **Attribution** | `Assembled.attributions()` collects required credits; the dataset manifest carries them and the map displays them |
+
+Two guards in `platform/etl/test_etl.py` keep it honest: the suite fails if any
+declared connector lacks a license, and fails if a **live** connector ever
+carries restricted data. Today every live source is public-domain,
+public-record, ODbL or hand-keyed — **nothing licensed is in the system.**
+
+`RegridConnector` is declared and deliberately **unavailable**, carrying the
+`REGRID` license, so the moment an agreement exists the terms are already
+modelled. Widen `REGRID` to match the signed agreement — never to match a sales
+conversation.
+
+Two things the tag does not yet cover, stated plainly:
+
+- **The database path.** `parcels`/`parcel_scores` have no per-field license
+  column, so `export_from_db` cannot redact per-field the way the CAD path can.
+  Nothing licensed reaches the DB today, but that column lands before anything
+  does.
+- **`cad_local` files.** These are operator-supplied, so their terms vary by
+  where the operator got them. A file may declare its own with a top-level
+  `"_license"` key; absent that it is treated as public record, true of every
+  county pulled so far. **Tag the file when you buy the data** — that is when
+  the information exists and when it is cheap.
 
 ---
 

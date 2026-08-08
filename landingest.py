@@ -78,6 +78,87 @@ def _inside_any(px: float, py: float, polygons: list) -> bool:
     return False
 
 
+def _ring_bbox(rings: list) -> tuple[float, float, float, float]:
+    xs = [p[0] for ring in rings for p in ring]
+    ys = [p[1] for ring in rings for p in ring]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _points_in_parcel(rings: list, ladder=(9, 17, 33), want: int = 12) -> list[tuple]:
+    """Sample points that actually fall INSIDE the parcel polygon.
+
+    The box it replaces is a square of the parcel's area centred on the
+    centroid — fine for a chunky tract, wrong for a thin one. A 40 m x 400 m
+    waterfront lot gets sampled over a 126 m square: 3.2x too wide, reaching
+    43 m past each side line onto the neighbours, the road, or open water.
+
+    What that actually cost, measured against the live layers on the 25
+    Kingsland parcels rather than assumed:
+
+      SLOPE — the real effect. Relief fell on 24 of 25 parcels once the
+        neighbouring ground stopped counting (15.6 -> 10.6, 11.1 -> 7.9,
+        3.3 -> 1.7). The box was reading the bluff behind the lot.
+      FLOOD — barely moved: mean SFHA 0.750 -> 0.704, and the count failing
+        the terminal FLOODPLAIN_DOMINANT gate was 17 either way. The lots that
+        read 100% still read 100%. Small lots really are the shoreline lots,
+        so their flood share correlating with size was a fact about Lake LBJ,
+        not an artifact. Clipping is still the right method — it just was not
+        the reason those numbers were high.
+
+    The grid steps up until enough points land inside, because a thin polygon
+    can miss a coarse grid entirely. Returns [] if even the finest grid can't
+    find `want` points — the caller then falls back to the box and says so in
+    its provenance rather than reporting a confident wrong number."""
+    xmin, ymin, xmax, ymax = _ring_bbox(rings)
+    pts: list[tuple] = []
+    for n in ladder:
+        pts = [(px, py)
+               for a in range(n) for b in range(n)
+               for px in (xmin + (xmax - xmin) * (a + 0.5) / n,)
+               for py in (ymin + (ymax - ymin) * (b + 0.5) / n,)
+               if _inside_any(px, py, [rings])]
+        if len(pts) >= want:
+            return pts
+    return pts if len(pts) >= 4 else []
+
+
+def _ring_area_m2(rings: list, lat: float) -> float:
+    """Shoelace area of the parcel polygon in square metres.
+
+    Signed per ring and summed before taking the absolute value, so a hole
+    (wound the opposite way) subtracts instead of adding.
+
+    Worth having rather than trusting the stated acreage: Kingsland parcel
+    14751 reports 0.271 acres while its own rings span 2.8 km. Sampling the
+    geometry but dividing by the stated area mixes two sources that disagree,
+    and that mismatch alone reported a 46% slope on a lakeside lot."""
+    mlat = 111320.0
+    mlon = 111320.0 * max(math.cos(math.radians(lat)), 0.1)
+    total = 0.0
+    for ring in rings:
+        if len(ring) < 3:
+            continue
+        s = 0.0
+        for i in range(len(ring)):
+            x1, y1 = ring[i][0] * mlon, ring[i][1] * mlat
+            x2, y2 = ring[(i + 1) % len(ring)][0] * mlon, ring[(i + 1) % len(ring)][1] * mlat
+            s += x1 * y2 - x2 * y1
+        total += s / 2.0
+    return abs(total)
+
+
+def _rings_of(ref: "ParcelRef") -> list | None:
+    """The parcel polygon if we have one. Accepts Esri rings and GeoJSON Polygon
+    coordinates — both are a list of rings of [lon, lat] — so a connector does
+    not care which viewer the geometry came from."""
+    r = getattr(ref, "rings", None)
+    if not r or not isinstance(r, list) or not r[0]:
+        return None
+    return r
+
+
+
+
 # ----------------------------------------------------------------- licenses ---
 # Provenance already answers "where did this come from" and "how much do we
 # trust it". It does not answer "what are we allowed to DO with it" — and that
@@ -153,7 +234,12 @@ class ParcelRef:
     address: str | None = None
     lat: float | None = None
     lon: float | None = None
-    acres: float | None = None       # sizes the flood-sampling box until CAD geometry exists
+    acres: float | None = None       # sizes the flood-sampling box when there is no geometry
+    # The actual parcel boundary, as a list of rings of [lon, lat] (Esri rings
+    # and GeoJSON Polygon coordinates are the same shape). When present, the
+    # flood and slope connectors clip to it instead of estimating over a box —
+    # the difference between a real number and a lot-shape artifact.
+    rings: list | None = None
 
 
 # dotted field names a connector may fill, validated against the dataclasses so
@@ -223,10 +309,16 @@ class FemaNfhlConnector(Connector):
     """FEMA National Flood Hazard Layer (public ArcGIS REST). Fills the SFHA
     fraction that drives the floodplain gate and the physical sub-score.
 
-    LIVE. With only a point (lat/lon) and acreage, it queries the flood-hazard
-    layer over a parcel-sized box and grid-samples the returned Special Flood
-    Hazard Area polygons to estimate the fraction. That estimate upgrades to an
-    exact clip once real parcel geometry arrives from the CAD connector."""
+    LIVE, and exact when the parcel polygon is available: it clips to the actual
+    boundary (ref.rings) and reports the fraction of the PARCEL in the SFHA.
+    Given only a point and acreage it falls back to a parcel-sized box, which is
+    an estimate and says so in its provenance and confidence.
+
+    Measured on the Kingsland waterfront run, clipping moved mean SFHA only
+    0.750 -> 0.704 and changed no FLOODPLAIN_DOMINANT gate outcome — those
+    shoreline lots are genuinely in the floodplain. The clip is still correct
+    (it is the parcel's fraction, not a neighbourhood's) and it does move
+    individual parcels materially: 0.506 -> 0.196 on a 12-acre tract."""
     name = "fema_nfhl"
     source = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     license = PUBLIC_DOMAIN
@@ -240,12 +332,20 @@ class FemaNfhlConnector(Connector):
     def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
         if ref.lat is None or ref.lon is None:
             return {}                       # no point -> cannot resolve; stays unknown
-        acres = ref.acres or 40.0
-        side_m = math.sqrt(max(acres, 1.0) * 4046.86)
-        hlat = (side_m / 2) / 111320.0
-        hlon = (side_m / 2) / (111320.0 * max(math.cos(math.radians(ref.lat)), 0.1))
-        xmin, xmax = ref.lon - hlon, ref.lon + hlon
-        ymin, ymax = ref.lat - hlat, ref.lat + hlat
+        rings = _rings_of(ref)
+        # Sample points first: with a polygon they are the points inside it, and
+        # the query envelope is the polygon's true extent rather than a square
+        # invented from the acreage.
+        samples = _points_in_parcel(rings) if rings else []
+        if samples:
+            xmin, ymin, xmax, ymax = _ring_bbox(rings)
+        else:
+            acres = ref.acres or 40.0
+            side_m = math.sqrt(max(acres, 1.0) * 4046.86)
+            hlat = (side_m / 2) / 111320.0
+            hlon = (side_m / 2) / (111320.0 * max(math.cos(math.radians(ref.lat)), 0.1))
+            xmin, xmax = ref.lon - hlon, ref.lon + hlon
+            ymin, ymax = ref.lat - hlat, ref.lat + hlat
         d = _http_get_json(self.QUERY, {
             "geometry": f"{xmin},{ymin},{xmax},{ymax}",
             "geometryType": "esriGeometryEnvelope",
@@ -258,19 +358,21 @@ class FemaNfhlConnector(Connector):
         polys = [f["geometry"]["rings"] for f in d["features"]
                  if f.get("attributes", {}).get("SFHA_TF") == "T"
                  and f.get("geometry", {}).get("rings")]
-        n = self.GRID
-        hits = tot = 0
-        for a in range(n):
-            for b in range(n):
-                px = xmin + (xmax - xmin) * (a + 0.5) / n
-                py = ymin + (ymax - ymin) * (b + 0.5) / n
-                tot += 1
-                if _inside_any(px, py, polys):
-                    hits += 1
-        frac = round(hits / tot, 3)
+        if not samples:                     # box fallback — every grid point counts
+            n = self.GRID
+            samples = [(xmin + (xmax - xmin) * (a + 0.5) / n,
+                        ymin + (ymax - ymin) * (b + 0.5) / n)
+                       for a in range(n) for b in range(n)]
+            src = ("FEMA NFHL layer 28 (parcel-BOX sampled — estimate; "
+                   "overstates flood on thin lots, no parcel geometry available)")
+            conf = 0.7
+        else:
+            src = f"FEMA NFHL layer 28 (clipped to parcel polygon, {len(samples)} interior samples)"
+            conf = 0.9
+        hits = sum(1 for px, py in samples if _inside_any(px, py, polys))
+        frac = round(hits / len(samples), 3)
         return {"parcel.sfha_fraction": FieldValue(
-            frac, "FEMA NFHL layer 28 (parcel-box sampled; exact fraction pending CAD geometry)",
-            date.today().isoformat(), 0.7)}
+            frac, src, date.today().isoformat(), conf)}
 
 
 class UsgsSlopeConnector(Connector):
@@ -279,7 +381,9 @@ class UsgsSlopeConnector(Connector):
     which drives the physical sub-score's terrain deduction — the factor that
     separates a buildable Hill Country tract from a merely scenic one.
 
-    LIVE. A box estimate until exact parcel geometry arrives from the CAD connector."""
+    LIVE, and clipped to the parcel polygon when ref.rings is available — so the
+    relief is the parcel's own, not the neighbouring bluff's. Without geometry
+    it falls back to a parcel-sized box and says so."""
     name = "usgs_slope"
     source = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
     license = PUBLIC_DOMAIN
@@ -293,14 +397,46 @@ class UsgsSlopeConnector(Connector):
     def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
         if ref.lat is None or ref.lon is None:
             return {}
+        rings = _rings_of(ref)
+        # A 5x5 interior grid, capped, keeps the getSamples payload small while
+        # giving a thin parcel enough points to have a real min and max.
+        # The denominator stays what it always was — sqrt(parcel area), a stable
+        # characteristic length — so this change moves ONE thing: which ground
+        # gets sampled. An earlier attempt also redefined the divisor as the
+        # run between the extreme samples; on a third-acre lot those points sit
+        # metres apart and the tiny denominator sent slope to 24%. Relief over a
+        # fixed length is noisier ground truth but a far steadier statistic.
         acres = ref.acres or 40.0
         side = math.sqrt(max(acres, 1.0) * 4046.86)
-        h = side / 2
-        dlat = h / 111320.0
-        dlon = h / (111320.0 * max(math.cos(math.radians(ref.lat)), 0.1))
-        n = self.GRID
-        pts = [[ref.lon - dlon + 2 * dlon * a / (n - 1), ref.lat - dlat + 2 * dlat * b / (n - 1)]
-               for a in range(n) for b in range(n)]
+        inside = _points_in_parcel(rings, want=8)[:25] if rings else []
+        if inside:
+            pts = [[px, py] for px, py in inside]
+            # Divisor from the POLYGON's own area, not the stated acreage. The
+            # samples come from the geometry, so the length they are normalised
+            # by must come from the geometry too — mixing the two is what put a
+            # 29 m relief over a 33 m divisor on parcel 14751.
+            poly_m2 = _ring_area_m2(rings, ref.lat)
+            side = math.sqrt(max(poly_m2, 100.0))
+            src = f"USGS 3DEP elevation (relief within parcel polygon, {len(pts)} samples)"
+            conf = 0.88
+            # When the geometry and the stated acreage disagree badly, one of
+            # them is wrong and we do not know which. Across the Kingsland run
+            # 24 of 25 parcels agreed within 1% and one was off by 701x. Say so
+            # and drop confidence rather than quietly trusting either — a number
+            # built on contradictory inputs should not look certain.
+            ratio = (poly_m2 / 4046.86) / acres if acres else 1.0
+            if ratio > 1.5 or ratio < 0.67:
+                src += f" — WARNING: polygon area is {ratio:.3g}x the stated {acres:g} ac"
+                conf = 0.35
+        else:
+            h = side / 2
+            dlat = h / 111320.0
+            dlon = h / (111320.0 * max(math.cos(math.radians(ref.lat)), 0.1))
+            n = self.GRID
+            pts = [[ref.lon - dlon + 2 * dlon * a / (n - 1), ref.lat - dlat + 2 * dlat * b / (n - 1)]
+                   for a in range(n) for b in range(n)]
+            src = "USGS 3DEP elevation (parcel-BOX relief — estimate, no parcel geometry)"
+            conf = 0.75
         geom = json.dumps({"points": pts, "spatialReference": {"wkid": 4326}})
         d = _http_get_json(self.QUERY, {
             "geometry": geom, "geometryType": "esriGeometryMultipoint",
@@ -319,7 +455,7 @@ class UsgsSlopeConnector(Connector):
             return {}
         slope = round((max(vals) - min(vals)) / side * 100, 1)
         return {"parcel.avg_slope_pct": FieldValue(
-            slope, "USGS 3DEP elevation (parcel-box relief)", date.today().isoformat(), 0.75)}
+            slope, src, date.today().isoformat(), conf)}
 
 
 class TceqCcnConnector(Connector):

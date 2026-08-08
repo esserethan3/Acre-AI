@@ -25,7 +25,7 @@ Run:  python3 landingest.py        # shows the connector registry + coverage
 """
 
 from __future__ import annotations
-import json, math, os, re, ssl
+import json, math, os, re, ssl, time
 from dataclasses import dataclass, fields as dc_fields
 from datetime import date
 from typing import Any
@@ -39,15 +39,20 @@ from landlocation import LocationInputs, JOB_CENTERS
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
-def _http_get_json(url: str, params: dict, timeout: int = 45, retries: int = 1) -> dict | None:
+def _http_get_json(url: str, params: dict, timeout: int = 45, retries: int = 2) -> dict | None:
     """GET JSON through the environment proxy. None on any failure — the caller
     treats None as 'connector could not resolve', never as an empty result.
 
-    One retry by default. A dropped request and a genuinely unknown answer are
+    Retries with backoff. A dropped request and a genuinely unknown answer are
     different things that both arrive here as None, and the difference matters:
-    over the Kingsland run a single timeout silently cost one parcel its slope
-    reading entirely. Retrying once separates 'the network blinked' from 'the
-    source has nothing', without papering over a source that is really down."""
+    over the Kingsland run, timeouts silently cost parcels their slope readings
+    entirely. Retrying separates 'the network blinked' from 'the source has
+    nothing', without papering over a source that is really down.
+
+    The backoff earns its keep on batch runs. A single immediate retry still
+    lost 2 of 23 parcels, because an instant retry lands inside the same
+    rate-limit window that caused the first failure; both recovered fine when
+    asked again a moment later."""
     try:
         ctx = ssl.create_default_context(cafile=_CA)
     except Exception:
@@ -64,6 +69,7 @@ def _http_get_json(url: str, params: dict, timeout: int = 45, retries: int = 1) 
         except (URLError, HTTPError, TimeoutError, OSError, ValueError):
             if attempt >= retries:
                 return None
+            time.sleep(0.6 * (2 ** attempt))    # 0.6s, then 1.2s
     return None
 
 
@@ -102,18 +108,23 @@ def _points_in_parcel(rings: list, ladder=(9, 17, 33), want: int = 12) -> list[t
     waterfront lot gets sampled over a 126 m square: 3.2x too wide, reaching
     43 m past each side line onto the neighbours, the road, or open water.
 
-    What that actually cost, measured against the live layers on the 25
-    Kingsland parcels rather than assumed:
+    What it actually changes, measured against the live layers on the Kingsland
+    parcels rather than assumed:
 
-      SLOPE — the real effect. Relief fell on 24 of 25 parcels once the
-        neighbouring ground stopped counting (15.6 -> 10.6, 11.1 -> 7.9,
-        3.3 -> 1.7). The box was reading the bluff behind the lot.
-      FLOOD — barely moved: mean SFHA 0.750 -> 0.704, and the count failing
-        the terminal FLOODPLAIN_DOMINANT gate was 17 either way. The lots that
-        read 100% still read 100%. Small lots really are the shoreline lots,
-        so their flood share correlating with size was a fact about Lake LBJ,
-        not an artifact. Clipping is still the right method — it just was not
-        the reason those numbers were high.
+      FLOOD — a modest, well-behaved shift: mean SFHA 0.750 -> 0.704, and the
+        count failing the terminal FLOODPLAIN_DOMINANT gate was 17 either way.
+        Individual parcels move a lot (0.506 -> 0.196 on a 12-acre tract), but
+        the lots reading 100% still read 100%. Those shoreline lots really are
+        in the floodplain — flood share correlating with lot size was a fact
+        about Lake LBJ, not an artifact of the box, which is what we assumed
+        going in and what the A/B disproved.
+      SLOPE — moves in BOTH directions, which is the honest expectation: the
+        clip samples different ground, sometimes the parcel's own steeper bank
+        (7.2 -> 10.2), sometimes without the neighbouring bluff the box was
+        reading (11.1 -> 7.0). Do not attribute a one-directional slope drop to
+        this change; the large systematic fall came from the separate
+        returnFirstValueOnly fix in UsgsSlopeConnector, and an early A/B run
+        that appeared to show clipping halving slope was contaminated by it.
 
     The grid steps up until enough points land inside, because a thin polygon
     can miss a coarse grid entirely. Returns [] if even the finest grid can't

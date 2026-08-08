@@ -121,10 +121,20 @@ FEMA flood and slope now **clip to the actual parcel polygon** when `ParcelRef.r
 supplied, falling back to the old box (labelled as an estimate, lower confidence) when it
 isn't. Measured against the live layers on the 25 Kingsland parcels:
 
-- **Slope was the real problem.** Relief fell on **24 of 25** parcels once neighbouring
-  ground stopped counting — 15.6 → 10.6, 11.1 → 7.9, 3.3 → 1.7. A 40 m × 400 m waterfront
-  lot was being sampled over a 126 m square: **3.2× too wide, reaching 43 m past each side
-  line** onto the bluff behind the lot.
+- **The geometry problem was real but modest.** A 40 m × 400 m waterfront lot was being
+  sampled over a 126 m square: **3.2× too wide, reaching 43 m past each side line**. Clipping
+  moves slope in **both** directions, which is what it should do — it samples different
+  ground, sometimes the parcel's own steeper bank (7.2 → 10.2), sometimes without the
+  neighbouring bluff (11.1 → 7.0).
+- **The bigger bug was next door, and the A/B is what exposed it.** `UsgsSlopeConnector`
+  asked 3DEP with `returnFirstValueOnly=false`, so the service answered from **every**
+  overlapping raster — 4 rasters at 1 m, 3 m, 10 m and 30 m, **100 values for 25 points**.
+  Max−min across that mixture is partly disagreement *between elevation products*: 2.99 m of
+  spread collapsed to **1.68 m** on the 1 m raster alone (slope 7.2% → 4.1%). And since the
+  answering raster set varies per call, slope **was not reproducible run to run**. Fixed; it
+  now returns the same value on three consecutive fetches. This predates the clipping and hit
+  the box path identically — slope has been biased against buildability on every parcel ever
+  scored.
 - **Flood barely moved**, contrary to the standing hypothesis: mean SFHA 0.750 → 0.704, and
   **17 parcels failed the terminal `FLOODPLAIN_DOMINANT` gate either way**. Those shoreline
   lots really are in the floodplain; small lots being the flooded ones was a fact about Lake

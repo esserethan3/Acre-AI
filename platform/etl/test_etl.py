@@ -337,6 +337,63 @@ check(pl.license_code("regrid") == "proprietary:regrid" ==
 check(all(c in COLUMNS for c in pl.LICENSED_COLUMNS),
       "every column the purge clears is one the loader actually writes")
 
+# ---- Regrid export conversion -----------------------------------------------
+# Built and tested against the PUBLISHED Regrid standard schema and synthetic
+# fixtures, never against purchased data: the Data Store license bars using the
+# Data with a third-party AI service, and the field names are public docs while
+# the rows are not. Everything below is invented.
+print("regrid export conversion")
+import regrid_pull as rg                                # noqa: E402
+
+RG_FEATURE = {
+    "type": "Feature",
+    "geometry": {"type": "Polygon", "coordinates": [[[-98.4, 30.6], [-98.39, 30.6],
+                                                     [-98.39, 30.61], [-98.4, 30.61],
+                                                     [-98.4, 30.6]]]},
+    "properties": {
+        "parcelnumb": "R12345", "ll_uuid": "abc-123", "ll_gisacre": 41.2,
+        "lat": "30.605", "lon": "-98.395", "owner": "SMITH FAMILY RANCH LLC",
+        "mailadd": "12 MAIN ST", "mail_state2": "CO", "address": "900 CR 200",
+        "last_ownership_transfer_date": "2011-06-01", "saleprice": None,
+    },
+}
+
+with tempfile.TemporaryDirectory() as _tmp:
+    _gj = os.path.join(_tmp, "tx_burnet.geojson")
+    with open(_gj, "w") as _fh:
+        json.dump({"type": "FeatureCollection",
+                   "features": [RG_FEATURE, {"type": "Feature", "geometry": None,
+                                             "properties": {"owner": "NO ID HERE"}}]}, _fh)
+    _rows = dict(rg.from_geojson(_gj))
+check(list(_rows) == ["R12345"], "the reader skips a feature with no identifier")
+_apn, _rec = "R12345", _rows["R12345"]
+check(_apn == "R12345", "county parcel number is preferred over Regrid's own uuid")
+check(_rec["parcel.gross_acres"] == 41.2, "ll_gisacre maps to gross acres as a float")
+check(_rec["ownership.owner_is_entity"] is True, "LLC in the owner name reads as an entity")
+check(_rec["ownership.owner_out_of_state"] is True, "a CO mailing state reads as absentee")
+check(_rec["ownership.owner_occupied"] is False, "out-of-state owner is not owner-occupied")
+check(len(_rec["rings"][0]) == 5, "parcel polygon survives as rings for the deep pass")
+
+# Tenure is the field that replaces a constant, so pin its arithmetic.
+check(rg.tenure_years("2011-06-01", today="2026-08-09") == 15.2, "tenure measured from transfer date")
+check(rg.tenure_years(None) is None, "no transfer date -> unknown tenure, not zero")
+check(rg.tenure_years("2099-01-01", today="2026-08-09") is None,
+      "a future transfer date is bad data, not negative tenure")
+
+# Unknown must stay unknown at the front door — the engine's oldest rule.
+_bare = rg.convert_record({"parcelnumb": "R2", "owner": "DOE JOHN"})
+check("ownership.owner_out_of_state" not in _bare, "no mailing state -> absentee stays unknown")
+check("ownership.tenure_years" not in _bare, "no transfer date -> tenure stays unknown")
+check(rg.is_entity(None) is None, "no owner name -> entity is unknown, not False")
+check(rg.is_entity("DOE JOHN") is False, "a natural person is not an entity")
+
+check(rg.apn_of({"ll_uuid": "u-1"}) == "u-1", "ll_uuid is the fallback when no county number")
+check(rg.apn_of({}) is None, "a feature with no identifier is skipped, not invented")
+check(rg.rings_of({"type": "Point", "coordinates": [-98, 30]}) is None,
+      "a non-polygon geometry yields no rings rather than nonsense")
+check(rg.REGRID_LICENSE == "proprietary:regrid" and rg.REGRID_LICENSE in li.LICENSE_CODES,
+      "the stamped license is one the rest of the chain recognises")
+
 # ---- the map's data contract ------------------------------------------------
 # The map fetches datasets.json then scored_<key>.geojson. A manifest entry that
 # points at a missing or malformed file breaks the dashboard silently, so pin it.

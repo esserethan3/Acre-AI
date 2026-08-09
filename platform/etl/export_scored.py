@@ -46,9 +46,13 @@ def feature_from(row: dict, rank: int) -> dict:
         "properties": {
             "rank": rank,
             "apn": row.get("apn"),
-            "score": row.get("score"),
-            "band_lo": row.get("band_lo"),
-            "band_hi": row.get("band_hi"),
+            # Rounded rather than passed through: NUMERIC columns arrive from
+            # PostgreSQL as decimal.Decimal, which json.dump refuses. The
+            # cad_local path hands over plain floats, so this only ever bit the
+            # database path — and only once anyone actually ran it.
+            "score": _round(row.get("score"), 1),
+            "band_lo": _round(row.get("band_lo"), 1),
+            "band_hi": _round(row.get("band_hi"), 1),
             "owner": row.get("owner_name"),
             "acres": _round(row.get("gross_acres"), 2),
             "land_val": _num(row.get("land_value")),
@@ -76,6 +80,12 @@ def feature_from(row: dict, rank: int) -> dict:
 # for, and the reason a restricted source doesn't have to mean no export.
 
 ATTRIBUTE_PROPERTIES = ("apn", "owner", "acres", "land_val")
+
+
+class _NOLIC:
+    """Stand-in for a license code we don't recognise: no credit to render.
+    Redaction is decided separately and already fails closed on the same code."""
+    attribution = None
 
 
 def redact(feature: dict, restricted: bool) -> dict:
@@ -196,7 +206,7 @@ def _passes(rec: dict) -> bool:
 
 _SELECT = """
 SELECT p.apn, p.county, ST_AsGeoJSON(p.geom) AS geom_json, p.gross_acres,
-       p.owner_name, p.land_value,
+       p.owner_name, p.land_value, p.license,
        s.score, s.band_lo, s.band_hi, s.gates_passed, s.conduct,
        s.water, s.physical, s.entitlement, s.financial, s.location, s.acquisition
 FROM parcels p JOIN parcel_scores s USING (apn)
@@ -207,11 +217,11 @@ LIMIT %s
 
 
 def export_from_db(county: str, strategy: str, limit: int) -> dict:
-    # NOT license-gated, unlike the CAD path below: `parcels` has no per-field
-    # license column, so this cannot know whether a value is restricted. That is
-    # safe only because nothing licensed reaches the database today — every
-    # loader feeds it public-record CAD data. The column lands before that
-    # changes; until then, do not point a loader carrying vendor data at it.
+    """License-gated, like the CAD path: `parcels.license` carries each row's
+    terms, so a restricted row loses its attribute VALUES and keeps its score.
+    Gated per ROW rather than per dataset, because the database can hold
+    counties from different sources side by side."""
+    from landingest import LICENSE_CODES, UNKNOWN_LICENSE
     import psycopg2
     from psycopg2.extras import RealDictCursor
     from load_cad_local import connect
@@ -222,11 +232,24 @@ def export_from_db(county: str, strategy: str, limit: int) -> dict:
         row = dict(row)
         if not _passes(row):
             continue
+        lic = LICENSE_CODES.get(row.get("license"), UNKNOWN_LICENSE)
         row["geometry"] = json.loads(row.pop("geom_json"))
         rank += 1
-        feats.append(feature_from(row, rank))
+        feats.append(redact(feature_from(row, rank), not lic.redistributable))
     conn.close()
     return collection(feats)
+
+
+def db_licenses(county: str) -> list[str]:
+    """Distinct license codes among a county's loaded parcels. Answers 'what
+    terms is this dataset actually under' from the data itself rather than from
+    the loader's intent, and feeds the manifest's attribution."""
+    from load_cad_local import connect
+    conn = connect(); cur = conn.cursor()
+    cur.execute("SELECT DISTINCT license FROM parcels WHERE county = %s", (county,))
+    out = sorted(r[0] for r in cur.fetchall() if r[0])
+    cur.close(); conn.close()
+    return out
 
 
 # ---- DB-free path: score cad_local directly ---------------------------------
@@ -346,16 +369,24 @@ def main():
             else os.path.join(app_dir, f"scored_{key}.geojson")
         with open(out, "w") as fh:
             json.dump(fc, fh)
-        lic = county_license(cad_dir, county) if args.from_cad else None
+        # Attribution comes from wherever the data actually came from: the county
+        # file on the CAD path, the loaded rows on the DB path.
+        if args.from_cad:
+            lic = county_license(cad_dir, county)
+            credits = [lic.attribution] if lic.attribution else []
+        else:
+            from landingest import LICENSE_CODES
+            lic = None
+            credits = sorted({a for code in db_licenses(county)
+                              if (a := (LICENSE_CODES.get(code) or _NOLIC).attribution)})
         entry = manifest_entry(county, args.strategy, fc, is_provisional(county),
-                               drops=drops,
-                               attributions=[lic.attribution] if lic and lic.attribution else [])
+                               drops=drops, attributions=credits)
         update_manifest(os.path.join(app_dir, "datasets.json"), entry)
         rng = (f"{entry['score_min']}–{entry['score_max']}"
                if entry["score_min"] is not None else "no scores")
         print(f"  {county:12} {len(fc['features']):>5} parcels  score {rng}"
               f"{'  (provisional)' if entry['provisional'] else ''}"
-              f"{'  [attributes redacted: ' + lic.code + ']' if entry['redacted'] else ''}")
+              f"{'  [attributes redacted]' if entry['redacted'] else ''}")
         # explain a thin/empty result rather than leaving it a mystery
         if drops and len(fc["features"]) < args.limit:
             top = sorted(drops.items(), key=lambda kv: -kv[1])[:3]

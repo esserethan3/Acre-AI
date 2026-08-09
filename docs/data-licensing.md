@@ -182,12 +182,36 @@ public-record, ODbL or hand-keyed — **nothing licensed is in the system.**
 modelled. Widen `REGRID` to match the signed agreement — never to match a sales
 conversation.
 
-Two things the tag does not yet cover, stated plainly:
+**The database carries it too.** `parcels.license` holds each row's terms,
+stamped by the loader from the county export's declared `_license`, so
+`export_from_db` gates per row — the database can hold counties from different
+sources side by side. `etl/purge_licensed.py` executes a termination clause:
 
-- **The database path.** `parcels`/`parcel_scores` have no per-field license
-  column, so `export_from_db` cannot redact per-field the way the CAD path can.
-  Nothing licensed reaches the DB today, but that column lands before anything
-  does.
+```
+python3 etl/purge_licensed.py --report                    # what's here, under what terms
+python3 etl/purge_licensed.py --vendor regrid --dry-run   # what would go
+python3 etl/purge_licensed.py --vendor regrid --confirm   # do it
+```
+
+Verified against a live PostGIS database, not just by reading the SQL: 7,715
+Real County parcels loaded under `proprietary:regrid`, scored, exported (all
+attribute values redacted, all scores intact), then purged — vendor values
+NULLed, `apn`/`county`/`geom` retained, **all 7,715 `parcel_scores` rows
+untouched**, and 0 rows left under the vendor code.
+
+Two deliberate limits on what the purge takes:
+
+- **Not the derived scores.** `parcel_scores` is our own work product computed
+  *from* the data, not a copy of it. A clause reaching our scores would also
+  reach every scorecard already delivered — see the carve-out in
+  `docs/regrid-call-playbook.md`, step 3.
+- **Not identity or geometry.** `apn`, `county` and `geom` are public-record
+  facts, not the vendor's to recall, and keeping them means the parcel can be
+  re-loaded from a free source. Rows are marked `purged:<vendor>` rather than
+  deleted, so the purge itself stays auditable.
+
+One thing the tag still does not cover:
+
 - **`cad_local` files.** These are operator-supplied, so their terms vary by
   where the operator got them. A file may declare its own with a top-level
   `"_license"` key; absent that it is treated as public record, true of every

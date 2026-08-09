@@ -68,6 +68,42 @@ check(row["land_value"] is None, "land_value absent -> None (loads as NULL)")
 row_nogeo = row_from_rec("Comal", "9", {"parcel.gross_acres": 5})
 check(row_nogeo["lon"] is None and row_nogeo["lat"] is None, "missing centroid -> None lon/lat")
 
+# The INSERT is written by hand in three places that must agree: COLUMNS, the
+# column list, and the VALUES template. A mismatch is not a syntax error — it
+# raises inside execute_values, i.e. only against a real database, which is how
+# three separate bugs reached the DB path before it was ever run. Count instead.
+import load_cad_local as lcl                            # noqa: E402
+check(lcl._TEMPLATE.count("%s") == len(COLUMNS),
+      f"INSERT template has one placeholder per column "
+      f"({lcl._TEMPLATE.count('%s')} vs {len(COLUMNS)})")
+_ins_cols = lcl._INSERT.split("(", 1)[1].split(")", 1)[0]
+_ins_names = [c.strip() for c in _ins_cols.split(",")]
+check(_ins_names[:len(COLUMNS) - 2] == [c for c in COLUMNS if c not in ("lon", "lat")][:len(COLUMNS) - 2]
+      or "sfha_fraction" in _ins_names,
+      "sfha_fraction is in the INSERT column list")
+
+# Flood: computed by bulk/terrain_bulk.py, written to the county file, and — the
+# part that has bitten this project twice — actually carried into the engine.
+# land_value reached the table and the map but never Parcel; the live-feed
+# overlay never reached a scored parcel at all. Pin the whole path.
+_flood_rec = dict(REC, **{"parcel.sfha_fraction": 0.42})
+_flood_row = row_from_rec("Comal", "F-1", _flood_rec)
+check(_flood_row["sfha_fraction"] == 0.42, "sfha_fraction carried into the row")
+check(s2d.build_parcel(_flood_row).sfha_fraction == 0.42,
+      "sfha_fraction reaches Parcel (not silently dropped)")
+check(s2d.build_parcel(row_from_rec("Comal", "F-2", REC)).sfha_fraction == 0.0,
+      "absent sfha_fraction falls back to the engine default of 0.0")
+
+# The 60% terminal gate has to actually terminate.
+_drowned = row_from_rec("Comal", "F-3", dict(REC, **{"parcel.sfha_fraction": 0.85}))
+check(s2d.score_row(SPEC, _drowned, "develop_and_sell_lots")["gates_passed"] is False,
+      "85% in SFHA fails the terminal flood gate")
+_dry = row_from_rec("Comal", "F-4", dict(REC, **{"parcel.sfha_fraction": 0.05}))
+_wet = row_from_rec("Comal", "F-5", dict(REC, **{"parcel.sfha_fraction": 0.35}))
+check(s2d.score_row(SPEC, _wet, "develop_and_sell_lots")["physical"]
+      < s2d.score_row(SPEC, _dry, "develop_and_sell_lots")["physical"],
+      "more floodplain scores lower on physical")
+
 # ---- score_row: spec county vs provisional county ---------------------------
 print("score_row")
 spec_rec = s2d.score_row(SPEC, row, "develop_and_sell_lots")

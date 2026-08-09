@@ -112,6 +112,12 @@ def build_parcel(row: dict) -> Parcel:
                   existing_well=row.get("existing_well"),
                   area_supply_well_count=row.get("area_supply_well_count"),
                   area_well_median_depth_ft=_f(row.get("area_well_median_depth_ft")),
+                  # 60% terminal gate plus two penalty tiers. `or 0.0` keeps the
+                  # engine's existing default for parcels the bulk pass has not
+                  # covered — but that default is optimistic, not neutral: it
+                  # scores an unmeasured parcel as flood-free. Filling this
+                  # column is what turns that assumption into a measurement.
+                  sfha_fraction=_f(row.get("sfha_fraction")) or 0.0,
                   ownership=own, location=loc)
 
 

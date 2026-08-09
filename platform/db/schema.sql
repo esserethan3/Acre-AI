@@ -29,6 +29,11 @@ CREATE TABLE IF NOT EXISTS parcels (
     existing_well              BOOLEAN,
     area_supply_well_count     INTEGER,
     area_well_median_depth_ft  NUMERIC,
+    -- Share of the parcel inside a FEMA Special Flood Hazard Area, filled
+    -- county-wide by bulk/terrain_bulk.py against the parcel POLYGON, not a
+    -- centroid. NULL is not "no flood": Parcel.sfha_fraction defaults to 0.0,
+    -- so an unfilled parcel is scored as flood-free, which is optimistic.
+    sfha_fraction              NUMERIC,
     source              TEXT,
     -- What we are ALLOWED to do with this row's attribute values, as a
     -- landingest.License code ('public_record', 'proprietary:regrid', ...).
@@ -57,6 +62,7 @@ ALTER TABLE parcels ADD COLUMN IF NOT EXISTS license TEXT NOT NULL DEFAULT 'publ
 ALTER TABLE parcels ADD COLUMN IF NOT EXISTS existing_well BOOLEAN;
 ALTER TABLE parcels ADD COLUMN IF NOT EXISTS area_supply_well_count INTEGER;
 ALTER TABLE parcels ADD COLUMN IF NOT EXISTS area_well_median_depth_ft NUMERIC;
+ALTER TABLE parcels ADD COLUMN IF NOT EXISTS sfha_fraction NUMERIC;
 
 -- Partial: only licensed rows need finding, and they are the rare case.
 CREATE INDEX IF NOT EXISTS idx_parcels_license ON parcels (license)

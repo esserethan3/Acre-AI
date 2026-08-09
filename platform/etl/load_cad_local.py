@@ -31,6 +31,12 @@ COLUMNS = ("apn", "county", "lon", "lat", "gross_acres", "owner_name",
            # number for every parcel in the county and 20% of the composite
            # ranks nothing.
            "existing_well", "area_supply_well_count", "area_well_median_depth_ft",
+           # Share of the parcel inside a FEMA Special Flood Hazard Area, filled
+           # county-wide by bulk/terrain_bulk.py. Parcel.sfha_fraction defaults
+           # to 0.0, so a parcel that never gets this column is scored as though
+           # it were flood-free — an optimistic assumption, not a neutral one.
+           # It drives a terminal gate at 60% and two penalty tiers below that.
+           "sfha_fraction",
            "license")
 
 # Default terms for a county export with no declared `_license`. Every county
@@ -57,6 +63,7 @@ def record_to_row(county: str, apn: str, rec: dict, license: str = DEFAULT_LICEN
         rec.get("parcel.existing_well"),
         rec.get("parcel.area_supply_well_count"),
         rec.get("parcel.area_well_median_depth_ft"),
+        rec.get("parcel.sfha_fraction"),
         license,
     )
 
@@ -105,7 +112,7 @@ INSERT INTO parcels
   (apn, county, geom, gross_acres, owner_name,
    owner_out_of_state, owner_is_entity, owner_occupied, tenure_years, land_value,
    existing_well, area_supply_well_count, area_well_median_depth_ft,
-   license, source, as_of, updated_at)
+   sfha_fraction, license, source, as_of, updated_at)
 VALUES %s
 ON CONFLICT (apn) DO UPDATE SET
   county=EXCLUDED.county, geom=EXCLUDED.geom, gross_acres=EXCLUDED.gross_acres,
@@ -115,11 +122,16 @@ ON CONFLICT (apn) DO UPDATE SET
   existing_well=EXCLUDED.existing_well,
   area_supply_well_count=EXCLUDED.area_supply_well_count,
   area_well_median_depth_ft=EXCLUDED.area_well_median_depth_ft,
+  sfha_fraction=EXCLUDED.sfha_fraction,
   license=EXCLUDED.license, updated_at=NOW();
 """
 
 # geometry built in-SQL from lon/lat; NULL lon/lat -> NULL geom.
-_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"
+# The placeholder count must equal len(COLUMNS): two here, two inside
+# ST_MakePoint, and the rest in the trailing run. A mismatch is not a syntax
+# error -- psycopg2 raises at execute time, after the load looks fine in
+# review. test_etl.py counts them rather than trusting a read-through.
+_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"
              "'txgio_stratmap', CURRENT_DATE, NOW())")
 
 

@@ -344,6 +344,53 @@ check(pl.license_code("regrid") == "proprietary:regrid" ==
 check(all(c in COLUMNS for c in pl.LICENSED_COLUMNS),
       "every column the purge clears is one the loader actually writes")
 
+# ---- financial pro forma ----------------------------------------------------
+# landcost + landfinance modelled roads, wells, OSSF, soft costs, carry and a
+# required-price-vs-evidence test all along, and nothing imported them.
+# score_financial graded on lot density plus two county flags, so `financial`
+# was 75 for every parcel in Burnet — a third constant beside water and
+# entitlement. These pin the wiring.
+print("financial pro forma")
+from landspec import Parcel as _P, yield_bound as _yb                # noqa: E402
+from landscore import score_financial as _sf, _terrain_class          # noqa: E402
+
+check(_P(county="X", gross_acres=1.0).land_value is None,
+      "Parcel carries land_value — it reached the DB and the map but never the engine")
+check("land_value" in s2d._SELECT and "land_value=_f" in
+      open(os.path.join(os.path.dirname(__file__), "score_to_db.py")).read(),
+      "the DB path selects land_value and passes it to the engine")
+
+check((_terrain_class(1.0), _terrain_class(5.0), _terrain_class(12.0), _terrain_class(30.0))
+      == ("flat", "rolling", "hilly", "steep"), "slope maps to landcost's terrain bands")
+check(_terrain_class(None) == "rolling", "unknown slope falls back to landcost's own default")
+
+def _fin(county, **kw):
+    c = next(x for x in SPEC["counties"] if x["name"] == county)
+    p = _P(county=county, gross_acres=100.0, recorded_access_easement=True,
+           road_frontage_ft=60.0, **kw)
+    return _sf(c, p, _yb(SPEC, c, p))
+
+flat = _fin("Burnet", land_value=1_800_000, avg_slope_pct=2.0)
+steep = _fin("Burnet", land_value=1_800_000, avg_slope_pct=18.0)
+check(steep.value < flat.value,
+      f"steeper ground costs more to develop and scores worse ({flat.value:.1f} -> {steep.value:.1f})")
+
+cheap = _fin("Burnet", land_value=400_000, avg_slope_pct=2.0)
+dear = _fin("Burnet", land_value=4_000_000, avg_slope_pct=2.0)
+check(dear.value < cheap.value,
+      f"a higher land basis scores worse ({cheap.value:.1f} -> {dear.value:.1f})")
+
+check(flat.confidence < 0.5,
+      f"a verdict built on asking-price bands is not confident ({flat.confidence:.2f})")
+check(any("$" in d for d in flat.drivers),
+      "the verdict names the required price against the evidence band")
+
+# No price band for the county at this lot size: cost is known, market is not.
+noev = _fin("Real", land_value=300_000, avg_slope_pct=5.0)
+check(noev.confidence < 1.0,
+      f"falling back to the heuristic costs confidence ({noev.confidence:.2f}), "
+      "it is not a free pass")
+
 # ---- Regrid export conversion -----------------------------------------------
 # Built and tested against the PUBLISHED Regrid standard schema and synthetic
 # fixtures, never against purchased data: the Data Store license bars using the

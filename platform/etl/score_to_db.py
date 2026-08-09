@@ -103,6 +103,11 @@ def build_parcel(row: dict) -> Parcel:
         loc = LocationInputs(lat=_f(row["lat"]), lon=_f(row["lon"]))   # estimator, no OSRM
     return Parcel(county=row["county"], gross_acres=_f(row.get("gross_acres")) or 0.0,
                   water_strategy="individual_well", recorded_access_easement=True,
+                  # Feeds the financial pro forma's land basis. It reached the
+                  # `parcels` table and the map but never the engine, because
+                  # Parcel had no such field and the dotted key was silently
+                  # dropped by the connector's _check().
+                  land_value=_f(row.get("land_value")),
                   ownership=own, location=loc)
 
 
@@ -127,7 +132,7 @@ def score_row(spec: dict, row: dict, strategy: str) -> dict:
 
 # ---- DB I/O (psycopg2 lazy) --------------------------------------------------
 
-_SELECT = """SELECT apn, county, ST_X(geom) AS lon, ST_Y(geom) AS lat, gross_acres,
+_SELECT = """SELECT apn, county, ST_X(geom) AS lon, ST_Y(geom) AS lat, gross_acres, land_value,
              owner_out_of_state, owner_is_entity, owner_occupied, tenure_years
              FROM parcels {where}"""
 

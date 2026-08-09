@@ -81,16 +81,26 @@ def county_for(spec: dict, name: str, _cache: dict = {}) -> tuple[dict, bool]:
 
 # A DB row (or cad_local-derived row) -> Parcel. Bulk assumptions: platted access
 # (most appraisal parcels have road access), well water. Flood/slope unknown.
+def _f(v):
+    """Numbers out of PostgreSQL NUMERIC columns arrive as decimal.Decimal, which
+    will not mix with the float arithmetic the engine does — `Decimal / float`
+    raises TypeError. The cad_local path feeds plain floats and never hit this,
+    which is why it went unnoticed: it means the DB scoring path had not actually
+    been run against a live database. Coerce at the boundary, once, rather than
+    scattering float() through the engine."""
+    return None if v is None else float(v)
+
+
 def build_parcel(row: dict) -> Parcel:
     own = Ownership(
         owner_out_of_state=row.get("owner_out_of_state"),
         owner_is_entity=row.get("owner_is_entity"),
         owner_occupied=row.get("owner_occupied"),
-        tenure_years=row.get("tenure_years"))
+        tenure_years=_f(row.get("tenure_years")))
     loc = None
     if row.get("lat") is not None and row.get("lon") is not None:
-        loc = LocationInputs(lat=row["lat"], lon=row["lon"])   # estimator, no OSRM
-    return Parcel(county=row["county"], gross_acres=row.get("gross_acres") or 0.0,
+        loc = LocationInputs(lat=_f(row["lat"]), lon=_f(row["lon"]))   # estimator, no OSRM
+    return Parcel(county=row["county"], gross_acres=_f(row.get("gross_acres")) or 0.0,
                   water_strategy="individual_well", recorded_access_easement=True,
                   ownership=own, location=loc)
 
@@ -121,9 +131,12 @@ _SELECT = """SELECT apn, county, ST_X(geom) AS lon, ST_Y(geom) AS lat, gross_acr
              FROM parcels {where}"""
 
 _UPSERT = """
+-- scored_at is deliberately NOT listed: the column carries DEFAULT NOW(), and
+-- naming it here without a matching entry in _COLS is what made this INSERT
+-- claim 14 targets for 13 values.
 INSERT INTO parcel_scores
  (apn,strategy,score,band_lo,band_hi,gates_passed,conduct,
-  water,physical,entitlement,financial,location,acquisition,scored_at)
+  water,physical,entitlement,financial,location,acquisition)
 VALUES %s
 ON CONFLICT (apn,strategy) DO UPDATE SET
  score=EXCLUDED.score, band_lo=EXCLUDED.band_lo, band_hi=EXCLUDED.band_hi,

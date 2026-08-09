@@ -23,11 +23,34 @@ CREATE TABLE IF NOT EXISTS parcels (
     tenure_years        NUMERIC,
     land_value          NUMERIC,
     source              TEXT,
+    -- What we are ALLOWED to do with this row's attribute values, as a
+    -- landingest.License code ('public_record', 'proprietary:regrid', ...).
+    -- `source` says where the row came from; `license` says what may leave the
+    -- building with it. Without this column a purge-on-termination clause is a
+    -- promise we cannot execute and an export cannot be gated — see
+    -- docs/data-licensing.md.
+    --
+    -- Row-level, not field-level, because a parcels row is loaded whole from one
+    -- county file. If a loader ever merges two sources into one row, this has to
+    -- become per-field before that lands.
+    license             TEXT NOT NULL DEFAULT 'public_record',
     as_of               DATE,
     updated_at          TIMESTAMP DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_parcels_geom   ON parcels USING GIST (geom);
 CREATE INDEX IF NOT EXISTS idx_parcels_county ON parcels (county);
+
+-- Migration for databases created before the column existed. CREATE TABLE
+-- IF NOT EXISTS above is a no-op on those, so without this they never get it.
+-- MUST precede the index below: on a legacy database the index would otherwise
+-- be created against a column that does not exist yet, error, and never be
+-- retried -- leaving the purge query unindexed on exactly the databases that
+-- have been around long enough to hold data.
+ALTER TABLE parcels ADD COLUMN IF NOT EXISTS license TEXT NOT NULL DEFAULT 'public_record';
+
+-- Partial: only licensed rows need finding, and they are the rare case.
+CREATE INDEX IF NOT EXISTS idx_parcels_license ON parcels (license)
+    WHERE license <> 'public_record';
 
 -- Engine output — Phase 2 writes here (one row per parcel × strategy).
 CREATE TABLE IF NOT EXISTS parcel_scores (

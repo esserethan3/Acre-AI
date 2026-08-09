@@ -236,11 +236,16 @@ If you get 1, 2, and 4, the call succeeded regardless of price.
 
 - Read the derivative-works and termination clauses **yourself**, against
   `docs/data-licensing.md`. Verbal assurances don't survive account-manager turnover.
-- Get the **`license` tag** into `landingest.py` first (a `license` attribute on
-  `Connector`, carried on `FieldValue` alongside `source` and `confidence`). Never
-  let licensed data land in PostGIS untagged — retrofitting provenance after
-  ingest is how compliance debt starts, and the purge path is what makes clause 4
-  a promise you can actually keep.
+- **The purge path is built — demo it.** Field-level licenses on every connector,
+  row-level `parcels.license` in PostGIS, redaction on all three export paths,
+  and `etl/purge_licensed.py` to execute a termination clause. It was proven end
+  to end on 7,715 parcels against a live database: loaded under
+  `proprietary:regrid`, scored, exported with every attribute value withheld and
+  every score intact, then purged to zero rows under that code with the derived
+  scores untouched. Showing counsel a working purge is a materially stronger
+  position than promising one — and it is the honest basis for asking that
+  **delivered derived output be carved out** of clause 4, since that is the one
+  thing the purge deliberately cannot reach.
 - Have a lawyer read the indemnity and audit sections. That's the part this
   document doesn't cover.
 

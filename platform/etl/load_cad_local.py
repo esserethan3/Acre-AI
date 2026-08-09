@@ -23,10 +23,17 @@ import os, sys, json, glob, argparse
 
 COLUMNS = ("apn", "county", "lon", "lat", "gross_acres", "owner_name",
            "owner_out_of_state", "owner_is_entity", "owner_occupied",
-           "tenure_years", "land_value")
+           "tenure_years", "land_value", "license")
+
+# Default terms for a county export with no declared `_license`. Every county
+# pulled so far is a free public download, so this is true today — but it is a
+# DEFAULT, not an assumption the loader is entitled to make silently: a file
+# that declares its own terms overrides it, and an unrecognised code fails
+# closed to 'unknown' (restricted) rather than passing through.
+DEFAULT_LICENSE = "public_record"
 
 
-def record_to_row(county: str, apn: str, rec: dict) -> tuple:
+def record_to_row(county: str, apn: str, rec: dict, license: str = DEFAULT_LICENSE) -> tuple:
     """One cad_local record -> a row tuple in COLUMNS order. lon/lat may be None
     (some parcels have no centroid) -> the row still loads, with NULL geometry."""
     return (
@@ -39,7 +46,26 @@ def record_to_row(county: str, apn: str, rec: dict) -> tuple:
         rec.get("ownership.owner_occupied"),
         rec.get("ownership.tenure_years"),
         rec.get("parcel.land_value"),        # not in cad_local yet -> NULL
+        license,
     )
+
+
+def file_license(data: dict) -> str:
+    """The terms a county export declares for itself, via a top-level
+    `"_license"` key. Same rule LocalCadConnector and export_scored apply, so
+    the database, the engine and the map can never disagree about what a
+    county's data allows. An unrecognised code becomes 'unknown', which is not
+    redistributable — a typo must not silently free vendor data."""
+    declared = data.get("_license")
+    if declared is None:
+        return DEFAULT_LICENSE
+    try:
+        sys.path.insert(0, os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..", "..")))
+        from landingest import LICENSE_CODES
+    except ImportError:
+        return "unknown"
+    return declared if declared in LICENSE_CODES else "unknown"
 
 
 def iter_rows(cad_dir: str, county: str | None = None):
@@ -55,9 +81,10 @@ def iter_rows(cad_dir: str, county: str | None = None):
         except (FileNotFoundError, ValueError) as e:
             print(f"  skip {path}: {e}", file=sys.stderr)
             continue
+        lic = file_license(data)
         for apn, rec in data.items():
             if isinstance(rec, dict):
-                yield cty, record_to_row(cty, apn, rec)
+                yield cty, record_to_row(cty, apn, rec, lic)
 
 
 # ---- DB load (psycopg2, imported lazily) ------------------------------------
@@ -66,17 +93,17 @@ _INSERT = """
 INSERT INTO parcels
   (apn, county, geom, gross_acres, owner_name,
    owner_out_of_state, owner_is_entity, owner_occupied, tenure_years, land_value,
-   source, as_of, updated_at)
+   license, source, as_of, updated_at)
 VALUES %s
 ON CONFLICT (apn) DO UPDATE SET
   county=EXCLUDED.county, geom=EXCLUDED.geom, gross_acres=EXCLUDED.gross_acres,
   owner_name=EXCLUDED.owner_name, owner_out_of_state=EXCLUDED.owner_out_of_state,
   owner_is_entity=EXCLUDED.owner_is_entity, owner_occupied=EXCLUDED.owner_occupied,
-  tenure_years=EXCLUDED.tenure_years, updated_at=NOW();
+  tenure_years=EXCLUDED.tenure_years, license=EXCLUDED.license, updated_at=NOW();
 """
 
 # geometry built in-SQL from lon/lat; NULL lon/lat -> NULL geom.
-_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,"
+_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,%s,"
              "'txgio_stratmap', CURRENT_DATE, NOW())")
 
 

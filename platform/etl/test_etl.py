@@ -278,6 +278,65 @@ check(asm.purgeable_fields() == ["ownership.owner_is_entity"], "purgeable_fields
 check(set(asm.attributions()) == {"Parcel data © Regrid", "© OpenStreetMap contributors (ODbL)"},
       "attributions collects every credit the export owes")
 
+# ---- database license column ------------------------------------------------
+# The DB path used to be ungated because parcels carried no license. It does
+# now, stamped by the loader from each county export's declared terms.
+print("database license column")
+import purge_licensed as pl                             # noqa: E402
+from load_cad_local import file_license, DEFAULT_LICENSE  # noqa: E402
+
+check("license" in COLUMNS, "the loader's row carries a license")
+check(record_to_row("Llano", "R1", REC)[COLUMNS.index("license")] == DEFAULT_LICENSE,
+      "an undeclared county export defaults to public record")
+check(record_to_row("Llano", "R1", REC, "proprietary:regrid")[COLUMNS.index("license")]
+      == "proprietary:regrid", "a declared license reaches the row")
+check(file_license({}) == DEFAULT_LICENSE, "no _license key -> public record")
+check(file_license({"_license": "proprietary:regrid"}) == "proprietary:regrid",
+      "a recognised _license passes through")
+check(file_license({"_license": "proprietary:nope"}) == "unknown",
+      "an unrecognised _license fails closed to restricted, not to free")
+
+# The DB path had never actually been run against a live database, and three
+# bugs were waiting in it. All three are shape mismatches between PostgreSQL and
+# the engine that cad_local's plain floats hid. Pin each.
+from decimal import Decimal                             # noqa: E402
+
+check(s2d._f(Decimal("19.174")) == 19.174, "NUMERIC -> float at the engine boundary")
+check(s2d._f(None) is None, "a NULL NUMERIC stays unknown, it does not become 0.0")
+_p = s2d.build_parcel({"county": "Real", "apn": "R1", "gross_acres": Decimal("19.174"),
+                       "tenure_years": Decimal("7"), "lat": Decimal("30.1"),
+                       "lon": Decimal("-99.8")})
+check(isinstance(_p.gross_acres, float) and _p.gross_acres / 2.0 == 9.587,
+      "a Decimal-backed parcel does float arithmetic — Decimal/float raises TypeError")
+
+import re as _re                                        # noqa: E402
+_targets = _re.search(r"INSERT INTO parcel_scores\s*\(([^)]*)\)", s2d._UPSERT).group(1)
+_named = [c.strip() for c in _targets.split(",") if c.strip()]
+check(_named == list(s2d._COLS),
+      f"the scores INSERT names exactly the columns _COLS supplies ({len(_named)} vs {len(s2d._COLS)})")
+
+_dec_feat = ex.feature_from({"geometry": {"type": "Point", "coordinates": [-99.8, 30.1]},
+                             "apn": "R1", "score": Decimal("42.9"),
+                             "band_lo": Decimal("29.8"), "band_hi": Decimal("56.0")}, 1)
+json.dumps(_dec_feat)   # raises TypeError on a raw Decimal
+check(_dec_feat["properties"]["score"] == 42.9, "Decimal scores survive as JSON-serialisable floats")
+
+# The purge must execute a termination clause without over-reaching.
+_sql = pl.purge_sql()
+check("UPDATE parcels" in _sql and "WHERE license = %s" in _sql,
+      "purge is scoped to parcels rows matching one license")
+check("parcel_scores" not in _sql,
+      "purge does NOT touch derived scores — they are our work product, not a copy of the data")
+for _keep in ("apn", "geom", "county"):
+    check(f"{_keep} = NULL" not in _sql,
+          f"purge keeps {_keep} — public-record identity survives so the parcel can be re-loaded")
+for _drop in ("owner_name", "land_value", "tenure_years"):
+    check(f"{_drop} = NULL" in _sql, f"purge clears the licensed value {_drop}")
+check(pl.license_code("regrid") == "proprietary:regrid" ==
+      pl.license_code("proprietary:regrid"), "vendor name and full code both resolve")
+check(all(c in COLUMNS for c in pl.LICENSED_COLUMNS),
+      "every column the purge clears is one the loader actually writes")
+
 # ---- the map's data contract ------------------------------------------------
 # The map fetches datasets.json then scored_<key>.geojson. A manifest entry that
 # points at a missing or malformed file breaks the dashboard silently, so pin it.

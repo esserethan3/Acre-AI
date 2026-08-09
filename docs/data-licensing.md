@@ -18,6 +18,61 @@ product is a **derived score**. Verified against the vendors' published terms
 
 Regrid publishes a standard license, which makes it the tractable one.
 
+### Standing permissions on file — Burnet County, 2026-08-09
+
+Obtained in writing from Regrid before any data was processed. Keep this
+section current: it is the answer to "under what terms do you hold this?" in
+diligence, and an unrecorded permission is the same as no permission.
+
+> "AI-assisted development tooling is permitted for writing, testing, and
+> debugging the ingest code as described, provided the parcel data is not used
+> for AI training or otherwise shared with third parties."
+>
+> "For the Burnet data, you may proceed under the Data Store license terms. I'm
+> comfortable with those terms governing the data going forward."
+
+Two things this settles, and one it does not:
+
+- **AI-assisted development is permitted**, bounded by two conditions: no use
+  for AI training, and no sharing with third parties. Both hold — the assistant
+  reads files to write and debug ingest code, and the export redaction already
+  prevents raw values reaching anyone else.
+- **The Data Store license governs**, notwithstanding the refund. Worth having
+  explicitly: the store EULA attaches to a purchase, so a refunded purchase
+  leaves the terms ambiguous, and ambiguity is worse than a restrictive license
+  because it grants nothing at all.
+- **It does not grant anything beyond the Data Store terms.** Attribution,
+  no-resale, no-sublicensing and delete-on-expiry all still bind. Anything
+  wider still needs the enterprise conversation
+  (`docs/regrid-call-playbook.md`).
+
+Regrid also refunded the Burnet purchase and provided the data at no cost,
+saying they were "excited to see what we can get done within Burnet County."
+That is a business-development posture, not a license — it is leverage for the
+derivative-works rider, not a substitute for one.
+
+### What the Data Store license requires of us
+
+Distinct from the API terms quoted below, and this is the document that governs
+Burnet. Verbatim, from `app.regrid.com/store/license`:
+
+| Topic | Clause |
+|---|---|
+| Grant | "Loveland grants a nonexclusive, non-transferable license to LICENSEE to use the data" |
+| **Permitted — explicitly** | "Load the data and associated attributes into databases or search servers" · "Use the data as features in machine learning models" · "Render high resolution parcel polygons on maps viewable by Licensee's customers" |
+| Prohibited | "(a) creating, offering, or selling a website, product, or service that may compete with any of Loveland's products or services; (b) reselling the Data to third parties; (c) sublicensing the Data to third parties; or (d) otherwise making the Data available to third parties" |
+| AI / blockchain | "may not upload the Data to, or use any Data with, any public artificial intelligence … or other public or third party AI product or service" — **waived for development tooling per the permission above** |
+| **Attribution** | "credit LOVELAND Technologies as a Data Source with a **link to regrid.com** on each public facing webpage" |
+| Updates | "a one time export of the selected data, with no further data updates" |
+| Termination | "Upon expiration of the Term the LICENSEE will promptly either cease all use of the data or delete the data entirely" |
+| Refunds | "All purchases are final" |
+
+**The derivative-works restriction in the API terms does not appear here.** The
+Data Store agreement instead names databases, ML features and customer-facing
+parcel maps as permitted uses — which is most of what this engine does. The
+binding constraints for us are attribution (a real link, not text),
+no-redistribution of raw values, and delete-on-expiry.
+
 ### What the standard license says
 
 From `https://regrid.com/terms/api` (verbatim):

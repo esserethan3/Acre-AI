@@ -55,8 +55,19 @@ FIELD_MAP = {
     "mailadd":    "_mail_addr",
     "mail_state2": "_mail_state",
     "address":    "_situs",
-    "saleprice":  "parcel.land_value",      # see the non-disclosure caveat above
+    # ASSESSED land value, not sale price. An earlier version mapped `saleprice`
+    # here, which was wrong twice over: it is a different quantity, and in Burnet
+    # 36,611 of its 37,997 non-null entries are $0 or $1 -- administrative
+    # transfers Regrid's own docs warn against using as value proxies. That would
+    # have written a confident $0 into the financial sub-score for 73% of the
+    # county. `landval` is the real field and it is 98% populated.
+    "landval":    "parcel.land_value",
 }
+
+# Parcel numbers a county uses as a placeholder rather than an identifier.
+# Burnet ships 619 parcels numbered '0'; keyed on that, they collapse into one
+# another and 618 parcels vanish silently. Fall through to ll_uuid instead.
+PLACEHOLDER_APNS = {"", "0", "00", "000", "0000", "none", "null", "n/a", "na", "unknown"}
 
 ENTITY_TOKENS = ("LLC", "L L C", "INC", "CORP", "LP", "L P", "LTD", "TRUST", "TR",
                  "COMPANY", "CO ", "PARTNERS", "HOLDINGS", "PROPERTIES", "ESTATE",
@@ -132,11 +143,19 @@ def convert_record(props: dict, rings: list | None = None) -> dict | None:
 
 def apn_of(props: dict) -> str | None:
     """County parcel number first — it is what a CAD, a plat and a human all use.
-    ll_uuid only as a fallback, since it is Regrid's id, not the county's."""
+    ll_uuid only as a fallback, since it is Regrid's id, not the county's.
+
+    Placeholders are skipped rather than accepted. A county that writes '0' for
+    'we have no number for this' is not giving 619 parcels the same identity,
+    but a dict keyed on it would."""
     for k in ("parcelnumb", "parcelnumb_no_formatting", "account_number", "ll_uuid"):
         v = props.get(k)
-        if v not in (None, ""):
-            return str(v)
+        if v in (None, ""):
+            continue
+        s = str(v).strip()
+        if s.lower() in PLACEHOLDER_APNS or set(s) == {"0"}:
+            continue
+        return s
     return None
 
 
@@ -180,12 +199,30 @@ def from_csv(path: str):
 
 def coverage(records: dict) -> dict:
     """Fill rate per field — the diligence you can only really do after buying,
-    since the vendor's own coverage report is a summary."""
+    since the vendor's own coverage report is a summary.
+
+    A numeric zero counts as ABSENT here. That is not pedantry: reading
+    `saleprice` as populated whenever it was non-null reported 76% coverage on a
+    field that is 2.7% real, because 36,611 of its values were $0 or $1. A
+    coverage number that flatters the data is worse than none."""
     n = len(records) or 1
     keys = ("_owner", "parcel.gross_acres", "location.lat", "rings",
             "ownership.owner_out_of_state", "ownership.owner_is_entity",
             "ownership.tenure_years", "parcel.land_value")
-    return {k: round(100.0 * sum(1 for r in records.values() if r.get(k) is not None) / n, 1)
+
+    def filled(r, k):
+        v = r.get(k)
+        if v is None:
+            return False
+        # bool is a subclass of int in Python, so a plain numeric test counts
+        # False as absent — which would report a 5% fill rate on a field that is
+        # 99% populated and merely mostly False. Answering "is the owner
+        # out of state?" with "no" IS data.
+        if isinstance(v, bool):
+            return True
+        return not (isinstance(v, (int, float)) and v <= 0)
+
+    return {k: round(100.0 * sum(1 for r in records.values() if filled(r, k)) / n, 1)
             for k in keys}
 
 
@@ -201,9 +238,20 @@ def main():
 
     rows = (from_csv(args.source) if args.source.lower().endswith(".csv")
             else from_geojson(args.source, not args.no_geometry))
-    records = {apn: rec for apn, rec in rows}
+    # Count collisions rather than letting a dict swallow them. Two parcels
+    # sharing an id is a data-quality finding; a shrinking record count with no
+    # explanation is how it goes unnoticed.
+    records: dict = {}
+    collisions = 0
+    for apn, rec in rows:
+        if apn in records:
+            collisions += 1
+            apn = f"{apn}#{collisions}"      # keep both, flag the ambiguity in the key
+        records[apn] = rec
     if not records:
         sys.exit("no parcels converted — check the file is a Regrid standard export")
+    if collisions:
+        print(f"WARNING: {collisions:,} duplicate parcel id(s); kept both, suffixed '#n'")
 
     records["_license"] = REGRID_LICENSE      # non-dict: every reader skips it as a parcel
     out = os.path.abspath(os.path.join(args.out_dir, f"{args.county}.json"))
@@ -217,11 +265,19 @@ def main():
     print("\nfield coverage (%):")
     for k, v in coverage({k: r for k, r in records.items() if isinstance(r, dict)}).items():
         flag = ""
-        if k == "parcel.land_value" and v < 20:
-            flag = "  <- expected: TX is non-disclosure, assessors have no sale price"
         if k == "ownership.tenure_years" and v > 50:
             flag = "  <- real tenure, replacing the per-county constant"
+        if k == "parcel.land_value":
+            flag = "  <- ASSESSED land value (landval), not sale price"
         print(f"  {k:<32} {v:>6}%{flag}")
+
+    # The revenue gap is the engine's biggest hole, so report honestly on the one
+    # field that touches it instead of letting a high null-coverage number imply
+    # it is closed. See ENGINE.md section A.
+    print("\nsale price (the revenue gap): reported separately because it is mostly not real")
+    print("  Texas is a non-disclosure state and saleprice comes from assessor data,")
+    print("  so most non-null entries are $0/$1 administrative transfers, which")
+    print("  Regrid's own documentation warns against using as value proxies.")
 
 
 if __name__ == "__main__":

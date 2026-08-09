@@ -115,11 +115,23 @@ Regrid does **not** close it: `saleprice` comes from assessor data, and in Burne
 37,997 non-null values are $0 or $1 administrative transfers — 1,364 usable prices in a
 50,601-parcel county. Verified, not assumed.
 
-Two structural limits worth naming: **Medina, Atascosa and Real have only a 5-acre band**, so a
-larger-lot parcel there gets a cost answer and no market test (confidence halves, honestly).
-And **land basis reads assessed value** — fine where the appraisal district publishes FULL
-MARKET (Burnet: median $18,472/ac, only 2% under $2,000), dangerous anywhere carrying ag
-productivity valuation. Check `parvaltype` before trusting a new county.
+**The pro forma runs in Burnet only, and that is deliberate.** It requires a real assessed land
+value, and Burnet is the sole county carrying one (98% coverage, from the Regrid purchase).
+Everywhere else it declines and `financial` falls back to the yield heuristic at reduced
+confidence, saying so in its penalties.
+
+That guard exists because the alternative was silently worse. Land is the largest line in the
+stack, so substituting `landfinance`'s flat $7,911/ac corridor default is not a wider band but a
+**wrong number**: it priced Travis land at roughly a fifth of reality, flipped its verdict from
+DOES NOT PENCIL to PENCILS, and lifted the county's exported scores from 61.3–64.1 to
+66.1–67.7. A pro forma whose biggest input is invented is not a pro forma.
+
+**So the way to switch on real economics in a county is to get its land values**, not to write
+more code. Two further limits: **Medina, Atascosa and Real have only a 5-acre band**, so a
+larger-lot parcel there would get a cost answer and no market test. And assessed value is fine
+where the district publishes FULL MARKET (Burnet: median $18,472/ac, only 2% under $2,000/ac)
+and dangerous where ag productivity valuation applies — **check `parvaltype` before trusting a
+new county.**
 
 ### B. Property discovery / listing layer
 The engine *scores* parcels; it doesn't *find* them or know what's **for sale**. We proved

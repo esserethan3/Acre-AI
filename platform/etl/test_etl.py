@@ -391,6 +391,22 @@ check(noev.confidence < 1.0,
       f"falling back to the heuristic costs confidence ({noev.confidence:.2f}), "
       "it is not a free pass")
 
+# THE important one. Land is the largest line in the stack, so a default basis
+# is a wrong number rather than a wide band: at landfinance's flat $7,911/ac the
+# model priced Travis land at about a fifth of reality, flipped its verdict from
+# DOES NOT PENCIL to PENCILS, and lifted the county's exported scores by ~5
+# points. The pro forma must decline instead of inventing the input.
+tx_real = _fin("Travis", land_value=4_000_000, avg_slope_pct=4.0)
+tx_none = _fin("Travis", avg_slope_pct=4.0)
+check(tx_real.value < 20,
+      f"Travis at a real $40k/ac basis does not pencil ({tx_real.value:.1f})")
+check(not any("pencil" in d.lower() for d in tx_none.drivers),
+      "with no land basis the engine emits NO economic verdict, not a cheap-land one")
+check(any("land basis" in p or "land value" in p for p in tx_none.penalties),
+      "and it says why, rather than falling back silently")
+check(tx_none.confidence < 1.0,
+      f"a yield heuristic is not as trustworthy as a verdict ({tx_none.confidence:.2f})")
+
 # ---- Regrid export conversion -----------------------------------------------
 # Built and tested against the PUBLISHED Regrid standard schema and synthetic
 # fixtures, never against purchased data: the Data Store license bars using the

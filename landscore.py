@@ -357,13 +357,20 @@ def _pro_forma(county: dict, parcel: Parcel, lots: int) -> dict | None:
     if acres <= 0 or lots <= 0:
         return None
 
-    # Land basis from THIS parcel's assessed land value where we have it, rather
-    # than one flat rate for the corridor. Falls back to landfinance's default.
-    terms = DealTerms()
-    if parcel.land_value and acres > 0:
-        per_acre = parcel.land_value / acres
-        if 500.0 <= per_acre <= 250_000.0:      # ignore obvious junk in either direction
-            terms = DealTerms(land_price_per_acre=per_acre)
+    # A REAL land basis is required. Land is the single largest line in the
+    # stack, so substituting landfinance's flat corridor default is not a
+    # widened band, it is a wrong number: at $7,911/ac the model priced Travis
+    # land at roughly a fifth of reality and flipped its verdict from DOES NOT
+    # PENCIL to PENCILS, lifting the county's exported scores 61.3-64.1 ->
+    # 66.1-67.7. A pro forma whose biggest input is invented is not a pro forma.
+    # Only Burnet carries assessed land values today; everywhere else this
+    # correctly declines and score_financial falls back to the heuristic.
+    if not parcel.land_value or acres <= 0:
+        return None
+    per_acre = parcel.land_value / acres
+    if not (500.0 <= per_acre <= 250_000.0):    # obvious junk in either direction
+        return None
+    terms = DealTerms(land_price_per_acre=per_acre)
 
     site = SiteConditions(
         gross_acres=acres,
@@ -410,6 +417,10 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
             conf = attenuate(conf, 0.5)
             pens.append(f"no lot-price evidence for {county['name']} at this lot size — "
                         f"cost model ran, market test could not")
+        elif not parcel.land_value:
+            conf = attenuate(conf, 0.6)
+            pens.append("no assessed land value — the pro forma cannot run without a "
+                        "land basis, so this is a yield heuristic, not an economic verdict")
 
     if ul is None:
         conf = 0.3

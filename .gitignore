@@ -7,3 +7,6 @@ cad_local/*.json
 
 tea_ratings.json
 broadband_local.json
+
+# Outreach sheets — contain raw owner names/addresses from licensed sources
+contacts/

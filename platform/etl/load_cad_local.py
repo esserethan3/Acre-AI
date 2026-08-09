@@ -23,7 +23,15 @@ import os, sys, json, glob, argparse
 
 COLUMNS = ("apn", "county", "lon", "lat", "gross_acres", "owner_name",
            "owner_out_of_state", "owner_is_entity", "owner_occupied",
-           "tenure_years", "land_value", "license")
+           "tenure_years", "land_value",
+           # Drillers'-report evidence, filled county-wide by
+           # bulk/twdb_wells_bulk.py. The ONLY per-parcel water signal the
+           # engine has: everything else in score_water — district, drought
+           # stage, moratorium — is countywide, so without these water is one
+           # number for every parcel in the county and 20% of the composite
+           # ranks nothing.
+           "existing_well", "area_supply_well_count", "area_well_median_depth_ft",
+           "license")
 
 # Default terms for a county export with no declared `_license`. Every county
 # pulled so far is a free public download, so this is true today — but it is a
@@ -45,7 +53,10 @@ def record_to_row(county: str, apn: str, rec: dict, license: str = DEFAULT_LICEN
         rec.get("ownership.owner_is_entity"),
         rec.get("ownership.owner_occupied"),
         rec.get("ownership.tenure_years"),
-        rec.get("parcel.land_value"),        # not in cad_local yet -> NULL
+        rec.get("parcel.land_value"),
+        rec.get("parcel.existing_well"),
+        rec.get("parcel.area_supply_well_count"),
+        rec.get("parcel.area_well_median_depth_ft"),
         license,
     )
 
@@ -93,17 +104,22 @@ _INSERT = """
 INSERT INTO parcels
   (apn, county, geom, gross_acres, owner_name,
    owner_out_of_state, owner_is_entity, owner_occupied, tenure_years, land_value,
+   existing_well, area_supply_well_count, area_well_median_depth_ft,
    license, source, as_of, updated_at)
 VALUES %s
 ON CONFLICT (apn) DO UPDATE SET
   county=EXCLUDED.county, geom=EXCLUDED.geom, gross_acres=EXCLUDED.gross_acres,
   owner_name=EXCLUDED.owner_name, owner_out_of_state=EXCLUDED.owner_out_of_state,
   owner_is_entity=EXCLUDED.owner_is_entity, owner_occupied=EXCLUDED.owner_occupied,
-  tenure_years=EXCLUDED.tenure_years, license=EXCLUDED.license, updated_at=NOW();
+  tenure_years=EXCLUDED.tenure_years, land_value=EXCLUDED.land_value,
+  existing_well=EXCLUDED.existing_well,
+  area_supply_well_count=EXCLUDED.area_supply_well_count,
+  area_well_median_depth_ft=EXCLUDED.area_well_median_depth_ft,
+  license=EXCLUDED.license, updated_at=NOW();
 """
 
 # geometry built in-SQL from lon/lat; NULL lon/lat -> NULL geom.
-_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,%s,"
+_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"
              "'txgio_stratmap', CURRENT_DATE, NOW())")
 
 

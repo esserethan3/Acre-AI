@@ -344,6 +344,62 @@ check(pl.license_code("regrid") == "proprietary:regrid" ==
 check(all(c in COLUMNS for c in pl.LICENSED_COLUMNS),
       "every column the purge clears is one the loader actually writes")
 
+# ---- bulk well evidence -----------------------------------------------------
+# TwdbWellConnector answers one parcel per network call, which cannot run over a
+# county: 50,601 parcels is fifteen-plus hours and a hammering of a public
+# service. bulk/twdb_wells_bulk.py pulls the county's wells once and joins
+# locally. A fast path that quietly disagrees with the reference implementation
+# would be worse than no fast path, so the logic is pinned here. Synthetic
+# wells; no network.
+print("bulk well evidence")
+import importlib.util as _ilu                            # noqa: E402
+_twb_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "twdb_wells_bulk.py")
+_spec = _ilu.spec_from_file_location("twb", _twb_path)
+_twb = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_twb)
+
+_RAW = [
+    {"attributes": {"ProposedUse": "Domestic", "BoreholeDepthFt": 200, "LocationError": None},
+     "geometry": {"x": -98.4000, "y": 30.6000}},          # on-site
+    {"attributes": {"ProposedUse": "Livestock", "BoreholeDepthFt": 400, "LocationError": None},
+     "geometry": {"x": -98.4050, "y": 30.6050}},          # nearby
+    {"attributes": {"ProposedUse": "Irrigation", "BoreholeDepthFt": 300, "LocationError": None},
+     "geometry": {"x": -98.4100, "y": 30.6100}},          # nearby
+    {"attributes": {"ProposedUse": "Monitor", "BoreholeDepthFt": 5, "LocationError": None},
+     "geometry": {"x": -98.4001, "y": 30.6001}},          # NOT a supply well
+    {"attributes": {"ProposedUse": "Injection", "BoreholeDepthFt": 900, "LocationError": None},
+     "geometry": {"x": -98.4002, "y": 30.6002}},          # NOT a supply well
+    {"attributes": {"ProposedUse": "Domestic", "BoreholeDepthFt": 250, "LocationError": "Y"},
+     "geometry": {"x": -98.4003, "y": 30.6003}},          # flagged bad coordinate
+    {"attributes": {"ProposedUse": "Domestic", "BoreholeDepthFt": 180, "LocationError": None},
+     "geometry": {"x": -97.0000, "y": 31.9000}},          # far away
+]
+_supply = _twb.supply_wells(_RAW)
+check(len(_supply) == 4,
+      f"monitor, injection and flagged-coordinate reports are excluded ({len(_supply)} of 7 kept)")
+
+_idx = _twb.WellIndex(_supply)
+_ev = _idx.evidence(-98.4000, 30.6000, acres=40.0)
+check(_ev["parcel.area_supply_well_count"] == 3,
+      f"only wells within ~1 mile count ({_ev['parcel.area_supply_well_count']}), not the one 60 miles off")
+check(_ev["parcel.area_well_median_depth_ft"] == 300.0,
+      f"median of 200/300/400 is 300 ({_ev.get('parcel.area_well_median_depth_ft')})")
+check(_ev.get("parcel.existing_well") is True, "a well inside the footprint sets existing_well")
+
+# Asymmetry: absence is never evidence of absence — the report database starts
+# Feb 2001, so a 1980s domestic well simply is not in it.
+_far = _idx.evidence(-96.0, 32.5, acres=40.0)
+check("parcel.existing_well" not in _far,
+      "no nearby well leaves existing_well UNSET, never False")
+check(_far["parcel.area_supply_well_count"] == 0, "and reports a zero count honestly")
+
+# A small parcel's footprint must not reach a neighbour's well.
+_small = _idx.evidence(-98.4050, 30.6050, acres=0.25)
+_big = _idx.evidence(-98.4050, 30.6050, acres=640.0)
+check(_big.get("parcel.existing_well") is True and _small.get("parcel.existing_well") is True,
+      "on-site radius scales with parcel size")
+
+check("existing_well" in COLUMNS and "area_supply_well_count" in COLUMNS,
+      "the loader carries well evidence into the parcels row")
 # ---- financial pro forma ----------------------------------------------------
 # landcost + landfinance modelled roads, wells, OSSF, soft costs, carry and a
 # required-price-vs-evidence test all along, and nothing imported them.

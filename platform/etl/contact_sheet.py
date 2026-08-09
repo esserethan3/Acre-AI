@@ -106,10 +106,10 @@ FIELDS = ["rank", "owner", "kind", "parcels", "total_acres", "best_score", "band
 def build(county: str, min_acres: float, max_acres: float | None, top: int,
           strategy: str, cad_dir: str, raw_path: str | None) -> tuple[list[dict], dict]:
     from load_cad_local import record_to_row, COLUMNS
-    from landspec import load
+    from landfeeds import load_live
     import score_to_db as s2d
 
-    spec = load(os.path.join(cad_dir, "..", "county_rules.yaml"))
+    spec = load_live(os.path.join(cad_dir, "..", "county_rules.yaml"))
     with open(os.path.join(cad_dir, f"{county}.json")) as fh:
         data = json.load(fh)
     lic = data.get("_license", "public_record")

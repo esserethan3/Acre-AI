@@ -277,9 +277,9 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
     `drops` (optional) is filled with a tally of why parcels were excluded, so a
     zero-parcel county reports a reason instead of looking like a broken export."""
     from load_cad_local import record_to_row, COLUMNS
-    from landspec import load
+    from landfeeds import load_live
     import score_to_db as s2d
-    spec = load(os.path.join(cad_dir, "..", "county_rules.yaml"))
+    spec = load_live(os.path.join(cad_dir, "..", "county_rules.yaml"))
     path = os.path.join(cad_dir, f"{county}.json")
     with open(path) as fh:
         data = json.load(fh)
@@ -326,9 +326,9 @@ def counties_in(cad_dir: str) -> list[str]:
 def is_provisional(county: str) -> bool:
     """True when the county scores on statutory floors only — either it has no
     spec entry, or its entry is still a stub. Same rule score_to_db applies."""
-    from landspec import load
+    from landfeeds import load_live
     import score_to_db as s2d
-    spec = load(os.path.join(os.path.dirname(__file__), "..", "..", "county_rules.yaml"))
+    spec = load_live(os.path.join(os.path.dirname(__file__), "..", "..", "county_rules.yaml"))
     return s2d.county_for(spec, county)[1]
 
 

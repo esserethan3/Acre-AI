@@ -24,6 +24,7 @@ from landspec import (load, Parcel, Ownership,                      # noqa: E402
                       recompute_readiness, walk_provenance)
 from landscore import score, STRATEGIES               # noqa: E402
 from landlocation import LocationInputs               # noqa: E402
+from landfeeds import load_live                       # noqa: E402
 
 
 def provisional_county(name: str) -> dict:
@@ -153,7 +154,7 @@ def run(county: str | None, strategy: str, batch: int = 5000) -> int:
     import psycopg2
     from psycopg2.extras import RealDictCursor, execute_values
     from load_cad_local import connect                      # reuse the env-based connection
-    spec = load(os.path.join(os.path.dirname(__file__), "..", "..", "county_rules.yaml"))
+    spec = load_live(os.path.join(os.path.dirname(__file__), "..", "..", "county_rules.yaml"))
     conn = connect(); rcur = conn.cursor(cursor_factory=RealDictCursor)
     where = "WHERE county=%s" if county else ""
     rcur.execute(_SELECT.format(where=where), (county,) if county else None)

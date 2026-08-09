@@ -54,14 +54,16 @@
   "kind": "bulk",
   "label": "Burnet County \u2014 Subdivide",
   "count": 400,
-  "score_min": 60.6,
-  "score_max": 61.8,
+  "score_min": 61.2,
+  "score_max": 63.7,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [],
-  "attribution": [],
-  "redacted": false
+  "attribution": [
+   "Parcel data \u00a9 <a href=\"https://regrid.com\" target=\"_blank\" rel=\"noopener\">Loveland Technologies / Regrid</a>"
+  ],
+  "redacted": true
  },
  {
   "key": "comal_develop_and_sell_lots",

@@ -227,7 +227,14 @@ def proprietary(vendor: str, *, redistributable: bool = False,
                    purge_on_termination=True)
 
 
-REGRID = proprietary("regrid", attribution="Parcel data © Regrid")
+# The Data Store license requires a LINK, not a mention: "credit LOVELAND
+# Technologies as a Data Source with a link to regrid.com on each public facing
+# webpage." Carrying the anchor here means every surface that renders an
+# attribution satisfies the clause without each one remembering to.
+REGRID = proprietary(
+    "regrid",
+    attribution='Parcel data © <a href="https://regrid.com" target="_blank" '
+                'rel="noopener">Loveland Technologies / Regrid</a>')
 
 # Lookup by code, for the per-county `"_license"` key a bring-your-own-data CAD
 # export may carry (see LocalCadConnector).

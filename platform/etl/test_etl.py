@@ -275,8 +275,15 @@ check(li.purge_licensed(prov, vendor="other") == prov, "purging a different vend
 asm = li.Assembled(None, prov, [], 1.0)
 check(asm.restricted_fields() == ["ownership.owner_is_entity"], "restricted_fields finds the vendor field")
 check(asm.purgeable_fields() == ["ownership.owner_is_entity"], "purgeable_fields matches the agreement")
-check(set(asm.attributions()) == {"Parcel data © Regrid", "© OpenStreetMap contributors (ODbL)"},
+_credits = asm.attributions()
+check(len(_credits) == 2 and any("OpenStreetMap" in a for a in _credits),
       "attributions collects every credit the export owes")
+# The Data Store license requires a LINK, not a mention: "credit LOVELAND
+# Technologies as a Data Source with a link to regrid.com on each public facing
+# webpage." Assert the obligation, not the wording.
+_rg = next(a for a in _credits if "Regrid" in a)
+check('href="https://regrid.com"' in _rg and "Loveland" in _rg,
+      "the Regrid credit carries a real link to regrid.com, as the license requires")
 
 # ---- database license column ------------------------------------------------
 # The DB path used to be ungated because parcels carried no license. It does

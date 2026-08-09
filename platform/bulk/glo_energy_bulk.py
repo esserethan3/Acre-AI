@@ -45,7 +45,8 @@ BASE_URL = (
     "https://gisweb.glo.texas.gov/arcgis/rest/services/Rebuild/EnergyResources/MapServer"
 )
 
-# Authoritative layer map (verified against the live service 2026-07-24).
+# Authoritative layer map (re-verified against the live service 2026-08-09 by
+# reading MapServer?f=json — not transcribed from memory or from another tool).
 # ★ marks the layers relevant to oil & gas leases + mineral rights.
 LAYERS = {
     0:  "GLO Well Inventory",
@@ -57,12 +58,16 @@ LAYERS = {
     9:  "PSA",
     10: "Lease Sale Nominated Tracts",
     11: "Historical Oil & Gas Leases",     # ★ expired/terminated O&G
+    13: "Historical Pooling Agreements",
     19: "Patent Mineral Lands",            # ★ mineral ownership base
     20: "Renewable Energy Lease",
     22: "Historical Hard Mineral Leases",
     23: "Groundwater Lease",
-    # Label-only layers (2, 4, 5, 12, 13, 14, 18, 21) are omitted — they carry
-    # no useful attribute data.
+    # Label-only layers (2, 4, 5, 12, 14, 18, 21) are omitted — they carry no
+    # useful attribute data. 13 was in that omit-list until 2026-08-09 and did
+    # not belong there: it is a real Feature Layer (Historical Pooling
+    # Agreements) and 14 is its label. Ids 15-17 do not exist on the service at
+    # all, so a gap in this map is not always an omission.
 }
 
 PAGE_SIZE = 2000  # the service's maxRecordCount
@@ -74,10 +79,60 @@ class GloEnergyConnector:
         self.timeout = timeout
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "acre-ai/0.1 (data connector)"})
+        self._oid_cache: dict[int, str] = {}
+
+    def oid_field(self, layer_id: int) -> str:
+        """The layer's ObjectID field name, read from the service.
+
+        This service does not advertise `objectIdFieldName` at all (it answers
+        null), so the name has to come from the field list. Every layer checked
+        uses OBJECTID, but discovering it beats hardcoding a name that a
+        republish could change underneath us.
+        """
+        if layer_id in self._oid_cache:
+            return self._oid_cache[layer_id]
+        name = "OBJECTID"
+        try:
+            resp = self.session.get(f"{BASE_URL}/{layer_id}",
+                                    params={"f": "json"}, timeout=self.timeout)
+            resp.raise_for_status()
+            for fld in resp.json().get("fields") or []:
+                if fld.get("type") == "esriFieldTypeOID":
+                    name = fld["name"]
+                    break
+        except Exception:
+            pass                                  # fall back to the usual name
+        self._oid_cache[layer_id] = name
+        return name
+
+    def count_layer(self, layer_id: int, where: str = "1=1") -> int | None:
+        """How many features the service itself says match. None if it won't say."""
+        try:
+            resp = self.session.get(
+                f"{BASE_URL}/{layer_id}/query",
+                params={"where": where, "returnCountOnly": "true", "f": "json"},
+                timeout=self.timeout)
+            resp.raise_for_status()
+            return resp.json().get("count")
+        except Exception:
+            return None
 
     def fetch_layer(self, layer_id: int, where: str = "1=1") -> list[dict]:
-        """Fetch all features from a layer as GeoJSON features, paging past the cap."""
+        """Fetch all features from a layer as GeoJSON features, paging past the cap.
+
+        Two things here are load-bearing, both learned from the TWDB well puller
+        (bulk/twdb_wells_bulk.py) losing 6 of 11,006 records in silence:
+
+          * `orderByFields`. resultOffset paging with no sort lets the service
+            return rows in whatever order it likes per request, so consecutive
+            pages overlap and skip. Nothing errors; the file is just short.
+          * Reconciliation against the service's own returnCountOnly, printed
+            every time rather than only on mismatch. A warning you cannot
+            distinguish from a warning that failed to fire is not a warning.
+        """
         url = f"{BASE_URL}/{layer_id}/query"
+        oid = self.oid_field(layer_id)
+        expected = self.count_layer(layer_id, where)
         features: list[dict] = []
         offset = 0
         while True:
@@ -87,6 +142,7 @@ class GloEnergyConnector:
                 "returnGeometry": "true",
                 "outSR": "4326",
                 "f": "geojson",
+                "orderByFields": oid,          # <- stable paging window
                 "resultOffset": offset,
                 "resultRecordCount": PAGE_SIZE,
             }
@@ -101,6 +157,18 @@ class GloEnergyConnector:
                 break
             offset += PAGE_SIZE
             time.sleep(self.rate_limit)
+
+        if expected is None:
+            print(f"  layer {layer_id}: pulled {len(features):,} "
+                  f"(service would not report a count — UNRECONCILED)")
+        else:
+            pct = 100.0 * len(features) / expected if expected else 100.0
+            print(f"  layer {layer_id}: pulled {len(features):,} of "
+                  f"{expected:,} reported ({pct:.2f}%)")
+            if len(features) != expected:
+                print(f"  layer {layer_id}: WARNING — short by "
+                      f"{expected - len(features):,}; do not treat this pull "
+                      f"as county-complete")
         return features
 
     def fetch_counties(self, layer_id: int, counties: list[str]) -> list[dict]:

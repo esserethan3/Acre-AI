@@ -165,6 +165,9 @@ honest too:
 | [docs/gap-closure-protocol.md](docs/gap-closure-protocol.md) | Closing the county-spec gaps |
 | [docs/county-call-sheet.md](docs/county-call-sheet.md) | The phone call that verifies a county — script + contacts |
 | [docs/MERGE-PLAN.md](docs/MERGE-PLAN.md) | How the engine and platform branches were reconciled |
+| [docs/data-licensing.md](docs/data-licensing.md) | What each source permits, and what the engine enforces |
+| [docs/regrid-call-playbook.md](docs/regrid-call-playbook.md) | Buying or licensing Regrid data — terms to get in writing |
+| [docs/inherited-research.md](docs/inherited-research.md) | Claims carried in from earlier AI chats: verified, known, or wrong |
 
 Nothing here is legal or financial advice. Before capital moves, the statutory
 items flagged in the spec need review by a Texas land-use attorney.

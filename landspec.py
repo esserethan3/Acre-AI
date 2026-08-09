@@ -160,6 +160,20 @@ class Parcel:
     area_supply_well_count: int | None = None      # nearby wells drilled FOR WATER
     area_well_median_depth_ft: float | None = None  # how deep you must drill here
     gcd: str | None = None
+    # Appraisal-district LAND value (not total, not improvements), in dollars.
+    # The land basis the financial sub-score underwrites against: a real number
+    # per parcel beats one assumed county-wide rate for everybody.
+    #
+    # Read it as an ASSESSMENT, not a transaction. Texas is non-disclosure, so
+    # this is the appraiser's opinion, and where a parcel carries an ag or
+    # timber valuation the figure is productivity value and can sit an order of
+    # magnitude under market. Check the source's valuation type before trusting
+    # it: Burnet's Regrid `parvaltype` is FULL MARKET, only 2% of its 10+ acre
+    # parcels come in under $2,000/acre, and the median is $18,472/acre — well
+    # above the $7,911 flat rate this used to assume, so using it makes deals
+    # look worse rather than better. Somewhere with real ag valuation would go
+    # the other way, and that is the direction that loses money.
+    land_value: float | None = None
     ownership: "Ownership" = field(default_factory=lambda: Ownership())
     location: object | None = None   # landlocation.LocationInputs
 

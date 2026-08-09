@@ -325,9 +325,92 @@ def score_entitlement(county: dict, parcel: Parcel) -> SubScore:
     return SubScore("entitlement", clamp(s), drivers, pens)
 
 
+def _terrain_class(slope_pct: float | None) -> str:
+    """landcost prices earthwork per terrain band; the DEM gives a percentage."""
+    if slope_pct is None:
+        return "rolling"                 # landcost's own default
+    if slope_pct < 3.0:
+        return "flat"
+    if slope_pct < 8.0:
+        return "rolling"
+    if slope_pct < 15.0:
+        return "hilly"
+    return "steep"
+
+
+def _pro_forma(county: dict, parcel: Parcel, lots: int) -> dict | None:
+    """Run the real cost stack and lot-price test. None when it cannot answer.
+
+    landcost and landfinance have modelled roads, wells, OSSF, soft costs, carry
+    and a required-price-vs-evidence test all along — 629 lines of it — and
+    nothing imported them. score_financial graded on lot density plus two county
+    flags, which in Burnet is identical for every parcel, so `financial` was 75
+    across the whole county: a third constant beside water and entitlement.
+    """
+    try:
+        from landcost import SiteConditions
+        from landfinance import analyse, DealTerms
+    except ImportError:
+        return None
+
+    acres = parcel.gross_acres or 0.0
+    if acres <= 0 or lots <= 0:
+        return None
+
+    # Land basis from THIS parcel's assessed land value where we have it, rather
+    # than one flat rate for the corridor. Falls back to landfinance's default.
+    terms = DealTerms()
+    if parcel.land_value and acres > 0:
+        per_acre = parcel.land_value / acres
+        if 500.0 <= per_acre <= 250_000.0:      # ignore obvious junk in either direction
+            terms = DealTerms(land_price_per_acre=per_acre)
+
+    site = SiteConditions(
+        gross_acres=acres,
+        lot_count=lots,
+        terrain=_terrain_class(parcel.avg_slope_pct),
+        aquifer=(county.get("primary_aquifers") or ["Trinity"])[0].split()[0],
+        water_source=parcel.water_strategy,
+        over_edwards_recharge=parcel.over_edwards_recharge,
+    )
+    try:
+        return analyse(county, site, terms)
+    except Exception:
+        return None                              # never let the pro forma break scoring
+
+
 def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
     s, drivers, pens, conf = 60.0, [], [], 1.0
     ul = yb.get("underwritable_lots")
+
+    # The real economics first: cost stack -> required lot price -> does that
+    # price exist in this submarket? A verdict beats a density heuristic.
+    if ul:
+        pf = _pro_forma(county, parcel, int(ul))
+        if pf and pf.get("score") is not None:
+            drivers.append(f"{pf['verdict'].lower()}: needs "
+                           f"${pf['required_price']:,.0f}/lot vs evidence "
+                           f"${pf['evidence_low']:,.0f}-${pf['evidence_high']:,.0f}")
+            drivers.append(f"all-in ${pf['cost']['cost_per_lot']:,.0f}/lot "
+                           f"({pf['cost']['accuracy'].split('—')[0].strip()})")
+            for n in pf["notes"][1:]:
+                (pens if pf["verdict"] != "PENCILS" else drivers).append(n)
+            # The price band is asking-price evidence, not closed comps, and its
+            # own confidence is 0.20-0.45. Carry that through honestly: a
+            # pro-forma verdict built on thin price evidence must not read as
+            # more certain than the heuristic it replaces.
+            return SubScore("financial", clamp(pf["score"]), drivers, pens,
+                            attenuate(conf, max(pf["confidence"], 0.15)))
+        if pf:
+            # The cost stack ran but no price band covers this county at this lot
+            # size, so we know what it costs and nothing about what it sells for.
+            # Falling back to the density heuristic is right; doing so at full
+            # confidence is not — that is the silent-default failure this engine
+            # exists to avoid.
+            conf = attenuate(conf, 0.5)
+            pens.append(f"no lot-price evidence for {county['name']} at this lot size — "
+                        f"cost model ran, market test could not")
+
     if ul is None:
         conf = 0.3
         pens.append("no underwritable lot count — county minimum unknown")

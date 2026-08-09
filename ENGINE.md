@@ -37,7 +37,7 @@ terminal one (floodplain-dominant) kills it.
 | **water** | can you legally get water, and is the source stressed | Edwards Aquifer + BSEACD drought feeds; TCEQ CCN; TWDB/TDLR drillers' reports | public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence; **drillers'-report evidence** — nearby completed SUPPLY wells and their median depth — is the only thing that moves a no-GCD county, and a permit moratorium still beats any amount of it |
 | **physical** | is the dirt buildable | FEMA flood, USGS 3DEP slope, water-frontage geometry, GLO mineral leases | floodplain %, road frontage, slope deduction (>25% severe), **water-frontage premium** (≥200 ft → +16), usable-acre bonus, **active mineral lease → −14** (Texas mineral estate is dominant: the lessee may occupy the surface and the owner cannot refuse) |
 | **entitlement** | how much regulatory friction to develop | the county ordinance spec | high score = low friction; +10-ac exemption, +vesting, −amendment-in-progress, −WPAP, −12-month surety clock |
-| **financial** | does the yield support the economics | yield solver + county rules | lots/acre density, fee incentives, test-well burden. **Revenue side is still a placeholder** (see Part 2) |
+| **financial** | does the deal pencil | **full cost stack** (`landcost`) + **required-price-vs-evidence test** (`landfinance`) | roads priced off the county cross-section and terrain band, wells off the aquifer, plus OSSF, soft costs and carry → all-in cost per lot → the lot price that clears target margin → is that price *inside the observed band for this county at this lot size*? Verdicts: PENCILS / TOP OF MARKET REQUIRED / DOES NOT PENCIL. Land basis comes from the parcel's own assessed land value where available. Confidence is capped by the price band (0.20–0.45) because those are **asking prices, not closed comps** — see Part 2 §A |
 | **location** | access to jobs, schools, connectivity | OSRM routing, Census school district + TEA rating, FCC broadband, ACS tract medians | gravity accessibility over 15 job centers × terrain friction, then school/broadband/corridor modifiers and an exit-price nudge from the ACS tract median home value |
 | **acquisition** | how likely the parcel becomes *available* | county CAD (owner, tenure, absentee, entity, ag) + distress signals | most land isn't for sale → starts at 25, earns up on absentee/out-of-state/expired-listing; **distress signals (probate, heirship, delinquency) route to a SENSITIVE conduct queue, never a ranked buy list** |
 
@@ -98,12 +98,28 @@ or if a live connector ever carries restricted data. See `docs/data-licensing.md
 Ordered by how much it moves the result.
 
 ### A. The revenue gap (biggest — this is what makes "profitability" real)
-The financial sub-score today reasons about *cost* and *yield* well, but the **sale-price /
-comps side is a placeholder**. Texas is non-disclosure, so this needs one of:
+The **cost** half is now real and wired: `landcost` prices roads off the county cross-section
+and terrain band, wells off the aquifer, plus OSSF, soft costs and carry; `landfinance` turns
+that into a required lot price and tests it against a per-county evidence band. In Burnet that
+took `financial` from **2 distinct values across the county to 4,959** — it went from a
+constant to the second-strongest discriminator.
+
+**The revenue half is still the weakest input in the system.** The evidence bands are
+hand-assembled *asking* prices with stated confidence of **0.20–0.45**, and the sub-score
+carries that cap through rather than hiding it. Texas is non-disclosure, so closing it needs:
 - a **broker MLS / IDX feed** (real closed prices — most accurate), or
 - **title-company data** (DataTree / First American — non-public sale data), or
 - an **AVM** (ATTOM / HouseCanary — 10%+ error here, a floor not a bid).
-Until this lands, "does it pencil" rests on the weakest input in the system.
+
+Regrid does **not** close it: `saleprice` comes from assessor data, and in Burnet 36,611 of its
+37,997 non-null values are $0 or $1 administrative transfers — 1,364 usable prices in a
+50,601-parcel county. Verified, not assumed.
+
+Two structural limits worth naming: **Medina, Atascosa and Real have only a 5-acre band**, so a
+larger-lot parcel there gets a cost answer and no market test (confidence halves, honestly).
+And **land basis reads assessed value** — fine where the appraisal district publishes FULL
+MARKET (Burnet: median $18,472/ac, only 2% under $2,000), dangerous anywhere carrying ag
+productivity valuation. Check `parvaltype` before trusting a new county.
 
 ### B. Property discovery / listing layer
 The engine *scores* parcels; it doesn't *find* them or know what's **for sale**. We proved

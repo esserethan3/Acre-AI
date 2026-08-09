@@ -108,6 +108,10 @@ def build_parcel(row: dict) -> Parcel:
                   # Parcel had no such field and the dotted key was silently
                   # dropped by the connector's _check().
                   land_value=_f(row.get("land_value")),
+                  # The only per-parcel water evidence the engine has.
+                  existing_well=row.get("existing_well"),
+                  area_supply_well_count=row.get("area_supply_well_count"),
+                  area_well_median_depth_ft=_f(row.get("area_well_median_depth_ft")),
                   ownership=own, location=loc)
 
 
@@ -133,7 +137,8 @@ def score_row(spec: dict, row: dict, strategy: str) -> dict:
 # ---- DB I/O (psycopg2 lazy) --------------------------------------------------
 
 _SELECT = """SELECT apn, county, ST_X(geom) AS lon, ST_Y(geom) AS lat, gross_acres, land_value,
-             owner_out_of_state, owner_is_entity, owner_occupied, tenure_years
+             owner_out_of_state, owner_is_entity, owner_occupied, tenure_years,
+             existing_well, area_supply_well_count, area_well_median_depth_ft
              FROM parcels {where}"""
 
 _UPSERT = """

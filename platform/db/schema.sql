@@ -22,6 +22,13 @@ CREATE TABLE IF NOT EXISTS parcels (
     owner_occupied      BOOLEAN,
     tenure_years        NUMERIC,
     land_value          NUMERIC,
+    -- Drillers'-report evidence (TWDB/TDLR), filled county-wide by
+    -- bulk/twdb_wells_bulk.py. existing_well is asymmetric on purpose: TRUE or
+    -- NULL, never FALSE, because the report database starts in Feb 2001 and an
+    -- older well simply is not in it. Absence is not proof of absence.
+    existing_well              BOOLEAN,
+    area_supply_well_count     INTEGER,
+    area_well_median_depth_ft  NUMERIC,
     source              TEXT,
     -- What we are ALLOWED to do with this row's attribute values, as a
     -- landingest.License code ('public_record', 'proprietary:regrid', ...).
@@ -47,6 +54,9 @@ CREATE INDEX IF NOT EXISTS idx_parcels_county ON parcels (county);
 -- retried -- leaving the purge query unindexed on exactly the databases that
 -- have been around long enough to hold data.
 ALTER TABLE parcels ADD COLUMN IF NOT EXISTS license TEXT NOT NULL DEFAULT 'public_record';
+ALTER TABLE parcels ADD COLUMN IF NOT EXISTS existing_well BOOLEAN;
+ALTER TABLE parcels ADD COLUMN IF NOT EXISTS area_supply_well_count INTEGER;
+ALTER TABLE parcels ADD COLUMN IF NOT EXISTS area_well_median_depth_ft NUMERIC;
 
 -- Partial: only licensed rows need finding, and they are the rare case.
 CREATE INDEX IF NOT EXISTS idx_parcels_license ON parcels (license)

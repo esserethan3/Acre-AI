@@ -21,6 +21,7 @@ Two jobs, and only one of them needs a broker:
 """
 
 from __future__ import annotations
+import json, os, glob
 from dataclasses import dataclass, field
 
 from landspec import load, Parcel, Ownership
@@ -235,6 +236,116 @@ REFERENCES: list[Reference] = [
 ]
 
 
+# A broker sorts; they do not emit a 0-100. Each bucket is the score range the
+# engine ought to land in for a parcel a knowledgeable person put there. The
+# ranges overlap on purpose — the boundary between "look" and "pass" is a
+# judgement call, and pretending otherwise would manufacture failures.
+BUCKET_RANGE = {
+    "CHASE": (62.0, 100.0),
+    "LOOK":  (52.0, 74.0),
+    "PASS":  (38.0, 60.0),
+    "NO":    (0.0, 46.0),
+}
+BUCKET_ORDER = ["NO", "PASS", "LOOK", "CHASE"]
+
+
+def _spearman(a: list[float], b: list[float]) -> float | None:
+    """Rank correlation without scipy. Ties averaged."""
+    n = len(a)
+    if n < 3:
+        return None
+
+    def ranks(v):
+        order = sorted(range(n), key=lambda i: v[i])
+        r = [0.0] * n
+        i = 0
+        while i < n:
+            j = i
+            while j + 1 < n and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            avg = (i + j) / 2.0 + 1.0
+            for k in range(i, j + 1):
+                r[order[k]] = avg
+            i = j + 1
+        return r
+
+    ra, rb = ranks(a), ranks(b)
+    ma, mb = sum(ra) / n, sum(rb) / n
+    num = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    da = sum((x - ma) ** 2 for x in ra) ** 0.5
+    db = sum((y - mb) ** 2 for y in rb) ** 0.5
+    return None if da == 0 or db == 0 else num / (da * db)
+
+
+def calibrate_packet(key_path: str, responses_path: str) -> dict:
+    """Score a returned broker packet against the engine's own answers.
+
+    Reads the key written by platform/etl/calibration_packet.py and a responses
+    file keyed by packet index: {"1": {"bucket": "LOOK", "per_acre": 9000,
+    "note": "..."}, ...}
+
+    Reports the two things that matter, which are not the same thing:
+
+      BUCKET COVERAGE — does the engine's score land inside the range implied by
+        where a knowledgeable person put the parcel? This tests the BAND. Low
+        coverage means the engine is confidently wrong, which is the failure
+        that gets money lost.
+      RANK CORRELATION — does the engine order parcels the way the broker does?
+        This tests the RANKING, which is what a shortlist actually is. An engine
+        can be badly calibrated in absolute terms and still rank perfectly, and
+        that engine is still useful. The reverse is not.
+    """
+    with open(key_path) as fh:
+        key = json.load(fh)
+    with open(responses_path) as fh:
+        resp = json.load(fh)
+
+    rows = []
+    for p in key["parcels"]:
+        r = resp.get(str(p["packet_index"])) or resp.get(p["packet_index"])
+        if not r or not r.get("bucket"):
+            continue
+        b = str(r["bucket"]).strip().upper()
+        if b not in BUCKET_RANGE:
+            continue
+        lo, hi = BUCKET_RANGE[b]
+        es = p["engine_score"]
+        rows.append({"idx": p["packet_index"], "acres": p["acres"], "bucket": b,
+                     "engine": es, "in_bucket": es is not None and lo <= es <= hi,
+                     "band": (p["band_lo"], p["band_hi"]),
+                     "bucket_rank": BUCKET_ORDER.index(b),
+                     "per_acre": r.get("per_acre"), "note": r.get("note", "")})
+    if not rows:
+        return {"answered": 0, "total": len(key["parcels"])}
+    rho = _spearman([r["engine"] or 0 for r in rows], [float(r["bucket_rank"]) for r in rows])
+    cov = sum(r["in_bucket"] for r in rows) / len(rows)
+    scores = [r["engine"] for r in rows if r["engine"] is not None]
+    spread = (max(scores) - min(scores)) if scores else 0.0
+
+    # The two metrics fail in different ways and the difference is the whole
+    # diagnosis. A synthetic broker agreeing PERFECTLY with the engine still
+    # scored 60% coverage on the first Burnet packet, because every gate-passing
+    # parcel in that county lands between 55 and 71 — there is no score in
+    # Burnet that reads "wouldn't touch it". That is scale compression, not
+    # disagreement, and rescaling is a far smaller problem than mis-ranking.
+    if rho is not None and rho >= 0.7 and cov < 0.7:
+        verdict = ("RANKS WELL, SCALE COMPRESSED — the ordering matches the broker but the "
+                   f"absolute numbers cluster in {spread:.0f} points. Trust the shortlist, "
+                   "not the number. Widen the scale before quoting scores to anyone.")
+    elif rho is not None and rho < 0.3:
+        verdict = ("RANKING DISAGREES — this is the serious one. The engine is ordering "
+                   "parcels differently from someone who knows the ground; check which "
+                   "sub-score is driving the parcels you disagree on.")
+    elif cov >= 0.7 and (rho or 0) >= 0.7:
+        verdict = "AGREES on both ordering and level."
+    else:
+        verdict = "MIXED — read the per-parcel rows below."
+
+    return {"answered": len(rows), "total": len(key["parcels"]),
+            "bucket_coverage": cov, "rank_correlation": rho,
+            "score_spread": spread, "verdict": verdict, "rows": rows}
+
+
 def calibrate() -> dict:
     verified = [r for r in REFERENCES if r.verified and r.human_score is not None]
     rows = []
@@ -270,11 +381,35 @@ def main():
     print("\n" + "=" * 66)
     print("CALIBRATION  (vs broker-verified reality)")
     print("=" * 66)
+    # A returned broker packet is the real calibration; the hand-keyed
+    # References below remain as a second, optional path.
+    for kp in sorted(glob.glob(os.path.join("contacts", "*_calibration_key.json"))):
+        rp = kp.replace("_calibration_key.json", "_calibration_responses.json")
+        county = os.path.basename(kp).split("_")[0]
+        if not os.path.exists(rp):
+            print(f"  {county}: packet built, awaiting the broker's answers")
+            print(f"    give them  contacts/{county}_calibration_packet.md")
+            print(f"    save reply {os.path.basename(rp)}  ->  "
+                  '{"1": {"bucket": "LOOK", "per_acre": 9000, "note": "..."}, ...}')
+            continue
+        pk = calibrate_packet(kp, rp)
+        if not pk.get("answered"):
+            print(f"  {county}: responses file has no usable buckets")
+            continue
+        print(f"  {county}: {pk['answered']}/{pk['total']} answered")
+        print(f"    bucket coverage  {pk['bucket_coverage']:.0%}   "
+              "(does the engine land where a knowledgeable person put it?)")
+        rho = pk["rank_correlation"]
+        print(f"    rank correlation {('n/a' if rho is None else f'{rho:+.2f}')}   "
+              "(does it ORDER them the same way?)")
+        print(f"    {pk['verdict']}")
+        for r in sorted(pk["rows"], key=lambda x: -(x["engine"] or 0)):
+            flag = "" if r["in_bucket"] else "   <-- outside the bucket"
+            print(f"      #{r['idx']:<2} {r['acres']:>7,.0f} ac  engine {r['engine']:>5}  "
+                  f"broker {r['bucket']:<6}{flag}")
     c = calibrate()
     if not c.get("verified"):
-        print(f"  {c['pending']} reference parcel(s) awaiting verification.")
-        print("  Add a broker/expert 0-100 read to a Reference and set verified=True,")
-        print("  then this reports band coverage (is the band honest?) and mean error.")
+        print(f"\n  {c['pending']} hand-keyed reference parcel(s) still unverified.")
     else:
         print(f"  verified {c['verified']} · pending {c['pending']}")
         print(f"  band coverage {c['band_coverage']:.0%}  (target: high — the band should")

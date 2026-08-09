@@ -163,6 +163,15 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
             continue
         feed = g.get("live_feed") or {}
         stage = (feed.get("current_stage") or {}).get("value")
+        # How well the source was READ is part of what the reading says. A stage
+        # lifted from an undated district announcement (Central Texas GCD, 0.7)
+        # must not produce the same confidence as the EAA's live widget (0.9),
+        # and neither should reach 1.00 — before this, both did. Attenuate
+        # rather than floor, so two shaky feeds compound instead of the second
+        # one being free.
+        fc = ((feed.get("current_stage") or {}).get("provenance") or {}).get("feed_confidence")
+        if stage is not None and isinstance(fc, (int, float)) and 0 < fc < 1:
+            conf = attenuate(conf, float(fc))
         moratorium = (feed.get("new_permit_moratorium") or {}).get("value")
         curtail = (feed.get("curtailment_pct") or {}).get("value")
         resolved = False

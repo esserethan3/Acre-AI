@@ -54,12 +54,17 @@
   "kind": "bulk",
   "label": "Burnet County \u2014 Subdivide",
   "count": 400,
-  "score_min": 63.2,
-  "score_max": 69.7,
+  "score_min": 62.8,
+  "score_max": 68.8,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 3310
+   }
+  ],
   "attribution": [
    "Parcel data \u00a9 <a href=\"https://regrid.com\" target=\"_blank\" rel=\"noopener\">Loveland Technologies / Regrid</a>"
   ],

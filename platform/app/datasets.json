@@ -54,7 +54,7 @@
   "kind": "bulk",
   "label": "Burnet County \u2014 Subdivide",
   "count": 400,
-  "score_min": 63.2,
+  "score_min": 61.9,
   "score_max": 65.8,
   "geometry": "Point",
   "provisional": false,

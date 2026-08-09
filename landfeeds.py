@@ -27,14 +27,19 @@ writes NOTHING. It never overwrites a verified value with a guess.
 """
 
 from __future__ import annotations
-import re, html, json, ssl, sys
+import re, html, json, os, ssl, sys
 from dataclasses import dataclass, asdict
 from datetime import date, datetime
 from urllib.request import build_opener, ProxyHandler, HTTPSHandler, Request
 from urllib.error import URLError, HTTPError
 from urllib.request import getproxies
 
-STATE_PATH = "feed_state.json"
+# Anchored to this module, NOT to the working directory. As a bare relative
+# path it resolved against cwd, so anything run from platform/ — which is every
+# ETL entry point, per their own documented usage — looked for
+# platform/feed_state.json, found nothing, and silently scored on the raw spec.
+# The overlay reported "0 feeds applied" and nobody was any the wiser.
+STATE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "feed_state.json")
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
@@ -273,6 +278,41 @@ def load_state(path: str = STATE_PATH) -> dict:
             return json.load(fh)
     except FileNotFoundError:
         return {"readings": {}}
+
+
+def load_live(path: str = "county_rules.yaml", quiet: bool = False) -> dict:
+    """Load the spec WITH live drought/CPM readings merged in.
+
+    Every scoring path should use this rather than landspec.load. Until it
+    existed, apply_overlay was called only by build_scorecards.py, score_parcel.py
+    and this module's own CLI -- never by score_to_db, export_scored or
+    contact_sheet. The three paths that score parcels at volume read the raw
+    spec, where every drought stage is null, so the live feed system had never
+    reached a scored parcel: not the Central Texas GCD parser, and not the EAA,
+    Hays Trinity and Barton Springs parsers that had been live for months.
+
+    Applying it moves 7 of 8 corridor counties, and not all upward -- Travis
+    falls 50 -> 40 because its polled district is worse than the unpolled
+    default assumed. That is the point: the default is a guess, the feed is a
+    reading.
+
+    Falls back to the raw spec when no state file exists or every reading is
+    stale, which is correct (never score on a stale drought stage) but must be
+    visible, hence the note."""
+    from landspec import load as _load
+    spec = _load(path)
+    try:
+        n = apply_overlay(spec, load_state())
+    except Exception as e:
+        if not quiet:
+            print(f"  live feeds unavailable ({e}); scoring on the raw spec", file=sys.stderr)
+        return spec
+    if not quiet:
+        print(f"  live drought overlay: {n} district feed(s) applied"
+              if n else "  live drought overlay: no fresh readings — "
+                        "run `python3 landfeeds.py --write` to refresh",
+              file=sys.stderr)
+    return spec
 
 
 def apply_overlay(spec: dict, state: dict | None = None, max_age_days: int = 14) -> int:

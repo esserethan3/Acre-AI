@@ -177,6 +177,25 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     out.append(("water: moratorium beats well evidence", mor_eviq.value <= mor_bare.value,
                 f"{mor_bare.value:.1f} vs {mor_eviq.value:.1f} with 200 wells"))
 
+    # How well a feed was READ must reach the sub-score. A stage lifted from an
+    # undated district announcement cannot carry the same confidence as a live
+    # widget, and neither may reach 1.00 — before feed_confidence propagated,
+    # both did, and a polled district looked certain regardless of source.
+    import copy
+    def _wconf(feed_conf):
+        c = copy.deepcopy([x for x in SPEC["counties"] if x["name"] == "Burnet"][0])
+        gcd = c["groundwater_districts"][0]
+        gcd["live_feed"]["current_stage"] = {
+            "value": "Stage 2 (Moderate)",
+            "provenance": {"status": "VERIFIED", "feed_confidence": feed_conf}}
+        return score_water(c, Parcel(county="Burnet", gross_acres=40.0)).confidence
+
+    shaky, solid = _wconf(0.7), _wconf(0.95)
+    out.append(("water: a weakly-read feed lowers confidence", shaky < solid,
+                f"conf {shaky:.2f} (feed 0.70) vs {solid:.2f} (feed 0.95)"))
+    out.append(("water: no feed reading yields certainty", solid < 1.0,
+                f"best-read feed still {solid:.2f}, not 1.00"))
+
     # ...and a wider band must follow from it, not just a lower number.
     def _bandw(**kw):
         r = _score("Comal", **{**base, **kw})

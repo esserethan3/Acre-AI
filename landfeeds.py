@@ -154,8 +154,70 @@ def parse_bseacd(text: str, url: str) -> FeedReading:
     return r
 
 
+def parse_ctgcd(text: str, url: str) -> FeedReading:
+    """Central Texas GCD — the single countywide district governing Burnet.
+
+    Until this existed, every well-water parcel in Burnet scored water 50: the
+    unpolled-district default, base 60 less 10 for a 100% unpolled share, at
+    confidence 0.45. Water carries 20% of the composite, so the heaviest
+    constraint in Texas land was a constant across all 49,851 parcels and
+    ranked nothing.
+
+    The district publishes no status widget. Its drought-status link redirects
+    to a JavaScript well-map, so the stage is only stated in an ANNOUNCEMENT on
+    the homepage — 'District Decreases Drought Stage from 3 to 2'. Two
+    consequences the confidence reflects:
+
+      * A transition headline gives the current stage as the SECOND number,
+        whichever direction it moved. Reading the first would invert the answer.
+      * An announcement is not a live status. There is no publish date on the
+        post, so it cannot be aged, and ENGINE.md's 12-30 hour drought TTL
+        cannot be honoured against it. It is scored as evidence of the current
+        stage, not proof of it — 0.7, below the 0.9 the EAA and BSEACD widgets
+        earn — and the note says so rather than letting a caller assume parity.
+    """
+    today = date.today().isoformat()
+    r = FeedReading("ctgcd_drought_v1", False, url, today)
+
+    # A direct declaration outranks a transition headline if the district ever
+    # publishes one, so try it first.
+    direct = re.search(r"(?:currently|now|remains?)\s+in\s+Stage\s*([0-5])"
+                       r"|District\s+is\s+in\s+Stage\s*([0-5])", text, re.I)
+    trans = re.search(r"Drought\s+Stage\s+from\s*([0-5])\s*(?:\(\w+\)\s*)?to\s*([0-5])", text, re.I)
+
+    if direct:
+        stage = direct.group(1) or direct.group(2)
+        r.confidence = 0.8
+        r.evidence = re.sub(r"\s+", " ", direct.group(0)).strip()
+        r.note = "explicit current-stage statement on the district homepage"
+    elif trans:
+        stage = trans.group(2)                     # destination, not origin
+        r.confidence = 0.7
+        r.evidence = (f"'{re.sub(r'  +', ' ', trans.group(0)).strip()}' "
+                      f"(moved {trans.group(1)} -> {trans.group(2)})")
+        r.note = ("stage taken from a district ANNOUNCEMENT, not a live status widget; "
+                  "the post carries no publish date, so it cannot be aged against the "
+                  "drought TTL — treat as evidence of the current stage, not proof")
+    else:
+        r.note = "no stage declaration or transition headline found on the district homepage"
+        return r
+
+    label = {"0": "No Drought", "1": "Stage 1 (Mild)", "2": "Stage 2 (Moderate)",
+             "3": "Stage 3 (Severe)", "4": "Stage 4 (Critical)",
+             "5": "Stage 5 (Emergency)"}.get(stage, f"Stage {stage}")
+    r.ok = True
+    r.current_stage = label
+    r.new_permit_moratorium = bool(
+        re.search(r"no new (well )?permits|not .{0,25}accept.{0,30}permit applications|"
+                  r"moratorium", text, re.I))
+    mc = re.search(r"(\d{1,3})\s*%.{0,40}?(reduction|curtail|cut ?back)", text, re.I)
+    if mc:
+        r.curtailment_pct = {"district_wide": int(mc.group(1))}
+    return r
+
+
 PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd,
-           "bseacd_drought_v1": parse_bseacd}
+           "bseacd_drought_v1": parse_bseacd, "ctgcd_drought_v1": parse_ctgcd}
 
 # Some feeds live on a specific page, not the district's spec `url` homepage (where
 # the stage is only revealed by client-side JS). Override the fetch URL by parser.
@@ -228,9 +290,16 @@ def apply_overlay(spec: dict, state: dict | None = None, max_age_days: int = 14)
             age = 0
         if age > max_age_days:
             continue
+        # Carry the PARSER's confidence onto the spec. Without it every reading
+        # looked equally solid: a stage lifted from an undated announcement
+        # (ctgcd, 0.7) landed with the same authority as the EAA's live
+        # current-reduction widget (0.9), and score_water then emitted
+        # confidence 1.00 for both. How well a source is read is part of what
+        # the reading says, so it travels with it.
         prov = {"status": "VERIFIED", "severity": "BLOCKING",
                 "source_type": "primary_agency", "source_url": rd["source_url"],
                 "as_of": rd["as_of"], "ttl_days": 7,
+                "feed_confidence": rd.get("confidence"),
                 "note": f"live overlay ({rd['parser_id']}): {rd.get('evidence','')}"}
         if rd.get("current_stage") is not None:
             lf["current_stage"] = {"value": rd["current_stage"], "provenance": prov}

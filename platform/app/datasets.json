@@ -63,6 +63,10 @@
    {
     "reason": "gate:FLOODPLAIN_DOMINANT",
     "count": 3310
+   },
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 750
    }
   ],
   "attribution": [

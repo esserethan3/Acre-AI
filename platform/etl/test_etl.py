@@ -154,6 +154,35 @@ tb._http_get_json = lambda *a, **k: {"samples": [{"locationId": 99, "value": 325
 check(tb.sample_batch(_PTS) is None, "an out-of-range locationId is refused, not guessed")
 tb._http_get_json = _orig_get
 
+# ---- PUBLICLY_OWNED gate ----------------------------------------------------
+# Six government parcels were sitting in the Burnet top 400 -- three U.S. Fish &
+# Wildlife tracts, two cities and the county -- all scoring 63-65. A park does
+# not become buyable because the numbers work, so the gate is terminal.
+print("publicly owned")
+
+
+def _gates(owner):
+    return s2d.score_row(SPEC, row_from_rec("Comal", "P-1", dict(REC, _owner=owner)),
+                         "develop_and_sell_lots")["gates_passed"]
+
+
+for _name in ("U.S. FISH & WILDLIFE SERVICE", "MARBLE FALLS CITY OF",
+              "BURNET COUNTY OF", "CITY OF AUSTIN", "MARBLE FALLS ISD",
+              "LOWER COLORADO RIVER AUTHORITY", "STATE OF TEXAS"):
+    check(_gates(_name) is False, f"gated out: {_name}")
+
+# Conservative by design: these are private, and a false positive silently
+# deletes a real candidate. "US TRINITY SMITHWICK" is the reason bare US/USA is
+# not in the pattern.
+for _name in ("SMITH FAMILY LP", "US TRINITY SMITHWICK", "COUNTYWIDE RANCH LLC",
+              "KINGSLAND PROPERTIES INC"):
+    check(_gates(_name) is True, f"not gated: {_name}")
+
+# Asymmetric: a matching name gates out, a MISSING name does not. Gating on
+# absence would delete 1,018 Burnet parcels for a blank CAD field.
+check(_gates(None) is True, "no owner recorded does not gate the parcel out")
+check(_gates("") is True, "empty owner name does not gate the parcel out")
+
 # ---- score_row: spec county vs provisional county ---------------------------
 print("score_row")
 spec_rec = s2d.score_row(SPEC, row, "develop_and_sell_lots")

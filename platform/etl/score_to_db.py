@@ -118,6 +118,13 @@ def build_parcel(row: dict) -> Parcel:
                   # scores an unmeasured parcel as flood-free. Filling this
                   # column is what turns that assumption into a measurement.
                   sfha_fraction=_f(row.get("sfha_fraction")) or 0.0,
+                  # No `or 0.0` here, and the asymmetry with the line above is
+                  # deliberate. None means "not measured", which score_physical
+                  # already handles honestly — it skips the terrain deduction
+                  # and attenuates confidence. Defaulting slope to 0 would
+                  # silently assert flat ground on unsampled parcels, which in
+                  # the Hill Country is the least safe assumption available.
+                  avg_slope_pct=_f(row.get("avg_slope_pct")),
                   ownership=own, location=loc)
 
 

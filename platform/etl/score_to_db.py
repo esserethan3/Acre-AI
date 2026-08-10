@@ -94,6 +94,10 @@ def _f(v):
 
 def build_parcel(row: dict) -> Parcel:
     own = Ownership(
+        # Feeds the PUBLICLY_OWNED gate. The row has carried this since the
+        # first loader; Ownership had nowhere to put it, so the engine scored
+        # parks and city halls as acquisition targets.
+        owner_name=row.get("owner_name"),
         owner_out_of_state=row.get("owner_out_of_state"),
         owner_is_entity=row.get("owner_is_entity"),
         owner_occupied=row.get("owner_occupied"),

@@ -12,13 +12,33 @@ Design rule carried from the spec: refuse rather than guess.
 """
 
 from __future__ import annotations
-import sys, math, yaml
+import re, sys, math, yaml
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Any
 
 TODAY = date(2026, 7, 21)
 DEFAULT_TTL = 180
+
+# Public ownership, by name. Deliberately conservative: a false positive drops a
+# real candidate, so patterns must be unambiguous. Bare "US"/"USA" is NOT here --
+# it matched "US TRINITY SMITHWICK", a private partnership.
+#
+# This lives in the engine, not in the contact sheet that first needed it,
+# because the question it answers -- can this parcel be bought at all? -- is a
+# gate, and a second copy of this pattern would eventually disagree with the
+# first about who owns what.
+PUBLIC_OWNER = re.compile(
+    r"(TEXAS PARKS|PARKS *(AND|&) *WILDLIFE|FISH *(AND|&) *WILDLIFE|UNITED STATES|"
+    r"U\.S\. (FISH|FOREST|ARMY|DEPARTMENT|BUREAU)|LOWER COLORADO RIVER|\bLCRA\b|"
+    r"STATE OF TEXAS|GENERAL LAND OFFICE|"
+    # Both word orders. Texas CADs write the municipality LAST -- "MARBLE FALLS
+    # CITY OF", "BURNET COUNTY OF" -- so a prefix-only pattern misses them
+    # entirely: it let 483 city-owned and 59 county-owned Burnet parcels
+    # through, which is the failure mode this gate exists to prevent.
+    r"\b(CITY|TOWN|COUNTY|VILLAGE) OF\b|"
+    r"SCHOOL DIST|\bISD\b|MUNICIPAL UTILITY|\bMUD\b|WATER (CONTROL|IMPROVEMENT) DIST|"
+    r"CORPS OF ENGINEERS|TXDOT|DEPARTMENT OF TRANSPORT|HOUSING AUTHORITY)", re.I)
 
 
 # ---------------------------------------------------------------- loading ----
@@ -117,6 +137,10 @@ class Ownership:
     (deeds, deeds of trust, liens, probate, affidavits of heirship), tax
     assessor-collector (delinquency), MLS/IDX (listing history).
     """
+    # The name as the CAD writes it. Not scored — it feeds the PUBLIC_OWNER
+    # gate, which is a question about whether the parcel can be bought at all,
+    # not about how attractive it is.
+    owner_name: str | None = None
     tenure_years: float | None = None
     owner_occupied: bool | None = None
     owner_out_of_state: bool | None = None
@@ -266,6 +290,20 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     fp_ok = parcel.sfha_fraction <= 0.60
     out.append(GateResult("FLOODPLAIN_DOMINANT", fp_ok,
                           "" if fp_ok else f"{parcel.sfha_fraction:.0%} in SFHA", curable=False))
+
+    # --- universal: publicly owned, therefore not for sale ------------------
+    # A high score on a parcel owned by the U.S. Fish & Wildlife Service or the
+    # City of Marble Falls is not a lead, it is a defect -- six of them were
+    # sitting in the Burnet top 400 at ranks near the top. Not curable: a park
+    # does not become buyable because the numbers work.
+    #
+    # Asymmetric on purpose. A name that matches gates the parcel out; a name we
+    # do not have does NOT, because "no owner recorded" is a data gap and
+    # gating on it would silently delete parcels for a missing field.
+    owner = parcel.ownership.owner_name
+    pub = bool(owner) and bool(PUBLIC_OWNER.search(str(owner)))
+    out.append(GateResult("PUBLICLY_OWNED", not pub,
+                          "" if not pub else f"public owner: {owner}", curable=False))
 
     # --- county: Travis aquifer lot floor ---------------------------------
     if county["name"] == "Travis" and parcel.over_trinity_or_edwards:

@@ -39,17 +39,12 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 # Public ownership, by name. Deliberately conservative: a false positive drops a
 # real candidate, so patterns must be unambiguous. Bare "US"/"USA" is NOT here --
 # it matched "US TRINITY SMITHWICK", a private partnership.
-PUBLIC_OWNER = re.compile(
-    r"(TEXAS PARKS|PARKS *(AND|&) *WILDLIFE|FISH *(AND|&) *WILDLIFE|UNITED STATES|"
-    r"U\.S\. (FISH|FOREST|ARMY|DEPARTMENT|BUREAU)|LOWER COLORADO RIVER|\bLCRA\b|"
-    r"STATE OF TEXAS|GENERAL LAND OFFICE|"
-    # Both word orders. Texas CADs write the municipality LAST — "MARBLE FALLS
-    # CITY OF", "BURNET COUNTY OF" — so a prefix-only pattern misses them
-    # entirely: it let 483 city-owned and 59 county-owned Burnet parcels
-    # through, which is the failure mode this gate exists to prevent.
-    r"\b(CITY|TOWN|COUNTY|VILLAGE) OF\b|"
-    r"SCHOOL DIST|\bISD\b|MUNICIPAL UTILITY|\bMUD\b|WATER (CONTROL|IMPROVEMENT) DIST|"
-    r"CORPS OF ENGINEERS|TXDOT|DEPARTMENT OF TRANSPORT|HOUSING AUTHORITY)", re.I)
+#
+# Defined in landspec now, where the PUBLICLY_OWNED gate uses it. Imported
+# rather than re-declared: two copies of this pattern would drift, and the two
+# places that consult it -- "do not score this" and "do not write to this" --
+# must agree about who is a government.
+from landspec import PUBLIC_OWNER                        # noqa: E402,F401
 
 # Owner names that are a county's way of saying "we don't have one". Grouping on
 # these invents a landowner: Burnet's 86 'MULTIPLE OWNERS' parcels and 1,018

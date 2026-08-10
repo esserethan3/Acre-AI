@@ -483,6 +483,48 @@ SENSITIVE_SIGNALS = {"probate_filed", "heir_property_fractional",
                      "deceased_owner_of_record", "tax_delinquent_years"}
 
 
+# What score_acquisition starts from before any evidence moves it: most land is
+# not for sale. Named because two places need the same number -- the scorer, and
+# the composite's prior for a parcel with no ownership data at all.
+ACQUISITION_BASE = 25.0
+
+# What acquisition is worth when the CAD has no owner of record at all.
+#
+# NOT the same as ACQUISITION_BASE, and the gap is the whole point. The base is
+# where a parcel starts before evidence moves it; the typical parcel then loses
+# ground from there (owner-occupied -8, ag exemption -6, recent purchase -12),
+# so measured acquisition across Burnet runs a median of 17.0 and a mean of
+# 20.3. Impute the base of 25 and a parcel we know nothing about still outscores
+# the typical parcel we do know -- ignorance beats measurement, just by less.
+#
+# 15.0 sits below the measured distribution, and it is defensible on the merits
+# rather than as curve-fitting: acquisition asks how GETTABLE a parcel is, and
+# you cannot approach an owner whose name is not on record. Unclear title is
+# already treated as friction here (heir_property_fractional,
+# fractional_owner_count); no owner at all is the limiting case of that, not a
+# neutral one.
+ACQUISITION_NO_OWNER = 15.0
+
+# A sub-score that cannot be computed is imputed at its no-evidence prior rather
+# than having its weight redistributed across the sub-scores that DID compute.
+#
+# Redistribution silently rewards missing data. In Burnet, parcels with no owner
+# name are 1.8% of the parcels that pass gates but were 33% of the top 400:
+# dropping acquisition and re-weighting the remaining five over a mean in the
+# 60s lifted exactly the parcels we know least about to the top of the list a
+# buyer would be shown.
+#
+# The band still widens for a missing sub-score; imputing is not the same as
+# knowing. What changes is that ignorance no longer outranks a measured
+# disadvantage.
+#
+# Only acquisition can currently return None, so it is the only entry. A
+# sub-score with no prior here still redistributes, which is correct for a
+# dimension that is genuinely INAPPLICABLE rather than merely unmeasured -- but
+# add the prior deliberately, do not let a new None fall through by accident.
+UNSCORED_PRIOR = {"acquisition": ACQUISITION_NO_OWNER}
+
+
 def score_acquisition(county: dict, parcel: Parcel) -> SubScore:
     o = parcel.ownership
     drivers: list[str] = []
@@ -502,7 +544,7 @@ def score_acquisition(county: dict, parcel: Parcel) -> SubScore:
                         ["no ownership data wired for this parcel"], confidence=0.0)
 
     # Base: most land is not for sale. Start pessimistic and earn upward.
-    s = 25.0
+    s = ACQUISITION_BASE
 
     if o.tenure_years is not None:
         if o.tenure_years >= 30:
@@ -607,14 +649,22 @@ def score(spec: dict, county: dict, parcel: Parcel, strategy: str) -> dict:
         "acquisition": score_acquisition(county, parcel),
     }
 
-    # Weighted mean over DETERMINABLE sub-scores; redistribute missing weight.
+    # Weighted mean. A sub-score that could not be computed is imputed at its
+    # no-evidence prior (see UNSCORED_PRIOR) and keeps its weight; only a
+    # sub-score with no prior redistributes. Either way it stays in `missing`,
+    # so the band widens and the record still says what was not known.
     num = den = 0.0
     missing = []
+    imputed = []
     for k, sub in subs.items():
-        if sub.value is None:
+        v = sub.value
+        if v is None:
             missing.append(k)
-            continue
-        num += sub.value * weights[k]
+            v = UNSCORED_PRIOR.get(k)
+            if v is None:
+                continue                      # inapplicable -> redistribute
+            imputed.append(k)
+        num += v * weights[k]
         den += weights[k]
     point = (num / den) if den else None
 
@@ -639,6 +689,10 @@ def score(spec: dict, county: dict, parcel: Parcel, strategy: str) -> dict:
                                             round(clamp(point + half_band), 1)),
         "spec_confidence": round(sc, 2),
         "missing_subscores": missing,
+        # Which of those were scored at a prior rather than dropped. A reader
+        # comparing two parcels deserves to know that one of these numbers was
+        # assumed, not measured.
+        "imputed_subscores": imputed,
         "subscores": subs,
         "yield": yb,
     }

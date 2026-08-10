@@ -117,8 +117,25 @@ Regrid does **not** close it: `saleprice` comes from assessor data, and in Burne
 
 **The pro forma runs in Burnet only, and that is deliberate.** It requires a real assessed land
 value, and Burnet is the sole county carrying one (98% coverage, from the Regrid purchase).
-Everywhere else it declines and `financial` falls back to the yield heuristic at reduced
-confidence, saying so in its penalties.
+Every other county sits at **0.0%**, so `financial` falls back to the yield heuristic there and
+says so in its penalties.
+
+**That fallback used to be a reward.** Measured as a paired comparison — the same 1,491 Burnet
+parcels scored both ways — the heuristic opened at 60, climbed on density, and landed at a median
+of **75.0** where the real pro forma scored **37.6**. It was higher on **100%** of them, by a mean
+of 43.9 points, while reporting **0.60 confidence against the pro forma's 0.30**: the substitute
+was both better and surer than the model it replaced. Since it is the path 13 of 14 counties run
+on, the engine was most optimistic precisely where it had checked least.
+
+The no-basis path is now anchored at `FINANCIAL_NO_BASIS_BASE` (25.0) and capped below the pro
+forma's own confidence. Bias fell from +43.9 to +9.0 and the heuristic now scores higher on 54.8%
+of parcels rather than 100% — near the coin-flip an uninformative prior should be. It costs 3–7
+points of `financial` in Comal, Travis, Kendall and Bandera, and moves Burnet not at all.
+
+Be clear about what that fixed: **the bias, not the signal.** This path emits only *two* distinct
+values across 5,000 Burnet parcels, and it did before the re-anchor too — shifting a base moves
+every parcel equally and cannot add buckets. A county running mostly on this path is ranking on a
+near-constant. The cure is land values, not a better constant.
 
 That guard exists because the alternative was silently worse. Land is the largest line in the
 stack, so substituting `landfinance`'s flat $7,911/ac corridor default is not a wider band but a

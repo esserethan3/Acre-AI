@@ -238,6 +238,58 @@ check((_unknown["band"][1] - _unknown["band"][0])
       > (_known["band"][1] - _known["band"][0]),
       "an imputed sub-score still widens the confidence band")
 
+# ---- financial without a land basis -----------------------------------------
+# The pro forma cannot run without an assessed land value, and the yield
+# heuristic that stands in for it used to open at 60 and climb. On 1,491 Burnet
+# parcels that DID produce a verdict it scored higher than the real economics on
+# 100% of them, by a mean of 43.9 points -- while reporting 0.60 confidence
+# against the pro forma's own 0.30. The substitute was both better and surer
+# than the model it replaced.
+print("financial fallback")
+from landscore import (score_financial, yield_bound, _pro_forma,       # noqa: E402
+                       FINANCIAL_NO_BASIS_BASE)
+
+_fin_row = row_from_rec("Comal", "N-1", dict(REC, **{"parcel.land_value": 900_000,
+                                                     "parcel.gross_acres": 60.0}))
+_fp = s2d.build_parcel(_fin_row)
+_yb = yield_bound(SPEC, _cty, _fp)
+_real = score_financial(_cty, _fp, _yb)
+_fp.land_value = None                       # same parcel, no land basis
+_fallback = score_financial(_cty, _fp, _yb)
+
+check(FINANCIAL_NO_BASIS_BASE < 60.0,
+      "the no-basis path opens below the normal path, not at the same place")
+check(_fallback.confidence < _real.confidence,
+      f"the fallback is LESS confident than the pro forma "
+      f"({_fallback.confidence:.2f} < {_real.confidence:.2f})")
+check(_fallback.value < 75.0,
+      f"the fallback no longer lands at the old 75.0 ({_fallback.value})")
+check(any("pro forma cannot run" in p for p in _fallback.penalties),
+      "the record says why the economic verdict is missing")
+# The heuristic must not collapse to a single value, or financial would stop
+# discriminating entirely in any county with thin land-value coverage — the
+# failure water had before well evidence.
+
+
+def _nobasis(acres):
+    p = s2d.build_parcel(row_from_rec("Comal", f"N-{acres}",
+                                      dict(REC, **{"parcel.gross_acres": float(acres)})))
+    p.land_value = None
+    return score_financial(_cty, p, yield_bound(SPEC, _cty, p)).value
+
+
+check(len({_nobasis(a) for a in (2, 5, 12, 40, 400)}) > 1,
+      "the no-basis heuristic separates parcels, it is not a constant")
+# But be honest about how little it separates. Across 5,000 Burnet parcels this
+# path emits TWO distinct values, and that was equally true before the re-anchor
+# — shifting the base moves every parcel by the same amount and cannot change
+# how many buckets there are. Recorded so nobody reads the re-anchor as having
+# fixed the signal: it fixed the BIAS. A county running mostly on this path is
+# ranking on a near-constant, and that is a coverage problem to solve with land
+# values, not with a better constant here.
+check(len({_nobasis(a) for a in (12, 40, 100, 400, 1000)}) == 1,
+      "above the lot-count threshold it is flat — a known weak signal, not a fixed one")
+
 # ---- score_row: spec county vs provisional county ---------------------------
 print("score_row")
 spec_rec = s2d.score_row(SPEC, row, "develop_and_sell_lots")

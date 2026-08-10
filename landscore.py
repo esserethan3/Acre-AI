@@ -386,6 +386,23 @@ def _pro_forma(county: dict, parcel: Parcel, lots: int) -> dict | None:
         return None                              # never let the pro forma break scoring
 
 
+# Where the financial sub-score starts when the pro forma CANNOT run for want of
+# an assessed land value, replacing the 60.0 the normal path opens at.
+#
+# Anchored on the measured distribution rather than picked: across 2,257 Burnet
+# parcels where the pro forma did produce a verdict, financial ran a median of
+# 37.6 and a mean of 31.0 -- only 363 of 1,491 PENCIL, 599 need top of market and
+# 529 do not pencil at all. The heuristic on those same parcels sat at 75.0.
+#
+# 25.0 plus the heuristic's own density credit lands a typical parcel near 40,
+# just above the measured median, which is the right side of the line to err on:
+# close enough to rank sensibly, low enough that "we could not test the
+# economics" never outscores "we tested them and they work". Deliberately round
+# rather than back-solved to Burnet's exact median, because this constant has to
+# survive counties whose land is not priced like Burnet's.
+FINANCIAL_NO_BASIS_BASE = 25.0
+
+
 def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
     s, drivers, pens, conf = 60.0, [], [], 1.0
     ul = yb.get("underwritable_lots")
@@ -418,7 +435,23 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
             pens.append(f"no lot-price evidence for {county['name']} at this lot size — "
                         f"cost model ran, market test could not")
         elif not parcel.land_value:
-            conf = attenuate(conf, 0.6)
+            # No land basis -> no economic verdict, only a yield heuristic. Two
+            # things have to give way, and the old code moved neither far enough.
+            #
+            # The ANCHOR. Starting at 60 and climbing for density put this path
+            # at a median of 75.0 on the very parcels whose real pro forma scored
+            # 37.6 -- higher than the measured path on 100% of 1,491 Burnet
+            # parcels, by a mean of 43.9 points. The heuristic answers an easier
+            # question (can lots fit) than the verdict it stands in for (do the
+            # economics work), so it must not score as though it had passed the
+            # harder test. Re-anchored to FINANCIAL_NO_BASIS_BASE.
+            #
+            # The CONFIDENCE. The fallback was reporting 0.60 against the pro
+            # forma's own 0.30 -- the substitute was twice as sure as the model
+            # it replaced. A path that knows strictly less must be strictly less
+            # confident, so it now lands below the pro forma's floor.
+            s = FINANCIAL_NO_BASIS_BASE
+            conf = attenuate(conf, 0.25)
             pens.append("no assessed land value — the pro forma cannot run without a "
                         "land basis, so this is a yield heuristic, not an economic verdict")
 

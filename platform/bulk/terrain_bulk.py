@@ -223,18 +223,33 @@ def run_slope(data: dict, cache_path: str, verbose: bool = True) -> int:
               f"(~{SLOPE_PTS_PER_PARCEL} points each, {SLOPE_BATCH_POINTS} per request)")
 
     batch_pts, batch_map, n_req, t0 = [], [], 0, time.time()
+    lost = {"batch": 0, "thin": 0}
 
     def flush():
+        """Send the pending batch. Retries, because one dropped request loses
+        every parcel in it -- 40 of 400 vanished from a shortlist run this way,
+        and the only sign was a total that nobody had a reference to compare
+        against. A resume would have picked them up, but only if someone noticed
+        to re-run."""
         nonlocal batch_pts, batch_map, n_req
         if not batch_pts:
             return
-        vals = sample_batch(batch_pts)
-        n_req += 1
-        if vals is not None:
+        vals = None
+        for attempt in range(3):
+            vals = sample_batch(batch_pts)
+            n_req += 1
+            if vals is not None:
+                break
+            time.sleep(1.5 * (attempt + 1))
+        if vals is None:
+            lost["batch"] += len(batch_map)
+        else:
             for apn, lo, hi in batch_map:
                 got = [v for v in vals[lo:hi] if v is not None]
                 if len(got) >= 2:
                     done[apn] = [min(got), max(got)]
+                else:
+                    lost["thin"] += 1        # too few valid points to bound relief
         batch_pts, batch_map = [], []
 
     for k, (apn, rec) in enumerate(todo, 1):
@@ -257,8 +272,22 @@ def run_slope(data: dict, cache_path: str, verbose: bool = True) -> int:
     with open(cache_path, "w") as fh:
         json.dump(done, fh)
     if verbose:
-        print(f"  sampled {len(done):,} parcels in {n_req:,} requests"
+        # Reconcile unconditionally against what was asked for. A bare total is
+        # a number with nothing to disagree with, which is how 40 missing
+        # parcels read as a successful run.
+        # Count what THIS run resolved, not the cache total: on a resume the
+        # cache already holds earlier parcels, and comparing the two produced a
+        # cheerful "resolved 410 of 40 (1025%)".
+        want = len(todo)
+        got_now = sum(1 for a, _ in todo if a in done)
+        print(f"  sampled {got_now:,} parcels in {n_req:,} requests"
               f" ({(time.time()-t0)/60:.1f} min)          ")
+        print(f"  requested {want:,} · resolved {got_now:,} "
+              f"({100.0*got_now/max(want,1):.1f}%) · {len(done):,} in cache")
+        if lost["batch"] or lost["thin"]:
+            print(f"  unresolved: {lost['batch']:,} lost to failed requests, "
+                  f"{lost['thin']:,} with too few valid points "
+                  f"— re-run to retry (the cache resumes)")
     return len(done)
 
 

@@ -161,9 +161,16 @@ tb._http_get_json = _orig_get
 print("publicly owned")
 
 
+def _blocking(owner, **extra):
+    rec = dict(REC, _owner=owner, **extra)
+    return s2d.score_row(SPEC, row_from_rec("Comal", "P-1", rec),
+                         "develop_and_sell_lots")["blocking"]
+
+
 def _gates(owner):
-    return s2d.score_row(SPEC, row_from_rec("Comal", "P-1", dict(REC, _owner=owner)),
-                         "develop_and_sell_lots")["gates_passed"]
+    # A land value keeps NO_ATTRIBUTE_DATA out of the way, so this isolates the
+    # PUBLICLY_OWNED decision instead of testing two gates at once.
+    return "PUBLICLY_OWNED" not in _blocking(owner, **{"parcel.land_value": 500_000})
 
 
 for _name in ("U.S. FISH & WILDLIFE SERVICE", "MARBLE FALLS CITY OF",
@@ -180,8 +187,56 @@ for _name in ("SMITH FAMILY LP", "US TRINITY SMITHWICK", "COUNTYWIDE RANCH LLC",
 
 # Asymmetric: a matching name gates out, a MISSING name does not. Gating on
 # absence would delete 1,018 Burnet parcels for a blank CAD field.
-check(_gates(None) is True, "no owner recorded does not gate the parcel out")
-check(_gates("") is True, "empty owner name does not gate the parcel out")
+check(_gates(None) is True, "no owner recorded does not trip the PUBLIC gate")
+check(_gates("") is True, "empty owner name does not trip the PUBLIC gate")
+
+# ---- NO_ATTRIBUTE_DATA gate -------------------------------------------------
+# A row with neither an owner nor a land value is not a parcel we know little
+# about; it is an empty record. Burnet had 1,018 of them at 0.0% land-value
+# coverage against 100.0% everywhere else, and they took 33% of the top 400
+# because two optimistic defaults compounded: acquisition could not compute, and
+# financial fell back to a heuristic starting at 60 while measured parcels
+# average 42.
+print("stub records")
+check("NO_ATTRIBUTE_DATA" in _blocking(None),
+      "no owner and no land value is refused, not scored")
+check("NO_ATTRIBUTE_DATA" not in _blocking(None, **{"parcel.land_value": 250_000}),
+      "a land value alone is enough to score")
+check("NO_ATTRIBUTE_DATA" not in _blocking("SMITH FAMILY LP"),
+      "an owner alone is enough to score")
+
+# ---- missing sub-scores are imputed, not redistributed ----------------------
+# Redistribution divided the weighted mean over only the sub-scores that DID
+# compute, so dropping acquisition -- which is low by design, "most land is not
+# for sale" -- raised the composite. Unknown must never outrank measured.
+print("unscored priors")
+from landscore import score as _raw, UNSCORED_PRIOR, ACQUISITION_NO_OWNER  # noqa: E402
+
+_cty, _ = s2d.county_for(SPEC, "Comal")
+_known = _raw(SPEC, _cty, s2d.build_parcel(row_from_rec(
+    "Comal", "A-1", dict(REC, **{"parcel.land_value": 500_000}))),
+    "develop_and_sell_lots")
+# Same parcel with every ownership field stripped -> acquisition cannot compute.
+_bare = dict(REC, **{"parcel.land_value": 500_000})
+for _k in ("ownership.owner_is_entity", "ownership.owner_out_of_state",
+           "ownership.tenure_years"):
+    _bare.pop(_k, None)
+_unknown = _raw(SPEC, _cty, s2d.build_parcel(row_from_rec("Comal", "A-2", _bare)),
+                "develop_and_sell_lots")
+check("acquisition" in _unknown["missing_subscores"],
+      "no ownership data -> acquisition is missing")
+check(_unknown["imputed_subscores"] == ["acquisition"],
+      "the missing sub-score is imputed, not dropped")
+check(_unknown["score"] < _known["score"],
+      f"unknown ownership scores BELOW measured ({_unknown['score']} < {_known['score']})")
+check(ACQUISITION_NO_OWNER < 17.0,
+      "the prior sits below the measured Burnet median of 17.0")
+check(UNSCORED_PRIOR.get("acquisition") == ACQUISITION_NO_OWNER,
+      "the composite uses the documented prior, not the scorer's start value")
+# The band must still widen -- imputing is not knowing.
+check((_unknown["band"][1] - _unknown["band"][0])
+      > (_known["band"][1] - _known["band"][0]),
+      "an imputed sub-score still widens the confidence band")
 
 # ---- score_row: spec county vs provisional county ---------------------------
 print("score_row")

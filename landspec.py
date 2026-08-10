@@ -305,6 +305,26 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     out.append(GateResult("PUBLICLY_OWNED", not pub,
                           "" if not pub else f"public owner: {owner}", curable=False))
 
+    # --- universal: the record is a stub --------------------------------------
+    # A parcel row carrying neither an owner of record nor an assessed land value
+    # is not a parcel we know little about -- it is a row with nothing in it. In
+    # Burnet these are 1,018 records with 0.0% land-value coverage against 100.0%
+    # for every other row, so they are a distinct population, not a tail.
+    #
+    # Scoring them is where two separate optimistic defaults compound: acquisition
+    # cannot compute, and financial falls back to a density heuristic that starts
+    # at 60 while measured parcels average 42. The result was that records with no
+    # data outscored records with data by 1.8 points and took 33% of the top 400
+    # while being 1.8% of the county.
+    #
+    # Refuse rather than guess. Curable, because this is a data gap: a better
+    # county export makes these parcels scorable, and nothing about the land has
+    # changed.
+    has_data = bool(owner) or bool(parcel.land_value)
+    out.append(GateResult("NO_ATTRIBUTE_DATA", has_data,
+                          "" if has_data else "no owner and no land value on record",
+                          curable=True))
+
     # --- county: Travis aquifer lot floor ---------------------------------
     if county["name"] == "Travis" and parcel.over_trinity_or_edwards:
         need = 5.0 if parcel.water_strategy == "individual_well" else 3.0

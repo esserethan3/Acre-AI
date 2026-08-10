@@ -6,12 +6,17 @@
   "kind": "bulk",
   "label": "Atascosa County \u2014 Subdivide",
   "count": 400,
-  "score_min": 59.0,
-  "score_max": 60.8,
+  "score_min": 56.6,
+  "score_max": 57.8,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 472
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -22,12 +27,17 @@
   "kind": "bulk",
   "label": "Bandera County \u2014 Subdivide",
   "count": 400,
-  "score_min": 51.7,
-  "score_max": 53.6,
+  "score_min": 51.6,
+  "score_max": 52.7,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 72
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -43,7 +53,12 @@
   "geometry": "Point",
   "provisional": true,
   "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 53
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -86,11 +101,16 @@
   "label": "Comal County \u2014 Subdivide",
   "count": 400,
   "score_min": 56.1,
-  "score_max": 57.1,
+  "score_max": 56.4,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 580
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -106,7 +126,12 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 113
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -117,12 +142,17 @@
   "kind": "bulk",
   "label": "Guadalupe County \u2014 Subdivide",
   "count": 400,
-  "score_min": 61.5,
-  "score_max": 62.9,
+  "score_min": 58.2,
+  "score_max": 58.4,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 963
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -142,6 +172,10 @@
    {
     "reason": "gate:GCD_PERMIT_MORATORIUM",
     "count": 115534
+   },
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 2194
    }
   ],
   "attribution": [],
@@ -154,12 +188,17 @@
   "kind": "bulk",
   "label": "Kendall County \u2014 Subdivide",
   "count": 400,
-  "score_min": 54.8,
-  "score_max": 55.8,
+  "score_min": 54.5,
+  "score_max": 55.5,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 184
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -191,7 +230,12 @@
   "geometry": "Point",
   "provisional": true,
   "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 186
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -202,12 +246,17 @@
   "kind": "bulk",
   "label": "Medina County \u2014 Subdivide",
   "count": 400,
-  "score_min": 50.8,
-  "score_max": 53.6,
+  "score_min": 48.9,
+  "score_max": 50.6,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 306
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -218,12 +267,17 @@
   "kind": "bulk",
   "label": "Real County \u2014 Subdivide",
   "count": 400,
-  "score_min": 41.3,
-  "score_max": 42.9,
+  "score_min": 40.4,
+  "score_max": 41.6,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 22
+   }
+  ],
   "attribution": [],
   "redacted": false
  },
@@ -234,12 +288,16 @@
   "kind": "bulk",
   "label": "Travis County \u2014 Subdivide",
   "count": 400,
-  "score_min": 61.3,
-  "score_max": 64.1,
+  "score_min": 61.1,
+  "score_max": 61.1,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 5227
+   },
    {
     "reason": "no centroid",
     "count": 3
@@ -260,7 +318,12 @@
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [],
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 3010
+   }
+  ],
   "attribution": [],
   "redacted": false
  }

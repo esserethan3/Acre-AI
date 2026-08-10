@@ -26,6 +26,11 @@ They need OPPOSITE treatments, because of what they are:
   and resumes, because a five-hour job that cannot be interrupted is a job that
   gets run once and then avoided.
 
+  Batching is what makes slope affordable and it is also where slope goes
+  wrong: the service returns samples sorted BY VALUE, tagged with `locationId`,
+  not in request order. See sample_batch. Use --shortlist to sample only the
+  parcels a buyer would actually see before committing to a full county.
+
 Both replicate the reference connectors' arithmetic exactly and are checked
 against them parcel-for-parcel. See test_etl.py.
 """
@@ -157,7 +162,21 @@ def slope_points(rec: dict) -> list:
 
 
 def sample_batch(points: list) -> list | None:
-    """Elevations for a multipoint batch, in request order. None on failure.
+    """Elevations for a multipoint batch, re-indexed to REQUEST order.
+
+    The service does NOT answer in request order. It returns samples sorted by
+    VALUE, and identifies each one only by its `locationId` -- the index of the
+    input point it belongs to. Reading the array positionally hands every parcel
+    in the batch a contiguous slice of the batch's sorted elevations instead of
+    its own points, so a 1.5-acre lot came back with 156 m of relief and a 201%
+    slope. Verified directly: five points spread across Burnet returned
+    locationIds 3, 2, 0, 4, 1, values ascending.
+
+    This is invisible to any test that batches ONE parcel at a time. min/max of
+    a set does not care about order, so a single-parcel batch is exactly right
+    and a multi-parcel batch is exactly wrong -- the corruption only appears at
+    the scale the tool exists for. Same family as ArcGIS paging without
+    orderByFields: the service is free to reorder, and silence is not agreement.
 
     returnFirstValueOnly MUST stay true: with it false the service answers from
     every overlapping raster (1 m, 3 m, 10 m and 30 m products), so max minus min
@@ -169,16 +188,23 @@ def sample_batch(points: list) -> list | None:
         "geometryType": "esriGeometryMultipoint",
         "returnFirstValueOnly": "true", "f": "json"}, timeout=120)
     s = (d or {}).get("samples")
-    if s is None or len(s) != len(points):
+    if s is None:
         return None
-    out = []
+    out: list = [None] * len(points)
+    seen = 0
     for x in s:
         try:
+            i = int(x["locationId"])
             v = float(x["value"])
-            out.append(v if -500 < v < 9000 else None)
         except (TypeError, ValueError, KeyError):
-            out.append(None)
-    return out
+            continue
+        if not 0 <= i < len(points):
+            return None                  # unusable answer; do not guess an index
+        out[i] = v if -500 < v < 9000 else None
+        seen += 1
+    # A point over NoData is legitimately absent, so a short answer is fine --
+    # but an answer that covers almost nothing means something else went wrong.
+    return out if seen >= max(1, len(points) // 2) else None
 
 
 def run_slope(data: dict, cache_path: str, verbose: bool = True) -> int:
@@ -261,6 +287,40 @@ def apply_slope(data: dict, elev: dict) -> int:
 
 # --------------------------------------------------------------------- cli ---
 
+def shortlist_apns(county: str, data: dict, n: int, cad_dir: str) -> list:
+    """The N highest-scoring parcels that currently pass every gate.
+
+    Slope over a whole county is hours; over the parcels a buyer would actually
+    look at it is minutes. Running the shortlist first answers the question that
+    decides whether the full pass is worth it -- does slope move the ranking? --
+    at 1% of the cost.
+
+    The selection deliberately uses the score as it stands BEFORE slope, so it
+    is a fair 'what would we have shown you' set. Parcels already gated out are
+    excluded: slope cannot un-fail a terminal gate, so sampling them buys
+    nothing.
+    """
+    sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "etl")))
+    from load_cad_local import record_to_row, COLUMNS       # noqa: E402
+    from landfeeds import load_live                         # noqa: E402
+    import score_to_db as s2d                               # noqa: E402
+
+    spec = load_live(os.path.abspath(os.path.join(cad_dir, "..", "county_rules.yaml")))
+    ranked = []
+    for apn, rec in data.items():
+        if not isinstance(rec, dict) or rec.get("location.lon") is None:
+            continue
+        row = dict(zip(COLUMNS, record_to_row(county, apn, rec)))
+        sc = s2d.score_row(spec, row, "develop_and_sell_lots")
+        if sc.get("score") is None or sc.get("gates_passed") is False:
+            continue
+        if sc.get("conduct") == "SENSITIVE":
+            continue
+        ranked.append((sc["score"], apn))
+    ranked.sort(reverse=True)
+    return [apn for _, apn in ranked[:n]]
+
+
 def county_bbox(data: dict, pad: float = 0.02) -> tuple:
     xs = [r["location.lon"] for r in data.values()
           if isinstance(r, dict) and r.get("location.lon") is not None]
@@ -274,6 +334,10 @@ def main():
     ap.add_argument("--county", required=True)
     ap.add_argument("--flood", action="store_true")
     ap.add_argument("--slope", action="store_true")
+    ap.add_argument("--shortlist", type=int, metavar="N",
+                    help="sample slope for only the N best-scoring passing "
+                         "parcels (minutes, not hours). Shares the same cache "
+                         "as a full run, so a later --slope resumes from it.")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--cad-dir", default=os.path.join(
         os.path.dirname(__file__), "..", "..", "cad_local"))
@@ -318,7 +382,14 @@ def main():
 
     if args.slope:
         cache = os.path.join(os.path.dirname(cad), f".elev_{args.county}.json")
-        run_slope(data, cache)
+        target = data
+        if args.shortlist:
+            apns = shortlist_apns(args.county, data, args.shortlist,
+                                  os.path.dirname(cad))
+            target = {a: data[a] for a in apns}
+            print(f"shortlist: {len(target):,} of {parcels:,} parcels "
+                  f"(top scorers that pass every gate)")
+        run_slope(target, cache)
         with open(cache) as fh:
             elev = json.load(fh)
         n = apply_slope(data, elev)

@@ -104,6 +104,56 @@ check(s2d.score_row(SPEC, _wet, "develop_and_sell_lots")["physical"]
       < s2d.score_row(SPEC, _dry, "develop_and_sell_lots")["physical"],
       "more floodplain scores lower on physical")
 
+# Slope travels the same path but with the OPPOSITE missing-value rule, and the
+# asymmetry is the point: absent flood means 0.0 (an assumption), absent slope
+# means None (an admission). Pin both so a future tidy-up cannot "consistently"
+# default slope to zero and quietly assert flat ground across the Hill Country.
+_slope_row = row_from_rec("Comal", "S-1", dict(REC, **{"parcel.avg_slope_pct": 21.0}))
+check(_slope_row["avg_slope_pct"] == 21.0, "avg_slope_pct carried into the row")
+check(s2d.build_parcel(_slope_row).avg_slope_pct == 21.0,
+      "avg_slope_pct reaches Parcel (not silently dropped)")
+check(s2d.build_parcel(row_from_rec("Comal", "S-2", REC)).avg_slope_pct is None,
+      "absent avg_slope_pct stays None — NOT defaulted to flat ground")
+_steep = s2d.score_row(SPEC, _slope_row, "develop_and_sell_lots")
+_flat = s2d.score_row(SPEC, row_from_rec("Comal", "S-3",
+                                         dict(REC, **{"parcel.avg_slope_pct": 2.0})),
+                      "develop_and_sell_lots")
+check(_steep["physical"] < _flat["physical"], "steeper ground scores lower on physical")
+
+# ---- 3DEP multipoint sampling: the service answers out of order -------------
+# The elevation service returns samples sorted by VALUE, not in request order,
+# and identifies each one only by `locationId`. Reading the array positionally
+# gives every parcel in a batch a slice of the batch's sorted elevations rather
+# than its own points -- which produced a 201% slope on a 1.5-acre lot.
+#
+# This is deliberately tested with a MULTI-parcel batch, because a single-parcel
+# batch cannot detect it: min/max of a set is order-invariant, so one parcel at
+# a time is exactly right while the bulk path is exactly wrong.
+print("3DEP multipoint ordering")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "bulk")))
+import terrain_bulk as tb                                # noqa: E402
+
+_PTS = [[-98.0, 30.0], [-98.1, 30.1], [-98.2, 30.2], [-98.3, 30.3]]
+_TRUE = {0: 325.0, 1: 394.0, 2: 310.0, 3: 288.0}
+_orig_get = tb._http_get_json
+# reply value-sorted, exactly as the live service does
+tb._http_get_json = lambda *a, **k: {"samples": [
+    {"locationId": i, "value": _TRUE[i]}
+    for i in sorted(_TRUE, key=lambda j: _TRUE[j])]}
+check(tb.sample_batch(_PTS) == [325.0, 394.0, 310.0, 288.0],
+      "value-sorted samples are re-indexed to request order by locationId")
+
+# A point over NoData is legitimately absent; a mostly-empty answer is not.
+tb._http_get_json = lambda *a, **k: {"samples": [{"locationId": 2, "value": 310.0},
+                                                 {"locationId": 0, "value": 325.0}]}
+check(tb.sample_batch(_PTS) == [325.0, None, 310.0, None],
+      "partial answers fill by locationId and leave the rest None")
+tb._http_get_json = lambda *a, **k: {"samples": [{"locationId": 0, "value": 325.0}]}
+check(tb.sample_batch(_PTS) is None, "an answer covering under half the batch is rejected")
+tb._http_get_json = lambda *a, **k: {"samples": [{"locationId": 99, "value": 325.0}]}
+check(tb.sample_batch(_PTS) is None, "an out-of-range locationId is refused, not guessed")
+tb._http_get_json = _orig_get
+
 # ---- score_row: spec county vs provisional county ---------------------------
 print("score_row")
 spec_rec = s2d.score_row(SPEC, row, "develop_and_sell_lots")

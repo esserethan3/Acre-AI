@@ -37,6 +37,14 @@ COLUMNS = ("apn", "county", "lon", "lat", "gross_acres", "owner_name",
            # it were flood-free — an optimistic assumption, not a neutral one.
            # It drives a terminal gate at 60% and two penalty tiers below that.
            "sfha_fraction",
+           # Box relief over sqrt(parcel area), filled by bulk/terrain_bulk.py
+           # from 3DEP. NULL here behaves the OPPOSITE way to sfha_fraction:
+           # Parcel.avg_slope_pct defaults to None, and score_physical treats
+           # None honestly — it skips the terrain deduction and attenuates
+           # confidence to 0.80 with "slope not measured" on the record. Missing
+           # slope costs a parcel confidence; missing flood used to cost it
+           # nothing. Do not "helpfully" default this to 0.
+           "avg_slope_pct",
            "license")
 
 # Default terms for a county export with no declared `_license`. Every county
@@ -64,6 +72,7 @@ def record_to_row(county: str, apn: str, rec: dict, license: str = DEFAULT_LICEN
         rec.get("parcel.area_supply_well_count"),
         rec.get("parcel.area_well_median_depth_ft"),
         rec.get("parcel.sfha_fraction"),
+        rec.get("parcel.avg_slope_pct"),
         license,
     )
 
@@ -112,7 +121,7 @@ INSERT INTO parcels
   (apn, county, geom, gross_acres, owner_name,
    owner_out_of_state, owner_is_entity, owner_occupied, tenure_years, land_value,
    existing_well, area_supply_well_count, area_well_median_depth_ft,
-   sfha_fraction, license, source, as_of, updated_at)
+   sfha_fraction, avg_slope_pct, license, source, as_of, updated_at)
 VALUES %s
 ON CONFLICT (apn) DO UPDATE SET
   county=EXCLUDED.county, geom=EXCLUDED.geom, gross_acres=EXCLUDED.gross_acres,
@@ -123,6 +132,7 @@ ON CONFLICT (apn) DO UPDATE SET
   area_supply_well_count=EXCLUDED.area_supply_well_count,
   area_well_median_depth_ft=EXCLUDED.area_well_median_depth_ft,
   sfha_fraction=EXCLUDED.sfha_fraction,
+  avg_slope_pct=EXCLUDED.avg_slope_pct,
   license=EXCLUDED.license, updated_at=NOW();
 """
 
@@ -131,7 +141,7 @@ ON CONFLICT (apn) DO UPDATE SET
 # ST_MakePoint, and the rest in the trailing run. A mismatch is not a syntax
 # error -- psycopg2 raises at execute time, after the load looks fine in
 # review. test_etl.py counts them rather than trusting a read-through.
-_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"
+_TEMPLATE = ("(%s,%s, ST_SetSRID(ST_MakePoint(%s,%s),4326), %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"
              "'txgio_stratmap', CURRENT_DATE, NOW())")
 
 

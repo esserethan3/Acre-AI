@@ -51,3 +51,13 @@ __pycache__/
 *_full.csv
 *_enriched*.csv
 verify.csv
+
+# Built map data for app/minerals.html. The parcel slices carry raw owner names
+# under StratMap/TxGIO terms and the mineral dumps are gigabytes of GLO GeoJSON —
+# neither belongs in git. Rebuild both with bulk/build_tx_map.py.
+app/tx/*
+# ...except the county boundaries and the manifest. Census TIGER is public domain
+# and 0.4 MB, and shipping it means a fresh clone opens on a working Texas map
+# instead of an empty black rectangle.
+!app/tx/counties.geojson
+!app/tx/index.json

@@ -14,8 +14,11 @@ platform/
 ├── RUN.md                    # End-to-end run steps (start here)
 ├── app/
 │   ├── index.html            # MapLibre GL web map (the dashboard)
+│   ├── minerals.html         # GLO minerals over StratMap parcels (red on black)
 │   ├── datasets.json         # Dataset manifest — the map's dropdown
-│   └── scored_*.geojson      # Engine output, written by etl/export_scored.py
+│   ├── scored_*.geojson      # Engine output, written by etl/export_scored.py
+│   └── tx/                   # minerals.html's data. Only counties.geojson +
+│                             #  index.json are committed; the rest is rebuilt
 ├── db/
 │   └── schema.sql            # THE schema: parcels + parcel_scores (EPSG:4326)
 ├── etl/                      # The engine ↔ database bridge
@@ -26,11 +29,16 @@ platform/
 │   └── test_etl.py           # offline unit tests (no DB, no network)
 ├── bulk/                     # County-scale precompute (the bulk pass can't
 │   ├── census_growth_batch.py#  make per-parcel calls: ~4 calls + local join)
-│   └── glo_energy_bulk.py    # download whole GLO lease layers
+│   ├── glo_energy_bulk.py    # download whole GLO lease layers
+│   ├── build_tx_map.py       # GLO dumps + parcel slices → app/tx/ (see
+│   │                         #  docs/texas-map.md)
+│   ├── tx_geom.py            # stdlib GeoJSON simplify/thin — no GDAL, no shapely
+│   └── test_tx_map.py        # offline tests for the above
 ├── scaffold/                 # Designed, not wired — deliberately NOT auto-run
 │   └── registry_schema.sql   # Source Registry control plane
 ├── notebooks/                # Colab notebook for the GLO pull
 └── docs/
+    ├── texas-map.md          # The minerals + parcels map: build, tune, gotchas
     ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
     ├── scoring-model.md      # How the Opportunity Score works (plain English)
     └── architecture/         # Design standards + Texas data source catalog

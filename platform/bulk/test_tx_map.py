@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""
+Offline tests for the map build — no network, no 12 GB GeoPackage.
+
+    cd platform && python3 bulk/test_tx_map.py
+
+The thing worth testing here is not "did it get smaller". Any bug that drops
+half the vertices makes the file smaller. What matters is whether the shape is
+still the shape: a simplifier that silently unwinds a ring or eats a hole
+produces a map that looks fine and is wrong, and nobody notices until a parcel
+boundary is used to price a tract. So the checks below pin AREA and CLOSURE
+against known values, not byte counts.
+
+The county boundary section runs only when tx/counties.geojson has been built,
+and checks it against published county areas from the Census gazetteer.
+"""
+
+from __future__ import annotations
+import os, sys, json
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from tx_geom import (simplify_geometry, ring_area_m2, bbox, count_points,  # noqa: E402
+                     thin_props, _dp)
+import build_tx_map as b                                                   # noqa: E402
+
+_fails = []
+
+
+def check(cond, label):
+    print(f"  {'ok  ' if cond else 'FAIL'}  {label}")
+    if not cond:
+        _fails.append(label)
+
+
+def square(lon, lat, d, n=1):
+    """A closed square ring with n interpolated points per side — the collinear
+    ones must all disappear, since removing a point that is exactly on the line
+    changes nothing about the shape."""
+    pts = []
+    for a, bb in (((0, 0), (1, 0)), ((1, 0), (1, 1)), ((1, 1), (0, 1)), ((0, 1), (0, 0))):
+        for i in range(n):
+            t = i / n
+            pts.append([lon + d * (a[0] + (bb[0] - a[0]) * t),
+                        lat + d * (a[1] + (bb[1] - a[1]) * t)])
+    pts.append(pts[0])
+    return pts
+
+
+print("douglas-peucker")
+line = [[0, 0], [1, 0.0000001], [2, 0], [3, 0]]
+check(len(_dp(line, 0.001)) == 2, "collinear points collapse to the endpoints")
+spike = [[0, 0], [1, 0], [2, 5], [3, 0], [4, 0]]
+check([2, 5] in _dp(spike, 0.5), "a real vertex survives its tolerance")
+check(len(_dp([[0, 0], [1, 1]], 0.5)) == 2, "a two-point line is returned intact")
+big = [[i * 0.0001, (i % 2) * 0.00001] for i in range(60000)]
+check(len(_dp(big, 0.001)) < 100, "60k vertices simplify without a recursion error")
+
+print("\npolygons")
+g = simplify_geometry({"type": "Polygon", "coordinates": [square(-98, 30, 0.01, 25)]}, 50)
+ring = g["coordinates"][0]
+check(g["type"] == "Polygon", "a Polygon stays a Polygon")
+check(ring[0] == ring[-1], "the ring is re-closed after simplification")
+check(len(ring) == 5, "a square keeps exactly its four corners")
+check(abs(ring_area_m2(ring, 30) - ring_area_m2(square(-98, 30, 0.01, 25), 30)) /
+      ring_area_m2(square(-98, 30, 0.01, 25), 30) < 0.001, "area is preserved to 0.1%")
+
+holed = {"type": "Polygon", "coordinates": [square(-98, 30, 0.02, 8),
+                                            square(-97.995, 30.005, 0.005, 8)]}
+g = simplify_geometry(holed, 20)
+check(len(g["coordinates"]) == 2, "a hole big enough to matter is kept")
+tiny_hole = {"type": "Polygon", "coordinates": [square(-98, 30, 0.02, 8),
+                                                square(-97.99, 30.01, 0.00002, 4)]}
+g = simplify_geometry(tiny_hole, 20, min_area_m2=400)
+check(len(g["coordinates"]) == 1, "a sub-tolerance hole is dropped, the parcel is not")
+
+check(simplify_geometry({"type": "Polygon", "coordinates": [square(-98, 30, 0.00001, 4)]},
+                        20, min_area_m2=400) is None,
+      "a sliver below --min-area is dropped entirely")
+check(simplify_geometry(None, 10) is None, "no geometry -> None, not a crash")
+check(simplify_geometry({"type": "Polygon", "coordinates": []}, 10) is None,
+      "an empty coordinate list -> None")
+
+print("\nZ ordinates and rounding")
+# StratMap parcels are MultiPolygon Z. The third ordinate must not survive.
+z = {"type": "MultiPolygon", "coordinates": [[[[-98.123456789, 30.123456789, 341.2],
+                                               [-98.1, 30.123456789, 341.2],
+                                               [-98.1, 30.2, 341.2],
+                                               [-98.123456789, 30.123456789, 341.2]]]]}
+g = simplify_geometry(z, 5, nd=5)
+pt = g["coordinates"][0][0][0] if g["type"] == "MultiPolygon" else g["coordinates"][0][0]
+check(len(pt) == 2, "Z is dropped from every vertex")
+check(pt == [-98.12346, 30.12346], "coordinates round to 5 decimals (~1 m)")
+
+print("\npoints and lines")
+p = simplify_geometry({"type": "Point", "coordinates": [-98.123456789, 30.5, 12]}, 500)
+check(p["coordinates"] == [-98.12346, 30.5], "a well point is rounded, never simplified away")
+ml = simplify_geometry({"type": "MultiLineString",
+                        "coordinates": [[[0, 0], [1, 0.0000001], [2, 0]]]}, 100)
+check(ml["type"] == "LineString", "a single surviving line degrades to LineString")
+
+print("\nattribute thinning")
+props = {"OBJECTID": 7, "Shape_Area": 1.2, "OWNER_NAME": "NALLE FAMILY LP",
+         "GIS_AREA": 10376.0, "MKT_VALUE": None, "LEGAL_DESC": "A-123 SUR 4",
+         "junk1": "x", "junk2": "y", "junk3": "", "SITUS_ADDR": "  "}
+t = thin_props(props, b.PARCEL_FIELDS, 12)
+check("OBJECTID" not in t and "Shape_Area" not in t, "GIS plumbing fields are dropped")
+check("MKT_VALUE" not in t, "a null value is dropped, not shown as None")
+check("junk3" not in t and "SITUS_ADDR" not in t, "empty and whitespace values are dropped")
+check(list(t)[0] == "OWNER_NAME", "priority fields come first, in priority order")
+check(len(thin_props({f"f{i}": i + 1 for i in range(40)}, [], 12)) == 12,
+      "the field cap is honoured")
+check(thin_props(None, [], 12) == {}, "no properties -> empty dict")
+check("Lease_Status" in thin_props({"Lease_Status": "ACTIVE"}, ["LEASE_STATUS"], 12),
+      "priority matching is case-insensitive (STRATMAP vs GLO casing)")
+
+print("\ntheme + fips classification")
+cases = [("Historical_Oil_&_Gas_Leases.geojson", "oil_gas_historical"),
+         ("Oil_Gas_Leases___General_Land_Office.geojson", "oil_gas"),
+         ("Hard_Mineral_Leases.geojson", "mineral"),
+         ("Patent_Mineral_Lands_all.geojson", "mineral"),
+         ("Groundwater_Lease.geojson", "water"),
+         ("Wind_Leases.geojson", "wind"),
+         ("Solar_Leases.geojson", "solar"),
+         ("Renewable_Energy_Lease.geojson", "renewable"),
+         ("Oyster_Leases___Private.geojson", "coastal"),
+         ("Some_Unlabelled_Service.geojson", "other")]
+for fn, want in cases:
+    check(b.theme_for(fn)[0] == want, f"{fn[:42]:<42} -> {want}")
+# Historical must beat the bare oil/gas rule, or expired leases show as current.
+check(b.theme_for("Historical_Oil_&_Gas.geojson")[0] != "oil_gas",
+      "an expired lease is never classified as a current one")
+
+check(b.fips_of("48053.geojson") == "48053", "<fips>.geojson")
+check(b.fips_of("parcels_48299_lp.geojson") == "48299", "fips embedded in a longer name")
+check(b.fips_of("centroids.geojson") is None, "a non-county file is not mistaken for one")
+check(b.FIPS_NAME["48053"] == "Burnet" and b.FIPS_NAME["48299"] == "Llano",
+      "the FIPS table names the corridor counties correctly")
+check(len(b.FIPS_NAME) == 254, "all 254 Texas counties are in the FIPS table")
+
+print("\nfeature capping")
+feats = [{"geometry": {"type": "Polygon",
+                       "coordinates": [square(-98, 30, 0.001 * (i + 1))]}} for i in range(50)]
+kept = b.cap(feats, 5)
+check(len(kept) == 5, "the cap is honoured")
+check(kept[0] is feats[-1], "the LARGEST tract survives capping, not the first one written")
+check(b.cap(feats, 500) is feats, "under the cap, the list is passed through untouched")
+
+# ---- the built county layer -------------------------------------------------
+# Areas are from the Census gazetteer. These are the check that the whole
+# pipeline — fetch, simplify, round, write — did not quietly deform the state.
+APP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app"))
+cpath = os.path.join(APP, "tx", "counties.geojson")
+print("\ncounty boundaries")
+if not os.path.exists(cpath):
+    print("  not built yet — run bulk/build_tx_map.py (needs network)")
+else:
+    with open(cpath, encoding="utf-8") as fh:
+        cty = json.load(fh)["features"]
+    check(len(cty) == 254, f"254 counties present (got {len(cty)})")
+    names = {f["properties"]["name"] for f in cty}
+    check({"Burnet", "Llano", "Delta", "Harris", "Brewster"} <= names,
+          "corridor, skipped and outlier counties all present")
+    check(all(f["properties"]["fips"].startswith("48") for f in cty),
+          "every feature carries a Texas FIPS")
+
+    unclosed = degenerate = 0
+    for f in cty:
+        g = f["geometry"]
+        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        for poly in polys:
+            for r in poly:
+                unclosed += r[0] != r[-1]
+                degenerate += len(r) < 4
+    check(unclosed == 0, "no unclosed rings survive the simplifier")
+    check(degenerate == 0, "no ring simplified down to a non-polygon")
+
+    def area_sq_mi(f, lat):
+        g = f["geometry"]
+        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        return sum(ring_area_m2(p[0], lat) for p in polys) / 2.589988e6
+
+    by = {f["properties"]["name"]: f for f in cty}
+    for name, lat, truth in [("Burnet", 30.7, 1021), ("Harris", 29.8, 1777),
+                             ("Brewster", 29.8, 6193), ("Llano", 30.7, 967)]:
+        got = area_sq_mi(by[name], lat)
+        check(abs(got - truth) / truth < 0.02,
+              f"{name} County area {got:,.0f} sq mi vs published {truth:,} (<2%)")
+
+    for name in ("Burnet", "Llano"):
+        bb = bbox(by[name]["geometry"])
+        check(-107 < bb[0] < -93 and 25 < bb[1] < 37, f"{name} sits inside Texas")
+
+    size = os.path.getsize(cpath)
+    verts = sum(count_points(f["geometry"]) for f in cty)
+    check(size < 2 << 20, f"counties.geojson is {size / (1 << 20):.1f} MB — "
+                          f"small enough to ship in the repo")
+    print(f"        {verts:,} vertices, {size / (1 << 20):.2f} MB")
+
+    # ---- the viewer's data contract -----------------------------------------
+    # minerals.html fetches tx/index.json, then every file it names. An entry
+    # pointing at a file that isn't there is a silent 404 and a layer that never
+    # appears, which looks identical to "that data doesn't exist".
+    ipath = os.path.join(APP, "tx", "index.json")
+    if os.path.exists(ipath):
+        with open(ipath, encoding="utf-8") as fh:
+            idx = json.load(fh)
+        entries = (idx.get("minerals") or []) + (idx.get("counties") or [])
+        if idx.get("county_boundaries"):
+            entries = entries + [idx["county_boundaries"]]
+        missing = [e["file"] for e in entries
+                   if not os.path.exists(os.path.join(APP, "tx", e["file"]))]
+        check(not missing, f"every index.json entry points at a file that exists "
+                           f"({len(missing)} missing)")
+        check(all(c.get("bbox") for c in (idx.get("counties") or [])),
+              "every county entry carries a bbox — the viewer needs it to decide "
+              "what to lazy-load")
+
+    vpath = os.path.join(APP, "minerals.html")
+    print("\nviewer")
+    check(os.path.exists(vpath), "app/minerals.html is present")
+    if os.path.exists(vpath):
+        with open(vpath, encoding="utf-8") as fh:
+            html = fh.read()
+        js = html.split("<script>")[-1].split("</script>")[0]
+        check(js.count("{") == js.count("}") and js.count("(") == js.count(")"),
+              "the inline script is balanced (a syntax error here renders a blank map)")
+        check("tx/index.json" in js, "the viewer reads tx/index.json")
+        check("vendor/maplibre-gl.js" in html,
+              "maplibre is loaded from vendor/, not a CDN — the map works offline")
+        # The bug this file exists to prevent regressing: booting off map.on('load')
+        # never fires when the tile CDN is unreachable, so nothing local loads.
+        check("styleReady" in js and "map.getLayer('bg')" in js,
+              "boot does not depend on the basemap finishing (styleReady probe present)")
+        # Second measured regression: a symbol layer whose glyphs cannot be
+        # fetched fails tile parsing for its whole source, so sharing a source
+        # between the county lines and the county labels meant a blocked CDN
+        # rendered zero boundaries. The labels must stay on their own source.
+        check("map.addSource('county-labels'" in js and
+              "source: 'county-labels'" in js,
+              "county labels sit on their own source, so a glyph failure cannot "
+              "take the boundaries down with them")
+        check("type: 'symbol', source: 'counties'" not in js,
+              "no symbol layer shares the counties source")
+
+print()
+if _fails:
+    print(f"{len(_fails)} FAILED")
+    sys.exit(1)
+print("all map build tests passed")

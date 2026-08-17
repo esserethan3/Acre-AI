@@ -58,6 +58,18 @@ python3 txgio_pull.py Burnet                            # → cad_local/Burnet.j
 python3 platform/etl/export_scored.py --county Burnet --from-cad
 ```
 
+**See minerals over ownership** — GLO leases drawn on StratMap parcels, county
+boundaries included, no database and no subscription:
+
+```bash
+python3 platform/bulk/build_tx_map.py --minerals <agol_v2> --parcels <map_data/parcels>
+python3 -m http.server -d platform/app 8080     # then localhost:8080/minerals.html
+```
+
+Both flags are optional — county boundaries ship with the repo, so this opens on
+a working map of Texas before you build anything. Details in
+**[platform/docs/texas-map.md](platform/docs/texas-map.md)**.
+
 The full stack (PostGIS + map, 100k+ parcels a county) is in
 **[platform/RUN.md](platform/RUN.md)**.
 

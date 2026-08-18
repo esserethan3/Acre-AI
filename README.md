@@ -104,7 +104,8 @@ carries status, severity, source URL, and TTL.
 | `landingest.py` | The connector layer — parcel reference → populated parcel with per-field provenance. `python3 landingest.py` prints the registry. |
 | `landfeeds.py` | Live drought / Edwards critical-period stages, overlaid in memory so the curated YAML stays pristine. |
 | `score_parcel.py` | Front door: score one parcel, showing the source of every attribute. |
-| `landbacktest.py` | Regression suite (15 checks) + calibration scaffold awaiting broker verdicts. |
+| `landbacktest.py` | Regression suite (30 checks, 9 on fact freshness) + calibration scaffold awaiting broker verdicts. |
+| `landfeeds.py` | Polls district drought/CPM feeds onto the spec. Records blocked sources rather than dropping them — see [docs/spec-freshness.md](docs/spec-freshness.md). |
 | `txgio_pull.py` | Any Texas county's parcels, free, from TxGIO StratMap. |
 
 **Platform** — see [platform/README.md](platform/README.md).

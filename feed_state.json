@@ -1,11 +1,11 @@
 {
-  "generated": "2026-08-09T06:56:16",
+  "generated": "2026-08-18T21:17:20",
   "readings": {
     "bseacd_drought_v1": {
       "parser_id": "bseacd_drought_v1",
       "ok": true,
       "source_url": "https://bseacd.org/drought-status/",
-      "as_of": "2026-08-09",
+      "as_of": "2026-08-18",
       "note": "drought-status page [HTTP 200, 103850 bytes]",
       "current_stage": "Stage 3 Exceptional Drought",
       "new_permit_moratorium": false,
@@ -13,31 +13,151 @@
       "confidence": 0.9,
       "evidence": "'District is in Stage 3 Exceptional Drought', effective October 1, 2025"
     },
+    "swtcgcd_drought_v1": {
+      "parser_id": "swtcgcd_drought_v1",
+      "ok": false,
+      "source_url": "https://www.swtcgcd.org/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    "htgcd_drought_v1": {
+      "parser_id": "htgcd_drought_v1",
+      "ok": false,
+      "source_url": "https://haysgroundwater.com/drought-management/",
+      "as_of": "2026-08-18",
+      "note": "fetch blocked (HTTP 202, 190 bytes (challenge/stub?)) \u2014 keeping verified spec value",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
     "eaa_cpm_v1": {
       "parser_id": "eaa_cpm_v1",
       "ok": true,
       "source_url": "https://www.edwardsaquifer.org/",
-      "as_of": "2026-08-09",
-      "note": "San Antonio pool current-status widget [HTTP 200, 574777 bytes]",
+      "as_of": "2026-08-18",
+      "note": "San Antonio pool current-status widget [HTTP 200, 583598 bytes]",
       "current_stage": "Stage 2 CPM (San Antonio Pool)",
       "new_permit_moratorium": false,
       "curtailment_pct": {
         "san_antonio_pool": 30
       },
       "confidence": 0.9,
-      "evidence": "'30% CURRENT REDUCTION', J-17 10-day avg 647.9 ft"
+      "evidence": "'30% CURRENT REDUCTION', J-17 10-day avg 644.4 ft"
+    },
+    "bpgcd_drought_v1": {
+      "parser_id": "bpgcd_drought_v1",
+      "ok": false,
+      "source_url": "https://www.blancogroundwatertx.gov/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
     },
     "ctgcd_drought_v1": {
       "parser_id": "ctgcd_drought_v1",
       "ok": true,
       "source_url": "https://www.centraltexasgcd.org/",
-      "as_of": "2026-08-09",
-      "note": "stage taken from a district ANNOUNCEMENT, not a live status widget; the post carries no publish date, so it cannot be aged against the drought TTL \u2014 treat as evidence of the current stage, not proof [HTTP 200, 279706 bytes]",
+      "as_of": "2026-08-18",
+      "note": "stage taken from a district ANNOUNCEMENT, not a live status widget; the post carries no publish date, so it cannot be aged against the drought TTL \u2014 treat as evidence of the current stage, not proof [HTTP 200, 278911 bytes]",
       "current_stage": "Stage 2 (Moderate)",
       "new_permit_moratorium": false,
       "curtailment_pct": null,
       "confidence": 0.7,
       "evidence": "'Drought Stage from 3 to 2' (moved 3 -> 2)"
+    },
+    "hcuwcd_drought_v1": {
+      "parser_id": "hcuwcd_drought_v1",
+      "ok": false,
+      "source_url": "https://www.hillcountryuwcd.org/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    "cowcreek_drought_v1": {
+      "parser_id": "cowcreek_drought_v1",
+      "ok": false,
+      "source_url": "https://www.ccgcd.org/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    "bcragd_drought_v1": {
+      "parser_id": "bcragd_drought_v1",
+      "ok": false,
+      "source_url": "https://www.bcragd.org/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    "medina_gcd_v1": {
+      "parser_id": "medina_gcd_v1",
+      "ok": false,
+      "source_url": null,
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    "evergreen_v1": {
+      "parser_id": "evergreen_v1",
+      "ok": false,
+      "source_url": "https://www.evergreenuwcd.org/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    "comaltrinity_v1": {
+      "parser_id": "comaltrinity_v1",
+      "ok": false,
+      "source_url": "https://comaltrinitygcd.org/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    "guadalupe_gcd_v1": {
+      "parser_id": "guadalupe_gcd_v1",
+      "ok": false,
+      "source_url": "https://www.guadalupecountygcd.org/",
+      "as_of": "2026-08-18",
+      "note": "no parser registered",
+      "current_stage": null,
+      "new_permit_moratorium": null,
+      "curtailment_pct": null,
+      "confidence": 0.0,
+      "evidence": ""
     }
   }
 }

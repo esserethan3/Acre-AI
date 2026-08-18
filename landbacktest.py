@@ -210,6 +210,89 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+# ------------------------------------------------------------- freshness ----
+# The engine's stated discipline is "re-verify on TTL" and "unknown lowers
+# confidence". Both are enforced by exactly one date and one write. When
+# landspec.TODAY was a hardcoded literal every fact reported age 0, is_stale
+# could never return True, and recompute_readiness could never emit a STALE
+# reason -- the discipline was documented, tested nowhere, and switched off. The
+# checks below exist so it cannot silently switch off again.
+
+def freshness_checks() -> list[tuple[str, bool, str]]:
+    import importlib, tempfile, json as _json
+    from datetime import date as _date, timedelta as _td
+    import landspec as ls
+    import landfeeds as lf
+    out = []
+
+    # 1. TODAY must track the real date, not a literal frozen at authoring time.
+    real = _date.today()
+    out.append(("freshness: TODAY is the real date", ls._today() == real,
+                f"{ls._today()} vs {real}"))
+
+    # 2. ...but must stay pinnable, so a past run can be reproduced deliberately.
+    os.environ["ACRE_TODAY"] = "2020-01-02"
+    pinned = ls._today()
+    del os.environ["ACRE_TODAY"]
+    out.append(("freshness: ACRE_TODAY pins the date", pinned == _date(2020, 1, 2),
+                str(pinned)))
+
+    # 3. TTL arithmetic either side of the boundary. A fact one day inside its
+    #    TTL is fresh; one day past is stale. Off-by-one here silently keeps a
+    #    lapsed BLOCKING fact gating parcels.
+    def prov(age, ttl):
+        return {"as_of": (ls.TODAY - _td(days=age)).isoformat(), "ttl_days": ttl,
+                "severity": "BLOCKING", "status": "VERIFIED"}
+    out.append(("freshness: inside TTL is not stale",
+                not ls.is_stale(prov(29, 30)) and ls.days_left(prov(29, 30)) == 1,
+                f"29d/30d -> {ls.days_left(prov(29, 30))}d left"))
+    out.append(("freshness: past TTL is stale",
+                ls.is_stale(prov(31, 30)) and ls.days_left(prov(31, 30)) == -1,
+                f"31d/30d -> {ls.days_left(prov(31, 30))}d left"))
+    out.append(("freshness: no as_of is not stale",
+                not ls.is_stale({"ttl_days": 30}), "undated facts age nowhere"))
+
+    # 4. A BLOCKING fact nearing expiry must appear BEFORE it lapses -- the whole
+    #    point is to see it coming, not to read the obituary.
+    spec = {"counties": [{"name": "T", "x": {"value": 1, "provenance": prov(29, 30)}}]}
+    h = ls.audit(spec)
+    out.append(("freshness: audit warns before expiry", len(h.expiring) == 1 and not h.stale,
+                f"expiring={len(h.expiring)} stale={len(h.stale)}"))
+    spec2 = {"counties": [{"name": "T", "x": {"value": 1, "provenance": prov(31, 30)}}]}
+    h2 = ls.audit(spec2)
+    out.append(("freshness: a lapsed fact blocks readiness",
+                not ls.recompute_readiness(spec2["counties"][0])[0] and len(h2.stale) == 1,
+                f"stale={len(h2.stale)}"))
+
+    # 5. A blocked feed must leave a RECORD. write_state used to filter on rd.ok
+    #    and discard it, so a district behind a bot challenge became
+    #    indistinguishable from one never configured -- which is how the Hays
+    #    Trinity moratorium sat unrefreshed for four weeks while gating 115,534
+    #    parcels.
+    good = lf.FeedReading("good_v1", True, "https://x", ls.TODAY.isoformat(),
+                          current_stage="Stage 2", confidence=0.9)
+    bad = lf.FeedReading("bad_v1", False, "https://y", ls.TODAY.isoformat(),
+                         note="fetch blocked (HTTP 202) — keeping verified spec value")
+    with tempfile.NamedTemporaryFile("r+", suffix=".json", delete=False) as fh:
+        tmp = fh.name
+    lf.write_state({"good_v1": good, "bad_v1": bad}, tmp)
+    with open(tmp) as fh:
+        written = _json.load(fh)["readings"]
+    os.unlink(tmp)
+    out.append(("freshness: blocked feeds are recorded, not dropped",
+                set(written) == {"good_v1", "bad_v1"} and written["bad_v1"]["ok"] is False,
+                f"persisted {sorted(written)}"))
+
+    # 6. ...and recording it must never let it reach a score.
+    spec3 = {"counties": [{"name": "T", "groundwater_districts": [
+        {"district_name": "D", "live_feed": {"url": "https://y", "parser_id": "bad_v1"}}]}]}
+    applied = lf.apply_overlay(spec3, {"readings": written})
+    out.append(("freshness: a failed reading is never applied", applied == 0,
+                f"{applied} district(s) touched"))
+
+    return out
+
+
 # ------------------------------------------------------------ calibration ----
 
 @dataclass
@@ -371,7 +454,7 @@ def main():
     print("=" * 66)
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
-    checks = consistency_checks()
+    checks = consistency_checks() + freshness_checks()
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

@@ -266,8 +266,24 @@ def poll_spec(spec: dict) -> dict[str, FeedReading]:
 
 
 def write_state(readings: dict[str, FeedReading], path: str = STATE_PATH) -> None:
+    """Persist EVERY reading, including the failures.
+
+    This used to filter on `rd.ok`, which threw away the one record that says a
+    source has stopped answering. poll_spec already builds a proper failure
+    reading -- "fetch blocked (HTTP 202, 190 bytes (challenge/stub?))" -- and it
+    was constructed and then dropped on write, so a district behind a bot
+    challenge simply vanished from the file. An absent parser_id is
+    indistinguishable from one that was never configured, and that is exactly
+    how htgcd_drought_v1 (Hays Trinity) went unnoticed while the moratorium it
+    should have been refreshing -- the fact gating 115,534 parcels -- sat frozen
+    at a hand-entered value for four weeks.
+
+    Writing failures is safe because apply_overlay independently skips any
+    reading without ok=True, so a stored failure can never reach a score. It is
+    a record that the source was tried and did not answer, which is a different
+    statement from silence."""
     payload = {"generated": datetime.now().isoformat(timespec="seconds"),
-               "readings": {pid: asdict(rd) for pid, rd in readings.items() if rd.ok}}
+               "readings": {pid: asdict(rd) for pid, rd in readings.items()}}
     with open(path, "w") as fh:
         json.dump(payload, fh, indent=2)
 

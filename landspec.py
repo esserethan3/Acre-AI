@@ -12,13 +12,39 @@ Design rule carried from the spec: refuse rather than guess.
 """
 
 from __future__ import annotations
-import re, sys, math, yaml
+import re, os, sys, math, yaml
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Any
 
-TODAY = date(2026, 7, 21)
+# The entire "re-verify on TTL" discipline runs off this one date, so pinning it
+# to a literal silently switches that discipline OFF: every fact reports age 0,
+# is_stale can never return True, and recompute_readiness can never emit a STALE
+# reason no matter how old the ruleset gets.
+#
+# It was pinned at 2026-07-21 -- the day the spec was last hand-authored, and the
+# same as_of the Hays Trinity facts carry. The effect was that the moratorium
+# gating all 115,534 Hays parcels (ttl_days: 30) could never expire: on
+# 2026-08-18 its true age was 28 days and the engine still read it as 0.
+#
+# Real date by default. ACRE_TODAY pins it for tests and for reproducing a past
+# run -- deliberately, and visibly, rather than by accident.
+def _today() -> date:
+    raw = os.environ.get("ACRE_TODAY")
+    if not raw:
+        return date.today()
+    try:
+        return date.fromisoformat(raw.strip())
+    except ValueError:
+        raise SystemExit(f"ACRE_TODAY must be YYYY-MM-DD, got {raw!r}")
+
+
+TODAY = _today()
 DEFAULT_TTL = 180
+
+# How far ahead the audit warns about BLOCKING facts nearing their TTL. Two weeks
+# is roughly the turnaround on re-verifying a county ordinance by phone.
+EXPIRY_WARN_DAYS = 14
 
 # Public ownership, by name. Deliberately conservative: a false positive drops a
 # real candidate, so patterns must be unambiguous. Bare "US"/"USA" is NOT here --
@@ -75,6 +101,19 @@ def is_stale(prov: dict) -> bool:
     return a > prov.get("ttl_days", DEFAULT_TTL)
 
 
+def days_left(prov: dict) -> int | None:
+    """Days until this fact passes its TTL; negative once it already has.
+
+    The audit reported only facts that had ALREADY expired, which is the one
+    moment the information is too late to act on -- a BLOCKING fact that lapses
+    takes its county out of scoring the day it does. This is the same arithmetic
+    read forward so it can be seen coming."""
+    a = age_days(prov)
+    if a is None:
+        return None
+    return prov.get("ttl_days", DEFAULT_TTL) - a
+
+
 # ------------------------------------------------------------- validation ----
 
 @dataclass
@@ -85,6 +124,7 @@ class Health:
     unverified: int = 0
     in_flux: int = 0
     stale: list = field(default_factory=list)
+    expiring: list = field(default_factory=list)
     blocking_open: list = field(default_factory=list)
 
 
@@ -103,6 +143,11 @@ def audit(spec: dict) -> Health:
             h.in_flux += 1
         if is_stale(prov):
             h.stale.append((path, age_days(prov), prov.get("ttl_days", DEFAULT_TTL)))
+        dl = days_left(prov)
+        if (dl is not None and 0 <= dl <= EXPIRY_WARN_DAYS
+                and prov.get("severity") == "BLOCKING"):
+            h.expiring.append((path, dl, prov.get("ttl_days", DEFAULT_TTL)))
+    h.expiring.sort(key=lambda r: r[1])
     return h
 
 
@@ -372,6 +417,49 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
 
 # ------------------------------------------------------------------- main ----
 
+def _feed_coverage(spec: dict) -> None:
+    """Which live feeds are configured, and which are actually answering.
+
+    A feed can fail in two ways that look identical from the spec: it can be
+    polled and blocked, or never polled at all. Both leave the fact frozen at
+    whatever was last hand-entered, and neither is visible from county_rules.yaml
+    -- which is how the Hays Trinity moratorium went four weeks without a refresh
+    while still gating 115,534 parcels. This cross-references the feeds declared
+    in the spec against the readings actually in feed_state.json."""
+    try:
+        import landfeeds
+        state = landfeeds.load_state()
+        declared = {}
+        for cname, dname, lf in landfeeds.feeds_in_spec(spec):
+            declared.setdefault(lf["parser_id"], []).append(cname)
+    except Exception as e:
+        print(f"\n  live feed coverage unavailable ({e.__class__.__name__})")
+        return
+
+    readings = state.get("readings", {})
+    print()
+    print("=" * 66)
+    print("LIVE FEED COVERAGE")
+    print("=" * 66)
+    if not readings:
+        print("  no feed_state.json readings — run `python3 landfeeds.py --write`")
+    for pid, counties in sorted(declared.items()):
+        rd = readings.get(pid)
+        who = ", ".join(sorted(set(counties)))
+        if rd is None:
+            mark, detail = "MISSING", "never polled, or the failure was discarded"
+        elif rd.get("ok"):
+            mark, detail = "live   ", f"as of {rd.get('as_of')}"
+        else:
+            mark, detail = "BLOCKED", (rd.get("note") or "")[:52]
+        print(f"  [{mark}] {pid:<22} {who:<22} {detail}")
+    missing = [p for p in declared if p not in readings]
+    blocked = [p for p, r in readings.items() if not r.get("ok")]
+    if missing or blocked:
+        print(f"\n  {len(blocked)} blocked, {len(missing)} missing — these districts are")
+        print("  scoring on their last hand-entered value, which cannot age out on its own.")
+
+
 def main(path="county_rules.yaml"):
     spec = load(path)
     h = audit(spec)
@@ -387,6 +475,21 @@ def main(path="county_rules.yaml"):
     print(f"stale (past TTL)    {len(h.stale)}")
     for p, a, t in h.stale[:5]:
         print(f"    {p}  {a}d old, ttl {t}d")
+    print(f"as of               {TODAY}"
+          f"{'  [ACRE_TODAY override]' if os.environ.get('ACRE_TODAY') else ''}")
+
+    if h.expiring:
+        print()
+        print("=" * 66)
+        print(f"EXPIRING WITHIN {EXPIRY_WARN_DAYS} DAYS  (BLOCKING facts only)")
+        print("=" * 66)
+        print("A BLOCKING fact that lapses takes its county out of scoring on the")
+        print("day it does. Re-verify these against the primary source, or accept")
+        print("that the county goes unscored until someone does.")
+        for p, dl, t in h.expiring:
+            print(f"  {dl:>3}d left  (ttl {t}d)  {p}")
+
+    _feed_coverage(spec)
 
     print()
     print("=" * 66)

@@ -93,9 +93,22 @@ THEMES = [
 
 # Fields worth a popup row, best first. Matched case-insensitively; anything not
 # listed still comes through until the per-feature field cap is hit.
-PARCEL_FIELDS = ["OWNER_NAME", "SITUS_ADDR", "GIS_AREA", "LEGAL_AREA", "MKT_VALUE",
-                 "LAND_VALUE", "IMP_VALUE", "LEGAL_DESC", "MAIL_STAT", "DATE_ACQ",
-                 "COUNTY", "Prop_ID", "GEO_ID", "FIPS"]
+# Two parcel schemas exist in the wild and both are legitimate inputs here.
+# The StratMap GeoPackage ships 41 columns with the state's own names
+# (OWNER_NAME, GIS_AREA, SITUS_ADDR, Prop_ID); a per-county slice carved out of
+# it by an earlier pass ships six short ones (owner, acres, address, id, fips,
+# county). Naming only the first set does not merely lose the popup ordering --
+# it silently breaks the minimum-acres filter, which has to name the acreage
+# field to compare against it. Both spellings are listed, and the builder
+# records which one a county actually carries so the viewer never has to guess.
+PARCEL_FIELDS = ["OWNER_NAME", "owner", "SITUS_ADDR", "address", "GIS_AREA", "acres",
+                 "LEGAL_AREA", "MKT_VALUE", "LAND_VALUE", "IMP_VALUE", "LEGAL_DESC",
+                 "MAIL_STAT", "DATE_ACQ", "COUNTY", "county", "Prop_ID", "id",
+                 "GEO_ID", "FIPS", "fips"]
+
+# Best first. The detected name goes in the manifest per county.
+PARCEL_ACRE_ALIASES = ["GIS_AREA", "acres", "LEGAL_AREA", "ACRES", "gis_area"]
+PARCEL_OWNER_ALIASES = ["OWNER_NAME", "owner", "OWNER", "owner_name"]
 MINERAL_FIELDS = ["LEASE_NO", "LEASE_NUMBER", "LEASE_STATUS", "STATUS", "LESSEE",
                   "LESSOR", "OPERATOR", "COMPANY", "MINERAL", "TYPE", "ACRES",
                   "GROSS_ACRES", "NET_ACRES", "COUNTY", "EFFECTIVE_DATE",
@@ -315,6 +328,23 @@ def fips_of(path: str) -> str | None:
     return m.group(1) if m else None
 
 
+def detect_field(feats: list, aliases: list) -> str | None:
+    """Which of these spellings does this county actually carry?
+
+    Answered from the written features rather than assumed, because the two
+    parcel schemas differ and a county can arrive in either. Returns None when
+    none of them is present with a usable value -- an honest "this county has no
+    acreage" is what lets the viewer show every parcel instead of hiding them
+    all behind a filter that can never match.
+    """
+    for a in aliases:
+        for f in feats:
+            v = (f.get("properties") or {}).get(a)
+            if v is not None and str(v).strip() != "":
+                return a
+    return None
+
+
 def build_parcels(src: str, out: str, args) -> list:
     files = sorted(glob.glob(os.path.join(src, "**", "*.geojson"), recursive=True))
     files = [f for f in files if fips_of(f)]
@@ -362,7 +392,9 @@ def build_parcels(src: str, out: str, args) -> list:
         size = write_geojson(dest, kept, {"county": name, "fips": fips})
         entry = {"fips": fips, "name": name, "file": f"parcels/{fips}.geojson",
                  "count": len(kept), "source_count": len(feats),
-                 "bbox": [round(v, 5) for v in bb] if bb else None, "bytes": size}
+                 "bbox": [round(v, 5) for v in bb] if bb else None, "bytes": size,
+                 "acre_field": detect_field(kept, PARCEL_ACRE_ALIASES),
+                 "owner_field": detect_field(kept, PARCEL_OWNER_ALIASES)}
         with open(meta_path, "w", encoding="utf-8") as fh:
             json.dump(entry, fh)
         index.append(entry)

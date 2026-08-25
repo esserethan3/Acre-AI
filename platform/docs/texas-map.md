@@ -122,6 +122,16 @@ toggled off do not swallow clicks.
 
 Recorded so they are not rediscovered.
 
+**Parcel field names are not one thing.** A county carved out of the StratMap
+GeoPackage carries the state's own names (`OWNER_NAME`, `GIS_AREA`, `SITUS_ADDR`);
+a county that came through an earlier six-column export carries `owner`, `acres`,
+`address` instead. Code that names only the first set does not degrade — the
+minimum-acres filter has to name the acreage field to compare against it, so
+against the second kind it matches nothing and the slider empties the map rather
+than filtering it, silently. The build detects which spelling each county actually
+carries and records it in `index.json` as `acre_field` / `owner_field`; the viewer
+resolves by alias and falls back to the full list for older manifests.
+
 **GDAL is not available on Python 3.14.** `pip install fiona` fails with
 `A GDAL API version must be specified`, and geopandas follows it down. There are
 no wheels. `pyogrio` (0.13.0) works and is what carved the GeoPackage into
@@ -153,6 +163,10 @@ here handles a missing county without special-casing.
 ---
 
 ## Sources and licence
+
+Endpoint-level detail — which services answer, which are captcha-walled, what each
+GLO layer holds and how full each StratMap column actually is — lives in
+[`texas-data-sources.md`](texas-data-sources.md).
 
 | Layer | Source | Terms |
 |---|---|---|

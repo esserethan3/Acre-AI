@@ -39,6 +39,8 @@ platform/
 ├── notebooks/                # Colab notebook for the GLO pull
 └── docs/
     ├── texas-map.md          # The minerals + parcels map: build, tune, gotchas
+    ├── texas-data-sources.md # Which GLO/TNRIS endpoints answer, what each
+    │                         #  dataset holds, and the routes that are dead
     ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
     ├── scoring-model.md      # How the Opportunity Score works (plain English)
     └── architecture/         # Design standards + Texas data source catalog

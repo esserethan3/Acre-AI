@@ -348,10 +348,10 @@ async function loadCounty(c) {
   if (!map.getSource('p-' + c.fips)) {
     map.addSource('p-' + c.fips, {type: 'geojson', data});
     map.addLayer({id: 'p-' + c.fips + '-fill', type: 'fill', source: 'p-' + c.fips,
-      filter: acreFilter(),
+      filter: acreFilter(c.fips),
       paint: {'fill-color': '#E8DCDC', 'fill-opacity': 0.07}}, firstMineralLayer());
     map.addLayer({id: 'p-' + c.fips + '-line', type: 'line', source: 'p-' + c.fips,
-      filter: acreFilter(),
+      filter: acreFilter(c.fips),
       paint: {'line-color': '#E8DCDC',
               'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.3, 16, 1],
               'line-opacity': 0.55}}, firstMineralLayer());
@@ -410,19 +410,35 @@ function syncParcels() {
   refreshStatus();
 }
 
-function acreFilter() {
+/* Acreage does not have one name. A county carved straight out of the StratMap
+   GeoPackage calls it GIS_AREA; one that came through the earlier six-column
+   export calls it "acres". Naming only GIS_AREA does not degrade gracefully —
+   ['has','GIS_AREA'] is false for every feature in the second kind, so dragging
+   the slider off zero empties the map instead of filtering it, with no error
+   anywhere to say why. The build records the name it found per county; this is
+   the fallback for manifests written before it did. */
+const ACRE_ALIASES = ['GIS_AREA', 'acres', 'LEGAL_AREA', 'ACRES', 'gis_area'];
+const OWNER_ALIASES = ['OWNER_NAME', 'owner', 'OWNER', 'owner_name'];
+
+function acreFields(fips) {
+  const c = (INDEX.counties || []).find(x => x.fips === fips);
+  return c && c.acre_field ? [c.acre_field] : ACRE_ALIASES;
+}
+
+function acreFilter(fips) {
   const v = +el('minac').value;
   if (!v) return ['all'];
-  // GIS_AREA is StratMap's acreage. A parcel with no acreage recorded is kept at
-  // the zero setting and hidden once a floor is set — an unknown acreage cannot
-  // be asserted to clear a threshold.
-  return ['all', ['has', 'GIS_AREA'], ['>=', ['to-number', ['get', 'GIS_AREA'], -1], v]];
+  // A parcel with no acreage recorded is shown at the zero setting and hidden
+  // once a floor is set — an unknown acreage cannot be asserted to clear a
+  // threshold. That is why this is a match on the field, not a default value.
+  return ['any', ...acreFields(fips).map(k =>
+    ['all', ['has', k], ['>=', ['to-number', ['get', k], -1], v]])];
 }
 
 function applyVisibility() {
   const on = el('ck-parcels').checked;
-  const f = acreFilter();
   for (const fips of loaded.keys()) {
+    const f = acreFilter(fips);
     countyLayers(fips).forEach(id => {
       if (!map.getLayer(id)) return;
       map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
@@ -454,7 +470,8 @@ function nameOf(fips) {
 
 /* --------------------------------------------------------------- popup ---- */
 const PRETTY = {
-  OWNER_NAME: 'Owner', SITUS_ADDR: 'Situs', GIS_AREA: 'Acres', LEGAL_AREA: 'Legal acres',
+  OWNER_NAME: 'Owner', owner: 'Owner', SITUS_ADDR: 'Situs', address: 'Situs',
+  GIS_AREA: 'Acres', acres: 'Acres', LEGAL_AREA: 'Legal acres', id: 'Prop ID',
   MKT_VALUE: 'Market value', LAND_VALUE: 'Land value', IMP_VALUE: 'Improvements',
   LEGAL_DESC: 'Legal', MAIL_STAT: 'Mail state', DATE_ACQ: 'Acquired', COUNTY: 'County',
   Prop_ID: 'Prop ID', GEO_ID: 'Geo ID', LEASE_NO: 'Lease no.', LEASE_STATUS: 'Status',
@@ -474,12 +491,13 @@ function titleize(k) {
   return s.charAt(0).toUpperCase() + s.slice(1);   // already mixed case: leave it
 }
 const MONEY_FIELDS = new Set(['MKT_VALUE', 'LAND_VALUE', 'IMP_VALUE']);
-const ACRE_FIELDS = new Set(['GIS_AREA', 'LEGAL_AREA', 'ACRES', 'GROSS_ACRES', 'NET_ACRES']);
+const ACRE_FIELDS = new Set(['GIS_AREA', 'gis_area', 'acres', 'LEGAL_AREA', 'ACRES',
+                             'GROSS_ACRES', 'NET_ACRES']);
 /* Identifiers that happen to be numeric. A thousands separator turns Prop ID
    702556 into "702,556", which is not the number the appraisal district will
    accept when you go looking for the parcel. */
-const ID_FIELDS = new Set(['Prop_ID', 'PROP_ID', 'GEO_ID', 'FIPS', 'LEASE_NO',
-                           'LEASE_NUMBER', 'TRACT', 'OBJECTID']);
+const ID_FIELDS = new Set(['Prop_ID', 'PROP_ID', 'id', 'GEO_ID', 'FIPS', 'fips',
+                           'LEASE_NO', 'LEASE_NUMBER', 'TRACT', 'OBJECTID']);
 
 /* StratMap ships DATE_ACQ as YYYYMMDD (occasionally YYYYMM) — the same format
    txgio_pull.tenure_years parses. Rendered raw it reads as a serial number. */
@@ -547,7 +565,10 @@ function showPopup(f, lngLat, title, kind) {
   const src = p._src; delete p._src;
 
   let head = title;
-  if (kind === 'parcel' && p.OWNER_NAME) head = p.OWNER_NAME;
+  if (kind === 'parcel') {
+    const o = OWNER_ALIASES.find(k => p[k] !== undefined && String(p[k]).trim() !== '');
+    if (o) head = p[o];
+  }
 
   const rows = Object.entries(p).map(([k, v]) => {
     let val = v;

@@ -139,9 +139,11 @@ let DATASETS = [], current = null, features = [], popup = null;
    costs you the backdrop, not the parcels. */
 const BASEMAP = {
   version: 8,
-  // Needed by the rank-label layer. If it's unreachable the numbers simply don't
-  // draw — the parcels are unaffected, and the ranked list still shows them.
-  glyphs: 'https://basemaps.cartocdn.com/gl/positron-gl-style/{fontstack}/{range}.pbf',
+  // Needed by the rank-label layer, and vendored so the numbers cannot depend
+  // on a CDN (the cartocdn template previously named here is dead — the fonts
+  // moved hosts). Braces are appended after the URL constructor because the
+  // WHATWG parser percent-encodes { and } in paths.
+  glyphs: new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
   sources: {
     carto: {
       type: 'raster', tileSize: 256, maxzoom: 19,
@@ -309,7 +311,12 @@ function ensureLayers() {
   map.addLayer({ id: 'parcels-rank', type: 'symbol', source: 'parcel-labels',
     minzoom: 12,
     layout: { 'text-field': ['to-string', ['get', 'rank']], 'text-size': 11,
-              'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'] },
+              // One font, deliberately. A multi-font stack is requested as a
+              // single comma-joined fontstack, a composite only a glyph server
+              // can assemble — vendored locally there is one directory per
+              // font. The fallback never did anything here: the label is
+              // digits, and Open Sans has those.
+              'text-font': ['Open Sans Bold'] },
     paint: { 'text-color': '#fff', 'text-halo-color': '#17242B', 'text-halo-width': 1.2 } });
 
   for (const id of ['parcels-fill', 'parcels-dot']) {

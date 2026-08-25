@@ -136,7 +136,15 @@ const money = n => '$' + Number(n).toLocaleString(undefined, {maximumFractionDig
    layers below are local files and render regardless. */
 const BASEMAP = {
   version: 8,
-  glyphs: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/{fontstack}/{range}.pbf',
+  /* Glyphs are vendored, not fetched. Two reasons, and the second is the one
+     that was measured: a symbol layer whose glyph fetch fails drops its whole
+     tile, so labels must never depend on the network — and the cartocdn
+     template this file used to name is dead anyway (the fonts moved to
+     tiles.basemaps.cartocdn.com/fonts/), so the labels were failing even
+     online. The braces are appended AFTER the URL constructor because the
+     WHATWG parser percent-encodes { and } in paths, which would break the
+     template before MapLibre ever saw it. */
+  glyphs: new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
   sources: {
     carto: {
       type: 'raster', tileSize: 256, maxzoom: 19,
@@ -249,13 +257,14 @@ async function addCounties() {
 
   /* The name labels get their OWN source holding the same features, which looks
      redundant and is not. A tile is parsed for every layer that uses its source,
-     so when the symbol layer's glyphs cannot be fetched — they come from a CDN —
-     the parse fails and the tile is dropped for ALL layers on that source. Put
+     so when the symbol layer's glyphs cannot be fetched, the parse fails and
+     the tile is dropped for ALL layers on that source. Put
      the labels on the shared source and a blocked glyph request silently takes
      the county BOUNDARIES down with it: measured here as 254 features loaded,
      zero rendered. On a separate source the failure is contained, and you lose
      the names while keeping the lines. The data is 0.4 MB; holding it twice is
-     cheaper than the failure mode. */
+     cheaper than the failure mode. The glyphs are vendored now, which makes the
+     failure unlikely — not impossible, so the split stays. */
   map.addSource('county-labels', {type: 'geojson', data});
   map.addLayer({id: 'counties-label', type: 'symbol', source: 'county-labels',
     layout: {'text-field': ['get', 'name'], 'text-size': 11,

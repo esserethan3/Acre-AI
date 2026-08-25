@@ -151,6 +151,16 @@ still has tiles in flight. The viewer instead probes for a layer it declared
 itself, which depends on nothing over the network. This was observed, not
 theorised, and `bulk/test_tx_map.py` pins it.
 
+**The label glyphs were a second, quieter CDN dependency — and a dead one.**
+Symbol layers render from glyph atlases named by the style's `glyphs` template,
+and the cartocdn template both viewers used returns 404 (the fonts moved hosts):
+the county names and rank numbers were failing online, not just offline, with
+nothing but a console line to say so. The two atlases the viewers need are now
+vendored at `app/vendor/glyphs/` (provenance in the README beside them), stored
+uncompressed because `http.server` sends no `Content-Encoding`. Each `text-font`
+names exactly one font — a multi-font stack requests a comma-joined composite
+that only a glyph *server* can assemble.
+
 **Emoji in logging dies on a cp1252 console** (`UnicodeEncodeError`). Run
 `python -X utf8 script.py`, or set `$env:PYTHONIOENCODING="utf-8"`. No script
 here prints emoji.

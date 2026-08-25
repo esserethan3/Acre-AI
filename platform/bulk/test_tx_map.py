@@ -301,6 +301,38 @@ if os.path.exists(ipath):
           "the score filter reaches the outline layer too, so an excluded parcel "
           "does not keep a ghost outline")
 
+# ---- glyphs -------------------------------------------------------------
+# Labels are text, text needs glyphs, and glyphs used to come from a cartocdn
+# URL that is not merely offline-fragile but DEAD (the fonts moved hosts) — so
+# the labels failed even with a network. They are vendored now. The contract:
+# no viewer names a remote glyph server, and every font a text-font declares
+# exists on disk as an uncompressed PBF, because http.server sends no
+# Content-Encoding and MapLibre would choke on raw gzip bytes.
+print("\nglyphs")
+import re
+GL = os.path.join(APP, "vendor", "glyphs")
+for fname in ("minerals.html", "index.html"):
+    fp = os.path.join(APP, fname)
+    if not os.path.exists(fp):
+        continue
+    doc = open(fp, encoding="utf-8").read()
+    check("cartocdn.com/gl/" not in doc.split("glyphs:")[1][:200]
+          if "glyphs:" in doc else False,
+          f"{fname}: glyphs do not point at the dead cartocdn template")
+    check("vendor/glyphs/" in doc, f"{fname}: glyphs are vendored")
+    for stacklist in re.findall(r"'text-font':\s*\[([^\]]*)\]", doc):
+        fonts = re.findall(r"'([^']+)'", stacklist)
+        check(len(fonts) == 1,
+              f"{fname}: text-font names ONE font ({fonts}) — a multi-font "
+              "stack is a comma-joined composite only a glyph server can serve")
+        pbf = os.path.join(GL, fonts[0], "0-255.pbf")
+        ok = os.path.exists(pbf)
+        check(ok, f"{fname}: '{fonts[0]}' has a vendored 0-255.pbf")
+        if ok:
+            head = open(pbf, "rb").read(2)
+            check(head != b"\x1f\x8b" and len(head) == 2,
+                  f"{fname}: '{fonts[0]}' PBF is stored uncompressed")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

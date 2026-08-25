@@ -124,6 +124,7 @@ cases = [("Historical_Oil_&_Gas_Leases.geojson", "oil_gas_historical"),
          ("Solar_Leases.geojson", "solar"),
          ("Renewable_Energy_Lease.geojson", "renewable"),
          ("Oyster_Leases___Private.geojson", "coastal"),
+         ("GLO_Well_Inventory.geojson", "wells"),
          ("Some_Unlabelled_Service.geojson", "other")]
 for fn, want in cases:
     check(b.theme_for(fn)[0] == want, f"{fn[:42]:<42} -> {want}")
@@ -145,6 +146,26 @@ kept = b.cap(feats, 5)
 check(len(kept) == 5, "the cap is honoured")
 check(kept[0] is feats[-1], "the LARGEST tract survives capping, not the first one written")
 check(b.cap(feats, 500) is feats, "under the cap, the list is passed through untouched")
+
+# ---- parcel schemas ---------------------------------------------------------
+# Two of them, both real inputs. Neither may be assumed.
+print("\nparcel field detection")
+strat = [{"properties": {"OWNER_NAME": "SMITH", "GIS_AREA": 143.2}}]
+short = [{"properties": {"owner": "SMITH", "acres": 143.2}}]
+check(b.detect_field(strat, b.PARCEL_ACRE_ALIASES) == "GIS_AREA",
+      "StratMap acreage is found under GIS_AREA")
+check(b.detect_field(short, b.PARCEL_ACRE_ALIASES) == "acres",
+      "the six-column export's acreage is found under 'acres'")
+check(b.detect_field(short, b.PARCEL_OWNER_ALIASES) == "owner",
+      "owner is found under either spelling")
+check(b.detect_field([{"properties": {"FIPS": "48053"}}], b.PARCEL_ACRE_ALIASES) is None,
+      "a county with no acreage reports None rather than a name that is not there")
+check(b.detect_field([{"properties": {"acres": "  "}},
+                      {"properties": {"acres": 12}}], b.PARCEL_ACRE_ALIASES) == "acres",
+      "a blank on the first feature does not condemn the whole county")
+check(thin_props({"owner": "SMITH", "acres": 5, "OBJECTID": 1},
+                 b.PARCEL_FIELDS, 12) == {"owner": "SMITH", "acres": 5},
+      "the short schema survives thinning with its fields intact")
 
 # ---- the built county layer -------------------------------------------------
 # Areas are from the Census gazetteer. These are the check that the whole
@@ -242,6 +263,18 @@ else:
               "take the boundaries down with them")
         check("type: 'symbol', source: 'counties'" not in js,
               "no symbol layer shares the counties source")
+
+        # Third measured regression, and the quietest of the three: parcel
+        # acreage is called GIS_AREA in a StratMap-derived county and "acres" in
+        # one that came through the earlier six-column export. A filter naming
+        # only GIS_AREA cannot match the second kind at all, so the minimum-acres
+        # slider emptied the map rather than filtering it -- no error, no clue.
+        check("ACRE_ALIASES" in js and "'acres'" in js,
+              "the acreage filter knows both parcel spellings")
+        check("acreFilter()" not in js,
+              "the acreage filter is resolved per county, not globally")
+        check("p.OWNER_NAME" not in js and "OWNER_ALIASES" in js,
+              "the popup title resolves the owner field by alias")
 
 print()
 if _fails:

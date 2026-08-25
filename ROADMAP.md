@@ -27,6 +27,10 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    engine is self-consistent but unvalidated. *Those calls are yours.*
 3. **Privately severed minerals** (county clerk) — the GLO connector covers only
    state-owned mineral interests, so a "no lease" result is not "minerals clear."
+   *Adjacent and cheaper:* RRC production data would say whether a lease is
+   actually producing rather than merely recorded, and joins to the GLO well
+   inventory on the API number. Endpoints and field names are noted — untested —
+   in `platform/docs/texas-data-sources.md` §5.
 4. **Precompute a mineral + flood overlay** so the *bulk* pass can use them.
    Per-parcel connector calls cannot run at 1.2M scale; `platform/bulk/` holds
    the county-scale tools for exactly this.

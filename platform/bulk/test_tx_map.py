@@ -276,6 +276,31 @@ else:
         check("p.OWNER_NAME" not in js and "OWNER_ALIASES" in js,
               "the popup title resolves the owner field by alias")
 
+# ---- the same rule, applied to the other viewer ------------------------------
+# app/index.html is a different map on different data, but it draws a symbol
+# layer over the same source as its fills, which is the defect above. The rule is
+# a property of MapLibre, not of one file, so it is checked wherever it applies.
+print("\nscored-parcel viewer (app/index.html)")
+ipath = os.path.join(APP, "index.html")
+check(os.path.exists(ipath), "app/index.html is present")
+if os.path.exists(ipath):
+    with open(ipath, encoding="utf-8") as fh:
+        ihtml = fh.read()
+    ijs = ihtml.split("<script>")[-1].split("</script>")[0]
+    check(ijs.count("{") == ijs.count("}") and ijs.count("(") == ijs.count(")"),
+          "the inline script is balanced")
+    check("type: 'symbol', source: 'parcels'" not in ijs,
+          "the rank labels do not share the parcels source — a glyph fetch that "
+          "fails would otherwise drop the fills, outlines and dots with them")
+    check("map.addSource('parcel-labels'" in ijs and
+          "source: 'parcel-labels'" in ijs,
+          "the rank labels sit on their own source")
+    check(ijs.count("setData(fc)") == 2,
+          "both sources are fed the same features")
+    check("'parcels-fill', 'parcels-line', 'parcels-dot'" in ijs,
+          "the score filter reaches the outline layer too, so an excluded parcel "
+          "does not keep a ghost outline")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-refine_travis — check the improvement-blind Travis leads against TCAD, live.
+refine_cad — check improvement-blind leads against the county's own CAD, live.
 
-    python3 platform/bulk/refine_travis.py --top 200
+    python3 platform/bulk/refine_cad.py --county Travis --top 200
+    python3 platform/bulk/refine_cad.py --county Williamson --top 200
 
-Travis's StratMap export publishes only total market value — no land value,
-no improvement value, no year built — so its value screen runs in the
-weakest, improvement-blind mode and says so. TCAD's own public parcel layer
-carries the split (land_homesite_val / land_non_homesite_val /
-imprv_*_val / F1year_imprv). This pass point-queries the TOP leads only,
+A StratMap export that publishes only total market value — no land value, no
+improvement value, no year built — forces the value screen into its weakest,
+improvement-blind mode, where a parcel with a house on it can read as a 95%
+land discount. Two counties are in that state, Travis and Williamson, and both
+publish the split on their own parcel service. This pass point-queries the TOP leads only,
 politely (one request at a time, spaced), and rewrites each checked lead:
 
   * confirmed vacant + still cheap on a LAND basis  -> upgraded, real basis
@@ -21,9 +22,17 @@ a lead whose land-basis $/acre still clears the ratio bar is cheap a
 fortiori. Results land in cad_local/Travis.tcad_refine.json, are resumable
 (re-running skips checked APNs), and export_leads folds them onto the map.
 
-Source: Travis County GIS / TCAD public MapServer — the same endpoint the
-engine's CountyCadConnector already declares. Rate limit is deliberate:
-this is someone else's server and 200 careful queries beat 8,645 rude ones.
+MEASURED, and the reason to run this at all: on 2,400 Travis leads only 1.4%
+came back confirmed vacant AND still cheap, while 37% carry real structures —
+and the house rate climbs with rank, from 15% in the deepest-discount 400 to
+66% by rank 2,400. Twenty-eight of the 34 confirmations were in the top 400.
+So refine the TOP of a list, read the result as a verdict on the list, and do
+not sweep linearly: past the first several hundred you are paying someone
+else's server to re-prove a settled point.
+
+Sources: Travis County GIS / TCAD and Williamson County GIS / WCAD public
+MapServers. Rate limit is deliberate — this is someone else's server, and 200
+careful queries beat 9,000 rude ones.
 """
 
 from __future__ import annotations
@@ -31,10 +40,29 @@ import argparse, json, os, ssl, sys, time, urllib.parse, urllib.request
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-URL = ("https://gis.traviscountytx.gov/server1/rest/services/"
-       "Boundaries_and_Jurisdictions/TCAD/MapServer/0/query")
-FIELDS = ("land_homesite_val,land_non_homesite_val,imprv_homesite_val,"
-          "imprv_non_homesite_val,F1year_imprv,market_value,tcad_acres")
+# Per-county endpoint and field mapping. Land and improvement values are
+# LISTS because Travis splits homestead from non-homestead and Williamson
+# does not; summing a one-item list costs nothing and keeps one code path.
+COUNTIES = {
+    "Travis": {
+        "url": ("https://gis.traviscountytx.gov/server1/rest/services/"
+                "Boundaries_and_Jurisdictions/TCAD/MapServer/0/query"),
+        "land": ["land_homesite_val", "land_non_homesite_val"],
+        "imp": ["imprv_homesite_val", "imprv_non_homesite_val"],
+        "year": "F1year_imprv",
+        "extra": ["market_value", "tcad_acres"],
+        "source": "Travis County GIS / TCAD public MapServer",
+    },
+    "Williamson": {
+        "url": ("https://gis.wilco.org/arcgis/rest/services/public/"
+                "county_wcad_parcels/MapServer/0/query"),
+        "land": ["TotalLandMktValue"],
+        "imp": ["TotalImpMktValue"],
+        "year": None,          # WCAD publishes no year-built on this layer
+        "extra": ["TotalPropMktValue", "Acres"],
+        "source": "Williamson County GIS / WCAD public parcel MapServer",
+    },
+}
 _CA = "/root/.ccr/ca-bundle.crt"
 DELAY_S = 0.8          # politeness floor between requests
 IMP_MIN = 10_000       # below this, an "improvement" is a shed, not a house
@@ -50,13 +78,15 @@ def _num(v) -> float:
         return 0.0
 
 
-def _query(lat: float, lon: float) -> dict | None:
+def _query(cfg: dict, lat: float, lon: float) -> dict | None:
     params = urllib.parse.urlencode({
         "geometry": f"{lon},{lat}", "geometryType": "esriGeometryPoint",
         "inSR": "4326", "spatialRel": "esriSpatialRelIntersects",
-        "outFields": FIELDS, "returnGeometry": "false", "f": "json"})
+        "outFields": ",".join(cfg["land"] + cfg["imp"] + cfg["extra"]
+                              + ([cfg["year"]] if cfg["year"] else [])),
+        "returnGeometry": "false", "f": "json"})
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
-    req = urllib.request.Request(f"{URL}?{params}",
+    req = urllib.request.Request(f"{cfg['url']}?{params}",
                                  headers={"User-Agent": "Mozilla/5.0 (acre-refine)"})
     try:
         with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
@@ -67,19 +97,21 @@ def _query(lat: float, lon: float) -> dict | None:
     return feats[0].get("attributes") if feats else None
 
 
-def refine(top: int) -> None:
-    with open(os.path.join(ROOT, "cad_local", "Travis.value_screen.json"), encoding="utf-8") as fh:
+def refine(county: str, top: int) -> None:
+    cfg = COUNTIES[county]
+    with open(os.path.join(ROOT, "cad_local", f"{county}.value_screen.json"),
+              encoding="utf-8") as fh:
         screen = json.load(fh)
     # the bar is the screen's, not a constant: refining against 0.55 while the
     # screen ran at some other ratio_max would confirm or demote leads by a
     # rule the list was never built on
     bar = screen.get("_params", {}).get("ratio_max", 0.55)
-    vet_path = os.path.join(ROOT, "cad_local", "Travis.vet.json")
+    vet_path = os.path.join(ROOT, "cad_local", f"{county}.vet.json")
     vets = {}
     if os.path.exists(vet_path):
         with open(vet_path, encoding="utf-8") as fh:
             vets = json.load(fh).get("parcels", {})
-    out_path = os.path.join(ROOT, "cad_local", "Travis.tcad_refine.json")
+    out_path = os.path.join(ROOT, "cad_local", f"{county}.tcad_refine.json")
     done = {}
     if os.path.exists(out_path):
         with open(out_path, encoding="utf-8") as fh:
@@ -95,17 +127,18 @@ def refine(top: int) -> None:
     checked = upgraded = demoted_improved = demoted_basis = misses = 0
     t0 = time.time()
     for t in todo:
-        a = _query(t["lat"], t["lon"])
+        a = _query(cfg, t["lat"], t["lon"])
         time.sleep(DELAY_S)
         checked += 1
         if a is None:
             misses += 1
             done[t["apn"]] = {"status": "no_answer"}
             continue
-        land = _num(a.get("land_homesite_val")) + _num(a.get("land_non_homesite_val"))
-        imp = _num(a.get("imprv_homesite_val")) + _num(a.get("imprv_non_homesite_val"))
+        land = sum(_num(a.get(f)) for f in cfg["land"])
+        imp = sum(_num(a.get(f)) for f in cfg["imp"])
         rec = {"tcad_land_val": round(land), "tcad_imp_val": round(imp),
-               "tcad_year_imprv": int(_num(a.get("F1year_imprv"))) or None,
+               "tcad_year_imprv": (int(_num(a.get(cfg["year"]))) or None
+                                   if cfg["year"] else None),
                "checked": date.today().isoformat()}
         if imp >= IMP_MIN:
             rec["status"] = "demoted_improved"
@@ -134,8 +167,8 @@ def refine(top: int) -> None:
 
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump({"_generated": date.today().isoformat(),
-                   "_source": "Travis County GIS / TCAD public MapServer (live point queries)",
-                   "_note": ("Land/improvement split for top Travis leads. "
+                   "_source": cfg["source"] + " (live point queries)",
+                   "_note": (f"Land/improvement split for top {county} leads. "
                              "confirmed_vacant_cheap = no improvement >= $10k AND the "
                              "LAND value alone still clears the discount bar against the "
                              "market-basis neighborhood median — cheap a fortiori."),
@@ -148,6 +181,7 @@ def refine(top: int) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--county", default="Travis", choices=sorted(COUNTIES))
     ap.add_argument("--top", type=int, default=200)
     args = ap.parse_args()
-    refine(args.top)
+    refine(args.county, args.top)

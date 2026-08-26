@@ -479,6 +479,17 @@ counties:
   special_district_overlays: ["Edwards Aquifer Recharge Zone", "Edwards Contributing Zone", "Trinity Western Watershed"]
 
   lot_size_rules:
+    # NOTE (2026-08-26): both Travis rules carry an `overlay:` qualifier that
+    # landspec.county_floor_detail does NOT evaluate — the 5.0 floor is applied
+    # to every Travis individual-well parcel regardless of aquifer. Measured
+    # cost: 2 of 9,174 Travis leads sit outside the Trinity/Edwards footprint,
+    # so the over-application is negligible AND conservative (it understates
+    # yield). Enforcing the qualifier was tried and REVERTED: neither
+    # etl/score_to_db.build_parcel (the 1.2M-parcel bulk path) nor most callers
+    # supply parcel.over_trinity_or_edwards, so a defaulted False would have
+    # read as "not over the aquifer" and removed the floor county-wide —
+    # overstating yield on every Travis parcel to correct two. The cure is a
+    # tri-state (unknown vs known-false) on the parcel, not a filter here.
     - water_source: individual_well
       sewer_source: any
       overlay: "trinity_or_edwards_aquifer_supplied"

@@ -81,6 +81,11 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         "lots": t.get("by_right_lots"),
         "basis_per_lot": t.get("assessed_basis_per_lot"),
         "legal": t.get("subdivision"),
+        "cluster": (f"{t['cluster_n']} leads in this subdivision — "
+                    f"{t['cluster_acres']:g} ac combined"
+                    + (f", ${t['cluster_basis']:,} total basis"
+                       if t.get("cluster_basis") else "")
+                    if t.get("cluster_n") else None),
         "flags": ", ".join(f for f, on in
                            (("AG-VALUED?", t.get("ag_suspect")),
                             ("market-basis", t.get("value_basis", "").startswith("market")))

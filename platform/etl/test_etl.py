@@ -786,6 +786,32 @@ check(r and r["kind"] == "survey_tract" and r["abstract"] == "401"
       "a survey/abstract tract parses with acreage")
 check(regex_parse("PT OF TR 7-B IRR SHAPE SEE VOL 812 PG 44") is None,
       "an ambiguous string is left for the model, not half-parsed")
+
+# house styles learned from residue sampling (see the regex comments):
+r = regex_parse("NATASCOSA COLONY FARMS LOT PT OF 14 & 15 86.07")   # Atascosa
+check(r and r["kind"] == "platted_lot" and r["lot"] == "14"
+      and r["partial_interest"] and r["stated_acres"] == 86.07,
+      "Atascosa: LOT PT OF + trailing bare acreage, no ACRES keyword")
+r = regex_parse("ABS AK0572 SURVEY 45 GB & CNG RR CO,ACRES 1.6")    # Blanco
+check(r and r["kind"] == "survey_tract" and r["abstract"] == "572",
+      "Blanco: two-letter abstract volume (AK0572)")
+r = regex_parse("A-577 SUR-594  S A & M G RR, ACRES 35.04")         # Comal
+check(r and r["kind"] == "survey_tract" and r["abstract"] == "577"
+      and r["survey"] == "594",
+      "Comal: dashed abstract id (A-577 SUR-594)")
+r = regex_parse("S6072 - Forest Creek Ph 3 Revised")                # Williamson
+check(r and r["kind"] == "plat_reference"
+      and r["subdivision"] == "Forest Creek Ph 3 Revised" and r["lot"] is None,
+      "Williamson: filing-id plat reference claims a subdivision, never a lot")
+r = regex_parse("AW0556 - Stubblefield, W. Sur.")
+check(r and r["kind"] == "survey_tract" and r["abstract"] == "556",
+      "Williamson: filing-id survey reference")
+r = regex_parse("A 100 OAKS SUBDIVISION LOT 4, 2.0 ACRES")
+check(r and r["kind"] == "platted_lot" and r["subdivision"].startswith("A 100"),
+      "a subdivision named like an abstract stays a platted lot")
+r = regex_parse("ABC ACRES LOT 12, 1.5 ACRES")
+check(r and "lot_range" not in r and r["stated_acres"] == 1.5,
+      "the integer half of an acreage never joins a lot range")
 check(bool(_OWNER_AMBIG.search("ESTATE OF R GARCIA, HEIRS UNKNOWN")),
       "estate/heirs names route to classification (feeds SENSITIVE quarantine)")
 check(not _OWNER_AMBIG.search("SMITH JOHN"),

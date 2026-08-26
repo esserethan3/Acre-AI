@@ -50,9 +50,10 @@ CHUNK = 40                                        # legal descriptions per reque
 # where it matters: no lot/block/abstract anchor at all -> the model, never a
 # guess. On real Llano data this clears ~90% where the LOT-only draft cleared 22%.
 _LOT = re.compile(
-    r"\b(PT\s+OF\s+|PART\s+OF\s+)?L(?:O?TS?|OTS?)\.?\s+(?:(PT|PART)\s+)?"
+    r"\b(PT\s+OF\s+|PART\s+OF\s+)?L(?:O?TS?|OTS?)\.?\s+(?:(PT|PART)(?:\s+OF)?\s+)?"
     r"([A-Z]?\d+(?:-?[A-Z0-9]{1,4})?\b|[A-Z]\b)"      # 14, 21-B, W6006, 2040A, H
-    r"((?:\s*[-&,]\s*(?:[A-Z]?\d+(?:-?[A-Z0-9]{1,4})?\b|[A-Z]\b))*)", re.I)
+    # range items must not be the integer half of an acreage ("LOT 12, 1.5 ACRES")
+    r"((?:\s*[-&,]\s*(?:[A-Z]?\d+(?:-?[A-Z0-9]{1,4})?\b(?!\.\d)|[A-Z]\b))*)", re.I)
 _BLK = re.compile(r"\b(?:BLK|BLOCK)\.?\s+([A-Z]?\d{0,4}[A-Z]?)\b", re.I)
 _ABS = re.compile(r"\b(?:ABS(?:T|TRACT)?)\.?\s*#?\s*(\d+)", re.I)
 # both orders occur: "10.006 ACRES" (Kendall) and "ACRES 1.94" (Medina/Blanco)
@@ -60,9 +61,13 @@ _ACRES = re.compile(r"\b(\d+(?:\.\d+)?)\s*AC(?:RE)?S?\b|\bACRES\s+(\d+(?:\.\d+)?
 
 def _acres_of(text: str):
     m = _ACRES.search(text)
-    if not m:
-        return None
-    return float(m.group(1) or m.group(2))
+    if m:
+        return float(m.group(1) or m.group(2))
+    # Atascosa ends many strings with bare acreage and no keyword at all:
+    # "NATASCOSA COLONY FARMS LOT PT OF 14 & 15 86.07". Only a trailing,
+    # end-anchored decimal qualifies — lot ids are never decimals.
+    t = re.search(r"\s(\d{1,4}\.\d+)\s*$", text)
+    return float(t.group(1)) if t else None
 
 # Abstract-prefixed survey tracts — the dominant residue in Kendall, Medina,
 # Atascosa and Blanco, four spellings of the same thing:
@@ -70,7 +75,12 @@ def _acres_of(text: str):
 #   Medina  : "A0775 L. A. PATILLO SURVEY 91; 9.99 ACRES"
 #   Atascosa: "ABS A00839 T THOMAS SV 513 1/2,5.0 ACRES"
 #   Blanco  : "ABS A0930 SURVEY 126 H. BECKMAN,ACRES 5.14"
-_ABS_HEAD = re.compile(r"^\s*(?:ABS\.?\s+)?A(?:SF|F)?0*(\d+)\b\s*-?\s*", re.I)
+# Blanco also files under two-letter abstract volumes ("ABS AK0572 SURVEY 45")
+# and Comal writes the dash INSIDE the id with elastic spacing ("A-577
+# SUR-594", "A- 5 SUR- 3").
+# The separator is a dash or nothing — never a bare space, or "A 100 OAKS
+# SUBDIVISION LOT 4" would be read as abstract 100.
+_ABS_HEAD = re.compile(r"^\s*(?:ABS\.?\s+)?A(?:SF|F|[A-Z])?(?:\s*-\s*)?0*(\d+)\b\s*-?\s*", re.I)
 _SURVEY_NO = re.compile(r"\b(?:SURVEY|SUR|SV)[\s\-]*\(?\s*([A-Z0-9][\d/ ]{0,8})\)?", re.I)
 _UNIT = re.compile(r"\b(?:UNIT|SEC(?:TION)?|PHASE|PH)\.?\s+([A-Z0-9]{1,6})\b", re.I)
 
@@ -109,6 +119,24 @@ def regex_parse(legal: str) -> dict | None:
                 out["survey"] = ksur.group(1).strip().title()
             return out
         return None
+    # Williamson keys every legal to a filing id and stops there:
+    #   "S6072 - Forest Creek Ph 3 Revised"     (plat: subdivision identity ONLY
+    #                                            — no lot, block, or acres)
+    #   "AW0556 - Stubblefield, W. Sur."        (survey, same scheme)
+    # The plat id is not a lot number and nothing here claims one: the kind
+    # says plat_reference, and lot stays None on purpose.
+    mw = re.match(r"^\s*[SC]\d{1,6}\s*-\s*(\S.{2,}?)\s*$", legal)
+    if mw:
+        return {"kind": "plat_reference", "subdivision": mw.group(1).title(),
+                "lot": None, "block": None, "abstract": None,
+                "stated_acres": None, "_how": "regex"}
+    mws = re.match(r"^\s*A[A-Z]?0*(\d+)\s*-\s*(\S.{2,}?)[\s,]*SUR(?:VEY)?\.?\s*$",
+                   legal, re.I)
+    if mws:
+        return {"kind": "survey_tract", "subdivision": None, "lot": None,
+                "block": None, "abstract": mws.group(1),
+                "survey": mws.group(2).strip().title(),
+                "stated_acres": None, "_how": "regex"}
     # Real County positional style: "<SUBDIVISION ... UNIT TWO>  64 5.3800 [ACRES]"
     # — name ending in a UNIT word, then a bare lot number, then acreage.
     # The county's OTHER positional style ("138 6 M.H. COWAN 50.61" — bare

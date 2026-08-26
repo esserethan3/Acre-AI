@@ -68,6 +68,10 @@ below their own neighborhood inside the county's best areas, vets them through
 the engine's gates, and puts them on the same map (score = % discount):
 
 ```bash
+bash platform/bulk/refresh_leads.sh                # the whole chain, one command
+bash platform/bulk/refresh_leads.sh Travis         # ... or one county
+
+# or step by step:
 python3 platform/bulk/value_screen.py --all        # mispricing screen
 python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
 python3 platform/etl/export_leads.py --all         # -> app/leads_*.geojson

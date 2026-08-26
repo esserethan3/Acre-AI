@@ -791,6 +791,37 @@ check(bool(_OWNER_AMBIG.search("ESTATE OF R GARCIA, HEIRS UNKNOWN")),
 check(not _OWNER_AMBIG.search("SMITH JOHN"),
       "a plain personal name costs no model call")
 
+# ---- lead exports -----------------------------------------------------------
+print()
+print("export_leads")
+from export_leads import feature as lead_feature, manifest_entry as lead_manifest
+
+_t = {"apn": "X-1", "acres": 5.06, "value_ratio": 0.31, "area_value_pct": 0.92,
+      "local_comps": 44, "vpa": 4301, "land_value": 21763, "play": "conforming_lot",
+      "by_right_lots": 0, "assessed_basis_per_lot": None, "ag_suspect": True,
+      "value_basis": "assessed_land", "subdivision": "Oak Hills", "lat": 29.9, "lon": -98.7}
+_f = lead_feature(_t, 3)
+check(_f["properties"]["score"] == 69.0, "the map score IS the discount")
+check(_f["properties"]["play"].startswith("conforming"), "the play is spelled out, not coded")
+check("AG-VALUED?" in _f["properties"]["flags"], "honesty flags travel onto the map")
+check("owner" not in json.dumps(_f).lower(), "owner names never enter the export")
+check(lead_feature({**_t, "lat": None}, 1) is None, "a lead without a point stays off the map")
+
+_scr = {"_spec_verified": False, "_value_basis": "market_total_improvement_blind",
+        "_excluded": {"encumbered_by_legal": 100, "token_value": 5}}
+_m = lead_manifest("Testville", _scr, 7)
+check(_m["provisional"] is True and "not yet verified" in _m["note"], "unverified county says so in the note")
+check("improvement" in _m["note"] or "houses" in _m["note"], "improvement-blind basis carries its caveat")
+check(_m["excluded"][0]["reason"] == "encumbered_by_legal", "the exclusion ledger rides along")
+
+# license guard: lead artifacts are gitignored — a manifest committed while its
+# data is ignored would 404 on every fresh clone
+import subprocess
+for probe in ("app/leads.json", "app/leads_testville.geojson"):
+    rc = subprocess.run(["git", "check-ignore", "-q", probe],
+                        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
+    check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

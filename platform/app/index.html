@@ -253,6 +253,12 @@ function openPopup(lngLat, p) {
         p.band_lo != null ? ` · band ${p.band_lo}–${p.band_hi}` : ''}</span></div>
       <table>
         ${row('acres', p.acres)}
+        ${row('vs neighborhood', p.discount)}
+        ${row('area', p.area_rank)}
+        ${row('the play', p.play)}
+        ${row('lots by right', p.lots != null && p.lots >= 2 ? `${p.lots} @ ${p.basis_per_lot != null ? money(p.basis_per_lot) + '/lot' : '—'}` : null)}
+        ${row('comps', p.comps)}
+        ${row('flags', p.flags)}
         ${row('CAD land value', p.land_val != null ? money(p.land_val) : null)}
         ${row('water frontage', p.frontage_ft > 0 ? Math.round(p.frontage_ft) + ' ft' : null)}
         ${row('flood (FEMA)', p.sfha != null ? Math.round(p.sfha * 100) + '% SFHA' : null)}
@@ -351,7 +357,8 @@ async function show(key) {
   el('kindbadge').hidden = ds.kind !== 'deep';
   el('licbadge').hidden = !ds.redacted;
 
-  const fc = await (await fetch(`scored_${ds.key}.geojson`)).json();
+  const fc = await (await fetch(ds.kind === 'leads'
+      ? `${ds.key}.geojson` : `scored_${ds.key}.geojson`)).json();
   features = fc.features;
   await whenStyleReady();
   ensureLayers();
@@ -382,6 +389,12 @@ async function boot() {
     el('note').textContent = 'No datasets.json — run etl/export_scored.py to generate one.';
     return;
   }
+  /* Value leads are optional and deliberately uncommitted (they derive from
+     licensed parcel attributes). Missing file = "no leads yet", never an error. */
+  try {
+    const leads = await (await fetch('leads.json')).json();
+    if (Array.isArray(leads)) DATASETS = DATASETS.concat(leads);
+  } catch (e) { /* no leads exported — fine */ }
   const sel = el('dataset');
   DATASETS.forEach(d => {
     const o = document.createElement('option');

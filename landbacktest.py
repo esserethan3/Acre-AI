@@ -462,6 +462,47 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
                 and r.as_of == "2026-04-16", f"{r.current_stage} as_of {r.as_of}"))
     out.append(("feeds: bpgcd confidence reflects a dated source",
                 r.confidence == 0.85, str(r.confidence)))
+
+    eaa = ("Aquifer Conditions ... San Antonio Pool J-17 Index Well 10-day "
+           "average 632.7 ft 35% CURRENT REDUCTION Uvalde Pool J-27 Index "
+           "Well 20% CURRENT REDUCTION")
+    r = lf.parse_eaa(eaa, "fixture://eaa")
+    out.append(("feeds: eaa maps 35% SA-pool reduction to Stage 3",
+                r.ok and r.current_stage == "Stage 3 CPM (San Antonio Pool)"
+                and r.curtailment_pct == {"san_antonio_pool": 35}
+                and r.confidence == 0.9, str(r.current_stage)))
+    r = lf.parse_eaa("San Antonio Pool 33% CURRENT REDUCTION", "fixture://eaa")
+    out.append(("feeds: eaa maps an off-schedule % provisionally, at reduced confidence",
+                r.ok and r.confidence == 0.55 and "provisionally" in (r.note or ""),
+                f"{r.current_stage} conf {r.confidence}"))
+    r = lf.parse_eaa("Uvalde Pool 20% CURRENT REDUCTION only", "fixture://eaa")
+    out.append(("feeds: eaa never reads the Uvalde pool as San Antonio",
+                not r.ok, r.note))
+
+    ht = ("Hays Trinity GCD Drought Status: EMERGENCY. The District will "
+          "not accept new well permit applications during this stage. "
+          "30% District-wide curtailment in effect.")
+    r = lf.parse_htgcd(ht, "fixture://htgcd")
+    out.append(("feeds: htgcd reads stage, moratorium AND curtailment together",
+                r.ok and r.current_stage == "EMERGENCY" and r.new_permit_moratorium
+                and r.curtailment_pct == {"district_wide": 30},
+                f"{r.current_stage} moratorium={r.new_permit_moratorium}"))
+
+    bs = ("The District is in Stage 3 Exceptional Drought, which took effect "
+          "August 10, 2025 based on drought triggers.")
+    r = lf.parse_bseacd(bs, "fixture://bseacd")
+    out.append(("feeds: bseacd reads the definitive stage sentence with its date",
+                r.ok and "Stage 3" in r.current_stage and "August 10" in r.evidence,
+                str(r.current_stage)))
+
+    ct = "NEWS District Decreases Drought Stage from 3 to 2 effective immediately"
+    r = lf.parse_ctgcd(ct, "fixture://ctgcd")
+    out.append(("feeds: ctgcd transition headline yields the DESTINATION at 0.7",
+                r.ok and r.current_stage == "Stage 2 (Moderate)" and r.confidence == 0.7,
+                f"{r.current_stage} conf {r.confidence}"))
+    r = lf.parse_ctgcd("The District is currently in Stage 4 conditions", "fixture://ctgcd")
+    out.append(("feeds: ctgcd direct declaration outranks and reads Stage 4",
+                r.ok and r.current_stage == "Stage 4 (Critical)", str(r.current_stage)))
     return out
 
 

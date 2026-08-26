@@ -935,6 +935,28 @@ check(lead_feature(_t, 1)["properties"].get("held") is None,
 # license guard: lead artifacts are gitignored — a manifest committed while its
 # data is ignored would 404 on every fresh clone
 import subprocess
+# the digest is derived from the same licensed rows — same license line
+for probe in ("../cad_local/digest.csv", "../cad_local/digest.md"):
+    rc = subprocess.run(["git", "check-ignore", "-q", probe],
+                        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
+    check(rc == 0, f"{probe.split('/')[-1]} is gitignored (StratMap-derived — never committed)")
+
+# the digest row transform is pure
+from digest_leads import rows_of
+_feats = [
+    {"geometry": {"coordinates": [-98.1, 29.9]},
+     "properties": {"rank": 1, "apn": "A", "vet": "BLOCKED", "score": 90.0, "acres": 5}},
+    {"geometry": {"coordinates": [-98.2, 29.8]},
+     "properties": {"rank": 2, "apn": "B", "vet": "CLEAR", "score": 88.0, "acres": 3}},
+    {"geometry": {"coordinates": [-98.3, 29.7]},
+     "properties": {"rank": 3, "apn": "C", "score": 87.0, "acres": 2}},
+]
+_rw = rows_of("Testville", _feats, 15)
+check([r["apn"] for r in _rw] == ["B", "C"],
+      "the digest keeps CLEAR and unvetted leads, never BLOCKED ones")
+check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
+check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
+
 for probe in ("app/leads.json", "app/leads_testville.geojson"):
     rc = subprocess.run(["git", "check-ignore", "-q", probe],
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode

@@ -362,6 +362,72 @@ def overlay_checks() -> list[tuple[str, bool, str]]:
     out.append(("overlay: unknown district fails closed (county-wide, as before)",
                 not gate(None), ""))
 
+    # ---- a live reading that has aged out ----------------------------------
+    # HTGCD put its drought page behind a bot challenge; the moratorium reading
+    # aged past its 30-day TTL; every one of Hays's 741 value leads came back
+    # BLOCKED with the reason "4 blocking issue(s)". Two separate wrongs: a
+    # stale CONDITION was counted as an incomplete SPEC, and the gate went on
+    # asserting a moratorium value nobody had confirmed in five weeks.
+    from datetime import timedelta as _td
+
+    def _prov(age_days, ttl, kind=None):
+        pr = {"as_of": (ls.TODAY - _td(days=age_days)).isoformat(), "ttl_days": ttl,
+              "severity": "BLOCKING", "status": "VERIFIED"}
+        if kind:
+            pr["kind"] = kind
+        return pr
+
+    def _county(age, value=True):
+        return {"name": "T", "completeness": {}, "groundwater_districts": [{
+            "district_name": "Hays Trinity Groundwater Conservation District",
+            "live_feed": {"new_permit_moratorium":
+                          {"value": value, "provenance": _prov(age, 30)}}}]}
+
+    def _mor(county, gcd_val="HTGCD"):
+        p = ls.Parcel(county="T", gross_acres=40, water_strategy="individual_well",
+                      gcd=gcd_val)
+        rs = ls.run_gates({}, county, p)
+        return next(r for r in rs if r.gate_id == "GCD_PERMIT_MORATORIUM")
+
+    fresh, stale = _mor(_county(5)), _mor(_county(36))
+    out.append(("stale feed: a FRESH moratorium still blocks, and is not starved",
+                not fresh.passed and not fresh.starved, fresh.reason))
+    out.append(("stale feed: a reading past its TTL starves the gate instead",
+                not stale.passed and stale.starved, stale.reason))
+    out.append(("stale feed: a starved gate still fails closed for callers that "
+                "do not know the flag",
+                stale.passed is False, "passed stays False"))
+    out.append(("stale feed: the reason carries the age and the last reading",
+                "36d" in stale.reason and "refusing" in stale.reason, stale.reason))
+    was_open = _mor(_county(36, value=False))
+    out.append(("stale feed: 'was issuing permits' is a different unknown from "
+                "'was refusing'",
+                was_open.starved and "issuing" in was_open.reason, was_open.reason))
+    out.append(("stale feed: a stale district still does not reach a parcel "
+                "outside it",
+                _mor(_county(36), "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION "
+                     "DISTRICT").passed, ""))
+
+    # readiness: a stale CONDITION is not an incomplete SPEC; a stale RULE is
+    live_c = _county(36)
+    out.append(("stale feed: a stale live reading leaves the spec READY",
+                ls.recompute_readiness(live_c)[0], str(ls.recompute_readiness(live_c)[1])))
+    out.append(("stale feed: ...but is reported, not swallowed",
+                len(ls.stale_live_conditions(live_c)) == 1,
+                str(ls.stale_live_conditions(live_c))))
+    rule_c = {"name": "T", "completeness": {},
+              "platting": {"x": {"value": 1, "provenance": _prov(36, 30)}}}
+    out.append(("stale feed: a stale RULE still blocks readiness — the carve-out "
+                "is for conditions only",
+                not ls.recompute_readiness(rule_c)[0], ""))
+    unver = {"name": "T", "completeness": {}, "groundwater_districts": [{
+        "district_name": "D", "live_feed": {"current_stage": {
+            "value": None, "provenance": {"status": "UNVERIFIED",
+                                          "severity": "BLOCKING"}}}}]}
+    out.append(("stale feed: an UNVERIFIED live reading still blocks — never "
+                "confirmed is a spec gap whatever it describes",
+                not ls.recompute_readiness(unver)[0], ""))
+
     # the polygons themselves answer the load-bearing absence claims
     try:
         from landoverlay import Overlays

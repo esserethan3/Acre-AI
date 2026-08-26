@@ -455,8 +455,17 @@ counties:
               the spec is not a spec defect — the spec is complete, the RUNTIME DATA
               is absent. Those are different failure modes and need different gates.
               Marked NOT_APPLICABLE for spec-completeness purposes and flagged
-              `runtime_required: true`, which the engine checks separately at scoring
-              time via the RUNTIME_DATA_MISSING gate.
+              `runtime_required: true`.
+              CORRECTED AGAIN 2026-08-26: this note used to end "which the engine
+              checks separately at scoring time via the RUNTIME_DATA_MISSING gate."
+              No such gate was ever written — the severity downgrade silenced the
+              symptom here and nothing picked up the slack, so a null live reading
+              on THIS district was simply not checked anywhere. What enforces it now
+              is per-gate starvation: a gate whose live input is missing or past its
+              TTL returns starved=True, fails closed for callers that do not know the
+              flag, and is reported UNKNOWN by the ones that do. Done at the gate that
+              reads the data, because a general "runtime data missing" gate cannot say
+              which decision it spoils.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
     - district_name: "Southwestern Travis County Groundwater Conservation District"
@@ -879,7 +888,13 @@ counties:
       description: "HTGCD is in Emergency Drought Stage and is not accepting new production or non-exempt well construction permits. A groundwater-dependent subdivision in western Hays currently has no viable water path."
       evaluation: { expression: "parcel.gcd == 'HTGCD' AND parcel.water_strategy IN ('individual_well','centralized_groundwater')" }
       on_fail: { action: EXCLUDE_UNLESS_OVERRIDE, reason_code: HTGCD_EMERGENCY_MORATORIUM, curable: true, cure_path_ref: "cure_paths.alternate_water_source" }
-      provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_agency, source_url: "https://haysgroundwater.com/", as_of: "2026-07-21", ttl_days: 30 }
+      # kind: live_condition — the SUBJECT of this gate is today's drought
+      # stage, not an ordinance. When the reading ages out, one gate goes
+      # UNKNOWN; the county's subdivision rules do not become unknown with it.
+      # Before this marker existed, HTGCD's site going behind a bot challenge
+      # aged this block past its TTL and took all 741 Hays value leads out as
+      # SPEC_INCOMPLETE, reason "4 blocking issue(s)".
+      provenance: { status: VERIFIED, severity: BLOCKING, kind: live_condition, source_type: primary_agency, source_url: "https://haysgroundwater.com/", as_of: "2026-07-21", ttl_days: 30 }
     - gate_id: HAYS_MIN_FRONTAGE_50FT
       description: "Lots with less than 50 ft direct frontage on a Regulated Roadway, or driveways spaced under 50 ft, trigger platting as a street layout."
       evaluation: { expression: "proposed_lot.frontage_ft < 50 OR proposed_lot.driveway_spacing_ft < 50" }

@@ -38,7 +38,7 @@ APP = os.path.join(ROOT, "platform", "app")
 
 COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "basis_per_lot", "vet", "vet_pending", "tcad", "terrain", "flood",
-        "access",
+        "access", "stale",
         "cluster", "held", "flags", "legal", "district", "pgma", "lat", "lon"]
 
 
@@ -126,7 +126,7 @@ def main() -> None:
                      "| county | APN | ac | $/ac | disc | play | notes |\n"
                      "|--------|-----|---:|-----:|-----:|------|-------|\n")
             for r in confirmed:
-                notes = " · ".join(x for x in (r.get("flood"),
+                notes = " · ".join(x for x in (r.get("flood"), r.get("stale"),
                                                short_access(r.get("access")),
                                                r.get("cluster"),
                                                r.get("flags")) if x)
@@ -166,7 +166,7 @@ def main() -> None:
                 # always, because any share of it is a constraint to weigh.
                 terr = r.get("terrain") or ""
                 notes = " · ".join(x for x in (
-                    r.get("tcad"), r.get("flood"),
+                    r.get("tcad"), r.get("flood"), r.get("stale"),
                     short_access(r.get("access")),
                     terr if ("hilly" in terr or "steep" in terr) else None,
                     r.get("cluster"), r.get("flags")) if x)

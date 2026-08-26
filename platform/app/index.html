@@ -265,6 +265,7 @@ function openPopup(lngLat, p) {
         ${row('lots by right', p.lots != null && p.lots >= 2 ? `${p.lots} @ ${p.basis_per_lot != null ? money(p.basis_per_lot) + '/lot' : '—'}` : null)}
         ${row('comps', p.comps)}
         ${row('flags', p.flags)}
+        ${row('assessed $/ac', p.vpa != null ? money(p.vpa) + '/ac' : null)}
         ${row('CAD land value', p.land_val != null ? money(p.land_val) : null)}
         ${row('water frontage', p.frontage_ft > 0 ? Math.round(p.frontage_ft) + ' ft' : null)}
         ${row('flood (FEMA)', p.sfha != null ? Math.round(p.sfha * 100) + '% SFHA' : null)}

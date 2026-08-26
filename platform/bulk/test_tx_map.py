@@ -333,6 +333,31 @@ for fname in ("minerals.html", "index.html"):
             check(head != b"\x1f\x8b" and len(head) == 2,
                   f"{fname}: '{fonts[0]}' PBF is stored uncompressed")
 
+# ---- popup <-> exporter contract --------------------------------------------
+# The popup reads p.<name>; the exporters write props by name. Nothing links
+# them, so a rename on either side shows a silently blank row instead of an
+# error. Pin the lead-layer names both sides must agree on.
+print("\npopup contract")
+_doc = open(os.path.join(APP, "index.html"), encoding="utf-8").read()
+_pop = _doc.split("function openPopup", 1)[1].split("setHTML", 1)[1][:2600]
+_read = set(re.findall(r"\bp\.([a-z_][a-z0-9_]*)", _pop))
+
+_el = open(os.path.join(os.path.dirname(APP), "etl", "export_leads.py"),
+           encoding="utf-8").read()
+_written = set(re.findall(r'^\s*"([a-z_][a-z0-9_]*)":', _el, re.M))
+_written |= set(re.findall(r'props\["([a-z_][a-z0-9_]*)"\]', _el))
+
+# every lead-specific field the popup shows must be one export_leads emits
+_LEAD_FIELDS = {"discount", "area_rank", "play", "vet", "vet_why", "vet_pending",
+                "district", "tcad", "cluster", "held", "lots", "basis_per_lot",
+                "comps", "flags", "land_val", "acres", "apn", "score", "rank",
+                "legal", "vpa"}
+for _f in sorted(_LEAD_FIELDS):
+    check(_f in _written, f"export_leads emits '{_f}' (the popup reads it)")
+_orphans = sorted(_LEAD_FIELDS - _read)
+check(not _orphans, f"every exported lead field is shown somewhere in the popup "
+                    f"(unshown: {_orphans})")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

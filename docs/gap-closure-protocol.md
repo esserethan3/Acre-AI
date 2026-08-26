@@ -1,5 +1,16 @@
 # Gap Closure Protocol — 29 Blocking Fields, 13 Counties
 
+> **STATUS 2026-08-26 — Tracks A and C substantially complete.** A document pass
+> closed every Track A gap that a document *can* close: 11 of 14 counties
+> (Llano now included) derive `ready_to_score: true` from provenance. Specials
+> C.1 (Williamson: no GCD, no PGMA), C.2 (Comal Order 565 adopted 6/11/2026),
+> C.3 (5.01 ac confirmed in the adopted text), C.5 (Real adopted regs 12/9/2024)
+> and C.7 (LCRA thresholds) are closed. Still open: **Blanco** (Track B — the
+> only adopted text is offline, drafts are not law; one phone call), C.4
+> (Travis conjunctive/disjunctive — written interpretation), C.6 + the boundary
+> polygons (spatial layers, phase 6). Field note #1 proved out twice more:
+> Blanco AND Llano both migrated domains since the URLs were recorded.
+
 **Target:** every county reaches `completeness.ready_to_score: true`
 **Method:** batched by acquisition channel, not by county. Working county-by-county is the slow way — you re-learn the same procedure 13 times. Working gap-type-by-gap-type, you learn it once and run it 13 times.
 

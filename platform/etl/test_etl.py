@@ -907,6 +907,10 @@ check("4 leads" in _fc["properties"]["cluster"] and "21.5 ac" in _fc["properties
       "a cluster lead announces the assemblage: count, acres, basis")
 check(lead_feature(_t, 1)["properties"].get("cluster") is None,
       "a lone lead claims no assemblage")
+_fo = lead_feature({**_tc, "cluster_one_owner": 3}, 1)
+check("one owner holds 3" in _fo["properties"]["cluster"]
+      and "owner" not in json.dumps(_fo["properties"].get("legal") or "").lower(),
+      "owner concentration rides as a count — never a name")
 
 # license guard: lead artifacts are gitignored — a manifest committed while its
 # data is ignored would 404 on every fresh clone

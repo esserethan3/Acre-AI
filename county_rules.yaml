@@ -1714,7 +1714,15 @@ counties:
     - district_name: "Medina County Groundwater Conservation District"
       district_type: gcd_ch36
       coverage: countywide
-      live_feed: { url: null, parser_id: medina_gcd_v1 }
+      live_feed:
+        url: "https://medinagwcd.org/"
+        parser_id: medina_gcd_v1
+        note: >
+          URL located 2026-08-26 (was null). The site sits behind a
+          one-moment-please JS challenge — the same wall as HTGCD and BCRAGD —
+          so the parser stays unregistered on purpose: defeating the challenge
+          is out of bounds, and the cure is an official endpoint, an ordinary-
+          browser poll from the operator's machine, or manual entry.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
     - district_name: "Edwards Aquifer Authority"

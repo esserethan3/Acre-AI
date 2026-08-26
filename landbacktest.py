@@ -377,6 +377,39 @@ def overlay_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def parser_fixture_checks() -> list[tuple[str, bool, str]]:
+    """Each feed parser against a captured snippet of its real page — the
+    contract is the SENTENCE SHAPE, so a site redesign that changes wording
+    fails here before it silently misreads a stage in production."""
+    import landfeeds as lf
+    out = []
+
+    cow = ("Contact Stage 2 Drought Restrictions At their July 13th Board Meeting, "
+           "the Cow Creek GCD's Board of Directors cautiously moved from Drought "
+           "Stage 3 to Drought Stage 2. District Staff made the recommendation "
+           "based on improving groundwater levels, recent rainfall and increased "
+           "streamflow in local creeks and rivers.")
+    r = lf.parse_cowcreek(cow, "fixture://ccgcd")
+    out.append(("feeds: cowcreek reads the transition DESTINATION",
+                r.ok and r.current_stage == "Drought Stage 2", str(r.current_stage)))
+    r2 = lf.parse_cowcreek("nothing about water here at all", "fixture://ccgcd")
+    out.append(("feeds: cowcreek returns not-ok on an unrecognizable page",
+                not r2.ok, r2.note))
+
+    bp = ("PRESS RELEASE - Drought Update 20260416 Drought Stage 2 Information "
+          "For Permit & Well Registration Applicants ... Stages of Drought "
+          "Conservation Goals Stage 1 Stage 2 Stage 3 Stage 4 Mild Drought "
+          "Moderate Drought Severe Drought Critical Drought 20% reduction in "
+          "groundwater use 30% reduction in groundwater use")
+    r = lf.parse_bpgcd(bp, "fixture://bpgcd")
+    out.append(("feeds: bpgcd anchors on the dated press release, not the stage table",
+                r.ok and r.current_stage == "Stage 2 (Moderate Drought)"
+                and r.as_of == "2026-04-16", f"{r.current_stage} as_of {r.as_of}"))
+    out.append(("feeds: bpgcd confidence reflects a dated source",
+                r.confidence == 0.85, str(r.confidence)))
+    return out
+
+
 def _spearman(a: list[float], b: list[float]) -> float | None:
     """Rank correlation without scipy. Ties averaged."""
     n = len(a)
@@ -499,7 +532,7 @@ def main():
     print("=" * 66)
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
-    checks = consistency_checks() + freshness_checks() + overlay_checks()
+    checks = consistency_checks() + freshness_checks() + overlay_checks() + parser_fixture_checks()
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

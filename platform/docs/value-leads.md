@@ -109,6 +109,13 @@ Two signals ride along regardless of verdict:
   the engine's water sub-score 12 points. 5,487 leads (30%) sit inside one,
   and for a lead whose play is "drill a well and split it" the buyer should
   see that before the drive out.
+- **Flood** — `bulk/terrain_bulk.py --flood --leads` measures each lead's
+  share inside a FEMA Special Flood Hazard Area, and the 60% terminal gate
+  then blocks on it: 965 leads statewide. Crucially it also pulls FEMA's
+  **FIRM panels**, because "no SFHA polygon here" and "FEMA never mapped
+  here" are different facts. Outside a panel the measurement is left absent
+  and the gate reports UNKNOWN — 528 leads in Real, Gillespie and Blanco,
+  which would otherwise have been cleared as dry on a zero nobody measured.
 
 ## The live refinement (`bulk/refine_travis.py`)
 

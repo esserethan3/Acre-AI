@@ -49,7 +49,8 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-from landspec import load, county_floor_detail, Parcel, PUBLIC_OWNER   # noqa: E402
+from landspec import (load, county_floor_detail, yield_bound, Parcel,  # noqa: E402
+                      PUBLIC_OWNER)
 from landoverlay import Overlays                                     # noqa: E402
 
 CELL = 0.02                  # ~2.2 km N-S; neighborhood is the 3x3 block
@@ -265,8 +266,16 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                        water_strategy="individual_well", sewer_strategy="ossf_septic",
                        over_edwards_recharge=in_recharge,
                        over_trinity_or_edwards=over_aq)
+            # A flood measurement, where the terrain pass has made one, takes
+            # land out of the buildable pool — see landspec.yield_bound.
+            sfha = r.get("parcel.sfha_fraction")
+            if sfha is not None:
+                p.sfha_fraction = sfha
             floor_ac, _src, min_lot = county_floor_detail(cty, p)
-            lots = int(acres // floor_ac) if floor_ac else None
+            # The engine owns this arithmetic. The screen used to repeat it as
+            # `acres // floor_ac`, which is how it kept counting lots on ground
+            # inside a floodplain long after the flood pass had measured it.
+            lots = yield_bound(spec, cty, p)["underwritable_lots"]
             basis_val = r.get("parcel.land_value") or r.get("_mkt_value")
             basis_lot = round(basis_val / lots) if (lots and basis_val) else None
             # lots < 2 is not "yield n/a" — it is a different PRODUCT, and the

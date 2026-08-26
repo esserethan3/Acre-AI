@@ -489,8 +489,14 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     """
     sf = state_floor(parcel)
     cf, src, min_lot = county_floor_detail(county, parcel)
-    ceiling = math.floor(parcel.gross_acres / sf) if sf else None
-    underwritable = math.floor(parcel.gross_acres / cf) if cf else None
+    # Lots sit on BUILDABLE ground. Dividing gross acreage by the county floor
+    # counts lots on land inside a floodplain, which no county will plat: a
+    # 218-acre Burnet lead at 47% SFHA was advertising 217 lots where 115 fit.
+    # sfha_fraction defaults to 0.0, so a caller that supplies no flood
+    # measurement gets exactly the old arithmetic.
+    usable = parcel.gross_acres * (1.0 - min(max(parcel.sfha_fraction, 0.0), 1.0))
+    ceiling = math.floor(usable / sf) if sf else None
+    underwritable = math.floor(usable / cf) if cf else None
     out = {
         "state_floor_ac": sf,
         "county_floor_ac": cf,
@@ -503,6 +509,7 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
         "min_buildable_lot_ac": min_lot,
         "ceiling_lots": ceiling,
         "underwritable_lots": underwritable,
+        "usable_acres": round(usable, 2),
         "note": ("county minimum unknown — ceiling only, DO NOT BID"
                  if cf is None else f"binding constraint: {src} @ {cf} ac"),
     }

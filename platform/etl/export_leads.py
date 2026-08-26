@@ -85,6 +85,8 @@ def feature(t: dict, rank: int, vet: dict | None = None,
                     f"{t['cluster_acres']:g} ac combined"
                     + (f", ${t['cluster_basis']:,} total basis"
                        if t.get("cluster_basis") else "")
+                    + (f" · one owner holds {t['cluster_one_owner']} of them"
+                       if t.get("cluster_one_owner") else "")
                     if t.get("cluster_n") else None),
         "flags": ", ".join(f for f, on in
                            (("AG-VALUED?", t.get("ag_suspect")),

@@ -281,10 +281,21 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
         if len(ts) >= 3:
             acres = round(sum(x["acres"] for x in ts), 1)
             basis = sum(x.get("land_value") or 0 for x in ts)
+            # who holds the cluster? one owner behind most of it means
+            # developer inventory, not scattered distress — a different deal.
+            # Only the COUNT leaves this function; the name never does.
+            owners = {}
+            for x in ts:
+                o = str(data.get(x["apn"], {}).get("_owner") or "").strip().upper()
+                if o:
+                    owners[o] = owners.get(o, 0) + 1
+            top = max(owners.values()) if owners else 0
             for t in ts:
                 t["cluster_n"] = len(ts)
                 t["cluster_acres"] = acres
                 t["cluster_basis"] = int(basis) or None
+                if top >= 2 and top * 2 >= len(ts):
+                    t["cluster_one_owner"] = top
 
     result = {
         "_generated": date.today().isoformat(),

@@ -1304,8 +1304,14 @@ counties:
       2026-08-26 (adopted 12-19-2022, amended 12-23-2024; archived
       sources/gillespie/subdivision-regs-amd-2024-12-23.pdf): the recorded values
       (8.0 effective well floor via the amended divide-by-8, 3.0 via divide-by-3,
-      2.0 via divide-by-2) match the primary text cell for cell, including the
-      Exhibit 1 amendment doubling the well-water divisor from 4 to 8.
+      2.0 via divide-by-2) match the primary text cell for cell. CORRECTION
+      2026-08-26 (second read): Exhibit 1 amends BOTH numbers for well lots —
+      the divisor from 4 to 8 AND the stated minimum from 3 to SIX acres
+      (item 2, revising 4.1(L)(4)(d)(ii)(1)); a first read of the base text's
+      three-acre line missed that the amendment supersedes it. Exhibit 1 also
+      tightens the adjoining-owner no-plat exemption (smaller tract >= 6 ac,
+      average >= 8 ac) and caps MHRC density at 4 homes per development acre
+      under Water Code 35.019.
 
 # --------------------------------------------------------------- KENDALL -----
 # STATUS: PARTIAL. Primary document is BLOCKED to automated retrieval
@@ -1796,6 +1802,8 @@ counties:
       min_lot_acres:
         value: 3.0
         unit: acres
+        basis: minimum_average
+        absolute_floor_fraction: 0.8
         provenance:
           status: VERIFIED
           severity: BLOCKING
@@ -1814,6 +1822,8 @@ counties:
       min_lot_acres:
         value: 5.0
         unit: acres
+        basis: minimum_average
+        absolute_floor_fraction: 0.8
         provenance:
           status: VERIFIED
           severity: BLOCKING
@@ -1831,6 +1841,8 @@ counties:
       min_lot_acres:
         value: 1.0
         unit: acres
+        basis: minimum_average
+        absolute_floor_fraction: 0.8
         provenance:
           status: VERIFIED
           severity: BLOCKING
@@ -1847,6 +1859,8 @@ counties:
       min_lot_acres:
         value: 2.0
         unit: acres
+        basis: minimum_average
+        absolute_floor_fraction: 0.8
         provenance:
           status: VERIFIED
           severity: BLOCKING

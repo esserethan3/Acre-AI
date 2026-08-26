@@ -284,7 +284,21 @@ def state_floor(parcel: Parcel) -> float:
 
 def county_floor(county: dict, parcel: Parcel) -> tuple[float | None, str]:
     """Highest applicable county minimum, or None if unknown."""
+    best, src, _ = county_floor_detail(county, parcel)
+    return best, src
+
+
+def county_floor_detail(county: dict, parcel: Parcel) -> tuple[float | None, str, float | None]:
+    """(yield floor, source, smallest individual lot the binding rule permits).
+
+    The two numbers differ wherever a density divisor or an averaging rule
+    governs: Kendall well+OSSF yields 1 lot per 10 acres but will approve a
+    3-acre lot; Medina's 3-acre average admits individual lots down to 80% of
+    it. Yield math must use the first; smallest-carve feasibility the second.
+    Conflating them mispriced tracts in both directions.
+    """
     best, src = None, ""
+    best_min_lot = None
     for rule in county.get("lot_size_rules", []) or []:
         ws = rule.get("water_source")
         if ws not in ("any", parcel.water_strategy):
@@ -294,21 +308,48 @@ def county_floor(county: dict, parcel: Parcel) -> tuple[float | None, str]:
         ss = rule.get("sewer_source")
         if ss not in (None, "any", parcel.sewer_strategy):
             continue
-        # Optional Edwards-zone qualifier. Medina (adopted 2025-02-10) sets a
-        # HIGHER minimum inside the Edwards recharge/contributing zones than
-        # outside them, so a rule can be scoped to one side of that line.
-        # Without this, taking the max across rules would apply the recharge-zone
-        # floor to the whole county and understate yield everywhere else.
+        # Optional Edwards-zone qualifier, two spellings for two shapes of rule:
+        #   edwards_zone: true/false   — Medina's binary (in the zones / not)
+        #   zone: edwards_recharge | edwards_contributing | other
+        #                              — Hays' three-way (Table 10-1 prices the
+        #                                recharge and contributing zones apart)
+        # The parcel knows over_edwards_recharge (the overlay connector fills it
+        # from TCEQ's ch. 213 map) but carries no contributing-zone flag yet, so
+        # a non-recharge parcel matches BOTH the contributing and 'other' rows
+        # and the max-across-rules picks the stricter contributing floor. That
+        # overstates the floor on genuinely-outside parcels — the conservative
+        # direction, and the note names the cure (a contributing-zone field).
         ez = rule.get("edwards_zone")
         if ez is not None and bool(ez) != bool(parcel.over_edwards_recharge):
             continue
-        val = (rule.get("min_lot_acres") or {}).get("value")
+        z3 = rule.get("zone")
+        if z3 is not None:
+            recharge = bool(parcel.over_edwards_recharge)
+            applies = (recharge if z3 == "edwards_recharge" else not recharge)
+            if not applies:
+                continue
+        mla = rule.get("min_lot_acres") or {}
+        val = mla.get("value")
         if val is None:
             continue
         if best is None or val > best:
-            zone = "" if ez is None else (" Edwards zone" if ez else " outside Edwards")
+            zone = ""
+            if ez is not None:
+                zone = " Edwards zone" if ez else " outside Edwards"
+            elif z3 is not None:
+                zone = f" [{z3}]"
             best, src = val, f"{county['name']} {ws}{zone}"
-    return best, src
+            # The smallest INDIVIDUAL lot the binding rule permits. For a
+            # density-encoded rule (Kendall's 10-acres-per-lot, Gillespie's
+            # divide-by-8) that is the stated minimum, which is smaller than
+            # the yield divisor; for an average-based rule (Medina) it is a
+            # fraction of the average (no more than 20% of lots may sit below
+            # it, and none below the fraction). Falls back to the divisor
+            # itself when neither is recorded.
+            frac = mla.get("absolute_floor_fraction")
+            best_min_lot = mla.get("stated_min_lot_size") or (
+                round(val * frac, 2) if frac else val)
+    return best, src, best_min_lot
 
 
 def _same_district(spec_name: str, parcel_gcd: str) -> bool:
@@ -441,18 +482,27 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
       underwritable = using the county rule (None if county rule unknown)
     """
     sf = state_floor(parcel)
-    cf, src = county_floor(county, parcel)
+    cf, src, min_lot = county_floor_detail(county, parcel)
     ceiling = math.floor(parcel.gross_acres / sf) if sf else None
     underwritable = math.floor(parcel.gross_acres / cf) if cf else None
-    return {
+    out = {
         "state_floor_ac": sf,
         "county_floor_ac": cf,
         "county_floor_source": src,
+        # Smallest single lot the binding rule permits — a DIFFERENT number
+        # from the yield divisor wherever density caps or averaging govern
+        # (Kendall: 1 lot / 10 ac but a 3-ac lot is approvable; Gillespie:
+        # divide-by-8 but 6-ac stated minimum; Medina: 80% of the average).
+        # The one-lot-carve product prices off this, not off county_floor_ac.
+        "min_buildable_lot_ac": min_lot,
         "ceiling_lots": ceiling,
         "underwritable_lots": underwritable,
         "note": ("county minimum unknown — ceiling only, DO NOT BID"
                  if cf is None else f"binding constraint: {src} @ {cf} ac"),
     }
+    if min_lot is not None and cf is not None and min_lot < cf:
+        out["note"] += f"; smallest approvable single lot {min_lot} ac"
+    return out
 
 
 # ------------------------------------------------------------------- main ----

@@ -139,6 +139,29 @@ refinements, the play, and the honesty flags all ride into the popup. The
 merge rule everywhere: **a record makes its claim; an absent record makes
 none** — no vet file is not `CLEAR`, no refinement is not vacancy.
 
+## The buyer-facing outputs
+
+Two files turn the map layer into something a person works from; both read the
+exported geojson, so they can never disagree with what the map shows.
+
+**`etl/digest_leads.py` — the morning call sheet.** Top N gate-clear leads per
+county as `cad_local/digest.csv` (machine-sortable) and `digest.md` (readable).
+BLOCKED leads never appear — a call sheet with blocked parcels wastes the
+morning.
+
+**`etl/lead_delta.py` — what changed.** A standing list of 18,000 leads is a
+database; what a subscriber works is the delta. It diffs today's leads against
+the last snapshot (`cad_local/lead_history.json`) and writes `delta.md`: leads
+that entered the list, leads that left, and discounts that moved 5+ points
+(below that is assessment noise). Two honesty rules are built in:
+
+- **The first run makes no claims.** With no prior snapshot there is no delta,
+  and calling 18,000 standing leads "new this week" is a lie a buyer catches
+  immediately. It records the baseline and says so.
+- **"Gone" means gone from the list.** A lead leaves because it sold, because
+  the county reassessed it, or because *our own filters changed* — this pass
+  cannot tell those apart, and the report says which claim it is making.
+
 ## The license line, drawn on purpose
 
 `scored_*.geojson` exports are committed. `leads_*.geojson`, `leads.json`,

@@ -22,3 +22,7 @@ fi
 python3 platform/bulk/value_screen.py "${SCOPE[@]}"
 python3 platform/bulk/vet_leads.py "${SCOPE[@]}"
 python3 platform/etl/export_leads.py "${SCOPE[@]}"
+
+# the buyer-facing outputs read the exports, so they run county-agnostic
+python3 platform/etl/digest_leads.py
+python3 platform/etl/lead_delta.py

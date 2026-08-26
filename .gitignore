@@ -6,6 +6,8 @@ cad_local/*.json
 !cad_local/*.example.json
 cad_local/digest.csv
 cad_local/digest.md
+cad_local/delta.md
+cad_local/lead_history.json
 
 tea_ratings.json
 broadband_local.json

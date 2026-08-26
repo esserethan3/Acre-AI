@@ -1079,6 +1079,20 @@ _c = [r for r in rows_of("T", _conf_feats, 10 ** 6)
       if (r.get("tcad") or "").startswith("✓")]
 check([r["apn"] for r in _c] == ["OK"],
       "only a ✓ verdict counts as live-CAD confirmed, not a near-miss")
+
+# Refining a lead the engine would block spends someone else's server for
+# nothing; 511 Travis queries went that way when gates landed after the run.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bulk"))
+from refine_cad import vet_is_stale
+import tempfile as _tf2, time as _t2
+_d = _tf2.mkdtemp()
+_scr = os.path.join(_d, "s.json"); _vet = os.path.join(_d, "v.json")
+open(_scr, "w").write("{}"); _t2.sleep(0.01); open(_vet, "w").write("{}")
+check(not vet_is_stale(_vet, _scr), "a vet written after its screen is fresh")
+_t2.sleep(0.01); open(_scr, "w").write("{}")
+check(vet_is_stale(_vet, _scr), "a screen rewritten after the vet makes it stale")
+check(vet_is_stale(os.path.join(_d, "nope.json"), _scr),
+      "a missing vet is stale — absence is not a clean bill")
 check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
 
 # INVARIANT, and the reason the aquifer bug was possible: vet_leads scores every

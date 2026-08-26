@@ -113,6 +113,18 @@ def _query(cfg: dict, lat: float, lon: float) -> dict | None:
     return None
 
 
+def vet_is_stale(vet_path: str, screen_path: str) -> bool:
+    """Was the vet written before the screen it is supposed to describe?
+
+    A vet older than its screen cannot know about leads the screen has since
+    added, or about gates that have since started blocking. Missing files
+    count as stale: absence of a vet is not a clean bill.
+    """
+    if not (os.path.exists(vet_path) and os.path.exists(screen_path)):
+        return True
+    return os.path.getmtime(vet_path) < os.path.getmtime(screen_path)
+
+
 def refine(county: str, top: int) -> None:
     cfg = COUNTIES[county]
     with open(os.path.join(ROOT, "cad_local", f"{county}.value_screen.json"),
@@ -123,10 +135,25 @@ def refine(county: str, top: int) -> None:
     # rule the list was never built on
     bar = screen.get("_params", {}).get("ratio_max", 0.55)
     vet_path = os.path.join(ROOT, "cad_local", f"{county}.vet.json")
+    scr_path = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
     vets = {}
     if os.path.exists(vet_path):
         with open(vet_path, encoding="utf-8") as fh:
             vets = json.load(fh).get("parcels", {})
+        # Every query aimed at a parcel the engine would block is someone
+        # else's server capacity spent for nothing. 511 Travis queries went
+        # that way because the aquifer and flood gates landed AFTER the
+        # refinement ran. A stale vet cannot see today's blocks, so say so
+        # loudly rather than quietly wasting the run.
+        if vet_is_stale(vet_path, scr_path):
+            print("WARNING: the vet is OLDER than the screen. Blocked leads "
+                  "will not be skipped and queries will be wasted.\n"
+                  f"         run: python3 platform/bulk/vet_leads.py "
+                  f"--county {county}")
+    else:
+        print("WARNING: no vet on disk — every lead will be queried, including "
+              "ones the engine would block.\n"
+              f"         run: python3 platform/bulk/vet_leads.py --county {county}")
     out_path = os.path.join(ROOT, "cad_local", f"{county}.tcad_refine.json")
     done = {}
     if os.path.exists(out_path):

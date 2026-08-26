@@ -348,9 +348,40 @@ def county_floor_detail(county: dict, parcel: Parcel) -> tuple[float | None, str
     3-acre lot; Medina's 3-acre average admits individual lots down to 80% of
     it. Yield math must use the first; smallest-carve feasibility the second.
     Conflating them mispriced tracts in both directions.
+
+    A thin view over binding_lot_rule, kept at three elements because several
+    callers unpack it positionally. Anything needing more of the rule should
+    call binding_lot_rule directly rather than growing this tuple again.
     """
-    best, src = None, ""
-    best_min_lot = None
+    node, src = binding_lot_rule(county, parcel)
+    if node is None:
+        return None, "", None
+    return node["value"], src, _stated_min_lot(node)
+
+
+def _stated_min_lot(mla: dict) -> float | None:
+    """The smallest INDIVIDUAL lot the binding rule permits.
+
+    For a density-encoded rule (Kendall's 10-acres-per-lot, Gillespie's
+    divide-by-8) that is the stated minimum, which is smaller than the yield
+    divisor; for an average-based rule (Medina) it is a fraction of the average
+    (no more than 20% of lots may sit below it, and none below the fraction).
+    Falls back to the divisor itself when neither is recorded.
+    """
+    frac = mla.get("absolute_floor_fraction")
+    return mla.get("stated_min_lot_size") or (
+        round(mla["value"] * frac, 2) if frac else mla["value"])
+
+
+def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
+    """(the winning min_lot_acres node, a human source label).
+
+    One place decides WHICH rule governs a parcel. It used to be inlined in
+    county_floor_detail, and every caller that needed one more field off the
+    winning rule either grew the return tuple or re-ran the matching by hand —
+    the second being how two copies of a selection rule drift apart.
+    """
+    best_node, best, src = None, None, ""
     for rule in county.get("lot_size_rules", []) or []:
         ws = rule.get("water_source")
         if ws not in ("any", parcel.water_strategy):
@@ -390,18 +421,8 @@ def county_floor_detail(county: dict, parcel: Parcel) -> tuple[float | None, str
                 zone = " Edwards zone" if ez else " outside Edwards"
             elif z3 is not None:
                 zone = f" [{z3}]"
-            best, src = val, f"{county['name']} {ws}{zone}"
-            # The smallest INDIVIDUAL lot the binding rule permits. For a
-            # density-encoded rule (Kendall's 10-acres-per-lot, Gillespie's
-            # divide-by-8) that is the stated minimum, which is smaller than
-            # the yield divisor; for an average-based rule (Medina) it is a
-            # fraction of the average (no more than 20% of lots may sit below
-            # it, and none below the fraction). Falls back to the divisor
-            # itself when neither is recorded.
-            frac = mla.get("absolute_floor_fraction")
-            best_min_lot = mla.get("stated_min_lot_size") or (
-                round(val * frac, 2) if frac else val)
-    return best, src, best_min_lot
+            best, src, best_node = val, f"{county['name']} {ws}{zone}", mla
+    return best_node, src
 
 
 def _same_district(spec_name: str, parcel_gcd: str) -> bool:
@@ -563,7 +584,9 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
       underwritable = using the county rule (None if county rule unknown)
     """
     sf = state_floor(parcel)
-    cf, src, min_lot = county_floor_detail(county, parcel)
+    node, src = binding_lot_rule(county, parcel)
+    cf = node["value"] if node else None
+    min_lot = _stated_min_lot(node) if node else None
     # Lots sit on BUILDABLE ground. Dividing gross acreage by the county floor
     # counts lots on land inside a floodplain, which no county will plat: a
     # 218-acre Burnet lead at 47% SFHA was advertising 217 lots where 115 fit.
@@ -572,6 +595,29 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     usable = parcel.gross_acres * (1.0 - min(max(parcel.sfha_fraction, 0.0), 1.0))
     ceiling = math.floor(usable / sf) if sf else None
     underwritable = math.floor(usable / cf) if cf else None
+    basis_note = None
+    # SPLIT BASIS. Netting the floodplain out of the DIVISOR is a proxy for the
+    # physical fact that lots cannot sit in one. Where a county writes the two
+    # numbers on two different bases, the proxy double-counts. Blanco's Table
+    # 300.240 does exactly that: the lot-size column reads "(outside of Flood
+    # Plain)" while the density column reads "Ratio of Total Acres to number of
+    # lots". The county's arithmetic is then
+    #     lots = min( total acres / divisor ,  non-floodplain acres / min lot )
+    # and floor(usable / divisor) is below BOTH — conservative, but not either
+    # rule. 60 ac at 50% flood: the county permits 6 lots, this returned 5.
+    #
+    # Applied ONLY where the rule declares the split. `measured_on` is recorded
+    # on 31 other rules and has never been read by any code, so it has never
+    # been validated against behavior; switching all of them on at once to fix
+    # one county is the mistake the reverted overlay-qualifier change already
+    # made. Every rule without this field keeps today's arithmetic exactly.
+    if (node and cf and min_lot
+            and node.get("stated_min_lot_measured_on") == "net_of_floodplain"):
+        legal = math.floor(parcel.gross_acres / cf)     # the ordinance's cap
+        physical = math.floor(usable / min_lot)         # what fits off the flood
+        underwritable = min(legal, physical)
+        basis_note = (f"density cap on total acres ({legal}) vs {min_lot} ac/lot "
+                      f"outside the floodplain ({physical})")
     out = {
         "state_floor_ac": sf,
         "county_floor_ac": cf,
@@ -590,6 +636,9 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     }
     if min_lot is not None and cf is not None and min_lot < cf:
         out["note"] += f"; smallest approvable single lot {min_lot} ac"
+    if basis_note:
+        out["note"] += f"; {basis_note}"
+        out["basis_split"] = basis_note
     return out
 
 

@@ -50,6 +50,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from landspec import (load, county_floor_detail, yield_bound, Parcel,  # noqa: E402
+                      recompute_readiness,
                       PUBLIC_OWNER)
 from landoverlay import Overlays                                     # noqa: E402
 
@@ -226,7 +227,13 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
 
     # ---- pass 2: ratios + targets -----------------------------------------
     cty = next(c for c in spec["counties"] if c["name"] == county)
-    ready = bool(cty.get("completeness", {}).get("ready_to_score"))
+    # Derived from provenance, NOT from completeness.ready_to_score. The stored
+    # flag is hand-maintained and drifts: landspec's own audit prints "!!" where
+    # the two disagree, and it disagreed on Hays and Medina the day this line
+    # changed. This boolean drives the map's "County rules not yet verified —
+    # yield figures are floors, not law" caveat, so a stale True publishes lot
+    # counts as law and a stale False hides a county that is actually ready.
+    ready = recompute_readiness(cty)[0]
     out_rows, targets = {}, []
     for apn, (vpa, acres, cell, b) in rows.items():
         med, ncomp = hood_median[cell].get(b, (0, 0))

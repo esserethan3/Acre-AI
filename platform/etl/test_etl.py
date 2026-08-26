@@ -327,8 +327,23 @@ check(c_ready["name"] == "Comal" and p_ready is False, "verified spec -> real co
 c_none, p_none = s2d.county_for(SPEC, "Nowhere")
 check(p_none is True and c_none["lot_size_rules"] == [], "absent spec -> provisional")
 
-stubs = [c["name"] for c in SPEC["counties"] if not recompute_readiness(c)[0]]
-check(bool(stubs), "there is at least one stub county to exercise")
+# Every SHIPPED county is spec-ready as of 2026-08-26 — Blanco was the last
+# stub and its lot minimums are now verified against the adopted ordinance.
+# That is the goal, not a reason to stop testing the degrade path: a stub can
+# reappear the moment a rule lapses or a county is added, so the path is
+# exercised against a synthetic stub instead of hoping one exists in the spec.
+_shipped_stubs = [c["name"] for c in SPEC["counties"] if not recompute_readiness(c)[0]]
+check(not _shipped_stubs,
+      f"no shipped county is a stub (still incomplete: {_shipped_stubs})")
+_synth = {"name": "Stubville", "completeness": {}, "groundwater_districts": [],
+          "lot_size_rules": [{"water_source": "individual_well",
+                              "sewer_source": "ossf_septic",
+                              "min_lot_acres": {"value": None}}],
+          "platting": {"x": {"value": 1, "provenance": {
+              "status": "UNVERIFIED", "severity": "BLOCKING"}}}}
+check(not recompute_readiness(_synth)[0], "the synthetic stub is actually a stub")
+SPEC["counties"].append(_synth)
+stubs = ["Stubville"]
 
 # A stub WITHOUT a moratorium must still produce scored parcels.
 def has_moratorium(name):

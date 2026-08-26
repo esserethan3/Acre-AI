@@ -50,12 +50,28 @@ CHUNK = 40                                        # legal descriptions per reque
 # where it matters: no lot/block/abstract anchor at all -> the model, never a
 # guess. On real Llano data this clears ~90% where the LOT-only draft cleared 22%.
 _LOT = re.compile(
-    r"\b(PT\s+OF\s+|PART\s+OF\s+)?L(?:O?TS?|OTS?)\.?\s+"
+    r"\b(PT\s+OF\s+|PART\s+OF\s+)?L(?:O?TS?|OTS?)\.?\s+(?:(PT|PART)\s+)?"
     r"([A-Z]?\d+(?:-?[A-Z0-9]{1,4})?\b|[A-Z]\b)"      # 14, 21-B, W6006, 2040A, H
     r"((?:\s*[-&,]\s*(?:[A-Z]?\d+(?:-?[A-Z0-9]{1,4})?\b|[A-Z]\b))*)", re.I)
 _BLK = re.compile(r"\b(?:BLK|BLOCK)\.?\s+([A-Z]?\d{0,4}[A-Z]?)\b", re.I)
 _ABS = re.compile(r"\b(?:ABS(?:T|TRACT)?)\.?\s*#?\s*(\d+)", re.I)
-_ACRES = re.compile(r"\b(\d+(?:\.\d+)?)\s*AC(?:RE)?S?\b", re.I)
+# both orders occur: "10.006 ACRES" (Kendall) and "ACRES 1.94" (Medina/Blanco)
+_ACRES = re.compile(r"\b(\d+(?:\.\d+)?)\s*AC(?:RE)?S?\b|\bACRES\s+(\d+(?:\.\d+)?)", re.I)
+
+def _acres_of(text: str):
+    m = _ACRES.search(text)
+    if not m:
+        return None
+    return float(m.group(1) or m.group(2))
+
+# Abstract-prefixed survey tracts — the dominant residue in Kendall, Medina,
+# Atascosa and Blanco, four spellings of the same thing:
+#   Kendall : "A10985 - SURVEY 214 H J GRAHAM 10.006 ACRES"
+#   Medina  : "A0775 L. A. PATILLO SURVEY 91; 9.99 ACRES"
+#   Atascosa: "ABS A00839 T THOMAS SV 513 1/2,5.0 ACRES"
+#   Blanco  : "ABS A0930 SURVEY 126 H. BECKMAN,ACRES 5.14"
+_ABS_HEAD = re.compile(r"^\s*(?:ABS\.?\s+)?A(?:SF|F)?0*(\d+)\b\s*-?\s*", re.I)
+_SURVEY_NO = re.compile(r"\b(?:SURVEY|SUR|SV)[\s\-]*\(?\s*([A-Z0-9][\d/ ]{0,8})\)?", re.I)
 _UNIT = re.compile(r"\b(?:UNIT|SEC(?:TION)?|PHASE|PH)\.?\s+([A-Z0-9]{1,6})\b", re.I)
 
 # Guadalupe's CAD keys its fields with colons: "LOT: 149 BLK: ADDN: OAK
@@ -78,7 +94,7 @@ def regex_parse(legal: str) -> dict | None:
             return {"kind": "platted_lot", "subdivision": kaddn.group(1).strip().title(),
                     "lot": klot.group(1), "block": kblk.group(1) if kblk else None,
                     "abstract": None,
-                    "stated_acres": float(kac.group(1)) if kac else None,
+                    "stated_acres": _acres_of(legal),
                     "partial_interest": bool(re.search(r"PT OF|1/2 OF|OF;", legal, re.I)) or None,
                     "_how": "regex"}
         kab = re.search(r"\bABS:\s*(\d+)", legal, re.I)
@@ -88,11 +104,35 @@ def regex_parse(legal: str) -> dict | None:
             out = {"kind": "survey_tract",
                    "subdivision": None, "lot": None, "block": None,
                    "abstract": kab.group(1),
-                   "stated_acres": float(kac.group(1)) if kac else None, "_how": "regex"}
+                   "stated_acres": _acres_of(legal), "_how": "regex"}
             if ksur and len(ksur.group(1).strip()) >= 3:
                 out["survey"] = ksur.group(1).strip().title()
             return out
         return None
+    # Real County positional style: "<SUBDIVISION ... UNIT TWO>  64 5.3800 [ACRES]"
+    # — name ending in a UNIT word, then a bare lot number, then acreage.
+    # The county's OTHER positional style ("138 6 M.H. COWAN 50.61" — bare
+    # survey/abstract numbers with no labels) is genuinely ambiguous and is
+    # deliberately LEFT for the model: guessing which number is which is how
+    # bad joins are born.
+    mu = re.match(r"^\s*(.+?\bUNIT\s+\w+)\s+(\d+[A-Z]?)\s+(\d*\.\d+)", legal, re.I)
+    if mu:
+        return {"kind": "platted_lot", "subdivision": mu.group(1).strip().title(),
+                "lot": mu.group(2), "block": None, "abstract": None,
+                "stated_acres": float(mu.group(3)), "_how": "regex"}
+    # abstract-prefixed survey tract (see _ABS_HEAD above) — checked before the
+    # generic patterns because "SURVEY 214 H J GRAHAM 10.006 ACRES" contains
+    # nothing the lot/block matchers can anchor on, and the generic _ABS wants
+    # a bare "ABS 214" spelling these counties never use.
+    mh = _ABS_HEAD.match(legal)
+    if mh and (_SURVEY_NO.search(legal) or _ACRES.search(legal)):
+        sv = _SURVEY_NO.search(legal)
+        out = {"kind": "survey_tract", "subdivision": None, "lot": None,
+               "block": None, "abstract": mh.group(1),
+               "stated_acres": _acres_of(legal), "_how": "regex"}
+        if sv:
+            out["survey"] = sv.group(1).strip()
+        return out
     lot, blk, ab = _LOT.search(legal), _BLK.search(legal), _ABS.search(legal)
     ac = _ACRES.search(legal)
     # Travis (and other urban CADs) write it BACKWARDS: "LOT 19 BLK 42 MUELLER
@@ -107,14 +147,14 @@ def regex_parse(legal: str) -> dict | None:
         tail = body[tail_from:].strip(" ,.-")
         if len(tail) >= 3 and not tail.isdigit():
             out = {"kind": "platted_lot", "subdivision": tail.title(),
-                   "lot": lot2.group(2), "block": (blk2.group(1) or None) if blk2 else None,
+                   "lot": lot2.group(3), "block": (blk2.group(1) or None) if blk2 else None,
                    "abstract": ab.group(1) if ab else None,
-                   "stated_acres": float(ac.group(1)) if ac else None,
+                   "stated_acres": _acres_of(legal),
                    "_how": "regex"}
-            if lot2.group(1):
+            if lot2.group(1) or lot2.group(2):
                 out["partial_interest"] = True
-            if lot2.group(3) and lot2.group(3).strip():
-                out["lot_range"] = (lot2.group(2) + lot2.group(3)).replace(" ", "")
+            if lot2.group(4) and lot2.group(4).strip():
+                out["lot_range"] = (lot2.group(3) + lot2.group(4)).replace(" ", "")
             return out
     if lot or blk:
         anchor = min(x.start() for x in (lot, blk) if x)
@@ -122,20 +162,20 @@ def regex_parse(legal: str) -> dict | None:
         # the unit/section token belongs to the subdivision name, keep it there
         if len(head) >= 3 and not head.isdigit():
             out = {"kind": "platted_lot", "subdivision": head.title(),
-                   "lot": lot.group(2) if lot else None,
+                   "lot": lot.group(3) if lot else None,
                    "block": (blk.group(1) or None) if blk else None,
                    "abstract": ab.group(1) if ab else None,
-                   "stated_acres": float(ac.group(1)) if ac else None,
+                   "stated_acres": _acres_of(legal),
                    "_how": "regex"}
-            if lot and lot.group(1):
+            if lot and (lot.group(1) or lot.group(2)):
                 out["partial_interest"] = True
-            if lot and lot.group(3) and lot.group(3).strip():
-                out["lot_range"] = (lot.group(2) + lot.group(3)).replace(" ", "")
+            if lot and lot.group(4) and lot.group(4).strip():
+                out["lot_range"] = (lot.group(3) + lot.group(4)).replace(" ", "")
             return out
     if ab and not lot:
         return {"kind": "survey_tract", "subdivision": None, "lot": None,
                 "block": None, "abstract": ab.group(1),
-                "stated_acres": float(ac.group(1)) if ac else None, "_how": "regex"}
+                "stated_acres": _acres_of(legal), "_how": "regex"}
     return None
 
 # Owner-name ambiguity worth a model call. Entity markers are already regex

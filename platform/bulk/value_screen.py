@@ -255,9 +255,16 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             in_recharge = bool(_ov is not None and _la is not None and any(
                 "Recharge" in str(h.get("TYPE") or "")
                 for h in _ov.hits(_la, _lo, "edwards_zones")))
+            # Travis's lot rules are qualified to the Trinity/Edwards aquifer,
+            # so the floor is only theirs to set where the aquifer is.
+            over_aq = bool(_ov is not None and _la is not None and any(
+                "TRINITY" in str(h.get("AQ_NAME") or "").upper()
+                or "EDWARDS" in str(h.get("AQ_NAME") or "").upper()
+                for h in _ov.hits(_la, _lo, "aquifers")))
             p = Parcel(county=county, gross_acres=acres,
                        water_strategy="individual_well", sewer_strategy="ossf_septic",
-                       over_edwards_recharge=in_recharge)
+                       over_edwards_recharge=in_recharge,
+                       over_trinity_or_edwards=over_aq)
             floor_ac, _src, min_lot = county_floor_detail(cty, p)
             lots = int(acres // floor_ac) if floor_ac else None
             basis_val = r.get("parcel.land_value") or r.get("_mkt_value")

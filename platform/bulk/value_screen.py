@@ -444,7 +444,8 @@ def selftest() -> None:
           "yield floor turns acreage into lots and basis-per-lot")
     check(t["value_ratio"] <= 0.35, f"ratio reflects the discount ({t['value_ratio']})")
     # the screen's core contract: nothing outside the band it advertises
-    check(all(RATIO_FLOOR <= x["value_ratio"] <= 0.55 for x in res["targets"]),
+    _rmax = res["_params"]["ratio_max"]
+    check(all(RATIO_FLOOR <= x["value_ratio"] <= _rmax for x in res["targets"]),
           "every target sits inside [RATIO_FLOOR, ratio_max] — the band is the promise")
     check(all(x["area_value_pct"] >= 0.0 for x in res["targets"]),
           "area percentile is a percentile")

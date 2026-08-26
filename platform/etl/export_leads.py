@@ -57,7 +57,8 @@ def tcad_line(rec: dict | None) -> str | None:
                 + (f" ({yr})" if yr else ""))
     if s == "demoted_land_basis":
         return (f"~ vacant, but land value alone doesn't prove the discount "
-                f"(ratio {rec['land_basis_ratio']:.2f} vs 0.55 bar)")
+                f"(ratio {rec['land_basis_ratio']:.2f} vs "
+                f"{rec.get('bar', 0.55):.2f} bar)")
     return None                       # no_answer / no_land_value: no claim
 
 

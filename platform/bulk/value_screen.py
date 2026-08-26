@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""
+value_screen — find parcels priced below their neighborhood, honestly.
+
+    python3 platform/bulk/value_screen.py --county Llano
+    python3 platform/bulk/value_screen.py --all
+    python3 platform/bulk/value_screen.py --selftest
+
+THE IDEA. Anyone can sort a county by $/acre; the list is garbage because
+cheap-per-acre usually means broken — landlocked, flood-drowned, un-subdividable,
+or an ag-productivity artifact. This screen finds parcels that are cheap
+RELATIVE TO THEIR OWN NEIGHBORS IN THEIR OWN SIZE CLASS, inside neighborhoods
+the county's own values say are expensive — and then hands the survivors to the
+engine, whose verified county rules and gates are what separate "cheap because
+broken" from "cheap because nobody looked."
+
+THE ARITHMETIC, and why each piece exists:
+  * $/acre falls with size everywhere (a half-acre lot always out-prices a
+    ranch per acre), so a parcel is only ever compared to its own SIZE BAND.
+    Comparing across bands is how naive screens fill up with big tracts.
+  * "Neighborhood" is a 3x3 block of ~2 km grid cells around the parcel. The
+    local median needs at least MIN_COMPS same-band neighbors or it falls back
+    to the county band median with a lower confidence — a median of three
+    parcels is an anecdote.
+  * value_ratio = own $/acre divided by the local band median. Low is cheap.
+  * area_percentile ranks the neighborhood's overall value level within the
+    county. High percentile + low ratio is the target: cheap dirt in an
+    expensive place.
+
+WHAT IT REFUSES TO CALL A DEAL (each exclusion is counted and reported):
+  * assessed-value artifacts: 10+ acres under ~$500/ac is almost always an
+    ag-PRODUCTIVITY value, not a market opinion. Flagged, never ranked.
+  * public owners (the engine's own PUBLIC_OWNER list) — a park is not a lead.
+  * value stubs (no land value on record) and partial interests where the
+    enrichment says so.
+
+ASSESSED IS NOT ASKING. County land values lag and smooth the market; a low
+ratio here is a LEAD — a reason to pull comps and call — not a price. The
+output says so on every row, and nothing here feeds a bid directly.
+
+Output: cad_local/<County>.value_screen.json (gitignored with the rest of the
+licensed data) plus a ranked terminal report.
+"""
+
+from __future__ import annotations
+import argparse, json, math, os, sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+
+from landspec import load, county_floor, Parcel, PUBLIC_OWNER   # noqa: E402
+
+CELL = 0.02                  # ~2.2 km N-S; neighborhood is the 3x3 block
+MIN_COMPS = 8                # fewer local same-band comps -> county fallback
+AG_ARTIFACT_VPA = 500.0      # $/ac floor under which a 10+ ac value is productivity, not market
+ANY_ARTIFACT_VPA = 250.0     # under this at 2+ ac the "value" is a token, not an opinion
+RATIO_FLOOR = 0.05           # a 95%+ discount to assessment is a category error, not a deal
+
+# The legal description often CONFESSES why a parcel is cheap. Llano's first
+# screen run surfaced five "bargains": a subdivision RESERVE, two tracts marked
+# UNDERWATER, one "BELOW THE 1020" (Lake LBJ's contour), and an LCRA EASEMENT.
+# The county had them right all along — the screen must read the confession.
+_UNBUILDABLE = None
+def _unbuildable(text: str) -> bool:
+    global _UNBUILDABLE
+    if _UNBUILDABLE is None:
+        import re
+        _UNBUILDABLE = re.compile(
+            r"UNDERWATER|SUBMERGED|BELOW THE \d{3,4}|\bRESERVE\b|\bEASEMENT\b|"
+            r"COMMON AREA|GREENBELT|\bPARK\b|DRAINAGE|DETENTION|RIGHT[- ]OF[- ]WAY|"
+            r"\bROW\b|WELL SITE|LIFT STATION|\bPOA\b|\bHOA\b|AMENITY", re.I)
+    return bool(text and _UNBUILDABLE.search(text))
+BANDS = [(0.0, 0.5), (0.5, 2.0), (2.0, 10.0), (10.0, 40.0), (40.0, 160.0), (160.0, float("inf"))]
+
+
+def band_of(acres: float) -> int:
+    for i, (lo, hi) in enumerate(BANDS):
+        if lo <= acres < hi:
+            return i
+    return len(BANDS) - 1
+
+
+def band_label(i: int) -> str:
+    lo, hi = BANDS[i]
+    return f"{lo:g}–{hi:g} ac" if hi != float("inf") else f"{lo:g}+ ac"
+
+
+def _median(xs: list) -> float:
+    xs = sorted(xs)
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def screen_county(county: str, spec: dict, min_acres: float = 2.0,
+                  ratio_max: float = 0.55, area_pct_min: float = 0.70) -> dict:
+    path = os.path.join(ROOT, "cad_local", f"{county}.json")
+    with open(path, encoding="utf-8") as fh:
+        data = {k: v for k, v in json.load(fh).items()
+                if isinstance(v, dict) and not k.startswith("_")}
+    enr_path = os.path.join(ROOT, "cad_local", f"{county}.enrichment.json")
+    enrich = {}
+    if os.path.exists(enr_path):
+        with open(enr_path, encoding="utf-8") as fh:
+            enrich = json.load(fh).get("parcels", {})
+
+    # ---- pass 1: usable rows, binned --------------------------------------
+    rows = {}                                   # apn -> (vpa, acres, cell, band)
+    cells: dict[tuple, dict[int, list]] = {}    # cell -> band -> [vpa]
+    excl = {"no_value": 0, "no_centroid": 0, "ag_artifact": 0,
+            "public_owner": 0, "partial_interest": 0,
+            "encumbered_by_legal": 0, "token_value": 0}
+    # Which value is the basis? land_value when the county publishes one.
+    # Where it publishes only TOTAL market value (Travis, Williamson), market
+    # stands in for land ONLY on parcels with no recorded improvement — and
+    # both the comps and the targets are then vacant-to-vacant, at lower
+    # confidence, with the basis named on every row.
+    sample = list(data.values())[:2000]
+    lv_share = sum(1 for r in sample if r.get("parcel.land_value")) / max(len(sample), 1)
+    mkt_basis = lv_share < 0.05      # a few stray land values must not mask an all-market county
+    yb_share = sum(1 for r in sample if r.get("_year_built")) / max(len(sample), 1)
+    # market basis with no improvement evidence at all is the weakest mode this
+    # screen runs in: a vacant lot "95% under" improved neighbors is mostly
+    # measuring the houses. Say so on the county, not in a footnote.
+    improvement_blind = mkt_basis and yb_share < 0.05
+    excl["improved_mkt_basis"] = 0
+    for apn, r in data.items():
+        if mkt_basis:
+            if r.get("_year_built"):
+                excl["improved_mkt_basis"] += 1
+                continue
+            v = r.get("_mkt_value")
+        else:
+            v = r.get("parcel.land_value")
+        a = r.get("parcel.gross_acres")
+        lat, lon = r.get("location.lat"), r.get("location.lon")
+        if not v or not a or a <= 0:
+            excl["no_value"] += 1
+            continue
+        if lat is None or lon is None:
+            excl["no_centroid"] += 1
+            continue
+        owner = str(r.get("_owner") or "")
+        if owner and PUBLIC_OWNER.search(owner):
+            excl["public_owner"] += 1
+            continue
+        if (enrich.get(apn, {}).get("legal") or {}).get("partial_interest"):
+            excl["partial_interest"] += 1
+            continue
+        if _unbuildable(str(r.get("_legal") or "")):
+            excl["encumbered_by_legal"] += 1
+            continue
+        vpa = v / a
+        if a >= 2 and vpa < ANY_ARTIFACT_VPA:
+            excl["token_value"] += 1
+            continue
+        if a >= 10 and vpa < AG_ARTIFACT_VPA:
+            # a market opinion this low on this much land is not a market
+            # opinion — it is the ag-productivity schedule leaking through
+            excl["ag_artifact"] += 1
+            continue
+        cell = (int(lat / CELL), int(lon / CELL))
+        b = band_of(a)
+        rows[apn] = (vpa, a, cell, b)
+        cells.setdefault(cell, {}).setdefault(b, []).append(vpa)
+
+    county_band_median = {b: _median([vpa for c in cells.values() for vpa in c.get(b, [])] or [0])
+                          for b in range(len(BANDS))}
+
+    # neighborhood medians: 3x3 block around each populated cell
+    def hood(cell):
+        cy, cx = cell
+        return [(cy + dy, cx + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+
+    hood_median: dict[tuple, dict[int, tuple[float, int]]] = {}
+    hood_level: dict[tuple, float] = {}
+    for cell in cells:
+        merged: dict[int, list] = {}
+        allv: list = []
+        for c2 in hood(cell):
+            for b, vs in cells.get(c2, {}).items():
+                merged.setdefault(b, []).extend(vs)
+                allv.extend(vs)
+        hood_median[cell] = {b: (_median(vs), len(vs)) for b, vs in merged.items()}
+        hood_level[cell] = _median(allv)
+
+    levels = sorted(hood_level.values())
+
+    def pct_of(x: float) -> float:
+        import bisect
+        return bisect.bisect_left(levels, x) / max(len(levels) - 1, 1)
+
+    # ---- pass 2: ratios + targets -----------------------------------------
+    cty = next(c for c in spec["counties"] if c["name"] == county)
+    ready = bool(cty.get("completeness", {}).get("ready_to_score"))
+    out_rows, targets = {}, []
+    for apn, (vpa, acres, cell, b) in rows.items():
+        med, ncomp = hood_median[cell].get(b, (0, 0))
+        if ncomp >= MIN_COMPS:
+            base, conf = med, 0.75 if not mkt_basis else 0.55
+        else:
+            base, conf = county_band_median[b], 0.45 if not mkt_basis else 0.35
+        if base <= 0:
+            continue
+        ratio = vpa / base
+        area_pct = pct_of(hood_level[cell])
+        rec = {"vpa": round(vpa), "acres": acres, "band": band_label(b),
+               "value_ratio": round(ratio, 3), "area_value_pct": round(area_pct, 2),
+               "local_band_median_vpa": round(base), "local_comps": ncomp,
+               "confidence": conf}
+        out_rows[apn] = rec
+        if (acres >= min_acres and RATIO_FLOOR <= ratio <= ratio_max
+                and area_pct >= area_pct_min and ncomp >= MIN_COMPS):
+            r = data[apn]
+            p = Parcel(county=county, gross_acres=acres,
+                       water_strategy="individual_well", sewer_strategy="ossf_septic")
+            floor_ac, _src = county_floor(cty, p)
+            lots = int(acres // floor_ac) if floor_ac else None
+            basis_val = r.get("parcel.land_value") or r.get("_mkt_value")
+            basis_lot = round(basis_val / lots) if (lots and basis_val) else None
+            # Hill Country ag/wildlife schedules run roughly $100-2,500/ac.
+            # A "market" land value in that range on 5+ acres is usually the
+            # ag schedule wearing a market label — a real lead still, but the
+            # discount is against the WRONG baseline until comps prove it.
+            ag_suspect = acres >= 5 and vpa < 3000
+            targets.append({
+                "apn": apn, **rec, "ag_suspect": ag_suspect or None,
+                "value_basis": "market_total_vacant_only" if mkt_basis else "assessed_land",
+                "land_value": r.get("parcel.land_value") or r.get("_mkt_value"),
+                "discount_vs_hood": f"{(1 - ratio):.0%}",
+                "by_right_lots": lots, "assessed_basis_per_lot": basis_lot,
+                "tenure_years": r.get("ownership.tenure_years"),
+                "out_of_state": r.get("ownership.owner_out_of_state"),
+                "subdivision": (enrich.get(apn, {}).get("legal") or {}).get("subdivision"),
+                "lat": r.get("location.lat"), "lon": r.get("location.lon"),
+            })
+    targets.sort(key=lambda t: (t["value_ratio"], -t["area_value_pct"]))
+
+    result = {
+        "_generated": date.today().isoformat(),
+        "_county": county,
+        "_spec_verified": ready,
+        "_value_basis": ("assessed_land" if not mkt_basis else
+                         "market_total_improvement_blind" if improvement_blind else
+                         "market_total_vacant_only"),
+        "_note": ("Assessed-value screen: value_ratio compares a parcel's assessed "
+                  "$/acre to the median of same-size-band parcels within ~2 miles. "
+                  "A low ratio is a LEAD to pull real comps on, not a price — "
+                  "assessed values lag and smooth the market. Rules are "
+                  + ("VERIFIED for this county." if ready else
+                     "NOT yet verified for this county; yield figures are floors, not law.")),
+        "_params": {"min_acres": min_acres, "ratio_max": ratio_max,
+                    "area_pct_min": area_pct_min, "cell_deg": CELL,
+                    "min_comps": MIN_COMPS},
+        "_excluded": excl,
+        "_screened": len(rows),
+        "targets": targets,
+        "parcels": out_rows,
+    }
+    dest = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
+    with open(dest, "w", encoding="utf-8") as fh:
+        json.dump(result, fh)
+    return result
+
+
+def report(res: dict, top: int = 10) -> None:
+    c = res["_county"]
+    ex = res["_excluded"]
+    print(f"\n{c}: {res['_screened']:,} parcels screened "
+          f"(excluded: {ex['no_value']:,} no value, {ex['ag_artifact']:,} ag-artifact, "
+          f"{ex['public_owner']:,} public, {ex['encumbered_by_legal']:,} legal-encumbered, "
+          f"{ex['token_value']:,} token-value, {ex['partial_interest']:,} partial)")
+    ts = res["targets"]
+    print(f"  {len(ts):,} targets: cheap vs their own neighborhood "
+          f"(ratio <= {res['_params']['ratio_max']}) in the county's top "
+          f"{100 - int(res['_params']['area_pct_min'] * 100)}% value areas"
+          + ("" if res["_spec_verified"] else "   [rules NOT verified — floors only]")
+          + ("   [IMPROVEMENT-BLIND market basis — county publishes neither land value nor "
+             "year built; discounts partly measure the neighbors' houses. Leads only.]"
+             if res.get("_value_basis") == "market_total_improvement_blind" else ""))
+    for t in ts[:top]:
+        sub = f"  {t['subdivision']}" if t.get("subdivision") else ""
+        lots = f"{t['by_right_lots']} lots @ ${t['assessed_basis_per_lot']:,}/lot" \
+            if t.get("by_right_lots") else "yield n/a"
+        oos = " · out-of-state" if t.get("out_of_state") else ""
+        # county-wide DATE_ACQ refreshes make tiny tenures meaningless noise
+        ten = f" · held {t['tenure_years']:.0f}y" if (t.get("tenure_years") or 0) > 4 else ""
+        if t.get("ag_suspect"):
+            oos += " · AG-VALUED?"
+        print(f"    {t['apn']:<18} {t['acres']:>8.1f} ac  ${t['vpa']:>7,}/ac  "
+              f"{t['discount_vs_hood']:>4} under hood (n={t['local_comps']})  "
+              f"area p{int(t['area_value_pct'] * 100):<3} {lots}{sub}{oos}{ten}")
+
+
+def selftest() -> None:
+    """The banding and neighborhood math on a synthetic county."""
+    ok = True
+
+    def check(cond, label):
+        nonlocal ok
+        print(f"  {'ok  ' if cond else 'FAIL'}  {label}")
+        ok = ok and cond
+
+    check(band_of(0.3) == 0 and band_of(5) == 2 and band_of(2000) == 5,
+          "size bands bucket correctly")
+    check(_median([1, 2, 100]) == 2 and _median([1, 2, 3, 100]) == 2.5,
+          "median resists the outlier that IS the signal elsewhere")
+    # a cheap parcel among expensive same-band neighbors ranks; the same
+    # parcel among same-priced neighbors does not
+    spec = {"counties": [{"name": "T", "completeness": {},
+                          "lot_size_rules": [{"water_source": "individual_well",
+                                              "sewer_source": "ossf_septic",
+                                              "min_lot_acres": {"value": 2.0}}]}]}
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    global ROOT
+    old_root = ROOT
+    ROOT = tmp
+    os.makedirs(os.path.join(tmp, "cad_local"))
+    rows = {}
+    for i in range(30):                       # expensive 2-10ac neighborhood
+        rows[f"N{i}"] = {"parcel.land_value": 50_000 * 4, "parcel.gross_acres": 4.0,
+                         "location.lat": 30.0 + (i % 5) * 0.001,
+                         "location.lon": -98.0 + (i // 5) * 0.001, "_owner": "A"}
+    rows["CHEAP"] = {"parcel.land_value": 60_000, "parcel.gross_acres": 4.0,
+                     "location.lat": 30.001, "location.lon": -98.001, "_owner": "B"}
+    rows["PARK"] = {"parcel.land_value": 100, "parcel.gross_acres": 4.0,
+                    "location.lat": 30.001, "location.lon": -98.002,
+                    "_owner": "CITY OF AUSTIN"}
+    with open(os.path.join(tmp, "cad_local", "T.json"), "w") as fh:
+        json.dump(rows, fh)
+    res = screen_county("T", spec, min_acres=2, area_pct_min=0.0)
+    apns = [t["apn"] for t in res["targets"]]
+    check("CHEAP" in apns, "the underpriced parcel among rich comps is found")
+    check("PARK" not in apns, "the public owner is excluded, not ranked as a bargain")
+    t = next(t for t in res["targets"] if t["apn"] == "CHEAP")
+    check(t["by_right_lots"] == 2 and t["assessed_basis_per_lot"] == 30_000,
+          "yield floor turns acreage into lots and basis-per-lot")
+    check(t["value_ratio"] <= 0.35, f"ratio reflects the discount ({t['value_ratio']})")
+    ROOT = old_root
+    print("selftest " + ("passed" if ok else "FAILED"))
+    if not ok:
+        sys.exit(1)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--min-acres", type=float, default=2.0)
+    ap.add_argument("--ratio-max", type=float, default=0.55)
+    ap.add_argument("--area-pct-min", type=float, default=0.70)
+    ap.add_argument("--top", type=int, default=10)
+    args = ap.parse_args()
+    if args.selftest:
+        selftest()
+        return
+    spec = load(os.path.join(ROOT, "county_rules.yaml"))
+    if args.all:
+        import glob as g
+        counties = sorted(os.path.basename(p)[:-5] for p in
+                          g.glob(os.path.join(ROOT, "cad_local", "*.json"))
+                          if not any(s in p for s in (".example", ".enrichment",
+                                                      ".value_screen", ".batchmeta")))
+    else:
+        if not args.county:
+            sys.exit("--county <name>, --all, or --selftest")
+        counties = [args.county]
+    for c in counties:
+        try:
+            res = screen_county(c, spec, args.min_acres, args.ratio_max, args.area_pct_min)
+        except StopIteration:
+            print(f"\n{c}: not in county_rules.yaml — skipped")
+            continue
+        report(res, args.top)
+
+
+if __name__ == "__main__":
+    main()

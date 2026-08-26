@@ -16,6 +16,40 @@ Work the list top-down. "Done =" is the acceptance test for each item.
 
 ---
 
+## The product pivot — from rules engine to deal-flow engine
+
+The buyer insight (2026-08-26, from the operator): sophisticated land buyers
+already know the rules. The rules engine is not the product — it is the FILTER
+that makes a cheap-land screen trustworthy. What they pay for is deal flow:
+the best dirt in the high-value areas at the low prices, found before they
+found it. Phases:
+
+1. **Assessed-value mispricing screen — SHIPPED** (`platform/bulk/value_screen.py`).
+   Size-banded, neighborhood-normalized $/acre vs local comps; targets = cheap
+   parcels in a county's top-value areas. What makes it non-garbage is the
+   engine: legal-description confessions (UNDERWATER, RESERVE, EASEMENT — 33k+
+   excluded across the footprint), ag-schedule artifacts, public owners, token
+   values, and yield/basis-per-lot from the verified county floors. First run:
+   ~6,400 leads across 13 counties. Assessed is not asking — every output says
+   "lead, not price."
+2. **Real asking prices.** Licensed listing feeds (MLS/IDX where a broker
+   relationship exists; Land.com-class feeds by license, never scraping against
+   terms) joined to the same parcels: listed-below-entitled-value becomes a
+   live signal instead of an assessment inference. Expired/withdrawn listings
+   feed acquisition scoring (already a field).
+3. **Path-of-growth targeting.** The leading indicators the spec already
+   catalogues: the Comal septic-permit archive (parcel-level construction
+   signal, months ahead of CAD improvements), new plat filings from
+   commissioners-court agendas, CCN expansion applications, TxDOT lettings.
+   Score AREAS by momentum; cross the momentum surface with the mispricing
+   screen so "cheap in a place about to be expensive" outranks "cheap in a
+   place that stays cheap."
+4. **Calibration against outcomes.** Deed-transfer prices (county clerk, by
+   records access) on parcels the screen flagged vs didn't: did flagged
+   parcels transact above their assessed basis? That turns the screen from a
+   heuristic into a measured instrument — same band-coverage discipline as the
+   scoring engine.
+
 ## The current top of the list
 
 1. **Verify county ordinance specs** — Llano and Burnet first (Highland Lakes,

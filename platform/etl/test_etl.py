@@ -824,6 +824,24 @@ check("unchecked" in _fv["properties"]["vet_pending"],
 check(lead_feature(_t, 1)["properties"].get("vet") is None,
       "no vet file -> no vet claims (absence is not CLEAR)")
 
+# live TCAD refinement (Travis improvement-blind counties) rides the same rule:
+# a record makes its claim, an absent/unanswered record makes none
+from export_leads import tcad_line
+check(lead_feature(_t, 1)["properties"].get("tcad") is None,
+      "no refine file -> no TCAD claims (absence is not vacancy)")
+check(tcad_line({"status": "no_answer"}) is None,
+      "an unanswered TCAD query claims nothing either way")
+_ln = tcad_line({"status": "confirmed_vacant_cheap", "land_vpa": 4400,
+                 "land_basis_ratio": 0.41})
+check("vacant" in _ln and "0.41" in _ln, "a confirmed lead says vacant, with its ratio")
+_ln = tcad_line({"status": "demoted_improved", "tcad_imp_val": 286000,
+                 "tcad_year_imprv": 1998})
+check("improved" in _ln and "286,000" in _ln and "1998" in _ln,
+      "an improved parcel is demoted with the structure value and year")
+_ln = tcad_line({"status": "demoted_land_basis", "land_basis_ratio": 0.68})
+check("doesn't prove" in _ln and "0.68" in _ln,
+      "a near-miss stays a lead but says the land basis alone fell short")
+
 # license guard: lead artifacts are gitignored — a manifest committed while its
 # data is ignored would 404 on every fresh clone
 import subprocess

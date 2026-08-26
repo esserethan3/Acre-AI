@@ -39,7 +39,30 @@ PLAY_LABEL = {
 }
 
 
-def feature(t: dict, rank: int, vet: dict | None = None) -> dict | None:
+def tcad_line(rec: dict | None) -> str | None:
+    """Human text for a live TCAD refinement record; None means no claim.
+
+    A missing or unanswered check makes NO claim either way — absence of
+    refinement is not vacancy, exactly as absence of a vet is not CLEAR.
+    """
+    if not rec:
+        return None
+    s = rec.get("status")
+    if s == "confirmed_vacant_cheap":
+        return (f"✓ vacant, land basis alone clears the bar "
+                f"(land ${rec['land_vpa']:,}/ac, ratio {rec['land_basis_ratio']:.2f})")
+    if s == "demoted_improved":
+        yr = rec.get("tcad_year_imprv")
+        return (f"⛔ improved after all — ${rec['tcad_imp_val']:,.0f} of structures"
+                + (f" ({yr})" if yr else ""))
+    if s == "demoted_land_basis":
+        return (f"~ vacant, but land value alone doesn't prove the discount "
+                f"(ratio {rec['land_basis_ratio']:.2f} vs 0.55 bar)")
+    return None                       # no_answer / no_land_value: no claim
+
+
+def feature(t: dict, rank: int, vet: dict | None = None,
+            refine: dict | None = None) -> dict | None:
     """One lead as a map feature. Pure; unit-tested in test_etl."""
     if t.get("lat") is None or t.get("lon") is None:
         return None
@@ -73,6 +96,7 @@ def feature(t: dict, rank: int, vet: dict | None = None) -> dict | None:
         if vet.get("unknown_gates"):
             props["vet_pending"] = "unchecked: " + ", ".join(
                 g.replace("_", " ").lower() for g in vet["unknown_gates"])
+    props["tcad"] = tcad_line(refine)
     return {"type": "Feature",
             "geometry": {"type": "Point",
                          "coordinates": [round(t["lon"], 6), round(t["lat"], 6)]},
@@ -118,14 +142,18 @@ def export(county: str) -> dict | None:
         return None
     with open(src, encoding="utf-8") as fh:
         screen = json.load(fh)
-    vets = {}
+    vets, refines = {}, {}
     vet_path = os.path.join(ROOT, "cad_local", f"{county}.vet.json")
     if os.path.exists(vet_path):
         with open(vet_path, encoding="utf-8") as fh:
             vets = json.load(fh).get("parcels", {})
+    ref_path = os.path.join(ROOT, "cad_local", f"{county}.tcad_refine.json")
+    if os.path.exists(ref_path):
+        with open(ref_path, encoding="utf-8") as fh:
+            refines = json.load(fh).get("parcels", {})
     feats = []
     for i, t in enumerate(screen.get("targets", []), start=1):
-        f = feature(t, i, vets.get(t["apn"]))
+        f = feature(t, i, vets.get(t["apn"]), refines.get(t["apn"]))
         if f:
             feats.append(f)
     fc = {"type": "FeatureCollection", "features": feats}

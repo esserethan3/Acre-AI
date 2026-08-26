@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""
+refine_travis — check the improvement-blind Travis leads against TCAD, live.
+
+    python3 platform/bulk/refine_travis.py --top 200
+
+Travis's StratMap export publishes only total market value — no land value,
+no improvement value, no year built — so its value screen runs in the
+weakest, improvement-blind mode and says so. TCAD's own public parcel layer
+carries the split (land_homesite_val / land_non_homesite_val /
+imprv_*_val / F1year_imprv). This pass point-queries the TOP leads only,
+politely (one request at a time, spaced), and rewrites each checked lead:
+
+  * confirmed vacant + still cheap on a LAND basis  -> upgraded, real basis
+  * improved after all                              -> demoted, says so
+  * land basis kills the discount                   -> demoted, says so
+
+The comparison stays conservative by construction: the neighborhood median
+in the screen is a MARKET median, and land value never exceeds market — so
+a lead whose land-basis $/acre still clears the ratio bar is cheap a
+fortiori. Results land in cad_local/Travis.tcad_refine.json, are resumable
+(re-running skips checked APNs), and export_leads folds them onto the map.
+
+Source: Travis County GIS / TCAD public MapServer — the same endpoint the
+engine's CountyCadConnector already declares. Rate limit is deliberate:
+this is someone else's server and 200 careful queries beat 8,645 rude ones.
+"""
+
+from __future__ import annotations
+import argparse, json, os, ssl, sys, time, urllib.parse, urllib.request
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+URL = ("https://gis.traviscountytx.gov/server1/rest/services/"
+       "Boundaries_and_Jurisdictions/TCAD/MapServer/0/query")
+FIELDS = ("land_homesite_val,land_non_homesite_val,imprv_homesite_val,"
+          "imprv_non_homesite_val,F1year_imprv,market_value,tcad_acres")
+_CA = "/root/.ccr/ca-bundle.crt"
+DELAY_S = 0.8          # politeness floor between requests
+IMP_MIN = 10_000       # below this, an "improvement" is a shed, not a house
+
+
+def _num(v) -> float:
+    """TCAD serves numbers as strings ('12,345' included); coerce or 0."""
+    if v is None:
+        return 0.0
+    try:
+        return float(str(v).replace(",", "").replace("$", "").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def _query(lat: float, lon: float) -> dict | None:
+    params = urllib.parse.urlencode({
+        "geometry": f"{lon},{lat}", "geometryType": "esriGeometryPoint",
+        "inSR": "4326", "spatialRel": "esriSpatialRelIntersects",
+        "outFields": FIELDS, "returnGeometry": "false", "f": "json"})
+    ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
+    req = urllib.request.Request(f"{URL}?{params}",
+                                 headers={"User-Agent": "Mozilla/5.0 (acre-refine)"})
+    try:
+        with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
+            d = json.loads(r.read().decode("utf-8", "replace"))
+    except Exception:
+        return None
+    feats = d.get("features") or []
+    return feats[0].get("attributes") if feats else None
+
+
+def refine(top: int) -> None:
+    with open(os.path.join(ROOT, "cad_local", "Travis.value_screen.json"), encoding="utf-8") as fh:
+        screen = json.load(fh)
+    vet_path = os.path.join(ROOT, "cad_local", "Travis.vet.json")
+    vets = {}
+    if os.path.exists(vet_path):
+        with open(vet_path, encoding="utf-8") as fh:
+            vets = json.load(fh).get("parcels", {})
+    out_path = os.path.join(ROOT, "cad_local", "Travis.tcad_refine.json")
+    done = {}
+    if os.path.exists(out_path):
+        with open(out_path, encoding="utf-8") as fh:
+            done = json.load(fh).get("parcels", {})
+
+    # top leads by discount, CLEAR-vetted first, skipping already-checked
+    targets = [t for t in screen["targets"]
+               if vets.get(t["apn"], {}).get("verdict") != "BLOCKED"]
+    targets.sort(key=lambda t: t["value_ratio"])
+    todo = [t for t in targets if t["apn"] not in done][:top]
+    print(f"{len(done)} already checked; querying {len(todo)} of {len(targets)} clear leads")
+
+    checked = upgraded = demoted_improved = demoted_basis = misses = 0
+    t0 = time.time()
+    for t in todo:
+        a = _query(t["lat"], t["lon"])
+        time.sleep(DELAY_S)
+        checked += 1
+        if a is None:
+            misses += 1
+            done[t["apn"]] = {"status": "no_answer"}
+            continue
+        land = _num(a.get("land_homesite_val")) + _num(a.get("land_non_homesite_val"))
+        imp = _num(a.get("imprv_homesite_val")) + _num(a.get("imprv_non_homesite_val"))
+        rec = {"tcad_land_val": round(land), "tcad_imp_val": round(imp),
+               "tcad_year_imprv": int(_num(a.get("F1year_imprv"))) or None,
+               "checked": date.today().isoformat()}
+        if imp >= IMP_MIN:
+            rec["status"] = "demoted_improved"
+            demoted_improved += 1
+        elif land <= 0:
+            rec["status"] = "no_land_value"
+            misses += 1
+        else:
+            land_vpa = land / t["acres"]
+            # conservative: land-basis $/ac vs the screen's MARKET hood median
+            ratio = land_vpa / t["local_band_median_vpa"]
+            rec["land_vpa"] = round(land_vpa)
+            rec["land_basis_ratio"] = round(ratio, 3)
+            if ratio <= 0.55:
+                rec["status"] = "confirmed_vacant_cheap"
+                upgraded += 1
+            else:
+                rec["status"] = "demoted_land_basis"
+                demoted_basis += 1
+        done[t["apn"]] = rec
+        if checked % 25 == 0:
+            print(f"  {checked}/{len(todo)}  +{upgraded} confirmed  "
+                  f"-{demoted_improved} improved  -{demoted_basis} basis  "
+                  f"({time.time()-t0:.0f}s)")
+
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump({"_generated": date.today().isoformat(),
+                   "_source": "Travis County GIS / TCAD public MapServer (live point queries)",
+                   "_note": ("Land/improvement split for top Travis leads. "
+                             "confirmed_vacant_cheap = no improvement >= $10k AND the "
+                             "LAND value alone still clears the discount bar against the "
+                             "market-basis neighborhood median — cheap a fortiori."),
+                   "parcels": done}, fh)
+    print(f"done: {checked} queried, {upgraded} confirmed vacant+cheap, "
+          f"{demoted_improved} improved, {demoted_basis} lost on land basis, "
+          f"{misses} no answer -> {out_path}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--top", type=int, default=200)
+    args = ap.parse_args()
+    refine(args.top)

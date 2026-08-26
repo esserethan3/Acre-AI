@@ -121,7 +121,11 @@ def convert(gdb: str, county: str) -> dict:
                    or str(p.get("PROP_ID") or "").strip())
             if not apn:
                 continue
-            rec = {"_owner": p.get("OWNER_NAME"), "_situs": p.get("SITUS_ADDR")}
+            # _legal rides along for platform/etl/enrich_legal.py — the legal
+            # description is the only column that says which PLAT a lot came
+            # from, and 86.8% of parcels statewide carry one.
+            rec = {"_owner": p.get("OWNER_NAME"), "_situs": p.get("SITUS_ADDR"),
+                   "_legal": p.get("LEGAL_DESC")}
             acres = p.get("GIS_AREA") or p.get("LEGAL_AREA")
             if isinstance(acres, (int, float)) and acres > 0:
                 rec["parcel.gross_acres"] = round(float(acres), 3)

@@ -293,7 +293,11 @@ check(len({_nobasis(a) for a in (12, 40, 100, 400, 1000)}) == 1,
 # ---- score_row: spec county vs provisional county ---------------------------
 print("score_row")
 spec_rec = s2d.score_row(SPEC, row, "develop_and_sell_lots")
-prov_row = row_from_rec("Llano", "L-1", REC)     # Llano has no verified spec -> provisional
+# Llano GRADUATED on 2026-08-26 — it scores on a verified spec now, so it can
+# no longer play the provisional example. Mason (adjacent, genuinely absent
+# from county_rules.yaml) takes the role. If Mason ever gains a spec entry,
+# this test will fail again the same way, and that will again be progress.
+prov_row = row_from_rec("Mason", "M-1", REC)
 prov_rec = s2d.score_row(SPEC, prov_row, "develop_and_sell_lots")
 
 check(0 <= spec_rec["score"] <= 100, f"spec score in range ({spec_rec['score']})")
@@ -765,6 +769,27 @@ if os.path.exists(mf):
         check(ok, f"{item['key']}: {item['count']} features, geometry + rank present")
 else:
     print("published datasets — none yet (run etl/export_scored.py)")
+
+# ---- legal-description enrichment (regex layer only; no API in tests) -------
+print()
+print("enrich_legal regex layer")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from enrich_legal import regex_parse, _OWNER_AMBIG   # noqa: E402
+
+r = regex_parse("KINGSLAND ESTATES UNIT 2, LOT 14, BLK 3")
+check(r and r["kind"] == "platted_lot" and r["subdivision"] == "Kingsland Estates Unit 2"
+      and r["lot"] == "14" and r["block"] == "3",
+      "a clean platted-lot string parses fully")
+r = regex_parse("ABS 401 SURVEY J SMITH, 92.50 ACRES")
+check(r and r["kind"] == "survey_tract" and r["abstract"] == "401"
+      and r["stated_acres"] == 92.5,
+      "a survey/abstract tract parses with acreage")
+check(regex_parse("PT OF TR 7-B IRR SHAPE SEE VOL 812 PG 44") is None,
+      "an ambiguous string is left for the model, not half-parsed")
+check(bool(_OWNER_AMBIG.search("ESTATE OF R GARCIA, HEIRS UNKNOWN")),
+      "estate/heirs names route to classification (feeds SENSITIVE quarantine)")
+check(not _OWNER_AMBIG.search("SMITH JOHN"),
+      "a plain personal name costs no model call")
 
 print()
 if _fails:

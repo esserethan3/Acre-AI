@@ -88,13 +88,21 @@ def _query(cfg: dict, lat: float, lon: float) -> dict | None:
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
     req = urllib.request.Request(f"{cfg['url']}?{params}",
                                  headers={"User-Agent": "Mozilla/5.0 (acre-refine)"})
-    try:
-        with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
-            d = json.loads(r.read().decode("utf-8", "replace"))
-    except Exception:
-        return None
-    feats = d.get("features") or []
-    return feats[0].get("attributes") if feats else None
+    # These services reset connections under sustained polling. A single
+    # attempt turned 188 Williamson leads into permanent "no_answer" records
+    # that the resumable path then skipped forever — a transient network
+    # blip became a data gap. Retry with backoff before giving up.
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
+                d = json.loads(r.read().decode("utf-8", "replace"))
+            feats = d.get("features") or []
+            return feats[0].get("attributes") if feats else None
+        except Exception:
+            if attempt == 2:
+                return None
+            time.sleep(1.5 * (attempt + 1))
+    return None
 
 
 def refine(county: str, top: int) -> None:
@@ -121,7 +129,11 @@ def refine(county: str, top: int) -> None:
     targets = [t for t in screen["targets"]
                if vets.get(t["apn"], {}).get("verdict") != "BLOCKED"]
     targets.sort(key=lambda t: t["value_ratio"])
-    todo = [t for t in targets if t["apn"] not in done][:top]
+    # A recorded no_answer is a FAILURE, not a finding: re-running must retry
+    # it rather than treat it as settled. Real verdicts stay skipped.
+    retryable = {a for a, r in done.items() if r.get("status") == "no_answer"}
+    todo = [t for t in targets
+            if t["apn"] not in done or t["apn"] in retryable][:top]
     print(f"{len(done)} already checked; querying {len(todo)} of {len(targets)} clear leads")
 
     checked = upgraded = demoted_improved = demoted_basis = misses = 0

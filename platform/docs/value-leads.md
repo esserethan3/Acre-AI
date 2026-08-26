@@ -160,9 +160,21 @@ the house rate climbing:
 28 of the 34 confirmations were in the top 400. Sweeping linearly past that
 spends someone else's server capacity re-proving a settled point.
 
-**The two improvement-blind counties are not equally unreliable.** Williamson's
-first 120 leads came back 28% confirmed against Travis's 6.3% — worth knowing
-before deciding which list to work.
+**The two improvement-blind counties are not equally unreliable**, and the
+difference is structural rather than a matter of degree. Williamson's full
+935-lead run:
+
+| rank band | confirmed | carries a house |
+|---|---|---|
+| 0–299 | 24.5% | 46% |
+| 300–599 | 28.0% | 42% |
+| 600–899 | 23.4% | 47% |
+| 900–1199 | 15.3% | 55% |
+
+Overall **30% confirmed vacant and still cheap** (282 of 935), and the rate
+does *not* collapse with rank the way Travis's does. Travis is worth its top
+few hundred; Williamson's list is workable end to end. Those are different
+products and should be worked differently.
 
 ## Assemblage and motivation
 

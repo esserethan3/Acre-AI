@@ -466,6 +466,13 @@ counties:
       live_feed:
         url: "https://www.swtcgcd.org/"
         parser_id: swtcgcd_drought_v1
+        note: >
+          Re-probed 2026-08-26: 302 redirect to an empty body through this
+          egress; bcragd.org and medinagwcd.org still sit behind the
+          one-moment-please JS challenge; comaltrinitygcd.org,
+          guadalupecountygcd.org and hillcountryuwcd.org do not answer at
+          all. No parser change possible from here — the verified spec
+          values keep governing, as designed.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
 
@@ -1920,7 +1927,17 @@ counties:
     - district_name: "Evergreen Underground Water Conservation District"
       district_type: gcd_ch36
       coverage: countywide
-      live_feed: { url: "https://www.evergreenuwcd.org/", parser_id: evergreen_v1 }
+      live_feed:
+        url: "https://www.evergreenuwcd.org/"
+        parser_id: evergreen_v1
+        note: >
+          Re-probed 2026-08-26: the site now serves static HTML (the earlier
+          JS-rendering is gone), but NO drought stage, DCP status, or
+          restriction declaration is published anywhere on it — homepage and
+          /conservation/ both checked. There is nothing to poll; the parser
+          stays unregistered because a feed that reads "no stage found" as
+          "no restrictions" would be a lie. Cure: an official status page or
+          a phone check recorded as a dated spec value.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
     - district_name: "Edwards Aquifer Authority"

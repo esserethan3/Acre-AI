@@ -39,6 +39,8 @@ platform/
 │   ├── glo_energy_bulk.py    # download whole GLO lease layers
 │   ├── build_tx_map.py       # GLO dumps + parcel slices → app/tx/ (see
 │   │                         #  docs/texas-map.md)
+│   ├── smoke_app.py          # headless Chromium: does the map actually render?
+│   ├── explain_parcel.py     # why this parcel is a lead — or why it is not
 │   ├── tx_geom.py            # stdlib GeoJSON simplify/thin — no GDAL, no shapely
 │   └── test_tx_map.py        # offline tests for the above
 ├── scaffold/                 # Designed, not wired — deliberately NOT auto-run

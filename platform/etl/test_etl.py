@@ -842,6 +842,15 @@ _ln = tcad_line({"status": "demoted_land_basis", "land_basis_ratio": 0.68})
 check("doesn't prove" in _ln and "0.68" in _ln,
       "a near-miss stays a lead but says the land basis alone fell short")
 
+# the manifest is shared state: a one-county refresh upserts, never truncates
+from export_leads import merge_manifest
+_old = [{"key": "leads_a", "count": 1}, {"key": "leads_b", "count": 2}]
+_new = [{"key": "leads_b", "count": 9}]
+_mg = merge_manifest(_old, _new)
+check(len(_mg) == 2 and {e["key"]: e["count"] for e in _mg} == {"leads_a": 1, "leads_b": 9},
+      "single-county refresh updates its entry and keeps the others")
+check(merge_manifest([], _new) == _new, "first export bootstraps an empty manifest")
+
 # license guard: lead artifacts are gitignored — a manifest committed while its
 # data is ignored would 404 on every fresh clone
 import subprocess

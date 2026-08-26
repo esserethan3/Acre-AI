@@ -135,6 +135,17 @@ def manifest_entry(county: str, screen: dict, count: int) -> dict:
     }
 
 
+def merge_manifest(existing: list, entries: list) -> list:
+    """Upsert freshly exported entries into the stored manifest, by key.
+
+    A one-county refresh must not truncate the other counties' entries —
+    the manifest is shared state, not this run's output. Pure; unit-tested.
+    """
+    merged = {e["key"]: e for e in existing}
+    merged.update({e["key"]: e for e in entries})
+    return sorted(merged.values(), key=lambda e: e["key"])
+
+
 def export(county: str) -> dict | None:
     src = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
     if not os.path.exists(src):
@@ -179,10 +190,20 @@ def main() -> None:
         sys.exit("--county <name> or --all")
     entries = [e for c in counties if (e := export(c))]
     man = os.path.join(APP, "leads.json")
+    # upsert by key: a one-county refresh must not truncate the manifest
+    existing = []
+    if os.path.exists(man):
+        try:
+            with open(man, encoding="utf-8") as fh:
+                existing = json.load(fh)
+        except (json.JSONDecodeError, OSError):
+            existing = []
+    out = merge_manifest(existing, entries)
     with open(man, "w", encoding="utf-8") as fh:
-        json.dump(entries, fh, indent=1)
-    print(f"wrote {man}: {len(entries)} lead dataset(s), "
-          f"{sum(e['count'] for e in entries):,} leads, {date.today().isoformat()}")
+        json.dump(out, fh, indent=1)
+    print(f"wrote {man}: {len(out)} lead dataset(s) "
+          f"({len(entries)} refreshed), "
+          f"{sum(e['count'] for e in out):,} leads, {date.today().isoformat()}")
 
 
 if __name__ == "__main__":

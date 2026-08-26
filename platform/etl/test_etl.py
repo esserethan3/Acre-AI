@@ -899,6 +899,15 @@ check(len(_mg) == 2 and {e["key"]: e["count"] for e in _mg} == {"leads_a": 1, "l
       "single-county refresh updates its entry and keeps the others")
 check(merge_manifest([], _new) == _new, "first export bootstraps an empty manifest")
 
+# assemblage: cluster facts ride into the popup; a lone lead makes no claim
+_tc = {**_t, "cluster_n": 4, "cluster_acres": 21.5, "cluster_basis": 88000}
+_fc = lead_feature(_tc, 1)
+check("4 leads" in _fc["properties"]["cluster"] and "21.5 ac" in _fc["properties"]["cluster"]
+      and "$88,000" in _fc["properties"]["cluster"],
+      "a cluster lead announces the assemblage: count, acres, basis")
+check(lead_feature(_t, 1)["properties"].get("cluster") is None,
+      "a lone lead claims no assemblage")
+
 # license guard: lead artifacts are gitignored — a manifest committed while its
 # data is ignored would 404 on every fresh clone
 import subprocess

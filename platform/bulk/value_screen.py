@@ -268,6 +268,24 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             })
     targets.sort(key=lambda t: (t["value_ratio"], -t["area_value_pct"]))
 
+    # Assemblage: several leads in the SAME subdivision are one negotiation
+    # and one development, not N separate finds. Tag every member of a
+    # 3+ lead cluster with the cluster's size and combined footprint — the
+    # subdivision name bounds the geography, so no distance test is needed.
+    by_sub = {}
+    for t in targets:
+        sub = (t.get("subdivision") or "").strip().upper()
+        if sub:
+            by_sub.setdefault(sub, []).append(t)
+    for ts in by_sub.values():
+        if len(ts) >= 3:
+            acres = round(sum(x["acres"] for x in ts), 1)
+            basis = sum(x.get("land_value") or 0 for x in ts)
+            for t in ts:
+                t["cluster_n"] = len(ts)
+                t["cluster_acres"] = acres
+                t["cluster_basis"] = int(basis) or None
+
     result = {
         "_generated": date.today().isoformat(),
         "_county": county,

@@ -1051,6 +1051,14 @@ _feats = [
 _rw = rows_of("Testville", _feats, 15)
 check([r["apn"] for r in _rw] == ["B", "C"],
       "the digest keeps CLEAR and unvetted leads, never BLOCKED ones")
+_imp = [{"geometry": {"coordinates": [-98.0, 30.0]},
+         "properties": {"rank": 1, "apn": "H", "score": 94.0, "acres": 5,
+                        "tcad": "⛔ improved after all — $286,000 of structures (1998)"}},
+        {"geometry": {"coordinates": [-98.0, 30.0]},
+         "properties": {"rank": 2, "apn": "V", "score": 90.0, "acres": 5,
+                        "tcad": "✓ vacant, land basis alone clears the bar"}}]
+check([r["apn"] for r in rows_of("T", _imp, 15)] == ["V"],
+      "a lead TCAD found improved is off the call sheet — a house is not a land discount")
 check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
 check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
 

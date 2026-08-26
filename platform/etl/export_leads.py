@@ -142,7 +142,12 @@ def manifest_entry(county: str, screen: dict, count: int) -> dict:
     if basis == "market_total_improvement_blind":
         note += (" CAVEAT: this county publishes neither land value nor year built; "
                  "discounts are measured against total market values and partly "
-                 "reflect the neighbors' houses.")
+                 "reflect the neighbors' houses. Measured against the appraisal "
+                 "district's live records on 2,000 Travis leads: 15% of the "
+                 "deepest-discount 400 carry real structures, rising to 47% by "
+                 "rank 2,000, and only 1.6% overall are confirmed vacant AND "
+                 "still cheap on a land basis. Treat unrefined leads here as "
+                 "candidates for checking, not findings.")
     if not verified:
         note += " County rules not yet verified — yield figures are floors, not law."
     return {

@@ -13,7 +13,13 @@ truth) and writes two gitignored files next to the rest of the derived data:
     cad_local/digest.md     top slice per county, readable over coffee
 
 Only CLEAR-vetted leads make the digest — a call sheet with blocked parcels
-on it wastes the morning. Every honesty artifact rides along: vet unknowns,
+on it wastes the morning. Leads the live TCAD check found to be IMPROVED are
+dropped for the same reason: the appraisal district's own record says there
+is a house on it, so the "discount" is measuring the neighbours' land against
+this parcel's buildings. Measured on Travis, where the screen runs
+improvement-blind, the share carrying real structures climbs from 15% among
+the deepest-discount leads to 47% by rank 2,000 — which is exactly the failure
+mode the improvement-blind caveat warns about, now quantified. Every honesty artifact rides along: vet unknowns,
 TCAD live verdicts, assemblage lines, the improvement-blind caveat. Owner
 names are not in the geojson, so they cannot be here either.
 """
@@ -36,6 +42,9 @@ def rows_of(county: str, feats: list, top: int) -> list[dict]:
     for f in feats:
         p = f["properties"]
         if p.get("vet") == "BLOCKED":
+            continue
+        # TCAD says a house stands on it; that is not a land discount
+        if (p.get("tcad") or "").startswith("⛔"):
             continue
         lon, lat = f["geometry"]["coordinates"]
         out.append({**{c: p.get(c) for c in COLS if c not in ("county", "lat", "lon")},

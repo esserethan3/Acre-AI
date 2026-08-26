@@ -970,6 +970,26 @@ check([r["apn"] for r in _rw] == ["B", "C"],
 check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
 check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
 
+# The Travis aquifer floor keys on the AQUIFER, not the Edwards recharge zone.
+# A Trinity parcel outside that zone used to read False and the gate never
+# fired, reporting CLEAR on a parcel the county blocks. Pin the gate itself.
+from landspec import run_gates, Parcel as _P
+_travis = next(c for c in SPEC["counties"] if c["name"] == "Travis")
+def _floor_fires(aq_names, acres):
+    p = _P(county="Travis", gross_acres=acres, water_strategy="individual_well",
+           sewer_strategy="ossf_septic",
+           over_trinity_or_edwards=any("TRINITY" in n or "EDWARDS" in n for n in aq_names))
+    return any(g.gate_id == "TRAVIS_AQUIFER_LOT_FLOOR" and not g.passed
+               for g in run_gates(SPEC, _travis, p))
+check(_floor_fires(["TRINITY"], 3.0),
+      "Travis 5-ac well floor fires over the TRINITY aquifer alone")
+check(_floor_fires(["EDWARDS", "TRINITY"], 3.0),
+      "... and over Edwards+Trinity")
+check(not _floor_fires([], 3.0),
+      "... and does NOT fire where no aquifer polygon covers the parcel")
+check(not _floor_fires(["TRINITY"], 40.0),
+      "... and does not fire on acreage that clears the 5-ac floor")
+
 # lead_delta: the change report a subscriber actually works from
 from lead_delta import diff_leads
 _prev = {"A": 80.0, "B": 70.0, "C": 60.0, "D": 55.0}

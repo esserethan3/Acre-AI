@@ -75,6 +75,17 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                 gcd = "NONE"
         recharge = bool(lat is not None and "edwards_zones" in layers and any(
             "Recharge" in str(h.get("TYPE") or "") for h in ov.hits(lat, lon, "edwards_zones")))
+        # The aquifer itself, not the Edwards recharge zone standing in for it.
+        # Travis's 5-ac well floor keys on "over Trinity OR Edwards", and a
+        # parcel over the TRINITY outside the Edwards recharge zone is exactly
+        # the case the stand-in got wrong — it read False and the gate never
+        # fired, reporting CLEAR on a parcel the county floor blocks.
+        aquifer = None
+        if lat is not None and "aquifers" in layers:
+            aq_names = {str(h.get("AQ_NAME") or "").upper()
+                        for h in ov.hits(lat, lon, "aquifers")}
+            aq_names.discard("")
+            aquifer = sorted(aq_names) or None
         lcra = bool(lat is not None and "lcra_wqz" in layers
                     and ov.hits(lat, lon, "lcra_wqz"))
 
@@ -86,7 +97,9 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                    gross_acres=t["acres"],
                    water_strategy="individual_well", sewer_strategy="ossf_septic",
                    over_edwards_recharge=recharge,
-                   over_trinity_or_edwards=recharge,   # conservative floor; aquifer layer refines later
+                   over_trinity_or_edwards=(any("TRINITY" in n or "EDWARDS" in n
+                                                for n in (aquifer or []))
+                                            if aquifer is not None else recharge),
                    gcd=gcd,
                    within_lcra_water_quality_zone=lcra,
                    land_value=r.get("parcel.land_value") or r.get("_mkt_value"),
@@ -102,6 +115,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             "unknown_gates": unknown,
             "gcd": gcd,
             "edwards_recharge": recharge or None,
+            "aquifer": aquifer,
             "lcra_zone": lcra or None,
         }
         out[apn] = {k: v for k, v in out[apn].items() if v is not None}

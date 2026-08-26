@@ -812,6 +812,28 @@ check(r and r["kind"] == "platted_lot" and r["subdivision"].startswith("A 100"),
 r = regex_parse("ABC ACRES LOT 12, 1.5 ACRES")
 check(r and "lot_range" not in r and r["stated_acres"] == 1.5,
       "the integer half of an acreage never joins a lot range")
+r = regex_parse("G E CO 380 2.525")                                 # Gillespie
+check(r and r["kind"] == "survey_tract" and r["survey"] == "380"
+      and r["stated_acres"] == 2.525,
+      "Gillespie: German Emigration Co grant with bare acreage")
+r = regex_parse("ABS A0694 S B TURNER 19, -M/H ONLY HOMESITE-")
+check(r and r["kind"] == "survey_tract" and r["survey"] == "19",
+      "Gillespie: grantee name then bare survey number")
+r = regex_parse("HI LINE POINT TR 4  7.800 AC")                     # Llano
+check(r and r["kind"] == "platted_lot" and r["lot"] == "4"
+      and r["subdivision"] == "Hi Line Point",
+      "Llano: subdivision tract (TR) files like a lot")
+check(regex_parse("PT OF TR 7-B IRR SHAPE SEE VOL 812 PG 44") is None,
+      "an opening PT OF TR still goes to the model, not a fake subdivision")
+r = regex_parse("LOT:  213  BLK:  LAKE RIDGE VILLAGE 1  0.5580 AC.")  # Guadalupe
+check(r and r["subdivision"] == "Lake Ridge Village 1" and r["block"] is None,
+      "Guadalupe no-ADDN: an empty BLK: never eats the subdivision name")
+r = regex_parse("LOT:  PT OF 113, PT OF 114, PT OF 115 & PT OF 116   THE FALLS @ MARTINDALE  13.0830 AC.")
+check(r and r["lot"] == "113" and r["partial_interest"]
+      and r["subdivision"] == "The Falls @ Martindale",
+      "Guadalupe no-ADDN: PT OF lots — lot is the number, not the word PT")
+r = regex_parse("HILLSIDE ESTATES UNIT 2   LOT17  2.50 ACS")
+check(r and r["lot"] == "17", "a glued LOT17 still parses")
 check(bool(_OWNER_AMBIG.search("ESTATE OF R GARCIA, HEIRS UNKNOWN")),
       "estate/heirs names route to classification (feeds SENSITIVE quarantine)")
 check(not _OWNER_AMBIG.search("SMITH JOHN"),

@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""
+digest_leads — the morning call sheet: top leads per county, one file.
+
+    python3 platform/etl/digest_leads.py            # top 15 per county
+    python3 platform/etl/digest_leads.py --top 25
+
+Buyers work from spreadsheets, not map popups. This reads the exported
+leads_*.geojson (so it shows EXACTLY what the map shows — one source of
+truth) and writes two gitignored files next to the rest of the derived data:
+
+    cad_local/digest.csv    every column, machine-sortable
+    cad_local/digest.md     top slice per county, readable over coffee
+
+Only CLEAR-vetted leads make the digest — a call sheet with blocked parcels
+on it wastes the morning. Every honesty artifact rides along: vet unknowns,
+TCAD live verdicts, assemblage lines, the improvement-blind caveat. Owner
+names are not in the geojson, so they cannot be here either.
+"""
+
+from __future__ import annotations
+import argparse, csv, glob, json, os
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+APP = os.path.join(ROOT, "platform", "app")
+
+COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
+        "basis_per_lot", "vet", "vet_pending", "tcad", "cluster", "held",
+        "flags", "legal", "district", "lat", "lon"]
+
+
+def rows_of(county: str, feats: list, top: int) -> list[dict]:
+    """Top CLEAR leads as flat dicts. Pure; unit-tested."""
+    out = []
+    for f in feats:
+        p = f["properties"]
+        if p.get("vet") == "BLOCKED":
+            continue
+        lon, lat = f["geometry"]["coordinates"]
+        out.append({**{c: p.get(c) for c in COLS if c not in ("county", "lat", "lon")},
+                    "county": county, "lat": lat, "lon": lon})
+        if len(out) >= top:
+            break
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--top", type=int, default=15)
+    args = ap.parse_args()
+
+    man_path = os.path.join(APP, "leads.json")
+    if not os.path.exists(man_path):
+        raise SystemExit("no app/leads.json — run refresh_leads.sh first")
+    with open(man_path, encoding="utf-8") as fh:
+        manifest = {e["key"]: e for e in json.load(fh)}
+
+    all_rows = []
+    for src in sorted(glob.glob(os.path.join(APP, "leads_*.geojson"))):
+        key = os.path.basename(src)[:-8]
+        entry = manifest.get(key)
+        county = entry["county"] if entry else key.split("_", 1)[1].title()
+        with open(src, encoding="utf-8") as fh:
+            feats = json.load(fh)["features"]     # already rank-ordered
+        all_rows.append((county, entry, rows_of(county, feats, args.top)))
+
+    csv_path = os.path.join(ROOT, "cad_local", "digest.csv")
+    with open(csv_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS)
+        w.writeheader()
+        for _, _, rows in all_rows:
+            w.writerows(rows)
+
+    md_path = os.path.join(ROOT, "cad_local", "digest.md")
+    with open(md_path, "w", encoding="utf-8") as fh:
+        fh.write(f"# Acre-AI lead digest — {date.today().isoformat()}\n\n"
+                 f"Top {args.top} gate-clear leads per county, deepest discount "
+                 f"first. Assessed is not asking: every row is a lead to pull "
+                 f"comps on, not a price. Derived data — do not redistribute.\n")
+        for county, entry, rows in all_rows:
+            fh.write(f"\n## {county} ({len(rows)} shown)\n\n")
+            if entry and "improvement" in entry.get("note", ""):
+                fh.write("> improvement-blind market basis — discounts partly "
+                         "reflect the neighbors' houses; lean on the TCAD column\n\n")
+            fh.write("| # | APN | ac | $/ac | disc | play | vet | TCAD / notes |\n"
+                     "|--:|-----|---:|-----:|-----:|------|-----|--------------|\n")
+            for r in rows:
+                notes = " · ".join(x for x in (r.get("tcad"), r.get("cluster"),
+                                               r.get("flags")) if x)
+                fh.write(f"| {r['rank']} | {r['apn']} | {r['acres']:g} "
+                         f"| {r['vpa'] or ''} | {r['score']:g}% "
+                         f"| {(r['play'] or '').split(' (')[0]} "
+                         f"| {r['vet'] or '—'} | {notes[:110]} |\n")
+    n = sum(len(r) for _, _, r in all_rows)
+    print(f"digest: {n} leads across {len(all_rows)} counties -> "
+          f"{os.path.basename(csv_path)} + {os.path.basename(md_path)}")
+
+
+if __name__ == "__main__":
+    main()

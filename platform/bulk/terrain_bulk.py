@@ -98,6 +98,37 @@ def pull_sfha(bbox: tuple, verbose: bool = True) -> list:
     return polys
 
 
+def pull_panels(bbox: tuple) -> list:
+    """Every FIRM panel polygon in the box — i.e. WHERE FEMA HAS MAPPED.
+
+    Without this, "no SFHA polygon here" and "FEMA never mapped here" are the
+    same answer, and the second one silently becomes sfha_fraction = 0.0: a
+    measurement we did not make, feeding a gate that then passes. Measured on
+    real counties: only 250 of Real's 473 leads and 67 of Gillespie's 240 sit
+    inside any panel, against 473 of 473 in Llano. Recording those as dry would
+    have cleared ~400 leads on evidence that does not exist.
+    """
+    xmin, ymin, xmax, ymax = bbox
+    polys, offset = [], 0
+    while True:
+        d = _http_get_json(FemaNfhlConnector.QUERY.replace("/28/query", "/3/query"), {
+            "geometry": f"{xmin},{ymin},{xmax},{ymax}",
+            "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+            "spatialRel": "esriSpatialRelIntersects", "where": "1=1",
+            "outFields": "OBJECTID", "orderByFields": "OBJECTID",
+            "returnGeometry": "true", "outSR": "4326",
+            "maxAllowableOffset": "0.0005", "geometryPrecision": "5", "f": "json",
+            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90)
+        feats = (d or {}).get("features")
+        if feats is None:
+            raise SystemExit(f"FEMA FIRM panels unreachable at offset {offset} — "
+                             "aborting rather than guessing at map coverage")
+        polys += [f["geometry"]["rings"] for f in feats if f.get("geometry")]
+        if len(feats) < PAGE:
+            return polys
+        offset += PAGE
+
+
 class FloodIndex:
     """Grid-bucketed polygon index, keyed by each polygon's bounding box."""
 
@@ -116,6 +147,15 @@ class FloodIndex:
             for i in range(int(min(xs) / cell), int(max(xs) / cell) + 1):
                 for j in range(int(min(ys) / cell), int(max(ys) / cell) + 1):
                     self.grid.setdefault((i, j), []).append((box, rings))
+
+    def covers(self, lon: float, lat: float) -> bool:
+        """Is this point inside any indexed polygon? Used for FIRM coverage."""
+        cand = self.grid.get((int(lon / self.cell), int(lat / self.cell)))
+        if not cand:
+            return False
+        near = [rings for (x0, y0, x1, y1), rings in cand
+                if x0 <= lon <= x1 and y0 <= lat <= y1]
+        return bool(near) and _inside_any(lon, lat, near)
 
     def fraction(self, rings: list | None, lon: float, lat: float,
                  acres: float | None) -> float | None:
@@ -405,6 +445,16 @@ def main():
             with open(cache, "w") as fh:
                 json.dump(polys, fh)
         idx = FloodIndex(polys)
+        pcache = os.path.join(os.path.dirname(cad), f".firm_{args.county}.json")
+        if os.path.exists(pcache):
+            with open(pcache) as fh:
+                panels = json.load(fh)
+        else:
+            panels = pull_panels(county_bbox(data))
+            with open(pcache, "w") as fh:
+                json.dump(panels, fh)
+        pidx = FloodIndex(panels)
+        print(f"FIRM panels (mapped area): {len(panels):,}")
         # Same scope rule as slope: a full county is ~20 minutes of pure
         # point-in-polygon and the product only shows the leads.
         scope = data
@@ -417,9 +467,16 @@ def main():
                 lead_apns = [t["apn"] for t in json.load(fh).get("targets", [])]
             scope = {a: data[a] for a in lead_apns if a in data}
             print(f"leads: {len(scope):,} of {parcels:,} parcels")
-        vals, clipped = [], 0
+        vals, clipped, unmapped = [], 0, 0
         for apn, rec in scope.items():
             if not isinstance(rec, dict) or rec.get("location.lon") is None:
+                continue
+            # Outside every FIRM panel there is no measurement to make. Leave
+            # the field ABSENT so the gate reports UNKNOWN rather than passing
+            # on a zero nobody measured.
+            if not pidx.covers(rec["location.lon"], rec["location.lat"]):
+                unmapped += 1
+                rec.pop("parcel.sfha_fraction", None)
                 continue
             fr = idx.fraction(rec.get("rings"), rec["location.lon"], rec["location.lat"],
                               rec.get("parcel.gross_acres"))
@@ -429,7 +486,8 @@ def main():
                 if rec.get("rings"):
                     clipped += 1
         vals.sort()
-        print(f"\n{args.county} flood: {len(vals):,} parcels")
+        print(f"\n{args.county} flood: {len(vals):,} parcels measured, "
+              f"{unmapped:,} outside FEMA's mapped area (left UNKNOWN)")
         print(f"  clipped to the actual polygon : {clipped:,} ({100*clipped/max(len(vals),1):.0f}%)")
         print(f"  any floodplain at all         : {sum(1 for v in vals if v > 0):,}")
         print(f"  over 60% (terminal gate)      : {sum(1 for v in vals if v > 0.60):,}")

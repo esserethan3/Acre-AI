@@ -119,13 +119,16 @@ _LEAD = {
     "terrain": "21% slope — steep (earthwork)",
     "flood": "42% in FEMA floodplain",
     "access": "2.9 km to nearest mapped road — access unverified",
+    "stale": "Hays Trinity GCD permit status not confirmed for 36d "
+             "(was refusing new permits when last seen)",
 }
 _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "unchecked", "Cow Creek", "Hill Country", "land basis alone",
               "7 leads in this subdivision", "31 yrs", "AG-VALUED?",
               "$1,234/ac", "$15,425", "6 @ $2,570/lot", "SMOKE-1",
               "steep (earthwork)", "42% in FEMA floodplain",
-              "2.9 km to nearest mapped road"]
+              "2.9 km to nearest mapped road",
+              "not confirmed for 36d"]
 
 
 def _popup_checks(chrome: str) -> None:

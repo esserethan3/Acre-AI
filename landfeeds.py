@@ -443,7 +443,11 @@ def apply_overlay(spec: dict, state: dict | None = None, max_age_days: int = 14)
         # current-reduction widget (0.9), and score_water then emitted
         # confidence 1.00 for both. How well a source is read is part of what
         # the reading says, so it travels with it.
+        # kind travels with the reading: this is a CONDITION, not a rule, so
+        # when it later ages out it starves the moratorium gate rather than
+        # declaring the county's ordinance unknown.
         prov = {"status": "VERIFIED", "severity": "BLOCKING",
+                "kind": "live_condition",
                 "source_type": "primary_agency", "source_url": rd["source_url"],
                 "as_of": rd["as_of"], "ttl_days": 7,
                 "feed_confidence": rd.get("confidence"),

@@ -101,6 +101,44 @@ def is_stale(prov: dict) -> bool:
     return a > prov.get("ttl_days", DEFAULT_TTL)
 
 
+# A provenance block that describes a LIVE CONDITION — today's drought stage,
+# today's permit moratorium — rather than a RULE. The distinction is not
+# cosmetic. Both go stale, but staleness means opposite things:
+#
+#   a stale RULE      -> we do not know this county's ordinance well enough
+#                        to make any claim. SPEC_INCOMPLETE, correctly.
+#   a stale CONDITION -> we know the rule; we have lost sight of the current
+#                        reading. That is one gate going UNKNOWN, not the
+#                        county's regulations becoming unknown.
+#
+# Conflating them cost 741 Hays leads: the Hays Trinity district put its
+# drought page behind a bot challenge, the reading aged past its 30-day TTL,
+# and every Hays lead came back BLOCKED with the reason "4 blocking issue(s)"
+# — a buyer reading that would conclude Hays has no usable subdivision rules.
+LIVE_CONDITION = "live_condition"
+
+
+def is_live_condition(prov: dict, path: str = "") -> bool:
+    """True for a reading of a current condition rather than a rule.
+
+    Two ways to be one, and the first is structural: anything under a
+    `live_feed` node IS a live reading by construction — that is what the node
+    is for — so it needs no annotation and cannot drift out of one. Everything
+    else says so explicitly with `kind: live_condition`, which is how a county
+    gate whose whole subject is today's drought stage declares itself.
+    """
+    return prov.get("kind") == LIVE_CONDITION or ".live_feed." in path
+
+
+def stale_live_conditions(county: dict) -> list[str]:
+    """Paths whose LIVE reading has aged out. Not spec incompleteness — these
+    starve the gate that reads them, and that gate says so per parcel."""
+    return [f"{path} ({age_days(prov)}d)"
+            for path, prov in walk_provenance(county)
+            if is_live_condition(prov, path) and prov.get("status") == "VERIFIED"
+            and is_stale(prov)]
+
+
 def days_left(prov: dict) -> int | None:
     """Days until this fact passes its TTL; negative once it already has.
 
@@ -158,8 +196,11 @@ def recompute_readiness(county: dict) -> tuple[bool, list[str]]:
         if prov.get("severity") != "BLOCKING":
             continue
         if prov.get("status") == "UNVERIFIED":
+            # never verified is a spec gap whatever the fact describes
             reasons.append(f"UNVERIFIED::{path}")
         elif is_stale(prov):
+            if is_live_condition(prov, path):
+                continue      # -> stale_live_conditions(); starves ONE gate
             reasons.append(f"STALE::{path} ({age_days(prov)}d)")
     # a null lot-size minimum is disqualifying regardless of provenance wording
     for i, rule in enumerate(county.get("lot_size_rules", []) or []):
@@ -279,6 +320,11 @@ class GateResult:
     passed: bool
     reason: str = ""
     curable: bool | None = None
+    # The gate could not run: its input was missing or had aged out. `passed`
+    # stays False so any caller that has never heard of this flag still fails
+    # closed; a three-valued caller reads it and reports UNKNOWN instead of
+    # asserting a block it cannot support.
+    starved: bool = False
 
 
 def state_floor(parcel: Parcel) -> float:
@@ -397,11 +443,40 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     # None (no overlay built, no coordinates) the old county-wide behavior
     # stands, because unknown must fail closed, not open.
     moratorium = False
+    groundwater = parcel.water_strategy in ("individual_well", "centralized_groundwater")
     for gcd in county.get("groundwater_districts", []) or []:
         feed = gcd.get("live_feed") or {}
-        npm = (feed.get("new_permit_moratorium") or {}).get("value")
-        if npm and parcel.water_strategy in ("individual_well", "centralized_groundwater"):
-            if parcel.gcd is not None and not _same_district(gcd["district_name"], parcel.gcd):
+        npm_node = feed.get("new_permit_moratorium") or {}
+        npm = npm_node.get("value")
+        # `district_name` is not universally present — some entries are
+        # coverage notes — and this is now evaluated for every district, not
+        # only the ones already known to declare a moratorium.
+        dname = gcd.get("district_name") or ""
+        reaches = not (parcel.gcd is not None and dname
+                       and not _same_district(dname, parcel.gcd))
+        # A reading past its TTL is not a reading. Answering "not issuing
+        # permits" from a page last seen 36 days ago states as fact something
+        # nobody has checked in over a month; answering "issuing permits" from
+        # the same silence is worse. The gate says it does not know, and the
+        # parcel carries that as an unknown rather than a verdict.
+        if groundwater and reaches and is_stale(npm_node.get("provenance") or {}):
+            moratorium = True
+            # Carry the LAST KNOWN reading into the reason. "Unknown" alone is
+            # a downgrade from the block it replaces: a district that was
+            # refusing permits five weeks ago is not the same unknown as one
+            # that was issuing them, and the buyer is entitled to that
+            # difference while the source is unreachable.
+            was = ("was refusing new permits" if npm
+                   else "was issuing permits" if npm is False
+                   else "never read")
+            out.append(GateResult(
+                "GCD_PERMIT_MORATORIUM", False,
+                f"{dname or 'groundwater district'} permit status not confirmed "
+                f"for {age_days(npm_node['provenance'])}d ({was} when last seen)",
+                curable=True, starved=True))
+            continue
+        if npm and groundwater:
+            if not reaches:
                 out.append(GateResult(
                     "GCD_PERMIT_MORATORIUM", True,
                     f"{gcd['district_name']} moratorium does not reach this parcel "

@@ -131,6 +131,12 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         if vet.get("unknown_gates"):
             props["vet_pending"] = "unchecked: " + ", ".join(
                 g.replace("_", " ").lower() for g in vet["unknown_gates"])
+        # A gate starved because its source went dark is not the same unchecked
+        # as one that never had an input. It gets its own row with the last
+        # reading and its age, because a lead that WAS blocked five weeks ago
+        # must not quietly become an ordinary clear one.
+        if vet.get("stale_reads"):
+            props["stale"] = "; ".join(vet["stale_reads"])
     props["tcad"] = tcad_line(refine)
     return {"type": "Feature",
             "geometry": {"type": "Point",

@@ -47,6 +47,12 @@ from landoverlay import Overlays                                 # noqa: E402
 # Frontage is never in CAD attributes, so the access gates are starved always.
 INPUT_STARVED = {"NO_LEGAL_ACCESS", "COMAL_ACCESS_FROM_MAINTAINED_ROAD"}
 
+# Two more ways a gate can be starved, neither of them a fixed name:
+# FLOODPLAIN_DOMINANT below (per parcel, where FEMA never mapped), and any
+# gate the ENGINE marks starved because its own live input aged out — the
+# permit moratorium when a district's page has gone unreadable for longer
+# than the reading's TTL. Those arrive on the GateResult, not from a set here.
+#
 # FLOODPLAIN_DOMINANT is starved only where the flood pass has not run. Once
 # bulk/terrain_bulk.py --flood --leads writes parcel.sfha_fraction, the gate has
 # a real input and must be allowed to BLOCK — which is the whole point of
@@ -147,14 +153,24 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         starved = set(INPUT_STARVED)
         if sfha is None:                      # no measurement -> no verdict
             starved.add(FLOOD_GATE)
+        # The engine can also declare a gate starved on the spot — a live
+        # reading past its TTL is the case: the gate knows its own input aged
+        # out, and that is not something this pass could infer from a name.
+        starved |= {g.gate_id for g in results if g.starved}
         failed = [g for g in results if not g.passed and g.gate_id not in starved]
         unknown = sorted({g.gate_id for g in results if g.gate_id in starved})
+        # A gate starved by a name in INPUT_STARVED has nothing to say beyond
+        # its name. One starved by an input that AGED OUT does: what the
+        # reading was when it was last seen, and how long ago. Dropping that
+        # turns a stale block into a silent clearance.
+        stale_reads = [g.reason for g in results if g.starved and g.reason]
         verdict = "BLOCKED" if failed else "CLEAR"
         verdicts[verdict] += 1
         out[apn] = {
             "verdict": verdict,
             "blocked_by": [{"gate": g.gate_id, "why": g.reason} for g in failed] or None,
             "unknown_gates": unknown,
+            "stale_reads": stale_reads or None,
             "assumed_water": ("individual well + septic — a parcel on a water "
                               "CCN would face a different floor"
                               if any(g.gate_id in WATER_ASSUMED for g in failed)

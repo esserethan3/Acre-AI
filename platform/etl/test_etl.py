@@ -969,6 +969,19 @@ check(_terrain_class(2.9) == "flat" and _terrain_class(9.0) == "hilly"
       and _terrain_class(21.3) == "steep",
       "terrain labels are landscore's bands, not a second copy")
 
+# A gate starved because its SOURCE went dark is not the same unchecked as one
+# that never had an input, and the difference has to survive to the popup: 188
+# Hays leads were blocked on HTGCD's moratorium until its page went behind a
+# challenge, and they must not quietly become ordinary clear leads.
+_fs = lead_feature(_t, 1, {**_v, "stale_reads": [
+    "Hays Trinity Groundwater Conservation District permit status not "
+    "confirmed for 36d (was refusing new permits when last seen)"]})
+check("36d" in _fs["properties"]["stale"]
+      and "refusing new permits" in _fs["properties"]["stale"],
+      "a lead whose live source went dark says so, with the last reading and its age")
+check(lead_feature(_t, 1, _v)["properties"].get("stale") is None,
+      "a lead with no stale reading carries no stale row")
+
 _fp = lead_feature(_t, 1, {**_v, "pgma": "Hill Country"})
 check(_fp["properties"]["pgma"].startswith("Hill Country")
       and "groundwater stress" in _fp["properties"]["pgma"],

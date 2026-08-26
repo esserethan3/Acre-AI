@@ -110,6 +110,51 @@ mapped. So:
   well + septic (the CCN connector is live, this pass is local), and for five
   gates that assumption *is* the verdict, so those blocks say so
 
+### A stale reading is not an incomplete county
+
+The largest single correction this pipeline has made to itself. Hays Trinity
+GCD put its drought page behind a bot challenge; the moratorium reading aged
+past its 30-day TTL; and **all 741 Hays value leads came back BLOCKED with the
+reason "4 blocking issue(s)"**. A buyer reading that would conclude Hays has no
+usable subdivision rules. What had actually happened was one webpage going
+unreadable.
+
+Two separate faults, both of the same shape — *a gate fed by the wrong input*:
+
+1. `SPEC_INCOMPLETE` counted a stale **condition** as an incomplete **spec**.
+   Those mean opposite things. A stale rule says we do not know the county's
+   ordinance well enough to make any claim. A stale condition says we know the
+   rule perfectly and have lost sight of today's reading — one gate going
+   unknown, not the county's regulations. Provenance now carries
+   `kind: live_condition` (and anything under a `live_feed` node is one by
+   construction, so it cannot drift out of the category), and readiness skips
+   those. A stale *rule* still blocks; an `UNVERIFIED` live reading still
+   blocks, because never-confirmed is a spec gap whatever it describes.
+2. Worse, the moratorium gate went on **asserting the stale value** — telling
+   188 buyers "HTGCD is not issuing permits" as fact, from a page nobody had
+   read in five weeks. A reading past its TTL is not a reading. The gate now
+   returns `starved=True` with `passed` still `False`, so any caller that has
+   never heard of the flag fails closed exactly as before, and a three-valued
+   caller reports UNKNOWN.
+
+Unknown alone would have been its own downgrade — a district that was refusing
+permits five weeks ago is not the same unknown as one that was issuing them —
+so the gate carries the last reading and its age, and the popup and call sheet
+show it: *"Hays Trinity GCD permit status not confirmed for 36d (was refusing
+new permits when last seen)."*
+
+Result: Hays goes from **0 clear / 741 blocked** to **676 clear / 65 blocked**
+(the 65 are real, measured floodplain), with the 188 parcels actually inside
+HTGCD carrying the unknown. No other county moved.
+
+One thing found on the way: `county_rules.yaml` had a note promising that a
+null live reading was "checked separately at scoring time via the
+`RUNTIME_DATA_MISSING` gate." **No such gate was ever written.** An earlier fix
+had downgraded that one node's severity to silence the symptom and nothing
+picked up the slack. Per-gate starvation is that check, done at the gate that
+reads the data — a general "runtime data missing" gate cannot say which
+decision it spoils.
+
 Two signals ride along regardless of verdict:
 
 - **Aquifer** — Travis's 5-acre well floor asks "over Trinity or Edwards?",

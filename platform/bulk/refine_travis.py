@@ -70,6 +70,10 @@ def _query(lat: float, lon: float) -> dict | None:
 def refine(top: int) -> None:
     with open(os.path.join(ROOT, "cad_local", "Travis.value_screen.json"), encoding="utf-8") as fh:
         screen = json.load(fh)
+    # the bar is the screen's, not a constant: refining against 0.55 while the
+    # screen ran at some other ratio_max would confirm or demote leads by a
+    # rule the list was never built on
+    bar = screen.get("_params", {}).get("ratio_max", 0.55)
     vet_path = os.path.join(ROOT, "cad_local", "Travis.vet.json")
     vets = {}
     if os.path.exists(vet_path):
@@ -115,7 +119,8 @@ def refine(top: int) -> None:
             ratio = land_vpa / t["local_band_median_vpa"]
             rec["land_vpa"] = round(land_vpa)
             rec["land_basis_ratio"] = round(ratio, 3)
-            if ratio <= 0.55:
+            rec["bar"] = bar
+            if ratio <= bar:
                 rec["status"] = "confirmed_vacant_cheap"
                 upgraded += 1
             else:
@@ -134,6 +139,7 @@ def refine(top: int) -> None:
                              "confirmed_vacant_cheap = no improvement >= $10k AND the "
                              "LAND value alone still clears the discount bar against the "
                              "market-basis neighborhood median — cheap a fortiori."),
+                   "_bar": bar,
                    "parcels": done}, fh)
     print(f"done: {checked} queried, {upgraded} confirmed vacant+cheap, "
           f"{demoted_improved} improved, {demoted_basis} lost on land basis, "

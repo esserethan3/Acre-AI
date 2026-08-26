@@ -973,6 +973,10 @@ check("improved" in _ln and "286,000" in _ln and "1998" in _ln,
 _ln = tcad_line({"status": "demoted_land_basis", "land_basis_ratio": 0.68})
 check("doesn't prove" in _ln and "0.68" in _ln,
       "a near-miss stays a lead but says the land basis alone fell short")
+check("0.55 bar" in _ln, "... against the default bar when none was recorded")
+_lb = tcad_line({"status": "demoted_land_basis", "land_basis_ratio": 0.80, "bar": 0.70})
+check("0.70 bar" in _lb,
+      "the refinement reports the bar it ACTUALLY applied, not a constant")
 
 # the manifest is shared state: a one-county refresh upserts, never truncates
 from export_leads import merge_manifest

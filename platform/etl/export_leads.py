@@ -104,6 +104,8 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["vet"] = vet.get("verdict")
         if vet.get("blocked_by"):
             props["vet_why"] = "; ".join(b["why"] or b["gate"] for b in vet["blocked_by"])
+            if vet.get("assumed_water"):
+                props["vet_why"] += f" (assumes {vet['assumed_water']})"
         if vet.get("gcd") and vet["gcd"] != "NONE":
             props["district"] = vet["gcd"].title()
         # "clear so far" is a different claim from "clear" — the popup says which

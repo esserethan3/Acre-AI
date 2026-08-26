@@ -72,7 +72,10 @@ ran in rather than pretending they are the same:
 Each lead is classified against the verified county spec (`county_rules.yaml`):
 
 - **subdivide** — big enough to split by right; lot count and assessed basis
-  per lot ride along. The lot count respects the **Edwards zone**, which
+  per lot ride along. The count is computed on **buildable** acreage: where
+  the flood pass has measured an SFHA share, that land leaves the pool, because
+  no county plats lots inside a floodplain. It also respects the **Edwards
+  zone**, which
   changes the governing rule in Hays and Medina — computing it without the
   zone reported more lots than the county allows, and the map now flags a
   recharge-zone parcel so the lower count explains itself

@@ -1101,6 +1101,25 @@ _flood_fails = any(g.gate_id == _FG and not g.passed
                    for g in _lspec.run_gates(SPEC, next(c for c in SPEC["counties"]
                                                         if c["name"] == "Llano"), _drowned))
 check(_flood_fails, "a measured 95% SFHA parcel fails the flood gate")
+# Lots sit on buildable ground: a measured floodplain takes land out of the
+# pool. Unmeasured flood defaults to 0.0, so the arithmetic is unchanged for
+# any caller that has not run the terrain pass.
+from landspec import yield_bound as _yb
+_burnet = next(c for c in SPEC["counties"] if c["name"] == "Burnet")
+_dry = _yb(SPEC, _burnet, _lspec.Parcel(county="Burnet", gross_acres=217.8))
+_wet = _yb(SPEC, _burnet, _lspec.Parcel(county="Burnet", gross_acres=217.8,
+                                        sfha_fraction=0.47))
+check(_wet["underwritable_lots"] < _dry["underwritable_lots"],
+      f"47% floodplain cuts the lot count ({_dry['underwritable_lots']} -> "
+      f"{_wet['underwritable_lots']})")
+check(abs(_wet["usable_acres"] - 217.8 * 0.53) < 0.1,
+      "usable acreage is gross less the measured floodplain share")
+check(_dry["usable_acres"] == 217.8,
+      "no flood measurement leaves the arithmetic exactly as it was")
+_all_wet = _yb(SPEC, _burnet, _lspec.Parcel(county="Burnet", gross_acres=50.0,
+                                            sfha_fraction=1.0))
+check(_all_wet["underwritable_lots"] == 0,
+      "a parcel entirely inside the floodplain yields no lots")
 check(_FG not in _STARVED,
       "FLOODPLAIN_DOMINANT is no longer starved globally — it has a real input")
 

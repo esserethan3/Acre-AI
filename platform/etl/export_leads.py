@@ -112,6 +112,11 @@ def feature(t: dict, rank: int, vet: dict | None = None,
                 props["vet_why"] += f" (assumes {vet['assumed_water']})"
         if vet.get("gcd") and vet["gcd"] != "NONE":
             props["district"] = vet["gcd"].title()
+        if vet.get("terrain"):
+            props["terrain"] = (f"{vet['slope_pct']:.0f}% slope — {vet['terrain']}"
+                                + (" (earthwork)" if vet["terrain"] in ("hilly", "steep") else ""))
+        if vet.get("sfha_fraction"):
+            props["flood"] = f"{vet['sfha_fraction'] * 100:.0f}% in FEMA floodplain"
         if vet.get("pgma"):
             props["pgma"] = f"{vet['pgma']} — designated groundwater stress"
 

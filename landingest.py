@@ -954,7 +954,7 @@ class OverlayConnector(Connector):
 
         if "gcd" in names:
             hits = ov.hits(ref.lat, ref.lon, "gcd")
-            dist = [str(h.get("DISTNAME") or h.get("SHORTNAM") or "") for h in hits]
+            dist = [str(h.get("DISTNAME") or h.get("SHORTNAM") or "").strip() for h in hits]
             dist = [d for d in dist if d]
             if dist:
                 ch36 = [d for d in dist if "AUTHORITY" not in d.upper()]

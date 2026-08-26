@@ -27,6 +27,19 @@ of times) and packed ~40 per request. Batch API halves token rates; effort
 "low" keeps thinking spend proportionate to an extraction task. --dry-run
 prints the exact request count and a cost estimate before anything is sent.
 
+DO NOT USE stated_acres TO VALIDATE CAD ACREAGE. Measured 2026-08-26 across
+7,863 leads whose legal states an acreage: 32.7% disagree with the CAD acreage
+by 25% or more, and 1,610 by 3x or more. Three causes were found and fixed —
+mobile-home label digits read as acreage ("LABEL NTA1864810 ... ACRES 3.96"),
+figures the deed SUBTRACTS ("LOT 1 * LESS N .005AC"), and multi-component
+descriptions where no single figure is the total. What remains is composite
+descriptions without an ampersand ("LOT 19 GLENLAKE PHS 1 ABS 165 SUR 542
+COLE J P ACR .005" — a platted lot plus a sliver out of a survey), which
+cannot be told from a genuine total like "LOT PT OUTLOT 26 (AB 495 SUR 14),
+3.0 ACRES" without reading the plat. stated_acres is DESCRIPTIVE METADATA —
+useful for identifying a tract, worthless as a measurement. parcel.gross_acres
+from the geometry remains the only acreage the pipeline computes with.
+
 Input : cad_local/<County>.json produced by txgio_pull.py (carries _legal/_owner)
 Output: cad_local/<County>.enrichment.json — keyed by APN, join-ready
 """
@@ -66,11 +79,32 @@ _ABS = re.compile(r"\b(?:ABS(?:T|TRACT)?)\.?\s*#?\s*(\d+)", re.I)
 # both orders occur: "10.006 ACRES" (Kendall) and "ACRES 1.94" (Medina/Blanco);
 # Gillespie writes bare-point integers ("5. ACRES") and Travis bare-point
 # fractions (".1040 AC" — the lookbehind keeps that from reading as 1,040 ac)
-_ACRES = re.compile(r"(?<![\d.])(\d*\.?\d+)\.?\s*AC(?:RE)?S?\b|\bACR(?:ES)?\s+(\d*\.?\d+)", re.I)
+# The number must not be glued to letters: Medina writes mobile-home labels as
+# "LABEL NTA1864810 ... ACRES 3.96", and reading the label as "1864810 ACRES"
+# claimed a 1.8-million-acre lot. Hence the letter in the lookbehind.
+_ACRES = re.compile(r"(?<![A-Za-z0-9.])(\d*\.?\d+)\.?\s*AC(?:RE)?S?\b"
+                    r"|\bACR(?:ES)?\s+(\d*\.?\d+)", re.I)
+# An acreage the deed SUBTRACTS is not the parcel's acreage: "LOT 1 * LESS N
+# .005AC" is a lot minus a strip, not a 0.005-acre lot.
+_SUBTRACTED = re.compile(r"\b(?:LESS|SAVE|EXCEPT|EXC)\b[^,;]{0,20}$", re.I)
 
 def _acres_of(text: str):
-    m = _ACRES.search(text)
-    if m:
+    # A COMPOSITE description enumerates components, not a total: "LOT 15
+    # GLENLAKE PHS 1 & ABS 165 SUR 542 COLE J P ACR .004" is a platted lot PLUS
+    # a 0.004-acre sliver out of a survey, and "LOT 204A & .009 AC OF LOT 202 &
+    # 1.504 ACR OF LOT 203" is three pieces. Reading the first figure as the
+    # parcel's acreage produced 6,000x errors against the CAD acreage. Where the
+    # description does not state ONE total, the honest answer is None.
+    hits = [m for m in _ACRES.finditer(text)
+            if not _SUBTRACTED.search(text[:m.start()])]
+    if len(hits) > 1:
+        return None                       # several components, no stated total
+    for m in hits:
+        # a figure joined by "&" is being ADDED to something else, so it is a
+        # component too, however lonely it looks
+        if re.search(r"&\s*$|\bAND\s+$", text[:m.start()]) or re.search(
+                r"&[^&]{0,40}$", text[:m.start()]):
+            return None
         return float(m.group(1) or m.group(2))
     # Atascosa ends many strings with bare acreage and no keyword at all:
     # "NATASCOSA COLONY FARMS LOT PT OF 14 & 15 86.07". Only a trailing,

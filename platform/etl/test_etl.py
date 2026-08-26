@@ -931,6 +931,26 @@ check(_fv["properties"]["vet"] == "BLOCKED" and "5.0 ac/lot" in _fv["properties"
       "a blocked vet rides onto the map with its reason")
 check("unchecked" in _fv["properties"]["vet_pending"],
       "CLEAR-so-far is labeled as pending, not silently clear")
+_ft = lead_feature(_t, 1, {**_v, "slope_pct": 21.3, "terrain": "steep"})
+check(_ft["properties"]["terrain"] == "21% slope — steep (earthwork)",
+      "steep ground says so, and flags the earthwork cost")
+_ft = lead_feature(_t, 1, {**_v, "slope_pct": 2.1, "terrain": "flat"})
+check(_ft["properties"]["terrain"] == "2% slope — flat",
+      "flat ground carries no earthwork warning")
+check(lead_feature(_t, 1, _v)["properties"].get("terrain") is None,
+      "unsampled slope claims nothing")
+_ff = lead_feature(_t, 1, {**_v, "sfha_fraction": 0.42})
+check(_ff["properties"]["flood"] == "42% in FEMA floodplain",
+      "a measured floodplain share reaches the popup")
+check(lead_feature(_t, 1, _v)["properties"].get("flood") is None,
+      "an unmapped parcel shows no flood figure — absence is not dry")
+# the label must come from the engine's own bands, or the map and the cost
+# model can disagree about the same parcel
+from landscore import _terrain_class
+check(_terrain_class(2.9) == "flat" and _terrain_class(9.0) == "hilly"
+      and _terrain_class(21.3) == "steep",
+      "terrain labels are landscore's bands, not a second copy")
+
 _fp = lead_feature(_t, 1, {**_v, "pgma": "Hill Country"})
 check(_fp["properties"]["pgma"].startswith("Hill Country")
       and "groundwater stress" in _fp["properties"]["pgma"],

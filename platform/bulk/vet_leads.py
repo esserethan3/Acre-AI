@@ -39,6 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from landspec import load, run_gates, Parcel, Ownership          # noqa: E402
+from landscore import _terrain_class                             # noqa: E402
 from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
 
@@ -122,9 +123,11 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                         owner_out_of_state=r.get("ownership.owner_out_of_state"),
                         owner_is_entity=r.get("ownership.owner_is_entity"))
         sfha = r.get("parcel.sfha_fraction")
+        slope = r.get("parcel.avg_slope_pct")
         p = Parcel(county=county,
                    gross_acres=t["acres"],
                    sfha_fraction=sfha if sfha is not None else 0.0,
+                   avg_slope_pct=slope,
                    water_strategy="individual_well", sewer_strategy="ossf_septic",
                    over_edwards_recharge=recharge,
                    over_trinity_or_edwards=(any("TRINITY" in n or "EDWARDS" in n
@@ -154,6 +157,10 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             "gcd": gcd,
             "edwards_recharge": recharge or None,
             "sfha_fraction": sfha,
+            # the band comes from landscore, not restated here: it is what
+            # landcost prices earthwork on, and two copies would drift
+            "slope_pct": slope,
+            "terrain": _terrain_class(slope) if slope is not None else None,
             "aquifer": aquifer,
             "lcra_zone": lcra or None,
             "pgma": pgma,

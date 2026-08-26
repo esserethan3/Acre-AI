@@ -116,11 +116,14 @@ _LEAD = {
     "tcad": "vacant, land basis alone clears the bar (ratio 0.41)",
     "cluster": "7 leads in this subdivision — 61.2 ac combined",
     "held": "31 yrs", "flags": "AG-VALUED?, Edwards recharge zone",
+    "terrain": "21% slope — steep (earthwork)",
+    "flood": "42% in FEMA floodplain",
 }
 _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "unchecked", "Cow Creek", "Hill Country", "land basis alone",
               "7 leads in this subdivision", "31 yrs", "AG-VALUED?",
-              "$1,234/ac", "$15,425", "6 @ $2,570/lot", "SMOKE-1"]
+              "$1,234/ac", "$15,425", "6 @ $2,570/lot", "SMOKE-1",
+              "steep (earthwork)", "42% in FEMA floodplain"]
 
 
 def _popup_checks(chrome: str) -> None:

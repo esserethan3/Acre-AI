@@ -25,10 +25,17 @@ platform/
 │   ├── load_cad_local.py     # cad_local/*.json  → parcels
 │   ├── score_to_db.py        # parcels → engine → parcel_scores
 │   ├── export_scored.py      # parcels ⨝ parcel_scores → GeoJSON + manifest
+│   ├── export_leads.py       # value-screen leads → GeoJSON + manifest
+│   │                         #  (docs/value-leads.md; outputs gitignored)
+│   ├── stratmap_convert.py   # StratMap ZIP → cad_local/*.json, no GDAL
+│   ├── enrich_legal.py       # LEGAL_DESC/owner → structure (regex + Batch API)
 │   ├── import_deep_scan.py   # a deep-scan shortlist → GeoJSON + manifest
 │   └── test_etl.py           # offline unit tests (no DB, no network)
 ├── bulk/                     # County-scale precompute (the bulk pass can't
 │   ├── census_growth_batch.py#  make per-parcel calls: ~4 calls + local join)
+│   ├── value_screen.py       # the mispricing screen (docs/value-leads.md)
+│   ├── vet_leads.py          # leads → engine gates, local-only, 3-valued
+│   ├── refine_travis.py      # top Travis leads → live TCAD land/imp split
 │   ├── glo_energy_bulk.py    # download whole GLO lease layers
 │   ├── build_tx_map.py       # GLO dumps + parcel slices → app/tx/ (see
 │   │                         #  docs/texas-map.md)
@@ -43,6 +50,7 @@ platform/
     │                         #  dataset holds, and the routes that are dead
     ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
     ├── scoring-model.md      # How the Opportunity Score works (plain English)
+    ├── value-leads.md        # The deal-flow pipeline: screen → vet → export
     └── architecture/         # Design standards + Texas data source catalog
 ```
 
@@ -137,6 +145,7 @@ rest, the free per-county StratMap download that `txgio_pull.py` handles.
 - [x] Real parcel data in the `parcels` table — 1.2M parcels, 14 counties
 - [x] The map reads engine-scored parcels (no demo data anywhere)
 - [x] ETL: load → score → export, with offline tests (`etl/test_etl.py`)
+- [x] Value-leads pipeline: 17.9k mispriced-parcel leads, gate-vetted, on the map
 - [ ] Schedule a periodic scoring refresh
 - [ ] Address → scorecard search in the map
 

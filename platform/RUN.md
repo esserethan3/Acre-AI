@@ -61,6 +61,21 @@ python3 etl/import_deep_scan.py ../kingsland_top25.json \
   thin or empty county reports a reason instead of looking broken.
 - The ETL transforms are pure and unit-tested offline: `python3 etl/test_etl.py`.
 
+## The deal-flow path: value leads
+
+Separate from scoring, the value-leads pipeline finds parcels assessed 45–95%
+below their own neighborhood inside the county's best areas, vets them through
+the engine's gates, and puts them on the same map (score = % discount):
+
+```bash
+python3 platform/bulk/value_screen.py --all        # mispricing screen
+python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
+python3 platform/etl/export_leads.py --all         # -> app/leads_*.geojson
+```
+
+Full walkthrough — the screen's comps logic, the three-valued vet, the live
+TCAD refinement for Travis, and the license line: **docs/value-leads.md**.
+
 ### Verified spec vs. provisional
 
 Counties fall into two tiers, and the map labels which one you're looking at:

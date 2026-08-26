@@ -1042,9 +1042,13 @@ check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top trun
 # unsupplied field and demand that any gate whose verdict moves is declared.
 import landspec as _lspec
 from platform_vet_shim import INPUT_STARVED as _STARVED   # noqa: E402
+# sfha_fraction left this set on 2026-08-26: bulk/terrain_bulk.py --flood
+# --leads now measures it and vet_leads passes it through, so FLOODPLAIN_DOMINANT
+# has a real input and is allowed to BLOCK. It is starved only per-parcel, where
+# the measurement is absent — which this invariant deliberately does not cover,
+# because the vet's own code decides that case (tested separately below).
 _UNSUPPLIED = {"road_frontage_ft": 500.0, "recorded_access_easement": True,
-               "sfha_fraction": 0.95, "avg_slope_pct": 30.0,
-               "water_frontage_ft": 300.0}
+               "avg_slope_pct": 30.0, "water_frontage_ft": 300.0}
 _reactive = set()
 for _cty in SPEC["counties"]:
     _base = {g.gate_id: g.passed for g in
@@ -1060,6 +1064,17 @@ check(not _undeclared,
       f"every gate reacting to an input the vet cannot supply is declared "
       f"INPUT_STARVED (undeclared: {_undeclared})")
 check(_reactive, "the probe actually moved some gates (the guard is live)")
+
+# Flood starvation is now a per-parcel fact, not a constant: measured -> the
+# gate may block; unmeasured -> it is reported UNKNOWN, never passed.
+from platform_vet_shim import FLOOD_GATE as _FG
+_drowned = _lspec.Parcel(county="Llano", gross_acres=10.0, sfha_fraction=0.95)
+_flood_fails = any(g.gate_id == _FG and not g.passed
+                   for g in _lspec.run_gates(SPEC, next(c for c in SPEC["counties"]
+                                                        if c["name"] == "Llano"), _drowned))
+check(_flood_fails, "a measured 95% SFHA parcel fails the flood gate")
+check(_FG not in _STARVED,
+      "FLOODPLAIN_DOMINANT is no longer starved globally — it has a real input")
 
 # The Travis aquifer floor keys on the AQUIFER, not the Edwards recharge zone.
 # A Trinity parcel outside that zone used to read False and the gate never

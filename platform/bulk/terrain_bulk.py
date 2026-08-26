@@ -107,9 +107,15 @@ class FloodIndex:
         for rings in polys:
             xs = [p[0] for r in rings for p in r]
             ys = [p[1] for r in rings for p in r]
+            # Carry each polygon's bbox alongside its rings. A grid cell is
+            # ~1.1km and a floodplain polygon is long and thin, so one cell
+            # routinely holds many candidates and _inside_any walked every ring
+            # of every one of them. Rejecting on the bbox first is the whole
+            # optimisation: 42ms -> a few ms per parcel.
+            box = (min(xs), min(ys), max(xs), max(ys))
             for i in range(int(min(xs) / cell), int(max(xs) / cell) + 1):
                 for j in range(int(min(ys) / cell), int(max(ys) / cell) + 1):
-                    self.grid.setdefault((i, j), []).append(rings)
+                    self.grid.setdefault((i, j), []).append((box, rings))
 
     def fraction(self, rings: list | None, lon: float, lat: float,
                  acres: float | None) -> float | None:
@@ -135,7 +141,11 @@ class FloodIndex:
         hits = 0
         for px, py in pts:
             cand = self.grid.get((int(px / self.cell), int(py / self.cell)))
-            if cand and _inside_any(px, py, cand):
+            if not cand:
+                continue
+            near = [rings for (x0, y0, x1, y1), rings in cand
+                    if x0 <= px <= x1 and y0 <= py <= y1]
+            if near and _inside_any(px, py, near):
                 hits += 1
         return round(hits / len(pts), 3)
 
@@ -363,6 +373,11 @@ def main():
     ap.add_argument("--county", required=True)
     ap.add_argument("--flood", action="store_true")
     ap.add_argument("--slope", action="store_true")
+    ap.add_argument("--leads", action="store_true",
+                    help="restrict to the county's value-screen leads — the "
+                         "parcels the product actually shows. A full county is "
+                         "~20 min of flood alone (12 h statewide); the leads "
+                         "are minutes, and they are what the map serves.")
     ap.add_argument("--shortlist", type=int, metavar="N",
                     help="sample slope for only the N best-scoring passing "
                          "parcels (minutes, not hours). Shares the same cache "
@@ -390,8 +405,20 @@ def main():
             with open(cache, "w") as fh:
                 json.dump(polys, fh)
         idx = FloodIndex(polys)
+        # Same scope rule as slope: a full county is ~20 minutes of pure
+        # point-in-polygon and the product only shows the leads.
+        scope = data
+        if args.leads:
+            scr = os.path.join(os.path.dirname(cad), f"{args.county}.value_screen.json")
+            if not os.path.exists(scr):
+                raise SystemExit(f"--leads needs {os.path.basename(scr)} — "
+                                 "run bulk/value_screen.py first")
+            with open(scr) as fh:
+                lead_apns = [t["apn"] for t in json.load(fh).get("targets", [])]
+            scope = {a: data[a] for a in lead_apns if a in data}
+            print(f"leads: {len(scope):,} of {parcels:,} parcels")
         vals, clipped = [], 0
-        for apn, rec in data.items():
+        for apn, rec in scope.items():
             if not isinstance(rec, dict) or rec.get("location.lon") is None:
                 continue
             fr = idx.fraction(rec.get("rings"), rec["location.lon"], rec["location.lat"],
@@ -412,7 +439,16 @@ def main():
     if args.slope:
         cache = os.path.join(os.path.dirname(cad), f".elev_{args.county}.json")
         target = data
-        if args.shortlist:
+        if args.leads:
+            scr = os.path.join(os.path.dirname(cad), f"{args.county}.value_screen.json")
+            if not os.path.exists(scr):
+                raise SystemExit(f"--leads needs {os.path.basename(scr)} — "
+                                 "run bulk/value_screen.py first")
+            with open(scr) as fh:
+                apns = [t["apn"] for t in json.load(fh).get("targets", [])]
+            target = {a: data[a] for a in apns if a in data}
+            print(f"leads: {len(target):,} of {parcels:,} parcels")
+        elif args.shortlist:
             apns = shortlist_apns(args.county, data, args.shortlist,
                                   os.path.dirname(cad))
             target = {a: data[a] for a in apns}

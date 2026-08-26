@@ -893,6 +893,23 @@ check(_fv["properties"]["vet"] == "BLOCKED" and "5.0 ac/lot" in _fv["properties"
       "a blocked vet rides onto the map with its reason")
 check("unchecked" in _fv["properties"]["vet_pending"],
       "CLEAR-so-far is labeled as pending, not silently clear")
+_fp = lead_feature(_t, 1, {**_v, "pgma": "Hill Country"})
+check(_fp["properties"]["pgma"].startswith("Hill Country")
+      and "groundwater stress" in _fp["properties"]["pgma"],
+      "a PGMA lead names the area and what it means")
+check(lead_feature(_t, 1, _v)["properties"].get("pgma") is None,
+      "no PGMA hit asserts nothing — absent geography is not 'no stress'")
+# the engine penalty must be reachable from the parcel, not only the county
+from landspec import Parcel as _PP
+import landscore as _ls
+_cty = next(c for c in SPEC["counties"] if c["name"] == "Bandera")
+_w_in = _ls.score_water(_cty, _PP(county="Bandera", gross_acres=20.0, in_pgma=True))
+_w_out = _ls.score_water(_cty, _PP(county="Bandera", gross_acres=20.0))
+check(_w_in.value < _w_out.value,
+      "parcel-level PGMA costs the water sub-score, as the county flag would")
+check(any("Priority Groundwater" in x for x in _w_in.penalties),
+      "and the penalty says why")
+
 _fw = lead_feature(_t, 1, {**_v, "assumed_water": "individual well + septic — x"})
 check("assumes individual well" in _fw["properties"]["vet_why"],
       "a block that hinges on the assumed water strategy says so")

@@ -211,7 +211,9 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
         for name in unpolled:
             pens.append(f"{name}: STAGE NOT POLLED — provisional")
 
-    if county.get("pgma_status"):
+    # Either the county-wide flag or this parcel's own point-in-PGMA answer;
+    # the penalty applies once, whichever said so.
+    if county.get("pgma_status") or parcel.in_pgma:
         s -= 12.0
         pens.append("inside a designated Priority Groundwater Management Area")
 

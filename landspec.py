@@ -210,6 +210,12 @@ class Parcel:
     sewer_strategy: str = "ossf_septic"
     over_trinity_or_edwards: bool = False
     over_edwards_recharge: bool = False
+    # TCEQ Priority Groundwater Management Area. A COUNTY-level pgma_status
+    # exists in the spec, but a PGMA is sub-county geography — Wimberley is
+    # inside the Hill Country PGMA and Georgetown is not — so the honest home
+    # for it is the parcel, resolved from the boundary layer. Defaults False:
+    # absent geography asserts nothing, it does not assert "no stress".
+    in_pgma: bool = False
     sfha_fraction: float = 0.0
     avg_slope_pct: float | None = None      # box relief from a DEM; drives the terrain deduction
     water_frontage_ft: float | None = None  # shoreline frontage on a lake/river; premium driver

@@ -26,11 +26,15 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    derive ready** (was 2), including Llano, which was never in the spec at all.
    Every governing PDF is archived under `sources/<county>/`, every fact carries
    a section-cited provenance block, and `research_log.csv` records the pass.
-   What remains is exactly what a document cannot do: Blanco needs one phone
-   call (its only *adopted* text is offline; the 2019/2024 documents are
-   drafts), Hays and Medina are held out by stale live drought facts (the TTL
-   discipline, working), and the boundary polygons (LCRA zone, EAA, PGMA, TWDB
-   GCD layer) are queued in `research_backlog` for per-parcel use.
+   **Update, later that day:** the boundary polygons are pulled and wired
+   (`data/overlays/`, `landoverlay.py`, per-parcel via `OverlayConnector`),
+   two more district feeds are live (Cow Creek, Blanco-Pedernales — 5 of 13),
+   yield math now separates density divisors and averages from stated lot
+   minimums, and the LEGAL_DESC enrichment pipeline is built
+   (`platform/etl/enrich_legal.py`). Everything still needing a human is
+   consolidated in **`docs/operator-actions.md`**: the Blanco call, the
+   HTGCD/Medina browser re-verify, the Travis interpretation email, and the
+   broker calibration packet.
 2. **Calibration** — a broker's 0–100 read on parcels the engine has scored, so
    `landbacktest.py` can report band coverage and mean error. Without this the
    engine is self-consistent but unvalidated. *Those calls are yours.*

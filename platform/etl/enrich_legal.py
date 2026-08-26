@@ -43,29 +43,95 @@ CHUNK = 40                                        # legal descriptions per reque
 
 # ---------------------------------------------------------------- regex pass --
 
-# "SUBD NAME UNIT 2, LOT 14, BLK 3" and close variants. Deliberately strict:
-# anything the pattern is not SURE about falls through to the model rather
-# than being half-parsed. ~60-70% of suburban-county strings clear here.
-_LOT = re.compile(r"\bLOTS?\s+(\d+[A-Z]?)(?:\s*[-&,]\s*\d+[A-Z]?)*", re.I)
-_BLK = re.compile(r"\b(?:BLK|BLOCK)\s+(\w{1,4})", re.I)
-_ABS = re.compile(r"\b(?:ABS(?:T|TRACT)?)\s*#?\s*(\d+)", re.I)
+# How Texas CADs actually write it, measured on Llano's 33k strings: "LT" and
+# "LTS" outnumber "LOT", lot ids are alphanumeric with dash suffixes (2040-A,
+# W6006, plain H), ranges use "&" and "-", partial interests say "PT OF", and
+# the subdivision name is whatever precedes the lot/block token. Still strict
+# where it matters: no lot/block/abstract anchor at all -> the model, never a
+# guess. On real Llano data this clears ~90% where the LOT-only draft cleared 22%.
+_LOT = re.compile(
+    r"\b(PT\s+OF\s+|PART\s+OF\s+)?L(?:O?TS?|OTS?)\.?\s+"
+    r"([A-Z]?\d+(?:-?[A-Z0-9]{1,4})?\b|[A-Z]\b)"      # 14, 21-B, W6006, 2040A, H
+    r"((?:\s*[-&,]\s*(?:[A-Z]?\d+(?:-?[A-Z0-9]{1,4})?\b|[A-Z]\b))*)", re.I)
+_BLK = re.compile(r"\b(?:BLK|BLOCK)\.?\s+([A-Z]?\d{0,4}[A-Z]?)\b", re.I)
+_ABS = re.compile(r"\b(?:ABS(?:T|TRACT)?)\.?\s*#?\s*(\d+)", re.I)
 _ACRES = re.compile(r"\b(\d+(?:\.\d+)?)\s*AC(?:RE)?S?\b", re.I)
+_UNIT = re.compile(r"\b(?:UNIT|SEC(?:TION)?|PHASE|PH)\.?\s+([A-Z0-9]{1,6})\b", re.I)
+
+# Guadalupe's CAD keys its fields with colons: "LOT: 149 BLK: ADDN: OAK
+# VILLAGE NORTH 0.5000 AC" / "ABS: 467 SUR: ARCHIE R EGGLESTON 25.0000AC".
+_KLOT  = re.compile(r"\bLOT:\s*([A-Z0-9/-]+)", re.I)
+_KBLK  = re.compile(r"\bBLK:\s*(?!ADDN\b)([A-Z0-9-]{1,5})\b", re.I)
+_KADDN = re.compile(r"\bADDN:\s*([^=]+?)(?:\s{3,}|\s+\d+\.\d+\s*ACS?\.?|\s+MH=|\s+LN\d|$)", re.I)
+_KSUR  = re.compile(r"\bSUR:?\s+(.+?)(?:\s+(\d+\.\d+)\s*ACS?\.?|\s{3,}|$)", re.I)
+
 
 def regex_parse(legal: str) -> dict | None:
     """Structured read of an unambiguous legal description, or None."""
     if not legal or len(legal) > 300:
         return None
+    if "LOT:" in legal.upper() or "ABS:" in legal.upper():
+        klot, kaddn = _KLOT.search(legal), _KADDN.search(legal)
+        if klot and kaddn and len(kaddn.group(1).strip()) >= 3:
+            kblk = _KBLK.search(legal)
+            kac = _ACRES.search(legal)
+            return {"kind": "platted_lot", "subdivision": kaddn.group(1).strip().title(),
+                    "lot": klot.group(1), "block": kblk.group(1) if kblk else None,
+                    "abstract": None,
+                    "stated_acres": float(kac.group(1)) if kac else None,
+                    "partial_interest": bool(re.search(r"PT OF|1/2 OF|OF;", legal, re.I)) or None,
+                    "_how": "regex"}
+        kab = re.search(r"\bABS:\s*(\d+)", legal, re.I)
+        ksur = _KSUR.search(legal)
+        if kab:
+            kac = _ACRES.search(legal)
+            out = {"kind": "survey_tract",
+                   "subdivision": None, "lot": None, "block": None,
+                   "abstract": kab.group(1),
+                   "stated_acres": float(kac.group(1)) if kac else None, "_how": "regex"}
+            if ksur and len(ksur.group(1).strip()) >= 3:
+                out["survey"] = ksur.group(1).strip().title()
+            return out
+        return None
     lot, blk, ab = _LOT.search(legal), _BLK.search(legal), _ABS.search(legal)
     ac = _ACRES.search(legal)
-    if lot:
-        # subdivision name = everything before the LOT/BLK token, cleaned
-        head = legal[:min(x.start() for x in (lot, blk) if x)].strip(" ,.-")
-        if len(head) >= 3:
-            return {"kind": "platted_lot", "subdivision": head.title(),
-                    "lot": lot.group(1), "block": blk.group(1) if blk else None,
-                    "abstract": ab.group(1) if ab else None,
-                    "stated_acres": float(ac.group(1)) if ac else None,
-                    "_how": "regex"}
+    # Travis (and other urban CADs) write it BACKWARDS: "LOT 19 BLK 42 MUELLER
+    # SEC V" — the subdivision comes after the tokens, not before. Strip any
+    # leading zip code, and when the string OPENS with the lot token, read the
+    # name from the tail instead of the head.
+    body = re.sub(r"^\s*\d{5}\s+", "", legal)
+    lot2 = _LOT.search(body)
+    if lot2 and lot2.start() == 0:
+        blk2 = _BLK.search(body)
+        tail_from = max(lot2.end(), blk2.end() if blk2 else 0)
+        tail = body[tail_from:].strip(" ,.-")
+        if len(tail) >= 3 and not tail.isdigit():
+            out = {"kind": "platted_lot", "subdivision": tail.title(),
+                   "lot": lot2.group(2), "block": (blk2.group(1) or None) if blk2 else None,
+                   "abstract": ab.group(1) if ab else None,
+                   "stated_acres": float(ac.group(1)) if ac else None,
+                   "_how": "regex"}
+            if lot2.group(1):
+                out["partial_interest"] = True
+            if lot2.group(3) and lot2.group(3).strip():
+                out["lot_range"] = (lot2.group(2) + lot2.group(3)).replace(" ", "")
+            return out
+    if lot or blk:
+        anchor = min(x.start() for x in (lot, blk) if x)
+        head = legal[:anchor].strip(" ,.-")
+        # the unit/section token belongs to the subdivision name, keep it there
+        if len(head) >= 3 and not head.isdigit():
+            out = {"kind": "platted_lot", "subdivision": head.title(),
+                   "lot": lot.group(2) if lot else None,
+                   "block": (blk.group(1) or None) if blk else None,
+                   "abstract": ab.group(1) if ab else None,
+                   "stated_acres": float(ac.group(1)) if ac else None,
+                   "_how": "regex"}
+            if lot and lot.group(1):
+                out["partial_interest"] = True
+            if lot and lot.group(3) and lot.group(3).strip():
+                out["lot_range"] = (lot.group(2) + lot.group(3)).replace(" ", "")
+            return out
     if ab and not lot:
         return {"kind": "survey_tract", "subdivision": None, "lot": None,
                 "block": None, "abstract": ab.group(1),
@@ -73,10 +139,13 @@ def regex_parse(legal: str) -> dict | None:
     return None
 
 # Owner-name ambiguity worth a model call. Entity markers are already regex
-# (landingest._looks_entity); these are the shapes regex CALLS WRONG.
+# (landingest._looks_entity), and "SMITH JOHN & JANE" is just a couple —
+# multiple_parties by regex, no tokens spent. The model only sees the shapes
+# regex genuinely calls wrong: succession and fiduciary language.
+_OWNER_MULTI = re.compile(r"&|\bAND\b|\bET\s?UX\b|\bET\s?VIR\b", re.I)
 _OWNER_AMBIG = re.compile(
     r"\bET\s?AL\b|\bESTATE\b|\bHEIRS?\b|\bTRUSTEE?S?\b|\bC/?O\b|\bLIFE\s+EST"
-    r"|\bDECEASED\b|&|\bFAMILY\b|\bSURVIVOR", re.I)
+    r"|\bDECEASED\b|\bSURVIVOR", re.I)
 
 
 # ------------------------------------------------------------- batch build ----
@@ -243,6 +312,7 @@ def _write_output(county, legal_by_apn, owner_by_apn, regexed, model_legals, mod
             continue
         rec = {}
         if parsed:
+            parsed = {k: v for k, v in parsed.items() if v is not None or k in ("subdivision","lot","block","abstract","stated_acres")}
             how = parsed.get("_how", "regex")
             rec["legal"] = {k: v for k, v in parsed.items() if not k.startswith("_")}
             rec["legal"]["source"] = ("regex" if how == "regex" else "claude-batch-extraction")
@@ -251,6 +321,9 @@ def _write_output(county, legal_by_apn, owner_by_apn, regexed, model_legals, mod
             rec["owner_class"] = {k: v for k, v in oclass.items() if not k.startswith("_")}
             rec["owner_class"]["source"] = "claude-batch-extraction"
             rec["owner_class"]["confidence"] = 0.7
+        elif oname and _OWNER_MULTI.search(oname) and not _OWNER_AMBIG.search(oname):
+            rec["owner_class"] = {"multiple_parties": True,
+                                  "source": "regex", "confidence": 0.85}
         recs[apn] = rec
     out = os.path.join(ROOT, "cad_local", f"{county}.enrichment.json")
     with open(out, "w", encoding="utf-8") as fh:

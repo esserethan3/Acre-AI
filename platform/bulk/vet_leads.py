@@ -46,6 +46,17 @@ from landoverlay import Overlays                                 # noqa: E402
 INPUT_STARVED = {"NO_LEGAL_ACCESS", "FLOODPLAIN_DOMINANT",
                  "COMAL_ACCESS_FROM_MAINTAINED_ROAD"}
 
+# Every parcel here is vetted as individual well + septic, because the CCN
+# service-area connector is a live one and this pass is local-only. That is
+# the SAFE direction — it blocks rather than clears — but it is still an
+# assumption, and for these gates it is the assumption that decides the
+# verdict: a parcel inside a water CCN would face a smaller lot floor, or
+# no groundwater gate at all. Blocked leads say so instead of implying the
+# county settled it.
+WATER_ASSUMED = {"TRAVIS_AQUIFER_LOT_FLOOR", "HAYS_HTGCD_MORATORIUM",
+                 "KENDALL_AQUIFER_TEST_REQUIRED", "EAA_CPM_STAGE",
+                 "WILCO_UNMANAGED_AQUIFER"}
+
 
 def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
     src = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
@@ -113,6 +124,10 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             "verdict": verdict,
             "blocked_by": [{"gate": g.gate_id, "why": g.reason} for g in failed] or None,
             "unknown_gates": unknown,
+            "assumed_water": ("individual well + septic — a parcel on a water "
+                              "CCN would face a different floor"
+                              if any(g.gate_id in WATER_ASSUMED for g in failed)
+                              else None),
             "gcd": gcd,
             "edwards_recharge": recharge or None,
             "aquifer": aquifer,

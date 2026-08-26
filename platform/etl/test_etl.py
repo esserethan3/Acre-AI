@@ -893,6 +893,11 @@ check(_fv["properties"]["vet"] == "BLOCKED" and "5.0 ac/lot" in _fv["properties"
       "a blocked vet rides onto the map with its reason")
 check("unchecked" in _fv["properties"]["vet_pending"],
       "CLEAR-so-far is labeled as pending, not silently clear")
+_fw = lead_feature(_t, 1, {**_v, "assumed_water": "individual well + septic — x"})
+check("assumes individual well" in _fw["properties"]["vet_why"],
+      "a block that hinges on the assumed water strategy says so")
+check("assumes" not in _fv["properties"]["vet_why"],
+      "a block that does not hinge on it stays silent about water")
 check(lead_feature(_t, 1)["properties"].get("vet") is None,
       "no vet file -> no vet claims (absence is not CLEAR)")
 

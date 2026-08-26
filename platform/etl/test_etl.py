@@ -855,6 +855,15 @@ check(r and r["kind"] == "condo_unit" and r["unit"] == "15060-1",
 r = regex_parse("UNT 14 OWNERS CLUB AT BARTON CREEK CONDOMINIUM AMENDED")
 check(r and r["kind"] == "condo_unit" and r["unit"] == "14",
       "Travis reversed UNT-first condo style")
+# Yield must respect the Edwards zone: it CHANGES the lot rule in Hays and
+# Medina, and a screen that omitted it reported more lots than the county
+# allows — wrong in the flattering direction, on 179 leads.
+_hays = next(c for c in SPEC["counties"] if c["name"] == "Hays")
+from landspec import county_floor_detail as _cfd, Parcel as _CP
+_f_in, _, _ = _cfd(_hays, _CP(county="Hays", gross_acres=40.0, over_edwards_recharge=True))
+_f_out, _, _ = _cfd(_hays, _CP(county="Hays", gross_acres=40.0))
+check(_f_in > _f_out and int(40 // _f_in) < int(40 // _f_out),
+      f"Hays recharge floor ({_f_in}) yields fewer lots than non-recharge ({_f_out})")
 r = regex_parse("KINGSLAND ESTATES CONDO PHASE 2, LOT 14, BLK 3")
 check(r and r["kind"] == "platted_lot",
       "a lot-anchored parse always beats the condo fallback")
@@ -876,6 +885,9 @@ _f = lead_feature(_t, 3)
 check(_f["properties"]["score"] == 69.0, "the map score IS the discount")
 check(_f["properties"]["play"].startswith("conforming"), "the play is spelled out, not coded")
 check("AG-VALUED?" in _f["properties"]["flags"], "honesty flags travel onto the map")
+_fz = lead_feature({**_t, "edwards_recharge": True}, 1)
+check("Edwards recharge zone" in _fz["properties"]["flags"],
+      "the map says WHY a recharge parcel's lot count is lower")
 check("owner" not in json.dumps(_f).lower(), "owner names never enter the export")
 check(lead_feature({**_t, "lat": None}, 1) is None, "a lead without a point stays off the map")
 

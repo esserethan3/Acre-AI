@@ -904,6 +904,90 @@ class CensusAcsConnector(Connector):
             date.today().isoformat(), 0.75)}
 
 
+class OverlayConnector(Connector):
+    """
+    Jurisdiction polygons, answered locally: which GCD, which Edwards zone,
+    which aquifer, inside the LCRA Water Quality Zone or not. Reads the layers
+    in data/overlays/ (built by platform/bulk/build_overlays.py from TWDB, TCEQ
+    and LCRA's own published boundaries) — no network, so it cannot be down,
+    and each layer's vintage rides along in the source string because a
+    boundary without a vintage is a guess wearing a coordinate system.
+
+    parcel.gcd carries the DISTRICT NAME as published (e.g. "HAYS TRINITY
+    GROUNDWATER CONSERVATION DISTRICT"). Where districts overlap (EAA over
+    Comal Trinity), the Chapter-36 district is preferred over the special-act
+    authority for the single-string field, and the full list rides in the
+    source note — the moratorium gate matches on substring, so nothing is lost.
+    """
+    name = "overlays"
+    source = "TWDB / TCEQ / LCRA published boundary layers (local)"
+    fills = ("parcel.gcd", "parcel.over_edwards_recharge",
+             "parcel.over_trinity_or_edwards", "parcel.within_lcra_water_quality_zone")
+    license = PUBLIC_DOMAIN
+
+    def __init__(self):
+        self._ov = None
+
+    def available(self) -> bool:
+        try:
+            from landoverlay import Overlays, OVERLAY_DIR
+            import os
+            return os.path.isdir(OVERLAY_DIR) and bool(
+                __import__("glob").glob(os.path.join(OVERLAY_DIR, "*.geojson")))
+        except Exception:
+            return False
+
+    def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
+        if ref.lat is None or ref.lon is None:
+            return {}
+        if self._ov is None:
+            from landoverlay import Overlays
+            self._ov = Overlays()
+        ov = self._ov
+        today = date.today().isoformat()
+        out: dict[str, FieldValue] = {}
+        names = set(ov.layer_names())
+
+        def src(layer):
+            v = ov.meta(layer).get("vintage", "?")
+            return f"{layer} overlay ({v})"
+
+        if "gcd" in names:
+            hits = ov.hits(ref.lat, ref.lon, "gcd")
+            dist = [str(h.get("DISTNAME") or h.get("SHORTNAM") or "") for h in hits]
+            dist = [d for d in dist if d]
+            if dist:
+                ch36 = [d for d in dist if "AUTHORITY" not in d.upper()]
+                primary = (ch36 or dist)[0]
+                extra = "" if len(dist) == 1 else f" (also: {', '.join(d for d in dist if d != primary)})"
+                out["parcel.gcd"] = FieldValue(primary, src("gcd") + extra, today, 0.85)
+            else:
+                # a real answer, not a gap: the point is outside every district
+                out["parcel.gcd"] = FieldValue("NONE", src("gcd"), today, 0.85)
+
+        if "edwards_zones" in names:
+            zones = [str(h.get("TYPE") or "") for h in ov.hits(ref.lat, ref.lon, "edwards_zones")]
+            recharge = any("Recharge" in z for z in zones)
+            out["parcel.over_edwards_recharge"] = FieldValue(
+                recharge, src("edwards_zones"), today, 0.9)
+
+        if "aquifers" in names:
+            aq = {str(h.get("AQ_NAME") or "").upper()
+                  for h in ov.hits(ref.lat, ref.lon, "aquifers")}
+            over = bool(aq & {"TRINITY", "EDWARDS", "EDWARDS-TRINITY"})
+            # outcrop/subcrop polygons only — a parcel between mapped outcrops can
+            # still overlie the downdip artesian aquifer, so False is weaker than True
+            out["parcel.over_trinity_or_edwards"] = FieldValue(
+                over, src("aquifers"), today, 0.85 if over else 0.6)
+
+        if "lcra_wqz" in names:
+            inside = bool(ov.hits(ref.lat, ref.lon, "lcra_wqz"))
+            out["parcel.within_lcra_water_quality_zone"] = FieldValue(
+                inside, src("lcra_wqz"), today, 0.9)
+
+        return out
+
+
 class CountyCadConnector(Connector):
     """County Central Appraisal District parcel + owner records. The workhorse of
     the ownership stack: acreage, ag exemption, owner mailing address (absentee /
@@ -982,7 +1066,11 @@ class CountyCadConnector(Connector):
             if oos:                          # out-of-state necessarily not owner-occupied
                 out["ownership.owner_occupied"] = FieldValue(False, src, today, conf - 0.05)
 
-        yrs = _deed_to_years(a.get(cfg["deed"]), cfg.get("deed_fmt", "auto"))
+        # Not every county exposes a deed-date field (Llano's FeatureServer does
+        # not), and indexing cfg["deed"] unguarded crashed the WHOLE assemble for
+        # any parcel in such a county — after the service had already answered.
+        yrs = (_deed_to_years(a.get(cfg["deed"]), cfg.get("deed_fmt", "auto"))
+               if cfg.get("deed") else None)
         if yrs is not None:
             out["ownership.tenure_years"] = FieldValue(round(yrs, 1), src, today, conf)
 
@@ -1134,7 +1222,8 @@ class RegridConnector(Connector):
 
 # Registry, in precedence order. Manual is inserted ahead of these at assemble
 # time so a human observation always wins a tie.
-DECLARED = [FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
+DECLARED = [OverlayConnector(),
+            FemaNfhlConnector(), UsgsSlopeConnector(), TceqCcnConnector(),
             OsrmDriveTimeConnector(), SchoolRatingConnector(), BroadbandConnector(),
             TwdbWellConnector(), GloMineralConnector(), CensusAcsConnector(),
             CountyCadConnector(), LocalCadConnector(),

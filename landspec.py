@@ -229,6 +229,11 @@ class Parcel:
     area_supply_well_count: int | None = None      # nearby wells drilled FOR WATER
     area_well_median_depth_ft: float | None = None  # how deep you must drill here
     gcd: str | None = None
+    # Inside the LCRA Water Quality Zone, development above 10,000 sq ft of
+    # impervious cover or 1 acre disturbed needs an LCRA permit, and Llano
+    # County defers OSSF lot sizing to LCRA entirely. None = unknown; the
+    # overlay connector fills it from LCRA's own jurisdiction polygon.
+    within_lcra_water_quality_zone: bool | None = None
     # Appraisal-district LAND value (not total, not improvements), in dollars.
     # The land basis the financial sub-score underwrites against: a real number
     # per parcel beats one assumed county-wide rate for everybody.
@@ -306,6 +311,26 @@ def county_floor(county: dict, parcel: Parcel) -> tuple[float | None, str]:
     return best, src
 
 
+def _same_district(spec_name: str, parcel_gcd: str) -> bool:
+    """Do these two spellings name the same district?
+
+    The spec writes "Hays Trinity Groundwater Conservation District"; the TWDB
+    overlay publishes "HAYS TRINITY GROUNDWATER CONSERVATION DISTRICT"; a hand-
+    keyed value may be just "HTGCD". Compare on normalized text and accept an
+    initialism of the full name, so all three agree. "NONE" (the overlay's
+    explicit outside-every-district answer) matches nothing, by design.
+    """
+    def norm(x: str) -> str:
+        return " ".join("".join(c for c in x.upper() if c.isalnum() or c.isspace()).split())
+    a, b = norm(spec_name), norm(parcel_gcd)
+    if not a or not b or b == "NONE":
+        return bool(a) and a == b   # only literal "NONE" == "NONE" survives
+    if a == b or a in b or b in a:
+        return True
+    initials = "".join(w[0] for w in a.split())
+    return b.replace(" ", "") == initials
+
+
 def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     out: list[GateResult] = []
 
@@ -315,11 +340,26 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
                           "" if ready else f"{len(why)} blocking issue(s)", curable=True))
 
     # --- universal: GCD permit moratorium ---------------------------------
+    # District-scoped when the parcel's district is actually known. A county
+    # can sit under several districts (Hays: HTGCD west, BSEACD northeast, EAA
+    # south), and a moratorium belongs to ONE of them — blocking an eastern
+    # Hays parcel for HTGCD's emergency was the county-level approximation,
+    # tolerable only while no per-parcel answer existed. The overlay connector
+    # now supplies parcel.gcd from the district polygons; when it disagrees
+    # with the moratorium district, the gate does not fire. When parcel.gcd is
+    # None (no overlay built, no coordinates) the old county-wide behavior
+    # stands, because unknown must fail closed, not open.
     moratorium = False
     for gcd in county.get("groundwater_districts", []) or []:
         feed = gcd.get("live_feed") or {}
         npm = (feed.get("new_permit_moratorium") or {}).get("value")
         if npm and parcel.water_strategy in ("individual_well", "centralized_groundwater"):
+            if parcel.gcd is not None and not _same_district(gcd["district_name"], parcel.gcd):
+                out.append(GateResult(
+                    "GCD_PERMIT_MORATORIUM", True,
+                    f"{gcd['district_name']} moratorium does not reach this parcel "
+                    f"(overlay places it in: {parcel.gcd})", curable=True))
+                continue
             moratorium = True
             out.append(GateResult("GCD_PERMIT_MORATORIUM", False,
                                   f"{gcd['district_name']} not issuing permits", curable=True))

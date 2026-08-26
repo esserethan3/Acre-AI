@@ -332,6 +332,51 @@ BUCKET_RANGE = {
 BUCKET_ORDER = ["NO", "PASS", "LOOK", "CHASE"]
 
 
+def overlay_checks() -> list[tuple[str, bool, str]]:
+    """The jurisdiction overlays and the gate refinement they enable."""
+    import landspec as ls
+    out = []
+
+    # district-name matching across the three spellings that actually occur
+    out.append(("overlay: spec name matches TWDB layer name",
+                ls._same_district("Hays Trinity Groundwater Conservation District",
+                                  "HAYS TRINITY GROUNDWATER CONSERVATION DISTRICT"), ""))
+    out.append(("overlay: initialism matches full name",
+                ls._same_district("Hays Trinity Groundwater Conservation District", "HTGCD"), ""))
+    out.append(("overlay: NONE matches no district",
+                not ls._same_district("Hays Trinity Groundwater Conservation District", "NONE"), ""))
+
+    # a moratorium is district-scoped once the parcel's district is known
+    county = {"name": "T", "groundwater_districts": [{
+        "district_name": "Hays Trinity Groundwater Conservation District",
+        "live_feed": {"new_permit_moratorium": {"value": True}}}],
+        "completeness": {}}
+    def gate(gcd_val):
+        p = ls.Parcel(county="T", gross_acres=40, water_strategy="individual_well", gcd=gcd_val)
+        rs = ls.run_gates({}, county, p)
+        return next(r.passed for r in rs if r.gate_id == "GCD_PERMIT_MORATORIUM")
+    out.append(("overlay: moratorium blocks a parcel IN the district",
+                not gate("HAYS TRINITY GROUNDWATER CONSERVATION DISTRICT"), ""))
+    out.append(("overlay: moratorium does NOT reach a parcel in a DIFFERENT district",
+                gate("BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT"), ""))
+    out.append(("overlay: unknown district fails closed (county-wide, as before)",
+                not gate(None), ""))
+
+    # the polygons themselves answer the load-bearing absence claims
+    try:
+        from landoverlay import Overlays
+        ov = Overlays()
+        if "gcd" in ov.layer_names():
+            out.append(("overlay: Kingsland sits in NO district (polygon, not a list)",
+                        not ov.hits(30.659, -98.440, "gcd"), ""))
+            out.append(("overlay: Wimberley sits in HTGCD",
+                        any("HAYS TRINITY" in str(p.get("DISTNAME", "")) for p in
+                            ov.hits(29.99, -98.10, "gcd")), ""))
+    except Exception as e:
+        out.append(("overlay: layers loadable", False, str(e)))
+    return out
+
+
 def _spearman(a: list[float], b: list[float]) -> float | None:
     """Rank correlation without scipy. Ties averaged."""
     n = len(a)
@@ -454,7 +499,7 @@ def main():
     print("=" * 66)
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
-    checks = consistency_checks() + freshness_checks()
+    checks = consistency_checks() + freshness_checks() + overlay_checks()
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

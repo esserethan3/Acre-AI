@@ -1,0 +1,9 @@
+{
+ "source": "TCEQ Edwards Aquifer Official Maps (EdwardsViewer_PRD layer 9)",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Edwards/EdwardsViewer_PRD/MapServer/9",
+ "vintage": "live service, retrieved 2026-08-26",
+ "retrieved": "2026-08-26",
+ "features": 24,
+ "simplify_tolerance_m": 60,
+ "note": "The regulatory Edwards map under 30 TAC ch. 213 \u2014 the same zones Medina sec. 9.5 and Hays Table 10-1 price lots by. TYPE values: Recharge Zone, Transition Zone, Contributing Zone, and Contributing-within-Transition. For lot-size purposes Medina/Hays treat recharge+contributing as the stricter tier."
+}

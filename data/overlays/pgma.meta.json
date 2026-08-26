@@ -1,0 +1,9 @@
+{
+ "source": "TCEQ Priority Groundwater Management Areas (via TWDB GIS data page)",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/pgmas_DD_NAD83.zip",
+ "vintage": "2009",
+ "note": "PGMA boundaries are statutory designations and have not changed since the 2008 Central Texas designation; the 2009 file is current as of the TCEQ PGMA program page. Drives Hays' Table 10-1 Note 8 six-acre well-served override.",
+ "retrieved": "2026-08-26",
+ "features": 7,
+ "simplify_tolerance_m": 100
+}

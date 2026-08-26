@@ -248,7 +248,12 @@ function openPopup(lngLat, p) {
 
   popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(lngLat).setHTML(`
     <div class="pop">
-      <h3>#${p.rank} · ${p.owner || (p.redacted ? 'owner withheld (license)' : 'owner unknown')}</h3>
+      <h3>#${p.rank} · ${p.owner
+        || (p.redacted ? 'owner withheld (license)'
+        /* Leads never carry an owner by design — the license line keeps names
+           out of the export. Saying "owner unknown" claims we looked and
+           failed. Name the parcel instead: its subdivision, else its APN. */
+        : (p.discount ? (p.legal || p.apn || 'lead') : 'owner unknown'))}</h3>
       <div><span class="big">${p.score ?? '—'}</span><span class="k">/100${
         p.band_lo != null ? ` · band ${p.band_lo}–${p.band_hi}` : ''}</span></div>
       <table>

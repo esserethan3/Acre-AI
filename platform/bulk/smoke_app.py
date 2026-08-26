@@ -16,6 +16,10 @@ dump the rendered DOM, and assert what a user would actually see —
   * both manifests merged into the dataset dropdown (scored AND leads)
   * the ranked list populated with real rows
   * no dataset advertising more leads than its geojson contains
+  * the LEAD POPUP actually renders every row it promises — the surface where
+    the whole deal-flow product lives, and the one a --dump-dom pass never
+    touches because it only appears on click. Driven over the DevTools
+    protocol (node 22 has a native WebSocket; no puppeteer needed).
 
 Chromium ships with this environment (PLAYWRIGHT_BROWSERS_PATH); if it is
 absent the script says so and exits 0, because a smoke test that cannot run
@@ -61,6 +65,150 @@ def _serve() -> socketserver.TCPServer:
     return srv
 
 
+def _stop(srv: socketserver.TCPServer) -> None:
+    """shutdown() only stops serve_forever; the socket stays BOUND until
+    server_close(). Without this the second pass cannot bind the port."""
+    srv.shutdown()
+    srv.server_close()
+
+
+_CDP_JS = r"""
+const [,, wsUrl, expr] = process.argv;
+const ws = new WebSocket(wsUrl);
+let id = 0;
+ws.onopen = () => ws.send(JSON.stringify({ id: ++id, method: "Runtime.evaluate",
+  params: { expression: expr, returnByValue: true, awaitPromise: true } }));
+ws.onmessage = (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.id !== 1) return;
+  const r = m.result;
+  if (r && r.exceptionDetails) {
+    process.stderr.write("EXCEPTION: " + (r.exceptionDetails.exception?.description
+                                          || r.exceptionDetails.text) + "\n", () => {
+      ws.close();
+      process.exitCode = 2;
+    });
+    return;
+  }
+  // console.log to a PIPE is async; process.exit() here truncates it and the
+  // caller reads an empty stdout with returncode 0. Close the socket, set the
+  // code, and let node exit on its own once the write has flushed.
+  process.stdout.write(JSON.stringify(r?.result?.value ?? null) + "\n", () => {
+    ws.close();
+    process.exitCode = 0;
+  });
+};
+ws.onerror = (e) => { console.error("WS ERROR " + e.message); process.exit(3); };
+// unref: the watchdog must not keep the loop alive after a clean answer,
+const t = setTimeout(() => { console.error("TIMEOUT"); process.exit(4); }, 30000);
+t.unref();
+"""
+
+# One synthetic lead carrying every row the popup can show, so a row that
+# stops rendering fails here instead of on someone's screen.
+_LEAD = {
+    "rank": 1, "score": 88, "apn": "SMOKE-1", "acres": 12.5, "vpa": 1234,
+    "land_val": 15425, "discount": "88% under neighborhood",
+    "area_rank": "top 9% value area", "comps": 44, "play": "subdivide by right",
+    "lots": 6, "basis_per_lot": 2570, "legal": "OAK HILLS", "vet": "CLEAR",
+    "vet_pending": "unchecked: no legal access", "district": "Cow Creek",
+    "pgma": "Hill Country — designated groundwater stress",
+    "tcad": "vacant, land basis alone clears the bar (ratio 0.41)",
+    "cluster": "7 leads in this subdivision — 61.2 ac combined",
+    "held": "31 yrs", "flags": "AG-VALUED?, Edwards recharge zone",
+}
+_MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
+              "unchecked", "Cow Creek", "Hill Country", "land basis alone",
+              "7 leads in this subdivision", "31 yrs", "AG-VALUED?",
+              "$1,234/ac", "$15,425", "6 @ $2,570/lot", "SMOKE-1"]
+
+
+def _popup_checks(chrome: str) -> None:
+    """Render real popups over CDP. Skips (loudly) without a node runtime."""
+    node = shutil.which("node") or shutil.which("nodejs")
+    if not node:
+        print("  --    no node runtime; popup rendering not checked")
+        return
+    port = PORT + 1
+    srv = _serve()
+    proc = None
+    try:
+        with tempfile.TemporaryDirectory() as prof:
+            # flush before node reads it: an unflushed handle means node runs an
+            # EMPTY file, exits 0, prints nothing, and every check reads None
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as jsf:
+                jsf.write(_CDP_JS)
+                jsf.flush()
+                js_path = jsf.name
+            proc = subprocess.Popen(
+                [chrome, "--headless", "--disable-gpu", "--no-sandbox",
+                 "--enable-unsafe-swiftshader", f"--user-data-dir={prof}",
+                 f"--remote-debugging-port={port}",
+                 f"http://127.0.0.1:{PORT}/index.html"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ws = _wait_for_target(port)
+            if not ws:
+                check(False, "the debug target came up so popups can be rendered")
+                return
+
+            def ev(expr: str):
+                r = subprocess.run([node, js_path, ws, expr],
+                                   capture_output=True, text=True, timeout=60)
+                if r.returncode != 0:
+                    return None, (r.stderr or "").strip().splitlines()[:1]
+                return json.loads(r.stdout or "null"), None
+
+            # The debug target exists before the page's script has run. Poll for
+            # the function itself rather than sleeping and hoping.
+            import time as _t
+            ready, last = False, ("never ran", None)
+            for _ in range(40):
+                got, _e = ev("typeof openPopup === 'function' && "
+                             "Array.isArray(DATASETS) && DATASETS.length > 0")
+                last = (got, _e)
+                if got is True:
+                    ready = True
+                    break
+                _t.sleep(0.5)
+            check(ready, "the app finished booting inside the browser"
+                         + ("" if ready else f" (last saw {last[0]!r} {last[1]})"))
+            if not ready:
+                return
+
+            body, err = ev("(() => { openPopup([-98.5,30.2], " + json.dumps(_LEAD) +
+                           "); const e = document.querySelector('.maplibregl-popup-content');"
+                           " return e ? e.innerText.replace(/\\s+/g,' ') : 'NO POPUP'; })()")
+            check(body is not None and body != "NO POPUP",
+                  f"the lead popup renders{'' if body else f' — {err}'}")
+            for token in _MUST_SHOW:
+                check(bool(body) and token in body, f"popup shows {token!r}")
+
+            # a lead has no owner BY DESIGN; the heading must name the parcel,
+            # not report a failed lookup
+            head, _ = ev("(() => { openPopup([-98.5,30.2], " + json.dumps(_LEAD) +
+                         "); return document.querySelector('.pop h3').innerText; })()")
+            check(bool(head) and "OAK HILLS" in head and "UNKNOWN" not in head,
+                  f"a lead's heading names the parcel, not 'owner unknown' ({head})")
+    finally:
+        if proc:
+            proc.terminate()
+        _stop(srv)
+
+
+def _wait_for_target(port: int, tries: int = 40) -> str | None:
+    import time, urllib.request
+    for _ in range(tries):
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/json", timeout=2) as r:
+                for t in json.load(r):
+                    if t.get("type") == "page" and "index.html" in (t.get("url") or ""):
+                        return t["webSocketDebuggerUrl"]
+        except Exception:
+            pass
+        time.sleep(0.5)
+    return None
+
+
 def main() -> None:
     chrome = _chromium()
     if not chrome:
@@ -77,7 +225,7 @@ def main() -> None:
                 capture_output=True, text=True, timeout=120)
         dom = r.stdout
     finally:
-        srv.shutdown()
+        _stop(srv)
 
     print("app smoke")
     check(len(dom) > 5000, f"the page rendered ({len(dom):,} bytes of DOM)")
@@ -117,6 +265,8 @@ def main() -> None:
                     over.append(f"{key}: says {claimed}, has {actual}")
                 break
     check(not over, f"no dataset advertises more than it holds ({over[:2]})")
+
+    _popup_checks(chrome)
 
     print()
     if _fails:

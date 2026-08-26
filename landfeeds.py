@@ -57,7 +57,20 @@ def fetch_text(url: str, timeout: int = 40) -> tuple[str | None, str]:
     try:
         with opener.open(req, timeout=timeout) as r:
             code = r.getcode()
-            body = r.read().decode("utf-8", "replace")
+            raw = r.read()
+            # Some district sites send gzip regardless of Accept-Encoding
+            # (ccgcd.org does). Un-gzipped bytes decoded with replace produce
+            # mojibake that contains no words at all — every regex "fails" and
+            # the reading looks like a page with nothing on it, which is the
+            # dangerous kind of wrong. Sniff the magic bytes instead of
+            # trusting headers.
+            if raw[:2] == b"\x1f\x8b":
+                import gzip as _gz
+                try:
+                    raw = _gz.decompress(raw)
+                except OSError:
+                    pass
+            body = raw.decode("utf-8", "replace")
     except HTTPError as e:
         return None, f"HTTP {e.code}"
     except (URLError, TimeoutError, OSError) as e:
@@ -221,12 +234,90 @@ def parse_ctgcd(text: str, url: str) -> FeedReading:
     return r
 
 
+def parse_cowcreek(text: str, url: str) -> FeedReading:
+    """Cow Creek GCD (Kendall). The stage lives in two places on the homepage:
+    a heading ("Stage 2 Drought Restrictions") and a board-meeting announcement
+    ("cautiously moved from Drought Stage 3 to Drought Stage 2"). The
+    announcement's DESTINATION is authoritative when both exist — the heading
+    has lagged a stage change on other districts' sites — and a transition read
+    from the wrong end inverts the answer, same trap as CTGCD."""
+    today = date.today().isoformat()
+    r = FeedReading("cowcreek_drought_v1", False, url, today)
+    trans = re.search(r"moved\s+from\s+Drought\s+Stage\s*([0-5])\s*to\s*Drought\s+Stage\s*([0-5])",
+                      text, re.I)
+    head = re.search(r"Stage\s*([0-5])\s*Drought\s+Restrictions", text, re.I)
+    if trans:
+        stage = trans.group(2)
+        r.confidence = 0.75
+        r.evidence = re.sub(r"\s+", " ", trans.group(0)).strip()
+        r.note = "board-meeting announcement on the district homepage (no publish date)"
+        if head and head.group(1) != stage:
+            r.confidence = 0.6
+            r.note += f"; heading disagrees (says Stage {head.group(1)}) — announcement destination kept"
+    elif head:
+        stage = head.group(1)
+        r.confidence = 0.7
+        r.evidence = re.sub(r"\s+", " ", head.group(0)).strip()
+        r.note = "stage heading on the district homepage"
+    else:
+        r.note = "no stage heading or transition announcement found on homepage"
+        return r
+    r.ok = True
+    r.current_stage = f"Drought Stage {stage}"
+    r.new_permit_moratorium = bool(
+        re.search(r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium", text, re.I))
+    mc = re.search(r"(\d{1,3})\s*%.{0,40}?(reduction|curtail)", text, re.I)
+    if mc:
+        r.curtailment_pct = {"district_wide": int(mc.group(1))}
+    return r
+
+
+def parse_bpgcd(text: str, url: str) -> FeedReading:
+    """Blanco-Pedernales GCD. The /drought page carries a DATED press-release
+    line — 'PRESS RELEASE - Drought Update 20260416 Drought Stage 2' — which is
+    better sourcing than most districts manage. The page ALSO carries the full
+    four-stage definitions table ('Stage 1 Stage 2 Stage 3 Stage 4 Mild
+    Moderate Severe Critical'), so the regex anchors on the Drought Update line
+    rather than the first 'Stage N' on the page, which would read the TABLE."""
+    today = date.today().isoformat()
+    r = FeedReading("bpgcd_drought_v1", False, url, today)
+    m = re.search(r"Drought\s+Update\s*(\d{8})\s*.{0,40}?Drought\s+Stage\s*([0-4])", text, re.I)
+    if not m:
+        m2 = re.search(r"(?:currently|now|declared|remains?)\s+in\s+Drought\s+Stage\s*([0-4])", text, re.I)
+        if not m2:
+            r.note = "no dated Drought Update line or current-stage sentence on /drought"
+            return r
+        stage, upd = m2.group(1), None
+        r.confidence = 0.7
+        r.evidence = re.sub(r"\s+", " ", m2.group(0)).strip()
+        r.note = "current-stage sentence without a date"
+    else:
+        upd, stage = m.group(1), m.group(2)
+        r.confidence = 0.85
+        r.evidence = re.sub(r"\s+", " ", m.group(0)).strip()
+        r.note = f"dated district press release ({upd[:4]}-{upd[4:6]}-{upd[6:]})"
+        r.as_of = f"{upd[:4]}-{upd[4:6]}-{upd[6:]}"   # the release date, not the poll date
+    label = {"1": "Stage 1 (Mild Drought)", "2": "Stage 2 (Moderate Drought)",
+             "3": "Stage 3 (Severe Drought)", "4": "Stage 4 (Critical Drought)"}.get(stage)
+    r.ok = True
+    r.current_stage = label or f"Drought Stage {stage}"
+    r.new_permit_moratorium = bool(
+        re.search(r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium", text, re.I))
+    mc = re.search(r"(\d{1,3})\s*%\s*(?:\+\s*)?reduction in groundwater use", text, re.I)
+    if mc:
+        r.curtailment_pct = {"district_goal": int(mc.group(1))}
+    return r
+
+
 PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd,
-           "bseacd_drought_v1": parse_bseacd, "ctgcd_drought_v1": parse_ctgcd}
+           "bseacd_drought_v1": parse_bseacd, "ctgcd_drought_v1": parse_ctgcd,
+           "cowcreek_drought_v1": parse_cowcreek, "bpgcd_drought_v1": parse_bpgcd}
 
 # Some feeds live on a specific page, not the district's spec `url` homepage (where
 # the stage is only revealed by client-side JS). Override the fetch URL by parser.
-PARSER_URLS = {"bseacd_drought_v1": "https://bseacd.org/drought-status/"}
+PARSER_URLS = {"bseacd_drought_v1": "https://bseacd.org/drought-status/",
+               # the BPGCD homepage only links the stage; the /drought page states it
+               "bpgcd_drought_v1": "https://www.blancogroundwatertx.gov/drought"}
 
 
 # ------------------------------------------------------------------ spec io ----

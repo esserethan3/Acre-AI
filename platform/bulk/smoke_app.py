@@ -132,6 +132,7 @@ def _popup_checks(chrome: str) -> None:
     port = PORT + 1
     srv = _serve()
     proc = None
+    js_path = None
     try:
         with tempfile.TemporaryDirectory() as prof:
             # flush before node reads it: an unflushed handle means node runs an
@@ -192,6 +193,13 @@ def _popup_checks(chrome: str) -> None:
     finally:
         if proc:
             proc.terminate()
+        # delete=False was needed so node could open it by name; nothing else
+        # cleans it up, and one stray file per run adds up
+        if js_path:
+            try:
+                os.unlink(js_path)
+            except OSError:
+                pass
         _stop(srv)
 
 

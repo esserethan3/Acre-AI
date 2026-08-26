@@ -78,6 +78,26 @@ def main() -> None:
                  f"Top {args.top} gate-clear leads per county, deepest discount "
                  f"first. Assessed is not asking: every row is a lead to pull "
                  f"comps on, not a price. Derived data — do not redistribute.\n")
+
+        # What a buyer opens first: the best of everything, county-blind.
+        # Ranked on discount alone, which is the only figure comparable across
+        # counties — $/acre is not, and the play depends on local rules.
+        # Drawing from the per-county pools is exact, not an approximation: a
+        # lead outside its county's top N has N better leads already in the
+        # pool, so it cannot belong in a global top N.
+        best = sorted((r for _, _, rows in all_rows for r in rows),
+                      key=lambda r: -(r.get("score") or 0))[:args.top]
+        fh.write(f"\n## Best {len(best)} statewide\n\n"
+                 "Ranked on discount only — the one figure comparable across "
+                 "county lines.\n\n"
+                 "| county | APN | ac | $/ac | disc | play | notes |\n"
+                 "|--------|-----|---:|-----:|-----:|------|-------|\n")
+        for r in best:
+            notes = " · ".join(x for x in (r.get("tcad"), r.get("cluster"),
+                                           r.get("flags")) if x)
+            fh.write(f"| {r['county']} | {r['apn']} | {r['acres']:g} "
+                     f"| {r['vpa'] or ''} | {r['score']:g}% "
+                     f"| {(r['play'] or '').split(' (')[0]} | {notes[:90]} |\n")
         for county, entry, rows in all_rows:
             fh.write(f"\n## {county} ({len(rows)} shown)\n\n")
             if entry and "improvement" in entry.get("note", ""):

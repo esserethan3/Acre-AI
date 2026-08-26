@@ -845,6 +845,19 @@ check(r and r["lot_range"] == "OLT55&56"
 from enrich_legal import _acres_of
 check(_acres_of("ACR .522 OF OLT 61 DIVISION B") == 0.522,
       "keyword-first ACR with bare-point fraction")
+r = regex_parse("WHITE ROCK CONDOMINIUMS, UNIT 904, 20% COMMON AREA INTEREST")
+check(r and r["kind"] == "condo_unit" and r["unit"] == "904"
+      and r["subdivision"] == "White Rock Condominiums" and "partial_interest" not in r,
+      "condo unit: complex + unit id; a common-area % is ownership, not a flag")
+r = regex_parse("BAYSIDE TH HORSESHOE BAY 15060-1")
+check(r and r["kind"] == "condo_unit" and r["unit"] == "15060-1",
+      "townhome (TH) with a trailing unit id")
+r = regex_parse("UNT 14 OWNERS CLUB AT BARTON CREEK CONDOMINIUM AMENDED")
+check(r and r["kind"] == "condo_unit" and r["unit"] == "14",
+      "Travis reversed UNT-first condo style")
+r = regex_parse("KINGSLAND ESTATES CONDO PHASE 2, LOT 14, BLK 3")
+check(r and r["kind"] == "platted_lot",
+      "a lot-anchored parse always beats the condo fallback")
 check(bool(_OWNER_AMBIG.search("ESTATE OF R GARCIA, HEIRS UNKNOWN")),
       "estate/heirs names route to classification (feeds SENSITIVE quarantine)")
 check(not _OWNER_AMBIG.search("SMITH JOHN"),

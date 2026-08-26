@@ -78,7 +78,8 @@ Each lead is classified against the verified county spec (`county_rules.yaml`):
 ## The vet (`bulk/vet_leads.py`)
 
 Every lead runs through the engine's actual gates using local-only inputs:
-the jurisdiction overlays (`data/overlays/` — GCD, Edwards zones, LCRA WQZ)
+the jurisdiction overlays (`data/overlays/` — GCD, Edwards zones, LCRA WQZ,
+and the **aquifer** polygons that Travis's 5-acre well floor keys on)
 decide *where* the parcel is, today's feed overlay decides the moratorium
 gate, and the county spec supplies the rest.
 

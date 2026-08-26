@@ -74,8 +74,13 @@ def _unbuildable(text: str) -> bool:
         #    the stem. "1-D-1 OPEN SPACE" is ag-valuation language: not a
         #    common area, but the assessed value is a productivity schedule,
         #    so the "discount" is fake either way. Both leave the leads.
+        # RESERVE follows the park rule too: "THE RESERVE AT FALLING WATER
+        # LOT 51" is a luxury subdivision; "LOT RESERVE 'C'" / "(RESERVE
+        # TR)" / "RESERVE AREA" is the strip nobody may build on.
         _UNBUILDABLE = re.compile(
-            r"UNDERWATER|SUBMERGED|BELOW THE \d{3,4}|\bRESERVE\b|\bEASEMENT\b|"
+            r"UNDERWATER|SUBMERGED|BELOW THE \d{3,4}|"
+            r"LOTS?\s+(?:\S{1,6}\s+)?RESERVE|\(RESERVE\b[^)]*\)|"
+            r"RESERVE\s+(?:AREA|TR(?:ACT)?S?\b|LOTS?\b)|\bEASEMENT\b|"
             r"COMMON\s+ARE|GREENBELT|GREEN\s?SPACE|OPEN\s?SPACE|\b1-?D-?1\b|"
             r"\bLOT\s+(?:STREETS?|ROADS?|PARKS?)\b|\((?:STREETS?|PARKS?)\)|"
             r"\b(?:STREETS|ROADS)\s+IN\b|PARK\s+AREA\b|DRAINAGE|DETENTION|"
@@ -370,6 +375,29 @@ def selftest() -> None:
     check(t["by_right_lots"] == 2 and t["assessed_basis_per_lot"] == 30_000,
           "yield floor turns acreage into lots and basis-per-lot")
     check(t["value_ratio"] <= 0.35, f"ratio reflects the discount ({t['value_ratio']})")
+    # the confession filter cuts both ways: designations exclude, names never do
+    for s, want, why in (
+            ("REGENT PARK UNIT 4, LOT 12", False, "a subdivision NAMED Park is not a park"),
+            ("BURLESON ROAD HEIGHTS LOT 3", False, "a subdivision NAMED Road is not a road"),
+            ("REGENT PARK UNIT 4 LOT STREETS", True, "LOT STREETS is a street"),
+            ("GEMINI OAKS LOT PARK, 1.2 ACRES", True, "LOT PARK is a park"),
+            ("BONITA VISTA 4.047 STREETS IN PHASE 3", True, "STREETS IN is streets"),
+            ("CIELO RIO RANCH 4 6.36 ACRES **OPEN SPACE B**", True, "open space confesses"),
+            ("RANCHES AT RIO FRIO SUBDIVISION CEMETERY LOT", True, "a cemetery confesses"),
+            ("ESCONDIDO CLUBHOUSE TRACT 2 4.34 AC", True, "a clubhouse tract confesses"),
+            ("UNT 10 PLUS 13.36% INT IN COMMON ARE", True, "truncated COMMON ARE still confesses"),
+            ("ABS A0091, ACRES 176, (1-D-1 OPEN SPACE)", True, "1-d-1 ag valuation is a fake discount"),
+            ("THE RESERVE AT FALLING WATER LOT 51, 23.293 ACRES", False,
+             "a subdivision NAMED Reserve is not a reserve"),
+            ("RANCHES OF BRUSHY TOP , LOT RESERVE 'C' , ACRES 3.94", True,
+             "LOT RESERVE is a reserve"),
+            ("S3600 CASSIE LOT RESERVE AREA NEXT TO 11, BLK 1", True,
+             "a reserve area confesses"),
+            ("CROWN ESTATES LOT 5C 2.14 AC (RESERVE LOT)", True,
+             "a parenthesized reserve confesses"),
+            ("GRUENE RIVER, LOT WELL RESERVE", True,
+             "LOT <word> RESERVE is still a reserve")):
+        check(_unbuildable(s) is want, why)
     ROOT = old_root
     print("selftest " + ("passed" if ok else "FAILED"))
     if not ok:

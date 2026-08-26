@@ -845,6 +845,18 @@ check(r and r["lot_range"] == "OLT55&56"
 from enrich_legal import _acres_of
 check(_acres_of("ACR .522 OF OLT 61 DIVISION B") == 0.522,
       "keyword-first ACR with bare-point fraction")
+check(_acres_of("KILGORE ACRES BLOCK 1 LOT 1; LABEL NTA1864810 ACRES 3.96") == 3.96,
+      "a mobile-home label glued to digits is not a 1.8-million-acre lot")
+check(_acres_of("LOT 1 * LESS N .005AC COLLINS WALTER PLACE") is None,
+      "an acreage the deed SUBTRACTS is not the parcel's acreage")
+check(_acres_of("LOT 2A-1 LESS .001AC RESUB OF LOT 2A") is None,
+      "... including when it trails the lot id")
+check(_acres_of("LOT 15 GLENLAKE PHS 1 & ABS 165 SUR 542 COLE J P ACR .004") is None,
+      "a composite legal states components, not a total — so it states no acreage")
+check(_acres_of("LOT 204A & .009 AC OF LOT 202 & 1.504 ACR OF LOT 203") is None,
+      "... and several figures never silently become one")
+check(_acres_of("HI LINE POINT TR 4  7.800 AC") == 7.8,
+      "a single stated acreage still reads")
 r = regex_parse("WHITE ROCK CONDOMINIUMS, UNIT 904, 20% COMMON AREA INTEREST")
 check(r and r["kind"] == "condo_unit" and r["unit"] == "904"
       and r["subdivision"] == "White Rock Condominiums" and "partial_interest" not in r,

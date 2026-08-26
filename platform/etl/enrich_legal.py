@@ -285,6 +285,31 @@ def regex_parse(legal: str) -> dict | None:
         return {"kind": "survey_tract", "subdivision": None, "lot": None,
                 "block": None, "abstract": ab.group(1),
                 "stated_acres": _acres_of(legal), "_how": "regex"}
+    # Condo / townhome units, last because a lot-anchored parse always wins:
+    #   Hays : "WHITE ROCK CONDOMINIUMS, UNIT 904, 20% COMMON AREA INTEREST"
+    #   Llano: "THE OAKS CONDO HORSESHOE BAY BLDG B UNIT 208",
+    #          "BAYSIDE TH HORSESHOE BAY 15060-1"  (TH = townhome, id trails)
+    #   Travis reversed: "UNT 14 OWNERS CLUB AT BARTON CREEK CONDOMINIUM ..."
+    # The complex name is the identity; the unit id rides separately. A common-
+    # area interest percentage is normal condo ownership, not a partial flag.
+    if re.search(r"\b(?:CONDO(?:MINIUMS?|S)?|TOWNHOMES?|TH)\b", legal, re.I):
+        mu2 = re.match(r"^\s*UNT\s+([A-Z0-9-]+)\s+(.{6,}?)\s*$", legal, re.I)
+        if mu2:
+            return {"kind": "condo_unit", "subdivision": mu2.group(2).title(),
+                    "lot": None, "block": None, "abstract": None,
+                    "unit": mu2.group(1), "stated_acres": _acres_of(legal),
+                    "_how": "regex"}
+        cut = re.search(r"[,\s]+(?:UNIT|UNT|BLDG|BUILDING|NO)\b"
+                        r"|\s+\d{1,6}(?:-[A-Z0-9]{1,4})?\s*$", legal, re.I)
+        name = (legal[:cut.start()] if cut else legal).strip(" ,.-")
+        mtok = re.search(r"\b(?:UNIT|UNT|NO)\.?\s+([A-Z0-9][A-Z0-9-]{0,7})\b",
+                         legal, re.I)
+        mtail = re.search(r"(\d{1,6}(?:-[A-Z0-9]{1,4})?)\s*$", legal)
+        unit = mtok.group(1) if mtok else (mtail.group(1) if mtail else None)
+        if len(name) >= 8 and not name.isdigit():
+            return {"kind": "condo_unit", "subdivision": name.title(),
+                    "lot": None, "block": None, "abstract": None, "unit": unit,
+                    "stated_acres": _acres_of(legal), "_how": "regex"}
     return None
 
 # Owner-name ambiguity worth a model call. Entity markers are already regex

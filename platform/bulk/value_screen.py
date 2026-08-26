@@ -50,6 +50,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from landspec import load, county_floor_detail, Parcel, PUBLIC_OWNER   # noqa: E402
+from landoverlay import Overlays                                     # noqa: E402
 
 CELL = 0.02                  # ~2.2 km N-S; neighborhood is the 3x3 block
 MIN_COMPS = 8                # fewer local same-band comps -> county fallback
@@ -106,6 +107,22 @@ def _median(xs: list) -> float:
     xs = sorted(xs)
     n = len(xs)
     return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+_OV = "unset"
+
+
+def _overlays():
+    """Overlays, loaded once per process. None if the layers are absent —
+    a missing overlay means the zone is UNKNOWN, and the caller keeps the
+    old non-recharge default rather than inventing a zone."""
+    global _OV
+    if _OV == "unset":
+        try:
+            _OV = Overlays()
+        except Exception:
+            _OV = None
+    return _OV
 
 
 def screen_county(county: str, spec: dict, min_acres: float = 2.0,
@@ -228,8 +245,19 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
         if (acres >= min_acres and RATIO_FLOOR <= ratio <= ratio_max
                 and area_pct >= area_pct_min and ncomp >= MIN_COMPS):
             r = data[apn]
+            # The Edwards zone CHANGES the lot rule in Hays and Medina, so a
+            # yield computed without it is wrong in the flattering direction:
+            # a recharge-zone parcel silently took the looser non-recharge
+            # floor and reported more lots than the county allows. The overlay
+            # is local and already on disk — read it.
+            _ov = _overlays()
+            _la, _lo = r.get("location.lat"), r.get("location.lon")
+            in_recharge = bool(_ov is not None and _la is not None and any(
+                "Recharge" in str(h.get("TYPE") or "")
+                for h in _ov.hits(_la, _lo, "edwards_zones")))
             p = Parcel(county=county, gross_acres=acres,
-                       water_strategy="individual_well", sewer_strategy="ossf_septic")
+                       water_strategy="individual_well", sewer_strategy="ossf_septic",
+                       over_edwards_recharge=in_recharge)
             floor_ac, _src, min_lot = county_floor_detail(cty, p)
             lots = int(acres // floor_ac) if floor_ac else None
             basis_val = r.get("parcel.land_value") or r.get("_mkt_value")
@@ -261,6 +289,7 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "land_value": r.get("parcel.land_value") or r.get("_mkt_value"),
                 "discount_vs_hood": f"{(1 - ratio):.0%}",
                 "by_right_lots": lots, "assessed_basis_per_lot": basis_lot,
+                "edwards_recharge": in_recharge or None,
                 "tenure_years": r.get("ownership.tenure_years"),
                 "out_of_state": r.get("ownership.owner_out_of_state"),
                 "subdivision": (enrich.get(apn, {}).get("legal") or {}).get("subdivision"),

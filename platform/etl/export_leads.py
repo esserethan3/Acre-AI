@@ -97,6 +97,9 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         "flags": ", ".join(f for f, on in
                            (("AG-VALUED?", t.get("ag_suspect")),
                             ("out-of-state owner", t.get("out_of_state")),
+                            # says WHY the lot count is lower than the county's
+                            # headline minimum on these parcels
+                            ("Edwards recharge zone", t.get("edwards_recharge")),
                             ("market-basis", t.get("value_basis", "").startswith("market")))
                            if on) or None,
     }

@@ -70,7 +70,10 @@ ran in rather than pretending they are the same:
 Each lead is classified against the verified county spec (`county_rules.yaml`):
 
 - **subdivide** — big enough to split by right; lot count and assessed basis
-  per lot ride along
+  per lot ride along. The lot count respects the **Edwards zone**, which
+  changes the governing rule in Hays and Medina — computing it without the
+  zone reported more lots than the county allows, and the map now flags a
+  recharge-zone parcel so the lower count explains itself
 - **conforming_lot** — a legal homesite, too small to split
 - **sub_minimum_lot** — below today's minimum; value depends on grandfathering
 - **unknown** — county floor not verified; yield figures are floors, not law

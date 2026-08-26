@@ -1,0 +1,127 @@
+# Value leads — the deal-flow pipeline
+
+The scored map answers "where could you subdivide?" This pipeline answers the
+question the buyer actually starts with: **which parcels look mispriced right
+now, in the areas worth being in?** It runs entirely on local data (the
+StratMap attribute rows in `cad_local/`), so a full 14-county pass takes
+minutes and regenerates on demand.
+
+```
+cad_local/<County>.json          (stratmap_convert.py / txgio_pull.py)
+        │
+        ▼
+bulk/value_screen.py       →  cad_local/<County>.value_screen.json
+bulk/vet_leads.py          →  cad_local/<County>.vet.json
+bulk/refine_travis.py      →  cad_local/Travis.tcad_refine.json   (Travis only)
+        │
+        ▼
+etl/export_leads.py        →  app/leads_<county>.geojson + app/leads.json
+```
+
+Run it end to end:
+
+```bash
+python3 platform/bulk/value_screen.py --all        # the mispricing screen
+python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
+python3 platform/bulk/refine_travis.py --top 200   # optional: live TCAD, polite
+python3 platform/etl/export_leads.py --all         # onto the map
+```
+
+## The screen (`bulk/value_screen.py`)
+
+A lead is a parcel assessed **45–95% below its own neighborhood**, where the
+neighborhood is honest about both *place* and *kind*:
+
+- **Place**: a 3×3 grid of 0.02° cells (~2 miles across) centered on the
+  parcel. At least **8 comps** in the neighborhood or no claim is made.
+- **Kind**: comps come from the parcel's own **size band** (6 bands, 2 ac →
+  640+ ac), because $/acre falls with acreage and comparing a 5-acre lot to a
+  ranch manufactures fake discounts.
+- **Area quality**: only neighborhoods in the county's **top 30% by median
+  $/acre** survive — cheap land in a cheap area is not a lead.
+
+**Assessed is not asking.** The screen finds parcels the appraisal district
+carries far below their surroundings. Sometimes that is a data artifact;
+often it is an estate, an absentee owner, or an ag valuation nobody has
+challenged. Every dot is a lead to pull comps on, not a price.
+
+### Confession filters
+
+CAD legal descriptions confess defects, and the screen believes them:
+`UNDERWATER`, `RESERVE`, `EASEMENT`, `BELOW THE 1020` (submerged below a lake
+contour) are excluded before ranking, as are token assessments (< $250/ac on
+2+ acres), suspected ag-exemption artifacts, and ratios below 0.05 (a 95%+
+"discount" is a data problem, not a deal). Exclusion counts ride into the
+manifest so a thin county explains itself.
+
+### Value basis, by county
+
+Counties publish different value columns, and the screen says which mode it
+ran in rather than pretending they are the same:
+
+| Basis | Counties | Meaning |
+|---|---|---|
+| `assessed_land` | most | land value per acre — the clean case |
+| `market_total_vacant_only` | Travis-style, with year-built | total market, restricted to parcels with no year built |
+| `market_total_improvement_blind` | Travis, Williamson | total market, **no way to see houses** — discounts partly reflect the neighbors' improvements, and the manifest note says so |
+
+### The play
+
+Each lead is classified against the verified county spec (`county_rules.yaml`):
+
+- **subdivide** — big enough to split by right; lot count and assessed basis
+  per lot ride along
+- **conforming_lot** — a legal homesite, too small to split
+- **sub_minimum_lot** — below today's minimum; value depends on grandfathering
+- **unknown** — county floor not verified; yield figures are floors, not law
+
+## The vet (`bulk/vet_leads.py`)
+
+Every lead runs through the engine's actual gates using local-only inputs:
+the jurisdiction overlays (`data/overlays/` — GCD, Edwards zones, LCRA WQZ)
+decide *where* the parcel is, today's feed overlay decides the moratorium
+gate, and the county spec supplies the rest.
+
+The verdict is deliberately **three-valued**. Gates whose inputs this pass
+cannot supply (road frontage, FEMA flood fraction) are reported `UNKNOWN`,
+never silently passed — a gate fed a default is not a gate that ran. So:
+
+- `CLEAR` — every gate that *could* run, passed; unknowns are listed in the
+  popup as "unchecked: …" because *clear so far* and *clear* are different
+  claims
+- `BLOCKED` — a decisive gate failed on real data; the reason rides along
+
+## The live refinement (`bulk/refine_travis.py`)
+
+Travis is improvement-blind in StratMap, but TCAD's own public MapServer
+carries the land/improvement split. This pass point-queries the **top leads
+only**, one request per 0.8s — it is someone else's server, and 200 careful
+queries beat 8,645 rude ones. Each checked lead becomes one of:
+
+- `confirmed_vacant_cheap` — no structure ≥ $10k **and** land value alone
+  still clears the 0.55 bar against the market-basis neighborhood median.
+  Conservative by construction: land never exceeds market, so clearing the
+  bar on land is cheap *a fortiori*.
+- `demoted_improved` — a real house was hiding in the market value
+- `demoted_land_basis` — vacant, but land value alone can't prove the
+  discount (near-misses; still leads, labeled as unproven)
+
+Results are resumable (re-running skips checked APNs) and land in
+`cad_local/Travis.tcad_refine.json`.
+
+## The export (`etl/export_leads.py`)
+
+One Point per lead; the map's `score` **is the discount** (percent below the
+neighborhood median), so the existing slider becomes "minimum discount" the
+moment a leads dataset is selected. Vet verdicts, pending unknowns, TCAD
+refinements, the play, and the honesty flags all ride into the popup. The
+merge rule everywhere: **a record makes its claim; an absent record makes
+none** — no vet file is not `CLEAR`, no refinement is not vacancy.
+
+## The license line, drawn on purpose
+
+`scored_*.geojson` exports are committed. `leads_*.geojson`, `leads.json`,
+and everything under `cad_local/` are **gitignored** — derived from StratMap
+attribute rows, local use only, never redistributed. Owner names never enter
+any export. The app treats a missing `leads.json` as "no leads yet", never
+as an error.

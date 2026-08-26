@@ -440,6 +440,11 @@ def selftest() -> None:
     check(t["by_right_lots"] == 2 and t["assessed_basis_per_lot"] == 30_000,
           "yield floor turns acreage into lots and basis-per-lot")
     check(t["value_ratio"] <= 0.35, f"ratio reflects the discount ({t['value_ratio']})")
+    # the screen's core contract: nothing outside the band it advertises
+    check(all(RATIO_FLOOR <= x["value_ratio"] <= 0.55 for x in res["targets"]),
+          "every target sits inside [RATIO_FLOOR, ratio_max] — the band is the promise")
+    check(all(x["area_value_pct"] >= 0.0 for x in res["targets"]),
+          "area percentile is a percentile")
     # the confession filter cuts both ways: designations exclude, names never do
     for s, want, why in (
             ("REGENT PARK UNIT 4, LOT 12", False, "a subdivision NAMED Park is not a park"),

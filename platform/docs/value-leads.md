@@ -181,6 +181,18 @@ that entered the list, leads that left, and discounts that moved 5+ points
   the county reassessed it, or because *our own filters changed* — this pass
   cannot tell those apart, and the report says which claim it is making.
 
+**`bulk/explain_parcel.py` — show your work.** For any APN it prints the CAD
+facts, then each screen stage with the actual number against the threshold
+that governs it, then the vet's verdict with its unchecked gates and the TCAD
+result if there is one. A parcel that is *not* a lead gets the same treatment
+in reverse — which filter stopped it and by how much. It imports the screen's
+own constants and predicates rather than restating them, so it cannot drift
+into defending a decision the screen never made.
+
+```bash
+python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1
+```
+
 ## The license line, drawn on purpose
 
 `scored_*.geojson` exports are committed. `leads_*.geojson`, `leads.json`,

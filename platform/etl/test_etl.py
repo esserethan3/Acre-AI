@@ -1060,6 +1060,11 @@ _imp = [{"geometry": {"coordinates": [-98.0, 30.0]},
 check([r["apn"] for r in rows_of("T", _imp, 15)] == ["V"],
       "a lead TCAD found improved is off the call sheet — a house is not a land discount")
 check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
+from digest_leads import COLS as _DCOLS
+check("terrain" in _DCOLS and "flood" in _DCOLS,
+      "the CSV carries terrain and flood — the sheet a buyer sorts, not just the map")
+check(_DCOLS.index("tcad") < _DCOLS.index("cluster"),
+      "verdict columns stay left of the descriptive ones")
 check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
 
 # INVARIANT, and the reason the aquifer bug was possible: vet_leads scores every

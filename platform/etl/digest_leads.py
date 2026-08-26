@@ -12,16 +12,20 @@ truth) and writes two gitignored files next to the rest of the derived data:
     cad_local/digest.csv    every column, machine-sortable
     cad_local/digest.md     top slice per county, readable over coffee
 
-Only CLEAR-vetted leads make the digest — a call sheet with blocked parcels
-on it wastes the morning. Leads the live TCAD check found to be IMPROVED are
-dropped for the same reason: the appraisal district's own record says there
-is a house on it, so the "discount" is measuring the neighbours' land against
-this parcel's buildings. Measured on Travis, where the screen runs
-improvement-blind, the share carrying real structures climbs from 15% among
-the deepest-discount leads to 47% by rank 2,000 — which is exactly the failure
-mode the improvement-blind caveat warns about, now quantified. Every honesty artifact rides along: vet unknowns,
-TCAD live verdicts, assemblage lines, the improvement-blind caveat. Owner
-names are not in the geojson, so they cannot be here either.
+Only CLEAR-vetted leads make the digest — a call sheet with blocked parcels on
+it wastes the morning. Leads the live CAD check found to be IMPROVED are
+dropped for the same reason: the appraisal district's own record says a house
+stands there, so the "discount" is measuring the neighbours' land against this
+parcel's buildings.
+
+That is not a rare edge. In the two improvement-blind counties, measured
+against their own CAD records: 56% of Williamson's checked leads carry real
+structures, and Travis climbs from 15% among its deepest discounts to 66% by
+rank 2,400.
+
+Every honesty artifact rides along — vet unknowns, live CAD verdicts,
+assemblage lines, terrain and flood, the improvement-blind caveat. Owner names
+are not in the geojson, so they cannot be here either.
 """
 
 from __future__ import annotations
@@ -32,8 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 APP = os.path.join(ROOT, "platform", "app")
 
 COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
-        "basis_per_lot", "vet", "vet_pending", "tcad", "cluster", "held",
-        "flags", "legal", "district", "pgma", "lat", "lon"]
+        "basis_per_lot", "vet", "vet_pending", "tcad", "terrain", "flood",
+        "cluster", "held", "flags", "legal", "district", "pgma", "lat", "lon"]
 
 
 def rows_of(county: str, feats: list, top: int) -> list[dict]:
@@ -111,12 +115,18 @@ def main() -> None:
             fh.write(f"\n## {county} ({len(rows)} shown)\n\n")
             if entry and "improvement" in entry.get("note", ""):
                 fh.write("> improvement-blind market basis — discounts partly "
-                         "reflect the neighbors' houses; lean on the TCAD column\n\n")
+                         "reflect the neighbors' houses; lean on the live-CAD column\n\n")
             fh.write("| # | APN | ac | $/ac | disc | play | vet | TCAD / notes |\n"
                      "|--:|-----|---:|-----:|-----:|------|-----|--------------|\n")
             for r in rows:
-                notes = " · ".join(x for x in (r.get("tcad"), r.get("cluster"),
-                                               r.get("flags")) if x)
+                # terrain only when it costs something — every row is
+                # "flat/rolling" otherwise and the column becomes noise. Flood
+                # always, because any share of it is a constraint to weigh.
+                terr = r.get("terrain") or ""
+                notes = " · ".join(x for x in (
+                    r.get("tcad"), r.get("flood"),
+                    terr if ("hilly" in terr or "steep" in terr) else None,
+                    r.get("cluster"), r.get("flags")) if x)
                 fh.write(f"| {r['rank']} | {r['apn']} | {r['acres']:g} "
                          f"| {r['vpa'] or ''} | {r['score']:g}% "
                          f"| {(r['play'] or '').split(' (')[0]} "

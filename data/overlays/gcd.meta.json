@@ -1,0 +1,9 @@
+{
+ "source": "Texas Water Development Board \u2014 Groundwater Conservation Districts",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/GCD_Shapefiles.zip",
+ "vintage": "2019-11",
+ "note": "TWDB's published GCD layer. VINTAGE MATTERS: districts change by annexation/creation elections; the Nov 2019 file predates any later changes. It is used here to test ABSENCE claims (Williamson, Llano) made independently by 2024-2026 sources, so staleness is corroborating rather than load-bearing. Re-pull when TWDB publishes an update.",
+ "retrieved": "2026-08-26",
+ "features": 101,
+ "simplify_tolerance_m": 100
+}

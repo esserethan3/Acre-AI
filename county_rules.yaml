@@ -883,8 +883,9 @@ counties:
   completeness:
     pct_verified: 88
     blocking_unverified: []
-    material_unverified:
-      - "PGMA boundary within Hays (drives the Table 10-1 Note 8 well-served 6.0-ac override) — needs the TCEQ PGMA polygon, not a county-level flag"
+    material_unverified: []
+    overlays_resolved:
+      - "PGMA boundary: data/overlays/pgma.geojson (TCEQ pgma09 via TWDB) — the Hill Country PGMA polygon that drives the Table 10-1 Note 8 six-acre well override now answers per-parcel (verified: Wimberley inside, Georgetown/Kingsland outside)"
     ready_to_score: false
     note: >
       Lot sizing CLOSED 2026-08-26 (Table 10-1 + Table 705.05.01, both primary).
@@ -2789,9 +2790,10 @@ counties:
     pct_verified: 82
     blocking_unverified: []
     material_unverified:
-      - "GCD absence cross-check against the TWDB GIS layer (currently evidenced by Hickory UWCD's own member list excluding Llano)"
-      - "LCRA Water Quality Zone boundary polygon (which Kingsland parcels sit inside it)"
       - "LCRA OSSF lot-sizing requirements inside the zone (LCRA's ordinance PDF is bot-walled)"
+    overlays_resolved:
+      - "GCD absence CONFIRMED against the TWDB district polygons (data/overlays/gcd.geojson, Nov 2019 vintage): Kingsland and Llano town both fall inside no district — pinned by landbacktest"
+      - "LCRA Water Quality Zone polygon retrieved from LCRA's own jurisdiction service (data/overlays/lcra_wqz.geojson): Kingsland LAKEFRONT is INSIDE the zone (LCRA OSSF rules + HLWO permits apply); Llano town is outside"
     ready_to_score: true
     verified_on: "2026-08-26"
 
@@ -2810,8 +2812,8 @@ research_backlog:
     item: "Travis 3-acre vs. acres÷4 — conjunctive or disjunctive"
     why: "Changes western Travis yield by up to 25% on the same tract. Ask Travis TNR in writing."
   - priority: 3
-    item: "Boundary polygons: LCRA Water Quality Zone (Llano/Burnet lakefront), EAA jurisdiction inside Atascosa/Comal/Guadalupe/Hays, TCEQ Hill Country PGMA (drives Hays' 6.0-ac well override), TWDB GCD layer (confirms Williamson + Llano district absence)"
-    why: "Every county-level fact above that says 'partial coverage' needs a polygon before per-parcel scoring can use it."
+    item: "Boundary polygons — CLOSED 2026-08-26 for GCD (incl. the EAA polygon, answering the old C.6), PGMA, Edwards ch. 213 zones, major aquifers, and the LCRA Water Quality Zone: data/overlays/*.geojson with .meta.json vintage sidecars, built by platform/bulk/build_overlays.py, queried by landoverlay.py, fed into scoring by OverlayConnector, pinned by landbacktest. REMAINING: re-pull the TWDB GCD layer when a post-2019 vintage publishes."
+    why: "Per-parcel jurisdiction now resolves locally; the 2019 GCD vintage is the one aging input."
   - priority: 4
     item: "SB 1708 and the condominium-carveout bill — enrolled text and effective dates"
     why: "Both open alternative entitlement paths that bypass platting entirely. High value, needs counsel."

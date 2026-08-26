@@ -24,7 +24,8 @@ structures, and Travis climbs from 15% among its deepest discounts to 66% by
 rank 2,400.
 
 Every honesty artifact rides along — vet unknowns, live CAD verdicts,
-assemblage lines, terrain and flood, the improvement-blind caveat. Owner names
+assemblage lines, terrain, flood and road access, the improvement-blind
+caveat. Owner names
 are not in the geojson, so they cannot be here either.
 """
 
@@ -37,7 +38,20 @@ APP = os.path.join(ROOT, "platform", "app")
 
 COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "basis_per_lot", "vet", "vet_pending", "tcad", "terrain", "flood",
+        "access",
         "cluster", "held", "flags", "legal", "district", "pgma", "lat", "lon"]
+
+
+def short_access(s: str | None) -> str | None:
+    """The map's access line, shortened to fit a table cell.
+
+    Derived from the exported string rather than recomputed from the metres,
+    so the sheet cannot disagree with the popup about which leads are flagged
+    or how far they are. Pure; unit-tested.
+    """
+    if not s:
+        return None
+    return "nearest road " + s.split(" to ")[0]
 
 
 def rows_of(county: str, feats: list, top: int) -> list[dict]:
@@ -112,7 +126,9 @@ def main() -> None:
                      "| county | APN | ac | $/ac | disc | play | notes |\n"
                      "|--------|-----|---:|-----:|-----:|------|-------|\n")
             for r in confirmed:
-                notes = " · ".join(x for x in (r.get("flood"), r.get("cluster"),
+                notes = " · ".join(x for x in (r.get("flood"),
+                                               short_access(r.get("access")),
+                                               r.get("cluster"),
                                                r.get("flags")) if x)
                 fh.write(f"| {r['county']} | {r['apn']} | {r['acres']:g} "
                          f"| {r['vpa'] or ''} | {r['score']:g}% "
@@ -151,6 +167,7 @@ def main() -> None:
                 terr = r.get("terrain") or ""
                 notes = " · ".join(x for x in (
                     r.get("tcad"), r.get("flood"),
+                    short_access(r.get("access")),
                     terr if ("hilly" in terr or "steep" in terr) else None,
                     r.get("cluster"), r.get("flags")) if x)
                 fh.write(f"| {r['rank']} | {r['apn']} | {r['acres']:g} "

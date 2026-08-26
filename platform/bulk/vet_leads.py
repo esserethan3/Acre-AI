@@ -124,6 +124,11 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                         owner_is_entity=r.get("ownership.owner_is_entity"))
         sfha = r.get("parcel.sfha_fraction")
         slope = r.get("parcel.avg_slope_pct")
+        # Distance to the nearest mapped road. This is PROXIMITY, not frontage,
+        # so it never touches road_frontage_ft and NO_LEGAL_ACCESS stays
+        # starved: a parcel on a road may still lack a recorded easement. It
+        # can only add doubt about access, never remove it.
+        road_m = r.get("parcel.nearest_road_m")
         p = Parcel(county=county,
                    gross_acres=t["acres"],
                    sfha_fraction=sfha if sfha is not None else 0.0,
@@ -160,6 +165,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             # the band comes from landscore, not restated here: it is what
             # landcost prices earthwork on, and two copies would drift
             "slope_pct": slope,
+            "nearest_road_m": road_m,
             "terrain": _terrain_class(slope) if slope is not None else None,
             "aquifer": aquifer,
             "lcra_zone": lcra or None,

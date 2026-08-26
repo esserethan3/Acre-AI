@@ -944,6 +944,24 @@ check(_ff["properties"]["flood"] == "42% in FEMA floodplain",
       "a measured floodplain share reaches the popup")
 check(lead_feature(_t, 1, _v)["properties"].get("flood") is None,
       "an unmapped parcel shows no flood figure — absence is not dry")
+
+# Road proximity is a doubt-adder, never a clearance: it can say a parcel is
+# probably landlocked, it can never say a parcel has legal access, and the
+# popup text has to be readable as exactly that.
+_fa = lead_feature(_t, 1, {**_v, "nearest_road_m": 2867.0})
+check(_fa["properties"]["access"] == "2.9 km to nearest mapped road — access unverified",
+      "a far-from-road lead says how far, in km, and that access is unverified")
+check(lead_feature(_t, 1, {**_v, "nearest_road_m": 80.0})["properties"].get("access") is None,
+      "a lead on a road claims nothing — being near a road is not access")
+check(lead_feature(_t, 1, _v)["properties"].get("access") is None,
+      "an unmeasured parcel shows no access row — absence is not landlocked")
+check(lead_feature(_t, 1, {**_v, "nearest_road_m": 400.0})["properties"].get("access") is None
+      and lead_feature(_t, 1, {**_v, "nearest_road_m": 401.0})["properties"].get("access"),
+      "the 400 m threshold is exclusive, and the boundary is exercised")
+# the gate stays starved no matter what the distance says
+from platform_vet_shim import INPUT_STARVED as _STARVED_ACCESS   # noqa: E402
+check("NO_LEGAL_ACCESS" in _STARVED_ACCESS,
+      "measuring distance to a road does not un-starve the legal-access gate")
 # the label must come from the engine's own bands, or the map and the cost
 # model can disagree about the same parcel
 from landscore import _terrain_class
@@ -1061,8 +1079,17 @@ check([r["apn"] for r in rows_of("T", _imp, 15)] == ["V"],
       "a lead TCAD found improved is off the call sheet — a house is not a land discount")
 check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
 from digest_leads import COLS as _DCOLS
-check("terrain" in _DCOLS and "flood" in _DCOLS,
-      "the CSV carries terrain and flood — the sheet a buyer sorts, not just the map")
+check("terrain" in _DCOLS and "flood" in _DCOLS and "access" in _DCOLS,
+      "the CSV carries terrain, flood and access — the sheet a buyer sorts, "
+      "not just the map")
+# the sheet's short form is cut from the map's own string, so the two can
+# never disagree about which leads are flagged
+from digest_leads import short_access
+check(short_access("2.9 km to nearest mapped road — access unverified")
+      == "nearest road 2.9 km",
+      "the call sheet shortens the map's access line, it does not recompute it")
+check(short_access(None) is None,
+      "an unmeasured lead gets no access note on the sheet either")
 check(_DCOLS.index("tcad") < _DCOLS.index("cluster"),
       "verdict columns stay left of the descriptive ones")
 # The confirmed set is drawn from the EXPORT, which joins on current targets,

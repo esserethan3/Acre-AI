@@ -115,6 +115,13 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         if vet.get("terrain"):
             props["terrain"] = (f"{vet['slope_pct']:.0f}% slope — {vet['terrain']}"
                                 + (" (earthwork)" if vet["terrain"] in ("hilly", "steep") else ""))
+        # Only when it is far enough to matter: every rural parcel is some
+        # distance from a road, and a row reading "80 m" on nine leads in ten
+        # is noise that buries the one at 2.8 km.
+        if (vet.get("nearest_road_m") or 0) > 400:
+            km = vet["nearest_road_m"] / 1000.0
+            props["access"] = (f"{km:.1f} km to nearest mapped road — "
+                               "access unverified")
         if vet.get("sfha_fraction"):
             props["flood"] = f"{vet['sfha_fraction'] * 100:.0f}% in FEMA floodplain"
         if vet.get("pgma"):

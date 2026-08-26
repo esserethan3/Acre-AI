@@ -12,6 +12,8 @@ cad_local/<County>.json          (stratmap_convert.py / txgio_pull.py)
         ▼
 bulk/value_screen.py       →  cad_local/<County>.value_screen.json
 bulk/vet_leads.py          →  cad_local/<County>.vet.json
+bulk/terrain_bulk.py       →  parcel.sfha_fraction / avg_slope_pct (FEMA, USGS)
+bulk/access_bulk.py        →  parcel.nearest_road_m (TxDOT)
 bulk/refine_cad.py         →  cad_local/<County>.tcad_refine.json (improvement-blind counties)
         │
         ▼
@@ -25,6 +27,7 @@ python3 platform/bulk/value_screen.py --all        # the mispricing screen
 python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
 python3 platform/bulk/terrain_bulk.py --county Llano --flood --leads   # FEMA SFHA + FIRM coverage
 python3 platform/bulk/terrain_bulk.py --county Llano --slope --leads   # USGS 3DEP, ~2 min/county
+python3 platform/bulk/access_bulk.py  --county Llano --leads           # TxDOT road proximity
 python3 platform/bulk/refine_cad.py --county Travis --top 200   # live CAD, polite
                                                    # (vet FIRST — see below)
 python3 platform/etl/export_leads.py --all         # onto the map
@@ -93,8 +96,11 @@ decide *where* the parcel is, today's feed overlay decides the moratorium
 gate, and the county spec supplies the rest.
 
 The verdict is deliberately **three-valued**. Gates whose inputs this pass
-cannot supply (road frontage, FEMA flood fraction) are reported `UNKNOWN`,
-never silently passed — a gate fed a default is not a gate that ran. So:
+cannot supply are reported `UNKNOWN`, never silently passed — a gate fed a
+default is not a gate that ran. Road frontage is starved permanently (the
+attribute rows carry no boundary, so there is nothing to measure frontage
+against); the FEMA flood share is starved *per parcel*, only where FEMA never
+mapped. So:
 
 - `CLEAR` — every gate that *could* run, passed; unknowns are listed in the
   popup as "unchecked: …" because *clear so far* and *clear* are different
@@ -121,6 +127,28 @@ Two signals ride along regardless of verdict:
   18,591 leads resolved at 100%; 19% are hilly or steep, which is real
   development cost that was invisible before. Slope feeds no gate — it moves
   the physical sub-score — so it changes no verdict, only what the buyer sees.
+- **Access** — `bulk/access_bulk.py --leads` measures the straight-line
+  distance from the parcel centroid to the nearest segment of TxDOT's 2023
+  Roadway Inventory, and the popup speaks up only past **400 m**: every rural
+  parcel is some distance from a road, and a row reading "80 m" on nine leads
+  in ten buries the one at 2.9 km. 2,635 leads (14%) carry the row; Bandera
+  and Burnet lead, Travis's median is 47 m and Williamson's 129 m — the urban
+  counties, as expected.
+
+  **This is not frontage, and it never becomes frontage.** Frontage needs the
+  parcel *boundary*; StratMap gives this pipeline a centroid and an acreage.
+  So the measurement only ever adds doubt — a centroid 2.9 km from any mapped
+  road is very probably landlocked and worth saying before someone drives out
+  — and never removes it: `NO_LEGAL_ACCESS` stays `UNKNOWN` in the vet no
+  matter what the distance says, and a test asserts exactly that. Verdicts
+  were unchanged in every county after the pass, which is the point.
+
+  One near-miss worth recording: a first 500-record sample of the TxDOT layer
+  returned only RM/SH/PR and nearly got the dataset written off as
+  state-highway-only. Full enumeration over Llano found 1,021 CR and 1,033 LS
+  segments, 2,086 of them functional class 7 (local). The *ordering* was the
+  problem, not the coverage — a sample of an ordered feed is a sample of the
+  ordering.
 - **Flood** — `bulk/terrain_bulk.py --flood --leads` measures each lead's
   share inside a FEMA Special Flood Hazard Area, and the 60% terminal gate
   then blocks on it: 965 leads statewide. Crucially it also pulls FEMA's
@@ -221,7 +249,10 @@ exported geojson, so they can never disagree with what the map shows.
 **`etl/digest_leads.py` — the morning call sheet.** Top N gate-clear leads per
 county as `cad_local/digest.csv` (machine-sortable) and `digest.md` (readable).
 BLOCKED leads never appear — a call sheet with blocked parcels wastes the
-morning.
+morning. Flood share, hilly/steep terrain and "nearest road 2.9 km" ride in
+the notes column; the access note is *cut from the map's own string* rather
+than recomputed from the metres, so the sheet cannot disagree with the popup
+about which leads are flagged.
 
 **`etl/lead_delta.py` — what changed.** A standing list of 18,000 leads is a
 database; what a subscriber works is the delta. It diffs today's leads against

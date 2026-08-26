@@ -82,6 +82,12 @@ python3 platform/etl/lead_delta.py                 # -> cad_local/delta.md (what
 python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1
 ```
 
+Before shipping a change to `app/index.html`, load it for real:
+
+```bash
+python3 platform/bulk/smoke_app.py    # headless Chromium: does the map render?
+```
+
 Full walkthrough — the screen's comps logic, the three-valued vet, the live
 TCAD refinement for Travis, and the license line: **docs/value-leads.md**.
 

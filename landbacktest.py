@@ -377,6 +377,61 @@ def overlay_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def yield_mechanics_checks() -> list[tuple[str, bool, str]]:
+    """Divisors, averages and stated minimums are DIFFERENT numbers, and the
+    engine must consume each where it belongs."""
+    import yaml as _y
+    import landspec as ls
+    spec = ls.load("county_rules.yaml")
+    by = {c["name"]: c for c in spec["counties"]}
+    out = []
+
+    def parcel(county, acres, water="individual_well", recharge=False):
+        return ls.Parcel(county=county, gross_acres=acres, water_strategy=water,
+                         sewer_strategy="ossf_septic", over_edwards_recharge=recharge)
+
+    # Kendall: 40 ac on a well yields 4 lots (density 10), not 13 (stated 3) —
+    # and the smallest single approvable lot is still 3 ac.
+    yb = ls.yield_bound(spec, by["Kendall"], parcel("Kendall", 40))
+    out.append(("yield: Kendall density governs lots (40 ac -> 4)",
+                yb["underwritable_lots"] == 4, str(yb["underwritable_lots"])))
+    out.append(("yield: Kendall smallest single lot is the stated 3 ac",
+                yb["min_buildable_lot_ac"] == 3.0, str(yb["min_buildable_lot_ac"])))
+
+    # Gillespie: divide-by-8 yield, 6-ac stated minimum (Exhibit 1 raised BOTH).
+    yb = ls.yield_bound(spec, by["Gillespie"], parcel("Gillespie", 80))
+    out.append(("yield: Gillespie 80 ac on wells -> 10 lots",
+                yb["underwritable_lots"] == 10, str(yb["underwritable_lots"])))
+    out.append(("yield: Gillespie smallest single lot is 6 ac (amended, not the base text's 3)",
+                yb["min_buildable_lot_ac"] == 6.0, str(yb["min_buildable_lot_ac"])))
+
+    # Medina: 3-ac AVERAGE outside the Edwards zones; individual lots may sit at
+    # 80% of it. Inside the zones the 5-ac average governs instead.
+    yb = ls.yield_bound(spec, by["Medina"], parcel("Medina", 30))
+    out.append(("yield: Medina outside Edwards -> 10 lots on 30 ac",
+                yb["underwritable_lots"] == 10, str(yb["underwritable_lots"])))
+    out.append(("yield: Medina smallest lot is 80% of the average (2.4)",
+                yb["min_buildable_lot_ac"] == 2.4, str(yb["min_buildable_lot_ac"])))
+    yb = ls.yield_bound(spec, by["Medina"], parcel("Medina", 30, recharge=True))
+    out.append(("yield: Medina recharge-zone average 5.0 governs (30 ac -> 6)",
+                yb["underwritable_lots"] == 6, str(yb["underwritable_lots"])))
+
+    # Hays: three-way zone rules resolve — recharge parcel takes 5.0; a
+    # non-recharge parcel takes the stricter of contributing/other (3.0).
+    cf, src, _ = ls.county_floor_detail(by["Hays"], parcel("Hays", 40, recharge=True))
+    out.append(("yield: Hays recharge parcel floors at 5.0", cf == 5.0, f"{cf} ({src})"))
+    cf, src, _ = ls.county_floor_detail(by["Hays"], parcel("Hays", 40, recharge=False))
+    out.append(("yield: Hays non-recharge floors at 3.0 (contributing, conservatively)",
+                cf == 3.0, f"{cf} ({src})"))
+
+    # Bandera has no divisor: yield and smallest lot are the same number.
+    yb = ls.yield_bound(spec, by["Bandera"], parcel("Bandera", 40))
+    out.append(("yield: a plain minimum keeps yield == smallest lot (Bandera 10)",
+                yb["underwritable_lots"] == 4 and yb["min_buildable_lot_ac"] == 10.0,
+                f"{yb['underwritable_lots']} lots, min {yb['min_buildable_lot_ac']}"))
+    return out
+
+
 def parser_fixture_checks() -> list[tuple[str, bool, str]]:
     """Each feed parser against a captured snippet of its real page — the
     contract is the SENTENCE SHAPE, so a site redesign that changes wording
@@ -532,7 +587,7 @@ def main():
     print("=" * 66)
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
-    checks = consistency_checks() + freshness_checks() + overlay_checks() + parser_fixture_checks()
+    checks = consistency_checks() + freshness_checks() + overlay_checks() + parser_fixture_checks() + yield_mechanics_checks()
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

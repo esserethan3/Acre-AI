@@ -1065,6 +1065,20 @@ check("terrain" in _DCOLS and "flood" in _DCOLS,
       "the CSV carries terrain and flood — the sheet a buyer sorts, not just the map")
 check(_DCOLS.index("tcad") < _DCOLS.index("cluster"),
       "verdict columns stay left of the descriptive ones")
+# The confirmed set is drawn from the EXPORT, which joins on current targets,
+# so a refinement record for a parcel that is no longer a lead cannot leak in.
+_conf_feats = [
+    {"geometry": {"coordinates": [-98.0, 30.0]},
+     "properties": {"rank": 1, "apn": "OK", "score": 90.0, "acres": 5,
+                    "tcad": "✓ vacant, land basis alone clears the bar"}},
+    {"geometry": {"coordinates": [-98.0, 30.0]},
+     "properties": {"rank": 2, "apn": "NO", "score": 80.0, "acres": 5,
+                    "tcad": "~ vacant, but land value alone doesn't prove it"}},
+]
+_c = [r for r in rows_of("T", _conf_feats, 10 ** 6)
+      if (r.get("tcad") or "").startswith("✓")]
+check([r["apn"] for r in _c] == ["OK"],
+      "only a ✓ verdict counts as live-CAD confirmed, not a near-miss")
 check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
 
 # INVARIANT, and the reason the aquifer bug was possible: vet_leads scores every

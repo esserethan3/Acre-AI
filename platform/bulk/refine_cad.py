@@ -19,8 +19,16 @@ politely (one request at a time, spaced), and rewrites each checked lead:
 The comparison stays conservative by construction: the neighborhood median
 in the screen is a MARKET median, and land value never exceeds market — so
 a lead whose land-basis $/acre still clears the ratio bar is cheap a
-fortiori. Results land in cad_local/Travis.tcad_refine.json, are resumable
+fortiori. Results land in cad_local/<County>.tcad_refine.json, are resumable
 (re-running skips checked APNs), and export_leads folds them onto the map.
+
+RECORDS OUTLIVE THEIR LEAD. A refined APN stays in this file even after a
+later screen run drops it from the target list — the screen's filters and the
+flood-driven yield rule both move parcels in and out. Nothing here is stale in
+a harmful way (export_leads joins on the CURRENT targets, so a dropped parcel
+simply never appears), but any analysis of "how many confirmed leads do we
+have" MUST intersect with today's targets or it will overcount. It overcounted
+by three the first time.
 
 MEASURED, and the reason to run this at all: on 2,400 Travis leads only 1.4%
 came back confirmed vacant AND still cheap, while 37% carry real structures —

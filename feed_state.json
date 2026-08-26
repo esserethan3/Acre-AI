@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-26T01:12:48",
+  "generated": "2026-08-26T04:34:03",
   "readings": {
     "bseacd_drought_v1": {
       "parser_id": "bseacd_drought_v1",
@@ -56,7 +56,7 @@
       "ok": true,
       "source_url": "https://www.blancogroundwatertx.gov/drought",
       "as_of": "2026-04-16",
-      "note": "dated district press release (2026-04-16) [HTTP 200, 108926 bytes]",
+      "note": "dated district press release (2026-04-16) [HTTP 200, 108927 bytes]",
       "current_stage": "Stage 2 (Moderate Drought)",
       "new_permit_moratorium": false,
       "curtailment_pct": {

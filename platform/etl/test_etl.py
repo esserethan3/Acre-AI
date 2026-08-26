@@ -834,6 +834,17 @@ check(r and r["lot"] == "113" and r["partial_interest"]
       "Guadalupe no-ADDN: PT OF lots — lot is the number, not the word PT")
 r = regex_parse("HILLSIDE ESTATES UNIT 2   LOT17  2.50 ACS")
 check(r and r["lot"] == "17", "a glued LOT17 still parses")
+r = regex_parse(".1040 AC OF OLT 61 DIVISION B")                    # Travis
+check(r and r["lot"] == "OLT 61" and r["subdivision"] == "Division B"
+      and r["stated_acres"] == 0.104 and r["partial_interest"],
+      "Austin outlot: portion prefix, leading-dot acreage read as 0.104 not 1040")
+r = regex_parse("K C OLT 55&56 DIV A SPILLAR & GREENWOOD ADDN")
+check(r and r["lot_range"] == "OLT55&56"
+      and r["subdivision"] == "Spillar & Greenwood Addn",
+      "Austin outlot: range + trailing addition name")
+from enrich_legal import _acres_of
+check(_acres_of("ACR .522 OF OLT 61 DIVISION B") == 0.522,
+      "keyword-first ACR with bare-point fraction")
 check(bool(_OWNER_AMBIG.search("ESTATE OF R GARCIA, HEIRS UNKNOWN")),
       "estate/heirs names route to classification (feeds SENSITIVE quarantine)")
 check(not _OWNER_AMBIG.search("SMITH JOHN"),

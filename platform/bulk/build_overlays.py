@@ -80,7 +80,11 @@ def convert(src_dir: str) -> None:
                 continue
             # DBF date fields come back as datetime.date; stringify anything
             # json cannot carry rather than crash on the first D-typed column.
-            props = {k: (v if isinstance(v, (str, int, float, bool, type(None)))
+            # DBF strings can carry trailing CR/whitespace (TWDB's GCD layer
+            # ships "...DISTRICT\r") — strip, or every downstream comparison
+            # and display carries the ghost.
+            props = {k: (v.strip() if isinstance(v, str)
+                         else v if isinstance(v, (int, float, bool, type(None)))
                          else str(v))
                      for k, v in zip(fields, sr.record)}
             f = {"type": "Feature", "properties": props, "geometry": g}

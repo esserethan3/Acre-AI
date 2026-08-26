@@ -108,8 +108,17 @@ found it. Phases:
      from the drought-status page (a per-parser URL override, since the homepage only
      reveals the stage via JS). Currently Stage 3 Exceptional Drought — lifts Travis
      water confidence and correctly caps its water sub-score to 40. Touches Travis + Hays.
-   - [ ] The remaining small-district drought feeds — `parser_id`s exist in the spec;
-     register a parser per source (backlog; several are likely captcha-walled like HTGCD).
+   - [x] **CTGCD, Cow Creek, BPGCD** — LIVE (parsers registered alongside EAA/BSEACD;
+     5 of 13 district feeds now poll).
+   - [ ] The rest, re-probed 2026-08-26 and honestly stuck: bcragd.org and
+     medinagwcd.org sit behind the JS challenge wall (defeating it is out of
+     bounds); comaltrinitygcd.org, guadalupecountygcd.org and
+     hillcountryuwcd.org don't answer from this egress; swtcgcd.org 302s to an
+     empty body; evergreenuwcd.org now serves real HTML but publishes NO
+     drought status anywhere on the site — nothing to poll. Cure for all of
+     them: official endpoints, an operator-machine poll, or dated manual
+     entries. The verified spec values keep governing meanwhile (the notes in
+     county_rules.yaml carry the details).
 2. **FEMA NFHL** connector → `parcel.sfha_fraction`. **LIVE** (`landingest.py`).
    From a point + acreage it queries flood-hazard layer 28 over a parcel-sized box
    and grid-samples the Special Flood Hazard Area polygons; a Guadalupe-River test

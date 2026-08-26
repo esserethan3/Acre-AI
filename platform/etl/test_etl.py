@@ -909,6 +909,20 @@ _m = lead_manifest("Testville", _scr, 7)
 check(_m["provisional"] is True and "not yet verified" in _m["note"], "unverified county says so in the note")
 check("improvement" in _m["note"] or "houses" in _m["note"], "improvement-blind basis carries its caveat")
 check(_m["excluded"][0]["reason"] == "encumbered_by_legal", "the exclusion ledger rides along")
+# the map slider's range is the screen's band, converted — not a constant.
+# Hardcoded 45–95 lied the moment anyone ran --ratio-max, hiding real leads.
+_mb = lead_manifest("T", {"_params": {"ratio_max": 0.70, "ratio_floor": 0.05}}, 5)
+check(_mb["score_min"] == 30.0 and _mb["score_max"] == 95.0,
+      "a widened ratio_max widens the slider instead of hiding leads below it")
+_md = lead_manifest("T", {"_params": {"ratio_max": 0.55, "ratio_floor": 0.05}}, 5)
+check(_md["score_min"] == 45.0 and _md["score_max"] == 95.0,
+      "the default band still reads 45–95")
+check(lead_manifest("T", {}, 5)["score_min"] == 45.0,
+      "a pre-existing screen file with no params falls back, it does not crash")
+# and the band must agree with what feature() actually emits
+_edge = lead_feature({**_t, "value_ratio": 0.70}, 1)
+check(_edge["properties"]["score"] == 30.0,
+      "score is the discount, so the manifest bound and the feature agree")
 
 _v = {"verdict": "BLOCKED", "blocked_by": [{"gate": "TRAVIS_AQUIFER_LOT_FLOOR", "why": "needs >= 5.0 ac/lot"}],
       "unknown_gates": ["NO_LEGAL_ACCESS"], "gcd": "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT"}

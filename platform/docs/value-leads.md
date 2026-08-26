@@ -26,6 +26,7 @@ python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
 python3 platform/bulk/terrain_bulk.py --county Llano --flood --leads   # FEMA SFHA + FIRM coverage
 python3 platform/bulk/terrain_bulk.py --county Llano --slope --leads   # USGS 3DEP, ~2 min/county
 python3 platform/bulk/refine_cad.py --county Travis --top 200   # live CAD, polite
+                                                   # (vet FIRST — see below)
 python3 platform/etl/export_leads.py --all         # onto the map
 ```
 
@@ -145,6 +146,12 @@ queries beat 8,645 rude ones. Each checked lead becomes one of:
 
 Results are resumable (re-running skips checked APNs) and land in
 `cad_local/<County>.tcad_refine.json`.
+
+**Vet before you refine.** The refiner skips leads the engine already blocks,
+so a stale vet spends queries on parcels that will be thrown away — 511 Travis
+queries went exactly that way when the aquifer and flood gates landed after
+the refinement had run. `refine_cad` now warns when the vet is older than the
+screen, and treats a missing vet as stale.
 
 **Refine the top, and read the result as a verdict on the list.** Bucketing
 2,400 checked Travis leads by rank shows the confirmation rate collapsing and

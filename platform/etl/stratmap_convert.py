@@ -27,6 +27,10 @@ sys.path.insert(0, ROOT)
 
 from landingest import _looks_entity          # noqa: E402
 from txgio_pull import tenure_years           # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+from tx_geom import ring_area_m2              # noqa: E402
+
+SQM_PER_ACRE = 4046.8564224
 
 
 def convert(county: str, zip_path: str) -> str:
@@ -54,11 +58,41 @@ def convert(county: str, zip_path: str) -> str:
         row = {"_owner": g(rec, "OWNER_NAME"), "_situs": g(rec, "SITUS_ADDR"),
                "_legal": g(rec, "LEGAL_DESC")}
         acres = g(rec, "GIS_AREA") or g(rec, "LEGAL_AREA")
-        if isinstance(acres, (int, float)) and acres > 0:
+        if not (isinstance(acres, (int, float)) and acres > 0.001):
+            # Williamson publishes GIS_AREA as ~1e-11 on every row (unit-
+            # conversion wreckage upstream). The geometry is the authority the
+            # field was derived from -- shoelace the rings (holes subtracted)
+            # instead of declaring 282k parcels sizeless.
+            acres = None
+            try:
+                geo = r.shape(i).__geo_interface__
+                polys = ([geo["coordinates"]] if geo["type"] == "Polygon"
+                         else geo["coordinates"])
+                m2 = 0.0
+                for rings in polys:
+                    for j, ring in enumerate(rings):
+                        m2 += ring_area_m2([list(pt) for pt in ring],
+                                           ring[0][1]) * (1 if j == 0 else -1)
+                if m2 > 40:                    # under ~40 m2 is noise, not a parcel
+                    acres = m2 / SQM_PER_ACRE
+            except Exception:
+                acres = None
+        if acres and acres > 0.001:
             row["parcel.gross_acres"] = round(float(acres), 3)
         lv = g(rec, "LAND_VALUE")
         if isinstance(lv, (int, float)) and lv > 0:
             row["parcel.land_value"] = float(lv)
+        # Travis (and some others) publish ONLY total market value to StratMap —
+        # LAND_VALUE and IMP_VALUE are all zero. Carry market value and the
+        # improvement evidence as raw fields; consumers that want a land basis
+        # must decide for themselves whether the parcel is vacant enough for
+        # market to stand in for land. value_screen does exactly that.
+        mv = g(rec, "MKT_VALUE")
+        if isinstance(mv, (int, float)) and mv > 0:
+            row["_mkt_value"] = float(mv)
+        yb = g(rec, "YEAR_BUILT")
+        if isinstance(yb, (int, float)) and yb > 1500:
+            row["_year_built"] = int(yb)
         owner = g(rec, "OWNER_NAME")
         if owner:
             row["ownership.owner_is_entity"] = _looks_entity(str(owner))

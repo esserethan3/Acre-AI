@@ -22,6 +22,15 @@ Work the list top-down. "Done =" is the acceptance test for each item.
    where the Kingsland shortlist already lives), then the remaining ten.
    *Done =* `recompute_readiness` returns ready, so the county scores on its real
    rules and its bands tighten.
+   **2026-08-26: substantially done by document research — 11 of 14 counties
+   derive ready** (was 2), including Llano, which was never in the spec at all.
+   Every governing PDF is archived under `sources/<county>/`, every fact carries
+   a section-cited provenance block, and `research_log.csv` records the pass.
+   What remains is exactly what a document cannot do: Blanco needs one phone
+   call (its only *adopted* text is offline; the 2019/2024 documents are
+   drafts), Hays and Medina are held out by stale live drought facts (the TTL
+   discipline, working), and the boundary polygons (LCRA zone, EAA, PGMA, TWDB
+   GCD layer) are queued in `research_backlog` for per-parcel use.
 2. **Calibration** — a broker's 0–100 read on parcels the engine has scored, so
    `landbacktest.py` can report band coverage and mean error. Without this the
    engine is self-consistent but unvalidated. *Those calls are yours.*

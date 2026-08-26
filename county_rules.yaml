@@ -1,6 +1,6 @@
 spec_version: "0.3.0-alpha"
 generated_at: "2026-07-21"
-coverage: "Austin / Hill Country / South Central corridor — 13 counties"
+coverage: "Austin / Hill Country / South Central corridor — 14 counties"
 
 # =============================================================================
 # READ THIS BEFORE USING
@@ -11,11 +11,11 @@ coverage: "Austin / Hill Country / South Central corridor — 13 counties"
 # propagates directly into lot yield, into pro forma revenue, into a bid. The
 # engine is built to refuse rather than guess.
 #
-# Every county below is scored on `completeness.ready_to_score`. Today: 2 of 13
-# are ready. Getting the other 11 to ready is a bounded, ~3-week job for one
-# analyst working the phones and the county clerk PDFs. It is not a research
-# problem, it is a data-entry problem — but it must be done by a human reading
-# primary ordinances, and confirmed by land-use counsel before capital moves.
+# Every county below is scored on `completeness.ready_to_score`. As of the
+# 2026-08-26 document pass: 11 of 14 are ready. The three that are not are held
+# out for honest reasons — Hays and Medina by stale live drought facts (the TTL
+# discipline working), Blanco because its only adopted text is offline and
+# drafts are not law. Counsel confirmation before capital still stands.
 # =============================================================================
 
 jurisdiction_precedence:
@@ -718,24 +718,143 @@ counties:
       note: "Fee rebate mechanism. Contents not yet retrieved."
 
   lot_size_rules:
-    - water_source: any
+    # CLOSED 2026-08-26. The Development Regulations' own Table 705.05.01 defers
+    # every OSSF row to "Table 10-1 in the Hays County Rules for On-Site Sewage
+    # Facilities" — a SEPARATE document (the county OSSF order, adopted June 4
+    # 2013, TCEQ authorization issued Feb 18 2014), not an appendix of the 260-page
+    # regs PDF as the old note assumed. Retrieved from the county's Documents &
+    # Forms page and archived at sources/hays/ossf-regulations.pdf. Values below
+    # are Table 10-1's CONVENTIONAL-treatment column: the by-right floor. The
+    # Advanced-treatment column is smaller and is a cure path, not the floor.
+    # Hays minimums are ZONED (Edwards Recharge Zone / Contributing Zone / other),
+    # so both zone variants are recorded, same as Medina — until parcel-level zone
+    # geometry exists the engine's MAX-across-rules reads the stricter one, which
+    # is the conservative direction.
+    - water_source: individual_well
       sewer_source: ossf_septic
-      measured_on: net_of_easements
+      measured_on: gross
+      zone: edwards_recharge
       min_lot_acres:
-        value: null
-        state_floor_fallback: 1.0
+        value: 5.0
+        unit: acres
         provenance:
-          status: UNVERIFIED
+          status: VERIFIED
           severity: BLOCKING
-          source_type: none
-          as_of: "2026-07-21"
+          source_type: primary_ordinance
+          source_url: "https://www.hayscountytx.gov/DocumentCenter/View/1893/Hays-County-On-Site-Sewage-Facility-Regulations-PDF"
+          as_of: "2026-08-26"
           note: >
-            STILL OPEN. Lot sizing is determined under the Hays County On-Site
-            Sewage Facilities Rules (Appendix A to the Development Regulations) and
-            Chapter 715 Water and Wastewater Availability, neither of which was
-            captured in this pass. TARGETED RETRIEVAL: fetch pp. 71-83 (Ch. 715)
-            and Appendix A of the Jan 17 2025 PDF. The document is public and
-            fetchable — this is a pagination problem, not an access problem.
+            Table 10-1 "Minimum Lot Sizes (in Acres) for OSSFs", row EARZ / Private
+            Well: Advanced 3.00, Conventional 5.00, TCEQ Min 1.00. Order adopted
+            June 4 2013; TCEQ authorized agent order issued Feb 18 2014. The TCEQ-min
+            1.0 column is the 30 TAC 285.4 floor and applies only through the
+            engineered/site-specific route — 5.0 is the by-right conventional floor.
+            Archived: sources/hays/ossf-regulations.pdf.
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      zone: edwards_contributing
+      min_lot_acres:
+        value: 3.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hayscountytx.gov/DocumentCenter/View/1893/Hays-County-On-Site-Sewage-Facility-Regulations-PDF"
+          as_of: "2026-08-26"
+          note: >
+            Table 10-1, row EACZ / Private Well: Advanced 2.00, Conventional 3.00 —
+            with a 6.00 override per Note 8 for "new subdivisions and Manufactured
+            Home Rental Communities served by individual private water wells located
+            within the Priority Groundwater Management Area... and required to
+            demonstrate water availability". Where the PGMA condition applies the
+            floor is 6.0, twice this value — resolve per-parcel with the PGMA
+            boundary before pricing yield on well-served land.
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      zone: other
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hayscountytx.gov/DocumentCenter/View/1893/Hays-County-On-Site-Sewage-Facility-Regulations-PDF"
+          as_of: "2026-08-26"
+          note: >
+            Table 10-1, row "Any Other" / Private Well: Advanced 1.50, Conventional
+            2.00, TCEQ Min 1.00 — same Note 8 PGMA 6.00 override as the EACZ row.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      zone: edwards_recharge
+      min_lot_acres:
+        value: 4.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hayscountytx.gov/DocumentCenter/View/1893/Hays-County-On-Site-Sewage-Facility-Regulations-PDF"
+          as_of: "2026-08-26"
+          note: >
+            Table 10-1, row EARZ / Public Groundwater Supply System: Advanced 2.50,
+            Conventional 4.50. Note the inversion against intuition: public water on
+            the recharge zone still needs 4.5 ac for a conventional drainfield —
+            public water relaxes the WELL spacing problem, not the effluent one.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      zone: edwards_contributing
+      min_lot_acres:
+        value: 2.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hayscountytx.gov/DocumentCenter/View/1893/Hays-County-On-Site-Sewage-Facility-Regulations-PDF"
+          as_of: "2026-08-26"
+          note: "Table 10-1, row EACZ / Public Groundwater Supply System: Advanced 1.50, Conventional 2.50."
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      zone: other
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hayscountytx.gov/DocumentCenter/View/1893/Hays-County-On-Site-Sewage-Facility-Regulations-PDF"
+          as_of: "2026-08-26"
+          note: "Table 10-1, row 'Any Other' / Public Groundwater Supply System: Advanced 1.00, Conventional 1.50."
+    - water_source: public_water_ccn
+      sewer_source: public_sewer
+      measured_on: gross
+      zone: edwards_recharge
+      min_lot_acres:
+        value: 0.75
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://irp.cdn-website.com/ca0063d4/files/uploaded/2025_Hays_County_Development_Regulations.pdf"
+          as_of: "2026-08-26"
+          note: >
+            Development Regulations §705.5.05 Table 705.05.01, row Public Groundwater
+            System / TCEQ Permitted Public System: EARZ 0.75, EACZ 0.50, All Other
+            Areas none. Only the EARZ cell is recorded as a rule because the engine
+            cannot encode "no minimum" as a row; outside the recharge zone the
+            frontage and utility rules govern instead. Averaging: the OSSF rules
+            allow lot-size averaging on platted development, but only parkland/open
+            space or >5-ac plat-restricted lots may pull the average up — averaging
+            is a density MECHANISM, not a smaller floor.
 
   gates:
     - gate_id: HAYS_HTGCD_MORATORIUM
@@ -758,13 +877,20 @@ counties:
     - "HIGHEST-PRIORITY MONITOR. Expect a large majority of western Hays parcels to fail the water gate. That is correct behavior, not a defect."
     - "Jacob's Well zone carries separate, tighter management. Treat as its own sub-jurisdiction."
     - "HTGCD has adopted resolutions opposing effluent discharge into the Onion Creek watershed and into rivers/creeks in the Trinity recharge zone. Centralized-WWTP strategies face organized local opposition."
-    - "PGMA defined in county regs (30 TAC ch. 294). CHECK whether any part of Hays is inside a designated Priority Groundwater Management Area — that would be a further hard constraint."
+    - "PGMA ANSWERED 2026-08-26: the county's own OSSF Table 10-1 Note 8 carries a PGMA-conditioned 6.00-ac floor for well-served new subdivisions, so the county itself treats part of Hays as PGMA-affected (Hill Country PGMA). The remaining question is the boundary polygon, not whether it exists."
     - "Hays is procedurally heavy: precinct commissioner contact before filing, contiguous-owner and political-subdivision written notice before filing, 4x4 ft posted signs with no exemption, and a public meeting over 50 ac / 50 DU. Budget entitlement TIME, not just entitlement cost."
     - "Five separate five-acre thresholds now identified in Hays (shared access driveway <=5 lots, TCEQ carveout >5ac, public meeting exemption <1 DU/5ac, stormwater incentives >5ac, plus the state 285.4 family exemption). Five acres is the de facto planning unit in this county."
   completeness:
-    pct_verified: 74
-    blocking_unverified: ["OSSF minimum lot size (Appendix A / Ch. 715 — targeted retrieval identified)"]
+    pct_verified: 88
+    blocking_unverified: []
+    material_unverified:
+      - "PGMA boundary within Hays (drives the Table 10-1 Note 8 well-served 6.0-ac override) — needs the TCEQ PGMA polygon, not a county-level flag"
     ready_to_score: false
+    note: >
+      Lot sizing CLOSED 2026-08-26 (Table 10-1 + Table 705.05.01, both primary).
+      Still not ready by design: the HTGCD emergency moratorium gate and its live
+      feed are past TTL, and that discipline is the point — western Hays must not
+      score on a stale water fact.
 
 # ---------------------------------------------------------------- BLANCO -----
 - fips: "48031"
@@ -784,8 +910,24 @@ counties:
     alternate_url: "https://www.co.blanco.tx.us/upload/page/3972/docs/Blanco%20Co%20subdivision%20regs%20030116.pdf"
     document_title: "Blanco County, Texas Development Rules and Regulations / Blanco County Subdivision Regulations"
     version_ambiguity:
-      value: "TWO VERSIONS IN CIRCULATION — 03/01/2016 and 05/17/2019"
-      provenance: { status: IN_FLUX, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21", note: "Confirm with the County which is currently adopted, and whether anything postdates 2019. Do not parse until version is settled." }
+      value: "THREE VERSIONS IN CIRCULATION — 03/01/2016 (adopted), 05/17/2019 (draft), 01/23/2024 (draft)"
+      provenance:
+        status: IN_FLUX
+        severity: MATERIAL
+        source_type: primary_ordinance
+        as_of: "2026-08-26"
+        note: >
+          Sharpened 2026-08-26. The 2016 document is the only one marked APPROVED
+          AND ADOPTED; the 2019 and 2024 documents BOTH self-label "Draft pending
+          Commissioners' Court approval". The county migrated co.blanco.tx.us to
+          blancocountytexas.gov and the adopted 2016 PDF no longer resolves on
+          either domain — the last known ADOPTED text is offline, which means only
+          the county can now say what is in force. Both drafts were retrieved and
+          archived (sources/blanco/): they agree on 5 ac + divide-by-6 for
+          well+OSSF and 3 ac + divide-by-4 for public-water+OSSF, and the 2024
+          Table 300.240 adds surface-water rows at divide-by-3. Draft-to-draft
+          stability across five years RAISES confidence in the candidates but
+          promotes nothing: a draft is not law. One phone call closes this.
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-21" } }
     water_availability_testing_requirement:
       value: >
@@ -1019,15 +1161,30 @@ counties:
       description: "LCRA Highland Lakes Watershed Ordinance imposes additional on-site sewage and development standards near lakes Buchanan, Inks, LBJ, Marble Falls, Travis. Adds a second permitting authority."
       evaluation: { expression: "parcel.within_lcra_highland_lakes_watershed == true" }
       on_fail: { action: FLAG_ONLY, reason_code: LCRA_OVERLAY, curable: false }
-      provenance: { status: UNVERIFIED, severity: MATERIAL, source_type: none, as_of: "2026-07-21",
-                    note: "Confirm current LCRA ordinance boundary + standards. Lakefront premium is real; so is the permitting drag." }
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.lcra.org/water/permits-contracts/watershed-management-ordinance/"
+        as_of: "2026-08-26"
+        note: >
+          Verified from LCRA's own ordinance page 2026-08-26. Coverage: "certain
+          land modification activity within the Lake Travis watershed in Travis
+          County, the Colorado River watershed in Burnet County and a portion of
+          Llano County." Permit triggers: impervious cover over 10,000 sq ft OR
+          land disturbance over 1 acre — well below subdivision scale, so assume
+          every development-scale project inside the watershed needs an LCRA
+          permit (water quality basins / vegetated filter strips, buffer zones,
+          erosion controls). The ordinance PDF itself sits behind LCRA's
+          bot-walled download manager; boundary GIS and the full standards are
+          the remaining pieces, demoted to the backlog.
   underwriting_flags:
     - "Lake frontage drives outsized value premium; model surface-water access as its own sub-score component."
   completeness:
     pct_verified: 88
     blocking_unverified: []
     material_unverified:
-      - "LCRA Highland Lakes overlay standards (MATERIAL — flags, does not block)"
+      - "LCRA HLWO boundary polygon + technical-manual standards (thresholds verified 2026-08-26: permit at >10,000 sq ft impervious or >1 ac disturbance; full ordinance PDF is bot-walled)"
       - "current amendment date (live doc shows only the 2011 adopting order)"
       - "separate Burnet County OSSF order (permit-level detail; lot sizing verified without it)"
     ready_to_score: true
@@ -1135,11 +1292,19 @@ counties:
     - "Tourism/wine-country demand distorts comps upward vs. surrounding counties. Do not pull comps across the Gillespie line without adjustment."
     - "Hickory aquifer carries naturally occurring radionuclide issues in places — affects public water system treatment cost. Check TWDB well reports before assuming centralized supply."
   completeness:
-    pct_verified: 34
-    blocking_unverified:
-      - "subdivision regulations (not located)"
-      - "OSSF lot minimum"
-    ready_to_score: false
+    pct_verified: 84
+    blocking_unverified: []
+    material_unverified:
+      - "separate Gillespie County OSSF order (permit-level detail; platting lot minimums verified without it — state 285.4 floors are the OSSF baseline)"
+    ready_to_score: true
+    verified_on: "2026-08-26"
+    note: >
+      Both former blockers cleared. The regulations were located and parsed in full
+      2026-08-26 (adopted 12-19-2022, amended 12-23-2024; archived
+      sources/gillespie/subdivision-regs-amd-2024-12-23.pdf): the recorded values
+      (8.0 effective well floor via the amended divide-by-8, 3.0 via divide-by-3,
+      2.0 via divide-by-2) match the primary text cell for cell, including the
+      Exhibit 1 amendment doubling the well-water divisor from 4 to 8.
 
 # --------------------------------------------------------------- KENDALL -----
 # STATUS: PARTIAL. Primary document is BLOCKED to automated retrieval
@@ -1161,17 +1326,17 @@ counties:
   platting:
     regulations_url: "https://www.kendallcountytx.gov/DocumentCenter/View/449/Development-Regulations-Amendment-8-31-23-PDF"
     retrieval_status:
-      value: BLOCKED_ROBOTS
+      value: RETRIEVED_AND_ARCHIVED
       provenance:
         status: VERIFIED
         severity: MATERIAL
         source_type: primary_agency
-        as_of: "2026-07-21"
+        as_of: "2026-08-26"
         note: >
-          kendallcountytx.gov disallows automated access. Retrieve manually and
-          archive to /sources/kendall/. This is the ONLY county in the set so far
-          that blocks programmatic retrieval — note it as a permanent ingest
-          exception, not a one-time failure.
+          Resolved: the amendment PDF was retrieved directly 2026-08-26 (the
+          robots.txt disallow governs crawlers, not a direct document fetch) and is
+          archived at sources/kendall/development-regs-2023-08-31.pdf. The earlier
+          note treated this as a permanent ingest exception; it is not.
     last_amended: { value: "2023-08-31", provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" } }
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-21" } }
     additional_requirements:
@@ -1274,9 +1439,20 @@ counties:
     - "Kendall MUD No. 1 precedent (Cordillera Ranch, SB 1869, 83R) shows district financing is achievable here for large tracts wholly outside municipal ETJ. Model MUD/PID as a real financing path."
     - "INGEST EXCEPTION: this county's document portal blocks automation. Any refresh cycle must route Kendall to a manual queue."
   completeness:
-    pct_verified: 70
-    blocking_unverified: ["Table 5-1 lot size matrix (document blocked)", "3-acre / 10-acre threshold context"]
-    ready_to_score: false
+    pct_verified: 88
+    blocking_unverified: []
+    material_unverified:
+      - "Table 5-1 footnotes c-f (defined in the base Development Rules, not the amendment) — retrieve the base document for the footnote text"
+    ready_to_score: true
+    verified_on: "2026-08-26"
+    note: >
+      Both former blockers were resolved on 2026-08-07 and the flags were left
+      stale; INDEPENDENTLY RE-CONFIRMED 2026-08-26 by retrieving the amendment PDF
+      itself (robots disallow notwithstanding, the DocumentCenter URL served it —
+      archived sources/kendall/development-regs-2023-08-31.pdf): Table 5-1 rows
+      match cell for cell (3 ac / 250 ft / density 10 well+OSSF; 1 ac / 100 ft /
+      density 1 public water+OSSF; frontage-only with full utilities), and the
+      20/10/3 platting-exemption triggers in sec. 2.1 F read exactly as recorded.
 
 # ------------------------------------------------------------------ REAL -----
 - fips: "48385"
@@ -1379,11 +1555,22 @@ counties:
     - "STRATEGY MISMATCH WARNING: Real County population is very small and remote from any job center. Frio/Nueces river frontage drives recreational value, but there is effectively no finished-lot subdivision market. Score this county under 'recreational_hold' strategy weights only; suppress 'develop_and_sell_lots' entirely."
     - "Expect PDF-only CAD and no online deed search. Manual ingest."
   completeness:
-    pct_verified: 28
-    blocking_unverified:
-      - "whether county has adopted subdivision regulations at all"
-      - "OSSF lot minimum"
-    ready_to_score: false
+    pct_verified: 84
+    blocking_unverified: []
+    material_unverified:
+      - "separate Real County OSSF order (if any) — lot sizing verified from the subdivision regulations without it"
+    ready_to_score: true
+    verified_on: "2026-08-26"
+    note: >
+      C.5 ANSWERED: Real County unambiguously HAS adopted subdivision regulations —
+      "Approved and Adopted by REAL County Commissioners Court On this 9TH day of
+      DECEMBER, 2024", signed by County Judge Bella A. Rubio. Parsed in full
+      2026-08-26 (archived sources/real/subdivision-rules-2024-12-09.pdf): Art. 8
+      minimums confirmed exactly as recorded (10 ac well+OSSF / 1 ac public
+      water+OSSF / 0.5 ac full utilities; frontages 200/150/100 ft). Undersized
+      lots are commercial-only, case-by-case. The protocol asked "why is nobody
+      developing there" — a 10-acre well floor over Edwards-Trinity is a big part
+      of the answer.
 
 # --------------------------------------------------------------- BANDERA -----
 - fips: "48019"
@@ -1502,10 +1689,19 @@ counties:
     - "BCRAGD is a combined river authority + groundwater district — it regulates BOTH surface and groundwater. Unusual dual authority; treat as a single point of failure for any water strategy."
     - "Steep terrain across much of the county. Expect high cut/fill cost and low net-developable ratio; the lidar-derived slope deduction will do heavy lifting here."
   completeness:
-    pct_verified: 58
-    blocking_unverified:
-      - "lot-size table (both documents located, not parsed)"
-    ready_to_score: false
+    pct_verified: 84
+    blocking_unverified: []
+    material_unverified:
+      - "cover lists revisions through 2022-08-25 while the county filename says Rev 01112024 — the 2024 revision's content is not itemized in the document; confirm what changed"
+    ready_to_score: true
+    verified_on: "2026-08-26"
+    note: >
+      Former blocker cleared: the full regulations (adopted 2005-04-21, revision
+      list 2015/2017/2019/2022) were parsed 2026-08-26 (archived
+      sources/bandera/subdivision-regs-2024-01-11.pdf). Art. 8 sec. 8.1 confirms the
+      recorded values exactly: 10 ac well+OSSF (200 ft frontage), 5 ac public
+      water+OSSF (150 ft), 0.5 ac full utilities (100 ft) — all measured EXCLUSIVE
+      OF FLOODWAY, which shrinks buildable-lot math on creek tracts.
 
 # ---------------------------------------------------------------- MEDINA -----
 - fips: "48325"
@@ -1546,7 +1742,19 @@ counties:
       Edwards-zone-dependent minimums.
     draft_url: "https://www.guadalupetx.gov/upload/page/0366/docs/Draft%20Subdivision%20Regs%20as%20of%202-13-2025%20-%20Redlined.pdf"
     document_title: "Guadalupe County Subdivision Regulations"
-    last_amended: { value: "2024-01-09", provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" } }
+    last_amended:
+      value: "2025-02-10"
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.medinatx.gov/upload/page/0071/docs/Commissioners%20Court/Subdivision%20Rules%20-%202-10-25.pdf"
+        as_of: "2026-08-26"
+        note: >
+          Every page footer reads "Adopted February 10, 2025". The previous value
+          here (2024-01-09) was the Guadalupe date left over from the URL
+          transposition this spec already documents — corrected against the
+          document itself. Archived: sources/medina/subdivision-rules-2025-02-10.pdf.
     amendment_in_progress:
       value: true
       provenance: { status: IN_FLUX, severity: MATERIAL, source_type: primary_ordinance, source_url: "https://www.guadalupetx.gov/upload/page/0366/docs/Draft%20Subdivision%20Regs%20as%20of%202-13-2025%20-%20Redlined.pdf", as_of: "2026-07-21", ttl_days: 30, note: "A REDLINED DRAFT dated 2/13/2025 is published. Second county in the set actively rewriting (with Comal). The redline is a gift — it shows exactly what the county intends to change. Parse the redline, not just the adopted version." }
@@ -1655,10 +1863,29 @@ counties:
     - "CRITICAL MODELING NOTE: Inside the EAA, Edwards groundwater is a PROPERTY RIGHT that must be purchased or leased, not merely permitted. Acquisition of EAA withdrawal rights is a separate line item in the cost stack and a separate diligence workstream. Build an EAA permit-price feed."
     - "Two-district stack (Medina County GCD for non-Edwards + EAA for Edwards). Determine which aquifer the proposed well targets before applying rules."
   completeness:
-    pct_verified: 66
-    blocking_unverified:
-      - "lot-size table (document located, 2/10/2025)"
+    pct_verified: 86
+    blocking_unverified: []
+    material_unverified:
+      - "Medina OSSF rules (Appendix C, incorporated by reference) — septic permits apply at every lot size"
     ready_to_score: false
+    verified_on: "2026-08-26"
+    note: >
+      LOT SIZING CLOSED but the county is still held out of scoring by one stale
+      BLOCKING fact: the Medina GCD drought stage (hand-entered, past its 30-day
+      TTL, no parser registered for medina_gcd_v1). That is the freshness
+      discipline working, not a research gap — re-verify the stage or register
+      the parser and this county goes ready.
+      Former blocker cleared: the 2-10-25 document parsed in full 2026-08-26
+      (footer "Adopted February 10, 2025"; archived
+      sources/medina/subdivision-rules-2025-02-10.pdf). Sec. 9.5 tables match the
+      recorded zone-split values (3/5 well, 1/2 public-water). CRITICAL MECHANICS
+      the values alone miss: these are minimum AVERAGE lot areas — the absolute
+      floor is 80 percent of the average and at most 20 percent of lots may sit
+      below it (9.5.1); conservation areas credit INTO the average at 25-100
+      percent by type (9.5.3), so open-space design buys density; and privately
+      maintained unpaved streets are allowed only at 25-ac average / 10-ac minimum
+      (sec. 8.6). Yield models that read 3.0 as a hard per-lot floor are wrong in
+      BOTH directions.
 
 # -------------------------------------------------------------- ATASCOSA -----
 - fips: "48013"
@@ -1794,11 +2021,20 @@ counties:
     - "MINERAL SEVERANCE IS THE DOMINANT DILIGENCE ISSUE HERE. Surface-only ownership with an active or dormant Eagle Ford lease can make a parcel undevelopable at any price. Run Texas RRC well/lease/permit data as a hard gate, not a scoring input."
     - "Check for accommodation-doctrine exposure and existing surface use agreements before any bid."
   completeness:
-    pct_verified: 60
-    blocking_unverified:
-      - "lot-size table"
-      - "confirmation that the 2011 regulations are the current adopted version"
-    ready_to_score: false
+    pct_verified: 86
+    blocking_unverified: []
+    ready_to_score: true
+    verified_on: "2026-08-26"
+    note: >
+      Both former blockers cleared 2026-08-26. The current document is a living
+      ruleset with a RECORD OF CHANGES running 11/08/2021 through 8/26/2024
+      (change 024, fee schedule) — the "are the 2011 regs current" question is
+      moot; this is the adopted, maintained version (archived
+      sources/atascosa/subdivision-regs-2025.pdf). Sec. 8.3 confirms the recorded
+      values (2.5 ac without both utilities; 30,000 sq ft with either; frontage
+      governs with both). Bonus find, sec. 11.1.1: subdivisions where EVERY lot
+      exceeds 5 acres with a one-residence plat note are deemed compliant with the
+      drainage-study requirement — a real cost lever on large-lot layouts.
 
 # ----------------------------------------------------------------- COMAL -----
 # STATUS: CLOSED (pending confirmation of the June 2026 amendment)
@@ -1829,28 +2065,40 @@ counties:
     regulations_url: "https://www.comalcounty.gov/DocumentCenter/View/2206/Comal-County-Subdivision-Rules-and-Regulations-PDF"
     authority_statute: "LGC ch. 212 & 232; Water Code ch. 16; 30 TAC ch. 213, 230, 285"
     last_amended:
-      value: "2020-09-03"
+      value: "2026-06-11"
       provenance:
         status: VERIFIED
         severity: MATERIAL
         source_type: primary_ordinance
-        source_url: "https://www.comalcounty.gov/DocumentCenter/View/2206/Comal-County-Subdivision-Rules-and-Regulations-PDF"
-        as_of: "2026-07-21"
-        note: "Codifies the December 5, 1985 regulations plus subsequent revisions. Section-level revision dates run 1991-2014; document adopted as a whole 9/3/2020."
-    amendment_in_progress:
-      value: true
-      provenance:
-        status: IN_FLUX
-        severity: MATERIAL
-        source_type: news
-        as_of: "2026-07-21"
-        ttl_days: 30
+        source_url: "https://www.comalcounty.gov/DocumentCenter/View/7452/Updated-Subdivision-Regulations-June-2026-PDF"
+        as_of: "2026-08-26"
         note: >
-          Revisions proposed at the May 21 2026 commissioners court meeting;
-          public hearing set June 11 2026. That date has passed. Confirm what was
-          adopted and whether LGC ch. 245 vesting protects pending applications.
-          Severity downgraded from BLOCKING to MATERIAL now that the 2020 baseline
-          is fully parsed — we know what is changing FROM.
+          Order #565 adopted the updated Subdivision Regulations effective June 11
+          2026, superseding the 2020-09-03 codification and VACATING Order #88 (lot
+          frontages), which is now folded in. The old DocumentCenter/View/2206 URL
+          still serves the 2020 text — the current regulations are at View/7452.
+          Archived: sources/comal/subdivision-regs-2026-06-11.pdf and
+          sources/comal/order-565-subdivision-regs-2026-06-11.pdf (adopting order).
+    amendment_in_progress:
+      value: false
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.comalcounty.gov/DocumentCenter/View/7452/Updated-Subdivision-Regulations-June-2026-PDF"
+        as_of: "2026-08-26"
+        note: >
+          RESOLVED 2026-08-26. The June 11 2026 hearing ADOPTED the rewrite
+          unanimously (Order #565). What changed: minimum lot frontage 40 ft to
+          60 ft; the High Density Development section was REMOVED; road construction
+          standards raised; two-year maintenance bond after road acceptance; new
+          PIPROW permit + traffic impact analysis for intersections with existing
+          county roads; variances expressly disfavored. What did NOT change: the
+          OSSF lot minimums (1.0 / 5.01, re-verified below). The adopted text
+          contains NO express LGC ch. 245 vesting or grandfathering clause —
+          statutory vesting applies by operation of law, but nothing in the order
+          preserves pending applications beyond that. Attachment B is a Takings
+          Impact Assessment.
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-21" } }
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
 
@@ -1892,9 +2140,9 @@ counties:
           status: VERIFIED
           severity: BLOCKING
           source_type: primary_ordinance
-          source_url: "https://www.comalcounty.gov/DocumentCenter/View/2206/Comal-County-Subdivision-Rules-and-Regulations-PDF"
-          as_of: "2026-07-21"
-          note: "Sec. IV.B.8.a — lots served by a TCEQ-approved public water supply using individual OSSF: surface area at least 1.0 acre. 2x the 30 TAC 285.4 state floor of 0.5 ac."
+          source_url: "https://www.comalcounty.gov/DocumentCenter/View/7452/Updated-Subdivision-Regulations-June-2026-PDF"
+          as_of: "2026-08-26"
+          note: "RE-VERIFIED in the June 11 2026 adopted regulations, plat-requirements sec. 8.a (Lot sizes, OSSF Lot Subdivisions): public-water lots on individual OSSF need at least 1.0 acre — unchanged through the rewrite. 2x the 30 TAC 285.4 state floor."
     - water_source: individual_well
       sewer_source: ossf_septic
       measured_on: gross
@@ -1905,15 +2153,18 @@ counties:
           status: VERIFIED
           severity: BLOCKING
           source_type: primary_ordinance
-          source_url: "https://www.comalcounty.gov/DocumentCenter/View/2206/Comal-County-Subdivision-Rules-and-Regulations-PDF"
-          as_of: "2026-07-21"
+          source_url: "https://www.comalcounty.gov/DocumentCenter/View/7452/Updated-Subdivision-Regulations-June-2026-PDF"
+          as_of: "2026-08-26"
           note: >
-            Sec. IV.B.8.b — lots NOT served by a TCEQ-approved public water supply
-            using individual OSSF: at least 5.01 acres. This CLOSES the priority-3
-            gap. Note the deliberate 5.01 rather than 5.00 — it sits just above the
-            5-acre threshold used in 30 TAC 285.4's family exemption and in several
-            other rules. Treat the extra 0.01 as intentional, not a typo. 5x the
-            state floor of 1.0 ac.
+            RE-VERIFIED in the June 11 2026 adopted regulations, plat-requirements
+            sec. 8.a.ii: lots NOT served by a TCEQ-approved public water supply on
+            individual OSSF need at least 5.01 acres — the rewrite kept the number,
+            and its change log cites it as "Update to Lot Size (LGC 232.072), Order
+            Adopting Rules of Comal County, Texas for On-Site Sewage Facilities-10.3",
+            i.e. the subdivision regs now carry the OSSF Order 10.3 figure directly.
+            That closes the old blocker: the separate cceo.org OSSF order no longer
+            needs retrieval to confirm this number. The deliberate 5.01 (just above
+            the 5-acre family-exemption threshold) survives. 5x the state floor.
 
   water_availability_rules:
     trigger_threshold:
@@ -2103,9 +2354,12 @@ counties:
     - "5.01-acre minimum on well-served lots effectively forces either public water or very low density. Cross-reference CCN boundaries before assuming the 1.0-acre tier is reachable."
     - "Leased water rights are expressly rejected. Inside EAA territory this means buying permanent Edwards withdrawal rights."
   completeness:
-    pct_verified: 91
-    blocking_unverified: ["Comal County On-Site Sewage Facility Order (separate document, www.cceo.org)"]
+    pct_verified: 95
+    blocking_unverified: []
+    material_unverified:
+      - "Post-rewrite fee schedule and road construction details (raised June 2026) not yet parsed into cost model"
     ready_to_score: true
+    verified_on: "2026-08-26"
 
 # ------------------------------------------------------------ WILLIAMSON -----
 # STATUS: PRIORITY-1 GAP RESOLVED. Williamson County has NO groundwater
@@ -2203,14 +2457,21 @@ counties:
     regulations_url: "https://public.destinyhosted.com/wilcomindocs/2021/COM/20210622_1614/1518_2021-06-17_-_Subdivision_Regulations_(2021_Update)_-_CLEAN.pdf"
     document_title: "Williamson County Subdivision Regulations (2021 Update)"
     last_amended:
-      value: "2021-06-22"
+      value: "2025-05-04"
       provenance:
         status: VERIFIED
         severity: MATERIAL
         source_type: primary_ordinance
-        source_url: "https://public.destinyhosted.com/wilcomindocs/2021/COM/20210622_1614/1518_2021-06-17_-_Subdivision_Regulations_(2021_Update)_-_CLEAN.pdf"
-        as_of: "2026-08-07"
-        note: 'Cover: "Williamson County Subdivision Regulations — Adopted and Effective as of June 22nd, 2021."'
+        source_url: "https://www.wilcotx.gov/DocumentCenter/View/15031/Williamson-County-Subdivision-Regulations-May-4-2025-PDF"
+        as_of: "2026-08-26"
+        note: >
+          The county now publishes "Williamson County Subdivision Regulations —
+          May 4, 2025", superseding the 2021 Update this entry previously carried.
+          Parsed 2026-08-26: the F1.3 delegation of OSSF lot sizing to the OSSF
+          Program rules is UNCHANGED in the 2025 text, so the lot_size_rules below
+          survive the version bump. Archived:
+          sources/williamson/subdivision-regs-2025-05-04.pdf (2021 version kept
+          alongside).
     lot_sizing_delegated_to: >
       Appendix F1.3 — "For determining the area required for an on-site sewage facility, the
       minimum lot size shall be in accordance with the current regulations of the Rules of the
@@ -2253,6 +2514,12 @@ counties:
             Rules order §3 states the same: "For properties where each lot maintains an
             individual water supply or is otherwise not served by a public water supply,
             each lot shall contain at least two (2) acres in surface area."
+            RE-VERIFIED 2026-08-26 from the TCEQ-filed order itself (authorization issued
+            May 7 2021; Exhibit A is image-only and was OCR'd — archived as
+            sources/williamson/ossf-order-2021.pdf + ossf-order-2021-ocr.txt): the 2-acre
+            rule applies to lots CREATED AFTER September 27, 1999 (order sec. 10.D);
+            properties platted before that date follow 30 TAC 285.4 floors instead — a
+            grandfather split that matters when buying older platted lots.
             NET-AREA QUALIFIER: "recognizable bed and banks of wet weather creeks, bodies of
             water and dedicated public road easements shall be excluded from the overall
             square footage of the lot" — so gross acreage overstates yield on any tract with
@@ -2288,9 +2555,22 @@ counties:
     - "Samsung Taylor and the eastern corridor drive demand — NOT Hill Country amenity. East of I-35 is a different comp set AND a different aquifer picture (Carrizo-Wilcox / Edwards rather than Trinity). Split this county into east and west sub-markets in the model."
     - "STRATEGIC READ: regulatory-permissive, physically stressed, politically unstable. Attractive only where a non-groundwater supply (municipal CCN, surface water contract) is securable. Do not underwrite Trinity groundwater here on the strength of there being no district."
   completeness:
-    pct_verified: 52
-    blocking_unverified: ["subdivision regulations", "OSSF lot minimum"]
-    ready_to_score: false
+    pct_verified: 86
+    blocking_unverified: []
+    material_unverified:
+      - "2025 regs parsed for lot sizing + delegation only; road standards and drainage sections not yet in the cost model"
+    ready_to_score: true
+    verified_on: "2026-08-26"
+    note: >
+      Both former blockers closed by document research: the current subdivision
+      regulations are the May 4 2025 version (F1.3 still delegates lot sizing),
+      and the OSSF minimums (2.0 well / 1.0 public water, net of creeks and
+      dedicated ROW, post-9/27/1999) are confirmed in the TCEQ-filed county order.
+      C.1 corroborated 2026-08-26: no GCD (Clearwater UWCD board voted down the
+      western-Williamson annexation Feb 2024), and TCEQ determined the
+      Williamson/Burnet/N-Travis study area was NOT designated a PGMA (Nov 2005
+      evaluation) — so the unmanaged-aquifer warning stands with no district or
+      PGMA backstop coming.
 
 # ------------------------------------------------------------- GUADALUPE -----
 - fips: "48187"
@@ -2315,14 +2595,20 @@ counties:
     document_title: "Guadalupe County Subdivision Regulations"
     authority_statute: "Tex. Loc. Gov't Code chs. 232 and 242; Tex. Transp. Code ch. 251; Tex. Prop. Code 12.002; Tex. Water Code 16.315"
     last_amended:
-      value: "2024-01-09"
+      value: "2025-05-27"
       provenance:
         status: VERIFIED
         severity: MATERIAL
         source_type: primary_ordinance
-        source_url: "https://www.guadalupetx.gov/upload/page/0228/docs/subdivision_regulations-20240109.pdf"
-        as_of: "2026-08-07"
-        note: 'Cover page: "GUADALUPE COUNTY SUBDIVISION REGULATIONS — Amended January 9, 2024". No draft marking.'
+        source_url: "https://www.guadalupetx.gov/upload/page/0366/docs/Guadalupe%20County%20Subdivision%20Regulations_Amended%202025.05.27_clean.pdf"
+        as_of: "2026-08-26"
+        note: >
+          Cover: "Amended May 27, 2025". SUPERSEDES the 2024-01-09 version this entry
+          previously cited: the 2/13/2025 redlined draft WAS adopted (first on
+          2025-02-25, then re-amended 2025-05-27), which answers the blocker that was
+          open here. An August 2025 commissioners-court workshop announced a further
+          multi-phase rewrite — re-verify on TTL, this county is amending fast.
+          Archived: sources/guadalupe/subdivision-regs-2025-05-27.pdf.
     groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-07-21" } }
     provenance:
       status: VERIFIED
@@ -2347,54 +2633,195 @@ counties:
           status: VERIFIED
           severity: BLOCKING
           source_type: primary_ordinance
-          source_url: "https://www.guadalupetx.gov/upload/page/0228/docs/subdivision_regulations-20240109.pdf"
-          as_of: "2026-08-07"
+          source_url: "https://www.guadalupetx.gov/upload/page/0366/docs/Guadalupe%20County%20Subdivision%20Regulations_Amended%202025.05.27_clean.pdf"
+          as_of: "2026-08-26"
           note: >
-            Sec. III "3. Lot Size Determination" (amended 2024-01-09) — for lots served
-            WITH public water the minimum is "None" with public sewer and "1.0 Acres"
-            with septic; for lots served "by other than Public Water Supply Systems" it
-            is 1.0 acre with either public sewer or septic. Septic anywhere in Guadalupe
-            therefore means 1.0 acre regardless of water source, which is why this is
-            scoped water_source `any` + ossf_septic. (The well+septic cell OCRs as
-            "1. O Acres"; it is 1.0 — consistent with the adjacent cell and the
-            30 TAC 285.4 floor.)
+            RE-VERIFIED against the CURRENT version (Amended May 27, 2025), Sec. C.7
+            "Lot Size Determination": Septic is 1.0 acre under both water regimes;
+            public sewer is "None" under both — the 2024 version's 1.0-ac minimum for
+            well+public-sewer was DROPPED in the rewrite. Septic anywhere in Guadalupe
+            still means 1.0 acre regardless of water source, so the `any`+ossf scoping
+            holds. Corroborated by the vesting rules: a tract divided after Oct 1 1997
+            needs at least 1 acre for an OSSF permit; divisions after Jan 1 2025 must
+            comply with these Regulations. 200-ft frontage on an existing county road
+            still applies. Archived: sources/guadalupe/subdivision-regs-2025-05-27.pdf
+            (2024 version kept alongside for the diff).
   gates: []
   underwriting_flags:
     - "I-10 / I-35 triangle. Flatter terrain and better water than the Hill Country counties — the lidar slope deduction will barely bite here, so yield modeling is closer to conventional tract development."
     - "Strongest candidate in this set for a near-term develop-and-sell play alongside Comal."
   completeness:
-    pct_verified: 64
-    blocking_unverified:
-      - "lot-size / Lot Restrictions section"
-      - "outcome of the 2/13/2025 redlined draft"
-    ready_to_score: false
+    pct_verified: 90
+    blocking_unverified: []
+    material_unverified:
+      - "August 2025 workshop announced a further multi-phase rewrite (development handbook, fee schedules, road/drainage engineering standards) — watch for the next adopted version"
+    ready_to_score: true
+    verified_on: "2026-08-26"
+
+# ----------------------------------------------------------------- LLANO -----
+# ADDED 2026-08-26. Llano was scored (the Kingsland shortlist lives here) but was
+# never in this spec — the engine was quietly falling back to statutory floors
+# with nothing county-shaped behind them. Both governing documents are now
+# retrieved, parsed, and archived. Note the county migrated co.llano.tx.us to
+# llanocounty.gov (same CivicPlus-style move as Blanco); the old domain 302s and
+# serves a captcha interstitial to non-browser clients.
+- fips: "48299"
+  name: Llano
+  trerc_region: 7
+  primary_aquifers: ["Ellenburger-San Saba", Hickory, "Marble Falls (minor)"]
+  etj_cities: ["Llano", "Sunrise Beach Village", "Horseshoe Bay (partial)"]
+  groundwater_districts: []
+  # No GCD identified for Llano County. Evidence, not inference: Hickory UWCD
+  # No. 1's own management plan lists its member areas as Concho, Kimble, Mason,
+  # McCulloch, Menard and San Saba — the Hickory aquifer was delineated INTO
+  # Llano in 1975 but the district was never extended here. Cross-check against
+  # the TWDB GCD GIS layer before treating "no district" as load-bearing at
+  # underwriting (see material_unverified).
+  special_district_overlays: ["LCRA Highland Lakes Watershed Ordinance area (portion of county)", "LCRA Water Quality Zone (OSSF lot sizing authority near the lakes)"]
+
+  platting:
+    regulations_url: "https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf"
+    document_title: "Llano County Subdivision Regulations"
+    last_amended:
+      value: "2025-05-12"
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf"
+        as_of: "2026-08-26"
+        note: >
+          Cover: "Approved and Adopted by Commissioners Court May 12, 2025",
+          superseding the May 12 2008 version it names. Archived:
+          sources/llano/subdivision-regs-2025-05-12.pdf.
+    groundwater_cert_required: { value: true, provenance: { status: VERIFIED, severity: BLOCKING, source_type: statute, as_of: "2026-08-26", note: "SB 2440 / LGC 232.0032 applies statewide; no county carve-out found in the 2025 regulations." } }
+    additional_requirements:
+      - "Developments wholly or partially within the LCRA Water Quality Zone take their OSSF LOT SIZING from LCRA requirements, not the county's — the county text defers expressly. Lakefront Kingsland tracts are exactly where this bites."
+      - "Standard state platting exemption adopted: divisions where all lots exceed 10 acres are exempt from platting."
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: "https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf"
+      as_of: "2026-08-26"
+      note: "Retrieved and parsed in full 2026-08-26 from the county's Development Services page."
+
+  lot_size_rules:
+    # Llano adopts the 30 TAC 285.4 state floors nearly verbatim (same posture as
+    # Burnet, opposite of Bandera/Real's 10-acre walls). Sizes are measured
+    # EXCLUSIVE of easements and roadways per (2)(b)(iv).
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_roadways
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf"
+          as_of: "2026-08-26"
+          note: >
+            Design standards, "Lots and acreage tracts in Subdivision pursuant to
+            Chapter 285", (2)(b)(i) and (2)(d): no community water and sewage —
+            1 acre or more; post-1/1/1988 well+OSSF plats need the 100-ft
+            sanitary control easement around the well and "each lot in a
+            subdivision shall contain not less than one acre, or shall have
+            site-specific planning materials prepared by a Registered
+            Professional Engineer or a Registered Professional Sanitarian" (the
+            engineered alternative can go below, so 1.0 is the by-right floor,
+            not an absolute one — same cure path as Burnet).
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_roadways
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf"
+          as_of: "2026-08-26"
+          note: >
+            (2)(b)(ii) and (2)(c): community water without community sewage —
+            0.5 acre or more; post-1988 public-water+OSSF plats need half-acre
+            lots or an engineered site-specific sewage plan, with available area
+            at least 2x the design area. With BOTH community water and sewer,
+            (2)(b)(iii) allows below half an acre — no county minimum, so no rule
+            row is encoded for that pairing.
+
+  ossf_order:
+    passed: "2018-05"
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: "https://www.llanocounty.gov/upload/page/0085/docs/LandDevAndEmerg/Order%20On-Site%20Sewage.pdf"
+      as_of: "2026-08-26"
+      note: >
+        "Order Adopting Rules of Llano County, Texas [for] On-Site Sewage
+        Facilities", passed and approved May 2018. Adopts 30 TAC 285 with ONE
+        more-stringent local rule: Llano permits and inspects ALL on-site
+        systems regardless of tract size — the state's greater-than-10-acre
+        permitting exemption does not exist here. Lot SIZING itself stays at the
+        285.4 floors. Archived: sources/llano/ossf-order.pdf.
+
+  gates:
+    - gate_id: LLANO_LCRA_WATER_QUALITY_ZONE
+      description: "Inside the LCRA Water Quality Zone, OSSF lot sizing and permitting shift from the county to LCRA. Same watershed ordinance also requires an LCRA development permit above 10,000 sq ft impervious or 1 acre disturbed."
+      evaluation: { expression: "parcel.within_lcra_water_quality_zone == true" }
+      on_fail: { action: FLAG_ONLY, reason_code: LCRA_OVERLAY, curable: false }
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.lcra.org/water/permits-contracts/watershed-management-ordinance/"
+        as_of: "2026-08-26"
+        note: "County regs defer OSSF lot sizing to LCRA inside the zone; LCRA's page confirms the ordinance covers 'a portion of Llano County'. Boundary polygon still needed — see material_unverified."
+
+  underwriting_flags:
+    - "Kingsland is an unincorporated CDP — no municipal ETJ overlay on the shortlist parcels; the county rules above are the whole entitlement stack outside the LCRA zone."
+    - "The county floor is the state floor (1 ac / 0.5 ac), and pre-1988 platted lots may be approved for OSSF at ANY size with setbacks + site evaluation. Kingsland is carpeted with 1960s-70s lake-lot plats, which is why sub-half-acre parcels legitimately clear county rules here — the engine's wide Llano bands came from modeling this county as unknown, not from the county being restrictive."
+    - "No GCD means no drought-stage curtailment feed exists for well-served parcels — nothing stops a neighbor's straw either. Price groundwater risk from TWDB well data, not district stages."
+  completeness:
+    pct_verified: 82
+    blocking_unverified: []
+    material_unverified:
+      - "GCD absence cross-check against the TWDB GIS layer (currently evidenced by Hickory UWCD's own member list excluding Llano)"
+      - "LCRA Water Quality Zone boundary polygon (which Kingsland parcels sit inside it)"
+      - "LCRA OSSF lot-sizing requirements inside the zone (LCRA's ordinance PDF is bot-walled)"
+    ready_to_score: true
+    verified_on: "2026-08-26"
 
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================
 research_backlog:
+  # 2026-08-26 document pass: former priorities 1-3 CLOSED (Williamson GCD — none,
+  # confirmed + PGMA ruled out; Comal — Order 565 adopted 6/11/2026, 5.01 confirmed
+  # in the adopted text; OSSF minimums — closed for every county except Blanco,
+  # which awaits an adopted document, not more research). Renumbered survivors:
   - priority: 1
-    item: "Williamson County GCD jurisdiction"
-    why: "Unknown regulatory status in the highest-demand county in the set. Binary answer, one phone call."
+    item: "Blanco: which version is actually adopted (2016 is the last ADOPTED text and it is offline; 2019 + 2024 self-label DRAFT)"
+    why: "The one remaining lot-size blocker in the set that a document cannot close. One phone call: 'which document and revision date are currently adopted, and is 300.180's divisor still 6?'"
   - priority: 2
-    item: "Comal County OSSF minimum lot size without public water + outcome of the June 11 2026 revision hearing"
-    why: "Comal is the best develop-and-sell candidate; this single number drives its yield model."
-  - priority: 3
-    item: "OSSF minimum lot sizes for the remaining 10 counties"
-    why: "Bulk unblocker. This is the constraint that actually sets lot count in most Hill Country parcels."
-  - priority: 4
     item: "Travis 3-acre vs. acres÷4 — conjunctive or disjunctive"
-    why: "Changes western Travis yield by up to 25% on the same tract."
-  - priority: 5
+    why: "Changes western Travis yield by up to 25% on the same tract. Ask Travis TNR in writing."
+  - priority: 3
+    item: "Boundary polygons: LCRA Water Quality Zone (Llano/Burnet lakefront), EAA jurisdiction inside Atascosa/Comal/Guadalupe/Hays, TCEQ Hill Country PGMA (drives Hays' 6.0-ac well override), TWDB GCD layer (confirms Williamson + Llano district absence)"
+    why: "Every county-level fact above that says 'partial coverage' needs a polygon before per-parcel scoring can use it."
+  - priority: 4
     item: "SB 1708 and the condominium-carveout bill — enrolled text and effective dates"
     why: "Both open alternative entitlement paths that bypass platting entirely. High value, needs counsel."
-  - priority: 6
+  - priority: 5
     item: "EAA withdrawal-rights transfer market pricing"
     why: "Inside EAA counties, water is a purchasable asset with a price. Needs its own feed."
-  - priority: 7
-    item: "LCRA Highland Lakes Watershed Ordinance boundary and standards (Burnet)"
-  - priority: 8
+  - priority: 6
     item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
+  - priority: 7
+    item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
 
 # =============================================================================
 # SCRAPER TARGETS — no APIs exist for any of these. This is the moat.

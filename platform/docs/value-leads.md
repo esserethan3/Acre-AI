@@ -109,6 +109,27 @@ queries beat 8,645 rude ones. Each checked lead becomes one of:
 Results are resumable (re-running skips checked APNs) and land in
 `cad_local/Travis.tcad_refine.json`.
 
+## Assemblage and motivation
+
+Several leads in the **same subdivision** are one negotiation and one
+development, not N separate finds. Every member of a 3+ lead cluster
+carries the cluster's size, combined acreage, and combined assessed basis.
+Two refinements keep the signal honest:
+
+- **Owner concentration** — when one owner holds ≥2 lots and ≥half the
+  cluster, the popup says "one owner holds N of them": developer inventory
+  or an estate, a single counterparty. Only the *count* is exported; owner
+  names never leave the screen.
+- **The diffuse-cluster warning** — a 20+ lead cluster with *no*
+  concentrated owner usually means the whole area is assessed low (the
+  assessment practice showing through), not twenty separate bargains. The
+  popup says to verify against real comps.
+
+Motivation signals ride along where the CAD publishes them: **tenure**
+("held 31 yrs" — deed-year derived) and the **out-of-state owner** flag.
+Long tenure plus absentee ownership is the classic profile of a seller who
+hasn't looked at the market in years.
+
 ## The export (`etl/export_leads.py`)
 
 One Point per lead; the map's `score` **is the discount** (percent below the

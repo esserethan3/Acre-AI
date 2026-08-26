@@ -261,6 +261,7 @@ function openPopup(lngLat, p) {
         ${row('district', p.district)}
         ${row('TCAD live', p.tcad)}
         ${row('assemblage', p.cluster)}
+        ${row('held', p.held)}
         ${row('lots by right', p.lots != null && p.lots >= 2 ? `${p.lots} @ ${p.basis_per_lot != null ? money(p.basis_per_lot) + '/lot' : '—'}` : null)}
         ${row('comps', p.comps)}
         ${row('flags', p.flags)}

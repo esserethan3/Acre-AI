@@ -61,3 +61,9 @@ app/tx/*
 # instead of an empty black rectangle.
 !app/tx/counties.geojson
 !app/tx/index.json
+
+# Value-screen lead exports — derived from StratMap parcel attributes, so they
+# stay on the machine that built them, exactly like app/tx/parcels. The app
+# treats a missing leads.json as "no leads yet".
+app/leads_*.geojson
+app/leads.json

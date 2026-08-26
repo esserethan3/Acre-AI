@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""
+export_leads — put the value-screen targets on the product map.
+
+    python3 platform/etl/export_leads.py --county Llano
+    python3 platform/etl/export_leads.py --all
+
+Reads cad_local/<County>.value_screen.json (written by bulk/value_screen.py)
+and writes:
+
+    app/leads_<county>.geojson   one Point per target
+    app/leads.json               manifest the map merges into its dropdown
+
+The map colors and filters on a `score`; for a lead that score is the DISCOUNT
+— percent below the neighborhood's same-size-band median — so the existing
+slider becomes "minimum discount" the moment the dataset is selected. The
+dataset label says exactly that, because a number that silently changes
+meaning between dropdown entries is how someone misreads a map.
+
+LICENSE LINE, drawn on purpose: scored_*.geojson exports are committed;
+leads_*.geojson are NOT (gitignored, like everything else derived from the
+StratMap attribute rows). The manifest lives beside them and is also
+gitignored — the app treats a missing leads.json as "no leads yet", never as
+an error. Owner names do not enter the export at all.
+"""
+
+from __future__ import annotations
+import argparse, glob, json, os, sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+APP = os.path.join(ROOT, "platform", "app")
+
+PLAY_LABEL = {
+    "subdivide": "subdivide by right",
+    "conforming_lot": "conforming homesite (cannot split)",
+    "sub_minimum_lot": "sub-minimum lot — needs grandfathering",
+    "unknown": "yield unverified",
+}
+
+
+def feature(t: dict, rank: int) -> dict | None:
+    """One lead as a map feature. Pure; unit-tested in test_etl."""
+    if t.get("lat") is None or t.get("lon") is None:
+        return None
+    discount = round((1 - t["value_ratio"]) * 100, 1)
+    props = {
+        "rank": rank,
+        "score": discount,                       # the slider filters on this
+        "apn": t["apn"],
+        "acres": round(t["acres"], 2),
+        "land_val": t.get("land_value"),
+        "vpa": t.get("vpa"),
+        "discount": f"{discount:.0f}% under neighborhood",
+        "area_rank": f"top {max(1, round((1 - t['area_value_pct']) * 100))}% value area",
+        "comps": t.get("local_comps"),
+        "play": PLAY_LABEL.get(t.get("play") or "unknown", "yield unverified"),
+        "lots": t.get("by_right_lots"),
+        "basis_per_lot": t.get("assessed_basis_per_lot"),
+        "legal": t.get("subdivision"),
+        "flags": ", ".join(f for f, on in
+                           (("AG-VALUED?", t.get("ag_suspect")),
+                            ("market-basis", t.get("value_basis", "").startswith("market")))
+                           if on) or None,
+    }
+    return {"type": "Feature",
+            "geometry": {"type": "Point",
+                         "coordinates": [round(t["lon"], 6), round(t["lat"], 6)]},
+            "properties": {k: v for k, v in props.items() if v is not None}}
+
+
+def manifest_entry(county: str, screen: dict, count: int) -> dict:
+    basis = screen.get("_value_basis", "assessed_land")
+    verified = screen.get("_spec_verified", False)
+    note = ("Value leads: assessed 45–95% below their own ~2-mile, same-size-band "
+            "neighborhood, inside the county's top-30% value areas. The score IS "
+            "the discount. Assessed is not asking — every dot is a lead to pull "
+            "comps on, not a price.")
+    if basis == "market_total_improvement_blind":
+        note += (" CAVEAT: this county publishes neither land value nor year built; "
+                 "discounts are measured against total market values and partly "
+                 "reflect the neighbors' houses.")
+    if not verified:
+        note += " County rules not yet verified — yield figures are floors, not law."
+    return {
+        "key": f"leads_{county.lower()}",
+        "county": county,
+        "strategy": "value_leads",
+        "kind": "leads",
+        "label": f"{county} — Value leads (score = % discount)",
+        "count": count,
+        "score_min": 45.0, "score_max": 95.0,
+        "geometry": "Point",
+        "provisional": not verified,
+        "note": note,
+        "excluded": [{"reason": k, "count": v} for k, v in
+                     sorted(screen.get("_excluded", {}).items(), key=lambda kv: -kv[1])
+                     if v][:3],
+        "attribution": ["Derived from TxGIO StratMap parcel attributes — local use only, not redistributed"],
+        "redacted": False,
+    }
+
+
+def export(county: str) -> dict | None:
+    src = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
+    if not os.path.exists(src):
+        print(f"  {county}: no value screen output — run bulk/value_screen.py first")
+        return None
+    with open(src, encoding="utf-8") as fh:
+        screen = json.load(fh)
+    feats = []
+    for i, t in enumerate(screen.get("targets", []), start=1):
+        f = feature(t, i)
+        if f:
+            feats.append(f)
+    fc = {"type": "FeatureCollection", "features": feats}
+    dest = os.path.join(APP, f"leads_{county.lower()}.geojson")
+    with open(dest, "w", encoding="utf-8") as fh:
+        json.dump(fc, fh)
+    entry = manifest_entry(county, screen, len(feats))
+    print(f"  {county}: {len(feats):,} leads -> {os.path.basename(dest)}")
+    return entry
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county")
+    ap.add_argument("--all", action="store_true")
+    args = ap.parse_args()
+    if args.all:
+        counties = sorted(os.path.basename(p).split(".")[0] for p in
+                          glob.glob(os.path.join(ROOT, "cad_local", "*.value_screen.json")))
+    elif args.county:
+        counties = [args.county]
+    else:
+        sys.exit("--county <name> or --all")
+    entries = [e for c in counties if (e := export(c))]
+    man = os.path.join(APP, "leads.json")
+    with open(man, "w", encoding="utf-8") as fh:
+        json.dump(entries, fh, indent=1)
+    print(f"wrote {man}: {len(entries)} lead dataset(s), "
+          f"{sum(e['count'] for e in entries):,} leads, {date.today().isoformat()}")
+
+
+if __name__ == "__main__":
+    main()

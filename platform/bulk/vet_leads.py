@@ -43,8 +43,14 @@ from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
 
 # Gates whose inputs this pass cannot supply. Reported UNKNOWN, never passed.
-INPUT_STARVED = {"NO_LEGAL_ACCESS", "FLOODPLAIN_DOMINANT",
-                 "COMAL_ACCESS_FROM_MAINTAINED_ROAD"}
+# Frontage is never in CAD attributes, so the access gates are starved always.
+INPUT_STARVED = {"NO_LEGAL_ACCESS", "COMAL_ACCESS_FROM_MAINTAINED_ROAD"}
+
+# FLOODPLAIN_DOMINANT is starved only where the flood pass has not run. Once
+# bulk/terrain_bulk.py --flood --leads writes parcel.sfha_fraction, the gate has
+# a real input and must be allowed to BLOCK — which is the whole point of
+# measuring it. Starvation is therefore a per-parcel fact here, not a constant.
+FLOOD_GATE = "FLOODPLAIN_DOMINANT"
 
 # Every parcel here is vetted as individual well + septic, because the CCN
 # service-area connector is a live one and this pass is local-only. That is
@@ -115,8 +121,10 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                         tenure_years=r.get("ownership.tenure_years"),
                         owner_out_of_state=r.get("ownership.owner_out_of_state"),
                         owner_is_entity=r.get("ownership.owner_is_entity"))
+        sfha = r.get("parcel.sfha_fraction")
         p = Parcel(county=county,
                    gross_acres=t["acres"],
+                   sfha_fraction=sfha if sfha is not None else 0.0,
                    water_strategy="individual_well", sewer_strategy="ossf_septic",
                    over_edwards_recharge=recharge,
                    over_trinity_or_edwards=(any("TRINITY" in n or "EDWARDS" in n
@@ -128,8 +136,11 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                    land_value=r.get("parcel.land_value") or r.get("_mkt_value"),
                    ownership=own)
         results = run_gates(spec, cty, p)
-        failed = [g for g in results if not g.passed and g.gate_id not in INPUT_STARVED]
-        unknown = sorted({g.gate_id for g in results if g.gate_id in INPUT_STARVED})
+        starved = set(INPUT_STARVED)
+        if sfha is None:                      # no measurement -> no verdict
+            starved.add(FLOOD_GATE)
+        failed = [g for g in results if not g.passed and g.gate_id not in starved]
+        unknown = sorted({g.gate_id for g in results if g.gate_id in starved})
         verdict = "BLOCKED" if failed else "CLEAR"
         verdicts[verdict] += 1
         out[apn] = {
@@ -142,6 +153,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                               else None),
             "gcd": gcd,
             "edwards_recharge": recharge or None,
+            "sfha_fraction": sfha,
             "aquifer": aquifer,
             "lcra_zone": lcra or None,
             "pgma": pgma,

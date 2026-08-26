@@ -22,3 +22,4 @@ def _literal(name: str):
 
 INPUT_STARVED = _literal("INPUT_STARVED")
 WATER_ASSUMED = _literal("WATER_ASSUMED")
+FLOOD_GATE = _literal("FLOOD_GATE")

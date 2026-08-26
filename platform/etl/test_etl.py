@@ -992,6 +992,33 @@ check([r["apn"] for r in _rw] == ["B", "C"],
 check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
 check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
 
+# INVARIANT, and the reason the aquifer bug was possible: vet_leads scores every
+# lead from local data only, leaving some Parcel fields at their dataclass
+# defaults. A gate that READS one of those fields is not a gate that ran — it
+# ran on a fabricated input. Such gates must be declared INPUT_STARVED and
+# reported UNKNOWN, never passed. Rather than grep for field names, flip each
+# unsupplied field and demand that any gate whose verdict moves is declared.
+import landspec as _lspec
+from platform_vet_shim import INPUT_STARVED as _STARVED   # noqa: E402
+_UNSUPPLIED = {"road_frontage_ft": 500.0, "recorded_access_easement": True,
+               "sfha_fraction": 0.95, "avg_slope_pct": 30.0,
+               "water_frontage_ft": 300.0}
+_reactive = set()
+for _cty in SPEC["counties"]:
+    _base = {g.gate_id: g.passed for g in
+             _lspec.run_gates(SPEC, _cty, _lspec.Parcel(county=_cty["name"],
+                                                        gross_acres=20.0))}
+    for _f, _v in _UNSUPPLIED.items():
+        _p = _lspec.Parcel(county=_cty["name"], gross_acres=20.0, **{_f: _v})
+        for _g in _lspec.run_gates(SPEC, _cty, _p):
+            if _base.get(_g.gate_id) != _g.passed:
+                _reactive.add(_g.gate_id)
+_undeclared = sorted(_reactive - _STARVED)
+check(not _undeclared,
+      f"every gate reacting to an input the vet cannot supply is declared "
+      f"INPUT_STARVED (undeclared: {_undeclared})")
+check(_reactive, "the probe actually moved some gates (the guard is live)")
+
 # The Travis aquifer floor keys on the AQUIFER, not the Edwards recharge zone.
 # A Trinity parcel outside that zone used to read False and the gate never
 # fired, reporting CLEAR on a parcel the county blocks. Pin the gate itself.

@@ -23,6 +23,8 @@ Run it end to end:
 ```bash
 python3 platform/bulk/value_screen.py --all        # the mispricing screen
 python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
+python3 platform/bulk/terrain_bulk.py --county Llano --flood --leads   # FEMA SFHA + FIRM coverage
+python3 platform/bulk/terrain_bulk.py --county Llano --slope --leads   # USGS 3DEP, ~2 min/county
 python3 platform/bulk/refine_travis.py --top 200   # optional: live TCAD, polite
 python3 platform/etl/export_leads.py --all         # onto the map
 ```
@@ -109,6 +111,12 @@ Two signals ride along regardless of verdict:
   the engine's water sub-score 12 points. 5,487 leads (30%) sit inside one,
   and for a lead whose play is "drill a well and split it" the buyer should
   see that before the drive out.
+- **Terrain** — `bulk/terrain_bulk.py --slope --leads` samples USGS 3DEP
+  (5 points per parcel, 150 points per request) and the popup reports the
+  band `landscore` prices earthwork on: flat / rolling / hilly / steep. All
+  18,591 leads resolved at 100%; 19% are hilly or steep, which is real
+  development cost that was invisible before. Slope feeds no gate — it moves
+  the physical sub-score — so it changes no verdict, only what the buyer sees.
 - **Flood** — `bulk/terrain_bulk.py --flood --leads` measures each lead's
   share inside a FEMA Special Flood Hazard Area, and the 60% terminal gate
   then blocks on it: 965 leads statewide. Crucially it also pulls FEMA's

@@ -569,6 +569,51 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
     r = lf.parse_ctgcd("The District is currently in Stage 4 conditions", "fixture://ctgcd")
     out.append(("feeds: ctgcd direct declaration outranks and reads Stage 4",
                 r.ok and r.current_stage == "Stage 4 (Critical)", str(r.current_stage)))
+
+    # ---- Blanco: two numbers, two bases, in one rule ------------------------
+    # Table 300.240 heads the lot-size column "(outside of Flood Plain)" and the
+    # density column "Ratio of Total Acres to number of lots". Netting the
+    # floodplain out of the DIVISOR — the general proxy for "lots cannot sit in
+    # a floodplain" — then double-counts it.
+    import landspec as _ls
+    _spec = _ls.load("county_rules.yaml")
+    _bl = next(c for c in _spec["counties"] if c["name"] == "Blanco")
+
+    def _lots(f, ac=60.0, water="individual_well"):
+        return _ls.yield_bound(_spec, _bl, _ls.Parcel(
+            county="Blanco", gross_acres=ac, water_strategy=water,
+            sewer_strategy="ossf_septic", sfha_fraction=f))["underwritable_lots"]
+
+    out.append(("blanco: verified against the ADOPTED ordinance, so it yields a "
+                "number at all", _lots(0.0) is not None, str(_lots(0.0))))
+    out.append(("blanco: dry, the density cap binds — 60 ac / 6", _lots(0.0) == 10,
+                str(_lots(0.0))))
+    out.append(("blanco: half in the floodplain, 5 ac/lot outside it binds — 6 "
+                "lots, not the 5 a netted divisor gave", _lots(0.5) == 6,
+                str(_lots(0.5))))
+    out.append(("blanco: entirely in the floodplain yields nothing",
+                _lots(1.0) == 0, str(_lots(1.0))))
+    out.append(("blanco: the ccn tier splits the same way — 60 ac / 4",
+                _lots(0.0, water="public_water_ccn") == 15,
+                str(_lots(0.0, water="public_water_ccn"))))
+    _yb = _ls.yield_bound(_spec, _bl, _ls.Parcel(
+        county="Blanco", gross_acres=60.0, water_strategy="individual_well",
+        sewer_strategy="ossf_septic", sfha_fraction=0.5))
+    out.append(("blanco: the popup can say WHICH of the two bounds bound",
+                "total acres" in (_yb.get("basis_split") or ""), str(_yb.get("basis_split"))))
+
+    # containment: a county that does NOT declare the split keeps the old
+    # arithmetic exactly, flood or no flood. 31 rules carry a `measured_on` that
+    # no code has ever read, and switching them all on to fix one county is the
+    # mistake the reverted overlay-qualifier change already made.
+    _ke = next(c for c in _spec["counties"] if c["name"] == "Kendall")
+    _kp = _ls.Parcel(county="Kendall", gross_acres=100.0, water_strategy="individual_well",
+                     sewer_strategy="ossf_septic", sfha_fraction=0.2)
+    _ky = _ls.yield_bound(_spec, _ke, _kp)
+    out.append(("blanco: a county without the declared split is untouched — "
+                "still floor(usable / divisor)",
+                _ky["underwritable_lots"] == 8 and "basis_split" not in _ky,
+                f"{_ky['underwritable_lots']} lots"))
     return out
 
 

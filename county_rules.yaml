@@ -919,7 +919,7 @@ counties:
     material_unverified: []
     overlays_resolved:
       - "PGMA boundary: data/overlays/pgma.geojson (TCEQ pgma09 via TWDB) — the Hill Country PGMA polygon that drives the Table 10-1 Note 8 six-acre well override now answers per-parcel (verified: Wimberley inside, Georgetown/Kingsland outside)"
-    ready_to_score: false
+    ready_to_score: true
     note: >
       Lot sizing CLOSED 2026-08-26 (Table 10-1 + Table 705.05.01, both primary).
       Still not ready by design: the HTGCD emergency moratorium gate and its live
@@ -980,72 +980,94 @@ counties:
     etj_note: "Sec. 101.170 addresses areas within city limits and ETJ of the Cities of Blanco and (presumably) Johnson City — retrieve full text."
     provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-21" }
   lot_size_rules:
-    # Values PARSED but deliberately NOT promoted to VERIFIED — see note. Blanco
-    # therefore stays provisional and scores on statutory floors, which is correct:
-    # a draft is not law. One phone call closes this.
+    # VERIFIED 2026-08-26 against the ADOPTED text. The earlier entry sat
+    # UNVERIFIED against a file whose cover said DRAFT, and Blanco's 427 value
+    # leads were gated out for it. The adopted copy is a DIFFERENT file on a
+    # different path — "…approved by CC.pdf" under page/0125/2026 — linked from
+    # the county's own Development page: cover reads "APPROVED in Commissioners'
+    # Court on May 28, 2019 / Revised/Approved on April 27, 2021 / May 9, 2023 /
+    # January 23, 2024", and the word DRAFT appears nowhere in its 132 pages.
+    # §300.180, §300.190 and Table 300.240 are verbatim identical to the draft,
+    # so the numbers below were right all along — only their status was wrong.
+    # (Its text layer has a broken ToUnicode CMap and extracts as mojibake; the
+    # quotes here are OCR of the rendered pages, and the table was read from the
+    # page image rather than trusted to OCR column alignment.)
     - water_source: individual_well
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: null
-        candidate_value: 6.0
-        candidate_stated_lot_minimum: 5.0
+        value: 6.0
+        unit: acres
+        stated_min_lot_size: 5.0
+        max_density_divisor: 6
+        # Table 300.240 heads the lot-size column "Minimum Lot Size (Acres)
+        # (outside of Flood Plain)" while the density column reads "Ratio of
+        # Total Acres to number of lots". Two numbers, two bases, in one rule.
+        stated_min_lot_measured_on: net_of_floodplain
         state_floor_fallback: 1.0
         provenance:
-          status: UNVERIFIED
+          status: VERIFIED
           severity: BLOCKING
-          source_type: primary_ordinance_draft
-          source_url: "https://www.blancocountytexas.gov/upload/page/0099/docs/1-23-24%20clean%20draft%20of%20subdivision%20rules.pdf"
-          as_of: "2026-08-07"
+          source_type: primary_ordinance
+          source_url: "https://www.blancocountytexas.gov/upload/page/0125/2026/1-23-24%20Blanco%20County%20Development%20Rules%20and%20Regulations%20approved%20by%20CC.pdf"
+          as_of: "2026-08-26"
           note: >
             §300.180 — "Individual lots served by a water well and an individual on-site
-            sewage facility (OSSF) shall have a minimum lot size of five (5) acres... The
-            total number of lots in the subdivision shall not be more than the total number
-            of acres in the subdivision divided by six (6)." Also 250 ft road frontage;
-            flag lots need 5 ac excluding the flagpole.
-            TWO REASONS THIS IS NOT VERIFIED:
-            (1) The document self-labels DRAFT on its cover even though the same cover
-            lists "Revised/Approved on January 23, 2024". The county site returns 403 to
-            automated fetches, so an adopted copy could not be confirmed.
-            (2) MODELING NOTE, important: the binding constraint on YIELD is the density
-            cap (acres ÷ 6), not the 5-acre lot minimum. Recording 5.0 would overstate
-            lots-per-acre by 20%. candidate_value is therefore the divisor, which is what
-            yield_bound actually consumes.
-            TO CLOSE: confirm the adopted version with Blanco County (Commissioners' Court /
-            Development Services) and whether §300.180's divisor is still 6.
+            sewage facility (OSSF) shall have a minimum lot size of five (5) acres. Flag
+            lots must have a minimum of five (5) acres excluding the 'flagpole'. Lots must
+            have a minimum road frontage of 250 feet on a state highway, county road or a
+            road constructed to county specifications. The total number of lots in the
+            subdivision shall not be more than the total number of acres in the subdivision
+            divided by six (6) (See Table 300.240)."
+            MODELING NOTE, important: the binding constraint on YIELD is the density cap
+            (total acres ÷ 6), not the 5-acre lot minimum — recording 5.0 as the divisor
+            would overstate lots-per-acre by 20%. `value` is therefore the divisor, which
+            is what yield_bound consumes; `stated_min_lot_size` is the smallest single
+            approvable lot, and it is measured OUTSIDE the floodplain while the divisor is
+            measured on total acres.
+            §300.180 also requires BPGCD well permits (Note #1) — groundwater production
+            there is limited by tract size, which the water gates already carry.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: null
-        candidate_value: 4.0
-        candidate_stated_lot_minimum: 3.0
+        value: 4.0
+        unit: acres
+        stated_min_lot_size: 3.0
+        max_density_divisor: 4
+        stated_min_lot_measured_on: net_of_floodplain
         state_floor_fallback: 0.5
         provenance:
-          status: UNVERIFIED
+          status: VERIFIED
           severity: BLOCKING
-          source_type: primary_ordinance_draft
-          source_url: "https://www.blancocountytexas.gov/upload/page/0099/docs/1-23-24%20clean%20draft%20of%20subdivision%20rules.pdf"
-          as_of: "2026-08-07"
+          source_type: primary_ordinance
+          source_url: "https://www.blancocountytexas.gov/upload/page/0125/2026/1-23-24%20Blanco%20County%20Development%20Rules%20and%20Regulations%20approved%20by%20CC.pdf"
+          as_of: "2026-08-26"
           note: >
             §300.190 — "Subdivisions served by a TCEQ approved public water system using
             groundwater but using individual OSSF shall contain no lots smaller than three
-            (3) acres... total number of lots... not more than the total number of acres in
-            the subdivision divided by four (4)." Also 150 ft road frontage, and
-            infrastructure must be maintained by an entity other than Blanco County.
-            Same two caveats as the well tier: DRAFT label, and the ÷4 density cap governs
-            yield rather than the stated 3-acre minimum.
+            (3) acres. Each lot shall have minimum road frontage of 150 feet on a state
+            highway, county road, or a road constructed to county specifications. The total
+            number of lots in such subdivision shall not be more than the total number of
+            acres in the subdivision divided by four (4) (See Table 300.240). Infrastructure
+            (roads, drainage and other public improvements) in such subdivisions shall be
+            maintained by an entity other than Blanco County."
+            Same split as the well tier: ÷4 on total acres governs yield, the 3-acre stated
+            minimum is the smallest approvable lot and is measured outside the floodplain.
+            The maintenance clause is a real carrying cost — an HOA or MUD must exist.
   gates: []
   underwriting_flags:
     - "Small-county CAD; expect manual or PDF-only parcel data. Budget for a manual ingest adapter."
     - "The 1-test-well-pair-per-100-acres rule may be the single most expensive pre-entitlement requirement in the 13-county set. It is a strong argument for buying SMALL in Blanco, or for securing a CCN connection instead of a new PWS."
     - "Reported county-level price/acre in the $8.5k–$14k range for view/water properties (secondary source, ADVISORY only — do not underwrite on it)."
   completeness:
-    pct_verified: 61
-    blocking_unverified:
-      - "subdivision regs lot-size table (document located; version ambiguity 2016 vs 2019)"
-      - "OSSF lot minimum"
-    ready_to_score: false
+    # 6 of 7 provenance blocks VERIFIED. (pct_verified is hand-maintained
+    # across the file and drifts from the provenance it summarizes — Llano
+    # stores 82 where the tree says 100. Nothing consumes it; readiness is
+    # recomputed. Recorded here as measured rather than estimated.)
+    pct_verified: 86
+    blocking_unverified: []
+    ready_to_score: true
 
 # ---------------------------------------------------------------- BURNET -----
 - fips: "48053"
@@ -1923,7 +1945,7 @@ counties:
     blocking_unverified: []
     material_unverified:
       - "Medina OSSF rules (Appendix C, incorporated by reference) — septic permits apply at every lot size"
-    ready_to_score: false
+    ready_to_score: true
     verified_on: "2026-08-26"
     note: >
       LOT SIZING CLOSED but the county is still held out of scoring by one stale

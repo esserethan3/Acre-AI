@@ -110,6 +110,64 @@ mapped. So:
   well + septic (the CCN connector is live, this pass is local), and for five
   gates that assumption *is* the verdict, so those blocks say so
 
+### Blanco: verified against the adopted ordinance
+
+Blanco was the last county gated out entirely — 427 leads, `SPEC_INCOMPLETE`,
+because its lot minimums were recorded from a PDF whose cover said **DRAFT**
+and the county site had 403'd every automated fetch.
+
+It answers now, and the adopted text is a **different file on a different
+path**: `…approved by CC.pdf` under `page/0125/2026`, linked from the county's
+own Development page. Its cover reads *"APPROVED in Commissioners' Court on May
+28, 2019 / Revised/Approved on April 27, 2021 / May 9, 2023 / January 23,
+2024"* and the word DRAFT appears nowhere in its 132 pages. §300.180, §300.190
+and Table 300.240 are **verbatim identical** to the draft — the numbers were
+right all along; only their status was wrong.
+
+(Its text layer has a broken ToUnicode CMap and extracts as mojibake — zero
+readable words — so the pages were rendered and OCR'd, and the table was read
+off the page image rather than trusted to OCR column alignment. A number that
+enters a BLOCKING rule is worth looking at with your own eyes.)
+
+Blanco: **0 clear / 427 blocked → 427 clear / 0 blocked**, and the map drops its
+"county rules not yet verified" caveat.
+
+**Table 300.240 carried a fact the prose omits, and it is a modeling bug.** The
+lot-size column is headed *"Minimum Lot Size (Acres) **(outside of Flood
+Plain)**"* while the density column reads *"Ratio of **Total Acres** to number
+of lots"*. Two numbers, two bases, in one rule. Netting the floodplain out of
+the divisor — the general proxy for "lots cannot sit in a floodplain" — then
+double-counts it. The county's own arithmetic is
+
+```
+lots = min( total acres ÷ divisor,  non-floodplain acres ÷ minimum lot )
+```
+
+and `floor(usable ÷ divisor)` sits below *both*: on 60 acres half in the
+floodplain the county permits 6 lots and the engine returned 5.
+
+Applied **only where a rule declares the split**. `measured_on` is recorded on
+31 other rules with four distinct values and **no code has ever read any of
+them**, so none has been validated against behavior; switching them all on to
+fix one county is the mistake the reverted overlay-qualifier change already
+made. Every other rule keeps today's arithmetic exactly — verified by A/B over
+252 county × water × acreage × flood combinations: 18 changed, all 18 Blanco,
+all from `None` to a real number. On live data it moves 3 of the 295 Blanco
+leads that have a measured floodplain, all upward.
+
+Two more of the same class fell out of this:
+
+- **`value_screen` read the stored `ready_to_score` flag** — the exact
+  hand-maintained boolean `landspec` exists to recompute, and whose drift its
+  own audit prints `!!` for. It disagreed on Hays and Medina. That boolean
+  drives the map's "yield figures are floors, not law" caveat, so a stale True
+  publishes lot counts as law and a stale False hides a ready county. It is
+  derived from provenance now; the stored flag stays as a cross-check only.
+- **`pct_verified` is decoration.** Hand-maintained, consumed by nothing, and
+  wrong nearly everywhere (Llano stores 82 where its provenance says 100).
+  Blanco's is now measured rather than guessed; the rest are left alone and
+  flagged.
+
 ### A stale reading is not an incomplete county
 
 The largest single correction this pipeline has made to itself. Hays Trinity

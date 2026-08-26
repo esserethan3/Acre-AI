@@ -49,7 +49,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-from landspec import load, county_floor, Parcel, PUBLIC_OWNER   # noqa: E402
+from landspec import load, county_floor_detail, Parcel, PUBLIC_OWNER   # noqa: E402
 
 CELL = 0.02                  # ~2.2 km N-S; neighborhood is the 3x3 block
 MIN_COMPS = 8                # fewer local same-band comps -> county fallback
@@ -214,10 +214,25 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             r = data[apn]
             p = Parcel(county=county, gross_acres=acres,
                        water_strategy="individual_well", sewer_strategy="ossf_septic")
-            floor_ac, _src = county_floor(cty, p)
+            floor_ac, _src, min_lot = county_floor_detail(cty, p)
             lots = int(acres // floor_ac) if floor_ac else None
             basis_val = r.get("parcel.land_value") or r.get("_mkt_value")
             basis_lot = round(basis_val / lots) if (lots and basis_val) else None
+            # lots < 2 is not "yield n/a" — it is a different PRODUCT, and the
+            # county's TWO numbers tell them apart. Kendall: 10-ac density but
+            # a 3-ac stated minimum, so a cheap 5-ac lot is a fully CONFORMING
+            # existing homesite that merely cannot split; a 2-ac lot there is
+            # sub-minimum and rides on grandfathering (pre-order plats: 1988
+            # in Llano/Burnet, 9/27/1999 in Williamson, per-county elsewhere).
+            # Burying both under "n/a" hid half the list.
+            if (lots or 0) >= 2:
+                play = "subdivide"
+            elif min_lot and acres >= min_lot:
+                play = "conforming_lot"
+            elif min_lot:
+                play = "sub_minimum_lot"
+            else:
+                play = "unknown"
             # Hill Country ag/wildlife schedules run roughly $100-2,500/ac.
             # A "market" land value in that range on 5+ acres is usually the
             # ag schedule wearing a market label — a real lead still, but the
@@ -225,6 +240,7 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             ag_suspect = acres >= 5 and vpa < 3000
             targets.append({
                 "apn": apn, **rec, "ag_suspect": ag_suspect or None,
+                "play": play,
                 "value_basis": "market_total_vacant_only" if mkt_basis else "assessed_land",
                 "land_value": r.get("parcel.land_value") or r.get("_mkt_value"),
                 "discount_vs_hood": f"{(1 - ratio):.0%}",
@@ -280,8 +296,14 @@ def report(res: dict, top: int = 10) -> None:
              if res.get("_value_basis") == "market_total_improvement_blind" else ""))
     for t in ts[:top]:
         sub = f"  {t['subdivision']}" if t.get("subdivision") else ""
-        lots = f"{t['by_right_lots']} lots @ ${t['assessed_basis_per_lot']:,}/lot" \
-            if t.get("by_right_lots") else "yield n/a"
+        if (t.get("by_right_lots") or 0) >= 2:
+            lots = f"{t['by_right_lots']} lots @ ${t['assessed_basis_per_lot']:,}/lot"
+        elif t.get("play") == "conforming_lot":
+            lots = "conforming homesite (cannot split under density rule)"
+        elif t.get("play") == "sub_minimum_lot":
+            lots = "sub-minimum lot — grandfathered only if platted pre-order"
+        else:
+            lots = "yield unknown (county floor unverified)"
         oos = " · out-of-state" if t.get("out_of_state") else ""
         # county-wide DATE_ACQ refreshes make tiny tenures meaningless noise
         ten = f" · held {t['tenure_years']:.0f}y" if (t.get("tenure_years") or 0) > 4 else ""

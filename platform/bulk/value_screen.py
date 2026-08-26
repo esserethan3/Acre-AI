@@ -346,7 +346,10 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                   "assessed values lag and smooth the market. Rules are "
                   + ("VERIFIED for this county." if ready else
                      "NOT yet verified for this county; yield figures are floors, not law.")),
+        # ratio_floor rides along because the map's slider range is derived
+        # from the band, not assumed: discount = (1 - ratio) * 100.
         "_params": {"min_acres": min_acres, "ratio_max": ratio_max,
+                    "ratio_floor": RATIO_FLOOR,
                     "area_pct_min": area_pct_min, "cell_deg": CELL,
                     "min_comps": MIN_COMPS},
         "_excluded": excl,

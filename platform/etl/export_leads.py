@@ -126,6 +126,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
 
 
 def manifest_entry(county: str, screen: dict, count: int) -> dict:
+    params = screen.get("_params", {})
     basis = screen.get("_value_basis", "assessed_land")
     verified = screen.get("_spec_verified", False)
     note = ("Value leads: assessed 45–95% below their own ~2-mile, same-size-band "
@@ -145,7 +146,11 @@ def manifest_entry(county: str, screen: dict, count: int) -> dict:
         "kind": "leads",
         "label": f"{county} — Value leads (score = % discount)",
         "count": count,
-        "score_min": 45.0, "score_max": 95.0,
+        # The slider's range IS the screen's band, converted: a hardcoded
+        # 45–95 silently lied the moment anyone ran --ratio-max, hiding every
+        # lead below the assumed floor.
+        "score_min": round((1 - params.get("ratio_max", 0.55)) * 100, 1),
+        "score_max": round((1 - params.get("ratio_floor", 0.05)) * 100, 1),
         "geometry": "Point",
         "provisional": not verified,
         "note": note,

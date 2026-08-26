@@ -814,6 +814,16 @@ check(_m["provisional"] is True and "not yet verified" in _m["note"], "unverifie
 check("improvement" in _m["note"] or "houses" in _m["note"], "improvement-blind basis carries its caveat")
 check(_m["excluded"][0]["reason"] == "encumbered_by_legal", "the exclusion ledger rides along")
 
+_v = {"verdict": "BLOCKED", "blocked_by": [{"gate": "TRAVIS_AQUIFER_LOT_FLOOR", "why": "needs >= 5.0 ac/lot"}],
+      "unknown_gates": ["NO_LEGAL_ACCESS"], "gcd": "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT"}
+_fv = lead_feature(_t, 1, _v)
+check(_fv["properties"]["vet"] == "BLOCKED" and "5.0 ac/lot" in _fv["properties"]["vet_why"],
+      "a blocked vet rides onto the map with its reason")
+check("unchecked" in _fv["properties"]["vet_pending"],
+      "CLEAR-so-far is labeled as pending, not silently clear")
+check(lead_feature(_t, 1)["properties"].get("vet") is None,
+      "no vet file -> no vet claims (absence is not CLEAR)")
+
 # license guard: lead artifacts are gitignored — a manifest committed while its
 # data is ignored would 404 on every fresh clone
 import subprocess

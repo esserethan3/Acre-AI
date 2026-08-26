@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""
+vet_leads — run every value-screen target through the engine's gates, locally.
+
+    python3 platform/bulk/vet_leads.py --all
+    python3 platform/bulk/vet_leads.py --county Llano
+
+A lead survived the mispricing screen; this pass asks whether the ENGINE
+would let it near a buy list. Everything here is local — the jurisdiction
+overlays, the county spec, the live-feed overlay already on disk — so 18k
+parcels vet in seconds and the result can regenerate with every screen run.
+
+What is actually decided per target:
+  * which groundwater district / Edwards zone / LCRA zone the point sits in
+    (landoverlay, the same polygons the connectors use)
+  * the county gates: SPEC_INCOMPLETE, the district-scoped permit moratorium
+    (with today's feed overlay applied), floodplain dominance, public owner,
+    attribute stubs, county specials (Travis aquifer floor, Comal access)
+
+HONESTY ABOUT UNKNOWNS. The screen carries no road frontage and no flood
+fraction, and a gate fed a default is not a gate that ran. Gates whose inputs
+were absent are reported as UNKNOWN, never as passed: NO_LEGAL_ACCESS always
+(frontage is never in CAD attributes), FLOODPLAIN_DOMINANT always (sfha needs
+the FEMA connector). The vet verdict is therefore three-valued —
+  CLEAR    every gate that could run, passed
+  BLOCKED  a decisive gate failed on real data (the reason rides along)
+  and every CLEAR still lists its unknowns, because "clear so far" and
+  "clear" are different claims.
+
+Output: cad_local/<County>.vet.json keyed by APN; export_leads merges it onto
+the map (verdict + reasons in the popup).
+"""
+
+from __future__ import annotations
+import argparse, glob, json, os, sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+
+from landspec import load, run_gates, Parcel, Ownership          # noqa: E402
+from landfeeds import apply_overlay, load_state                  # noqa: E402
+from landoverlay import Overlays                                 # noqa: E402
+
+# Gates whose inputs this pass cannot supply. Reported UNKNOWN, never passed.
+INPUT_STARVED = {"NO_LEGAL_ACCESS", "FLOODPLAIN_DOMINANT",
+                 "COMAL_ACCESS_FROM_MAINTAINED_ROAD"}
+
+
+def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
+    src = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
+    if not os.path.exists(src):
+        return None
+    with open(src, encoding="utf-8") as fh:
+        screen = json.load(fh)
+    with open(os.path.join(ROOT, "cad_local", f"{county}.json"), encoding="utf-8") as fh:
+        cad = json.load(fh)
+    cty = next((c for c in spec["counties"] if c["name"] == county), None)
+    if cty is None:
+        return None
+    layers = set(ov.layer_names())
+
+    out, verdicts = {}, {"CLEAR": 0, "BLOCKED": 0}
+    for t in screen.get("targets", []):
+        apn, lat, lon = t["apn"], t.get("lat"), t.get("lon")
+        r = cad.get(apn, {})
+        # jurisdiction, from the polygons
+        gcd = None
+        if lat is not None and "gcd" in layers:
+            hits = ov.hits(lat, lon, "gcd")
+            names = [str(h.get("DISTNAME") or "").strip() for h in hits if h.get("DISTNAME")]
+            ch36 = [n for n in names if "AUTHORITY" not in n.upper()]
+            gcd = (ch36 or names or ["NONE"])[0] if (names or True) else None
+            if not names:
+                gcd = "NONE"
+        recharge = bool(lat is not None and "edwards_zones" in layers and any(
+            "Recharge" in str(h.get("TYPE") or "") for h in ov.hits(lat, lon, "edwards_zones")))
+        lcra = bool(lat is not None and "lcra_wqz" in layers
+                    and ov.hits(lat, lon, "lcra_wqz"))
+
+        own = Ownership(owner_name=r.get("_owner"),
+                        tenure_years=r.get("ownership.tenure_years"),
+                        owner_out_of_state=r.get("ownership.owner_out_of_state"),
+                        owner_is_entity=r.get("ownership.owner_is_entity"))
+        p = Parcel(county=county,
+                   gross_acres=t["acres"],
+                   water_strategy="individual_well", sewer_strategy="ossf_septic",
+                   over_edwards_recharge=recharge,
+                   over_trinity_or_edwards=recharge,   # conservative floor; aquifer layer refines later
+                   gcd=gcd,
+                   within_lcra_water_quality_zone=lcra,
+                   land_value=r.get("parcel.land_value") or r.get("_mkt_value"),
+                   ownership=own)
+        results = run_gates(spec, cty, p)
+        failed = [g for g in results if not g.passed and g.gate_id not in INPUT_STARVED]
+        unknown = sorted({g.gate_id for g in results if g.gate_id in INPUT_STARVED})
+        verdict = "BLOCKED" if failed else "CLEAR"
+        verdicts[verdict] += 1
+        out[apn] = {
+            "verdict": verdict,
+            "blocked_by": [{"gate": g.gate_id, "why": g.reason} for g in failed] or None,
+            "unknown_gates": unknown,
+            "gcd": gcd,
+            "edwards_recharge": recharge or None,
+            "lcra_zone": lcra or None,
+        }
+        out[apn] = {k: v for k, v in out[apn].items() if v is not None}
+
+    dest = os.path.join(ROOT, "cad_local", f"{county}.vet.json")
+    with open(dest, "w", encoding="utf-8") as fh:
+        json.dump({"_generated": date.today().isoformat(),
+                   "_note": ("Local-only gate vet. CLEAR means every gate that could run "
+                             "passed; unknown_gates lists the ones starved of input "
+                             "(frontage, FEMA flood) — 'clear so far', not 'clear'."),
+                   "parcels": out}, fh)
+    return {"county": county, **verdicts, "total": len(out)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county")
+    ap.add_argument("--all", action="store_true")
+    args = ap.parse_args()
+    spec = load(os.path.join(ROOT, "county_rules.yaml"))
+    # today's live readings decide the moratorium gate, exactly as in scoring
+    try:
+        n = apply_overlay(spec, load_state())
+    except Exception:
+        n = 0
+    ov = Overlays()
+    if args.all:
+        counties = sorted(os.path.basename(p).split(".")[0] for p in
+                          glob.glob(os.path.join(ROOT, "cad_local", "*.value_screen.json")))
+    elif args.county:
+        counties = [args.county]
+    else:
+        sys.exit("--county <name> or --all")
+    print(f"feed overlay: {n} district reading(s) applied")
+    tot = {"CLEAR": 0, "BLOCKED": 0, "total": 0}
+    for c in counties:
+        r = vet_county(c, spec, ov)
+        if not r:
+            continue
+        for k in tot:
+            tot[k] += r[k]
+        print(f"  {c:<11} {r['total']:>6,} leads   {r['CLEAR']:>6,} clear   {r['BLOCKED']:>5,} blocked")
+    print(f"  {'TOTAL':<11} {tot['total']:>6,}         {tot['CLEAR']:>6,}         {tot['BLOCKED']:>5,}")
+
+
+if __name__ == "__main__":
+    main()

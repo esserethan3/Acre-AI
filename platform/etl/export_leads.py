@@ -39,7 +39,7 @@ PLAY_LABEL = {
 }
 
 
-def feature(t: dict, rank: int) -> dict | None:
+def feature(t: dict, rank: int, vet: dict | None = None) -> dict | None:
     """One lead as a map feature. Pure; unit-tested in test_etl."""
     if t.get("lat") is None or t.get("lon") is None:
         return None
@@ -63,6 +63,16 @@ def feature(t: dict, rank: int) -> dict | None:
                             ("market-basis", t.get("value_basis", "").startswith("market")))
                            if on) or None,
     }
+    if vet:
+        props["vet"] = vet.get("verdict")
+        if vet.get("blocked_by"):
+            props["vet_why"] = "; ".join(b["why"] or b["gate"] for b in vet["blocked_by"])
+        if vet.get("gcd") and vet["gcd"] != "NONE":
+            props["district"] = vet["gcd"].title()
+        # "clear so far" is a different claim from "clear" — the popup says which
+        if vet.get("unknown_gates"):
+            props["vet_pending"] = "unchecked: " + ", ".join(
+                g.replace("_", " ").lower() for g in vet["unknown_gates"])
     return {"type": "Feature",
             "geometry": {"type": "Point",
                          "coordinates": [round(t["lon"], 6), round(t["lat"], 6)]},
@@ -108,9 +118,14 @@ def export(county: str) -> dict | None:
         return None
     with open(src, encoding="utf-8") as fh:
         screen = json.load(fh)
+    vets = {}
+    vet_path = os.path.join(ROOT, "cad_local", f"{county}.vet.json")
+    if os.path.exists(vet_path):
+        with open(vet_path, encoding="utf-8") as fh:
+            vets = json.load(fh).get("parcels", {})
     feats = []
     for i, t in enumerate(screen.get("targets", []), start=1):
-        f = feature(t, i)
+        f = feature(t, i, vets.get(t["apn"]))
         if f:
             feats.append(f)
     fc = {"type": "FeatureCollection", "features": feats}

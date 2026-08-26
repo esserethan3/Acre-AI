@@ -64,8 +64,9 @@ _TRACT = re.compile(
 _BLK = re.compile(r"\b(?:BLK|BLOCK)\.?\s+([A-Z]?\d{0,4}[A-Z]?)\b", re.I)
 _ABS = re.compile(r"\b(?:ABS(?:T|TRACT)?)\.?\s*#?\s*(\d+)", re.I)
 # both orders occur: "10.006 ACRES" (Kendall) and "ACRES 1.94" (Medina/Blanco);
-# Gillespie writes bare-point integers: "5. ACRES"
-_ACRES = re.compile(r"\b(\d+(?:\.\d+)?)\.?\s*AC(?:RE)?S?\b|\bACRES\s+(\d+(?:\.\d+)?)", re.I)
+# Gillespie writes bare-point integers ("5. ACRES") and Travis bare-point
+# fractions (".1040 AC" — the lookbehind keeps that from reading as 1,040 ac)
+_ACRES = re.compile(r"(?<![\d.])(\d*\.?\d+)\.?\s*AC(?:RE)?S?\b|\bACR(?:ES)?\s+(\d*\.?\d+)", re.I)
 
 def _acres_of(text: str):
     m = _ACRES.search(text)
@@ -248,6 +249,26 @@ def regex_parse(legal: str) -> dict | None:
             if lot and lot.group(4) and lot.group(4).strip():
                 out["lot_range"] = (lot.group(3) + lot.group(4)).replace(" ", "")
             return out
+    # Austin original-city outlots: "[portion] OLT 61 DIVISION B [ADDN name]" —
+    # ".1040 AC OF OLT 61 DIVISION B", "K C OLT 55&56 DIV A SPILLAR & GREENWOOD
+    # ADDN", "50 X 150 FT OLT 50 DIVISION A". The division letter IS the plat
+    # identity when no addition name follows; a dimensioned or "OF" prefix
+    # means a carved portion, which is flagged like a partial interest.
+    mo = re.search(r"\bOLTS?\s+(\d+[A-Z]?)((?:\s*[-&]\s*\d+[A-Z]?)*)"
+                   r"\s+DIV(?:ISION)?\.?\s+([A-Z]\b|\d+)\s*(.*)$", legal, re.I)
+    if mo:
+        tail = mo.group(4).strip(" ,.-")
+        sub = (tail.title() if len(tail) >= 3 and not tail.isdigit()
+               else f"Division {mo.group(3).upper()}")
+        out = {"kind": "platted_lot", "subdivision": sub,
+               "lot": "OLT " + mo.group(1).upper(), "block": None,
+               "abstract": None, "stated_acres": _acres_of(legal),
+               "_how": "regex"}
+        if mo.group(2).strip():
+            out["lot_range"] = ("OLT " + mo.group(1) + mo.group(2)).replace(" ", "")
+        if re.search(r"\bOF\s+OLT|\bFT\s+OLT|'", legal[:mo.start() + 4], re.I):
+            out["partial_interest"] = True
+        return out
     # subdivision tracts (see _TRACT above): only when a real subdivision name
     # precedes the token — an opening "PT OF TR ..." stays with the model
     tr = _TRACT.search(legal)

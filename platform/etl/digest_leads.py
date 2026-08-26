@@ -69,7 +69,7 @@ def main() -> None:
     with open(man_path, encoding="utf-8") as fh:
         manifest = {e["key"]: e for e in json.load(fh)}
 
-    all_rows = []
+    all_rows, confirmed = [], []
     for src in sorted(glob.glob(os.path.join(APP, "leads_*.geojson"))):
         key = os.path.basename(src)[:-8]
         entry = manifest.get(key)
@@ -77,6 +77,11 @@ def main() -> None:
         with open(src, encoding="utf-8") as fh:
             feats = json.load(fh)["features"]     # already rank-ordered
         all_rows.append((county, entry, rows_of(county, feats, args.top)))
+        # The confirmed set is NOT capped per county: it is the whole point of
+        # having spent the live queries, and there are only a few hundred of
+        # them statewide. rows_of already drops BLOCKED and improved leads.
+        confirmed += [r for r in rows_of(county, feats, 10 ** 6)
+                      if (r.get("tcad") or "").startswith("✓")]
 
     csv_path = os.path.join(ROOT, "cad_local", "digest.csv")
     with open(csv_path, "w", newline="", encoding="utf-8") as fh:
@@ -91,6 +96,27 @@ def main() -> None:
                  f"Top {args.top} gate-clear leads per county, deepest discount "
                  f"first. Assessed is not asking: every row is a lead to pull "
                  f"comps on, not a price. Derived data — do not redistribute.\n")
+
+        # The strongest evidence this pipeline can produce, and until now it
+        # was scattered across county sections where nobody could see it as a
+        # set: the county's OWN records say vacant, the land value alone still
+        # clears the discount bar, and every gate that could run passed.
+        if confirmed:
+            confirmed.sort(key=lambda r: -(r.get("score") or 0))
+            fh.write(f"\n## Live-CAD confirmed — {len(confirmed)} leads\n\n"
+                     "The appraisal district's own record says no meaningful "
+                     "improvement, the LAND value alone still clears the "
+                     "discount bar, and the engine's gates passed. Everything "
+                     "else on this sheet is a lead; these are the ones already "
+                     "checked against the county.\n\n"
+                     "| county | APN | ac | $/ac | disc | play | notes |\n"
+                     "|--------|-----|---:|-----:|-----:|------|-------|\n")
+            for r in confirmed:
+                notes = " · ".join(x for x in (r.get("flood"), r.get("cluster"),
+                                               r.get("flags")) if x)
+                fh.write(f"| {r['county']} | {r['apn']} | {r['acres']:g} "
+                         f"| {r['vpa'] or ''} | {r['score']:g}% "
+                         f"| {(r['play'] or '').split(' (')[0]} | {notes[:80]} |\n")
 
         # What a buyer opens first: the best of everything, county-blind.
         # Ranked on discount alone, which is the only figure comparable across

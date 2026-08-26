@@ -333,6 +333,43 @@ for fname in ("minerals.html", "index.html"):
             check(head != b"\x1f\x8b" and len(head) == 2,
                   f"{fname}: '{fonts[0]}' PBF is stored uncompressed")
 
+# ---- the app's own JavaScript must PARSE ------------------------------------
+# Four popup edits shipped in one night without the map ever being loaded. A
+# broken template literal is silent in Python's eyes and fatal in a browser's:
+# the whole page dies, and every export still looks perfect on disk. Extract
+# each inline <script> and hand it to node --check.
+print("\napp javascript")
+import subprocess as _sp, tempfile as _tf, shutil as _sh
+_node = _sh.which("node") or _sh.which("nodejs")
+if not _node:
+    print("  skip  no node runtime available to parse-check the inline scripts")
+else:
+    for _f in ("index.html", "minerals.html"):
+        _p = os.path.join(APP, _f)
+        if not os.path.exists(_p):
+            continue
+        _doc = open(_p, encoding="utf-8").read()
+        _blocks = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>",
+                             _doc, re.S | re.I)
+        check(bool(_blocks), f"{_f}: has an inline script to check")
+        for _i, _code in enumerate(_blocks):
+            with _tf.NamedTemporaryFile("w", suffix=".js", delete=False,
+                                        encoding="utf-8") as _tmpf:
+                _tmpf.write(_code)
+                _path = _tmpf.name
+            _r = _sp.run([_node, "--check", _path], capture_output=True, text=True)
+            os.unlink(_path)
+            # node prints "<file>:<line>", the offending source, a caret, the
+            # SyntaxError, then a version banner. Report the error and the
+            # line, not the banner.
+            _lines = (_r.stderr or "").strip().splitlines()
+            _msg = next((x for x in _lines if "Error:" in x), "")
+            _loc = _lines[0].rsplit(":", 1)[-1] if _lines else ""
+            check(_r.returncode == 0,
+                  f"{_f}: inline script {_i} parses"
+                  + (f" — {_msg.strip()[:80]} (near script line {_loc})"
+                     if _r.returncode else ""))
+
 # ---- popup <-> exporter contract --------------------------------------------
 # The popup reads p.<name>; the exporters write props by name. Nothing links
 # them, so a rename on either side shows a silently blank row instead of an

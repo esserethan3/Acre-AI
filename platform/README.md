@@ -35,7 +35,7 @@ platform/
 │   ├── census_growth_batch.py#  make per-parcel calls: ~4 calls + local join)
 │   ├── value_screen.py       # the mispricing screen (docs/value-leads.md)
 │   ├── vet_leads.py          # leads → engine gates, local-only, 3-valued
-│   ├── refine_travis.py      # top Travis leads → live TCAD land/imp split
+│   ├── refine_cad.py         # improvement-blind leads → live county CAD split
 │   ├── glo_energy_bulk.py    # download whole GLO lease layers
 │   ├── build_tx_map.py       # GLO dumps + parcel slices → app/tx/ (see
 │   │                         #  docs/texas-map.md)

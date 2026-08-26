@@ -9,7 +9,7 @@
 # derived (cad_local/ in, gitignored app/leads_* out); safe to run any time.
 # The optional TCAD live refinement is NOT here on purpose — it hits someone
 # else's server and is a deliberate, rate-limited, resumable act:
-#     python3 platform/bulk/refine_travis.py --top 200
+#     python3 platform/bulk/refine_cad.py --county Travis --top 200
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 

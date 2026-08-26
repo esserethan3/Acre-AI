@@ -12,7 +12,7 @@ cad_local/<County>.json          (stratmap_convert.py / txgio_pull.py)
         ▼
 bulk/value_screen.py       →  cad_local/<County>.value_screen.json
 bulk/vet_leads.py          →  cad_local/<County>.vet.json
-bulk/refine_travis.py      →  cad_local/Travis.tcad_refine.json   (Travis only)
+bulk/refine_cad.py         →  cad_local/<County>.tcad_refine.json (improvement-blind counties)
         │
         ▼
 etl/export_leads.py        →  app/leads_<county>.geojson + app/leads.json
@@ -25,7 +25,7 @@ python3 platform/bulk/value_screen.py --all        # the mispricing screen
 python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
 python3 platform/bulk/terrain_bulk.py --county Llano --flood --leads   # FEMA SFHA + FIRM coverage
 python3 platform/bulk/terrain_bulk.py --county Llano --slope --leads   # USGS 3DEP, ~2 min/county
-python3 platform/bulk/refine_travis.py --top 200   # optional: live TCAD, polite
+python3 platform/bulk/refine_cad.py --county Travis --top 200   # live CAD, polite
 python3 platform/etl/export_leads.py --all         # onto the map
 ```
 
@@ -128,7 +128,7 @@ Two signals ride along regardless of verdict:
   and the gate reports UNKNOWN — 528 leads in Real, Gillespie and Blanco,
   which would otherwise have been cleared as dry on a zero nobody measured.
 
-## The live refinement (`bulk/refine_travis.py`)
+## The live refinement (`bulk/refine_cad.py`)
 
 Travis is improvement-blind in StratMap, but TCAD's own public MapServer
 carries the land/improvement split. This pass point-queries the **top leads
@@ -144,7 +144,25 @@ queries beat 8,645 rude ones. Each checked lead becomes one of:
   discount (near-misses; still leads, labeled as unproven)
 
 Results are resumable (re-running skips checked APNs) and land in
-`cad_local/Travis.tcad_refine.json`.
+`cad_local/<County>.tcad_refine.json`.
+
+**Refine the top, and read the result as a verdict on the list.** Bucketing
+2,400 checked Travis leads by rank shows the confirmation rate collapsing and
+the house rate climbing:
+
+| rank | confirmed vacant + cheap | carries a house |
+|---|---|---|
+| 0–399 | 6.3% | 15% |
+| 800–1199 | 0.0% | 27% |
+| 1600–1999 | 0.4% | 46% |
+| 2400–2799 | 0.0% | 66% |
+
+28 of the 34 confirmations were in the top 400. Sweeping linearly past that
+spends someone else's server capacity re-proving a settled point.
+
+**The two improvement-blind counties are not equally unreliable.** Williamson's
+first 120 leads came back 28% confirmed against Travis's 6.3% — worth knowing
+before deciding which list to work.
 
 ## Assemblage and motivation
 

@@ -90,7 +90,22 @@ never silently passed — a gate fed a default is not a gate that ran. So:
 - `CLEAR` — every gate that *could* run, passed; unknowns are listed in the
   popup as "unchecked: …" because *clear so far* and *clear* are different
   claims
-- `BLOCKED` — a decisive gate failed on real data; the reason rides along
+- `BLOCKED` — a decisive gate failed on real data; the reason rides along,
+  including the assumption behind it: every parcel is vetted as individual
+  well + septic (the CCN connector is live, this pass is local), and for five
+  gates that assumption *is* the verdict, so those blocks say so
+
+Two signals ride along regardless of verdict:
+
+- **Aquifer** — Travis's 5-acre well floor asks "over Trinity or Edwards?",
+  which is the aquifer polygon, not the Edwards recharge zone. Using the zone
+  as a stand-in published 2,551 Travis leads as gate-clear on land the county
+  blocks.
+- **PGMA** — a TCEQ Priority Groundwater Management Area is designated
+  groundwater stress, independent of any district's drought stage; it costs
+  the engine's water sub-score 12 points. 5,487 leads (30%) sit inside one,
+  and for a lead whose play is "drill a well and split it" the buyer should
+  see that before the drive out.
 
 ## The live refinement (`bulk/refine_travis.py`)
 

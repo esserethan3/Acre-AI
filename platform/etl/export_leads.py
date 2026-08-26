@@ -108,6 +108,9 @@ def feature(t: dict, rank: int, vet: dict | None = None,
                 props["vet_why"] += f" (assumes {vet['assumed_water']})"
         if vet.get("gcd") and vet["gcd"] != "NONE":
             props["district"] = vet["gcd"].title()
+        if vet.get("pgma"):
+            props["pgma"] = f"{vet['pgma']} — designated groundwater stress"
+
         # "clear so far" is a different claim from "clear" — the popup says which
         if vet.get("unknown_gates"):
             props["vet_pending"] = "unchecked: " + ", ".join(

@@ -259,6 +259,7 @@ function openPopup(lngLat, p) {
         ${row('engine vet', p.vet === 'BLOCKED' ? '⛔ ' + (p.vet_why || 'blocked') : p.vet === 'CLEAR' ? '✓ gates clear' : null)}
         ${row('', p.vet_pending)}
         ${row('district', p.district)}
+        ${row('groundwater', p.pgma)}
         ${row('TCAD live', p.tcad)}
         ${row('assemblage', p.cluster)}
         ${row('held', p.held)}

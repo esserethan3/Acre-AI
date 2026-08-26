@@ -99,6 +99,17 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             aquifer = sorted(aq_names) or None
         lcra = bool(lat is not None and "lcra_wqz" in layers
                     and ov.hits(lat, lon, "lcra_wqz"))
+        # TCEQ Priority Groundwater Management Area — a designated
+        # groundwater-stress area, and a signal independent of any district's
+        # drought stage. It costs the water sub-score 12 points in the engine;
+        # for a lead whose whole play is "drill a well and split it", the buyer
+        # should see it on the map.
+        pgma = None
+        if lat is not None and "pgma" in layers:
+            names = [str(h.get("PGMA_NAME") or h.get("NAME") or "").strip()
+                     for h in ov.hits(lat, lon, "pgma")]
+            pgma = next((n for n in names if n), None) or ("designated PGMA"
+                                                           if names else None)
 
         own = Ownership(owner_name=r.get("_owner"),
                         tenure_years=r.get("ownership.tenure_years"),
@@ -113,6 +124,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                                             if aquifer is not None else recharge),
                    gcd=gcd,
                    within_lcra_water_quality_zone=lcra,
+                   in_pgma=bool(pgma),
                    land_value=r.get("parcel.land_value") or r.get("_mkt_value"),
                    ownership=own)
         results = run_gates(spec, cty, p)
@@ -132,6 +144,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             "edwards_recharge": recharge or None,
             "aquifer": aquifer,
             "lcra_zone": lcra or None,
+            "pgma": pgma,
         }
         out[apn] = {k: v for k, v in out[apn].items() if v is not None}
 

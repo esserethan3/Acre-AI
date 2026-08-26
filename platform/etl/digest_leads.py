@@ -27,7 +27,7 @@ APP = os.path.join(ROOT, "platform", "app")
 
 COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "basis_per_lot", "vet", "vet_pending", "tcad", "cluster", "held",
-        "flags", "legal", "district", "lat", "lon"]
+        "flags", "legal", "district", "pgma", "lat", "lon"]
 
 
 def rows_of(county: str, feats: list, top: int) -> list[dict]:
@@ -94,7 +94,7 @@ def main() -> None:
                  "|--------|-----|---:|-----:|-----:|------|-------|\n")
         for r in best:
             notes = " · ".join(x for x in (r.get("tcad"), r.get("cluster"),
-                                           r.get("flags")) if x)
+                                           r.get("flags"), r.get("pgma")) if x)
             fh.write(f"| {r['county']} | {r['apn']} | {r['acres']:g} "
                      f"| {r['vpa'] or ''} | {r['score']:g}% "
                      f"| {(r['play'] or '').split(' (')[0]} | {notes[:90]} |\n")

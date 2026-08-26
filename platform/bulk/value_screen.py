@@ -66,10 +66,21 @@ def _unbuildable(text: str) -> bool:
     global _UNBUILDABLE
     if _UNBUILDABLE is None:
         import re
+        # Two rules learned by auditing real leads:
+        #  * PARK must be a DESIGNATION, never a name — "REGENT PARK UNIT 4"
+        #    is a subdivision, "LOT PARK" / "PARK AREA" / "(PARK)" is a park.
+        #    Streets and roads follow the same grammar.
+        #  * "COMMON ARE" (sic) — CAD field truncation cuts the A off; match
+        #    the stem. "1-D-1 OPEN SPACE" is ag-valuation language: not a
+        #    common area, but the assessed value is a productivity schedule,
+        #    so the "discount" is fake either way. Both leave the leads.
         _UNBUILDABLE = re.compile(
             r"UNDERWATER|SUBMERGED|BELOW THE \d{3,4}|\bRESERVE\b|\bEASEMENT\b|"
-            r"COMMON AREA|GREENBELT|\bPARK\b|DRAINAGE|DETENTION|RIGHT[- ]OF[- ]WAY|"
-            r"\bROW\b|WELL SITE|LIFT STATION|\bPOA\b|\bHOA\b|AMENITY", re.I)
+            r"COMMON\s+ARE|GREENBELT|GREEN\s?SPACE|OPEN\s?SPACE|\b1-?D-?1\b|"
+            r"\bLOT\s+(?:STREETS?|ROADS?|PARKS?)\b|\((?:STREETS?|PARKS?)\)|"
+            r"\b(?:STREETS|ROADS)\s+IN\b|PARK\s+AREA\b|DRAINAGE|DETENTION|"
+            r"RIGHT[- ]OF[- ]WAY|\bROW\b|WELL\s?SITE|LIFT\s?STATION|\bPOA\b|"
+            r"\bHOA\b|AMENITY|CEMETERY|CLUBHOUSE", re.I)
     return bool(text and _UNBUILDABLE.search(text))
 BANDS = [(0.0, 0.5), (0.5, 2.0), (2.0, 10.0), (10.0, 40.0), (40.0, 160.0), (160.0, float("inf"))]
 

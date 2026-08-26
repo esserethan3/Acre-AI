@@ -87,9 +87,16 @@ def feature(t: dict, rank: int, vet: dict | None = None,
                        if t.get("cluster_basis") else "")
                     + (f" · one owner holds {t['cluster_one_owner']} of them"
                        if t.get("cluster_one_owner") else "")
+                    # a big cluster nobody concentrates in is the area's
+                    # assessment practice showing, not 20 separate bargains
+                    + (" · many owners — verify the discount against real comps"
+                       if t["cluster_n"] >= 20 and not t.get("cluster_one_owner") else "")
                     if t.get("cluster_n") else None),
+        "held": (f"{t['tenure_years']:.0f} yrs"
+                 if t.get("tenure_years") and t["tenure_years"] >= 1 else None),
         "flags": ", ".join(f for f, on in
                            (("AG-VALUED?", t.get("ag_suspect")),
+                            ("out-of-state owner", t.get("out_of_state")),
                             ("market-basis", t.get("value_basis", "").startswith("market")))
                            if on) or None,
     }

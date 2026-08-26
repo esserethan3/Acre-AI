@@ -911,6 +911,15 @@ _fo = lead_feature({**_tc, "cluster_one_owner": 3}, 1)
 check("one owner holds 3" in _fo["properties"]["cluster"]
       and "owner" not in json.dumps(_fo["properties"].get("legal") or "").lower(),
       "owner concentration rides as a count — never a name")
+_fd = lead_feature({**_tc, "cluster_n": 25, "cluster_one_owner": None}, 1)
+check("many owners" in _fd["properties"]["cluster"],
+      "a big diffuse cluster warns it may be assessment practice, not 25 bargains")
+_fm = lead_feature({**_t, "tenure_years": 31.0, "out_of_state": True}, 1)
+check(_fm["properties"]["held"] == "31 yrs"
+      and "out-of-state owner" in _fm["properties"]["flags"],
+      "motivation signals (tenure, absentee) reach the popup")
+check(lead_feature(_t, 1)["properties"].get("held") is None,
+      "unknown tenure claims nothing")
 
 # license guard: lead artifacts are gitignored — a manifest committed while its
 # data is ignored would 404 on every fresh clone

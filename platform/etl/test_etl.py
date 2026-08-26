@@ -970,6 +970,25 @@ check([r["apn"] for r in _rw] == ["B", "C"],
 check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
 check(rows_of("T", _feats, 1) and len(rows_of("T", _feats, 1)) == 1, "--top truncates")
 
+# lead_delta: the change report a subscriber actually works from
+from lead_delta import diff_leads
+_prev = {"A": 80.0, "B": 70.0, "C": 60.0, "D": 55.0}
+_cur  = {"A": 80.0, "B": 78.0, "C": 62.0, "E": 91.0, "F": 85.0}
+_d = diff_leads(_prev, _cur)
+check(_d["new"] == ["E", "F"], "new leads are listed deepest-discount first")
+check(_d["gone"] == ["D"], "a lead that left the list is reported gone")
+check([m["apn"] for m in _d["moved"]] == ["B"],
+      "only a move of >=5 discount points counts; 2 points is assessment noise")
+check(_d["moved"][0]["delta"] == 8.0, "the move carries its signed size")
+_b = diff_leads({}, {"X": 90.0})
+check(_b["new"] == ["X"] and _b["gone"] == [] and _b["moved"] == [],
+      "no baseline: everything reads as new to the differ (main() refuses to call it a week's finds)")
+
+for probe in ("../cad_local/delta.md", "../cad_local/lead_history.json"):
+    rc = subprocess.run(["git", "check-ignore", "-q", probe],
+                        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
+    check(rc == 0, f"{probe.split('/')[-1]} is gitignored (StratMap-derived — never committed)")
+
 for probe in ("app/leads.json", "app/leads_testville.geojson"):
     rc = subprocess.run(["git", "check-ignore", "-q", probe],
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode

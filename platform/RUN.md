@@ -76,6 +76,7 @@ python3 platform/bulk/value_screen.py --all        # mispricing screen
 python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
 python3 platform/etl/export_leads.py --all         # -> app/leads_*.geojson
 python3 platform/etl/digest_leads.py --top 25      # -> cad_local/digest.{csv,md}
+python3 platform/etl/lead_delta.py                 # -> cad_local/delta.md (what changed)
 ```
 
 Full walkthrough — the screen's comps logic, the three-valued vet, the live

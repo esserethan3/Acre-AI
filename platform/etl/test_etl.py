@@ -1063,6 +1063,49 @@ check(not _floor_fires([], 3.0),
 check(not _floor_fires(["TRINITY"], 40.0),
       "... and does not fire on acreage that clears the 5-ac floor")
 
+# explain_parcel: the "show your work" tool. Its three paths are the ones a
+# user actually hits — a lead, a scored parcel that missed, and one excluded
+# before ranking — so all three are exercised against a synthetic county.
+import tempfile as _tf, json as _json
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bulk"))
+import explain_parcel as _ep
+_tmp = _tf.mkdtemp()
+os.makedirs(os.path.join(_tmp, "cad_local"))
+_cad = {
+    "LEAD-1": {"parcel.gross_acres": 10.0, "parcel.land_value": 20000,
+               "_legal": "OAK HILLS LOT 4", "location.lat": 30.0, "location.lon": -98.0},
+    "MISS-1": {"parcel.gross_acres": 10.0, "parcel.land_value": 90000,
+               "_legal": "OAK HILLS LOT 5", "location.lat": 30.0, "location.lon": -98.0},
+    "CEM-1":  {"parcel.gross_acres": 10.0, "parcel.land_value": 20000,
+               "_legal": "T COX ABST 164 AKA TOW CEMETERY",
+               "location.lat": 30.0, "location.lon": -98.0},
+}
+_scr = {"_params": {"ratio_max": 0.55, "area_pct_min": 0.70},
+        "parcels": {"LEAD-1": {"value_ratio": 0.20, "area_value_pct": 0.9,
+                               "local_comps": 40, "local_band_median_vpa": 10000},
+                    "MISS-1": {"value_ratio": 0.90, "area_value_pct": 0.9,
+                               "local_comps": 40, "local_band_median_vpa": 10000}},
+        "targets": [{"apn": "LEAD-1", "acres": 10.0, "value_ratio": 0.20,
+                     "play": "subdivide", "by_right_lots": 5}]}
+for _n, _d in ((f"Testville.json", _cad), ("Testville.value_screen.json", _scr)):
+    with open(os.path.join(_tmp, "cad_local", _n), "w") as _fh:
+        _json.dump(_d, _fh)
+_ep_root = _ep.ROOT
+_ep.ROOT = _tmp
+_r1 = "\n".join(_ep.explain("Testville", "LEAD-1"))
+_r2 = "\n".join(_ep.explain("Testville", "MISS-1"))
+_r3 = "\n".join(_ep.explain("Testville", "CEM-1"))
+_r4 = "\n".join(_ep.explain("Testville", "NOPE"))
+_ep.ROOT = _ep_root
+check("IT IS A LEAD" in _r1 and "80% under" in _r1 and "5 lots by right" in _r1,
+      "explain: a lead reports its discount and play")
+check("NOT A LEAD" in _r2 and "0.9 > 0.55" in _r2,
+      "explain: a miss names the threshold it failed and by how much")
+check("EXCLUDED before ranking" in _r3 and "confesses" in _r3,
+      "explain: a confessed parcel says which filter stopped it")
+check("NOT IN THE COUNTY FILE" in _r4, "explain: an unknown APN says so plainly")
+check("owner" not in _r1.lower(), "explain: owner names are not printed")
+
 # lead_delta: the change report a subscriber actually works from
 from lead_delta import diff_leads
 _prev = {"A": 80.0, "B": 70.0, "C": 60.0, "D": 55.0}

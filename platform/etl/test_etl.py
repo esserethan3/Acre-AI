@@ -983,6 +983,35 @@ check(lead_feature(_t, 1, {**_v, "nearest_road_m": 2900})["properties"]["access"
       .startswith("2.9 km"),
       "with no frontage measured the popup falls back to the distance")
 
+# ---- the bulk scorer must know WHERE the parcel is --------------------------
+# build_parcel never set over_trinity_or_edwards, and a defaulted False is not
+# neutral: Travis's 5-acre well floor keys on it, so the gate was switched OFF
+# for every parcel the bulk path ever scored. It published 500 quarter-acre
+# Austin lots as "develop and sell lots" — invisible until the acreage was
+# corrected and they stopped looking like 2-acre tracts.
+_TRV = next(c for c in SPEC["counties"] if c["name"] == "Travis")
+_trow = {"county": "Travis", "apn": "T-AQ", "gross_acres": 0.32,
+         "lat": 30.3, "lon": -97.8, "owner_name": "SOMEONE", "land_value": 90000}
+
+
+from landspec import run_gates as _rg                                 # noqa: E402
+
+
+def _travis_blocked(**extra):
+    _p = s2d.build_parcel({**_trow, **extra})
+    return [g.gate_id for g in _rg(SPEC, _TRV, _p) if not g.passed]
+
+
+check("TRAVIS_AQUIFER_LOT_FLOOR" in _travis_blocked(over_trinity_or_edwards=True),
+      "a quarter-acre Travis parcel over the aquifer is blocked by the 5-acre well floor")
+check("TRAVIS_AQUIFER_LOT_FLOOR" not in _travis_blocked(over_trinity_or_edwards=False),
+      "off the aquifer the floor correctly does not apply")
+check(s2d.build_parcel(_trow).over_trinity_or_edwards is False,
+      "an unsupplied flag still reads False — the caller, not build_parcel, is "
+      "responsible for supplying the real answer from the polygons")
+check(s2d.build_parcel({**_trow, "over_edwards_recharge": True}).over_edwards_recharge,
+      "the Edwards recharge qualifier reaches the engine too")
+
 # ---- StratMap's Travis acreage was in the wrong unit ------------------------
 # Every Travis parcel read 10.76x too large, and the constant names the bug:
 # ft2/acre over m2/acre. Verified against the county's own tcad_acres on 1,106

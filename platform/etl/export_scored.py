@@ -277,6 +277,21 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
     `drops` (optional) is filled with a tally of why parcels were excluded, so a
     zero-parcel county reports a reason instead of looking like a broken export."""
     from load_cad_local import record_to_row, COLUMNS
+    # One overlay set for the whole county pass. A missing layer is announced
+    # rather than silently degrading: the gates that key on it simply stop
+    # firing, which is how Travis's aquifer floor was off for every parcel the
+    # bulk path had ever scored.
+    ov = None
+    try:
+        from landoverlay import Overlays
+        _o = Overlays()
+        if {"aquifers", "edwards_zones"} <= set(_o.layer_names()):
+            ov = _o
+    except Exception:
+        ov = None
+    if ov is None:
+        print("  !! aquifer/Edwards overlays unavailable — county gates that key "
+              "on them CANNOT FIRE for this export")
     from landfeeds import load_live
     import score_to_db as s2d
     spec = load_live(os.path.join(cad_dir, "..", "county_rules.yaml"))
@@ -291,6 +306,17 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
         if not isinstance(rec, dict):
             continue
         row = dict(zip(COLUMNS, record_to_row(county, apn, rec)))
+        # The aquifer answer the county gates key on, per parcel, from the
+        # polygons — not a default. Without it Travis's 5-acre well floor
+        # cannot fire at all.
+        if ov is not None and row.get("lat") is not None:
+            aq = {str(h.get("AQ_NAME") or "").upper()
+                  for h in ov.hits(row["lat"], row["lon"], "aquifers")}
+            row["over_trinity_or_edwards"] = any(
+                "TRINITY" in n or "EDWARDS" in n for n in aq)
+            row["over_edwards_recharge"] = any(
+                "Recharge" in str(h.get("TYPE") or "")
+                for h in ov.hits(row["lat"], row["lon"], "edwards_zones"))
         if row["lon"] is None or row["lat"] is None:
             d["no centroid"] = d.get("no centroid", 0) + 1
             continue                                   # nothing to map

@@ -168,6 +168,66 @@ Two more of the same class fell out of this:
   Blanco's is now measured rather than guessed; the rest are left alone and
   flagged.
 
+### Parcel boundaries (`bulk/geom_bulk.py`)
+
+Every `cad_local` row carried a centroid and a CAD-stated acreage and nothing
+about the parcel's *shape*. That single absence sat behind three compromises:
+`NO_LEGAL_ACCESS` starved permanently, `sfha_fraction` measured on a proxy, and
+an acreage nothing ever checked.
+
+Both ends of the contract already existed — `landingest._points_in_parcel` and
+`_ring_area_m2` consume the ring format, and `terrain_bulk` reads `rec["rings"]`
+— and nothing had ever populated it. A designed slot left empty, like
+`measured_on` and the `RUNTIME_DATA_MISSING` gate that was never written.
+
+It pulls **leads only** (~18.6k of 1.2M), batched 100 APNs per POST against the
+county's own parcel service: 99 features in 1.3s for 36 KB, so a 987-lead county
+is ten requests rather than a thousand. Re-downloading fourteen counties of
+StratMap shapefiles to recover polygons for the leads would have been the wrong
+trade against a fixed disk allowance.
+
+**What the flood proxy was actually doing.** Without rings, `FloodIndex.fraction`
+samples a grid over a *square of the parcel's stated area centred on the
+centroid*. A/B on 954 Williamson leads, box vs real clipping:
+
+| | box proxy | clipped |
+|---|---|---|
+| mean SFHA share | 0.091 | 0.100 |
+| failing the 60% terminal gate | 52 | 54 |
+
+The aggregate barely moves, **which is exactly why this went unnoticed**. The
+per-parcel picture is different: 72% identical, 17% moved ≥5 points, and **28
+leads crossed the gate — 15 newly blocked, 13 newly cleared**. R382266 read
+0.728 and is really 0.115 (a lead being thrown away); R038854 read 0.333 and is
+really 0.800 (a lead a buyer would have driven out to see). The moves go both
+directions, which is the honest expectation and matches what clipping did to the
+Kingsland parcels.
+
+**The stated acreage is good, with a tail that isn't.** Median disagreement
+against measured geometry is **0.12%** across 954 leads — the appraisal
+districts are accurate. But 9 leads (0.9%) overstate by more than 10%, and the
+worst are false leads outright, because the entire discount is computed from
+$/acre:
+
+| APN | stated | measured | $/ac as screened | $/ac real |
+|---|---|---|---|---|
+| R319283 | 7.26 ac | 0.17 ac | $46,268 | $1,952,880 |
+| R392187 | 19.02 ac | 0.71 ac | $53,273 | $1,425,337 |
+| R039852 | 17.32 ac | 3.27 ac | $37,816 | $200,211 |
+
+On three of these the county's *own* `Acres` field agrees with the measured
+geometry against StratMap, so the geometry is corroborated rather than merely
+different. They do **not** cluster at the top — only one is inside the top 100 —
+so this is a scattered tail of bad rows, not systematic corruption of the
+rankings. `parcel.measured_acres` is recorded **alongside** the stated figure
+and never silently substituted for it: which number is right is a question about
+a specific parcel, and the consumer whose whole output is $/acre is better
+placed to decide than a bulk puller.
+
+Registered so far: Williamson and Travis. Frontage against the cached TxDOT
+segments — the thing that finally lets `NO_LEGAL_ACCESS` run — is the next
+slice, not this one.
+
 ### A stale reading is not an incomplete county
 
 The largest single correction this pipeline has made to itself. Hays Trinity

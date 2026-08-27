@@ -396,6 +396,52 @@ _orphans = sorted(_LEAD_FIELDS - _read)
 check(not _orphans, f"every exported lead field is shown somewhere in the popup "
                     f"(unshown: {_orphans})")
 
+# ---------------------------------------------------------------- geometry ---
+# Parcel boundaries for the leads. The bulk path carried a centroid and a
+# CAD-stated acreage and nothing else, so flood share came from a square of the
+# stated area centred on the centroid. Measured on 954 Williamson leads: 72%
+# identical, 17% moved >= 5 points in BOTH directions, and 28 crossed the 60%
+# terminal gate — 15 newly blocked, 13 newly cleared. The aggregate barely moved
+# (52 -> 54 blocked), which is precisely why nobody caught it.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import geom_bulk as _gb                                              # noqa: E402
+
+# a 1000 m x 1000 m box at the equator-ish latitude used, ~247 acres
+_sq = [[[0.0, 30.0], [0.01, 30.0], [0.01, 30.01], [0.0, 30.01], [0.0, 30.0]]]
+_m = _gb.measured_acres(_sq)
+check(_m is not None and 200 < _m < 300,
+      f"measured_acres shoelaces a ring into acres ({_m})")
+check(_gb.measured_acres([[[0.0, 30.0], [0.00001, 30.0],
+                           [0.00001, 30.00001], [0.0, 30.0]]]) is None,
+      "a sliver under ~40 m2 is noise, not a parcel — no acreage claimed")
+
+# The contract that matters when a service does not return a parcel: ABSENT,
+# never an empty ring list. An empty list downstream reads as "a parcel with no
+# area", which is a claim; absence is not.
+class _FakeResp:
+    @staticmethod
+    def json():
+        return None
+_saved = _gb._post
+try:
+    _gb._post = lambda url, params, timeout=60: {"features": [
+        {"attributes": {"PARCELID": "A"}, "geometry": {"rings": _sq}},
+        {"attributes": {"PARCELID": "B"}, "geometry": {}},          # no geometry
+    ]}
+    _got = _gb.fetch_rings({"url": "x", "apn_field": "PARCELID"}, ["A", "B", "C"])
+    check(list(_got) == ["A"],
+          f"a parcel the service does not return is absent, not empty ({sorted(_got)})")
+    _gb._post = lambda url, params, timeout=60: None
+    check(_gb.fetch_rings({"url": "x", "apn_field": "PARCELID"}, ["A"]) == {},
+          "a failed request yields no rings at all, never a fabricated one")
+finally:
+    _gb._post = _saved
+
+check("Williamson" in _gb.COUNTIES and "Travis" in _gb.COUNTIES,
+      "the two improvement-blind counties both have a geometry service registered")
+check(_gb.BATCH <= 2000,
+      "the APN batch stays under the service's own maxRecordCount")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

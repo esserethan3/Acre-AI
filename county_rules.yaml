@@ -476,12 +476,16 @@ counties:
         url: "https://www.swtcgcd.org/"
         parser_id: swtcgcd_drought_v1
         note: >
-          Re-probed 2026-08-26: 302 redirect to an empty body through this
-          egress; bcragd.org and medinagwcd.org still sit behind the
-          one-moment-please JS challenge; comaltrinitygcd.org,
-          guadalupecountygcd.org and hillcountryuwcd.org do not answer at
-          all. No parser change possible from here — the verified spec
-          values keep governing, as designed.
+          Re-probed 2026-08-27. This district has MOVED: swtcgcd.org 302s to
+          swtcgcd.com, which resolves but resets the connection from here.
+          bcragd.org and medinagwcd.org likewise resolve and reset (medinagwcd
+          .org redirects to mcgcd.org — also a move). No parser for these three.
+          CORRECTION to the 2026-08-26 note, which said comaltrinitygcd.org,
+          guadalupecountygcd.org and hillcountryuwcd.org "do not answer at all":
+          all three are NXDOMAIN, and all three districts have live sites on
+          other domains — see their own entries. "Unreachable" and "that host
+          does not exist" are different findings and only the second one tells
+          you to go looking for the real address.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
 
@@ -1256,7 +1260,18 @@ counties:
     - district_name: "Hill Country Underground Water Conservation District"
       district_type: gcd_ch36
       coverage: countywide
-      live_feed: { url: "https://www.hillcountryuwcd.org/", parser_id: hcuwcd_drought_v1 }
+      live_feed:
+        url: "https://hcuwcd.org/"
+        parser_id: hcuwcd_drought_v1
+        note: >
+          URL CORRECTED 2026-08-27. hillcountryuwcd.org is NXDOMAIN — confirmed
+          against a public resolver, not merely unreachable from this egress, so
+          the previous "does not answer" note was recording the wrong fact. The
+          district publishes at hcuwcd.org and states its stage in the homepage
+          public-notices banner, which parse_hcuwcd now reads. NOTE the banner's
+          declaration is dated at the August 8, 2023 board meeting: a stage
+          stands until changed, so it is still the district's position, but the
+          reading's confidence is halved for age and the evidence says the date.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
   platting:
@@ -2141,7 +2156,18 @@ counties:
     - district_name: "Comal Trinity Groundwater Conservation District"
       district_type: gcd_ch36
       coverage: partial
-      live_feed: { url: "https://comaltrinitygcd.org/", parser_id: comaltrinity_v1 }
+      live_feed:
+        url: "https://www.comaltrinitygcd.com/"
+        parser_id: comaltrinity_v1
+        note: >
+          URL CORRECTED 2026-08-27. comaltrinitygcd.ORG is NXDOMAIN; the district
+          is on .COM (verified by its own contact block — PO Box 664, Spring
+          Branch, admin@ComalTrinityGCD.com). The site answers, but NO district
+          drought stage is published on it: /drought-information is explanatory
+          text and links out to the US Drought Monitor for FIPS 48091. A
+          meteorological drought classification is NOT a district drought stage,
+          and substituting one for the other is the same error as reading the
+          Edwards recharge zone for the aquifer. Parser stays unregistered.
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency, as_of: "2026-07-21" }
     - district_name: "Edwards Aquifer Authority"
       district_type: special_act_authority
@@ -2670,7 +2696,15 @@ counties:
     - district_name: "Guadalupe County Groundwater Conservation District"
       district_type: gcd_ch36
       coverage: countywide
-      live_feed: { url: "https://www.guadalupecountygcd.org/", parser_id: guadalupe_gcd_v1 }
+      live_feed:
+        url: "https://www.gcgcd.org/"
+        parser_id: guadalupe_gcd_v1
+        note: >
+          URL CORRECTED 2026-08-27. guadalupecountygcd.org is NXDOMAIN; the
+          district publishes at gcgcd.org. The site answers, but its /rainfall/
+          drought page is a general definition of drought with no stage, trigger
+          or declaration anywhere. Nothing to poll, so the parser stays
+          unregistered rather than reading "no stage found" as "no restriction".
       provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency,
                     source_url: "https://texasgroundwater.org/about/tagd-areas/", as_of: "2026-07-21" }
     - district_name: "Edwards Aquifer Authority"
@@ -2973,7 +3007,7 @@ scraper_targets:
   - id: ctgcd_drought_v1
     url: "https://www.centraltexasgcd.org/"
   - id: hcuwcd_drought_v1
-    url: "https://www.hillcountryuwcd.org/"
+    url: "https://hcuwcd.org/"
   - id: cowcreek_drought_v1
     url: "https://www.ccgcd.org/"
   - id: bcragd_drought_v1
@@ -2981,9 +3015,9 @@ scraper_targets:
   - id: evergreen_v1
     url: "https://www.evergreenuwcd.org/"
   - id: comaltrinity_v1
-    url: "https://comaltrinitygcd.org/"
+    url: "https://www.comaltrinitygcd.com/"
   - id: guadalupe_gcd_v1
-    url: "https://www.guadalupecountygcd.org/"
+    url: "https://www.gcgcd.org/"
   - id: gcd_contact_master
     url: "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf"
     cadence_hours: 720

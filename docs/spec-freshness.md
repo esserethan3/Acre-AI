@@ -54,21 +54,91 @@ Failures are now stored. `apply_overlay` independently skips anything without
 `ok: true`, so a stored failure can never reach a score; it is a record that the
 source was tried and did not answer, which is a different statement from silence.
 
+## A blocked poll must not delete the last good reading
+
+Storing failures fixed one half. The other half: `write_state` replaced the
+whole readings map, so a failure *overwrote* the last success. Cow Creek GCD
+answered "Drought Stage 2" one morning and returned 403 that afternoon; the
+good reading vanished and Kendall silently fell back to a hand-entered spec
+value with no record that a real reading had existed hours earlier.
+
+A stage read three days ago is still a stage read three days ago. So a failed
+poll now **carries the prior good reading forward at its ORIGINAL `as_of`** —
+never restamped, or it would be immortal — with `last_poll_failed` and a
+`[NOT REFRESHED — reading still as of …]` note. It ages out on its own through
+`apply_overlay`'s freshness window instead of disappearing. A parser with no
+prior success keeps its failure exactly as before.
+
+`load_state` was also made total. It caught only `FileNotFoundError`, so a
+truncated or zero-byte `feed_state.json` raised `JSONDecodeError` out of every
+caller. Scoring must degrade to "no live readings" — a state the module already
+handles — rather than stop because a cache file is malformed.
+
+## The declaration date is not the fetch date
+
+Every parser stamped its reading with the day it ran. Hill Country UWCD's notice
+is live on its site today and was declared at the **August 8, 2023** board
+meeting. A stage stays in force until it is changed, so the notice is still the
+district's current position — but three years without a revisit is a reason for
+doubt, and that doubt has to live somewhere other than a human's memory.
+
+Readings now carry `declared_on` alongside `as_of`, and `age_confidence()`
+applies **one** threshold at 730 days. Deliberately one, and deliberately that
+far out: a drought stage is not news that goes stale in a week, and penalising
+BSEACD's actively-maintained page for holding a stage a year would have been
+noise dressed as rigour. A reading with no published declaration date is not
+penalised at all — absence of a date is not evidence of age.
+
+## Recommended is not ordered
+
+Hill Country UWCD *"recommends a 20% reduction in daily water demands"* and
+*"encourages all permit holders to comply"*. The EAA's critical-period reduction
+is enforceable against a permit. The water sub-score priced both at
+`pct × 0.25` and labelled both "curtailment up to N%" — the map asserting a
+restriction nobody imposed. Parsers key a recommendation under `voluntary_*`;
+it now carries half the weight and says which it is.
+
 ## Current state
 
-Three of thirteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
-`ctgcd_drought_v1`. Of the rest:
+Five of thirteen feeds are live: `bseacd_drought_v1`, `eaa_cpm_v1`,
+`ctgcd_drought_v1`, `bpgcd_drought_v1`, `hcuwcd_drought_v1`. Of the rest:
 
-- **`htgcd_drought_v1` (Hays Trinity)** — blocked by a bot challenge. Needs
-  either a parser against a different endpoint or periodic manual re-verification.
-  This is the highest-value one: it gates an entire county.
-- **Ten parser_ids are declared in the spec with no parser implemented** —
-  `swtcgcd`, `bpgcd`, `hcuwcd`, `cowcreek`, `bcragd`, `medina_gcd`, `evergreen`,
-  `comaltrinity`, `guadalupe_gcd`. They report `no parser registered`. Their
-  districts run on hand-entered values.
+- **Three districts had MOVED, and the spec recorded dead domains.** An earlier
+  note said `comaltrinitygcd.org`, `guadalupecountygcd.org` and
+  `hillcountryuwcd.org` "do not answer at all". All three are **NXDOMAIN** —
+  confirmed against a public resolver, not just this egress — and all three
+  districts have live sites elsewhere. *"Unreachable"* and *"that host does not
+  exist"* are different findings, and only the second one tells you to go
+  looking for the real address. Corrected to `hcuwcd.org`,
+  `comaltrinitygcd.com`, `gcgcd.org`.
+- **`hcuwcd_drought_v1` (Gillespie) is now live** off that correction, and it
+  matters: Gillespie's water sub-score was the unpolled default of **50.0**, and
+  the district is actually in **Stage 4 Drought — Critical**. It scores **27.5**
+  now. 240 Gillespie leads were being scored on a neutral default while their
+  district sat in critical drought.
+- **`comaltrinity_v1` and `guadalupe_gcd_v1` stay unregistered on purpose.**
+  Both sites answer; neither publishes a stage. Comal Trinity's drought page is
+  explanatory text that links out to the US Drought Monitor for FIPS 48091 — a
+  *meteorological* classification is not a *district* drought stage, and
+  substituting one for the other is the same error as reading the Edwards
+  recharge zone for the aquifer. A parser that read "no stage found" as "no
+  restriction" would be a lie.
+- **`swtcgcd`, `bcragd`, `medina_gcd`** resolve but reset the connection
+  (`swtcgcd.org` → `swtcgcd.com` and `medinagwcd.org` → `mcgcd.org` are both
+  moves). **`evergreen_v1`** serves static HTML that publishes no stage at all.
+  **`cowcreek_drought_v1`** began returning 403 on 2026-08-27 after answering
+  earlier the same day.
+- **`htgcd_drought_v1` (Hays Trinity)** — still blocked by a bot challenge.
+  Defeating it is out of bounds; the cure is an official endpoint, an ordinary
+  browser poll from the operator's machine, or dated manual entry. Its staleness
+  no longer excludes the county — see the starved-gate handling in
+  [platform/docs/value-leads.md](../platform/docs/value-leads.md).
 
-`medina_gcd_v1` has `url: None` in the spec, so it cannot be polled even once a
-parser exists.
+**Known inconsistency, next on the list:** `run_gates` now reports
+`GCD_PERMIT_MORATORIUM` as UNKNOWN when its reading is past TTL, but
+`score_water` still applies the stale moratorium as a hard 5.0 floor. The gate
+and the score therefore disagree about Hays. Fixing it moves water scores for
+every Hays well parcel, so it wants measuring rather than bolting on.
 
 ## Pinning the date
 

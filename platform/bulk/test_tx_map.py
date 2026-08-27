@@ -442,6 +442,21 @@ check("Williamson" in _gb.COUNTIES and "Travis" in _gb.COUNTIES,
 check(_gb.BATCH <= 2000,
       "the APN batch stays under the service's own maxRecordCount")
 
+# ---- a district's own published service ------------------------------------
+# Gillespie CAD publishes 32,429 parcels on a public ArcGIS FeatureServer with
+# land_val and imprv_val separate — against 11,954 in the StratMap copy, which
+# carries no improvement value for this county at all. Joined on geo_id the two
+# agree on acreage to a median ratio of 0.9997, which is what a healthy county
+# looks like (Travis's was 10.7661).
+import cad_service_pull as _csp                                      # noqa: E402
+check("Gillespie" in _csp.COUNTIES, "Gillespie CAD service is registered")
+_g = _csp.COUNTIES["Gillespie"]
+check({"land_val", "imprv_val"} <= set(_g["fields"]),
+      "the land/improvement split is pulled — it is the field StratMap drops")
+check(_g["key"] in _g["fields"],
+      "the join key is among the fields requested, or records cannot be keyed")
+check(_csp.PAGE <= 2000, "paging stays within the layer's own maxRecordCount")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

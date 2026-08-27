@@ -224,13 +224,21 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Llano County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 55.3,
-  "score_max": 55.8,
+  "count": 500,
+  "score_min": 56.3,
+  "score_max": 58.4,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
+   {
+    "reason": "yields no conforming lot",
+    "count": 25035
+   },
+   {
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 740
+   },
    {
     "reason": "gate:PUBLICLY_OWNED",
     "count": 186
@@ -287,20 +295,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Travis County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 61.1,
-  "score_max": 61.1,
+  "count": 500,
+  "score_min": 56.6,
+  "score_max": 60.1,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 5227
+    "reason": "gate:TRAVIS_AQUIFER_LOT_FLOOR",
+    "count": 362731
    },
    {
-    "reason": "no centroid",
-    "count": 3
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 6067
+   },
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 5227
    }
   ],
   "attribution": [],

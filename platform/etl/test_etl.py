@@ -983,6 +983,29 @@ check(lead_feature(_t, 1, {**_v, "nearest_road_m": 2900})["properties"]["access"
       .startswith("2.9 km"),
       "with no frontage measured the popup falls back to the distance")
 
+# ---- a subdivision map must not carry parcels that cannot be subdivided -----
+# 97% of the published Travis "develop and sell lots" dataset yielded ZERO
+# conforming lots: 486 of 500 parcels, median 0.19 acres, against a 1.0-acre
+# state floor and a 5.0-acre county floor. The strategy's whole premise is
+# creating lots, and this had never been checked.
+from landspec import yield_bound as _yb2                             # noqa: E402
+_LL = next(c for c in SPEC["counties"] if c["name"] == "Llano")
+_TVS = next(c for c in SPEC["counties"] if c["name"] == "Travis")
+check(_yb2(SPEC, _TVS, s2d.build_parcel(
+    {"county": "Travis", "apn": "T-S", "gross_acres": 0.19}))["underwritable_lots"] == 0,
+      "a 0.19-acre Travis parcel yields no conforming lot — a measured zero")
+check(_yb2(SPEC, _LL, s2d.build_parcel(
+    {"county": "Llano", "apn": "L-1", "gross_acres": 40.0}))["underwritable_lots"] > 0,
+      "a 40-acre Llano tract still yields lots — the filter is not indiscriminate")
+# UNKNOWN must not be treated as zero: yield_bound returns None wherever the
+# county floor is unverified, and excluding those would silently empty a
+# provisional county. Absence of a floor is not a finding of no yield.
+_unknown = _yb2(SPEC, {"name": "X", "lot_size_rules": [], "completeness": {}},
+                s2d.build_parcel({"county": "X", "apn": "X-1", "gross_acres": 40.0}))
+check(_unknown["underwritable_lots"] is None,
+      "an unverified county floor yields UNKNOWN, not zero — the exporter drops "
+      "only a measured zero")
+
 # ---- the bulk scorer must know WHERE the parcel is --------------------------
 # build_parcel never set over_trinity_or_edwards, and a defaulted False is not
 # neutral: Travis's 5-acre well floor keys on it, so the gate was switched OFF

@@ -294,6 +294,7 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
               "on them CANNOT FIRE for this export")
     from landfeeds import load_live
     import score_to_db as s2d
+    from landspec import yield_bound
     spec = load_live(os.path.join(cad_dir, "..", "county_rules.yaml"))
     path = os.path.join(cad_dir, f"{county}.json")
     with open(path) as fh:
@@ -309,7 +310,16 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
         # The aquifer answer the county gates key on, per parcel, from the
         # polygons — not a default. Without it Travis's 5-acre well floor
         # cannot fire at all.
-        if ov is not None and row.get("lat") is not None:
+        #
+        # Prefer the STORED answer: bulk/overlay_bulk.py writes it once, and
+        # recomputing it here costs 3.9 ms per parcel against 1.9 MB of aquifer
+        # rings — about fifty minutes for Travis, paid again on every rebuild.
+        # The live path stays as the fallback so an un-located county still
+        # scores correctly, just slowly.
+        if "parcel.over_trinity_or_edwards" in rec:
+            row["over_trinity_or_edwards"] = rec["parcel.over_trinity_or_edwards"]
+            row["over_edwards_recharge"] = rec.get("parcel.over_edwards_recharge", False)
+        elif ov is not None and row.get("lat") is not None:
             aq = {str(h.get("AQ_NAME") or "").upper()
                   for h in ov.hits(row["lat"], row["lon"], "aquifers")}
             row["over_trinity_or_edwards"] = any(
@@ -330,6 +340,21 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
                 for g in sc.get("blocking") or ["gate"]:
                     d[f"gate:{g}"] = d.get(f"gate:{g}", 0) + 1
             continue
+        # A "develop and sell lots" map must not carry parcels that cannot
+        # produce a single conforming lot. 97% of the published Travis dataset
+        # did: 486 of 500 parcels yielded ZERO, median 0.19 acres, against a
+        # 1.0-acre state floor and a 5.0-acre county floor. The strategy's whole
+        # premise is subdividing, and this had never been checked.
+        #
+        # A measured zero excludes. UNKNOWN does not: yield_bound returns None
+        # for underwritable_lots wherever the county floor is unverified, and
+        # dropping those would silently empty a provisional county — absence of
+        # a floor is not a finding of no yield.
+        if strategy == "develop_and_sell_lots":
+            _cty, _ = s2d.county_for(spec, county)
+            if yield_bound(spec, _cty, s2d.build_parcel(row))["underwritable_lots"] == 0:
+                d["yields no conforming lot"] = d.get("yields no conforming lot", 0) + 1
+                continue
         merged = {**row, **sc, "owner_name": row.get("owner_name"),
                   "geometry": {"type": "Point", "coordinates": [row["lon"], row["lat"]]}}
         scored.append(merged)

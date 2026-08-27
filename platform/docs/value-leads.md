@@ -334,6 +334,46 @@ to move any gate at all. `recorded_access_easement` went back into the probe —
 no layer here reads deed records, and it still drives Comal's stricter
 *county-maintained* road gate, which stays starved always.
 
+### Oil & gas (`bulk/rrc_wells_bulk.py`)
+
+Texas splits the surface estate from the mineral estate, and a producing well is
+the most visible consequence: a pad, a tank battery, an access road and a lease
+road easement the surface owner did not choose and cannot move. The engine has
+carried `mineral_lease_active` and priced it all along; nothing had ever
+supplied it in bulk.
+
+Pulled from the **RRC's own public map service**, by county bbox and paged — not
+from its "data sets available for download" page, which serves this as **EBCDIC
+mainframe records** (30 of that page's links; against 21 fixed-width ASCII and
+just 2 CSV). A spatial query answers the question actually being asked, which is
+*is there a well on THIS parcel*; a statewide fixed-width dump does not.
+
+**It is worth doing for three counties, not fourteen.** Wells inside each
+county's parcel bbox: Atascosa 18,083 · Guadalupe 12,844 · Medina 5,887 ·
+Travis 2,095 · Gillespie 12 · **Llano 2**. The Hill Country counties sit outside
+the plays; Atascosa and Guadalupe are Eagle Ford.
+
+Leads with a well within 400 m of the centroid: **Atascosa 366 of 1,005 (36%)**,
+Medina 197, Guadalupe 43. Eight Atascosa leads and five Medina leads sit near an
+**orphan** well, which is a plugging-liability question of its own and gets its
+own line.
+
+**Status is kept, because a plugged well and a producing one are different facts
+about a parcel.** In a 1,000-well Atascosa sample, 417 were `Oil Well` and 325
+`Plugged Oil Well`. Both leave a pad and a road; only one brings an operator
+onto the land and pays a royalty.
+
+**What it is not, and the popup says so on every line:** *"surface use, not a
+minerals answer"*. Whether the mineral estate under a parcel was severed, and to
+whom, is a deed-records question no RRC layer answers. Same asymmetry as road
+frontage — it adds doubt, it never clears title.
+
+On-parcel outranks nearby, and *on-parcel is only answerable with a boundary*.
+Without rings the field is left absent rather than guessed from a centroid: a
+well 300 m from a centroid may be on the parcel or on the neighbour's. The run
+report says so out loud rather than printing a zero that would read as "no wells
+found" when it means "no parcel had a boundary to test".
+
 ### A stale reading is not an incomplete county
 
 The largest single correction this pipeline has made to itself. Hays Trinity

@@ -1093,6 +1093,33 @@ check("36d" in _fs["properties"]["stale"]
 check(lead_feature(_t, 1, _v)["properties"].get("stale") is None,
       "a lead with no stale reading carries no stale row")
 
+# Oil & gas. A well is a SURFACE fact — a pad, a tank battery, a lease road —
+# and says nothing about whether the mineral estate was severed, which lives in
+# deed records no map layer reads. The popup must never imply otherwise.
+_won = lead_feature(_t, 1, {**_v, "wells_on_site": 2, "wells_live_on_site": 1})
+check("2 well(s) on the parcel" in _won["properties"]["wells"]
+      and "1 still active" in _won["properties"]["wells"]
+      and "not a minerals answer" in _won["properties"]["wells"],
+      "a well ON the parcel is reported with how many are still active")
+_wnear = lead_feature(_t, 1, {**_v, "nearest_well_m": 196.0,
+                              "nearest_well_status": "Plugged Oil Well"})
+check("plugged oil well 196 m away" in _wnear["properties"]["wells"],
+      "a nearby well keeps its STATUS — plugged is not producing")
+check(lead_feature(_t, 1, {**_v, "nearest_well_m": 900.0})["properties"].get("wells") is None,
+      "a well 900 m off is the neighbourhood's, not the parcel's — no row")
+check(lead_feature(_t, 1, _v)["properties"].get("wells") is None,
+      "an unchecked parcel claims nothing about wells")
+_worph = lead_feature(_t, 1, {**_v, "orphan_well_near": True})
+check("ORPHAN" in _worph["properties"]["wells"]
+      and "liability" in _worph["properties"]["wells"],
+      "an orphan well is called out as a plugging liability")
+# on-parcel outranks nearby: printing both invites averaging two answers
+_wboth = lead_feature(_t, 1, {**_v, "wells_on_site": 1, "nearest_well_m": 50.0,
+                              "nearest_well_status": "Oil Well"})
+check("on the parcel" in _wboth["properties"]["wells"]
+      and "m away" not in _wboth["properties"]["wells"],
+      "what is ON the land outranks what is near it")
+
 _fp = lead_feature(_t, 1, {**_v, "pgma": "Hill Country"})
 check(_fp["properties"]["pgma"].startswith("Hill Country")
       and "groundwater stress" in _fp["properties"]["pgma"],

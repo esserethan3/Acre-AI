@@ -148,6 +148,13 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         # Measured boundary-on-road frontage. Present only where it is real;
         # absent means unmeasured, never "no frontage".
         frontage = r.get("parcel.road_frontage_ft")
+        # Oil & gas. A well is a fact about the SURFACE — a pad, a tank
+        # battery, a lease road — and says nothing about whether the mineral
+        # estate was severed, which is a deed-records question. Recorded, never
+        # gated on.
+        well_m = r.get("parcel.nearest_well_m")
+        well_status = r.get("parcel.nearest_well_status")
+        wells_on = r.get("parcel.wells_on_site")
         p = Parcel(county=county,
                    gross_acres=t["acres"],
                    sfha_fraction=sfha if sfha is not None else 0.0,
@@ -199,6 +206,10 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             "slope_pct": slope,
             "nearest_road_m": road_m,
             "road_frontage_ft": frontage,
+            "nearest_well_m": well_m,
+            "nearest_well_status": well_status,
+            "wells_on_site": wells_on or None,
+            "orphan_well_near": r.get("parcel.orphan_well_near"),
             "terrain": _terrain_class(slope) if slope is not None else None,
             "aquifer": aquifer,
             "lcra_zone": lcra or None,

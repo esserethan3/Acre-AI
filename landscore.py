@@ -192,9 +192,25 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
                 drivers.append(f"{g['district_name']}: {stage}")
 
         if isinstance(curtail, dict) and curtail:
-            worst = max(curtail.values())
-            s -= worst * 0.25
-            pens.append(f"curtailment up to {worst}%")
+            # A district that ORDERS a 20% cut and one that RECOMMENDS a 20% cut
+            # have not done the same thing to a future permit holder, and this
+            # priced them identically. Hill Country UWCD "recommends a 20%
+            # reduction... encourages all permit holders to comply" — real, worth
+            # scoring, but not enforceable against a permit the way the EAA's
+            # critical-period reduction is. Parsers key a recommendation under
+            # `voluntary_*`; here it carries half the weight and says which it is,
+            # because a popup line reading "curtailment up to 20%" on a voluntary
+            # measure is the map asserting a restriction nobody imposed.
+            vol = {k: v for k, v in curtail.items() if str(k).startswith("voluntary")}
+            req = {k: v for k, v in curtail.items() if not str(k).startswith("voluntary")}
+            if req:
+                worst = max(req.values())
+                s -= worst * 0.25
+                pens.append(f"curtailment up to {worst}%")
+            if vol:
+                worst_v = max(vol.values())
+                s -= worst_v * 0.125
+                pens.append(f"{worst_v}% reduction requested (voluntary)")
             resolved = True
 
         if not resolved:

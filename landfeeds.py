@@ -95,6 +95,55 @@ class FeedReading:
     curtailment_pct: dict | None = None
     confidence: float = 0.0
     evidence: str = ""
+    # When the DISTRICT declared this, as opposed to when we read the page.
+    # Those are different dates and the gap can be years: Hill Country UWCD's
+    # Stage 4 notice is live on its site today and was declared at the August 8,
+    # 2023 board meeting. A stage stays in force until it is changed, so the
+    # reading is still the district's current published position — but three
+    # years without an update is a reason for doubt, and that doubt has to live
+    # somewhere other than a human's memory.
+    declared_on: str | None = None
+
+
+def _declared_on(text: str) -> date | None:
+    """The date the district says it declared/adopted the current stage."""
+    pats = (r"(?:at (?:their|its) )?([A-Z][a-z]+ \d{1,2},? \d{4}) (?:board )?meeting",
+            r"(?:declared|adopted|effective|took effect)(?:[^.]{0,40}?)"
+            r"\b([A-Z][a-z]+ \d{1,2},? \d{4})")
+    for pat in pats:
+        m = re.search(pat, text)
+        if m:
+            for fmt in ("%B %d, %Y", "%B %d %Y"):
+                try:
+                    return datetime.strptime(m.group(1), fmt).date()
+                except ValueError:
+                    continue
+    return None
+
+
+# A drought stage is not news that goes stale in a week — Texas districts hold
+# one for months or years, and a stage declared last summer and still posted is
+# a stage still in force, not a neglected page. So there is exactly ONE
+# threshold here, set where the currency of the page itself becomes genuinely
+# doubtful rather than where the declaration merely stops being recent.
+STALE_DECLARATION_DAYS = 730
+
+
+def age_confidence(base: float, declared: date | None, today: date | None = None) -> float:
+    """Discount a reading whose declaration is old enough to doubt the PAGE.
+
+    One rule rather than a hand-picked number per parser, so two sources of the
+    same vintage cannot end up claiming different authority. Two things it
+    deliberately does not do: penalise a reading with no published declaration
+    date (absence of a date is not evidence of age, and inventing one would be
+    the guess this module refuses), and penalise the ordinary case of a stage
+    that has simply been in force a while — which would have cut BSEACD's
+    actively-maintained status page for no reason.
+    """
+    if declared is None:
+        return base
+    days = ((today or date.today()) - declared).days
+    return base if days <= STALE_DECLARATION_DAYS else round(base * 0.5, 2)
 
 
 # EAA San Antonio pool withdrawal-reduction schedule -> stage roman numeral.
@@ -162,12 +211,18 @@ def parse_bseacd(text: str, url: str) -> FeedReading:
         r.note = "current-stage sentence not found on page"
         return r
     stage = re.sub(r"\s+", " ", m.group(1)).strip()
-    eff = re.search(r"took effect ([A-Z][a-z]+ \d{1,2},? \d{4})", text)
+    # Same rule as every other parser: how long ago the district declared this
+    # is part of how much the reading is worth. BSEACD updates promptly, so in
+    # practice this leaves 0.9 alone — which is the point of applying it here
+    # too rather than only where it bites.
+    declared = _declared_on(text)
     r.ok = True
     r.current_stage = stage
     r.new_permit_moratorium = False
-    r.confidence = 0.9
-    r.evidence = f"'District is in {stage}'" + (f", effective {eff.group(1)}" if eff else "")
+    r.declared_on = declared.isoformat() if declared else None
+    r.confidence = age_confidence(0.9, declared)
+    r.evidence = (f"'District is in {stage}'"
+                  + (f", effective {declared.isoformat()}" if declared else ""))
     r.note = "drought-status page"
     return r
 
@@ -309,13 +364,71 @@ def parse_bpgcd(text: str, url: str) -> FeedReading:
     return r
 
 
+# HCUWCD numbers its stages 1-5 and names them; the name is what a buyer reads
+# and the number is what sorts, so the reading carries both.
+_HCUWCD_NAMES = {"1": "No Drought", "2": "Moderate", "3": "Severe",
+                 "4": "Critical", "5": "Exceptional"}
+
+
+def parse_hcuwcd(text: str, url: str) -> FeedReading:
+    """Hill Country UWCD (Gillespie) — the district's Public Notices banner.
+
+    Gillespie had NO stage at all: the district's old domain (hillcountryuwcd.org)
+    is NXDOMAIN, so the feed had been "no parser registered" and every Gillespie
+    parcel took the unpolled-district confidence cut.
+
+    Two things this parser is careful about, both learned from the page itself:
+
+    * The declaration is dated at a BOARD MEETING, and that meeting can be years
+      back — a stage stays in force until changed, so the notice is still the
+      district's current position, but age_confidence discounts it and the
+      evidence names the date so nobody reads it as this week's news.
+    * The curtailment here is RECOMMENDED, not ordered ("The District recommends
+      a 20% reduction... encourages all permit holders... to comply"). Recording
+      it as a mandated cut would overstate what the district has actually done,
+      so it is labelled voluntary and kept out of the mandatory key the EAA and
+      HTGCD parsers write.
+    """
+    today = date.today().isoformat()
+    r = FeedReading("hcuwcd_drought_v1", False, url, today)
+    m = re.search(r"Stage\s+([1-5])\s+Drought\s*[-–—]?\s*([A-Z][a-z]+)?", text)
+    if not m:
+        r.note = "no Stage N Drought declaration on the notices page"
+        return r
+    num = m.group(1)
+    name = (m.group(2) or _HCUWCD_NAMES.get(num) or "").strip()
+    declared = _declared_on(text)
+    r.ok = True
+    r.current_stage = f"Stage {num} Drought" + (f" - {name}" if name else "")
+    # No moratorium language anywhere on this district's notice; say False only
+    # because the notice is a full statement of the district's position, not
+    # because the word is absent.
+    r.new_permit_moratorium = bool(
+        re.search(r"no new (well )?permits|not .{0,25}accept.{0,30}permit|moratorium",
+                  text, re.I))
+    vol = re.search(r"recommends?\s+an?\s+(\d{1,3})\s*%\s*reduction", text, re.I)
+    if vol:
+        r.curtailment_pct = {"voluntary_daily_demand": int(vol.group(1))}
+    r.declared_on = declared.isoformat() if declared else None
+    r.confidence = age_confidence(0.8, declared)
+    r.evidence = (f"public notice '{r.current_stage}'"
+                  + (f", declared {declared.isoformat()}" if declared else "")
+                  + (f"; {vol.group(1)}% reduction RECOMMENDED, not ordered" if vol else ""))
+    r.note = "district public-notices banner"
+    return r
+
+
 PARSERS = {"eaa_cpm_v1": parse_eaa, "htgcd_drought_v1": parse_htgcd,
+           "hcuwcd_drought_v1": parse_hcuwcd,
            "bseacd_drought_v1": parse_bseacd, "ctgcd_drought_v1": parse_ctgcd,
            "cowcreek_drought_v1": parse_cowcreek, "bpgcd_drought_v1": parse_bpgcd}
 
 # Some feeds live on a specific page, not the district's spec `url` homepage (where
 # the stage is only revealed by client-side JS). Override the fetch URL by parser.
 PARSER_URLS = {"bseacd_drought_v1": "https://bseacd.org/drought-status/",
+               # hillcountryuwcd.org is NXDOMAIN; the district is at hcuwcd.org
+               # and states its stage in the homepage public-notices banner
+               "hcuwcd_drought_v1": "https://hcuwcd.org/",
                # the BPGCD homepage only links the stage; the /drought page states it
                "bpgcd_drought_v1": "https://www.blancogroundwatertx.gov/drought"}
 
@@ -372,19 +485,54 @@ def write_state(readings: dict[str, FeedReading], path: str = STATE_PATH) -> Non
     Writing failures is safe because apply_overlay independently skips any
     reading without ok=True, so a stored failure can never reach a score. It is
     a record that the source was tried and did not answer, which is a different
-    statement from silence."""
+    statement from silence.
+
+    But a failure must not DELETE the last good reading either, which is what
+    replacing the whole map did. Cow Creek answered "Drought Stage 2" one
+    morning and 403'd that afternoon; the good reading vanished and Kendall fell
+    back to a hand-entered spec value with no record that a real one had existed
+    hours earlier. A stage read three days ago is still a stage read three days
+    ago. So a failed poll CARRIES FORWARD the prior good reading with its
+    ORIGINAL as_of — never restamped, or it would be immortal — plus a note and
+    `last_poll_failed` saying the refresh did not happen. It then ages out on
+    its own through apply_overlay's freshness window instead of disappearing.
+    A parser with no prior success keeps today's failure exactly as before."""
+    prior = {pid: rd for pid, rd in load_state(path).get("readings", {}).items()
+             if isinstance(rd, dict) and rd.get("ok")}
+    out = {}
+    for pid, rd in readings.items():
+        d = asdict(rd)
+        if not d.get("ok") and pid in prior:
+            keep = dict(prior[pid])
+            keep["last_poll_failed"] = (f"{date.today().isoformat()}: "
+                                        f"{d.get('note') or 'poll failed'}")
+            keep["note"] = (f"{keep.get('note', '')} "
+                            f"[NOT REFRESHED — reading still as of "
+                            f"{keep.get('as_of')}]").strip()
+            out[pid] = keep
+        else:
+            out[pid] = d
     payload = {"generated": datetime.now().isoformat(timespec="seconds"),
-               "readings": {pid: asdict(rd) for pid, rd in readings.items()}}
+               "readings": out}
     with open(path, "w") as fh:
         json.dump(payload, fh, indent=2)
 
 
 def load_state(path: str = STATE_PATH) -> dict:
+    """The overlay state, or an empty one. NEVER raises.
+
+    It used to catch only FileNotFoundError, so a truncated or zero-byte
+    feed_state.json — a poll killed mid-write, a fresh temp file — raised
+    JSONDecodeError out of every caller. Scoring must degrade to "no live
+    readings", which is a state the whole module already handles, rather than
+    stop because a cache file is malformed.
+    """
     try:
         with open(path) as fh:
-            return json.load(fh)
-    except FileNotFoundError:
+            state = json.load(fh)
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
         return {"readings": {}}
+    return state if isinstance(state, dict) else {"readings": {}}
 
 
 def load_live(path: str = "county_rules.yaml", quiet: bool = False) -> dict:

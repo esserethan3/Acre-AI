@@ -558,8 +558,12 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
           "August 10, 2025 based on drought triggers.")
     r = lf.parse_bseacd(bs, "fixture://bseacd")
     out.append(("feeds: bseacd reads the definitive stage sentence with its date",
-                r.ok and "Stage 3" in r.current_stage and "August 10" in r.evidence,
-                str(r.current_stage)))
+                r.ok and "Stage 3" in r.current_stage
+                and r.declared_on == "2025-08-10" and "2025-08-10" in r.evidence,
+                f"{r.current_stage} declared {r.declared_on}"))
+    out.append(("feeds: a stage in force for a year is not discounted — that is "
+                "ordinary for a drought stage, not a neglected page",
+                r.confidence == 0.9, str(r.confidence)))
 
     ct = "NEWS District Decreases Drought Stage from 3 to 2 effective immediately"
     r = lf.parse_ctgcd(ct, "fixture://ctgcd")
@@ -569,6 +573,64 @@ def parser_fixture_checks() -> list[tuple[str, bool, str]]:
     r = lf.parse_ctgcd("The District is currently in Stage 4 conditions", "fixture://ctgcd")
     out.append(("feeds: ctgcd direct declaration outranks and reads Stage 4",
                 r.ok and r.current_stage == "Stage 4 (Critical)", str(r.current_stage)))
+
+    # ---- Hill Country UWCD: the district that had moved ---------------------
+    hc = ("Contact US Public Notices Stage 4 Drought - Critical The Board of "
+          "Directors of the Hill Country Underground Water Conservation District "
+          "(\u201cDistrict\u201d) at their August 8, 2023 board meeting declared a "
+          "Stage 4 Drought, which is Critical. The District recommends a 20% "
+          "reduction in daily water demands, a 40% in maximum daily demands.")
+    r = lf.parse_hcuwcd(hc, "fixture://hcuwcd")
+    out.append(("feeds: hcuwcd reads the stage and its NAME, not just a number",
+                r.ok and r.current_stage == "Stage 4 Drought - Critical",
+                str(r.current_stage)))
+    out.append(("feeds: hcuwcd dates the reading to the BOARD MEETING, not the fetch",
+                r.declared_on == "2023-08-08", str(r.declared_on)))
+    out.append(("feeds: a recommended cut is not a mandated one, and is keyed apart",
+                r.curtailment_pct == {"voluntary_daily_demand": 20}
+                and "RECOMMENDED, not ordered" in r.evidence,
+                str(r.curtailment_pct)))
+    out.append(("feeds: no moratorium language means no moratorium claim",
+                r.new_permit_moratorium is False, str(r.new_permit_moratorium)))
+    r_none = lf.parse_hcuwcd("Office hours are 8 to 4:30. Contact us.", "fixture://x")
+    out.append(("feeds: hcuwcd with no declaration on the page reads NOTHING",
+                not r_none.ok and r_none.current_stage is None, r_none.note))
+
+    # age: one threshold, set where the PAGE's currency is in doubt — not where
+    # the declaration merely stops being recent. A stage held for a year is
+    # ordinary; three years without a revisit is not.
+    from datetime import date as _d
+    out.append(("feeds: a 3-year-old declaration is halved",
+                lf.age_confidence(0.8, _d(2023, 8, 8), _d(2026, 8, 27)) == 0.4, ""))
+    out.append(("feeds: a 1-year-old declaration is left alone",
+                lf.age_confidence(0.9, _d(2025, 8, 10), _d(2026, 8, 27)) == 0.9, ""))
+    out.append(("feeds: an undated reading is NOT penalised — no date is not "
+                "evidence of age", lf.age_confidence(0.9, None) == 0.9, ""))
+
+    # ---- a failed poll must not DELETE the last good reading ----------------
+    import tempfile as _tf, json as _j, os as _os
+    _fd, _sp = _tf.mkstemp(suffix=".json"); _os.close(_fd)
+    good = lf.FeedReading("t_v1", True, "https://x", "2026-08-20",
+                          current_stage="Stage 2", confidence=0.9, note="ok")
+    lf.write_state({"t_v1": good}, _sp)
+    bad = lf.FeedReading("t_v1", False, "https://x", "2026-08-27",
+                         note="fetch blocked (HTTP 403)")
+    lf.write_state({"t_v1": bad}, _sp)
+    kept = _j.load(open(_sp))["readings"]["t_v1"]
+    out.append(("feeds: a blocked poll keeps the last good stage",
+                kept["ok"] and kept["current_stage"] == "Stage 2", str(kept.get("current_stage"))))
+    out.append(("feeds: ...at its ORIGINAL as_of, so it still ages out",
+                kept["as_of"] == "2026-08-20", kept["as_of"]))
+    out.append(("feeds: ...and says the refresh failed, so it is not read as fresh",
+                "403" in (kept.get("last_poll_failed") or "")
+                and "NOT REFRESHED" in kept["note"], str(kept.get("last_poll_failed"))))
+    _os.unlink(_sp)
+    _fd, _sp = _tf.mkstemp(suffix=".json"); _os.close(_fd)
+    lf.write_state({"t_v1": bad}, _sp)
+    only = _j.load(open(_sp))["readings"]["t_v1"]
+    out.append(("feeds: a failure with NO prior success stays a failure",
+                only["ok"] is False and only["current_stage"] is None, str(only["ok"])))
+    _os.unlink(_sp)
 
     # ---- Blanco: two numbers, two bases, in one rule ------------------------
     # Table 300.240 heads the lot-size column "(outside of Flood Plain)" and the

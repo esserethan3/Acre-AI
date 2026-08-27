@@ -105,7 +105,7 @@ carries status, severity, source URL, and TTL.
 | `landfeeds.py` | Live drought / Edwards critical-period stages, overlaid in memory so the curated YAML stays pristine. |
 | `score_parcel.py` | Front door: score one parcel, showing the source of every attribute. |
 | `landbacktest.py` | Regression suite (30 checks, 9 on fact freshness) + calibration scaffold awaiting broker verdicts. |
-| `landfeeds.py` | Polls district drought/CPM feeds onto the spec. Records blocked sources rather than dropping them — see [docs/spec-freshness.md](docs/spec-freshness.md). |
+| `landfeeds.py` | Polls district drought/CPM feeds onto the spec. Records blocked sources rather than dropping them, and a blocked poll keeps the last good reading at its original date rather than deleting it — see [docs/spec-freshness.md](docs/spec-freshness.md). |
 | `txgio_pull.py` | Any Texas county's parcels, free, from TxGIO StratMap. |
 
 **Platform** — see [platform/README.md](platform/README.md).
@@ -116,10 +116,11 @@ Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
 - **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
-- **11 of 14 counties score against verified ordinance specs.** Only Blanco
-  (its published document self-labels DRAFT — one phone call) and Hays (moot: a
-  verified permit moratorium excludes every parcel) remain, plus Real's few
-  MATERIAL gaps. See [docs/county-call-sheet.md](docs/county-call-sheet.md).
+- **All 14 counties score against verified ordinance specs** as of 2026-08-27.
+  Blanco was the last holdout — its published rules self-labelled DRAFT, and the
+  adopted copy turned out to be a different file on a different path on the same
+  county site, verbatim identical. Real still has a few MATERIAL (non-blocking)
+  gaps. See [docs/county-call-sheet.md](docs/county-call-sheet.md).
 
   **What verification buys.** The same 40-acre tract on a well, lots by right:
 
@@ -136,8 +137,12 @@ honest too:
 
   A 10x swing on identical land, invisible until the ordinance is read. No vendor
   sells this table; it is the moat.
-- **Hays returns 0 parcels** — all 115,534 excluded by a verified groundwater
-  permit moratorium. That is a correct answer, not a gap.
+- **Hays is no longer a blanket exclusion.** Its groundwater district put the
+  drought page behind a bot challenge; the moratorium reading aged past its TTL
+  and the engine went on asserting it. A reading past its TTL is not a reading —
+  the gate now reports UNKNOWN and carries the last reading with its age, so
+  Hays parcels are evaluated rather than excluded on a fact nobody has confirmed
+  in over a month.
 - **The bulk pass scores from stored attributes only**, so flood, slope, and
   mineral status are unknown for most parcels and the bands say so. The deep
   per-parcel pass (live connectors) is what narrows them.

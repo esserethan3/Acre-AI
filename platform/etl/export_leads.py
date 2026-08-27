@@ -129,6 +129,21 @@ def feature(t: dict, rank: int, vet: dict | None = None,
             km = vet["nearest_road_m"] / 1000.0
             props["access"] = (f"{km:.1f} km to nearest mapped road — "
                                "access unverified")
+        # Wells: what is ON the land outranks what is near it, and a plugged
+        # well is not a producing one. Never phrased as a minerals claim — the
+        # mineral estate may or may not be severed and no map layer knows.
+        if vet.get("wells_on_site"):
+            live = vet.get("wells_live_on_site")
+            props["wells"] = (f"{vet['wells_on_site']} well(s) on the parcel"
+                              + (f", {live} still active" if live else ", none active")
+                              + " — surface use, not a minerals answer")
+        elif (vet.get("nearest_well_m") or 1e9) <= 400:
+            st = (vet.get("nearest_well_status") or "well").lower()
+            props["wells"] = (f"{st} {vet['nearest_well_m']:.0f} m away "
+                              "— surface use, not a minerals answer")
+        if vet.get("orphan_well_near"):
+            props["wells"] = ((props.get("wells", "") + " · ").lstrip(" ·")
+                              + "ORPHAN well nearby — plugging liability")
         if vet.get("sfha_fraction"):
             props["flood"] = f"{vet['sfha_fraction'] * 100:.0f}% in FEMA floodplain"
         if vet.get("pgma"):

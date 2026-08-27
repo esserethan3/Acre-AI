@@ -44,8 +44,18 @@ from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
 
 # Gates whose inputs this pass cannot supply. Reported UNKNOWN, never passed.
-# Frontage is never in CAD attributes, so the access gates are starved always.
-INPUT_STARVED = {"NO_LEGAL_ACCESS", "COMAL_ACCESS_FROM_MAINTAINED_ROAD"}
+# COMAL_ACCESS_FROM_MAINTAINED_ROAD asks whether the access road is COUNTY
+# MAINTAINED, which no layer here answers, so it is starved always.
+INPUT_STARVED = {"COMAL_ACCESS_FROM_MAINTAINED_ROAD"}
+
+# NO_LEGAL_ACCESS left the always-starved set on 2026-08-27, and only halfway:
+# bulk/frontage_bulk.py walks the parcel boundary against TxDOT centrelines, so
+# where frontage is MEASURED the gate has a real input and runs. Where it is
+# absent the gate stays starved — deliberately, because a zero cannot be told
+# apart from a street the roadway inventory does not carry (measured: the gap
+# from a zero-frontage boundary to the nearest centreline spreads smoothly from
+# 20 m past 640 m, with no cliff where a right-of-way would put one).
+ACCESS_GATE = "NO_LEGAL_ACCESS"
 
 # Two more ways a gate can be starved, neither of them a fixed name:
 # FLOODPLAIN_DOMINANT below (per parcel, where FEMA never mapped), and any
@@ -135,6 +145,9 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         # starved: a parcel on a road may still lack a recorded easement. It
         # can only add doubt about access, never remove it.
         road_m = r.get("parcel.nearest_road_m")
+        # Measured boundary-on-road frontage. Present only where it is real;
+        # absent means unmeasured, never "no frontage".
+        frontage = r.get("parcel.road_frontage_ft")
         p = Parcel(county=county,
                    gross_acres=t["acres"],
                    sfha_fraction=sfha if sfha is not None else 0.0,
@@ -147,12 +160,15 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                    gcd=gcd,
                    within_lcra_water_quality_zone=lcra,
                    in_pgma=bool(pgma),
+                   road_frontage_ft=frontage or 0.0,
                    land_value=r.get("parcel.land_value") or r.get("_mkt_value"),
                    ownership=own)
         results = run_gates(spec, cty, p)
         starved = set(INPUT_STARVED)
         if sfha is None:                      # no measurement -> no verdict
             starved.add(FLOOD_GATE)
+        if not frontage:                      # unmeasured != landlocked
+            starved.add(ACCESS_GATE)
         # The engine can also declare a gate starved on the spot — a live
         # reading past its TTL is the case: the gate knows its own input aged
         # out, and that is not something this pass could infer from a name.
@@ -182,6 +198,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             # landcost prices earthwork on, and two copies would drift
             "slope_pct": slope,
             "nearest_road_m": road_m,
+            "road_frontage_ft": frontage,
             "terrain": _terrain_class(slope) if slope is not None else None,
             "aquifer": aquifer,
             "lcra_zone": lcra or None,

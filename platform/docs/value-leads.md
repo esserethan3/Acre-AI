@@ -224,9 +224,65 @@ and never silently substituted for it: which number is right is a question about
 a specific parcel, and the consumer whose whole output is $/acre is better
 placed to decide than a bulk puller.
 
-Registered so far: Williamson and Travis. Frontage against the cached TxDOT
-segments — the thing that finally lets `NO_LEGAL_ACCESS` run — is the next
-slice, not this one.
+Registered so far: Williamson and Travis.
+
+### Frontage, and the gate that can finally run (`bulk/frontage_bulk.py`)
+
+With a boundary in hand, frontage is walkable: the length of the exterior ring
+lying within a right-of-way allowance of a TxDOT centreline. **484 of 987
+Williamson leads now have `NO_LEGAL_ACCESS` actually running and passing** —
+and `unknown_gates: []`, the first fully-resolved gate set in the product.
+
+Two things had to be got right first, and the first cut of this got the second
+one wrong.
+
+**The cached roads were too coarse to use.** `access_bulk` pulls centrelines
+simplified to ~22 m, which is fine against a 400 m "is it landlocked-ish"
+threshold and worthless for frontage: a Texas county-road right-of-way
+half-width is about 9 m, so the simplification error is more than twice the
+signal. Frontage pulls its own copy at ~2.2 m — matching the parcel rings —
+into a separate cache, leaving the proximity numbers untouched.
+
+**A zero is not a finding.** The first version wrote zero frontage as
+"landlocked". Sweeping the threshold across plausible right-of-way allowances
+moved the zero share from **62% (at 6 m) to 31% (at 40 m)**, and a third of a
+county being landlocked is not credible. Measuring the gap from each
+zero-frontage boundary to the nearest centreline explains it:
+
+| gap to nearest centreline | share of zero-frontage leads |
+|---|---|
+| ≤ 20 m | 20% |
+| ≤ 40 m | 17% |
+| ≤ 80 m | 20% |
+| ≤ 160 m | 18% |
+| ≤ 320 m | 14% |
+| > 320 m | 11% |
+
+A smooth spread with **no cliff where a right-of-way would put one**. That is
+the signature of a road *layer* that does not carry every street these parcels
+front on — not of landlocked parcels. So the measurement is asymmetric, the
+same shape as `PUBLIC_OWNER`, where a name that matches gates the parcel out
+and a name we do not have does not:
+
+- **frontage > 0** → real, corroborated physical access; the gate runs and
+  passes on the engine's own terms, and the popup still says *"560 ft on a
+  mapped road — legal access still unverified"*, because an easement, a
+  driveway permit on a controlled-access highway, and a road that is actually
+  private are all outside what geometry can answer.
+- **no frontage found** → **nothing is written** and the gate stays UNKNOWN. A
+  stored `0.0` would be the one claim this cannot support.
+
+`frontage_m` is unit-tested against synthetic geometry: 300 m of frontage on a
+300 m edge at the right threshold, zero for a distant road, and zero for a road
+running wholly *inside* the parcel — which is what vindicated the two live
+parcels whose centroid sat 0–1 m from a road with no boundary frontage at all.
+
+Updating this broke two guards, both correctly. The starved-gate invariant
+caught `NO_LEGAL_ACCESS` reacting to a newly-supplied input, and its own
+anti-vacuity tripwire then fired when removing that input left the probe unable
+to move any gate at all. `recorded_access_easement` went back into the probe —
+no layer here reads deed records, and it still drives Comal's stricter
+*county-maintained* road gate, which stays starved always.
 
 ### A stale reading is not an incomplete county
 

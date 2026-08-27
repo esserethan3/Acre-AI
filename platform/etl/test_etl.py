@@ -973,10 +973,25 @@ check(lead_feature(_t, 1, _v)["properties"].get("access") is None,
 check(lead_feature(_t, 1, {**_v, "nearest_road_m": 400.0})["properties"].get("access") is None
       and lead_feature(_t, 1, {**_v, "nearest_road_m": 401.0})["properties"].get("access"),
       "the 400 m threshold is exclusive, and the boundary is exercised")
-# the gate stays starved no matter what the distance says
+# Measured frontage outranks proximity in the one access row: a boundary walked
+# against the centrelines answers the same question better than a centroid
+# distance, and printing both invites averaging two answers.
+_fr = lead_feature(_t, 1, {**_v, "road_frontage_ft": 559.7, "nearest_road_m": 2900})
+check(_fr["properties"]["access"] == "560 ft on a mapped road — legal access still unverified",
+      "measured frontage is what the popup shows, and it still refuses to call access verified")
+check(lead_feature(_t, 1, {**_v, "nearest_road_m": 2900})["properties"]["access"]
+      .startswith("2.9 km"),
+      "with no frontage measured the popup falls back to the distance")
+
+# Distance alone still does not un-starve the gate — only a walked boundary
+# does. NO_LEGAL_ACCESS left the always-starved set on 2026-08-27 and is now
+# starved PER PARCEL, exactly like the flood gate.
 from platform_vet_shim import INPUT_STARVED as _STARVED_ACCESS   # noqa: E402
-check("NO_LEGAL_ACCESS" in _STARVED_ACCESS,
-      "measuring distance to a road does not un-starve the legal-access gate")
+from platform_vet_shim import ACCESS_GATE as _AG                 # noqa: E402
+check(_AG not in _STARVED_ACCESS,
+      "NO_LEGAL_ACCESS is no longer starved globally — measured frontage is a real input")
+check("COMAL_ACCESS_FROM_MAINTAINED_ROAD" in _STARVED_ACCESS,
+      "county-maintained-road remains starved always — no layer here answers it")
 # the label must come from the engine's own bands, or the map and the cost
 # model can disagree about the same parcel
 from landscore import _terrain_class
@@ -1163,7 +1178,12 @@ from platform_vet_shim import INPUT_STARVED as _STARVED   # noqa: E402
 # has a real input and is allowed to BLOCK. It is starved only per-parcel, where
 # the measurement is absent — which this invariant deliberately does not cover,
 # because the vet's own code decides that case (tested separately below).
-_UNSUPPLIED = {"road_frontage_ft": 500.0, "recorded_access_easement": True,
+# road_frontage_ft left this set on 2026-08-27 — bulk/frontage_bulk.py walks
+# the parcel boundary against TxDOT centrelines, so frontage IS supplied.
+# recorded_access_easement did NOT: no layer here reads deed records, and it
+# still drives COMAL_ACCESS_FROM_MAINTAINED_ROAD, which is what keeps this
+# probe live now that frontage is real.
+_UNSUPPLIED = {"recorded_access_easement": True,
                "avg_slope_pct": 30.0, "water_frontage_ft": 300.0}
 _reactive = set()
 for _cty in SPEC["counties"]:
@@ -1175,7 +1195,14 @@ for _cty in SPEC["counties"]:
         for _g in _lspec.run_gates(SPEC, _cty, _p):
             if _base.get(_g.gate_id) != _g.passed:
                 _reactive.add(_g.gate_id)
-_undeclared = sorted(_reactive - _STARVED)
+# Two gates are starved PER PARCEL by vet_leads rather than by name, so a
+# blanket declaration would be wrong for them: FLOODPLAIN_DOMINANT wherever FEMA
+# never mapped, NO_LEGAL_ACCESS wherever no frontage could be measured. Both are
+# asserted separately below against the vet's own logic. Everything else that
+# reacts to an input this pass cannot supply must be declared.
+from platform_vet_shim import FLOOD_GATE as _FG0                  # noqa: E402
+_PER_PARCEL = {_FG0, _AG}
+_undeclared = sorted(_reactive - _STARVED - _PER_PARCEL)
 check(not _undeclared,
       f"every gate reacting to an input the vet cannot supply is declared "
       f"INPUT_STARVED (undeclared: {_undeclared})")
@@ -1210,6 +1237,24 @@ check(_all_wet["underwritable_lots"] == 0,
       "a parcel entirely inside the floodplain yields no lots")
 check(_FG not in _STARVED,
       "FLOODPLAIN_DOMINANT is no longer starved globally — it has a real input")
+
+# Access starvation is per-parcel too, and asymmetric on purpose: a MEASURED
+# frontage lets the gate run and pass; an absent one leaves it UNKNOWN, because
+# a zero cannot be told apart from a street the roadway inventory does not
+# carry. Measured on 954 Williamson boundaries: the gap from a zero-frontage
+# boundary to the nearest centreline spreads smoothly from 20 m past 640 m,
+# with no cliff where a right-of-way would put one.
+_fronted = _lspec.Parcel(county="Llano", gross_acres=10.0, road_frontage_ft=560.0)
+check(all(g.passed for g in _lspec.run_gates(SPEC, next(c for c in SPEC["counties"]
+                                                        if c["name"] == "Llano"), _fronted)
+          if g.gate_id == _AG),
+      "a parcel with measured frontage PASSES the access gate — the gate can now run")
+_bare = _lspec.Parcel(county="Llano", gross_acres=10.0)
+check(any(not g.passed for g in _lspec.run_gates(SPEC, next(c for c in SPEC["counties"]
+                                                            if c["name"] == "Llano"), _bare)
+          if g.gate_id == _AG),
+      "with no frontage the engine still fails it closed — the vet, not the engine, "
+      "is what turns that into UNKNOWN")
 
 # The Travis aquifer floor keys on the AQUIFER, not the Edwards recharge zone.
 # A Trinity parcel outside that zone used to read False and the gate never

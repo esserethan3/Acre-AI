@@ -21,7 +21,7 @@ from __future__ import annotations
 import json, os, sys, argparse, zipfile, tempfile, glob, urllib.request, ssl
 from datetime import date
 
-from landingest import _looks_entity   # reuse the entity-name heuristic
+from landingest import _looks_entity, stratmap_acres  # entity heuristic + acreage unit fix
 
 API = "https://api.tnris.org/api/v1"
 _CA = "/root/.ccr/ca-bundle.crt"
@@ -128,7 +128,8 @@ def convert(gdb: str, county: str) -> dict:
                    "_legal": p.get("LEGAL_DESC")}
             acres = p.get("GIS_AREA") or p.get("LEGAL_AREA")
             if isinstance(acres, (int, float)) and acres > 0:
-                rec["parcel.gross_acres"] = round(float(acres), 3)
+                # per-county unit correction; see landingest.STRATMAP_ACRE_FIX
+                rec["parcel.gross_acres"] = stratmap_acres(county, round(float(acres), 3))
             if p.get("OWNER_NAME"):
                 rec["ownership.owner_is_entity"] = _looks_entity(str(p["OWNER_NAME"]))
             st = (p.get("MAIL_STAT") or "").strip().upper()

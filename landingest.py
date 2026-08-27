@@ -100,6 +100,36 @@ def _ring_bbox(rings: list) -> tuple[float, float, float, float]:
     return min(xs), min(ys), max(xs), max(ys)
 
 
+# ---- StratMap acreage, per county ------------------------------------------
+# StratMap publishes GIS_AREA/LEGAL_AREA as acres and both loaders take it at
+# face value. For TRAVIS that field is wrong by a constant, and the constant
+# names the mistake: 43560 / 4046.8564 = 10.7639, square feet per acre over
+# square METRES per acre. An area measured in ft^2 was divided by the metric
+# constant somewhere upstream, so every Travis parcel reads 10.76x too large.
+#
+# Measured, not inferred. Against Travis County's own tcad_acres on 1,106
+# leads: median ratio 10.7661 against a constant of 10.7639 — 0.02% apart —
+# with p25-p75 spanning 10.752 to 10.779. Independently, parcel geometry pulled
+# from the county service agrees with tcad_acres to 1.003x while disagreeing
+# with the stored acreage by the same 10.76x. And the county-level tell: Travis
+# is the most urban county in the set and its median parcel read 2.233 acres
+# against Williamson's 0.187 and Hays's 0.236. 2.233 / 10.7639 = 0.207.
+#
+# The correction lives here, once, because both loaders need it and a second
+# copy would eventually disagree with the first about which counties are
+# affected. Every other county was checked and none shows the defect.
+STRATMAP_ACRE_FIX = {"Travis": 43560.0 / 4046.8564224}
+
+
+def stratmap_acres(county: str, raw: float | None) -> float | None:
+    """The stated acreage as acres, correcting a county whose source field is
+    in the wrong unit. Returns None unchanged so absence stays absence."""
+    if raw is None:
+        return None
+    k = STRATMAP_ACRE_FIX.get(county)
+    return round(raw / k, 3) if k else raw
+
+
 def _points_in_parcel(rings: list, ladder=(9, 17, 33), want: int = 12) -> list[tuple]:
     """Sample points that actually fall INSIDE the parcel polygon.
 

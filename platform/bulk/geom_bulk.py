@@ -55,7 +55,12 @@ COUNTIES = {
     "Travis": {
         "url": ("https://gis.traviscountytx.gov/server1/rest/services/"
                 "Boundaries_and_Jurisdictions/TCAD/MapServer/0/query"),
-        "apn_field": "prop_id",
+        # NOT PROP_ID, which is a different numeric key entirely (our
+        # '195380101' is geo_id '0195380101'; that parcel's PROP_ID is 777862).
+        # StratMap drops the leading zero, so the service key is our APN padded
+        # back to ten. Verified 8/8 before pulling nine thousand.
+        "apn_field": "geo_id",
+        "pad": 10,
         "source": "Travis County GIS / TCAD public MapServer",
     },
 }
@@ -91,20 +96,38 @@ def _post(url: str, params: dict, timeout: int = 60) -> dict | None:
     return None
 
 
+def service_key(cfg: dict, apn: str) -> str:
+    """Our APN as this county's service spells it.
+
+    Travis is the reason this exists: StratMap publishes GEO_ID with the
+    leading zero dropped, so our '195380101' is the service's '0195380101'.
+    Guessing the field name instead of checking cost one wrong config already.
+    """
+    pad = cfg.get("pad")
+    return apn.zfill(pad) if pad else apn
+
+
 def fetch_rings(cfg: dict, apns: list[str]) -> dict[str, list]:
-    """{apn: rings} for one batch. An APN the service does not return is simply
-    absent — never an empty ring list, which downstream would read as a parcel
-    with no area rather than a parcel we failed to ask about."""
+    """{our apn: rings} for one batch. An APN the service does not return is
+    simply absent — never an empty ring list, which downstream would read as a
+    parcel with no area rather than a parcel we failed to ask about.
+
+    Results come back keyed by OUR apn, resolved through the batch's own
+    key map rather than by reversing the transform: a county whose format is
+    lossy in reverse would otherwise silently mis-file its geometry.
+    """
     field = cfg["apn_field"]
-    quoted = ",".join("'" + a.replace("'", "''") + "'" for a in apns)
+    by_key = {service_key(cfg, a): a for a in apns}
+    quoted = ",".join("'" + k.replace("'", "''") + "'" for k in by_key)
     d = _post(cfg["url"], {
         "where": f"{field} IN ({quoted})", "outFields": field,
         "returnGeometry": "true", "outSR": "4326", "geometryPrecision": "6",
         "maxAllowableOffset": OFFSET, "f": "json"})
     out: dict[str, list] = {}
     for f in (d or {}).get("features") or []:
-        apn = str((f.get("attributes") or {}).get(field) or "").strip()
+        key = str((f.get("attributes") or {}).get(field) or "").strip()
         rings = (f.get("geometry") or {}).get("rings")
+        apn = by_key.get(key)
         if apn and rings:
             out[apn] = rings
     return out

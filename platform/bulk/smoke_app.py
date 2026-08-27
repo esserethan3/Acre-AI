@@ -31,7 +31,7 @@ test_tx_map — run it before shipping a change to app/index.html.
 
 from __future__ import annotations
 import glob, http.server, json, os, re, shutil, socketserver, subprocess
-import sys, tempfile, threading
+import sys, tempfile, threading, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, "platform", "app")
@@ -56,11 +56,46 @@ def _chromium() -> str | None:
     return shutil.which("chromium") or shutil.which("google-chrome")
 
 
+class _Threaded(socketserver.ThreadingTCPServer):
+    """THREADING, and it is load-bearing rather than tidy.
+
+    A plain TCPServer handles one CONNECTION at a time. Chromium opens several
+    in parallel and HTTP/1.1 keep-alive holds the first one open, so every other
+    connection starves: the page never finishes loading, a request is always
+    outstanding, --virtual-time-budget therefore never expires, and the run dies
+    on the 120-second subprocess timeout instead.
+
+    It failed as an ordering-dependent flake — passing for weeks, then failing
+    the day the Travis lead count changed from 9,174 to 1,237 and with it the
+    set of files the page fetches. The first diagnosis (CPU contention with a
+    background job) was wrong; the box was idle at load 0.94 and it still hung.
+    """
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+# The page's basemap is CartoDB tiles over HTTPS. This sandbox resets outbound
+# connections to them, and Chromium does not fail fast on that — it retries the
+# SSL handshake per tile, which turned a 12-second virtual-time budget into a
+# 268-SECOND run and blew the subprocess timeout.
+#
+# It surfaced as a flake and was misdiagnosed twice: first as CPU contention
+# with a background job (the box was idle at load 0.94 and it still failed),
+# then as a single-threaded test server starving Chromium's parallel connections
+# (threading it changed nothing). The evidence that settled it was letting the
+# run go to 300s — it COMPLETED at 268s with a stderr full of
+# "handshake failed ... net_error -101".
+#
+# So: resolve every host except the local test server to NOTFOUND. A smoke test
+# of our own page should not depend on a CDN being reachable, and making that
+# explicit is worth more than the timeout it saves.
+OFFLINE = ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]
+
+
 def _serve() -> socketserver.TCPServer:
     def handler(*a, **k):
         return http.server.SimpleHTTPRequestHandler(*a, directory=APP, **k)
-    socketserver.TCPServer.allow_reuse_address = True
-    srv = socketserver.TCPServer(("127.0.0.1", PORT), handler)
+    srv = _Threaded(("127.0.0.1", PORT), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
 
@@ -142,7 +177,7 @@ def _popup_checks(chrome: str) -> None:
     proc = None
     js_path = None
     try:
-        with tempfile.TemporaryDirectory() as prof:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
             # flush before node reads it: an unflushed handle means node runs an
             # EMPTY file, exits 0, prints nothing, and every check reads None
             with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as jsf:
@@ -152,6 +187,7 @@ def _popup_checks(chrome: str) -> None:
             proc = subprocess.Popen(
                 [chrome, "--headless", "--disable-gpu", "--no-sandbox",
                  "--enable-unsafe-swiftshader", f"--user-data-dir={prof}",
+                 *OFFLINE,
                  f"--remote-debugging-port={port}",
                  f"http://127.0.0.1:{PORT}/index.html"],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -225,23 +261,90 @@ def _wait_for_target(port: int, tries: int = 40) -> str | None:
     return None
 
 
+def _dom(chrome: str) -> str | None:
+    """The rendered DOM, over CDP rather than --dump-dom.
+
+    --dump-dom finishes when the virtual-time budget expires, and that budget
+    does not advance while a network fetch is outstanding. The page's basemap is
+    CartoDB tiles, this sandbox cannot reach them, and MapLibre retries a failed
+    tile — so there was ALWAYS a fetch outstanding and a 12-second budget took
+    268 seconds to finish, blowing the 120-second timeout.
+
+    Blackholing DNS did not help: the retries are what matters, not the failure
+    mode. So stop waiting for the network to go quiet and ask the page directly,
+    polling for the app's own boot signal the way the popup checks already do.
+    Faster, hermetic, and it tests the thing we actually care about — that our
+    DOM rendered — rather than whether a CDN is reachable.
+    """
+    node = shutil.which("node") or shutil.which("nodejs")
+    if not node:
+        print("  --    no node runtime; falling back to --dump-dom")
+        srv = _serve()
+        try:
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
+                r = subprocess.run(
+                    [chrome, "--headless", "--disable-gpu", "--no-sandbox",
+                     "--enable-unsafe-swiftshader", f"--user-data-dir={prof}", *OFFLINE,
+                     f"--virtual-time-budget={BUDGET_MS}", "--dump-dom",
+                     f"http://127.0.0.1:{PORT}/index.html"],
+                    capture_output=True, text=True, timeout=300)
+            return r.stdout
+        except subprocess.TimeoutExpired:
+            return None
+        finally:
+            _stop(srv)
+
+    port = PORT + 2
+    srv, proc, js_path = _serve(), None, None
+    try:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as jsf:
+                jsf.write(_CDP_JS)
+                jsf.flush()
+                js_path = jsf.name
+            proc = subprocess.Popen(
+                [chrome, "--headless", "--disable-gpu", "--no-sandbox",
+                 "--enable-unsafe-swiftshader", f"--user-data-dir={prof}", *OFFLINE,
+                 f"--remote-debugging-port={port}",
+                 f"http://127.0.0.1:{PORT}/index.html"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ws = _wait_for_target(port)
+            if not ws:
+                return None
+
+            def ev(expr):
+                r = subprocess.run([node, js_path, ws, expr],
+                                   capture_output=True, text=True, timeout=60)
+                return json.loads(r.stdout or "null") if r.returncode == 0 else None
+
+            for _ in range(40):
+                if ev("Array.isArray(DATASETS) && DATASETS.length > 0 && "
+                      "document.querySelectorAll('option').length > 0") is True:
+                    return ev("document.documentElement.outerHTML")
+                time.sleep(0.5)
+            return None
+    finally:
+        if proc:
+            proc.terminate()
+        if js_path:
+            try:
+                os.unlink(js_path)
+            except OSError:
+                pass
+        _stop(srv)
+
+
 def main() -> None:
     chrome = _chromium()
     if not chrome:
         print("skip: no Chromium available to render the app")
         return
-    srv = _serve()
-    try:
-        with tempfile.TemporaryDirectory() as prof:
-            r = subprocess.run(
-                [chrome, "--headless", "--disable-gpu", "--no-sandbox",
-                 "--enable-unsafe-swiftshader", f"--user-data-dir={prof}",
-                 f"--virtual-time-budget={BUDGET_MS}", "--dump-dom",
-                 f"http://127.0.0.1:{PORT}/index.html"],
-                capture_output=True, text=True, timeout=120)
-        dom = r.stdout
-    finally:
-        _stop(srv)
+    dom = _dom(chrome)
+    if dom is None:
+        print("app smoke")
+        check(False, "the page could be rendered at all")
+        print(f"\n{len(_fails)} FAILED")
+        sys.exit(1)
 
     print("app smoke")
     check(len(dom) > 5000, f"the page rendered ({len(dom):,} bytes of DOM)")

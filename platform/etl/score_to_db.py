@@ -129,6 +129,22 @@ def build_parcel(row: dict) -> Parcel:
                   # silently assert flat ground on unsampled parcels, which in
                   # the Hill Country is the least safe assumption available.
                   avg_slope_pct=_f(row.get("avg_slope_pct")),
+                  # WHERE the parcel sits, from the jurisdiction polygons. Both
+                  # default False in Parcel, and defaulting them here is not
+                  # neutral: Travis's 5-acre well floor keys on
+                  # over_trinity_or_edwards, so a defaulted False switched that
+                  # gate OFF for every parcel the bulk path ever scored. It
+                  # published 500 quarter-acre Austin lots as "develop and sell
+                  # lots" — invisible until the acreage was corrected and they
+                  # stopped looking like 2-acre tracts.
+                  #
+                  # An earlier attempt to enforce the Edwards qualifier was
+                  # reverted precisely because nothing supplied a real value.
+                  # The caller supplies one now, from the same overlays
+                  # vet_leads uses; absent, this is exactly the old behaviour
+                  # and the caller says so out loud.
+                  over_trinity_or_edwards=bool(row.get("over_trinity_or_edwards")),
+                  over_edwards_recharge=bool(row.get("over_edwards_recharge")),
                   ownership=own, location=loc)
 
 

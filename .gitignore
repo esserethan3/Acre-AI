@@ -2,12 +2,15 @@ __pycache__/
 *.pyc
 .DS_Store
 
-cad_local/*.json
+# Everything under cad_local is derived from licensed StratMap attribute rows
+# or is the licensed source archive itself — local use only, never redistributed.
+# This was a set of file globs (cad_local/*.json, digest.csv, ...) which by
+# construction cannot cover a SUBDIRECTORY: cad_local/src/ holding a 326 MB
+# StratMap county ZIP showed up as untracked and a commit hook asked for it to
+# be pushed. Ignore the tree and allow back the two files that are ours.
+cad_local/*
 !cad_local/*.example.json
-cad_local/digest.csv
-cad_local/digest.md
-cad_local/delta.md
-cad_local/lead_history.json
+!cad_local/README.md
 
 tea_ratings.json
 broadband_local.json

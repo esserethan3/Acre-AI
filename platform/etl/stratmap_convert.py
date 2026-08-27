@@ -25,7 +25,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-from landingest import _looks_entity          # noqa: E402
+from landingest import _looks_entity, stratmap_acres   # noqa: E402
 from txgio_pull import tenure_years           # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 from tx_geom import ring_area_m2              # noqa: E402
@@ -58,7 +58,9 @@ def convert(county: str, zip_path: str) -> str:
         row = {"_owner": g(rec, "OWNER_NAME"), "_situs": g(rec, "SITUS_ADDR"),
                "_legal": g(rec, "LEGAL_DESC")}
         acres = g(rec, "GIS_AREA") or g(rec, "LEGAL_AREA")
+        from_geometry = False
         if not (isinstance(acres, (int, float)) and acres > 0.001):
+            from_geometry = True
             # Williamson publishes GIS_AREA as ~1e-11 on every row (unit-
             # conversion wreckage upstream). The geometry is the authority the
             # field was derived from -- shoelace the rings (holes subtracted)
@@ -77,8 +79,14 @@ def convert(county: str, zip_path: str) -> str:
                     acres = m2 / SQM_PER_ACRE
             except Exception:
                 acres = None
+        # Through the per-county correction: Travis's source field is in the
+        # wrong unit by exactly ft2/m2. The shoelace fallback above is already
+        # metric and correct, so it is NOT re-corrected — only a value taken
+        # from the published area field is.
         if acres and acres > 0.001:
-            row["parcel.gross_acres"] = round(float(acres), 3)
+            acres = (stratmap_acres(county, float(acres))
+                     if not from_geometry else round(float(acres), 3))
+            row["parcel.gross_acres"] = acres
         lv = g(rec, "LAND_VALUE")
         if isinstance(lv, (int, float)) and lv > 0:
             row["parcel.land_value"] = float(lv)

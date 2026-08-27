@@ -983,6 +983,35 @@ check(lead_feature(_t, 1, {**_v, "nearest_road_m": 2900})["properties"]["access"
       .startswith("2.9 km"),
       "with no frontage measured the popup falls back to the distance")
 
+# ---- StratMap's Travis acreage was in the wrong unit ------------------------
+# Every Travis parcel read 10.76x too large, and the constant names the bug:
+# ft2/acre over m2/acre. Verified against the county's own tcad_acres on 1,106
+# leads (median ratio 10.7661 vs a constant of 10.7639) and against pulled
+# parcel geometry (agrees with tcad_acres to 1.003x).
+from landingest import stratmap_acres as _sa, STRATMAP_ACRE_FIX as _SAF
+check(abs(_SAF["Travis"] - 43560.0 / 4046.8564224) < 1e-9,
+      "the Travis constant IS square-feet-per-acre over square-metres-per-acre")
+check(_sa("Travis", 2.570) == 0.239,
+      "a Travis parcel stated at 2.570 ac corrects to 0.239 — what TCAD says it is")
+check(_sa("Llano", 10.0) == 10.0 and _sa("Williamson", 3.5) == 3.5,
+      "no other county is touched — Williamson's stated acreage matched its own "
+      "geometry to 0.12% and needs no correction")
+check(_sa("Travis", None) is None,
+      "absent acreage stays absent — the fix never invents a number")
+_tv = os.path.abspath(os.path.join(os.path.dirname(__file__),
+                                   "..", "..", "cad_local", "Travis.json"))
+if os.path.exists(_tv):
+    with open(_tv) as _fh:
+        _hdr = json.load(_fh)
+    check(bool(_hdr.get("_area_unit_corrected")),
+          "the stored Travis file records that it was corrected, so a re-run cannot double-apply")
+    _acres = sorted(r["parcel.gross_acres"] for r in _hdr.values()
+                    if isinstance(r, dict) and r.get("parcel.gross_acres"))
+    _med = _acres[len(_acres) // 2]
+    check(_med < 0.5,
+          f"Travis, the most urban county in the set, has a sub-half-acre median "
+          f"parcel like its urban peers ({_med} ac; Williamson 0.187, Hays 0.236)")
+
 # Distance alone still does not un-starve the gate — only a walked boundary
 # does. NO_LEGAL_ACCESS left the always-starved set on 2026-08-27 and is now
 # starved PER PARCEL, exactly like the flood gate.

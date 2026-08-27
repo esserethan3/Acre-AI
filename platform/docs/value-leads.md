@@ -226,6 +226,56 @@ placed to decide than a bulk puller.
 
 Registered so far: Williamson and Travis.
 
+### The Travis acreage was in the wrong unit, and had always been
+
+The single largest data defect found in this project. **Every one of Travis's
+380,870 parcels read 10.76× too large**, and the constant names the mistake:
+43560 / 4046.8564 = 10.7639 — square feet per acre over square *metres* per
+acre. An area measured in ft² was divided by the metric constant somewhere
+upstream in StratMap's own `GIS_AREA` field. Both loaders take that field at
+face value, correctly; the source was wrong.
+
+Three independent confirmations, because a blanket division across 380k rows
+needs more than a plausible ratio:
+
+1. **Against the county's own `tcad_acres`** on 1,106 leads — median ratio
+   **10.7661** against a constant of 10.7639, 0.02% apart, with p25–p75
+   spanning 10.752 to 10.779.
+2. **Against pulled parcel geometry** — the shoelaced rings agree with
+   `tcad_acres` to **1.003×** while disagreeing with the stored acreage by that
+   same 10.76×.
+3. **The county-level tell.** Travis is the most urban county in the set and
+   its median parcel read **2.233 acres**, against Williamson's 0.187 and
+   Hays's 0.236. 2.233 / 10.7639 = 0.207. It now reads 0.207.
+
+**Why it hid for so long.** The screen compares a parcel's $/acre against its
+*own county's* neighbourhood median, computed the same wrong way — so the
+discount ratio, which is what the map shows, was almost unaffected. The damage
+was in the **size band**: a 0.24-acre Austin lot recorded as 2.57 acres was
+compared against genuine small-acreage tracts instead of against city lots, and
+that mis-banding manufactured discounts wholesale.
+
+**The correction removes 7,937 false Travis leads: 9,174 → 1,237.** The new
+figure is corroborated by the same peer comparison that exposed the bug —
+Travis leads are now 0.3% of its parcels against Williamson's 0.35%; the old
+rate was 2.4%, a clear outlier nobody had reason to look at. It also explains
+the Travis confirmation collapse documented above: most of those leads were
+mis-banded urban lots, which is why the live-CAD check kept finding houses.
+
+The vet result moves the same way and for the same reason — 611 clear / 626
+blocked, against 6,255 / 2,919 before. With true acreage, far more Travis
+parcels fall under the county's 5-acre well floor over the Trinity/Edwards
+aquifer, which is the gate doing its job on numbers that are finally right.
+
+The fix lives in `landingest.STRATMAP_ACRE_FIX`, once, because both loaders
+need it and a second copy would eventually disagree about which counties are
+affected. Every other county was checked; none shows the defect. The stored
+county file carries an `_area_unit_corrected` sentinel so it can never be
+corrected twice.
+
+**Still to redo:** the scored `scored_travis.geojson` dataset is built from the
+same acreage and has not been regenerated yet.
+
 ### Frontage, and the gate that can finally run (`bulk/frontage_bulk.py`)
 
 With a boundary in hand, frontage is walkable: the length of the exterior ring

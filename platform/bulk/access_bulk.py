@@ -57,7 +57,16 @@ def _get(params: dict, timeout: int = 60) -> dict | None:
     return None
 
 
-def pull_roads(bbox: tuple) -> list:
+# Simplification tolerance for the road centrelines, in degrees. 0.0002 is
+# ~22 m, which is fine for "how far is the nearest road" against a 400 m
+# threshold and useless for FRONTAGE: a county-road right-of-way half-width is
+# about 9 m, so a 22 m displacement is more than twice the signal. Callers that
+# measure against the parcel boundary must ask for the fine tolerance.
+OFFSET_PROXIMITY = "0.0002"
+OFFSET_FRONTAGE = "0.00002"          # ~2.2 m, matching the parcel rings
+
+
+def pull_roads(bbox: tuple, offset: str = OFFSET_PROXIMITY) -> list:
     """Every road segment in the box as a list of (lon, lat) vertex lists."""
     xmin, ymin, xmax, ymax = bbox
     out, offset = [], 0
@@ -67,7 +76,7 @@ def pull_roads(bbox: tuple) -> list:
                   "spatialRel": "esriSpatialRelIntersects", "where": "1=1",
                   "outFields": "OBJECTID", "orderByFields": "OBJECTID",
                   "returnGeometry": "true", "outSR": "4326",
-                  "maxAllowableOffset": "0.0002", "geometryPrecision": "6",
+                  "maxAllowableOffset": offset, "geometryPrecision": "6",
                   "resultOffset": offset, "resultRecordCount": PAGE, "f": "json"})
         feats = (d or {}).get("features")
         if feats is None:

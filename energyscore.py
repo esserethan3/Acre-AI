@@ -114,7 +114,8 @@ def score_proven(rec: dict) -> SubScore:
     live_on = rec.get("parcel.wells_live_on_site")
     near_m = rec.get("parcel.nearest_well_m")
     status = rec.get("parcel.nearest_well_status")
-    if on is None and near_m is None:
+    checked = rec.get("parcel.wells_checked_m")
+    if on is None and near_m is None and checked is None:
         return SubScore("proven", None, penalties=["no well data pulled"], confidence=0.5)
     drivers, pens = [], []
     s, conf = 35.0, 1.0
@@ -133,6 +134,11 @@ def score_proven(rec: dict) -> SubScore:
             s += 15.0 if _live_well(status) else 6.0
         else:
             pens.append(f"nearest well {near_m/1000:,.1f} km")
+    elif checked:
+        # Searched and found nothing. That is a real answer about undrilled
+        # acreage, not a missing one — no offset control, at full confidence.
+        s -= 12.0
+        pens.append(f"no well within {checked:,.0f} m — no offset control")
     else:
         conf = attenuate(conf, 0.85)
     # Never confuse offset control with title.
@@ -150,6 +156,7 @@ def score_availability(rec: dict) -> SubScore:
     # a score. Only the well signals make this answerable.
     if (rec.get("parcel.wells_on_site") is None
             and rec.get("parcel.nearest_well_m") is None
+            and rec.get("parcel.wells_checked_m") is None
             and not rec.get("parcel.orphan_well_near")):
         return SubScore("availability", None,
                         penalties=["severance unknown AND no well pass — nothing to score"],
@@ -168,6 +175,13 @@ def score_availability(rec: dict) -> SubScore:
     if rec.get("parcel.orphan_well_near"):
         s += 5.0
         drivers.append("orphan well nearby — operator gone, interest often stranded")
+    if (rec.get("parcel.wells_checked_m") and not on
+            and rec.get("parcel.nearest_well_m") is None):
+        # Nothing drilled anywhere near it. No visible operator, no visible
+        # unit — which is the cleanest acquisition picture the free layers can
+        # paint, and still says nothing about who owns the minerals.
+        s += 8.0
+        drivers.append("no well within reach — no visible operator or unit")
     return SubScore("availability", clamp(s), drivers, pens, conf)
 
 
@@ -178,26 +192,57 @@ def score_water(rec: dict) -> SubScore:
     subdivision. Here, water is frac supply and produced-water disposal — both
     revenue — and a district is the regulator you negotiate with, not a wall.
     """
-    aq = rec.get("parcel.over_trinity_or_edwards")
+    aqs = rec.get("parcel.aquifers")
     gcd = rec.get("parcel.gcd")
     pgma = rec.get("parcel.in_pgma")
-    if aq is None and gcd is None:
+    # over_trinity_or_edwards is landscore's question — Travis's well floor —
+    # and reads False over Ogallala, Pecos Valley, Carrizo and Gulf Coast,
+    # which is most of the Permian, the Eagle Ford and the Haynesville. It is
+    # a fallback for counties the named-aquifer pass has not reached, never
+    # the primary signal, because a False from it is not an absence of water.
+    narrow = rec.get("parcel.over_trinity_or_edwards")
+    if aqs is None and gcd is None and narrow is None:
         return SubScore("water", None, penalties=["no jurisdiction pass run"],
                         confidence=0.5)
     drivers, pens = [], []
     s, conf = 50.0, 1.0
-    if aq:
+    if aqs:
+        # Stacked aquifers are the same argument as stacked pay: two sources
+        # is a supply option, not a bigger number for the same water.
+        drivers.append(f"over {' + '.join(aqs)} — frac supply on site")
+        s += 15.0 + min(8.0, 4.0 * (len(aqs) - 1))
+    elif aqs == []:
+        drivers.append("no major aquifer mapped here — supply must be trucked")
+        s -= 10.0
+    elif narrow:
+        drivers.append("over the Trinity or Edwards — frac supply on site")
         s += 15.0
-        drivers.append("over a major aquifer — frac supply on site")
+    else:
+        conf = attenuate(conf, 0.75)         # only the narrow layer has looked
+        pens.append("aquifer not named here — supply unknown, not absent")
     if gcd and gcd != "NONE":
         s -= 5.0
         pens.append(f"{gcd} regulates production — permit required")
     elif gcd == "NONE":
         s += 10.0
-        drivers.append("no groundwater district — unregulated production")
+        drivers.append("outside every groundwater district — pumping unregulated")
+    else:
+        conf = attenuate(conf, 0.8)
+        pens.append("groundwater district not checked")
     if pgma:
         s -= 15.0
         pens.append("PGMA — designated groundwater stress, sourcing contested")
+    # An aquifer polygon says the formation is PRESENT, not that the water is
+    # fresh, plentiful or permitted at rate. In the Permian much of it is
+    # brackish — which suits frac and avoids competing for fresh supply, but
+    # is not the same asset. Say so rather than let a name imply a yield.
+    pens.append("aquifer extent only — no yield, quality or water-right claim")
+    conf = attenuate(conf, 0.8)
+    # The other half of the water business is where produced water GOES.
+    # Disposal capacity is an RRC layer we have not pulled, so this score is
+    # supply-side only and must not read as the whole water picture.
+    pens.append("disposal capacity not pulled — supply side only")
+    conf = attenuate(conf, 0.85)
     return SubScore("water", clamp(s), drivers, pens, conf)
 
 
@@ -210,6 +255,7 @@ def score_liability(rec: dict) -> SubScore:
     # liability score is only meaningful once something has actually looked.
     if (rec.get("parcel.wells_on_site") is None
             and rec.get("parcel.nearest_well_m") is None
+            and rec.get("parcel.wells_checked_m") is None
             and not rec.get("parcel.orphan_well_near")):
         return SubScore("liability", None,
                         penalties=["nothing examined — no well pass has run here"],
@@ -227,7 +273,9 @@ def score_liability(rec: dict) -> SubScore:
         conf = attenuate(conf, 0.7)
         pens.append("no boundary — cannot tell what is ON the parcel")
     if not pens:
-        drivers.append("no visible surface liability")
+        r = rec.get("parcel.wells_checked_m")
+        drivers.append(f"no well within {r:,.0f} m — no visible surface liability"
+                       if r else "no visible surface liability")
     return SubScore("liability", clamp(s), drivers, pens, conf)
 
 
@@ -251,11 +299,27 @@ def score(rec: dict) -> dict:
         return {"score": None, "band": None, "subscores": subs, "confidence": 0.0}
     wsum = sum(WEIGHTS[k] for k in live)
     val = sum(subs[k].value * WEIGHTS[k] for k in live) / wsum
-    conf = 1.0
-    for k in live:
-        conf = attenuate(conf, subs[k].confidence)
-    conf *= wsum                                     # missing sub-scores cost
-    half = (1.0 - conf) * 35.0                       # wider band when unsure
+
+    # TWO SEPARATE LOSSES, ADDED — not one chain of multiplications.
+    #
+    # This used to attenuate() the sub-score confidences together, and that is
+    # the wrong operator for them. attenuate composes independent unknowns
+    # INSIDE one claim, where they genuinely compound; its own docstring says
+    # so. The composite is a weighted MEAN of five separate claims, and
+    # averaging independent estimates reduces spread rather than multiplying
+    # it. Chaining them meant every sub-score that resolved made the parcel
+    # look LESS certain: measuring wells on a Reeves tract took it from two of
+    # five sub-scores at 0.21 confidence to five of five at 0.15. Under a
+    # lower-bound ranking that sorts the leads backwards, putting the parcels
+    # nobody has examined above the ones we know most about.
+    #
+    # landscore already had this right and this is its shape: how much of the
+    # picture is missing, plus how shaky the parts we do have are, weighted by
+    # what each part is worth.
+    missing_w = 1.0 - wsum                           # weight of what never resolved
+    conf_pen = sum(WEIGHTS[k] * (1.0 - subs[k].confidence) for k in live)
+    conf = max(0.0, min(1.0, 1.0 - missing_w - conf_pen))
+    half = 100.0 * (0.5 * missing_w + 0.4 * conf_pen)
     return {"score": round(val, 1),
             "band": (round(clamp(val - half), 1), round(clamp(val + half), 1)),
             "subscores": subs, "confidence": round(conf, 3)}

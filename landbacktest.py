@@ -422,6 +422,76 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     out.append(("energy: more measured inputs narrow the band",
                 fw < tw and full["confidence"] > thin["confidence"],
                 f"width {tw:.1f} -> {fw:.1f}, conf {thin['confidence']} -> {full['confidence']}"))
+
+    # A MEASURED ABSENCE IS A FINDING. The wells pass pops its distance fields
+    # when nothing is in range, so "checked, no well within 400 m" was byte for
+    # byte identical to "this pass never ran" — and proven, availability and
+    # liability all declined to score, which is most of open West Texas.
+    unlooked = es.score(MID)
+    looked = es.score({**MID, "parcel.wells_checked_m": 400.0})
+    n_un = sum(1 for v in unlooked["subscores"].values() if v.value is not None)
+    n_lk = sum(1 for v in looked["subscores"].values() if v.value is not None)
+    out.append(("energy: a searched parcel with no well nearby is SCORED, not skipped",
+                n_lk > n_un and looked["subscores"]["proven"].value is not None,
+                f"{n_un}/5 sub-scores -> {n_lk}/5"))
+    out.append(("energy: ...and it says how far it looked, rather than implying nothing exists",
+                any("400" in p for p in looked["subscores"]["proven"].penalties), ""))
+    out.append(("energy: no offset control still scores BELOW a live well next door",
+                looked["subscores"]["proven"].value
+                < es.score({**MID, "parcel.wells_checked_m": 400.0,
+                            "parcel.nearest_well_m": 120.0,
+                            "parcel.nearest_well_status": "OIL WELL"}
+                           )["subscores"]["proven"].value, ""))
+
+    # MEASURING MORE MUST NOT LOOK LIKE KNOWING LESS. The composite chained
+    # attenuate() across the five sub-scores — a conjunction operator applied
+    # to a weighted MEAN — so each sub-score that resolved dragged confidence
+    # down. A Reeves tract went from 2/5 at 0.21 to 5/5 at 0.15, which under a
+    # lower-bound ranking sorts unexamined parcels above examined ones.
+    out.append(("energy: resolving a sub-score RAISES confidence, never lowers it",
+                looked["confidence"] > unlooked["confidence"],
+                f"{unlooked['confidence']} -> {looked['confidence']}"))
+    out.append(("energy: ...and narrows the band with it",
+                (looked["band"][1] - looked["band"][0])
+                < (unlooked["band"][1] - unlooked["band"][0]),
+                f"{unlooked['band'][1]-unlooked['band'][0]:.1f} -> "
+                f"{looked['band'][1]-looked['band'][0]:.1f}"))
+    allmeas = es.score({**MID, "parcel.wells_checked_m": 400.0, "parcel.wells_on_site": 0,
+                        "parcel.wells_live_on_site": 0, "parcel.aquifers": ["Ogallala"],
+                        "parcel.gcd": "NONE"})
+    out.append(("energy: five of five resolved outranks two of five on confidence",
+                allmeas["confidence"] > unlooked["confidence"]
+                and allmeas["confidence"] > 0.5,
+                f"{unlooked['confidence']} -> {allmeas['confidence']}"))
+
+    # THE NAMED-AQUIFER PASS. over_trinity_or_edwards answers landscore's
+    # question and reads False over Ogallala, Pecos Valley, Carrizo and Gulf
+    # Coast — most of the Permian, the Eagle Ford and the Haynesville. Product
+    # #2 must not read that False as "no water here".
+    permian = es.score({**MID, "parcel.aquifers": ["Pecos Valley"], "parcel.gcd": "NONE"})
+    narrowly_false = es.score({**MID, "parcel.over_trinity_or_edwards": False,
+                               "parcel.gcd": "NONE"})
+    out.append(("energy: a Permian aquifer counts as frac supply, "
+                "though the Trinity/Edwards predicate says False",
+                permian["subscores"]["water"].value
+                > narrowly_false["subscores"]["water"].value,
+                f"{narrowly_false['subscores']['water'].value} -> "
+                f"{permian['subscores']['water'].value}"))
+    out.append(("energy: ...and names the aquifer rather than asserting a yield",
+                any("Pecos Valley" in d for d in permian["subscores"]["water"].drivers)
+                and any("no yield" in p for p in permian["subscores"]["water"].penalties), ""))
+    stacked_w = es.score({**MID, "parcel.aquifers": ["Ogallala", "Edwards-Trinity"],
+                          "parcel.gcd": "NONE"})
+    out.append(("energy: two aquifers beat one, same argument as stacked pay",
+                stacked_w["subscores"]["water"].value
+                > permian["subscores"]["water"].value, ""))
+    dry = es.score({**MID, "parcel.aquifers": [], "parcel.gcd": "NONE"})
+    out.append(("energy: a MEASURED absence of aquifer scores below an unmeasured one",
+                dry["subscores"]["water"].value < permian["subscores"]["water"].value
+                and dry["subscores"]["water"].value is not None, ""))
+    out.append(("energy: water never claims the disposal side it has not pulled",
+                any("disposal" in p.lower()
+                    for p in permian["subscores"]["water"].penalties), ""))
     return out
 
 

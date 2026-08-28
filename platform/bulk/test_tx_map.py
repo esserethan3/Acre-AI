@@ -496,6 +496,22 @@ if os.path.exists(_mid):
               f"Spraberry tops above Wolfcamp on all {len(_pairs):,} Midland "
               f"parcels ({_inv} inverted)")
 
+# ---- the electric grid, for solar/storage siting ----------------------------
+# Interconnection cost dominates every other solar variable, and voltage decides
+# whether a nearby line is usable at all: a 69 kV distribution tap will not take
+# a utility-scale project however close it sits.
+import grid_bulk as _grid                                            # noqa: E402
+
+check(_grid._volt_class(345) == "345kV+" and _grid._volt_class(500) == "345kV+",
+      "EHV classes together")
+check(_grid._volt_class(138) == "115-161kV" and _grid._volt_class(69) == "sub-100kV",
+      "a 138 kV line and a 69 kV tap are NOT the same proposition")
+check(_grid._volt_class(None) == "unknown" and _grid._volt_class("") == "unknown"
+      and _grid._volt_class(-999999) == "unknown",
+      "missing or sentinel voltage reads as unknown, never as low")
+check(_grid.FAR_M >= 20000,
+      "the search radius reaches far enough that a rural parcel gets an answer")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

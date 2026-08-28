@@ -175,6 +175,25 @@ def score_availability(rec: dict) -> SubScore:
     if rec.get("parcel.orphan_well_near"):
         s += 5.0
         drivers.append("orphan well nearby — operator gone, interest often stranded")
+    # FRAGMENTED OWNERSHIP. Several accounts carrying one tract's whole acreage
+    # means undivided interests split among owners — inherited land never
+    # partitioned, dense in the oil counties. It cuts both ways and the score
+    # says which way: assembling the WHOLE tract now needs every holder to
+    # agree, while acquiring a PIECE is easier than anywhere else, because each
+    # interest is small enough that nobody is watching it.
+    #
+    # It is not severance. Fractional mineral interests and undivided surface
+    # co-tenancy are indistinguishable in this data.
+    co = rec.get("parcel.cotenant_accounts")
+    ow = rec.get("parcel.cotenant_owners")
+    if isinstance(co, int) and co > 1:
+        s += 6.0 if (ow or 0) > 1 else 2.0
+        drivers.append(f"{co} accounts share this tract"
+                       + (f" under {ow} owners" if ow else "")
+                       + " — undivided interests, easier to buy INTO than to assemble")
+        pens.append("acreage shown is the WHOLE tract, not this account's share — "
+                    "the fraction is in the deed")
+        conf = attenuate(conf, 0.85)
     if (rec.get("parcel.wells_checked_m") and not on
             and rec.get("parcel.nearest_well_m") is None):
         # Nothing drilled anywhere near it. No visible operator, no visible

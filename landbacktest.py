@@ -539,6 +539,27 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     out.append(("energy: takeaway never reads proximity as contracted capacity",
                 any("capacity is contracted" in p
                     for p in gas_close["subscores"]["takeaway"].penalties), ""))
+    # FRAGMENTED OWNERSHIP, found because Motley claimed 15.4x its own area
+    # even after the projection and broken-polygon defects were removed: 14
+    # accounts on one survey abstract carrying the identical acreage
+    # 821.3201532 under five owner names.
+    _co = {**MID, "parcel.wells_checked_m": 400.0, "parcel.wells_on_site": 0}
+    plain = es.score(_co)["subscores"]["availability"]
+    frag = es.score({**_co, "parcel.cotenant_accounts": 12,
+                     "parcel.cotenant_owners": 9})["subscores"]["availability"]
+    out.append(("energy: a tract split across many accounts is EASIER to buy into",
+                frag.value > plain.value,
+                f"{plain.value} -> {frag.value}"))
+    out.append(("energy: ...and says the acreage is the whole tract, not this "
+                "account's share",
+                any("WHOLE tract" in p for p in frag.penalties), ""))
+    out.append(("energy: co-tenancy is never presented as proof of severance",
+                any("severance UNKNOWN" in p for p in frag.penalties)
+                and not any("severed" in d.lower() for d in frag.drivers), ""))
+    one = es.score({**_co, "parcel.cotenant_accounts": 1})["subscores"]["availability"]
+    out.append(("energy: a single-account tract gets no fragmentation credit",
+                one.value == plain.value, f"{one.value} vs {plain.value}"))
+
     out.append(("energy: the six weights still sum to one",
                 abs(sum(es.WEIGHTS.values()) - 1.0) < 1e-9,
                 f"{sum(es.WEIGHTS.values())}"))

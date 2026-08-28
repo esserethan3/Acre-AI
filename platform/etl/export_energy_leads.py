@@ -245,6 +245,12 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
         "pay": _thickness(rec),
         "wells": _wells_line(rec),
         "takeaway": _takeaway_line(rec),
+        "cotenancy": (f"{rec['parcel.cotenant_accounts']} accounts share this tract"
+                      + (f" under {rec['parcel.cotenant_owners']} owners"
+                         if rec.get("parcel.cotenant_owners") else "")
+                      + " — acreage shown is the WHOLE tract, not this account's "
+                        "share. Undivided interests, not proof of severance"
+                      if (rec.get("parcel.cotenant_accounts") or 0) > 1 else None),
         "disposal": (f"disposal well {rec['parcel.disposal_well_m']:,.0f} m — "
                      "distance only, no capacity or headroom is published"
                      if rec.get("parcel.disposal_well_m") is not None

@@ -457,6 +457,45 @@ check(_g["key"] in _g["fields"],
       "the join key is among the fields requested, or records cannot be keyed")
 check(_csp.PAGE <= 2000, "paging stays within the layer's own maxRecordCount")
 
+# ---- pay thickness and depth ------------------------------------------------
+# EIA publishes isopach and structure as CONTOUR POLYLINES, so a parcel sits
+# BETWEEN contours and the answer is a bound. bracket() must never quietly
+# close the open side when only one contour is in reach.
+import isopach_bulk as _iso                                          # noqa: E402
+
+_line = lambda v, y: (v, [[-102.0, y], [-101.0, y]])
+_cs = [_line(200.0, 32.00), _line(400.0, 32.05)]
+_b = _iso.bracket(-101.5, 32.02, _cs)
+check(_b and _b["lo"] == 200.0 and _b["hi"] == 400.0 and _b["confident"],
+      f"a point between two contours brackets both ({_b})")
+_one = _iso.bracket(-101.5, 32.00, [_line(200.0, 32.00)])
+check(_one and _one["lo"] == _one["hi"] == 200.0 and not _one["confident"],
+      "a single contour in range is reported open-ended, not as a closed interval")
+check(_iso.bracket(-95.0, 29.0, _cs) is None,
+      "no contour within reach claims nothing at all")
+check(set(_iso.NO_CONTOURS) >= {"Barnett", "Haynesville-Bossier", "Delaware"},
+      "the plays EIA does not contour are named, so absent never reads as thin")
+
+# STRATIGRAPHY AS AN INVARIANT. Spraberry lies above Wolfcamp. The two come
+# from separately published services queried independently, so if the tool
+# reproduces that ordering it is evidence the geometry, units and sign are all
+# right — and a service swap or a sign flip would show up here first.
+_mid = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "cad_local", "Midland.json")
+if os.path.exists(_mid):
+    with open(_mid) as _fh:
+        _md = json.load(_fh)
+    _pairs = [(r["parcel.play_depth_ft"]["Spraberry"]["nearest"],
+               r["parcel.play_depth_ft"]["Wolfcamp - Midland"]["nearest"])
+              for r in _md.values() if isinstance(r, dict)
+              and {"Spraberry", "Wolfcamp - Midland"} <= set(
+                  (r.get("parcel.play_depth_ft") or {}))]
+    if _pairs:
+        _inv = sum(1 for sp, wc in _pairs if sp <= wc)
+        check(_inv == 0,
+              f"Spraberry tops above Wolfcamp on all {len(_pairs):,} Midland "
+              f"parcels ({_inv} inverted)")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

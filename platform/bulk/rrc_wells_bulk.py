@@ -213,6 +213,14 @@ def main() -> None:
         else:
             rec.pop("parcel.wells_on_site", None)
             rec.pop("parcel.wells_live_on_site", None)
+        # A MEASURED absence, recorded as one. Popping the distance fields
+        # when nothing is in range left "checked, no well within 400 m" byte
+        # for byte identical to "this pass never ran here" — so every parcel
+        # in open country read as unexamined, and the proven, availability
+        # and liability sub-scores all declined to score it. The pops below
+        # are still right (a stale distance is worse than none); what was
+        # missing is the record that we looked, and how far.
+        rec["parcel.wells_checked_m"] = NEAR_M
         close = idx.near(lon, lat, NEAR_M)
         if close:
             near += 1

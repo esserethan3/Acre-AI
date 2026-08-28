@@ -55,6 +55,24 @@ FIELDS = {
     "parcel.in_pgma": (
         "pgma",
         lambda hs: bool(hs)),
+    # ENERGY fields. over_trinity_or_edwards answers a landscore question —
+    # Travis's 5-acre well floor — and is deliberately narrow. Product #2 asks
+    # a different one: is there frac supply here, and who regulates pumping it.
+    # Ogallala, Pecos Valley, Carrizo and Gulf Coast are all major aquifers and
+    # all read FALSE on the narrow predicate, which covers most of the Permian,
+    # the Eagle Ford and the Haynesville. Naming them instead of collapsing to
+    # a boolean also keeps the two questions from borrowing each other's answer.
+    "parcel.aquifers": (
+        "aquifers",
+        lambda hs: sorted({str(h.get("AQ_NAME")).replace("_", " ").title()
+                           for h in hs if h.get("AQ_NAME")}) or None),
+    # "NONE" is a MEASURED absence — outside every district boundary, pumping
+    # is unregulated — and must not read the same as the field never being
+    # written. score_water pays out for one and declines to score the other.
+    "parcel.gcd": (
+        "gcd",
+        lambda hs: next((str(h["DISTNAME"]).title() for h in hs if h.get("DISTNAME")),
+                        "NONE")),
 }
 
 
@@ -110,8 +128,15 @@ def main() -> None:
           f"({len(memo):,} distinct cells, {hits:,} memo hits — "
           f"{hits / max(n, 1):.0%} of lookups avoided)")
     for f in fields:
-        c = sum(1 for r in data.values() if isinstance(r, dict) and r.get(f))
-        print(f"  {f:38s} true on {c:,}")
+        vals = [r.get(f) for r in data.values() if isinstance(r, dict) and f in r]
+        if f == "parcel.gcd":
+            inside = sum(1 for v in vals if v and v != "NONE")
+            print(f"  {f:38s} in a district {inside:,} / {len(vals):,}")
+        elif f == "parcel.aquifers":
+            named = sum(1 for v in vals if v)
+            print(f"  {f:38s} over an aquifer {named:,} / {len(vals):,}")
+        else:
+            print(f"  {f:38s} true on {sum(1 for v in vals if v):,}")
     print(f"wrote {path}")
 
 

@@ -53,6 +53,63 @@ def save_state(st: dict) -> None:
         json.dump(st, fh, indent=1)
 
 
+# What each step leaves behind in the county's own data. The ledger is a
+# CACHE of a fact the parcels already know, and when the two disagree the
+# parcels win — a ledger can be deleted, clobbered, or written by a run that
+# died before it flushed, and none of that unwrites a measurement.
+EVIDENCE = {
+    "plays":   b'"parcel.plays"',
+    "isopach": b'"parcel.play_thickness_ft"',
+    "wells":   b'"parcel.nearest_well_m"',
+}
+
+
+def evidence(county: str) -> set[str]:
+    return evidence_at(os.path.join(ROOT, "cad_local", county + ".json"))
+
+
+def evidence_at(path: str) -> set[str]:
+    """Which steps left a mark in a county file.
+
+    Byte scan with early exit rather than json.load: the largest county file
+    is 283 MB and there are hundreds of them, so parsing them all to answer
+    'did this run' would cost more than re-running the work. A present field
+    is decisive; the scan stops as soon as all three are seen.
+    """
+    want, found, carry = dict(EVIDENCE), set(), b""
+    try:
+        with open(path, "rb") as fh:
+            while want:
+                chunk = fh.read(1 << 20)
+                if not chunk:
+                    break
+                buf = carry + chunk
+                for name, needle in list(want.items()):
+                    if needle in buf:
+                        found.add(name)
+                        want.pop(name)
+                carry = buf[-64:]          # a needle split across the seam
+    except OSError:
+        return set()
+    return found
+
+
+def fully_done(st: dict, county: str) -> bool:
+    """All three steps recorded ok — NOT "nothing recorded says otherwise".
+    all() over an empty dict is True, so the vacuous county, the one nobody
+    ever touched, used to report as fully enriched."""
+    return all(st.get(county, {}).get(n) == "ok" for n, _ in STEPS)
+
+
+def forget(st: dict, counties: list[str]) -> dict:
+    """--redo forgets exactly what was asked for and nothing else. Discarding
+    the whole ledger to retry one county is how a nine-minute fix turns into
+    re-running the other hundred."""
+    for c in counties:
+        st.pop(c, None)
+    return st
+
+
 def play_counties() -> list[str]:
     """The counties that intersect a play, from play_bulk's own report — so
     this list and the tagging can never disagree about who is in scope."""
@@ -82,10 +139,19 @@ def main() -> None:
         sys.exit("--all or --only <counties>")
     print(f"{len(counties)} counties in scope\n", flush=True)
 
-    st = load_state() if not args.redo else {}
+    st = load_state()
+    if args.redo:
+        forget(st, counties)
     t_start = time.time()
     for i, county in enumerate(counties, 1):
         done = st.setdefault(county, {})
+        # Fill ledger GAPS from the data, never overwrite a verdict. Absence
+        # of evidence is not evidence of absence here: a county with no
+        # contoured play finishes isopach having written nothing, and a
+        # recorded "failed" sitting next to real evidence is a partial write
+        # (wells dropping at 8,000 records), which is not done either.
+        for name in evidence(county):
+            done.setdefault(name, "ok")
         for name, cmd in STEPS:
             if done.get(name) == "ok":
                 continue
@@ -115,12 +181,21 @@ def main() -> None:
             print(f"[{i:>3}/{len(counties)}] {county:<16}{name:<9}"
                   f"{done[name]:<8}{time.time()-t0:>6.0f}s  {note}", flush=True)
             save_state(st)
+        # Flush per COUNTY too, not only per step. A county whose steps were
+        # all promoted from evidence runs no step, so the step-level flush
+        # never fires — Zavala, last alphabetically, was counted complete in
+        # the summary and was absent from the ledger on disk, because nothing
+        # ran after its entry was created.
+        save_state(st)
         time.sleep(PAUSE)
 
-    ok = sum(1 for c in st.values() if all(v == "ok" for v in c.values()))
-    print(f"\n{ok} of {len(counties)} counties fully enriched "
+    # Complete means all three steps recorded ok, not "nothing recorded says
+    # otherwise": all() over an empty dict is True, so the vacuous county —
+    # never touched, no verdicts at all — used to report as fully enriched.
+    done_all = [c for c in counties if fully_done(st, c)]
+    print(f"\n{len(done_all)} of {len(counties)} counties fully enriched "
           f"in {(time.time()-t_start)/60:.0f} min")
-    bad = {c: v for c, v in st.items() if any(x != "ok" for x in v.values())}
+    bad = [c for c in counties if c not in done_all]
     if bad:
         print(f"incomplete ({len(bad)}): " + ", ".join(sorted(bad)[:12]))
 

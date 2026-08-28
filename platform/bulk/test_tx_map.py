@@ -512,6 +512,68 @@ check(_grid._volt_class(None) == "unknown" and _grid._volt_class("") == "unknown
 check(_grid.FAR_M >= 20000,
       "the search radius reaches far enough that a rural parcel gets an answer")
 
+
+print()
+print("energy_enrich resumability")
+
+# Three bugs shipped in this file's bookkeeping, all the same shape: state that
+# was correct when it was computed with no way to stay correct. The resume
+# ledger exists so a failure costs one county instead of a 92-minute re-run
+# against someone else's map service, so it is worth pinning what it promises.
+import tempfile                                                      # noqa: E402
+import energy_enrich as _ee                                          # noqa: E402
+
+with tempfile.TemporaryDirectory() as _td:
+    def _write(name, body: bytes):
+        q = os.path.join(_td, name)
+        with open(q, "wb") as fh:
+            fh.write(body)
+        return q
+
+    tagged = _write("tagged.json", b'{"1": {"parcel.plays": ["Barnett"]}}')
+    check(_ee.evidence_at(tagged) == {"plays"},
+          "a step that wrote a field is found, whatever the ledger claims")
+    check(_ee.evidence_at(os.path.join(_td, "nope.json")) == set(),
+          "a county with no file yields no evidence, and does not raise")
+
+    # The scan reads in 1 MB chunks. A field name straddling the seam is the
+    # one input where a chunked matcher silently reports the step never ran,
+    # and it is invisible in any fixture smaller than the chunk.
+    CH = 1 << 20
+    needle = b'"parcel.nearest_well_m"'
+    pad = CH - (len(b'{"x":"') + 4)
+    seam = _write("seam.json", b'{"x":"' + b"z" * pad + needle + b'"}')
+    got = _ee.evidence_at(seam)
+    check("wells" in got, "a field split across the 1 MB read boundary is still found")
+
+    # A file with none of the three fields must scan to the end and say so,
+    # rather than stopping early and guessing.
+    blank = _write("blank.json", b'{"1": {"parcel.gross_acres": 4.0}}')
+    check(_ee.evidence_at(blank) == set(),
+          "a county carrying only base fields shows no energy evidence")
+
+check(_ee.fully_done({"A": {"plays": "ok", "isopach": "ok", "wells": "ok"}}, "A"),
+      "all three steps ok is done")
+check(not _ee.fully_done({"A": {}}, "A"),
+      "an EMPTY entry is not done — all() over nothing is True, and that lie "
+      "reported a county complete that had never been touched")
+check(not _ee.fully_done({}, "A"),
+      "a county absent from the ledger is not done")
+check(not _ee.fully_done({"A": {"plays": "ok", "isopach": "ok", "wells": "failed"}}, "A"),
+      "one failed step is not done")
+
+_st = {"A": {"plays": "ok"}, "B": {"plays": "ok"}, "C": {"plays": "ok"}}
+_ee.forget(_st, ["B"])
+check(set(_st) == {"A", "C"},
+      "--redo forgets the named county and LEAVES the rest — retrying one "
+      "county must not cost a re-run of the other hundred")
+_ee.forget(_st, ["nosuch"])
+check(set(_st) == {"A", "C"}, "forgetting a county that was never there is a no-op")
+
+check(set(_ee.EVIDENCE) == {n for n, _ in _ee.STEPS},
+      "every step has an evidence field — a step with none can never be "
+      "recovered from the data and silently reverts to trusting the ledger")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

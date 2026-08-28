@@ -69,6 +69,20 @@ MIN_SUBS = 2         # a parcel scored on one sub-score is not a ranked lead
 # 400 m of the centroid, which is the neighbourhood's well until a boundary
 # says otherwise.
 ANGLE_NOTE = {
+    # The two that need a boundary. Both were unreachable when this was written
+    # and both are real now that rings_bulk runs — Karnes alone has 654 LAPSED?
+    # and 1,802 HELD.
+    "LAPSED?":   "well(s) ON the parcel and none of them active — the visible "
+                 "signature of a lease that terminated for want of production. "
+                 "A lease candidate, not a proven one: confirming it needs "
+                 "production history and the deed records",
+    # HELD is not a bad parcel, it is a DIFFERENT purchase, and the score must
+    # not be read as ranking one buyer's target above the other's. An active
+    # well means an existing royalty stream, which is the most valuable thing a
+    # mineral buyer can acquire — and it means the leasehold is spoken for.
+    "HELD":      "active well(s) ON the parcel — the leasehold is taken, and "
+                 "that is exactly what makes it a ROYALTY purchase rather than "
+                 "a lease one: production is already running",
     "ORPHAN":    "orphan well nearby — operator gone, interest often stranded, "
                  "and a plugging liability that comes with it",
     "NEAR-DEAD": "a plugged or dry well within 400 m of the centroid — someone "
@@ -250,12 +264,14 @@ def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
                  "Each parcel carries an ANGLE — the reason it is worth a call — "
                  "because within one county the score spans only about eight "
                  "points: the rock is the county's, the angle is the parcel's. "
-                 "'Wells on the parcel, none active' is the visible signature of "
-                 "a lapsed lease and is NOT among them: it needs a parcel "
-                 "boundary, and boundaries have been pulled for 2 parcels "
-                 "statewide. NEAR-DEAD is the nearest available fact and is a "
-                 "weaker claim — a dead well within 400 m of the centroid, which "
-                 "is the neighbourhood's well until a boundary says otherwise."),
+                 "THE ANGLES ARE NOT A RANKING OF BUYERS. LAPSED? is a lease "
+                 "candidate; HELD carries an active well and is therefore a "
+                 "ROYALTY purchase, not a worse parcel. The composite scores "
+                 "HELD lower because an active well means the leasehold is "
+                 "taken — read the angle, not only the number. NEAR-DEAD is a "
+                 "weaker claim than either: a dead well within 400 m of the "
+                 "CENTROID, which is the neighbourhood's well until a boundary "
+                 "says whose it is."),
         "angles": [{"angle": k, "count": v} for k, v in sorted((mix or {}).items())],
         "excluded": [],
         "attribution": [

@@ -19,7 +19,7 @@ Two deliberate differences from the fiona path:
 """
 
 from __future__ import annotations
-import io, json, os, sys, zipfile
+import io, json, math, os, re, sys, zipfile
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -32,6 +32,20 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 from tx_geom import ring_area_m2              # noqa: E402
 
 SQM_PER_ACRE = 4046.8564224
+
+
+def legal_acres(v) -> float | None:
+    """LEGAL_AREA is a CHARACTER field — '68.691 a', not 68.691.
+
+    Only a fallback for rows with no GIS_AREA; taking it as a number without
+    parsing silently yields a string, which every downstream isinstance check
+    then rejects, sending the row to a geometry fallback that is itself wrong
+    on a Mercator file.
+    """
+    if isinstance(v, (int, float)):
+        return float(v)
+    m = re.match(r"\s*([0-9]*\.?[0-9]+)", str(v or ""))
+    return float(m.group(1)) if m else None
 
 
 def convert(county: str, zip_path: str) -> str:
@@ -78,14 +92,18 @@ def convert(county: str, zip_path: str) -> str:
         # Mercator planar shoelace to within 0.02%, and exceeds LEGAL_AREA by
         # 1.3047 where 1/cos²(28.671°) is 1.2990.
         #
-        # LEGAL_AREA is the appraisal district's stated acreage and carries no
-        # projection at all, so where the source is Mercator it is the better
-        # field — not because it is more precise, but because it is not wrong
-        # by a factor that varies with how far north the parcel sits.
-        if mercator_src:
-            acres = g(rec, "LEGAL_AREA") or None
-        else:
-            acres = g(rec, "GIS_AREA") or g(rec, "LEGAL_AREA")
+        # The fix is to REMOVE the scale factor, not to substitute a different
+        # quantity. Measured against 4,622 Karnes parcels whose true ground area
+        # was computed from their own reprojected boundaries:
+        #
+        #     GIS_AREA as published        median 1.3047x truth, 0.9% within 10%
+        #     GIS_AREA * cos^2(latitude)   median 1.0001x truth, 92.2% within 2%
+        #     LEGAL_AREA parsed            median 0.9958x truth, 92.2% within 2%
+        #
+        # LEGAL_AREA is nearly as good and is a different measurement — the
+        # district's stated acreage rather than the geometry's — so correcting
+        # GIS_AREA keeps one source of truth instead of mixing two.
+        acres = g(rec, "GIS_AREA") or legal_acres(g(rec, "LEGAL_AREA"))
         from_geometry = False
         if not (isinstance(acres, (int, float)) and acres > 0.001):
             from_geometry = True
@@ -115,6 +133,9 @@ def convert(county: str, zip_path: str) -> str:
             acres = (stratmap_acres(county, float(acres))
                      if not from_geometry else round(float(acres), 3))
             row["parcel.gross_acres"] = acres
+        # Deferred until the centroid is known, below — the correction needs
+        # the parcel's own latitude, and in a Mercator file the record's
+        # coordinates are not degrees until normalise_lonlat has run.
         lv = g(rec, "LAND_VALUE")
         if isinstance(lv, (int, float)) and lv > 0:
             row["parcel.land_value"] = float(lv)
@@ -158,6 +179,10 @@ def convert(county: str, zip_path: str) -> str:
             if _lon is not None:
                 row["location.lon"] = round(_lon, 6)
                 row["location.lat"] = round(_lat, 6)
+                if mercator_src and not from_geometry and row.get("parcel.gross_acres"):
+                    row["parcel.gross_acres"] = round(
+                        row["parcel.gross_acres"]
+                        * math.cos(math.radians(_lat)) ** 2, 3)
         out[apn] = row
         n += 1
 

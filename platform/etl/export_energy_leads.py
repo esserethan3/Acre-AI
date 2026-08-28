@@ -284,8 +284,16 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
     for k, v in subs.items():
         if v.value is not None:
             props[f"e_{k}"] = v.value
-    return {"type": "Feature",
-            "geometry": {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]},
+    # THE REAL TRACT WHERE WE HAVE IT. rings_bulk recovered 1,340,301 parcel
+    # boundaries, and index.html already draws Polygon and Point from the same
+    # source — parcels-fill filters on geometry-type — so shapes cost no app
+    # change and show a buyer the 630-acre section rather than a dot on it.
+    # A centroid is a placeholder for a boundary; where the boundary exists,
+    # drawing the placeholder instead is throwing away the better answer.
+    rings = rec.get("rings")
+    geom = ({"type": "Polygon", "coordinates": rings} if rings
+            else {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]})
+    return {"type": "Feature", "geometry": geom,
             "properties": {k: v for k, v in props.items() if v is not None}}
 
 
@@ -295,7 +303,7 @@ def rank_key(sc: dict) -> float:
 
 
 def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
-                   mix: dict | None = None) -> dict:
+                   mix: dict | None = None, geometry: str | None = None) -> dict:
     return {
         "key": f"leads_energy_{county.lower()}",
         "county": county,
@@ -305,7 +313,7 @@ def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
         "count": count,
         "score_min": round(lo, 1),
         "score_max": round(hi, 1),
-        "geometry": "Point",
+        "geometry": geometry or "Point",
         "provisional": True,
         "note": ("Product #2: what is UNDER the parcel, not what can be built on it. "
                  "Five sub-scores — resource (plays, pay thickness, depth), proven "
@@ -383,10 +391,14 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
     for f in feats:
         a = f["properties"].get("angle")
         mix[a] = mix.get(a, 0) + 1
+    npoly = sum(1 for f in feats if f["geometry"]["type"] == "Polygon")
+    geom = ("Polygon" if npoly == len(feats) else
+            "Point" if npoly == 0 else "Mixed")
     print(f"  {county}: {len(feats):,} of {len(ranked):,} scored "
-          f"-> {os.path.basename(dest)}  (score {lo:.0f}–{hi:.0f})  "
+          f"-> {os.path.basename(dest)}  (score {lo:.0f}–{hi:.0f}, "
+          f"{npoly:,} with boundaries)  "
           + " ".join(f"{k}:{v}" for k, v in sorted(mix.items())))
-    return manifest_entry(county, len(feats), len(ranked), lo, hi, mix)
+    return manifest_entry(county, len(feats), len(ranked), lo, hi, mix, geom)
 
 
 def main() -> None:

@@ -1624,6 +1624,18 @@ check(eel.feature("A1", {"location.lon": None, "location.lat": None},
                   _es.score(_rec), 1) is None,
       "a parcel with no location is dropped rather than placed at null island")
 
+# THE REAL TRACT WHERE WE HAVE IT. rings_bulk recovered 1,340,301 boundaries and
+# index.html already draws Polygon and Point from one source, so a centroid is
+# only a placeholder for a boundary — drawing it anyway throws the better answer
+# away.
+check(_f["geometry"]["type"] == "Point", "no boundary falls back to the centroid")
+_sq = [[[-98.5, 30.2], [-98.4, 30.2], [-98.4, 30.3], [-98.5, 30.3], [-98.5, 30.2]]]
+_fp = eel.feature("A1", {**_rec, "rings": _sq}, _es.score({**_rec, "rings": _sq}), 1)
+check(_fp["geometry"]["type"] == "Polygon" and _fp["geometry"]["coordinates"] == _sq,
+      "a parcel WITH a boundary is drawn as the tract, not a dot on it")
+check(_fp["properties"]["angle"] == _f["properties"]["angle"],
+      "...and the geometry choice changes nothing about what the lead says")
+
 for probe in ("app/leads_energy_midland.geojson",):
     rc = subprocess.run(["git", "check-ignore", "-q", probe],
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode

@@ -238,12 +238,76 @@ def score_water(rec: dict) -> SubScore:
     # is not the same asset. Say so rather than let a name imply a yield.
     pens.append("aquifer extent only — no yield, quality or water-right claim")
     conf = attenuate(conf, 0.8)
-    # The other half of the water business is where produced water GOES.
-    # Disposal capacity is an RRC layer we have not pulled, so this score is
-    # supply-side only and must not read as the whole water picture.
-    pens.append("disposal capacity not pulled — supply side only")
-    conf = attenuate(conf, 0.85)
+    # The other half of the water business is where produced water GOES. A
+    # Permian well makes several barrels of water per barrel of oil, and
+    # trucking it far enough turns a good well marginal.
+    dw = rec.get("parcel.disposal_well_m")
+    if dw is not None:
+        drivers.append(f"disposal well {dw:,.0f} m away")
+        s += 12.0 if dw <= 3000 else 5.0
+        # DISTANCE IS NOT CAPACITY, and the layers cannot tell them apart: RRC
+        # publishes OBJECTID, API and a location for disposal wells and nothing
+        # about permitted volume or remaining headroom. A disposal well next
+        # door that is full is worth nothing.
+        pens.append("disposal distance only — no capacity or headroom published")
+        conf = attenuate(conf, 0.85)
+    elif rec.get("parcel.pipeline_checked_m"):
+        # The infra pass ran and found none in range: a measured absence.
+        s -= 10.0
+        pens.append("no disposal well within reach — produced water must be trucked")
+    else:
+        pens.append("disposal not pulled — supply side only")
+        conf = attenuate(conf, 0.85)
     return SubScore("water", clamp(s), drivers, pens, conf)
+
+
+def score_takeaway(rec: dict) -> SubScore:
+    """Can the product physically leave? Stranded gas is discounted gas.
+
+    The Permian has repeatedly flared and paid NEGATIVE Waha prices when
+    takeaway filled up, so distance to a gathering system is a real term in
+    what minerals are worth — and the binding commodity is gas. Crude moves by
+    truck at a price; gas essentially does not.
+
+    PROXIMITY IS NOT ACCESS. A pipeline crossing a parcel is not a right to put
+    molecules in it: capacity is contracted and gathering systems are dedicated
+    to acreage. Short distance is necessary, never sufficient — the same
+    asymmetry as road frontage and grid proximity.
+    """
+    checked = rec.get("parcel.pipeline_checked_m")
+    any_m = rec.get("parcel.pipeline_m")
+    gas_m = rec.get("parcel.gas_pipeline_m")
+    if any_m is None and checked is None:
+        return SubScore("takeaway", None, penalties=["no pipeline pass run"],
+                        confidence=0.5)
+    drivers, pens = [], []
+    s, conf = 45.0, 1.0
+    if gas_m is not None:
+        com = rec.get("parcel.gas_pipeline_commodity") or "gas"
+        drivers.append(f"{com.lower()} line {gas_m:,.0f} m away")
+        # A gathering line next door and one 10 km away are different projects.
+        s += 30.0 if gas_m <= 1000 else 20.0 if gas_m <= 4000 else 8.0
+    elif any_m is not None:
+        com = (rec.get("parcel.pipeline_commodity") or "pipeline").lower()
+        drivers.append(f"{com} line {any_m:,.0f} m away")
+        s += 8.0
+        pens.append("no GAS line within reach — gas would need a new gathering tie")
+    else:
+        # Searched and found nothing: a real finding about stranded acreage.
+        s -= 20.0
+        pens.append(f"no pipeline within {checked/1000:,.0f} km — takeaway would "
+                    f"have to be built")
+    d = rec.get("parcel.pipeline_diameter_in")
+    if isinstance(d, (int, float)) and d > 0:
+        # Diameter is a rough proxy for whether a line is a gathering stub or a
+        # trunk with room in it. Rough, and stated as such.
+        drivers.append(f"{d:g}\" nearest line")
+        if d < 6:
+            pens.append("small-diameter line — a gathering stub, not a trunk")
+            conf = attenuate(conf, 0.9)
+    pens.append("proximity only — capacity is contracted and not published here")
+    conf = attenuate(conf, 0.7)
+    return SubScore("takeaway", clamp(s), drivers, pens, conf)
 
 
 def score_liability(rec: dict) -> SubScore:
@@ -279,8 +343,10 @@ def score_liability(rec: dict) -> SubScore:
     return SubScore("liability", clamp(s), drivers, pens, conf)
 
 
-WEIGHTS = {"resource": 0.35, "proven": 0.20, "availability": 0.25,
-           "water": 0.10, "liability": 0.10}
+# Takeaway takes its 0.10 proportionally from the three that dominate, rather
+# than from water or liability, which were already the smallest voices.
+WEIGHTS = {"resource": 0.30, "proven": 0.18, "availability": 0.22,
+           "water": 0.10, "takeaway": 0.10, "liability": 0.10}
 
 
 def score(rec: dict) -> dict:
@@ -293,7 +359,7 @@ def score(rec: dict) -> dict:
     """
     subs = {"resource": score_resource(rec), "proven": score_proven(rec),
             "availability": score_availability(rec), "water": score_water(rec),
-            "liability": score_liability(rec)}
+            "takeaway": score_takeaway(rec), "liability": score_liability(rec)}
     live = {k: v for k, v in subs.items() if v.value is not None}
     if not live:
         return {"score": None, "band": None, "subscores": subs, "confidence": 0.0}

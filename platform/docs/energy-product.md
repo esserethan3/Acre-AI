@@ -99,10 +99,36 @@ mineral-buying business this is *the* problem, and the honest options are:
    which is automatable per county. Start with the 12 Eagle Ford counties, not
    all 81, and prove the path on a handful before anyone budgets for it.
 3. **Proxy it.** Where a parcel's CAD record shows a *separate mineral account*,
-   severance is implied. Coverage varies by county and it is a hint, not title —
-   but it is free and worth measuring before paying for anything.
+   severance is implied.
 
-Option 3 should be tested first. It is cheap and it may cover a useful fraction.
+**Option 3 was tested and it does not work from the free layers. Measured, so
+nobody has to spend on it twice.**
+
+Reeves County (Delaware Basin) publishes its own CAD feature service — the same
+True Automation schema as Gillespie's. Across all **23,501 records**:
+
+| probe | hits |
+|---|---:|
+| `legal_desc` contains MINERAL | **0** |
+| contains ROYALTY | **0** |
+| contains "MIN INT" | **0** |
+| contains OIL or GAS | **0** |
+
+The public GIS parcel layer is the **surface roll only**. Mineral accounts are
+taxable property in Texas and certainly exist in the appraisal system — but they
+carry no geometry, so they are never published to a *map* service. Looking for
+them there is looking in the one place they cannot be.
+
+What the CAD service *does* carry is the pointer: `Deed_Date`, `Volume`, `Page`
+and `Number` — the county clerk reference for the instrument that conveyed the
+surface. That is not severance, but it is the index entry a title search starts
+from, and it is free.
+
+So the live options reduce to **licence it** or **work the clerk records**, and
+the remaining cheap experiment is the CAD's public *search portal* (the
+`esearch.*` sites), which does expose mineral accounts because they are taxed.
+That is a per-county portal, not an API — expensive, and worth testing on one
+county before assuming it generalises.
 
 ## Scoring: what "profitable" decomposes into
 

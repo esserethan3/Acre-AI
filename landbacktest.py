@@ -492,6 +492,58 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     out.append(("energy: water never claims the disposal side it has not pulled",
                 any("disposal" in p.lower()
                     for p in permian["subscores"]["water"].penalties), ""))
+
+    # DISPOSAL IS THE OTHER HALF OF WATER. A Permian well makes several barrels
+    # of water per barrel of oil and trucking it far turns a good well marginal.
+    _INF = {"parcel.pipeline_checked_m": 25000.0}
+    wet = es.score({**MID, "parcel.aquifers": ["Pecos Valley"], "parcel.gcd": "NONE",
+                    **_INF, "parcel.disposal_well_m": 900.0})
+    dry = es.score({**MID, "parcel.aquifers": ["Pecos Valley"], "parcel.gcd": "NONE", **_INF})
+    out.append(("energy: a disposal well in reach outscores having to truck the water",
+                wet["subscores"]["water"].value > dry["subscores"]["water"].value,
+                f"{dry['subscores']['water'].value} -> {wet['subscores']['water'].value}"))
+    out.append(("energy: ...and never claims capacity, which no free layer publishes",
+                any("capacity" in p for p in wet["subscores"]["water"].penalties), ""))
+    out.append(("energy: no disposal in reach is a MEASURED finding, not a blank",
+                any("trucked" in p for p in dry["subscores"]["water"].penalties), ""))
+
+    # TAKEAWAY. Stranded gas is discounted gas, and the binding commodity is
+    # gas: crude moves by truck at a price, gas essentially does not.
+    out.append(("energy: with no pipeline pass, takeaway declines to score",
+                es.score(MID)["subscores"]["takeaway"].value is None, ""))
+    gas_close = es.score({**MID, **_INF, "parcel.pipeline_m": 800.0,
+                          "parcel.gas_pipeline_m": 800.0,
+                          "parcel.gas_pipeline_commodity": "NATURAL GAS"})
+    gas_far = es.score({**MID, **_INF, "parcel.pipeline_m": 800.0,
+                        "parcel.gas_pipeline_m": 12000.0,
+                        "parcel.gas_pipeline_commodity": "NATURAL GAS"})
+    crude_only = es.score({**MID, **_INF, "parcel.pipeline_m": 800.0,
+                           "parcel.pipeline_commodity": "CRUDE OIL"})
+    stranded = es.score({**MID, **_INF})
+    out.append(("energy: a gas line next door beats one 12 km away",
+                gas_close["subscores"]["takeaway"].value
+                > gas_far["subscores"]["takeaway"].value,
+                f"{gas_far['subscores']['takeaway'].value} -> "
+                f"{gas_close['subscores']['takeaway'].value}"))
+    out.append(("energy: a crude line is NOT a gas outlet, and says so",
+                crude_only["subscores"]["takeaway"].value
+                < gas_close["subscores"]["takeaway"].value
+                and any("GAS line" in p for p in crude_only["subscores"]["takeaway"].penalties),
+                f"{crude_only['subscores']['takeaway'].value} vs "
+                f"{gas_close['subscores']['takeaway'].value}"))
+    out.append(("energy: searched and no pipeline at all scores LOWEST, at full "
+                "confidence — stranded is a finding",
+                stranded["subscores"]["takeaway"].value
+                < crude_only["subscores"]["takeaway"].value,
+                f"{stranded['subscores']['takeaway'].value}"))
+    out.append(("energy: takeaway never reads proximity as contracted capacity",
+                any("capacity is contracted" in p
+                    for p in gas_close["subscores"]["takeaway"].penalties), ""))
+    out.append(("energy: the six weights still sum to one",
+                abs(sum(es.WEIGHTS.values()) - 1.0) < 1e-9,
+                f"{sum(es.WEIGHTS.values())}"))
+    out.append(("energy: every weight has a sub-score and every sub-score a weight",
+                set(es.WEIGHTS) == set(es.score(MID)["subscores"]), ""))
     return out
 
 

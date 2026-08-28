@@ -97,6 +97,16 @@ def main() -> None:
                 # a tool that finds nothing to do is DONE, not failed: a county
                 # with no contoured play legitimately has no thickness
                 ok = r.returncode == 0 or "nothing to measure" in (r.stdout + r.stderr)
+                # ...but exit 0 is not the same as PRODUCED SOMETHING. Karnes
+                # tagged 0 of 12,396 parcels with a play — it was still in Web
+                # Mercator at the time — exited 0, was recorded "ok", and the
+                # state file then blocked the re-run that would have fixed it
+                # once the coordinates were repaired. A step that finds nothing
+                # where nothing is implausible must not be cached as done.
+                if name == "plays" and re.search(r"\b0 of [\d,]+ parcels", r.stdout or ""):
+                    ok = False
+                    r = subprocess.CompletedProcess(r.args, 1, r.stdout,
+                                                    "tagged 0 parcels — not cached as done")
                 done[name] = "ok" if ok else "failed"
                 note = tail[-1][:88] if tail and tail[-1] else (r.stderr or "")[-88:]
             except subprocess.TimeoutExpired:

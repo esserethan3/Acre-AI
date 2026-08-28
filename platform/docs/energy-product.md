@@ -108,19 +108,22 @@ wrong door and the map service was the right one. For the energy product that is
 inverted — the map service cannot answer the question, and the bulk data must be
 acquired.
 
-**And there is a nearer blocker than production history: parcel boundaries.**
+**A nearer blocker than production history was parcel boundaries — now cleared.**
 The cheapest visible signature of a lapsed lease is *wells on the parcel, none of
 them active* — it needs no production data at all. It needs a **boundary**,
 because a well 300 m from a centroid may be on this parcel or the neighbour's.
-Boundaries have been pulled for **2 parcels statewide**, so that signal resolves
-**zero times across all 109 counties**.
+`bulk/rings_bulk.py` recovers boundaries from the StratMap shapefiles — one
+catalogue, one schema, rather than `geom_bulk`'s per-county services, of which
+two are registered and each new one is its own research job. It is selective:
+a boundary only changes an answer where a well is near enough to be arguably on
+the parcel, and the reach **scales with the parcel**, because a fixed 400 m
+radius would exclude exactly the large tracts a mineral buyer wants.
 
-The nearest available fact is a plugged or dry well within 400 m of the centroid
-— 396,037 parcels — and it is a **weaker claim**, carried as `NEAR-DEAD` rather
-than dressed up as a lapse. Running `bulk/geom_bulk.py` across the play counties
-is what converts it into the real finding, and it is a bigger lever than the
-production dump: it also unlocks *wells ON the parcel*, which is what separates
-a surface-use problem from a neighbour's well.
+108 of 109 counties, 1,340,301 boundaries. Collin is the exception and not for
+want of trying: its 211 MB archive truncates at 195–204 MB on every attempt.
+
+Recomputing wells-on-parcel afterwards costs **no network at all** — the wells
+are already cached per county — 16 minutes for 108 counties.
 
 ### The hard problem, named honestly
 
@@ -222,11 +225,35 @@ a mineral buyer sorts on is the acquisition thesis, and those are categorical.
 
 | angle | statewide | what it says |
 |---|---:|---|
-| `UNDRILLED` | 1,528,526 | searched, no well within 400 m — proven play, nobody drilled it |
-| `OFFSET` | 665,335 | live well within 400 m — proven, and very likely already held |
-| `NEAR-DEAD` | 396,037 | plugged or dry well within 400 m — someone drilled and stopped |
-| `ORPHAN` | 9,455 | operator gone; interest often stranded, plugging liability attached |
-| `LAPSED?` / `HELD` | **0** | needs a parcel boundary — see above |
+| `UNDRILLED` | 3,772,448 | searched, no well within 400 m — proven play, nobody drilled it |
+| `OFFSET` | 669,006 | live well within 400 m — proven, and very likely already held |
+| `NEAR-DEAD` | 489,356 | plugged or dry well within 400 m of the **centroid** — the neighbourhood's well until a boundary says whose it is |
+| `HELD` | 88,143 | active well **on** the parcel — a ROYALTY purchase, not a worse parcel |
+| `POOLED?` | 70,508 | dead wells on it, but a live well within 1,600 m holding the unit |
+| `ORPHAN` | 16,196 | operator gone; interest often stranded, plugging liability attached |
+| `LAPSED?` | **15,571** | dead wells on it and **no** live well within 1,600 m |
+
+`LAPSED?` and `HELD` were both zero when this was written, because both need a
+parcel boundary and boundaries existed for two parcels statewide. `rings_bulk`
+now carries **1,340,301** of them, recovered from StratMap rather than from 109
+separate county services.
+
+### The correction that stopped `LAPSED?` from being a lie
+
+Shipping "wells on it, none active" as a lapsed lease was wrong for nine
+parcels in ten, and only measurement caught it.
+
+Texas horizontals are drilled on **pooled units of 640–1,280 acres** — 1.6 to
+2.3 km across — and a single producer holds the lease over every tract in the
+unit. An operator who plugs the old vertical well and produces from a
+horizontal half a mile away leaves exactly the pattern, with the lease alive.
+
+Measured on 86,079 statewide parcels whose own wells are all dead: **82% have
+an active well within 1,600 m.** In Howard County — the most heavily drilled in
+the Permian — it is 99%: 440 of 443. So the wells pass records the distance to
+the nearest *live* well at **unit scale** rather than parcel scale, and the two
+cases are separate angles. Where that pass has not run, the weaker claim
+(`POOLED?`) is the one made: absent evidence is not evidence of a lapse.
 
 The export is **round-robin across angles**, not top-N by score: `UNDRILLED` is
 58.8% of the inventory *and* scores highest, so a straight sort would bury all

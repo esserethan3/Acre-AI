@@ -23,10 +23,36 @@ is revenue: frac-water sourcing and produced-water disposal are real businesses 
 the Permian. The overlays were checked and are **already statewide** — they return
 hits in Midland, Reeves, Karnes, Tarrant and Panola, not just the Hill Country.
 
-## Scope: 81 counties, measured
+It is a sleeper in a second way that cost real coverage. The engine reached for
+`over_trinity_or_edwards`, which exists to fire Travis's 5-acre well floor and is
+deliberately narrow — and it reads **False** over Ogallala, Pecos Valley, Carrizo
+and Gulf Coast, which is most of the Permian, all of the Eagle Ford and all of
+the Haynesville. Borrowing one engine's predicate for the other engine's question
+turned "we have not named the aquifer here" into "there is no water here".
+
+Product #2 now has its own fields: `parcel.aquifers` names them (Midland sits
+over **Edwards-Trinity and Ogallala** — two sources, and two is a supply option
+rather than a bigger number for the same water), and `parcel.gcd` names the
+district. `"NONE"` is a *measured* absence — outside every district, pumping is
+unregulated, which pays out — and is distinct from the field never being written.
+
+Two things water does **not** claim, both stated on the parcel rather than left
+to be assumed: an aquifer polygon says the formation is **present**, not that the
+water is fresh, plentiful or permitted at rate (much Permian groundwater is
+brackish, which suits frac and avoids competing for fresh supply, but is not the
+same asset); and **disposal capacity has not been pulled**, so the score is
+supply-side only.
+
+## Scope: 109 counties, measured
 
 `bulk/play_bulk.py` tags parcels against the EIA's own published play extents.
-81 Texas counties intersect a named play, covering **4,785,379 parcels**.
+**109 Texas counties** intersect a named play. Of the 5,121,228 parcels in them,
+**2,616,482 carry at least one play**; the rest sit inside a play county but
+outside the play's mapped extent, which is a real distinction and is kept.
+
+(The earlier figure of 81 counties / 4,785,379 parcels was taken before 51
+counties were repaired out of Web Mercator. Karnes — core Eagle Ford — was
+reporting no play at all at the time.)
 
 Membership is a **list**, never one label — the Permian is stacked, and that
 stacking is the value. Midland samples 100% Spraberry *and* 100% Wolfcamp-Midland.
@@ -82,6 +108,20 @@ wrong door and the map service was the right one. For the energy product that is
 inverted — the map service cannot answer the question, and the bulk data must be
 acquired.
 
+**And there is a nearer blocker than production history: parcel boundaries.**
+The cheapest visible signature of a lapsed lease is *wells on the parcel, none of
+them active* — it needs no production data at all. It needs a **boundary**,
+because a well 300 m from a centroid may be on this parcel or the neighbour's.
+Boundaries have been pulled for **2 parcels statewide**, so that signal resolves
+**zero times across all 109 counties**.
+
+The nearest available fact is a plugged or dry well within 400 m of the centroid
+— 396,037 parcels — and it is a **weaker claim**, carried as `NEAR-DEAD` rather
+than dressed up as a lapse. Running `bulk/geom_bulk.py` across the play counties
+is what converts it into the real finding, and it is a bigger lever than the
+production dump: it also unlocks *wells ON the parcel*, which is what separates
+a surface-use problem from a neighbour's well.
+
 ### The hard problem, named honestly
 
 > **Mineral severance is not available as free structured data anywhere in Texas.**
@@ -136,16 +176,70 @@ Deliberately NOT a single number. The engine's existing discipline applies — a
 bound, not a point estimate, and an unmeasured input reduces confidence rather
 than scoring as zero.
 
-- **Resource** — plays present × thickness × depth. Stacked pay is worth more
-  than a single bench.
-- **Proven** — offset well productivity nearby. Production data required.
-- **Availability** — is it leased, and does the lease look alive? Expired or
-  never-leased is the whole game.
-- **Water** — aquifer beneath, GCD rules, distance to disposal. An asset here.
-- **Takeaway** — pipeline proximity; stranded gas is discounted gas.
-- **Surface** — acreage, ownership concentration, existing pads.
-- **Liability** — orphan wells, cleanup sites, discharge permits (RRC layers
-  33–37). These *reduce* value and must be scored, not ignored.
+**Built** (`energyscore.py`, five sub-scores, weights in brackets):
+
+- **Resource** [0.35] — plays present × thickness × depth. Stacked pay is worth
+  more than a single bench. Thickness stays a *bracket*, because isopachs are
+  contour lines and a midpoint would launder a contour map into a measurement.
+- **Proven** [0.20] — offset wells and their status. Production history is not
+  licensed, so this says so on every parcel.
+- **Availability** [0.25] — visible encumbrance only. Severance is unknown and
+  reported as unknown; a high score here means *nothing visible holds it*.
+- **Water** [0.10] — named aquifers, groundwater district, PGMA. An asset here.
+- **Liability** [0.10] — orphan wells and inactive pads. These *reduce* value.
+
+**Not built**: Takeaway (pipeline proximity; stranded gas is discounted gas) and
+Surface (ownership concentration, existing pads). Both need layers not yet
+pulled, and neither is faked in the meantime.
+
+### Two things this got wrong, and what they cost
+
+**Nothing examined is not "nothing wrong".** The first cut scored a parcel with
+no data at all at **57.1**, because liability started at 75 ("no visible
+liability") and availability at 50. An unlooked-at tract ranked beside a checked
+one. Both now return `None` until something has actually looked.
+
+**Measuring more must not look like knowing less.** The composite chained
+`attenuate()` across the five sub-scores — a conjunction operator, documented for
+composing unknowns *inside* one claim, applied to a weighted **mean** of five. So
+every sub-score that resolved dragged confidence down: a Reeves tract went from
+two of five at 0.21 confidence to five of five at **0.15**. Ranked on the
+defensible lower bound, that sorts unexamined parcels *above* the ones we know
+most about. `landscore` already had the right shape — how much of the picture is
+missing, *plus* how shaky the parts we hold are, added rather than multiplied.
+The same tract now moves 0.31 → 0.68 and its band narrows from 66 points to 26.
+
+## The angle is the product
+
+Measured across 72,126 Midland parcels, the composite spans **52 to 60** — eight
+points for an entire county. That is not a bug: 35% of the weight is resource,
+and every parcel in a county sits over the same rock. **The rock is the county's;
+the angle is the parcel's.**
+
+So ranking on the number alone puts 400 indistinguishable tracts on a map. What
+a mineral buyer sorts on is the acquisition thesis, and those are categorical.
+`etl/export_energy_leads.py` carries one per parcel and ranks *within* it:
+
+| angle | statewide | what it says |
+|---|---:|---|
+| `UNDRILLED` | 1,528,526 | searched, no well within 400 m — proven play, nobody drilled it |
+| `OFFSET` | 665,335 | live well within 400 m — proven, and very likely already held |
+| `NEAR-DEAD` | 396,037 | plugged or dry well within 400 m — someone drilled and stopped |
+| `ORPHAN` | 9,455 | operator gone; interest often stranded, plugging liability attached |
+| `LAPSED?` / `HELD` | **0** | needs a parcel boundary — see above |
+
+The export is **round-robin across angles**, not top-N by score: `UNDRILLED` is
+58.8% of the inventory *and* scores highest, so a straight sort would bury all
+9,455 orphan-well parcels — the ones where the interest is most likely stranded.
+
+Ranking inside an angle uses the **low end of the band**, never the headline
+score. The band is widest exactly where least was measured, so ranking on the
+midpoint floats unexamined parcels to the top on the strength of what nobody
+checked. A solid 70 outranks a might-be-90-might-be-40.
+
+`water` exists in **both** engines and means opposite things — a constraint in
+product #1, an asset in product #2. Energy sub-scores therefore export prefixed
+`e_`, and the map swaps the whole bar set rather than merging them.
 
 ## Solar, which is a third scorer and not this one
 

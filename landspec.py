@@ -202,6 +202,20 @@ def recompute_readiness(county: dict) -> tuple[bool, list[str]]:
             if is_live_condition(prov, path):
                 continue      # -> stale_live_conditions(); starves ONE gate
             reasons.append(f"STALE::{path} ({age_days(prov)}d)")
+    # An EMPTY spec is not a verified spec. recompute_readiness derives
+    # readiness from the absence of blocking provenance, which is right for a
+    # county that has been researched and wrong for one that has not: a county
+    # with no rules has no blocking facts either, so it came back vacuously
+    # READY. That mislabelled 229 statewide counties as carrying a verified
+    # ordinance the moment the value screen started falling back to provisional
+    # entries — and it would have suppressed the map's own "rules not verified"
+    # caveat on every one of them.
+    #
+    # A county you cannot state a lot-size rule for is a county you cannot
+    # underwrite a subdivision in, whatever its provenance tree looks like.
+    if not (county.get("lot_size_rules") or []):
+        reasons.append("NO_LOT_SIZE_RULES::county has no researched ordinance")
+
     # a null lot-size minimum is disqualifying regardless of provenance wording
     for i, rule in enumerate(county.get("lot_size_rules", []) or []):
         mla = (rule.get("min_lot_acres") or {})
@@ -449,9 +463,21 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     out: list[GateResult] = []
 
     # --- universal: spec completeness -------------------------------------
+    # A county the caller has DELIBERATELY degraded to statutory floors is not
+    # an incomplete spec, it is a known-unresearched one being scored honestly
+    # and flagged provisional. Firing here would gate out every parcel in it —
+    # so a half-written spec would yield nothing while a county with no spec at
+    # all yields results, which is the inversion score_to_db.county_for exists
+    # to prevent. Readiness itself stays strict; only this gate defers.
     ready, why = recompute_readiness(county)
-    out.append(GateResult("SPEC_INCOMPLETE", ready,
-                          "" if ready else f"{len(why)} blocking issue(s)", curable=True))
+    if county.get("_provisional"):
+        out.append(GateResult("SPEC_INCOMPLETE", True,
+                              "statutory floors only — county rules unresearched",
+                              curable=True))
+    else:
+        out.append(GateResult("SPEC_INCOMPLETE", ready,
+                              "" if ready else f"{len(why)} blocking issue(s)",
+                              curable=True))
 
     # --- universal: GCD permit moratorium ---------------------------------
     # District-scoped when the parcel's district is actually known. A county

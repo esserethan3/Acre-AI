@@ -32,7 +32,12 @@ def provisional_county(name: str) -> dict:
     (statutory floors only). Bands come out wide — honestly."""
     return {"name": name, "fips": None, "groundwater_districts": [], "platting": {},
             "fiscal_surety": {}, "fee_incentive_structure": {}, "public_process": {},
-            "lot_size_rules": [], "etj_cities": []}
+            "lot_size_rules": [], "etj_cities": [],
+            # Says "the caller already knows this county is unresearched and
+            # has chosen statutory floors". Without it SPEC_INCOMPLETE fires on
+            # the very county the degrade path exists to keep scorable, which
+            # is the inversion this module's docstring warns about.
+            "_provisional": True}
 
 
 def degrade_county(entry: dict) -> dict:
@@ -47,6 +52,7 @@ def degrade_county(entry: dict) -> dict:
     underwriting path but would otherwise zero out the whole county in triage."""
     d = copy.deepcopy(entry)
     d["lot_size_rules"] = []                 # unverified -> fall back to the state floor
+    d["_provisional"] = True                 # see provisional_county
     for _path, prov in walk_provenance(d):
         if prov.get("severity") == "BLOCKING" and prov.get("status") == "UNVERIFIED":
             prov["severity"] = "ADVISORY"    # triage-only; the real spec is untouched

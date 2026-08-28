@@ -47,6 +47,10 @@ WELLS, ORPHANS = 1, 2
 PAGE = 1000                       # the service's own maxRecordCount
 CELL = 0.01                       # ~1.1 km index cell
 NEAR_M = 400.0                    # beyond this a well is the neighbourhood's, not the parcel's
+# The scale of a pooled drilling unit, not of a parcel. A 640-acre unit is
+# ~1.6 km on a side and a 1,280-acre unit ~2.3 km; one producing well anywhere
+# on it holds the lease over every tract in it.
+POOL_M = 1600.0
 _CA = "/root/.ccr/ca-bundle.crt"
 
 # A well that is still capable of producing, versus one that is finished with.
@@ -222,6 +226,22 @@ def main() -> None:
         # are still right (a stale distance is worse than none); what was
         # missing is the record that we looked, and how far.
         rec["parcel.wells_checked_m"] = NEAR_M
+        # A DEAD WELL ON THE PARCEL IS NOT A LAPSED LEASE IF A LIVE ONE IS ON
+        # THE UNIT. Texas horizontal wells are drilled on pooled units of
+        # 640-1,280 acres — 1.6 to 2.3 km across — and one well holds the whole
+        # unit by production. Measured on Karnes: of 654 parcels carrying only
+        # plugged wells, 62% have an ACTIVE well within 800 m and 89% within
+        # 1,600 m. Reading those as lapsed leases would be wrong for nine in
+        # ten. So the distance to the nearest LIVE well is its own field, at
+        # unit scale rather than parcel scale.
+        pooled = idx.near(lon, lat, POOL_M)
+        alive = [w for w in pooled if _live(w.get("GIS_SYMBOL_DESCRIPTION"))]
+        if alive:
+            rec["parcel.nearest_live_well_m"] = round(
+                min(_dist_m(lon, lat, w["x"], w["y"]) for w in alive), 1)
+        else:
+            rec.pop("parcel.nearest_live_well_m", None)
+        rec["parcel.live_well_checked_m"] = POOL_M
         close = idx.near(lon, lat, NEAR_M)
         if close:
             near += 1

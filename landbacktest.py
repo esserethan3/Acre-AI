@@ -332,6 +332,99 @@ BUCKET_RANGE = {
 BUCKET_ORDER = ["NO", "PASS", "LOOK", "CHASE"]
 
 
+def energy_checks() -> list[tuple[str, bool, str]]:
+    """energyscore is a SEPARATE engine — what is under the land, not what can
+    be built on it — and it inherits the discipline that was expensive to learn
+    in landscore. These pin the parts that would silently degrade first."""
+    import energyscore as es
+    out = []
+
+    MID = {"parcel.plays": ["Spraberry", "Wolfcamp - Midland"],
+           "parcel.play_thickness_ft": {
+               "Spraberry": {"lo": 325.0, "hi": 350.0, "nearest": 325.0, "confident": True},
+               "Wolfcamp - Midland": {"lo": 400.0, "hi": 500.0, "nearest": 400.0, "confident": True}},
+           "parcel.play_depth_ft": {
+               "Spraberry": {"lo": -4800.0, "hi": -4600.0, "nearest": -4600.0, "confident": True},
+               "Wolfcamp - Midland": {"lo": -6250.0, "hi": -6000.0, "nearest": -6000.0, "confident": True}}}
+
+    # NOTHING MEASURED IS NOT AVERAGE. The first cut returned 57.1 for a parcel
+    # with no data at all, because liability started at 75 ("no visible
+    # liability") and availability at 50, so an unlooked-at tract ranked beside
+    # a checked one.
+    bare = es.score({"parcel.plays": []})
+    out.append(("energy: a parcel with nothing measured scores None, not a middling number",
+                bare["score"] is None, str(bare["score"])))
+    out.append(("energy: ...and every sub-score says so individually",
+                all(v.value is None for v in bare["subscores"].values()), ""))
+
+    # STACKING IS THE THESIS: two benches beat one.
+    one = es.score({"parcel.plays": ["Spraberry"],
+                    "parcel.play_thickness_ft": {k: v for k, v in
+                                                 MID["parcel.play_thickness_ft"].items()
+                                                 if k == "Spraberry"},
+                    "parcel.play_depth_ft": {k: v for k, v in
+                                             MID["parcel.play_depth_ft"].items()
+                                             if k == "Spraberry"}})
+    two = es.score(MID)
+    out.append(("energy: stacked pay outscores a single bench",
+                two["subscores"]["resource"].value > one["subscores"]["resource"].value,
+                f"{one['subscores']['resource'].value} -> {two['subscores']['resource'].value}"))
+
+    # AN UNCONTOURED PLAY IS A PUBLISHING GAP, NOT THIN ROCK.
+    barnett = es.score({"parcel.plays": ["Barnett"]})
+    r = barnett["subscores"]["resource"]
+    out.append(("energy: an uncontoured play reduces confidence and says WHY, "
+                "rather than scoring as thin",
+                r.confidence < 1.0 and any("no isopach" in p for p in r.penalties),
+                f"conf {r.confidence:.2f}"))
+
+    # LIABILITY IS SCORED, NOT IGNORED.
+    clean = es.score({**MID, "parcel.wells_on_site": 0, "parcel.nearest_well_m": 900.0})
+    orph = es.score({**MID, "parcel.wells_on_site": 0, "parcel.nearest_well_m": 900.0,
+                     "parcel.orphan_well_near": True})
+    out.append(("energy: an orphan well cuts the liability score",
+                orph["subscores"]["liability"].value < clean["subscores"]["liability"].value,
+                f"{clean['subscores']['liability'].value} -> {orph['subscores']['liability'].value}"))
+
+    # AN ACTIVE WELL MEANS SOMEONE ALREADY HOLDS IT.
+    leased = es.score({**MID, "parcel.wells_on_site": 2, "parcel.wells_live_on_site": 2,
+                       "parcel.nearest_well_m": 100.0})
+    lapsed = es.score({**MID, "parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0,
+                       "parcel.nearest_well_m": 100.0})
+    out.append(("energy: active wells score LOWER on availability than dead ones",
+                leased["subscores"]["availability"].value
+                < lapsed["subscores"]["availability"].value,
+                f"{leased['subscores']['availability'].value} vs "
+                f"{lapsed['subscores']['availability'].value}"))
+
+    # THE WATER INVERSION, which is the whole reason this is a separate engine.
+    # In landscore a groundwater district is a constraint; here it is a
+    # regulator standing between you and revenue, so NO district scores higher.
+    nod = es.score({**MID, "parcel.gcd": "NONE", "parcel.over_trinity_or_edwards": True})
+    withd = es.score({**MID, "parcel.gcd": "SOME DISTRICT",
+                      "parcel.over_trinity_or_edwards": True})
+    out.append(("energy: water is an ASSET here — no district outscores a regulated one",
+                nod["subscores"]["water"].value > withd["subscores"]["water"].value,
+                f"{withd['subscores']['water'].value} -> {nod['subscores']['water'].value}"))
+
+    # SEVERANCE IS NEVER CLAIMED.
+    out.append(("energy: availability always states that severance is unknown",
+                any("severance" in p.lower()
+                    for p in leased["subscores"]["availability"].penalties), ""))
+
+    # CONFIDENCE MUST MOVE THE BAND.
+    thin = es.score(MID)
+    full = es.score({**MID, "parcel.wells_on_site": 1, "parcel.wells_live_on_site": 0,
+                     "parcel.nearest_well_m": 180.0, "parcel.gcd": "NONE",
+                     "parcel.over_trinity_or_edwards": True})
+    tw = thin["band"][1] - thin["band"][0]
+    fw = full["band"][1] - full["band"][0]
+    out.append(("energy: more measured inputs narrow the band",
+                fw < tw and full["confidence"] > thin["confidence"],
+                f"width {tw:.1f} -> {fw:.1f}, conf {thin['confidence']} -> {full['confidence']}"))
+    return out
+
+
 def overlay_checks() -> list[tuple[str, bool, str]]:
     """The jurisdiction overlays and the gate refinement they enable."""
     import landspec as ls
@@ -806,7 +899,8 @@ def main():
     print("=" * 66)
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
-    checks = consistency_checks() + freshness_checks() + overlay_checks() + parser_fixture_checks() + yield_mechanics_checks()
+    checks = (consistency_checks() + freshness_checks() + overlay_checks()
+              + parser_fixture_checks() + yield_mechanics_checks() + energy_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

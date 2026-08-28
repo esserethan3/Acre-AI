@@ -33,6 +33,12 @@
   .badge.prov{background:#F6EBD5;color:#7A5B12;border:1px solid #E2C98E}
   .badge.spec{background:#E4EFEA;color:#1F5560;border:1px solid #A9CCBF}
   .badge.deep{background:#E7EDF0;color:#2A4A57;border:1px solid #AFC4CD;margin-left:4px}
+  /* Product #2's acquisition angle. It sits beside the score because within
+     one county the score moves about eight points and the angle is the part
+     that differs — the rock is the county's, the angle is the parcel's. */
+  .ang{display:inline-block;margin-left:7px;font-size:9.5px;font-weight:700;
+       letter-spacing:.07em;padding:2px 6px;border-radius:3px;vertical-align:2px;
+       background:#F3E4DC;color:#7A3B1B;border:1px solid #DFBCA6}
   label{display:block;margin-top:11px;font-size:10px;letter-spacing:.07em;
         text-transform:uppercase;color:var(--muted);font-weight:600}
   select,input[type=range]{width:100%;margin-top:4px;font:inherit}
@@ -128,6 +134,8 @@
 
 <script>
 const SUBS = ['water','physical','entitlement','financial','location','acquisition'];
+/* Product #2's engine. Deliberately a separate list — see the popup bars. */
+const ESUBS = ['resource','proven','availability','water','liability'];
 const el = id => document.getElementById(id);
 const money = n => n==null ? '—' : '$' + Number(n).toLocaleString();
 
@@ -238,13 +246,20 @@ function center(geom) {
 function openPopup(lngLat, p) {
   if (popup) popup.remove();
   const row = (k, v) => v == null || v === '' ? '' : `<tr><td>${k}</td><td>${v}</td></tr>`;
+  /* Two engines, two sub-score sets, and they must never share a bar. `water`
+     exists in both and means opposite things — a constraint in the land engine,
+     an asset in the energy one — so the energy keys are prefixed e_ at export
+     and picked up separately here. */
+  const ekeys = ESUBS.filter(s => typeof p['e_' + s] === 'number');
   const hasSubs = SUBS.some(s => typeof p[s] === 'number');
-  const bars = !hasSubs ? '' : '<div class="bars">' + SUBS.map(s => {
-    const v = p[s];
+  const barsFor = (keys, get) => '<div class="bars">' + keys.map(s => {
+    const v = get(s);
     return `<div class="bar"><span>${s.slice(0,4)}</span>
       <span class="track"><span class="fill" style="width:${v==null?0:v}%"></span></span>
       <span class="v">${v ?? '—'}</span></div>`;
   }).join('') + '</div>';
+  const bars = ekeys.length ? barsFor(ekeys, s => p['e_' + s])
+             : !hasSubs ? '' : barsFor(SUBS, s => p[s]);
 
   popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(lngLat).setHTML(`
     <div class="pop">
@@ -255,9 +270,13 @@ function openPopup(lngLat, p) {
            failed. Name the parcel instead: its subdivision, else its APN. */
         : (p.discount ? (p.legal || p.apn || 'lead') : 'owner unknown'))}</h3>
       <div><span class="big">${p.score ?? '—'}</span><span class="k">/100${
-        p.band_lo != null ? ` · band ${p.band_lo}–${p.band_hi}` : ''}</span></div>
+        p.band_lo != null ? ` · band ${p.band_lo}–${p.band_hi}` : ''}</span>${
+        p.angle ? `<span class="ang">${p.angle}</span>` : ''}</div>
       <table>
         ${row('acres', p.acres)}
+        ${row('why', p.why)}
+        ${row('pay', p.pay)}
+        ${row('aquifer', p.aquifer)}
         ${row('vs neighborhood', p.discount)}
         ${row('area', p.area_rank)}
         ${row('the play', p.play)}
@@ -276,6 +295,7 @@ function openPopup(lngLat, p) {
         ${row('lots by right', p.lots != null && p.lots >= 2 ? `${p.lots} @ ${p.basis_per_lot != null ? money(p.basis_per_lot) + '/lot' : '—'}` : null)}
         ${row('comps', p.comps)}
         ${row('flags', p.flags)}
+        ${row('confidence', p.confidence)}
         ${row('assessed $/ac', p.vpa != null ? money(p.vpa) + '/ac' : null)}
         ${row('CAD land value', p.land_val != null ? money(p.land_val) : null)}
         ${row('water frontage', p.frontage_ft > 0 ? Math.round(p.frontage_ft) + ' ft' : null)}

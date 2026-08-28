@@ -1472,6 +1472,108 @@ for probe in ("app/leads.json", "app/leads_testville.geojson"):
     check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")
 
 print()
+print("energy leads export (product #2)")
+
+import export_energy_leads as eel                                      # noqa: E402
+
+# THE ANGLE TAXONOMY. Most specific claim wins, and the two that need a parcel
+# boundary must resolve only when one exists — inferring "wells on the parcel"
+# from a centroid distance is the exact mistake this product cannot make.
+check(eel.angle({"parcel.orphan_well_near": True, "parcel.wells_checked_m": 400.0})
+      == "ORPHAN", "an orphan well outranks every other angle")
+check(eel.angle({"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0}) == "LAPSED?",
+      "wells on the parcel with none active reads as a possible lapsed lease")
+check(eel.angle({"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 2}) == "HELD",
+      "...and an active one reads as held")
+check(eel.angle({"parcel.wells_checked_m": 400.0, "parcel.nearest_well_m": 120.0,
+                 "parcel.nearest_well_status": "PLUGGED OIL WELL"}) == "NEAR-DEAD",
+      "a plugged well nearby is NEAR-DEAD, which is a weaker claim than LAPSED")
+check(eel.angle({"parcel.wells_checked_m": 400.0, "parcel.nearest_well_m": 120.0,
+                 "parcel.nearest_well_status": "OIL WELL"}) == "OFFSET",
+      "a live well nearby is OFFSET")
+check(eel.angle({"parcel.wells_checked_m": 400.0}) == "UNDRILLED",
+      "searched with nothing in range is UNDRILLED — a finding, not a blank")
+check(eel.angle({}) is None,
+      "a parcel nothing has looked at gets NO angle, so it is never exported "
+      "as a lead")
+check(eel.angle({"parcel.nearest_well_m": 120.0,
+                 "parcel.nearest_well_status": "OIL WELL"}) == "OFFSET",
+      "a well in range still classifies even before the searched marker existed")
+
+# STRATIFICATION. UNDRILLED is 58.8% of the play inventory and scores highest,
+# so a straight top-N returns it almost exclusively and the 9,455 orphan-well
+# parcels — the ones with a stranded interest — never reach the map at all.
+_rows = ([(90 - i, f"U{i}", {}, {}, "UNDRILLED") for i in range(50)]
+         + [(40 - i, f"O{i}", {}, {}, "ORPHAN") for i in range(3)])
+_top = eel.stratify(_rows, 10)
+_mix = {a for *_, a in _top}
+check(_mix == {"UNDRILLED", "ORPHAN"},
+      "every angle reaches the export, though one scores higher and is 17x commoner")
+check([r[1] for r in _top if r[4] == "ORPHAN"] == ["O0", "O1", "O2"],
+      "ranking is preserved INSIDE an angle — only the interleaving is round-robin")
+check(len(eel.stratify(_rows, 500)) == len(_rows),
+      "asking for more than exists returns everything, without repeating any")
+check(len(eel.stratify([], 10)) == 0, "nothing to rank returns nothing")
+
+# RANKED ON THE DEFENSIBLE END. The band is widest where least was measured, so
+# ranking on the midpoint floats unexamined parcels up on the strength of what
+# nobody checked.
+check(eel.rank_key({"score": 70.0, "band": (65.0, 75.0)})
+      > eel.rank_key({"score": 75.0, "band": (40.0, 100.0)}),
+      "a solid 70 outranks a might-be-90-might-be-40")
+
+# THICKNESS STAYS A BRACKET.
+_th = {"parcel.play_thickness_ft": {
+    "Spraberry": {"lo": 325.0, "hi": 350.0, "confident": True},
+    "Wolfcamp": {"lo": 400.0, "hi": 500.0, "confident": True}}}
+check(eel._thickness(_th) == "725–850 ft across 2 bench(es)",
+      "stacked pay sums as a bracket, never collapsed to one number")
+_open = {"parcel.play_thickness_ft": {
+    "Spraberry": {"lo": 325.0, "hi": 350.0, "confident": False}}}
+check("at least" in (eel._thickness(_open) or ""),
+      "an open-ended bracket says so — one contour in range is a floor, not a range")
+check(eel._thickness({}) is None, "no isopach makes no thickness claim at all")
+
+# THE WELLS ROW, most specific fact first, and a measured absence stated.
+check("no well within 400 m" in (eel._wells_line({"parcel.wells_checked_m": 400.0}) or ""),
+      "searched-and-empty is written out, because blank is what 'never looked' looks like")
+check(eel._wells_line({}) is None, "never searched says nothing at all")
+check("2 well(s) on the parcel" in
+      (eel._wells_line({"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0,
+                        "parcel.nearest_well_m": 50.0}) or ""),
+      "a well ON the parcel outranks one merely near it")
+check("minerals" in (eel._wells_line({"parcel.wells_checked_m": 400.0}) or ""),
+      "the wells row never lets itself be read as a minerals answer")
+
+# THE FEATURE. Severance is disclaimed on EVERY parcel, not once in a legend.
+_rec = {"location.lon": -102.1, "location.lat": 32.0, "parcel.gross_acres": 150.6,
+        "parcel.plays": ["Spraberry"], "parcel.wells_checked_m": 400.0,
+        "parcel.aquifers": ["Pecos Valley"], "parcel.gcd": "NONE"}
+import energyscore as _es                                              # noqa: E402
+_f = eel.feature("A1", _rec, _es.score(_rec), 1)
+_p = _f["properties"]
+check("severance" in _p["flags"].lower(), "every feature states severance is unknown")
+check(_p["angle"] == "UNDRILLED" and _p["why"], "the feature carries its angle and why")
+check("no yield" in _p["aquifer"],
+      "an aquifer name never implies a yield or a water right")
+check(all(k.startswith("e_") for k in _p if k in
+          ("e_resource", "e_proven", "e_availability", "e_water", "e_liability"))
+      and not any(k in _p for k in
+                  ("resource", "proven", "availability", "liability")),
+      "energy sub-scores are prefixed so the map cannot paint them with the "
+      "land engine's meanings — `water` is a constraint there and an asset here")
+check("water" not in _p or _p.get("water") is None,
+      "...and the bare key `water` never appears on an energy feature")
+check(eel.feature("A1", {"location.lon": None, "location.lat": None},
+                  _es.score(_rec), 1) is None,
+      "a parcel with no location is dropped rather than placed at null island")
+
+for probe in ("app/leads_energy_midland.geojson",):
+    rc = subprocess.run(["git", "check-ignore", "-q", probe],
+                        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
+    check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

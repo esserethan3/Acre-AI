@@ -165,6 +165,32 @@ _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "2.9 km to nearest mapped road",
               "not confirmed for 36d"]
 
+# Product #2's popup, which shares the renderer and almost none of the fields.
+# The energy sub-scores are prefixed e_ at export precisely so they cannot be
+# painted with the land engine's meanings — `water` is a constraint in one and
+# an asset in the other — and that separation is only real if something checks
+# that the right bars appear.
+_ENERGY_LEAD = {
+    "rank": 1, "angle": "NEAR-DEAD", "score": 58.4, "band_lo": 46.2, "band_hi": 70.6,
+    "apn": "SMOKE-E1", "acres": 150.64, "play": "Spraberry, Wolfcamp - Midland",
+    "pay": "800–925 ft across 2 bench(es)",
+    "why": "a plugged or dry well within 400 m of the centroid — someone drilled "
+           "here and stopped. NOT a lapsed-lease finding",
+    "wells": "plugged oil well 120 m away — surface facts, not a minerals answer",
+    "aquifer": "Pecos Valley — extent only, no yield or water-right claim",
+    "district": "Reeves County Groundwater Conservation District — permit required to pump",
+    "land_val": 89920, "legal": "SEC: 10, BLK: 37-T5S",
+    "confidence": "72% — scored on 4 of 5: resource, proven, availability, liability",
+    "flags": "mineral severance UNKNOWN — no free layer carries it",
+    "e_resource": 69.6, "e_proven": 41.0, "e_availability": 50.0, "e_liability": 75.0,
+}
+_ENERGY_MUST_SHOW = ["NEAR-DEAD", "800–925 ft", "Spraberry", "SMOKE-E1",
+                     "NOT a lapsed-lease finding", "Pecos Valley",
+                     "permit required to pump", "plugged oil well 120 m",
+                     "severance UNKNOWN", "scored on 4 of 5",
+                     # the energy bars, by their four-letter labels
+                     "reso", "prov", "avai", "liab"]
+
 
 def _popup_checks(chrome: str) -> None:
     """Render real popups over CDP. Skips (loudly) without a node runtime."""
@@ -234,6 +260,20 @@ def _popup_checks(chrome: str) -> None:
                          "); return document.querySelector('.pop h3').innerText; })()")
             check(bool(head) and "OAK HILLS" in head and "UNKNOWN" not in head,
                   f"a lead's heading names the parcel, not 'owner unknown' ({head})")
+
+            ebody, eerr = ev("(() => { openPopup([-102.1,32.0], " + json.dumps(_ENERGY_LEAD) +
+                             "); const e = document.querySelector('.maplibregl-popup-content');"
+                             " return e ? e.innerText.replace(/\\s+/g,' ') : 'NO POPUP'; })()")
+            check(ebody is not None and ebody != "NO POPUP",
+                  f"the energy popup renders{'' if ebody else f' — {eerr}'}")
+            for token in _ENERGY_MUST_SHOW:
+                check(bool(ebody) and token in ebody, f"energy popup shows {token!r}")
+            # The two engines' sub-scores must not appear together: `water`
+            # means opposite things in each, and a bar labelled "wate" next to
+            # "reso" would be the land engine's number under the energy one's
+            # heading. The energy set replaces, never joins.
+            check(bool(ebody) and "phys" not in ebody and "enti" not in ebody,
+                  "the energy popup shows NO land-engine sub-score bars")
     finally:
         if proc:
             proc.terminate()

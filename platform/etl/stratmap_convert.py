@@ -45,6 +45,19 @@ def convert(county: str, zip_path: str) -> str:
     names = [f[0] for f in r.fields[1:]]
     ix = {n: i for i, n in enumerate(names)}
 
+    # Read the projection rather than inferring it per record: the coordinate
+    # range test that normalise_lonlat uses is right for coordinates, but the
+    # ACREAGE field has to be chosen once for the whole file, before any
+    # geometry is read.
+    try:
+        prj = next((n for n in z.namelist() if n.endswith(".prj")), None)
+        mercator_src = bool(prj) and "Mercator" in z.read(prj).decode("utf-8", "replace")
+    except Exception:
+        mercator_src = False
+    if mercator_src:
+        print(f"  {county}: source is Web Mercator — using LEGAL_AREA, "
+              f"since GIS_AREA is planar and overstates ground acreage")
+
     def g(rec, field):
         i = ix.get(field)
         v = rec[i] if i is not None else None
@@ -58,7 +71,21 @@ def convert(county: str, zip_path: str) -> str:
             continue
         row = {"_owner": g(rec, "OWNER_NAME"), "_situs": g(rec, "SITUS_ADDR"),
                "_legal": g(rec, "LEGAL_DESC")}
-        acres = g(rec, "GIS_AREA") or g(rec, "LEGAL_AREA")
+        # GIS_AREA IS PLANAR, AND IN 51 COUNTIES THE PLANE IS WEB MERCATOR.
+        # Mercator's area scale factor is exactly 1/cos²(latitude), so a field
+        # measured in it overstates ground acreage by 30% at the Rio Grande and
+        # 53% in the Panhandle. Measured on Karnes: GIS_AREA equals the
+        # Mercator planar shoelace to within 0.02%, and exceeds LEGAL_AREA by
+        # 1.3047 where 1/cos²(28.671°) is 1.2990.
+        #
+        # LEGAL_AREA is the appraisal district's stated acreage and carries no
+        # projection at all, so where the source is Mercator it is the better
+        # field — not because it is more precise, but because it is not wrong
+        # by a factor that varies with how far north the parcel sits.
+        if mercator_src:
+            acres = g(rec, "LEGAL_AREA") or None
+        else:
+            acres = g(rec, "GIS_AREA") or g(rec, "LEGAL_AREA")
         from_geometry = False
         if not (isinstance(acres, (int, float)) and acres > 0.001):
             from_geometry = True

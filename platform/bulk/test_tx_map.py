@@ -645,6 +645,34 @@ check(not _offenders,
       f"no bulk tool rewrites a county file with a plain truncating open{_offenders or ''}")
 
 print()
+print("acreage: the Web Mercator area factor")
+
+import acreage_audit as _aa                                        # noqa: E402
+
+# StratMap's GIS_AREA is a PLANAR area and for 51 counties the plane is Web
+# Mercator, whose area scale is exactly 1/cos^2(lat). Measured on Karnes:
+# GIS_AREA matches the Mercator planar shoelace to 0.02% and exceeds LEGAL_AREA
+# by 1.3047 against a predicted 1.2990.
+check(abs(_aa.mercator_factor(0.0) - 1.0) < 1e-9,
+      "no inflation at the equator, where Mercator is true to scale")
+check(abs(_aa.mercator_factor(28.671) - 1.2990) < 0.001,
+      "1.299x at Karnes's latitude — the ratio measured against its own shapefile")
+check(_aa.mercator_factor(36.0) > _aa.mercator_factor(26.0),
+      "the error GROWS with latitude, so a single constant cannot correct it")
+check(abs(_aa.mercator_factor(36.06) - 1.530) < 0.002,
+      "1.53x in the Panhandle — half again the true ground acreage")
+
+# ONE-SIDED ON PURPOSE. Matching the predicted factor within a tolerance sounds
+# tighter and is strictly worse: Karnes, the county proven Mercator against its
+# own shapefile, measures 1.647 against a predicted 1.301 because a second
+# defect stacks on top. A two-sided window rejected exactly the county the
+# whole finding rests on.
+_k = _aa.mercator_factor(28.671)
+check(1.647 >= _k * 0.9, "a county inflated BEYOND the projection factor still flags")
+check(not (0.918 >= _k * 0.9), "a healthy county (Travis, 0.918) does not flag")
+check(1.30 >= _k * 0.9, "a county inflated by exactly the factor flags")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

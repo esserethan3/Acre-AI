@@ -40,6 +40,23 @@ holding the full acreage.
 So this is an ALARM, not a verdict. A flagged county needs its own acreage
 checked against the district's own records before anything is concluded, which
 is the line the report prints.
+
+SECOND SECTION: THE GAP THIS TOOL NAMED AND THEN FELL INTO. The paragraph above
+says "a subtler error, or one that scales everything by 1.4, will pass". One
+did, in 48 counties.
+
+StratMap's GIS_AREA is a PLANAR area, and for 51 counties the plane is Web
+Mercator, whose area scale factor is exactly 1/cos²(latitude) — 1.30 at the Rio
+Grande, 1.53 in the Panhandle. Measured on Karnes: GIS_AREA matches the Mercator
+planar shoelace to 0.02% and exceeds LEGAL_AREA by 1.3047, against a predicted
+1.2990. It slipped through here for two reasons, both fixable and both fixed:
+the bounding box is a loose reference (it overstates a real county, so a 1.3x
+inflation still lands under 2.0), and a threshold cannot recognise a signature.
+
+So the second section compares against the county's ACTUAL polygon and tests for
+that specific ratio. A scale error with a known cause has a known size, and
+checking for the number you predict is far stronger than checking for a number
+that seems too big.
 """
 
 from __future__ import annotations
@@ -58,6 +75,86 @@ def bbox_acres(lats: list[float], lons: list[float]) -> float:
     h = (max(lats) - min(lats)) * 110540.0
     w = (max(lons) - min(lons)) * 111320.0 * math.cos(math.radians(mlat))
     return (h * w) / SQM_PER_ACRE
+
+
+def county_acres() -> dict[str, tuple[float, float]]:
+    """True area and a representative latitude per county, from the built map.
+
+    Real polygons rather than bounding boxes. A box overstates every county —
+    that is what makes it safe as a loose alarm and useless as a measurement.
+    """
+    p = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
+    if not os.path.exists(p):
+        return {}
+    sys.path.insert(0, ROOT)
+    from landingest import _ring_area_m2                          # noqa: E402
+    out = {}
+    with open(p, encoding="utf-8") as fh:
+        for f in json.load(fh)["features"]:
+            g = f["geometry"]
+            polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            lat, m2 = None, 0.0
+            for rings in polys:
+                if lat is None:
+                    lat = rings[0][0][1]
+                m2 += _ring_area_m2([[list(pt) for pt in r] for r in rings], lat)
+            if lat is not None:
+                out[f["properties"]["name"]] = (m2 / SQM_PER_ACRE, lat)
+    return out
+
+
+def mercator_factor(lat: float) -> float:
+    """Web Mercator's area scale factor at a latitude. Exactly 1/cos²."""
+    return 1.0 / (math.cos(math.radians(lat)) ** 2)
+
+
+def projection_check(path: str, ref: dict) -> dict | None:
+    """Does this county's acreage carry the Web Mercator area inflation?
+
+    Parcels that individually exceed their whole county are dropped first —
+    22 such records exist statewide, and a single one claiming 10.2 million
+    acres swamps a county sum and hides the systematic error underneath it.
+    """
+    name = os.path.basename(path)[:-5]
+    if name not in ref:
+        return None
+    area, lat = ref[name]
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:
+        return None
+    tot, dropped = 0.0, 0
+    for r in d.values():
+        if not isinstance(r, dict):
+            continue
+        a = r.get("parcel.gross_acres")
+        if not isinstance(a, (int, float)):
+            continue
+        if a > area:                    # a parcel cannot exceed its county
+            dropped += 1
+            continue
+        tot += a
+    if not tot:
+        return None
+    k = mercator_factor(lat)
+    ratio = tot / area
+    # A ONE-SIDED TEST, and the first cut got this wrong in an instructive way.
+    #
+    # Matching the predicted factor within a tolerance sounds tighter and is
+    # strictly worse: Karnes, the county PROVEN Mercator against its own
+    # shapefile, measures 1.647 against a predicted 1.301 and a two-sided
+    # window rejected it. Mercator inflation is a FLOOR on the excess, not an
+    # equality — other defects stack on top of it, and the counties carrying
+    # two defects are the ones most worth looking at.
+    #
+    # So this reports "excess at least as large as the projection would
+    # explain" and refuses to name the cause. The ratio genuinely cannot
+    # separate a planar area field from overlapping mineral records; the .prj
+    # can, in a few KB, and stratmap_convert now reads it. This is a pointer to
+    # which counties to re-convert, never a diagnosis.
+    return {"county": name, "ratio": ratio, "predicted": k, "lat": lat,
+            "dropped": dropped, "flagged": ratio >= k * 0.9}
 
 
 def audit_county(path: str) -> dict | None:
@@ -118,6 +215,42 @@ def main() -> None:
         print("check one against the county's own CAD acreage before trusting it")
     else:
         print("\nno county claims more acreage than it could physically hold")
+
+    # ---- second section: the projection signature -------------------------
+    ref = county_acres()
+    if not ref:
+        print("\ncounty polygons not built — run bulk/build_tx_map.py to enable "
+              "the projection check")
+    else:
+        pcs = [x for x in (projection_check(p, ref) for p in
+                           sorted(glob.glob(os.path.join(args.cad_dir, "*.json")))
+                           if os.path.basename(p).count(".") == 1) if x]
+        merc = [x for x in pcs if x["flagged"]]
+        drop = sum(x["dropped"] for x in pcs)
+        print(f"\n--- projection check ({len(pcs)} counties against real polygons) ---")
+        if drop:
+            print(f"{drop} parcel(s) claim more acreage than their entire county "
+                  f"and were excluded from the sums; they are their own defect")
+        if merc:
+            merc.sort(key=lambda x: -x["ratio"])
+            print(f"\n{len(merc)} county(ies) claim at least as much excess acreage "
+                  f"as a Web Mercator area field would explain.\nGIS_AREA is planar "
+                  f"and Mercator's area scale is 1/cos^2(lat) — but overlapping\n"
+                  f"records inflate the same way, so this says WHICH COUNTIES TO "
+                  f"CHECK, not why:\n")
+            print(f"{'county':<16}{'lat':>7}{'measured':>10}{'mercator alone':>16}")
+            for x in merc[:12]:
+                print(f"{x['county']:<16}{x['lat']:>7.2f}{x['ratio']:>10.3f}"
+                      f"{x['predicted']:>16.3f}")
+            if len(merc) > 12:
+                print(f"  ... and {len(merc)-12} more")
+            print("\nThe .prj settles the projection question in a few KB and the "
+                  "ratio never will.\nstratmap_convert now reads it and takes "
+                  "LEGAL_AREA where the plane is Mercator,\nso re-converting a "
+                  "flagged county is what actually resolves this.")
+        else:
+            print("no county claims more excess than a projection error would explain")
+
     if bad and args.fail_on_suspect:
         sys.exit(1)
 

@@ -710,6 +710,19 @@ _g = _ct.analyse({"1": _a, "2": _b, "3": _c, "4": _far1, "5": _far2})
 check(len(_g) == 1 and len(next(iter(_g.values()))) == 3,
       "only the genuinely shared tract is reported, and it carries all 3 accounts")
 
+# ABSENCE IS COUNTY PRACTICE. Andrews and Angelina return zero shared tracts,
+# and they are not counties where nobody shares land — they are counties whose
+# appraisal district does not open an account per undivided interest.
+check(_ct.analyse({"1": _far1, "2": _far2}) == {},
+      "a county whose CAD does not split interests yields nothing, not a guess")
+import energyscore as _esc                                         # noqa: E402
+_bare = {"parcel.plays": ["Wolfcamp"], "parcel.wells_checked_m": 400.0,
+         "parcel.wells_on_site": 0}
+check(_esc.score_availability(_bare).value
+      == _esc.score_availability({**_bare, "parcel.cotenant_accounts": 1}).value,
+      "no cotenant field scores the same as one account — absence makes no "
+      "claim about ownership, in either direction")
+
 print()
 print("acreage: the source probe")
 

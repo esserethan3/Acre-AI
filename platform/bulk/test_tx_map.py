@@ -575,6 +575,76 @@ check(set(_ee.EVIDENCE) == {n for n, _ in _ee.STEPS},
       "recovered from the data and silently reverts to trusting the ledger")
 
 print()
+print("cad_local atomic IO")
+
+# Nine bulk tools rewrite the same county files. Both failure modes below cost
+# real data here before this module existed.
+import cadio                                                        # noqa: E402
+
+with tempfile.TemporaryDirectory() as _td:
+    _p = os.path.join(_td, "County.json")
+    cadio.write(_p, {"a": {"x": 1}})
+    _d, _s = cadio.read(_p)
+    check(_d == {"a": {"x": 1}} and _s is not None, "round-trips, and stamps what it read")
+
+    _d["a"]["x"] = 2
+    cadio.write(_p, _d, _s)
+    check(cadio.read(_p)[0] == {"a": {"x": 2}}, "an unclobbered update goes through")
+
+    # LOST UPDATE. A backfill marking 5.1M parcels as searched ran while an
+    # overlay pass was writing aquifer names; three counties silently lost the
+    # marker, nothing errored, and it took a field count afterwards to find.
+    _d2, _s2 = cadio.read(_p)                 # reader A
+    cadio.write(_p, {"a": {"x": 3}})          # writer B lands first
+    _d2["a"]["x"] = 99
+    try:
+        cadio.write(_p, _d2, _s2)             # A must NOT win
+        check(False, "a write over someone else's write is refused")
+    except cadio.Clobbered as e:
+        check("changed under us" in str(e), "a write over someone else's write is refused")
+    check(cadio.read(_p)[0] == {"a": {"x": 3}},
+          "...and the refusal leaves the OTHER writer's data intact, not a merge of both")
+
+    # No stamp means "I am creating this", and must not be blocked.
+    cadio.write(_p, {"a": {"x": 4}}, None)
+    check(cadio.read(_p)[0] == {"a": {"x": 4}}, "passing no stamp writes unconditionally")
+
+    # TRUNCATE-THEN-WRITE. open(w) empties the file before writing a byte, and
+    # Bexar is 283 MB — seconds of exposure. A kill in that window used to
+    # destroy a county's entire enrichment, with no copy anywhere.
+    _big = {"k%d" % i: {"v": i} for i in range(500)}
+    cadio.write(_p, _big)
+    class _Boom(Exception): pass
+    _real = json.dump
+    def _explode(obj, fh, *a, **k):
+        _real({"partial": True}, fh)
+        raise _Boom("killed mid-write")
+    json.dump = _explode
+    try:
+        cadio.write(_p, {"replacement": True})
+    except _Boom:
+        pass
+    finally:
+        json.dump = _real
+    check(cadio.read(_p)[0] == _big,
+          "a crash mid-write leaves the ORIGINAL file whole — nothing is truncated")
+    check(not [f for f in os.listdir(_td) if f.startswith(".cadio-")],
+          "...and the failed attempt leaves no temp file behind")
+
+# Every tool that rewrites a county file must go through it. A new bulk tool
+# copying the old open(path,"w") idiom reintroduces both failures at once.
+_bulk = os.path.dirname(os.path.abspath(__file__))
+_offenders = []
+for _f in sorted(os.listdir(_bulk)):
+    if not _f.endswith(".py") or _f in ("cadio.py", "test_tx_map.py"):
+        continue
+    _src = open(os.path.join(_bulk, _f), encoding="utf-8").read()
+    if "json.dump(data, fh)" in _src:
+        _offenders.append(_f)
+check(not _offenders,
+      f"no bulk tool rewrites a county file with a plain truncating open{_offenders or ''}")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

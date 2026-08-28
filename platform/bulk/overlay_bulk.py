@@ -35,6 +35,9 @@ import argparse, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+
 from landoverlay import Overlays                                  # noqa: E402
 
 CELL = 0.0003            # ~33 m; finer than the smallest parcel in the set
@@ -98,8 +101,7 @@ def main() -> None:
         raise SystemExit("no usable overlay layers")
 
     path = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(path) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(path)
 
     memo: dict[tuple, dict] = {}
     n = hits = 0
@@ -122,8 +124,7 @@ def main() -> None:
         rec.update(ans)
         n += 1
 
-    with open(path, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(path, data, _stamp)
     print(f"{args.county}: {n:,} parcels located "
           f"({len(memo):,} distinct cells, {hits:,} memo hits — "
           f"{hits / max(n, 1):.0%} of lookups avoided)")

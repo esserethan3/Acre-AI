@@ -32,6 +32,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import cadio                                                       # noqa: E402
+
 from access_bulk import _seg_dist_m                                # noqa: E402
 
 LINES = ("https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/"
@@ -136,8 +138,7 @@ def main() -> None:
     args = ap.parse_args()
 
     path = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(path) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(path)
     la = [r["location.lat"] for r in data.values()
           if isinstance(r, dict) and r.get("location.lat") is not None]
     lo = [r["location.lon"] for r in data.values()
@@ -205,8 +206,7 @@ def main() -> None:
         else:
             rec.pop("parcel.substation_m", None); rec.pop("parcel.substation_name", None)
 
-    with open(path, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(path, data, _stamp)
     d1 = sorted(r["parcel.grid_line_m"] for r in data.values()
                 if isinstance(r, dict) and r.get("parcel.grid_line_m") is not None)
     print(f"\n{args.county}: {hit:,} of {n:,} parcels within {FAR_M/1000:.0f} km of a line "

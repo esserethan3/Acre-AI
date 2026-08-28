@@ -33,6 +33,9 @@ from __future__ import annotations
 import os, sys, json, math, time, argparse
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
 from landingest import TwdbWellConnector, _http_get_json          # noqa: E402
 
 URL = TwdbWellConnector.URL
@@ -223,8 +226,7 @@ def main():
           "injection, soil borings or flagged coordinates)")
     idx = WellIndex(wells)
 
-    with open(cad) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(cad)
     filled = onsite = 0
     depths_seen = []
     for apn, rec in data.items():
@@ -252,8 +254,7 @@ def main():
     if args.dry_run:
         print("\ndry run — county file not written")
         return
-    with open(cad, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(cad, data, _stamp)
     print(f"\nwrote {cad}")
 
 

@@ -33,6 +33,9 @@ import argparse, json, math, os, ssl, sys, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+
 URL = ("https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/"
        "Roadway_Inventory_2023/FeatureServer/0/query")
 PAGE = 2000                    # the layer's own maxRecordCount
@@ -169,8 +172,7 @@ def main() -> None:
     args = ap.parse_args()
 
     cad = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(cad) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(cad)
 
     cache = os.path.join(args.cad_dir, f".roads_{args.county}.json")
     if os.path.exists(cache):
@@ -216,8 +218,7 @@ def main() -> None:
               f"max {vals[-1]:,.0f} m")
         print(f"  over 400 m from any mapped road: "
               f"{sum(1 for v in vals if v > 400):,}")
-    with open(cad, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(cad, data, _stamp)
     print(f"\nwrote {cad}")
 
 

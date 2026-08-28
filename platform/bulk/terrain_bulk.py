@@ -39,6 +39,9 @@ from __future__ import annotations
 import os, sys, json, math, time, argparse
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
 from landingest import (_http_get_json, _inside_any, _points_in_parcel,     # noqa: E402
                         _ring_area_m2, FemaNfhlConnector, UsgsSlopeConnector)
 
@@ -430,8 +433,7 @@ def main():
         ap.error("pick --flood, --slope, or both")
 
     cad = os.path.abspath(os.path.join(args.cad_dir, f"{args.county}.json"))
-    with open(cad) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(cad)
     parcels = sum(1 for r in data.values() if isinstance(r, dict))
 
     if args.flood:
@@ -526,8 +528,7 @@ def main():
     if args.dry_run:
         print("\ndry run — county file not written")
         return
-    with open(cad, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(cad, data, _stamp)
     print(f"\nwrote {cad}")
 
 

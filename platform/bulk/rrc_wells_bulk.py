@@ -37,6 +37,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import cadio                                                       # noqa: E402
+
 from landingest import _inside_any                                # noqa: E402
 
 BASE = ("https://gis.rrc.texas.gov/server/rest/services/rrc_public/"
@@ -161,8 +163,7 @@ def main() -> None:
     args = ap.parse_args()
 
     cad_path = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(cad_path) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(cad_path)
 
     cache = os.path.join(args.cad_dir, f".wells_{args.county}.json")
     if os.path.exists(cache):
@@ -238,8 +239,7 @@ def main() -> None:
         else:
             rec.pop("parcel.orphan_well_near", None)
 
-    with open(cad_path, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(cad_path, data, _stamp)
     print(f"\n{args.county}: {n:,} parcels checked against {len(wells):,} wells")
     # Zero here would otherwise read as "no wells on any parcel" when it
     # actually means "no parcel had a boundary to test against".

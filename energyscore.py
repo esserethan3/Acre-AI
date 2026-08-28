@@ -271,7 +271,10 @@ def score_water(rec: dict) -> SubScore:
         pens.append("disposal distance only — no capacity or headroom published")
         conf = attenuate(conf, 0.85)
     elif rec.get("parcel.pipeline_checked_m"):
-        # The infra pass ran and found none in range: a measured absence.
+        # pipeline_checked_m is written unconditionally by rrc_infra_bulk, which
+        # pulls pipelines and disposal wells in the same pass — so it marks that
+        # the pass RAN here, disposal included. Its presence with no disposal
+        # distance is therefore a measured absence rather than a gap.
         s -= 10.0
         pens.append("no disposal well within reach — produced water must be trucked")
     else:

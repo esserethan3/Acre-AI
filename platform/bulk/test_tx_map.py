@@ -673,6 +673,30 @@ check(not (0.918 >= _k * 0.9), "a healthy county (Travis, 0.918) does not flag")
 check(1.30 >= _k * 0.9, "a county inflated by exactly the factor flags")
 
 print()
+print("acreage: the source probe")
+
+# The ratio sections raise an alarm and refuse to name a cause, because a
+# planar area field, a wrong unit and duplicated records all inflate a county
+# sum the same way. Only measuring the published figure against the geometry it
+# describes settles it — and it settled seven counties nobody knew about.
+check(abs(_aa.FT2_PER_M2 - 10.7639) < 0.001,
+      "the square-feet constant is ft2 per acre over m2 per acre")
+import landingest as _li                                           # noqa: E402
+check("Travis" in _li.STRATMAP_ACRE_FIX and len(_li.STRATMAP_ACRE_FIX) >= 8,
+      f"the ft2 table holds every MEASURED county, not just the first one found "
+      f"({len(_li.STRATMAP_ACRE_FIX)})")
+check(all(abs(v - _aa.FT2_PER_M2) < 1e-6 for v in _li.STRATMAP_ACRE_FIX.values()),
+      "every entry divides by the same constant — a per-county fudge factor "
+      "would mean the diagnosis was guessed rather than measured")
+check(_li.stratmap_acres("Harris", 10.7639) is not None
+      and abs(_li.stratmap_acres("Harris", 107.639) - 10.0) < 0.01,
+      "Harris — 536,505 parcels — is corrected, not just Travis")
+check(_li.stratmap_acres("Midland", 100.0) == 100.0,
+      "a county that was measured CLEAN is left alone")
+check(_li.stratmap_acres("Travis", None) is None,
+      "absence stays absence rather than becoming zero")
+
+print()
 print("acreage repair")
 
 import acres_repair as _ar                                         # noqa: E402

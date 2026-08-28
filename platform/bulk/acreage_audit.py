@@ -183,12 +183,129 @@ def audit_county(path: str) -> dict | None:
             "corrected": os.path.basename(path)[:-5] and bool(d.get("_area_unit_corrected"))}
 
 
+def probe_source(county: str, sample: int = 400) -> dict | None:
+    """Measure a county's published GIS_AREA against true ground area.
+
+    THE ONLY THING THAT SETTLES IT. The ratio sections above raise an alarm and
+    deliberately refuse to name a cause, because a planar area field, a wrong
+    unit and duplicated records all inflate a county sum the same way. This
+    downloads the county's own shapefile and compares the published figure to
+    the area its own geometry encloses, parcel by parcel.
+
+    A CONSTANT ratio across hundreds of parcels of every size is never appraisal
+    variance — it is a unit or projection error, and the constant names it:
+
+        10.7639   square feet per acre over square metres per acre
+        1/cos²(lat)  Web Mercator's area scale factor
+        ~1.0      the field is fine and the excess is duplication
+
+    Downloads and deletes one archive; nothing is written to cad_local.
+    """
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import io, zipfile
+    import shapefile                                               # noqa: E402
+    from statewide_pull import catalogue, county_of, fetch          # noqa: E402
+    from landingest import normalise_lonlat, _ring_area_m2         # noqa: E402
+
+    cat = {county_of(r): r for r in catalogue()}
+    res = cat.get(county)
+    if not res:
+        return None
+    src = os.path.join(ROOT, "cad_local", "src")
+    os.makedirs(src, exist_ok=True)
+    zp = os.path.join(src, os.path.basename(res["resource"]))
+    try:
+        if not fetch(res["resource"], zp, expect=res.get("filesize")):
+            return {"county": county, "error": "download failed"}
+        z = zipfile.ZipFile(zp)
+        prj = next((n for n in z.namelist() if n.endswith(".prj")), None)
+        merc = bool(prj) and "Mercator" in z.read(prj).decode("utf-8", "replace")
+        shp = next(n for n in z.namelist() if n.endswith(".shp"))
+        stem = shp[:-4]
+        r = shapefile.Reader(shp=io.BytesIO(z.read(shp)),
+                             dbf=io.BytesIO(z.read(stem + ".dbf")),
+                             shx=io.BytesIO(z.read(stem + ".shx")))
+        names = [f[0] for f in r.fields[1:]]
+        ix = {n: i for i, n in enumerate(names)}
+        if "GIS_AREA" not in ix:
+            return {"county": county, "error": "no GIS_AREA field"}
+        ratios, lats = [], []
+        for i, rec in enumerate(r.iterRecords()):
+            ga = rec[ix["GIS_AREA"]]
+            if not (isinstance(ga, (int, float)) and ga > 0.5):
+                continue
+            sh = r.shape(i)
+            if not sh.points:
+                continue
+            parts = list(sh.parts) or [0]
+            ring = sh.points[0:(parts[1] if len(parts) > 1 else len(sh.points))]
+            pts = []
+            for x, y in ring:
+                lon, lat = normalise_lonlat(x, y)
+                if lon is None:
+                    pts = []
+                    break
+                pts.append([lon, lat])
+            if len(pts) < 4:
+                continue
+            truth = _ring_area_m2([pts], pts[0][1]) / SQM_PER_ACRE
+            if truth > 0.01:
+                ratios.append(ga / truth)
+                lats.append(pts[0][1])
+            if len(ratios) >= sample:
+                break
+        if not ratios:
+            return {"county": county, "error": "no measurable parcel"}
+        ratios.sort()
+        med = ratios[len(ratios) // 2]
+        lat = sorted(lats)[len(lats) // 2]
+        spread = (ratios[3 * len(ratios) // 4] - ratios[len(ratios) // 4]) / max(med, 1e-9)
+        # A constant is the signature. A wide spread means the field disagrees
+        # with the geometry parcel by parcel, which is a different problem.
+        if spread > 0.08:
+            cause = "varies parcel to parcel — not a single constant"
+        elif abs(med - FT2_PER_M2) / FT2_PER_M2 < 0.02:
+            cause = f"FT2/M2 — the field is in square feet ({FT2_PER_M2:.4f})"
+        elif merc and abs(med - mercator_factor(lat)) / mercator_factor(lat) < 0.06:
+            cause = f"WEB MERCATOR planar area (1/cos^2({lat:.1f}) = {mercator_factor(lat):.3f})"
+        elif abs(med - 1.0) < 0.06:
+            cause = "field agrees with geometry — the excess is DUPLICATION, not units"
+        else:
+            cause = "unexplained constant"
+        return {"county": county, "n": len(ratios), "median": med,
+                "spread": spread, "mercator": merc, "lat": lat, "cause": cause}
+    except Exception as e:
+        return {"county": county, "error": f"{type(e).__name__}: {e}"}
+    finally:
+        try:
+            os.unlink(zp)
+        except OSError:
+            pass
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     ap.add_argument("--fail-on-suspect", action="store_true",
                     help="exit non-zero if any county looks unit-broken")
+    ap.add_argument("--probe", nargs="+", metavar="COUNTY",
+                    help="download these counties and measure GIS_AREA against "
+                         "their own geometry, which is what actually settles the cause")
     args = ap.parse_args()
+
+    if args.probe:
+        print(f"{'county':<14}{'n':>5}{'GIS_AREA/truth':>16}{'spread':>9}  cause")
+        for c in args.probe:
+            r = probe_source(c)
+            if not r:
+                print(f"{c:<14}  no StratMap resource")
+            elif r.get("error"):
+                print(f"{c:<14}  {r['error']}")
+            else:
+                print(f"{r['county']:<14}{r['n']:>5}{r['median']:>16.4f}"
+                      f"{r['spread']:>9.1%}  {r['cause']}")
+        return
 
     rows = []
     for p in sorted(glob.glob(os.path.join(args.cad_dir, "*.json"))):

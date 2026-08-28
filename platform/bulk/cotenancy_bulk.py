@@ -36,6 +36,13 @@ wrong by the size of that account's share. Nothing here can recover the share �
 the fraction is in the deed — so the count is published and the caller is told
 what it means rather than a number being invented.
 
+ABSENCE IS COUNTY PRACTICE, NOT ABSENCE OF FRAGMENTATION. Andrews and Angelina
+return zero shared tracts, and they are not counties where nobody shares land —
+they are counties whose appraisal district does not open a separate account per
+undivided interest. So a parcel with no cotenant field makes NO claim about its
+ownership, exactly as a parcel with no well data makes none about wells, and the
+score adds credit only where the accounts are actually there.
+
 LOCAL ONLY. No network: this is a group-by over data already on disk.
 """
 
@@ -107,6 +114,7 @@ def main() -> None:
         sys.exit("--county <name> or --all")
 
     t_acc = t_grp = t_ex = 0
+    silent: list[str] = []
     for c in counties:
         path = os.path.join(args.cad_dir, f"{c}.json")
         if not os.path.exists(path):
@@ -139,7 +147,9 @@ def main() -> None:
         t_acc += acc
         t_grp += len(groups)
         t_ex += excess
-        if groups:
+        if not groups:
+            silent.append(c)
+        else:
             biggest = max(groups.items(), key=lambda kv: len(kv[1]))
             n_own = len({(r.get("_owner") or "").strip().upper()
                          for r in biggest[1]} - {""})
@@ -149,6 +159,13 @@ def main() -> None:
     if len(counties) > 1:
         print(f"\n{t_grp:,} shared tracts, {t_acc:,} accounts, "
               f"{t_ex:,.0f} acres counted more than once")
+        if silent:
+            print(f"\n{len(silent)} county(ies) returned NONE. That is their "
+                  f"appraisal district's practice —\nnot evidence that nobody "
+                  f"there shares a tract — so parcels in them make no\nclaim "
+                  f"about ownership either way:")
+            print("  " + ", ".join(silent[:24])
+                  + (f" +{len(silent)-24} more" if len(silent) > 24 else ""))
     print("\nMultiple owners on one tract. NOT proof of mineral severance — "
           "fractional mineral\ninterests and undivided surface co-tenancy look "
           "identical here, and StratMap\npublishes no account-type field to "

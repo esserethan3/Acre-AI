@@ -30,6 +30,9 @@ import argparse, glob, json, os, ssl, sys, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+
 from landingest import _inside_any                                # noqa: E402
 
 URL = ("https://services7.arcgis.com/FGr1D95XCGALKXqM/arcgis/rest/services/"
@@ -159,8 +162,7 @@ def main() -> None:
     if not args.county:
         sys.exit("--county <name> or --counties")
     path = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(path) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(path)
     n = tagged = 0
     memo: dict = {}
     for rec in data.values():
@@ -173,8 +175,7 @@ def main() -> None:
             tagged += 1
         else:
             rec.pop("parcel.plays", None)
-    with open(path, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(path, data, _stamp)
     print(f"{args.county}: {tagged:,} of {n:,} parcels sit over a named play "
           f"({len(memo):,} distinct cells)")
     print(f"wrote {path}")

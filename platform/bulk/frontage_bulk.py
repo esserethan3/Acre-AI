@@ -61,6 +61,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import cadio                                                       # noqa: E402
+
 from access_bulk import pull_roads, county_bbox, _seg_dist_m, OFFSET_FRONTAGE  # noqa: E402
 
 CELL = 0.005                 # ~550 m index cell; frontage searches are local
@@ -157,8 +159,7 @@ def main() -> None:
     args = ap.parse_args()
 
     cad_path = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(cad_path) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(cad_path)
     scr = os.path.join(args.cad_dir, f"{args.county}.value_screen.json")
     if not os.path.exists(scr):
         raise SystemExit(f"needs {os.path.basename(scr)}")
@@ -202,8 +203,7 @@ def main() -> None:
           f"median {vals[len(vals)//2]:,.0f} ft · max {vals[-1]:,.0f} ft")
     print(f"  no frontage found on {zero:,} ({zero/n:.0%}) — left ABSENT, not zero: "
           f"this cannot tell landlocked from a street TxDOT does not carry")
-    with open(cad_path, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(cad_path, data, _stamp)
     print(f"wrote {cad_path}")
 
 

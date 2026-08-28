@@ -36,6 +36,9 @@ import argparse, json, math, os, ssl, sys, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+
 BASE = "https://services7.arcgis.com/FGr1D95XCGALKXqM/arcgis/rest/services"
 _CA = "/root/.ccr/ca-bundle.crt"
 
@@ -141,8 +144,7 @@ def main() -> None:
     args = ap.parse_args()
 
     path = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(path) as fh:
-        data = json.load(fh)
+    data, _stamp = cadio.read(path)
 
     present = set()
     for rec in data.values():
@@ -195,8 +197,7 @@ def main() -> None:
         else:
             rec.pop("parcel.play_depth_ft", None)
 
-    with open(path, "w") as fh:
-        json.dump(data, fh)
+    cadio.write(path, data, _stamp)
     cells = sum(len(m) for m in memos.values())
     print(f"\n{n:,} parcels over a contoured play — "
           f"thickness on {t_hit:,}, depth on {e_hit:,} "

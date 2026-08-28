@@ -722,6 +722,67 @@ with tempfile.TemporaryDirectory() as _td:
           "...and its acreage is untouched")
 
 print()
+print("boundary recovery")
+
+import rings_bulk as _rb                                           # noqa: E402
+
+# REACH SCALES WITH THE PARCEL. A well 300 m from a centroid may be on this
+# parcel or the neighbour's, and that is the whole reason boundaries matter —
+# but a fixed radius decides which parcels to fetch them FOR, and a fixed 400 m
+# would exclude exactly the large tracts a mineral buyer is most interested in.
+check(_rb.reach_m({"parcel.gross_acres": 1.0}) == _rb.MIN_REACH_M,
+      "a small parcel never searches less than the wells pass's own radius")
+check(_rb.reach_m({"parcel.gross_acres": 600.0}) > 700,
+      "a 600-acre tract is ~1.5 km across, so its reach is far past 400 m")
+check(_rb.reach_m({}) == _rb.MIN_REACH_M and _rb.reach_m({"parcel.gross_acres": 0}) == _rb.MIN_REACH_M,
+      "an unknown or zero acreage falls back to the floor, never to zero")
+
+# A boundary only changes an answer where something is near enough to be
+# arguably ON the parcel. Everything else costs bytes and buys nothing.
+check(_rb.wants_rings({"parcel.gross_acres": 10.0, "parcel.nearest_well_m": 120.0}),
+      "a parcel with a well inside its reach wants a boundary")
+check(not _rb.wants_rings({"parcel.gross_acres": 10.0, "parcel.nearest_well_m": 9999.0}),
+      "a parcel with no well within reach gets the same answer from its centroid")
+check(not _rb.wants_rings({"parcel.gross_acres": 10.0}),
+      "a parcel nothing has looked at is not fetched on spec")
+check(_rb.wants_rings({"parcel.gross_acres": 600.0, "parcel.nearest_well_m": 700.0}),
+      "...and a 700 m well DOES reach a 600-acre tract, where 400 m would have "
+      "excluded it")
+check(not _rb.wants_rings({"parcel.nearest_well_m": 100.0, "rings": [[[0, 0]]]}),
+      "a parcel that already has a boundary is not re-fetched")
+
+# 51 counties arrive in Web Mercator. A ring converted HALF way is worse than
+# one not converted at all, because nothing downstream rejects it.
+class _Shape:
+    def __init__(self, points, parts=None):
+        self.points = points
+        self.parts = parts or [0]
+_sq = [(-98.5, 30.2), (-98.4, 30.2), (-98.4, 30.3), (-98.5, 30.3), (-98.5, 30.2)]
+check(_rb.rings_from(_Shape(_sq)) is not None, "a WGS84 ring converts")
+import math as _m
+_R = 6378137.0
+def _to_merc(lon, lat):
+    return (_R * _m.radians(lon),
+            _R * _m.log(_m.tan(_m.pi / 4 + _m.radians(lat) / 2)))
+_merc = _rb.rings_from(_Shape([_to_merc(x, y) for x, y in _sq]))
+check(_merc is not None and len(_merc) == 1, "a Mercator ring converts rather than being refused")
+_back = _merc[0]
+check(all(abs(_back[i][0] - _sq[i][0]) < 1e-4 and abs(_back[i][1] - _sq[i][1]) < 1e-4
+          for i in range(len(_sq))),
+      f"...and lands back on the same degrees it started from ({_back[0]} vs {list(_sq[0])})")
+check(_rb.rings_from(_Shape([(4.2e7, 3.5e6)] * 5)) is None,
+      "a coordinate that is STILL not degrees after conversion is refused, not "
+      "passed on as something nothing downstream can use")
+check(_rb.rings_from(_Shape([])) is None, "an empty shape yields no ring")
+check(_rb.rings_from(_Shape(_sq[:2])) is None,
+      "two points are not a ring — a degenerate polygon is refused, not stored")
+_multi = _rb.rings_from(_Shape(_sq + [(-98.3, 30.2), (-98.2, 30.2), (-98.2, 30.3),
+                                      (-98.3, 30.3), (-98.3, 30.2)], parts=[0, 5]))
+check(_multi is not None and len(_multi) == 2,
+      "a multipart parcel keeps BOTH tracts — _inside_any is even-odd, so two "
+      "disjoint rings each toggle once and a well on either is on the parcel")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

@@ -191,9 +191,60 @@ than scoring as zero.
 - **Water** [0.10] — named aquifers, groundwater district, PGMA. An asset here.
 - **Liability** [0.10] — orphan wells and inactive pads. These *reduce* value.
 
-**Not built**: Takeaway (pipeline proximity; stranded gas is discounted gas) and
-Surface (ownership concentration, existing pads). Both need layers not yet
-pulled, and neither is faked in the meantime.
+- **Takeaway** [0.10] — distance to a pipeline, and to a **gas** pipeline
+  separately. Stranded gas is discounted gas.
+
+Weights sum to one and every weight has a sub-score, checked rather than
+assumed. **Not built**: Surface (ownership concentration, existing pads).
+
+### Takeaway, and why the commodity matters more than the distance
+
+The Permian has repeatedly flared and paid negative Waha prices when takeaway
+filled up, so distance to a gathering system is a real term in what the minerals
+are worth — and the binding commodity is gas, because crude moves by truck at a
+price and gas essentially does not. Reeves carries 4,200 natural-gas lines
+against 1,600 crude, so a parcel 800 m from crude and 12 km from gas is not a
+gas parcel; the two are tracked separately.
+
+**An abandoned line is not takeaway.** Reeves publishes 209 of them against
+5,790 in service. Counting them is the same error as counting a plugged well as
+production — the pipe is in the ground and carries nothing. Excluding them moved
+the county's median distance from 1,790 m to 1,834 m.
+
+### Disposal, and the number that is not there
+
+A Permian well makes several barrels of water per barrel of oil, and trucking it
+far enough turns a good well marginal. RRC layers 3 and 4 give injection and
+commercial disposal locations — and **nothing else**: OBJECTID, API, geometry.
+No operator, no permitted volume, no remaining headroom. So the score measures
+**distance to** a disposal well and says on the parcel that it is doing so. One
+next door that is full is worth nothing, and nothing free says whether it is
+full.
+
+### Fragmented ownership, which is not severance
+
+Found because Motley claimed 15.4x its own county area after the projection and
+broken-polygon defects were removed. Crane carries **163 accounts under 64
+owners on one section** — 864.062733 acres each, at the identical centroid,
+written up 101 different ways; one of those legal descriptions reads
+"1/2 INT IN U". Statewide: **55,194 shared tracts, 166,969 accounts, 21.3M acres
+counted more than once.**
+
+Grouped on acreage and **position**, not legal text. The text is too strict
+(Crane's 719 records carry no legal at all) and acreage alone is too loose (Frio
+has 405 parcels at exactly 0.161 acres scattered over 27 km — identical
+subdivision lots sharing a size, not a piece of land). A tract entered N times
+is one polygon, so every record carries the same centroid.
+
+**It is not proof of severance.** Fractional mineral interests and undivided
+surface co-tenancy are indistinguishable in this data. It is worth having
+anyway: a tract split among a dozen accounts is the "forgotten property" a
+consolidating buyer is hunting — interests scattered across heirs, each too
+small to be worth anyone's attention, and no single owner positioned to say no.
+So `availability` scores it as what it is: **easier to buy into than to
+assemble**. And it carries an arithmetic warning, because each account holds the
+WHOLE tract's acreage — a $/acre from one account's value over the tract's full
+acreage is wrong by that account's share, and the share is in the deed.
 
 ### Two things this got wrong, and what they cost
 

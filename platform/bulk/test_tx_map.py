@@ -673,6 +673,55 @@ check(not (0.918 >= _k * 0.9), "a healthy county (Travis, 0.918) does not flag")
 check(1.30 >= _k * 0.9, "a county inflated by exactly the factor flags")
 
 print()
+print("acreage repair")
+
+import acres_repair as _ar                                         # noqa: E402
+
+check(abs(_ar.factor(28.671) * 1.2990 - 1.0) < 0.001,
+      "the correction is exactly the inverse of the Mercator area factor")
+check(abs(_ar.factor(0.0) - 1.0) < 1e-9, "nothing to remove at the equator")
+
+with tempfile.TemporaryDirectory() as _td:
+    def _county(body):
+        q = os.path.join(_td, "C%d.json" % len(os.listdir(_td)))
+        with open(q, "w") as fh:
+            json.dump(body, fh)
+        return q
+
+    # Only reprojected counties. Motley claims 15x its own area and is NOT
+    # reprojected — its inflation is overlapping records, and correcting it
+    # here would replace one wrong number with a differently wrong one.
+    plain = _county({"1": {"parcel.gross_acres": 100.0, "location.lat": 31.0}})
+    check(_ar.plan(plain) is None,
+          "a county with no _reprojected marker is not in scope at all")
+    check(_ar.apply_to(plain) == (0, 0), "...and applying to it changes nothing")
+
+    merc = _county({"_reprojected": True,
+                    "1": {"parcel.gross_acres": 100.0, "location.lat": 31.0}})
+    n, sk = _ar.apply_to(merc)
+    got = json.load(open(merc))["1"]["parcel.gross_acres"]
+    check(n == 1 and abs(got - 100.0 * _ar.factor(31.0)) < 0.01,
+          f"a reprojected parcel is scaled by cos^2 of its OWN latitude ({got})")
+
+    # APPLIED ONCE. Twice is worse than never: nothing downstream would look
+    # wrong enough for anyone to notice a county 25% too small.
+    again, _ = _ar.apply_to(merc)
+    check(again == 0 and abs(json.load(open(merc))["1"]["parcel.gross_acres"] - got) < 1e-9,
+          "a second pass is refused, so the correction can never compound")
+    check(_ar.plan(merc)["already"], "...and the plan reports it as already done")
+
+    # The factor varies with latitude, so a parcel with no centroid cannot be
+    # corrected at all. Left as published and COUNTED, never quietly guessed.
+    nolat = _county({"_reprojected": True,
+                     "1": {"parcel.gross_acres": 100.0},
+                     "2": {"parcel.gross_acres": 50.0, "location.lat": 31.0}})
+    n2, sk2 = _ar.apply_to(nolat)
+    check(n2 == 1 and sk2 == 1,
+          "a parcel with no latitude is left as published and reported, not guessed")
+    check(json.load(open(nolat))["1"]["parcel.gross_acres"] == 100.0,
+          "...and its acreage is untouched")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

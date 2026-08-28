@@ -1604,6 +1604,11 @@ import energyscore as _es                                              # noqa: E
 _f = eel.feature("A1", _rec, _es.score(_rec), 1)
 _p = _f["properties"]
 check("severance" in _p["flags"].lower(), "every feature states severance is unknown")
+# The denominator comes from the engine, not a literal. It read "scored on 6 of
+# 5" the moment takeaway was added.
+check(f"of {len(_es.WEIGHTS)}:" in _p["confidence"],
+      f"the confidence line counts the engine's sub-scores, not a stale literal "
+      f"({_p['confidence']})")
 check(_p["angle"] == "UNDRILLED" and _p["why"], "the feature carries its angle and why")
 check("no yield" in _p["aquifer"],
       "an aquifer name never implies a yield or a water right")

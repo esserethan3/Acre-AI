@@ -135,7 +135,7 @@
 <script>
 const SUBS = ['water','physical','entitlement','financial','location','acquisition'];
 /* Product #2's engine. Deliberately a separate list — see the popup bars. */
-const ESUBS = ['resource','proven','availability','water','liability'];
+const ESUBS = ['resource','proven','availability','water','takeaway','liability'];
 const el = id => document.getElementById(id);
 const money = n => n==null ? '—' : '$' + Number(n).toLocaleString();
 
@@ -289,6 +289,8 @@ function openPopup(lngLat, p) {
         ${row('access', p.access)}
         ${row('stale read', p.stale)}
         ${row('oil & gas', p.wells)}
+        ${row('takeaway', p.takeaway)}
+        ${row('disposal', p.disposal)}
         ${row('TCAD live', p.tcad)}
         ${row('assemblage', p.cluster)}
         ${row('held', p.held)}

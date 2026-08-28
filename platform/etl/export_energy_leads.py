@@ -200,6 +200,28 @@ def _wells_line(rec: dict) -> str | None:
     return " · ".join(bits) + " — surface facts, not a minerals answer"
 
 
+def _takeaway_line(rec: dict) -> str | None:
+    """One row about getting the product out. Gas first, because gas is the
+    commodity that strands — crude moves by truck at a price, gas does not."""
+    gas = rec.get("parcel.gas_pipeline_m")
+    any_m = rec.get("parcel.pipeline_m")
+    checked = rec.get("parcel.pipeline_checked_m")
+    if gas is not None:
+        com = (rec.get("parcel.gas_pipeline_commodity") or "gas").lower()
+        d = rec.get("parcel.pipeline_diameter_in")
+        return (f"{com} line {gas:,.0f} m away"
+                + (f', {d:g}" nearest' if isinstance(d, (int, float)) and d else "")
+                + " — proximity, not contracted capacity")
+    if any_m is not None:
+        com = (rec.get("parcel.pipeline_commodity") or "pipeline").lower()
+        return (f"{com} line {any_m:,.0f} m away, but NO gas line within reach "
+                "— gas would need a new gathering tie")
+    if checked:
+        return (f"no pipeline within {checked/1000:,.0f} km — takeaway would have "
+                "to be built")
+    return None
+
+
 def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) -> dict | None:
     """One ranked parcel as a map feature. Pure; unit-tested in test_etl."""
     lon, lat = rec.get("location.lon"), rec.get("location.lat")
@@ -222,6 +244,12 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
         "play": ", ".join(rec.get("parcel.plays") or []) or None,
         "pay": _thickness(rec),
         "wells": _wells_line(rec),
+        "takeaway": _takeaway_line(rec),
+        "disposal": (f"disposal well {rec['parcel.disposal_well_m']:,.0f} m — "
+                     "distance only, no capacity or headroom is published"
+                     if rec.get("parcel.disposal_well_m") is not None
+                     else "no disposal well within reach — produced water must be trucked"
+                     if rec.get("parcel.pipeline_checked_m") else None),
         # The engines disagree about what a district MEANS — a wall in product
         # #1, a counterparty in product #2 — so the row says which reading.
         "district": (f"{gcd} — permit required to pump"
@@ -234,7 +262,11 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
         # Confidence is not decoration. Say what was measured and what the
         # ranking actually rests on, since the band is only honest if the
         # reader knows it is a band.
-        "confidence": (f"{sc['confidence']:.0%} — scored on {len(measured)} of 5: "
+        # len(subs), not a literal. The literal read "scored on 6 of 5" the
+        # moment takeaway was added — a denominator that cannot go stale is
+        # cheaper than remembering to update one.
+        "confidence": (f"{sc['confidence']:.0%} — scored on {len(measured)} "
+                       f"of {len(subs)}: "
                        + ", ".join(measured)),
         # Stated on EVERY feature, not once in a legend somebody scrolls past.
         "flags": "mineral severance UNKNOWN — no free layer carries it",

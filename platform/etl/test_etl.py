@@ -1500,6 +1500,29 @@ check(eel.angle({"parcel.nearest_well_m": 120.0,
                  "parcel.nearest_well_status": "OIL WELL"}) == "OFFSET",
       "a well in range still classifies even before the searched marker existed")
 
+# EVERY ANGLE NEEDS ITS NOTE. LAPSED? and HELD resolved zero times when the
+# taxonomy was written — no county had boundaries — so neither got one, and
+# both went live carrying a blank "why" the moment rings_bulk ran. An angle
+# with no note is a lead on the map with no reason attached.
+_produced = set()
+for _rec in ({"parcel.orphan_well_near": True},
+             {"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0},
+             {"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 2},
+             {"parcel.nearest_well_m": 1.0, "parcel.nearest_well_status": "PLUGGED OIL WELL"},
+             {"parcel.nearest_well_m": 1.0, "parcel.nearest_well_status": "OIL WELL"},
+             {"parcel.wells_checked_m": 400.0}):
+    _a = eel.angle(_rec)
+    if _a:
+        _produced.add(_a)
+check(_produced <= set(eel.ANGLE_NOTE),
+      f"every angle the taxonomy produces carries a note "
+      f"(missing: {sorted(_produced - set(eel.ANGLE_NOTE))})")
+check(len(_produced) == 6, f"all six angles are reachable (got {sorted(_produced)})")
+check("ROYALTY" in eel.ANGLE_NOTE["HELD"],
+      "HELD says it is a DIFFERENT purchase, not a worse parcel — an active "
+      "well is a royalty stream, and the score ranking it lower must not be "
+      "read as ranking the buyer's target lower")
+
 # STRATIFICATION. UNDRILLED is 58.8% of the play inventory and scores highest,
 # so a straight top-N returns it almost exclusively and the 9,455 orphan-well
 # parcels — the ones with a stranded interest — never reach the map at all.

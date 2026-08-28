@@ -327,9 +327,48 @@ def main() -> None:
     print(f"\nmedian ratio across all counties: {med:.2f}")
     print(f"the unit bug would show as ~{FT2_PER_M2:.2f}x a healthy county")
     if bad:
-        print(f"\n{len(bad)} SUSPECT: " + ", ".join(
-            f"{r['county']} ({r['ratio']:.1f}x)" for r in bad))
-        print("check one against the county's own CAD acreage before trusting it")
+        # A county whose excess is CO-TENANCY is not a broken county. The same
+        # tract entered once per undivided interest inflates the sum exactly
+        # like a unit error, and saying "suspect" about it sends someone
+        # chasing a defect that is not there.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import cotenancy_bulk as _ct                            # noqa: E402
+        except Exception:
+            _ct = None
+        rows2 = []
+        for r in bad:
+            note = ""
+            if _ct:
+                try:
+                    with open(os.path.join(args.cad_dir, f"{r['county']}.json"),
+                              encoding="utf-8") as fh:
+                        d = json.load(fh)
+                    tot = ded = 0.0
+                    seen = set()
+                    for rec in d.values():
+                        if not isinstance(rec, dict):
+                            continue
+                        a = rec.get("parcel.gross_acres")
+                        if not isinstance(a, (int, float)):
+                            continue
+                        tot += a
+                        k = _ct.group_key(rec)
+                        if k is None or k not in seen:
+                            if k is not None:
+                                seen.add(k)
+                            ded += a
+                    if tot > 0 and r["box_acres"]:
+                        note = f"  ({ded / tot * r['ratio']:.1f}x once co-tenancy is deduped)"
+                except Exception:
+                    pass
+            rows2.append(f"{r['county']} ({r['ratio']:.1f}x){note}")
+        print(f"\n{len(bad)} SUSPECT:\n  " + "\n  ".join(rows2))
+        print("\ncheck one against the county's own CAD acreage before trusting it.")
+        print("A ratio that collapses once co-tenancy is deduped is not a broken "
+              "county:\nthe same tract entered once per undivided interest inflates "
+              "a sum exactly\nlike a unit error does. Run bulk/acreage_audit.py "
+              "--probe <county> to settle it.")
     else:
         print("\nno county claims more acreage than it could physically hold")
 

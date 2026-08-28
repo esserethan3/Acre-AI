@@ -6,10 +6,10 @@ cotenancy_bulk — how many separate accounts share one tract.
 
 FOUND BY AN IMPOSSIBLE CLAIM, like everything else on this project. Motley's
 parcels claim 15.4x the county's own area, and after the projection and
-broken-polygon defects were removed it still did. The cause: 14 accounts
-carrying the legal description "Abst: 20, Survey: 251, B S & F" and the
-identical acreage 821.3201532, under five different owner names, over three
-distinct centroids.
+broken-polygon defects were removed it still did. The cause: many accounts
+carrying the identical acreage at the identical centroid under different owner
+names. Crane has 163 of them on one section — 864.062733 acres each, 64
+owners — and one of their legal descriptions reads "1/2 INT IN U".
 
 WHAT IT IS. One tract, several owners holding UNDIVIDED interests, each with
 its own appraisal account carrying the tract's whole acreage. It is common
@@ -48,27 +48,40 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cadio                                                       # noqa: E402
 
-LEGAL_KEY = 60          # chars of legal description that identify the tract
-ACRE_DP = 6             # acreage is repeated EXACTLY, so match it exactly
+ACRE_DP = 6             # a computed GIS area, repeated EXACTLY
+COORD_DP = 5            # ~1 m: the same polygon yields the same centroid
 
 
 def group_key(rec: dict) -> tuple | None:
     """The tract a record belongs to, or None if it cannot be placed.
 
-    Legal description AND acreage to six decimals. Either alone is too loose:
-    two genuinely different parcels in one survey share a legal prefix, and two
-    unrelated tracts can share a rounded acreage. Repeated to six decimals with
-    the same legal is the same tract entered twice.
+    ACREAGE AND POSITION, not the legal description. The first cut keyed on
+    legal text plus acreage and was wrong in both directions.
+
+    Too strict: Crane carries 163 accounts under 64 owners on one section, all
+    at the identical centroid and the identical 864.062733 acres, under 101
+    different renderings of the same legal — "AB 973 BLK B-27 SEC 2 PSL TOM
+    BRINGHURST" against "SEC 2 BLK B-27 PSL ABST 973 1/2 INT IN U", which
+    literally says half interest. 719 of Crane's records carry no legal at all.
+
+    Too loose, had acreage been used alone: Frio has 405 parcels at exactly
+    0.161 acres under 296 owners, scattered over 27 km. Those are identical
+    subdivision lots sharing an acreage because they are the same SIZE, not the
+    same land.
+
+    Position settles it. A tract entered N times is one polygon, so every record
+    carries the same centroid: 0.00 km of spread against a tract 1.87 km wide is
+    one piece of land, and 27.2 km against one 0.03 km wide is not.
     """
-    leg = (rec.get("_legal") or "").strip()[:LEGAL_KEY]
     ac = rec.get("parcel.gross_acres")
-    if not leg or not isinstance(ac, (int, float)) or ac <= 0:
+    lat, lon = rec.get("location.lat"), rec.get("location.lon")
+    if not isinstance(ac, (int, float)) or ac <= 0 or lat is None or lon is None:
         return None
-    return (leg, round(ac, ACRE_DP))
+    return (round(ac, ACRE_DP), round(lat, COORD_DP), round(lon, COORD_DP))
 
 
 def analyse(data: dict) -> dict:
-    groups: dict[tuple, list] = collections.defaultdict(list)
+    groups: dict[tuple, list] = collections.defaultdict(list)  # keyed by tract
     for rec in data.values():
         if isinstance(rec, dict):
             k = group_key(rec)
@@ -110,7 +123,7 @@ def main() -> None:
                 rec.pop("parcel.cotenant_accounts", None)
                 rec.pop("parcel.cotenant_owners", None)
         excess = 0.0
-        for (leg, ac), recs in groups.items():
+        for (ac, _la, _lo), recs in groups.items():
             owners = {(r.get("_owner") or "").strip().upper() for r in recs}
             owners.discard("")
             excess += ac * (len(recs) - 1)

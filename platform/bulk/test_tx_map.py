@@ -673,6 +673,44 @@ check(not (0.918 >= _k * 0.9), "a healthy county (Travis, 0.918) does not flag")
 check(1.30 >= _k * 0.9, "a county inflated by exactly the factor flags")
 
 print()
+print("co-tenancy: acreage and POSITION")
+
+import cotenancy_bulk as _ct                                       # noqa: E402
+
+# The first cut keyed on legal text plus acreage and was wrong both ways.
+# Crane carries 163 accounts on ONE section, all at the identical centroid and
+# the identical 864.062733 acres, under 101 different renderings of the same
+# legal and with 719 records carrying no legal at all. Frio has 405 parcels at
+# exactly 0.161 acres scattered over 27 km — identical subdivision lots that
+# share a SIZE, not a piece of land.
+def _rec(ac, lat, lon, legal=""):
+    return {"parcel.gross_acres": ac, "location.lat": lat,
+            "location.lon": lon, "_legal": legal}
+
+_a = _rec(864.062733, 31.4001, -102.3502, "AB 973 BLK B-27 SEC 2 PSL TOM BRINGHURST")
+_b = _rec(864.062733, 31.4001, -102.3502, "SEC 2 BLK B-27 PSL ABST 973 1/2 INT IN U")
+_c = _rec(864.062733, 31.4001, -102.3502, "")
+check(_ct.group_key(_a) == _ct.group_key(_b) == _ct.group_key(_c),
+      "one tract groups however its legal is worded, or if it has none at all")
+
+_far1 = _rec(0.161, 28.6000, -99.1000, "S 1/2 OF 14 2 ORANGE GROVE")
+_far2 = _rec(0.161, 28.8500, -99.4000, "N 1/2 OF 14 2 ORANGE GROVE")
+check(_ct.group_key(_far1) != _ct.group_key(_far2),
+      "identical lots 27 km apart are the same SIZE, not the same land")
+
+_near = _rec(864.062733, 31.4002, -102.3502)
+check(_ct.group_key(_a) != _ct.group_key(_near),
+      "position is matched tightly — ~1 m, not a neighbourhood")
+check(_ct.group_key(_rec(864.0, 31.4, None)) is None
+      and _ct.group_key(_rec(None, 31.4, -102.3)) is None
+      and _ct.group_key(_rec(0.0, 31.4, -102.3)) is None,
+      "a record with no position or no acreage cannot be placed, and says so")
+
+_g = _ct.analyse({"1": _a, "2": _b, "3": _c, "4": _far1, "5": _far2})
+check(len(_g) == 1 and len(next(iter(_g.values()))) == 3,
+      "only the genuinely shared tract is reported, and it carries all 3 accounts")
+
+print()
 print("acreage: the source probe")
 
 # The ratio sections raise an alarm and refuse to name a cause, because a

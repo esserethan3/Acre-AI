@@ -182,14 +182,20 @@ _ENERGY_LEAD = {
     "land_val": 89920, "legal": "SEC: 10, BLK: 37-T5S",
     "confidence": "72% — scored on 4 of 5: resource, proven, availability, liability",
     "flags": "mineral severance UNKNOWN — no free layer carries it",
-    "e_resource": 69.6, "e_proven": 41.0, "e_availability": 50.0, "e_liability": 75.0,
+    "takeaway": "natural gas line 333 m away, 36\" nearest — proximity, not "
+                "contracted capacity",
+    "disposal": "disposal well 210 m — distance only, no capacity or headroom "
+                "is published",
+    "e_resource": 69.6, "e_proven": 41.0, "e_availability": 50.0,
+    "e_takeaway": 75.0, "e_liability": 75.0,
 }
 _ENERGY_MUST_SHOW = ["NEAR-DEAD", "800–925 ft", "Spraberry", "SMOKE-E1",
                      "NOT a lapsed-lease finding", "Pecos Valley",
                      "permit required to pump", "plugged oil well 120 m",
                      "severance UNKNOWN", "scored on 4 of 5",
+                     "natural gas line 333 m", "no capacity or headroom",
                      # the energy bars, by their four-letter labels
-                     "reso", "prov", "avai", "liab"]
+                     "reso", "prov", "avai", "take", "liab"]
 
 
 def _popup_checks(chrome: str) -> None:

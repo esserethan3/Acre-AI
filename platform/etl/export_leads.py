@@ -216,7 +216,13 @@ def merge_manifest(existing: list, entries: list) -> list:
     """
     merged = {e["key"]: e for e in existing}
     merged.update({e["key"]: e for e in entries})
-    return sorted(merged.values(), key=lambda e: e["key"])
+    # Grouped by STRATEGY, then county — not by key. Sorting on the key alone
+    # buried the 109 energy datasets inside the E's of a 362-entry county list,
+    # because "leads_energy_ector" sorts between "leads_edwards" and
+    # "leads_ellis". Two products sharing one dropdown have to stay two
+    # products in it.
+    return sorted(merged.values(),
+                  key=lambda e: (e.get("strategy") or "", e.get("county") or e["key"]))
 
 
 def export(county: str) -> dict | None:

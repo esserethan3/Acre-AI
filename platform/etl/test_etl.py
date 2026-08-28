@@ -1195,6 +1195,18 @@ _mg = merge_manifest(_old, _new)
 check(len(_mg) == 2 and {e["key"]: e["count"] for e in _mg} == {"leads_a": 1, "leads_b": 9},
       "single-county refresh updates its entry and keeps the others")
 check(merge_manifest([], _new) == _new, "first export bootstraps an empty manifest")
+# Two products share this dropdown. Sorting on the key alone buried the 109
+# energy datasets inside the E's of a 362-entry county list, because
+# "leads_energy_ector" falls between "leads_edwards" and "leads_ellis".
+_mix = merge_manifest([], [
+    {"key": "leads_energy_ector", "strategy": "energy_leads", "county": "Ector"},
+    {"key": "leads_ellis", "strategy": "value_leads", "county": "Ellis"},
+    {"key": "leads_edwards", "strategy": "value_leads", "county": "Edwards"},
+    {"key": "leads_energy_andrews", "strategy": "energy_leads", "county": "Andrews"}])
+check([e["key"] for e in _mix] == ["leads_energy_andrews", "leads_energy_ector",
+                                   "leads_edwards", "leads_ellis"],
+      "the manifest groups by strategy then county, so the two products do not "
+      "interleave in the dropdown")
 
 # assemblage: cluster facts ride into the popup; a lone lead makes no claim
 _tc = {**_t, "cluster_n": 4, "cluster_acres": 21.5, "cluster_basis": 88000}

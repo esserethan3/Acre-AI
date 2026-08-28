@@ -91,6 +91,21 @@ def over(lon: float, lat: float, ps: list[dict]) -> list[str]:
     return hit
 
 
+# Play boundaries are regional features drawn at basin scale, so two parcels a
+# few hundred metres apart are inside or outside together except on the edge
+# itself. Without this, tagging Tarrant's 689,838 parcels means 689,838 x 17
+# polygon tests. Same reasoning, same cell size, as overlay_bulk and
+# isopach_bulk — kept consistent so there is one number to argue about.
+MEMO_CELL = 0.003          # ~330 m
+
+
+def over_memo(lon: float, lat: float, ps: list, memo: dict) -> list:
+    key = (round(lat / MEMO_CELL), round(lon / MEMO_CELL))
+    if key not in memo:
+        memo[key] = over(lon, lat, ps)
+    return memo[key]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county")
@@ -147,11 +162,12 @@ def main() -> None:
     with open(path) as fh:
         data = json.load(fh)
     n = tagged = 0
+    memo: dict = {}
     for rec in data.values():
         if not isinstance(rec, dict) or rec.get("location.lat") is None:
             continue
         n += 1
-        hit = over(rec["location.lon"], rec["location.lat"], ps)
+        hit = over_memo(rec["location.lon"], rec["location.lat"], ps, memo)
         if hit:
             rec["parcel.plays"] = hit
             tagged += 1
@@ -159,7 +175,8 @@ def main() -> None:
             rec.pop("parcel.plays", None)
     with open(path, "w") as fh:
         json.dump(data, fh)
-    print(f"{args.county}: {tagged:,} of {n:,} parcels sit over a named play")
+    print(f"{args.county}: {tagged:,} of {n:,} parcels sit over a named play "
+          f"({len(memo):,} distinct cells)")
     print(f"wrote {path}")
 
 

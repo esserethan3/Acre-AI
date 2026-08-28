@@ -100,6 +100,54 @@ def _ring_bbox(rings: list) -> tuple[float, float, float, float]:
     return min(xs), min(ys), max(xs), max(ys)
 
 
+# ---- StratMap projections, per county ---------------------------------------
+# StratMap does not publish every county in the same coordinate system. 51 of
+# Texas's 253 counties arrive in WEB MERCATOR (EPSG:3857) — metres — while the
+# rest are WGS84 degrees, and the converter took whatever the shapefile held.
+#
+# It fails silently and everywhere: a Mercator "latitude" of 3,334,134 is not
+# rejected by anything, the value screen's 0.02-degree neighbourhood grid
+# becomes meaningless, and every spatial pass reports nothing found rather than
+# an error. Karnes and DeWitt — core Eagle Ford — were both affected.
+#
+# Detected by RANGE rather than by reading the .prj, because the range test is
+# what actually matters: no Texas parcel has a latitude of three million,
+# whatever a projection file claims. Verified against known county bounds:
+# Karnes reprojects to lon -98.18..-97.58, lat 28.67..29.22.
+TX_LAT = (25.0, 37.0)
+TX_LON = (-107.0, -93.0)
+_MERC_R = 6378137.0
+
+
+def looks_projected(lon: float | None, lat: float | None) -> bool:
+    """True when a coordinate pair cannot possibly be Texas degrees."""
+    if lon is None or lat is None:
+        return False
+    return not (TX_LAT[0] < lat < TX_LAT[1] and TX_LON[0] < lon < TX_LON[1])
+
+
+def merc_to_wgs84(x: float, y: float) -> tuple[float, float]:
+    """Web Mercator metres -> (lon, lat) degrees."""
+    return (x / _MERC_R * 180.0 / math.pi,
+            (2.0 * math.atan(math.exp(y / _MERC_R)) - math.pi / 2.0) * 180.0 / math.pi)
+
+
+def normalise_lonlat(lon: float | None, lat: float | None) -> tuple:
+    """(lon, lat) in degrees, reprojecting from Web Mercator when the values
+    cannot be degrees. Returns the input untouched when it already looks like
+    Texas, and (None, None) when reprojection still does not — refusing rather
+    than passing on a coordinate nothing can use."""
+    if lon is None or lat is None:
+        return lon, lat
+    if not looks_projected(lon, lat):
+        return lon, lat
+    try:
+        nlon, nlat = merc_to_wgs84(lon, lat)
+    except (OverflowError, ValueError):
+        return None, None
+    return (nlon, nlat) if not looks_projected(nlon, nlat) else (None, None)
+
+
 # ---- StratMap acreage, per county ------------------------------------------
 # StratMap publishes GIS_AREA/LEGAL_AREA as acres and both loaders take it at
 # face value. For TRAVIS that field is wrong by a constant, and the constant

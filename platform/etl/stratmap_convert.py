@@ -25,7 +25,8 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-from landingest import _looks_entity, stratmap_acres   # noqa: E402
+from landingest import (_looks_entity, stratmap_acres,   # noqa: E402
+                        normalise_lonlat)
 from txgio_pull import tenure_years           # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 from tx_geom import ring_area_m2              # noqa: E402
@@ -122,8 +123,14 @@ def convert(county: str, zip_path: str) -> str:
         except Exception:
             bb, bad_geom = None, bad_geom + 1
         if bb:
-            row["location.lon"] = round((bb[0] + bb[2]) / 2, 6)
-            row["location.lat"] = round((bb[1] + bb[3]) / 2, 6)
+            # StratMap publishes 51 of 253 counties in Web Mercator rather
+            # than degrees, and a Mercator "latitude" of 3,334,134 is rejected
+            # by nothing downstream — it just makes every spatial pass find
+            # nothing. Normalised at the boundary, once.
+            _lon, _lat = normalise_lonlat((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)
+            if _lon is not None:
+                row["location.lon"] = round(_lon, 6)
+                row["location.lat"] = round(_lat, 6)
         out[apn] = row
         n += 1
 

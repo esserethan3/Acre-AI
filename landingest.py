@@ -166,7 +166,25 @@ def normalise_lonlat(lon: float | None, lat: float | None) -> tuple:
 # The correction lives here, once, because both loaders need it and a second
 # copy would eventually disagree with the first about which counties are
 # affected. Every other county was checked and none shows the defect.
-STRATMAP_ACRE_FIX = {"Travis": 43560.0 / 4046.8564224}
+# Counties whose StratMap GIS_AREA is in SQUARE FEET rather than acres, off by
+# exactly ft²/m² = 10.7639. Travis was found first and was assumed to be alone
+# for months; it is not. Each of these was MEASURED against its own shapefile
+# geometry by `bulk/acreage_audit.py --probe`, which compares the published
+# figure to the area the polygon encloses parcel by parcel — a constant ratio
+# across hundreds of parcels of every size is a unit error, and the constant
+# names which one. Do not add a county here without running that probe.
+#
+#   Travis   10.7297     Hansford 10.7710     Motley   10.7664
+#   Hemphill 10.7409     Randall  10.7400     Potter   10.7400
+#   Panola   10.7353     Harris   10.7274
+#
+# (The measured ratios sit a few thousandths below the constant because the
+# reference shoelace uses a spherical metre-per-degree; the defect is the
+# constant, not the residue.)
+_FT2_PER_ACRE_OVER_M2 = 43560.0 / 4046.8564224
+STRATMAP_ACRE_FIX = {c: _FT2_PER_ACRE_OVER_M2 for c in (
+    "Travis", "Hansford", "Motley", "Hemphill", "Randall", "Potter",
+    "Panola", "Harris")}
 
 
 def stratmap_acres(county: str, raw: float | None) -> float | None:

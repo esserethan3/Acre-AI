@@ -1035,6 +1035,26 @@ check(s2d.build_parcel(_trow).over_trinity_or_edwards is False,
 check(s2d.build_parcel({**_trow, "over_edwards_recharge": True}).over_edwards_recharge,
       "the Edwards recharge qualifier reaches the engine too")
 
+# ---- StratMap does not use one coordinate system ----------------------------
+# 51 of Texas's 253 counties arrive in Web Mercator metres rather than WGS84
+# degrees. Nothing downstream rejects a "latitude" of 3,334,134 — the value
+# screen's 0.02-degree neighbourhood grid simply never reaches its 8-comp
+# minimum, so those counties returned ZERO leads instead of an error. Karnes and
+# DeWitt, both core Eagle Ford, were among them.
+from landingest import normalise_lonlat as _nll, looks_projected as _lp
+_klon, _klat = _nll(-10929046.202, 3334134.843)      # Karnes, as stored
+check(abs(_klon - -98.1773) < 0.01 and abs(_klat - 28.6733) < 0.01,
+      f"Web Mercator reprojects to the real Karnes County ({_klon:.4f}, {_klat:.4f})")
+check(_nll(-98.1, 28.9) == (-98.1, 28.9),
+      "a coordinate already in degrees is returned untouched")
+check(_nll(1e12, 1e12) == (None, None),
+      "a coordinate that is not degrees even after reprojection is REFUSED, "
+      "not passed on as something nothing can use")
+check(_nll(None, None) == (None, None), "absent coordinates stay absent")
+check(_lp(-10929046.202, 3334134.843) and not _lp(-98.1, 28.9),
+      "detection is by range — no Texas parcel has a latitude of three million, "
+      "whatever a projection file claims")
+
 # ---- StratMap's Travis acreage was in the wrong unit ------------------------
 # Every Travis parcel read 10.76x too large, and the constant names the bug:
 # ft2/acre over m2/acre. Verified against the county's own tcad_acres on 1,106

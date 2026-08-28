@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""
+energyscore — what is a parcel worth for its ENERGY, not its buildability.
+
+A separate engine from landscore. That one asks "can I subdivide this and sell
+lots"; this one asks "what is under it, does anyone already own it, and can I
+get the product out". They share the parcel inventory and nothing else — the
+subdivision ordinance work that is landscore's moat prices nothing here.
+
+Five sub-scores, deliberately not collapsed into one number until the caller
+asks, because they answer different questions and a buyer trades between them:
+
+    resource      plays present, thickness, depth        what is down there
+    proven        wells nearby and their status          has it been shown to work
+    availability  leased? producing? orphaned?           can it be acquired
+    water         aquifer, district, disposal            frac supply and disposal
+    liability     orphan wells, cleanup sites            what comes with it
+
+THE DISCIPLINE IS INHERITED, because it is the part that was expensive to learn:
+
+  * An unmeasured input REDUCES CONFIDENCE. It never scores as zero. Absent
+    thickness means EIA published no contours for that play, not thin rock.
+  * Independent unknowns MULTIPLY (landscore.attenuate), so the second missing
+    input is not free.
+  * A bound, not a point, wherever the source is a bound. Thickness arrives as
+    a bracketing interval because isopachs are contour lines, and squeezing
+    that to a midpoint would launder a contour map into a measurement.
+
+WHAT IS NOT HERE, and must not be faked: mineral SEVERANCE. Whether the estate
+under a parcel was severed, and to whom, is a deed-records question — measured
+on 23,501 Reeves CAD records, the free layers contain zero mineral accounts.
+`availability` therefore scores what CAN be seen (wells, status, orphan) and
+reports severance as unknown. A high availability score means "no visible
+encumbrance", never "the minerals are yours to buy".
+"""
+
+from __future__ import annotations
+from dataclasses import dataclass, field
+
+from landscore import SubScore, clamp, attenuate
+
+# Plays EIA does not contour. Absent thickness in these is a PUBLISHING gap.
+UNCONTOURED = {"Barnett", "Haynesville-Bossier", "Bone Spring", "Delaware",
+               "Abo-Yeso", "Glorieta-Yeso", "Bend"}
+
+# A well that can still produce vs one that is finished with. Both leave a pad;
+# only the first carries an operator, a lease and a royalty stream.
+_LIVE = ("OIL WELL", "GAS WELL", "OIL/GAS WELL", "SHUT-IN", "INJECTION",
+         "DISPOSAL", "WATER SUPPLY")
+
+
+def _live_well(desc: str | None) -> bool:
+    d = (desc or "").upper()
+    if d.startswith("PLUGGED") or "CANCELED" in d or "DRY HOLE" in d:
+        return False
+    return any(k in d for k in _LIVE)
+
+
+def _mid(bound: dict | None) -> float | None:
+    """Midpoint of a bracketing interval, ONLY for scoring — never reported as
+    a measurement. Open-ended brackets (confident=False) return the single
+    contour they touched, which the caller must treat as a floor."""
+    if not bound:
+        return None
+    return (bound["lo"] + bound["hi"]) / 2.0
+
+
+def score_resource(rec: dict) -> SubScore:
+    """What is under it: stacked pay, thickness, depth.
+
+    Stacking is the Permian thesis — a section over Spraberry AND Wolfcamp is
+    worth more than either alone — so plays add rather than max.
+    """
+    plays = rec.get("parcel.plays") or []
+    if not plays:
+        return SubScore("resource", None, penalties=["no named play"], confidence=0.6)
+    drivers, pens = [f"{len(plays)} play(s): {', '.join(plays)}"], []
+    s, conf = 40.0, 1.0
+    s += min(20.0, 8.0 * (len(plays) - 1))          # stacked pay
+    thick = rec.get("parcel.play_thickness_ft") or {}
+    depth = rec.get("parcel.play_depth_ft") or {}
+    total_ft = 0.0
+    for p in plays:
+        t = _mid(thick.get(p))
+        if t is None:
+            if p in UNCONTOURED:
+                pens.append(f"{p}: EIA publishes no isopach — thickness UNKNOWN")
+            conf = attenuate(conf, 0.85)
+            continue
+        total_ft += t
+        if not thick[p].get("confident"):
+            conf = attenuate(conf, 0.9)             # open-ended bracket: a floor
+    if total_ft:
+        drivers.append(f"{total_ft:,.0f} ft combined pay")
+        s += min(25.0, total_ft / 40.0)
+    # Depth is a cost, not a virtue: deeper is dearer to drill.
+    ds = [_mid(depth.get(p)) for p in plays if depth.get(p)]
+    ds = [d for d in ds if d is not None]
+    if ds:
+        deepest = min(ds)                            # elevation: more negative = deeper
+        drivers.append(f"top of pay {deepest:,.0f} ft elevation")
+        if deepest < -10000:
+            s -= 8.0
+            pens.append("deep target — higher drilling cost")
+    else:
+        conf = attenuate(conf, 0.8)
+    return SubScore("resource", clamp(s), drivers, pens, conf)
+
+
+def score_proven(rec: dict) -> SubScore:
+    """Has production been demonstrated here? Offset wells are the cheapest
+    evidence available without licensing production data."""
+    on = rec.get("parcel.wells_on_site")
+    live_on = rec.get("parcel.wells_live_on_site")
+    near_m = rec.get("parcel.nearest_well_m")
+    status = rec.get("parcel.nearest_well_status")
+    if on is None and near_m is None:
+        return SubScore("proven", None, penalties=["no well data pulled"], confidence=0.5)
+    drivers, pens = [], []
+    s, conf = 35.0, 1.0
+    if on:
+        drivers.append(f"{on} well(s) on the parcel")
+        s += 25.0
+        if live_on:
+            drivers.append(f"{live_on} still active")
+            s += 10.0
+    elif on == 0:
+        # a MEASURED zero, only possible with a boundary
+        drivers.append("no well on the parcel (boundary checked)")
+    if near_m is not None:
+        if near_m <= 400:
+            drivers.append(f"{status or 'well'} {near_m:,.0f} m away")
+            s += 15.0 if _live_well(status) else 6.0
+        else:
+            pens.append(f"nearest well {near_m/1000:,.1f} km")
+    else:
+        conf = attenuate(conf, 0.85)
+    # Never confuse offset control with title.
+    pens.append("offset evidence only — production history not licensed")
+    conf = attenuate(conf, 0.75)
+    return SubScore("proven", clamp(s), drivers, pens, conf)
+
+
+def score_availability(rec: dict) -> SubScore:
+    """Can it be acquired? Scores what is VISIBLE. Severance is unknown and is
+    reported as such — a high score here means no visible encumbrance, never
+    that the minerals are for sale."""
+    # Same rule: with no well evidence at all there is nothing to say about
+    # availability beyond the severance gap, and the severance gap alone is not
+    # a score. Only the well signals make this answerable.
+    if (rec.get("parcel.wells_on_site") is None
+            and rec.get("parcel.nearest_well_m") is None
+            and not rec.get("parcel.orphan_well_near")):
+        return SubScore("availability", None,
+                        penalties=["severance unknown AND no well pass — nothing to score"],
+                        confidence=0.3)
+    drivers, pens = [], ["mineral severance UNKNOWN — not in any free layer"]
+    s, conf = 50.0, 1.0
+    conf = attenuate(conf, 0.6)                      # the severance gap dominates
+    live_on = rec.get("parcel.wells_live_on_site")
+    on = rec.get("parcel.wells_on_site")
+    if live_on:
+        s -= 25.0
+        pens.append(f"{live_on} active well(s) — almost certainly under lease")
+    elif on:
+        s += 10.0
+        drivers.append("wells present but none active — lease may have lapsed")
+    if rec.get("parcel.orphan_well_near"):
+        s += 5.0
+        drivers.append("orphan well nearby — operator gone, interest often stranded")
+    return SubScore("availability", clamp(s), drivers, pens, conf)
+
+
+def score_water(rec: dict) -> SubScore:
+    """Water as an ASSET, which is the inversion from landscore.
+
+    There, a groundwater district that will not issue a permit blocks a
+    subdivision. Here, water is frac supply and produced-water disposal — both
+    revenue — and a district is the regulator you negotiate with, not a wall.
+    """
+    aq = rec.get("parcel.over_trinity_or_edwards")
+    gcd = rec.get("parcel.gcd")
+    pgma = rec.get("parcel.in_pgma")
+    if aq is None and gcd is None:
+        return SubScore("water", None, penalties=["no jurisdiction pass run"],
+                        confidence=0.5)
+    drivers, pens = [], []
+    s, conf = 50.0, 1.0
+    if aq:
+        s += 15.0
+        drivers.append("over a major aquifer — frac supply on site")
+    if gcd and gcd != "NONE":
+        s -= 5.0
+        pens.append(f"{gcd} regulates production — permit required")
+    elif gcd == "NONE":
+        s += 10.0
+        drivers.append("no groundwater district — unregulated production")
+    if pgma:
+        s -= 15.0
+        pens.append("PGMA — designated groundwater stress, sourcing contested")
+    return SubScore("water", clamp(s), drivers, pens, conf)
+
+
+def score_liability(rec: dict) -> SubScore:
+    """What comes WITH it. Scored, never ignored: an orphan well is a plugging
+    obligation and a P-5 operator that no longer exists."""
+    # Nothing examined is not "nothing wrong". With no well pass and no
+    # boundary this started at 75 and stayed there, which reads as a clean
+    # parcel and ranked an unlooked-at tract alongside a checked one. A
+    # liability score is only meaningful once something has actually looked.
+    if (rec.get("parcel.wells_on_site") is None
+            and rec.get("parcel.nearest_well_m") is None
+            and not rec.get("parcel.orphan_well_near")):
+        return SubScore("liability", None,
+                        penalties=["nothing examined — no well pass has run here"],
+                        confidence=0.4)
+    drivers, pens = [], []
+    s, conf = 75.0, 1.0
+    if rec.get("parcel.orphan_well_near"):
+        s -= 30.0
+        pens.append("ORPHAN well nearby — plugging liability, no solvent operator")
+    on = rec.get("parcel.wells_on_site")
+    if on and not rec.get("parcel.wells_live_on_site"):
+        s -= 10.0
+        pens.append(f"{on} inactive well(s) on the parcel — pad and road remain")
+    if on is None:
+        conf = attenuate(conf, 0.7)
+        pens.append("no boundary — cannot tell what is ON the parcel")
+    if not pens:
+        drivers.append("no visible surface liability")
+    return SubScore("liability", clamp(s), drivers, pens, conf)
+
+
+WEIGHTS = {"resource": 0.35, "proven": 0.20, "availability": 0.25,
+           "water": 0.10, "liability": 0.10}
+
+
+def score(rec: dict) -> dict:
+    """All five sub-scores, and a composite ONLY over the ones that resolved.
+
+    A sub-score of None is dropped from the weighting rather than treated as
+    zero, and its weight is redistributed — but the overall confidence carries
+    the loss, so a parcel scored on two of five reads as uncertain rather than
+    as average.
+    """
+    subs = {"resource": score_resource(rec), "proven": score_proven(rec),
+            "availability": score_availability(rec), "water": score_water(rec),
+            "liability": score_liability(rec)}
+    live = {k: v for k, v in subs.items() if v.value is not None}
+    if not live:
+        return {"score": None, "band": None, "subscores": subs, "confidence": 0.0}
+    wsum = sum(WEIGHTS[k] for k in live)
+    val = sum(subs[k].value * WEIGHTS[k] for k in live) / wsum
+    conf = 1.0
+    for k in live:
+        conf = attenuate(conf, subs[k].confidence)
+    conf *= wsum                                     # missing sub-scores cost
+    half = (1.0 - conf) * 35.0                       # wider band when unsure
+    return {"score": round(val, 1),
+            "band": (round(clamp(val - half), 1), round(clamp(val + half), 1)),
+            "subscores": subs, "confidence": round(conf, 3)}

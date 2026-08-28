@@ -23,6 +23,45 @@ That covers four of the five scoring components (motivation, developability,
 price, plus size bands). Sale date and flood zone aren't in it — tenure needs
 the CAD roll, and flood we add from our own FEMA connector.
 
+### `gis_area` is not acreage, and has been wrong three separate ways
+
+This is the single least trustworthy field in the source, and every defect in
+it was found by something downstream making an impossible claim rather than by
+reading the data.
+
+1. **Wrong unit (Travis).** The field arrived in ft² divided by m²/acre —
+   off by exactly 10.7639 across all 380,870 parcels. Corrected per county in
+   `landingest.STRATMAP_ACRE_FIX`.
+2. **Planar area in a projected CRS (51 counties).** `gis_area` is measured in
+   whatever plane the shapefile is drawn in, and 51 of 254 counties publish in
+   Web Mercator, whose area scale factor is exactly **1/cos²(latitude)** — 30%
+   too large at the Rio Grande, 53% in the Panhandle. Measured against 4,622
+   Karnes parcels whose true ground area came from their own reprojected
+   boundaries: as published, median 1.3047× truth; multiplied by cos²(lat),
+   median 1.0001×. Repaired in place by `bulk/acres_repair.py` (527,352
+   parcels) and prevented at the converter, which now reads the `.prj`.
+3. **Individually impossible values.** 22 parcels statewide claim more acreage
+   than their entire county, one of them 10.2 million acres inside a county of
+   578,000. Not yet repaired; excluded from the audit's sums.
+
+`legal_area` is a **character** field — `'68.691 a'`, not `68.691` — so it
+needs parsing, and it is a different measurement (the district's stated legal
+acreage, not the geometry's). It agrees with truth about as well as the
+corrected `gis_area` and is the fallback where `gis_area` is absent.
+
+A fourth problem is open: a tail of counties still claims 2× to 15× their own
+area after all of the above, which is very likely one tract carried once for
+the surface and again per mineral or royalty interest. `bulk/acreage_audit.py`
+reports it and deliberately does not diagnose it.
+
+**Why the value screen barely moved when this was fixed.** Re-screening all 51
+corrected counties changed the lead count in exactly one (Montague, 1,243 →
+1,063). A screen that compares a parcel to its own neighbourhood's median —
+computed the same wrong way — is immune to a uniform scale error, which is
+precisely why these survived so long. The correction matters wherever a number
+is *absolute*: lots by right, $/acre quoted to a buyer, and any search radius
+that scales with parcel size.
+
 ### Verified reality on *how* to get it
 
 - **Download (works):** the StratMap parcel file per county from the TxGIO

@@ -72,10 +72,19 @@ ANGLE_NOTE = {
     # The two that need a boundary. Both were unreachable when this was written
     # and both are real now that rings_bulk runs — Karnes alone has 654 LAPSED?
     # and 1,802 HELD.
-    "LAPSED?":   "well(s) ON the parcel and none of them active — the visible "
-                 "signature of a lease that terminated for want of production. "
-                 "A lease candidate, not a proven one: confirming it needs "
-                 "production history and the deed records",
+    "LAPSED?":   "well(s) ON the parcel, none of them active, AND no live well "
+                 "within 1,600 m — nothing visible is holding this by "
+                 "production. The strongest lapsed-lease candidate the free "
+                 "layers can produce, and still a candidate: confirming it "
+                 "needs production history and the deed records",
+    # The angle that stopped LAPSED? from being a lie. Measured on Karnes: of
+    # 654 parcels carrying only plugged wells, 62% had an active well within
+    # 800 m and 89% within 1,600 m. Calling those lapsed would be wrong nine
+    # times in ten.
+    "POOLED?":   "well(s) ON the parcel and none active, BUT a live well "
+                 "within 1,600 m — Texas horizontals are drilled on 640-1,280 "
+                 "acre units and one producer holds the whole unit, so the "
+                 "lease here is most likely alive despite the dead wellbore",
     # HELD is not a bad parcel, it is a DIFFERENT purchase, and the score must
     # not be read as ranking one buyer's target above the other's. An active
     # well means an existing royalty stream, which is the most valuable thing a
@@ -106,7 +115,16 @@ def angle(rec: dict) -> str | None:
     if rec.get("parcel.orphan_well_near"):
         return "ORPHAN"
     if on:                                     # needs a boundary; see above
-        return "LAPSED?" if not live else "HELD"
+        if live:
+            return "HELD"
+        # A dead wellbore is only a lapse if nothing nearby is holding the
+        # unit. Absent the live-well pass this cannot be told apart, so the
+        # weaker of the two claims is the one made.
+        near_live = rec.get("parcel.nearest_live_well_m")
+        checked = rec.get("parcel.live_well_checked_m")
+        if near_live is not None:
+            return "POOLED?"
+        return "LAPSED?" if checked else "POOLED?"
     if near is not None:
         dead = st.startswith("PLUGGED") or "DRY HOLE" in st or "CANCELED" in st
         return "NEAR-DEAD" if dead else "OFFSET"
@@ -265,7 +283,12 @@ def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
                  "because within one county the score spans only about eight "
                  "points: the rock is the county's, the angle is the parcel's. "
                  "THE ANGLES ARE NOT A RANKING OF BUYERS. LAPSED? is a lease "
-                 "candidate; HELD carries an active well and is therefore a "
+                 "candidate only where NO live well sits within 1,600 m, because "
+                 "Texas horizontals are drilled on 640-1,280 acre pooled units "
+                 "and one producer holds every tract in one — measured on "
+                 "Karnes, 89% of parcels whose own wells are all plugged have a "
+                 "live well inside that radius, and those are POOLED?, not "
+                 "lapsed. HELD carries an active well and is therefore a "
                  "ROYALTY purchase, not a worse parcel. The composite scores "
                  "HELD lower because an active well means the leasehold is "
                  "taken — read the angle, not only the number. NEAR-DEAD is a "

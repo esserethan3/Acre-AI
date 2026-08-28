@@ -1493,8 +1493,20 @@ import export_energy_leads as eel                                      # noqa: E
 # from a centroid distance is the exact mistake this product cannot make.
 check(eel.angle({"parcel.orphan_well_near": True, "parcel.wells_checked_m": 400.0})
       == "ORPHAN", "an orphan well outranks every other angle")
-check(eel.angle({"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0}) == "LAPSED?",
-      "wells on the parcel with none active reads as a possible lapsed lease")
+# A DEAD WELLBORE IS NOT A LAPSED LEASE IF SOMETHING NEARBY HOLDS THE UNIT.
+# Texas horizontals are drilled on 640-1,280 acre pooled units, 1.6-2.3 km
+# across, and one producer holds every tract in one. Measured on 654 Karnes
+# parcels carrying only plugged wells: 62% have an active well within 800 m and
+# 89% within 1,600 m. Calling those lapsed would be wrong nine times in ten.
+_dead = {"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0,
+         "parcel.live_well_checked_m": 1600.0}
+check(eel.angle(_dead) == "LAPSED?",
+      "dead wells on the parcel and NO live well on the unit is the lapse claim")
+check(eel.angle({**_dead, "parcel.nearest_live_well_m": 700.0}) == "POOLED?",
+      "...but a live well 700 m away most likely holds the lease by production")
+check(eel.angle({"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0}) == "POOLED?",
+      "with the live-well pass never run, the WEAKER claim is the one made — "
+      "absent evidence must not be read as evidence of a lapse")
 check(eel.angle({"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 2}) == "HELD",
       "...and an active one reads as held")
 check(eel.angle({"parcel.wells_checked_m": 400.0, "parcel.nearest_well_m": 120.0,
@@ -1518,6 +1530,8 @@ check(eel.angle({"parcel.nearest_well_m": 120.0,
 # with no note is a lead on the map with no reason attached.
 _produced = set()
 for _rec in ({"parcel.orphan_well_near": True},
+             {"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0,
+              "parcel.live_well_checked_m": 1600.0},
              {"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0},
              {"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 2},
              {"parcel.nearest_well_m": 1.0, "parcel.nearest_well_status": "PLUGGED OIL WELL"},
@@ -1529,7 +1543,9 @@ for _rec in ({"parcel.orphan_well_near": True},
 check(_produced <= set(eel.ANGLE_NOTE),
       f"every angle the taxonomy produces carries a note "
       f"(missing: {sorted(_produced - set(eel.ANGLE_NOTE))})")
-check(len(_produced) == 6, f"all six angles are reachable (got {sorted(_produced)})")
+check(len(_produced) == 7, f"all seven angles are reachable (got {sorted(_produced)})")
+check("1,600 m" in eel.ANGLE_NOTE["LAPSED?"] and "holds the whole unit" in eel.ANGLE_NOTE["POOLED?"],
+      "both notes state the pooling radius that separates them")
 check("ROYALTY" in eel.ANGLE_NOTE["HELD"],
       "HELD says it is a DIFFERENT purchase, not a worse parcel — an active "
       "well is a royalty stream, and the score ranking it lower must not be "

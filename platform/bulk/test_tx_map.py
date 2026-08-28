@@ -774,6 +774,21 @@ check(_rb.rings_from(_Shape([(4.2e7, 3.5e6)] * 5)) is None,
       "a coordinate that is STILL not degrees after conversion is refused, not "
       "passed on as something nothing downstream can use")
 check(_rb.rings_from(_Shape([])) is None, "an empty shape yields no ring")
+
+# THE APN, and the strip that has to come first. Tarrant publishes GEO_ID as
+# blank padding and carries the key in Prop_ID; testing the raw value let a
+# whitespace-only GEO_ID pass the emptiness check and then strip to nothing, so
+# every one of its 340,480 parcels matched no boundary.
+_ix = {"GEO_ID": 0, "Prop_ID": 1}
+check(_rb.apn_of(["  ", "14437-2-1"], _ix) == "14437-2-1",
+      "a blank-padded GEO_ID falls through to Prop_ID rather than yielding ''")
+check(_rb.apn_of(["", "14437-2-1"], _ix) == "14437-2-1", "so does an empty one")
+check(_rb.apn_of([None, "14437-2-1"], _ix) == "14437-2-1", "and a null one")
+check(_rb.apn_of(["62000", "9999"], _ix) == "62000",
+      "GEO_ID wins when it actually carries a value — same order as the converter")
+check(_rb.apn_of([" 62000 ", ""], _ix) == "62000", "and it is returned stripped")
+check(_rb.apn_of(["", ""], _ix) == "" and _rb.apn_of(["x"], {"GEO_ID": 0}) == "x",
+      "no key at all yields empty, and a missing field is skipped not indexed")
 check(_rb.rings_from(_Shape(_sq[:2])) is None,
       "two points are not a ring — a degenerate polygon is refused, not stored")
 _multi = _rb.rings_from(_Shape(_sq + [(-98.3, 30.2), (-98.2, 30.2), (-98.2, 30.3),

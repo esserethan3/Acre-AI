@@ -84,6 +84,26 @@ def wants_rings(rec: dict) -> bool:
     return isinstance(d, (int, float)) and d <= reach_m(rec)
 
 
+def apn_of(rec, ix: dict) -> str:
+    """The APN, matching stratmap_convert's field choice exactly.
+
+    STRIP BEFORE TESTING FOR EMPTY. Tarrant publishes GEO_ID as blank padding
+    and carries the key in Prop_ID; testing the raw value let a whitespace-only
+    GEO_ID pass the emptiness check and then strip to nothing, so every APN came
+    back "" and all 340,480 Tarrant parcels matched no boundary. It reported
+    "0 of 340,480" — a claim that cannot be true, which is the only reason it
+    was noticed at all.
+    """
+    for f in ("GEO_ID", "Prop_ID"):
+        i = ix.get(f)
+        if i is None:
+            continue
+        v = str(rec[i] if rec[i] is not None else "").strip()
+        if v:
+            return v
+    return ""
+
+
 def rings_from(shape) -> list[list[list[float]]] | None:
     """Shapefile parts -> the ring format landingest._points_in_parcel expects.
 
@@ -139,11 +159,7 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
         ix = {n: i for i, n in enumerate(names)}
 
         def key(rec) -> str:
-            for f in ("GEO_ID", "Prop_ID"):
-                i = ix.get(f)
-                if i is not None and rec[i] not in (None, ""):
-                    return str(rec[i]).strip()
-            return ""
+            return apn_of(rec, ix)
 
         # AN APN IS NOT ONE SHAPE. Condo regimes and stacked accounts share a
         # GEO_ID — stratmap_convert counts ~450k of them in Travis alone — so

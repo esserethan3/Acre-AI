@@ -57,17 +57,39 @@ def county_of(res: dict) -> str:
     return n.replace(" County", "").strip() or res["resource"].split("_")[-2]
 
 
-def fetch(url: str, dest: str) -> bool:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, context=_ctx(), timeout=900) as r, \
-                open(dest, "wb") as fh:
-            while chunk := r.read(1 << 20):
-                fh.write(chunk)
-        return True
-    except Exception as e:
-        print(f"    download failed: {type(e).__name__} {e}")
-        return False
+def fetch(url: str, dest: str, tries: int = 3, expect: int | None = None) -> bool:
+    """Download, and VERIFY it is a zip before claiming success.
+
+    The first statewide run wrote whatever came back and let the converter
+    discover the problem: five counties died on "BadZipFile: File is not a zip
+    file", which is a failed or redirected download saved as if it were data —
+    and the zip was then deleted in the finally block, destroying the evidence.
+    A four-byte magic-number check turns that into a retryable download error.
+    """
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, context=_ctx(), timeout=900) as r, \
+                    open(dest, "wb") as fh:
+                while chunk := r.read(1 << 20):
+                    fh.write(chunk)
+            got = os.path.getsize(dest)
+            with open(dest, "rb") as fh:
+                magic_ok = fh.read(4)[:2] == b"PK"
+            # Size as well as magic. A TRUNCATED zip still begins with PK, so
+            # the magic check alone passed eleven half-downloaded metro
+            # counties straight into the converter, which then reported
+            # "BadZipFile: File is not a zip file" — a download problem wearing
+            # a parsing problem's clothes.
+            if magic_ok and (expect is None or got >= expect):
+                return True
+            why = ("not a zip" if not magic_ok
+                   else f"truncated: {got:,} of {expect:,} bytes")
+            print(f"    {why} (attempt {attempt + 1})")
+        except Exception as e:
+            print(f"    download failed (attempt {attempt + 1}): {type(e).__name__} {e}")
+        time.sleep(2 * (attempt + 1))
+    return False
 
 
 def main() -> None:
@@ -93,6 +115,13 @@ def main() -> None:
             break
         county = county_of(r)
         mb = (r.get("filesize") or 0) / 1e6
+        # The collection carries a STATEWIDE file alongside the 254 counties,
+        # and area_type_name calls it "Texas". It is every county again in one
+        # 2.8 GB archive: converting it duplicates the entire load and it is
+        # what exhausted memory on the first run.
+        if county.lower() in ("texas", "statewide"):
+            skipped += 1
+            continue
         dest_json = os.path.join(args.cad_dir, f"{county}.json")
         if os.path.exists(dest_json):
             skipped += 1
@@ -103,7 +132,7 @@ def main() -> None:
             continue
         zp = os.path.join(SRC, f"{county}.zip")
         t0 = time.time()
-        if not fetch(r["resource"], zp):
+        if not fetch(r["resource"], zp, expect=r.get("filesize")):
             failed += 1
             continue
         try:

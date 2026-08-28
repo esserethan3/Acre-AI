@@ -203,6 +203,56 @@
   "redacted": false
  },
  {
+  "key": "kenedy_develop_and_sell_lots",
+  "county": "Kenedy",
+  "strategy": "develop_and_sell_lots",
+  "kind": "bulk",
+  "label": "Kenedy County \u2014 Subdivide",
+  "count": 493,
+  "score_min": 40.6,
+  "score_max": 42.8,
+  "geometry": "Point",
+  "provisional": true,
+  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "excluded": [
+   {
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 26
+   },
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 2
+   }
+  ],
+  "attribution": [],
+  "redacted": false
+ },
+ {
+  "key": "lampasas_develop_and_sell_lots",
+  "county": "Lampasas",
+  "strategy": "develop_and_sell_lots",
+  "kind": "bulk",
+  "label": "Lampasas County \u2014 Subdivide",
+  "count": 500,
+  "score_min": 48.8,
+  "score_max": 51.0,
+  "geometry": "Point",
+  "provisional": true,
+  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "excluded": [
+   {
+    "reason": "gate:PUBLICLY_OWNED",
+    "count": 304
+   },
+   {
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 282
+   }
+  ],
+  "attribution": [],
+  "redacted": false
+ },
+ {
   "key": "kingsland",
   "county": "Llano",
   "strategy": "develop_and_sell_lots",

@@ -54,6 +54,13 @@ from landspec import (load, county_floor_detail, yield_bound, Parcel,  # noqa: E
                       PUBLIC_OWNER)
 from landoverlay import Overlays                                     # noqa: E402
 
+
+def _provisional(name: str) -> dict:
+    """Statutory floors only — the same shape score_to_db.provisional_county
+    builds, kept here so the screen has no dependency on the ETL package."""
+    return {"name": name, "lot_size_rules": [], "groundwater_districts": [],
+            "gates": [], "platting": {}, "completeness": {"ready_to_score": False}}
+
 CELL = 0.02                  # ~2.2 km N-S; neighborhood is the 3x3 block
 MIN_COMPS = 8                # fewer local same-band comps -> county fallback
 AG_ARTIFACT_VPA = 500.0      # $/ac floor under which a 10+ ac value is productivity, not market
@@ -226,7 +233,20 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
         return bisect.bisect_left(levels, x) / max(len(levels) - 1, 1)
 
     # ---- pass 2: ratios + targets -----------------------------------------
-    cty = next(c for c in spec["counties"] if c["name"] == county)
+    # A county with no verified ordinance entry still gets screened, on
+    # statutory floors only, exactly as the scoring path already does via
+    # score_to_db.county_for. Skipping it instead — which is what this did —
+    # meant 240 of Texas's 254 counties produced NOTHING rather than producing
+    # honest provisional output, and the difference is invisible in the run log
+    # because a skip prints one line and moves on.
+    #
+    # The consequence is confined and already handled downstream: county_floor
+    # comes back None, so yield_bound reports ceiling-only, every play lands as
+    # "unknown"/"yield unverified", and the manifest carries "County rules not
+    # yet verified — yield figures are floors, not law."
+    cty = next((c for c in spec["counties"] if c["name"] == county), None)
+    if cty is None:
+        cty = _provisional(county)
     # Derived from provenance, NOT from completeness.ready_to_score. The stored
     # flag is hand-maintained and drifts: landspec's own audit prints "!!" where
     # the two disagree, and it disagreed on Hays and Medina the day this line
@@ -523,8 +543,8 @@ def main() -> None:
     for c in counties:
         try:
             res = screen_county(c, spec, args.min_acres, args.ratio_max, args.area_pct_min)
-        except StopIteration:
-            print(f"\n{c}: not in county_rules.yaml — skipped")
+        except FileNotFoundError:
+            print(f"\n{c}: no cad_local pull — skipped")
             continue
         report(res, args.top)
 

@@ -378,7 +378,12 @@ def overlay_checks() -> list[tuple[str, bool, str]]:
         return pr
 
     def _county(age, value=True):
-        return {"name": "T", "completeness": {}, "groundwater_districts": [{
+        # carries a lot-size rule so this isolates the STALE-READING question;
+        # an empty spec is independently not-ready, which is a different test
+        return {"name": "T", "completeness": {},
+                "lot_size_rules": [{"water_source": "any",
+                                    "min_lot_acres": {"value": 1.0}}],
+                "groundwater_districts": [{
             "district_name": "Hays Trinity Groundwater Conservation District",
             "live_feed": {"new_permit_moratorium":
                           {"value": value, "provenance": _prov(age, 30)}}}]}

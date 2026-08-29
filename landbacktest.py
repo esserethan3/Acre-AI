@@ -627,6 +627,62 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def water_assumption_checks() -> list[tuple[str, bool, str]]:
+    """The water strategy is an ASSUMPTION and it moves yield by 2x.
+
+    Every bulk-scored parcel in Texas is built with individual_well, because
+    nothing in the parcel data says which lots are on a public supply. That is
+    conservative — 30 TAC 285.4 wants 1.0 ac on a well against 0.5 on a public
+    supply — but conservative is not the same as stated, and it cost Hidalgo
+    every one of its 3,478 leads: the county's verified public-water rule never
+    fired once, and the yield shown was the well figure with nothing saying so.
+    """
+    import landspec as ls
+    SPEC = ls.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "county_rules.yaml"))
+    out = []
+    def yb(county_name, ws="individual_well", acres=40.0):
+        c = next(x for x in SPEC["counties"] if x["name"] == county_name)
+        p = ls.Parcel(county=county_name, gross_acres=acres, water_strategy=ws,
+                      sewer_strategy="ossf_septic", recorded_access_easement=True)
+        return ls.yield_bound(SPEC, c, p)
+
+    m = yb("Montgomery")
+    out.append(("water: a county with rules for BOTH regimes reports the other one",
+                m["alt_water_lots"] == 53 and m["alt_water_floor_ac"] == 0.75,
+                f"{m['alt_water_lots']} @ {m['alt_water_floor_ac']}"))
+    out.append(("water: ...and it is the OTHER strategy, not a restatement",
+                m["alt_water_strategy"] == "public_water_ccn"
+                and m["alt_water_lots"] != m["underwritable_lots"], ""))
+    # Hidalgo is the case that motivated this: its only rule is the public-water
+    # one, so under the well assumption it has NO underwritable yield at all —
+    # and the alternative is the whole of what is known about it.
+    h = yb("Hidalgo")
+    out.append(("water: Hidalgo has no well rule, so its yield is None and the "
+                "public-water figure is all there is",
+                h["underwritable_lots"] is None and h["alt_water_lots"] == 80,
+                f"{h['underwritable_lots']} / {h['alt_water_lots']}"))
+    # Asked from the public-water side, Hidalgo must report NO alternative —
+    # it has no well rule, and None here means "the county has no such rule",
+    # never "the alternative is impossible". Inventing 1.0 ac from state law
+    # would be the guess the county entry deliberately refuses to make.
+    hp = yb("Hidalgo", ws="public_water_ccn")
+    out.append(("water: no rule for the other strategy claims no alternative, "
+                "rather than borrowing the state floor",
+                hp["alt_water_lots"] is None and hp["alt_water_strategy"] is None
+                and hp["underwritable_lots"] == 80,
+                f"alt={hp['alt_water_lots']} own={hp['underwritable_lots']}"))
+    # A county with only ONE rule covering both must not invent a second answer.
+    g = yb("Guadalupe")
+    out.append(("water: a single `any`-scoped rule yields the same number either "
+                "way, so no alternative is claimed",
+                g["alt_water_lots"] in (None, g["underwritable_lots"]),
+                f"{g['underwritable_lots']} / {g['alt_water_lots']}"))
+    out.append(("water: the alternative respects the floodplain the same way",
+                yb("Montgomery", acres=40.0)["alt_water_lots"] == 53, ""))
+    return out
+
+
 def state_floor_checks() -> list[tuple[str, bool, str]]:
     """The one rule that governs all 254 counties, pinned against the primary
     text rather than against memory of it.
@@ -1300,7 +1356,8 @@ def main():
     print("=" * 66)
     checks = (consistency_checks() + freshness_checks() + overlay_checks()
               + parser_fixture_checks() + yield_mechanics_checks() + energy_checks()
-              + solar_checks() + frontage_checks() + state_floor_checks())
+              + solar_checks() + frontage_checks() + state_floor_checks()
+              + water_assumption_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

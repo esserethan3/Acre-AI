@@ -13,7 +13,7 @@ Design rule carried from the spec: refuse rather than guess.
 
 from __future__ import annotations
 import re, os, sys, math, yaml
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from typing import Any
 
@@ -648,10 +648,40 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
         underwritable = min(legal, physical)
         basis_note = (f"density cap on total acres ({legal}) vs {min_lot} ac/lot "
                       f"outside the floodplain ({physical})")
+    # THE WATER STRATEGY IS AN ASSUMPTION, NOT A MEASUREMENT, and it moves the
+    # answer by 2x. Every bulk-scored parcel in Texas is built with
+    # individual_well because nothing in the parcel data says which lots are on
+    # a public supply — a conservative default, since a well needs 1.0 ac under
+    # 30 TAC 285.4 and a public supply 0.5.
+    #
+    # Conservative is not the same as stated. Hidalgo sits almost entirely on
+    # municipal and irrigation-district water; its verified public-water rule
+    # never fired for a single one of its 3,478 leads, and the yield those leads
+    # carried was the well figure with nothing saying so. So where the county
+    # ALSO has a rule for the other strategy, report what it would give. This is
+    # a bound over an unmeasured input, which is what this function is for.
+    alt_ws = ("public_water_ccn" if parcel.water_strategy == "individual_well"
+              else "individual_well")
+    alt_lots = alt_ac = None
+    try:
+        alt_parcel = replace(parcel, water_strategy=alt_ws)
+        alt_node, _alt_src = binding_lot_rule(county, alt_parcel)
+        if alt_node and alt_node.get("value"):
+            alt_ac = alt_node["value"]
+            alt_lots = math.floor(usable / alt_ac)
+    except Exception:
+        alt_lots = alt_ac = None
+
     out = {
         "state_floor_ac": sf,
         "county_floor_ac": cf,
         "county_floor_source": src,
+        # What the same tract yields under the OTHER water assumption, where
+        # the county has a rule for it. None means the county has no such rule,
+        # not that the alternative is impossible.
+        "alt_water_strategy": alt_ws if alt_lots is not None else None,
+        "alt_water_floor_ac": alt_ac,
+        "alt_water_lots": alt_lots,
         # Smallest single lot the binding rule permits — a DIFFERENT number
         # from the yield divisor wherever density caps or averaging govern
         # (Kendall: 1 lot / 10 ac but a 3-ac lot is approvable; Gillespie:

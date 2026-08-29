@@ -627,6 +627,60 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def state_floor_checks() -> list[tuple[str, bool, str]]:
+    """The one rule that governs all 254 counties, pinned against the primary
+    text rather than against memory of it.
+
+    30 TAC 285.4(a)(1), quoted verbatim from TCEQ RG-472 (Revised May 2017):
+
+      (A) "Subdivisions of single family dwellings platted or created after the
+          effective date of this section, served by a public water supply and
+          using individual OSSFs for sewage disposal, shall have lots of at
+          least 1/2 acre."
+      (B) "Subdivisions of single family dwellings platted or created after the
+          effective date of this section, not served by a public water supply
+          and using individual OSSFs, shall have lots of at least one acre."
+
+    This is the floor every provisional county scores against, so getting it
+    wrong would be wrong 240 times over. A county may only go STRICTER.
+    """
+    import landspec as ls
+    out = []
+
+    def p(**kw):
+        return ls.Parcel(county="X", gross_acres=40.0, **kw)
+
+    out.append(("state floor: 1/2 acre on a public water supply — 285.4(a)(1)(A)",
+                ls.state_floor(p(water_strategy="public_water_ccn",
+                                 sewer_strategy="ossf_septic")) == 0.5, ""))
+    out.append(("state floor: ONE acre on an individual well — 285.4(a)(1)(B)",
+                ls.state_floor(p(water_strategy="individual_well",
+                                 sewer_strategy="ossf_septic")) == 1.0, ""))
+    out.append(("state floor: the rule is about the WATER source, so shared "
+                "groundwater is not a public supply",
+                ls.state_floor(p(water_strategy="centralized_groundwater",
+                                 sewer_strategy="ossf_septic")) == 1.0, ""))
+    out.append(("state floor: no OSSF, no lot-size floor — 285.4 governs "
+                "on-site sewage, not land division",
+                ls.state_floor(p(water_strategy="individual_well",
+                                 sewer_strategy="public_sewer")) == 0.0, ""))
+    # The floor is a CEILING on yield optimism, and the county rule is what makes
+    # a number underwritable. Without one the engine must refuse to state a yield.
+    bare = {"name": "Nowhere", "lot_size_rules": [], "groundwater_districts": [],
+            "gates": [], "platting": {}, "completeness": {"ready_to_score": False}}
+    yb = ls.yield_bound({}, bare, p(water_strategy="individual_well",
+                                    sewer_strategy="ossf_septic",
+                                    recorded_access_easement=True))
+    out.append(("state floor: a county with no researched ordinance still gets a "
+                "CEILING from state law",
+                yb["ceiling_lots"] == 40 and yb["state_floor_ac"] == 1.0,
+                f"{yb['ceiling_lots']} lots @ {yb['state_floor_ac']} ac"))
+    out.append(("state floor: ...but NOT an underwritable number, and it says "
+                "DO NOT BID",
+                yb["underwritable_lots"] is None and "DO NOT BID" in yb["note"], ""))
+    return out
+
+
 def frontage_checks() -> list[tuple[str, bool, str]]:
     """road_frontage_ft defaulted to 0.0, and score_physical read that as a
     MEASUREMENT of under 50 ft — a 20-point deduction on every parcel the
@@ -1246,7 +1300,7 @@ def main():
     print("=" * 66)
     checks = (consistency_checks() + freshness_checks() + overlay_checks()
               + parser_fixture_checks() + yield_mechanics_checks() + energy_checks()
-              + solar_checks() + frontage_checks())
+              + solar_checks() + frontage_checks() + state_floor_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

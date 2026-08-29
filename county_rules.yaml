@@ -3017,6 +3017,73 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# --------------------------------------------------------------- HIDALGO -----
+# Largest county in the research queue: 3,478 of the 71,595 provisional leads.
+- fips: "48215"
+  name: Hidalgo
+  trerc_region: 24
+  primary_aquifers: [Gulf Coast]
+  etj_cities: [McAllen, Edinburg, Mission, Pharr, Weslaco, "San Juan", Mercedes, Donna]
+
+  lot_size_rules:
+    # THE COUNTY ADDS NOTHING TO STATE LAW HERE, and that is a finding rather
+    # than an absence of one. It is the reason this rule exists at 0.5 rather
+    # than the county being left provisional: the engine needs to be told the
+    # floor GOVERNS before it will state an underwritable number.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hcdd1.org/upload/page/0079/docs/SubdivisionRuleBook1118.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Hidalgo County Subdivision Rules, effective 2018-10-09, section 2.12
+            "Septic Tanks": lot sizes "shall be adequate to accommodate the size
+            of drain field as necessary, because of soil type, to effectively
+            absorb the effluent" — the county states NO lot-area number of its
+            own. It defers to its separate OSSF Order (Commissioners Court,
+            1999-02-08 "or in the most recently adopted OSSF Order") and then to
+            state law: "In no event shall applicable state laws [or] regulations
+            ... be violated".
+
+            0.5 ac is therefore 30 TAC 285.4(a)(1)(A) governing unmodified, and
+            it is corroborated by the county's own practice: a Hidalgo County
+            Commissioners Court plat approval (East Acres Subdivision, 2021-03-23)
+            carries the certification "EACH LOT ON THIS PLAT COMPLIES WITH THE
+            MINIMUM 21,780 SQUARE FEET LOT AREA WITH ... POTABLE WATER SUPPLY".
+            21,780 sq ft is exactly half an acre.
+
+            Archived: sources/hidalgo/subdivision-rules-2018-10-09.pdf
+
+  completeness:
+    pct_verified: 50
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NO RULE IS RECORDED FOR THE PRIVATE-WELL CASE, deliberately. The
+        subdivision rules set no number for it and the corroborating plat is a
+        potable-water plat, so nothing here establishes what Hidalgo applies to
+        a well lot. Scoring it at the state's 1.0 ac would be a guess wearing a
+        citation. In practice most of Hidalgo is on municipal or irrigation-
+        district supply, so the public-water rule covers the bulk of the
+        inventory, and a well parcel here still gets a ceiling and DO NOT BID —
+        which is correct.
+      - >
+        The OSSF Order itself (Commissioners Court 1999-02-08 or later) was not
+        read: hidalgocounty.us would not serve the Permitting Procedures
+        document to this environment. If that Order sets a lot-area minimum
+        above the state floor it would supersede the 0.5 recorded here, so this
+        is the first thing to re-check for Hidalgo.
+      - "Groundwater district not yet attached — the overlay pass has not reached Hidalgo"
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

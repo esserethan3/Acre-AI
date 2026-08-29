@@ -223,25 +223,99 @@ def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
         shutil.rmtree(d, ignore_errors=True)
 
 
+def _unwrap_multipart(path: str) -> str:
+    """Return a path to the PDF inside a MIME multipart body, if that is what
+    this is.
+
+    Collin County's CMS answers a plain GET with Content-Type application/pdf
+    and a body that begins "--4b8d3442-301c-4d4b-...", i.e. a multipart
+    envelope wrapped around the file. pdftotext scans forward for %PDF and so
+    reads SOME of these anyway — it read the 727 KB subdivision regulations
+    fine — but not all: the 246 KB OSSF Rules defeated it, presumably because
+    the trailing boundary corrupts the xref.
+
+    So cut the envelope off rather than hoping. Find %PDF, find the last %%EOF,
+    keep what is between them. Writes a sibling file and returns its path;
+    returns the original path unchanged when there is nothing to unwrap, so
+    every other document is untouched.
+    """
+    try:
+        with open(path, "rb") as fh:
+            body = fh.read()
+    except OSError:
+        return path
+    if body.startswith(b"%PDF") or not body.lstrip().startswith(b"--"):
+        return path
+    start = body.find(b"%PDF")
+    if start < 0:
+        return path
+    end = body.rfind(b"%%EOF")
+    inner = body[start:end + 5] if end > start else body[start:]
+    dest = path + ".unwrapped.pdf"
+    with open(dest, "wb") as fh:
+        fh.write(inner)
+    print(f"  unwrapped a MIME multipart envelope: {len(body):,} bytes -> "
+          f"{len(inner):,} of PDF")
+    return dest
+
+
 def to_text(path: str) -> str | None:
-    """PDF or HTML to text. pdftotext -layout, because column layout carries
-    meaning in these documents — a lot-size table read without it interleaves
-    the public-water and well columns into one unreadable line."""
-    with open(path, "rb") as fh:
-        head = fh.read(5)
-    if head.startswith(b"%PDF"):
-        out = path + ".txt"
-        try:
-            subprocess.run(["pdftotext", "-layout", path, out],
-                           check=True, capture_output=True, timeout=180)
-        except Exception:                                   # noqa: BLE001
-            return None
+    """PDF or HTML to text, decided by what the parsers can actually do.
+
+    TRY THE PDF PARSER FIRST AND JUDGE BY THE RESULT, rather than sniffing the
+    first bytes. Collin County's server answers with a MIME multipart body —
+    Content-Type application/pdf, but the bytes begin "--4aafd8" — and both
+    naive rules get it wrong in opposite directions. Reading the magic number
+    says "not a PDF" and refuses a document pdftotext handles perfectly
+    (it scans forward for the header). Falling through to the HTML branch,
+    which is what this used to do, strips tags from binary and returns 347,000
+    characters of mojibake; the report then said "NO LOT-AREA LANGUAGE FOUND
+    ... the county may set no minimum", which is the same sentence it prints
+    for a county that genuinely sets none.
+
+    Third failure that looks like an answer, after the scan and the wrong
+    state. The jurisdiction check caught this one by accident — zero Texas
+    markers in a document titled COLLIN COUNTY SUBDIVISION REGULATIONS — and
+    an accident is not a mechanism.
+
+    -layout because column layout carries meaning: Wilson's lot rule is a
+    two-column table, and without it the public-water and well figures
+    interleave into one unreadable line.
+    """
+    path = _unwrap_multipart(path)
+    out = path + ".txt"
+    try:
+        subprocess.run(["pdftotext", "-layout", path, out],
+                       check=True, capture_output=True, timeout=180)
         with open(out, encoding="utf-8", errors="replace") as fh:
-            return fh.read()
+            text = fh.read()
+        if len(text.strip()) >= 200:
+            return text
+    except Exception:                                       # noqa: BLE001
+        text = ""
+
+    with open(path, "rb") as fh:
+        head = fh.read(2048)
+    # A GENUINE PDF THAT YIELDED LITTLE TEXT IS A SCAN, NOT AN UNREADABLE FILE,
+    # and the caller's density check says so and offers --ocr. Returning None
+    # here instead would print "neither a readable PDF nor an HTML page" for
+    # Collin's OSSF Rules, which is both wrong and unactionable — it is a
+    # perfectly good PDF of photographs of pages.
+    if head.startswith(b"%PDF"):
+        return text
+    if not (b"<html" in head.lower() or b"<!doctype" in head.lower()
+            or b"<body" in head.lower()):
+        # Not a PDF and not markup. Refusing beats guessing: a multipart or
+        # error body run through a tag-stripper produces text, and text
+        # produces a confident wrong answer.
+        print(f"  NEITHER A READABLE PDF NOR AN HTML PAGE — the body starts "
+              f"{head[:24]!r}. Refusing to tag-strip it: binary read as text "
+              f"yields a confident 'no rule found'.")
+        return None
     with open(path, encoding="utf-8", errors="replace") as fh:
-        s = fh.read()
-    s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s, flags=re.S | re.I)
-    return re.sub(r"<[^>]+>", " ", s)
+        s_ = fh.read()
+    s_ = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s_, flags=re.S | re.I)
+    return re.sub(r"<[^>]+>", " ", s_)
 
 
 # How many of each label are worth printing. MIN LOT, DENSITY and NET AREA are
@@ -293,15 +367,28 @@ def editions(text: str) -> list[str]:
 
 def probe(url: str, county: str, workdir: str, max_hits: int = 14,
           use_ocr: bool = False) -> None:
-    print(f"\n{'=' * 78}\n{url}\n  host: {host_verdict(url)}")
-    dest = os.path.join(workdir, re.sub(r"\W+", "_", url)[-80:] or "doc")
-    code, n = fetch(url, dest)
+    print(f"\n{'=' * 78}\n{url}")
+    # A LOCAL PATH IS A VALID CANDIDATE. Some county servers cannot be fetched
+    # from here at all — Collin's answers a plain urllib GET with a MIME
+    # multipart body, Johnson's returns 403 to everything — and the useful
+    # move is to pull the file with curl or a browser and read it with the same
+    # scan. Telling someone to "fetch it with curl and pass the local file"
+    # while offering no way to pass one is just a dead end with instructions.
+    if os.path.exists(url):
+        dest, n, code = url, os.path.getsize(url), 200
+        print(f"  local file, {n:,} bytes — provenance is whatever you know "
+              f"about where it came from, so cite the county's URL, not this path")
+    else:
+        print(f"  host: {host_verdict(url)}")
+        dest = os.path.join(workdir, re.sub(r"\W+", "_", url)[-80:] or "doc")
+        code, n = fetch(url, dest)
     if not n:
         print(f"  FETCH FAILED (HTTP {code or 'no response'}) — "
               f"record it in cad_local/.research_blocked.json rather than "
               f"losing the attempt")
         return
-    print(f"  HTTP {code}, {n:,} bytes")
+    if not os.path.exists(url):
+        print(f"  HTTP {code}, {n:,} bytes")
     text = to_text(dest)
     if not text:
         print("  could not convert to text at all")

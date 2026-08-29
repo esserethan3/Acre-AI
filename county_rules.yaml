@@ -3814,6 +3814,130 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# --------------------------------------------------------------- LIBERTY -----
+# 1,049 leads. The first county in this stretch that simply writes the state
+# figures itself instead of incorporating them, deviating from them, or
+# collapsing them into one.
+- fips: "48291"
+  name: Liberty
+  trerc_region: 24
+  primary_aquifers: [Gulf Coast]
+  etj_cities: [Liberty, Cleveland, Dayton, Ames, Daisetta, Hardin, Devers, Kenefick]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.liberty.tx.us/upload/page/4898/VERSION%20700%20%20FINAL%20Liberty%20County%20Subdivision%20Rules%20.Complete%20with%20Appendices%2010072021.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Liberty County Subdivision and Development Regulations, revised
+            September 2021, Section 30.3.02(B): "Lots using an OSSF system and
+            an individual water well shall not be less than one acre in size
+            and lots that use an OSSF and a centralized water system shall not
+            be less than 1/2 acre in size. All of these requirements shall be
+            met in the lot sizing."
+
+            Note "centralized water system", not the 285.4 phrase "public water
+            supply" - a private centralized system serving the subdivision
+            qualifies, which is broader than a CCN utility. Mapped to
+            public_water_ccn because that is the strategy this engine models,
+            and the broader wording can only ADMIT more lots to the half-acre
+            figure, never fewer.
+
+            Archived: sources/liberty/subdivision-development-regulations-2021-09.pdf
+            sha256 a4ef946cf5b5b435c238067bbec6740c4d667b8ab02a157cc2f6cd967e94a0c7
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.liberty.tx.us/upload/page/4898/VERSION%20700%20%20FINAL%20Liberty%20County%20Subdivision%20Rules%20.Complete%20with%20Appendices%2010072021.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same Section 30.3.02(B). Liberty writes the 285.4 figures into its
+            own regulations rather than citing them, so these are county
+            numbers that happen to equal the state's - which matters, because
+            a future amendment to 285.4 would not move them.
+
+  platting:
+    regulations_url: "https://www.co.liberty.tx.us/upload/page/4898/VERSION%20700%20%20FINAL%20Liberty%20County%20Subdivision%20Rules%20.Complete%20with%20Appendices%2010072021.pdf"
+    document_title: "Liberty County Subdivision and Development Regulations (revised September 2021, Version 700)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Loc. Gov't Code 232.0032 (groundwater availability)"
+    notes:
+      - >
+        PRIVATE ROADWAYS CARRY A FIVE-ACRE AVERAGE. Section 40.6.02(C): lots
+        served by a Regulated Private Roadway "shall have an average size
+        greater than five (5) acres", and the development needs a Maintenance
+        Agreement with the County.
+
+        That is a real shape in the deal and it is bigger than the lot-size
+        rule. The cheap layout for a rural tract is private roads and small
+        lots; in Liberty those two are mutually exclusive. Build to public road
+        standards and the one-acre figure governs; take the private-road route
+        and the effective floor is five acres on average. Nothing in the engine
+        models the choice.
+      - >
+        Groundwater availability certification is waived for subdivisions of
+        five lots or fewer averaging at least two acres, or ten lots or fewer
+        all larger than ten acres (Section 30.2). Same shape as Parker's
+        OR07-05 exemption: on a small tract the cheapest legal subdivision is
+        often not the maximum-lot one.
+      - >
+        The OSSF design report must "Describe the minimum lot sizing that will
+        be required based on the design of a typical OSSF system taking into
+        account all applicable design items such as soil conditions" - so the
+        half-acre and one-acre figures are floors a sealed report can be
+        required to exceed, not entitlements.
+
+  completeness:
+    pct_verified: 65
+    blocking_unverified: []
+    material_unverified:
+      - >
+        DISTRICT CHECKED, AND IT DOES NOT MOVE THE NUMBER. Lower Trinity
+        Groundwater Conservation District Rules, adopted 2026-01-23, carry NO
+        minimum tract size: Rule 7 is spacing only, five feet from a property
+        line for a pressure-cemented exempt well and fifty feet otherwise.
+        Neither constrains a half-acre lot.
+
+        Checked because in Parker the district held a two-acre well floor the
+        county's own regulations never mentioned, and taking the county
+        document alone doubled the yield. Here the county document is the whole
+        answer.
+
+        One district provision is worth knowing even though it sets no number.
+        Rule 7.1(c)(2): a subdivision creating a tract so small that it needs a
+        spacing exception before a well can be drilled is a "voluntary
+        subdivision and not entitled to a permit to prevent confiscation of
+        property". So the district will not rescue a layout that platted itself
+        into a corner.
+
+        Whether Liberty is inside LTGCD at all is not fully settled: secondary
+        sources say the district was created for Liberty, Polk and San Jacinto,
+        but the Rules' own notice provision refers only to "a generally
+        circulated newspaper in Polk or San Jacinto County". Immaterial here -
+        the district sets no lot-size rule either way - but the overlay pass
+        should be trusted over this note when it reaches Liberty.
+      - >
+        A January 2019 edition is also in circulation (hosted on the state's
+        CIRA server). The September 2021 Version 700 cited here is the one the
+        county itself serves and is the later of the two.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

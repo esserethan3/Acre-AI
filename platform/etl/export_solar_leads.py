@@ -106,7 +106,10 @@ def feature(apn: str, rec: dict, sc: dict, rank: int) -> dict | None:
     }
     for k, v in subs.items():
         if v.value is not None:
-            props[f"s_{k}"] = v.value
+            # One decimal. The continuous distance terms produce values like
+            # 65.3264479018664, which is precision the inputs do not have and
+            # bytes the map does not need.
+            props[f"s_{k}"] = round(v.value, 1)
     rings = rec.get("rings")
     geom = ({"type": "Polygon", "coordinates": rings} if rings
             else {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]})

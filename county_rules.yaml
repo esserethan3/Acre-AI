@@ -4270,13 +4270,13 @@ counties:
             regarding On-Site Sewage Facilities shall be excluded."
 
             SOURCE TYPE IS primary_agency, NOT primary_ordinance, and
-            deliberately. The underlying instrument is Court Order 2008-187-03-11
-            (On-Site Sewage Facilities Rules and Regulations), which the county
-            serves as a 6-page scan with no text layer; it is archived but has
-            not been read. What is cited is the permitting authority's own
-            statement of its own rule, corroborated by the Subdivision
-            Regulations delegating lot size to exactly that document and
-            defining the term it uses.
+            deliberately. Court Order 2008-187-03-11 has since been read and
+            adopts 30 TAC Chapter 285 verbatim on TCEQ's model-order form
+            without writing any lot figure of its own — so there is no ordinance
+            text to cite for 1.0 and 1.5. What is cited is the permitting
+            authority's own published statement of the rule it applies. See
+            completeness below: the tension between the adopted Order and the
+            published figures is real and is recorded rather than smoothed.
 
             Archived: sources/collin/subdivision-regulations-2020-09-28.pdf
             sha256 0970d9c4dd7ea113f58c05ceda0ce6d0d1df5ae614160f5f92d65277a07dbaa9
@@ -4366,16 +4366,40 @@ counties:
         pattern that a real net-acreage input is worth building rather than
         noting a fourth time.
       - >
-        Court Order 2008-187-03-11 has not been read. The county serves it as a
-        6-page scan wrapped in a MIME multipart envelope; unwrapped it is a
-        valid PDF of 300 DPI bitonal page images whose first page — a rotated
-        signature page — defeats OCR outright. The figures above come from the
-        permitting authority's own published statement instead, which is why
-        this entry is primary_agency rather than primary_ordinance.
+        THE ORDER HAS NOW BEEN READ, AND IT DOES NOT CONTAIN THESE FIGURES.
+        Court Order 2008-187-03-11 is TCEQ's own model order form — the footer
+        reads "TCEQ 20249 (REV 01/03)" — filled in and adopted. Section 8: "The
+        Rules, Title 30 Texas Administrative Code (TAC) Chapter 285 and Chapter
+        30, attached hereto, promulgated by the Texas Commission on
+        Environmental Quality for on-site sewage facilities are hereby
+        adopted". Section 9 incorporates them by reference "and all future
+        amendments and revisions thereto", with a copy attached as Appendix I.
+        It repeals and replaces any prior Collin OSSF order. It sets no
+        lot-size number of its own.
 
-        What reading the Order would settle: whether the 1983 and 2008 tiers
-        have exact effective dates (Development Services says to ask if they
-        are critical), and whether it carries anything the FAQ omits.
+        (Reading it took three fixes: the county serves it inside a MIME
+        multipart envelope, unwrapped it is 300 DPI bitonal page images, and
+        every page is scanned UPSIDE DOWN — OCR'd as-is it returns fluent
+        reversed garbage rather than failing.)
+
+        So the adopted instrument says 285.4, which is 0.5/1.0, while
+        Development Services publishes 1 usable acre and 1.5 with a well. THE
+        TWO DO NOT RECONCILE ON THEIR FACE and this entry does not pretend
+        otherwise.
+
+        What is encoded is the permitting authority's published figures, for
+        three reasons. They are the stricter pair, so following them cannot
+        overstate yield — the error direction is safe. They are what the office
+        that issues or refuses the permit says it applies, and it says a
+        sub-minimum lot is "ineligible for an OSSF", not that it needs a
+        variance. And the county's Subdivision Regulations independently define
+        the USABLE ACRE those figures use, which a county that had abandoned
+        them would have no reason to keep.
+
+        The unresolved part is where they come from: an administrative practice
+        layered on 285, a survival of the pre-2008 regime the FAQ's own date
+        tiers point at, or something in Appendix I. Worth a call to Development
+        Services rather than more documents.
       - >
         DISTRICT CHECKED; NO TRACT-SIZE FLOOR, and for a different reason than
         the others. North Texas GCD covers Collin, Cooke and Denton, and its

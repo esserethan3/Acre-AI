@@ -4524,6 +4524,118 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ------------------------------------------------------------------ WISE -----
+# 897 leads. Second Upper Trinity county after Parker, and the first where the
+# county's own figure MATCHES the district's instead of being overridden by it.
+- fips: "48497"
+  name: Wise
+  trerc_region: 11
+  primary_aquifers: [Trinity, Paluxy]
+  etj_cities: [Decatur, Bridgeport, Boyd, Rhome, Chico, Alvord, Aurora, Newark,
+               Paradise, Runaway Bay]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.wise.tx.us/DocumentCenter/View/409/Development-Rules-and-Regulations-PDF"
+          as_of: "2026-08-29"
+          note: >
+            Wise County Development Rules and Regulations, amended through
+            2025-02-10, and the figure is stated TWICE.
+
+            Design Criteria: "All lots shall have a minimum area of one (1)
+            acre when on-site sewage facilities are used in conjunction with a
+            public water supply."
+
+            OSSF planning materials: "Platted or unplatted subdivisions served
+            by a public water supply shall have individual lots with surface
+            areas of at least one (1) acre."
+
+            Twice the 285.4(a)(1)(A) half-acre. Note "PLATTED OR UNPLATTED" —
+            the figure binds a division whether or not it goes through
+            platting, which closes the usual route around a subdivision
+            regulation.
+
+            Archived: sources/wise/development-rules-regulations-amended-2025-02-10.pdf
+            sha256 6c288b3f8cbf2ad5f89362d4dbc187738f6c8e36d56327f7d8ec2eca234e9c0d
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.wise.tx.us/DocumentCenter/View/409/Development-Rules-and-Regulations-PDF"
+          as_of: "2026-08-29"
+          note: >
+            Same document, also stated twice: "All lots shall have a minimum
+            area of two (2) acres when on-site sewage facilities are used in
+            conjunction with a private water well", and "Platted or unplatted
+            subdivisions served by individual water systems shall have
+            individual lots with surface areas of at least two (2) acres."
+
+            Twice the 285.4(a)(1)(B) acre, and this binds nearly every lead
+            here since bulk scoring assumes a well.
+
+            AND IT MATCHES THE DISTRICT. Upper Trinity GCD Rule 4.3 sets a
+            two-acre minimum tract size for any new well across Montague, Wise,
+            Parker and Hood, read and archived while correcting Parker
+            (sources/parker/utgcd-rules-2021-02-22.pdf). In Parker the county
+            allowed one acre and the district refused a well below two, so the
+            county figure alone doubled the yield. Wise writes the district's
+            number itself.
+
+            That is a real difference, not a coincidence to note and move past:
+            Wise's two acres survive a change to either instrument alone, where
+            Parker's depend entirely on UTGCD's rules staying put.
+
+  platting:
+    regulations_url: "https://www.co.wise.tx.us/DocumentCenter/View/409/Development-Rules-and-Regulations-PDF"
+    document_title: "Wise County Development Rules and Regulations (amended 2023-11-13, 2024-04-22, 2024-06-10, 2025-02-10)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS CLOSED, as in Bell: "All on-site sewage
+        facilities are required to obtain a permit including land tracts that
+        are ten (10) acres or larger." 30 TAC 285.3(f)(2) would exempt them.
+        Two of the last three counties read override that exemption, which
+        suggests it is worth checking everywhere rather than assumed.
+      - >
+        PRIVATE ROADS COST FIVE ACRES, the same shape as Liberty: where a
+        variance from County Road standards is granted, "lots within the
+        development shall have an average size greater than five (5) acres",
+        and the Court may bar any further subdivision of those lots as a
+        condition. So the cheap-road layout and the small-lot layout are
+        mutually exclusive here too.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        The document amends frequently — four times between November 2023 and
+        February 2025 — so this entry ages faster than most. The February 2025
+        text is what was read.
+      - >
+        Montague and Hood remain the unread Upper Trinity counties. Their
+        well floor is established at two acres by the district; only their
+        county platting minimums are open, and Wise now shows that at least one
+        UTGCD county writes the district's figure into its own rules rather
+        than relying on it.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

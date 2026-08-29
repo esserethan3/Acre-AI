@@ -476,12 +476,29 @@ def probe(url: str, county: str, workdir: str, max_hits: int = 14,
         print(f"  {len(text):,} chars from OCR")
     print(f"  {len(text):,} chars of text")
     tx, foreign = jurisdiction(text)
-    if foreign or tx == 0:
+    # WEIGHT THE SIGNALS, or the alarm stops meaning anything. Wise County's
+    # own Development Rules — 162 Texas markers, amended February 2025 — tripped
+    # this because they use the word "zoning" while discussing cities. Shouting
+    # WRONG STATE at a genuine county document is how a warning gets ignored on
+    # the day it is right.
+    #
+    # DECISIVE terms are the ones Texas cannot have under any reading: a
+    # chancery clerk, a county board of supervisors, a probate judge as the
+    # county authority, a register of deeds. Those shout regardless. So does
+    # zero Texas markers, which is what caught Harrison County Mississippi.
+    # Everything else is a note.
+    decisive = [f for f in foreign if f in ("Chancery Clerk", "Board of Supervisors",
+                                            "Probate Judge as county authority",
+                                            "Register of Deeds")]
+    if decisive or tx == 0:
         print(f"\n  *** WRONG STATE? *** {tx} Texas marker(s) in this document"
               + (f"; it contains: {', '.join(foreign)}" if foreign else ""))
         print("  Texas has no chancery courts and no county board of "
               "supervisors, and Texas counties cannot zone. Confirm the "
               "jurisdiction before reading a number off this.\n")
+    elif foreign:
+        print(f"  (note: {tx} Texas markers, but the text also mentions "
+              f"{', '.join(foreign)} — probably fine, worth a glance)")
     eds = editions(text)
     if eds:
         print(f"  dates on the front matter: {'; '.join(eds)}")
@@ -565,6 +582,18 @@ def selftest() -> int:
     check(tx_n2 >= 3 and not foreign2,
           "...and a real Texas ordinance shows several Texas markers and none "
           "of the impossible ones")
+    # The signals are not equal, and treating them as equal cost a false alarm
+    # on Wise County's own Development Rules — 162 Texas markers, tripped by
+    # the word "zoning". A warning that shouts at genuine documents is one
+    # people learn to skip on the day it is right.
+    _weak = jurisdiction(tx_doc + " see the city zoning ordinance for details")
+    check(_weak[0] >= 3 and _weak[1] == ["county zoning"],
+          "'zoning' in a document full of Texas markers is reported as a note, "
+          "not as WRONG STATE — the caller weights decisive terms differently")
+    _hard = jurisdiction(tx_doc + " filed with the Chancery Clerk")
+    check("Chancery Clerk" in _hard[1],
+          "...but a chancery clerk is decisive no matter how Texan the rest "
+          "of the document looks")
     check(editions("ADOPTED: DECEMBER 18, 2018 EFFECTIVE: JANUARY 1, 2019"),
           "front-matter dates are pulled so a superseded edition is visible")
     print()

@@ -918,6 +918,34 @@ check("Edwards recharge zone" in _fz["properties"]["flags"],
 check("owner" not in json.dumps(_f).lower(), "owner names never enter the export")
 check(lead_feature({**_t, "lat": None}, 1) is None, "a lead without a point stays off the map")
 
+# WHAT A PUBLIC SUPPLY BUYS — three outcomes, and the difference between them
+# is the whole point. Most of Texas runs 30 TAC 285.4, where a main halves the
+# floor and doubles the lots. Parker writes ONE number attached to the sewer
+# side ("all subdivision lots that are un-sewered shall contain a minimum of
+# 1 acre"), so the main buys nothing — and a row repeating the same lot count
+# with no explanation reads like a rendering bug instead of a finding.
+_pw_gain = lead_feature({**_t, "by_right_lots": 5,
+                         "public_water_lots": 10, "public_water_min_ac": 0.5}, 1)
+check("10 lots if on a public supply" in _pw_gain["properties"]["if_public_water"],
+      "where a public supply doubles the yield, the map says so")
+_pw_same = lead_feature({**_t, "by_right_lots": 7,
+                         "public_water_lots": 7, "public_water_min_ac": 1.0}, 1)
+check("no gain from a public supply" in _pw_same["properties"]["if_public_water"]
+      and "regardless of water source" in _pw_same["properties"]["if_public_water"],
+      "where the county sets one minimum for both, the row says the main buys "
+      "nothing — not the same number twice with no reason")
+# Zero is an ANSWER: the county's public-water minimum exceeds the tract. The
+# old truthiness test dropped this row, which renders as "no such rule".
+_pw_zero = lead_feature({**_t, "by_right_lots": 1,
+                         "public_water_lots": 0, "public_water_min_ac": 10.0}, 1)
+check(_pw_zero["properties"]["if_public_water"] is not None
+      and _pw_zero["properties"]["if_public_water"].startswith("0 lots"),
+      "zero lots on a public supply is a measurement, not a missing rule")
+# feature() drops None-valued props entirely, so "no such rule" is an ABSENT
+# key — which is what the popup renderer treats as "make no claim".
+check("if_public_water" not in lead_feature(_t, 1)["properties"],
+      "...and a county with no public-water rule at all still says nothing")
+
 _scr = {"_spec_verified": False, "_value_basis": "market_total_improvement_blind",
         "_excluded": {"encumbered_by_legal": 100, "token_value": 5}}
 _m = lead_manifest("Testville", _scr, 7)

@@ -3156,6 +3156,269 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ---------------------------------------------------------------- PARKER -----
+# 1st by lead count among the provisional counties (1,754) once Hidalgo,
+# Montgomery and Cameron came off the list.
+- fips: "48367"
+  name: Parker
+  trerc_region: 11
+  primary_aquifers: [Trinity, Paluxy]
+  etj_cities: [Weatherford, Aledo, Springtown, Willow Park, Azle, Hudson Oaks, Reno]
+
+  # PARKER DOES NOT SPLIT ON WATER SOURCE. Every other county researched so far
+  # either writes the two 30 TAC 285.4 figures (0.5 ac on a public supply,
+  # 1.0 ac on a well) or incorporates them by reference. Parker writes ONE
+  # number and attaches it to sewer, not water: Section 8.02 reads "All
+  # subdivision lots that are un-sewered shall contain a minimum of 1 acre",
+  # and Article III item (s) repeats it with no qualifier at all.
+  #
+  # So a Parker lot on a municipal supply gets 1.0 ac where the state would
+  # allow 0.5 — the county is twice as strict as 285.4 on exactly the half of
+  # the rule that usually carries the upside. Both strategies below therefore
+  # carry the same value, and that identity is the finding, not a copy-paste.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_developable
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF"
+          as_of: "2026-08-29"
+          note: >
+            Parker County Subdivision Regulations and Construction Standards
+            (October 2024 edition), Article VIII Section 8.02 "LOT ADEQUATE
+            SIZE TO MEET SANITATION REQUIREMENTS": "All subdivision lots that
+            are un-sewered shall contain a minimum of 1 acre or 43,560 square
+            feet." Article III item (s) states the same floor for plat content:
+            "All lots shall be a minimum of 1 acre (43,560 square feet)."
+
+            Neither sentence mentions the water supply. The trigger is the
+            SEWER side — un-sewered, i.e. on an OSSF — which is the condition
+            every parcel this platform screens already meets. There is no
+            half-acre provision anywhere in the 59-page document; searched for
+            "1/2", "one-half", ".5 acre" and "285.4" and none appears.
+
+            Rules adopted under Tex. Loc. Gov't Code ch. 232 and apply only
+            outside incorporated city limits (Sections 1.01, 2.01).
+
+            Archived: sources/parker/subdivision-regulations-2024-10.pdf
+            sha256 f7971b4e6a6654293d3cabc82856e299d1cdc3cbb43377e342637d87f113df58
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_developable
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF"
+          as_of: "2026-08-29"
+          note: >
+            Same Section 8.02. On a well the county floor and the 30 TAC
+            285.4(a)(1)(B) floor coincide at 1.0 ac, so this rule changes
+            nothing for a well-water parcel — it is recorded so that the
+            binding-rule lookup returns a county citation rather than falling
+            through to the state default, and so that yield_bound's
+            alternative-water bound reports 1.0 ac rather than reporting
+            "no county rule for the other strategy".
+
+  platting:
+    regulations_url: "https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF"
+    document_title: "Parker County Subdivision Regulations and Construction Standards (October 2024)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Loc. Gov't Code 232.0032 (groundwater availability); Parker County Order OR07-05 (2007-02-26)"
+    notes:
+      - >
+        GROUNDWATER AVAILABILITY CERTIFICATION IS THE REAL PLATTING FRICTION
+        HERE, not the lot size. Order OR07-05 (adopted 2007-02-26, Section 4.12)
+        requires every plat application under 232.01 to carry a certification of
+        adequate groundwater under 232.0032 and 30 TAC ch. 230 — a licensed
+        hydrogeologist's report with an aquifer test, not a form.
+
+        It is waived for, among others, "subdivisions of not more than five (5)
+        lots where all lots are at least two (2) acres in size", conveyance to
+        an adjoining owner not for resale, a revised plat adding no more than
+        20% more lots, and lots restricted to rainwater or surface water.
+
+        That exemption is a genuine shape in the deal, not trivia: a
+        five-lot / two-acre layout skips the study entirely, so on a small
+        tract the cheapest legal subdivision is often NOT the maximum-lot one.
+        Nothing in the engine models this yet.
+      - >
+        Article III item (s) says "See Article VII for more details" but
+        Article VII is CONSTRUCTION AND SPECIFICATION OF ROADS. The lot-size
+        detail is in Article VIII. The document's own cross-reference is stale;
+        the two independent statements of the 1-acre floor are not in conflict,
+        so the number is not in doubt.
+
+  completeness:
+    pct_verified: 60
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE 1-ACRE FLOOR IS MEASURED ON NET LAND, AND THIS PLATFORM MEASURES IT
+        ON GROSS. Section 8.02 continues: "running streams and their channels,
+        steep banked non-running water channels, ponds, and slopes of more than
+        15% will not be used in determining lot size for sanitation purposes."
+
+        measured_on is set to net_developable to record that, but landspec only
+        reads stated_min_lot_measured_on == "net_of_floodplain", so no code
+        acts on it. yield_bound already nets the SFHA fraction out of the
+        acreage, which covers the stream and channel half of the exclusion
+        wherever a flood measurement exists; it does NOT cover ponds or the
+        15% slope clause. Parker's western half runs into the Palo Pinto
+        breaks, so the slope clause is not academic there.
+
+        Direction of the error is known: reported yields for Parker are
+        OPTIMISTIC by the fraction of the tract that is pond or over 15%
+        grade. Do not treat a Parker lot count as a ceiling that has been
+        checked against terrain.
+      - >
+        Whether a lot on a public sewer connection may go below 1 acre is not
+        settled. Section 8.02 conditions the floor on "un-sewered"; Article III
+        item (s) states it unconditionally. Immaterial for this platform — the
+        screened inventory is unsewered rural land — but it would matter to
+        anyone modeling a Weatherford-adjacent tract inside a wastewater CCN.
+      - "Groundwater district attached: Upper Trinity Groundwater Conservation District (from the overlay pass); its production and spacing rules have not been read into this entry"
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
+# ---------------------------------------------------------------- HARRIS -----
+# 1,161 leads. The biggest county in Texas, and the one where the county rule
+# governs the LEAST of it — see the ETJ caveat under completeness.
+- fips: "48201"
+  name: Harris
+  trerc_region: 24
+  primary_aquifers: [Gulf Coast]
+  etj_cities: [Houston, Pasadena, Baytown, "La Porte", Humble, Tomball, Katy,
+               Deer Park, Webster, Seabrook, Crosby, Huffman, "Jersey Village"]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.eng.hctx.net/portals/23/infraregs-effect190709.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Regulations of Harris County, Texas for the Approval and Acceptance
+            of Infrastructure, Section 4.03 PLAT CRITERIA, design requirement
+            (1): "Lots shall be of sufficient acreage to meet minimum
+            requirements for on-site sewage service per TCEQ Chapter 285.4
+            Facility Planning regulations, unless served by public water and/or
+            sewage."
+
+            Harris incorporates 285.4 rather than writing its own figure, so
+            0.5 ac is the state rule operating through the county's
+            regulation - the same construction Cameron uses. Searched the whole
+            document for an independent lot-area minimum and there is none; the
+            only other acreage numbers in it are detention storage rates and
+            the ten-acre platting exemption.
+
+            EDITIONS. The cited URL is the county-hosted 2019 edition (adopted
+            2018-12-18, amended and effective 2019-07-09). A 2023 edition
+            exists (adopted 2018-12-18, updated 2023-10-10, doc control
+            HCED-EN0-RG-001-00-C) and carries design requirement (1) VERBATIM;
+            it was read and compared, so the figure does not rest on either
+            edition alone. No official host for the 2023 PDF was reachable from
+            this environment - it was read from a mirror, which is why the
+            county-hosted edition is the one cited.
+
+            Archived: sources/harris/infrastructure-regulations-2019-07.pdf
+            sha256 6e45c67af951c53925fefeeba53d00a9a750174266b2b839e7cef9d95dec4df5
+            Archived: sources/harris/infrastructure-regulations-2023-10.pdf
+            sha256 173a2abf2339be14ded5daaca8c43ce00acb3c173b87b871135759333c4b5fd1
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.eng.hctx.net/portals/23/infraregs-effect190709.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same Section 4.03 incorporation of 30 TAC 285.4; subsection
+            (a)(1)(B) sets one acre where the lots are not served by a public
+            water supply.
+
+  platting:
+    regulations_url: "https://www.eng.hctx.net/portals/23/infraregs-effect190709.pdf"
+    document_title: "Regulations of Harris County, Texas for the Approval and Acceptance of Infrastructure (adopted 2018-12-18, amended 2019-07-09; current edition updated 2023-10-10)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Loc. Gov't Code 240.901; Harris County Road Law"
+    notes:
+      - >
+        AN OSSF FEASIBILITY STUDY IS REQUIRED WITH EVERY NEW PLAT. Harris
+        County Watershed Protection is the TCEQ authorized agent, and its
+        review is against "the Harris County Local Order and 30 TAC 285" - a
+        study signed and sealed by a Texas P.E. or a licensed registered
+        sanitarian, filed through ePermits. That Local Order was NOT located
+        from this environment; see completeness below for what that leaves
+        open.
+      - >
+        The ten-acre platting exemption is stated in the regulations
+        themselves (Section 4, quoting Loc. Gov't Code 232.0015): no plat may
+        be required where every lot exceeds 10 acres and no streets, alleys,
+        squares or parks are dedicated. Harris also carries the veteran
+        (Veterans' Land Board) and third-degree-relative exemptions.
+
+  completeness:
+    pct_verified: 55
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY RULE GOVERNS A MINORITY OF HARRIS COUNTY, AND THIS ENTRY
+        DOES NOT KNOW WHICH LEADS. Section 4.03 opens by handing tracts inside
+        a municipality's ETJ to that city's "general subdivision and layout
+        requirements", and the county's own design requirements - including the
+        285.4 incorporation above - apply only to "all other tracts not located
+        within a municipality's extraterritorial jurisdiction".
+
+        Harris contains Houston's ETJ plus some thirty other cities', which
+        between them cover most of the unincorporated county. So for an unknown
+        and probably large share of the 1,161 leads, the binding lot standard
+        is a CITY ordinance this platform has never read, and 0.5/1.0 ac is a
+        floor rather than the rule. The county's clause does set a one-way
+        backstop - where a city's rule is LESS restrictive, the county's
+        applies - so the figures above are not an overstatement of what is
+        permitted; they may be a large understatement of what is required.
+
+        etj_cities is populated but nothing in the engine reads it as a
+        geometry. Resolving this means an ETJ polygon layer, not more document
+        research, and it is the single highest-value unknown left in this
+        county.
+      - >
+        The Harris County Local Order for OSSFs - the instrument the county's
+        own permitting pages name alongside 30 TAC 285 - could not be reached.
+        The Office of the County Engineer site serves its regulations through a
+        portal that returned nothing crawlable, and search results for it are
+        dominated by Harris County, GEORGIA (a different county with a Board of
+        Health lot-sizing rule that must not be confused for this one).
+
+        If that Local Order raises a lot-area minimum above 285.4, this entry
+        is wrong in the permissive direction. The infrastructure regulations
+        cite 285.4 and not the Local Order for lot acreage, which is evidence
+        the Local Order does not carry a competing figure, but it is inference
+        rather than reading.
+      - "Groundwater district not yet attached - the overlay pass has not reached Harris"
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

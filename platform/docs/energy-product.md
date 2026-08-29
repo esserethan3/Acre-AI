@@ -189,7 +189,15 @@ than scoring as zero.
 - **Availability** [0.25] — visible encumbrance only. Severance is unknown and
   reported as unknown; a high score here means *nothing visible holds it*.
 - **Water** [0.10] — named aquifers, groundwater district, PGMA. An asset here.
-- **Liability** [0.10] — orphan wells and inactive pads. These *reduce* value.
+- **Liability** [0.10] — orphan wells, inactive pads, and **contaminated
+  sites**: the RRC's Operator Cleanup (3,432), Voluntary Cleanup (186) and
+  Brownfield (42) registers, pulled once statewide rather than 109 times. Open
+  and closed cases score separately — 549 open against 3,111 closed — because an
+  open case is a live obligation and a closed one is contamination found,
+  addressed and signed off, which is a far weaker signal than an open case and a
+  much stronger one than nothing. Radius 1,000 m, chosen for soil and shallow
+  groundwater rather than borrowed from the 1,600 m pooling radius. A register
+  is not an assessment: absence means none reported, not clean ground.
 
 - **Takeaway** [0.10] — distance to a pipeline, and to a **gas** pipeline
   separately. Stranded gas is discounted gas.
@@ -319,10 +327,42 @@ checked. A solid 70 outranks a might-be-90-might-be-40.
 product #1, an asset in product #2. Energy sub-scores therefore export prefixed
 `e_`, and the map swaps the whole bar set rather than merging them.
 
-## Solar, which is a third scorer and not this one
+## Solar, which is a third scorer and now exists
 
-Different physics, different data: ERCOT interconnection queue, HIFLD
-transmission lines and substations, slope, contiguous acreage under single
-ownership. Distance-to-interconnect dominates everything else. Worth building —
-but it shares only the parcel inventory with the other two, so it should not be
-bolted onto either.
+`solarscore.py` + `etl/export_solar_leads.py`. Different physics, different
+data: HIFLD transmission lines and substations, slope, contiguous acreage under
+single ownership. Distance-to-interconnect dominates and carries **half** the
+weight; a parcel with no grid pass scores `None` rather than being ranked on its
+acreage, because a parcel is not a solar site for being big and cheap.
+
+| sub-score | weight | |
+|---|---:|---|
+| `interconnect` | 0.50 | distance to a line worth landing on, **and its voltage** |
+| `assembly` | 0.25 | contiguous acreage under ONE owner |
+| `cost` | 0.15 | land basis |
+| `buildable` | 0.10 | slope, floodplain |
+
+**The inversion is the argument for a separate engine.** A tract split across a
+dozen undivided interests is a *find* for a mineral buyer — scattered heirs,
+interests too small for anyone to watch, nobody positioned to say no. For a
+solar developer the identical fact is close to fatal: a 100 MW array needs
+700–1,000 contiguous acres and every extra signature is another chance for the
+site to die on a queue deadline. `cotenancy_bulk` writes one field and the two
+engines read it in opposite directions; a test pins both directions at once.
+
+Water inverts across all three: a constraint in landscore, an asset in
+energyscore, and here mostly an irrelevance — panels need no groundwater and a
+district that will not issue a permit does not stop an array.
+
+**Two absences, stated on every parcel rather than once in a legend.** The
+**ERCOT queue** — spare bay, hosting capacity, queue position, curtailment
+history — is what actually decides a project and is in no layer here, so
+proximity is necessary and never sufficient. And **slope**: it needs a
+per-parcel elevation call and has run on 4 of 109 counties, so `buildable`
+returns `None` nearly everywhere and names the input it wanted.
+
+**The county list is borrowed.** These are the 109 counties intersecting an EIA
+oil or gas play — an oil-and-gas construct with no bearing on where solar
+belongs. It happens to cover most of West Texas; the Panhandle and the lower Rio
+Grande are under-represented for no reason connected to solar. Extending
+`grid_bulk` past this list is what widens it.

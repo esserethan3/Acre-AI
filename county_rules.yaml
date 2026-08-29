@@ -3419,6 +3419,165 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# --------------------------------------------------------------- JOHNSON -----
+# 1,070 leads. The largest deviation from 30 TAC 285.4 found so far: BOTH
+# figures doubled.
+- fips: "48251"
+  name: Johnson
+  trerc_region: 11
+  primary_aquifers: [Trinity, Woodbine]
+  etj_cities: [Cleburne, Burleson, Joshua, Alvarado, Keene, Godley, Venus, Grandview,
+               Rio Vista, Crowley]
+
+  # 30 TAC 285.4(a)(1) sets 0.5 ac on a public supply and 1.0 ac on a well.
+  # Johnson doubles both. This is the widest gap between state floor and county
+  # rule in the file, and it halves the modelled yield of every lead here.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.johnsoncountytx.org/home/showdocument?id=2835"
+          as_of: "2026-08-29"
+          note: >
+            Subdivision Rules and Regulations of Johnson County, Texas
+            (approved 2011-11-14; amended 2017-03-13, 2017-07-10, 2020-09-28,
+            2021-01-25, 2022-08-22, 2023-01-23, 2023-10-10), Residential Lots:
+            "Subdivision residential lots having water provided by a public
+            water supply, and using an individual on-site sewage system for
+            sewage disposal shall have a minimum lot size of one (1) acre for
+            conventional systems or one (1) acre for aerobic systems or a
+            non-standard treatment system."
+
+            Stated a second time in the plat-content rules: "All lots for
+            single family residential use having water provided by a public
+            water supply and using an individual on-site sewage system for
+            sewage disposal shall be a minimum of one (1.0) acre (or 43,560
+            square feet). (Amended January 25, 2021)." And a third time in the
+            Special Districts table: "Minimum lot size - One (1) acre".
+
+            Note the aerobic clause is a NON-reduction: many counties allow a
+            smaller lot on an aerobic system, and Johnson explicitly does not.
+
+            PROVENANCE CAVEAT, stated because it matters. johnsoncountytx.gov
+            returns 403 to this environment for both document ids (2835, 2739)
+            including with a browser user-agent - a WAF, not a missing file -
+            so the text above was read from a third-party mirror of the
+            county's PDF. The document is self-authenticating on its face: it
+            carries the county's title block, the County Judge and all four
+            Commissioners by name, and the full seven-date amendment history.
+            The cited URL is the county's own canonical location; the mirror is
+            archived beside it.
+
+            Archived: sources/johnson/subdivision-rules-amended-2023-10-10.pdf
+            sha256 988ae7bfa8460b3fc429442cc056ea19e95e81da02d307ac44c36ee94b6026f2
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.johnsoncountytx.org/home/showdocument?id=2835"
+          as_of: "2026-08-29"
+          note: >
+            Same Residential Lots section: "Subdivision residential lots for
+            which the source of water supply intended for the subdivision is
+            groundwater under that land, and using an individual on-site sewage
+            system for sewage disposal shall have a minimum lot size of two (2)
+            acres."
+
+            TWICE the state figure, and this is the rule that binds nearly
+            every lead in this county: bulk scoring assumes individual_well
+            because nothing in the parcel data says otherwise. A Johnson lead
+            that would have shown 40 lots on the state floor shows 20.
+
+  platting:
+    regulations_url: "https://www.johnsoncountytx.org/home/showdocument?id=2835"
+    document_title: "Subdivision Rules and Regulations of Johnson County, Texas (approved 2011-11-14, amended through 2023-10-10)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    road_frontage_min_ft:
+      value: 150
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.johnsoncountytx.org/home/showdocument?id=2835"
+        as_of: "2026-08-29"
+        note: >
+          "Such lots must have a minimum paved street frontage of one hundred
+          fifty (150) feet", stated for both the public-water and the
+          groundwater case; the plat-content rules repeat it and add the
+          exception "except in a cul-de-sac where there should be a minimum of
+          sixty (60) feet lot frontage". PAVED street frontage - a caliche or
+          dirt county road does not satisfy it on its face.
+    notes:
+      - >
+        MULTI-FAMILY IS PRICED IN ACRES, LINEARLY: duplex 2 ac, triplex 3 ac,
+        quadplex 4 ac, "an additional one (1) acre will be required for each
+        additional housing unit", with OSSF acceptable up to 5,000 gpd and a
+        TCEQ wastewater permit required above it. Commercial lots on OSSF: 1 ac
+        with 150 ft frontage.
+
+        Read against the 2 ac single-family well figure this is a real shape in
+        the deal: on groundwater, a duplex on 2 acres houses two families on
+        the same acreage a single house needs. Nothing in the engine models
+        multi-family yield.
+      - >
+        Only one residence per lot and only one residence per on-site sewage
+        facility - so the "second home on the back forty" play is closed here
+        without a replat.
+
+  completeness:
+    pct_verified: 65
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE FLOODWAY ENLARGEMENT CLAUSE IS NOT MODELLED AS WRITTEN. Both lot
+        rules continue: "Should topographic information indicate a portion of a
+        lot is in an area of a floodway, the lot shall be enlarged to allow a
+        minimum required lot size outside the area of a floodway for the home
+        site, water well, and on-site sewage disposal system."
+
+        yield_bound already nets the SFHA fraction out of the acreage before
+        dividing, which is the same mechanic. It is also CONSERVATIVE relative
+        to what Johnson wrote: a regulatory floodway is the channel within the
+        special flood hazard area, so netting the whole SFHA removes more land
+        than the county requires. Johnson yields are therefore understated on
+        flood-touched tracts, not overstated - the safe direction, but not the
+        county's arithmetic.
+
+        stated_min_lot_measured_on was deliberately NOT set. Johnson has no
+        density divisor separate from its minimum lot, so that branch would
+        compute min(floor(gross/1.0), floor(usable/1.0)) = floor(usable/1.0),
+        which is exactly what the default already returns. Setting a flag that
+        changes no number would be recording behaviour that was never
+        exercised.
+      - >
+        The 150 ft paved-frontage minimum is recorded but the platform's
+        frontage measurement is derived from road centrelines and does not know
+        pavement from caliche. A Johnson parcel that measures 150 ft of
+        frontage on an unpaved county road does not satisfy this rule, and
+        nothing here will say so.
+      - >
+        Read from a mirror because the county's host refuses this environment;
+        see the provenance note on the public-water rule. Worth re-checking
+        from a normal browser both to confirm the text and to see whether an
+        edition later than 2023-10-10 exists - this county amends roughly
+        annually, so a 2024 or 2025 amendment is plausible.
+      - "Groundwater district: Prairielands Groundwater Conservation District (from the overlay pass); its production and spacing rules have not been read into this entry"
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================
@@ -3446,6 +3605,32 @@ research_backlog:
     item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
   - priority: 7
     item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
+
+  # ---- CHECKED AND REJECTED — do not re-chase -------------------------------
+  # Kept here because the cost of re-finding these is the same every time, and
+  # in the HB 4637 case the wrong answer would have been encoded as law.
+  - priority: null
+    item: "HB 4637 (89R) three-acre average lot floor on groundwater — DIED IN COMMITTEE, not law"
+    why: >
+      The bill would have added Subchapter G to Loc. Gov't Code ch. 232: for a
+      tract over 50 acres in a county of population 44,000-44,500, "the owner
+      ... may not subdivide the land into lots that have an average lot size of
+      less than three acres if the source of the water supply ... is
+      groundwater". The population bracket points at Kendall (44,279 in 2020),
+      one of the original 14, and the sponsor's district is Blanco, Burnet,
+      Gillespie, Kendall and western Travis.
+
+      It never passed. Last action 2025-04-03, "Referred to Land & Resource
+      Management"; it died there. Search summaries assert it "takes effect
+      September 1, 2025" and that it was signed — that text is lifted from the
+      INTRODUCED bill's own effective-date clause and from a general article
+      about the 1,155 bills the governor did sign. The bill history is the only
+      thing that settles it:
+      capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB4637
+
+      Would not have bound Kendall anyway — Kendall's density rule is already
+      one lot per ten acres, stricter than a three-acre average — but that is
+      luck, not diligence. Re-check only if it is refiled in the 90th.
 
 # =============================================================================
 # SCRAPER TARGETS — no APIs exist for any of these. This is the moat.

@@ -872,6 +872,46 @@ check(_multi is not None and len(_multi) == 2,
       "a multipart parcel keeps BOTH tracts — _inside_any is even-odd, so two "
       "disjoint rings each toggle once and a well on either is on the parcel")
 
+# ---- who runs the septic rules -----------------------------------------------
+# The queue's ranking now rests on whether a county holds its own TCEQ-approved
+# OSSF order, parsed out of a state result page. The page is a tag soup with no
+# table structure worth trusting, so the parser is the risk, not the fetch.
+
+print("\nOSSF authorized agents")
+import ossf_agents as _oa                                            # noqa: E402
+
+_page = """<html><body>
+<div>Search Results</div>
+<table><tr><th>Authorized Agent</th><th>Area Served</th></tr>
+<tr><td>CITY OF MINERAL WELLS AUTHORIZED AGENT</td><td>City limits, administered by Palo Pinto Co</td></tr>
+<tr><td>PARKER COUNTY AUTHORIZED AGENT</td><td>unincorporated County + City of Millsap</td></tr>
+<tr><td>CITY OF WEATHERFORD AUTHORIZED AGENT</td><td>City limits</td></tr>
+<tr><td>REGION 04 - DFW METROPLEX</td><td></td></tr>
+</table><a>Return to top of page</a></body></html>"""
+_r = _oa.parse(_page)
+check(_r["parsed"] and len(_r["agents"]) == 3,
+      "three agent rows come out of the result page, region excluded")
+check(_r["region"] == "REGION 04 - DFW METROPLEX",
+      "the TCEQ region is pulled out separately, not counted as an agent")
+_c = _oa.classify("Parker", _r)
+check(_c["county_is_agent"] and _c["other_agents"] == 2,
+      "the COUNTY's own row is told apart from the cities inside it")
+# The trap: a city whose name contains the county's. "CITY OF PARKER" must not
+# be mistaken for "PARKER COUNTY" — that would report a local septic order the
+# county does not have, and promote an unread county to verified.
+_r2 = _oa.parse(_page.replace("PARKER COUNTY AUTHORIZED AGENT",
+                              "CITY OF PARKER AUTHORIZED AGENT"))
+check(not _oa.classify("Parker", _r2)["county_is_agent"],
+      "a CITY sharing the county's name is not the county — no order is invented")
+check(_oa.classify("Parker", _r2)["other_agents"] == 3,
+      "...and it still counts as an agent, just not the county's")
+# A page that came back as an error, a login wall, or an empty result must say
+# so rather than reporting a county with no agents — absence of a parse is not
+# absence of an order.
+_bad = _oa.parse("<html><body>Service temporarily unavailable</body></html>")
+check(_bad["parsed"] is False,
+      "an unparseable page reports parsed=False, never 'this county has none'")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

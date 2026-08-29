@@ -5345,6 +5345,156 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ----------------------------------------------------------------- BEXAR -----
+# 1,016 leads, and 71,806 parcels over the Edwards recharge zone — the largest
+# recharge exposure of any county in the file, and the case 285.40 was
+# implemented for.
+- fips: "48029"
+  name: Bexar
+  trerc_region: 7
+  primary_aquifers: ["Edwards (Balcones Fault Zone)", Trinity, "Carrizo-Wilcox"]
+  etj_cities: ["San Antonio", Converse, Schertz, Selma, Universal City, Helotes,
+               "Leon Valley", "China Grove", Elmendorf, "Hill Country Village",
+               "Shavano Park", "Hollywood Park"]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bexar.org/3218/On-Site-Sewage-Facilities"
+          as_of: "2026-08-29"
+          note: >
+            Bexar County Commissioners Court Order adopting Rules for On-Site
+            Sewage Facilities, section G RESIDENTIAL LOT SIZING: "The minimum
+            lot size for subdivisions and/or parcels of land requiring the use
+            of on-site sewage facilities for residential development utilizing
+            a central water supply system shall be at least ONE-HALF acre of
+            USEABLE LAND OUTSIDE OF ANY EASEMENTS AND RIGHT-OF-WAY DEDICATIONS
+            for each individual residence."
+
+            The number equals 285.4(a)(1)(A) but the measure does not: it is
+            net of easements and right-of-way, and it is per RESIDENCE, so a
+            second dwelling needs another half acre of useable land.
+
+            NOTE THE TRIGGER IS "CENTRAL WATER SUPPLY SYSTEM", not "public
+            water supply" — broader than a CCN utility, the same widening
+            Liberty uses. Mapped to public_water_ccn because that is the
+            strategy this engine models, and a broader trigger can only admit
+            more lots to the smaller figure.
+
+            285.40 OVERRIDES THIS ON MOST OF THE COUNTY. 71,806 Bexar parcels
+            carry the Edwards recharge flag, and 30 TAC 285.40(c)(1) requires
+            an acre per single-family dwelling on the recharge zone with no
+            water qualifier. state_floor applies it, and binding_lot_rule takes
+            the max, so a recharge-zone Bexar lot on a central supply gets 1.0
+            ac, not 0.5. That interaction is why 285.40 was implemented.
+
+            The document is a 12-page scan with no text layer; OCR'd from its
+            native page images, all 12 pages, zero skipped.
+
+            Archived: sources/bexar/ossf-commissioners-court-order-scan.pdf
+            sha256 ac7237645403c706a10325f04bc109af3dad05af8287e9d02575a514fbae5066
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bexar.org/3218/On-Site-Sewage-Facilities"
+          as_of: "2026-08-29"
+          note: >
+            Same section G: "The minimum lot size for subdivisions and/or
+            parcels of land requiring the use of on-site sewage facilities for
+            residential development utilizing PRIVATE INDIVIDUAL WELLS shall be
+            at least ONE AND ONE-HALF acre of useable land outside of any
+            easements and right-of-way dedications for each individual
+            residence."
+
+            Half again the 285.4(a)(1)(B) acre, measured net, and per
+            residence. This binds nearly every lead here since bulk scoring
+            assumes a well.
+
+            The fractions are spelled out in words in the original, which
+            matters: the OCR rendered "one-half (1/2)" as "one-half (4)" and
+            "one and one-half (1 1/2)" as "one and one-half (1%)". The words
+            are what this entry rests on, not the parenthetical numerals.
+
+  platting:
+    regulations_url: "https://www.bexar.org/3218/On-Site-Sewage-Facilities"
+    document_title: "Bexar County Commissioners Court Order Adopting Rules for On-Site Sewage Facilities"
+    authority_statute: "Tex. Health & Safety Code ch. 366; Tex. Water Code 5.102; Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        THE TEN-ACRE EXEMPTION IS CLOSED, and Bexar gives it its own heading —
+        "Elimination of the Ten-Acre Exemption. There is no exemption from the
+        Regulations for a single-family dwelling located on a tract of land
+        that is ten acres or greater." Fourth county in this file to override
+        30 TAC 285.3(f)(2), after Bell, Wise and McLennan. At four of the last
+        seven counties read, that exemption should be treated as absent until
+        a county is shown to keep it.
+      - >
+        A DRAIN FIELD MUST SIT 150 FEET FROM A PRIVATE WELL — half again the
+        100 ft that 285.91's tables usually carry. On a lot that holds both,
+        150 ft of separation plus the trench geometry (24 in deep, 36 in wide,
+        9 ft between trenches, no run over 100 ft) is a real layout constraint
+        and part of why the well figure is 1.5 rather than 1.0.
+      - >
+        Every OSSF application must carry a signed Flood Zone / Edwards Aquifer
+        Recharge Zone Certification from the engineer or sanitarian — the
+        recharge question is asked on every permit in this county, not only
+        where the overlay says so.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        BOTH FIGURES ARE NET OF EASEMENTS AND RIGHT-OF-WAY AND THIS PLATFORM
+        DIVIDES GROSS. Fifth county with this shape, after Parker, Fort Bend,
+        Collin and McLennan. Direction of the error is the unsafe one: Bexar
+        yields here run high by the easement-and-road fraction of each tract,
+        and the popup says so.
+
+        "Per each individual residence" adds a second unmodelled term — the
+        rule is per DWELLING, not per lot, so a lot carrying two residences
+        needs twice the useable land.
+      - >
+        EDWARDS AQUIFER AUTHORITY CHECKED; IT SETS NO TRACT SIZE. EAA Rules
+        effective 2023-09-22 carry no minimum tract size and no well spacing
+        for domestic wells. What they do carry is an exempt-status boundary
+        (711.38): a well providing piped water to MORE THAN THREE service
+        connections in a subdivision requiring platting is not an exempt well.
+
+        That closes the shared-well play rather than the individual-well one.
+        A single well serving four or more lots needs an EAA withdrawal
+        permit, and the Edwards is fully allocated — permits trade on a market
+        rather than being issued on request. Individual domestic wells per lot
+        stay exempt. Nothing in the cost model knows any of this.
+      - >
+        The county's subdivision regulations proper were not located — the
+        Development Services plat pages publish application forms and a plat
+        review process, no lot standards. Lot sizing lives in the OSSF Order,
+        which is what section G is, so the gap is unlikely to hold a competing
+        figure; but a Bexar-specific platting rule could exist unread.
+      - >
+        Bexar is overwhelmingly inside San Antonio's ETJ plus a dozen other
+        cities'. As with Harris and Fort Bend, etj_cities is a list nothing
+        reads as geometry, and which standard governs an ETJ tract is
+        unresolved.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

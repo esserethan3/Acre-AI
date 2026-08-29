@@ -205,6 +205,28 @@ _ENERGY_MUST_SHOW = ["NEAR-DEAD", "800–925 ft", "Spraberry", "SMOKE-E1",
                      "reso", "prov", "avai", "take", "liab"]
 
 
+# Product #3's popup. Three engines share this renderer and no sub-score keys:
+# `water` means opposite things in two of them, so energy exports e_ and solar
+# exports s_, and only one bar set may appear at a time.
+_SOLAR_LEAD = {
+    "rank": 1, "angle": "UTILITY", "score": 81.7, "band_lo": 58.0, "band_hi": 100.0,
+    "apn": "SMOKE-S1", "acres": 737.02, "mw": "~98 MW at 7.5 acres/MW",
+    "why": "large enough for a utility-scale array on this parcel alone",
+    "grid": "138 kV line 1,041 m away — proximity, not a queue position",
+    "substation": "1.4 km to FORT LANCASTER",
+    "cotenancy": "4 accounts share this tract — every undivided interest is "
+                 "another signature. (The mineral product reads this the other "
+                 "way round.)",
+    "legal": "ABST 589 BLK 1 SEC 44 I&GN RY CO",
+    "confidence": "47% — scored on 2 of 4: interconnect, assembly",
+    "flags": "ERCOT queue, hosting capacity and spare bay are NOT measured",
+    "s_interconnect": 85.0, "s_assembly": 75.0,
+}
+_SOLAR_MUST_SHOW = ["UTILITY", "~98 MW", "138 kV line 1,041 m", "FORT LANCASTER",
+                    "ERCOT queue", "other way round", "SMOKE-S1",
+                    "inte", "asse"]
+
+
 def _popup_checks(chrome: str) -> None:
     """Render real popups over CDP. Skips (loudly) without a node runtime."""
     node = shutil.which("node") or shutil.which("nodejs")
@@ -287,6 +309,17 @@ def _popup_checks(chrome: str) -> None:
             # heading. The energy set replaces, never joins.
             check(bool(ebody) and "phys" not in ebody and "enti" not in ebody,
                   "the energy popup shows NO land-engine sub-score bars")
+
+            sbody, serr = ev("(() => { openPopup([-101.5,30.7], " + json.dumps(_SOLAR_LEAD) +
+                             "); const e = document.querySelector('.maplibregl-popup-content');"
+                             " return e ? e.innerText.replace(/\\s+/g,' ') : 'NO POPUP'; })()")
+            check(sbody is not None and sbody != "NO POPUP",
+                  f"the solar popup renders{'' if sbody else f' — {serr}'}")
+            for token in _SOLAR_MUST_SHOW:
+                check(bool(sbody) and token in sbody, f"solar popup shows {token!r}")
+            check(bool(sbody) and "reso" not in sbody and "liab" not in sbody
+                  and "phys" not in sbody,
+                  "the solar popup shows NEITHER the energy nor the land engine's bars")
     finally:
         if proc:
             proc.terminate()

@@ -40,7 +40,7 @@ THREE TRAPS IT IS BUILT AROUND, all of which have already cost time here:
 """
 
 from __future__ import annotations
-import argparse, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request
+import argparse, glob, os, re, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
 
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/120.0 Safari/537.36")
@@ -125,6 +125,38 @@ def fetch(url: str, dest: str) -> tuple[int, int]:
     return code, len(body)
 
 
+def ocr(path: str, dpi: int = 200, max_pages: int = 80) -> str | None:
+    """Rasterise and OCR a PDF that carries no text layer.
+
+    Not the default. OCR is slow (a minute a page at usable quality) and its
+    output is dirty — "1 acre" comes back as "l acre" often enough that a
+    keyword scan over OCR text must be read by a human with more suspicion than
+    usual, not less. But the alternative is worse: Taylor County's CURRENT
+    edition is a 12.9 MB ScandAll scan, and without this the county's answer is
+    simply unavailable while its superseded edition reads fine.
+
+    Whatever this returns is a lead to verify against the page image, never a
+    citation. Provenance for anything found this way should say it was OCR'd.
+    """
+    if not shutil.which("pdftoppm") or not shutil.which("tesseract"):
+        return None
+    d = tempfile.mkdtemp(prefix="ocr-")
+    try:
+        subprocess.run(["pdftoppm", "-r", str(dpi), "-gray", "-png",
+                        "-l", str(max_pages), path, os.path.join(d, "p")],
+                       check=True, capture_output=True, timeout=900)
+        out = []
+        for png in sorted(glob.glob(os.path.join(d, "p-*.png"))):
+            r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"],
+                               capture_output=True, timeout=180)
+            out.append(r.stdout.decode("utf-8", "replace"))
+        return "\n".join(out)
+    except Exception:                                       # noqa: BLE001
+        return None
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def to_text(path: str) -> str | None:
     """PDF or HTML to text. pdftotext -layout, because column layout carries
     meaning in these documents — a lot-size table read without it interleaves
@@ -193,7 +225,8 @@ def editions(text: str) -> list[str]:
     return out[:12]
 
 
-def probe(url: str, county: str, workdir: str, max_hits: int = 14) -> None:
+def probe(url: str, county: str, workdir: str, max_hits: int = 14,
+          use_ocr: bool = False) -> None:
     print(f"\n{'=' * 78}\n{url}\n  host: {host_verdict(url)}")
     dest = os.path.join(workdir, re.sub(r"\W+", "_", url)[-80:] or "doc")
     code, n = fetch(url, dest)
@@ -205,8 +238,30 @@ def probe(url: str, county: str, workdir: str, max_hits: int = 14) -> None:
     print(f"  HTTP {code}, {n:,} bytes")
     text = to_text(dest)
     if not text:
-        print("  could not convert to text (scanned image? try OCR)")
+        print("  could not convert to text at all")
         return
+    # NO TEXT AND NO MATCH ARE DIFFERENT ANSWERS. Taylor County's current
+    # edition is a 12.9 MB scan: pdftotext returned 55 characters, and the
+    # report below would have said "no lot-area language found — the county may
+    # set no minimum", which is a conclusion drawn from a document nobody read.
+    # A page of real text runs hundreds of characters; a scan runs a handful
+    # per megabyte.
+    if len(text.strip()) < 400 or len(text) / max(n, 1) < 0.002:
+        print(f"  ONLY {len(text.strip()):,} CHARS FROM {n:,} BYTES — this is a "
+              f"SCANNED IMAGE with no text layer, not a document that says "
+              f"nothing.")
+        if not use_ocr:
+            print("  Do NOT record 'no minimum' from this. Re-run with --ocr, "
+                  "or log it in cad_local/.research_blocked.json.")
+            return
+        print("  --ocr: rasterising and reading it. Slow, and the text will be "
+              "dirty — treat every hit as a lead to check against the page "
+              "image, not as a citation.")
+        text = ocr(dest)
+        if not text or len(text.strip()) < 400:
+            print("  OCR produced nothing usable either.")
+            return
+        print(f"  {len(text):,} chars from OCR")
     print(f"  {len(text):,} chars of text")
     eds = editions(text)
     if eds:
@@ -287,6 +342,8 @@ def main() -> int:
     ap.add_argument("county", nargs="?", help="county name, for the report header")
     ap.add_argument("--url", action="append", default=[],
                     help="candidate document URL; repeatable")
+    ap.add_argument("--ocr", action="store_true",
+                    help="OCR a document with no text layer (slow, dirty output)")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
@@ -298,7 +355,7 @@ def main() -> int:
     work = tempfile.mkdtemp(prefix="ordprobe-")
     print(f"{args.county or 'county'} — {len(args.url)} candidate document(s)")
     for u in args.url:
-        probe(u, args.county or "", work)
+        probe(u, args.county or "", work, use_ocr=args.ocr)
     return 0
 
 

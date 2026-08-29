@@ -92,6 +92,44 @@ PATTERNS = [
 DATES = re.compile(r"\b(?:adopted|amended|effective|revised|approved)\b[^.\n]{0,60}"
                    r"\b(?:19|20)\d{2}\b", re.I)
 
+# THE HOST IS NOT ENOUGH. Harrison County's "Simple Subdivision of Rural Land"
+# came off cms9files.revize.com/harrison/engineering/ — a CMS vendor that hosts
+# hundreds of counties in a dozen states — and read like exactly what this queue
+# wants: a one-acre floor, a two-acre floor above three parcels, a net-area
+# exclusion. It is Harrison County, MISSISSIPPI. The host classifier said
+# "third-party host, cite the county's own URL", which was the correct signal
+# and far too quiet to stop anyone.
+#
+# The document itself is not quiet at all. It names a Chancery Clerk and a Board
+# of Supervisors, and it sends the reader to the county Zoning Department. Texas
+# has no chancery courts, no county board of supervisors, and — decisively —
+# Texas counties cannot zone at all. Any one of those three settles it in a
+# sentence, and none of them depends on the host.
+NOT_TEXAS = [
+    ("Chancery Clerk", r"\bchancery\s+(?:clerk|court)\b"),
+    ("Board of Supervisors", r"\bboard of supervisors\b"),
+    ("county zoning", r"\bcounty\s+zoning\b|\bzoning\s+(?:department|ordinance|district)\b"),
+    ("Probate Judge as county authority", r"\bprobate judge\b"),
+    ("Register of Deeds", r"\bregister of deeds\b"),
+    ("another state named", r"\b(?:Mississippi|Georgia|Alabama|North Carolina|"
+                            r"South Carolina|Tennessee|Kentucky|Missouri|Iowa|Indiana)\b"),
+]
+IS_TEXAS = re.compile(r"\bcommissioners.{0,3} court\b|\bState of Texas\b|\bTexas Local "
+                      r"Government Code\b|\b30 TAC\b|\bTexas Administrative Code\b|"
+                      r"\bTCEQ\b|\bTexas Commission on Environmental Quality\b|"
+                      r"\bCounty of [A-Z][a-z]+, Texas\b", re.I)
+
+
+def jurisdiction(text: str) -> tuple[int, list[str]]:
+    """(count of Texas markers, list of things Texas cannot have).
+
+    Cheap and decisive. A Texas county subdivision ordinance cites the
+    Commissioners Court, ch. 232, or 30 TAC somewhere in its first pages; zero
+    Texas markers in a whole document is by itself damning.
+    """
+    return (len(IS_TEXAS.findall(text)),
+            [label for label, pat in NOT_TEXAS if re.search(pat, text, re.I)])
+
 
 def host_of(url: str) -> str:
     return (urllib.parse.urlparse(url).hostname or "").lower()
@@ -263,6 +301,13 @@ def probe(url: str, county: str, workdir: str, max_hits: int = 14,
             return
         print(f"  {len(text):,} chars from OCR")
     print(f"  {len(text):,} chars of text")
+    tx, foreign = jurisdiction(text)
+    if foreign or tx == 0:
+        print(f"\n  *** WRONG STATE? *** {tx} Texas marker(s) in this document"
+              + (f"; it contains: {', '.join(foreign)}" if foreign else ""))
+        print("  Texas has no chancery courts and no county board of "
+              "supervisors, and Texas counties cannot zone. Confirm the "
+              "jurisdiction before reading a number off this.\n")
     eds = editions(text)
     if eds:
         print(f"  dates on the front matter: {'; '.join(eds)}")
@@ -327,6 +372,25 @@ def selftest() -> int:
 
     check(hits("The county maintains 1,400 miles of road.") == [],
           "a number of miles is not a lot size")
+
+    # The document that nearly got encoded as a Texas county's rule.
+    ms = ("A subdivision of land does not occur until a deed or subdivision plat "
+          "is recorded at the Chancery Clerk's Office. Permission will need to be "
+          "granted by the Harrison County Board of Supervisors. It is to the "
+          "advantage of the person subdividing to check with the Harrison County "
+          "Zoning Department.")
+    tx_n, foreign = jurisdiction(ms)
+    check(tx_n == 0 and len(foreign) >= 3,
+          "Harrison County MISSISSIPPI is caught by its own words — chancery "
+          "clerk, board of supervisors, county zoning — with no Texas marker; "
+          "the host said only 'third-party', which was far too quiet")
+    tx_doc = ("These rules are adopted by the Commissioners Court of Parker "
+              "County, Texas under Chapter 232 of the Texas Local Government "
+              "Code, and lots shall meet 30 TAC 285.4.")
+    tx_n2, foreign2 = jurisdiction(tx_doc)
+    check(tx_n2 >= 3 and not foreign2,
+          "...and a real Texas ordinance shows several Texas markers and none "
+          "of the impossible ones")
     check(editions("ADOPTED: DECEMBER 18, 2018 EFFECTIVE: JANUARY 1, 2019"),
           "front-matter dates are pulled so a superseded edition is visible")
     print()

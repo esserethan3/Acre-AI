@@ -302,7 +302,16 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             # The engine owns this arithmetic. The screen used to repeat it as
             # `acres // floor_ac`, which is how it kept counting lots on ground
             # inside a floodplain long after the flood pass had measured it.
-            lots = yield_bound(spec, cty, p)["underwritable_lots"]
+            _yb = yield_bound(spec, cty, p)
+            lots = _yb["underwritable_lots"]
+            # Every bulk-scored parcel is built as individual_well because
+            # nothing in the data says which lots are on a public supply. That
+            # is conservative, not correct, and it silently cost Hidalgo every
+            # one of its leads: the county's verified public-water rule never
+            # fired. Carry what the same tract would yield on a public supply
+            # so the assumption is visible rather than merely safe.
+            alt_lots = _yb.get("alt_water_lots")
+            alt_ac = _yb.get("alt_water_floor_ac")
             basis_val = r.get("parcel.land_value") or r.get("_mkt_value")
             basis_lot = round(basis_val / lots) if (lots and basis_val) else None
             # lots < 2 is not "yield n/a" — it is a different PRODUCT, and the
@@ -332,6 +341,7 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "land_value": r.get("parcel.land_value") or r.get("_mkt_value"),
                 "discount_vs_hood": f"{(1 - ratio):.0%}",
                 "by_right_lots": lots, "assessed_basis_per_lot": basis_lot,
+                "public_water_lots": alt_lots, "public_water_min_ac": alt_ac,
                 "edwards_recharge": in_recharge or None,
                 "tenure_years": r.get("ownership.tenure_years"),
                 "out_of_state": r.get("ownership.owner_out_of_state"),

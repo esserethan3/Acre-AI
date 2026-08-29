@@ -81,6 +81,14 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         "play": PLAY_LABEL.get(t.get("play") or "unknown", "yield unverified"),
         "lots": t.get("by_right_lots"),
         "basis_per_lot": t.get("assessed_basis_per_lot"),
+        # The water assumption, stated. Scoring assumes an individual well
+        # because nothing in the parcel data says otherwise; where the county
+        # has a public-water rule, this is what the same tract would yield on
+        # a public supply.
+        "if_public_water": (
+            f"{t['public_water_lots']} lots if on a public supply "
+            f"({t['public_water_min_ac']:g} ac min) — scoring assumes a private well"
+            if t.get("public_water_lots") else None),
         "legal": t.get("subdivision"),
         "cluster": (f"{t['cluster_n']} leads in this subdivision — "
                     f"{t['cluster_acres']:g} ac combined"

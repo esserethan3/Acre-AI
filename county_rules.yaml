@@ -2918,6 +2918,105 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-26"
 
+# ------------------------------------------------------------ MONTGOMERY -----
+# First county added outside the original 14. Chosen by the research queue: 3rd
+# by lead count (1,642) among the 240 provisional counties.
+- fips: "48339"
+  name: Montgomery
+  trerc_region: 26
+  primary_aquifers: [Gulf Coast]
+  etj_cities: [Conroe, "The Woodlands", Magnolia, Montgomery, Willis, Splendora]
+
+  lot_size_rules:
+    # STRICTER THAN STATE LAW IN BOTH REGIMES, which is the whole reason this
+    # county needed reading: 30 TAC 285.4(a)(1) sets 1/2 ac on public water and
+    # 1 ac on a well, and Montgomery raises both.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.75
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://cms1files.revize.com/montgomerycountytx/document_center/1%20Environmental%20Health/How%20to%20Obtain%20a%20Septic.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Montgomery County Environmental Health Services, "How to Obtain a
+            Permit to Construct a Septic System", revised 2023-03-22, section II:
+            "Lot sizes should be at least three quarters (.75) of an acre if
+            there is not going to be a private water well on the property."
+
+            SOURCE_TYPE IS primary_agency, NOT primary_ordinance, and the
+            distinction is real. The Subdivision Rules and Regulations
+            (Oct 1 1984, rev 2021) section C "SEPTIC TANKS" sets no number of
+            their own — they say minimum lot sizes "shall be, for each proposed
+            development, as set forth by the Texas State Department of Health,
+            or in the absence of this specification by the ruling of the
+            Commissioners Court". This document IS that ruling as the county
+            publishes it, so it is the operative rule; it is not the ordinance.
+            Archived: sources/montgomery/ossf-permit-guide-2023-03-22.pdf
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://cms1files.revize.com/montgomerycountytx/document_center/1%20Environmental%20Health/How%20to%20Obtain%20a%20Septic.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same document, section II.B: "Lot sizes should be at least one and
+            one-half (1 1/2) acres if a septic system and a private water well
+            are going to be installed on the property."
+
+  legacy_lot_carveout:
+    recorded_before: "1986-12-01"
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: "https://cms1files.revize.com/montgomerycountytx/document_center/1%20Environmental%20Health/How%20to%20Obtain%20a%20Septic.pdf"
+      as_of: "2026-08-29"
+      note: >
+        Section II: "In cases where the lot size does not meet minimum lot size
+        requirements, but the lot was recorded and/or listed on the Montgomery
+        County tax rolls prior to December 1, 1986 (proof is required; a deed or
+        tax receipt), then special consideration will be taken."
+
+        NOTE THE DATE. This is a COUNTY grandfathering date and it is not the
+        state's: 30 TAC 285.4(b)(1) grandfathers lots subdivided before
+        January 1, 1988. Montgomery's is thirteen months earlier, so a lot
+        platted in 1987 is grandfathered under state law and is NOT under the
+        county's. Recorded here rather than assumed equal to the state date.
+
+  platting:
+    regulations_url: "https://cms1files.revize.com/montgomerycountytx/Montgomery%20County%20Subdivision%20Rules%20and%20Regulations%201984%20rev%202021.pdf"
+    document_title: "Montgomery County Subdivision Rules and Regulations (Oct 1, 1984, rev. 2021)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+
+  completeness:
+    pct_verified: 55
+    blocking_unverified: []
+    material_unverified:
+      - >
+        A further rewrite is in progress. Press reporting through 2024-2025
+        describes Montgomery County considering successive lot-size increases
+        and adopting a 40-foot minimum lot WIDTH in March 2025, described as the
+        first major overhaul of its development regulations in over 40 years.
+        The lot-AREA figures above are from the county's own current permitting
+        guide and are the operative ones today, but the ordinance layer is
+        moving and should be re-read rather than trusted to hold.
+      - "Groundwater district not yet attached — the overlay pass has not reached Montgomery"
+      - "No live feed wired for the county's OSSF authority"
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

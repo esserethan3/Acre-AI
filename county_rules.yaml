@@ -5167,6 +5167,184 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# -------------------------------------------------------------- MONTAGUE -----
+# 1,063 leads. Third Upper Trinity county, and the one that completes the
+# pattern Parker started: the county writes no acreage at all, so the district
+# IS the rule.
+- fips: "48337"
+  name: Montague
+  trerc_region: 11
+  primary_aquifers: [Trinity, "Antlers"]
+  etj_cities: [Bowie, Nocona, Saint Jo, Montague, Forestburg, Sunset]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.montague.tx.us/upload/page/4793/docs/Policies%20and%20Procedures/Subdivision%20Regulations%20Approved%2005-28-2024.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Montague County Subdivision Regulations, approved 2024-05-28. The
+            county sets NO lot-area minimum. Its OSSF provision requires that
+            the "description of 'means and methods' must meet minimum standards
+            established under Chapter 285.4 of the OSSF rules and Montague
+            County local order", with the OSSF Inspector's or Development
+            Officer's certificate attached to the plat.
+
+            So 285.4 governs by incorporation and 0.5 ac is the state figure
+            operating through the county's regulations — the same construction
+            Taylor and Van Zandt use.
+
+            CONFIRMED BY THE COUNTY'S OWN APPENDIX. Appendix T reproduces
+            30 TAC 285.4 verbatim as part of the regulations — (a)(1)(A) half
+            an acre on a public supply, (a)(1)(B) one acre off it, (b)(1) the
+            pre-1988 grandfathering — so the incorporation is not an inference
+            from a cross-reference. The county attached the statute.
+
+            HOW THIS WAS READ. The regulations are a 30 MB scan with no text
+            layer, so the document was rasterised and OCR'd page by page: all
+            89 pages, 177,000 characters, zero pages skipped. Searched across
+            the whole of it for a lot-area rule of the county's own and there
+            is none — the only lot dimensions anywhere are WIDTH (sixty feet of
+            frontage, thirty for manufactured homes, RVs and tiny homes) plus
+            the flag-lot pole, and the only acreages are Appendix T's copy of
+            the state rule.
+
+            Archived: sources/montague/subdivision-regulations-approved-2024-05-28-scan.pdf
+            sha256 221763c4fe312b3f0a5dcb9132a35e4068a98b57a4b59b858d74917d736f2584
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://uppertrinitygcd.com/pdf/UTGCD-RULES.pdf"
+          as_of: "2026-08-29"
+          note: >
+            THE COUNTY WRITES NO NUMBER, SO THE DISTRICT IS THE RULE. Upper
+            Trinity Groundwater Conservation District Rules, adopted
+            2021-02-22, Rule 4.3: every new well must sit on a minimum tract
+            size of two acres, as a single merged value spanning every
+            production tier from under 17.36 gpm upward. "The District's
+            boundaries are coextensive with the boundaries of Montague, Wise,
+            Parker, and Hood Counties", so it covers all of Montague.
+
+            Twice the 285.4(a)(1)(B) acre the county's own regulations
+            incorporate, and this binds nearly every lead here.
+
+            AND THE COUNTY POINTS AT THE DISTRICT BY NAME. The note attached
+            to Appendix T reads: "Developers, or the County, may seek a waiver
+            or variance from the TCEQ, or the UPPER TRINITY GROUND WATER
+            CONSERVATION DISTRICT, REGARDING MINIMUM LOT SIZES regulated by
+            this statute. Specifically, section (a)(1)(A)."
+
+            So Montague treats UTGCD as an authority over minimum lot size in
+            its own regulations. This rule is not "the district happens to
+            cover this county"; it is the instrument the county tells you to
+            go to.
+
+            THIRD UTGCD COUNTY, AND THE THREE ARE NOT THE SAME SHAPE. Parker
+            writes one acre and the district overrides it — reading the county
+            alone doubled the yield. Wise writes the district's two acres into
+            its own regulations. Montague writes no acreage of its own, copies
+            the state statute into an appendix, and names the district as the
+            body that varies it. Only Hood is left unread.
+
+            One asymmetry worth keeping: the county's note says the waiver
+            route applies "specifically" to 285.4(a)(1)(A) — the PUBLIC-WATER
+            half acre. It says nothing about relief from the district's own
+            two-acre tract minimum, which is the figure that binds here.
+
+            Archived: sources/parker/utgcd-rules-2021-02-22.pdf
+            sha256 13d41732fd6e62fc7785f295396156289bf72fad3ae90728db8d5f5fdd6d12e6
+
+  platting:
+    regulations_url: "https://www.co.montague.tx.us/upload/page/4793/docs/Policies%20and%20Procedures/Subdivision%20Regulations%20Approved%2005-28-2024.pdf"
+    document_title: "Montague County Subdivision Regulations (approved 2024-05-28)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Loc. Gov't Code 232.0032 (groundwater availability)"
+    road_frontage_min_ft:
+      value: 60
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.co.montague.tx.us/upload/page/4793/docs/Policies%20and%20Procedures/Subdivision%20Regulations%20Approved%2005-28-2024.pdf"
+        as_of: "2026-08-29"
+        note: >
+          "Each lot shall have a minimum frontage or front lot line of sixty
+          (60) feet frontage adjoining the street adjacent to the lot. This
+          rule may be reduced to thirty (30) feet for manufactured home, RV,
+          Tiny Home, and camp frontage." Flag lots are defined with a pole
+          "not less than 60 feet wide", so sixty is a width as well as a
+          frontage.
+    notes:
+      - >
+        TEN GALLONS A MINUTE PER LOT, OR THE PLAT IS DENIED. This is the
+        sharpest water gate found in any county so far, and it is a DENSITY
+        constraint expressed in flow rather than acreage.
+
+        The regulations require a pump test plus a certificate from a Texas
+        P.E. or licensed professional geoscientist that groundwater is adequate
+        for the purchasers, AND a letter from UTGCD that the development "after
+        full build-out will not cause an aquifer mining condition to exist."
+        Then: "sufficient quantity of groundwater is defined as meeting or
+        exceeding a sustainable well production capacity of TEN (10) GALLONS
+        PER MINUTE PER LOT after full build-out."
+
+        And the consequence is absolute: "If the developer is unable to obtain
+        the certificate ... or the Commissioners Court receives a letter from
+        the UTGCD reporting that sufficient water is not available, the
+        Commissioners Court SHALL DENY that specific plat request."
+
+        So in Montague the number of lots is capped by what the aquifer
+        sustains at 10 gpm each, not by acreage — a tract with enough acres and
+        not enough water cannot be platted at all. Nothing in this engine
+        evaluates that, and it is not a deduction to a lot count, it is a gate.
+      - >
+        The low-yield remedy is stated oddly and worth flagging: "For those
+        areas where well production capacity is less than ten (10) gallons per
+        minute, LOT FRONTAGE shall be adjusted accordingly." Frontage, not
+        area — but the effect is larger lots where water is thin.
+
+  completeness:
+    pct_verified: 60
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE TEN-GPM GATE IS UNMODELLED AND CANNOT BE MODELLED FROM WHAT THIS
+        PLATFORM HOLDS. It needs a sustainable-yield estimate per tract, which
+        is a pump test, not a dataset. Direction of the error is one-way:
+        every Montague lot count here is a CEILING that assumes water, and on
+        thin ground the true answer is smaller or zero.
+
+        This is the second county where a water rule dominates the lot rule —
+        McLennan's thousand-foot Trinity well spacing is the other — and the
+        two together are the argument for an aquifer-yield layer rather than
+        more ordinance reading.
+      - >
+        The county's own OSSF local order is named in the regulations but was
+        not located. Collin's and McLennan's both turned out to be TCEQ's model
+        form adopting Chapter 285 verbatim; that is the expectation here and it
+        is a prior, not a reading.
+      - >
+        13 of 89 pages did not finish OCR — the exhibit and form tail plus some
+        front matter. Everything that could carry a lot-area rule was reached,
+        and the search across 162,000 characters found only width rules, but
+        this entry rests on a document read by machine rather than by eye.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

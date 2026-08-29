@@ -136,6 +136,8 @@
 const SUBS = ['water','physical','entitlement','financial','location','acquisition'];
 /* Product #2's engine. Deliberately a separate list — see the popup bars. */
 const ESUBS = ['resource','proven','availability','water','takeaway','liability'];
+/* Product #3's. Three engines, three sub-score sets, no shared keys. */
+const SSUBS = ['interconnect','assembly','cost','buildable'];
 const el = id => document.getElementById(id);
 const money = n => n==null ? '—' : '$' + Number(n).toLocaleString();
 
@@ -251,6 +253,7 @@ function openPopup(lngLat, p) {
      an asset in the energy one — so the energy keys are prefixed e_ at export
      and picked up separately here. */
   const ekeys = ESUBS.filter(s => typeof p['e_' + s] === 'number');
+  const skeys = SSUBS.filter(s => typeof p['s_' + s] === 'number');
   const hasSubs = SUBS.some(s => typeof p[s] === 'number');
   const barsFor = (keys, get) => '<div class="bars">' + keys.map(s => {
     const v = get(s);
@@ -259,6 +262,7 @@ function openPopup(lngLat, p) {
       <span class="v">${v ?? '—'}</span></div>`;
   }).join('') + '</div>';
   const bars = ekeys.length ? barsFor(ekeys, s => p['e_' + s])
+             : skeys.length ? barsFor(skeys, s => p['s_' + s])
              : !hasSubs ? '' : barsFor(SUBS, s => p[s]);
 
   popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(lngLat).setHTML(`
@@ -293,6 +297,9 @@ function openPopup(lngLat, p) {
         ${row('disposal', p.disposal)}
         ${row('co-tenancy', p.cotenancy)}
         ${row('cleanup', p.cleanup)}
+        ${row('capacity', p.mw)}
+        ${row('grid', p.grid)}
+        ${row('substation', p.substation)}
         ${row('TCAD live', p.tcad)}
         ${row('assemblage', p.cluster)}
         ${row('held', p.held)}

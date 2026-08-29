@@ -1636,7 +1636,46 @@ check(_fp["geometry"]["type"] == "Polygon" and _fp["geometry"]["coordinates"] ==
 check(_fp["properties"]["angle"] == _f["properties"]["angle"],
       "...and the geometry choice changes nothing about what the lead says")
 
-for probe in ("app/leads_energy_midland.geojson",):
+print()
+print("solar leads export (product #3)")
+
+import export_solar_leads as esl                                       # noqa: E402
+import solarscore as _ss                                               # noqa: E402
+
+check(esl.site_class(900) == "UTILITY" and esl.site_class(300) == "MID"
+      and esl.site_class(80) == "COMMUNITY",
+      "site class uses the developer's size bands, not arbitrary ones")
+check(set(esl.CLASS_NOTE) == {"UTILITY", "MID", "COMMUNITY"},
+      "every class carries a note — the energy export shipped two without one")
+
+_srec = {"location.lon": -101.5, "location.lat": 30.7, "parcel.gross_acres": 737.0,
+         "parcel.grid_line_m": 1041.0, "parcel.grid_line_kv": 138,
+         "parcel.grid_hv_m": 1041.0, "parcel.grid_hv_kv": 138,
+         "parcel.substation_m": 1400.0, "parcel.substation_name": "FORT LANCASTER"}
+_sf = esl.feature("S1", _srec, _ss.score(_srec), 1)
+_sp = _sf["properties"]
+check("ERCOT" in _sp["flags"],
+      "every solar feature states the queue is unmeasured — proximity is "
+      "necessary, never sufficient")
+check("not a queue position" in _sp["grid"],
+      "...and the grid row says it again where the distance is actually shown")
+check(_sp["angle"] == "UTILITY" and "MW" in _sp["mw"],
+      "a utility-scale parcel reports its rough capacity, not just its acreage")
+check(all(k.startswith("s_") for k in _sp if k in
+          ("s_interconnect", "s_assembly", "s_cost", "s_buildable"))
+      and not any(k.startswith("e_") for k in _sp),
+      "solar sub-scores are s_-prefixed and no energy key rides along — three "
+      "engines share one renderer and must not share a key")
+_frag = esl.feature("S1", {**_srec, "parcel.cotenant_accounts": 4},
+                    _ss.score({**_srec, "parcel.cotenant_accounts": 4}), 1)
+check("other way round" in (_frag["properties"].get("cotenancy") or ""),
+      "the co-tenancy row says the mineral map reads the same fact in reverse")
+check(esl.feature("S1", {**_srec, "location.lon": None},
+                  _ss.score(_srec), 1) is None,
+      "a parcel with no location is dropped rather than placed at null island")
+check(esl.export("Nosuchcounty") is None, "a county with no file exports nothing")
+
+for probe in ("app/leads_energy_midland.geojson", "app/leads_solar_crockett.geojson"):
     rc = subprocess.run(["git", "check-ignore", "-q", probe],
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
     check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")

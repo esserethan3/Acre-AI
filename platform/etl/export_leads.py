@@ -81,6 +81,28 @@ def _public_water_note(t: dict) -> str | None:
             f"— scoring assumes a private well")
 
 
+
+_BASIS_TEXT = {
+    "net_of_easements": "county measures this acre NET of roads and easements; "
+                        "this count divides gross acreage, so it runs high",
+    "net_developable": "county measures this acre NET of water features and "
+                       "steep ground; this count divides gross acreage, so it "
+                       "runs high",
+    "net_of_floodplain": "county measures this acre outside the floodplain; "
+                         "flood share is netted out where measured",
+}
+
+
+def _basis_note(basis: str | None) -> str | None:
+    """One line where the county's acre is not the deed's acre; None otherwise.
+
+    Absent means gross, which is the common case and needs no row — a popup
+    that annotates every parcel with "measured normally" teaches people to
+    skip the line that matters.
+    """
+    return _BASIS_TEXT.get(basis or "gross")
+
+
 def feature(t: dict, rank: int, vet: dict | None = None,
             refine: dict | None = None) -> dict | None:
     """One lead as a map feature. Pure; unit-tested in test_etl."""
@@ -117,6 +139,17 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # un-sewered shall contain a minimum of 1 acre", no water qualifier)
         # gives the buyer nothing for connecting to a main. Say that.
         "if_public_water": _public_water_note(t),
+        # THE COUNTY'S ACRE IS NOT ALWAYS THE DEED'S ACRE. Parker excludes
+        # streams, ponds and slopes over 15%; Fort Bend excludes easements and
+        # roads; Collin excludes rights of way, private roadway easements,
+        # shared driveways and 285-unusable ground. This lot count divides
+        # GROSS acreage in all three, because no per-parcel road-and-easement
+        # area is measured anywhere in this platform.
+        #
+        # Not modelled, but no longer silent. Inventing a percentage would be
+        # worse than the gap; saying which direction the number errs, on the
+        # rows where it errs, costs nothing and is true.
+        "yield_basis": _basis_note(t.get("floor_measured_on")),
         "legal": t.get("subdivision"),
         "cluster": (f"{t['cluster_n']} leads in this subdivision — "
                     f"{t['cluster_acres']:g} ac combined"

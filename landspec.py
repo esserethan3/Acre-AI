@@ -471,7 +471,19 @@ def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
                 zone = " Edwards zone" if ez else " outside Edwards"
             elif z3 is not None:
                 zone = f" [{z3}]"
-            best, src, best_node = val, f"{county['name']} {ws}{zone}", mla
+            # A COPY, carrying the one field that lives on the RULE rather than
+            # on min_lot_acres. `measured_on` says whether the county's acre is
+            # gross or net of roads and easements, and every caller here gets
+            # the min_lot_acres node, so without this the field is unreachable
+            # from the winning rule — which is why it read "gross" for Parker
+            # and Collin, both of which say otherwise.
+            #
+            # Copied rather than mutated: the spec dict is loaded once and
+            # shared, and writing into it would make the answer depend on which
+            # county was scored first.
+            best, src = val, f"{county['name']} {ws}{zone}"
+            best_node = dict(mla)
+            best_node["_measured_on"] = rule.get("measured_on") or "gross"
     return best_node, src
 
 
@@ -721,10 +733,25 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     except Exception:
         alt_lots = alt_ac = None
 
+    # WHAT THE COUNTY MEASURES ITS ACRE ON, carried out so the map can say it.
+    # Three of the last five counties read set their floor on NET land — Parker
+    # excludes streams, ponds and slopes over 15%; Fort Bend excludes easements
+    # and roads; Collin excludes rights of way, private roadway easements,
+    # shared driveways and 285-unusable areas — and this function divides GROSS
+    # acreage in every one of them. `measured_on` has been recorded on 30-odd
+    # rules and read by nothing, so the optimism was real and invisible.
+    #
+    # It stays unmodelled: netting requires a per-parcel road-and-easement area
+    # this platform does not measure, and inventing a percentage would be
+    # worse than the gap. But an overstatement nobody is told about is a
+    # different thing from one that is labelled, and this makes it the second.
+    basis = (node or {}).get("_measured_on") or "gross"
     out = {
         "state_floor_ac": sf,
         "county_floor_ac": cf,
         "county_floor_source": src,
+        "floor_measured_on": basis,
+        "gross_basis_overstates": basis != "gross" or None,
         # What the same tract yields under the OTHER water assumption, where
         # the county has a rule for it. None means the county has no such rule,
         # not that the alternative is impossible.

@@ -946,6 +946,24 @@ check(_pw_zero["properties"]["if_public_water"] is not None
 check("if_public_water" not in lead_feature(_t, 1)["properties"],
       "...and a county with no public-water rule at all still says nothing")
 
+# WHERE THE COUNTY'S ACRE IS NOT THE DEED'S ACRE. Three of the counties read so
+# far set their floor on net land while this platform divides gross, and the
+# overstatement was real and invisible. It is still not modelled — no
+# per-parcel road-and-easement area exists to net with — but it is now stated
+# on the rows where it applies.
+_net = lead_feature({**_t, "floor_measured_on": "net_of_easements"}, 1)["properties"]
+check("runs high" in _net["yield_basis"] and "NET of roads" in _net["yield_basis"],
+      "a county that measures net of roads and easements says the lot count "
+      "runs high — the direction of the error, not just its existence")
+_dev = lead_feature({**_t, "floor_measured_on": "net_developable"}, 1)["properties"]
+check("steep ground" in _dev["yield_basis"],
+      "...and net_developable names what IT excludes, since the exclusions "
+      "differ by county and so does how much land they cost")
+check("yield_basis" not in lead_feature({**_t, "floor_measured_on": "gross"}, 1)["properties"]
+      and "yield_basis" not in lead_feature(_t, 1)["properties"],
+      "a gross-measured county gets NO row at all — annotating every parcel "
+      "with 'measured normally' teaches people to skip the line that matters")
+
 _scr = {"_spec_verified": False, "_value_basis": "market_total_improvement_blind",
         "_excluded": {"encumbered_by_legal": 100, "token_value": 5}}
 _m = lead_manifest("Testville", _scr, 7)

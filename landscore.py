@@ -243,7 +243,7 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
 
 
 def score_physical(county: dict, parcel: Parcel) -> SubScore:
-    s, drivers, pens = 70.0, [], []
+    s, conf, drivers, pens = 70.0, 1.0, [], []
     usable = parcel.gross_acres * (1.0 - parcel.sfha_fraction)
     if parcel.sfha_fraction > 0.30:
         s -= 25; pens.append(f"{parcel.sfha_fraction:.0%} floodplain")
@@ -252,14 +252,26 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     else:
         drivers.append("minimal floodplain")
 
-    if parcel.road_frontage_ft >= 500:
+    # UNMEASURED IS NOT ZERO. road_frontage_ft defaulted to 0.0, so every parcel
+    # the frontage pass had not reached took this 20-point penalty as though it
+    # had been measured and found landlocked — on a field frontage_bulk
+    # deliberately leaves ABSENT because it cannot tell a landlocked tract from
+    # a street TxDOT does not carry.
+    if parcel.road_frontage_ft is None:
+        conf = attenuate(conf, 0.85)
+        pens.append("road frontage not measured — no platting-trigger deduction "
+                    "applied either way")
+    elif parcel.road_frontage_ft >= 500:
         s += 8; drivers.append(f"{parcel.road_frontage_ft:.0f} ft road frontage")
     elif parcel.road_frontage_ft < 50:
-        s -= 20; pens.append("under 50 ft frontage — platting trigger in Hays")
+        # The trigger is a county rule, so name the county rather than the one
+        # this line was first written for.
+        s -= 20
+        pens.append(f"measured under 50 ft frontage — platting trigger in "
+                    f"{county.get('name', 'this county')}")
 
     # Terrain. In the Hill Country this is the deduction that separates a buildable
     # tract from a scenic one you cannot cost-effectively develop.
-    conf = 1.0
     sl = parcel.avg_slope_pct
     if sl is None:
         conf = attenuate(conf, 0.80)

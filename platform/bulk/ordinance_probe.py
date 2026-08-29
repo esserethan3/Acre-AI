@@ -168,6 +168,40 @@ def fetch(url: str, dest: str) -> tuple[int, int]:
     return code, len(body)
 
 
+def _deskew(png: str) -> str:
+    """Rotate a page upright if tesseract's orientation detector says to.
+
+    Collin County's OSSF Order is scanned UPSIDE DOWN — every page 180 degrees
+    out. OCR'd as-is it returns fluent-looking garbage: "SHLLITIOVA ADVAMS
+    F.LIS-NO GA 1TLILNA AaAddO NV" for "AN ORDER ENTITLED ON-SITE SEWAGE
+    FACILITIES". That is worse than a timeout, because it is text — it flows
+    into the keyword scan, matches nothing, and the report says the document
+    contains no lot rule.
+
+    Fourth thing in this file that looks like an answer, after the scan, the
+    wrong state and the multipart body. Same fix each time: detect the
+    condition instead of hoping it does not arise.
+
+    --psm 0 runs orientation detection only and is fast. On failure, or with no
+    Pillow to rotate with, the original path is returned unchanged and the page
+    is read as it lies.
+    """
+    try:
+        r = subprocess.run(["tesseract", png, "stdout", "--psm", "0"],
+                           capture_output=True, timeout=60)
+        m = re.search(r"Rotate: (\d+)", r.stdout.decode("utf-8", "replace"))
+        deg = int(m.group(1)) if m else 0
+        if deg % 360 == 0:
+            return png
+        from PIL import Image                              # noqa: PLC0415
+        dest = png.replace(".png", f".rot{deg}.png")
+        Image.open(png).rotate(-deg, expand=True).save(dest)
+        print(f"  {os.path.basename(png)}: rotated {deg} degrees upright")
+        return dest
+    except Exception:                                       # noqa: BLE001
+        return png
+
+
 def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
     """Rasterise and OCR a PDF that carries no text layer.
 
@@ -219,6 +253,7 @@ def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
                             "-l", str(max_pages), path, os.path.join(d, "p")],
                            check=True, capture_output=True, timeout=900)
             pages = sorted(glob.glob(os.path.join(d, "p-*.png")))
+        pages = [_deskew(png) for png in pages]
         out = []
         for png in pages:
             # ONE BAD PAGE MUST NOT COST THE DOCUMENT. Montague's title page —

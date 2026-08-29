@@ -3938,6 +3938,127 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ---------------------------------------------------------------- TAYLOR -----
+# 1,069 leads. The county sets NO lot-area minimum of its own — a finding that
+# had to be established twice, because its current edition is a scan.
+- fips: "48441"
+  name: Taylor
+  trerc_region: 15
+  primary_aquifers: ["Seymour", "Trinity (minor)"]
+  etj_cities: [Abilene, Merkel, Tye, Trent, Buffalo Gap, Tuscola, Lawn, Impact]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.taylorcounty.texas.gov/DocumentCenter/View/4898/Taylor-County-Development-Procedures-and-Regulations-123025"
+          as_of: "2026-08-29"
+          note: >
+            Taylor County Development Procedures and Regulations, amended
+            2025-12-30. The county writes NO lot-area minimum. Article X
+            SEWAGE DISPOSAL requires an engineer's or sanitarian's planning
+            package and a Certificate of Conference from the Environmental
+            Department, and the plat-content rules require that OSSF plans
+            "meet minimum standards established under Chapter 285.4 of the
+            OSSF rules and the Taylor County Environmental Director."
+
+            So 285.4 governs by incorporation and 0.5 ac is the state figure
+            operating through the county's regulations. Read all sixteen
+            articles: the only acreage numbers anywhere are the
+            groundwater-certification exemption (five lots or fewer, all at
+            least two acres) and recreational vehicle parks (no tract under
+            5.0 acres). Neither is a residential lot minimum.
+
+            VERIFIED ACROSS TWO EDITIONS, which this county forces. A later
+            edition exists — amended 2026-03-10 — and it is a 12.9 MB ScandAll
+            scan with no text layer, so a keyword pass over it returns nothing
+            and would read as "the county sets no minimum" for the wrong
+            reason. It was rasterised and OCR'd; the operative sentence comes
+            back verbatim ("plans must meet minimum standards established
+            under Chapter 285.4 of the OSSF rules and the Taylor..."), as do
+            the two-acre certification exemption and the RV-park figure, and no
+            lot minimum appears. The citation stays on the 2025-12-30 edition
+            because that is where the text was read clean; the 2026 scan
+            corroborates it.
+
+            Archived: sources/taylor/development-procedures-regulations-2025-12-30.pdf
+            sha256 02c5c5a6e97eb5c8ea4e5bdf9c25aebe72404caf1f66dcd56b4612ee4881d4ef
+            Archived: sources/taylor/development-procedures-regulations-2026-03-10-scan.pdf
+            sha256 36d24d9f551b7a2ae292a2cdc3a0d3260a148e6b053bb8afd6e7e75db8e4b801
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.taylorcounty.texas.gov/DocumentCenter/View/4898/Taylor-County-Development-Procedures-and-Regulations-123025"
+          as_of: "2026-08-29"
+          note: >
+            Same incorporation of 30 TAC 285.4; subsection (a)(1)(B) sets one
+            acre where the lots are not served by a public water supply. No
+            groundwater conservation district covers Taylor County — checked,
+            because in Parker the district held a two-acre well floor the
+            county's regulations never mentioned. Here there is no district to
+            hold one.
+
+  platting:
+    regulations_url: "https://www.taylorcounty.texas.gov/282/Subdivision-Regulations"
+    document_title: "Taylor County Development Procedures and Regulations (amended 2025-12-30; a 2026-03-10 edition exists as a scan)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC 230 and 285"
+    notes:
+      - >
+        OSSF planning materials go to the Taylor County Environmental
+        Department BEFORE any individual lot permit, sealed by a professional
+        engineer or professional sanitarian, and must include a site plan,
+        topographic map, 100-year floodplain map, soil survey, well locations
+        and a comprehensive drainage plan. The Department answers in writing
+        within 45 days and issues a "Certificate of Conference".
+      - >
+        Enforcement with teeth, and unusual: "A tract of land that has been
+        subdivided without compliance with these regulations will be ineligible
+        to obtain a permit for the construction or modification of an OSSF
+        located on that tract." An unpermitted split does not just risk a fine
+        — it makes the resulting lots unbuildable until cured.
+
+  completeness:
+    pct_verified: 60
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. Taylor is a TCEQ
+        authorized agent, so a local order exists, and the regulations defer to
+        "Chapter 285.4 of the OSSF rules AND the Taylor County Environmental
+        Director" — that second clause is a person with discretion, not a
+        number. The county's Development & Permitting page publishes permit
+        applications, an aerobic maintenance contract and an installer list,
+        but no order.
+
+        If that order raises a lot-area minimum above 285.4, this entry is
+        wrong in the permissive direction. Same open question as Harris, and
+        the same reasoning applies: the subdivision regulations cite 285.4
+        rather than the local order for lot sizing, which is evidence the order
+        carries no competing figure, but it is inference rather than reading.
+      - >
+        Pages 38-55 of the 2026-03-10 scan had not finished OCR when this entry
+        was written. Everything that could carry a lot rule is in Articles I-X,
+        which are covered; Articles XI-XVI are construction security,
+        acceptance of streets, maintenance bonds, RV and manufactured-home
+        parks, fees and ADA, and the tail is Exhibits A-I (forms). A lot-size
+        rule appearing there would be a first.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

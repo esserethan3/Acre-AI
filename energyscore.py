@@ -35,6 +35,7 @@ encumbrance", never "the minerals are yours to buy".
 """
 
 from __future__ import annotations
+import math
 from dataclasses import dataclass, field
 
 from landscore import SubScore, clamp, attenuate
@@ -131,7 +132,12 @@ def score_proven(rec: dict) -> SubScore:
     if near_m is not None:
         if near_m <= 400:
             drivers.append(f"{status or 'well'} {near_m:,.0f} m away")
-            s += 15.0 if _live_well(status) else 6.0
+            # CONTINUOUS INSIDE THE RADIUS. Banding this made 221 of Midland's
+            # top 400 leads tie on the same number, so which ones reached the
+            # map was a coin flip reported as a rank. A well at the fence line
+            # is better offset control than one at 390 m, and the data says so.
+            near = 1.0 - (near_m / 400.0)
+            s += (15.0 if _live_well(status) else 6.0) * (0.55 + 0.45 * near)
         else:
             pens.append(f"nearest well {near_m/1000:,.1f} km")
     elif checked:
@@ -263,7 +269,7 @@ def score_water(rec: dict) -> SubScore:
     dw = rec.get("parcel.disposal_well_m")
     if dw is not None:
         drivers.append(f"disposal well {dw:,.0f} m away")
-        s += 12.0 if dw <= 3000 else 5.0
+        s += 12.0 / (1.0 + (dw / 4000.0))     # trucking cost is continuous too
         # DISTANCE IS NOT CAPACITY, and the layers cannot tell them apart: RRC
         # publishes OBJECTID, API and a location for disposal wells and nothing
         # about permitted volume or remaining headroom. A disposal well next
@@ -281,6 +287,55 @@ def score_water(rec: dict) -> SubScore:
         pens.append("disposal not pulled — supply side only")
         conf = attenuate(conf, 0.85)
     return SubScore("water", clamp(s), drivers, pens, conf)
+
+
+def score_scale(rec: dict) -> SubScore:
+    """How much land the interest covers. Quantity, kept apart from quality.
+
+    A mineral buyer pays for NET MINERAL ACRES. Two parcels over the identical
+    Wolfcamp section are not the same lead if one is 640 acres and the other is
+    a five-acre town lot, and until this existed the engine scored them the
+    same — which also meant that in a county where every parcel sits over the
+    same rock, 221 of Midland's top 400 leads tied on one number and which ones
+    reached the map was a coin flip reported as a rank.
+
+    ITS OWN SUB-SCORE RATHER THAN A MULTIPLIER ON `resource`, because quality
+    and quantity are different questions and a buyer trades between them: a
+    small tract over stacked pay and a section over one thin bench are both
+    real propositions, and folding size into the rock would hide which is
+    which behind a single number.
+
+    NOT NET MINERAL ACRES, which is what actually gets bought. That needs the
+    fraction of the mineral estate this account holds, and the fraction is in
+    the deed — so this is GROSS surface acreage and says so. Where the tract is
+    shared across undivided interests the figure is the whole tract's, not this
+    account's share, which is the same warning cotenancy_bulk attaches.
+    """
+    ac = rec.get("parcel.gross_acres")
+    if not isinstance(ac, (int, float)) or ac <= 0:
+        return SubScore("scale", None, penalties=["no acreage published"],
+                        confidence=0.5)
+    drivers, pens = [], []
+    # A Texas section is 640 acres and is the unit the business is written in;
+    # a quarter-section is a real position. Log-shaped because the step from 10
+    # to 100 acres matters far more than 900 to 990.
+    s = clamp(18.0 * math.log10(max(ac, 1.0)) + 14.0)
+    if ac >= 640:
+        drivers.append(f"{ac:,.0f} acres — a section or more")
+    elif ac >= 160:
+        drivers.append(f"{ac:,.0f} acres — a quarter-section or better")
+    elif ac >= 20:
+        drivers.append(f"{ac:,.0f} acres")
+    else:
+        pens.append(f"{ac:,.0f} acres — a small interest whatever is under it")
+    pens.append("GROSS surface acres, not net mineral acres — the fraction of "
+                "the estate this account holds is in the deed")
+    conf = attenuate(1.0, 0.8)
+    if (rec.get("parcel.cotenant_accounts") or 0) > 1:
+        pens.append(f"shared across {rec['parcel.cotenant_accounts']} accounts — "
+                    f"this is the WHOLE tract's acreage, not this account's")
+        conf = attenuate(conf, 0.7)
+    return SubScore("scale", s, drivers, pens, conf)
 
 
 def score_takeaway(rec: dict) -> SubScore:
@@ -307,8 +362,10 @@ def score_takeaway(rec: dict) -> SubScore:
     if gas_m is not None:
         com = rec.get("parcel.gas_pipeline_commodity") or "gas"
         drivers.append(f"{com.lower()} line {gas_m:,.0f} m away")
-        # A gathering line next door and one 10 km away are different projects.
-        s += 30.0 if gas_m <= 1000 else 20.0 if gas_m <= 4000 else 8.0
+        # A gathering line next door and one 10 km away are different projects,
+        # and so are one at 900 m and one at 1,100 m — the tie-in cost does not
+        # jump at a round number.
+        s += 30.0 / (1.0 + (gas_m / 2500.0))
     elif any_m is not None:
         com = (rec.get("parcel.pipeline_commodity") or "pipeline").lower()
         drivers.append(f"{com} line {any_m:,.0f} m away")
@@ -366,7 +423,8 @@ def score_liability(rec: dict) -> SubScore:
     op = rec.get("parcel.cleanup_open_m")
     cl = rec.get("parcel.cleanup_closed_m")
     if op is not None:
-        s -= 25.0 if op <= 300 else 15.0
+        # Nearer is worse, smoothly: a plume does not stop at 300 m.
+        s -= 15.0 + 10.0 / (1.0 + (op / 300.0))
         pens.append(f"OPEN {rec.get('parcel.cleanup_open_kind') or 'cleanup'} site "
                     f"{op:,.0f} m away — a live remediation obligation")
     if cl is not None:
@@ -393,8 +451,10 @@ def score_liability(rec: dict) -> SubScore:
 
 # Takeaway takes its 0.10 proportionally from the three that dominate, rather
 # than from water or liability, which were already the smallest voices.
-WEIGHTS = {"resource": 0.30, "proven": 0.18, "availability": 0.22,
-           "water": 0.10, "takeaway": 0.10, "liability": 0.10}
+# `scale` takes its 0.15 proportionally from the rest. A mineral buyer pays per
+# acre, so size is not a tiebreaker bolted on the end — it is a first-class term.
+WEIGHTS = {"resource": 0.26, "proven": 0.15, "availability": 0.19, "scale": 0.15,
+           "water": 0.09, "takeaway": 0.08, "liability": 0.08}
 
 
 def score(rec: dict) -> dict:
@@ -406,8 +466,9 @@ def score(rec: dict) -> dict:
     as average.
     """
     subs = {"resource": score_resource(rec), "proven": score_proven(rec),
-            "availability": score_availability(rec), "water": score_water(rec),
-            "takeaway": score_takeaway(rec), "liability": score_liability(rec)}
+            "availability": score_availability(rec), "scale": score_scale(rec),
+            "water": score_water(rec), "takeaway": score_takeaway(rec),
+            "liability": score_liability(rec)}
     live = {k: v for k, v in subs.items() if v.value is not None}
     if not live:
         return {"score": None, "band": None, "subscores": subs, "confidence": 0.0}

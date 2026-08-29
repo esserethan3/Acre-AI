@@ -3084,6 +3084,78 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# --------------------------------------------------------------- CAMERON -----
+# 4th by lead count among the provisional counties (1,522).
+- fips: "48061"
+  name: Cameron
+  trerc_region: 26
+  primary_aquifers: [Gulf Coast]
+  etj_cities: [Brownsville, Harlingen, "San Benito", "Los Fresnos", "Port Isabel", "La Feria"]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.cameroncountytx.gov/wp-content/uploads/2021/01/CC-Subd-Rules-Regs_Jan2021.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Cameron County Subdivision Rules and Regulations (January 2021),
+            section 2.3: on-site sewage disposal "shall be ... in compliance
+            with the Texas Health and Safety Code, Chapter 366 and rules in
+            30 TAC Chapter 285, and in particular SS285.4, 285.5 and
+            285.30-285.39."
+
+            The county INCORPORATES 285.4 rather than writing a number of its
+            own, so 0.5 ac is the state rule operating through the county's
+            ordinance. Read the whole document for an independent lot-area
+            minimum and there is none.
+
+            Archived: sources/cameron/subdivision-rules-2021-01.pdf
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.cameroncountytx.gov/wp-content/uploads/2021/01/CC-Subd-Rules-Regs_Jan2021.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same incorporation of 30 TAC 285.4; subsection (a)(1)(B) sets one
+            acre where the lots are not served by a public water supply.
+
+  platting:
+    regulations_url: "https://www.cameroncountytx.gov/wp-content/uploads/2021/01/CC-Subd-Rules-Regs_Jan2021.pdf"
+    document_title: "Cameron County Subdivision Rules and Regulations (January 2021)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; 31 TAC ch. 364 (Model Subdivision Rules)"
+
+  completeness:
+    pct_verified: 60
+    blocking_unverified: []
+    material_unverified:
+      - >
+        Cameron is a border county and its rules are "based on the Model
+        Subdivision rules" (31 TAC ch. 364), which "supersede any conflicting
+        regulations of the county". Those rules were checked and set NO lot-area
+        minimum: they govern water and sewer ADEQUACY, the five-acre platting
+        trigger, one dwelling per lot, and setbacks. So they do not displace the
+        285.4 figures above — but they are a region-wide layer over the whole
+        border, and any future lot-size provision in them would reach several
+        counties at once.
+      - "Groundwater district not yet attached — the overlay pass has not reached Cameron"
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

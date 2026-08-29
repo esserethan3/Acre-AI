@@ -342,6 +342,9 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "discount_vs_hood": f"{(1 - ratio):.0%}",
                 "by_right_lots": lots, "assessed_basis_per_lot": basis_lot,
                 "public_water_lots": alt_lots, "public_water_min_ac": alt_ac,
+                # The county's acre is net of roads/easements in some counties
+                # and this lot count divides gross. Carried so the map says so.
+                "floor_measured_on": _yb.get("floor_measured_on"),
                 "edwards_recharge": in_recharge or None,
                 "tenure_years": r.get("ownership.tenure_years"),
                 "out_of_state": r.get("ownership.owner_out_of_state"),

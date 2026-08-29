@@ -389,7 +389,7 @@ _LEAD_FIELDS = {"discount", "area_rank", "play", "vet", "vet_why", "vet_pending"
                 "district", "tcad", "cluster", "held", "lots", "basis_per_lot",
                 "comps", "flags", "land_val", "acres", "apn", "score", "rank",
                 "legal", "vpa", "pgma", "terrain", "flood", "access",
-                "stale", "wells"}
+                "stale", "wells", "if_public_water", "yield_basis"}
 for _f in sorted(_LEAD_FIELDS):
     check(_f in _written, f"export_leads emits '{_f}' (the popup reads it)")
 _orphans = sorted(_LEAD_FIELDS - _read)

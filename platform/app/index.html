@@ -305,6 +305,7 @@ function openPopup(lngLat, p) {
         ${row('held', p.held)}
         ${row('lots by right', p.lots != null && p.lots >= 2 ? `${p.lots} @ ${p.basis_per_lot != null ? money(p.basis_per_lot) + '/lot' : '—'}` : null)}
         ${row('if public water', p.if_public_water)}
+        ${row('yield basis', p.yield_basis)}
         ${row('comps', p.comps)}
         ${row('flags', p.flags)}
         ${row('confidence', p.confidence)}

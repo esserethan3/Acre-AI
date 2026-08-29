@@ -4220,6 +4220,177 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ---------------------------------------------------------------- COLLIN -----
+# 1,008 leads. The county's subdivision regulations say outright that they do
+# not set lot size, and point at the OSSF rules — so this entry rests on the
+# permitting authority's own published figures rather than on the ordinance.
+- fips: "48085"
+  name: Collin
+  trerc_region: 11
+  primary_aquifers: [Trinity, Woodbine]
+  etj_cities: [McKinney, Plano, Frisco, Allen, Wylie, Celina, Princeton, Anna,
+               Melissa, Prosper, Farmersville, Nevada, Blue Ridge]
+
+  # 1.05 A.1 SIZE: "The size of lots is not set or addressed by these
+  # Regulations. [Note: OSSF Rules effectively establish a minimum size for lots
+  # dependent on OSSF Systems]." Rare and useful — most counties leave the
+  # division between the two documents implicit, and this one states it.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.collincountytx.gov/Services/Engineering/Development-Services/on-site-sewage-facilities"
+          as_of: "2026-08-29"
+          note: >
+            Collin County Development Services, the county's OSSF permitting
+            authority, publishes the figure directly: "Any lot divided between
+            1983 and 2008 ... must start with a minimum of 1 acre (or 1.5 acres
+            if there is a water well on the property) and any lot divided in
+            2008 or later must start with 1 usable acre (1.5 acres minimum with
+            1 acre usable if there is a water well on the property)."
+
+            Every parcel this platform would subdivide is a division in 2008 or
+            later, so the post-2008 tier governs: ONE USABLE ACRE on a public
+            supply, twice the 285.4(a)(1)(A) half-acre.
+
+            "Usable" is not loose here — the Subdivision Regulations define it:
+            "USABLE ACRE - a unit of area equal to at least 43,560 square feet.
+            When calculating the usable acreage of any lot, the gross square
+            footage within the lot shall be used, provided that any area that is
+            dedicated for right of way purposes, within a private roadway
+            easement, an easement for a shared access driveway, or any unusable
+            easements or areas as defined by TAC, Title 30, Chapter 285
+            regarding On-Site Sewage Facilities shall be excluded."
+
+            SOURCE TYPE IS primary_agency, NOT primary_ordinance, and
+            deliberately. The underlying instrument is Court Order 2008-187-03-11
+            (On-Site Sewage Facilities Rules and Regulations), which the county
+            serves as a 6-page scan with no text layer; it is archived but has
+            not been read. What is cited is the permitting authority's own
+            statement of its own rule, corroborated by the Subdivision
+            Regulations delegating lot size to exactly that document and
+            defining the term it uses.
+
+            Archived: sources/collin/subdivision-regulations-2020-09-28.pdf
+            sha256 0970d9c4dd7ea113f58c05ceda0ce6d0d1df5ae614160f5f92d65277a07dbaa9
+            Archived: sources/collin/ossf-rules-court-order-2008-187-03-11-scan.pdf
+            sha256 d802385325278303d308d146164a4f119e830b76d0cc6ec1354c6de23bd90601
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        stated_min_lot_size: 1.0
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.collincountytx.gov/Services/Engineering/Development-Services/on-site-sewage-facilities"
+          as_of: "2026-08-29"
+          note: >
+            Same source: post-2008, a lot with a water well needs "1.5 acres
+            minimum with 1 acre usable". Half again the 285.4(a)(1)(B) acre,
+            and this is the rule that binds nearly every lead here since bulk
+            scoring assumes a well.
+
+            TWO NUMBERS, AND THEY MEAN DIFFERENT THINGS. 1.5 ac is the total
+            the lot must contain and is the yield divisor; 1.0 ac is how much
+            of it must survive the usable-acre exclusions. stated_min_lot_size
+            carries the second — it is not a smaller approvable lot in the
+            Kendall sense, it is the buildable core inside the 1.5, and it is
+            recorded here because no other field in the schema holds "and this
+            much of it must be usable".
+
+            Note what the pairing implies: the county already assumes about a
+            third of a well lot is lost to easements, roads and 285-unusable
+            ground. On a public supply it makes no such allowance — 1 usable
+            acre with no stated total — so a public-water lot in Collin can
+            need MORE than an acre in practice.
+      # If the property was made smaller than the required acreage after the
+      # applicable dates, Development Services says flatly, the property is
+      # "ineligible for an OSSF". Not a variance, not a design exercise —
+      # ineligible. A sub-minimum Collin lot is unbuildable, and the platform's
+      # sub_minimum_lot play should not suggest otherwise here.
+
+  platting:
+    regulations_url: "https://www.collincountytx.gov/docs/default-source/engineering/documents/collin-county-subdivision-regulations.pdf"
+    document_title: "Collin County Subdivision Regulations (approved 2020-09-28, Court Order 2020-957-09-28)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Loc. Gov't Code 232.103 (road frontage)"
+    road_frontage_min_ft:
+      value: 100
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.collincountytx.gov/docs/default-source/engineering/documents/collin-county-subdivision-regulations.pdf"
+        as_of: "2026-08-29"
+        note: >
+          Section 1.05 A.4: "Pursuant to Section 232.103 of the Texas Local
+          Government Code, and after publication as set forth therein, the
+          minimum required lot frontage along existing County Roads is set at
+          one-hundred (100') feet." Twice Burnet's fifty and two and a half
+          times Wilson's forty.
+    notes:
+      - >
+        An OSSF suitability review by Collin County Development Services is
+        required BEFORE any city plat review for property inside a
+        municipality's ETJ served by individual OSSF. So unlike Harris, where
+        the ETJ hands the tract to the city, Collin keeps the septic question
+        for itself everywhere in the county.
+
+  completeness:
+    pct_verified: 60
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE USABLE-ACRE EXCLUSION IS NOT MODELLED. Rights of way, private
+        roadway easements, shared access driveways and 285-unusable areas all
+        come off before the acre counts, and this platform divides gross
+        acreage. On a one-acre-lot layout the internal right-of-way alone is
+        commonly 15-20% of a tract.
+
+        Direction of the error is the unsafe one: Collin yields here are
+        OPTIMISTIC. measured_on records it; landspec reads only
+        stated_min_lot_measured_on == "net_of_floodplain", so no code acts on
+        it. Third county in a row with this shape — Parker excludes water
+        features and steep ground, Fort Bend excludes easements and roads,
+        Collin excludes easements, roads and driveways — which is enough of a
+        pattern that a real net-acreage input is worth building rather than
+        noting a fourth time.
+      - >
+        Court Order 2008-187-03-11 has not been read. The county serves it as a
+        6-page scan wrapped in a MIME multipart envelope; unwrapped it is a
+        valid PDF of 300 DPI bitonal page images whose first page — a rotated
+        signature page — defeats OCR outright. The figures above come from the
+        permitting authority's own published statement instead, which is why
+        this entry is primary_agency rather than primary_ordinance.
+
+        What reading the Order would settle: whether the 1983 and 2008 tiers
+        have exact effective dates (Development Services says to ask if they
+        are critical), and whether it carries anything the FAQ omits.
+      - >
+        DISTRICT CHECKED; NO TRACT-SIZE FLOOR, and for a different reason than
+        the others. North Texas GCD covers Collin, Cooke and Denton, and its
+        exemption is CAPACITY-based rather than acreage-based: wells under
+        17.36 gpm are exempt, and "the District doesn't require a minimal tract
+        size for the exemption requirements."
+
+        Worth the contrast. Upper Trinity and Prairielands both set a two-acre
+        minimum tract that overrode or matched their counties' rules; Evergreen
+        sets none but makes small-lot wells non-exempt; North Texas sets none
+        and keeps them exempt. The district question has to be asked county by
+        county and the answers do not rhyme.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

@@ -197,11 +197,30 @@ def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
         return None
     d = tempfile.mkdtemp(prefix="ocr-")
     try:
-        subprocess.run(["pdftoppm", "-r", str(dpi), "-gray", "-png",
-                        "-l", str(max_pages), path, os.path.join(d, "p")],
-                       check=True, capture_output=True, timeout=900)
+        # PREFER THE EMBEDDED IMAGES OVER RE-RENDERING THE PAGE. A scanned
+        # county ordinance is usually one full-page bitonal image per page —
+        # Collin's OSSF Rules are 2560x3300 CCITT G4 at 300 DPI — and
+        # pdftoppm's job is then to DOWNSAMPLE a 1-bit image to 150 DPI
+        # grayscale. That is exactly the operation that manufactures moire,
+        # and moire is what makes tesseract's layout analysis explode: the
+        # re-rendered page ran past 120 seconds, the native image OCR'd in
+        # under two.
+        #
+        # pdfimages -png extracts the originals losslessly. Fall back to
+        # rasterising only where there are no full-page images to extract —
+        # a born-digital PDF with a missing text layer, or a page assembled
+        # from many small images.
+        subprocess.run(["pdfimages", "-png", "-f", "1", "-l", str(max_pages),
+                        path, os.path.join(d, "i")],
+                       capture_output=True, timeout=900)
+        pages = sorted(glob.glob(os.path.join(d, "i-*.png")))
+        if not pages:
+            subprocess.run(["pdftoppm", "-r", str(dpi), "-gray", "-png",
+                            "-l", str(max_pages), path, os.path.join(d, "p")],
+                           check=True, capture_output=True, timeout=900)
+            pages = sorted(glob.glob(os.path.join(d, "p-*.png")))
         out = []
-        for png in sorted(glob.glob(os.path.join(d, "p-*.png"))):
+        for png in pages:
             # ONE BAD PAGE MUST NOT COST THE DOCUMENT. Montague's title page —
             # a county seal over a noisy scan — ran eight minutes and was still
             # going, while its body pages took under two seconds each. The
@@ -211,11 +230,16 @@ def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
             # fine. Skip the page, mark it, keep the rest.
             try:
                 r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"],
-                                   capture_output=True, timeout=45)
+                                   capture_output=True, timeout=60)
                 out.append(r.stdout.decode("utf-8", "replace"))
             except subprocess.TimeoutExpired:
+                # In practice the pages that blow up are the ones whose
+                # text is ROTATED — a signature page scanned sideways, a
+                # county seal. Naming the likely cause saves the next person
+                # a diagnosis.
                 out.append(f"\n[page {os.path.basename(png)} skipped: OCR "
-                           f"timed out — usually a seal or a full-page graphic]\n")
+                           f"timed out — usually a rotated signature page, a "
+                           f"seal, or a full-page graphic]\n")
         return "\n".join(out)
     except Exception:                                       # noqa: BLE001
         return None

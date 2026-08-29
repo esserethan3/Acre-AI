@@ -186,14 +186,21 @@ _ENERGY_LEAD = {
                 "contracted capacity",
     "disposal": "disposal well 210 m — distance only, no capacity or headroom "
                 "is published",
+    "cleanup": "OPEN operator cleanup site 150 m away — a live remediation "
+               "obligation",
+    "cotenancy": "12 accounts share this tract under 9 owners — acreage shown is "
+                 "the WHOLE tract, not this account's share. Undivided interests, "
+                 "not proof of severance",
     "e_resource": 69.6, "e_proven": 41.0, "e_availability": 50.0,
-    "e_takeaway": 75.0, "e_liability": 75.0,
+    "e_takeaway": 75.0, "e_liability": 50.0,
 }
 _ENERGY_MUST_SHOW = ["NEAR-DEAD", "800–925 ft", "Spraberry", "SMOKE-E1",
                      "NOT a lapsed-lease finding", "Pecos Valley",
                      "permit required to pump", "plugged oil well 120 m",
                      "severance UNKNOWN", "scored on 4 of 5",
                      "natural gas line 333 m", "no capacity or headroom",
+                     "OPEN operator cleanup site 150 m", "12 accounts share this tract",
+                     "not proof of severance",
                      # the energy bars, by their four-letter labels
                      "reso", "prov", "avai", "take", "liab"]
 

@@ -342,9 +342,11 @@ def score_liability(rec: dict) -> SubScore:
     if (rec.get("parcel.wells_on_site") is None
             and rec.get("parcel.nearest_well_m") is None
             and rec.get("parcel.wells_checked_m") is None
+            and rec.get("parcel.cleanup_checked_m") is None
             and not rec.get("parcel.orphan_well_near")):
         return SubScore("liability", None,
-                        penalties=["nothing examined — no well pass has run here"],
+                        penalties=["nothing examined — no well or cleanup pass "
+                                   "has run here"],
                         confidence=0.4)
     drivers, pens = [], []
     s, conf = 75.0, 1.0
@@ -355,6 +357,30 @@ def score_liability(rec: dict) -> SubScore:
     if on and not rec.get("parcel.wells_live_on_site"):
         s -= 10.0
         pens.append(f"{on} inactive well(s) on the parcel — pad and road remain")
+    # CONTAMINATION, which an orphan well is only one route to. OPEN and CLOSED
+    # are different facts and must not collapse into "a cleanup site nearby":
+    # an open case is a live obligation someone is still working, while a closed
+    # one is neither clean ground nor never-contaminated — it is contamination
+    # found, addressed and signed off, which counsel will want to see and which
+    # is a far weaker signal.
+    op = rec.get("parcel.cleanup_open_m")
+    cl = rec.get("parcel.cleanup_closed_m")
+    if op is not None:
+        s -= 25.0 if op <= 300 else 15.0
+        pens.append(f"OPEN {rec.get('parcel.cleanup_open_kind') or 'cleanup'} site "
+                    f"{op:,.0f} m away — a live remediation obligation")
+    if cl is not None:
+        s -= 6.0
+        pens.append(f"closed cleanup site {cl:,.0f} m away — remediated and signed "
+                    f"off, but it happened here")
+    if rec.get("parcel.cleanup_checked_m") and op is None and cl is None:
+        # A register is not an assessment: nobody has REPORTED one. It adds
+        # doubt when present and cannot clear a parcel when absent.
+        drivers.append(f"no cleanup site listed within "
+                       f"{rec['parcel.cleanup_checked_m']:,.0f} m")
+        pens.append("a site register is not a site assessment — absence means "
+                    "none reported, not clean ground")
+        conf = attenuate(conf, 0.9)
     if on is None:
         conf = attenuate(conf, 0.7)
         pens.append("no boundary — cannot tell what is ON the parcel")

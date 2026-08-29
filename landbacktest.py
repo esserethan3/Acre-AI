@@ -560,6 +560,34 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     out.append(("energy: a single-account tract gets no fragmentation credit",
                 one.value == plain.value, f"{one.value} vs {plain.value}"))
 
+    # CONTAMINATION, which an orphan well is only one route to. The RRC keeps
+    # three registers — 3,432 operator cleanups, 186 voluntary, 42 brownfield —
+    # and liability knew about none of them.
+    _cl = {**MID, "parcel.wells_checked_m": 400.0, "parcel.wells_on_site": 0,
+           "parcel.cleanup_checked_m": 1000.0}
+    clean = es.score(_cl)["subscores"]["liability"]
+    closed = es.score({**_cl, "parcel.cleanup_closed_m": 800.0})["subscores"]["liability"]
+    openfar = es.score({**_cl, "parcel.cleanup_open_m": 800.0,
+                        "parcel.cleanup_open_kind": "operator cleanup"})["subscores"]["liability"]
+    opennear = es.score({**_cl, "parcel.cleanup_open_m": 150.0,
+                         "parcel.cleanup_open_kind": "operator cleanup"})["subscores"]["liability"]
+    out.append(("energy: an OPEN cleanup site cuts liability harder than a closed one",
+                openfar.value < closed.value < clean.value,
+                f"{clean.value} / {closed.value} / {openfar.value}"))
+    out.append(("energy: ...and a closed one still counts — it happened here",
+                closed.value < clean.value, f"{closed.value} vs {clean.value}"))
+    out.append(("energy: an open site next door is worse than one 800 m off",
+                opennear.value < openfar.value,
+                f"{openfar.value} -> {opennear.value}"))
+    out.append(("energy: a register is never read as an assessment — absence "
+                "means none REPORTED",
+                any("not a site assessment" in p for p in clean.penalties), ""))
+    out.append(("energy: with no cleanup pass at all, nothing is claimed either way",
+                not any("cleanup" in p.lower() for p in
+                        es.score({**MID, "parcel.wells_checked_m": 400.0,
+                                  "parcel.wells_on_site": 0}
+                                 )["subscores"]["liability"].penalties), ""))
+
     out.append(("energy: the six weights still sum to one",
                 abs(sum(es.WEIGHTS.values()) - 1.0) < 1e-9,
                 f"{sum(es.WEIGHTS.values())}"))

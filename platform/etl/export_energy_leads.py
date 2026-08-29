@@ -245,6 +245,13 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
         "pay": _thickness(rec),
         "wells": _wells_line(rec),
         "takeaway": _takeaway_line(rec),
+        "cleanup": ((f"OPEN {rec.get('parcel.cleanup_open_kind') or 'cleanup'} site "
+                     f"{rec['parcel.cleanup_open_m']:,.0f} m away — a live "
+                     f"remediation obligation")
+                    if rec.get("parcel.cleanup_open_m") is not None else
+                    (f"closed cleanup site {rec['parcel.cleanup_closed_m']:,.0f} m "
+                     f"— remediated and signed off, but it happened here")
+                    if rec.get("parcel.cleanup_closed_m") is not None else None),
         "cotenancy": (f"{rec['parcel.cotenant_accounts']} accounts share this tract"
                       + (f" under {rec['parcel.cotenant_owners']} owners"
                          if rec.get("parcel.cotenant_owners") else "")

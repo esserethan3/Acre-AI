@@ -5029,6 +5029,144 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# --------------------------------------------------------------- GRAYSON -----
+# 774 leads. The county RELAXED its well rule between 2010 and 2023, and every
+# search still returns the old figure first.
+- fips: "48181"
+  name: Grayson
+  trerc_region: 11
+  primary_aquifers: [Trinity, Woodbine]
+  etj_cities: [Sherman, Denison, Van Alstyne, Howe, Whitesboro, Pottsboro,
+               Gunter, Tom Bean, Bells, Collinsville]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        stated_min_lot_size: 0.5
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.grayson.tx.us/upload/page/0182/docs/GC_Subdivision_Regulations_Revised_11-19-2024.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Grayson County Subdivision Regulations, approved 2023-09-05 and
+            revised through 2024-11-19, Section 4.4.1. One acre is the norm and
+            the document is built around it: an owner "may request approval of
+            LOT SIZES LESS THAN ONE ACRE, but at least 1/2 acre in size for
+            access to a public water supply and 1.0 acres without access to
+            public water supply."
+
+            So the by-right divisor is one acre. stated_min_lot_size is 0.5
+            because that is the smallest lot the rule permits — but it is not
+            available on request. It needs, in order: a soils test by a site
+            evaluator, registered sanitarian or Texas P.E. establishing that
+            Class Ib, II or III soils DOMINATE the subdivision; the
+            Commissioners Court to "consider and authorize" it, during plat
+            consideration; and, under 4.4.3, CONCRETE STREETS throughout the
+            development and along the full frontage of any existing county
+            road.
+
+            That last condition is what makes the half acre theoretical for
+            most tracts. Concrete streets are the most expensive road standard
+            in any county in this file, and they are required for the whole
+            subdivision, not the small lots in it.
+
+            Archived: sources/grayson/subdivision-regulations-revised-2024-11-19.pdf
+            sha256 b11b823524be2e4a65fbe5032b1ae10b13cc66d596b202c733a62d82eafa3797
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.grayson.tx.us/upload/page/0182/docs/GC_Subdivision_Regulations_Revised_11-19-2024.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same 4.4.1, and note the arithmetic: the reduction clause offers
+            "1.0 acres without access to public water supply", which is not
+            less than one acre. On a well there is no reduction available at
+            all — the floor is one acre with or without the soils test.
+
+            NOT TWO ACRES, AND EVERY SEARCH SAYS TWO. Grayson's SUPERSEDED
+            2002 regulations, as amended 2010-05-03, carried a separate rule:
+            "The minimum lot size where both a water well and an OSSF is
+            present on the same lot is 2 acres." That document is still served
+            from the county's own site as
+            Subdivision_Regulation_Less_Floodplain.pdf and is what search
+            returns first. It does not appear anywhere in the 2023/2024
+            edition, whose Section 4.4 replaces it entirely.
+
+            Both editions were fetched and compared before writing this. The
+            county genuinely halved its well floor; this is not a document
+            that was missed.
+
+  platting:
+    regulations_url: "https://www.co.grayson.tx.us/upload/page/0182/docs/GC_Subdivision_Regulations_Revised_11-19-2024.pdf"
+    document_title: "Grayson County Subdivision Regulations (approved 2023-09-05, revised 2024-04-09 and 2024-11-19)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    road_frontage_min_ft:
+      value: 60
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.co.grayson.tx.us/upload/page/0182/docs/GC_Subdivision_Regulations_Revised_11-19-2024.pdf"
+        as_of: "2026-08-29"
+        note: >
+          4.4.5: "Lots shall be a minimum of sixty feet (60') in width as
+          measured along the front property line. NO MORE THAN TWO LOTS THAT
+          ARE NOT AT LEAST ONE-HUNDRED FEET (100') IN WIDTH ... MAY BE PLACED
+          ADJACENT TO EACH OTHER." The second sentence is the real constraint
+          and nothing in this engine models it: a run of narrow lots is capped
+          at two, so a frontage-maximising layout is impossible regardless of
+          acreage.
+    notes:
+      - >
+        Building setbacks are 50 ft from the right of way on any state or
+        federal road or any road on the county Thoroughfare Plan, 25 ft
+        elsewhere. Property in the Lake Ray Roberts Zoning District follows
+        that ordinance instead — one of the rare places a Texas county zoning
+        overlay actually exists.
+      - >
+        Lot sizes must also comply with the county's own Order Entitled
+        On-Site Sewage Facilities and the 30 TAC 285.90 Table X setbacks
+        (4.4.2). Short plats for residential lots of at least one acre are
+        exempt from some plat requirements (3.4.10).
+
+  completeness:
+    pct_verified: 65
+    blocking_unverified: []
+    material_unverified:
+      - >
+        DISTRICT NOT CHECKED — the site is unreachable. Red River Groundwater
+        Conservation District covers Grayson and Fannin. redrivergcd.org resets
+        the connection from this environment and redrivergcd.org's older
+        district-information page does not respond either; only a 2017
+        management plan is mirrored at TWDB, which is not a rules document.
+
+        RRGCD is also young, so it may not have adopted tract-size rules at
+        all. Either way this is the Parker exposure and it is open: if the
+        district sets a minimum tract size above one acre, Grayson's well
+        yields here are optimistic by that ratio. Neighbouring districts set
+        two acres (Upper Trinity, Prairielands) and neighbouring North Texas
+        GCD sets none, so the prior is genuinely split.
+      - >
+        The county's own OSSF Order was not located; 4.4.2 defers lot sizes to
+        it by name. Collin's and McLennan's both turned out to be TCEQ's model
+        form adopting Chapter 285 verbatim, which is the expectation, but a
+        prior is not a reading.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

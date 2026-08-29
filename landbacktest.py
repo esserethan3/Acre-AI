@@ -734,6 +734,71 @@ def state_floor_checks() -> list[tuple[str, bool, str]]:
     out.append(("state floor: ...but NOT an underwritable number, and it says "
                 "DO NOT BID",
                 yb["underwritable_lots"] is None and "DO NOT BID" in yb["note"], ""))
+
+    # 30 TAC 285.40(c)(1), the OTHER state floor, quoted verbatim:
+    #   "Each lot or tract of land on the recharge zone on which OSSFs are to be
+    #    located shall have an area of at least one acre (43,560 square feet)
+    #    per single family dwelling."
+    # No water-source qualifier, so the 285.4 half-acre does not exist there.
+    # 245,351 parcels across ten counties carry the recharge flag — Williamson
+    # 102,054, Bexar 71,806, Travis 33,055, Comal 21,389, Hays 10,499, and on
+    # down to one parcel in Kendall.
+    out.append(("state floor: an acre on the Edwards RECHARGE zone even on a "
+                "public supply — 285.40(c)(1) has no water qualifier",
+                ls.state_floor(p(water_strategy="public_water_ccn",
+                                 sewer_strategy="ossf_septic",
+                                 over_edwards_recharge=True)) == 1.0, ""))
+    out.append(("state floor: 285.40 raises the floor, never lowers it — a well "
+                "on the recharge zone is still one acre, not more",
+                ls.state_floor(p(water_strategy="individual_well",
+                                 sewer_strategy="ossf_septic",
+                                 over_edwards_recharge=True)) == 1.0, ""))
+    out.append(("state floor: 285.40(a) says it applies to no other area of "
+                "Texas, so an unflagged parcel keeps the 285.4 half-acre",
+                ls.state_floor(p(water_strategy="public_water_ccn",
+                                 sewer_strategy="ossf_septic")) == 0.5, ""))
+    out.append(("state floor: no OSSF means no floor even on the recharge zone "
+                "— 285.40 governs on-site sewage, not land division",
+                ls.state_floor(p(water_strategy="public_water_ccn",
+                                 sewer_strategy="public_sewer",
+                                 over_edwards_recharge=True)) == 0.0, ""))
+
+    # And the MAX the spec's engine_directive has always called for. A county
+    # whose public-water rule reads 0.5 has not written a lower floor on the
+    # recharge zone, it has written an inapplicable one.
+    lax = {"name": "Laxville", "groundwater_districts": [], "gates": [],
+           "platting": {}, "completeness": {"ready_to_score": True},
+           "lot_size_rules": [
+               {"water_source": "public_water_ccn", "sewer_source": "ossf_septic",
+                "min_lot_acres": {"value": 0.5, "unit": "acres"}},
+               {"water_source": "individual_well", "sewer_source": "ossf_septic",
+                "min_lot_acres": {"value": 1.0, "unit": "acres"}}]}
+    on = ls.yield_bound({}, lax, p(water_strategy="public_water_ccn",
+                                   sewer_strategy="ossf_septic",
+                                   over_edwards_recharge=True,
+                                   recorded_access_easement=True))
+    off = ls.yield_bound({}, lax, p(water_strategy="public_water_ccn",
+                                    sewer_strategy="ossf_septic",
+                                    recorded_access_easement=True))
+    out.append(("yield: a 0.5 ac county rule is overridden by 285.40 on the "
+                "recharge zone — 40 lots on 40 acres, not 80",
+                on["underwritable_lots"] == 40 and off["underwritable_lots"] == 80,
+                f"on={on['underwritable_lots']} off={off['underwritable_lots']}"))
+    out.append(("yield: ...and the source line says the state floor won, so "
+                "nobody hunts the county document for a number it does not hold",
+                "state floor" in (on["county_floor_source"] or "").lower(),
+                on["county_floor_source"]))
+    # The row that actually reaches the map: every bulk parcel is scored as a
+    # well, so the public supply is the ALTERNATIVE, and that is the figure a
+    # reader compares against.
+    alt = ls.yield_bound({}, lax, p(water_strategy="individual_well",
+                                    sewer_strategy="ossf_septic",
+                                    over_edwards_recharge=True,
+                                    recorded_access_easement=True))
+    out.append(("yield: the 'if on a public supply' figure obeys 285.40 too — "
+                "it is the number that reaches the popup",
+                alt["alt_water_floor_ac"] == 1.0 and alt["alt_water_lots"] == 40,
+                f"{alt['alt_water_lots']} lots @ {alt['alt_water_floor_ac']} ac"))
     return out
 
 

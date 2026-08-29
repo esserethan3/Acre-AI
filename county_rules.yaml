@@ -3563,6 +3563,33 @@ counties:
             because nothing in the parcel data says otherwise. A Johnson lead
             that would have shown 40 lots on the state floor shows 20.
 
+            CONFIRMED BY A SECOND, INDEPENDENT INSTRUMENT. Prairielands
+            Groundwater Conservation District Rules, effective 2023-01-01,
+            Rule 4.4(a): all wells drilled or completed after 2017-05-15
+            "shall be located on a minimum tract size of two (2) acres", and
+            4.4(b): "There shall be no more than one (1) well, regardless of
+            type, per two (2) acres." The District's boundaries are
+            "coextensive with the boundaries of Ellis, Hill, Johnson, and
+            Somervell Counties", so it covers all of Johnson.
+
+            This was checked because the same shape of rule in Parker made the
+            county's own figure wrong by a factor of two: there, the county
+            allows one acre and the district refuses a well below two, so the
+            county number alone doubled the yield. Here the two agree, which
+            is worth recording precisely because it was not assumed - and it
+            means the two acres survive a future amendment to either document
+            alone.
+
+            One extra term the county does not have: 4.4(a) prices a shared
+            domestic well at two acres PER HOUSEHOLD served, and a
+            post-2023-01-01 subdivision that expands the households on an
+            existing well must re-register and meet it. So the "one well,
+            several homesites" workaround is closed in Johnson from both
+            directions.
+
+            Archived: sources/johnson/prairielands-gcd-rules-2023-01-01.pdf
+            sha256 62486368574915f986cb97375bca2f186d70513b09515a7ac4bf47e033a7d381
+
   platting:
     regulations_url: "https://www.johnsoncountytx.org/home/showdocument?id=2835"
     document_title: "Subdivision Rules and Regulations of Johnson County, Texas (approved 2011-11-14, amended through 2023-10-10)"
@@ -3690,6 +3717,23 @@ research_backlog:
       against 2.0 for the well case, and encode both rules together the way
       Parker's entry does. Combined they hold roughly 2,500 value leads.
   - priority: 9
+    item: "Ellis, Hill and Somervell: the Prairielands two-acre well floor is already established — only their county platting minimums are unread"
+    why: >
+      Prairielands GCD Rule 4.4 sets a two-acre minimum tract size for any well
+      drilled after 2017-05-15 and no more than one well per two acres, and its
+      boundaries are coextensive with Ellis, Hill, Johnson and Somervell. Read
+      and archived while confirming Johnson, at
+      sources/johnson/prairielands-gcd-rules-2023-01-01.pdf.
+
+      Same treatment as the UTGCD counties above and for the same reason: a
+      district-only floor is half an answer, and half an answer must not
+      promote a county out of the queue. Ellis alone holds 814 value leads.
+
+      Between the two districts, seven counties (Wise, Montague, Hood, Ellis,
+      Hill, Somervell, and Parker/Johnson already done) share one well floor of
+      two acres. That is worth knowing before reading any of them: in this part
+      of Texas the district, not the county, is often the binding instrument.
+  - priority: 10
     item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
     why: >
       cad_local holds 253 of 254 counties. Donley was missing from every --all

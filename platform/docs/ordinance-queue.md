@@ -1,6 +1,6 @@
 # Ordinance research queue
 
-**229 counties** score on statutory floors only, holding **56,771 value leads** — 87% of the statewide total. The top **34** hold half of them.
+**225 counties** score on statutory floors only, holding **52,882 value leads** — 87% of the statewide total. The top **34** hold half of them.
 
 Each needs one thing: a `lot_size_rules` entry in `county_rules.yaml` with a value, the water strategies it binds, and provenance carrying the primary source URL and the date it was read.
 
@@ -17,51 +17,52 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 | # | county | leads | cumulative | septic rule can come from | groundwater district |
 |--:|---|--:|--:|---|---|
 | 1 | Brazoria **[blocked]** | 1,294 | 2% | own order | Brazoria County Groundwater Conservation District |
-| 2 | Kerr **[blocked]** | 1,245 | 4% | own order | Headwaters Groundwater Conservation District |
-| 3 | Cherokee **[blocked]** | 1,085 | 6% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 4 | Montague | 1,063 | 8% | own order | Upper Trinity Groundwater Conservation District |
-| 5 | Harrison **[blocked]** | 1,036 | 10% | own order | NONE |
-| 6 | Bexar | 1,016 | 12% | own order | Edwards Aquifer Authority |
-| 7 | Collin | 1,008 | 14% | own order | North Texas Groundwater Conservation District |
-| 8 | Bell | 992 | 15% | own order | Clearwater Underground Water Conservation District |
-| 9 | Van Zandt | 992 | 17% | own order | NONE |
-| 10 | Wise | 897 | 19% | own order | Upper Trinity Groundwater Conservation District |
-| 11 | Henderson | 875 | 20% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 12 | Hunt | 869 | 22% | own order | NONE |
-| 13 | McLennan | 855 | 23% | _not checked_ | Southern Trinity Groundwater Conservation District |
-| 14 | Dallas | 851 | 25% | own order | NONE |
-| 15 | Hardin | 849 | 26% | **30 TAC only** | Southeast Texas Groundwater Conservation District |
-| 16 | Ellis | 814 | 28% | own order | Prairielands Groundwater Conservation District |
-| 17 | Victoria | 813 | 29% | own order | Victoria County Groundwater Conservation District |
-| 18 | Kaufman | 812 | 31% | own order | NONE |
-| 19 | Webb | 811 | 32% | own order | NONE |
-| 20 | Grayson | 774 | 33% | own order | Red River Groundwater Conservation District |
-| 21 | Lamar | 766 | 35% | own order | NONE |
-| 22 | Uvalde | 758 | 36% | own order | Uvalde County Underground Water Conservation District |
-| 23 | Navarro | 729 | 37% | own order | NONE |
-| 24 | Denton | 707 | 39% | own order | North Texas Groundwater Conservation District |
-| 25 | Tom Green | 694 | 40% | own order | NONE |
-| 26 | Jones | 690 | 41% | own order | NONE |
-| 27 | Angelina | 688 | 42% | **30 TAC only** | Pineywoods Groundwater Conservation District |
-| 28 | Wharton | 683 | 43% | own order | Coastal Bend Groundwater Conservation District |
-| 29 | Bastrop | 676 | 45% | own order | Lost Pines Groundwater Conservation District |
-| 30 | Erath | 651 | 46% | own order | Middle Trinity Groundwater Conservation District |
-| 31 | Bowie | 643 | 47% | own order | NONE |
-| 32 | Brazos | 633 | 48% | own order | Brazos Valley Groundwater Conservation District |
-| 33 | Gaines | 629 | 49% | own order | Llano Estacado Underground Water Conservation District |
-| 34 | Upshur | 625 | 50% | own order | NONE |
-| 35 | Walker | 618 | 51% | own order | Bluebonnet Groundwater Conservation District |
-| 36 | Fannin | 591 | 52% | own order | Red River Groundwater Conservation District |
-| 37 | Hill | 584 | 53% | own order | Prairielands Groundwater Conservation District |
-| 38 | Jasper | 582 | 54% | **30 TAC only** | Southeast Texas Groundwater Conservation District |
-| 39 | Coryell | 568 | 55% | own order | Middle Trinity Groundwater Conservation District |
-| 40 | Lubbock | 566 | 56% | own order | High Plains Underground Water Conservation District No. 1 |
+| 2 | Kerr **[blocked]** | 1,245 | 5% | own order | Headwaters Groundwater Conservation District |
+| 3 | Cherokee **[blocked]** | 1,085 | 7% | own order | Neches & Trinity Valleys Groundwater Conservation District |
+| 4 | Montague | 1,063 | 9% | own order | Upper Trinity Groundwater Conservation District |
+| 5 | Harrison **[blocked]** | 1,036 | 11% | own order | NONE |
+| 6 | Bexar | 1,016 | 13% | own order | Edwards Aquifer Authority |
+| 7 | Henderson | 875 | 14% | own order | Neches & Trinity Valleys Groundwater Conservation District |
+| 8 | Hunt | 869 | 16% | own order | NONE |
+| 9 | McLennan | 855 | 18% | own order | Southern Trinity Groundwater Conservation District |
+| 10 | Dallas | 851 | 19% | own order | NONE |
+| 11 | Hardin | 849 | 21% | **30 TAC only** | Southeast Texas Groundwater Conservation District |
+| 12 | Ellis | 814 | 22% | own order | Prairielands Groundwater Conservation District |
+| 13 | Victoria | 813 | 24% | own order | Victoria County Groundwater Conservation District |
+| 14 | Kaufman | 812 | 25% | own order | NONE |
+| 15 | Webb | 811 | 27% | own order | NONE |
+| 16 | Grayson | 774 | 28% | own order | Red River Groundwater Conservation District |
+| 17 | Lamar | 766 | 30% | own order | NONE |
+| 18 | Uvalde | 758 | 31% | own order | Uvalde County Underground Water Conservation District |
+| 19 | Navarro | 729 | 33% | own order | NONE |
+| 20 | Denton | 707 | 34% | own order | North Texas Groundwater Conservation District |
+| 21 | Tom Green | 694 | 35% | own order | NONE |
+| 22 | Jones | 690 | 37% | own order | NONE |
+| 23 | Angelina | 688 | 38% | **30 TAC only** | Pineywoods Groundwater Conservation District |
+| 24 | Wharton | 683 | 39% | own order | Coastal Bend Groundwater Conservation District |
+| 25 | Bastrop | 676 | 41% | own order | Lost Pines Groundwater Conservation District |
+| 26 | Erath | 651 | 42% | own order | Middle Trinity Groundwater Conservation District |
+| 27 | Bowie | 643 | 43% | own order | NONE |
+| 28 | Brazos | 633 | 44% | own order | Brazos Valley Groundwater Conservation District |
+| 29 | Gaines | 629 | 45% | own order | Llano Estacado Underground Water Conservation District |
+| 30 | Upshur | 625 | 47% | own order | NONE |
+| 31 | Walker | 618 | 48% | own order | Bluebonnet Groundwater Conservation District |
+| 32 | Fannin | 591 | 49% | own order | Red River Groundwater Conservation District |
+| 33 | Hill | 584 | 50% | own order | Prairielands Groundwater Conservation District |
+| 34 | Jasper | 582 | 51% | **30 TAC only** | Southeast Texas Groundwater Conservation District |
+| 35 | Coryell | 568 | 52% | own order | Middle Trinity Groundwater Conservation District |
+| 36 | Lubbock | 566 | 53% | own order | High Plains Underground Water Conservation District No. 1 |
+| 37 | Bee | 562 | 54% | own order | Bee Groundwater Conservation District |
+| 38 | Jefferson | 560 | 55% | own order | NONE |
+| 39 | Nueces | 555 | 56% | own order | Corpus Christi Aquifer Storage & Recovery Conservation District |
+| 40 | Cooke | 544 | 57% | own order | North Texas Groundwater Conservation District |
 
 ## Blocked — need a normal browser
 
+- **Bell-Clearwater** (992 leads) — Bell County's OSSF local order delegates every well-water subdivision's lot minimum to Clearwater UWCD, and Clearwater's District Rules cannot be fetched from this environment: staging.cuwcd.org returns 409 for CUWCD-DistrictRules.pdf and cuwcd.org/pdf/ 404s. Bell is ENCODED at the delegation clause's own floor (285.4's one acre) — this is not a blocked county, it is a blocked NUMBER inside a scored one. _Next:_ fetch the District Rules from cuwcd.org with a normal browser, or call the district at 254-933-0120 and ask for the minimum lot size for a subdivision on individual wells
 - **Brazoria** (1,294 leads) — brazoriacountytx.gov returns 403 to this environment; the OSSF application form carries no lot-size rule. _Next:_ read the county's OSSF Order or Subdivision Regulations from a normal browser; if it adds nothing to 285.4, encode as Cameron
 - **Cherokee** (1,085 leads) — Cherokee County publishes no regulations online at all — co.cherokee.tx.us is a legacy OpenCMS site whose entire document library is one ROW-dig application form, and the health department's own site (cctxphd.org) is a 719-byte stub. cherokeecountytx.gov does not resolve. _Next:_ request the OSSF order and any subdivision regulations from the County Clerk in Rusk (903-683-5478) or Cherokee County Public Health, 1502 S Bolton St, Jacksonville (903-586-6191). TCEQ Region 05 Tyler holds the approved order on file
 - **Harrison** (1,036 leads) — harrisoncountytexas.gov links its own Subdivision Regulations at /upload/page/11907/SubdivisionRegulations.pdf, which returns 404 — the page advertises a document the site no longer serves. Nothing else on the county site carries a lot-size rule; the only other PDF is an HCEH application form. _Next:_ ask Harrison County Environmental Health (200 W. Houston St, Marshall) or the County Engineer for the current Land Development / Subdivision Regulations. Harrison is a TCEQ authorized agent, so an OSSF order exists too
 - **Kerr** (1,245 leads) — co.kerr.tx.us no longer resolves; the current regulations (adopted 2022-11-28, effective 2023-01-01) live on legacy.co.kerr.tx.us which returns 503. _Next:_ fetch 2023-02-13_Subdivision_Regulations_2022-11-28.pdf from a normal browser
 
-_...and 189 more, holding 24,739 leads._
+_...and 185 more, holding 22,518 leads._

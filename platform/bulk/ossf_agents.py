@@ -87,19 +87,44 @@ def _get(url: str, data: bytes | None = None) -> str:
         return fh.read().decode("utf-8", "replace")
 
 
+def _canon(name: str) -> str:
+    """Fold a county name to a form both spellings agree on.
+
+    .title() was doing this job and getting four counties wrong. TCEQ's form
+    says MCLENNAN, MCMULLEN, MCCULLOCH and DE WITT; this platform says
+    McLennan, McMullen, McCulloch and DeWitt. .title() produces "Mclennan" and
+    "De Witt", neither of which matches, so those four resolved to "?" in the
+    research queue — a silent hole in a register that reports 254 of 254.
+
+    Case and internal spaces are the only differences that occur, so fold both
+    away and compare on letters alone.
+    """
+    return re.sub(r"[^a-z]", "", name.lower())
+
+
 def county_codes() -> dict[str, str]:
     """County name -> the form's CNTY_CD, read from the form itself.
 
     Read, never hardcoded: the codes are positional over an alphabetical list,
     so any future change to that list silently shifts every county after it.
+
+    Keyed on the platform's own spelling where one matches, so the cache reads
+    back under the names the rest of the code uses.
     """
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        from counties import ROSTER                          # noqa: PLC0415
+        canon = {_canon(n): n for n in ROSTER}
+    except Exception:                                        # noqa: BLE001
+        canon = {}
     page = _get(FORM)
     out = {}
     for val, name in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)</option>',
                                 page, flags=re.I):
         name = html.unescape(name).strip()
         if val and val.lower() != "all" and name:
-            out[name.title()] = val
+            out[canon.get(_canon(name), name.title())] = val
     return out
 
 
@@ -149,12 +174,14 @@ def classify(county: str, rec: dict) -> dict:
     the county governs its own limits, which is where this platform's leads are
     NOT — every lead is unincorporated by construction.
     """
-    up = county.upper()
+    up = _canon(county)
     county_agent = None
     cities = []
     for r in rec.get("agents", []):
-        a = r["agent"].upper()
-        if a.startswith(up + " COUNTY") or a.startswith("COUNTY OF " + up):
+        a = _canon(r["agent"])
+        # Folded the same way as the name, so "MCLENNAN COUNTY AUTHORIZED
+        # AGENT" matches McLennan and "DE WITT COUNTY" matches DeWitt.
+        if a.startswith(up + "county") or a.startswith("countyof" + up):
             county_agent = r
         else:
             cities.append(r)
@@ -198,8 +225,12 @@ def main() -> int:
     cache, stamp = read_cache()
     if not args.report:
         codes = county_codes()
+        # Match on the folded name, not .title(). --redo McLennan happened to
+        # work only because .title() produces exactly the mis-spelled key this
+        # fix removes; once the cache holds the right spelling it would miss.
         for c in args.redo:
-            cache.pop(c.title(), None)
+            for k in [k for k in cache if _canon(k) == _canon(c)]:
+                cache.pop(k, None)
         todo = [c for c in codes if c not in cache or "error" in cache[c]]
         if todo:
             print(f"fetching {len(todo)} county(ies) from TCEQ, {args.pause:g}s apart "

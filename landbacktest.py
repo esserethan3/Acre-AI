@@ -596,6 +596,86 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def solar_checks() -> list[tuple[str, bool, str]]:
+    """solarscore is a THIRD engine, and the clearest argument that it belongs
+    on its own is that it reads one of the other engine's findings backwards."""
+    import solarscore as ss
+    import energyscore as es
+    out = []
+
+    SITE = {"parcel.gross_acres": 900.0, "parcel.grid_line_m": 800.0,
+            "parcel.grid_line_kv": 138, "parcel.grid_hv_m": 800.0,
+            "parcel.grid_hv_kv": 138, "parcel.substation_m": 3000.0,
+            "parcel.land_value": 450000.0}
+
+    # INTERCONNECTION DECIDES IT. A parcel is not a solar site because it is big
+    # and cheap; without the dominant variable there is nothing worth ranking.
+    bare = ss.score({"parcel.gross_acres": 900.0, "parcel.land_value": 450000.0})
+    out.append(("solar: with no grid pass the parcel scores None, not a number "
+                "built from acreage",
+                bare["score"] is None and "interconnection decides" in
+                (bare.get("why_none") or ""), str(bare["score"])))
+
+    # THE INVERSION. Same field, opposite sign in the two engines.
+    frag = {**SITE, "parcel.cotenant_accounts": 12, "parcel.cotenant_owners": 9}
+    out.append(("solar: undivided interests HURT assembly — every holder is "
+                "another signature",
+                ss.score(frag)["subscores"]["assembly"].value
+                < ss.score(SITE)["subscores"]["assembly"].value,
+                f"{ss.score(SITE)['subscores']['assembly'].value} -> "
+                f"{ss.score(frag)['subscores']['assembly'].value}"))
+    _emin = {"parcel.plays": ["Wolfcamp"], "parcel.wells_checked_m": 400.0,
+             "parcel.wells_on_site": 0}
+    out.append(("solar: ...and the SAME fact HELPS the mineral engine — one field, "
+                "two engines, opposite readings",
+                es.score({**_emin, "parcel.cotenant_accounts": 12,
+                          "parcel.cotenant_owners": 9})["subscores"]["availability"].value
+                > es.score(_emin)["subscores"]["availability"].value, ""))
+
+    # VOLTAGE, not proximity. A 69 kV tap next door is not an interconnection.
+    tap = {**SITE, "parcel.grid_line_kv": 69}
+    tap.pop("parcel.grid_hv_m"); tap.pop("parcel.grid_hv_kv")
+    out.append(("solar: a 69 kV tap next door scores BELOW a 138 kV line the "
+                "same distance away",
+                ss.score(tap)["subscores"]["interconnect"].value
+                < ss.score(SITE)["subscores"]["interconnect"].value,
+                f"{ss.score(tap)['subscores']['interconnect'].value} vs "
+                f"{ss.score(SITE)['subscores']['interconnect'].value}"))
+    far = {**SITE, "parcel.grid_hv_m": 22000.0}
+    out.append(("solar: a line 22 km away is worth far less than one at 800 m",
+                ss.score(far)["subscores"]["interconnect"].value
+                < ss.score(SITE)["subscores"]["interconnect"].value, ""))
+
+    # SIZE BANDS ARE THE DEVELOPER'S, not arbitrary.
+    small = ss.score({**SITE, "parcel.gross_acres": 20.0})
+    out.append(("solar: 20 acres scores below 900 on assembly",
+                small["subscores"]["assembly"].value
+                < ss.score(SITE)["subscores"]["assembly"].value, ""))
+    out.append(("solar: a utility-scale parcel states its rough MW rather than "
+                "leaving acres to be converted",
+                any("MW" in d for d in ss.score(SITE)["subscores"]["assembly"].drivers), ""))
+
+    # WHAT IS NOT KNOWN, said on every parcel rather than once in a legend.
+    ic = ss.score(SITE)["subscores"]["interconnect"]
+    out.append(("solar: proximity is never presented as a queue position",
+                any("ERCOT" in p for p in ic.penalties), ""))
+    out.append(("solar: slope declines to score where terrain has not run, and "
+                "says which input it wanted",
+                ss.score(SITE)["subscores"]["buildable"].value is None
+                and any("elevation service" in p
+                        for p in ss.score(SITE)["subscores"]["buildable"].penalties), ""))
+    out.append(("solar: the four weights sum to one",
+                abs(sum(ss.WEIGHTS.values()) - 1.0) < 1e-9, ""))
+    out.append(("solar: every weight has a sub-score and every sub-score a weight",
+                set(ss.WEIGHTS) == set(ss.score(SITE)["subscores"]), ""))
+    # Measuring more must raise confidence here too.
+    thin = ss.score({k: v for k, v in SITE.items() if k != "parcel.land_value"})
+    out.append(("solar: resolving another sub-score raises confidence",
+                ss.score(SITE)["confidence"] > thin["confidence"],
+                f"{thin['confidence']} -> {ss.score(SITE)['confidence']}"))
+    return out
+
+
 def overlay_checks() -> list[tuple[str, bool, str]]:
     """The jurisdiction overlays and the gate refinement they enable."""
     import landspec as ls
@@ -1071,7 +1151,8 @@ def main():
     print("SELF-CONSISTENCY  (scoring logic — runs today)")
     print("=" * 66)
     checks = (consistency_checks() + freshness_checks() + overlay_checks()
-              + parser_fixture_checks() + yield_mechanics_checks() + energy_checks())
+              + parser_fixture_checks() + yield_mechanics_checks() + energy_checks()
+              + solar_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

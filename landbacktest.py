@@ -588,7 +588,38 @@ def energy_checks() -> list[tuple[str, bool, str]]:
                                   "parcel.wells_on_site": 0}
                                  )["subscores"]["liability"].penalties), ""))
 
-    out.append(("energy: the six weights still sum to one",
+    # QUANTITY, KEPT APART FROM QUALITY. A mineral buyer pays for net mineral
+    # acres, and until `scale` existed the engine scored a five-acre town lot
+    # and a 640-acre section over the identical Wolfcamp the same — which also
+    # tied 221 of Midland's top 400 leads on one number.
+    _sc = [es.score_scale({"parcel.gross_acres": a}).value
+           for a in (5.0, 40.0, 160.0, 640.0, 2000.0)]
+    out.append(("energy: a section outscores a town lot over the identical rock",
+                all(a < b for a, b in zip(_sc, _sc[1:])),
+                " < ".join(f"{x:.0f}" for x in _sc)))
+    out.append(("energy: ...and the curve is log-shaped — 10 to 100 acres matters "
+                "more than 900 to 990",
+                (_sc[1] - _sc[0]) > (_sc[4] - _sc[3]), ""))
+    out.append(("energy: scale never claims to be NET mineral acres",
+                any("not net mineral" in p.lower()
+                    for p in es.score_scale({"parcel.gross_acres": 640.0}).penalties), ""))
+    out.append(("energy: ...and on a shared tract it says the acreage is the "
+                "whole tract's",
+                any("WHOLE tract" in p for p in es.score_scale(
+                    {"parcel.gross_acres": 640.0,
+                     "parcel.cotenant_accounts": 12}).penalties), ""))
+    out.append(("energy: no acreage means scale declines to score, not zero",
+                es.score_scale({}).value is None, ""))
+    # Continuity: distance terms must not band, or the export ranks on a coin flip.
+    _pv = [es.score({**MID, "parcel.wells_checked_m": 400.0,
+                     "parcel.nearest_well_m": m, "parcel.nearest_well_status": "OIL WELL"}
+                    )["subscores"]["proven"].value for m in (20.0, 120.0, 250.0, 390.0)]
+    out.append(("energy: proven falls with every extra metre inside the radius, "
+                "not in steps",
+                all(a > b for a, b in zip(_pv, _pv[1:])),
+                " > ".join(f"{x:.1f}" for x in _pv)))
+
+    out.append(("energy: the seven weights still sum to one",
                 abs(sum(es.WEIGHTS.values()) - 1.0) < 1e-9,
                 f"{sum(es.WEIGHTS.values())}"))
     out.append(("energy: every weight has a sub-score and every sub-score a weight",

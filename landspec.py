@@ -346,10 +346,42 @@ class GateResult:
 
 
 def state_floor(parcel: Parcel) -> float:
-    """30 TAC 285.4(a)(1). Applies everywhere; counties may only go stricter."""
+    """The floor STATE law puts under every lot. Counties may only go stricter.
+
+    Two rules, not one. 30 TAC 285.4(a)(1) sets half an acre on a public water
+    supply and one acre on a well, and that is what this returned.
+
+    30 TAC 285.40(c)(1) is the other one: "Each lot or tract of land on the
+    recharge zone on which OSSFs are to be located shall have an area of at
+    least one acre (43,560 square feet) per single family dwelling." It has no
+    water-source qualifier, so on the Edwards recharge zone the public-supply
+    half-acre does not exist — the floor is an acre either way.
+
+    This file has recorded that rule as prose since the beginning
+    (county_rules.yaml, edwards_recharge_zone_note) and the spec's own
+    engine_directive says min_lot_acres = MAX(state_floor_285_4, county_rule,
+    gcd_rule, city_etj_rule). The prose was right and the function was not: it
+    returned 0.5 for a public-water parcel over the recharge zone, which
+    doubles the lot count on exactly the ground the state is most careful
+    about.
+
+    It matters most where there is nothing else to catch it. Where a county
+    rule exists and is an acre or more, binding_lot_rule's max already covered
+    this. Where the county is provisional — 234 of them — the state floor IS
+    the reported ceiling, and that ceiling was twice the legal one for every
+    public-water parcel over the recharge zone.
+
+    285.40(a) scopes itself: these provisions "are not intended to be applied
+    to any other areas in the State of Texas". So the bump is gated on the
+    recharge-zone flag the overlay connector sets, and a parcel with no overlay
+    measurement (the default, False) keeps the old arithmetic exactly.
+    """
     if parcel.sewer_strategy != "ossf_septic":
         return 0.0
-    return 0.5 if parcel.water_strategy == "public_water_ccn" else 1.0
+    base = 0.5 if parcel.water_strategy == "public_water_ccn" else 1.0
+    if parcel.over_edwards_recharge:
+        base = max(base, 1.0)                       # 30 TAC 285.40(c)(1)
+    return base
 
 
 def county_floor(county: dict, parcel: Parcel) -> tuple[float | None, str]:
@@ -616,7 +648,19 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     sf = state_floor(parcel)
     node, src = binding_lot_rule(county, parcel)
     cf = node["value"] if node else None
+    # MAX(state, county) — the spec has said so from the beginning
+    # ("min_lot_acres = MAX(state_floor_285_4, county_rule, gcd_rule,
+    # city_etj_rule)") and the code took the county figure on its own. A county
+    # cannot go below state law, so this is a no-op almost everywhere; the
+    # exception is the Edwards recharge zone, where 285.40(c)(1) requires an
+    # acre with no water qualifier and several counties' public-water rule
+    # reads 0.5. There the county number is not a lower floor, it is an
+    # inapplicable one.
+    if cf is not None and sf and sf > cf:
+        cf, src = sf, f"30 TAC state floor ({sf} ac) over {src} ({cf} ac)"
     min_lot = _stated_min_lot(node) if node else None
+    if min_lot is not None and sf and sf > min_lot:
+        min_lot = sf
     # Lots sit on BUILDABLE ground. Dividing gross acreage by the county floor
     # counts lots on land inside a floodplain, which no county will plat: a
     # 218-acre Burnet lead at 47% SFHA was advertising 217 lots where 115 fit.
@@ -667,7 +711,12 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
         alt_parcel = replace(parcel, water_strategy=alt_ws)
         alt_node, _alt_src = binding_lot_rule(county, alt_parcel)
         if alt_node and alt_node.get("value"):
-            alt_ac = alt_node["value"]
+            # Same MAX as above, and this is where it actually bites today:
+            # every bulk parcel is scored as individual_well, so the ALTERNATIVE
+            # is the public supply — and on the Edwards recharge zone a county's
+            # 0.5 ac public-water rule would have this row promising twice the
+            # lots state law permits, on the ground the state guards hardest.
+            alt_ac = max(alt_node["value"], state_floor(alt_parcel))
             alt_lots = math.floor(usable / alt_ac)
     except Exception:
         alt_lots = alt_ac = None

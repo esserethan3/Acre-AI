@@ -664,6 +664,22 @@ def solar_checks() -> list[tuple[str, bool, str]]:
                 ss.score(SITE)["subscores"]["buildable"].value is None
                 and any("elevation service" in p
                         for p in ss.score(SITE)["subscores"]["buildable"].penalties), ""))
+    # CONTINUOUS IN DISTANCE, because the cost is. Banding this tied 65 Frio
+    # parcels at exactly 73.0 and made the top-300 cut arbitrary among equals.
+    _d = [ss.score({**SITE, "parcel.grid_hv_m": m})["subscores"]["interconnect"].value
+          for m in (500.0, 900.0, 1400.0, 2200.0, 4000.0)]
+    out.append(("solar: interconnect falls with EVERY extra metre, not in steps",
+                all(a > b for a, b in zip(_d, _d[1:])),
+                " > ".join(f"{x:.1f}" for x in _d)))
+    _a = [ss.score({**SITE, "parcel.gross_acres": a})["subscores"]["assembly"].value
+          for a in (710.0, 900.0, 1400.0)]
+    out.append(("solar: 900 acres outranks 710 instead of tying inside the band",
+                _a[0] < _a[1] < _a[2], " < ".join(f"{x:.1f}" for x in _a)))
+    out.append(("solar: ...and the band itself still bites — 690 acres is a "
+                "different conversation from 710",
+                ss.score({**SITE, "parcel.gross_acres": 690.0})["subscores"]["assembly"].value
+                < _a[0] - 5, ""))
+
     out.append(("solar: the four weights sum to one",
                 abs(sum(ss.WEIGHTS.values()) - 1.0) < 1e-9, ""))
     out.append(("solar: every weight has a sub-score and every sub-score a weight",

@@ -91,7 +91,12 @@ def score_interconnect(rec: dict) -> SubScore:
     if hv_m is not None:
         drivers.append(f"{hv_kv:,.0f} kV line {hv_m:,.0f} m away"
                        if hv_kv else f"transmission line {hv_m:,.0f} m away")
-        s += 40.0 if hv_m <= 1500 else 28.0 if hv_m <= 5000 else 12.0
+        # CONTINUOUS IN DISTANCE, because the cost is. Banding this into
+        # near/mid/far tied 65 Frio parcels at exactly 73.0 and made the
+        # top-300 cut arbitrary among equals — a step function throws away
+        # information the measurement actually has. Gentle decay: full credit
+        # at the fence line, half of it at ~3 km, and still something at 20 km.
+        s += 40.0 / (1.0 + (hv_m / 3000.0))
         if hv_kv and hv_kv >= 345:
             s += 6.0
             drivers.append("EHV — takes a large project without a rebuild")
@@ -103,7 +108,7 @@ def score_interconnect(rec: dict) -> SubScore:
         s -= 12.0
     if sub_m is not None:
         drivers.append(f"substation {sub_m/1000:,.1f} km away")
-        s += 15.0 if sub_m <= 5000 else 6.0
+        s += 15.0 / (1.0 + (sub_m / 6000.0))
     else:
         conf = attenuate(conf, 0.8)
         pens.append("no substation within reach — a line is not a connection point")
@@ -128,6 +133,10 @@ def score_assembly(rec: dict) -> SubScore:
     drivers, pens = [], []
     s, conf = 25.0, 1.0
     mw = ac / MW_ACRES
+    # The BANDS stay, because they are real discontinuities in a developer's
+    # economics rather than a convenience: 100 MW on one parcel is a different
+    # conversation from a community array. But a continuous term rides on top,
+    # so 900 acres outranks 710 instead of tying with it.
     if ac >= UTILITY_AC:
         s += 50.0
         drivers.append(f"{ac:,.0f} acres — about {mw:,.0f} MW on one parcel")
@@ -140,6 +149,7 @@ def score_assembly(rec: dict) -> SubScore:
         drivers.append(f"{ac:,.0f} acres — community scale, not utility")
     else:
         pens.append(f"{ac:,.0f} acres — too small to matter on its own")
+    s += min(8.0, 8.0 * (ac / (UTILITY_AC * 3)))     # size within the band
     co = rec.get("parcel.cotenant_accounts")
     ow = rec.get("parcel.cotenant_owners")
     if isinstance(co, int) and co > 1:

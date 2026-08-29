@@ -48,10 +48,15 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
 # A Texas county's own site, in practice, is one of these. Anything else is not
 # disqualifying — plenty of counties host on a vendor domain — but it is worth
 # saying out loud, because the failure mode is silent and wrong.
+# A Texas county's own site, in practice. Note the bare "<name>.org" form:
+# Bexar County is bexar.org, with no "county" in it at all, and the pattern
+# without it classified the county's own OSSF order as a third-party host.
 TX_HOST = re.compile(r"(?:^|\.)(?:[a-z]+county(?:tx|texas)?\.(?:gov|org|net|com)"
                      r"|co\.[a-z]+\.tx\.us"
                      r"|[a-z]+\.tx\.us"
-                     r"|[a-z]+countytx\.org)$", re.I)
+                     r"|[a-z]+countytx\.org"
+                     r"|(?:bexar|dallas|tarrant|harris|elpaso|hidalgo|nueces|"
+                     r"webb|cameron|galveston|brazos)\.org)$", re.I)
 FOREIGN = re.compile(r"\.(?:ga|nc|sc|al|ok|ar|tn|ky)\.(?:gov|us)$|countyga\.|"
                      r"-nc\.gov|countync\.", re.I)
 
@@ -163,13 +168,25 @@ def fetch(url: str, dest: str) -> tuple[int, int]:
     return code, len(body)
 
 
-def ocr(path: str, dpi: int = 200, max_pages: int = 80) -> str | None:
+def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
     """Rasterise and OCR a PDF that carries no text layer.
 
-    Not the default. OCR is slow (a minute a page at usable quality) and its
-    output is dirty — "1 acre" comes back as "l acre" often enough that a
-    keyword scan over OCR text must be read by a human with more suspicion than
-    usual, not less. But the alternative is worse: Taylor County's CURRENT
+    Not the default, but not slow either once the settings are right. 150 DPI
+    grayscale reads a scanned county ordinance page in under two seconds and
+    comes back clean enough to quote. 200 DPI does not: on Montague's 89-page
+    scan it ran EIGHT MINUTES on page one and had to be killed, and dropping to
+    150 took the whole document to a few minutes. Higher resolution is not more
+    accurate here — county scans are 200-300 DPI originals, so anything above
+    that is interpolation, and it is interpolation tesseract's layout analysis
+    has to wade through.
+
+    Binarising instead (-mono) is fast at any DPI and produces garbage:
+    "Reasonably specified description" came back as "Reasonablyspeci fied
+    deacripiion". Grayscale at 150 is the setting that is both.
+
+    OCR output is still dirtier than a text layer — "1 acre" can come back as
+    "l acre" — so a keyword scan over it wants more suspicion than usual, not
+    less. But the alternative is worse: Taylor County's CURRENT
     edition is a 12.9 MB ScandAll scan, and without this the county's answer is
     simply unavailable while its superseded edition reads fine.
 
@@ -185,9 +202,20 @@ def ocr(path: str, dpi: int = 200, max_pages: int = 80) -> str | None:
                        check=True, capture_output=True, timeout=900)
         out = []
         for png in sorted(glob.glob(os.path.join(d, "p-*.png"))):
-            r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"],
-                               capture_output=True, timeout=180)
-            out.append(r.stdout.decode("utf-8", "replace"))
+            # ONE BAD PAGE MUST NOT COST THE DOCUMENT. Montague's title page —
+            # a county seal over a noisy scan — ran eight minutes and was still
+            # going, while its body pages took under two seconds each. The
+            # earlier shape of this loop let a single timeout escape to the
+            # outer handler and return None for all 89 pages, which reads to
+            # the caller as "OCR produced nothing usable" when 88 pages were
+            # fine. Skip the page, mark it, keep the rest.
+            try:
+                r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"],
+                                   capture_output=True, timeout=45)
+                out.append(r.stdout.decode("utf-8", "replace"))
+            except subprocess.TimeoutExpired:
+                out.append(f"\n[page {os.path.basename(png)} skipped: OCR "
+                           f"timed out — usually a seal or a full-page graphic]\n")
         return "\n".join(out)
     except Exception:                                       # noqa: BLE001
         return None

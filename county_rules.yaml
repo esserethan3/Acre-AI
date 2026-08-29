@@ -4660,6 +4660,115 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ------------------------------------------------------------- VAN ZANDT -----
+# 992 leads. Sets no lot-area minimum of its own and defers to 285.4 plus a
+# local order — the Taylor shape, now seen often enough to be a category.
+- fips: "48467"
+  name: Van Zandt
+  trerc_region: 18
+  primary_aquifers: [Carrizo-Wilcox, Queen City, Nacatoch]
+  etj_cities: [Canton, Wills Point, Van, Grand Saline, Edgewood, Ben Wheeler,
+               Fruitvale, Edom]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Subdivision.Regulations.051524.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Van Zandt County Subdivision Regulations, approved by
+            Commissioners Court June 2024. The county writes NO lot-area
+            minimum. Its OSSF provision requires that the "description of means
+            and methods must meet minimum standards established under Chapter
+            285.4 of the OSSF rules and Van Zandt County local order", with the
+            county OSSF Inspector's certificate attached to the plat.
+
+            So 285.4 governs by incorporation and 0.5 ac is the state figure
+            operating through the county's regulations. Read in full: the only
+            acreage numbers anywhere are the ten-acre platting exemption, a
+            waiver provision for tracts of ten acres or less, the presumption
+            that lots of five acres or less are residential, and recreational
+            vehicle parks at 20 spaces per acre. None is a residential lot
+            minimum.
+
+            No groundwater conservation district covers Van Zandt — checked,
+            because in Parker the district held a two-acre well floor the
+            county never mentioned. Here there is no district to hold one.
+
+            Archived: sources/van_zandt/subdivision-regulations-2024.pdf
+            sha256 dd3f0d2fee179fac7a5c108845c54772293da2680c98e766090452e797dd9422
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Subdivision.Regulations.051524.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same incorporation of 30 TAC 285.4; subsection (a)(1)(B) sets one
+            acre where the lots are not served by a public water supply.
+
+  platting:
+    regulations_url: "https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Subdivision.Regulations.051524.pdf"
+    document_title: "Van Zandt County Subdivision Regulations (approved June 2024)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    road_frontage_min_ft:
+      value: 60
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Subdivision.Regulations.051524.pdf"
+        as_of: "2026-08-29"
+        note: >
+          Plat checklist: "Lots must have a minimum of sixty (60') feet of
+          frontage to the adjoining road or street." Flag lots are permitted
+          and defined — a strip "not less than 60 feet wide, and used for
+          access" — so the sixty feet is a flagpole width as well as a
+          frontage, the same construction Wilson uses at forty.
+    notes:
+      - >
+        Pit privies and portable toilets are expressly excluded as waste
+        disposal within a subdivision except on an emergency basis under thirty
+        days, on top of the unsatisfactory systems listed in 30 TAC 285.3(i).
+      - >
+        Lots of five acres or less are PRESUMED to be for dwelling units or
+        residential use, which matters for the OSSF review: a five-acre split
+        cannot be characterised as agricultural to avoid it.
+
+  completeness:
+    pct_verified: 55
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. Van Zandt is a TCEQ
+        authorized agent and its subdivision regulations point at a "Van Zandt
+        County local order" by name, so one exists. The county's OSSF
+        application is served from a state host that now 404s, and no copy of
+        the order itself was reachable.
+
+        If that order raises a lot-area minimum above 285.4, this entry is
+        wrong in the permissive direction. Same open question as Harris and
+        Taylor — and Collin has since shown how it usually resolves: Collin's
+        order turned out to be TCEQ's model form adopting Chapter 285 verbatim
+        with no figure of its own, which is what the model form exists for.
+        That is a prior, not evidence about Van Zandt.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

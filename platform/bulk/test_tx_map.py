@@ -911,6 +911,26 @@ check(_oa.classify("Parker", _r2)["other_agents"] == 3,
 _bad = _oa.parse("<html><body>Service temporarily unavailable</body></html>")
 check(_bad["parsed"] is False,
       "an unparseable page reports parsed=False, never 'this county has none'")
+# NAME FOLDING. TCEQ writes MCLENNAN and DE WITT; this platform writes McLennan
+# and DeWitt; .title() produces Mclennan and De Witt and matches neither. Four
+# counties read as "not checked" in the research queue because of it — a silent
+# hole in a register that reports 254 of 254 resolved.
+check(_oa._canon("McLennan") == _oa._canon("MCLENNAN")
+      == _oa._canon("Mclennan") == "mclennan",
+      "county names fold to letters, so TCEQ's spelling and ours agree")
+check(_oa._canon("DeWitt") == _oa._canon("DE WITT") == "dewitt",
+      "...including the ones that differ by an internal space")
+_mc = _oa.parse("""<div>Search Results</div><table>
+<tr><td>MCLENNAN COUNTY AUTHORIZED AGENT</td><td>entire County</td></tr>
+<tr><td>CITY OF WACO AUTHORIZED AGENT</td><td>City limits</td></tr></table>""")
+check(_oa.classify("McLennan", _mc)["county_is_agent"],
+      "and MCLENNAN COUNTY is recognised as McLennan's own agent row")
+check(not _oa.classify("McLennan", _oa.parse(
+          """<div>Search Results</div><table>
+          <tr><td>CITY OF MCLENNAN AUTHORIZED AGENT</td><td>City limits</td></tr>
+          </table>"""))["county_is_agent"],
+      "...while folding does NOT loosen the city-versus-county test that keeps "
+      "a same-named city from inventing an order")
 
 # ---- the roster, and the two errors a glob makes -----------------------------
 print("\ncounty roster")

@@ -4916,6 +4916,119 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ----------------------------------------------------------------- ELLIS -----
+# 814 leads. Second Prairielands county after Johnson, and the newest edition
+# read anywhere in this file — effective 2026-06-01.
+- fips: "48139"
+  name: Ellis
+  trerc_region: 11
+  primary_aquifers: [Trinity, Woodbine]
+  etj_cities: [Waxahachie, Ennis, Midlothian, Red Oak, Ferris, Italy, Palmer,
+               Maypearl, Milford, Bardwell]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards"
+          as_of: "2026-08-29"
+          note: >
+            Ellis County Quality Growth Initiatives, Volume I - Subdivision and
+            Development Standards, effective 2026-06-01, A. LOTS & STRUCTURES
+            (1)(i)(a): "Any property served by an approved/licensed public water
+            supply and an on-site sewage facility (OSSF) shall have a minimum
+            lot size of one (1) acre in accordance with the adopted Septic
+            Order."
+
+            Twice the 285.4(a)(1)(A) half-acre. Note the opening clause of
+            (1): "Any property with the intention to develop, WHETHER PLATTED
+            OR NOT PLATTED, shall meet the requirements listed below" — the
+            same construction Wise uses, binding a division that never reaches
+            platting.
+
+            Archived: sources/ellis/quality-growth-initiatives-vol-I-eff-2026-06-01.pdf
+            sha256 26e243f715d6200310cef27482b569672ec3322a3b3123f8b23cc4bd1c7a1f77
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards"
+          as_of: "2026-08-29"
+          note: >
+            Same section, (1)(i)(b): "Any property having an individual water
+            supply well and an individual on-site sewage system (OSSF) shall
+            have a minimum lot size of two (2) acres OR AS APPROVED BY
+            PRAIRIELANDS GROUNDWATER CONSERVATION DISTRICT, meet the road
+            frontage requirement listed in this section, and comply with all
+            County OSSF requirements."
+
+            Twice the 285.4(a)(1)(B) acre, and this binds nearly every lead
+            here since bulk scoring assumes a well.
+
+            THE DISTRICT AND THE COUNTY AGREE, AND THE COUNTY SAYS SO. The two
+            acres are exactly Prairielands GCD Rule 4.4(a)'s minimum tract
+            size, read and archived while confirming Johnson
+            (sources/johnson/prairielands-gcd-rules-2023-01-01.pdf), whose
+            boundaries are coextensive with Ellis, Hill, Johnson and Somervell.
+
+            Three counties now name their district inside the lot rule, each
+            differently: Bell DELEGATES to Clearwater and writes no number of
+            its own, Wise writes Upper Trinity's number without citing it, and
+            Ellis writes Prairielands' number and cites it as an alternative
+            authority. Parker is the fourth case and the reason to look — there
+            the district's rule governs and the county's regulations never
+            mention it.
+
+  platting:
+    regulations_url: "https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards"
+    document_title: "Ellis County Quality Growth Initiatives, Volume I - Subdivision and Development Standards (effective 2026-06-01)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366"
+    notes:
+      - >
+        Minimum lot WIDTH is 150 feet, which on a one-acre lot forces a shape
+        no deeper than about 290 feet and rules out the narrow deep lots that
+        make a one-acre minimum cheap to lay out.
+      - >
+        Septic setbacks are carved out of the easement rules: easements are
+        required as needed "except septic-related setbacks, as noted in 30 TAC
+        285", so a drainfield separation is not an easement the lot can be
+        credited for.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        "Or as approved by Prairielands Groundwater Conservation District" is
+        ambiguous in the permissive direction: it could mean the district may
+        approve something SMALLER than two acres. Prairielands Rule 4.6 does
+        provide exceptions to its minimum tract size, so a district-approved
+        sub-two-acre lot is not impossible.
+
+        Not modelled, and it should not be: an exception granted case by case
+        is not a floor. The two acres stay encoded, which is the conservative
+        reading of an ambiguous clause.
+      - >
+        The edition read is effective 2026-06-01 — the newest of any county in
+        this file, and it replaced a 2023-09-01 predecessor. Ellis is revising
+        actively, so this entry ages faster than most.
+      - "Ellis is a TCEQ authorized agent; its Septic Order is referenced by name in the lot rule but was not separately located. Given Collin's and McLennan's both turned out to be TCEQ's model form adopting Chapter 285 verbatim, that is the expectation here, but it is a prior and not a reading."
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

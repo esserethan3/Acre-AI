@@ -3667,6 +3667,153 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ------------------------------------------------------------- FORT BEND -----
+# 1,063 leads. Second county found writing ONE lot floor with no water
+# qualifier, after Parker — so the shape is not a Parker quirk.
+- fips: "48157"
+  name: Fort Bend
+  trerc_region: 24
+  primary_aquifers: [Gulf Coast]
+  etj_cities: [Richmond, Rosenberg, Sugar Land, Missouri City, Katy, Fulshear,
+               Needville, Beasley, Simonton, Stafford]
+
+  # The trigger is the SEWER side, as in Parker: "lots not serviced by sanitary
+  # sewer". Water source is an input the County Engineer weighs, not a switch
+  # between two published numbers — and the floor under his discretion is one
+  # acre either way. So a public-supply lot gets 1.0 where 285.4 would allow
+  # 0.5, and the two rules below carry the same value on purpose.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section5DesignCriteria.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Fort Bend County Regulations of Subdivisions, Section 5 DESIGN
+            CRITERIA, 5.14 "Lots - General Provisions" A.5: "The minimum lot
+            area for lots not serviced by sanitary sewer shall be determined by
+            the County Engineer after considering soil conditions, the water
+            supply system and the type of septic system, and in no case shall
+            be less than one acre in size, as outlined in the County Septic
+            System Regulations. The one acre minimum size must be clear, free
+            from any easements, roads, ponds or lakes."
+
+            Read the sentence carefully: the water supply system is something
+            the County Engineer CONSIDERS, and the one acre is the floor under
+            whatever he decides. There is no half-acre anywhere in Section 5;
+            the only smaller figure is 5,000 sq ft, and that is expressly for
+            lots ON sanitary sewer (A.4), which is not this platform's
+            inventory.
+
+            So the engineer may require MORE than an acre on poor soil or a
+            marginal water supply. One acre is a floor on a floor, and this
+            entry cannot predict where he lands above it.
+
+            Archived: sources/fort_bend/subdivision-regs-section5-design-criteria.pdf
+            sha256 210dc5ee66463d56561b32f7b0bada12576f17da968be70789ec7ff7bbde5ad7
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section5DesignCriteria.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same 5.14 A.5. On a well the county floor and 30 TAC
+            285.4(a)(1)(B) coincide at 1.0 ac.
+
+            Corroborated by the county's own OSSF Procedures (rev. 5/2023):
+            "The property should contain at least one (1) acre for a well and
+            septic system. If the property is smaller than one acre and was
+            platted or subdivided before 1988 a professional design must be
+            obtained from a Professional Engineer or Registered Sanitarian" —
+            the 30 TAC 285.4(b)(1) pre-1988 grandfathering, restated by the
+            county, with a design requirement attached rather than a free pass.
+
+            Archived: sources/fort_bend/ossf-procedures-rev-2023-05.pdf
+            sha256 53e382f23ecf56e3d4db6e503c37e9f9083179a52ae2e8ff7b0acffd4bc3d7c4
+
+  platting:
+    regulations_url: "https://www.fortbendcountytx.gov/government/departments/engineering/regulations-3864"
+    document_title: "Fort Bend County Regulations of Subdivisions, Section 5 - Design Criteria"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        OSSF planning materials go to Fort Bend County Environmental Health
+        BEFORE any individual OSSF application, and its review is "to determine
+        compliance with 30 TAC 285 regarding individual lot size requirements
+        and overall site suitability". $10.00 per lot and reserve.
+      - >
+        The county also flags a replacement-area rule the acre alone does not
+        capture: lot sizes are "generally considered adequate when minimum lot
+        sizes, as required by 30 TAC Chapter 285, are provided. However, if
+        ground surface features or topographies limit a lot's suitable area for
+        an OSSF system smaller than the minimum lot size, then the replacement
+        OSSF area on impacted lots needs to be addressed." A second drainfield
+        location has to fit, not just the first.
+
+  completeness:
+    pct_verified: 55
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE ACRE IS NET OF EASEMENTS AND ROADS, AND THIS PLATFORM MEASURES IT
+        GROSS. "The one acre minimum size must be clear, free from any
+        easements, roads, ponds or lakes" is a stricter net-area clause than
+        Parker's, which excluded water features and steep ground but not
+        easements or roads.
+
+        On a rural tract being subdivided, the internal road network and its
+        right-of-way are a real fraction of the acreage — 15-20% is ordinary
+        for a one-acre-lot layout — and utility easements come on top.
+        measured_on is set to net_of_easements to record it; landspec reads
+        only stated_min_lot_measured_on == "net_of_floodplain", so no code acts
+        on it.
+
+        Direction of the error is known and it is the unsafe one: Fort Bend
+        yields here are OPTIMISTIC, by roughly the road-and-easement fraction
+        of each tract. Do not treat a Fort Bend lot count as a ceiling that has
+        been checked.
+      - >
+        A CONSOLIDATED 2023-09 EDITION EXISTS AND HAS NOT BEEN READ. Section 5
+        as cited is the per-section document the county's Regulations page
+        currently serves, and its own footer names Section5_0117.docx - a
+        January 2017 file. The county separately publishes
+        Fort-Bend-County-Regulations-of-Subdivisions.pdf (2023-09), which is a
+        20.9 MB SCAN with no text layer and returned zero characters.
+
+        So the citation above is to a document the county serves as current,
+        not to one confirmed to be the latest. If 5.14 A.5 changed in 2023
+        this entry is stale. Settling it needs OCR of that scan or a human with
+        it open, and it is the first thing to re-check for Fort Bend.
+      - >
+        Fort Bend sits over the Fort Bend Subsidence District, which regulates
+        withdrawal and permits pumping - it is not a ch. 36 groundwater
+        conservation district and sets no minimum tract size. That was checked
+        because in Parker the DISTRICT, not the county, turned out to hold the
+        binding well floor. Here it does not.
+      - >
+        Like Harris, much of unincorporated Fort Bend sits inside a
+        municipality's ETJ (Houston, Sugar Land, Missouri City, Katy, Fulshear
+        and more). Section 5 does not carry the explicit ETJ deference clause
+        Harris 4.03 does, so it is not recorded as a rule here - but which
+        standard governs an ETJ tract is unresolved, and etj_cities is a list
+        no code reads as geometry.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

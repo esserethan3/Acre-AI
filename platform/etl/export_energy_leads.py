@@ -290,7 +290,10 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
     # one engine's numbers with the other's meaning.
     for k, v in subs.items():
         if v.value is not None:
-            props[f"e_{k}"] = v.value
+            # One decimal. The continuous distance terms produce values like
+            # 65.3264479018664, which is precision the inputs do not have and
+            # bytes the map does not need.
+            props[f"e_{k}"] = round(v.value, 1)
     # THE REAL TRACT WHERE WE HAVE IT. rings_bulk recovered 1,340,301 parcel
     # boundaries, and index.html already draws Polygon and Point from the same
     # source — parcels-fill filters on geometry-type — so shapes cost no app

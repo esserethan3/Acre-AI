@@ -62,6 +62,25 @@ def tcad_line(rec: dict | None) -> str | None:
     return None                       # no_answer / no_land_value: no claim
 
 
+
+def _public_water_note(t: dict) -> str | None:
+    """One sentence on what a public supply would buy on this tract.
+
+    None means the county records no public-water lot rule at all — not that
+    the answer is zero and not that it is the same.
+    """
+    alt = t.get("public_water_lots")
+    ac = t.get("public_water_min_ac")
+    if alt is None or ac is None:
+        return None
+    modeled = t.get("by_right_lots")
+    if modeled is not None and alt == modeled:
+        return (f"no gain from a public supply — the county's {ac:g} ac minimum "
+                f"applies regardless of water source ({alt} lots either way)")
+    return (f"{alt} lots if on a public supply ({ac:g} ac min) "
+            f"— scoring assumes a private well")
+
+
 def feature(t: dict, rank: int, vet: dict | None = None,
             refine: dict | None = None) -> dict | None:
     """One lead as a map feature. Pure; unit-tested in test_etl."""
@@ -85,10 +104,19 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # because nothing in the parcel data says otherwise; where the county
         # has a public-water rule, this is what the same tract would yield on
         # a public supply.
-        "if_public_water": (
-            f"{t['public_water_lots']} lots if on a public supply "
-            f"({t['public_water_min_ac']:g} ac min) — scoring assumes a private well"
-            if t.get("public_water_lots") else None),
+        #
+        # `is not None`, not truthiness: zero lots on a public supply is an
+        # ANSWER (the county's public-water minimum exceeds the tract), and
+        # dropping the row would report "county has no such rule" instead.
+        #
+        # And when the two yields MATCH, saying "7 lots if on a public supply"
+        # beside "7 lots" reads like a rendering bug. It is the opposite — it
+        # is the finding. Most of Texas runs on 30 TAC 285.4, where a public
+        # supply halves the floor and doubles the lots; a county that writes
+        # one number for both (Parker: "all subdivision lots that are
+        # un-sewered shall contain a minimum of 1 acre", no water qualifier)
+        # gives the buyer nothing for connecting to a main. Say that.
+        "if_public_water": _public_water_note(t),
         "legal": t.get("subdivision"),
         "cluster": (f"{t['cluster_n']} leads in this subdivision — "
                     f"{t['cluster_acres']:g} ac combined"

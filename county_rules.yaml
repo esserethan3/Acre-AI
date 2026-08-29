@@ -4065,6 +4065,161 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ---------------------------------------------------------------- WILSON -----
+# 1,016 leads. The cleanest lot-size structure found so far, and the first with
+# a CURE PATH: a second full table the developer can elect into, at the cost of
+# engineering every lot, that halves every figure.
+- fips: "48493"
+  name: Wilson
+  trerc_region: 7
+  primary_aquifers: [Carrizo-Wilcox, "Queen City", Sparta]
+  etj_cities: [Floresville, "La Vernia", Poth, Stockdale, Falls City, "San Antonio (ETJ)"]
+
+  # ARTICLE II.M LOT SIZE, and it is a table, not a sentence:
+  #
+  #   Standard Lot Spacing          Dense Lot Spacing
+  #   a. public water + sewer  none    a. public water + sewer  none
+  #   b. public water + septic 1.0     b. public water + septic 0.5
+  #   c. well + public sewer   1.0     c. well + public sewer   0.5
+  #   d. well + septic         2.0     d. well + septic         1.0
+  #
+  # Standard is TWICE 30 TAC 285.4 in both OSSF rows. Dense returns exactly to
+  # the state floor — it is not a discount, it is the statutory minimum bought
+  # back by engineering.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        stated_min_lot_size: 0.5
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.wilson.tx.us/upload/page/2262/Subdivision%20Regulations%20Final_9112023.pdf"
+          as_of: "2026-08-29"
+          note: >
+            County of Wilson, Texas Subdivision and Development Rules and
+            Regulations, approved by Commissioners Court 2023-09-11, Article
+            II.M.1(b): "Lots served with public water and conventional septic -
+            1.0 acre minimum lot size." Twice the 285.4(a)(1)(A) half-acre.
+
+            stated_min_lot_size is 0.5 because Article II.M.2(b) sets that
+            figure under DENSE LOT SPACING, which is an election, not an
+            exception: Article V.E.7 requires a registered sanitarian to design
+            an OSSF for EVERY lot, an aerobic system or an anaerobic one with a
+            designated alternative drain field, the drain field areas and a
+            designated well location drawn on the plat, and cross-lot
+            development restrictions written into the covenants wherever a
+            setback from one lot's well or drain field reaches across the
+            boundary.
+
+            So the by-right divisor is 1.0 and the smallest approvable lot is
+            0.5 — the same shape as Kendall's ten-acre density against a
+            three-acre lot, and yield math must use the first.
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        stated_min_lot_size: 1.0
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.wilson.tx.us/upload/page/2262/Subdivision%20Regulations%20Final_9112023.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Article II.M.1(d): "Lots served by an individual private well and
+            conventional septic - 2.0-acre minimum lot size." Twice the
+            285.4(a)(1)(B) acre, and this is the rule that binds nearly every
+            lead here, since bulk scoring assumes a well wherever the parcel
+            data is silent.
+
+            Dense Lot Spacing (II.M.2(d)) brings it to 1.0 ac under the Article
+            V.E.7 conditions above, which is why stated_min_lot_size is 1.0.
+
+            Article V.E.1 adds a cost that lands exactly on the Dense Lot
+            election: "On-site sewage facilities on lots two (2) acres or less
+            are required to be engineered by a registered professional engineer
+            or registered sanitarian." A standard 2.0-acre lot escapes it by a
+            hair; every Dense Lot does not.
+
+            Archived: sources/wilson/subdivision-development-rules-2023-09-11.pdf
+            sha256 6c7df55f69216692d0bc7a7c4e49e30cff6039badeeb8c9f1512f5991655de14
+
+  platting:
+    regulations_url: "https://www.co.wilson.tx.us/upload/page/2262/Subdivision%20Regulations%20Final_9112023.pdf"
+    document_title: "County of Wilson, Texas Subdivision and Development Rules and Regulations (approved 2023-09-11)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    road_frontage_min_ft:
+      value: 40
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: "https://www.co.wilson.tx.us/upload/page/2262/Subdivision%20Regulations%20Final_9112023.pdf"
+        as_of: "2026-08-29"
+        note: >
+          Article II.L.4: "Lots shall have a minimum of forty feet (40') of
+          frontage on an existing or intended State or County road, and may not
+          be narrower than 40 feet at any point between the 40 feet (or more) of
+          road frontage, and the bulk of the lot." The second clause is a
+          FLAGPOLE WIDTH rule — a flag lot is permitted but its pole may not
+          neck below 40 ft, which is stricter than a bare frontage minimum.
+    notes:
+      - >
+        Two-part divisions escape platting only if each part is at least two
+        acres with 40 ft of deeded road frontage and nothing is conveyed to a
+        third party (Article II). Selling to an adjoining landowner has its own
+        path, provided the remainder stays at or above two acres.
+      - >
+        Soil testing is not per-lot but not nominal either: "Representative soil
+        samples of a minimum of ten percent (10%) of the proposed tracts or lots
+        must be tested and results approved by the Wilson County OSSF DR."
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        DISTRICT CHECKED; NO TRACT-SIZE FLOOR, BUT A REAL COST. Evergreen
+        Underground Water Conservation District Rules, adopted 2026-08-21,
+        covering all of Atascosa, Frio, Wilson and Karnes. Rule 7.9 is spacing
+        only — 50 ft from the owner's property line, or 5 ft where the well is
+        cemented by positive displacement — and neither constrains a one- or
+        two-acre lot. There is no minimum tract size.
+
+        The ten-acre figure in Rule 6.1 is NOT a floor and must not be read as
+        one. It is Tex. Water Code 36.117(b)(1)'s permitting EXEMPTION: a
+        domestic or livestock well on a tract larger than ten acres, incapable
+        of producing more than 25,000 gallons a day, needs no permit, "and only
+        one exempt well is allowed for every 10 acres". Below that a well is
+        not forbidden — it is non-exempt, and needs a district operating
+        permit.
+
+        Which means every lot in a Wilson subdivision at these lot sizes has a
+        NON-EXEMPT well. That is a per-lot permit, a per-lot fee and a
+        production allocation, and nothing in the engine's cost model knows it.
+        Same for Atascosa, Frio and Karnes, which share the district.
+      - >
+        The Dense Lot election is recorded as stated_min_lot_size, which is the
+        right field for "smallest approvable lot" but does not carry the
+        CONDITIONS. Article V.E.7's per-lot sanitarian design, plat-drawn drain
+        fields and well locations, and cross-lot covenant restrictions are a
+        real cost per lot that the halved acreage has to pay for. A yield model
+        that switched to the Dense Lot column without pricing that engineering
+        would overstate the deal, not improve it.
+      - >
+        Wilson is partly inside San Antonio's ETJ. As with Harris and Fort
+        Bend, etj_cities is a list nothing reads as geometry, and which
+        standard governs an ETJ tract is unresolved.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

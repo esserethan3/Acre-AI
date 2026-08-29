@@ -627,6 +627,53 @@ def energy_checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def frontage_checks() -> list[tuple[str, bool, str]]:
+    """road_frontage_ft defaulted to 0.0, and score_physical read that as a
+    MEASUREMENT of under 50 ft — a 20-point deduction on every parcel the
+    frontage pass had never reached. frontage_bulk leaves zero absent on
+    purpose, because it cannot tell a landlocked tract from a street TxDOT does
+    not carry; the engine was contradicting its own supplier."""
+    import landspec as ls
+    from landscore import score_physical
+    out = []
+    county = {"name": "Burnet", "completeness": {}}
+
+    def phys(**kw):
+        p = ls.Parcel(county="Burnet", gross_acres=100.0, sfha_fraction=0.0,
+                      water_strategy="individual_well", **kw)
+        return score_physical(county, p)
+
+    unmeasured = phys()
+    landlocked = phys(road_frontage_ft=10.0)
+    fronted = phys(road_frontage_ft=600.0)
+    out.append(("frontage: an unmeasured parcel takes NO platting deduction",
+                unmeasured.value > landlocked.value,
+                f"{landlocked.value} -> {unmeasured.value}"))
+    out.append(("frontage: ...and says so, rather than staying silent about a "
+                "deduction it did not apply",
+                any("not measured" in p for p in unmeasured.penalties), ""))
+    out.append(("frontage: ...and pays for the missing input in CONFIDENCE",
+                unmeasured.confidence < fronted.confidence,
+                f"{unmeasured.confidence:.2f} vs {fronted.confidence:.2f}"))
+    out.append(("frontage: a MEASURED 10 ft still takes the deduction",
+                landlocked.value < unmeasured.value
+                and any("measured under 50 ft" in p for p in landlocked.penalties), ""))
+    out.append(("frontage: the deduction names the parcel's own county, not the "
+                "one the line was written for",
+                any("Burnet" in p for p in landlocked.penalties)
+                and not any("Hays" in p for p in landlocked.penalties), ""))
+    out.append(("frontage: measured frontage still earns its credit",
+                fronted.value > unmeasured.value, ""))
+    # The access GATE must keep working with None, since it reads the same field.
+    p = ls.Parcel(county="Burnet", gross_acres=100.0, water_strategy="individual_well",
+                  recorded_access_easement=True)
+    rs = ls.run_gates({}, {"name": "Burnet", "completeness": {}}, p)
+    out.append(("frontage: the access gate still passes on a recorded easement "
+                "with frontage unmeasured",
+                next(r.passed for r in rs if r.gate_id == "NO_LEGAL_ACCESS"), ""))
+    return out
+
+
 def solar_checks() -> list[tuple[str, bool, str]]:
     """solarscore is a THIRD engine, and the clearest argument that it belongs
     on its own is that it reads one of the other engine's findings backwards."""
@@ -1199,7 +1246,7 @@ def main():
     print("=" * 66)
     checks = (consistency_checks() + freshness_checks() + overlay_checks()
               + parser_fixture_checks() + yield_mechanics_checks() + energy_checks()
-              + solar_checks())
+              + solar_checks() + frontage_checks())
     for name, ok, detail in checks:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<40} {detail}")
     passed = sum(1 for _, ok, _ in checks if ok)

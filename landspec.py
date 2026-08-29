@@ -274,7 +274,11 @@ class Parcel:
     sfha_fraction: float = 0.0
     avg_slope_pct: float | None = None      # box relief from a DEM; drives the terrain deduction
     water_frontage_ft: float | None = None  # shoreline frontage on a lake/river; premium driver
-    road_frontage_ft: float = 0.0
+    # None means NOT MEASURED, and the distinction is the whole point:
+    # frontage_bulk leaves zero frontage ABSENT because it cannot tell a
+    # landlocked tract from a street TxDOT does not carry. A 0.0 default made
+    # the engine read that silence as a measurement of zero.
+    road_frontage_ft: float | None = None
     recorded_access_easement: bool = False
     # Texas splits the surface estate from the mineral estate, and the mineral
     # estate is DOMINANT — a lessee may use as much of the surface as reasonably
@@ -536,7 +540,7 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
         out.append(GateResult("GCD_PERMIT_MORATORIUM", True))
 
     # --- universal: legal access ------------------------------------------
-    access_ok = parcel.road_frontage_ft > 0 or parcel.recorded_access_easement
+    access_ok = (parcel.road_frontage_ft or 0) > 0 or parcel.recorded_access_easement
     out.append(GateResult("NO_LEGAL_ACCESS", access_ok,
                           "" if access_ok else "landlocked", curable=True))
 
@@ -595,7 +599,7 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
         # Maintained-road access is satisfied by frontage OR a recorded easement
         # — the same definition of legal access the universal gate uses. A deep
         # connector that confirms neither (frontage 0, no easement) still blocks.
-        comal_access = parcel.road_frontage_ft > 0 or parcel.recorded_access_easement
+        comal_access = (parcel.road_frontage_ft or 0) > 0 or parcel.recorded_access_easement
         out.append(GateResult("COMAL_ACCESS_FROM_MAINTAINED_ROAD",
                               comal_access,
                               "" if comal_access else "no maintained road access",

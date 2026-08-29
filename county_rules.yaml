@@ -4391,6 +4391,139 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ------------------------------------------------------------------ BELL -----
+# 992 leads. The first county found DELEGATING its well-water lot minimum to
+# its groundwater district in writing — the Parker lesson stated as an
+# ordinance rather than discovered by checking.
+- fips: "48027"
+  name: Bell
+  trerc_region: 7
+  primary_aquifers: [Trinity, "Edwards (Northern segment)"]
+  etj_cities: [Belton, Temple, Killeen, Harker Heights, Salado, Nolanville,
+               Troy, Rogers, Holland, Bartlett, Little River-Academy]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/index.php"
+          as_of: "2026-08-29"
+          note: >
+            Bell County Public Health District, "Additional Rules beyond
+            Chapter 285" (the county's TCEQ-approved OSSF local order), rule 4:
+            "All undeveloped lots in single family subdivisions approved prior
+            to January, 1988, which do not meet the CURRENT MINIMUM LOT SIZE OF
+            1/2 ACRE WITH PUBLIC WATER, must submit a professional design..."
+
+            The county states its own public-water figure while grandfathering
+            older lots against it, so 0.5 ac is Bell's number and it equals
+            285.4(a)(1)(A). Note the grandfathering is NOT a free pass: a
+            pre-1988 undersized lot needs a sealed design showing a secondary
+            drainfield area equal to the proposed one, or room for a surface
+            discharge field.
+
+            Archived: sources/bell/ossf-local-order-additional-rules-2018.pdf
+            sha256 f06514e67893a1e76943f7f19937e7ed054f3a6d50cf0a75e05ea9875ae50a49
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/index.php"
+          as_of: "2026-08-29"
+          note: >
+            A FLOOR, AND KNOWN TO BE ONE. Same local order, rule 3: "All
+            subdivisions, approved after the date of these Rules, not served by
+            a public water supply, must meet the minimum lot size requirements
+            set by the CLEARWATER UNDERGROUND WATER CONSERVATION DISTRICT as
+            long as those lot size requirements exceed TAC 30 Chapter 285."
+
+            Bell writes no well-water number of its own. It delegates to the
+            district, and the delegation carries its own floor: the district's
+            figure governs only where it EXCEEDS Chapter 285, so 285.4(a)(1)(B)'s
+            one acre is the minimum this can be. That is what is encoded.
+
+            Clearwater's rules could not be read from this environment —
+            staging.cuwcd.org returns 409 for CUWCD-DistrictRules.pdf and every
+            other path 404s; its Notice to Buyers carries no lot figure. So if
+            Clearwater sets something above an acre, this entry is PERMISSIVE
+            by that amount, and it is the one open question for Bell.
+
+            This is the clause Parker had to be discovered: there the district
+            held a two-acre well floor the county's regulations never mentioned,
+            and reading the county alone doubled the yield. Bell says out loud
+            that the district governs. Worth noting that a county CAN write
+            this down, and that most do not.
+
+  platting:
+    regulations_url: "https://www.bellcountytx.com/departments/engineer_2/subdivision_regulations.php"
+    document_title: "County of Bell Subdivision Regulations (adopted 2001-04-02); Bell County Public Health District Additional Rules beyond Chapter 285"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS CLOSED HERE. Local order rule 1: "All
+        construction of, alteration, extension or repair to on-site sewage
+        facilities shall be permitted and inspected, REGARDLESS OF THE SIZE OF
+        THE TRACT OF LAND." 30 TAC 285.3(f)(2) exempts single-family OSSFs on
+        ten acres or more with 100 ft setbacks; Bell does not. Every lot in a
+        Bell subdivision carries a permit and an inspection no matter how large.
+      - >
+        MULTI-UNIT IS CHEAPER PER DOOR THAN SINGLE-FAMILY, which is unusual.
+        Local order rule 5: manufactured housing communities, condominiums,
+        apartment complexes and multi-unit residential need 1/2 acre for the
+        first living unit and 1/4 ACRE FOR EACH ADDITIONAL one. A four-unit
+        development therefore needs 1.25 ac where four single-family lots on
+        wells would need four. Nothing in the engine models multi-family yield;
+        in Bell that is a larger omission than elsewhere.
+      - >
+        The county's Subdivision Regulations (2001) set NO lot-size minimum at
+        all — checked in full. Their only acreage figure is the platting
+        trigger: a plat is required if any daughter tract is under ten acres,
+        and if one is, the whole subdivision must be platted including the
+        tracts over ten. Lot size lives entirely in the health district's order.
+      - >
+        Commercial subdivisions need a site-specific design showing TWICE the
+        proposed drainfield area, with the secondary area meeting Chapter 285
+        (rule 6). Subdivision evaluation fee is $100 plus $20 per lot.
+
+  completeness:
+    pct_verified: 65
+    blocking_unverified: []
+    material_unverified:
+      - >
+        CLEARWATER UWCD'S LOT-SIZE REQUIREMENT IS THE OPEN QUESTION, and Bell's
+        own order makes it the governing one for every well-water subdivision.
+        The district covers all of Bell County. Its rules are published at
+        cuwcd.org but no reachable copy exists from here — staging.cuwcd.org
+        returns 409, cuwcd.org/pdf/ 404s.
+
+        Direction of error is known and stated: if Clearwater exceeds an acre,
+        Bell yields here are optimistic by that ratio. Given Upper Trinity and
+        Prairielands both set two acres, two is the figure to expect, and it
+        would halve this county's lot counts.
+
+        Next step is a normal browser on cuwcd.org, or a call to the district
+        at 254-933-0120.
+      - >
+        Bell carries 22 parcels over the Edwards recharge zone (Northern
+        segment). 30 TAC 285.40(c)(1) puts an acre under those regardless of
+        water source, which state_floor now applies — so the public-water 0.5
+        above does not reach them.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

@@ -4769,6 +4769,153 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# -------------------------------------------------------------- MCLENNAN -----
+# 855 leads. Fourth county measuring lot area on NET land — and it goes further
+# than the others by redefining ACRE itself rather than adding a second term.
+- fips: "48309"
+  name: McLennan
+  trerc_region: 7
+  primary_aquifers: [Trinity, Woodbine]
+  etj_cities: [Waco, Bellmead, Hewitt, Woodway, Robinson, Lorena, McGregor,
+               "China Spring", Lacy-Lakeview, Mart, "West"]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.mclennan.gov/DocumentCenter/View/609/Subdivision-Regulations-PDF"
+          as_of: "2026-08-29"
+          note: >
+            McLennan County Subdivision Regulations, Section 6.2 MINIMUM LOT
+            SIZE, B: "The minimum lot size for lots not serviced by sanitary
+            sewer shall be in accordance with the rules and regulations
+            pertaining to the 'On-Site Sewage Facilities Rules' for McLennan
+            County, and IN NO CASE SHALL BE LESS THAN ONE HALF (1/2) ACRE in
+            size." (6.2 A sets 5,000 sq ft for sewered lots, which is not this
+            platform's inventory.)
+
+            The OSSF Rules it points at are McLennan County's 2009 Order, and
+            that Order is TCEQ's model form — footer "REV 08/09", Section 8
+            adopts "Title 30 Texas Administrative Code Chapter 30, Subchapters
+            A and G, and Chapter 285", Section 9 incorporates them by reference
+            with all future amendments. It writes no lot figure of its own.
+
+            So the chain resolves to 285.4: half an acre on a public supply,
+            with 6.2 B's explicit floor sitting at exactly the same number.
+
+            SECOND MODEL-FORM ORDER FOUND. Collin's 2008 Order is the same TCEQ
+            template with the same two sections and no figure. Two of two
+            county OSSF orders read this session adopt Chapter 285 verbatim,
+            which is what the authorized-agent work predicted and what the
+            model form exists for.
+
+            Archived: sources/mclennan/subdivision-regulations.pdf
+            sha256 1336ac6095c345f5e8b8dbd598ce894cf8c5d018dc51684945ef2c16144a8ae8
+            Archived: sources/mclennan/ossf-order-2009.pdf
+            sha256 9031149f3f3afef79a5100f844fd1a621a629e6b38f3538ae6b0dca82fdf2171
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.mclennan.gov/DocumentCenter/View/609/Subdivision-Regulations-PDF"
+          as_of: "2026-08-29"
+          note: >
+            Same chain: 6.2 B defers to the OSSF Rules, the Order adopts
+            Chapter 285, and 285.4(a)(1)(B) sets one acre off a public supply.
+            6.2 B's own half-acre floor does not bind here because the
+            incorporated rule is higher.
+
+            READ THE DISTRICT NOTE UNDER COMPLETENESS BEFORE USING THIS. A
+            well-water subdivision in McLennan may face a thousand-foot well
+            spacing that dominates this figure by an order of magnitude.
+
+  platting:
+    regulations_url: "https://www.mclennan.gov/304/Adopted-Development-Orders"
+    document_title: "McLennan County Subdivision Regulations; Order Adopting Rules of McLennan County for On-Site Sewage Facilities (2009)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS CLOSED, as in Bell and Wise: permits are
+        required for all on-site facilities "regardless of lot size or acreage
+        tract". Three of the counties read this session override 30 TAC
+        285.3(f)(2), which is now enough to treat that exemption as something
+        to check rather than assume.
+      - >
+        FLAG AND SHARED-ACCESS GEOMETRY IS PRICED BY LOT SIZE: the staff of a
+        flag lot, and a shared access driveway easement, must be thirty feet
+        wide serving lots under an acre and FIFTY feet serving lots of an acre
+        or more (6.4, 6.9). Since the acre is measured net of exactly those
+        easements, a bigger lot demands a wider pole which then comes off the
+        lot — the two rules push against each other.
+
+  completeness:
+    pct_verified: 60
+    blocking_unverified: []
+    material_unverified:
+      - >
+        A THOUSAND-FOOT WELL SPACING MAY DOMINATE THE LOT RULE ENTIRELY, and
+        this platform cannot tell where it applies.
+
+        Southern Trinity GCD Rules, adopted 2010-01-07, section 6.103(a): every
+        new well drilled into the HENSEL OR HOSSTON FORMATION of the Trinity
+        Aquifer with a capacity of 50 gpm or less "shall be located a minimum
+        distance of one thousand (1,000) feet from any other well" in those
+        formations. Above 50 gpm it grows by 20 ft per additional gpm. And
+        5.501(f): "All exempt wells shall comply with the spacing requirements
+        set forth in these rules" — so a domestic well on a ten-acre tract,
+        exempt from permitting, is NOT exempt from spacing.
+
+        A thousand feet between wells is roughly 23 acres per well on a square
+        grid. Against a one-acre lot rule that is not a refinement, it is a
+        different answer by more than an order of magnitude.
+
+        WHAT STOPS THIS BEING ENCODED: the rule is formation-specific. It binds
+        the Hensel and Hosston, not every well in the county, and nothing in
+        this platform knows which formation a given parcel's wells would tap.
+        A subdivision on a shared or public supply avoids it entirely, and
+        6.105 provides a variance route with signed waivers from neighbouring
+        well owners.
+
+        Direction of the error is therefore known but its size is not: where
+        Trinity wells are the practical option, McLennan yields here are
+        wildly optimistic. This is the single largest open question in the
+        file, larger than Bell's Clearwater gap, and it wants an aquifer-unit
+        overlay rather than another document.
+      - >
+        McLennan REDEFINES ACRE, which is stronger than the other net-measured
+        counties: "Acre - A unit of area equal to 43,560 square feet. When
+        calculating the acreage of any lot, the gross square footage within the
+        lot shall be used, provided that any area that is dedicated for
+        right-of-way purposes, within a private roadway easement, or an
+        easement for a shared access driveway, shall be excluded."
+
+        Collin defines a separate USABLE ACRE and applies it where it says to;
+        McLennan changes the meaning of the word throughout the document, so
+        every acreage figure in it is net. This platform divides gross, so the
+        yields here run high — fourth county in a row, after Parker, Fort Bend
+        and Collin, which is the point at which a real net-acreage input is
+        worth building instead of a fifth note.
+      - >
+        Every new well must sit at least fifty feet from any property line
+        (Southern Trinity 6.101(b)). On a half-acre lot — about 150 ft square
+        — that leaves a fifty-foot core, which is feasible but tight, and it
+        interacts with the OSSF drainfield setbacks nobody has modelled either.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

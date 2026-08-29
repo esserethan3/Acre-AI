@@ -539,13 +539,15 @@ def main() -> None:
         return
     spec = load(os.path.join(ROOT, "county_rules.yaml"))
     if args.all:
-        import glob as g
-        # a county CAD file is <Name>.json, exactly one dot — an allowlist,
-        # because every new derived file (.vet, .tcad_refine, ...) broke the
-        # old blocklist by becoming a fake county name
-        counties = sorted(os.path.basename(p)[:-5] for p in
-                          g.glob(os.path.join(ROOT, "cad_local", "*.json"))
-                          if os.path.basename(p).count(".") == 1)
+        # THE ROSTER IS THE ALLOWLIST. This used to accept any <Name>.json with
+        # exactly one dot, which is a shape, not a list of counties:
+        # cad_local/lead_history.json satisfied it, was screened as a county,
+        # and reached the product map's dropdown. And a shape rule can never
+        # notice the opposite error — Donley has no file at all and no --all
+        # run has ever said so.
+        import counties as _cty
+        counties = _cty.report(os.path.join(ROOT, "cad_local"), ".json",
+                               "parcel data")
     else:
         if not args.county:
             sys.exit("--county <name>, --all, or --selftest")

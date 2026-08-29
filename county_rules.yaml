@@ -3221,13 +3221,75 @@ counties:
           source_url: "https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF"
           as_of: "2026-08-29"
           note: >
-            Same Section 8.02. On a well the county floor and the 30 TAC
-            285.4(a)(1)(B) floor coincide at 1.0 ac, so this rule changes
-            nothing for a well-water parcel — it is recorded so that the
-            binding-rule lookup returns a county citation rather than falling
-            through to the state default, and so that yield_bound's
-            alternative-water bound reports 1.0 ac rather than reporting
-            "no county rule for the other strategy".
+            Same Section 8.02. On a well the county's PLATTING floor and the
+            30 TAC 285.4(a)(1)(B) floor coincide at 1.0 ac.
+
+            THIS IS NOT THE BINDING NUMBER. A one-acre Parker lot may be
+            platted and may not lawfully have a well — see the 2.0 ac rule
+            below, which binding_lot_rule selects because it takes the maximum
+            across applicable rules. This rule is kept because it is what the
+            county's own subdivision regulations say, and because deleting the
+            weaker of two true rules hides why the stronger one governs.
+    # ---- the rule the county regulations do not contain -------------------
+    # A lot can clear every platting requirement and still be unable to have a
+    # well. Parker's own regulations set a one-acre floor and say nothing about
+    # tract size for a well; the district's rules set two acres, and a Parker
+    # subdivision on groundwater must satisfy both. Since bulk scoring assumes
+    # a well wherever the parcel data is silent, this is the number that binds
+    # nearly every lead in the county.
+    #
+    # Found by ordinance_probe, not by reading: the sentence sits in the plat-
+    # certificate appendix on page 36, forty pages after the lot-size article,
+    # and a hand pass over Article VIII missed it.
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_developable
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://uppertrinitygcd.com/pdf/UTGCD-RULES.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Upper Trinity Groundwater Conservation District Rules, as adopted
+            2021-02-22, Rule 4.3 "Well Spacing and Minimum Tract Size
+            Requirements": all new wells "shall comply with the spacing and
+            minimum tract size requirements in the following table", whose
+            Minimum Tract Size column reads "Minimum Tract Size is 2 Acres" as
+            a single merged value spanning every production tier from under
+            17.36 gpm to over 100 gpm. A household well is in the lowest tier,
+            so the two acres bind it.
+
+            "The District's boundaries are coextensive with the boundaries of
+            Montague, Wise, Parker, and Hood Counties" (Rules, preamble), so
+            this covers all of Parker with no partial-coverage qualifier
+            needed.
+
+            CORROBORATED BY THE COUNTY, INDEPENDENTLY. Parker's own subdivision
+            regulations require this wording on the plat face wherever
+            groundwater rights are used: "each lot have and maintains no less
+            than 2.0 acres of groundwater rights in compliance with the rules
+            and regulations of the Upper Trinity Groundwater Conservation
+            District ... If any property transfer of a lot is made in such a
+            way that the lot no longer retains, at a minimum, 2.0 acres of
+            groundwater rights, the owner of said lot shall be ineligible to
+            drill a water well ... the well shall be plugged within ninety (90)
+            days of such transfer."
+
+            So the consequence is not theoretical and it is not only
+            prospective: fall below two acres and an existing well is plugged.
+
+            SCOPE. The rule governs NEW wells. Wells drilled before the
+            district's effective date (2019-08-19) are exempt from the spacing
+            and location requirements to the extent they were lawfully drilled.
+            Every lot in a proposed subdivision needs a new well, which is this
+            platform's case exactly.
+
+            Archived: sources/parker/utgcd-rules-2021-02-22.pdf
+            sha256 13d41732fd6e62fc7785f295396156289bf72fad3ae90728db8d5f5fdd6d12e6
 
   platting:
     regulations_url: "https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF"
@@ -3605,6 +3667,36 @@ research_backlog:
     item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
   - priority: 7
     item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
+
+  - priority: 8
+    item: "Wise, Montague and Hood: the UTGCD two-acre well floor is already established — only their county platting minimums are unread"
+    why: >
+      Upper Trinity GCD Rule 4.3 sets a two-acre minimum tract size for any new
+      well, and its boundaries are coextensive with Montague, Wise, Parker and
+      Hood. That was verified from the district's own rules while reading
+      Parker, so for the other three counties HALF the answer is already in
+      hand and the source is archived at
+      sources/parker/utgcd-rules-2021-02-22.pdf.
+
+      Not encoded for them, deliberately. A county with any lot_size_rules
+      entry leaves the research queue and stops printing DO NOT BID, so writing
+      a district-only floor into Wise would promote it on evidence that says
+      nothing about its county platting minimum — which may be higher, as
+      Johnson's two acres and Montgomery's 1.5 both are. The queue's own rule
+      is that a partial answer is not a verified one.
+
+      What this DOES buy: those three counties are now half-days, not full
+      ones. Read only the county's subdivision regulations, take the max
+      against 2.0 for the well case, and encode both rules together the way
+      Parker's entry does. Combined they hold roughly 2,500 value leads.
+  - priority: 9
+    item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
+    why: >
+      cad_local holds 253 of 254 counties. Donley was missing from every --all
+      run of every bulk tool because discovery globbed filenames, and a glob
+      reports what is present and can say nothing about what is absent.
+      platform/bulk/counties.py now checks the roster and prints the gap on
+      every run; re-running statewide_pull for Donley is the fix.
 
   # ---- CHECKED AND REJECTED — do not re-chase -------------------------------
   # Kept here because the cost of re-finding these is the same every time, and

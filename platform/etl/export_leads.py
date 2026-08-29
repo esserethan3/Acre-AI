@@ -297,8 +297,13 @@ def main() -> None:
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
     if args.all:
-        counties = sorted(os.path.basename(p).split(".")[0] for p in
-                          glob.glob(os.path.join(ROOT, "cad_local", "*.value_screen.json")))
+        # Validated against the 254-county roster, not inferred from filenames:
+        # a stray cad_local/lead_history.value_screen.json otherwise becomes a
+        # county named "lead_history" on the map. See platform/bulk/counties.py.
+        sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+        import counties as _cty
+        counties = _cty.report(os.path.join(ROOT, "cad_local"),
+                               ".value_screen.json", "value screen")
     elif args.county:
         counties = [args.county]
     else:

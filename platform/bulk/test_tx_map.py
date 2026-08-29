@@ -912,6 +912,27 @@ _bad = _oa.parse("<html><body>Service temporarily unavailable</body></html>")
 check(_bad["parsed"] is False,
       "an unparseable page reports parsed=False, never 'this county has none'")
 
+# ---- the roster, and the two errors a glob makes -----------------------------
+print("\ncounty roster")
+import counties as _cty                                              # noqa: E402
+check(len(_cty.ROSTER) == 254 and "Donley" in _cty.ROSTER,
+      "the roster is derived from the map's FIPS table, not a second copy")
+import tempfile as _tf2
+with _tf2.TemporaryDirectory() as _d:
+    for _n in ("Travis", "Hays", "lead_history"):
+        open(os.path.join(_d, _n + ".json"), "w").close()
+    open(os.path.join(_d, "Travis.vet.json"), "w").close()
+    _found, _strange, _missing = _cty.discover(_d, ".json")
+    check(_found == ["Hays", "Travis"] and _strange == ["lead_history"],
+          "a ledger file named like a county is refused — lead_history.json "
+          "reached the product map's dropdown as a county before this")
+    check("Travis.vet" not in _strange,
+          "a derived file is skipped quietly, so the one real impostor is "
+          "not buried under forty of them")
+    check("Donley" in _missing,
+          "and a county with NO file is named — the error a glob cannot make, "
+          "and the reason Donley went missing since the statewide pull")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

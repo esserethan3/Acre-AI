@@ -188,7 +188,7 @@ def _deskew(png: str) -> str:
     """
     try:
         r = subprocess.run(["tesseract", png, "stdout", "--psm", "0"],
-                           capture_output=True, timeout=60)
+                           capture_output=True, timeout=60)   # 0 = detect only
         m = re.search(r"Rotate: (\d+)", r.stdout.decode("utf-8", "replace"))
         deg = int(m.group(1)) if m else 0
         if deg % 360 == 0:
@@ -264,7 +264,16 @@ def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
             # the caller as "OCR produced nothing usable" when 88 pages were
             # fine. Skip the page, mark it, keep the rest.
             try:
-                r = subprocess.run(["tesseract", png, "stdout", "--psm", "6"],
+                # --psm 3, tesseract's own default, NOT --psm 6. psm 6 means
+                # "assume a single uniform block of text", and on a page that
+                # is not one — a title block, a two-column table, a signature
+                # panel — its layout analysis does not degrade, it hangs.
+                # Montague's front matter ran past 120 SECONDS a page under
+                # psm 6 and reads in 1.7 under psm 3, with byte-identical text
+                # on the body pages where both finish. Eight of the first ten
+                # pages were being recorded as "OCR timed out" because of a
+                # flag, not because of the scan.
+                r = subprocess.run(["tesseract", png, "stdout", "--psm", "3"],
                                    capture_output=True, timeout=60)
                 out.append(r.stdout.decode("utf-8", "replace"))
             except subprocess.TimeoutExpired:

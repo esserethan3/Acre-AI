@@ -3152,7 +3152,13 @@ counties:
         285.4 figures above — but they are a region-wide layer over the whole
         border, and any future lot-size provision in them would reach several
         counties at once.
-      - "Groundwater district not yet attached — the overlay pass has not reached Cameron"
+      - >
+        Cameron is in NO groundwater conservation district — resolved against
+        TWDB boundaries on 2026-08-30, replacing a note that said the overlay
+        pass had not reached it. Neither are Hidalgo, Webb or Zapata; Duval is
+        the nearest district along this stretch. Nothing here is a Parker-shaped
+        risk, where the binding well rule lived in a district document the
+        county never named.
     ready_to_score: true
     verified_on: "2026-08-29"
 
@@ -5945,6 +5951,169 @@ counties:
         and unresolved for the same reason: the restatement is what was read.
     ready_to_score: true
     verified_on: "2026-08-30"
+
+# ------------------------------------------------------------------ WEBB -----
+# 811 leads. Second border county after Cameron, and the same answer on
+# acreage — but the gate here is water QUALITY and availability, not land.
+- fips: "48479"
+  name: Webb
+  trerc_region: 21
+  primary_aquifers: [Carrizo-Wilcox, "Yegua-Jackson"]
+  etj_cities: [Laredo, "Rio Bravo", "El Cenizo", "Bruni", "Mirando City", "Oilton"]
+
+  # TWO documents govern, and the newer one says so: 31 TAC ch. 364 Model
+  # Subdivision Rules, effective 2006-02-27, section 364.16 — "These rules
+  # supersede any conflicting regulations of the county." The county's own
+  # Subdivision Regulations were adopted 1982-12-13 and still cite Article
+  # 6626a V.A.C.S., repealed and recodified into Local Gov't Code ch. 232 in
+  # 1987, so the 1982 text is read for what the Model Rules leave alone.
+  #
+  # NEITHER sets a lot-area minimum. The Model Rules incorporate 30 TAC ch. 285
+  # by reference; the 1982 regulations mention acreage only in a plat-scale
+  # provision and a paving exemption. So Webb is a 285.4 county, like Cameron.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.webbcountytx.gov/Planning/DevelopmentRegulations/ModelSubdivisionRules.pdf"
+          as_of: "2026-08-30"
+          note: >
+            Webb County Model Subdivision Rules, effective 2006-02-27,
+            §364.33(b)(1) and (3): on-site facilities serving residential
+            dwellings under 5,000 gpd "must comply with 30 TAC Chapter 285",
+            and the authorized agent reviews for compliance with Health &
+            Safety Code ch. 366 and "in particular §§285.4, 285.5 and
+            285.30-285.39."
+
+            Same incorporation-by-reference as Cameron, one border county
+            east. 285.4(a)(1)(A) supplies the half acre; the county writes no
+            number of its own. The whole of both documents was read for an
+            independent lot-area minimum and there is none.
+
+            One addition Cameron does not make: pit privies and portable
+            toilets are named as unacceptable on top of the 285.3(i) list.
+
+            Archived: sources/webb/model-subdivision-rules-effective-2006-02-27.pdf
+            sha256 c74597d670793e774b4f32c8718db535ad69256c9939bac03f1b3d8a8d829533
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.webbcountytx.gov/Planning/DevelopmentRegulations/ModelSubdivisionRules.pdf"
+          as_of: "2026-08-30"
+          note: >
+            Same incorporation of 30 TAC 285.4; subsection (a)(1)(B) sets one
+            acre where the lots are not served by a public water supply.
+
+            BUT THE ACRE IS NOT THE BINDING CONSTRAINT ON THIS PATH IN WEBB.
+            §364.32(b) conditions any well-served residential division into
+            sub-ten-acre lots on TWO things this platform's acreage math does
+            not represent: a 30-year groundwater availability study under 30
+            TAC §§230.1-230.11 for individual wells on individual lots, and
+            water from the test well that meets COMMUNITY WATER SYSTEM quality
+            standards (30 TAC §§290.104, 290.106, 290.108, 290.109) either
+            untreated or with an identified, commercially available treatment
+            system.
+
+            That is a qualification gate, not a lot size, and it is the reason
+            the one-acre figure here should be read as a floor that a parcel
+            must clear BEFORE the real question is asked, rather than as the
+            rule that decides yield. Webb sits on the southwestern edge of the
+            Carrizo-Wilcox where yields and total dissolved solids are both
+            unfavourable; the study is a genuine filter, not a formality.
+
+            Not modelled: this platform holds no per-parcel groundwater quality
+            or yield data. Recorded here because a lot count that ignores it
+            will be too high on exactly the parcels that look cheapest.
+
+  platting:
+    regulations_url: "https://www.webbcountytx.gov/Planning/DevelopmentRegulations/default.aspx"
+    document_title: "Webb County Model Subdivision Rules (eff. 2006-02-27) and Subdivision Regulations (adopted 1982-12-13, as amended)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Water Code §16.343; 31 TAC ch. 364 (Model Subdivision Rules)"
+    notes:
+      - >
+        THE PLATTING TRIGGER IS TEN ACRES AND A METES-AND-BOUNDS DEED IS A
+        DIVISION. §364.15(a) requires a plat for any division creating two or
+        more lots under ten acres intended for residential use, and (c) defines
+        a division as "including a metes and bounds description, or any
+        description of less than a whole parcel, in a deed of conveyance or in
+        a contract for a deed, using a contract of sale or other executory
+        contract, lease/purchase agreement, or using any other method". The
+        common rural workaround — sell by metes and bounds, never record a plat
+        — is closed here in writing.
+      - >
+        SUB-TEN-ACRE LOTS ARE PRESUMED RESIDENTIAL. §364.15(a) and §364.31 both
+        say so, rebuttable only by restricting the land to nonresidential use
+        on the final plat AND in every deed and contract for deed. So a buyer
+        cannot escape the water and wastewater standards by asserting an
+        intended use.
+      - >
+        A PAVING EXEMPTION EXISTS FOR TEN-ACRE LOTS AND IT COSTS THE RIGHT TO
+        SUBDIVIDE AGAIN. The 1982 regulations let the Commissioners Court waive
+        road construction where every tract is at least ten acres, the roads
+        serve twenty lots or fewer (or under twenty per mile), Road & Bridge
+        certifies the roads are off every transportation plan, and a recorded
+        deed and plat restriction states that the streets are private and
+        "the tracts/lots are restricted against further division until said
+        streets/roads are constructed in compliance with adopted county
+        standards."
+
+        That is a real and quantifiable trade for a ten-acre-lot play: no
+        paving cost now, no further division later without building the road.
+        Not modelled — this platform does not price road construction.
+      - >
+        Setbacks where no fire code and no fire-flow water lines exist: 10 ft
+        from roads and rights of way, 5 ft from adjacent property lines
+        (§364.36), yielding to any greater setback in the county's other
+        orders. One single-family detached dwelling per lot (§364.37).
+
+  completeness:
+    pct_verified: 65
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. TCEQ's register lists a
+        WEBB COUNTY AUTHORIZED AGENT for the unincorporated county and a CITY
+        OF LAREDO AUTHORIZED AGENT for the city limits — a clean jurisdictional
+        split with no overlapping band, unlike Kaufman's. But an authorized
+        agent holds an approved order, and webbcountytx.gov publishes no health
+        or environmental department page at all: /Health, /HealthDepartment and
+        /EnvironmentalHealth all 404, and neither the Planning nor the
+        Engineering document list carries it. §364.33(b)(1) says the order must
+        comply with ch. 285; under 30 TAC §285.10 it may be stricter than 285
+        with written justification, so the figures above are the floor and not
+        provably the whole rule.
+      - >
+        THE 1982 REGULATIONS ARE A SCAN AND THE OCR IS POOR. Words come through
+        mangled ("tv;enty five", "enitre", "iaying out"), so a lot-area
+        sentence could in principle have been missed. Three mitigations: the
+        Model Rules supersede conflicting county provisions and set none
+        themselves; a loose keyword sweep on "lot" across the whole document
+        returned only plat-scale, dimension-listing and paving-exemption hits;
+        and the 1982 text predates the county's 2006 adoption of ch. 364, which
+        is where a modern lot rule would live. Confidence is good, not perfect.
+      - >
+        Webb is in NO groundwater conservation district, checked against TWDB
+        boundaries rather than assumed. Neither are Cameron, Hidalgo or Zapata;
+        Duval, immediately east, has one. So along this stretch of the border
+        the §364.32(b) availability study is the only groundwater gate there
+        is, with no district rules layered under it.
+    ready_to_score: true
+    verified_on: "2026-08-30"
+
 
 
 # =============================================================================

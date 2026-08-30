@@ -192,7 +192,9 @@ def main() -> None:
             print(f"\n{len(blk)} county(ies) whose primary document this "
                   f"environment cannot reach — they need a normal browser:")
             for k, v in sorted(blk.items()):
-                print(f"  {k:<14}{v.get('leads', 0):>6,} leads  {v['why'][:76]}")
+                print(f"  {k:<16}{v.get('leads', 0):>6,} leads  {v['why'][:66]}")
+                if v.get("wayback"):
+                    print(f"  {'':<16}{'':>6}  archived: {v['wayback'][:88]}")
         return
 
     print("# Ordinance research queue\n")
@@ -246,9 +248,19 @@ def main() -> None:
               f"{r['gcd'] or '_overlay not run_'} |")
     if blk:
         print("\n## Blocked — need a normal browser\n")
+        n_wb = sum(1 for v in blk.values() if v.get("wayback"))
+        if n_wb:
+            print(f"**{n_wb} of these have an archived copy.** The Wayback "
+                  f"availability API answers from here but its content endpoint "
+                  f"returns 403, so the snapshot URLs are recorded rather than "
+                  f"read — open them in a browser and the document is right "
+                  f"there, no hunting.\n")
         for k, v in sorted(blk.items()):
             print(f"- **{k}** ({v.get('leads', 0):,} leads) — {v['why']}. "
                   f"_Next:_ {v['next']}")
+            if v.get("wayback"):
+                note = f" — {v['wayback_note']}" if v.get("wayback_note") else ""
+                print(f"  - _Archived copy:_ {v['wayback']}{note}")
     if len(rows) > args.top:
         print(f"\n_...and {len(rows)-args.top} more, holding "
               f"{sum(r['leads'] for r in rows[args.top:]):,} leads._")

@@ -984,6 +984,14 @@ _uos = lead_feature({**_t, "floor_measured_on": "net_useable_open_space"}, 1)["p
 check("pond" in _uos["yield_basis"] and "runs high" in _uos["yield_basis"],
       "Kaufman's basis names the ponds, because a pond is a physical exclusion "
       "the two easement-shaped bases do not cover")
+_eaw = lead_feature({**_t, "floor_measured_on": "net_of_easements_and_water"}, 1)["properties"]
+check("creek beds" in _eaw["yield_basis"] and "runs high" in _eaw["yield_basis"],
+      "Navarro's basis names creek beds, which no other county in the set "
+      "excludes by name")
+check(len({_eaw["yield_basis"], _uos["yield_basis"], _net["yield_basis"],
+           _dev["yield_basis"]}) == 4,
+      "...and all four net bases stay distinct — the popup prints these words, "
+      "so a shared string would put one county's term in another's mouth")
 check(_uos["yield_basis"] != _net["yield_basis"] != _dev["yield_basis"],
       "...and the three net bases stay distinct — collapsing them would print "
       "the wrong exclusions on the county whose acre shrinks the most")

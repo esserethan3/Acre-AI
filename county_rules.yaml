@@ -6114,6 +6114,171 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-30"
 
+# ----------------------------------------------------------------- NAVARRO ----
+# 729 leads. The only county in this set that actually ZONES part of its
+# unincorporated area, and the current subdivision manual is a month old.
+- fips: "48349"
+  name: Navarro
+  trerc_region: 4
+  primary_aquifers: [Trinity, "Woodbine", "Nacatoch", "Carrizo-Wilcox"]
+  etj_cities: [Corsicana, Kerens, Blooming Grove, Dawson, Frost, Rice,
+               "Barry", "Angus", "Emhouse", "Mildred", "Navarro", "Oak Valley",
+               "Powell", "Retreat", "Richland", "Goodlow"]
+
+  # Navarro County Subdivision Manual, revision dated 8-18-26 — the newest
+  # county document read in this whole pass. Appendix D, LOT DIMENSIONS:
+  # "Minimum Lot size is one acre, net." No water axis, so it binds both
+  # strategies; the state's 0.5 ac public-water figure is lower and yields.
+  #
+  # The manual states the MAX rule in its own words, which no other county in
+  # this set does: Appendix B1.1 requires the OSSF area to follow TCEQ's
+  # current regulations AND Appendix D, and then — "Always use most stringent
+  # requirement when requirements contradict."
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%208-18-26.pdf"
+          as_of: "2026-08-30"
+          note: >
+            Appendix D, D1 LOT DIMENSIONS: "Minimum Lot size is one acre, net."
+
+            DOUBLE 30 TAC 285.4(a)(1)(A) and on less land per acre. Nothing in
+            the manual qualifies the figure by water source, so connecting to a
+            public supply buys no acreage here — the same shape as Parker,
+            Fort Bend and Kaufman's design-standards section, and the popup
+            says so on every Navarro lead rather than leaving the two identical
+            lot counts to look like a rendering fault.
+
+            The net definition is in the same paragraph: "Drainage easements,
+            beds and banks of wet weather creeks, bodies of water, and road
+            widening easements shall not be included when calculating the lot
+            area." The minor-plat rule at Article 5 restates it more bluntly —
+            "at least one (1) net acre in area; (i.e. easements do not count as
+            part of tract)."
+
+            Archived: sources/navarro/subdivision-manual-2026-08-18.pdf
+            sha256 ba2dad35615cd5df124345a32c1bbbcd935a4a6bdce642baf0e447c81ad0f392
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%208-18-26.pdf"
+          as_of: "2026-08-30"
+          note: >
+            Same unqualified one net acre. It equals 285.4(a)(1)(B) in number
+            and beats it in substance, because the state acre is gross and this
+            one is not.
+
+            Navarro is in no groundwater conservation district — checked
+            against TWDB boundaries, not assumed. The county nonetheless runs
+            a groundwater-availability gate of its own: a Certification of
+            Groundwater Availability form (TWDB-20982) and a Plat Attesting
+            form (20983) are required filings, which is 30 TAC ch. 230 routed
+            to the Water Development Board where no district exists — the same
+            arrangement found in Kaufman.
+
+  platting:
+    regulations_url: "https://www.co.navarro.tx.us/page/Planning.Development"
+    document_title: "Navarro County Subdivision Manual (rev. 2026-08-18)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; ch. 231 subch. E (lakeshore zoning)"
+    notes:
+      - >
+        THE FRONTAGE RULE BINDS BEFORE THE ACREAGE DOES, and it survives the
+        ten-acre exemption. "A plat is always required, EVEN IF ALL LOTS ARE
+        OVER 10 ACRES in size or are to be used for agriculture or veteran's
+        tracts, if any lot or tract is created that does not have at least 150
+        feet of frontage on and direct access to a public road." Private roads,
+        easements, undedicated rights of way and shared driveways are all
+        expressly NOT public roads. And the hard stop: "Any tract that has less
+        than 90 feet of frontage to a public road is restricted from any
+        further subdivision."
+
+        A one-acre lot at 150 ft of frontage needs 290 ft of depth. On a narrow
+        tract the frontage requirement caps lot count below what the acre does
+        — the same shape as Dallas, and not modelled here for the same reason:
+        this platform holds no per-parcel frontage measurement.
+      - >
+        NAVARRO ZONES PART OF ITS UNINCORPORATED AREA. Under Tex. Loc. Gov't
+        Code ch. 231 subch. E the county's voters elected to permit zoning in
+        the Richland Chambers Lakeshore Area, and the Commissioners Court
+        adopted a full ordinance (rev. September 2017, amended 2022). Table B
+        sets minimum lot size by district:
+
+            A     130,680 sq ft   (3 acres)
+            SF-1   43,560 sq ft   (1 acre)
+            SF-2   32,670 sq ft   (3/4 acre)
+            SF-3   21,780 sq ft   (1/2 acre)
+            MF/C   15,000 sq ft
+
+        District A TRIPLES the countywide floor; SF-2 and SF-3 fall below both
+        it and 285.4(a)(1)(B), so on the lakeshore the binding number is the
+        most stringent of zoning, the subdivision manual and the state — which
+        the manual itself instructs. A pre-ordinance lot of record below the
+        district minimum may still be built on.
+
+        Its own net rule, by elevation rather than by easement: "Land lying
+        below the 315 foot M.S.L. contour line is not included in the
+        computation of this minimum requirement."
+
+        Archived: sources/navarro/richland-chambers-lakeshore-area-zoning-ordinance-2017-09.pdf
+        sha256 efad11e11addb31c6fe7a4f6542a659d8443eae86e55890867b1c3432b975ee3
+      - >
+        Minor plat path: up to four lots, each at least one net acre, no
+        dedicated streets, and the parent tract must not itself have come from
+        a small-subdivision split within five years. Ten-acre-plus parcels skip
+        the minor plat entirely on the same no-street condition.
+      - >
+        Green space is required at a quarter acre per hundred lots, but "plats
+        that have single family residential lots 1 acre in size or larger are
+        exempt" — so this platform's inventory, which is all one acre and up
+        under the county floor, never triggers it.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        EIGHTH NET-MEASURED COUNTY against an engine that divides gross, after
+        Parker, Fort Bend, Collin, McLennan, Bexar, Victoria and Kaufman. The
+        exclusions here reach beds and banks of wet weather creeks, which on
+        Blackland Prairie tracts is not a rounding error. Labelled on every
+        lead; not modelled, because no per-parcel easement or creek area
+        exists to net with.
+      - >
+        THE LAKESHORE ZONING DISTRICT IS NOT RESOLVED PER PARCEL. Which of the
+        five districts a lakeshore lead falls in moves its floor between half
+        an acre and three, and the county publishes the boundaries only as a
+        map PDF (PZ 1908 Richland Chambers Lake Shore Area Zoning Map). Until
+        that map is georeferenced, Navarro leads near Richland-Chambers carry
+        the countywide one net acre, which is right for SF-1 and wrong in both
+        directions elsewhere. This is the largest single unknown in the county.
+      - >
+        A SECOND AUTHORIZED AGENT HOLDS THE RESERVOIR, AND HERE THE REGISTER
+        SAYS SO OUTRIGHT. Navarro's own row reads "entire County EXCEPT
+        Richland-Chambers Reservoir Flood Pool", with Tarrant Regional Water
+        District listed separately for the 2,000 ft band around it. That is
+        worth recording twice over: it confirms the same TRWD split found at
+        Kaufman's Cedar Creek shoreline, where the county's row was silent and
+        only TRWD's own row revealed it. TRWD's OSSF order text remains
+        unreachable — see the Kaufman-TRWD entry in the blocked ledger.
+    ready_to_score: true
+    verified_on: "2026-08-30"
+
+
 
 
 # =============================================================================

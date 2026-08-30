@@ -959,6 +959,27 @@ _dev = lead_feature({**_t, "floor_measured_on": "net_developable"}, 1)["properti
 check("steep ground" in _dev["yield_basis"],
       "...and net_developable names what IT excludes, since the exclusions "
       "differ by county and so does how much land they cost")
+# THE STATE FLOOR IS AN ANSWER WHERE THE COUNTY IS SILENT. 216 counties had no
+# county rule read, and every one of their leads reported "yield unverified"
+# while 30 TAC 285.4 bound them the whole time. The bound is real: a county may
+# be stricter, never looser. What it must never do is masquerade as the rule.
+_ceil = lead_feature({**_t, "by_right_lots": None, "play": "ceiling_only",
+                      "ceiling_lots": 8, "state_floor_ac": 1.0}, 1)["properties"]
+check("at most 8 lots" in _ceil["ceiling"] and "285.4" in _ceil["ceiling"],
+      "an unread county still reports the state-law ceiling and cites it")
+check("stricter" in _ceil["ceiling"] and "never looser" in _ceil["ceiling"],
+      "...and says which way the number can move, since a ceiling read as an "
+      "estimate is worse than no number")
+check("lots" not in _ceil,
+      "...while 'lots' stays absent — that field means the COUNTY rule's answer, "
+      "and filling it with the state bound is how a ceiling gets underwritten")
+check(_ceil["play"] == "state-floor ceiling — county unread",
+      "...and the play names the gap rather than reading 'subdivide by right'")
+_ruled = lead_feature({**_t, "ceiling_lots": 8, "state_floor_ac": 1.0}, 1)["properties"]
+check("ceiling" not in _ruled,
+      "once the county IS read the ceiling row disappears — two lot counts on "
+      "one popup is an invitation to quote the larger one")
+
 _uos = lead_feature({**_t, "floor_measured_on": "net_useable_open_space"}, 1)["properties"]
 check("pond" in _uos["yield_basis"] and "runs high" in _uos["yield_basis"],
       "Kaufman's basis names the ponds, because a pond is a physical exclusion "

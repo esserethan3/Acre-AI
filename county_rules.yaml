@@ -6137,14 +6137,55 @@ research_backlog:
     item: "SB 1708 and the condominium-carveout bill — enrolled text and effective dates"
     why: "Both open alternative entitlement paths that bypass platting entirely. High value, needs counsel."
   - priority: 5
+    item: "Uvalde County UWCD's VOLUNTARY SUBDIVISION rule — an eighth district shape, and the first one that is adverse to subdividing as such"
+    why: >
+      UCUWCD Rules revised 2023-11-28, Rule 12.1(d), read in full and archived
+      at sources/uvalde/ucuwcd-district-rules-revised-2023-11-28.pdf
+      (sha256 fd54163ee5f04a23e8d43313121c9e3e2b15abee7ce754767af0820c23eaaaaf).
+
+      SPACING: a new or re-equipped well must be offset from the nearest
+      existing well by one foot per gallon per minute of the COMBINED
+      production of the two, capped at 1,500 ft (Rule 12.1(a)). Their own
+      worked example: a 600 gpm proposed well beside a 400 gpm existing well
+      needs 1,000 ft. Two domestic wells at 20 gpm each need 40 ft, which is
+      nothing — the rule only bites near irrigation capacity, and Uvalde is an
+      intensively irrigated county over the Edwards.
+
+      AND THEN THE EXCEPTION PATH IS CLOSED TO SUBDIVIDERS. Rule 12.1(d)(1):
+      "no subdivision of property made subsequent to the adoption of the
+      original spacing rule will be considered in determining whether or not
+      any property is being confiscated". (d)(2): a subdivision creating a
+      tract so small that a well needs a spacing exception is a VOLUNTARY
+      subdivision and "not entitled to a permit to prevent confiscation of
+      property" where the tract was segregated in contemplation of water
+      resource development, or by fee conveyance after the rule attached.
+
+      In plain terms: dividing a tract does not create a right to a well on
+      the pieces. Every other district shape found so far constrains the well
+      (minimum tract, spacing, capacity, boundary offset); this one constrains
+      the ACT OF SUBDIVIDING, which is the product. It is invisible from any
+      county document — Uvalde publishes none — and it is exactly the Parker
+      shape one level worse.
+
+      Rule 5.1(b)(1) exempts domestic and livestock wells at 25,000 gpd with
+      NO ten-acre condition, dropping Water Code 36.117(b)(1)'s tract test
+      entirely; but 5.1(a)(iii) still binds exempt wells to the spacing rules,
+      so the exemption does not rescue a small lot.
+
+      NOT MODELLED. Doing so needs per-parcel nearest-well location and
+      capacity, which this platform does not hold. Recorded because 758 Uvalde
+      leads currently carry a state-floor ceiling that this rule can cut, and
+      because the shape will recur in every irrigation district over the
+      Edwards.
+  - priority: 6
     item: "EAA withdrawal-rights transfer market pricing"
     why: "Inside EAA counties, water is a purchasable asset with a price. Needs its own feed."
-  - priority: 6
-    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
   - priority: 7
+    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
+  - priority: 8
     item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
 
-  - priority: 8
+  - priority: 9
     item: "Wise, Montague and Hood: the UTGCD two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Upper Trinity GCD Rule 4.3 sets a two-acre minimum tract size for any new
@@ -6165,7 +6206,7 @@ research_backlog:
       ones. Read only the county's subdivision regulations, take the max
       against 2.0 for the well case, and encode both rules together the way
       Parker's entry does. Combined they hold roughly 2,500 value leads.
-  - priority: 9
+  - priority: 10
     item: "Ellis, Hill and Somervell: the Prairielands two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Prairielands GCD Rule 4.4 sets a two-acre minimum tract size for any well
@@ -6182,7 +6223,7 @@ research_backlog:
       Hill, Somervell, and Parker/Johnson already done) share one well floor of
       two acres. That is worth knowing before reading any of them: in this part
       of Texas the district, not the county, is often the binding instrument.
-  - priority: 10
+  - priority: 11
     item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
     why: >
       cad_local holds 253 of 254 counties. Donley was missing from every --all

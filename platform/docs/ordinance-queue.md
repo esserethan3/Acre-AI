@@ -1,79 +1,64 @@
-# Ordinance research queue
+217 provisional counties, 45,884 value leads
+the top 32 hold half of them
 
-**218 counties** score on statutory floors only, holding **46,696 value leads** — 87% of the statewide total. The top **32** hold half of them.
+septic: 160 hold their own TCEQ-approved order, 57 are 30 TAC only
 
-Each needs one thing: a `lot_size_rules` entry in `county_rules.yaml` with a value, the water strategies it binds, and provenance carrying the primary source URL and the date it was read.
+   # county             leads    cum  septic      groundwater district
+   1 Brazoria           1,294     3%  own order   Brazoria County Groundwater Co [BLOCKED]
+   2 Kerr               1,245     6%  own order   Headwaters Groundwater Conserv [BLOCKED]
+   3 Cherokee           1,085     8%  own order   Neches & Trinity Valleys Groun [BLOCKED]
+   4 Harrison           1,036    10%  own order   NONE [BLOCKED]
+   5 Henderson            875    12%  own order   Neches & Trinity Valleys Groun [BLOCKED]
+   6 Hunt                 869    14%  own order   NONE [BLOCKED]
+   7 Hardin               849    16%  30 TAC only Southeast Texas Groundwater Co [BLOCKED]
+   8 Webb                 811    18%  own order   NONE
+   9 Lamar                766    19%  own order   NONE
+  10 Uvalde               758    21%  own order   Uvalde County Underground Wate
+  11 Navarro              729    22%  own order   NONE
+  12 Denton               707    24%  own order   North Texas Groundwater Conser
+  13 Tom Green            694    26%  own order   NONE
+  14 Jones                690    27%  own order   NONE
+  15 Angelina             688    29%  30 TAC only Pineywoods Groundwater Conserv
+  16 Wharton              683    30%  own order   Coastal Bend Groundwater Conse
+  17 Bastrop              676    32%  own order   Lost Pines Groundwater Conserv
+  18 Erath                651    33%  own order   Middle Trinity Groundwater Con
+  19 Bowie                643    34%  own order   NONE
+  20 Brazos               633    36%  own order   Brazos Valley Groundwater Cons
+  21 Gaines               629    37%  own order   Llano Estacado Underground Wat
+  22 Upshur               625    38%  own order   NONE
+  23 Walker               618    40%  own order   Bluebonnet Groundwater Conserv
+  24 Fannin               591    41%  own order   Red River Groundwater Conserva
+  25 Hill                 584    42%  own order   Prairielands Groundwater Conse
+  26 Jasper               582    44%  30 TAC only Southeast Texas Groundwater Co
+  27 Coryell              568    45%  own order   Middle Trinity Groundwater Con
+  28 Lubbock              566    46%  own order   High Plains Underground Water 
+  29 Bee                  562    47%  own order   Bee Groundwater Conservation D
+  30 Jefferson            560    49%  own order   NONE
+  31 Nueces               555    50%  own order   Corpus Christi Aquifer Storage
+  32 Cooke                544    51%  own order   North Texas Groundwater Conser
+  33 Cass                 522    52%  own order   NONE
+  34 Wichita              520    53%  own order   NONE
+  35 Gregg                505    54%  own order   NONE
+  36 Austin               503    55%  own order   Bluebonnet Groundwater Conserv
+  37 Falls                496    56%  own order   NONE
+  38 Polk                 491    58%  own order   Lower  Trinity Groundwater Con
+  39 Midland              487    59%  own order   NONE
+  40 Starr                483    60%  30 TAC only Starr County Groundwater Conse
 
-There is no bulk source for the NUMBER. Municode carries 337 Texas clients and zero counties; American Legal and eCode360 refuse automated access; county domains rot and search returns superseded editions. This is document research, and the only lever is order.
-
-There **is** a bulk source for a narrower question: whether a county has any local septic instrument at all. 30 TAC 285.10 makes a county an OSSF *authorized agent* only after TCEQ approves its order, and TCEQ publishes the register. Of the counties below, **161** hold their own approved order and **57** do not.
-
-Read the column carefully, because the two values do not carry equal weight. **30 TAC only** settles the septic question: no local instrument exists, so 285.4's half-acre and one-acre figures are the operative law, and the only way left to raise a lot-size floor there is the county's ch. 232 subdivision regulations. **Own order** settles nothing — TCEQ publishes a model order precisely so a county can adopt Chapter 285 verbatim, and most do. It marks a county where a stricter rule *can* live, not one where it does.
-
-Parker is the caution. Parker is an authorized agent, but its one-acre floor is written in its **subdivision regulations**, not its septic order — so agent status did not even predict which document to read, only that a deviation was plausible.
-
-> **Name collisions cost more than a wasted search.** Harris, Cherokee, Cameron, Montgomery and Jasper are all also counties in Georgia, North Carolina or elsewhere, and general search puts those results first — Cherokee County GA even publishes an OSSF lot-size table that looks exactly like what this queue wants. Confirm the host is a Texas county domain before reading a number off a page.
-
-| # | county | leads | cumulative | septic rule can come from | groundwater district |
-|--:|---|--:|--:|---|---|
-| 1 | Brazoria **[blocked]** | 1,294 | 3% | own order | Brazoria County Groundwater Conservation District |
-| 2 | Kerr **[blocked]** | 1,245 | 5% | own order | Headwaters Groundwater Conservation District |
-| 3 | Cherokee **[blocked]** | 1,085 | 8% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 4 | Harrison **[blocked]** | 1,036 | 10% | own order | NONE |
-| 5 | Henderson **[blocked]** | 875 | 12% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 6 | Hunt **[blocked]** | 869 | 14% | own order | NONE |
-| 7 | Hardin **[blocked]** | 849 | 16% | **30 TAC only** | Southeast Texas Groundwater Conservation District |
-| 8 | Kaufman | 812 | 17% | own order | NONE |
-| 9 | Webb | 811 | 19% | own order | NONE |
-| 10 | Lamar | 766 | 21% | own order | NONE |
-| 11 | Uvalde | 758 | 22% | own order | Uvalde County Underground Water Conservation District |
-| 12 | Navarro | 729 | 24% | own order | NONE |
-| 13 | Denton | 707 | 25% | own order | North Texas Groundwater Conservation District |
-| 14 | Tom Green | 694 | 27% | own order | NONE |
-| 15 | Jones | 690 | 28% | own order | NONE |
-| 16 | Angelina | 688 | 30% | **30 TAC only** | Pineywoods Groundwater Conservation District |
-| 17 | Wharton | 683 | 31% | own order | Coastal Bend Groundwater Conservation District |
-| 18 | Bastrop | 676 | 33% | own order | Lost Pines Groundwater Conservation District |
-| 19 | Erath | 651 | 34% | own order | Middle Trinity Groundwater Conservation District |
-| 20 | Bowie | 643 | 35% | own order | NONE |
-| 21 | Brazos | 633 | 37% | own order | Brazos Valley Groundwater Conservation District |
-| 22 | Gaines | 629 | 38% | own order | Llano Estacado Underground Water Conservation District |
-| 23 | Upshur | 625 | 40% | own order | NONE |
-| 24 | Walker | 618 | 41% | own order | Bluebonnet Groundwater Conservation District |
-| 25 | Fannin | 591 | 42% | own order | Red River Groundwater Conservation District |
-| 26 | Hill | 584 | 43% | own order | Prairielands Groundwater Conservation District |
-| 27 | Jasper | 582 | 45% | **30 TAC only** | Southeast Texas Groundwater Conservation District |
-| 28 | Coryell | 568 | 46% | own order | Middle Trinity Groundwater Conservation District |
-| 29 | Lubbock | 566 | 47% | own order | High Plains Underground Water Conservation District No. 1 |
-| 30 | Bee | 562 | 48% | own order | Bee Groundwater Conservation District |
-| 31 | Jefferson | 560 | 49% | own order | NONE |
-| 32 | Nueces | 555 | 51% | own order | Corpus Christi Aquifer Storage & Recovery Conservation District |
-| 33 | Cooke | 544 | 52% | own order | North Texas Groundwater Conservation District |
-| 34 | Cass | 522 | 53% | own order | NONE |
-| 35 | Wichita | 520 | 54% | own order | NONE |
-| 36 | Gregg | 505 | 55% | own order | NONE |
-| 37 | Austin | 503 | 56% | own order | Bluebonnet Groundwater Conservation District |
-| 38 | Falls | 496 | 57% | own order | NONE |
-| 39 | Polk | 491 | 58% | own order | Lower  Trinity Groundwater Conservation District |
-| 40 | Midland | 487 | 59% | own order | NONE |
-
-## Blocked — need a normal browser
-
-**5 of these have an archived copy.** The Wayback availability API answers from here but its content endpoint returns 403, so the snapshot URLs are recorded rather than read — open them in a browser and the document is right there, no hunting.
-
-- **Bell-Clearwater** (992 leads) — Bell County's OSSF local order delegates every well-water subdivision's lot minimum to Clearwater UWCD, and Clearwater's District Rules cannot be fetched from this environment: staging.cuwcd.org returns 409 for CUWCD-DistrictRules.pdf and cuwcd.org/pdf/ 404s. Bell is ENCODED at the delegation clause's own floor (285.4's one acre) — this is not a blocked county, it is a blocked NUMBER inside a scored one. _Next:_ fetch the District Rules from cuwcd.org with a normal browser, or call the district at 254-933-0120 and ask for the minimum lot size for a subdivision on individual wells
-- **Brazoria** (1,294 leads) — brazoriacountytx.gov returns 403 to every tool and every path tried — plain fetch, browser user-agent, WebFetch, /home/showdocument?id=, /home/showpublisheddocument?id=, and the department pages themselves. This is a WAF refusing the datacenter range, not a missing document; the site is live and search indexes it fine. _Next:_ open brazoriacountytx.gov/departments/engineering/development from a normal browser and pull the Subdivision Regulations and the Small Subdivision policy; or call Engineering at 979-864-1265 / Environmental Health at 979-864-1600. If the county turns out to add nothing to 285.4, encode it the way Cameron and Harris are encoded
-- **Cherokee** (1,085 leads) — Cherokee County publishes no regulations online at all — co.cherokee.tx.us is a legacy OpenCMS site whose entire document library is one ROW-dig application form, and the health department's own site (cctxphd.org) is a 719-byte stub. cherokeecountytx.gov does not resolve. _Next:_ request the OSSF order and any subdivision regulations from the County Clerk in Rusk (903-683-5478) or Cherokee County Public Health, 1502 S Bolton St, Jacksonville (903-586-6191). TCEQ Region 05 Tyler holds the approved order on file
-  - _Archived copy:_ http://web.archive.org/web/20260601162353/http://www.co.cherokee.tx.us/ips/cms/index.html — only the site index was ever archived, which matches the finding that Cherokee publishes no regulations at all — the archive has nothing to offer here
-- **Grayson-RedRiver** (774 leads) — Red River GCD covers Grayson and Fannin and its site is unreachable from this environment — redrivergcd.org resets the connection, and the older redrivergcd.org/district-information.html does not respond. Only a 2017 management plan is mirrored at TWDB, which is not a rules document. Grayson is ENCODED at its county figure (1.0/1.0); this is a blocked NUMBER inside a scored county, like Bell-Clearwater. _Next:_ fetch the District Rules from redrivergcd.org with a normal browser, or call the district at 903-786-3340 (5100 Airport Drive, Denison) and ask whether a minimum tract size applies to a new domestic well
-- **Hardin** (849 leads) — the 2024 Hardin County Subdivision Manual is indexed at co.hardin.tx.us/upload/page/3714/HARDIN COUNTY SUBDIVISION MANUAL 2024-2.pdf and 404s to every form tried; the county's own /page/Subdivisions exposes no link to it, and the hardincountytx.gov mirror resets the connection. _Next:_ find the Subdivision Manual's live path from a normal browser, or ask Hardin County Development / the County Judge in Kountze. If the Manual sets no lot-area minimum, Hardin encodes at 0.5/1.0 with the TCEQ register as the septic-side citation — the Taylor and Van Zandt shape, but stronger, because those two DO have local orders that were never read
-  - _Archived copy:_ http://web.archive.org/web/20241201122225/https://www.co.hardin.tx.us/upload/page/3714/HARDIN%20COUNTY%20SUBDIVISION%20MANUAL%202024-2.pdf — captured 2024-12-01, the 2024 Subdivision Manual itself. With Hardin already established as a non-agent county (no local OSSF order), this one snapshot would close the county
-- **Harrison** (1,036 leads) — harrisoncountytexas.gov links its own Subdivision Regulations at /upload/page/11907/SubdivisionRegulations.pdf, which returns 404 — the page advertises a document the site no longer serves. Nothing else on the county site carries a lot-size rule; the only other PDF is an HCEH application form. _Next:_ ask Harrison County Environmental Health (200 W. Houston St, Marshall) or the County Engineer for the current Land Development / Subdivision Regulations. Harrison is a TCEQ authorized agent, so an OSSF order exists too
-  - _Archived copy:_ http://web.archive.org/web/20250421224428/https://www.harrisoncountytexas.gov/upload/page/11907/SubdivisionRegulations.pdf — captured 2025-04-21, i.e. AFTER the county's own link started 404ing — this is very likely the document the site still advertises
-- **Henderson** (875 leads) — henderson-county.com serves 'RULES AND REGULATIONS FOR NEW SUBDIVISIONS IN HENDERSON COUNTY, TEXAS' at /home/showpublisheddocument/8696/636670070988770000, which is indexed by search but returns 404 to every fetch tried (plain, browser user-agent, and both shortened forms). The site's own pages expose no crawlable link to it. _Next:_ open the showpublisheddocument URL in a normal browser, or ask Henderson County Environmental Health / the County Judge's office in Athens. Henderson is a TCEQ authorized agent, so an OSSF order exists too; its district is Neches & Trinity Valleys GCD, which also covers Cherokee and is worth reading once for both
-  - _Archived copy:_ http://web.archive.org/web/20260415043257/https://www.henderson-county.com/home/showpublisheddocument/8696/636670070988770000 — the exact document, captured 2026-04-15 — the most recent snapshot of any of these
-- **Hunt** (869 leads) — huntcounty.net has retired the /upload/page/8881/ and /upload/page/10268/ directories that held 'Hunt County Subdivision Regulations' and 'Hunt County Subdivision and Land Development Regulations Adopted' — both 404 now, while /upload/page/0118/ (septic forms) still serves. The county's own pages expose no crawlable link to the regulations, and /page/hunt.Subdivision returns 403. _Next:_ ask Hunt County Permits/Development at 2500 Lee Street Room 107, Greenville, for the current Subdivision and Land Development Regulations, or find the new upload path from a normal browser. Hunt is a TCEQ authorized agent; no groundwater district covers it
-  - _Archived copy:_ http://web.archive.org/web/20201002002542/http://www.huntcounty.net/upload/page/8881/docs/Subdivision%20Regulations.pdf — captured 2020-10-02, so it predates the 'one (1) acre of useable surface area' quote the current index carries; read it for the structure and confirm the figure against a live copy
-- **Kerr** (1,245 leads) — co.kerr.tx.us no longer resolves; the current regulations (adopted 2022-11-28, effective 2023-01-01) live on legacy.co.kerr.tx.us which returns 503. _Next:_ fetch 2023-02-13_Subdivision_Regulations_2022-11-28.pdf from a normal browser
-
-_...and 178 more, holding 18,994 leads._
+10 county(ies) whose primary document this environment cannot reach — they need a normal browser:
+  Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis
+  Brazoria         1,294 leads  brazoriacountytx.gov returns 403 to every tool and every path trie
+  Cherokee         1,085 leads  Cherokee County publishes no regulations online at all — co.cherok
+                          archived: http://web.archive.org/web/20260601162353/http://www.co.cherokee.tx.us/ips/cms/index.htm
+  Grayson-RedRiver   774 leads  Red River GCD covers Grayson and Fannin and its site is unreachabl
+  Hardin             849 leads  the 2024 Hardin County Subdivision Manual is indexed at co.hardin.
+                          archived: http://web.archive.org/web/20241201122225/https://www.co.hardin.tx.us/upload/page/3714/H
+  Harrison         1,036 leads  harrisoncountytexas.gov links its own Subdivision Regulations at /
+                          archived: http://web.archive.org/web/20250421224428/https://www.harrisoncountytexas.gov/upload/pag
+  Henderson          875 leads  henderson-county.com serves 'RULES AND REGULATIONS FOR NEW SUBDIVI
+                          archived: http://web.archive.org/web/20260415043257/https://www.henderson-county.com/home/showpubl
+  Hunt               869 leads  huntcounty.net has retired the /upload/page/8881/ and /upload/page
+                          archived: http://web.archive.org/web/20201002002542/http://www.huntcounty.net/upload/page/8881/doc
+  Kaufman-TRWD       812 leads  TRWD's OSSF order text is not reachable from trwd.com: site search
+                          archived: http://web.archive.org/web/20190821072438/https://www.trwd.com/permits/
+  Kerr             1,245 leads  co.kerr.tx.us no longer resolves; the current regulations (adopted

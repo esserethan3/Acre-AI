@@ -114,6 +114,17 @@ _BASIS_TEXT = {
                                   "and road-widening easements and of creek "
                                   "beds and bodies of water; this count divides "
                                   "gross acreage, so it runs high",
+    # The one net basis this platform already half-models. Denton nets the
+    # SFHA out of its acre, and yield_bound has netted the flood share out of
+    # the divisor since the Burnet 218-acre lead was found advertising 217 lots
+    # where 115 fit. So only the easement half of Denton's netting is missing,
+    # and saying "runs high" without that distinction would understate how good
+    # the number actually is.
+    "net_of_easements_and_floodplain": "county measures this acre net of rights "
+                                       "of way and of drainage and floodplain "
+                                       "easements; the flood share IS netted out "
+                                       "of this count, the easements are not, so "
+                                       "it runs slightly high",
 }
 
 

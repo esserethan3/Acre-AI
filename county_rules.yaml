@@ -6278,6 +6278,150 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-30"
 
+# ------------------------------------------------------------------ DENTON ----
+# 707 leads. The first net-measured county whose netting this platform ALREADY
+# performs half of — Denton nets the SFHA out of its acre, and so does the
+# engine's divisor.
+- fips: "48121"
+  name: Denton
+  trerc_region: 4
+  primary_aquifers: [Trinity, "Woodbine"]
+  etj_cities: [Denton, Lewisville, Flower Mound, Argyle, Sanger, Aubrey, Pilot Point,
+               "Little Elm", "Krum", "Ponder", "Justin", "Roanoke", "Northlake",
+               "Providence Village", "Cross Roads"]
+
+  # Denton County Subdivision Rules and Regulations, revised by Commissioners
+  # Court 2009-07-28. Three passages carry the lot rule and they agree on the
+  # number while wording the netting three ways:
+  #
+  #   Layout Requirements C.2 — "For lots with on-site septic systems, minimum
+  #   lot size shall be 1.0 acres net. Net acreage is defined as the total
+  #   acreage minus any area included in drainage easements or floodplain
+  #   easements."
+  #
+  #   Preliminary Plat — "All lots shall be one acre minimum, net of all
+  #   easements for streets or roads and flood hazards areas."
+  #
+  #   Final plat — "All lots shall be one (1) acre minimum net of all
+  #   right-of-way and SFHA."
+  #
+  # Union of the three: rights of way and street/road easements, drainage
+  # easements, floodplain easements, and the SFHA itself. No water axis, so
+  # the figure binds both strategies and the state's 0.5 ac yields.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.dentoncounty.gov/DocumentCenter/View/1567/Subdivision-Rules-and-Regulations-PDF"
+          as_of: "2026-08-30"
+          note: >
+            Layout Requirements C.2, and twice more in the plat content
+            sections. Double 285.4(a)(1)(A), and nothing qualifies it by water
+            source, so connecting to a public supply buys no acreage here —
+            the Parker / Fort Bend / Navarro shape, stated on every lead.
+
+            The county publishes this document at TWO DocumentCenter ids
+            (View/1567 and view/1474, 169 and 171 pages). Both were fetched and
+            both are the same July 2009 edition with identical lot-size text,
+            so this is duplication and not the superseded-edition trap that
+            Kerr, Montgomery and Grayson each set. Worth checking anyway: a
+            county serving two copies is a county that can serve two vintages.
+
+            Archived: sources/denton/subdivision-rules-and-regulations-2009-07-28.pdf
+            sha256 0d606e2e6b785c6cc3ede28f86387c4fc785d9a2e7ee4044b5267aa6fcef6d15
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.dentoncounty.gov/DocumentCenter/View/1567/Subdivision-Rules-and-Regulations-PDF"
+          as_of: "2026-08-30"
+          note: >
+            Same unqualified one net acre. Equals 285.4(a)(1)(B) in number and
+            beats it in substance, because the state acre is gross.
+
+            THE DISTRICT DOES NOT RAISE IT, and this was checked rather than
+            assumed — the Parker rule. North Texas GCD covers Collin, Cooke and
+            Denton, and its exemption is CAPACITY-based: wells under 17.36 gpm
+            are exempt and the District requires no minimum tract size for the
+            exemption. That finding was established while reading Collin and is
+            recorded there in full; it applies unchanged here.
+
+            The contrast is the point. Denton's neighbours are governed by
+            districts that DO set a floor — Upper Trinity's two acres over
+            Parker, Wise, Montague and Hood, Prairielands' two over Ellis, Hill
+            and Somervell — and a Denton lead sitting a county line away from a
+            Parker lead has half the well floor for reasons found nowhere in
+            either county's own regulations.
+
+  platting:
+    regulations_url: "https://www.dentoncounty.gov/704/Subdivision-Rules-Regulations"
+    document_title: "Denton County Subdivision Rules and Regulations (rev. 2009-07-28)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        Sixty feet of frontage per lot and a thirty-foot setback — a fifth of
+        Navarro's 150 ft, and not a binding constraint on a one-acre lot at any
+        plausible shape. Recorded so the contrast is on the record rather than
+        rediscovered.
+      - >
+        The ten-acre exemption survives as a "Large Lots Exclusion" and again
+        as a Ten Acre Minor Plat where no improvements are required. Denton is
+        not one of the four counties that abolished it.
+      - >
+        Lot size must ALSO satisfy Denton County Environmental Health: lots
+        "shall be sufficiently large to accommodate adequate drainage fields
+        and to meet the standards set forth by the Denton County Environmental
+        Health". So the acre is a floor that the health department can raise on
+        a soil finding, the same subordination Victoria writes explicitly.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NINTH NET-MEASURED COUNTY, AND THE FIRST HALF-MODELLED ONE. Denton nets
+        the SFHA out of its acre; yield_bound has netted the flood share out of
+        its divisor since a 218-acre Burnet lead at 47% SFHA was found
+        advertising 217 lots where 115 fit. So on Denton the two nettings
+        coincide and only the EASEMENT half is missing — a materially smaller
+        gap than the eight counties before it, and the popup says so in those
+        words rather than the generic "runs high".
+
+        What remains unmeasured is rights of way, street and road easements,
+        and drainage easements outside the SFHA. On platted DFW-fringe tracts
+        that is real but bounded; on a raw quarter-section it is small.
+      - >
+        THE REGULATIONS ARE SEVENTEEN YEARS OLD. July 2009 is what the county's
+        own Subdivision Rules & Regulations page serves today, and a site
+        search for amendments returns only the two copies of the same document
+        — but Denton has been among the fastest-growing counties in the country
+        across that entire span, and an unamended 2009 text in a county that
+        added several hundred thousand people is a claim worth one phone call
+        to Development Services rather than more searching.
+      - >
+        Six municipal authorized agents sit inside this county (Denton, Fort
+        Worth, Flower Mound, Argyle, Little Elm and others), each permitting
+        within its own limits while the county holds "unincorporated County
+        only". That is a clean split with no overlapping band — unlike Kaufman
+        and Navarro, where TRWD holds a 2,000 ft ring around a reservoir — so
+        no lead here answers to an agent this platform has not identified.
+    ready_to_score: true
+    verified_on: "2026-08-30"
+
+
 
 
 

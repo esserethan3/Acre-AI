@@ -988,6 +988,18 @@ _eaw = lead_feature({**_t, "floor_measured_on": "net_of_easements_and_water"}, 1
 check("creek beds" in _eaw["yield_basis"] and "runs high" in _eaw["yield_basis"],
       "Navarro's basis names creek beds, which no other county in the set "
       "excludes by name")
+# Denton is the one net county the engine already half-models: yield_bound
+# nets the flood share out of the divisor, and Denton nets the SFHA out of its
+# acre. Its basis line has to say which half is covered, or a good number reads
+# as badly as the ones that are not covered at all.
+_efp = lead_feature({**_t, "floor_measured_on": "net_of_easements_and_floodplain"}, 1)["properties"]
+check("flood share IS netted out" in _efp["yield_basis"]
+      and "slightly high" in _efp["yield_basis"],
+      "Denton's basis says the flood half is already modelled and only the "
+      "easements are not — 'runs high' alone would undersell a better number")
+check(len({_efp["yield_basis"], _eaw["yield_basis"], _uos["yield_basis"],
+           _net["yield_basis"], _dev["yield_basis"]}) == 5,
+      "...and all five net bases stay distinct")
 check(len({_eaw["yield_basis"], _uos["yield_basis"], _net["yield_basis"],
            _dev["yield_basis"]}) == 4,
       "...and all four net bases stay distinct — the popup prints these words, "

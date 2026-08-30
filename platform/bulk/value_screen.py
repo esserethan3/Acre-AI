@@ -304,6 +304,7 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             # inside a floodplain long after the flood pass had measured it.
             _yb = yield_bound(spec, cty, p)
             lots = _yb["underwritable_lots"]
+            cty_floor_unknown = _yb.get("county_floor_ac") is None
             # Every bulk-scored parcel is built as individual_well because
             # nothing in the data says which lots are on a public supply. That
             # is conservative, not correct, and it silently cost Hidalgo every
@@ -321,12 +322,31 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             # sub-minimum and rides on grandfathering (pre-order plats: 1988
             # in Llano/Burnet, 9/27/1999 in Williamson, per-county elsewhere).
             # Burying both under "n/a" hid half the list.
+            # THE STATE FLOOR IS KNOWN EVEN WHERE THE COUNTY IS NOT, and for
+            # 216 provisional counties this was being thrown away. 30 TAC
+            # 285.4(a)(1) binds every OSSF lot in Texas at 0.5 ac on a public
+            # supply and 1.0 on a well, and 285.40(c)(1) raises it to a full
+            # acre anywhere on the Edwards recharge zone regardless of water
+            # source. A county may go STRICTER and never looser, so
+            # ceiling_lots is a real upper bound, not a guess — and "unknown"
+            # was reporting nothing where an enforceable bound existed. Uvalde
+            # is the case that made it obvious: 163 of its 758 targets sit on
+            # the recharge zone, where the one-acre answer comes from state law
+            # alone and needs no county document at all.
+            #
+            # It stays a BOUND. by_right_lots keeps meaning "by right under the
+            # county rule" and stays None here; the ceiling rides in its own
+            # field under its own play so nothing downstream can mistake the
+            # two, and the map says the county can only take the number down.
+            ceiling = _yb.get("ceiling_lots")
             if (lots or 0) >= 2:
                 play = "subdivide"
             elif min_lot and acres >= min_lot:
                 play = "conforming_lot"
             elif min_lot:
                 play = "sub_minimum_lot"
+            elif cty_floor_unknown and (ceiling or 0) >= 2:
+                play = "ceiling_only"
             else:
                 play = "unknown"
             # Hill Country ag/wildlife schedules run roughly $100-2,500/ac.
@@ -341,6 +361,12 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "land_value": r.get("parcel.land_value") or r.get("_mkt_value"),
                 "discount_vs_hood": f"{(1 - ratio):.0%}",
                 "by_right_lots": lots, "assessed_basis_per_lot": basis_lot,
+                # Upper bound from state law where the county is unread. Both
+                # fields are None once the county IS read — the bound has been
+                # replaced by the rule and repeating it would only invite the
+                # optimistic number to be quoted.
+                "ceiling_lots": ceiling if play == "ceiling_only" else None,
+                "state_floor_ac": _yb.get("state_floor_ac") if play == "ceiling_only" else None,
                 "public_water_lots": alt_lots, "public_water_min_ac": alt_ac,
                 # The county's acre is net of roads/easements in some counties
                 # and this lot count divides gross. Carried so the map says so.
@@ -435,6 +461,9 @@ def report(res: dict, top: int = 10) -> None:
             lots = "conforming homesite (cannot split under density rule)"
         elif t.get("play") == "sub_minimum_lot":
             lots = "sub-minimum lot — grandfathered only if platted pre-order"
+        elif t.get("play") == "ceiling_only":
+            lots = (f"at most {t['ceiling_lots']} lots on the state floor "
+                    f"({t['state_floor_ac']} ac) — county unread, can only be stricter")
         else:
             lots = "yield unknown (county floor unverified)"
         oos = " · out-of-state" if t.get("out_of_state") else ""

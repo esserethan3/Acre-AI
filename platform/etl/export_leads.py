@@ -35,6 +35,12 @@ PLAY_LABEL = {
     "subdivide": "subdivide by right",
     "conforming_lot": "conforming homesite (cannot split)",
     "sub_minimum_lot": "sub-minimum lot — needs grandfathering",
+    # Distinct from "unknown" on purpose. The county rule is still unread, but
+    # 30 TAC 285.4 (and 285.40(c)(1) on the Edwards recharge zone) is not, and
+    # a county can only go stricter than the state — so this is a ceiling, not
+    # an absence. Labelling it "yield unverified" alongside the tracts where
+    # nothing at all is known threw away an enforceable bound on 216 counties.
+    "ceiling_only": "state-floor ceiling — county unread",
     "unknown": "yield unverified",
 }
 
@@ -112,6 +118,28 @@ def _basis_note(basis: str | None) -> str | None:
     return _BASIS_TEXT.get(basis or "gross")
 
 
+def _ceiling_note(t: dict) -> str | None:
+    """The state-floor upper bound, or None where a county rule was read.
+
+    None here means the bound has been SUPERSEDED by an actual rule, not that
+    no bound exists — every OSSF lot in Texas has one. Reprinting the
+    optimistic number beside the real one only invites the optimistic number
+    to be the one quoted.
+    """
+    n, ac = t.get("ceiling_lots"), t.get("state_floor_ac")
+    if n is None or ac is None:
+        return None
+    # Guarded twice on purpose. The screen only fills these fields where the
+    # county floor is unknown, but the render layer refuses to print a ceiling
+    # beside a real lot count on its own account — a producer bug should not be
+    # able to put two competing yields on one popup.
+    if t.get("by_right_lots") is not None:
+        return None
+    return (f"at most {n} lots — 30 TAC 285.4 alone at {ac:g} ac/lot. "
+            f"This county's own rule has not been read and can only be "
+            f"stricter, never looser, so treat this as a ceiling")
+
+
 def feature(t: dict, rank: int, vet: dict | None = None,
             refine: dict | None = None) -> dict | None:
     """One lead as a map feature. Pure; unit-tested in test_etl."""
@@ -148,6 +176,11 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # un-sewered shall contain a minimum of 1 acre", no water qualifier)
         # gives the buyer nothing for connecting to a main. Say that.
         "if_public_water": _public_water_note(t),
+        # The state-law upper bound, where the county has not been read. Its
+        # own row and its own words: "at most" and "can only be stricter", so
+        # nobody underwrites off it. `lots` above stays None on these rows —
+        # that field means the county rule's answer, and it does not have one.
+        "ceiling": _ceiling_note(t),
         # THE COUNTY'S ACRE IS NOT ALWAYS THE DEED'S ACRE. Parker excludes
         # streams, ponds and slopes over 15%; Fort Bend excludes easements and
         # roads; Collin excludes rights of way, private roadway easements,

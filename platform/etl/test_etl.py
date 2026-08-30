@@ -959,6 +959,13 @@ _dev = lead_feature({**_t, "floor_measured_on": "net_developable"}, 1)["properti
 check("steep ground" in _dev["yield_basis"],
       "...and net_developable names what IT excludes, since the exclusions "
       "differ by county and so does how much land they cost")
+_uos = lead_feature({**_t, "floor_measured_on": "net_useable_open_space"}, 1)["properties"]
+check("pond" in _uos["yield_basis"] and "runs high" in _uos["yield_basis"],
+      "Kaufman's basis names the ponds, because a pond is a physical exclusion "
+      "the two easement-shaped bases do not cover")
+check(_uos["yield_basis"] != _net["yield_basis"] != _dev["yield_basis"],
+      "...and the three net bases stay distinct — collapsing them would print "
+      "the wrong exclusions on the county whose acre shrinks the most")
 check("yield_basis" not in lead_feature({**_t, "floor_measured_on": "gross"}, 1)["properties"]
       and "yield_basis" not in lead_feature(_t, 1)["properties"],
       "a gross-measured county gets NO row at all — annotating every parcel "

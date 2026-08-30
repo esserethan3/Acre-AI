@@ -90,6 +90,15 @@ _BASIS_TEXT = {
                        "runs high",
     "net_of_floodplain": "county measures this acre outside the floodplain; "
                          "flood share is netted out where measured",
+    # Kaufman's exclusion set fits neither of the two above: it takes rights of
+    # way, driveways, turnarounds and EVERY easement (net_of_easements), and
+    # also every pond "regardless of if they are or are not within a drainage
+    # easement" (net_developable), while expressly COUNTING floodplain, which
+    # both of the others net out. Folding it into either key would have named
+    # the wrong exclusions on the one row where the overstatement is largest.
+    "net_useable_open_space": "county measures this acre as USEABLE open space "
+                              "— net of roads, easements and every pond; this "
+                              "count divides gross acreage, so it runs high",
 }
 
 

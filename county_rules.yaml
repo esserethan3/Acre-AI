@@ -5766,6 +5766,187 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# -------------------------------------------------------------- KAUFMAN -----
+# 812 leads. The strictest useable-area definition read in this county set, and
+# the widest well/public-water spread: 2.0 vs 1.0, both measured on net land.
+- fips: "48257"
+  name: Kaufman
+  trerc_region: 4
+  primary_aquifers: [Trinity, "Woodbine", "Nacatoch"]
+  etj_cities: [Kaufman, Terrell, Forney, Kemp, Crandall, Mabank, Scurry, Talty,
+               Combine, "Post Oak Bend City", "Oak Ridge", "Cottonwood"]
+
+  # Kaufman County Subdivision and Land Development Regulations, approved
+  # 12/23/2019, revised 08/11/2020, served as "...-12-2025". Two sections carry
+  # lot area and they are not written to the same specificity:
+  #
+  #   Sec. 5.06 (Lots): "Per TAC Title 30, Chapter 285, all lots or
+  #   tracts in any new Subdivision using On-Site Sewage Facilities (OSSF) shall
+  #   be a minimum of one (1) net acre (or useable open space)" — no water axis.
+  #
+  #   Sec. 9.04 (on-site sewage facilities): public water supply + OSSF = one
+  #   acre USEABLE surface; "served by individual water systems" = two acres
+  #   USEABLE surface.
+  #
+  # 9.04 governs OSSF and carries the water axis, so it binds; 5.06's single
+  # acre is the floor below which no OSSF is permitted at all, which is exactly
+  # how 9.04 restates it ("smaller than one (1) acre shall not be allowed").
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_useable_open_space
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdivision-and-Land-Development-Regulations-12-2025"
+          as_of: "2026-08-30"
+          note: >
+            Sec. 9.04 (On-Site Sewage Facilities), General Provisions:
+            "Platted or unplatted subdivisions of land served by a
+            public water supply, but utilizing on-site sewage facility methods
+            for sewage disposal, platted or subdivided after the effective date
+            of the original order (effective January 1, 1988) shall provide for
+            individual lots having a USEABLE surface area of at least one (1)
+            acre."
+
+            TWICE 30 TAC 285.4(a)(1)(A)'s half acre, and on less land per acre.
+            The state's 0.5 ac is gross; Kaufman's 1.0 ac is useable.
+
+            The 1988 date is a grandfather line, not a sunset: lots recorded
+            before it may still be permitted below an acre, but only on a
+            Registered Professional Engineer's or Sanitarian's investigation
+            that the system will not threaten a water supply or create a
+            nuisance. Nothing in this platform's inventory is a pre-1988
+            recorded small lot, so the exception is noted and not modelled.
+
+            Archived: sources/kaufman/subdivision-and-land-development-regulations-2019-12-23-rev-2020-08-11.pdf
+            sha256 2a33951fa37a1380e8a7fe5cd0bf58c32b7fe1b805be1502cb9d352adebe9f20
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_useable_open_space
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdivision-and-Land-Development-Regulations-12-2025"
+          as_of: "2026-08-30"
+          note: >
+            Sec. 9.04 General Provisions, the sentence immediately
+            following: "All new lots for
+            single family dwellings, platted or unplatted subdivisions of land,
+            served by individual water systems shall provide for the individual
+            lots having a USEABLE surface area of at least two (2) acres."
+
+            FOUR TIMES the state well floor of 285.4(a)(1)(B), and measured on
+            useable land — the widest county-over-state spread in this set.
+            Bexar's 1.5 net acres was the previous high.
+
+            "Individual water systems" is the county's term for a private well;
+            it is not defined in the definitions section, and no groundwater
+            district exists here to define it either (see below), so it is read
+            on its plain meaning: a supply serving the individual lot rather
+            than a public water system. That reading is the strict one, and the
+            strict one is the safe one for a yield floor.
+
+            KAUFMAN IS IN NO GROUNDWATER CONSERVATION DISTRICT — checked, not
+            assumed, because Parker's binding well rule lived in a district
+            document the county regulations never named. The county's own text
+            points at "the applicable groundwater conservation district or
+            districts" for the 30 TAC ch. 230 adequacy certification, which
+            reads as if one exists; TWDB district boundaries say none covers
+            Kaufman, so that certification runs to the Water Development Board
+            instead. It is a process gate on platting, not a lot-size floor.
+
+            Archived: sources/kaufman/subdivision-and-land-development-regulations-2019-12-23-rev-2020-08-11.pdf
+            sha256 2a33951fa37a1380e8a7fe5cd0bf58c32b7fe1b805be1502cb9d352adebe9f20
+
+  platting:
+    regulations_url: "https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdivision-and-Land-Development-Regulations-12-2025"
+    document_title: "Kaufman County Subdivision and Land Development Regulations (approved 2019-12-23, rev. 2020-08-11)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        USEABLE OPEN SPACE IS DEFINED TWICE AND THE TWO LISTS AGREE. Sec. 9.04:
+        "Useable open space does not include Right-of-Way, ponds, drainage
+        easements, or utility easements." Definition 176 expands it: not
+        rooftops, buildings, landscaped parking, driveways, turnarounds,
+        right-of-way or easements for streets and alleys, stock/detention/
+        retention ponds, drainage easements, or utility easements.
+
+        PONDS ARE OUT REGARDLESS OF EASEMENT: "All ponds shall not be included
+        in the useable open space for the use of On-Site Sewage Facilities
+        regardless of if they are or are not within a drainage easement." That
+        is a physical exclusion, not a legal one, and it is why this county
+        gets its own measurement basis rather than net_of_easements.
+      - >
+        FLOODPLAIN IS EXPRESSLY IN, WHICH IS THE OPPOSITE OF THE ASSUMPTION.
+        Definition 176: "Useable Open Space MAY INCLUDE recreational facilities,
+        required perimeter landscape areas, FLOODPLAIN AREAS, and decorative
+        objects." Every other net-measured county in this set nets floodplain
+        out. Kaufman counts it toward the acre and then restricts what may be
+        built on it under 30 TAC 285.31(c)(2) — area and siting are separate
+        questions here.
+      - >
+        A FLAG LOT SMALLER THAN 2 ACRES IS PROHIBITED without a Commissioners
+        Court variance (Sec. 5.06). On a well lot the 2-acre useable floor
+        already binds harder; on a public-water lot this is the stricter of the
+        two, for flag lots only. Not modelled — this platform does not know a
+        parcel's shape.
+      - >
+        The ten-acre plat exemption survives: Sec. 1.04.D reproduces TLGC
+        232.001(a)(3) verbatim, exempting a division where "all of the lots of
+        the subdivision are more than 10 acres in area" and no part is laid out
+        as a road. Kaufman is not one of the four counties that abolished it.
+        The OSSF permit, however, does not care: "All single family dwellings
+        located on a tract, REGARDLESS OF ACREAGE SIZE, requires a permit."
+      - >
+        Density over one house per acre in a manufactured-home rental
+        community, lodging development or RV park forces a TCEQ-approved
+        community wastewater package plant (Sec. 10.05). That is the point
+        where the OSSF acre stops governing and a utility does.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        SEVENTH NET-MEASURED COUNTY and this platform divides gross, after
+        Parker, Fort Bend, Collin, McLennan, Bexar and Victoria. Kaufman's
+        exclusion set is the largest of the seven — rights of way, all
+        easements, driveways, turnarounds AND every pond — so the overstatement
+        here is the worst of the seven. The popup says so on every Kaufman lead;
+        no percentage is invented.
+      - >
+        A SECOND AUTHORIZED AGENT OVERLAPS THIS COUNTY. TCEQ's register lists
+        Kaufman County as authorized agent for the unincorporated county, and
+        separately the TARRANT REGIONAL WATER DISTRICT as authorized agent
+        "w/in 2000 ft of: Cedar Creek Reservoir Flood Pool (Henderson,
+        Kaufman)". Lakefront parcels in that band are permitted by TRWD under
+        TRWD's order, not the county's, and TRWD's OSSF order text was not
+        reachable from trwd.com (search returns nothing, /permits/ and
+        /septic-systems/ both 404). Recorded in the blocked ledger.
+
+        Whether TRWD's minimum is above 2.0 useable acres is unknown. Cedar
+        Creek's Kaufman shoreline is a meaningful share of this county's
+        waterfront inventory, so this is the one gap here worth a phone call.
+      - >
+        Sec. 9.04 is the subdivision regulations' restatement of the county's
+        OSSF order; the ORDER ITSELF was not read. The county's document center
+        carries a "TCEQ Order approved February 11 2022" which postdates this
+        2019/2020 subdivision text by two years and may have moved figures the
+        subdivision regulations still quote. Same shape as the Collin problem,
+        and unresolved for the same reason: the restatement is what was read.
+    ready_to_score: true
+    verified_on: "2026-08-30"
+
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

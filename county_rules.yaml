@@ -5495,6 +5495,137 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# ---------------------------------------------------------------- DALLAS -----
+# 851 leads. Writes the state figures in its own words, and then constrains
+# density far harder through geometry than through acreage.
+- fips: "48113"
+  name: Dallas
+  trerc_region: 11
+  primary_aquifers: [Trinity, Woodbine]
+  etj_cities: [Dallas, Garland, Mesquite, Irving, Grand Prairie, Lancaster,
+               DeSoto, Seagoville, Balch Springs, Wilmer, Hutchins, Sunnyvale]
+
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.dallascounty.org/Assets/uploads/docs/duas/Subdivision-Regulations2017-Court-Order-2017-1621.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Dallas County Subdivision Regulations, updated by Commissioners
+            Court Order 2017-1621, adopted in open court 2017-12-05 (the
+            document notes the original regulations were adopted 1971-03-18):
+            "Residential lot sizing for platted or un-platted subdivisions
+            served by a public water system and using individual OSSF's for
+            sewage disposal, for a single family dwelling shall have at least
+            1/2 acre."
+
+            The county writes the 285.4 figure itself rather than citing it —
+            the Liberty construction, so a future amendment to 285.4 would not
+            move Dallas. Two other phrases carried over deliberately: "PLATTED
+            OR UN-PLATTED", which binds a division that never reaches platting
+            (Wise and Ellis use the same wording), and "FOR A SINGLE FAMILY
+            DWELLING", which makes the figure per dwelling rather than per lot
+            (Bexar's construction).
+
+            Section 5.b.(1) points lot size at "the County's OSSF Regulations",
+            and those regulations are a chapter of this same document, so the
+            chain closes inside one file.
+
+            Archived: sources/dallas/subdivision-regulations-court-order-2017-1621.pdf
+            sha256 a33e69c4cbefe15988636218c52823270e96f330f966271aebba554a92af31a7
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.dallascounty.org/Assets/uploads/docs/duas/Subdivision-Regulations2017-Court-Order-2017-1621.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same passage: "Residential lot sizing for platted or un-platted
+            subdivisions not served by a public water system and using
+            individual OSSF's for sewage disposal, for a single family dwelling
+            shall have at least 1 acre."
+
+            No groundwater conservation district covers Dallas — checked,
+            because in Parker the district held a two-acre well floor the
+            county's regulations never mentioned. Here there is none to hold
+            one, and the county figure is the whole answer.
+
+  platting:
+    regulations_url: "https://www.dallascounty.org/departments/duas/subdivisions-and-platting.php"
+    document_title: "Dallas County Subdivision Regulations (Commissioners Court Order 2017-1621, adopted 2017-12-05)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    road_frontage_min_ft:
+      value: 90
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: "https://www.dallascounty.org/Assets/uploads/docs/duas/Subdivision-Regulations2017-Court-Order-2017-1621.pdf"
+        as_of: "2026-08-29"
+        note: >
+          Section 5.a: "The minimum lot frontage shall be 90' in width along a
+          County Road unless more frontage is required by state or federal
+          regulations." Second highest in this file after Collin's hundred
+          feet — but read it with section 6.b below, because together they are
+          a harder cap than the acreage.
+    notes:
+      - >
+        NINETY FEET OF FRONTAGE AND NINETY FEET BETWEEN DRIVEWAYS IS A DENSITY
+        CAP, and it is stricter than the lot rule on any tract that is not
+        deep. Section 6.b: "the minimum residential driveway spacing is 90',
+        centerline to centerline; said spacing criteria shall be required for
+        new driveways with respect to the locations of EXISTING DRIVEWAYS OF
+        ADJACENT LOTS."
+
+        So a subdivision fronting a county road gets one lot per ninety feet
+        of frontage, full stop — and the spacing is measured against the
+        neighbours' existing driveways, not only within the development. On a
+        half-acre minimum a lot could in principle be 90 x 242 ft, so the two
+        rules only agree on a deep tract; on a shallow one the frontage
+        governs and the acre is irrelevant.
+
+        Nothing in this engine models frontage-limited density. The lot counts
+        here divide acreage and will overstate any tract whose road frontage
+        is short relative to its depth.
+      - >
+        Building setbacks are 50 ft from the right of way on principal
+        arterials and major thoroughfares, 25 ft on minor arterials, with an
+        8 ft side-yard between homes. Plat fees are $115 (5 acres or less) or
+        $250 (over 5 acres) plus $20 per lot.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        The frontage-and-driveway density cap above is the material gap, and it
+        is a geometry problem rather than a document problem: it needs each
+        parcel's road frontage length, which frontage_bulk measures for some
+        counties and not all. Where frontage is short the true lot count is
+        floor(frontage / 90), and this platform reports floor(acres / 1.0).
+      - >
+        Dallas County's unincorporated area is small and heavily surrounded by
+        city ETJs — Dallas, Garland, Mesquite, Irving, Grand Prairie and more.
+        The regulations govern "the County Unincorporated Area" and say so, but
+        which tracts fall inside a city's ETJ is unresolved here as in Harris,
+        Fort Bend and Bexar.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

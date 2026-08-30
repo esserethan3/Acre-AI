@@ -5626,6 +5626,146 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-29"
 
+# -------------------------------------------------------------- VICTORIA -----
+# 813 leads. The cleanest lot-size artifact found anywhere: an actual table,
+# with the water and wastewater axes named and the acreage in a column.
+- fips: "48469"
+  name: Victoria
+  trerc_region: 26
+  primary_aquifers: [Gulf Coast, "Chicot", "Evangeline"]
+  etj_cities: [Victoria, Bloomington, Inez, Nursery, Placedo, "McFaddin"]
+
+  # Victoria County Development Standards Manual, Table 1 - Lot Size Requirements:
+  #
+  #   Water Supply System   Wastewater Service              Minimum Lot Size (ac)
+  #   Public Well           OSSF                            0.50
+  #   Private Well          OSSF                            1.00
+  #   Public Well           TCEQ Permitted Public System    None
+  #   Private Well          TCEQ Permitted Public System    None
+  #   Public Well           TCEQ Permitted Private System   None
+  #   Private Well          TCEQ Permitted Private System   None
+  #
+  # Only the two OSSF rows are this platform's inventory. The four "None" rows
+  # are worth keeping in the comment because they show the county's logic: the
+  # acreage exists to hold a drainfield, and disappears the moment one is not
+  # needed.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.vctx.org/upload/page/0239/20181016_Final_Development_Standards_Manual.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Victoria County Development Standards Manual, effective 2018-10-15,
+            Section II (A)(1) LOT SIZE, Table 1: Public Well + OSSF = 0.50 ac.
+
+            Equals 285.4(a)(1)(A), but with two qualifiers the statute does not
+            carry. First: "The lot size shall be calculated FREE AND CLEAR OF
+            ANY EASEMENTS." Second, on conflict: "In the event of a conflict
+            between this Manual and Public Health Department OSSF regulations,
+            the Public Health Department OSSF regulations shall control the lot
+            size" — so the table is a floor the health department can raise,
+            not a ceiling.
+
+            Archived: sources/victoria/development-standards-manual-2018-10-15.pdf
+            sha256 e21d05a75bdd71d2d1f280278290a8b523a8a0475758028209a6e96725d94103
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.vctx.org/upload/page/0239/20181016_Final_Development_Standards_Manual.pdf"
+          as_of: "2026-08-29"
+          note: >
+            Same Table 1: Private Well + OSSF = 1.00 ac.
+
+            AND THE COUNTY DEFINES "PRIVATE WELL" BY THE DISTRICT'S RULEBOOK:
+            "Private wells are those wells which meet the Victoria County
+            Groundwater Conservation District definition of an EXEMPT USE
+            WELL." That reference was followed rather than assumed, because it
+            decides which row of the table a parcel lands in.
+
+            VCGCD Rules adopted 2024-10-18 define EXEMPT-USE PURPOSES as
+            domestic use, livestock or poultry watering, firefighting,
+            monitoring under 5,000 gallons a year, "or otherwise exempt under
+            Section 36.117, Water Code". The list is PURPOSE-BASED with no
+            acreage condition — domestic use is its own category, broader than
+            36.117(b)(1)'s own ten-acre-plus test, which appears only as the
+            catch-all fifth item.
+
+            So a domestic well on a one-acre Victoria lot is an exempt-use well
+            and the 1.00 ac row applies with no ambiguity. Worth having checked:
+            Evergreen and Southern Trinity both fold the ten-acre condition
+            INTO their exemptions, and had Victoria's district done the same,
+            a small-lot well would have fallen into neither row of the table.
+
+            Archived: sources/victoria/vcgcd-rules-adopted-2024-10-18.pdf
+            sha256 bb489c64e263f839060ebc7a546f9d0d3afacd8db825f468f70f0b3a4f66103b
+
+  platting:
+    regulations_url: "https://www.vctx.org/upload/page/0239/20181016_Final_Development_Standards_Manual.pdf"
+    document_title: "Victoria County Development Standards Manual (effective 2018-10-15)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        A PLAT CERTIFICATE ATTESTS TO LOT SIZE: the plat must carry a
+        certification "that all lots meet the appropriate lot size
+        requirements", so the table is enforced at recording rather than at
+        permit time.
+      - >
+        Building setbacks are 50 ft from the right of way on major highways and
+        roads and 25 ft on all other public roads, applied on each side of the
+        roadway.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        "FREE AND CLEAR OF ANY EASEMENTS" and this platform divides gross —
+        sixth county with that shape, after Parker, Fort Bend, Collin, McLennan
+        and Bexar. Direction of the error is the unsafe one and the popup says
+        so. Victoria's wording is the broadest of the six: not "roads and
+        easements" or "rights of way", just ANY easement, which on a rural
+        tract includes pipeline, transmission and drainage easements this
+        platform does not measure either.
+      - >
+        THE DISTRICT'S SPACING IS CAPACITY-SCALED, which is a shape none of the
+        other five districts read this session uses. VCGCD Rule 2.2(2): a new
+        well "shall locate the ... well in a position that is offset from the
+        boundary of the subject tracts of contiguous ownership of land by at
+        least ONE FOOT of separation PER ONE GALLON PER MINUTE of production
+        capacity", and 2.2(3) caps production at the same ratio against the
+        nearest boundary.
+
+        So the lot does not limit the well, the well limits itself against the
+        lot: a 20 gpm domestic well needs 20 ft of margin, trivial on an acre;
+        a 100 gpm well needs 100 ft, which an acre cannot give. No minimum
+        tract size and no fixed spacing distance — the constraint is a ratio,
+        and it binds capacity rather than count.
+
+        Not modelled. It matters for any play that assumes a lot can carry a
+        high-yield well, and it interacts with the health department's
+        conflict-control clause in ways nothing here evaluates.
+      - >
+        Table 1's authority is subordinate: the Public Health Department's OSSF
+        regulations control on conflict, and those were not separately located.
+        Victoria is a TCEQ authorized agent, so an order exists.
+    ready_to_score: true
+    verified_on: "2026-08-29"
+
 # =============================================================================
 # RESEARCH BACKLOG — ordered by value-per-hour of resolution
 # =============================================================================

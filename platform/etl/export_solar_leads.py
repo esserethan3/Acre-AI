@@ -41,7 +41,7 @@ sys.path.insert(0, ROOT)
 APP = os.path.join(ROOT, "platform", "app")
 
 import solarscore as ss                                            # noqa: E402
-from export_leads import merge_manifest                            # noqa: E402
+from export_leads import merge_manifest, slug                            # noqa: E402
 
 TOP_N = 300
 MIN_ACRES = 50.0        # below this it is not a project, whatever the grid says
@@ -120,7 +120,7 @@ def feature(apn: str, rec: dict, sc: dict, rank: int) -> dict | None:
 def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
                    mix: dict, geometry: str) -> dict:
     return {
-        "key": f"leads_solar_{county.lower()}",
+        "key": f"leads_solar_{slug(county)}",
         "county": county,
         "strategy": "solar_leads",
         "kind": "leads",
@@ -181,7 +181,7 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
             feats.append(f)
     if not feats:
         return None
-    dest = os.path.join(APP, f"leads_solar_{county.lower()}.geojson")
+    dest = os.path.join(APP, f"leads_solar_{slug(county)}.geojson")
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "features": feats}, fh)
     lo = min(f["properties"]["score"] for f in feats)

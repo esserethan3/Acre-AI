@@ -31,6 +31,20 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, "platform", "app")
 
+def slug(county: str) -> str:
+    """Filename/key form of a county name.
+
+    export_scored.py has done `.replace(' ', '_')` since it was written; the
+    three lead exporters did `.lower()` alone, so 27 of 253 counties — Fort
+    Bend, El Paso, Tom Green, Palo Pinto, the six San-somethings — shipped as
+    `leads_tom green.geojson` and went into leads.json under a key with a space
+    in it. The map fetches `${ds.key}.geojson`, and a literal space is not a
+    legal URL path character; browsers paper over it, static hosts and CDNs are
+    not obliged to. One convention, one place, all four exporters.
+    """
+    return county.lower().replace(" ", "_")
+
+
 PLAY_LABEL = {
     "subdivide": "subdivide by right",
     "conforming_lot": "conforming homesite (cannot split)",
@@ -120,6 +134,15 @@ _BASIS_TEXT = {
     # where 115 fit. So only the easement half of Denton's netting is missing,
     # and saying "runs high" without that distinction would understate how good
     # the number actually is.
+    # Narrower than net_of_easements, and the distinction is the whole of what
+    # Tom Green adds to state law: its floor IS 285.4's 0.5/1.0, so the only
+    # way the county is stricter is that its acre is smaller. Saying "net of
+    # roads and easements" would credit it with excluding utility and drainage
+    # easements, which it does not.
+    "net_of_roadways": "county measures this acre net of county right of way "
+                       "and of private roadway and shared-driveway easements — "
+                       "other easements still count toward it; this count "
+                       "divides gross acreage, so it runs slightly high",
     "net_of_easements_and_floodplain": "county measures this acre net of rights "
                                        "of way and of drainage and floodplain "
                                        "easements; the flood share IS netted out "
@@ -317,7 +340,7 @@ def manifest_entry(county: str, screen: dict, count: int) -> dict:
     if not verified:
         note += " County rules not yet verified — yield figures are floors, not law."
     return {
-        "key": f"leads_{county.lower()}",
+        "key": f"leads_{slug(county)}",
         "county": county,
         "strategy": "value_leads",
         "kind": "leads",
@@ -347,6 +370,15 @@ def merge_manifest(existing: list, entries: list) -> list:
     """
     merged = {e["key"]: e for e in existing}
     merged.update({e["key"]: e for e in entries})
+    # A stored key with a space in it names a file the map cannot reliably
+    # fetch, and it is always the pre-slug form of a key that now exists
+    # alongside it — so leaving it in shows the county TWICE in the dropdown,
+    # once working and once 404ing. Dropped only when the slugged twin is
+    # present, so a county not yet re-exported keeps the entry it has rather
+    # than vanishing from the product.
+    for k in [k for k in merged if " " in k]:
+        if k.replace(" ", "_") in merged:
+            del merged[k]
     # Grouped by STRATEGY, then county — not by key. Sorting on the key alone
     # buried the 109 energy datasets inside the E's of a 362-entry county list,
     # because "leads_energy_ector" sorts between "leads_edwards" and
@@ -378,7 +410,7 @@ def export(county: str) -> dict | None:
         if f:
             feats.append(f)
     fc = {"type": "FeatureCollection", "features": feats}
-    dest = os.path.join(APP, f"leads_{county.lower()}.geojson")
+    dest = os.path.join(APP, f"leads_{slug(county)}.geojson")
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump(fc, fh)
     entry = manifest_entry(county, screen, len(feats))

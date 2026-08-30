@@ -6421,6 +6421,172 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-30"
 
+# --------------------------------------------------------------- TOM GREEN ----
+# 694 leads. The state's own two numbers, restated — and then the county
+# redefines the word "Acre" underneath them, which is the only place it goes
+# beyond 285.4 and therefore the whole of what is worth knowing here.
+- fips: "48451"
+  name: Tom Green
+  trerc_region: 11
+  primary_aquifers: [Edwards-Trinity Plateau, "Lipan", "Dockum"]
+  etj_cities: ["San Angelo", "Grape Creek", "Christoval", "Wall", "Veribest",
+               "Carlsbad", "Water Valley", "Mereta"]
+
+  # Tom Green County Subdivision Regulations, adopted by Commissioners Court
+  # 2024-03-02 and footered "Amended 03/05/2024". Section XIII 1)a):
+  #
+  #   i)  "The minimum Lot area for subdivision of land which have a public
+  #       water supply shall be one-half Acre"
+  #   ii) "The minimum Lot area for subdivision of land that do not have a
+  #       public water supply shall be one acre."
+  #
+  # Those are 285.4(a)(1)(A) and (B) exactly. What is NOT the state's is the
+  # definition the numbers are measured against, Section on Definitions 6):
+  #
+  #   "Acre — A unit of area equal to 43,560 square feet:
+  #     a) When calculating the acreage of any lot the gross square footage
+  #        within the lot shall be used;
+  #     b) Any area within a private roadway easement or an easement for a
+  #        shared access driveway shall be excluded.
+  #     c) County Right-of-Way (ROW) shall be excluded in calculating the
+  #        acreage."
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_roadways
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.tomgreencountytx.gov/upload/page/0120/docs/202403SubdivRegAmend.pdf"
+          as_of: "2026-08-30"
+          note: >
+            Section XIII 1)a)i). The number is the state's; the acre is not.
+
+            NARROWER NETTING THAN ANY OTHER NET COUNTY IN THIS SET. Tom Green
+            excludes only roadway-type area — county right of way, private
+            roadway easements, shared access driveways — and says outright that
+            otherwise "the gross square footage within the lot shall be used".
+            Utility and drainage easements still count toward the acre here,
+            where Collin, Victoria, Kaufman and Navarro all exclude them. That
+            is why this gets its own basis line rather than Collin's: crediting
+            Tom Green with exclusions it does not make would misdescribe the
+            one respect in which it is stricter than 285.4.
+
+            A DRAFTING INCONSISTENCY, READ THE CONSERVATIVE WAY. Clause (i)
+            capitalises the defined term ("one-half Acre") and clause (ii) does
+            not ("one acre"). Both sit in the same subsection under the same
+            definitions, so the defined term is taken to govern both. If the
+            county instead means a plain gross acre in (ii), the well floor is
+            marginally easier than modelled here, never harder.
+
+            The document is a SCAN and was read by OCR — pdfimages to native
+            PNGs, orientation checked at psm 0, recognised at psm 3, sequential.
+            36 of 36 pages recognised with no skips. The lot-area sentences
+            above were read directly rather than pattern-matched.
+
+            Archived: sources/tom_green/subdivision-regulations-amended-2024-03-05-scan.pdf
+            sha256 3a4e3d479c66b5247c02edb439b06b75d73acb0dcaa6a8b6a7b77598607f171e
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_roadways
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.tomgreencountytx.gov/upload/page/0120/docs/202403SubdivRegAmend.pdf"
+          as_of: "2026-08-30"
+          note: >
+            Section XIII 1)a)ii), phrased as the absence of a public supply
+            rather than the presence of a well — the same test 285.4(a)(1)(B)
+            applies, and it catches a lot on a shared non-public system too.
+
+            Tom Green is in NO groundwater conservation district, checked
+            against TWDB boundaries. Nothing here can move this floor the way
+            Upper Trinity moved Parker's.
+
+  platting:
+    regulations_url: "https://www.tomgreencountytx.gov/page/env.EnvHealthHome"
+    document_title: "Tom Green County Subdivision Regulations (adopted 2024-03-02, amended 2024-03-05)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        A HARD CAP ON SUBDIVISION SIZE, WHICH NO OTHER COUNTY IN THIS SET HAS.
+        Section XIII opens: "Subdivisions will be limited to a maximum of 200
+        homes regardless of the number of Revisions of a Plat or sections
+        unless a variance is granted by the County Commissioners Court." The
+        anti-evasion clause is the substantive part — phasing or re-platting
+        does not reset the count.
+
+        NOT MODELLED, and deliberately: at one acre a lot the cap first binds
+        at 200 acres, and the largest Tom Green lead in this inventory is 90.3
+        acres. Zero of 694 leads reach it. Building a cap mechanism that fires
+        on nothing would be speculative complexity; recording it costs a
+        paragraph and is what a 400-acre lead would need.
+      - >
+        THE TEN-ACRE EXEMPTION SURVIVES BUT IS NARROWED. The division is exempt
+        only if every daughter tract exceeds ten acres AND "each Daughter Tract
+        is contiguous to a dedicated or otherwise Public Roadway" and no part
+        is laid out for public use. The frontage condition is the county's own
+        addition; Loc. Gov't Code 232.001(a)(3) does not carry it. A landlocked
+        ten-acre split that would be exempt elsewhere must plat here.
+
+        A family-transfer exemption also exists, for daughter tracts conveyed
+        within the third degree by consanguinity or affinity, one of which the
+        parent owner may retain.
+      - >
+        Frontage on a public roadway: fifty feet for a lot of one Acre or less,
+        twenty-five feet above one Acre. That is the gentlest frontage rule
+        read in this set — Navarro requires 150 ft — and does not bind a
+        half-acre lot at any plausible shape.
+      - >
+        Small platted lots have a documented cure path: the county publishes an
+        Affidavit for Multiple Small Lots, recorded to state that contiguous
+        lots sharing one OSSF "cannot be sold separately". That is 30 TAC 285.4
+        consolidation, and it runs the opposite direction from this platform's
+        product — it is how sub-minimum lots get used, not divided.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        A SEPARATE OSSF ORDER EXISTS AND WAS NOT LOCATED. The subdivision
+        regulations condition plat approval on a determination that lots "will
+        be capable of the installation of an OSSF, consistent with the OSSF
+        Regulations of Tom Green County, Texas", and the Environmental Health
+        page states plainly: "We have an OSSF ordinance that gives us the
+        authority to enforce the TCEQ rules." That ordinance is not published —
+        the department page carries only permit and affidavit forms, and the
+        site search returns no PDF for OSSF, septic or on-site sewage.
+
+        Under 30 TAC 285.10 an authorized agent's order may exceed Chapter 285
+        with written justification, so the figures above are a floor. The
+        department's own description ("We enforce the TCEQ state regulations")
+        reads like adoption rather than augmentation, but that is an inference
+        from a summary, not a reading of the order. Same shape as Collin, and
+        unresolved for the same reason.
+      - >
+        TENTH NET-MEASURED COUNTY and the least affected by it. Only roadway
+        area is excluded, so on a rural tract with no internal easements the
+        county's acre and the deed's acre are nearly the same. The gap is real
+        on tracts crossed by a shared driveway or a county road, and labelled
+        there; it is close to nil elsewhere.
+      - >
+        Tom Green is a single-agent county — TCEQ lists one authorized agent
+        for the "entire County", with no municipal or river-authority carve-out
+        of the kind found at Kaufman, Navarro and Denton. Every lead here
+        answers to the same permitting body.
+    ready_to_score: true
+    verified_on: "2026-08-30"
+
+
 
 
 

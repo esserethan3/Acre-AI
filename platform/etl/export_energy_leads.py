@@ -43,7 +43,7 @@ sys.path.insert(0, ROOT)
 APP = os.path.join(ROOT, "platform", "app")
 
 import energyscore as es                                          # noqa: E402
-from export_leads import merge_manifest                           # noqa: E402
+from export_leads import merge_manifest, slug                           # noqa: E402
 
 TOP_N = 400          # per county; product #1 averages ~320 leads a county
 MIN_SUBS = 2         # a parcel scored on one sub-score is not a ranked lead
@@ -315,7 +315,7 @@ def rank_key(sc: dict) -> float:
 def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
                    mix: dict | None = None, geometry: str | None = None) -> dict:
     return {
-        "key": f"leads_energy_{county.lower()}",
+        "key": f"leads_energy_{slug(county)}",
         "county": county,
         "strategy": "energy_leads",
         "kind": "leads",
@@ -392,7 +392,7 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
         f = feature(apn, rec, sc, i, ang)
         if f:
             feats.append(f)
-    dest = os.path.join(APP, f"leads_energy_{county.lower()}.geojson")
+    dest = os.path.join(APP, f"leads_energy_{slug(county)}.geojson")
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "features": feats}, fh)
     lo = min(f["properties"]["score"] for f in feats)

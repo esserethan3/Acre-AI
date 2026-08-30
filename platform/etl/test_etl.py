@@ -902,7 +902,8 @@ check(not _OWNER_AMBIG.search("SMITH JOHN"),
 # ---- lead exports -----------------------------------------------------------
 print()
 print("export_leads")
-from export_leads import feature as lead_feature, manifest_entry as lead_manifest
+from export_leads import (feature as lead_feature, manifest_entry as lead_manifest,
+                          slug as lead_slug)
 
 _t = {"apn": "X-1", "acres": 5.06, "value_ratio": 0.31, "area_value_pct": 0.92,
       "local_comps": 44, "vpa": 4301, "land_value": 21763, "play": "conforming_lot",
@@ -997,6 +998,40 @@ check("flood share IS netted out" in _efp["yield_basis"]
       and "slightly high" in _efp["yield_basis"],
       "Denton's basis says the flood half is already modelled and only the "
       "easements are not — 'runs high' alone would undersell a better number")
+# A LITERAL SPACE IS NOT A LEGAL URL PATH CHARACTER, and the map fetches
+# `${ds.key}.geojson`. export_scored has slugified since it was written; the
+# three lead exporters used .lower() alone, so 27 of 253 counties shipped as
+# "leads_tom green.geojson" under a manifest key with a space in it. Browsers
+# paper over that; static hosts and CDNs are not obliged to.
+check(lead_slug("Tom Green") == "tom_green" and lead_slug("Fort Bend") == "fort_bend",
+      "a two-word county slugs to one underscore-joined token, matching what "
+      "export_scored has always produced")
+check(" " not in lead_slug("Deaf Smith") and lead_slug("Llano") == "llano",
+      "...and a one-word county is unchanged, so no existing filename moves "
+      "that did not have to")
+from export_leads import merge_manifest as _mm                          # noqa: E402
+_stale = [{"key": "leads_tom green", "county": "Tom Green", "strategy": "leads"},
+          {"key": "leads_van zandt", "county": "Van Zandt", "strategy": "leads"}]
+_fresh = [{"key": "leads_tom_green", "county": "Tom Green", "strategy": "leads"}]
+_keys = {e["key"] for e in _mm(_stale, _fresh)}
+check("leads_tom green" not in _keys and "leads_tom_green" in _keys,
+      "merging a slugged entry drops its pre-slug twin — leaving both shows "
+      "the county twice in the dropdown, once working and once 404ing")
+check("leads_van zandt" in _keys,
+      "...but a space-keyed county with NO slugged twin yet is kept, so the "
+      "cleanup cannot make a county disappear from the product")
+
+check(lead_manifest("Tom Green", {}, 1)["key"] == "leads_tom_green",
+      "...and the manifest key the map fetches by is slugged too — renaming "
+      "the file alone would just move the broken link")
+
+_row = lead_feature({**_t, "floor_measured_on": "net_of_roadways"}, 1)["properties"]
+check("other easements still count" in _row["yield_basis"],
+      "Tom Green's basis says what its acre does NOT exclude — its floor is "
+      "the state's, so the narrower netting is the entire county-specific part")
+check(len({_row["yield_basis"], _efp["yield_basis"], _eaw["yield_basis"],
+           _uos["yield_basis"], _net["yield_basis"], _dev["yield_basis"]}) == 6,
+      "...and all six net bases stay distinct")
 check(len({_efp["yield_basis"], _eaw["yield_basis"], _uos["yield_basis"],
            _net["yield_basis"], _dev["yield_basis"]}) == 5,
       "...and all five net bases stay distinct")

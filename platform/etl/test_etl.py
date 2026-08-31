@@ -986,9 +986,12 @@ check("pond" in _uos["yield_basis"] and "runs high" in _uos["yield_basis"],
       "Kaufman's basis names the ponds, because a pond is a physical exclusion "
       "the two easement-shaped bases do not cover")
 _eaw = lead_feature({**_t, "floor_measured_on": "net_of_easements_and_water"}, 1)["properties"]
-check("creek beds" in _eaw["yield_basis"] and "runs high" in _eaw["yield_basis"],
-      "Navarro's basis names creek beds, which no other county in the set "
-      "excludes by name")
+check("water features" in _eaw["yield_basis"] and "roads" in _eaw["yield_basis"]
+      and "runs high" in _eaw["yield_basis"],
+      "the easements-and-water basis names its exclusion CATEGORIES, not one "
+      "county's nouns — it is shared by Navarro ('creek beds and bodies of "
+      "water') and Wharton ('ponds, or lakes'), and enumerating either "
+      "county's list put the wrong words on the other's leads")
 # Denton is the one net county the engine already half-models: yield_bound
 # nets the flood share out of the divisor, and Denton nets the SFHA out of its
 # acre. Its basis line has to say which half is covered, or a good number reads

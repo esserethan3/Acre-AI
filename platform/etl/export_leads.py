@@ -119,15 +119,20 @@ _BASIS_TEXT = {
     "net_useable_open_space": "county measures this acre as USEABLE open space "
                               "— net of roads, easements and every pond; this "
                               "count divides gross acreage, so it runs high",
-    # Navarro's exclusion set is the same SHAPE as Kaufman's — easements plus
-    # water — but a different list, and it is not called "useable open space".
-    # Kept separate rather than folded in, because the popup prints these words
-    # and putting Kaufman's term in Navarro's mouth is the kind of small
-    # inaccuracy that gets quoted back at a commissioners court.
-    "net_of_easements_and_water": "county measures this acre net of drainage "
-                                  "and road-widening easements and of creek "
-                                  "beds and bodies of water; this count divides "
-                                  "gross acreage, so it runs high",
+    # Easements plus water, which is Kaufman's SHAPE with a different list and
+    # without Kaufman's "useable open space" term — so it stays a separate key
+    # rather than borrowing words Navarro and Wharton do not use.
+    #
+    # Worded at the level of the exclusion CATEGORIES rather than one county's
+    # enumeration. It first read "drainage and road-widening easements and
+    # creek beds and bodies of water", which was Navarro's list verbatim and
+    # therefore wrong for Wharton, whose policy says "clear, free from any
+    # drainage easements, roads, ponds, or lakes". Same three categories, four
+    # different nouns; the categories are what the reader needs.
+    "net_of_easements_and_water": "county measures this acre net of roads, "
+                                  "drainage easements and water features "
+                                  "(ponds, lakes, creek beds); this count "
+                                  "divides gross acreage, so it runs high",
     # The one net basis this platform already half-models. Denton nets the
     # SFHA out of its acre, and yield_bound has netted the flood share out of
     # the divisor since the Burnet 218-acre lead was found advertising 217 lots

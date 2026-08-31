@@ -953,6 +953,46 @@ with _tf2.TemporaryDirectory() as _d:
           "and a county with NO file is named — the error a glob cannot make, "
           "and the reason Donley went missing since the statewide pull")
 
+# ---------------------------------------------------- septic classification ---
+# "The county holds no order" and "no order exists" are different claims, and
+# septic_col returned the second for both. An authorized agent need not BE the
+# county: river authorities and cities hold TCEQ-approved orders that bind the
+# same ground. Angelina found it — ANRA is the agent for the whole county and
+# its 2021 order adopts rules expressly more stringent than ch. 285 — and nine
+# counties carried the wrong cell.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from research_queue import septic_col as _sc                         # noqa: E402
+
+_aa = {
+    "McLennan": {"county_is_agent": True,
+                 "agents": [{"agent": "MCLENNAN COUNTY AUTHORIZED AGENT"}]},
+    "Angelina": {"county_is_agent": False,
+                 "agents": [{"agent": "ANGELINA AND NECHES RIVER AUTHORITY "
+                                      "AUTHORIZED AGENT"}]},
+    "Stephens": {"county_is_agent": False,
+                 "agents": [{"agent": "BRAZOS RIVER AUTHORITY AUTHORIZED "
+                                      "AGENT BILLING"}]},
+    "Nowhere":  {"county_is_agent": False, "agents": []},
+    "Broken":   {"error": "fetch failed"},
+}
+check(_sc("McLennan", _aa) == "own order",
+      "a county that is its own agent still reads 'own order'")
+check(_sc("Nowhere", _aa) == "30 TAC only",
+      "and only a county with NO agent of any kind reads '30 TAC only' — "
+      "that cell settles the septic question, so it has to be earned")
+check(_sc("Angelina", _aa).endswith(" order")
+      and _sc("Angelina", _aa) != "own order"
+      and "Angelina And Neches River Authority" in _sc("Angelina", _aa),
+      "a county whose agent is a river authority names that body rather than "
+      "reporting no order at all")
+check("Billing" not in _sc("Stephens", _aa)
+      and "Brazos River Authority" in _sc("Stephens", _aa),
+      "...and the register's 'AUTHORIZED AGENT BILLING' suffix is stripped, "
+      "since the identity is the part that has to survive into a table cell")
+check(_sc("Broken", _aa) == "?" and _sc("Absent", _aa) == "?",
+      "an errored or missing register entry stays unknown — a gate fed a "
+      "default is not a gate that ran")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

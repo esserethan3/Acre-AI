@@ -6915,6 +6915,170 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-31"
 
+# ----------------------------------------------------------------- WHARTON ----
+# 683 leads. Both primary instruments published and both read — and the two
+# lot rules are measured on DIFFERENT bases, which no other county here does.
+- fips: "48481"
+  name: Wharton
+  trerc_region: 17
+  primary_aquifers: [Gulf Coast, "Chicot", "Evangeline"]
+  etj_cities: [Wharton, "El Campo", Louise, Boling, Hungerford, East Bernard,
+               "Danevang", "Glen Flora", "Egypt"]
+
+  # Wharton County Master Subdivision Policy, Revision 2023, Section VII.A
+  # (ENGINEERING REQUIREMENTS — Minimum Lot Sizes). Two rules, and only the
+  # first carries a netting qualifier:
+  #
+  #   A.1  both water and sewage on-site: "a minimum surface area of one (1.0)
+  #        acre of land. The 1.0-acre minimum size must be CLEAR, FREE FROM any
+  #        drainage easements, roads, ponds, or lakes pursuant to state
+  #        requirements for water well and septic systems." Minimum lot width
+  #        125 feet.
+  #
+  #   A.2  public water + on-lot sewage: "a minimum surface area of 21,780
+  #        square feet (0.5 acre) with minimum lot width of 100 feet."
+  #
+  # The asymmetry is preserved below rather than smoothed. See the note on the
+  # public-water rule for why it is read literally.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.wharton.tx.us/upload/page/7024/docs/Permits%20and%20Inspections/Master%20Subdivision%20Policy%20-%20Revision%202023.pdf"
+          as_of: "2026-08-31"
+          note: >
+            Section VII.A.1. Equals 285.4(a)(1)(B) in number and exceeds it in
+            substance, because the state acre is gross and this one must be
+            "clear, free from any drainage easements, roads, ponds, or lakes".
+
+            This is the figure the engine scores, since every bulk parcel is
+            built as individual_well.
+
+            A SHAPE CONSTRAINT RIDES WITH IT: minimum lot width 125 feet. A
+            one-acre lot 125 ft wide needs 348 ft of depth, so on a shallow
+            tract the width binds before the acre does. Not modelled — no
+            per-parcel dimensions here. Commissioners' Court "may grant a
+            variance to this requirement if lot size is two (2) acres or
+            greater", which reads as relief from the width rather than the
+            acre, though the antecedent of "this requirement" is not certain
+            from the text.
+
+            Archived: sources/wharton/master-subdivision-policy-revision-2023.pdf
+            sha256 b19a8bcd2111c26738bf13591e2fce174a2fb4653751ffde6d87354095194149
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.wharton.tx.us/upload/page/7024/docs/Permits%20and%20Inspections/Master%20Subdivision%20Policy%20-%20Revision%202023.pdf"
+          as_of: "2026-08-31"
+          note: >
+            Section VII.A.2: "21,780 square feet (0.5 acre) with minimum lot
+            width of 100 feet." Equals 285.4(a)(1)(A).
+
+            READ AS GROSS, AND THAT IS A DELIBERATE READING OF AN ASYMMETRY.
+            The "clear, free from any drainage easements, roads, ponds, or
+            lakes" qualifier appears ONLY in A.1 and is expressly justified
+            "pursuant to state requirements for water WELL and septic systems"
+            — a well-spacing rationale that has nothing to grip on a lot with
+            no well. So the county appears to mean what it wrote: the acre is
+            netted where a well must be sited clear of encumbrances, and the
+            half acre is not.
+
+            The alternative reading — that A.1's qualifier was meant to govern
+            both — would make the public-water figure stricter than encoded.
+            The direction matters little in practice: this row is the labelled
+            "if public water" alternative, not the scored figure. Flagged in
+            completeness rather than resolved by assumption.
+
+  platting:
+    regulations_url: "https://www.co.wharton.tx.us/page/wharton.PermitsInspections911Addressing"
+    document_title: "Wharton County Master Subdivision Policy (Revision 2023); Wharton County OSSF Order"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS ABOLISHED. The county's OSSF Order,
+        Section 10(A): "Permitting shall be required for all on-site sewage
+        facility installations, REGARDLESS OF ACREAGE." Joins Bell, Wise,
+        McLennan, Bexar, Kaufman and Angelina. The rest of that order's
+        stricter list is procedural — licensed-installer-only construction, no
+        homeowner installs, monthly checks on food-establishment systems,
+        backfill on site at inspection, tanks water-filled at inspection,
+        night-only spray irrigation. No acreage figure anywhere in it.
+      - >
+        AND THE TEN-ACRE PLATTING EXEMPTION IS CONDITIONED, which is rarer.
+        Section A.4 exempts a subdivision whose lots all exceed ten acres only
+        if "there are no flag lots, and there are NO PUBLIC, PRIVATE, OR ACCESS
+        EASEMENTS PROPOSED". A.5 is the alternative: all lots over ten acres
+        and fewer than two lots being subdivided.
+
+        A rural ten-acre split almost always needs an access easement, so this
+        closes most of what 232.001(a)(3) would otherwise open. Worth knowing
+        before pricing a ten-acre-lot play here as plat-free.
+      - >
+        The agricultural exemption LAPSES: a tract exempt because it is used
+        primarily for agriculture, farm, ranch, wildlife management or timber
+        becomes subject to platting the moment that use ceases (Section A.1,
+        restated in Section C for every exemption). Family transfer runs to
+        four or fewer parts within the third degree of consanguinity OR
+        affinity — broader than Jones's second-degree-consanguinity-only.
+      - >
+        One single-family residence per lot (Section VII.A.1). Public
+        water AND public sewer drops the minimum to 8,400 sq ft with 70 ft
+        frontage and 120 ft depth — not this platform's inventory, but it
+        shows the county's logic: the acreage exists to hold a drainfield and
+        a well, and shrinks as each is removed.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE TWO LOT RULES ARE MEASURED ON DIFFERENT BASES and this is the only
+        county in the set where that is true. A.1's acre is net of drainage
+        easements, roads, ponds and lakes; A.2's half acre carries no such
+        qualifier. Encoded literally, with the well row net and the public-
+        water row gross.
+
+        If the county in fact applies the netting to both, the public-water
+        figure is stricter than encoded — but that row is the labelled "if
+        public water" alternative and never the scored yield, so the exposure
+        is confined to a what-if line. One question to Permits & Inspections
+        settles it: does the "clear, free from" requirement apply to the
+        21,780 sq ft minimum as well?
+      - >
+        ELEVENTH NET-MEASURED COUNTY on the well path, against an engine that
+        divides gross. On Gulf Coast prairie tracts, drainage easements are not
+        incidental — this is rice and row-crop country cut by laterals and
+        canals — so the overstatement here is likely larger than the wording
+        alone suggests. Labelled on every lead; not modelled, because no
+        per-parcel easement geometry exists.
+      - >
+        THE COASTAL BEND GCD WAS NOT READ. Wharton lies in it. Eight distinct
+        district shapes have turned up so far and none was predictable from
+        its neighbours, so this cannot be inferred — it is the highest-value
+        open item here, exactly as Pineywoods is for Angelina.
+      - >
+        The OSSF Order is a SCAN with no adoption date recovered by OCR. Its
+        Section 10 was read in full and carries no lot-size rule, so it does
+        not move the figures above; but the order's vintage is unknown, and a
+        newer one could exist. 10 of 10 pages recognised with no skips.
+    ready_to_score: true
+    verified_on: "2026-08-31"
+
+
 
 
 

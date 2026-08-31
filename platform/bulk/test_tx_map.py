@@ -993,6 +993,44 @@ check(_sc("Broken", _aa) == "?" and _sc("Absent", _aa) == "?",
       "an errored or missing register entry stays unknown — a gate fed a "
       "default is not a gate that ran")
 
+# ------------------------------------------------ spec / screen staleness ---
+# A county encoded as ready_to_score whose stored screen still says
+# _spec_verified false is a county the product is showing as provisional while
+# the rules file says otherwise. It is silent: the map just keeps the old
+# caveat and the old lot counts.
+#
+# Navarro hit it. value_screen --all loads county_rules.yaml ONCE at process
+# start; Navarro was encoded while a statewide run was in flight, so the run
+# wrote a pre-Navarro screen over the verified one forty minutes later. The
+# rules file and the product disagreed and nothing said so.
+import yaml as _yaml                                                 # noqa: E402
+from landspec import recompute_readiness as _rr                      # noqa: E402
+
+ROOT2 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+_spec = _yaml.safe_load(open(os.path.join(ROOT2, "county_rules.yaml"), encoding="utf-8"))
+_stale, _noscreen = [], []
+for _c in _spec["counties"]:
+    _p = os.path.join(ROOT2, "cad_local", f"{_c['name']}.value_screen.json")
+    if not os.path.exists(_p):
+        _noscreen.append(_c["name"])
+        continue
+    try:
+        with open(_p, encoding="utf-8") as _fh:
+            _sv = json.load(_fh).get("_spec_verified")
+    except (OSError, json.JSONDecodeError):
+        continue
+    if _rr(_c)[0] and not _sv:
+        _stale.append(_c["name"])
+
+check(not _stale,
+      f"every encoded county's stored screen agrees the spec is verified "
+      f"(stale: {_stale}) — a statewide run started before an encode will "
+      f"overwrite that county's screen with the older spec")
+if _noscreen:
+    print(f"  note  {len(_noscreen)} encoded county(ies) have no screen file "
+          f"yet: {_noscreen[:6]}")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

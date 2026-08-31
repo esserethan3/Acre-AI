@@ -30,7 +30,7 @@ is the correct behaviour and not a placeholder to be filled with a guess.
 """
 
 from __future__ import annotations
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -111,18 +111,48 @@ def ossf_agents(cad_dir: str) -> dict:
 def septic_col(county: str, aa: dict) -> str:
     """One cell: where this county's septic rule can legally come from.
 
-    Three values, and the middle one is not a hedge. "own order" means a
-    TCEQ-approved local instrument exists and MIGHT raise the floor — most
-    such orders adopt TCEQ's model order verbatim and raise nothing, so this
-    is a possibility, not a finding. "30 TAC only" means no local instrument
-    exists at all, which settles the septic question: 285.4's half-acre and
-    one-acre figures are the operative law and the only way left to raise a
-    lot-size floor in that county is its ch. 232 subdivision regulations.
+    FOUR values, because "the county holds no order" and "no order exists"
+    are different claims and this returned the second for both. An authorized
+    agent need not be the county: river authorities and cities hold orders
+    too, and those orders bind the same ground.
+
+    Angelina is the case that found it. The county is not an agent, so this
+    printed "30 TAC only" — settling the septic question in the negative. In
+    fact the Angelina & Neches River Authority is the agent for the WHOLE
+    county and holds a TCEQ order approved 2021-11-09 whose Section 10 adopts
+    rules expressly "more stringent" than ch. 285, including the abolition of
+    the ten-acre permit exemption. Nine counties carried that same wrong cell:
+    Angelina, Jasper, Sabine and San Augustine (ANRA), Newton (Sabine River
+    Authority), Stephens (Brazos River Authority), Donley (Greenbelt MIWA),
+    Starr (City of Roma) and Tyler (City of Ivanhoe).
+
+    The four values:
+      "own order"    the county itself is an authorized agent. An order
+                     exists and MIGHT raise the floor — most adopt TCEQ's
+                     model order verbatim and raise nothing, so this is a
+                     possibility, not a finding.
+      "<body> order" some other authorized agent holds one. Same possibility,
+                     and the body is named because its coverage varies: ANRA
+                     covers two whole counties, the City of Roma covers a city.
+      "30 TAC only"  NO agent of any kind is listed, which settles it: 285.4's
+                     half-acre and one-acre figures are the operative law and
+                     the only way left to raise a lot-size floor there is the
+                     county's ch. 232 subdivision regulations.
+      "?"            the register pass has not run or errored for this county.
     """
     v = aa.get(county)
     if not v or "error" in v:
         return "?"
-    return "own order" if v.get("county_is_agent") else "30 TAC only"
+    if v.get("county_is_agent"):
+        return "own order"
+    agents = v.get("agents") or []
+    if agents:
+        # Name the body. "AUTHORIZED AGENT" and its billing suffix are noise
+        # in a table cell; the identity is the part that has to survive.
+        who = re.sub(r"\s+AUTHORIZED AGENT.*$", "", agents[0].get("agent", ""),
+                     flags=re.I).strip().title()
+        return f"{who or 'other agent'} order"
+    return "30 TAC only"
 
 
 def build(cad_dir: str) -> list[dict]:
@@ -178,16 +208,23 @@ def main() -> None:
         print(f"{len(rows)} provisional counties, {tot:,} value leads")
         print(f"the top {half} hold half of them\n")
         n_own = sum(1 for r in rows if r["septic"] == "own order")
+        n_other = sum(1 for r in rows if r["septic"].endswith(" order")
+                      and r["septic"] != "own order")
         n_state = sum(1 for r in rows if r["septic"] == "30 TAC only")
         if n_own or n_state:
             print(f"septic: {n_own} hold their own TCEQ-approved order, "
+                  f"{n_other} are covered by another agent's order, "
                   f"{n_state} are 30 TAC only\n")
-        print(f"{'#':>4} {'county':<16}{'leads':>8}{'cum':>7}  {'septic':<12}"
+        print(f"{'#':>4} {'county':<16}{'leads':>8}{'cum':>7}  {'septic':<26}"
               f"groundwater district")
         for r in rows[:args.top]:
             mark = " [BLOCKED]" if r["county"] in blk else ""
+            # Truncate rather than let it run: a named river authority is much
+            # longer than "own order", and at the old width of 12 it ate the
+            # space before the district column and welded the two together.
+            sep = r["septic"] if len(r["septic"]) <= 25 else r["septic"][:24] + "\u2026"
             print(f"{r['rank']:>4} {r['county']:<16}{r['leads']:>8,}{r['cum_pct']:>7.0%}  "
-                  f"{r['septic']:<12}{(r['gcd'] or 'overlay not run')[:30]}{mark}")
+                  f"{sep:<26}{(r['gcd'] or 'overlay not run')[:30]}{mark}")
         if blk:
             print(f"\n{len(blk)} county(ies) whose primary document this "
                   f"environment cannot reach — they need a normal browser:")
@@ -209,14 +246,18 @@ def main() -> None:
           "automated access; county domains rot and search returns superseded "
           "editions. This is document research, and the only lever is order.\n")
     n_own = sum(1 for r in rows if r["septic"] == "own order")
+    n_other = sum(1 for r in rows if r["septic"].endswith(" order")
+                  and r["septic"] != "own order")
     n_state = sum(1 for r in rows if r["septic"] == "30 TAC only")
     if n_own or n_state:
         print("There **is** a bulk source for a narrower question: whether a "
               "county has any local septic instrument at all. 30 TAC 285.10 "
               "makes a county an OSSF *authorized agent* only after TCEQ "
               "approves its order, and TCEQ publishes the register. Of the "
-              f"counties below, **{n_own}** hold their own approved order and "
-              f"**{n_state}** do not.\n")
+              f"counties below, **{n_own}** hold their own approved order, "
+              f"**{n_other}** sit under another authorized agent's order (a "
+              f"river authority or a city — named in the cell), and "
+              f"**{n_state}** have no order of any kind.\n")
         print("Read the column carefully, because the two values do not carry "
               "equal weight. **30 TAC only** settles the septic question: no "
               "local instrument exists, so 285.4's half-acre and one-acre "
@@ -242,7 +283,7 @@ def main() -> None:
     for r in rows[:args.top]:
         mark = " **[blocked]**" if r["county"] in blk else ""
         sep = {"own order": "own order", "30 TAC only": "**30 TAC only**",
-               "?": "_not checked_"}[r["septic"]]
+               "?": "_not checked_"}.get(r["septic"], r["septic"])
         print(f"| {r['rank']} | {r['county']}{mark} | {r['leads']:,} | "
               f"{r['cum_pct']:.0%} | {sep} | "
               f"{r['gcd'] or '_overlay not run_'} |")

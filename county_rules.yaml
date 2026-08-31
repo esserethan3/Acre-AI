@@ -6759,6 +6759,163 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-31"
 
+# ---------------------------------------------------------------- ANGELINA ----
+# 688 leads. The first county in this set whose OSSF authority is NOT the
+# county — a river authority holds the order, and the register's "no county
+# order" was being read as "no order".
+- fips: "48005"
+  name: Angelina
+  trerc_region: 14
+  primary_aquifers: [Carrizo-Wilcox, "Yegua-Jackson", "Queen City", "Sparta"]
+  etj_cities: [Lufkin, Diboll, Huntington, Zavalla, Burke, "Hudson"]
+
+  # THE OPERATIVE INSTRUMENT IS THE ANGELINA & NECHES RIVER AUTHORITY'S TCEQ-
+  # approved OSSF Order of 2021-11-09, not a county order. Section 6(C):
+  # "The regulated area is the entirety of Angelina County."
+  #
+  # Section 8 adopts 30 TAC ch. 30 subch. A and G and ch. 285 wholesale.
+  # Section 10 then lists the rules ANRA adopts as expressly "more stringent"
+  # than TCEQ's — and NONE of them is a lot-area minimum. So the floor here is
+  # 285.4(a)(1) unmodified, on gross acreage, with a procedural overlay.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.anra.org/wp-content/uploads/2022/10/TCEQ_Approved_OSSF_Order_2021-11-09.pdf"
+          as_of: "2026-08-31"
+          note: >
+            30 TAC 285.4(a)(1)(A), operating through ANRA's Order Section 8,
+            which adopts Chapter 285 wholesale. Section 10 enumerates every
+            rule ANRA adopts as more stringent than the state's, and the list
+            is procedural and siting only — registration, no homeowner
+            installation, sewer-proximity, no lot-size exemption, water-use
+            restrictions on pre-1988 lots, planning-material submittal. There
+            is no acreage figure anywhere in the eleven pages.
+
+            THE WHOLE ORDER WAS READ, which is why this is VERIFIED rather
+            than assumed from a summary. Its Section 6(C) is the sentence that
+            matters: "The regulated area is the entirety of Angelina County."
+
+            Archived: sources/angelina/anra-tceq-approved-ossf-order-2021-11-09.pdf
+            sha256 0ba79a2c45ed4093158db729a36636787470af9115be034c959238480d441efe
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.anra.org/wp-content/uploads/2022/10/TCEQ_Approved_OSSF_Order_2021-11-09.pdf"
+          as_of: "2026-08-31"
+          note: >
+            285.4(a)(1)(B) through the same adoption. This is the figure the
+            engine actually scores, since every bulk parcel is built as
+            individual_well, and it is the STATE floor — which no county or
+            authority instrument can lower. So the scored yield here is safe
+            in the direction that matters even though no ch. 232 subdivision
+            order was located (see completeness).
+
+            Angelina sits in the PINEYWOODS Groundwater Conservation District,
+            checked against TWDB boundaries. The district was not read for
+            this entry — see completeness; it is the one open input.
+
+  platting:
+    regulations_url: "https://www.anra.org/services-projects/ossf-program/ossf-overview/"
+    document_title: "ANRA TCEQ-Approved OSSF Order (approved 2021-11-09)"
+    authority_statute: "Tex. Health & Safety Code ch. 366; 30 TAC ch. 285; Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS ABOLISHED HERE. Section 10(D), headed
+        "No Lot Size Exemptions": "A permit and inspection shall be required
+        for the construction of, alteration to, extension to, or repair of any
+        OSSF (including both residential and commercial systems) REGARDLESS OF
+        THE ACREAGE OR SIZE of the tract of land." So 30 TAC 285.3(f)(2) does
+        not operate in Angelina County, and a ten-acre-plus homesite needs a
+        permit like any other. Joins Bell, Wise, McLennan, Bexar and Kaufman.
+      - >
+        A MANDATORY-CONNECTION RULE THAT CAN REMOVE THE OSSF PATH ENTIRELY.
+        Section 10(C)(b): an OSSF "shall not be permitted or installed on
+        property located within 200 feet of a public sewer system and where
+        the OSSF would be physically located within 500 feet of a public sewer
+        line." Both conditions must hold. Where they do, the lot is not an
+        OSSF lot at all and the acreage floors above simply do not apply — the
+        parcel is a sewer-served parcel with no minimum from this source.
+        Section 10(C)(a) also requires the written consent of the city or CCN
+        holder for any OSSF inside city limits or a CCN service area.
+
+        Not modelled: this platform holds no sewer-line geometry. It matters
+        most on the Lufkin and Diboll fringes, which is where the leads are.
+      - >
+        THE CONTROL ZONE IS CARVED OUT OF THE COUNTY AREA AND HAS ITS OWN
+        RULES. Section 6(C)(b) excludes the portion of Angelina County lying
+        within Control Zone Rayburn, which Section 6(A) defines as the band
+        between the 171-foot contour (or the take line where it approximates
+        it) and a line 2,000 feet from it. Two extra rules bind there: no OSSF
+        below 176 ft MSL, and — the spillover — "if any part of a subdivision
+        lies within the regulated zone, the ENTIRE subdivision shall be
+        considered to be within the regulated zone."
+
+        A subdivision that clips the band is wholly inside it. That is a real
+        trap for a lakeside tract and is not modelled.
+      - >
+        ONE ORDER SETTLES PART OF FOUR MORE COUNTIES. The CZR spans Angelina,
+        Nacogdoches, San Augustine, Sabine and Jasper; ANRA additionally holds
+        the whole of Angelina and the Neches-Basin portion of San Augustine,
+        and expressly disclaims the Sabine River Basin portion of San
+        Augustine. So for Jasper, Sabine and Nacogdoches this order governs
+        only the 2,000-foot reservoir band, not the county — a distinction the
+        TCEQ register's single area string does not make.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NO CH. 232 SUBDIVISION ORDER WAS LOCATED, and Angelina County appears
+        to have no planning function at all: angelinacounty.net lists no
+        planning, development or environmental department among its ~45
+        department pages, and its site search returns ZERO results for
+        "subdivision", "plat" and "septic" alike. The Road & Bridge page is
+        maintenance only.
+
+        This is a weaker gap than it looks. The OSSF authority is identified
+        and its order read in full, so the septic side is closed; what is open
+        is only whether a subdivision order exists that adds a lot minimum on
+        top. Absence from a website is not absence of a document — but note
+        the direction of the risk: the engine scores every parcel as a well
+        lot at 1.0 ac, which is the STATE floor and cannot be reduced by any
+        county instrument. Only the public-water alternative row, at the
+        state's 0.5, could be understated by an unfound county rule, and that
+        row is labelled as a what-if rather than as this county's figure.
+      - >
+        THE PINEYWOODS GCD WAS NOT READ. Angelina lies in it, and the Parker
+        lesson is that a district can carry the binding well rule invisibly
+        from the county's own documents. Every district read so far has been a
+        different shape — eight distinct ones now — so this cannot be inferred
+        from its neighbours. It is the highest-value open item for this county.
+      - >
+        THE AUTHORITY'S WEBSITE CONTRADICTS ITS OWN ORDER ON THE CONTROL ZONE
+        DATUM. anra.org describes the CZR as beginning "at the U.S. Army Corps
+        of Engineers 179-foot elevation line"; the approved Order Section
+        6(A)(a) says the take line "approximates the 171-foot contour" and
+        measures the band from there. Eight feet of elevation is a meaningful
+        horizontal distance on a shallow shoreline. The ORDER is the legal
+        instrument and is what is recorded here; the discrepancy is noted
+        because the website is what a buyer would read.
+    ready_to_score: true
+    verified_on: "2026-08-31"
+
+
 
 
 

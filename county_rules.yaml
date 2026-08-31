@@ -6586,6 +6586,180 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-30"
 
+# ------------------------------------------------------------------- JONES ----
+# 690 leads. 285.4 restated with nothing added — the first county in this pass
+# where "the state floor, measured the state's way" is the whole answer.
+- fips: "48253"
+  name: Jones
+  trerc_region: 12
+  primary_aquifers: ["Seymour", "Blaine", "Trinity"]
+  etj_cities: [Stamford, Anson, Hamlin, Hawley, Lueders, Avoca, Funston,
+               "Abilene"]
+
+  # Jones County Subdivision Regulations, "REVISED AS OF DECEMBER 22, 2008",
+  # signed and approved 2008. Section IX, WATER, entire:
+  #
+  #   "All lots served by a Public water supply and having a septic tank
+  #   disposal system must have a lot that is at least one-half acre. Lots not
+  #   served by a water supply and having a septic tank disposal system must be
+  #   at least one acre of land."
+  #
+  # That is 285.4(a)(1)(A) and (B) and nothing else. All 28 pages were read and
+  # there is NO definition of "acre", no exclusion of rights of way or
+  # easements, and no netting language anywhere — so unlike the ten counties
+  # before it, Jones's acre is the deed's acre and this platform's gross
+  # division is the county's own arithmetic.
+  lot_size_rules:
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.jones.tx.us/upload/page/1299/2019%20Useful%20LInks/Jones%20County%20subdivision%20regulations.pdf"
+          as_of: "2026-08-31"
+          note: >
+            Section IX (WATER), first sentence. Equals the state floor exactly.
+
+            THE MEASUREMENT BASIS IS GROSS AND THAT IS A FINDING, not an
+            absence of one. Ten of the counties read in this pass set their
+            floor on net land while this engine divides gross, and each needed
+            a popup line saying the count runs high. Jones needs none: a
+            keyword sweep across all 28 OCR'd pages for "net", "gross",
+            easement exclusions and right-of-way exclusions returns nothing.
+            The lot rule is one sentence with no qualifier attached to it.
+
+            The document is a SCAN, read by OCR — pdfimages to native PNGs,
+            orientation checked at psm 0, recognised at psm 3, sequential.
+            28 of 28 pages with no skips. The lot sentence was read directly.
+
+            Archived: sources/jones/subdivision-regulations-revised-2008-12-22-scan.pdf
+            sha256 3584d7313615df56758cdf71c79ef3af576befbf168447187c16d72de91171ca
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.jones.tx.us/upload/page/1299/2019%20Useful%20LInks/Jones%20County%20subdivision%20regulations.pdf"
+          as_of: "2026-08-31"
+          note: >
+            Section IX, second sentence: "Lots not served by a water supply and
+            having a septic tank disposal system must be at least one acre."
+
+            Read as the well case. Taken literally "not served by a water
+            supply" means no supply at all, which would describe nothing; set
+            against the preceding sentence's "served by a Public water supply"
+            the evident sense is "not served by a PUBLIC supply". That is also
+            the strict reading, since it sweeps in shared non-public systems
+            as well as wells.
+
+            Jones is in NO groundwater conservation district, checked against
+            TWDB boundaries rather than assumed — the Parker rule. Nothing here
+            can raise this floor out of a document the county never names.
+
+  platting:
+    regulations_url: "https://www.co.jones.tx.us/upload/page/1299/2019%20Useful%20LInks/Jones%20County%20subdivision%20regulations.pdf"
+    document_title: "Jones County Subdivision Regulations (revised 2008-12-22)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; 31 TAC ch. 364 (Model Subdivision Rules, Exhibit A)"
+    notes:
+      - >
+        THE TEN-ACRE THRESHOLD IS IN THE DEFINITION, NOT THE EXEMPTIONS. A
+        "Subdivision" is a division outside municipal limits "into two or more
+        parts, with at least 2 parts being ten (10) acres or less". A division
+        whose every part exceeds ten acres is therefore not a subdivision at
+        all rather than an exempt one — same effect as the statutory carve-out,
+        reached by drafting rather than by exception.
+      - >
+        TWO LAYERS, TWO TRIGGERS. Section X adds the Model Subdivision
+        Requirements of 31 TAC ch. 364 (reproduced as Exhibit A) on top,
+        but only where the divided tracts are "residential subdivision lots of
+        5 acres or fewer for a single family, detached dwelling". So the
+        county's own regulations catch divisions at ten acres and under, and
+        the MSR layer catches five and under.
+      - >
+        AND THE EXHIBIT IS A 2000-VINTAGE COPY OF CH. 364. Its Source Notes
+        read "adopted to be effective February 10, 2000, 25 TexReg 800", with
+        some sections carrying a 2004 amendment. That matters because the
+        platting trigger inside it is "two or more lots of FIVE acres or less",
+        where Webb County's ch. 364 exhibit — effective 2006-02-27 — reads
+        "less than TEN (10) acres". Two counties, the same state model rules,
+        different vintages, different triggers: a division into seven-acre
+        residential lots is caught by Webb's MSR and not by Jones's.
+
+        Worth carrying because it means "the county adopted the Model Rules"
+        settles nothing on its own; the edition has to be read.
+      - >
+        THE FAMILY EXEMPTION IS THE TIGHTEST IN THIS SET: second degree by
+        consanguinity only, per Gov't Code 573.021-573.040. Navarro and Tom
+        Green both reach the THIRD degree, and Tom Green also allows affinity.
+        Second-degree consanguinity is parents, children, siblings,
+        grandparents and grandchildren — no in-laws, no nieces or nephews.
+        There is no veterans' exemption here at all, where Tom Green has one.
+
+        The only other exemption is narrow and specific: land owned by a
+        political subdivision, situated in a floodplain, sold to adjoining
+        landowners.
+      - >
+        ROADS ARE PRIVATE UNTIL THE COURT SAYS OTHERWISE, and it need not.
+        Section VIII: the Commissioners Court "will not assume the maintenance
+        responsibility of any roads inside subdivisions" absent construction to
+        the county standard AND formal acceptance in an open meeting, and it
+        "retains discretion to accept such roads into county maintenance or
+        not". A bond is required and released only on acceptance. So building
+        to standard buys eligibility, not adoption.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE ROAD CONSTRUCTION TABLE DID NOT SURVIVE OCR. Section II lists seven
+        minimum standards — right of way, crown width, base material width,
+        compacted sub-base depth, compacted base depth, surface width, surface
+        type — as a dotted-leader table, and the leaders swallowed most of the
+        values. Re-running that page at psm 6 recovered two: right of way 60
+        feet, and a surface type that reads "COLCHE", almost certainly caliche
+        but stated here as an OCR reading rather than a fact.
+
+        A caliche surface at 60 ft of right of way would be the cheapest road
+        standard found in this pass, which matters to the subdivide play in a
+        county whose floor is only the state's. The remaining five figures need
+        eyes on the page, and are a cost input this platform does not yet model
+        (see backlog: fee schedules and road standards into the cost model).
+      - >
+        THE MSR EXHIBIT'S OWN EFFECTIVE DATE IS BLANK. Its 364.13 reads "These
+        rules become effective on the ___ day of ___, 2008" in the published
+        copy — the county pasted the TWDB template and never filled the line.
+        The parent regulations are signed and dated, so the adoption is not in
+        doubt; the exhibit's internal date simply is not evidence of anything.
+      - >
+        EIGHTEEN YEARS UNAMENDED. December 2008 is what the county serves
+        today. Jones is not a growth county the way Denton is, so the risk is
+        lower, but it is the same unverifiable claim: an old document on a live
+        page is not proof that nothing has superseded it.
+      - >
+        A CROSS-COUNTY AGENT ARRANGEMENT COVERS PART OF THIS COUNTY. TCEQ lists
+        Jones County as agent for the "entire County except City of Abilene
+        (administered by Taylor Co)", and separately a City of Abilene agent
+        "administered by Taylor County (incl City limits in Jones County)".
+        Abilene straddles the Taylor-Jones line, and the Jones-side city
+        parcels are permitted under Taylor County's administration. Taylor is
+        already encoded here, so the rules on both sides of that line are
+        known — but a lead inside Abilene's Jones-county limits does not answer
+        to the figures above.
+    ready_to_score: true
+    verified_on: "2026-08-31"
+
+
 
 
 

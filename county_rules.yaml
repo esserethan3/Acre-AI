@@ -12033,6 +12033,297 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ ORANGE ----
+# 443 leads. The county DOES set a lot-area minimum — and it is 6,000 square
+# feet, an urban figure from 1959 that the state OSSF floor buries. First county
+# in this file whose own number is BELOW 30 TAC 285.4 rather than above it.
+- fips: "48361"
+  name: Orange
+  trerc_region: 14
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Orange, Vidor, "Bridge City", Pinehurst, "West Orange", "Rose City", "Pine Forest"]
+
+  # Two documents, and they do not talk to each other. The platting rules set
+  # lot dimensions and never mention sewage; the OSSF order regulates sewage and
+  # never mentions lot area. Neither cross-references the other, so the binding
+  # figure has to be assembled rather than read off.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B) controls, and it controls by SWAMPING the
+            county's own figure rather than by filling a silence.
+
+            Section III.6(a) of the platting rules: "Lots shall not be less than
+            fifty (50) feet in width, and not less one hundred twenty-five (125)
+            feet in depth, or as required by zoning ordinance of a city or town
+            affected. NO RESIDENTIAL LOT SHALL CONTAIN LESS THAN SIX THOUSAND
+            (6,000) SQ. FT. OF AREA." Six thousand square feet is 0.1377 acres —
+            about a seventh of the state well-and-septic acre, and roughly a
+            quarter of the half-acre public-water figure. It is a city lot
+            standard, which is what a 1959 county subdivision rule copied.
+
+            So the county's number never binds on any parcel this platform
+            scores. Both rows here rest on 285.4, the same as Harrison and
+            Howard, but for a different reason: those two counties wrote no
+            figure at all, and Orange wrote one that is too small to matter.
+
+            The distinction is worth keeping because it changes what a future
+            amendment would mean. In Harrison and Howard, any county figure that
+            appears is news. In Orange, a figure already exists and would have to
+            be raised past 43,560 sq ft — a 7x move — before it displaced the
+            state floor.
+
+            The 2010 OSSF order sets no acreage of its own; its Section 10
+            stricter-rules list is about permits, timers and installers.
+
+            Gross: neither document contains net-measurement language. Section
+            III.21 requires the plat to show "computation of acres involved in
+            road and street right-of-way, and each individual lot and the total
+            area subdivided" — it asks for the road acreage to be stated
+            SEPARATELY, not deducted from the lot. That is the opposite of
+            Jefferson, where the same separation is drawn and then the deduction
+            is made.
+
+            Archived: sources/orange/rules-and-regulations-for-platting-and-replatting-land-into-subdivisions.pdf
+            sha256 73e98ccb9ca2369fdfe7f454d478d843be879c5970c594e6287379fc09e046df
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A). Same reasoning as the well row: the county's 6,000
+            sq ft is below this too.
+
+            Archived: sources/orange/ossf-order-2010.pdf
+            sha256 db8ac0701a5717aa1300f294cb68f1ac1c42c76dc967377cc015cc0c6ea2f338
+
+  platting:
+    regulations_url: "https://www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf"
+    document_title: "Rules and Regulations for Platting and Replatting Land into Subdivisions, Orange County, Texas (adopted 1959-08-12; last amended 2000-06-19) — with the Order Adopting Rules of Orange County, Texas for On-Site Sewage Facilities (2010)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.0032; Tex. Health & Safety Code ch. 366; 30 TAC chs. 30, 285; Acts 1959 ch. 43626 (H.B. 289)"
+    notes:
+      - >
+        THE THIRTEENTH COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION, and it does
+        so in the plainest words yet. Section 10(A) of the 2010 order, filed
+        under the heading "more stringent Rules adopted by Orange County": "Orange
+        County shall require an application, permit and inspection for
+        construction, alteration, extension or repair to a residential or
+        commercial on-site sewage facility, REGARDLESS OF THE SIZE OF THE TRACT
+        OF LAND."
+
+        No qualifier, no acreage threshold, no carve-out. 30 TAC 285.3(b)'s
+        exemption for single-family systems on tracts of ten acres or more is
+        gone in Orange County, and it went in 2010.
+      - >
+        A NIGHT-TIMER ON EVERY NEW SYSTEM — UNIQUE IN THIS FILE. Section 10(B):
+        "Effective October 1st 2010, Orange County shall require a Night-Timer on
+        all new installation/Construction of On-Site Sewage Facilities within its
+        jurisdiction."
+
+        The order does not define the term. In OSSF practice a night timer is a
+        control that restricts a spray or drip disposal field to discharging
+        during set overnight hours, so that effluent is not being applied to a
+        lawn while people are on it. It is a component requirement rather than a
+        land requirement: it adds cost to the system, not acres to the lot.
+
+        Worth recording because it is the kind of provision that will not show up
+        in an acreage screen at all and will show up in a bid. Sixty-eight
+        counties encoded and this is the first county to specify a piece of
+        equipment.
+      - >
+        A SUPPLY-SIDE CONSTRAINT ON INSTALLERS, ALSO UNIQUE. Section 10(C),
+        "Right to Withhold Additional Permits": Orange County "reserves the right
+        to withhold an 'Authorization to Construct' Permit to Installers if the
+        Licensed Installer has fifteen (15) or more outstanding permits that have
+        not had a final Inspection and not been issued a 'Permit to Operate' the
+        On-Site Sewer Facility."
+
+        Every other county rule in this file constrains the LAND or the BUYER.
+        This one constrains the contractor pool. On a multi-lot subdivision it is
+        a scheduling risk rather than a feasibility one: an installer carrying a
+        backlog can be cut off mid-project, and the fix is a different installer
+        rather than a different lot. Flagged for the diligence checklist, not for
+        the score.
+      - >
+        THE TEN-ACRE PLATTING EXEMPTION SURVIVES EVEN THOUGH THE TEN-ACRE OSSF
+        EXEMPTION DIED. Section I.3 of the platting rules: "Plat approval is not
+        required where no streets, alley or public areas are included and: (a)
+        all of the land retains an agricultural use tax status, or, (b) the land
+        is divided into four or fewer parts and transferred only to family
+        members; or, (c) all of the lots in the subdivision are more than ten
+        (10) acres in area; or, (d) all of the lots are sold to veterans through
+        the Veterans Land Board."
+
+        Two ten-acre lines in the same county pointing opposite ways: split a
+        160-acre tract into ten sixteen-acre lots with no new road and no plat is
+        required — but every house on those lots still needs an OSSF permit and
+        inspection. A seller who reads only the platting rules will believe the
+        county has no interest in the tract. It has one; it is just filed in a
+        different department.
+
+        Note also Section I.2, which is stricter than the state default in the
+        other direction: "Plat approval is required on any division of tracts
+        into two or more parts, REGARDLESS of whether or not streets, alleys, or
+        other public use are included." Section I.3 then reintroduces the
+        no-streets condition as a gate on all four exemptions. Read together the
+        county's position is: everything plats, unless it is one of these four
+        AND has no public areas.
+
+        This is the fourth county restatement of the LGC 232.0015 exemption list
+        collected here. Hunt reads it as exempting land, Howard and Jefferson as
+        prohibiting the county. Orange reads it as a description of when approval
+        "is not required" — grammatically neutral between the two. It does not
+        settle the open question; it is logged as a third grammar.
+      - >
+        LOT GEOMETRY: 50 FT WIDTH, 125 FT DEPTH, 6,000 SQ FT. Section III.6(a),
+        quoted in full in the well row above, plus "All lots, so far as is
+        practical, shall have their side lot lines at right angles to the road or
+        street upon which they face, or radial to curved road or street lines."
+        Business lots: 25 ft x 125 ft, 3,000 sq ft (III.6(b)). Maximum block
+        length 1,000 ft (III.6(c)).
+
+        The width and depth minima are small enough that a one-acre lot clears
+        them in almost any shape, so unlike Bee, Austin, Falls, Hunt, Midland,
+        Grimes and Wood, geometry is not a second binding constraint here. The
+        right-angle rule is a drafting instruction softened by "so far as is
+        practical".
+      - >
+        ONE BENCH MARK PER THREE ACRES. Section III.9(a): "One Bench Mark
+        elevation shall be established for each three (3) acres, or fraction
+        thereof, or area so subdivided", referred to U.S. Coast & Geodetic Survey
+        datum. On a 100-acre subdivision that is 34 monuments. It is a surveying
+        cost that scales linearly with acreage rather than with lot count, which
+        is unusual — it makes large-lot subdivisions relatively more expensive to
+        plat than small-lot ones of the same footprint.
+
+        The county sits on the Gulf Coast at near sea level with a serious
+        drainage regime, which is the obvious reason for tying benchmarks to area
+        rather than to lots.
+      - >
+        ROAD AND DRAINAGE STANDARDS, for the pro forma: 50 ft minimum
+        right-of-way; 20 ft minimum alley width, or a 10 ft easement if alleys
+        are omitted; flexible base 8 in thick and 28 ft wide on through-traffic
+        roads, 6 in and 24 ft elsewhere, with a 2 in "Plant Mix" cover; sub-grade
+        preparation extending beyond the base; two random density tests per each
+        stretch; a bond of not more than $25.00 per lineal foot of street if the
+        plat is filed before the roads are built; and a twelve-month warranty
+        from the developer covering base failure and surface breakdown "due to
+        vehicular traffic including truck traffic necessary for construction of
+        houses".
+
+        The $25/ft bond cap is a 1959-to-2000 number that has not been reindexed;
+        it is a ceiling on what the county may demand, so its staleness works in
+        the developer's favour.
+      - >
+        THE 2025 PLAT CHECKLIST IS THE BEST EVIDENCE OF CURRENT PRACTICE, and it
+        is worth more than the 1959 rules for knowing what actually gets asked
+        for. The Engineering Department's Subdivision Plat Checklist dated
+        01/08/25 lists, among sixty-odd items: DRAINAGE DISTRICT APPROVAL and a
+        Drainage District signature block; a Health Department Approval Letter;
+        a GROUNDWATER AVAILABILITY STATEMENT and a Groundwater Certification or
+        Permit; "OSSF - Type System to be considered"; Flood Plain/Zone Data and
+        a Flood Plain Admin Approval Letter; a Comprehensive Drainage Impact Plan
+        and culvert sizing from a drainage study for entire subdivision build-out;
+        SWPPP; detention areas; water well locations; pipeline locations; a
+        "Dwellings Per Lot" statement; and School Bus Availability, Post Office
+        Availability and 911 approval letters.
+
+        Three things follow. First, the LGC 232.0032 groundwater certification is
+        live in Orange County even though neither archived ordinance mentions it —
+        the checklist is where it appears. Second, the drainage district is a
+        signing party, not an advisory one. Third, the availability letters from
+        the school district, the post office and 911 are gates held by bodies
+        outside the county entirely.
+
+        Archived: sources/orange/subdivision-plat-checklist-010825.pdf
+        sha256 ade161c6f0c8efbc70935d90bd00948a79708dd2c91c41385e1c2506611fef8c
+      - >
+        THE OSSF ORDER'S JURISDICTION HAS A HOLE IN IT. Section 6(A): the rules
+        apply to all of Orange County "EXCEPT FOR THE AREA REGULATED UNDER AN
+        EXISTING RULE and the areas within incorporated cities." Section 6(B)
+        then extends them back into cities that have signed intergovernmental
+        contracts with the county.
+
+        "The area regulated under an existing rule" is not defined and no map is
+        attached. It most likely refers to territory held by another TCEQ
+        authorized agent — a city or a district with its own approved order — but
+        the order does not say which, and 30 TAC 285.10 makes only an approved
+        authorized agent capable of holding one. Recorded in
+        material_unverified.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE ORANGE COUNTY DRAINAGE DISTRICT WAS NOT READ, and the 2025 checklist
+        makes it a signing party on every plat. The district publishes at
+        ocddtx.com, where the visible headings include POA/HOA requirements for
+        residential subdivisions and separate development requirements.
+
+        A drainage district cannot set a lot-area minimum — it has no ch. 232 or
+        ch. 366 authority — so this cannot move either row here. It can impose
+        detention, fill-and-offset and easement requirements that make a
+        particular tract uneconomic, which is a diligence item rather than a
+        screening one. Same shape as Hardin's legislative drainage districts, and
+        the county-level answer here is firmer than Hardin's because the checklist
+        names the district explicitly.
+
+        THE ONE QUESTION: do the Orange County Drainage District's development
+        requirements impose a minimum detention or fill-offset ratio that would
+        consume a fixed share of a subdivided tract?
+      - >
+        WHAT "THE AREA REGULATED UNDER AN EXISTING RULE" MEANS IN SECTION 6(A) OF
+        THE OSSF ORDER. If it names a district or city holding its own TCEQ
+        authorized-agent designation, then some unincorporated acreage in this
+        county is governed by an order this entry has not read, and that order
+        could set a lot-area minimum above 285.4.
+
+        Ranked material rather than blocking because the phrase reads as
+        boilerplate — the same sentence appears in the TCEQ model order language
+        several other counties in this file also copied, where it functions as a
+        savings clause rather than as a reference to a specific known area.
+
+        THE ONE QUESTION: is any part of unincorporated Orange County covered by
+        a TCEQ-approved OSSF order other than the county's own?
+      - >
+        THE PLATTING RULES ARE TWENTY-SIX YEARS OLD AT THE LAST AMENDMENT. The
+        adoption block reads: Adopted Aug. 12, 1959; Amended Jan. 13, 1992 (Vol.
+        21, Pg. 678); Aug. 24, 1992 (Vol. 22, Pg. 508); Nov. 15, 1993 (Vol. 23,
+        Pg. 827); May 20, 1996 (Vol. 27, Pg. 288); June 19, 2000 (Vol. 35, Pg.
+        41). The served PDF was created 2015-10-07.
+
+        This is the Falls and Brewster position rather than the Kerr one: the
+        document is old, but it is the document the county publishes today, the
+        2025 checklist is consistent with it, and nothing indicates a successor
+        exists. Encoded rather than blocked, and the 6,000 sq ft figure is
+        reported as what it is — a 1959 number the state floor has long since
+        overtaken.
+
+        THE ONE QUESTION, low priority: has the Commissioners Court amended these
+        rules since 2000-06-19?
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

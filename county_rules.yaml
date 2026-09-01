@@ -41,6 +41,42 @@ state_rules:
       is the source of water supply. Previously optional. Certification must be
       by a Texas-licensed engineer or geoscientist. Waiver circumstances are
       enumerated at 212.0101(a)(1)-(2) and 232.0032(a)(1)-(2).
+
+      THOSE WAIVER CIRCUMSTANCES, WHICH THIS BLOCK PREVIOUSLY ONLY CITED. Filled
+      in 2026-09-01 from Bluebonnet GCD's Rule 7.4(B), which restates the statute
+      at length; the district's rulebook is archived at
+      sources/districts/bluebonnet-gcd-rules-approved-2025-09-11.pdf. The platting
+      authority may waive the certification only if, "based on credible evidence
+      of groundwater availability in the vicinity of the proposed subdivision",
+      it determines sufficient groundwater is available and will continue to be
+      available to the tract, AND EITHER:
+
+        (1) the entire tract to be subdivided will be supplied with groundwater
+            from the GULF COAST AQUIFER or the CARRIZO-WILCOX AQUIFER; or
+        (2) the proposed subdivision divides the tract into NOT MORE THAN TEN
+            PARTS.
+
+      Both limbs matter here and neither was recorded before. Limb (1) covers
+      most of East and Coastal Texas, so across a large share of the counties in
+      this file the certification is waivable on aquifer alone. Limb (2) is a
+      ten-lot threshold that the multi-lot plays this platform scores routinely
+      exceed — an eleven-lot subdivision loses the waiver a ten-lot one keeps,
+      which is a real cliff in the cost curve sitting close to where these leads
+      cluster.
+
+      Where the requirement is NOT waived, the authority must use the TCEQ
+      certification form and follow 30 TAC 230.1-230.11, and the applicant must
+      also file the certification with the TWDB and with any GCD covering the
+      tract.
+
+      READ FROM A DISTRICT'S RESTATEMENT, NOT FROM THE STATUTE. Bluebonnet's
+      paraphrase carries a visible drafting slip ("may be waived by the
+      municipality or county may be waived if"), and the statute itself was not
+      reachable: statutes.capitol.texas.gov now serves a JavaScript application
+      whose plain-HTML /Docs/LG/htm/ path returns no text, and web.archive.org is
+      refused by this environment's egress policy. The limbs above are recorded
+      as a district's account of the statute — good enough to act on, not good
+      enough to quote as statutory text.
     required_forms:
       - "TCEQ-20982 — Certification Form: Groundwater Availability for Platting"
       - "TCEQ-20983 — Plat Attesting Form"
@@ -7954,10 +7990,26 @@ counties:
         entry in the blocked ledger is the precedent: river-authority OSSF
         orders are consistently the hardest documents to reach.
       - >
-        THE BLUEBONNET GCD WAS NOT READ. Walker lies in it. Four districts were
-        read on 2026-09-01 and one of the four — Middle Trinity — removed the
-        well exemption from newly subdivided lots entirely, so this cannot be
-        waved through. Highest-value open item for this county.
+        BLUEBONNET GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR. This
+        entry previously named the unread district as Walker's highest-value
+        open item; it was read while encoding Austin, which lies in the same
+        district, and the answer is a clean negative.
+
+        Rules as approved 2025-09-11. Rule 8.3(B)(1) requires registration and
+        drilling approval but no operating permit for "a well or wells used for
+        domestic use on a single tract of land" — no tract-size condition, no
+        gallons-per-day cap, no household limit — and Rule 8.3(C) forbids the
+        District from restricting production of any exempt well at all. Spacing
+        under Rule 5.1(B) is the state's 16 TAC ch. 76 driller minimums; Rule
+        5.1(D) reserves district-specific spacing for NONEXEMPT wells only, case
+        by case from a hydrogeological report.
+
+        The full read, including the one ambiguity in Rule 8.3(G) that is worth
+        knowing about before designing a shared-well layout, is written up in
+        the Austin County entry rather than duplicated here.
+
+        Archived: sources/districts/bluebonnet-gcd-rules-approved-2025-09-11.pdf
+        sha256 92d195b0445d35e8218e6530f583a5cdd0031329bdb54667a0f33748ec7986e0
       - >
         The OSSF order is from 2012 while the subdivision regulations are from
         June 2025. The newer document defers to the older one, so the pairing
@@ -9730,6 +9782,233 @@ counties:
         Gregg. Over the Carrizo-Wilcox that is worth stating positively rather
         than by omission, because three of its neighbours in this file are
         district-governed and two of those districts do move the floor.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+# ------------------------------------------------------------------ AUSTIN ----
+# 503 leads. One NET acre regardless of water source, said twice in two
+# different instruments — and the Bluebonnet GCD read that comes with it closes
+# the highest-value open item on Walker's entry as well.
+- fips: "48015"
+  name: Austin
+  trerc_region: 24
+  primary_aquifers: ["Gulf Coast", "Yegua-Jackson", "Sparta", "Queen City"]
+  etj_cities: [Bellville, Sealy, Wallis, San Felipe, Industry]
+
+  # Subdivision Regulations A2.1: "Minimum lot size shall be one (1) net acre
+  # for lots which have an On-Site Sewerage Facility system. All easements are
+  # to be excluded from the one-acre calculation. There shall be a 100-foot
+  # radius between the well and any septic system drainfield."
+  #
+  # And the OSSF Court Order, Section 10(h): "All residential lots must be one
+  # acre minimum regardless whether served by private water well or
+  # community/public water system."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/0130/Austin%20County%20Subdivision%20Regulations%202021%20rev%201%204.7.21.pdf"
+          as_of: "2026-09-01"
+          note: >
+            A2.1 of the Subdivision Regulations adopted 2021-03-22, and again at
+            Section 10(h) of the county's OSSF Court Order. Equals 285.4(a)(1)(B)
+            in number and beats it in substance, because the state acre is gross
+            and this one is not.
+
+            THE ACRE IS NET OF ALL EASEMENTS, stated affirmatively: "All
+            easements are to be excluded from the one-acre calculation ... These
+            easements must be indicated on the plat." Austin's words are "all
+            easements" rather than the "roads and easements" that basis key
+            names, so roads are captured here only insofar as they run in
+            easements; a right of way dedicated in fee is not one. The direction
+            of the warning is right and the category is right, which is why it
+            shares the key rather than earning a new one.
+
+            A2.1 ADDS A 100-FOOT WELL-TO-DRAINFIELD RADIUS, which is roughly
+            twice the separation 30 TAC ch. 285 requires of a private well and
+            is a layout constraint rather than an acreage one. On a one-net-acre
+            square lot of about 209 feet a side the diagonal is 295 feet, so it
+            fits — but only just, and not at all on the narrow lot A2.3 already
+            discourages by capping width-to-depth at 1:3.
+
+            Archived: sources/austin/subdivision-regulations-adopted-2021-03-22-rev1-2021-04-07.pdf
+            sha256 0b9ba6fc0058472a9a099e9b74157ec5ad06f12599ca3c73d5dd57599c785eb6
+            and sources/austin/ossf-court-order-adopted-2007-scan.pdf
+            sha256 9f6c940cc8735ec7cbde443a0d02f8a6393e8988d33915fdaba1adcce5afe9cb
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/0130/docs/OSSF%20Court%20Orders.pdf"
+          as_of: "2026-09-01"
+          note: >
+            THE SAME ONE NET ACRE, AND THE COUNTY CLOSES THE QUESTION IN WORDS
+            rather than leaving it to be inferred from a sewer-side condition.
+            OSSF Court Order Section 10(h): "All residential lots must be one
+            acre minimum REGARDLESS whether served by private water well or
+            community/public water system."
+
+            285.4(a)(1)(A) would allow half an acre here and the county doubles
+            it, so the public-water alternative row offers no more lots than the
+            scored row. Cooke, Ellis and Johnson carry the same shape; Austin is
+            the first of the four to state it explicitly instead of leaving it
+            to follow from silence about water. Worth the distinction — three of
+            those entries rest on the absence of a qualifier, and this one rests
+            on the presence of one.
+
+  platting:
+    regulations_url: "https://www.austincounty.com/page/austin.Permits"
+    document_title: "Austin County Subdivision Regulations (adopted 2021-03-22, revision 1 dated 2021-04-07), with the Court Order Adopting Rules of Austin County for On-Site Sewage Facilities (2007)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366 and 366.032; 30 TAC ch. 285"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS ABOLISHED, twelfth county in the set.
+        OSSF Court Order Section 10(a): "Every on-site sewage facility to be
+        constructed, repaired, extended or altered, must obtain a permit prior
+        to construction regardless of the size of the tract of land."
+
+        The ten-acre PLATTING exemption survives untouched, and the regulations
+        define subdivision around it — section 2.23, "the division of a tract
+        into two or more parts with any of the tracts being 10 acres or less in
+        area", with the unusual addition that "Section 232 of the Texas Local
+        Government Code shall control the definition ... Any amendment of the
+        Local Government Code shall amend these Regulations, without further
+        action by Commissioners Court." A self-updating definition, which is the
+        opposite of the Jefferson approach of writing an exemption list the
+        county then edits by hand.
+      - >
+        ONE DWELLING PER PLATTED TRACT, AND ONE ACRE PER DWELLING EVEN UNPLATTED.
+        A2.2 allows only one single-family structure, manufactured homes
+        included, per platted tract designated for single-family use; permits no
+        more than one on any tract of one acre or smaller however it arose; and
+        where the county allows multiple structures on unplatted property,
+        requires the whole property to stay in single ownership "of sufficient
+        size to maintain a ratio of a minimum of one (1) acres per one (1)
+        residential structure". So the one-acre density survives the platting
+        exemption — a buyer who splits into eleven-acre tracts to avoid platting
+        still cannot put two houses on a 1.5-acre corner of one.
+      - >
+        LOT SHAPE IS REGULATED, WHICH FEW COUNTIES DO. A2.3: side lot lines
+        shall not exceed 15 degrees from right angles to the road, and "the
+        width-to-depth ratio for lots should not exceed 1:3". A one-net-acre lot
+        at the 1:3 limit is about 120 by 361 feet. Combined with A2.1's 100-foot
+        well-to-drainfield radius that is a genuinely tight envelope, and it is
+        the third county in this file where geometry rather than area is the
+        operative constraint, after Bee's 100-foot property-line well setback
+        and Jefferson's road-class frontage minimums.
+      - >
+        MANDATORY CONNECTION TRIGGERS ON DISTANCE, from the Infrastructure
+        Development Plan appendix: water service "must be extended into the
+        Development to each lot or rental space if the existing water lines are
+        located within 300 feet of the Development", and wastewater service the
+        same where existing lines are within 200 feet. A tract near an existing
+        main is therefore a different product from one that is not, and the
+        threshold is short enough that many leads will sit on the wrong side of
+        it without the lead saying so.
+      - >
+        Site evaluations must be on Austin County's own form and performed by a
+        Registered Installer II, PE or Registered Professional Sanitarian who
+        has completed a TCEQ-approved site evaluation course; the Designated
+        Representative may order boring or back-hoe pits where two site
+        evaluations on the same property disagree; a Registered Installer must
+        attend the final inspection; and owner maintenance of any secondary
+        treatment system is barred unless the owner is manufacturer-trained or a
+        certified maintenance provider. Preliminary plat review runs $500 for the
+        first 50 acres plus $200 per additional 50-acre increment.
+      - >
+        A DATE NOTE ON THE OSSF ORDER. Its execution line reads "PASSED AND
+        APPROVED THIS 8 DAY OF ____, 2007" with the month handwritten into the
+        blank and illegible in the county's own scan under two OCR passes; the
+        certified copy behind it is notarised in November before a commission
+        expiring 2010-05-24. The day and year are firm, the month is not, and
+        this entry does not guess it. Nothing turns on the month — the order is
+        the current one the county publishes and no later OSSF order exists on
+        the site.
+      - >
+        The 2023 file the permits page serves as "Austin County Regulations -
+        Final.docx" was opened and is NOT a newer edition of the subdivision
+        regulations: it is the Regulations and Order Authorizing Permits for
+        Construction Within the Public Road Right-of-Way, under Transportation
+        Code 251.016 and 251.017. Checked because a 2023 document sitting beside
+        2021 regulations is exactly the shape of the superseded-edition trap
+        that has cost time in Kerr, Montgomery, Grayson, Brazos, Jasper and
+        Cooke. Here it did not fire.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        BLUEBONNET GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR, and
+        none on Grimes, Waller or Walker either, all four of which it covers.
+        This closes the item Walker's own entry named as its highest-value open
+        question.
+
+        Rules as approved 2025-09-11, the current edition of thirteen listed in
+        the district's own adoption history. Rule 8.3(B)(1) requires
+        registration and drilling approval but no operating permit for "a well
+        or wells used for domestic use on a single tract of land" — no
+        tract-size condition, no gallons-per-day cap, no household limit. Rule
+        8.3(C) goes further than most districts and forbids the District from
+        restricting production of any exempt well at all.
+
+        SPACING IS THE STATE'S, NOT THE DISTRICT'S. Rule 5.1(B) sends all new
+        wells to 16 TAC ch. 76, the Texas Water Well Drillers rules that bind
+        every well in the state; Rule 5.1(D) reserves district-specific spacing
+        for NONEXEMPT wells only, decided case by case from a hydrogeological
+        report under Rule 8.5F. So a domestic well on a new one-acre lot meets
+        no district setback beyond the state driller minimums.
+
+        Sixth district read in this pass and the fifth clean negative. Middle
+        Trinity and Bee remain the only two that move anything.
+
+        Archived: sources/districts/bluebonnet-gcd-rules-approved-2025-09-11.pdf
+        sha256 92d195b0445d35e8218e6530f583a5cdd0031329bdb54667a0f33748ec7986e0
+      - >
+        ONE AMBIGUITY IN THE DISTRICT RULES IS RECORDED RATHER THAN RESOLVED,
+        because the drafting will not carry a confident reading. Rule 8.3(G):
+        "A well to supply water for a subdivision of land for which a plat
+        approval is required by Chapters 212 and 232, Local Government Code, is
+        not exempted under Subsection C."
+
+        Subsection C is the clause forbidding the District to restrict an exempt
+        well's production. Subsection B is the exemption list. Read literally,
+        (G) leaves a subdivision-supply well exempt from permitting under B while
+        stripping it of C's protection against production limits — a narrower
+        carve-out than the equivalent in Bee, whose Rule 14(i) voids the
+        exemption itself. Read as a typo for "B", it matches Bee exactly.
+
+        Nothing in this entry depends on which reading is right: the scored
+        strategy is an individual well on an individual lot, which is not a well
+        supplying the subdivision on either reading. It would matter to a
+        shared-well layout. The District office can settle it in one call.
+      - >
+        THE COUNTY IS ON THE TWDB MODEL SUBDIVISION RULES LIST and the
+        regulations show it, though not as a labelled chapter the way Bee and
+        Nueces do. The Infrastructure Development Plan appendix carries the
+        familiar water and wastewater apparatus — service-availability letters
+        from the utility, TCEQ approval of plans before approval of the plan,
+        and for individual wells "quantitative and qualitative results of
+        sampling test wells", which is the Jefferson and Nueces test-well
+        lineage rather than Bee's 30 TAC ch. 230 study. What is absent here is
+        the explicit thirty-year horizon those three counties all state.
+
+        Recorded rather than encoded because it changes no acreage. It is the
+        eighth county touched by the Model Rules index found earlier the same
+        day, and the first where the content is present without the label.
     ready_to_score: true
     verified_on: "2026-09-01"
 

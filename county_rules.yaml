@@ -8558,6 +8558,228 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ LUBBOCK ---
+# 566 leads, and the largest genuinely reachable county left in the queue when
+# it was read — every one of the eleven above it is in the blocked ledger.
+#
+# Both primary documents were reached and both are scans: the Subdivision
+# Regulations approved 2000-06-12 (34 pages, with two Commissioners' Court
+# minute excerpts appended as amendments) and the Amended OSSF Order passed
+# 2002-08-12. The county's own OSSF order supplies the operative floor by
+# adopting 30 TAC ch. 285 whole and adding no acreage of its own.
+- fips: "48303"
+  name: Lubbock
+  trerc_region: 12
+  primary_aquifers: [Ogallala, "Edwards-Trinity High Plains", Dockum]
+  etj_cities: [Lubbock, Slaton, Wolfforth, Idalou, Shallowater, Abernathy,
+               New Deal, Ransom Canyon, Buffalo Springs]
+
+  # THE SUBDIVISION REGULATIONS SET NO LOT-AREA MINIMUM. Their thirteen
+  # sections are plat procedure, fees, ETJ consent, street geometry, driveway
+  # entrances, drainage, manufactured-home rental communities, pipeline
+  # installation, variance and definitions. Section 5.2(o) sends private
+  # sewage to "the requirements of the Lubbock County On-Site Sewage
+  # Facilities Regulations" and stops there — so the septic order is not a
+  # parallel document here, it is the only one that carries a number.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.lubbockcounty.gov/egov/documents/1311779425_879486.pdf"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B) — but reached through the county's own order
+            rather than in spite of a missing one, and the difference is worth
+            stating precisely.
+
+            Lubbock IS a TCEQ authorized agent. Section 8 of the Amended Order
+            adopts "Design Criteria For On-site Sewage Facilities, Texas
+            Administrative Code 30 TAC 285.1 - 285.91" in full, and Section 9
+            incorporates "all future amendments and revisions thereto" by
+            reference. Section 10 then invites the county to write something
+            stricter, recites that a stricter local order would take
+            precedence, and prints under that heading exactly one substantive
+            provision — the abolition of the ten-acre exemption, below. No
+            acreage figure appears anywhere in the four pages.
+
+            SO THIS IS A READ COUNTY THAT LANDS ON THE STATE NUMBER, which is
+            not the same thing as a county whose order has never been read.
+            The screen's "public water figure is the state floor" caveat exists
+            for the second case and says the number "can only get stricter once
+            its order is read"; that sentence would be false here. Encoded as
+            primary_ordinance for that reason: the instrument is the county's,
+            the number inside it is the state's, and the order was read cover
+            to cover to establish that the county chose not to raise it.
+
+            Gross was tested rather than assumed. A sweep of all 34 OCR'd
+            pages of the subdivision regulations for "net area", "net acre",
+            "shall not be included", "exclusive of", "useable" and "excluding"
+            returns one hit, and it is an eight-foot usable shoulder in the
+            mailbox rule.
+
+            Archived: sources/lubbock/ossf-order-amended-2002-08-12-scan.pdf
+            sha256 1149a030a0ff0001dd5b2366136cc3af1416bf1819573f00900719dbdde90b7c
+            and sources/lubbock/subdivision-regulations-approved-2000-06-12-scan.pdf
+            sha256 c07fb5224547b94232a85d4750d7a58e5bd0afd1244f1d88ada8e31a954b3459
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.lubbockcounty.gov/egov/documents/1311779425_879486.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same reasoning and out of the same adopted
+            range 285.1 - 285.91. The county writes no public-water figure and,
+            having read its order in full, we can say it declined to rather
+            than merely failed to.
+
+  platting:
+    regulations_url: "https://www.lubbockcounty.gov/department/index.php?structureid=33"
+    document_title: "Subdivision Regulations of Lubbock County, Texas (approved 2000-06-12, amended 2003-08-25 and 2007-10-22)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS ABOLISHED, and Lubbock states it in one
+        sentence under the "more stringent Order" heading of Section 10:
+
+          "Lubbock County, Texas does hereby exclude from adoption under
+           Section 8 of this Order, Section 366.052 of the Texas Health and
+           Safety Code. Regardless of the acreage, a permit is required for
+           all on-site sewage facilities."
+
+        Ninth county in the set to close H&SC 366.052 / 30 TAC 285.3(f)(2),
+        and the cleanest wording of the nine.
+
+        The interlock with platting is the part worth pricing. The subdivision
+        regulations exempt from platting any division whose lots are "more then
+        ten (10) acres in area" (Section 1.2.1(c)) — so a ten-acre-and-up
+        division escapes the plat, the engineer's drainage plan, the topo map
+        and the $75-per-lot fee, but does NOT escape the septic permit. In most
+        counties the ten-acre line switches both off at once. Here it switches
+        off only one of them.
+      - >
+        PLATTING FEES DOUBLE ABOVE AN ACRE. Section 3.1: "$75.00 per lot ...
+        An additional fee of seventy-five dollars ($75.00) per lot shall be
+        required for each lot in excess of one (1) acre", capped at $2,500 per
+        plat ($750 for a staged plat). Since the septic floor here is one acre
+        on a well, every well-served lot in a Lubbock subdivision sits in the
+        doubled band by construction. Small money against land cost, but it is
+        a fee schedule that is aimed at exactly the product this platform
+        scores.
+      - >
+        THE CITY OF LUBBOCK'S ETJ IS THE REAL CONSTRAINT ON THIS COUNTY and it
+        arrives through an amendment, not the body text. Section 4.1 already
+        required consent of both municipality and county and applied "the more
+        stringent" of the two rulesets. The Commissioners' Court amendment of
+        2007-10-22, appended to the published document, goes further:
+
+          "IN THE EVENT that any property subject to these regulations and
+           specifications lies within extraterritorial jurisdiction of any city
+           with platting and construction standards: then in that event, and
+           only in that event, the subdivision or addition must be platted in
+           accordance with the standards and requirements for street
+           construction in that city. If any such property lies within
+           extraterritorial jurisdiction of any two (2) or more cities, then
+           the standards of the city which is the most strict must be met. No
+           plat within extraterritorial jurisdiction of any city will be
+           accepted for consideration by the Commissioners' Court unless prior
+           approval by said City is subscribed on the proposed plat."
+
+        City street standards are a cost line, not an acreage line, so no
+        figure moves. But a lead inside the Lubbock ETJ is a different product
+        from one outside it, and this platform does not yet hold ETJ polygons
+        for Lubbock. Recorded, not modelled.
+      - >
+        A DOCUMENT DATE TRAP THAT DID NOT FIRE, recorded because it so nearly
+        did. The file is served as /egov/documents/ with a 2009 PDF ModDate and
+        no title metadata; the cover page reads "APPROVED BY THE LUBBOCK COUNTY
+        COMMISSIONERS' COURT JUNE 12, 2000"; and the last two pages are minute
+        excerpts from 2003-08-25 and 2007-10-22 that amend it. Three plausible
+        dates, only one of which is the adoption. The document's own date is
+        recorded here and the amendments are read as part of it — which is how
+        the ETJ street clause above was found at all, since it exists nowhere
+        in the numbered sections.
+      - >
+        Curb and gutter is triggered by frontage, not area: "Subdivisions with
+        any lot with frontage less then one hundred twenty-five feet (125')
+        shall be required to provide a form of curb and gutter required by the
+        Annual Lubbock County Paving Program" (Section 7, citing Op. Tex.
+        Att'y Gen. No. H-1146). On a one-acre well-served lot a 125 ft frontage
+        is easy to clear, so the ordinary product avoids this; a narrow-and-deep
+        layout does not.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        HIGH PLAINS UWCD NO. 1 READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S
+        RESIDENTIAL FLOOR, and that was not the expected answer for the
+        district that has regulated the Ogallala longest.
+
+        Rules as amended by HB 2443, 2023-11-15. Rule 4.1(b)(1) exempts from
+        permitting the "drilling or operating a Well that is completed or
+        equipped to produce less than 25,000 gallons of groundwater per day, or
+        17.5 gpm" — no tract-size condition, no household cap, nothing to
+        interact with lot area. Registration under Rule 4.2 is permissive ("may
+        be registered"), not a condition of the exemption.
+
+        AND THE SPACING TABLES START WHERE THE EXEMPTION ENDS. Rule 4.9(a)
+        applies to "All Wells permitted subsequent to the date of enactment of
+        this rule", and the lowest row of both Table 1 (Ogallala /
+        Edwards-Trinity) and Table 2 (Dockum) is "17.5 to 70 gpm" — 100 yards
+        from the nearest valid well, 25 yards from the nearest property line.
+        Below 17.5 gpm there is no row and no permit, so a domestic well on a
+        new one-acre lot meets no district setback at all. The 25-yard property
+        line figure would have been binding on a small lot had it reached down;
+        it does not.
+
+        Archived: sources/districts/high-plains-uwcd-no1-rules-amended-2023-11-15.pdf
+        sha256 d7e2c3cdeba2593eaf4a83b20f5696b69c365425e9f7f249bdd47dcf4e3d060a
+      - >
+        THE DISTRICT DOES BIND A SHARED OR COMMUNITY WELL, and that is the one
+        place a Lubbock lot yield could move. Rule 5.1 applies Rule 5 to "all
+        Permitted Wells", and Rule 5.2(a) caps them at 1.50 acre-feet per
+        Contiguous Acre per year. A subdivision that puts its lots on a single
+        community system rather than one well each crosses out of the exemption
+        and into that cap, and the cap is denominated in the acreage the
+        developer controls — Rule 5.2(b), a Contiguous Acre "may only be
+        counted one time".
+
+        Rule 1(g) also closed the aggregation workaround: non-abutting tracts
+        joined by "a common underground water pipeline system" counted as
+        contiguous only for systems built before 2022-01-01, and "after January
+        1, 2022, this provision shall expire". So the acreage must physically
+        touch, corner-to-corner at minimum.
+
+        This platform scores the individual-well strategy, which is exempt, so
+        no figure changes. But the community-water alternative row on a Lubbock
+        lead is cheaper on paper than it is in the ground, and this is the
+        first county in the set where the district prices that alternative
+        rather than the scored one.
+      - >
+        NO ETJ POLYGON IS HELD FOR THE CITY OF LUBBOCK, so the 2007 amendment's
+        city-street-standards trigger is recorded in the platting notes and not
+        applied to any lead. Lubbock's ETJ is large relative to the county and
+        this is the single largest unmodelled cost difference between leads
+        here. Same shape as the Fannin lake-zoning boundaries: a georeferencing
+        build, not a document read.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

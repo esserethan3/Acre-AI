@@ -8053,6 +8053,164 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ FANNIN ----
+# 591 leads. The best-documented county in this pass — current regulations, a
+# standing Subdivision Committee with five years of posted minutes, and TWO
+# lake zoning regimes. Two acres on a well.
+- fips: "48147"
+  name: Fannin
+  trerc_region: 4
+  primary_aquifers: [Trinity, "Woodbine", "Nacatoch"]
+  etj_cities: [Bonham, Honey Grove, Leonard, Trenton, Savoy, Ladonia,
+               "Dodd City", "Ector", "Windom", "Bailey"]
+
+  # Fannin County Subdivision Regulations, updated 2026-01-20. Section 5.3(a),
+  # in full:
+  #
+  #   "The minimum lot size for subdivisions utilizing individual on-site
+  #   sewage facilities shall be one (1) acre. The minimum lot size for lots
+  #   with a water well and an on-site sewage facility shall be two (2) acres.
+  #   The net area for calculating lot size shall not include any drainage
+  #   easements or floodplains."
+  #
+  # Both figures are DOUBLE the corresponding 285.4 floor, and both are net.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements_and_floodplain
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%201-20-2026.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Section 5.3(a), second sentence — twice 285.4(a)(1)(B) and measured
+            on net land. This is the scored figure.
+
+            Fannin reaches two acres by its own regulation, not through a
+            district. That now makes three routes to the same number in North
+            Texas: Upper Trinity imposes it on Parker, Wise, Montague and Hood;
+            Prairielands on Ellis, Hill, Johnson and Somervell; Erath and now
+            Fannin write it themselves. Worth recording because it means two
+            acres is the regional norm for a well lot rather than a district
+            artefact — and a county here that shows one acre deserves a second
+            look rather than acceptance.
+
+            Archived: sources/fannin/subdivision-regulations-updated-2026-01-20.pdf
+            sha256 fdcf88ceeb0749716d481857b3c67d2c59d54d4dc1239827f9c77be4a64606f1
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements_and_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%201-20-2026.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Section 5.3(a), first sentence: one acre for any subdivision using
+            individual OSSF. Twice 285.4(a)(1)(A). Confirmed by a second
+            passage in the same document — the site-evaluation section states
+            "Minimum lot size is one (1) Acre per the Fannin County On-Site
+            Sewage Facility Regulations" — so the figure is carried in the
+            county's OSSF regulations as well as its subdivision regulations.
+
+            Note the drafting: the one-acre sentence covers ALL OSSF
+            subdivisions and the two-acre sentence then carves out those with a
+            well. So one acre is the floor for a lot on a public supply, and it
+            is not the state's half acre.
+
+  platting:
+    regulations_url: "https://www.co.fannin.tx.us/page/fannin.County.Subdivision"
+    document_title: "Fannin County Subdivision Regulations (updated 2026-01-20)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; ch. 231 subch. E (lake area zoning)"
+    notes:
+      - >
+        THE PLATTING EXEMPTION WAS TIGHTENED THIS YEAR, which is the opposite
+        of the direction these things usually move. The revision log records
+        against 2026-01-20, Item 33: "Lot size exemption to platting increased
+        from 5+ acres to 10+ acres", and Section 3.1.1 now reads "All of the
+        daughter tracts are more than ten (10) acres in area". A division into
+        six-acre tracts was exempt before January and is not now.
+
+        Any Fannin research or comparable older than 2026-01-20 is working from
+        the five-acre rule.
+      - >
+        A RANCHETTE CLASS THAT TRADES ACREAGE FOR ROAD COST, and it is the most
+        directly actionable provision found in this county. A "Ranchette
+        Subdivision" is one of lots of at least ELEVEN acres, each with ten or
+        more usable acres that would qualify for an agricultural exemption, one
+        single-family residence per lot, and no manufactured-home or RV
+        communities. In exchange: "Subdivisions qualifying under Ranchettes are
+        exempt from the requirement of having a paved road surface" and may use
+        gravel private roads built to county standard.
+
+        And the clawback: "If at any time a developer or owner further
+        subdivides an existing Ranchette into smaller tracts, which removes the
+        tract(s) from the Ranchette designation, then all roads relating to the
+        subdivision must be paved." So the saving is real but it mortgages the
+        future split — the same trade Webb's paving exemption makes, priced
+        differently.
+      - >
+        FANNIN ZONES TWO LAKE AREAS. The county publishes "Bois d'Arc Lake
+        Zoning Regulations" with a future land use map, and separate "Lake
+        Ralph Hall Regulations" (current as of 2023-06-13) with its own map —
+        both under the ch. 231 subch. E county lake-area zoning authority that
+        Navarro uses at Richland-Chambers. Section 5.3(d) defers to them
+        expressly: "For property located within any Lake Authority, the
+        provisions of the Lake Authority and the Fannin County [regulations]"
+        apply.
+
+        Neither was read. Bois d'Arc is a new reservoir and Lake Ralph Hall is
+        under construction, so the land around both is exactly where new
+        subdivision pressure lands. Not modelled.
+      - >
+        The county also runs interlocal ETJ agreements with Bonham, Dodd City,
+        Honey Grove, Ladonia, Leonard, Savoy and Trenton, several with mapped
+        boundaries — so a meaningful share of leads sit under a negotiated
+        city-county review split.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE TWO LAKE ZONING REGIMES ARE UNREAD and Section 5.3(d) makes them
+        controlling where they apply. Bois d'Arc Lake and Lake Ralph Hall are
+        both North Texas Municipal Water District reservoirs, both recent, and
+        zoning around a new reservoir is where lot sizes are most likely to
+        differ from the countywide rule in either direction. This is the
+        largest open item here, and it is a document problem rather than an
+        access problem: both PDFs are published and were simply not fetched in
+        this pass.
+      - >
+        THE RED RIVER GCD WAS NOT READ. Fannin lies in it. Four districts were
+        read on 2026-09-01 and Middle Trinity removed the well exemption from
+        newly subdivided lots outright, so a district cannot be waved through —
+        and this county's whole product is the two-acre well lot.
+      - >
+        FOURTEENTH NET-MEASURED COUNTY. Fannin excludes drainage easements and
+        floodplains; the flood half is already netted out of the divisor by
+        yield_bound, so only the drainage-easement half is missing. Same
+        half-modelled shape as Denton, minus Denton's rights-of-way exclusion —
+        which is why it carries its own basis line rather than Denton's.
+      - >
+        The county's separate On-Site Sewage Facility Regulations are
+        cross-referenced by the subdivision regulations but were not fetched.
+        The one-acre figure appears in both, so the cross-check is already
+        satisfied for that number; what the OSSF regulations might add beyond
+        it is unknown.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

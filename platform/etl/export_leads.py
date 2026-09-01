@@ -190,6 +190,14 @@ _BASIS_TEXT = {
                                  "keeps mapped drainage courses out of lots "
                                  "entirely; this count divides gross acreage, "
                                  "so it runs slightly high",
+    # Fannin's exclusion set is Denton's minus the rights of way: drainage
+    # easements and floodplains only. Same half-modelled property — the flood
+    # share is already out of the divisor, the easements are not — but naming
+    # rights of way would credit an exclusion Fannin does not make.
+    "net_of_drainage_easements_and_floodplain":
+        "county measures this acre net of drainage easements and floodplain; "
+        "the flood share IS netted out of this count, the easements are not, "
+        "so it runs slightly high",
     "net_of_easements_and_floodplain": "county measures this acre net of rights "
                                        "of way and of drainage and floodplain "
                                        "easements; the flood share IS netted out "

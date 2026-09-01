@@ -14,7 +14,7 @@ septic: 150 hold their own TCEQ-approved order, 7 are covered by another agent's
    8 Lamar                766    21%  own order                 NONE [BLOCKED]
    9 Uvalde               758    23%  own order                 Uvalde County Underground Wate [BLOCKED]
   10 Bowie                643    25%  own order                 NONE [BLOCKED]
-  11 Upshur               625    26%  own order                 NONE
+  11 Upshur               625    26%  own order                 NONE [BLOCKED]
   12 Walker               618    28%  own order                 Bluebonnet Groundwater Conserv
   13 Fannin               591    29%  own order                 Red River Groundwater Conserva
   14 Hill                 584    31%  own order                 Prairielands Groundwater Conse
@@ -45,7 +45,7 @@ septic: 150 hold their own TCEQ-approved order, 7 are covered by another agent's
   39 Palo Pinto           392    63%  own order                 NONE
   40 Lee                  381    64%  own order                 Lost Pines Groundwater Conserv
 
-15 county(ies) whose primary document this environment cannot reach — they need a normal browser:
+16 county(ies) whose primary document this environment cannot reach — they need a normal browser:
   Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis
   Bowie              643 leads  Bowie County publishes neither subdivision regulations nor an OSSF
                           archived: http://web.archive.org/web/20260816171456/https://www.bowiecounty.org/
@@ -68,4 +68,6 @@ septic: 150 hold their own TCEQ-approved order, 7 are covered by another agent's
   Kerr             1,245 leads  co.kerr.tx.us no longer resolves; the current regulations (adopted
   Lamar              766 leads  Lamar County publishes no subdivision regulations and no OSSF orde
                           archived: http://web.archive.org/web/20260816153345/https://www.lamarcountytx.gov/
+  Upshur             625 leads  Upshur County publishes no subdivision regulations, no OSSF order,
+                          archived: http://web.archive.org/web/20260831044148/https://www.countyofupshur.com/
   Uvalde             758 leads  Uvalde County's subdivision regulations EXIST but are not publishe

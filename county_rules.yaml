@@ -9287,6 +9287,218 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------- COOKE ----
+# 544 leads. One acre REGARDLESS of water source — the Ellis/Johnson shape,
+# reached without any reference to 30 TAC 285 at all — measured net of the base
+# floodplain, and overlaid across part of the county by real county ZONING.
+- fips: "48097"
+  name: Cooke
+  trerc_region: 11
+  primary_aquifers: ["Trinity", "Woodbine"]
+  etj_cities: [Gainesville, Muenster, Lindsay, Valley View, Callisburg, Oak Ridge]
+
+  # 7.07.D Lot Area Related to Private Sewer Facilities: "All lots or tracts in
+  # any new Subdivision using private sewer facilities shall be a minimum of
+  # one (1) acre." Restated at 7.08.A.1.b: "Lots served by septic tanks or
+  # On-Site Sewage Facilities (OSSF) shall be a minimum of one (1) acre and
+  # sufficiently large enough to accommodate adequate drainage fields."
+  #
+  # Neither sentence mentions the water source, and the regulations never cite
+  # 30 TAC 285 anywhere in 88 pages — only Health & Safety Code ch. 366. So the
+  # county's own figure stands alone on both rows.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/11423/docs/CookeCountySubdivisionRegsRevisedAug2020.pdf"
+          as_of: "2026-09-01"
+          note: >
+            7.07.D and again 7.08.A.1.b. Equals 285.4(a)(1)(B) in number and
+            beats it in substance, because the state acre is gross and Cooke's
+            is not.
+
+            THE FLOODPLAIN COMES OUT OF THE ACRE. Section 5, plat requirements
+            for any subdivision "located in a flood zone as shown on the current
+            Flood Insurance Rate Map (FIRM) for Cooke County": "The base
+            floodplain area of each lot shall be subtracted from the overall lot
+            size to determine minimum lot size." That is the same netting Denton
+            performs, and this platform already nets the FEMA flood share out of
+            the divisor where it is measured, so the count here is better than
+            the basis row's usual warning implies.
+
+            THE DISTRICT DOES NOT RAISE IT, and this was checked rather than
+            assumed. North Texas GCD covers Collin, Cooke and Denton, and its
+            exemption is capacity-based: wells under 17.36 gpm are exempt with
+            no minimum tract size. That finding was established while reading
+            Collin, applies unchanged to Denton, and applies unchanged here —
+            the third county to inherit it.
+
+            Archived: sources/cooke/subdivision-regulations-revised-2020-08-through-amendment-2023-11-13.pdf
+            sha256 479baa637b4fb6ca2911d69da42e4e1a64c9e8c763db4b60fc53edbab9a00f1f
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/11423/docs/CookeCountySubdivisionRegsRevisedAug2020.pdf"
+          as_of: "2026-09-01"
+          note: >
+            THE SAME ONE ACRE, AND THAT IS THE FINDING. Both operative sentences
+            condition on the SEWER side only — "using private sewer facilities",
+            "served by septic tanks or OSSF" — and neither mentions water. A
+            Cooke lot on a public supply with a septic system gets no relief:
+            285.4(a)(1)(A) would allow half an acre, and the county's own rule
+            is twice that.
+
+            So the public-water alternative row on a Cooke lead offers exactly
+            the same lot count as the scored row, which is unusual — in most
+            counties it roughly doubles it. Ellis and Johnson are the two other
+            counties encoded here with the same shape.
+
+  platting:
+    regulations_url: "https://www.co.cooke.tx.us/page/cooke.Subdivisions"
+    document_title: "Cooke County Subdivision Regulations (adopted 2019-01-08, revised August 2020, through the amendment of 2023-11-13)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; Tex. Loc. Gov't Code ch. 231 subch. F (Lake Ray Roberts)"
+    notes:
+      - >
+        THE DOCUMENT PUBLISHES ITS OWN AMENDMENT HISTORY AS A SEPARATE FILE,
+        which is how the real date was established rather than guessed from the
+        filename. "Schedule of Amendments": adopted 2019-01-08; 2019-04-08
+        maintenance bond cut from five years to two; 2019-10-14 approval window
+        cut from 60 days to 30 to comply with HB 3167 and complete construction
+        plans required with the preliminary plat; 2020-08-31 revised fee
+        schedule adding engineer review; 2021-07-26 added Section 2.08.E
+        requiring utility easements to be described by metes and bounds per lot;
+        2023-11-13 allowed red or green county road signs.
+
+        The regulations file is served as ...RevisedAug2020.pdf, so its name is
+        three amendments out of date. Recorded because the superseded-edition
+        trap has cost real time in Kerr, Montgomery, Grayson, Brazos and Jasper,
+        and this is the inverse case: the file is OLDER than the county's
+        actual rules, not newer.
+      - >
+        FLAG LOTS ARE PROHIBITED OUTRIGHT (7.07.G), with no variance language
+        attached to the prohibition, and every lot needs 50 ft of frontage on
+        and access to a public road (7.07.B). Jefferson prices flag lots through
+        frontage minimums and lets the Commissioners Court decide case by case;
+        Cooke simply bans them. On a deep tract with narrow road frontage that
+        is the difference between a yield and no yield, and it is not visible in
+        an acreage divisor.
+      - >
+        Land in the 100-year floodplain "shall not be subdivided, re-subdivided,
+        or developed" until the developer produces a flood study and a FEMA
+        CLOMR showing the improvements will yield a usable building site, and
+        construction stays prohibited until a LOMR is issued (7.07.E). Combined
+        with the netting rule above, flood-affected acreage in Cooke is both
+        removed from the lot-size arithmetic AND gated behind a two-stage FEMA
+        map revision. Neither half is optional.
+      - >
+        Fees, from the separate Development Fee Schedule: preliminary plat $500
+        plus $20 per lot, final plat the same again, replat $700 plus $20 per
+        lot, amending plat or plat vacation $200 plus $20 per lot. Engineering
+        review is passed through at cost. The inspection fee is the one that
+        matters on a real project — "$5,000 or 3% of the cost of road and
+        drainage improvements (whichever is greater)", refundable in part after
+        inspection. A separate schedule covers Lake Ray Roberts zoning
+        applications and RV parks at $500 plus $20 per spot.
+      - >
+        Standard ch. 232 exemption list, ten-acre exemption intact (2.04.E.3,
+        "All of the lots of the division or subdivision are more than ten (10)
+        acres"), plus agricultural use, third-degree family, Veterans' Land
+        Board, state and permanent-school-fund land, political-subdivision
+        floodplain land sold to adjoining owners, the two-tract further-
+        subdivision case, and transfers among existing undivided-interest
+        owners. The contrast with Jefferson, which deleted the ten-acre
+        exemption in 2024, is worth holding: these lists are not boilerplate,
+        and reading one county's does not tell you another's.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        PART OF THIS COUNTY IS ACTUALLY ZONED, AND THE ZONING MINIMUMS ARE UP TO
+        TEN TIMES THE COUNTY FLOOR. Texas counties generally cannot zone; Cooke
+        can here, under Local Government Code ch. 231 subch. F, and it does.
+
+        Lake Ray Roberts Zoning Regulations, adopted 2019-03-11. Section 1.04:
+        "Pursuant to TLGC 231.102, the area within 5,000 feet of the 645 foot
+        elevation take line for Lake Ray Roberts shall be the Lake Zoning Area",
+        excluding land inside an incorporated municipality. Section 2.02 of the
+        subdivision regulations makes both documents apply together inside it.
+
+        The dimensional chart (Section 4):
+
+          district                              min lot area   width   frontage
+          AG,  Agriculture                          10 acres     250'      250'
+          RA,  Residential Acreage                  2.5 acres    250'      150'
+          RL,  Low Density Residential           20,000 sq ft    100'      100'
+          C&I, Commercial and Industrial            1.5 acres    100'      100'
+          PD,  Planned Development                see 2.07 and 8.07
+
+        Front, side and rear yard setbacks are 100 ft in AG and 50 ft in RA.
+        Only RL is below the county's one-acre OSSF floor, and there the acre
+        governs by the MAX rule — everywhere else the zoning does. A lead inside
+        the AG district yields at one tenth of what this entry's divisor says.
+
+        NOT MODELLED, and the reason is worth stating because it is a better
+        position than Fannin's. Fannin's lake zoning needs a scanned map
+        georeferenced. Cooke's Lake Zoning AREA is defined analytically — 5,000
+        ft from the 645 ft elevation take line — which is buildable from a DEM
+        and the USACE take line without touching the scan. What still needs the
+        scan is which of the four districts a given parcel sits in, since that
+        comes only from the Official Zoning District Map held in the County
+        Judge's office. So the overlay splits into a cheap half and an expensive
+        half, and the cheap half alone would let a lead say "inside the Lake Ray
+        Roberts Zoning Area — minimum lot size is 1.5 to 10 acres depending on
+        district, not one acre", which is most of the value.
+
+        Archived: sources/cooke/lake-ray-roberts-zoning-regulations-adopted-2019-03-11.pdf
+        sha256 edc566f58c1a78cb51016064114bffa5cdc2c834f469417db3c5f0377465499d
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and here the county says so
+        itself. Cooke is a TCEQ authorized agent — the queue's register column
+        reads "own order" and the county employs a named OSS Inspector — but its
+        Septic Permits & Inspections page publishes a phone number, an email
+        address and the sentence "Information & Forms coming soon." No order, no
+        forms, no fee schedule.
+
+        This matters less here than in Taylor or Van Zandt. Those two counties'
+        subdivision regulations point at 285.4 and stop, so the unread order is
+        the only thing standing between the entry and the state floor. Cooke's
+        regulations set their own acre without reference to 30 TAC at all, so
+        the order can only push the figure UP from one acre, and one acre
+        already exceeds 285.4 on the public-water row.
+      - >
+        DENTON, ALREADY ENCODED IN THIS FILE, HAS A PARALLEL LAKE RAY ROBERTS
+        ORDINANCE AND ITS ENTRY DOES NOT MENTION IT. Denton County's Lake Ray
+        Roberts Land Use Ordinance was approved by county-wide vote and adopted
+        by its Commissioners Court in December 1994, over the same geometry —
+        the 645 ft MSL take line plus 5,000 ft, municipalities excluded. It is
+        published at dentoncounty.gov/DocumentCenter/View/1560 with a zoning map
+        at /View/3308.
+
+        Not read here, so nothing is asserted about its lot minimums, and
+        Denton's encoded figures are not changed on the strength of a search
+        result. Filed as a backlog item with the URLs. The general lesson is the
+        one the TWDB Model Rules map taught earlier the same day: an overlay
+        found in one county is a question to ask of its neighbours, not a fact
+        about one county.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 
@@ -9473,14 +9685,48 @@ research_backlog:
       twdb.texas.gov/financial/programs/EDAP/msr/doc/. CHECK THAT DIRECTORY
       BEFORE TREATING AN MSR COUNTY AS UNREACHABLE.
   - priority: 9
+    item: "COUNTY ZONING EXISTS AROUND LAKE RAY ROBERTS IN BOTH COOKE AND DENTON, and Denton is already encoded without it"
+    why: >
+      Found 2026-09-01 while reading Cooke. Texas counties generally cannot
+      zone; Local Government Code ch. 231 subch. F lets them around certain
+      reservoirs, and both counties on Lake Ray Roberts have used it.
+
+      COOKE'S IS READ AND ARCHIVED at
+      sources/cooke/lake-ray-roberts-zoning-regulations-adopted-2019-03-11.pdf
+      (sha256 edc566f58c1a78cb51016064114bffa5cdc2c834f469417db3c5f0377465499d).
+      Minimum lot area by district: AG 10 acres, RA 2.5 acres, RL 20,000 sq ft,
+      C&I 1.5 acres. Against a county-wide OSSF floor of one acre, that is up to
+      a tenfold difference inside the zoning area.
+
+      DENTON'S IS NOT READ. Its Lake Ray Roberts Land Use Ordinance was approved
+      by county-wide vote and adopted in December 1994 over the same geometry,
+      and is published at dentoncounty.gov/DocumentCenter/View/1560 with a
+      zoning map at /View/3308. Denton's encoded entry does not mention it, and
+      nothing has been changed there on the strength of a search result.
+
+      NEXT: read the Denton ordinance and record its dimensional table; then
+      decide whether the overlay is worth building. The Lake Zoning AREA itself
+      is analytically defined in both counties — TLGC 231.102, the area within
+      5,000 feet of the 645-foot elevation take line, municipalities excluded —
+      so the boundary is buildable from a DEM and the USACE take line with no
+      scanned map at all. Only the per-parcel DISTRICT needs the official map.
+      The cheap half alone would let a lead say "inside the Lake Ray Roberts
+      Zoning Area, minimum lot size 1.5 to 10 acres by district" instead of
+      quoting one acre, which is most of the value.
+
+      This is the second overlay of its kind after Fannin's lake zoning, and the
+      generalisation is now worth stating: an overlay found in one county is a
+      question to ask of its neighbours, exactly as the TWDB Model Subdivision
+      Rules map turned out to be.
+  - priority: 10
     item: "EAA withdrawal-rights transfer market pricing"
     why: "Inside EAA counties, water is a purchasable asset with a price. Needs its own feed."
-  - priority: 10
-    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
   - priority: 11
+    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
+  - priority: 12
     item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
 
-  - priority: 12
+  - priority: 13
     item: "Wise, Montague and Hood: the UTGCD two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Upper Trinity GCD Rule 4.3 sets a two-acre minimum tract size for any new
@@ -9501,7 +9747,7 @@ research_backlog:
       ones. Read only the county's subdivision regulations, take the max
       against 2.0 for the well case, and encode both rules together the way
       Parker's entry does. Combined they hold roughly 2,500 value leads.
-  - priority: 13
+  - priority: 14
     item: "Ellis, Hill and Somervell: the Prairielands two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Prairielands GCD Rule 4.4 sets a two-acre minimum tract size for any well
@@ -9518,7 +9764,7 @@ research_backlog:
       Hill, Somervell, and Parker/Johnson already done) share one well floor of
       two acres. That is worth knowing before reading any of them: in this part
       of Texas the district, not the county, is often the binding instrument.
-  - priority: 14
+  - priority: 15
     item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
     why: >
       cad_local holds 253 of 254 counties. Donley was missing from every --all

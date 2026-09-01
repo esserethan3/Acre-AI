@@ -368,6 +368,7 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "ceiling_lots": ceiling if play == "ceiling_only" else None,
                 "state_floor_ac": _yb.get("state_floor_ac") if play == "ceiling_only" else None,
                 "public_water_lots": alt_lots, "public_water_min_ac": alt_ac,
+                "public_water_from_state_floor": _yb.get("alt_water_from_state_floor"),
                 # The county's acre is net of roads/easements in some counties
                 # and this lot count divides gross. Carried so the map says so.
                 "floor_measured_on": _yb.get("floor_measured_on"),

@@ -1050,6 +1050,22 @@ check(not _orphan,
       f"{_orphan}) — a missing key is not a missing row, it is a NET county "
       f"rendering as a gross one")
 
+# A public-water figure the STATE supplies is not one the county has agreed to.
+# Hill is the only lot rule in the whole spec sourced to state_rule: its well
+# row comes from Prairielands' two-acre minimum tract, but the county publishes
+# nothing, so the alternative row is 285.4's half acre — four times the lots of
+# the scored row, on nothing the county has written.
+_sf = lead_feature({**_t, "public_water_lots": 12, "public_water_min_ac": 0.5,
+                    "public_water_from_state_floor": True}, 1)["properties"]
+check("STATE floor" in _sf["if_public_water"]
+      and "only get stricter" in _sf["if_public_water"],
+      "a public-water row resting on the state floor says so, and says which "
+      "way it can move once the county's order is read")
+_co = lead_feature({**_t, "public_water_lots": 12, "public_water_min_ac": 0.5}, 1)["properties"]
+check("STATE floor" not in _co["if_public_water"],
+      "...and a row backed by an actual county rule carries no such caveat — "
+      "the qualifier has to mean something where it appears")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

@@ -718,7 +718,7 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     # a bound over an unmeasured input, which is what this function is for.
     alt_ws = ("public_water_ccn" if parcel.water_strategy == "individual_well"
               else "individual_well")
-    alt_lots = alt_ac = None
+    alt_lots = alt_ac = alt_src = None
     try:
         alt_parcel = replace(parcel, water_strategy=alt_ws)
         alt_node, _alt_src = binding_lot_rule(county, alt_parcel)
@@ -730,8 +730,16 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
             # lots state law permits, on the ground the state guards hardest.
             alt_ac = max(alt_node["value"], state_floor(alt_parcel))
             alt_lots = math.floor(usable / alt_ac)
+            # Where the ALTERNATIVE row rests on the bare state floor rather
+            # than a county instrument, say so. Hill is the case: its well row
+            # comes from Prairielands' two-acre minimum tract, but the county
+            # publishes nothing at all, so the public-water row is 285.4's half
+            # acre — which makes the popup offer four times the lots on a
+            # figure no county document supports. Both other Prairielands
+            # counties set one acre in their own regulations.
+            alt_src = (alt_node.get("provenance") or {}).get("source_type")
     except Exception:
-        alt_lots = alt_ac = None
+        alt_lots = alt_ac = alt_src = None
 
     # WHAT THE COUNTY MEASURES ITS ACRE ON, carried out so the map can say it.
     # Three of the last five counties read set their floor on NET land — Parker
@@ -758,6 +766,7 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
         "alt_water_strategy": alt_ws if alt_lots is not None else None,
         "alt_water_floor_ac": alt_ac,
         "alt_water_lots": alt_lots,
+        "alt_water_from_state_floor": (alt_src == "state_rule") or None,
         # Smallest single lot the binding rule permits — a DIFFERENT number
         # from the yield divisor wherever density caps or averaging govern
         # (Kendall: 1 lot / 10 ac but a 3-ac lot is approvable; Gillespie:

@@ -7909,6 +7909,151 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# -------------------------------------------------------------------- HILL ----
+# 584 leads. The county publishes nothing. The DISTRICT settles the well row
+# outright, and the public-water row is left at the bare state floor rather
+# than borrowed from the two neighbours that share the district.
+- fips: "48217"
+  name: Hill
+  trerc_region: 8
+  primary_aquifers: [Trinity, "Woodbine"]
+  etj_cities: [Hillsboro, Whitney, Itasca, Covington, Malone, "Mount Calm",
+               "Abbott", "West" ]
+
+  # HILL COUNTY PUBLISHES NEITHER SUBDIVISION REGULATIONS NOR AN OSSF ORDER.
+  # co.hill.tx.us has one development-adjacent page, "Development Services /
+  # OSSF Permits", carrying an application and an installer list; its search
+  # returns zero hits for "subdivision" and zero for "plat". The application
+  # was fetched and is a blank form with an acreage field and no minimum.
+  #
+  # The well row does not depend on any of that. Prairielands GCD Rules
+  # effective 2023-01-01 state that the District's boundaries "are coextensive
+  # with the boundaries of Ellis, Hill, Johnson, and Somervell" counties, and
+  # Rule 4.4(a) binds every well in the District.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.johnsoncountytx.org/home/showdocument?id=2835"
+          as_of: "2026-09-01"
+          note: >
+            PRAIRIELANDS GCD RULE 4.4(a), read from the archived rulebook
+            rather than carried over from the Johnson entry: all wells drilled
+            or completed after 2017-05-15 "shall be located on a minimum tract
+            size of two (2) acres", and 4.4(b) "There shall be no more than one
+            (1) well, regardless of type, per two (2) acres."
+
+            Rule 4.4(c) was read specifically to test whether a new domestic
+            well escapes it, and it does not: the only carve-outs are a
+            SUBSTANTIALLY ALTERED well at 17.36 gpm or less used solely for
+            domestic, livestock or poultry use, and a well granted a Board
+            exception under Rule 4.6. A new well on a newly created lot gets
+            neither. Twice the state floor, and it binds Hill by the District's
+            own boundary clause whatever the county does or does not publish.
+
+            4.4(a) also prices a shared domestic well at two acres PER
+            HOUSEHOLD served, and requires a post-2023-01-01 subdivision that
+            expands the households on an existing well to re-register and meet
+            that per household — so the "one well, several homesites"
+            workaround is closed here as it is in Johnson.
+
+            Archived: sources/johnson/prairielands-gcd-rules-2023-01-01.pdf
+            sha256 62486368574915f986cb97375bca2f186d70513b09515a7ac4bf47e033a7d381
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(A), the bare state floor, and DELIBERATELY NOT
+            the 1.0 that both sibling counties carry.
+
+            Ellis and Johnson are the other two Prairielands counties encoded
+            here, and both set 1.0 acre on public water — but that figure comes
+            from THEIR OWN county regulations, not from the District. The
+            District's two-acre rule is about wells and has nothing to say
+            about a lot on a public supply. Hill's own regulations are
+            unpublished, so there is no instrument here to raise the state
+            floor.
+
+            Writing 1.0 by analogy to the neighbours would be an inference from
+            geography rather than a reading of a document, which is the error
+            this whole pass has been built to avoid. Two counties sharing a
+            district agreeing on a figure is a reason to EXPECT Hill does too;
+            it is not evidence that it does.
+
+            The practical exposure is small: every bulk parcel scores as
+            individual_well, so 2.0 is the operative number and this row is the
+            labelled alternative. If Hill in fact sets 1.0 like its neighbours,
+            the alternative row overstates by 2x and the scored yield is
+            unaffected.
+
+  platting:
+    regulations_url: "https://www.co.hill.tx.us/page/hill.OSSFPermits-911Signage"
+    document_title: "Prairielands GCD Rules (effective 2023-01-01); Hill County publishes no subdivision regulations or OSSF order"
+    authority_statute: "Tex. Water Code ch. 36; Tex. Loc. Gov't Code ch. 232; 30 TAC ch. 285"
+    notes:
+      - >
+        THIS IS THE INVERSE OF THE USUAL GAP. Six counties in this pass were
+        encoded from county documents with the district left unread; Hill is
+        encoded from the district with the county left unread. It is a stronger
+        position than it sounds for the scored figure, because the District's
+        rule is the one that binds hardest — two acres against a state floor of
+        one — and because a county instrument could only raise it further.
+      - >
+        Hill is its own OSSF authorized agent for the unincorporated county,
+        with no other agent and no reservoir band. So unlike Kaufman, Navarro
+        and Walker, every lead here answers to a single permitting body — which
+        is also the body that holds the unpublished order.
+
+  completeness:
+    pct_verified: 60
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN INSTRUMENTS ARE UNREAD BECAUSE THEY ARE UNPUBLISHED,
+        not because they were not looked for. Hill is its own authorized agent,
+        so an OSSF order exists; whether ch. 232 subdivision regulations exist
+        is unknown. Either could raise both figures above, and the Ellis and
+        Johnson precedent says a public-water figure of 1.0 is the likely
+        answer. One call to Development Services settles both.
+
+        Recorded in the blocked ledger alongside Lamar, Bowie and Upshur — but
+        distinguished from them, because those three have no derivable floor at
+        all while Hill's scored figure rests on a read and archived instrument.
+      - >
+        The two-acre tract minimum is a WELL rule, not a lot-size rule, and the
+        distinction matters for a buyer. It does not forbid a smaller lot; it
+        forbids a well on one. A one-acre Hill lot may be platted and may be
+        served by a public supply — it simply cannot have its own well. This
+        platform scores every parcel as a well lot, so 2.0 is right for the
+        product, but a public-water play here is governed by a figure this
+        entry does not know.
+      - >
+        Prairielands is one of the districts whose rules are confirmed to bind
+        newly created lots. Middle Trinity, read the same day for Erath, does
+        the same thing by a different mechanism — a ten-acre exemption test
+        rather than a two-acre minimum tract. Somervell, the fourth
+        Prairielands county, is not yet encoded and inherits Rule 4.4 exactly
+        as Hill does.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

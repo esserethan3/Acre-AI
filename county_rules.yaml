@@ -10627,6 +10627,217 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ HARDIN ----
+# 849 leads. The third county recovered by the CIRA-host retry in one day, and
+# the only one whose district half was already finished before the county half
+# arrived.
+- fips: "48199"
+  name: Hardin
+  trerc_region: 14
+  primary_aquifers: ["Gulf Coast", "Yegua-Jackson"]
+  etj_cities: [Kountze, Silsbee, Lumberton, Sour Lake, Rose Hill Acres]
+
+  # Appendix E1, Lot Dimensions: "For determining the area required for an
+  # on-site sewage facility, the minimum lot size shall be in accordance with
+  # the current regulations of Texas Commission On Environmental Quality or with
+  # the requirements of any other agency responsible for issuing permits for
+  # on-site sewage disposal as may be designated by the Hardin County
+  # Commissioner's Court."
+  #
+  # Appendix B1.1 adds the tie-breaker: "Always use most stringent requirement
+  # when requirements contradict."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.hardin.tx.us/page/hardin.Subdivision"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B), reached by an explicit referral rather than by
+            silence. The Hardin County Subdivision Manual of June 2024 sets a
+            general minimum lot of 5,000 square feet and then sends the OSSF
+            question to TCEQ, with Appendix B1.1 instructing that the most
+            stringent requirement governs where they conflict. On a well the
+            state acre is the more stringent by a factor of nearly nine.
+
+            THE ACRE IS NET, AND HARDIN'S EXCLUSION LIST IS NAVARRO'S VERBATIM:
+            "Drainage easements, beds and banks of wet weather creeks, bodies of
+            water, and road widening easements shall not be included when
+            calculating the lot area." That is the exact set net_of_easements_and_
+            water was written around, so this county shares the key rather than
+            earning a new one — the first time in this pass that a new county has
+            matched an existing exclusion set exactly instead of needing its own.
+
+            THE FLOOR IS UNUSUALLY FIRM HERE BECAUSE NO AGENT CAN RAISE IT. The
+            TCEQ register shows no authorized agent for Hardin — the queue's
+            septic column reads "30 TAC only" — and under 30 TAC 285.10 only an
+            authorized agent may hold a local order. So unlike Taylor, Van Zandt,
+            Falls or Harrison, there is no unread county order sitting behind
+            this figure that could push it up. Same reasoning as Jasper.
+
+            Archived: sources/hardin/subdivision-manual-june-2024-scan.pdf
+            sha256 53f39086b7e0fafa86e37dd4e57d82043bc68dc9a7c55dc7999ac7fff09da711
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.hardin.tx.us/page/hardin.Subdivision"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same Appendix E1 referral and the same net
+            basis. Half a net acre is 21,780 square feet, still four times the
+            manual's own 5,000 square foot general minimum, so the state figure
+            governs on this row too.
+
+  platting:
+    regulations_url: "https://www.co.hardin.tx.us/"
+    document_title: "Hardin County Subdivision Manual (June 2024)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.001(a)(3); Tex. Loc. Gov't Code ch. 42 (ETJ); 30 TAC ch. 285"
+    authority_note: >
+      Recovered 2026-09-01 from newtools.cira.state.tx.us at the identical path
+      co.hardin.tx.us advertises and 404s: /upload/page/3714/HARDIN COUNTY
+      SUBDIVISION MANUAL 2024-2.pdf. Third county unblocked by that retry in one
+      day, after Falls and Harrison.
+    notes:
+      - >
+        A ONE-ACRE LOT ESCAPES THE GREEN SPACE DEDICATION, which is a real saving
+        and is written as an exemption rather than a threshold. Hardin requires
+        every subdivision plat to dedicate community green space at a quarter
+        acre per hundred lots, with a quarter acre minimum even below a hundred
+        lots, at least twenty feet wide, and conveyed to the public or to a
+        property owners' association for permanent maintenance. Ditch rights of
+        way and landscape setbacks do not count unless wider than required;
+        pipeline and detention easements count only if they carry an improved
+        walking trail.
+
+        Then: "Plats that have single family residential lots 1 acre in size or
+        larger are exempt from the green space requirement." The OSSF floor this
+        entry encodes puts every well-served lot at or above that line by
+        construction, so the scored product never pays it. A denser
+        public-water-and-community-sewer layout would.
+      - >
+        THE MINOR PLAT PATH IS GENEROUS AND THEN CLOSED AGAINST REPEAT USE.
+        Section D approves a small subdivision of no more than four parts, each
+        "at least one (1) net acre in area; (i.e. easements do not count as part
+        of tract)", each with separate unshared access to a publicly maintained
+        road and at least sixty feet of frontage, provided no streets, alleys,
+        squares or parks are laid out.
+
+        The anti-serial clause is the part to price: "The original parcel to be
+        divided cannot be the result of a division using the small subdivision
+        process within five (5) years from the date of application." So a tract
+        cannot be walked down four lots at a time — one minor plat starts a
+        five-year clock on the remainder. That is a timing constraint no other
+        county in this file imposes, and it pushes any play larger than four
+        lots straight into the full plat.
+
+        Divisions into ten-acre-and-larger parcels skip the minor plat entirely
+        where no streets are laid out.
+      - >
+        Standard ch. 232 exemption list, each tied to 232.001(a)(3): four or
+        fewer parts to third-degree relatives, all lots more than ten acres with
+        no public parts laid out, sale to veterans through the Veterans' Land
+        Board, state and permanent-school-fund land, and political-subdivision
+        floodplain land sold to adjoining owners. The ten-acre exemption carries
+        the same no-streets condition Hunt's restatement attributes to
+        232.0015(f).
+      - >
+        Flag lots are permitted rather than banned, and bounded: limited to two
+        per parcel, access to the county road at least thirty feet wide and on
+        opposite sides of the parcel, and still subject to the minimum lot size.
+        Cooke prohibits them outright and Hunt allows them only by variance;
+        Hardin is the most permissive of the three. Corner lots "should be 25%
+        larger than the minimum lot".
+
+        Building setbacks are fifty feet from the right of way on TxDOT highways
+        and major county roads, twenty-five feet on other public roads. Minimum
+        lot width is sixty feet at the front property line whether the street has
+        curb and gutter or an open ditch.
+      - >
+        THE MANUAL CARRIES NO ADOPTION DATE OF ITS OWN. Its cover reads "2024 /
+        HARDIN COUNTY SUBDIVISION MANUAL / JUNE 2024" and its effective-date
+        clause says only that the regulations "shall take effect immediately upon
+        the adoption of a resolution of the Hardin County Commissioners Court and
+        supersede all previous applicable subdivision regulations" — the
+        resolution itself is not in the document. The PDF was created 2024-07-16.
+        June 2024 is what the county puts on the cover and is what this entry
+        records; the resolution date is not known and is not guessed.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        A TENSION BETWEEN THIS COUNTY'S OWN MANUAL AND THE TCEQ REGISTER, worth
+        recording because it cuts against the confidence expressed above. The
+        manual's definitions describe wastewater service as "an OSSF (on-site
+        sewage facilities) permitted by the HARDIN COUNTY ENVIRONMENTAL HEALTH
+        DEPARTMENT or the TCEQ", and Appendix E1 contemplates "any other agency
+        responsible for issuing permits for on-site sewage disposal as may be
+        designated by the Hardin County Commissioner's Court". Both sentences
+        describe a county permitting body. The register shows none.
+
+        Three readings, none chosen here: the department acts as designated
+        representative under another entity's order, as Gaines' does through the
+        South Plains Public Health District; the register column is stale for
+        this county; or the department administers TCEQ Region 10 permits without
+        the county holding an order.
+
+        NOTHING IN THIS ENTRY TURNS ON WHICH IS RIGHT, because all three land on
+        285.4 — a county that is not an authorized agent cannot hold an order
+        that raises the floor, and no order raising it was found under any of the
+        three readings. But the sentence above about the floor being unusually
+        firm is doing work, and it rests on the register rather than on the
+        county's own account of itself.
+
+        THE ONE QUESTION: is Hardin County an authorized agent under 30 TAC
+        285.10, and if not, whose order does its Environmental Health Department
+        administer?
+      - >
+        SOUTHEAST TEXAS GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR.
+        Read earlier the same day while encoding Jasper, before this county's own
+        document was reachable, which is why the district half was finished first.
+
+        District Rules amended 2023-11-09, Rule 3.3: no permit is required for a
+        well "incapable of producing more than 25,000 gallon of groundwater a day
+        (17.36 gallons per minute)" on registration alone, with NO tract-size
+        condition. And Rule 8 is published as "EXCEPTION TO SPACING RULE - No
+        longer applicable" — the district repealed its spacing rule outright, so
+        the only spacing language left points at 16 TAC ch. 76, the state driller
+        setbacks every Texas well meets regardless. The loosest district read in
+        this whole pass.
+
+        Archived: sources/districts/southeast-texas-gcd-rules-amended-2023-11-09.pdf
+        sha256 ea4f46a52c1229c8f4478a4edce7a249606345c42542af30a14c94b537794ad1
+      - >
+        DRAINAGE DISTRICTS ARE NAMED AND NOT READ. Section D warns that "other
+        entities which may have other regulations applicable to developing land
+        ... include, but are not limited to, cities located within Hardin County
+        and drainage districts created by the Texas Legislature." Hardin is low,
+        wet Gulf Coast country and its drainage districts are legislative
+        creations with their own rules.
+
+        No drainage district document was sought or read here. This is a
+        different shape from the groundwater districts this program has been
+        working through — the constraint would be on stormwater and detention
+        rather than on lot area — but it is named by the county's own manual as
+        applicable law, so it belongs in the record rather than in silence.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

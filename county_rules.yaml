@@ -9286,6 +9286,23 @@ counties:
         whether an exemption exists, but whether (f)'s no-streets condition and
         Jefferson's omission interact the way the plain reading suggests.
 
+        A THIRD RESTATEMENT, from Howard County the same day, uses the
+        prohibition wording directly: "The COUNTY SHALL NOT REQUIRE the owner of
+        a tract of land located outside the limits of a municipality who divides
+        the tract in to two or more parts to have a plat of the subdivision
+        prepared if: (1) all of the lots in the subdivision are more than 10
+        acres in area; and (2) the owner does not lay out a part of the tract
+        described by Section 232.001(a)(3)."
+
+        So two counties now write 232.0015(f) as a command to the county rather
+        than a discretion it may decline to exercise, and both attach the
+        no-streets condition. Three restatements is not the statute, and this
+        entry still does not assert what Jefferson may or may not require. It
+        does mean the burden has shifted: a reading in which Jefferson's
+        omission lets it demand a plat for a streetless over-ten-acre division
+        would have to explain why two neighbouring counties think they are
+        forbidden to.
+
         Either way the practical answer is the same for a buyer: Section 3.1.6
         requires EVERY exemption to be "approved in writing by the County
         Engineer prior to the division of the property", supported by a sworn
@@ -11654,6 +11671,189 @@ counties:
 
         THE ONE QUESTION, low priority: has the Commissioners Court amended
         these regulations since 2001-03-12?
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+# ------------------------------------------------------------------ HOWARD ----
+# 448 leads. No lot-area minimum of its own, a hundred feet of frontage, and a
+# FIRE SUPPRESSION requirement no other county in this file imposes.
+- fips: "48227"
+  name: Howard
+  trerc_region: 12
+  primary_aquifers: ["Ogallala", "Dockum", "Edwards-Trinity Plateau"]
+  etj_cities: [Big Spring, Coahoma, Forsan]
+
+  # The Subdivision and Manufactured Home Rental Community Regulations,
+  # effective 2023-12-11, set frontage, fire suppression, roads, drainage and
+  # disclosure — and no lot AREA at all. Section 5's plat prerequisites route
+  # the septic question out: the subdivider must "furnish certification to the
+  # County by appropriate county or state officials that all lots can be
+  # adequately and legally served by septic systems under Chapter 366 of the
+  # Texas Health and Safety Code."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.howard.tx.us/DocumentCenter/View/1691"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B). Howard sets no lot-area figure of its own —
+            a sweep of the whole document for "minimum area", "minimum size",
+            "shall be at least", "not less than [acre or square]", "net acre"
+            and "gross acre" returns nothing — and routes lots to ch. 366 and
+            thence to ch. 285 through the plat certification requirement.
+
+            The county's own OSSF Office publishes a permit application whose
+            only acreage field is a blank for the applicant to fill in.
+
+            Gross by the same sweep: there is no net-measurement language
+            anywhere in the regulations.
+
+            Archived: sources/howard/subdivision-and-mhrc-regulations-effective-2023-12-11-scan.pdf
+            sha256 8b25186179a7dd853ab95ed4361d3a30759d4bafbc323398f3139e894042c0aa
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.howard.tx.us/DocumentCenter/View/1691"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same reasoning: the county writes no
+            public-water figure because it writes no lot-area figure at all.
+
+  platting:
+    regulations_url: "https://www.co.howard.tx.us/1231/OSSF-Office"
+    document_title: "Subdivision and Manufactured Home Rental Community Regulations for Howard County, Texas (effective 2023-12-11)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0032, 232.101-232.109; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        A FIRE SUPPRESSION SYSTEM IS REQUIRED, AND NO OTHER COUNTY IN THIS FILE
+        ASKS FOR ONE. Exhibit D, under LGC 232.101, 232.107, 232.108 and
+        232.109, applies to "any subdivision in the unincorporated area of
+        Howard County, Texas, if that subdivision is not served by fire hydrants
+        as part of a centralized water system certified by the Texas Commission
+        on Environmental Quality":
+
+          fewer than 50 lots   a limited fire suppression system with a minimum
+                               of 2,500 gallons of storage
+          50 lots or more      2,500 gallons WITH a centralized water system, or
+                               5,000 gallons without
+
+        Every well-and-septic subdivision this platform scores in Howard County
+        is by definition not served by certified hydrants, so every one of them
+        buys a tank. It is a fixed cost rather than a per-lot one, which makes
+        it regressive on small plays: a four-lot subdivision pays the same 2,500
+        gallons as a forty-lot one.
+
+        Several counties in this file mention fire flow in passing — Bee's
+        setback rule and Nueces' both condition on the absence of "a nationally
+        recognized fire code" and fire-protection water lines — but Howard is the
+        only one that turns it into a construction obligation with a number.
+      - >
+        ONE HUNDRED FEET OF FRONTAGE, MEASURED WHERE THE ROAD MEETS THE LOT.
+        Exhibit C, under LGC 232.101-232.108: "The minimum lot frontage required
+        for lots located on existing county or other roads is 100 feet. Lot
+        frontage is measured at the common property line where the road joins the
+        lot facing said road."
+
+        Flat rather than scaled — Hunt and Midland both step frontage up with lot
+        size, and Brewster asks fifteen feet. Howard's hundred feet applies to
+        every lot on an existing road regardless of area, which on a half-acre
+        public-water lot is the binding constraint rather than the acreage.
+      - >
+        THE STATE PLATTING EXEMPTIONS ARE WRITTEN AS PROHIBITIONS ON THE COUNTY,
+        which is the framing the Jefferson open question turns on. Exemption (C):
+        "The COUNTY SHALL NOT REQUIRE the owner of a tract of land located
+        outside the limits of a municipality who divides the tract in to two or
+        more parts to have a plat of the subdivision prepared if: (1) all of the
+        lots in the subdivision are more than 10 acres in area; and (2) the owner
+        does not lay out a part of the tract described by Section 232.001(a)(3)."
+
+        Hunt's restatement earlier today read the same section as one that
+        "exempts land from any requirement to Plat". Howard's reads as a direct
+        command to the county. Two independent county restatements, both
+        prohibitions rather than permissions, and both carrying the no-streets
+        condition. Jefferson's entry is updated again to record the second one.
+      - >
+        THE 232.0032 GROUNDWATER CERTIFICATION IS RESTATED WITH ONLY ONE WAIVER
+        LIMB, and the omission is informative rather than an error. Howard quotes
+        the certification requirement and then the waiver as available where the
+        court finds sufficient groundwater available AND "the proposed
+        subdivision divides the tract into not more than 10 parts" — with no
+        mention of the Gulf Coast or Carrizo-Wilcox aquifer limb that Bluebonnet
+        GCD's restatement supplies.
+
+        Howard sits over the Ogallala, the Dockum and the Edwards-Trinity
+        Plateau. None of those is a Gulf Coast or Carrizo-Wilcox aquifer, so that
+        limb could never apply here and a county drafting its own version would
+        naturally drop it. That is consistent with the state_rules entry rather
+        than contradicting it, and it is worth having: the aquifer limb is
+        location-specific, so its absence from a West Texas county's restatement
+        is not evidence that the limb does not exist.
+      - >
+        The regulations also require a written water/sewer/OSSF disclosure to
+        purchasers describing what facilities will be constructed and when, a
+        certified letter from the utility provider that water is available in
+        sufficient quantity and quality to the point of delivery for all lots,
+        an engineer's certification and cost estimate with a bond or letter of
+        credit for roads and drainage, and a reasonable effort to have electric
+        and gas utility service installed.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and the exposure here is the
+        Harrison shape rather than the Falls one. Howard has an OSSF Office with
+        its own page and permit application, and its subdivision regulations
+        refer repeatedly to "the Howard County sewer, septic, or OSSF order" —
+        Section 1 even sets out how to resolve conflicts between that order and
+        these regulations, resolving them in favour of "the more restrictive"
+        definition. So an order exists and the county has thought about how it
+        interacts with the subdivision rules.
+
+        Because Howard sets no lot-area figure of its own, BOTH rows in this
+        entry rest entirely on 285.4, and an order that raises the minimum would
+        make both wrong in the permissive direction. That is the same position as
+        Harrison and unlike Falls, Gregg, Midland or Grimes, where the county's
+        own figure already exceeded the state's.
+
+        THE ONE QUESTION: does the Howard County OSSF order set a lot-area
+        minimum above 30 TAC 285.4? The OSSF Office publishes an email address —
+        permits@howardcountytx.gov — and nothing else.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY, which the queue's register
+        column reported and the regulations corroborate by never mentioning one.
+        Over the Ogallala with no GCD the well side is 16 TAC ch. 76 driller
+        rules and nothing more — the same position as Midland next door, and
+        unlike Gaines and Lubbock further north, both of which sit under
+        districts that were read and found not to move the floor.
+      - >
+        A NOTE ON THE DOCUMENT'S CONDITION. The county serves a scan whose OCR is
+        noticeably poor — section symbols render as "9" and "~", "100" appears as
+        "I 00", "10" as "IO" and page numbers as "281 [) a g c". Every figure
+        quoted in this entry was read against the surrounding sentence rather
+        than taken from a single token, and the two that matter most — the
+        hundred-foot frontage and the 2,500/5,000 gallon fire suppression
+        volumes — each appear in prose that fixes them unambiguously.
+
+        Flagged because a future reader re-running a grep over this document will
+        get worse results than the entry suggests, and may conclude the entry is
+        wrong when the OCR is.
     ready_to_score: true
     verified_on: "2026-09-01"
 

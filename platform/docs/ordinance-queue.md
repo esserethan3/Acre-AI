@@ -45,7 +45,7 @@ septic: 150 hold their own TCEQ-approved order, 7 are covered by another agent's
   39 Palo Pinto           392    63%  own order                 NONE
   40 Lee                  381    64%  own order                 Lost Pines Groundwater Conserv
 
-14 county(ies) whose primary document this environment cannot reach — they need a normal browser:
+15 county(ies) whose primary document this environment cannot reach — they need a normal browser:
   Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis
   Bowie              643 leads  Bowie County publishes neither subdivision regulations nor an OSSF
                           archived: http://web.archive.org/web/20260816171456/https://www.bowiecounty.org/
@@ -53,6 +53,7 @@ septic: 150 hold their own TCEQ-approved order, 7 are covered by another agent's
   Brazos-HealthDistrict   633 leads  health.brazoscountytx.gov returns 403 to every request, including 
   Cherokee         1,085 leads  Cherokee County publishes no regulations online at all — co.cherok
                           archived: http://web.archive.org/web/20260601162353/http://www.co.cherokee.tx.us/ips/cms/index.htm
+  GCD-LostPines-BrazosValley 1,309 leads  Two groundwater districts resisted a documents sweep that read fou
   Grayson-RedRiver   774 leads  Red River GCD covers Grayson and Fannin and its site is unreachabl
   Hardin             849 leads  the 2024 Hardin County Subdivision Manual is indexed at co.hardin.
                           archived: http://web.archive.org/web/20241201122225/https://www.co.hardin.tx.us/upload/page/3714/H

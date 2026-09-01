@@ -15,7 +15,7 @@ septic: 143 hold their own TCEQ-approved order, 6 are covered by another agent's
    9 Uvalde               758    26%  own order                 Uvalde County Underground Wate [BLOCKED]
   10 Bowie                643    28%  own order                 NONE [BLOCKED]
   11 Upshur               625    30%  own order                 NONE [BLOCKED]
-  12 Nueces               555    31%  own order                 Corpus Christi Aquifer Storage
+  12 Nueces               555    31%  own order                 Corpus Christi Aquifer Storage [BLOCKED]
   13 Cooke                544    33%  own order                 North Texas Groundwater Conser
   14 Cass                 522    35%  own order                 NONE
   15 Wichita              520    36%  own order                 NONE
@@ -45,7 +45,7 @@ septic: 143 hold their own TCEQ-approved order, 6 are covered by another agent's
   39 Matagorda            340    66%  own order                 Coastal Plains Groundwater Con
   40 San Patricio         334    67%  own order                 San Patricio Groundwater Conse
 
-17 county(ies) whose primary document this environment cannot reach — they need a normal browser:
+18 county(ies) whose primary document this environment cannot reach — they need a normal browser:
   Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis
   Bowie              643 leads  Bowie County publishes neither subdivision regulations nor an OSSF
                           archived: http://web.archive.org/web/20260816171456/https://www.bowiecounty.org/
@@ -66,9 +66,11 @@ septic: 143 hold their own TCEQ-approved order, 6 are covered by another agent's
                           archived: http://web.archive.org/web/20201002002542/http://www.huntcounty.net/upload/page/8881/doc
   Kaufman-TRWD       812 leads  TRWD's OSSF order text is not reachable from trwd.com: site search
                           archived: http://web.archive.org/web/20190821072438/https://www.trwd.com/permits/
-  Kerr             1,245 leads  co.kerr.tx.us no longer resolves; the current regulations (adopted
+  Kerr             1,245 leads  co.kerr.tx.us no longer resolves and the county has MOVED to kerrc
+                          archived: https://web.archive.org/web/20250709232413/https://legacy.co.kerr.tx.us/engineer/docs/20
   Lamar              766 leads  Lamar County publishes no subdivision regulations and no OSSF orde
                           archived: http://web.archive.org/web/20260816153345/https://www.lamarcountytx.gov/
+  Nueces             555 leads  nuecesco.com sits behind Akamai bot protection and returns 403 'Ac
   Upshur             625 leads  Upshur County publishes no subdivision regulations, no OSSF order,
                           archived: http://web.archive.org/web/20260831044148/https://www.countyofupshur.com/
   Uvalde             758 leads  Uvalde County's subdivision regulations EXIST but are not publishe

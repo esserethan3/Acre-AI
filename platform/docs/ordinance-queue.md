@@ -1,49 +1,49 @@
-210 provisional counties, 40,882 value leads
-the top 30 hold half of them
+209 provisional counties, 40,206 value leads
+the top 29 hold half of them
 
-septic: 154 hold their own TCEQ-approved order, 7 are covered by another agent's order, 49 are 30 TAC only
+septic: 153 hold their own TCEQ-approved order, 7 are covered by another agent's order, 49 are 30 TAC only
 
    # county             leads    cum  septic                    groundwater district
    1 Brazoria           1,294     3%  own order                 Brazoria County Groundwater Co [BLOCKED]
    2 Kerr               1,245     6%  own order                 Headwaters Groundwater Conserv [BLOCKED]
    3 Cherokee           1,085     9%  own order                 Neches & Trinity Valleys Groun [BLOCKED]
-   4 Harrison           1,036    11%  own order                 NONE [BLOCKED]
+   4 Harrison           1,036    12%  own order                 NONE [BLOCKED]
    5 Henderson            875    14%  own order                 Neches & Trinity Valleys Groun [BLOCKED]
    6 Hunt                 869    16%  own order                 NONE [BLOCKED]
    7 Hardin               849    18%  30 TAC only               Southeast Texas Groundwater Co [BLOCKED]
    8 Lamar                766    20%  own order                 NONE [BLOCKED]
-   9 Uvalde               758    21%  own order                 Uvalde County Underground Wate [BLOCKED]
-  10 Bastrop              676    23%  own order                 Lost Pines Groundwater Conserv
-  11 Erath                651    25%  own order                 Middle Trinity Groundwater Con
-  12 Bowie                643    26%  own order                 NONE
-  13 Brazos               633    28%  own order                 Brazos Valley Groundwater Cons
-  14 Gaines               629    29%  own order                 Llano Estacado Underground Wat
-  15 Upshur               625    31%  own order                 NONE
-  16 Walker               618    32%  own order                 Bluebonnet Groundwater Conserv
-  17 Fannin               591    34%  own order                 Red River Groundwater Conserva
-  18 Hill                 584    35%  own order                 Prairielands Groundwater Conse
-  19 Jasper               582    37%  Angelina And Neches Rive… Southeast Texas Groundwater Co
-  20 Coryell              568    38%  own order                 Middle Trinity Groundwater Con
-  21 Lubbock              566    39%  own order                 High Plains Underground Water 
-  22 Bee                  562    41%  own order                 Bee Groundwater Conservation D
-  23 Jefferson            560    42%  own order                 NONE
-  24 Nueces               555    44%  own order                 Corpus Christi Aquifer Storage
-  25 Cooke                544    45%  own order                 North Texas Groundwater Conser
-  26 Cass                 522    46%  own order                 NONE
-  27 Wichita              520    47%  own order                 NONE
-  28 Gregg                505    49%  own order                 NONE
-  29 Austin               503    50%  own order                 Bluebonnet Groundwater Conserv
-  30 Falls                496    51%  own order                 NONE
-  31 Polk                 491    52%  own order                 Lower  Trinity Groundwater Con
-  32 Midland              487    54%  own order                 NONE
-  33 Starr                483    55%  City Of Roma order        Starr County Groundwater Conse
-  34 Brewster             463    56%  own order                 Brewster County Groundwater Co
-  35 Grimes               448    57%  own order                 Bluebonnet Groundwater Conserv
-  36 Howard               448    58%  own order                 NONE
-  37 Maverick             447    59%  own order                 NONE
-  38 Wood                 444    60%  own order                 NONE
-  39 Orange               443    61%  own order                 NONE
-  40 Kimble               441    62%  own order                 Kimble County Groundwater Cons
+   9 Uvalde               758    22%  own order                 Uvalde County Underground Wate [BLOCKED]
+  10 Erath                651    23%  own order                 Middle Trinity Groundwater Con
+  11 Bowie                643    25%  own order                 NONE
+  12 Brazos               633    27%  own order                 Brazos Valley Groundwater Cons
+  13 Gaines               629    28%  own order                 Llano Estacado Underground Wat
+  14 Upshur               625    30%  own order                 NONE
+  15 Walker               618    31%  own order                 Bluebonnet Groundwater Conserv
+  16 Fannin               591    33%  own order                 Red River Groundwater Conserva
+  17 Hill                 584    34%  own order                 Prairielands Groundwater Conse
+  18 Jasper               582    36%  Angelina And Neches Rive… Southeast Texas Groundwater Co
+  19 Coryell              568    37%  own order                 Middle Trinity Groundwater Con
+  20 Lubbock              566    38%  own order                 High Plains Underground Water 
+  21 Bee                  562    40%  own order                 Bee Groundwater Conservation D
+  22 Jefferson            560    41%  own order                 NONE
+  23 Nueces               555    43%  own order                 Corpus Christi Aquifer Storage
+  24 Cooke                544    44%  own order                 North Texas Groundwater Conser
+  25 Cass                 522    45%  own order                 NONE
+  26 Wichita              520    47%  own order                 NONE
+  27 Gregg                505    48%  own order                 NONE
+  28 Austin               503    49%  own order                 Bluebonnet Groundwater Conserv
+  29 Falls                496    50%  own order                 NONE
+  30 Polk                 491    52%  own order                 Lower  Trinity Groundwater Con
+  31 Midland              487    53%  own order                 NONE
+  32 Starr                483    54%  City Of Roma order        Starr County Groundwater Conse
+  33 Brewster             463    55%  own order                 Brewster County Groundwater Co
+  34 Grimes               448    56%  own order                 Bluebonnet Groundwater Conserv
+  35 Howard               448    57%  own order                 NONE
+  36 Maverick             447    58%  own order                 NONE
+  37 Wood                 444    60%  own order                 NONE
+  38 Orange               443    61%  own order                 NONE
+  39 Kimble               441    62%  own order                 Kimble County Groundwater Cons
+  40 Anderson             430    63%  own order                 Neches & Trinity Valleys Groun
 
 12 county(ies) whose primary document this environment cannot reach — they need a normal browser:
   Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis

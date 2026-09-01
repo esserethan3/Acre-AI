@@ -148,6 +148,29 @@ _BASIS_TEXT = {
                        "and of private roadway and shared-driveway easements — "
                        "other easements still count toward it; this count "
                        "divides gross acreage, so it runs slightly high",
+    # Williamson and Llano predate this table and were silently missing from it
+    # for as long as it has existed: an unknown key returns None, the popup
+    # drops a None row, and a NET-measured county therefore rendered exactly
+    # like a gross-measured one. Two of the original verified counties spent
+    # that whole time not carrying the overstatement warning they had earned.
+    # The test in test_etl now refuses any measured_on value without an entry.
+    "net_excluding_creeks_and_row": "county excludes the bed and banks of wet "
+                                    "weather creeks, bodies of water and "
+                                    "dedicated public road easements from the "
+                                    "lot; this count divides gross acreage, so "
+                                    "it runs high",
+    "net_of_easements_and_roadways": "county measures this acre exclusive of "
+                                     "easements and roadways; this count "
+                                     "divides gross acreage, so it runs high",
+    # Bastrop's average-lot-size test is taken on land outside the 100-year
+    # floodplain and off grades steeper than 10%. The flood half IS already
+    # netted out of the divisor; the slope half is measurable with
+    # bulk/terrain_bulk.py --slope and simply has not been run for the county.
+    "net_of_floodplain_and_slope": "county measures this acre outside the "
+                                   "100-year floodplain and off grades steeper "
+                                   "than 10%; the flood share IS netted out of "
+                                   "this count, the slope is not, so it runs "
+                                   "slightly high",
     "net_of_easements_and_floodplain": "county measures this acre net of rights "
                                        "of way and of drainage and floodplain "
                                        "easements; the flood share IS netted out "

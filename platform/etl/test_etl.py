@@ -1028,6 +1028,28 @@ check(lead_manifest("Tom Green", {}, 1)["key"] == "leads_tom_green",
       "...and the manifest key the map fetches by is slugged too — renaming "
       "the file alone would just move the broken link")
 
+# EVERY measured_on IN THE SPEC MUST HAVE BASIS TEXT. An unknown key returns
+# None from _basis_note, the popup drops a None row, and the lead then renders
+# exactly like a gross-measured one — so a county that nets its acre silently
+# loses the warning that its lot count runs high. Williamson
+# (net_excluding_creeks_and_row) and Llano (net_of_easements_and_roadways) were
+# missing for as long as the table existed, and nothing failed.
+import yaml as _y                                                     # noqa: E402
+from export_leads import _BASIS_TEXT as _BT                           # noqa: E402
+_spec_path = os.path.join(os.path.dirname(os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__)))), "county_rules.yaml")
+_used = {}
+for _c in _y.safe_load(open(_spec_path, encoding="utf-8"))["counties"]:
+    for _r in _c.get("lot_size_rules") or []:
+        _b = _r.get("measured_on")
+        if _b and _b != "gross":
+            _used.setdefault(_b, set()).add(_c["name"])
+_orphan = {b: sorted(v) for b, v in _used.items() if b not in _BT}
+check(not _orphan,
+      f"every measured_on in county_rules.yaml has basis text (orphaned: "
+      f"{_orphan}) — a missing key is not a missing row, it is a NET county "
+      f"rendering as a gross one")
+
 _row = lead_feature({**_t, "floor_measured_on": "net_of_roadways"}, 1)["properties"]
 check("other easements still count" in _row["yield_basis"],
       "Tom Green's basis says what its acre does NOT exclude — its floor is "

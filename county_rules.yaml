@@ -10838,6 +10838,216 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# -------------------------------------------------------------------- POLK ----
+# 491 leads. TWO acres on a well — double the state floor — and the county's own
+# permits page says half that. Reading only the page would have doubled every
+# lot count in this county.
+- fips: "48373"
+  name: Polk
+  trerc_region: 14
+  primary_aquifers: ["Gulf Coast", "Yegua-Jackson", "Catahoula", "Sparta", "Queen City"]
+  etj_cities: [Livingston, Onalaska, Corrigan, Goodrich, Seven Oaks]
+
+  # Water Availability Regulations, inside the Subdivision Regulations effective
+  # 2024-07-24:
+  #
+  #   "When a private water well and an approved on-site sewage facility is
+  #    used, a minimum tract size of two (2.0) acres is required to lessen the
+  #    accidental contamination of adjacent water wells."
+  #
+  #   "When a TCEQ approved public ground water supply system and an approved
+  #    on-site sewage facility is used, a minimum tract size of one (1.0) acre
+  #    is required to limit the possible accidental contamination of public
+  #    water supplies."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_floodplain
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.polktx.gov/DocumentCenter/View/637"
+          as_of: "2026-09-01"
+          note: >
+            TWICE 285.4(a)(1)(B), and the reason the county gives is
+            interference between wells rather than septic capacity — "to lessen
+            the accidental contamination of adjacent water wells (or more if
+            required by TCEQ or Texas Water Development Board)."
+
+            THE COUNTY'S OWN PERMITS PAGE SAYS ONE ACRE, AND IT IS NOT WRONG —
+            it answers a different question. polktx.gov/325/Permits states "A
+            minimum of 1 acre is required per septic system where there is a
+            private water well on the property", which is 285.4 restated and
+            governs INSTALLING a septic system on an existing tract. The Water
+            Availability Regulations govern CREATING a lot, and that is the
+            question this platform asks. Reading the page and stopping — it has
+            the same clean-restatement shape as Gregg's permit checklist, which
+            WAS the operative rule there — would have encoded Polk at half its
+            floor and roughly doubled every lot count in the county.
+
+            The regulations settle the conflict themselves: "If any conflicts in
+            requirements exist, then the Model Subdivision Rules will apply", and
+            "the more stringent rule shall apply."
+
+            THE ACRE IS NET OF THREE THINGS, each stated in its own place, and
+            together they are exactly Denton's set: "The area identified as
+            drainage easement will be subtracted from the raw lot size in
+            determination of acceptable lot size for construction"; "The
+            floodplain area of each lot shall be subtracted from the overall lot
+            size to determine the minimum lot size"; "The area of any lot within
+            the road right-of-way shall be subtracted from the overall lot size
+            to determine the minimum lot size." Second county to match an
+            existing exclusion set exactly rather than needing a new key, after
+            Hardin the same day.
+
+            Archived: sources/polk/subdivision-regulations-effective-2024-07-24.pdf
+            sha256 343b2add2371a55945313a77f16583e5cb4c6d16c5dcb718304528f2a07bff9e
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.polktx.gov/DocumentCenter/View/637"
+          as_of: "2026-09-01"
+          note: >
+            Twice 285.4(a)(1)(A), from the same list. The public-water row is
+            genuinely worth having here — it halves the floor, where in Cooke,
+            Austin, Falls and Hunt it buys nothing at all — but the county is
+            specific about what counts: "a TCEQ approved public ground water
+            supply system". A shared subdivision well that is not TCEQ-approved
+            does not qualify, and the regulations then route the subdivider to
+            forming a retail public utility and obtaining a CCN.
+
+  platting:
+    regulations_url: "https://www.polktx.gov/366/County-Regulations"
+    document_title: "Polk County Subdivision Regulations (approved 2024-07-23, effective 2024-07-24), with the Polk County Health and Safety Code Order for OSSFs (TCEQ-approved 2009-12-22)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Water Code ch. 16; 31 TAC ch. 364; Tex. Health & Safety Code 366.031, 366.032; 30 TAC chs. 285, 217"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS NEITHER PRESERVED NOR ABOLISHED HERE, and
+        this is a third shape the set has not seen. Polk's permits page: "If you
+        are the first home on a single deeded tract of land 10 acres or larger,
+        you do not have to purchase an OSSF permit, but you are STILL REQUIRED to
+        install a septic system that meets or exceeds minimum state standards and
+        file a 10 Acre Exemption Form. An OSSF permit is required for each
+        additional home placed on the tract."
+
+        So the fee and the permit go away; the standard does not, and the county
+        still wants a filing. Twelve counties in this file abolish the exemption
+        outright and most of the rest leave it intact; Polk keeps the exemption
+        while refusing to let it become a gap in the standard.
+
+        It does not reach the scored play in any event — a two-acre minimum lot
+        is not a ten-acre tract — but it matters to the alternative of selling
+        ten-acre pieces unplatted.
+      - >
+        A TEST WELL PER HUNDRED ACRES, WHICH NO OTHER COUNTY QUANTIFIES. Where
+        individual wells are proposed, the subdivider must drill "a test well or
+        wells, ONE FOR EVERY 100 ACRES, located so as to be representative of the
+        quantity and quality of water generally available from the supplying
+        aquifer", sample them and submit the water to a private laboratory for
+        complete chemical and bacteriological analysis against drinking water
+        standards, with the result required to meet 30 TAC 290.104, 290.106,
+        290.108 and 290.109 untreated or with a named commercially available
+        treatment system.
+
+        Jefferson and Nueces carry the same test-well clause without a density;
+        Bee requires a 30 TAC ch. 230 study instead. Polk is the strictest of the
+        four, and on a 300-acre tract that is three wells drilled and analysed
+        before a single lot sells. An existing well may substitute only on a
+        Texas PE's signed statement that it is representative.
+      - >
+        Setbacks: twenty-five feet from the edge of the right of way where a
+        county road abuts the subdivision, fifty feet on state and federal roads,
+        and five feet from adjacent property lines, never less than what utility,
+        OSSF or drinking-water rules require. One single-family detached dwelling
+        per lot, noted on the plat and written into every deed and contract for
+        deed. Utility easements at least ten feet wide.
+
+        A site evaluation under 30 TAC 285.30 is required FOR PLAT APPROVAL, not
+        merely for the eventual permit — the same front-loading Jasper, Coryell
+        and Falls impose by three different mechanisms.
+      - >
+        Fees, from the county's schedule: residential septic $300, commercial
+        $400, residential repair $150, maintenance contract processing $15, 911
+        addressing $35, residential development permit $150 with no size
+        threshold, commercial development $500 for the first 1,500 sq ft.
+      - >
+        MODEL SUBDIVISION RULES ARE ADOPTED AND SCOPED, and Polk states the
+        relationship between the two documents more carefully than any other
+        county in this file: "The Model Subdivision Rules will apply only to
+        subdivisions of land into two or more lots of five (5.0) acres or less
+        intended for residential purposes ... The Model Subdivision Rules will
+        govern requirements for water and wastewater facilities only. All other
+        subdivision infrastructure and platting requirements will be governed by
+        the Polk County Subdivision Regulations. If any conflicts in requirements
+        exist, then the Model Subdivision Rules will apply."
+
+        The water-availability regulations are exempted for subdivisions where
+        platting is not required and for subdivisions "in which all lots are more
+        than 5 (5.0) acres" — which does not soften the two-acre floor, since a
+        lot above five acres already clears it. Tenth county touched by the TWDB
+        Model Rules index.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        LOWER TRINITY GCD COULD NOT BE REACHED, and here that is a live risk
+        rather than a formality. ltgcd.org fails at connect from this
+        environment under three hostnames and both schemes — the proxy logs
+        connect_rejected, so the host is unreachable rather than refusing. TWDB
+        serves the district's management plan but not its rules.
+
+        The county's own regulations defer to it twice: a subdivider proposing
+        individual wells "shall have complied with the requirements of any
+        Groundwater District with jurisdiction", and the permits page records
+        that "effective January 9, 2009, all potential water wells drilled in
+        Polk County must have a registration permit prior to the drilling of the
+        well" through the District.
+
+        WHY THIS MATTERS MORE THAN THE USUAL UNREAD DISTRICT: the encoded figure
+        is a COUNTY floor of two acres, and a district floor could sit above it.
+        Middle Trinity voids the well exemption below ten acres over four
+        counties, and Bee's hundred-foot property-line setback binds exempt wells
+        — either shape here would push Polk past two acres. Six of the eight
+        districts read in this pass were clean negatives, so the prior favours
+        no change, but a prior is not a read.
+
+        THE ONE QUESTION: does Lower Trinity GCD condition its domestic-well
+        exemption on tract size, or impose a property-line spacing that binds
+        exempt wells? The District is at 936-327-9531 and its rules are the last
+        document this county needs. It also covers San Jacinto and Trinity, both
+        still in the queue, so the read pays for three.
+      - >
+        The county's OSSF order was read and adds no acreage. TCEQ Executive
+        Director approval 2009-12-22 under H&SC 366.031 and 30 TAC 285.10, so
+        Polk is a confirmed authorized agent with the approval instrument
+        published — the second county in this file to publish it, after
+        Jefferson. Its Section 10 stricter rules are maintenance only: aerobic
+        systems maintained by a TCEQ-registered company unless the homeowner is
+        registered, trained and certified by an Installer II, manufacturer or the
+        county DR, or trained by a registered provider; and an inspection and
+        test report filed with the permitting authority EVERY FOUR MONTHS,
+        reporting sludge levels in the pump tank and the condition of the spray
+        area.
+
+        Three contractor visits a year, matching Hunt and just short of Gregg's
+        four. That is now four of the last seven counties imposing a recurring
+        per-lot operating cost the acreage figure does not capture.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

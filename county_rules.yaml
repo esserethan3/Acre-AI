@@ -11459,6 +11459,204 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ---------------------------------------------------------------- BREWSTER ----
+# 463 leads in the largest county in Texas by area. The county restates 285.4
+# rather than exceeding it — and the two-acre figure that appeared twice earlier
+# today does NOT appear here, which is the useful negative.
+- fips: "48043"
+  name: Brewster
+  trerc_region: 12
+  primary_aquifers: ["Igneous", "West Texas Bolsons", "Edwards-Trinity Plateau", "Capitan Reef Complex"]
+  etj_cities: [Alpine]
+
+  # Section 5.11.1, Lot Size Requirements:
+  #   a. public water systems + on-site sewage disposal ... one-half (1/2) acre
+  #   b. non-public water systems + on-site sewage disposal ... no less than
+  #      one (1) acre
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.brewstercounty.gov/upload/page/0112/docs/Subdivision-Regulations.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(B), restated by the county in its own words at Section
+            5.11.1(b). The county says why, which is unusual: "Lot size
+            requirements are promulgated to protect the County's groundwater
+            supplies from pollution, to conform with the Order of Brewster
+            County, Texas for On-Site Sewage Facilities, adopted September 23,
+            1997, to conform with TNRCC Regulations, and to promote fire safety
+            and protect emergency vehicle access."
+
+            THE COUNTY'S OWN OSSF ORDER IS DATED IN THAT SENTENCE — 1997-09-23 —
+            which is more than most counties in this file disclose about theirs,
+            and it establishes that the subdivision figures were written to
+            CONFORM to that order rather than to sit beneath an unread one. The
+            order text is still not published, but the relationship between the
+            two documents is stated by the county.
+
+            Gross was tested rather than assumed: a sweep of all 60 OCR'd pages
+            for "net acre", "net area", "shall not be included", "exclusive of",
+            "useable", "subtracted" and "excluding" returns two hits, both the
+            boilerplate "without excluding other meanings of the terms
+            'individual' or 'served'" from the public-water-system definition.
+
+            Archived: sources/brewster/subdivision-regulations-adopted-2001-03-12-scan.pdf
+            sha256 738857f5a93b091ade1f0c67554420a5eac806fbab428d3d0ceaf98e25d60437
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.brewstercounty.gov/upload/page/0112/docs/Subdivision-Regulations.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), Section 5.11.1(a). The county's term is "approved
+            public water systems", and unlike Grimes it does not define public
+            against private by service breadth — the definitions article carries
+            the standard fifteen-connection-or-twenty-five-people public water
+            system definition, which is narrower than Grimes' "serviced by an
+            entity that provides service to multiple properties" and closer to
+            what public_water_ccn implies.
+
+  platting:
+    regulations_url: "https://www.brewstercounty.gov/page/permits.procedures"
+    document_title: "Brewster County Subdivision Regulations (adopted 2001-03-12)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Water Code 16.343; 31 TAC ch. 364; 30 TAC ch. 285"
+    notes:
+      - >
+        FIFTEEN FEET OF FRONTAGE, WHICH IS THE MOST PERMISSIVE FIGURE IN THIS
+        FILE BY A WIDE MARGIN. Section 5.11.2: "Minimum lot frontage shall be no
+        less than 15 linear feet on lots in all classes of subdivisions."
+
+        Set that against the counties read the same day: Grimes requires 60 to
+        100 feet at the building setback by road class, Hunt 150 feet at one
+        acre rising to 275 above five, Midland 120 feet at one acre, Falls and
+        Harrison 100 and 60. Brewster asks for fifteen.
+
+        On a one-acre lot that is a genuine difference in what layouts are
+        possible — the flag-lot and deep-narrow configurations that Cooke bans
+        outright, Hunt allows only by variance and Grimes bounds on both sides
+        are simply available here. In the largest county in Texas by area, with
+        the smallest population density, that is a coherent policy rather than
+        an oversight.
+      - >
+        TEN ACRES DROPS OUT OF THE REGULATIONS ENTIRELY, not merely out of the
+        plat. Article 3: "Any subdivision of lands into two or more parts, all
+        parts of which are ten (10) acres in size or larger, is exempt from
+        platting requirements AND THE BREWSTER COUNTY SUBDIVISION REGULATIONS. A
+        subdivider may, on a voluntary basis, plat a Large Parcel Subdivision by
+        following procedures set out for and meeting the requirements of a Type
+        II Subdivision."
+
+        That is the Hardin pole rather than the Midland one — Midland's Section
+        2.2 expressly keeps its other regulations attached to land that escapes
+        the plat, and Brewster expressly does not. The voluntary-platting route
+        is offered as a service rather than imposed.
+      - >
+        THE AGRICULTURAL EXEMPTION CARRIES A FORTY-ACRE PRESUMPTION, which is
+        the highest bar in this file. Section 3.1.4: subdivision for farming or
+        ranching and not for residential development is not subject to platting,
+        but "Subdivisions containing parcels smaller than forty (40) acres in
+        size will be deemed non-agricultural, unless the owner submits evidence
+        that, in the judgment of the Commissioners Court, clearly indicates that
+        the use of the subdivided parcels will be limited to agricultural use."
+
+        Most counties tie the agricultural exemption to the constitutional
+        1-d/1-d-1 valuation and stop. Brewster adds a size presumption on top,
+        and puts the burden on the owner to rebut it before the Commissioners
+        Court. Below forty acres the agricultural route is a contested
+        application rather than a checkbox.
+      - >
+        SUBDIVISIONS ARE CLASSIFIED BY LOT SIZE AND THE MODEL RULES RIDE ON THE
+        CLASSIFICATION. Type I is any subdivision containing lots of five acres
+        or less — and a mixed subdivision with some lots above five acres is
+        still Type I — while Type II is one where every lot is five acres or
+        greater. "Type I subdivisions are subject to the Economically Distressed
+        Areas Program Model Subdivision Rules as promulgated by the Texas Water
+        Development Board", carried in Appendix A and incorporated by reference.
+
+        Note the classification rule cuts against mixing: putting one four-acre
+        lot into an otherwise five-acre-plus subdivision pulls the WHOLE
+        subdivision into Type I and the Model Rules with it. Eleventh county
+        touched by the TWDB Model Rules index, and the first to make the Model
+        Rules contingent on a classification the subdivider controls.
+
+        The document's own numbering has a slip worth flagging for a reader:
+        both Article 3 paragraphs (a) and (b) begin "Type I Subdivisions are
+        those" — (b) plainly means Type II, and the sentence that follows says
+        so.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        BREWSTER COUNTY GCD COULD NOT BE REACHED. Three plausible hostnames —
+        brewstercountygcd.org, brewstergcd.org and bcgcd.org — all fail at
+        connect from this environment, and the county's own site links no
+        groundwater district page. The queue's district column names the
+        district, so it exists.
+
+        THE EXPOSURE IS SMALLER THAN IN POLK, where the same gap was flagged
+        this morning. Polk's encoded figure is a two-acre COUNTY floor and a
+        district rule could plausibly sit above it. Brewster's figures are the
+        state floor, so a district rule that raised them would have to do the
+        work alone — which is exactly what Middle Trinity does over four
+        counties, so it is not impossible.
+
+        Two features of this county make it worth a look rather than a shrug:
+        it sits over the Igneous and West Texas Bolsons aquifers, which are thin
+        and locally variable, and its own Section 5.11 says the lot sizes exist
+        "to protect the County's groundwater supplies from pollution". A county
+        that frames lot size as groundwater protection is one whose groundwater
+        district is more likely than average to have views.
+
+        THE ONE QUESTION: does Brewster County GCD condition its domestic-well
+        exemption on tract size, or impose spacing that binds an exempt well?
+      - >
+        THE TWO-ACRE FIGURE DOES NOT APPEAR HERE, AND THAT IS THE USEFUL RESULT.
+        Polk and Grimes were both encoded earlier the same day at two acres on a
+        well and one on public water, and the Grimes entry recorded that a third
+        occurrence would be worth tracing to shared model language. Brewster is
+        the next county read and it lands on the state floor instead.
+
+        So the pair stays a pair. Both are eastern counties on the Gulf Coast
+        side; Brewster is Trans-Pecos. That is consistent with a regional
+        drafting norm rather than a statewide model, and it means a silent
+        East Texas county's floor should not be assumed to be 285.4 while a West
+        Texas one more safely can be. Recorded as a calibration note, not a rule.
+      - >
+        THE REGULATIONS ARE TWENTY-FIVE YEARS OLD and their own citations show
+        it: they conform to "TNRCC Regulations", and the Texas Natural Resource
+        Conservation Commission became the TCEQ in 2002, a year after adoption.
+        The county publishes no amendment history and the file the county serves
+        was created 2016-07-22 from a scan.
+
+        Distinguish this from Kerr, which is not encoded because a specific
+        replacement is known to exist. Here no successor appears anywhere, and
+        the substantive figures — half an acre and one acre against water source
+        — are the state floor, which has not moved since. An old document that
+        restates a rule which itself has not changed is a much smaller risk than
+        an old document that sets its own number.
+
+        THE ONE QUESTION, low priority: has the Commissioners Court amended
+        these regulations since 2001-03-12?
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

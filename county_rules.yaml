@@ -8524,11 +8524,32 @@ counties:
         "30 TAC only" it printed before that fix, which was wrong for the band;
         the register's area string carries the detail and this entry records it.
       - >
-        THE SOUTHEAST TEXAS GCD WAS NOT READ. Jasper lies in it, as does Hardin
-        (blocked, 849 leads) and Newton. Four districts were read on 2026-09-01
-        and one removed the well exemption from newly subdivided lots outright,
-        so this cannot be waved through — and it would settle part of two
-        queued counties at once, which is the pattern that has paid best.
+        SOUTHEAST TEXAS GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR,
+        and none on Hardin, Newton or Tyler either, all four of which it covers.
+
+        District Rules amended 2023-11-09, Rule 3.3: no permit is required for
+        a well "incapable of producing more than 25,000 gallon of groundwater a
+        day (17.36 gallons per minute)" provided the owner registers, states
+        the well's maximum capability, acknowledges it cannot be uprated
+        without an operating permit, and agrees to the management plan. NO
+        tract-size condition anywhere. Rule 3.4 additionally exempts anything
+        exempt under Water Code 36.117.
+
+        AND THIS DISTRICT HAS REPEALED ITS SPACING RULE OUTRIGHT. Rule 8 is
+        published as "EXCEPTION TO SPACING RULE - No longer applicable", and
+        the only spacing language left in the rulebook (Rules 6.1(b) and
+        6.2(a)) points at 16 TAC ch. 76 — the state driller setbacks from
+        property lines and contamination sources that every well in Texas must
+        meet regardless of district. So the District imposes no distance of its
+        own on any well, exempt or not. That is the loosest district read so
+        far; Middle Trinity at the other extreme voids the exemption entirely
+        below ten acres.
+
+        Fifth district read that day and the fourth clean negative. The one
+        positive remains Middle Trinity.
+
+        Archived: sources/districts/southeast-texas-gcd-rules-amended-2023-11-09.pdf
+        sha256 ea4f46a52c1229c8f4478a4edce7a249606345c42542af30a14c94b537794ad1
       - >
         No percolation or soil data is held per parcel, so the platting-stage
         testing requirement is recorded and not modelled. In the Gulf Coast

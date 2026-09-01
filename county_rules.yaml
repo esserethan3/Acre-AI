@@ -6898,11 +6898,21 @@ counties:
         state's 0.5, could be understated by an unfound county rule, and that
         row is labelled as a what-if rather than as this county's figure.
       - >
-        THE PINEYWOODS GCD WAS NOT READ. Angelina lies in it, and the Parker
-        lesson is that a district can carry the binding well rule invisibly
-        from the county's own documents. Every district read so far has been a
-        different shape — eight distinct ones now — so this cannot be inferred
-        from its neighbours. It is the highest-value open item for this county.
+        PINEYWOODS GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR.
+        Rules effective 2026-03-23 (the district publishes three editions:
+        2016, 2025 and this one; the current was taken). Exemption is the plain
+        25,000 gallons-per-day test with no tract-size condition.
+
+        Its spacing rule is one of the few that names exempt wells expressly,
+        and generously: Rule 7.1(a)(2), an exempt well "shall not be drilled
+        nearer than fifty (50) feet from any property line", against 150 ft for
+        a non-exempt well. Fifty feet is no constraint on a one-acre lot at any
+        plausible shape, so this changes nothing here — but it is worth having
+        read rather than assumed, because a district that legislates for exempt
+        wells at all could have gone the other way.
+
+        Archived: sources/districts/pineywoods-gcd-rules-effective-2026-03-23.pdf
+        sha256 534e67375a9cff472f632cb564d2fd59095796f1b9aa68f6c1bd11bdef84c029
       - >
         THE AUTHORITY'S WEBSITE CONTRADICTS ITS OWN ORDER ON THE CONTROL ZONE
         DATUM. anra.org describes the CZR as beginning "at the U.S. Army Corps
@@ -7066,10 +7076,23 @@ counties:
         alone suggests. Labelled on every lead; not modelled, because no
         per-parcel easement geometry exists.
       - >
-        THE COASTAL BEND GCD WAS NOT READ. Wharton lies in it. Eight distinct
-        district shapes have turned up so far and none was predictable from
-        its neighbours, so this cannot be inferred — it is the highest-value
-        open item here, exactly as Pineywoods is for Angelina.
+        COASTAL BEND GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR.
+        Rules effective 2023-11-14, §3.5(a)(1): a well used solely for domestic
+        or livestock use is exempt from permitting if incapable of producing
+        more than 25,000 gallons a day (17.36 gpm). NO tract-size condition —
+        the district does not do what Upper Trinity and Prairielands do.
+
+        Its spacing does not reach an exempt well either, and the section
+        headings alone would mislead on that. §7.7 is titled "MINIMUM SPACING
+        APPLICABLE TO ALL NEW WELLS" but its whole content is a pointer to the
+        driller setbacks of 16 TAC ch. 76. The district's own Table 1 distances
+        (750 to 1,500 ft) live in §7.8, "SPACING AND SCREENING OF CERTAIN HIGH
+        PRODUCTION WELLS", and key off "maximum annual PERMITTED production"
+        starting at 15 acre-feet a year. An exempt domestic well has no permit
+        and no permitted production, so the table does not apply to it.
+
+        Archived: sources/districts/coastal-bend-gcd-rules-2023-11-14.pdf
+        sha256 eaff05de1e2c9bd1d2ce12992d2925f71691ffdfc11310b7d51caf3967d5a37e
       - >
         The OSSF Order is a SCAN with no adoption date recovered by OCR. Its
         Section 10 was read in full and carries no lot-size rule, so it does
@@ -7391,13 +7414,35 @@ counties:
         is Cross Timbers country cut by wet-weather draws, so the creek-bed
         exclusion is not incidental here.
       - >
-        THE MIDDLE TRINITY GCD WAS NOT READ. Erath lies in it. This matters
-        more here than usual: Erath's immediate neighbours Parker, Hood and
-        Somervell sit under Upper Trinity and Prairielands, BOTH of which
-        impose a two-acre minimum TRACT for a well — and Erath has independently
-        arrived at two acres by its own order. Whether Middle Trinity adds a
-        third constraint on top, or whether the county's two acres already
-        absorbs it, is unknown and is the highest-value open item.
+        MIDDLE TRINITY GCD READ 2026-09-01, AND IT IS THE ONE POSITIVE RESULT
+        OF THE FOUR DISTRICTS READ THAT DAY. It does not change the acreage
+        floor. It removes the well exemption from every new lot this county's
+        two-acre rule can create.
+
+        Rules amended 2025-11-13, Rule 5.4(a)(1): a well for domestic,
+        livestock or poultry use is outside the District's permit requirements
+        only "if the well is located or to be located on a TRACT OF LAND LARGER
+        THAN 10 (TEN) ACRES" and is incapable of producing more than 25,000
+        gallons a day. Rule 5.4(a)(2) rescues a tract of ten acres or less ONLY
+        where, for Erath and Comanche Counties, "the tract of land was platted
+        prior to May 11, 2004" AND "is not further subdivided into smaller
+        tracts of land after May 11, 2004 ... prior to the drilling,
+        completion, or equipping of the well."
+
+        So a two-acre lot created by subdividing today has a NON-EXEMPT well.
+        It needs a District permit, and whether one issues is the District's
+        decision, not the county's. The county's two acres remains the lot-size
+        floor and the scored figure is unchanged — but the well behind it is no
+        longer a formality, and nothing in Erath's own regulations or OSSF
+        order says so. This is the Parker shape again: the binding constraint
+        living in a document the county never names.
+
+        NOT MODELLED, because it is a permitting-feasibility gate rather than
+        an acreage, and this platform holds no District permit history. It
+        belongs in any Erath underwriting as a per-lot cost and risk.
+
+        Archived: sources/districts/middle-trinity-gcd-rules-amended-2025-11-13.pdf
+        sha256 2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0
       - >
         "Centralized water system" is undefined in the Order and is not the
         state's "public water supply system". The public-water row is mapped to
@@ -7668,14 +7713,22 @@ counties:
     blocking_unverified: []
     material_unverified:
       - >
-        THE LLANO ESTACADO UWCD WAS NOT READ. Gaines sits in it, over the
-        OGALLALA — the most heavily irrigated aquifer in Texas and one in
-        long-term decline here. Nine district shapes have turned up so far and
-        none was predictable from a neighbour; a High Plains district's
-        spacing and production rules are shaped by irrigation, not by
-        subdivision, and Uvalde's voluntary-subdivision doctrine is proof that
-        such a district can bear directly on whether divided lots get wells at
-        all. Highest-value open item for this county.
+        LLANO ESTACADO UWCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR,
+        which was not the expected answer over the Ogallala. Rule 5.2 exempts a
+        well "drilled or equipped such that it is incapable of producing more
+        than 25,000 gallons of groundwater per day" with NO tract-size
+        condition, and separately exempts a well supplying "10 or fewer
+        households" where each belongs to the owner, a relative within the
+        second degree of consanguinity, or an employee — which is a shared-well
+        path for a family compound that most districts do not offer.
+
+        Its spacing binds only PERMITTED wells, and says so twice: Rule 8.1,
+        "A PERMITTED well ... shall be drilled no closer than 300 feet to any
+        property line", and Rule 8.2's distance-versus-production table opens
+        the same way. An exempt domestic well is outside both.
+
+        Archived: sources/districts/llano-estacado-uwcd-rules.pdf
+        sha256 fc2298c7644bffbf63c4c68dfb35a3c8c577363a5acf674084d55156a5ca9fc1
       - >
         "Community water system" is undefined and is not the state's term. It
         decides which of the two rows a parcel lands in, and Victoria is the
@@ -7766,14 +7819,41 @@ research_backlog:
       because the shape will recur in every irrigation district over the
       Edwards.
   - priority: 6
+    item: "Middle Trinity GCD's ten-acre exemption test reaches COMANCHE, BOSQUE and CORYELL as well as Erath — and Coryell is high in the ordinance queue"
+    why: >
+      Read 2026-09-01 for Erath and archived at
+      sources/districts/middle-trinity-gcd-rules-amended-2025-11-13.pdf
+      (sha256 2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0).
+
+      Rule 5.4(a)(1) exempts a domestic well from District permitting only on a
+      tract LARGER THAN TEN ACRES. Rule 5.4(a)(2) rescues smaller tracts only
+      where the tract was platted before a per-county cutoff AND has not been
+      further subdivided since — and the cutoffs differ by county:
+
+        Comanche and Erath   platted before 2004-05-11
+        Bosque               platted before 2009-11-15
+        Coryell              platted before 2010-06-15
+
+      So the finding written into Erath applies unchanged to three more
+      counties, with only the date moving. Coryell sits around #21 in the
+      ordinance queue at 568 leads; when it comes up, the district half of its
+      research is already done and only the county's platting minimum is
+      unread. Comanche and Bosque are further down but inherit the same answer.
+
+      This is the first district rule found to reach several queued counties at
+      once with a per-county parameter rather than a single uniform test, which
+      is worth remembering: reading one district can retire part of four
+      counties, and assuming a district is uniform across its counties can get
+      the date wrong.
+  - priority: 7
     item: "EAA withdrawal-rights transfer market pricing"
     why: "Inside EAA counties, water is a purchasable asset with a price. Needs its own feed."
-  - priority: 7
-    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
   - priority: 8
+    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
+  - priority: 9
     item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
 
-  - priority: 9
+  - priority: 10
     item: "Wise, Montague and Hood: the UTGCD two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Upper Trinity GCD Rule 4.3 sets a two-acre minimum tract size for any new
@@ -7794,7 +7874,7 @@ research_backlog:
       ones. Read only the county's subdivision regulations, take the max
       against 2.0 for the well case, and encode both rules together the way
       Parker's entry does. Combined they hold roughly 2,500 value leads.
-  - priority: 10
+  - priority: 11
     item: "Ellis, Hill and Somervell: the Prairielands two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Prairielands GCD Rule 4.4 sets a two-acre minimum tract size for any well
@@ -7811,7 +7891,7 @@ research_backlog:
       Hill, Somervell, and Parker/Johnson already done) share one well floor of
       two acres. That is worth knowing before reading any of them: in this part
       of Texas the district, not the county, is often the binding instrument.
-  - priority: 11
+  - priority: 12
     item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
     why: >
       cad_local holds 253 of 254 counties. Donley was missing from every --all

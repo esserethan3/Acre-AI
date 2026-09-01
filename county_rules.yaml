@@ -7239,6 +7239,174 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------- ERATH ----
+# 651 leads. TWO acres on a well — double the state floor — and the county's
+# two instruments disagree about whether that acre is gross or net.
+- fips: "48143"
+  name: Erath
+  trerc_region: 8
+  primary_aquifers: [Trinity, "Cross Timbers"]
+  etj_cities: [Stephenville, Dublin, "Lingleville", "Morgan Mill", "Bluff Dale",
+               "Huckabay", "Selden"]
+
+  # THE ACREAGE IS NOT IN THE SUBDIVISION REGULATIONS. Erath County Subdivision
+  # Regulations (adopted and effective 2024-04-29), Appendix F1.3, defers it:
+  # "For determining the area required for an on-site sewage facility, the
+  # minimum lot size shall be in accordance with the current regulations of the
+  # Erath County OSSF Order."
+  #
+  # That Order, signed 2022-02-14, Section 10 (more-stringent amendments):
+  #
+  #   (D) ...served by a centralized water system and utilizing individual OSSF
+  #       ... shall provide for individual lots having a gross surface area of
+  #       at least (1) one acre.
+  #   (E) ...served by a private water well and utilizing individual OSSF ...
+  #       shall provide for individual lots having a gross surface area of at
+  #       least (2) two acres.
+  #
+  # DOUBLE 285.4 ON BOTH ROWS. Erath joins the two-acre well counties reached
+  # through districts — Parker/Wise/Montague/Hood under Upper Trinity, Ellis
+  # under Prairielands — but gets there by its own order instead.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.erath.tx.us/DocumentCenter/View/2933"
+          as_of: "2026-09-01"
+          note: >
+            OSSF Order Section 10(E). Twice 285.4(a)(1)(B), and the figure the
+            engine scores.
+
+            THE TWO INSTRUMENTS CONFLICT ON THE BASIS AND THE STRICTER READING
+            IS TAKEN. The Order says "GROSS surface area of at least two
+            acres". The subdivision regulations defer the AREA to that Order
+            and then add, in the same paragraph: "Drainage easements, beds and
+            banks of wet weather creeks, bodies of water, and road widening
+            easements shall not be included when calculating the lot area."
+
+            Read together, a platted lot must show two acres AFTER those
+            deductions — which is stricter than the Order's word "gross", and
+            the Order itself states the tie-break: "the more stringent local
+            Rule shall take precedence." Encoded net on that basis. If the
+            county in practice applies the Order's "gross" literally, this
+            understates yield rather than overstating it, which is the safe
+            direction for a floor.
+
+            A parcel NOT being platted is governed by the Order alone, where
+            gross would apply. This platform's product is the subdivide play,
+            so the platted reading is the operative one.
+
+            Archived: sources/erath/ossf-order-signed-2022-02-14-scan.pdf
+            sha256 5d3b394d36599d944afda07a5862a155416b5b98e0f000ee7784367cdeec483e
+            and sources/erath/subdivision-regulations-effective-2024-04-29.pdf
+            sha256 e806b1f912e32e5edce4977fc458646532cff843f63386d8eb197b858bd89749
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.erath.tx.us/DocumentCenter/View/2933"
+          as_of: "2026-09-01"
+          note: >
+            OSSF Order Section 10(D): one acre where served by a "CENTRALIZED
+            WATER SYSTEM". Twice 285.4(a)(1)(A).
+
+            The term is the county's, not the state's — "centralized water
+            system" is not defined in the Order and is not 285.4's "public
+            water supply system" or ch. 13's CCN language. A shared subdivision
+            well serving several lots would plausibly satisfy it while falling
+            outside a CCN. Mapped to public_water_ccn as the closest available
+            axis; the effect on this platform is nil, since every bulk parcel
+            scores as a well, but the row is a what-if built on a term this
+            county has not defined.
+
+  platting:
+    regulations_url: "https://www.co.erath.tx.us/documentcenter/view/4365"
+    document_title: "Erath County Subdivision Regulations (effective 2024-04-29); Erath County OSSF Order (signed 2022-02-14)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS ABOLISHED. Order Section 10(A): every
+        OSSF "must obtain a permit from Erath County Environmental Health
+        Department REGARDLESS OF ACREAGE." Joins Bell, Wise, McLennan, Bexar,
+        Kaufman, Angelina and Wharton — seven of the counties read in this pass
+        now, which is enough to stop treating 285.3(f)(2) as the default.
+      - >
+        A CADENCE-LIMITED PLATTING EXEMPTION, WHICH IS A SHAPE NOT SEEN
+        ANYWHERE ELSE IN THIS SET. Erath does not exempt a class of divisions;
+        it rations them, and the ration depends on whether the owner lives
+        there.
+
+          A3.1.8  owner resides on the parent tract as homestead: may separate
+                  ONE tract of 2-10 acres with 200 ft of road frontage ONCE
+                  EVERY TWO YEARS, plat-free.
+          A3.1.9  owner does NOT reside there: the same, ONCE EVERY FOUR YEARS.
+
+        Both also require that no drainage way of more than 64 acres runs
+        through the new tract. An out-of-state or investor owner is on the
+        four-year clock — directly relevant, since out-of-state ownership is
+        one of this platform's lead signals. Peeling off tracts one at a time
+        is a real strategy here, but it is a decade-scale one.
+      - >
+        Grandfathering runs from 1989-03-31: an OSSF actually in use on that
+        date is an "existing" facility and needs no permit while it is not
+        causing pollution, a threat or a nuisance (Order Section 10(B)).
+        Aerobic units need a licensed maintenance provider, and any OSSF
+        permitted after the Order gets a county surface inspection at least
+        once every five years.
+      - >
+        Road frontage minimums are by lot width, not acreage: 50 ft urban,
+        60 ft rural, 40 ft for MURRD units — and "any lot that could
+        potentially be FURTHER SUBDIVIDED shall have a minimum width of 60
+        feet" (F1.2), which prices optionality into the plat geometry.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE GROSS/NET CONFLICT IS REAL AND UNRESOLVED, and it is a factor of
+        whatever the encumbered share of a tract happens to be. The Order says
+        gross; the subdivision regulations say the lot area is calculated net
+        of drainage easements, creek beds, bodies of water and road-widening
+        easements. Encoded net because the Order's own tie-break clause makes
+        the stricter rule govern, and because understating yield is the safe
+        direction — but one question to Environmental Health settles it: when
+        you check a plat against Section 10(E), do you measure the deed acreage
+        or the net calculated lot area?
+      - >
+        TWELFTH NET-MEASURED COUNTY against an engine that divides gross. Erath
+        is Cross Timbers country cut by wet-weather draws, so the creek-bed
+        exclusion is not incidental here.
+      - >
+        THE MIDDLE TRINITY GCD WAS NOT READ. Erath lies in it. This matters
+        more here than usual: Erath's immediate neighbours Parker, Hood and
+        Somervell sit under Upper Trinity and Prairielands, BOTH of which
+        impose a two-acre minimum TRACT for a well — and Erath has independently
+        arrived at two acres by its own order. Whether Middle Trinity adds a
+        third constraint on top, or whether the county's two acres already
+        absorbs it, is unknown and is the highest-value open item.
+      - >
+        "Centralized water system" is undefined in the Order and is not the
+        state's "public water supply system". The public-water row is mapped to
+        the nearest available axis and is a labelled alternative, never the
+        scored figure.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

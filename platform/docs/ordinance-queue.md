@@ -1,7 +1,7 @@
-190 provisional counties, 28,369 value leads
+189 provisional counties, 27,882 value leads
 the top 23 hold half of them
 
-septic: 136 hold their own TCEQ-approved order, 6 are covered by another agent's order, 48 are 30 TAC only
+septic: 135 hold their own TCEQ-approved order, 6 are covered by another agent's order, 48 are 30 TAC only
 
    # county             leads    cum  septic                    groundwater district
    1 Brazoria           1,294     5%  own order                 Brazoria County Groundwater Co [BLOCKED]
@@ -9,41 +9,41 @@ septic: 136 hold their own TCEQ-approved order, 6 are covered by another agent's
    3 Cherokee           1,085    13%  own order                 Neches & Trinity Valleys Groun [BLOCKED]
    4 Henderson            875    16%  own order                 Neches & Trinity Valleys Groun [BLOCKED]
    5 Lamar                766    19%  own order                 NONE [BLOCKED]
-   6 Uvalde               758    21%  own order                 Uvalde County Underground Wate [BLOCKED]
-   7 Bowie                643    23%  own order                 NONE [BLOCKED]
+   6 Uvalde               758    22%  own order                 Uvalde County Underground Wate [BLOCKED]
+   7 Bowie                643    24%  own order                 NONE [BLOCKED]
    8 Upshur               625    26%  own order                 NONE [BLOCKED]
    9 Nueces               555    28%  own order                 Corpus Christi Aquifer Storage [BLOCKED]
-  10 Cass                 522    29%  own order                 NONE [BLOCKED]
-  11 Wichita              520    31%  own order                 NONE [BLOCKED]
-  12 Midland              487    33%  own order                 NONE
-  13 Starr                483    35%  City Of Roma order        Starr County Groundwater Conse
-  14 Brewster             463    36%  own order                 Brewster County Groundwater Co
-  15 Grimes               448    38%  own order                 Bluebonnet Groundwater Conserv
-  16 Howard               448    40%  own order                 NONE
-  17 Maverick             447    41%  own order                 NONE
-  18 Wood                 444    43%  own order                 NONE
-  19 Orange               443    44%  own order                 NONE
-  20 Kimble               441    46%  own order                 Kimble County Groundwater Cons
-  21 Anderson             430    47%  own order                 Neches & Trinity Valleys Groun
-  22 Young                401    49%  own order                 NONE
-  23 Palo Pinto           392    50%  own order                 NONE
-  24 Lee                  381    51%  own order                 Lost Pines Groundwater Conserv
-  25 Titus                369    53%  own order                 NONE
-  26 Lampasas             363    54%  own order                 Saratoga Underground Water Con
-  27 Fayette              361    55%  own order                 Fayette County Groundwater Con
-  28 Galveston            356    57%  own order                 Harris-Galveston Coastal Subsi
-  29 Limestone            347    58%  own order                 NONE
-  30 Jackson              340    59%  own order                 Texana Groundwater Conservatio
-  31 Matagorda            340    60%  own order                 Coastal Plains Groundwater Con
-  32 San Patricio         334    61%  own order                 San Patricio Groundwater Conse
-  33 Trinity              327    63%  own order                 NONE
-  34 Hood                 324    64%  own order                 Upper Trinity Groundwater Cons
-  35 Lavaca               303    65%  own order                 NONE
-  36 Ector                296    66%  own order                 NONE
-  37 Waller               295    67%  own order                 Bluebonnet Groundwater Conserv
-  38 Burleson             292    68%  own order                 Post Oak Savannah Groundwater 
-  39 Washington           283    69%  own order                 NONE
-  40 Tyler                275    70%  City Of Ivanhoe order     Southeast Texas Groundwater Co
+  10 Cass                 522    30%  own order                 NONE [BLOCKED]
+  11 Wichita              520    32%  own order                 NONE [BLOCKED]
+  12 Starr                483    34%  City Of Roma order        Starr County Groundwater Conse
+  13 Brewster             463    35%  own order                 Brewster County Groundwater Co
+  14 Grimes               448    37%  own order                 Bluebonnet Groundwater Conserv
+  15 Howard               448    38%  own order                 NONE
+  16 Maverick             447    40%  own order                 NONE
+  17 Wood                 444    42%  own order                 NONE
+  18 Orange               443    43%  own order                 NONE
+  19 Kimble               441    45%  own order                 Kimble County Groundwater Cons
+  20 Anderson             430    46%  own order                 Neches & Trinity Valleys Groun
+  21 Young                401    48%  own order                 NONE
+  22 Palo Pinto           392    49%  own order                 NONE
+  23 Lee                  381    51%  own order                 Lost Pines Groundwater Conserv
+  24 Titus                369    52%  own order                 NONE
+  25 Lampasas             363    53%  own order                 Saratoga Underground Water Con
+  26 Fayette              361    55%  own order                 Fayette County Groundwater Con
+  27 Galveston            356    56%  own order                 Harris-Galveston Coastal Subsi
+  28 Limestone            347    57%  own order                 NONE
+  29 Jackson              340    58%  own order                 Texana Groundwater Conservatio
+  30 Matagorda            340    59%  own order                 Coastal Plains Groundwater Con
+  31 San Patricio         334    61%  own order                 San Patricio Groundwater Conse
+  32 Trinity              327    62%  own order                 NONE
+  33 Hood                 324    63%  own order                 Upper Trinity Groundwater Cons
+  34 Lavaca               303    64%  own order                 NONE
+  35 Ector                296    65%  own order                 NONE
+  36 Waller               295    66%  own order                 Bluebonnet Groundwater Conserv
+  37 Burleson             292    67%  own order                 Post Oak Savannah Groundwater 
+  38 Washington           283    68%  own order                 NONE
+  39 Tyler                275    69%  City Of Ivanhoe order     Southeast Texas Groundwater Co
+  40 Hockley              269    70%  own order                 High Plains Underground Water 
 
 17 county(ies) whose primary document this environment cannot reach — they need a normal browser:
   Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis

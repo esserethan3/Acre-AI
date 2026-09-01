@@ -11048,6 +11048,210 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ----------------------------------------------------------------- MIDLAND ----
+# 487 leads. One acre regardless of water, and the only county in this file
+# where escaping the plat does NOT escape the lot rule.
+- fips: "48329"
+  name: Midland
+  trerc_region: 12
+  primary_aquifers: ["Ogallala", "Edwards-Trinity Plateau", "Dockum", "Pecos Valley"]
+  etj_cities: [Midland, Odessa]
+
+  # Article 3, Section 3.1.1: "The minimum lot size for subdivision of single
+  # family dwellings utilizing individual on-site sewage facilities shall be one
+  # (1) acre."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.midland.tx.us/DocumentCenter/View/2501"
+          as_of: "2026-09-01"
+          note: >
+            Section 3.1.1 of the Development and Subdivision Regulations, equal
+            to 285.4(a)(1)(B). The county sets the figure itself and never cites
+            30 TAC 285 for it — the only reference to ch. 285 in the document is
+            in a plat-note requirement.
+
+            Gross was tested rather than assumed. A sweep of all 62 OCR'd pages
+            for "net acre", "net area", "shall be subtracted", "shall not be
+            included", "exclusive of", "useable" and "excluding" returns exactly
+            one hit: a plat-content requirement to show "Gross and net acreages
+            and square feet" for each lot. That is a DISCLOSURE requirement, not
+            a measurement basis — the county wants both numbers on the plat and
+            applies its minimum to neither in particular. Recording that
+            distinction rather than reading "net acreages" as a net basis is the
+            difference between a correct row and a wrong one.
+
+            Archived: sources/midland/development-and-subdivision-regulations-update-authorized-2024-12-17-published-2026-06-scan.pdf
+            sha256 8242fbea6a7e6738793b52b1ad36ada8697110c033760a2d8a33ccd78f5265dc
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.midland.tx.us/DocumentCenter/View/2501"
+          as_of: "2026-09-01"
+          note: >
+            THE SAME ONE ACRE. Section 3.1.1 conditions on the sewer side alone —
+            "utilizing individual on-site sewage facilities" — and says nothing
+            about the water supply, so 285.4(a)(1)(A)'s half acre is unavailable
+            here. Seventh county encoded with this shape, after Cooke, Austin,
+            Falls, Hunt, Ellis and Johnson.
+
+            A public supply is not irrelevant, it just does not buy acreage: the
+            plat rules require documentation that the development lies inside the
+            intended purveyor's CCN, or an application for acceptance into it
+            with a letter of acceptance before approval.
+
+  platting:
+    regulations_url: "https://www.co.midland.tx.us/812/Subdivision-Regulations"
+    document_title: "Midland County Development and Subdivision Regulations (adopted 1992-05-22, revised 2018-11-13 and 2020-08-24, update authorized 2024-12-17, published 06-2026)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Water Code; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        ESCAPING THE PLAT DOES NOT ESCAPE THE LOT RULE, and Midland is the only
+        county in this file that says so. Section 2.2:
+
+          "1. Texas Local Government Code Section 232.0015 exempts land from any
+              requirement to plat in one or more scenarios listed in that
+              section.
+           2. Exemption under the scenarios listed in Texas Local Government Code
+              Section 232.0015 DOES NOT RELEASE THE APPLICANT FROM THE
+              RESPONSIBILITY TO MEET OTHER APPLICABLE COUNTY REGULATIONS or ETJ
+              Requirements.
+           3. A property owner claiming an exemption under this subsection must
+              file an affidavit with the County Clerk that identifies and attests
+              to the exemption and deliver a copy of the recorded affidavit to
+              Midland County Public Works."
+
+        Set that against the two counties read earlier today at the other pole.
+        In Hardin a division into ten-acre-and-larger parcels drops out of the
+        manual entirely; in Harrison a division that lays out no street is not a
+        Subdivision at all and escapes the whole ruleset. Midland keeps the
+        one-acre minimum, the setbacks and the frontage table attached to the
+        land whether or not a plat is ever filed.
+
+        And as in Jefferson and Hardin, the exemption is not self-executing: it
+        takes a recorded affidavit with a copy delivered to Public Works.
+      - >
+        MINIMUM ROAD FRONTAGE SCALES WITH LOT SIZE, the same inverted structure
+        Hunt uses and with a gentler middle band. Section 3.1.3:
+
+          less than one acre, or in a cul-de-sac           80 feet
+          one acre or more but less than two acres        120 feet
+          two acres or more but less than five acres      200 feet
+          five acres and greater                          275 feet
+
+        A one-acre lot needs 120 feet of frontage against Hunt's 150. Minimum
+        chord length along a curve and frontage in cul-de-sacs are measured at
+        the building line, not the right of way. Every lot must abut and have
+        direct access to a county street or road.
+
+        Building setbacks are fifty feet from the edge of the right of way on
+        state and federal roads and highways, twenty-five feet on all others, and
+        must be drawn on the plat.
+
+        Sixth county in this file where geometry is regulated alongside area,
+        after Bee, Jefferson, Austin, Falls and Hunt.
+      - >
+        BOTH CITY ETJs TAKE OVER COMPLETELY RATHER THAN STACKING. Where property
+        lies inside the extraterritorial jurisdiction of Midland or Odessa, "the
+        subdivision approval process ... shall be handled by each respective
+        city, and all plats must conform to the City's subdivision rules and
+        regulations." That is a cleaner handoff than Lubbock's or Jefferson's,
+        where county and city rules apply together and the stricter governs, and
+        it means a lead inside either ETJ answers to a ruleset this file does not
+        hold at all.
+
+        Midland County is small and its two cities are large. No ETJ polygon is
+        held, so which leads fall inside is not modelled — the same gap as the
+        Lake Ray Roberts and Lubbock ETJ items, and on the same list.
+      - >
+        Manufactured home rental communities carry their own minimum: two acres,
+        with no more than twelve homes per acre where wastewater connections
+        exist, "otherwise, one (1) unit per acre with individual on-site-sewer".
+        So the one-acre-per-dwelling density survives into the rental-community
+        product where OSSFs are used.
+      - >
+        A DATE CHAIN WORTH KEEPING STRAIGHT, because four dates attach to this
+        one document. The preamble records adoption 1992-05-22 and revisions
+        2018-11-13 and 2020-08-24, then states that "On December 17, 2024, the
+        Midland County Commissioners Court authorizes this update to the Midland
+        County Subdivision Regulations." The county publishes the file as
+        "Subdivision Regulations for Midland County (06-2026)" and its PDF was
+        created 2026-06-19.
+
+        So the operative authorisation is 2024-12-17 and the publication is June
+        2026 — eighteen months apart. This entry records both rather than
+        collapsing them, since a reader checking currency needs the later date
+        and a reader checking authority needs the earlier one.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and the regulations name it
+        explicitly: a required plat note states that "the OSSF installed on this
+        plat shall be installed in accordance with TCEQ guidelines and the
+        MIDLAND COUNTY ON-SITE SEWAGE FACILITY ORDER." So an order exists and is
+        cited by the county in a document it publishes.
+
+        Permitting runs through a joint body rather than the county alone — the
+        county's own FAQ says "Septic permits can be obtained through the CITY
+        AND COUNTY HEALTH DEPARTMENT for any and all septic system", at
+        432-681-7613. Neither the health department nor the county publishes the
+        order text.
+
+        THE EXPOSURE IS SMALL AND WORTH STATING AS SUCH. Section 3.1.1 sets the
+        county's own acre without reference to 30 TAC, and one acre already
+        exceeds 285.4 on the public-water row, so the unread order can only push
+        the figure up from a floor that is already above the state's. That is the
+        Falls and Gregg position, not the Harrison one, where both rows rested
+        entirely on 285.4.
+
+        THE ONE QUESTION: does the Midland County OSSF Order set a lot-area
+        minimum above one acre?
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY, which the queue's register
+        column reported and the documents corroborate — the regulations reference
+        no district anywhere in 62 pages. Over the Ogallala and the
+        Edwards-Trinity Plateau with no GCD, the well side is governed by 16 TAC
+        ch. 76 driller rules and nothing else, the same position as Gregg, Falls
+        and Harrison.
+
+        Worth stating positively rather than by omission here, because two of
+        Midland's neighbours in this file ARE district-governed: Gaines sits
+        under Llano Estacado UWCD and Lubbock under High Plains UWCD No. 1, and
+        both of those were read and found not to move the floor. Midland has no
+        district to read at all.
+      - >
+        MIDLAND COUNTY HAS NO ZONING AND SAYS SO, which is worth recording after
+        a day that turned up county zoning in Cooke, Denton and possibly Hunt.
+        Its FAQ: "Although Midland County does not have any specific planning and
+        zoning requirements, the County requests that building and installations
+        follow the National Fire Protection Association (NFPA) life safety code
+        101 or greater. Midland County does not maintain alleyways or have
+        mandatory restrictions; however, other restrictions may apply, such as,
+        retention ponds, minimum acreage for septics, etc."
+
+        A request to follow NFPA 101 is not a requirement, and the FAQ's own
+        "minimum acreage for septics" is the Section 3.1.1 acre encoded above.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

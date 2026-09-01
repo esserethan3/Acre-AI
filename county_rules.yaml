@@ -7745,6 +7745,171 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ WALKER ----
+# 618 leads. Three OSSF authorized agents share this county — the most
+# fragmented jurisdiction found in this pass — and neither of its two
+# instruments states a lot minimum.
+- fips: "48471"
+  name: Walker
+  trerc_region: 24
+  primary_aquifers: [Gulf Coast, "Carrizo-Wilcox", "Yegua-Jackson", "Sparta"]
+  etj_cities: [Huntsville, "New Waverly", Riverside, "Dodge"]
+
+  # Walker County Subdivision Regulations, EFFECTIVE 2025-06-16, Resolution &
+  # Order 2025-77 — one of the newest county documents in this set. It states
+  # no septic acreage and defers with an explicit MAX rule:
+  #
+  #   "For determining the area required for an on-site sewage facility, the
+  #   minimum lot size shall be in accordance with the current regulations of
+  #   Walker County, the Texas Commission on Environmental Quality, or the
+  #   Authorized Agent having jurisdiction, WHICHEVER REGULATION IS MOST
+  #   STRINGENT."
+  #
+  # The county's own OSSF Order (rev. 2012-02-14) was then read in full and
+  # sets no acreage either. So the deferral resolves to TCEQ — 30 TAC 285.4 —
+  # and the only county-written acreage is a road-type rule (see notes).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.walker.tx.us/egov/apps/document/center.egov?view=item&id=5846"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(B), operating through the subdivision regulations'
+            most-stringent deferral. This is the scored figure and it is firm
+            from two directions: the state floor gives one acre, and the
+            county's own open-ditch roadway rule independently requires one
+            acre on the frontage type that covers most rural lots here. They
+            agree, so the well row does not turn on which governs.
+
+            Both instruments were read end to end. The 88-page subdivision
+            regulations are a scan; pdfimages produced nothing usable, so they
+            were rendered with pdftoppm at 200 dpi and recognised at psm 3 —
+            88 of 88 pages, no skips. The OSSF order likewise, 11 of 11.
+
+            Archived: sources/walker/subdivision-regulations-effective-2025-06-16-scan.pdf
+            sha256 d474484d1f16a9dcb32ec7e859c881dee77ef6d7d9df6eb47cb88f5e38fe9f57
+            and sources/walker/ossf-order-rev-2012-02-14-scan.pdf
+            sha256 c3598e69e1fb8478b6447858267723f3e1c02453200de7e4591b593da665875a
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.walker.tx.us/egov/apps/document/center.egov?view=item&id=5846"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A) through the same deferral — BUT THIS ROW IS THE ONE
+            THE ROAD RULE SPLITS. "Any lot with frontage on an open ditch
+            roadway shall be 1 acre in size and have a minimum frontage of 125
+            feet." Open ditch is the ordinary rural section in this county;
+            curb and gutter is a subdivision improvement. So a public-water lot
+            fronting an open ditch needs a full acre, and only one fronting a
+            curbed street gets the half.
+
+            Encoded at 0.5 because that is what the deferral gives where the
+            road rule does not reach, and because this row is the labelled
+            "if public water" alternative rather than the scored figure. The
+            condition is stated here rather than averaged away: this platform
+            holds no per-parcel road-section data and inventing a share would
+            be worse than the gap.
+
+  platting:
+    regulations_url: "https://www.co.walker.tx.us/department/index.php?structureid=28"
+    document_title: "Walker County Subdivision Regulations (effective 2025-06-16, Order 2025-77); Walker County OSSF Order (rev. 2012-02-14)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THREE AUTHORIZED AGENTS SHARE THIS COUNTY, the most fragmented OSSF
+        jurisdiction found in this pass. TCEQ's register lists WALKER COUNTY
+        for the unincorporated county, the SAN JACINTO RIVER AUTHORITY for "all
+        area w/in 2,075 ft of Lake Conroe, except within any City limits", and
+        the TRINITY RIVER AUTHORITY for "Lake Livingston, its islands, + w/in
+        2,000 ft of 131-ft msl".
+
+        Walker sits between the two lakes, so a lead near either shoreline
+        answers to a river authority's order rather than the county's. Same
+        shape as Kaufman's Cedar Creek band and Navarro's Richland-Chambers
+        band, but doubled. Neither authority's order was read.
+      - >
+        THE TEN-ACRE EXEMPTION IS ABOLISHED AND THEN PARTLY HANDED BACK AS
+        DISCRETION. Order Section 10(A): all OSSF and OSSF planning,
+        "regardless of acreage, must meet all county and state standards." But
+        10(M) lets the authorized agent "allow for subdivisions of property for
+        which all tracts exceed ten (10) acres to subdivide such property
+        without requiring planning materials be submitted for review as
+        required by TAC 285.4(c)", case by case after preliminary review, with
+        the County reserving the right to require a study for adjacent water
+        bodies, nearby OSSF, unusual topography or large SFHA share.
+
+        So a ten-acre-plus split here is neither automatically exempt nor
+        automatically reviewed — it is a discretionary call. That is a distinct
+        third position from the counties that keep the exemption and the seven
+        that abolish it outright.
+      - >
+        URBAN VERSUS RURAL IS DESCRIPTIVE HERE, NOT PRESCRIPTIVE — checked,
+        because the identical vocabulary in Brazos IS prescriptive and supplies
+        that county's entire floor. Walker defines an urban subdivision as one
+        where any lot frontage is under 125 ft or any lot under an acre, and
+        rural as the converse; the terms are then used only to require private
+        drainage easements for lot-to-lot drainage in urban subdivisions.
+        Nothing ties either class to public sewer, so no floor can be derived
+        from the classification the way it can in Brazos.
+      - >
+        Subdivisions of thirty lots or fewer fronting existing publicly
+        maintained roads need not improve those roads, only dedicate
+        right-of-way; above thirty lots the existing street must be brought to
+        standard along the frontage. That is a real threshold effect on a
+        larger tract, and it sits at a lot count this platform's yield figures
+        cross regularly.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE PUBLIC-WATER ROW IS CONDITIONAL ON ROAD SECTION and cannot be
+        resolved per parcel. Half an acre applies only where the lot fronts a
+        curbed street; an open-ditch frontage requires a full acre and 125 ft.
+        In a rural county most existing frontage is open ditch, so the true
+        public-water figure is probably 1.0 for the large majority of these
+        leads — which would erase the public-supply advantage entirely. Not
+        modelled, and flagged because it is the one place a Walker lead could
+        read materially optimistic.
+      - >
+        NEITHER RIVER AUTHORITY'S ORDER WAS READ. San Jacinto RA holds a
+        2,075 ft band around Lake Conroe and Trinity RA holds Lake Livingston
+        plus a 2,000 ft band at 131 ft msl. Lakefront leads in either band are
+        governed by those orders, not by the figures above. The Kaufman-TRWD
+        entry in the blocked ledger is the precedent: river-authority OSSF
+        orders are consistently the hardest documents to reach.
+      - >
+        THE BLUEBONNET GCD WAS NOT READ. Walker lies in it. Four districts were
+        read on 2026-09-01 and one of the four — Middle Trinity — removed the
+        well exemption from newly subdivided lots entirely, so this cannot be
+        waved through. Highest-value open item for this county.
+      - >
+        The OSSF order is from 2012 while the subdivision regulations are from
+        June 2025. The newer document defers to the older one, so the pairing
+        is deliberate rather than an oversight — but a thirteen-year-old order
+        is worth confirming as current when the county is called about the
+        river-authority bands.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

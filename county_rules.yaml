@@ -9557,6 +9557,182 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------- GREGG ----
+# 505 leads. The county states the two figures in its own words on its own
+# permit checklist, which is unusual — most counties leave 285.4 to be inferred
+# — and its OSSF order is four months old.
+- fips: "48183"
+  name: Gregg
+  trerc_region: 18
+  primary_aquifers: ["Carrizo-Wilcox", "Queen City", "Sparta"]
+  etj_cities: [Longview, Kilgore, White Oak, Gladewater, Lakeport, Clarksville City,
+               Warren City, Easton]
+
+  # "HOW TO OBTAIN A GCHD PERMIT FOR AN ON-SITE SEWAGE FACILITY", conventional
+  # design: "Minimum lot size: 1/2 acre with community water, or 1 acre with
+  # water well."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://greggcounty.texas.gov/assets/main/septic-systems-info/gregg-county-health-dept-permit-checklist.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(B), and the county writes the number itself rather than
+            leaving it to be inferred: the Gregg County Health Department's
+            permit checklist states "Minimum lot size: 1/2 acre with community
+            water, or 1 acre with water well" at the head of the conventional
+            design path.
+
+            THE ORDER BEHIND IT IS FOUR MONTHS OLD and was read in full. The
+            Order Adopting Rules of Gregg County for On-Site Sewage Facilities,
+            2026-04-06, Section 4 "repeals and replaces any other On-site Sewage
+            Facility order for Gregg County"; Section 9 incorporates 30 TAC chs.
+            30 and 285 with all future amendments; Section 10 lists the stricter
+            rules the county actually adopted, and no acreage appears among
+            them. So the checklist figure and the order agree, which is the
+            check worth doing — a checklist is administrative guidance and an
+            order is law, and they can drift.
+
+            SUB-MINIMUM LOTS ARE CLOSED BY A 1988 CUTOFF. The same checklist
+            line continues: "(Contact GCHD office concerning lots that do not
+            meet above criteria, but were platted prior to January 1, 1988)."
+            Below the floor the county will talk only about lots that predate
+            that date. Gaines carries the identical shape with a 1989-09-01
+            cutoff through the South Plains Public Health District; this is the
+            second county with a hard pre-plat date rather than an open variance
+            path, and the dates differ, so the cutoff is a per-county fact.
+
+            Gross was tested rather than assumed: the checklist, the permitting
+            process sheet and the technical information sheet contain no
+            occurrence of "net", "gross", "exclusive", "easement", "shall not be
+            included" or "useable".
+
+            Archived: sources/gregg/health-department-ossf-permit-checklist.pdf
+            sha256 85dd000c34ff355a50c257cb110c182674e44bcb76a9acbc71957ed86cd597fa
+            and sources/gregg/ossf-order-adopted-2026-04-06-scan.pdf
+            sha256 4d8ee7bd2579a3c94ec37741a89f0ff57cb23d628e4bda246446eda7b800ba20
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://greggcounty.texas.gov/assets/main/septic-systems-info/gregg-county-health-dept-permit-checklist.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), from the same sentence.
+
+            THE COUNTY'S TERM IS "COMMUNITY WATER", not the state's "public
+            water supply system" and not a CCN, and it is undefined in both the
+            checklist and the order. Mapped to public_water_ccn as the closest
+            available axis, exactly as Gaines' "community water system" was — a
+            shared subdivision well serving several lots would plausibly qualify
+            while falling outside a CCN, which would make this row easier to
+            reach than the axis name suggests. It is the labelled alternative,
+            never the scored figure.
+
+  platting:
+    regulations_url: "https://greggcounty.texas.gov/services/septic-systems"
+    document_title: "Order Adopting Rules of Gregg County, Texas for On-Site Sewage Facilities (2026-04-06), with the Gregg County Health Department OSSF permit checklist"
+    authority_statute: "Tex. Health & Safety Code ch. 366; Tex. Water Code chs. 7, 26, 37; 30 TAC chs. 30, 285"
+    notes:
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS ABOLISHED, eleventh county in the set,
+        and stated as the first of the county's stricter rules — Section 10(A):
+        "Gregg County shall require an application, permit and inspection of
+        construction, alteration, extension or repair to a residential or
+        commercial on-site sewage facility, regardless of the size of the tract
+        of land."
+      - >
+        QUARTERLY MAINTENANCE INSPECTIONS ARE MANDATORY AND THE ORDER SAYS SO IN
+        A NUMBER, which no other county read here does. Section 10(C)(1):
+        inspections "at a minimum must meet all inspection requirements (no less
+        than once every three months)". Section 10(B) requires a TCEQ registered
+        maintenance company for every OSSF — not only aerobic ones, which is
+        broader than Jefferson's 285.91(12) list — unless the owner is
+        themselves a registered maintenance provider, was trained under HB 2510
+        before HB 2482, or holds a Class D or higher wastewater licence and is
+        certified by the manufacturer for that brand. Section 10(C)(3) requires
+        sludge levels in the pump tank and the condition of the spray area on
+        every report.
+
+        Four inspections a year, by a paid contractor, for the life of the
+        system, on every lot. On a multi-lot play that is a recurring operating
+        cost the acreage figure does not capture, and it is the largest such
+        cost found in any county so far.
+      - >
+        Permit fees rose with this order: Section 12 raises the residential
+        permit "from $210.00 to $350.00", sets commercial at $450.00, and adds a
+        $100.00 re-inspection fee. An irregular or undersized lot is not refused
+        outright — it is routed to the Professional Design path at the same $350
+        for single family, requiring a Registered Sanitarian or Professional
+        Engineer to both evaluate and design, plus an Affidavit to the Public and
+        a maintenance agreement for any aerobic system.
+      - >
+        Jurisdiction under Section 6 is "all the area lying in Gregg County,
+        Texas, except for the area regulated under an existing rule and the areas
+        within incorporated cities", extended by intergovernmental contract to
+        cities that sign one. Gregg is a small, heavily incorporated county —
+        Longview, Kilgore, White Oak and Gladewater take much of it — so the
+        share of leads under county rather than city jurisdiction is smaller
+        here than the county's lead count suggests.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NO CH. 232 SUBDIVISION REGULATIONS WERE FOUND, AND THE COUNTY MAY NOT
+        HAVE ANY. This is the inverse of the Taylor and Van Zandt gap: there the
+        subdivision regulations were read and the OSSF order was missing, here
+        the OSSF order is read and current and the subdivision regulations are
+        the missing half.
+
+        The evidence that they may simply not exist is structural rather than a
+        failed search. greggcounty.texas.gov is fully reachable and its
+        department list was enumerated: Auditor, Collections, Community
+        Supervision, County Clerk, District Attorney, District Clerk, East Texas
+        Regional Airport, Health Department, Historical Commission, Human
+        Resources, Information Technology, Juvenile Probation, Purchasing, Tax
+        Assessor-Collector, Elections. There is no Public Works, no Road and
+        Bridge, no Engineering and no Development Services department at all.
+        Every land-use document the county publishes hangs off the Health
+        Department's septic page. The site's own search endpoint 404s, so that
+        avenue is closed rather than exhausted.
+
+        THE ONE QUESTION: has the Gregg County Commissioners Court adopted
+        subdivision regulations under Local Government Code ch. 232, and if so
+        do they set a lot-area minimum above the checklist's 0.5/1.0? A county
+        that has adopted none still plats under the statute itself, in which
+        case this entry is complete as it stands. The County Clerk (903-236-8430)
+        can answer it in one call.
+
+        The risk runs in the permissive direction if regulations do exist —
+        Cooke's set one acre regardless of water source where 285.4 would have
+        allowed half — so the public-water row is where an error would show
+        first.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY, which the queue's register
+        column already reported and the documents corroborate: neither the order
+        nor the checklist references a district, and no TWDB-listed GCD includes
+        Gregg. Over the Carrizo-Wilcox that is worth stating positively rather
+        than by omission, because three of its neighbours in this file are
+        district-governed and two of those districts do move the floor.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

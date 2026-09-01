@@ -1050,6 +1050,12 @@ check(not _orphan,
       f"{_orphan}) — a missing key is not a missing row, it is a NET county "
       f"rendering as a gross one")
 
+_drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
+check("drainage easements" in _drn["yield_basis"]
+      and "roads" not in _drn["yield_basis"],
+      "Brazos's basis names drainage easements and NOT roads — it excludes "
+      "only the former, and net_of_easements would credit it with more")
+
 _row = lead_feature({**_t, "floor_measured_on": "net_of_roadways"}, 1)["properties"]
 check("other easements still count" in _row["yield_basis"],
       "Tom Green's basis says what its acre does NOT exclude — its floor is "

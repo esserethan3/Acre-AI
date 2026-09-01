@@ -171,6 +171,14 @@ _BASIS_TEXT = {
                                    "than 10%; the flood share IS netted out of "
                                    "this count, the slope is not, so it runs "
                                    "slightly high",
+    # Brazos excludes drainage easements ONLY, and only for OSSF purposes —
+    # narrower than net_of_easements, which would credit it with excluding
+    # roads and utility easements it says nothing about.
+    "net_of_drainage_easements": "county does not count drainage easements "
+                                 "toward this acre for septic purposes, and "
+                                 "keeps mapped drainage courses out of lots "
+                                 "entirely; this count divides gross acreage, "
+                                 "so it runs slightly high",
     "net_of_easements_and_floodplain": "county measures this acre net of rights "
                                        "of way and of drainage and floodplain "
                                        "easements; the flood share IS netted out "

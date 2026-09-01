@@ -8253,6 +8253,156 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ----------------------------------------------------------------- CORYELL ----
+# 568 leads. Neither county instrument writes an acreage — and the district
+# finding filed at backlog priority 6 lands here exactly as predicted, with
+# only the cutoff date moving.
+- fips: "48099"
+  name: Coryell
+  trerc_region: 7
+  primary_aquifers: [Trinity, "Edwards-Trinity Plateau"]
+  etj_cities: [Gatesville, Copperas Cove, Oglesby, Evant, "Flat", "Mound",
+               "Purmela", "South Mountain"]
+
+  # NEITHER DOCUMENT STATES A LOT SIZE. Coryell County Subdivision Regulations
+  # v. 2021-06-28, Section 2.7 (Housing density), in full:
+  #
+  #   "a. A subdivision that will rely upon OSSF and water wells must comply
+  #    with TCEQ regulations and state law regarding the density of housing
+  #    units.
+  #    b. If OSSF or water wells or both are included in a plat application,
+  #    the developer must provide with the application a statement that the
+  #    subdivision complies with TCEQ density requirements or limitations."
+  #
+  # The county's own OSSF Order of 2008-04-28 was then read end to end; its
+  # Section 9 "more stringent Rules" list is entirely permitting and aerobic-
+  # maintenance procedure and carries no acreage. So the deferral resolves to
+  # 30 TAC 285.4 and nothing raises it.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.coryellcounty.org/upload/page/9034/docs/Subdivision%20Regulations%2006-28-21.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(B) through Section 2.7's deferral, which names TCEQ
+            density rules as the governing standard and adds none of its own.
+
+            GROSS, AND CHECKED RATHER THAN ASSUMED: a sweep of all 89 OCR'd
+            pages for "net area", "net acre", "shall not be included" and
+            "exclusive of easement" returns nothing. Fourteen counties in this
+            pass measure on net land, so silence was worth testing rather than
+            taking.
+
+            Both documents are scans. pdfimages was not used — the Brazos
+            lesson — so both were rendered with pdftoppm at 200 dpi and
+            recognised at psm 3: 89 of 89 pages and 3 of 3, no skips.
+
+            Archived: sources/coryell/subdivision-regulations-2021-06-28-scan.pdf
+            sha256 1e922e0213d48cc8b1ee156aa8457ba05504c8c3a94911a1cabfb1c49dc7b704
+            and sources/coryell/ossf-order-2008-04-28.pdf
+            sha256 596e630c789cde8939392c094b9d69e8a1fc267807cb541286f5ebfdf436e34b
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.coryellcounty.org/upload/page/9034/docs/Subdivision%20Regulations%2006-28-21.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A) through the same deferral. Coryell adds nothing to
+            the state on either path — which makes it, with Jones, one of only
+            two counties in this pass where that is the whole answer.
+
+  platting:
+    regulations_url: "https://www.coryellcounty.org/page/coryell.Environmental"
+    document_title: "Coryell County Subdivision Regulations (v. 2021-06-28); Coryell County OSSF Order (2008-04-28)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        MIDDLE TRINITY GCD REMOVES THE WELL EXEMPTION FROM NEW LOTS HERE, and
+        this entry is the first test of a prediction the backlog made. Rule
+        5.4(a)(1) exempts a domestic well from District permitting only on a
+        tract LARGER THAN TEN ACRES; 5.4(a)(2) rescues a smaller tract only
+        where it was platted before a per-county cutoff and not subdivided
+        since — and CORYELL'S CUTOFF IS 2010-06-15, where Erath's is
+        2004-05-11.
+
+        So a one-acre lot created by subdividing today has a non-exempt well
+        needing a District permit. The acreage floor above is unaffected; the
+        well behind every new lot is not a formality. Filed at backlog priority
+        6 when Middle Trinity was read for Erath, and confirmed here — reading
+        one district retired the district half of four counties, and the only
+        thing that moved between them was the date.
+
+        Archived: sources/districts/middle-trinity-gcd-rules-amended-2025-11-13.pdf
+        sha256 2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0
+      - >
+        THE TEN-ACRE OSSF PERMIT EXEMPTION IS ABOLISHED. Order Section 9(A):
+        all OSSF construction, alteration, extension or repair "shall be
+        permitted and inspected, REGARDLESS OF THE SIZE OF THE TRACT OF LAND."
+        That is eight counties in this pass now, against a shrinking number
+        that keep it.
+
+        The PLATTING exemption is separate and survives: a division is exempt
+        where "all of the divided tracts are more than ten (10) acres in area",
+        and lots of ten acres or less are presumed residential unless
+        restricted otherwise.
+      - >
+        URBAN VERSUS RURAL IS A ROAD STANDARD HERE, NOT A LOT RULE — checked,
+        because the same vocabulary supplies Brazos County's entire floor and
+        is merely descriptive in Walker. Coryell draws the line at 1.0 acre
+        ("An 'Urban' subdivision shall be one in which the lots are 1.0 acres
+        or less in size") purely to select street design criteria under Section
+        3.5, and a subdivision of over-acre lots can still be forced onto urban
+        street standards by frontage or by continuing an urban road. Third
+        county where these words appear and third function they serve.
+      - >
+        CORYELL ADMINISTERS SUBDIVISION REVIEW INSIDE A CITY. Ordinance 2021-01
+        is an interlocal agreement under which the City of South Mountain
+        "adopts Coryell County's current subdivision regulations and permitting
+        requirements as its own" and the county performs the review. So the
+        figures above reach inside that municipality's limits, which is the
+        reverse of the usual ETJ arrangement.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE DISTRICT PERMIT IS A FEASIBILITY GATE THIS PLATFORM DOES NOT MODEL.
+        Middle Trinity's ten-acre test makes every newly created Coryell lot's
+        well non-exempt, and whether a permit issues is the District's decision.
+        No District permit history is held here. It belongs in underwriting as
+        a per-lot cost and risk, not in the acreage.
+      - >
+        A site evaluation letter from a licensed OSSF site evaluator is
+        required WITH the plat application and must be approved by the County's
+        Designated Representative before any plat is accepted. So suitability
+        is proven per lot at platting rather than at permit time — a real
+        front-loaded cost on a multi-lot play that the acreage figure does not
+        capture.
+      - >
+        The OSSF order is from 2008 and the subdivision regulations from 2021.
+        The newer document defers to TCEQ rather than to the order, so the age
+        gap does not create a conflict — but eighteen years is long enough that
+        the order is worth confirming as current.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

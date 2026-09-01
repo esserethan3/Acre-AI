@@ -7406,6 +7406,165 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ BRAZOS ----
+# 633 leads. The acreage is nowhere in the document — it falls out of the
+# STRUCTURE, because the only subdivision class allowed to use septic is the
+# one defined as having acre-or-larger lots.
+- fips: "48041"
+  name: Brazos
+  trerc_region: 9
+  primary_aquifers: [Carrizo-Wilcox, "Sparta", "Queen City", "Yegua-Jackson"]
+  etj_cities: [Bryan, "College Station", Navasota, "Wixon Valley", "Millican",
+               "Kurten"]
+
+  # Brazos County Subdivision and Development Regulations, ADOPTED BY
+  # COMMISSIONERS' COURT 2016-07-05 (the action form is page 1 of the scan).
+  #
+  # Article on sanitary sewer: "Rural Subdivisions may have OSSF systems.
+  # Urban Subdivisions shall connect to an approved Public Sanitary Sewer
+  # System." And the two classes are defined by lot size alone:
+  #
+  #   Rural Subdivision — "any Subdivision with minimum Lot sizes equal to or
+  #                        greater than one acre in size"
+  #   Urban Subdivision — "any Subdivision with minimum Lot sizes less than
+  #                        one acre in size"
+  #
+  # So an OSSF lot must be Rural, and Rural means an acre or more. The floor is
+  # ONE ACRE for every septic lot in the county, and it is reached without the
+  # document ever stating a septic minimum: the regulations defer that figure
+  # to the Brazos County Health District. The District can only go stricter.
+  #
+  # NO WATER AXIS. The classification turns on SEWER service, not water: "All
+  # Lots shall meet the minimum Lot size for the type of sanitary sewer service
+  # being used." A public supply buys nothing here.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.brazoscountytx.gov/DocumentCenter/Home/View/896"
+          as_of: "2026-09-01"
+          note: >
+            Derived from the adopted text, not asserted: Urban Subdivisions
+            (lots under an acre) must connect to public sewer, so no lot below
+            an acre can carry an OSSF. Equals 285.4(a)(1)(B) in number and
+            beats it on basis.
+
+            THE SEARCH RESULT FOR THIS COUNTY IS A DRAFT AND WAS NOT USED. The
+            site search surfaces "Subdivision-Regulations-DRAFT-3-25-2026"
+            (DocumentCenter/View/5744) above everything else. The adopted
+            instrument is a different document, reached from the county's own
+            FAQ, whose first page is a Commissioners' Court action form dated
+            2016-07-05 adopting revised Subdivision and Development
+            Regulations. Same trap as Blanco's self-labelled drafts, and the
+            top hit would have encoded unadopted text.
+
+            The document is a 109-page SCAN. pdfimages was the wrong tool here
+            — it split the pages into 358 strips — so it was rendered with
+            pdftoppm at 200 dpi and recognised at psm 3: 109 of 109 pages, no
+            skips.
+
+            Archived: sources/brazos/subdivision-and-development-regulations-adopted-2016-07-05-scan.pdf
+            sha256 396b048526eac8edeec72496ebcf93c81bb44b095424cf48b85eb1b7034a92a8
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.brazoscountytx.gov/DocumentCenter/Home/View/896"
+          as_of: "2026-09-01"
+          note: >
+            The same acre. The Rural/Urban split is drawn on SEWER service and
+            lot size, never on water, so connecting to a public supply buys no
+            acreage in Brazos County — the Parker / Fort Bend / Navarro /
+            Denton shape, and the popup says so rather than leaving two equal
+            lot counts looking like a rendering fault.
+
+            Brazos sits in the BRAZOS VALLEY GCD, checked against TWDB
+            boundaries. Not read — see completeness.
+
+  platting:
+    regulations_url: "https://www.brazoscountytx.gov/DocumentCenter/Home/View/896"
+    document_title: "Brazos County Subdivision and Development Regulations (adopted 2016-07-05)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        DRAINAGE IS TAKEN OUT OF THE LOT TWO DIFFERENT WAYS. Mapped FEMA
+        drainage courses must sit in a drainage COMMON AREA that "shall not be
+        a part of any Lot within the plat" — excluded by construction, not by
+        netting, and sized at top-of-bank or floodway plus twenty feet on both
+        sides. Every other drainage way sits in an easement that "may be
+        located within a platted Lot but SHALL NOT COUNT TOWARD THE MINIMUM LOT
+        SIZE FOR OSSF PERMITTING PURPOSES."
+
+        So the acre is net of drainage easements specifically — not of roads or
+        utility easements, which the regulations do not exclude. Minimum
+        drainage easement ten feet, combined drainage-and-utility twenty.
+      - >
+        No building may sit lower than two feet above the 100-year floodplain
+        elevation, and any lot containing floodplain acreage must delineate a
+        minimum finished floor elevation on the plat.
+      - >
+        The ten-acre platting exemption survives intact ("all of the Lots are
+        more than ten (10) acres in area"), alongside a family transfer of four
+        or fewer parts within the third degree of consanguinity or affinity, a
+        Veterans Land Board carve-out, and a state-lands carve-out. Brazos is
+        not among the counties that abolished it.
+      - >
+        ETJ SPLIT REVIEW: subdivisions inside a city's ETJ are reviewed by BOTH
+        the city and the county and must meet city standards. Bryan and College
+        Station between them hold large ETJs across this county, so a
+        meaningful share of these leads answer to a municipal standard this
+        platform has not read.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE HEALTH DISTRICT'S OWN FIGURE IS UNREAD AND UNREACHABLE. The
+        regulations defer the septic area to "the current regulations of the
+        Brazos County Health District", and health.brazoscountytx.gov returns
+        403 to every request including with a browser user-agent — a Kasada bot
+        filter, not a missing page.
+
+        This does NOT undermine the acre above, which is derived from the
+        subdivision regulations' own structure rather than from the District:
+        an OSSF lot must be Rural and Rural means an acre or more. The District
+        can only raise that floor, never lower it. What is unknown is whether
+        it does. Recorded in the blocked ledger.
+      - >
+        A 2026 DRAFT IS CIRCULATING. "Subdivision-Regulations-DRAFT-3-25-2026"
+        is published and is the top search hit for this county. It is not
+        adopted, and nothing here uses it — but it means the 2016 text is
+        actively under revision, and this entry should be rechecked rather than
+        assumed stable.
+      - >
+        THIRTEENTH NET-MEASURED COUNTY, and among the mildest: only drainage
+        easements come out, and only for OSSF purposes. On a dry upland tract
+        the county's acre and the deed's acre are the same; on a tract cut by a
+        mapped drainage course the FEMA common-area rule removes considerably
+        more than the acre arithmetic suggests, because that land leaves the
+        lots entirely.
+      - >
+        THE BRAZOS VALLEY GCD WAS NOT READ. Nine distinct district shapes have
+        turned up so far and none was predictable from a neighbour. This county
+        scores on a well, so it is the highest-value open item here.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

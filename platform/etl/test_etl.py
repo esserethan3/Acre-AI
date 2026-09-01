@@ -1066,6 +1066,13 @@ check("STATE floor" not in _co["if_public_water"],
       "...and a row backed by an actual county rule carries no such caveat — "
       "the qualifier has to mean something where it appears")
 
+_dfp = lead_feature({**_t, "floor_measured_on":
+                     "net_of_drainage_easements_and_floodplain"}, 1)["properties"]
+check("drainage easements and floodplain" in _dfp["yield_basis"]
+      and "rights of way" not in _dfp["yield_basis"],
+      "Fannin's basis is Denton's minus the rights of way, and says so — "
+      "naming an exclusion the county does not make overstates its acre")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

@@ -1088,6 +1088,19 @@ check(_pro["yield_basis"] != _row["yield_basis"],
       "...and it is not net_of_roadways: that key covers private roadway and "
       "shared-driveway easements, which Jefferson's clause does not mention")
 
+# Hunt's basis is the first that says NET without saying net of WHAT — the
+# county defers the exclusions to its OSSF rules instead of listing them. The
+# row has to convey both halves: that the acre shrinks, and that this file
+# cannot say by how much. Naming exclusions here would invent them.
+_uo = lead_feature({**_t, "floor_measured_on": "net_useable_for_ossf"}, 1)["properties"]
+check("USEABLE" in _uo["yield_basis"] and "cross-reference" in _uo["yield_basis"]
+      and "runs high" in _uo["yield_basis"],
+      "an undefined net basis says it is net, says the exclusions are by "
+      "cross-reference, and still warns the count runs high")
+check("water features" not in _uo["yield_basis"] and "steep" not in _uo["yield_basis"],
+      "...and it does NOT borrow net_developable's water-and-slope exclusions, "
+      "which Hunt never mentions")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

@@ -8182,14 +8182,57 @@ counties:
     blocking_unverified: []
     material_unverified:
       - >
-        THE TWO LAKE ZONING REGIMES ARE UNREAD and Section 5.3(d) makes them
-        controlling where they apply. Bois d'Arc Lake and Lake Ralph Hall are
-        both North Texas Municipal Water District reservoirs, both recent, and
-        zoning around a new reservoir is where lot sizes are most likely to
-        differ from the countywide rule in either direction. This is the
-        largest open item here, and it is a document problem rather than an
-        access problem: both PDFs are published and were simply not fetched in
-        this pass.
+        BOTH LAKE ZONING REGIMES WERE READ 2026-09-01, and they change the
+        answer near either reservoir in ways the countywide figures do not
+        show. Neither is modelled, because applying them needs the parcel's
+        ZONING DISTRICT and the county publishes those only as future-land-use
+        map PDFs. Both ordinances settle the interaction the same way: "the
+        regulations that are more restrictive and impose higher standards are
+        the requirements that shall govern", so it is a MAX against the county
+        rule in every case.
+
+        BOIS D'ARC LAKE (rev. 2023-08-09), minimum lot area by district:
+          A&R  Agriculture and Ranching     5 acres   (200 ft wide, 400 deep)
+          RE   Rural Estate Single-Family   1 acre    — OSSF expressly allowed
+          LD   Low Density Single-Family    30,000 sq ft — SEWER ONLY
+          R&C  Retail and Commercial        1 acre
+          RFO  Reservoir Facilities         none
+        The LD district bars septic by its own definition — lots "that will be
+        connected to wastewater utility provider" — the same structural device
+        Brazos uses countywide. So around Bois d'Arc this platform's product
+        exists only in A&R at FIVE acres, two and a half times the county
+        floor, and in RE where the county's two acres governs over the lake's
+        one.
+
+        LAKE RALPH HALL (rev. 2023-06-13):
+          A&R 3 acres, RE 1 acre, LD 21,780 sq ft, LC 1 acre, R&C 1 acre,
+          LO and GC none.
+        And a blanket rule Bois d'Arc has no equivalent of — Section 5.01(D):
+        "The use of OSSFs shall be prohibited, and connection to a centralized
+        wastewater system shall be required for all developments within the
+        Lake Zoning Area" except single-family detached developments "less than
+        twenty (20) total acres, regardless of individual lot size" or with
+        "less than twenty (20) standalone residential lots". 5.01(D)(2) closes
+        the phasing route: developments are assessed on total acreage and lot
+        count "including all phases regardless of anticipated construction".
+
+        Run against this county's two-acre well floor that gives a hard ceiling
+        on the subdivide play in the Lake Ralph Hall area: under 20 acres
+        qualifies on the first limb; 20 to 40 acres yields fewer than 20 lots
+        and qualifies on the second; AT OR ABOVE ROUGHLY 40 ACRES BOTH LIMBS
+        FAIL AND SEPTIC IS PROHIBITED OUTRIGHT. A large-tract play there is a
+        centralized-wastewater project, not a septic subdivision. Section 9.01
+        allows a petition for special exception, which is discretion rather
+        than a right.
+
+        Archived: sources/fannin/bois-darc-lake-zoning-regulations-2023-08-09.pdf
+        sha256 a2556a558ee17dfe9ab48d6c738b5e911401a5cd46dbf3d04c45d318d6d332ec
+        and sources/fannin/lake-ralph-hall-zoning-regulations-2023-06-13.pdf
+        sha256 5cf856d54624f2e5742f1f3fcd5afadedbaeef5feef662d98177b103b771f2d2
+
+        WHAT REMAINS OPEN is only the boundary question: which leads sit inside
+        either Lake Zoning Area, and in which district. That needs the two
+        future-land-use maps georeferenced, which is a build rather than a read.
       - >
         THE RED RIVER GCD WAS NOT READ. Fannin lies in it. Four districts were
         read on 2026-09-01 and Middle Trinity removed the well exemption from

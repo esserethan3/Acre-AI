@@ -8780,6 +8780,273 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# --------------------------------------------------------------------- BEE ----
+# 562 leads. Two firsts in one county: the first set of county subdivision rules
+# that ARE the TWDB Model Subdivision Rules and nothing else, and the first
+# groundwater district rule that constrains lot SHAPE rather than lot area.
+- fips: "48025"
+  name: Bee
+  trerc_region: 26
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Beeville]
+
+  # BEE COUNTY'S ONLY SUBDIVISION REGULATION IS THE MODEL SUBDIVISION RULES,
+  # adopted verbatim as "Bee County Subdivision Rules", effective 2004-05-24,
+  # under LGC ch. 232 and Water Code 16.350 — the VOLUNTARY adoption provision
+  # that makes a county eligible for Economically Distressed Areas Program
+  # assistance, not the border-county mandate. Section 1.4 repealed the prior
+  # order of 2000-12-11 and Section 1.6 supersedes any conflicting county
+  # regulation, so there is no second ch. 232 ruleset sitting behind this one.
+  #
+  # There is no lot-area minimum anywhere in the 44 pages. Section 2.3(b)(1)
+  # sends on-site sewage to 30 TAC ch. 285 and stops.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.beecounty.gov/DocumentCenter/View/154/Bee-County-Model-Subdivision-Rules-PDF"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B), reached through Section 2.3(b)(1) of the
+            county's own rules: on-site facilities serving residential
+            dwellings under 5,000 gpd "must comply with 30 TAC Chapter 285",
+            and Section 2.3(b)(3) names 285.4, 285.5 and 285.30-285.39
+            specifically. The county writes no acreage of its own.
+
+            THE RULES ONLY REACH LOTS OF FIVE ACRES OR LESS. Section 1.1:
+            "Notwithstanding any provision to the contrary, these rules apply
+            only to a subdivision which creates two or more lots of five acres
+            or less intended for residential purposes." That is the Model Rules
+            scope, and it is five acres rather than the ten-acre line most
+            counties inherit from LGC 232.0015. Between five and ten acres a
+            Bee County division still needs a state plat under ch. 232 but
+            meets no county standard at all — no water study, no engineering
+            report, no financial guarantee. The county's rules are strictest
+            exactly where this platform's product sits and absent immediately
+            above it.
+
+            Gross was tested rather than assumed: a sweep of all 44 OCR'd pages
+            for "net area", "net acre", "shall not be included", "exclusive of"
+            and "useable" returns nothing.
+
+            Archived: sources/bee/subdivision-rules-model-rules-effective-2004-05-24-scan.pdf
+            sha256 9b52899babccd3cbf7c7761543ed8bb3bb40cf5bc9ad0d2cf96a730957470c6b
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.beecounty.gov/DocumentCenter/View/154/Bee-County-Model-Subdivision-Rules-PDF"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same Section 2.3(b)(1) referral.
+
+            THIS ROW IS CHEAPER ON ACREAGE AND FAR MORE EXPENSIVE ON PROCESS
+            THAN THE SCORED ONE, which is unusual. Section 2.2(a)(1) requires a
+            written agreement with the retail public utility, in the form of
+            Appendix 1A, warranting supply for the ultimate development "for a
+            minimum of 30 years" with all connection costs prepaid so service
+            is available to each lot at completion. Where no utility exists,
+            Section 2.2(a)(2) makes the subdivider establish a retail public
+            utility and obtain a CCN from the commission, meeting 30 TAC
+            290.38-290.51 and 290.101-290.120. The half acre is real; the path
+            to it is a utility formation, not a water meter.
+
+  platting:
+    regulations_url: "https://www.beecounty.gov/179/Community-Affairs"
+    document_title: "Bee County Subdivision Rules (Model Subdivision Rules, 31 TAC ch. 364), effective 2004-05-24"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Water Code 16.350; 30 TAC ch. 285; 31 TAC ch. 364"
+    notes:
+      - >
+        A THIRTY-YEAR GROUNDWATER AVAILABILITY STUDY IS REQUIRED FOR INDIVIDUAL
+        WELLS, and this is the most expensive front-loaded requirement found in
+        any county so far. Section 2.2(b): where individual wells are proposed,
+        the subdivider "shall have prepared and provide a copy of a groundwater
+        availability study that complies with the requirements of 30 TAC
+        230.1 through 230.11 for individual water supply wells on individual
+        lots and certifies the long term (30 years) quantity and quality of
+        available groundwater supplies relative to the ultimate needs of the
+        subdivision."
+
+        And the quality bar is the community-system bar: the test well's water
+        must meet 30 TAC 290.104, 290.106, 290.108 and 290.109 "without any
+        treatment" or "with treatment by an identified and commercially
+        available water treatment system."
+
+        THE DISTRICT'S OWN MANAGEMENT PLAN SAYS THAT BAR IS OFTEN NOT MET HERE.
+        The 2024 Bee GCD plan: "because better water is not available in most
+        areas in the county, users of all three categories have used
+        substandard water successfully", and "Yields from wells tapping the
+        other water-bearing formations generally are small and the water
+        commonly is suitable only for livestock." So the county requires a
+        certification the district's own filing suggests will frequently need a
+        named treatment system to obtain. That is a per-subdivision study cost
+        and a real risk of failing outright — not modelled, because no
+        parcel-level water quality data is held.
+      - >
+        ONE DWELLING PER LOT, WRITTEN INTO THE PLAT AND EVERY DEED. Section
+        2.7: "No more than one single family detached dwelling shall be located
+        on each lot. A notation of this restriction shall be placed on the face
+        of the final plat. This restriction shall be placed in all deeds and
+        contracts for deeds." Lot count therefore equals dwelling count exactly
+        here — no accessory-dwelling or duplex upside on a platted Bee lot
+        without replatting.
+      - >
+        Setbacks under Section 2.6, in the absence of a recognized fire code
+        and fire-flow water lines: 10 ft from roads and rights-of-way, 5 ft from
+        adjacent property lines, and never less than the separations required by
+        utility, OSSF or drinking-water rules. These are small numbers and they
+        are NOT what binds well siting in this county — see the district finding
+        in material_unverified.
+      - >
+        Division 3 loads the plat itself: a final engineering report sealed by a
+        Texas PE discussing water and wastewater availability and methodology
+        per lot, a detailed per-lot cost estimate acceptable to the county for
+        every unconstructed facility, a construction schedule with start and
+        completion dates, and under Section 3.4 financial guarantees for
+        improvements. Section 3.7 carries separate criteria for subdivisions
+        that occurred before 1989-09-01 — the same colonia-era cutoff that
+        Gaines' variance policy uses, arriving here through the Model Rules
+        rather than through a health district.
+      - >
+        Pit privies and portable toilets are expressly added to the
+        unsatisfactory-system list of 30 TAC 285.3 for lots platted under these
+        rules (Section 2.3(b)(3)), and transported potable water is not an
+        acceptable supply except in a genuine emergency, with Section 2.2(c)
+        adding that "absence of a water system meeting the standards of these
+        rules due to the negligence of the subdivider does not constitute an
+        emergency."
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        BEE GCD IMPOSES A 100-FOOT PROPERTY-LINE SETBACK ON EVERY WELL,
+        INCLUDING EXEMPT ONES, AND IT IS THE FIRST DISTRICT RULE IN THIS SET
+        THAT CONSTRAINS LOT SHAPE RATHER THAN LOT AREA.
+
+        Rules amended 2012-10-18. Rule 10: "Wells may not be drilled within one
+        hundred (100) feet of any property line", plus one foot of separation
+        from any other existing well per gallon-per-minute of the new well's
+        capacity. Rule 14(a) exempts a well incapable of more than 27.78 gpm
+        from permitting — but Rule 14(e) closes the gap that Southeast Texas
+        GCD and High Plains UWCD both leave open: "All wells, including those
+        exempt from the requirement to obtain a drilling permit except those
+        exempted under Subsection (b)(2), must be drilled in compliance with
+        the district's well spacing rules." Rule 3 additionally makes
+        registration mandatory for every well, not permissive.
+
+        THE ARITHMETIC, WORKED RATHER THAN ASSERTED. The legal well locations
+        on a lot are its inward offset by 100 ft, so:
+
+          * a square lot needs a side of at least 200 ft — 0.918 acres — before
+            any legal well location exists at all;
+          * at the 1.0-acre floor a square lot is 208.7 ft on a side, leaving a
+            legal window of about 8.7 ft by 8.7 ft at dead centre;
+          * ANY lot narrower than 200 ft in its short dimension has NO legal
+            well location, at any acreage. A 100 ft by 1,000 ft lot is 2.3
+            acres and cannot host a well.
+
+        SO THE ACREAGE FLOOR IS NOT RAISED — 0.918 is below the 1.0 that 285.4
+        already imposes — and the encoded figures stand. What changes is that
+        rural lot geometry becomes binding, and this platform holds parent-tract
+        boundaries but no child-lot layout, so it cannot see it. The deep-narrow
+        lot that is the cheapest way to hit an acre off a road frontage is
+        exactly the layout this rule forbids. Recorded, quantified, not applied.
+
+        Rule 12 leaves a variance path open, and prices it: a sworn application
+        on a District form, a plat at 1 inch to 2,000 feet showing the lot's
+        property lines and every well within half a mile, the names and
+        addresses of all adjoining owners and those well owners, and a noticed
+        hearing whose notice must state that the application does not meet
+        spacing. Per well.
+
+        Archived: sources/districts/bee-gcd-rules-amended-2012-10-18.pdf
+        sha256 14743b39415d74c6810fbf2ec363f9f461efd0fffd3a65449ff89b2eae53d3d5
+      - >
+        AND RULE 14(i) MAY VOID THE EXEMPTION FOR SUBDIVISION WATER ENTIRELY.
+        "An exemption provided under Subsection (a) does not apply to a well if
+        the groundwater withdrawn is used to supply water for a subdivision of
+        land for which a plat approval is required by Chapter 232, Local
+        Government Code."
+
+        Second positive district finding in the sweep, after Middle Trinity, and
+        aimed differently: Middle Trinity voids the exemption below ten acres,
+        Bee voids it for subdivision supply however large the tract.
+
+        THE ONE QUESTION THAT WOULD SETTLE ITS REACH, recorded rather than
+        guessed: does 14(i) reach an individual well on an individual lot inside
+        a platted subdivision, or only a well supplying the subdivision as a
+        whole? The natural reading of "supply water for a subdivision of land"
+        is a shared or community well, and that reading is assumed nowhere in
+        the encoding. If the broader reading is right, every well in every
+        platted Bee County subdivision needs a drilling and production permit,
+        which brings fees, a hearing right for adjoining owners, and Rule 11's
+        limits with it. Ten gpm per contiguous acre would still be ample for a
+        house on one acre, so no lot count moves either way; what moves is cost
+        and timeline. The District office in Beeville can answer it in one call.
+      - >
+        Rule 11 does bind the community-water alternative: a permitted well or
+        well system may produce "a cumulative total of ten (10) gallons per
+        minute per contiguous acre owned or operated", and annual production may
+        not exceed "one (1) acre foot of water per acre owned or operated".
+        Stacked on top of Model Rules Section 2.2(a)(2) — form a retail public
+        utility, obtain a CCN, prove 30 years of supply — the shared-well path
+        in Bee County is the most heavily loaded of any county encoded here.
+        Third county in a row where the district prices the alternative row
+        rather than the scored one, after Lubbock and, in the opposite
+        direction, Jasper.
+      - >
+        THE DISTRICT DOES NOT COVER THE WHOLE COUNTY. Its management plan,
+        adopted 2024-01-25: BGCD "has the same areal extent as that of Bee
+        County except that the Pettus Water Supply Corporation, the Tynan Water
+        Supply Corporation, and the city of Beeville as the boundaries existed
+        on January 1, 1997 for each of these entities is excluded." Inside those
+        three areas the 100-foot setback and Rule 14(i) do not apply. No polygon
+        for the 1997 boundaries is held, so the carve-out is recorded and not
+        applied — and since the district rules do not move any encoded figure,
+        nothing is mis-scored by that gap today.
+
+        Archived: sources/districts/bee-gcd-management-plan-2024-01-25.pdf
+        sha256 ccd286655e38569b084cd7f5027366842e4758bfd221db410d2b02a38236727a
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. Bee is a TCEQ authorized
+        agent — its Community Affairs Department issues OSSF permits under TCEQ
+        Region 14 and the register lists the county — so an order exists, and
+        under 30 TAC 285.10 it may exceed ch. 285 with written justification.
+        What beecounty.gov publishes is the 2025 permit packet: an application,
+        a technical information sheet and a site drawing form, with no order
+        text and no acreage. Site search for "sewage", "septic", "OSSF" and
+        "order" returns nothing further, and the old beecounty.texas.gov and
+        co.bee.tx.us hosts are dead — the ezTask site returns Bad Request and
+        every /upload/page/8176/ path 404s since the move to CivicPlus.
+
+        Same shape as Taylor and Van Zandt: if that order raises a lot-area
+        minimum above 285.4, this entry is wrong in the permissive direction.
+        It is weaker here than there in one respect and stronger in another —
+        weaker because no county document names the order, stronger because the
+        subdivision rules themselves cite 30 TAC ch. 285 as the standard and
+        Section 1.6 supersedes conflicting county regulations.
+
+        Archived as evidence of what is published:
+        sources/bee/ossf-permit-packet-2025.pdf
+        sha256 0e225213a13f2c2208bac926678f39ea1a6ef1968f8a6c08a9b3c8710a9ca38c
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

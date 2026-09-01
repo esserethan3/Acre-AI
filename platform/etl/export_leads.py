@@ -97,8 +97,19 @@ def _public_water_note(t: dict) -> str | None:
     if modeled is not None and alt == modeled:
         return (f"no gain from a public supply — the county's {ac:g} ac minimum "
                 f"applies regardless of water source ({alt} lots either way)")
-    return (f"{alt} lots if on a public supply ({ac:g} ac min) "
+    base = (f"{alt} lots if on a public supply ({ac:g} ac min) "
             f"— scoring assumes a private well")
+    # A figure the STATE supplies is not a figure the county has agreed to.
+    # Where the county publishes no public-water rule, this row falls back to
+    # 30 TAC 285.4's half acre, which can offer several times the lots of the
+    # scored row on nothing the county has written. Legally it is the operative
+    # floor; practically it is the number most likely to be revised upward the
+    # moment the county's own order is read. Say which it is.
+    if t.get("public_water_from_state_floor"):
+        base += (" — and that minimum is the STATE floor, not a county rule: "
+                 "this county publishes none, so the figure can only get "
+                 "stricter once its order is read")
+    return base
 
 
 

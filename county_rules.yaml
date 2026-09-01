@@ -9047,6 +9047,246 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# --------------------------------------------------------------- JEFFERSON ----
+# 560 leads. The freshest primary document in the whole set — amended
+# 2026-03-24, five months old — and the only county so far whose published
+# exemption list omits the ten-acre platting exemption.
+#
+# Both documents reached with live text layers, no OCR needed: the Subdivision
+# and Development Regulations through Amendment No. 11, and the OSSF Order as
+# adopted 2007-10-08 WITH the TCEQ Executive Director's approval instrument of
+# 2007-12-17 attached in front of it. That approval page is the thing most
+# counties do not publish, and it is what 30 TAC 285.10 actually turns on.
+- fips: "48245"
+  name: Jefferson
+  trerc_region: 14
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Beaumont, Port Arthur, Nederland, Port Neches, Groves,
+               Bevil Oaks, China, Nome, Taylor Landing]
+
+  # Section 5.1(d)1: "Lot size — Lot widths shall conform to frontage widths
+  # specified in Section 6 of this regulation. Lot size shall meet TCEQ
+  # requirements for On-Site Sewage Facilities." An affirmative referral, not a
+  # silence: the county says in its own words that the OSSF rule IS the lot
+  # size rule, and separately sets the width.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_public_row
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://jeffersoncountytx.gov/blobs/Engineering/documents/Jefferson_County_Rules_Regulations_and_Requirements_for_SubDivision_and_Flood_Plain_03-27-2026.pdf"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B), via Section 5.1(d)1 and again via Section
+            8.3(b)(1), which sends on-site facilities under 5,000 gpd to 30 TAC
+            ch. 285. The county's own OSSF Order does not raise it — its
+            Section 9 incorporates 30 TAC chs. 30 and 285 by reference and its
+            Section 10 lists the stricter rules Jefferson actually adopted,
+            which are the permit-regardless-of-tract-size clause and an aerobic
+            maintenance regime. No acreage anywhere in either document.
+
+            THE MEASUREMENT BASIS IS STATED, AND IT IS ITS OWN SHAPE. Section
+            5.1(d)4: "Acreage and dimensions of each Lot, accurate to
+            one-hundredth of an acre. When calculating the acreage of any Lot
+            the gross square footage within the Lot shall be used, provided any
+            area within a public right of way shall be excluded." One carve-out,
+            named exactly, with the rest affirmatively gross — so this earns a
+            new basis key rather than borrowing net_of_roadways, which also
+            takes private roadway and shared-driveway easements Jefferson never
+            mentions.
+
+            Archived: sources/jefferson/subdivision-and-development-regulations-through-amendment-11-2026-03-24.pdf
+            sha256 c22e7fdae1175dee3ac1519de8d2246c239ea7c40a0f48e74aa3bd7e15d68085
+            and sources/jefferson/ossf-order-adopted-2007-10-08-tceq-approved-2007-12-17.pdf
+            sha256 bbf437f46212deba07f5317b5c0ad2088aa5e86d25c51423f5a85e53fe772934
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_public_row
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://jeffersoncountytx.gov/blobs/Engineering/documents/Jefferson_County_Rules_Regulations_and_Requirements_for_SubDivision_and_Flood_Plain_03-27-2026.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same Section 5.1(d)1 referral and the same
+            public-right-of-way basis. As in Bee, the acreage is cheaper on this
+            row and the process is not: Section 8.2(a)(1) requires the Appendix
+            1A utility agreement warranting 30 years of supply with connection
+            costs prepaid, and 8.2(a)(2) makes a subdivider with no existing
+            utility form a retail public utility and obtain a CCN.
+
+  platting:
+    regulations_url: "https://jeffersoncountytx.gov/eng/Engineering.html"
+    document_title: "Jefferson County Subdivision and Development Regulations (through Amendment No. 11, 2026-03-24)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code 366.031; 30 TAC chs. 30, 285"
+    notes:
+      - >
+        THE TEN-ACRE PLATTING EXEMPTION IS NOT IN THIS COUNTY'S LIST, and its
+        absence is recent and deliberate rather than an old omission. Section 3.1
+        exempts five things: primarily agricultural / farm / ranch / wildlife /
+        timber use with no street laid out, a division among close family
+        members capped at four lots each with 60 ft of frontage, state and
+        permanent-school-fund land, floodplain land owned by a political
+        subdivision and sold to adjoining owners, and the two-tract case where
+        the buyer will further subdivide under these rules. The "lots more than
+        ten acres" exemption that nearly every other county in this set
+        reproduces is simply not there — and Amendment No. 9, dated 2024-07-23,
+        is recorded in the document's own amendment table as "Modified list of
+        exemptions / Added approval process for obtaining an exemption."
+
+        Section 2.1 states the intent that goes with it: "it is the intent of
+        the Commissioners Court of Jefferson County that the term 'subdivision'
+        be interpreted to include ALL divisions of land to the fullest extent
+        permitted under the laws of the State of Texas, except where specific
+        exceptions may be noted in these rules."
+
+        THE ONE QUESTION THAT WOULD SETTLE IT, recorded rather than guessed:
+        LGC 232.0015 constrains what a commissioners court MAY require, so
+        whether a statutory over-ten-acre exemption survives a county list that
+        omits it is a question of state preemption, not of this document. It is
+        not resolved here in either direction. The statutes site
+        (statutes.capitol.texas.gov) is now a JavaScript application whose
+        plain-HTML /Docs/LG/htm/LG.232.htm path no longer serves text and whose
+        Wayback copy returns 403 through this environment, so the section was
+        not read from a primary source and is therefore not cited as one.
+
+        Either way the practical answer is the same for a buyer: Section 3.1.6
+        requires EVERY exemption to be "approved in writing by the County
+        Engineer prior to the division of the property", supported by a sworn
+        affidavit setting out the detailed basis and copies of the deeds
+        creating the daughter tracts. A self-executing exemption does not exist
+        in Jefferson County. That is a real cost on the sell-big-pieces
+        alternative that most counties do not impose.
+      - >
+        FRONTAGE IS A SECOND FLOOR HERE AND IT VARIES BY ROAD CLASS. Section
+        6.5: Feeder Road 150 ft, Local Residential Subdivision Road with open
+        ditch 100 ft, Local Residential Subdivision Road with curb and gutter
+        80 ft, bulb of a cul-de-sac measured at the ROW line 40 ft. Any county
+        road that is not a Local Residential Subdivision Road is a Feeder Road
+        for this purpose, and a road serving more than 100 lots or providing
+        throughway access to another community is a Feeder Road however it was
+        built.
+
+        So a lot taken straight off an existing county road needs 150 ft of
+        frontage, while the same lot inside a new internal subdivision road
+        needs 100 or 80. On a one-acre lot, 150 ft of frontage forces a 290 ft
+        depth — the county is pricing internal roads against road frontage, and
+        the cheap layout is the one it is aimed at. Section 6.4 additionally
+        gives the Commissioners Court an explicit flag-lot determination, on the
+        Precinct Commissioner's advice.
+
+        Not modelled: this platform holds no road-class attribute per parcel,
+        and frontage is a child-lot property rather than a parent-tract one.
+        Same family of gap as Bee's 100-foot well setback — a geometry rule the
+        acreage divisor cannot express.
+      - >
+        JEFFERSON ADOPTED THE MODEL SUBDIVISION RULES TOO, but folded into its
+        own regulations as Section 8 rather than published as a separate
+        document the way Bee does. Same 8.1 scope sentence, same 30-year
+        agreements, same one-dwelling logic. Its individual-well clause 8.2(b)
+        is STRICTER than Bee's: where Bee requires a groundwater availability
+        study under 30 TAC 230.1-230.11, Jefferson requires the subdivider to
+        physically drill "a test well or wells located so as to be
+        representative of the quantity and quality of water generally available
+        from the supplying aquifer", sample the produced water, and submit it to
+        a private laboratory "for a complete chemical and bacteriological
+        analysis of the parameters on which there are drinking water standards"
+        — plus the 30-year availability study, with the result required to meet
+        30 TAC 290.103, 290.105, 290.106 and 290.110 untreated or with a named
+        commercially available treatment system.
+
+        Two Gulf Coast counties in a row carrying Model Rules content is worth
+        naming as a pattern rather than a coincidence: it is the Water Code
+        16.350 voluntary-adoption route, and it should be expected in the
+        remaining coastal queue (Orange, Galveston, Nueces, Brazoria) before
+        those counties are read.
+      - >
+        Section 5.1(f) requires the plat itself to carry "a chart similar to the
+        example given in Appendix 5 of the required clear area for an OSSF
+        unless the subdivision's needs are met by a public water treatment
+        facility" — the clear area for the septic system reserved and drawn per
+        lot at plat stage. Appendix 4 supplies the sample: 6,428 sq ft for a
+        one-to-two-bedroom house without water-saving devices, 8,571 for three
+        bedrooms, 10,714 for four, up to 15,000 for six, each roughly a fifth
+        lower with water-saving devices.
+
+        Those figures are labelled "SAMPLE — consult the TCEQ Regulations for
+        proper sizes" and are NOT a county standard; all of them sit well below
+        the one-acre 285.4 floor, so none of them binds. What binds is the
+        requirement to show the reservation on the plat, which is a design
+        constraint on lot shape rather than a second acreage.
+      - >
+        Plat application fee, Section 2.8: $250 plus $20 per lot for the first
+        100 lots and $10 per lot thereafter. Cheap by the standards of this set.
+        Review runs to the LGC 232.0025 clock (Section 2.7), preliminary plat
+        acted on within 60 days of a complete application with a 10-business-day
+        incompleteness notice, and a private-road subdivision (Section 11) meets
+        every public-road requirement plus a "Private Subdivision" sign, a
+        recorded right-of-way covenant, and no county maintenance of anything
+        inside it.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY, which the queue already
+        reported and which the documents corroborate: neither the subdivision
+        regulations nor the OSSF order references a district, and Section
+        8.2(b)'s well requirements are written as if the county is the only
+        regulator, because it is. So unlike Bee, Lubbock and Jasper, there is no
+        second rulebook that could move the floor or the geometry — the two
+        documents read here are the whole of the applicable law above 30 TAC.
+      - >
+        THE TEN-ACRE OSSF EXEMPTION IS ABOLISHED, tenth county in the set to do
+        it, and stated in the OSSF Order's own list of stricter rules, Section
+        10(A): "Jefferson County will permit and inspect all on-site systems
+        regardless of the size of the tract of land upon which the on-site
+        system is installed."
+
+        Section 10(B) adds a maintenance regime with teeth: every OSSF
+        identified in 30 TAC 285.91(12) — the aerobic and secondary-treatment
+        systems that Gulf Coast clays usually force — must be maintained by a
+        TCEQ registered maintenance company unless the owner is themselves a
+        registered maintenance provider, was trained under HB 2510 before HB
+        2482, or holds a Class D or higher wastewater licence AND is certified
+        by the manufacturer for that brand. Section 10(C) requires sludge levels
+        in the pump tank and the condition of the spray area on every report.
+        That is a recurring per-lot operating cost the acreage figure does not
+        capture, and it is likelier to apply here than in most counties.
+      - >
+        A DATE DISCREPANCY OF ONE WEEKEND, recorded because the superseded-
+        edition trap has cost time in four counties already. The file is
+        published as ...03-27-2026.pdf and carries a PDF ModDate of 2026-03-28,
+        while its own amendment table ends at "Amendment No. 11 - 03-24-2026".
+        The document's own date is what this entry records. The base regulations
+        carry no stated original adoption date anywhere in the 138 pages; the
+        amendment table simply begins at No. 1 on 2010-10-18.
+      - >
+        FLOOD IS THE UNMODELLED RISK IN THIS PARTICULAR COUNTY. Appendix 5 is
+        the county's Flood Damage Prevention Order, carried inside the
+        subdivision regulations, and Section 9.7.2 sets the county's own
+        floodplain threshold: "A drainage area of 64 acres or greater is
+        required within a contributing watershed to create a 'flood plain'. For
+        areas of flow with less than 64 acres of contributing area, no
+        [floodplain is mapped]." Jefferson is coastal, largely at or near sea
+        level, and holds Beaumont and Port Arthur. The platform's flood share is
+        computed from FEMA SFHA and is netted out of the divisor where measured,
+        but the county's own 64-acre contributing-area rule means locally
+        significant drainage below that threshold is invisible to both.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

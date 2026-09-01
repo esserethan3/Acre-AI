@@ -203,6 +203,17 @@ _BASIS_TEXT = {
                                        "easements; the flood share IS netted out "
                                        "of this count, the easements are not, so "
                                        "it runs slightly high",
+    # Jefferson excludes exactly one thing and names it: "any area within a
+    # public right of way". Narrower than net_of_roadways, which also takes
+    # private roadway and shared-driveway easements — borrowing that key would
+    # credit Jefferson with exclusions its text does not make. The clause is
+    # also unusual in stating the basis affirmatively rather than by silence:
+    # "the gross square footage within the Lot shall be used, provided any area
+    # within a public right of way shall be excluded."
+    "net_of_public_row": "county measures this acre as gross lot area less any "
+                         "area inside a public right of way — every other "
+                         "easement still counts toward it; this count divides "
+                         "gross acreage, so it runs slightly high",
 }
 
 

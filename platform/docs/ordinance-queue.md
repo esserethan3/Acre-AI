@@ -13,7 +13,7 @@ septic: 152 hold their own TCEQ-approved order, 7 are covered by another agent's
    7 Hardin               849    18%  30 TAC only               Southeast Texas Groundwater Co [BLOCKED]
    8 Lamar                766    20%  own order                 NONE [BLOCKED]
    9 Uvalde               758    22%  own order                 Uvalde County Underground Wate [BLOCKED]
-  10 Bowie                643    24%  own order                 NONE
+  10 Bowie                643    24%  own order                 NONE [BLOCKED]
   11 Brazos               633    25%  own order                 Brazos Valley Groundwater Cons
   12 Gaines               629    27%  own order                 Llano Estacado Underground Wat
   13 Upshur               625    29%  own order                 NONE
@@ -45,8 +45,10 @@ septic: 152 hold their own TCEQ-approved order, 7 are covered by another agent's
   39 Anderson             430    62%  own order                 Neches & Trinity Valleys Groun
   40 Young                401    63%  own order                 NONE
 
-12 county(ies) whose primary document this environment cannot reach — they need a normal browser:
+13 county(ies) whose primary document this environment cannot reach — they need a normal browser:
   Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis
+  Bowie              643 leads  Bowie County publishes neither subdivision regulations nor an OSSF
+                          archived: http://web.archive.org/web/20260816171456/https://www.bowiecounty.org/
   Brazoria         1,294 leads  brazoriacountytx.gov returns 403 to every tool and every path trie
   Cherokee         1,085 leads  Cherokee County publishes no regulations online at all — co.cherok
                           archived: http://web.archive.org/web/20260601162353/http://www.co.cherokee.tx.us/ips/cms/index.htm

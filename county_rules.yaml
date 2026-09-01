@@ -3330,6 +3330,22 @@ counties:
             Every lot in a proposed subdivision needs a new well, which is this
             platform's case exactly.
 
+            AND THE HOUSEHOLD-WELL EXEMPTION DOES NOT REACH IT — added
+            2026-09-01, closing the one gate that would otherwise look open.
+            Rule 3.1(a)(1) exempts "All wells, existing or new, of any size or
+            capacity used solely for domestic use", which invites the objection
+            that a house well escapes Rule 4.3 altogether. Rule 3.1(e) answers
+            it: "The owner of a new well that is exempt under this rule shall
+            NONETHELESS register the well with the District, as required under
+            Section 2, and comply with the MINIMUM TRACT SIZE AND WELL SPACING
+            REQUIREMENTS OF SECTION 4."
+
+            The exemption is from permitting, reporting, fee payment and
+            metering only — Rule 3.1's own title says so — and never from the
+            two acres. Re-verified 2026-09-01 against a fresh download of the
+            district's published URL, whose sha256 matches the archived file
+            byte for byte.
+
             Archived: sources/parker/utgcd-rules-2021-02-22.pdf
             sha256 13d41732fd6e62fc7785f295396156289bf72fad3ae90728db8d5f5fdd6d12e6
 
@@ -12704,6 +12720,374 @@ counties:
         The same discipline applied to Hunt's Lake Tawakoni zoning draft. Noted
         because the draft is the more prominent link on the page and a reader in a
         hurry will take it.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+# ------------------------------------------------------------------- YOUNG ----
+# 401 leads. Two acres on a well, one on public water — and the county's own
+# regulations command compliance with a groundwater district that has no
+# jurisdiction here, because the document was adapted from Wise County's.
+- fips: "48503"
+  name: Young
+  trerc_region: 15
+  primary_aquifers: ["Seymour (minor, small outcrops)"]
+  etj_cities: [Graham, Olney, Newcastle]
+
+  # Subdivision and Development Rules and Regulations, revised 2021-03-29, served
+  # by the county as a Word document rather than a PDF. Two hundred-odd pages of
+  # procedure and design criteria, and the lot-size figure appears twice — once
+  # in the design criteria and once as a quotation of the county's own OSSF
+  # order, which is the stronger of the two placements.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.young.tx.us/upload/page/2112/docs/Subdivision%20Development%20Rules%20Regulations%20-%20Revised%2003-29-21.docx"
+          as_of: "2026-09-01"
+          note: >
+            Twice the 30 TAC 285.4(a)(1)(B) acre, stated twice in the document.
+
+            Section 6.02 (Design Criteria — Lots): "All lots shall have a minimum
+            area of two (2) acres when on-site sewage facilities are used in
+            conjunction with a private water well."
+
+            Section 6.09 (Public and Private Sewer Systems) restates it as an
+            excerpt from the county's OSSF order, which is the placement that
+            matters: "Submittal of Application, Planning Materials and
+            installation for all On-Site Sewage Facilities shall be in accordance
+            with TCEQ Title 30 TAC Chapter 285 as well as any more stringent
+            rules adopted by the County. YOUNG COUNTY HAS ADOPTED BY COURT ORDER
+            THE FOLLOWING MORE STRINGENT RULES: ... Platted or unplatted
+            subdivisions served by individual water systems shall have individual
+            lots with surface areas of at least two (2) acres."
+
+            That second passage is the county's OSSF order speaking through the
+            subdivision regulations, and it reaches UNPLATTED subdivisions as
+            well as platted ones — so the figure does not depend on a plat being
+            required. Section 6.02 also caps the whole scheme: "In all cases, the
+            minimum lot size shall conform to the Texas Commission on
+            Environmental Quality's most current regulations governing on-site
+            sewage facilities."
+
+            Gross: "surface areas of at least two (2) acres" and "minimum area of
+            two (2) acres", with no exclusion list anywhere. The document's only
+            use of "gross" is at Section 3.05, requiring the plat to state "the
+            gross area of the subdivision... and area of the individual lots" —
+            gross area and lot area named side by side with no deduction between
+            them. "Usable" appears once, in the floodplain rule, and describes a
+            building site rather than a measured acre.
+
+            Archived: sources/young/subdivision-and-development-rules-and-regulations-revised-2021-03-29.docx
+            sha256 383750e89d3d0d227960f4bc488824131285bc0c9790c37f2f9643df7cd71d9a
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.young.tx.us/upload/page/2112/docs/Subdivision%20Development%20Rules%20Regulations%20-%20Revised%2003-29-21.docx"
+          as_of: "2026-09-01"
+          note: >
+            Double the 285.4(a)(1)(A) half-acre, and stated in the same two
+            places. Section 6.02: "All lots shall have a minimum area of one (1)
+            acre when on-site sewage facilities are used in conjunction with a
+            public water supply." Section 6.09, in the county's own more-stringent
+            OSSF list: "Platted or unplatted subdivisions served by a public water
+            supply shall have individual lots with surface areas of at least one
+            (1) acre."
+
+            Gross on the same reasoning as the well row.
+
+  platting:
+    regulations_url: "https://www.co.young.tx.us/page/young.SubdivisionRegulations"
+    document_title: "Subdivision and Development Rules and Regulations, Young County, Texas (revised 2021-03-29)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 233.062; Tex. Health & Safety Code ch. 366; 30 TAC chs. 230, 285, 290, 338; Tex. Gov't Code ch. 2007; 33 U.S.C. 1251-1387 and 40 C.F.R. pt. 122"
+    notes:
+      - >
+        THE COUNTY COMMANDS COMPLIANCE WITH A GROUNDWATER DISTRICT THAT DOES NOT
+        COVER IT, and the mechanism is demonstrable rather than guessed.
+
+        Section 3.09.A: "Regardless of the intended source of water and the number
+        of lots proposed, all developments must comply with the requirements set
+        forth by the UPPER TRINITY GROUNDWATER CONSERVATION DISTRICT (UTGCD). This
+        includes, but is not limited to, proper registration applications, TRACT
+        SIZES, spacing, fees, metering, etc. At a minimum, the Plat shall contain a
+        statement notifying potential lot owners that the development lies within
+        the UTGCD and all registration and permitting requirements must be adhered
+        to."
+
+        UTGCD's own rules say otherwise. From the preamble of the Rules adopted
+        2021-02-22, already archived while correcting Parker: "The District's
+        boundaries are coextensive with the boundaries of MONTAGUE, WISE, PARKER,
+        AND HOOD COUNTIES, and all lands and other property included within those
+        boundaries." Young County is not among them, and the platform's own
+        parcel-level overlay pass independently reports no groundwater district
+        anywhere in Young County across 15,017 parcels.
+
+        THE SOURCE OF THE ERROR IS TRACEABLE. Wise County's Development Rules and
+        Regulations — already encoded here — contain the identical two sentences
+        that carry this county's lot figures, word for word: "All lots shall have
+        a minimum area of two (2) acres when on-site sewage facilities are used in
+        conjunction with a private water well" and "Platted or unplatted
+        subdivisions served by individual water systems shall have individual lots
+        with surface areas of at least two (2) acres." Young's document also
+        adopts the "Standard Specifications for Public Works Construction, North
+        Central Texas" of the North Central Texas Council of Governments, of which
+        Wise is a member county and Young is not. Young adapted Wise's regulations
+        and did not strike the district.
+
+        WHAT FOLLOWS FOR SCORING. Nothing, on these two rows: Young writes its own
+        two acres and its own one acre, in its own OSSF order's words, and those
+        stand whether or not any district exists. But it matters for the file's
+        method. In Parker the UTGCD two-acre tract size is what BINDS, because the
+        county allows one acre; in Wise and Montague the district and the county
+        agree. Here a county names the district and the district is absent, so a
+        reader who reasoned from the county's citation to a district floor would
+        be reasoning from nothing.
+
+        THE GENERAL LESSON, worth stating once: a county's naming of a groundwater
+        district is not evidence that the district covers the county. The district's
+        own boundary language is. This is the first case in the file where the two
+        disagree.
+      - >
+        THE FOURTEENTH COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION, and it is
+        listed as one of the county's adopted more-stringent rules rather than
+        buried in an order. Section 6.09: "All on-site sewage facilities are
+        required to obtain a permit including land tracts that are ten (10) acres
+        or larger."
+
+        Paired with the sharpest statement in this file of the trap the Orange
+        entry described — that the platting exemption and the OSSF exemption are
+        different things. Section 3.01, introducing the LGC 232.0015 summary:
+        "The developer is also responsible for meeting all requirements of the
+        Texas Commission on Environmental Quality (TCEQ) and submitting planning
+        materials in accordance with the most current version of TCEQ Title 30
+        Texas Administrative Code (TAC) Chapter 285 AND THE YOUNG COUNTY ON-SITE
+        SEWAGE FACILITY ORDER EVEN IF PLATTING THE SUBDIVISION IS NOT REQUIRED."
+
+        Orange County has both a surviving ten-acre platting exemption and an
+        abolished ten-acre OSSF exemption and says nothing about how they
+        interact, which is how a seller comes to believe the county has no
+        interest in the tract. Young has the same pair and says it out loud.
+      - >
+        THE FULLEST RESTATEMENT OF LGC 232.0015 IN THIS FILE, running subsections
+        (a) through (j) in the prohibitory grammar — "A county may not require the
+        owner of a tract of land located outside the limits of a municipality
+        who divides the tract into two or more parts to have a plat of the
+        subdivision prepared if..." — which is Howard's and Jefferson's reading
+        rather than Hunt's.
+
+        It also quotes subsection (a), the sentence Kimble used as authority to
+        invent local exceptions: "To determine whether specific divisions of land
+        are required to be platted, a county may define and classify the
+        divisions. A county need not require platting for every division of land
+        otherwise within the scope of this subchapter."
+
+        AND IT USES THAT SENTENCE THE OPPOSITE WAY. Kimble read it as permission
+        to widen the exemptions. Young reads it as permission to NARROW them:
+        its two local provisions are both conditional grants, not free passes.
+        A development of three lots or fewer escapes the PRELIMINARY plat only,
+        and still owes a Final Plat. A tract surveyed out "solely for the purposes
+        of obtaining financing" escapes platting only if beneficial ownership of
+        the parent tract stays unified AND each tract has 50 feet of frontage on a
+        county-maintained road AND each tract conforms to the lot-size criteria of
+        the Young County OSSF Order.
+
+        So the same statutory sentence now has two county readings pointing in
+        opposite directions. That is a better piece of evidence for the open
+        preemption question than either county alone: both drafters treat
+        232.0015(a) as conferring discretion over classification, and neither
+        treats the (c)-(j) list as exhaustive of what a county may do.
+      - >
+        ROADS ARE PRIVATE FOREVER, WITH A MANDATORY HOA AND A SIGN AT THE GATE.
+        Section 3.06 requires, for any subdivision on private roads:
+
+          - a plat and restrictions statement "that Young County will never accept
+            or maintain the roads unless they meet county standards in effect on
+            the date of acceptance";
+          - a statement "that the roads will be maintained in perpetuity by the
+            owners", with "a mechanism for assessing the owners to produce
+            adequate revenue for perpetual maintenance", submitted with the plat;
+          - a notice in EVERY DEED that the roads are private, that owners are
+            perpetually liable, that the county does not intend to accept them,
+            "and that the quality of the roads and streets affect access by public
+            services such as police, fire and EMS";
+          - a sign at the entrance reading "County Maintenance Ends";
+          - a mandatory homeowners association with assessment authority,
+            membership compulsory for every lot owner, responsible for the roads;
+          - a crash gate or lock box plus written emergency-agency approval if the
+            subdivision is gated;
+          - and no private road may be built off an existing private road.
+
+        Kimble refuses maintenance too, but Young goes further by requiring the
+        funding mechanism up front. This is the strongest HOA-formation
+        requirement in the file: in Young County a private-road subdivision is not
+        approvable without a funded association, which is a real line item and a
+        real governance obligation rather than a disclosure.
+
+        One more consequence worth flagging for the yield model: "Where specific
+        variance has been granted from County Road standards, at the discretion of
+        the Commissioner's Court, THERE MAY BE NO FURTHER SUBDIVISION OF LOTS."
+        A road variance can permanently cap the tract's divisibility.
+      - >
+        THE GROUNDWATER CERTIFICATION IS WAIVED CATEGORICALLY BELOW ELEVEN LOTS.
+        Section 3.09.A: a licensed engineer's certification under 30 TAC ch. 230
+        that adequate groundwater is available "is not required to be submitted
+        for developments with 10 lots or fewer. However, developments with 10 lots
+        or fewer are required to provide a letter agreement from the water
+        purveyor with the Plat submittal."
+
+        LGC 232.0032 makes the ten-parts waiver DISCRETIONARY — the commissioners
+        court "may waive but is not required to waive", as Kimble's regulations
+        spell out. Young converts the discretion into a standing rule. That is a
+        materially friendlier posture for the small subdivisions this platform
+        screens, most of which fall under eleven lots.
+
+        Note the citation: Young cites 30 TAC ch. 230 rather than LGC 232.0032,
+        which is the Bee and Kimble lineage rather than the Jefferson / Nueces /
+        Polk drafting that demands a physically drilled test well. Young asks for
+        a certification, and below eleven lots not even that.
+      - >
+        FIRE SUPPRESSION IS PERMISSIVE HERE, WHICH IS THE USEFUL CONTRAST. Section
+        6.11: "In a subdivision with individual wells, that is not served by fire
+        hydrants, the Commissioner's Court MAY REQUIRE a limited fire suppression
+        system" of 2,500 gallons under 50 houses or 5,000 gallons at 50 or more —
+        the same volumes Howard and Kimble impose — and then: "Applicability of
+        limited fire suppression systems for subdivisions served by individual
+        wells will be reviewed by the Commissioner's Court on a CASE-BY-CASE
+        BASIS."
+
+        Three counties, one set of numbers, two different legal characters.
+        Howard and Kimble make the tank a construction obligation that every
+        well-and-septic subdivision buys. Young makes it a discretionary condition
+        of approval. For a pro forma that is the difference between a certain cost
+        and a risk, and it is invisible unless the modal verb is read.
+
+        Section 6.11 also restates LGC 233.062: the county fire code reaches only
+        commercial establishments, public buildings and multifamily dwellings of
+        four or more units, so it never touches a single-family lot.
+      - >
+        GEOMETRY: 150 FEET OF FRONTAGE, AND SETBACKS THAT DOUBLE ON STATE ROADS.
+        Section 6.02: "Lots shall have a minimum road frontage of 150 feet as
+        measured at the property line, except in cul-de-sacs and along street
+        eyebrows where the minimum road frontage shall be 50 feet." Every lot must
+        have frontage on, or access to, a public road, and side lot lines must be
+        approximately perpendicular to roads and radial to curves.
+
+        A hundred and fifty feet is the largest flat frontage requirement in this
+        file — half again Howard's and Kimble's hundred, ten times Brewster's
+        fifteen. On the one-acre public-water lot it is close to binding: a
+        150 x 290 ft rectangle is an acre, so the lot must be twice as deep as it
+        is wide before the acreage governs.
+
+        Setbacks, from the same section: 25 ft front on county or private roads
+        and 50 ft front on farm-to-market roads, state highways "and all other
+        roads"; 10 ft side and rear on all lots; and 25 ft or 50 ft on the same
+        split for any lot with SIDE YARD frontage on a road. A corner lot on an FM
+        road therefore carries two 50 ft strips and two 10 ft strips.
+
+        As with Bee, Kimble and Wood, none of this moves the acreage floor —
+        setbacks govern where a structure stands — and as with Kimble the county
+        does not deduct the strip from the conveyed acre, so both rows stay gross.
+      - >
+        FLOODPLAIN LAND CANNOT BE SUBDIVIDED UNTIL A USABLE SITE IS DEMONSTRATED.
+        Section 6.02: "Any land which, in its natural state, is subject to a
+        100-year flood or which cannot be properly drained shall not be
+        subdivided, re-subdivided or developed until receipt of evidence that the
+        construction of specific improvements proposed by the Developer can be
+        expected to yield a usable building site. Thereafter, the Commissioner's
+        Court may recommend approval of the plat; however, construction upon such
+        land shall be prohibited until the specific improvements have been planned
+        and construction completed."
+
+        This is a prohibition with an escape hatch rather than a netting rule —
+        the flooded acreage is not deducted from the lot, it is fenced off from
+        development until engineered. It is also why the three-lot Preliminary
+        Plat exception is conditioned on "no portion is located in the 100-year
+        floodplain".
+      - >
+        OTHER STANDARDS, for the pro forma. The NCTCOG "Standard Specifications
+        for Public Works Construction, North Central Texas" governs technical
+        work except as amended. Lot markers must be iron pins at least 1/2 inch in
+        diameter and 18 inches long, set flush at every corner before improvements
+        are accepted. Drainage and utility easements: 10 ft adjacent to public
+        rights of way, county roads and private roads, 16 ft adjacent to state
+        highways, 5 ft on rear and side lot lines, and enough width to contain the
+        100-year storm in any drainage way. Public open-space sight triangles of
+        20x20 ft at residential intersections, 45x45 ft at non-residential or
+        state-road intersections, 15x15 ft at alley intersections. A SWPPP is
+        required for any disturbance of one acre or more. Alleys 20 ft of
+        right-of-way, paved 12 ft. MHRC development plans cost $1,000 for the
+        first ten lots plus $50 per lot thereafter, with a 60-day deemed-approval
+        clock. Preliminary plats expire after 12 months. The county owes a
+        completeness notice within 10 business days and final action within 30.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE OSSF ORDER ITSELF WAS NOT LOCATED, BUT ITS OPERATIVE CONTENT WAS. This
+        is a materially better position than Harrison, Howard or Kimble, where
+        both rows rest on 285.4 and an unread order could raise them. Here the
+        subdivision regulations quote the county's more-stringent OSSF rules
+        directly and by name — "Young County has adopted by Court Order the
+        following more stringent rules" — and the three quoted rules are the
+        one-acre public-water figure, the two-acre well figure, and the abolition
+        of the ten-acre permit exemption. Those are exactly the provisions that
+        would move this entry.
+
+        What remains unread is whether the order contains anything FURTHER that
+        the subdivision regulations did not think worth quoting. The residual risk
+        is that a fourth stricter rule exists and is omitted; the regulations were
+        revised 2021-03-29 and the quotation is presented as complete.
+
+        THE ONE QUESTION: does the Young County On-Site Sewage Facility Order
+        contain any lot-area or siting rule beyond the three quoted in Section
+        6.09 of the subdivision regulations? The county's Permitting and Public
+        Services Office is named in Section 6.09; the courthouse is at 516 Fourth
+        Street, Graham.
+      - >
+        THE AQUIFER PICTURE IS THIN, AND THAT CUTS AGAINST THE ELEVEN-LOT WAIVER.
+        The platform's own overlay finds a mapped aquifer under only 39 of Young
+        County's 15,017 parcels — the Seymour, in small outcrops — and nothing
+        under the rest. No groundwater district covers the county, so there is no
+        district registration, spacing or production regime either, and the well
+        side is 16 TAC ch. 76 driller rules and 30 TAC chs. 230 and 338.
+
+        Set against Section 3.09.A's categorical waiver of the groundwater
+        certification below eleven lots, that is a combination worth naming: the
+        one county instrument that would test whether water exists is switched off
+        for precisely the subdivision sizes this platform screens, in a county
+        with almost no mapped aquifer and no district collecting well data. The
+        two acres are a sanitation floor, not a water-supply floor, and nothing in
+        this county's regime supplies the second.
+
+        THE ONE QUESTION, for diligence rather than scoring: what do TWDB
+        submitted driller's reports show for well depth and yield in the target
+        precincts?
+      - >
+        THE DOCUMENT IS SERVED AS A WORD FILE, NOT A PDF, and it is the only
+        primary source in this file archived in that format. It is the county's
+        own published artifact — linked from the Subdivision Regulations page as
+        "Subdivision Rules & Regulations" — and it is archived as served rather
+        than converted, so the sha256 above is of the file the county actually
+        publishes. Text was extracted from word/document.xml directly.
+
+        Flagged because a .docx has no fixed pagination, so this entry cites
+        section numbers rather than pages, and because a future reader expecting a
+        PDF will not find one.
     ready_to_score: true
     verified_on: "2026-09-01"
 

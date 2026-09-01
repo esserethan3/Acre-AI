@@ -10200,6 +10200,176 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ---------------------------------------------------------------- HARRISON ----
+# 1,036 leads — the fourth-largest county in the queue and blocked since this
+# program began, unblocked by the CIRA-host retry found in Falls the same day.
+- fips: "48203"
+  name: Harrison
+  trerc_region: 18
+  primary_aquifers: ["Carrizo-Wilcox", "Queen City", "Sparta"]
+  etj_cities: [Marshall, Hallsville, Waskom, Scottsville, Uncertain, Nesbitt]
+
+  # The regulations set NO lot-area minimum. Their table of contents runs
+  # Adoption, Purpose, Definitions, Procedure, Minimum Requirements (drainage,
+  # storm water, easements, sub grade, base material, pavement, inspection,
+  # mailboxes), County Maintenance of Roads, Severability, Signature,
+  # Maintenance Bond and three exhibits. There is no Lots section at all.
+  #
+  # Sewage is referred out twice: plat data must show "compliance with Texas
+  # State Health Department and the Harrison County Environmental Health
+  # Department regulations for requirements of proper sewage disposal", and the
+  # final plat needs a "License for approved sewage disposal to meet all State
+  # and County regulations."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.harrisoncountytexas.gov/page/SubdivsionRegulations"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B). The county's Regulations Governing Development
+            of Subdivisions in Harrison County — adopted by Commissioners Court
+            order 2004-02-09, published 2004-03-10 and 2004-03-17, effective
+            2004-03-29, amended 2009-10-27 — are road, drainage and plat
+            procedure only, and refer sewage out to the Harrison County
+            Environmental Health Department without stating a figure.
+
+            Gross was tested rather than assumed: a sweep of all 22 OCR'd pages
+            for "net", "gross", "exclusive", "shall not be included", "useable"
+            and "excluding" returns nothing at all.
+
+            Archived: sources/harrison/subdivision-regulations-effective-2004-03-29-amended-2009-10-27-scan.pdf
+            sha256 e0aab56699818e1a8faee9065fc48be97d47e916d4c039308e0e006ed909f57b
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.harrisoncountytexas.gov/page/SubdivsionRegulations"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same reasoning. The county writes no
+            public-water figure because it writes no lot-area figure of any kind.
+
+  platting:
+    regulations_url: "https://www.harrisoncountytexas.gov/page/SubdivsionRegulations"
+    document_title: "Regulations Governing Development of Subdivisions in Harrison County (order 2004-02-09, effective 2004-03-29, amended 2009-10-27)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        HOW THIS COUNTY WAS UNBLOCKED, because the technique is worth more than
+        the county. The blocked ledger recorded that harrisoncountytexas.gov
+        links its own Subdivision Regulations at
+        /upload/page/11907/SubdivisionRegulations.pdf and that the path returns
+        404 — the site advertising a document it no longer serves.
+
+        The identical path returns 200 on newtools.cira.state.tx.us, the shared
+        CIRA upload host behind several Texas county ezTask sites. That retry was
+        found an hour earlier while reading Falls County, whose documents had
+        vanished the same way. Two counties, 1,532 leads, recovered by appending
+        a different hostname to a path already in the ledger.
+
+        The ledger's "next" step for this county was a phone call. It was wrong,
+        and it was wrong in a way that would have stayed wrong: the county's own
+        site will keep 404ing that link indefinitely.
+      - >
+        THE PLATTING TRIGGER IS CONJUNCTIVE, WHICH IS UNUSUAL AND MATTERS.
+        Section II(A) defines Subdivision as a division into two or more parts
+        "for the purpose of (1) laying out any subdivision ... or creating an
+        addition, or laying out suburban lots or building lots, AND (2) laying
+        out streets, alleys, or parks, or other portions intended for public use
+        or purchasers or owners of tracts fronting thereon."
+
+        Both limbs, not either. A division that lays out no new street, alley or
+        park is not a Subdivision under these regulations at all — so a
+        metes-and-bounds split off existing county road frontage escapes the
+        county's plat, its drainage study, its 60-foot right of way and its
+        maintenance bond entirely. State law under LGC ch. 232 still reaches it;
+        the county's own regulations do not.
+
+        That is a materially cheaper path than in any other county encoded here,
+        and it is invisible in an acreage divisor. A Harrison lead fronting an
+        existing road is a different product from one that needs a road built.
+      - >
+        Rights of way must be "a minimum width of sixty (60) feet and be cleared
+        of all timber, debris, etc, that would impede proper county mowing or
+        maintenance" — the clearing obligation, not just the width, is the cost
+        line in a heavily timbered East Texas county.
+
+        Any subdivision inside the FEMA Special Flood Hazard Area that is fifty
+        lots or five acres, whichever is lesser, must carry base flood elevation
+        data sealed by a Texas PE on the final plat, and that elevation becomes
+        the minimum build elevation for every lot in the hazard area.
+      - >
+        The 2009-10-27 amendment was read and changes nothing about lot size: it
+        requires every lot to be numbered on the recorded plat and physically
+        marked with durable metallic signage per Texas Eastern 9-1-1 rules, and
+        raises the number of plat copies from two to three.
+      - >
+        OSSF permitting runs through Harrison County Environmental Health at
+        2005 Warren Drive, Marshall. A subdivision needs OSSF approval BEFORE
+        individual permits: a $50 subdivision application plus eight attachments
+        prepared by a Professional Sanitarian or Professional Engineer — county
+        road map, topographic map at 1"=2000' or finer, FEMA floodplain map, soil
+        survey map, a detailed report with bore-hole site and soil evaluation
+        results, "an example design showing the worst case scenario at the
+        smallest lot in the subdivision", a comprehensive drainage plan, and a
+        plat showing soil test holes tied to permanent features so they can be
+        relocated. The department answers in writing within 45 days.
+
+        Individual permits then cost $360 residential, $560 commercial, and
+        surface application systems need a recorded affidavit and a two-year
+        service contract. The worst-case-smallest-lot design requirement is the
+        item to price: it makes the tightest lot in the layout govern the
+        approval of the whole subdivision.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and this is now the only
+        thing standing between this entry and a complete read. Harrison is a
+        TCEQ authorized agent — Harrison County Environmental Health issues the
+        permits and the register lists the county — so an order exists, and
+        under 30 TAC 285.10 it may exceed ch. 285 with written justification.
+
+        What HCEH publishes is process and price: the permitting-process sheet,
+        the subdivision approval sheet archived here, an application, a
+        designer and installer list. No order text, no acreage.
+
+        THE EXPOSURE IS REAL HERE, unlike in Falls or Gregg. Those counties set
+        their own acre in the subdivision regulations, so an unread order could
+        only push a figure that already exceeded the state floor. Harrison sets
+        no figure at all, so both rows in this entry rest entirely on 285.4 and
+        an order that raises the minimum would make both of them wrong in the
+        permissive direction. The public-water row at half an acre is where that
+        would show first and largest.
+
+        THE ONE QUESTION: does the Harrison County OSSF order set a lot-area
+        minimum above 30 TAC 285.4? HCEH at (903) 935-4870 can answer it in one
+        call, and it is the highest-value single question left in this county.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY, which the queue's register
+        column reported and neither document contradicts. Over the
+        Carrizo-Wilcox with no GCD, the well side is governed by 16 TAC ch. 76
+        driller rules and nothing else — the same position as Gregg next door and
+        as Falls.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 
@@ -10424,14 +10594,54 @@ research_backlog:
       Fannin's lake zoning remains the unread third case, and it is the harder
       one: its boundary is not analytically defined and does need the scan.
   - priority: 10
+    item: "HUNT COUNTY (869 leads) IS NO LONGER BLOCKED — its documents are located and downloaded, and only the encode remains"
+    why: >
+      The blocked ledger recorded that huntcounty.net had retired
+      /upload/page/8881/ and /upload/page/10268/. It had not retired the
+      documents, it MOVED them. As of 2026-09-01 the Subdivision and Land
+      Development Regulations are live and text-layered at
+      huntcounty.net/upload/page/0135/docs/Hunt County Subdivision and Land
+      Development Regulations Adopted.pdf — 167 pages, linked from
+      /page/countydev beside an Engineering Standards Manual, a Thoroughfare
+      Plan, a Transportation Plan, floodplain regulations adopted 2022-09-27,
+      plat fees dated 2025-06-17 and a Lake Tawakoni zoning ordinance public
+      review draft. Septic forms are at /upload/page/0118/docs/.
+
+      Hunt has been removed from the blocked ledger rather than left there with
+      a corrected note, because a county whose documents are in hand should not
+      render as [BLOCKED] in the queue.
+
+      FIRST READ, so the next iteration starts warm. The lot rule appears twice:
+      "If Lots in the Subdivision will use OSSF, each Lot provides at least one
+      (1) acre of Useable Surface Area", and "Any Lot with an OSSF must be a
+      minimum of one (1) acre to accommodate adequate drainage fields", the
+      second adding that "The OSSF Designated Representative may approve an OSSF
+      on a Lot that is less than one (1) acre" under conditions. There is a "Lot
+      Area Related to Private Sewer Facilities" section and a Table 8 of minimum
+      lot frontage by lot size — 200 feet for 2.01 to 5.00 acres, 275 feet for
+      5.01 and greater.
+
+      TWO THINGS TO SETTLE BEFORE ENCODING, both inside the document: what
+      "Useable Surface Area" excludes, since it is a net basis and may need its
+      own basis key; and the conditions under which the Designated
+      Representative may approve a sub-acre lot, since a discretionary floor is
+      not the same as a floor.
+
+      A LAKE TAWAKONI ZONING ORDINANCE ALSO SURFACED HERE — "2023.04.06_LTZO_
+      Public Review Draft", with an LTPZ plat application, meeting schedule and
+      zoning map beside it. That is a third county lake-zoning overlay after
+      Cooke and Denton on Lake Ray Roberts and Fannin's, and it is a DRAFT, so
+      what is adopted needs checking separately. Worth folding into the Lake Ray
+      Roberts overlay item once Hunt is encoded.
+  - priority: 11
     item: "EAA withdrawal-rights transfer market pricing"
     why: "Inside EAA counties, water is a purchasable asset with a price. Needs its own feed."
-  - priority: 11
-    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
   - priority: 12
+    item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
+  - priority: 13
     item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
 
-  - priority: 13
+  - priority: 14
     item: "Wise, Montague and Hood: the UTGCD two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Upper Trinity GCD Rule 4.3 sets a two-acre minimum tract size for any new
@@ -10452,7 +10662,7 @@ research_backlog:
       ones. Read only the county's subdivision regulations, take the max
       against 2.0 for the well case, and encode both rules together the way
       Parker's entry does. Combined they hold roughly 2,500 value leads.
-  - priority: 14
+  - priority: 15
     item: "Ellis, Hill and Somervell: the Prairielands two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Prairielands GCD Rule 4.4 sets a two-acre minimum tract size for any well
@@ -10469,7 +10679,7 @@ research_backlog:
       Hill, Somervell, and Parker/Johnson already done) share one well floor of
       two acres. That is worth knowing before reading any of them: in this part
       of Texas the district, not the county, is often the binding instrument.
-  - priority: 15
+  - priority: 16
     item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
     why: >
       cad_local holds 253 of 254 counties. Donley was missing from every --all

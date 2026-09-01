@@ -237,6 +237,17 @@ _BASIS_TEXT = {
         "lakes, STRUCTURES, flag-pole strips or floodplain — the broadest "
         "exclusion list of any county here; the flood share IS netted out of "
         "this count, the rest is not, so it runs high",
+    # Wood defines its useable acre and the definition reaches things no other
+    # county deducts: "Any existing structures, ponds, lakes, creeks, wells,
+    # septic systems, utilities, utility easements, BUILDING SETBACKS and/or
+    # oil/gas pipeline easements take away from the useable property." The
+    # setback strip runs the whole perimeter of every lot, so this is the one
+    # exclusion list that bites even on clean, dry, empty ground.
+    "net_useable_for_septic_defined":
+        "county measures this acre as USEABLE for septic, and defines it — "
+        "structures, ponds, lakes, creeks, wells, septic systems, utilities "
+        "and their easements, BUILDING SETBACKS and oil/gas pipeline easements "
+        "all come out; this count divides gross acreage, so it runs high",
 }
 
 

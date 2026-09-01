@@ -1101,6 +1101,21 @@ check("water features" not in _uo["yield_basis"] and "steep" not in _uo["yield_b
       "...and it does NOT borrow net_developable's water-and-slope exclusions, "
       "which Hunt never mentions")
 
+# Grimes excludes STRUCTURES from the minimum area, which no other county does,
+# and floodplain, which Kaufman's otherwise-similar "useable open space" key
+# expressly counts. Borrowing either neighbouring key would understate the
+# exclusions on the county where they bite hardest.
+_gr = lead_feature({**_t, "floor_measured_on":
+                    "net_of_easements_water_structures_and_floodplain"}, 1)["properties"]
+check("STRUCTURES" in _gr["yield_basis"] and "floodplain" in _gr["yield_basis"]
+      and "runs high" in _gr["yield_basis"],
+      "the broadest exclusion list names the two exclusions that make it "
+      "broadest — structures and floodplain — rather than trailing off")
+_ko = lead_feature({**_t, "floor_measured_on": "net_useable_open_space"}, 1)["properties"]
+check(_gr["yield_basis"] != _ko["yield_basis"],
+      "...and it is not Kaufman's useable-open-space key, which counts "
+      "floodplain toward the acre where Grimes excludes it")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

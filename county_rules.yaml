@@ -11252,6 +11252,213 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ GRIMES ----
+# 448 leads. Two acres on a well, the second county in a row at that figure, and
+# the broadest exclusion list of any county in this file.
+- fips: "48185"
+  name: Grimes
+  trerc_region: 9
+  primary_aquifers: ["Gulf Coast", "Carrizo-Wilcox", "Yegua-Jackson", "Sparta", "Queen City"]
+  etj_cities: [Navasota, Anderson, Bedias, Iola, Todd Mission, Plantersville]
+
+  # Infrastructure Regulations adopted 2025-06-23, Lot Sizes and Dimensions:
+  #
+  #     Utility Configuration                    Minimum Area
+  #     Public Sewer and Public Water            7,000 square feet
+  #     Private Sewer and Private Water          2 acres
+  #     Private Sewer and Public Water           1 acre
+  #
+  # "Minimum areas may not contain easements, roads, ponds, lakes, structures,
+  # flag pole areas of flag lots, and/or floodplain areas."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_water_structures_and_floodplain
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://grimescountytexas.gov/vertical/Sites/%7B958238D0-27E6-4F6C-919E-F1D98542C5FD%7D/uploads/GRIMES_COUNTY_INFRASTRUCTURE_REGULATIONS(1).pdf"
+          as_of: "2026-09-01"
+          note: >
+            TWICE 285.4(a)(1)(B), from the "Private Sewer and Private Water" row
+            of the county's own minimum-area table. Second county encoded at two
+            acres on a well, immediately after Polk, and the two were read within
+            an hour of each other — worth noticing as a possible regional norm
+            rather than treating either as an outlier.
+
+            AND THE ACRE IS NET OF MORE THAN ANY OTHER COUNTY'S. "Minimum areas
+            may not contain easements, roads, ponds, lakes, STRUCTURES, flag pole
+            areas of flag lots, and/or floodplain areas." Structures appear in no
+            other county's exclusion list in this file, and floodplain is
+            expressly COUNTED by Kaufman's otherwise-similar useable-open-space
+            rule. Neither existing key fits, so this county gets its own — and
+            understating the exclusions here would understate by the most, since
+            two acres net of all of that is a great deal of gross land.
+
+            Archived: sources/grimes/infrastructure-regulations-adopted-2025-06-23.pdf
+            sha256 94697d957a24e78a785eec5da8d199f8ec2fa3a3e58d2ed5791d9761319e2f86
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_water_structures_and_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://grimescountytexas.gov/vertical/Sites/%7B958238D0-27E6-4F6C-919E-F1D98542C5FD%7D/uploads/GRIMES_COUNTY_INFRASTRUCTURE_REGULATIONS(1).pdf"
+          as_of: "2026-09-01"
+          note: >
+            "Private Sewer and Public Water — 1 acre", twice 285.4(a)(1)(A) and
+            half the well row. So a public supply genuinely halves the floor
+            here, where in Cooke, Austin, Falls, Hunt and Midland it buys
+            nothing.
+
+            AND GRIMES DEFINES "PUBLIC" IN A WAY THAT SETTLES A QUESTION THIS
+            FILE HAS CARRIED OPEN SINCE GAINES: "'Public' means serviced by an
+            entity that provides service to multiple properties. 'Private' means
+            servicing a single property."
+
+            That is a service-based test, not a CCN test. A shared subdivision
+            well serving several lots is PUBLIC under this definition and drops
+            the floor from two acres to one, without any certificate. Gaines and
+            Gregg both flagged the "community water system" ambiguity and left it
+            unresolved because their documents never defined the term; Grimes
+            defines it, and the answer is the permissive one. Mapped to
+            public_water_ccn because that is the axis this platform has, with the
+            caveat that the axis name is narrower than the county's rule.
+
+  platting:
+    regulations_url: "https://grimescountytexas.gov/development"
+    document_title: "Grimes County Infrastructure Regulations (adopted 2025-06-23)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Water Code 16.350; 31 TAC ch. 364; 30 TAC ch. 285"
+    notes:
+      - >
+        THE APPLICABILITY TABLE IS THE CLEAREST IN THIS FILE, and it is printed
+        in capitals at the front of the document rather than buried:
+
+          TWO OR MORE TRACTS LESS THAN OR EQUAL TO 5 ACRES
+              = MODEL RULES AND INFRASTRUCTURE REGULATIONS APPLY.
+          MORE THAN TWO TRACTS GREATER THAN 5 ACRES AND LAYING OUT OF ACCESS
+              = INFRASTRUCTURE REGULATIONS APPLY.
+          MORE THAN TWO TRACTS GREATER THAN 5 ACRES AND NO LAYING OUT OF ACCESS
+              = INFRASTRUCTURE REGULATIONS AND MODEL RULES DO NOT APPLY.
+          Drainage, Traffic, and/or Road Condition rules apply to ALL
+              developments.
+
+        Every other county in this file leaves the reader to assemble that
+        relationship from a scope clause, an exemption list and a supersession
+        sentence in three different places. Grimes states it as a table and adds
+        that the section "does not relieve any requirement for platting under
+        Texas Local Government Code 232."
+      - >
+        TWO COUNTY-ADOPTED PLATTING EXCEPTIONS BEYOND THE STATUTORY LIST, both
+        with conditions worth pricing:
+
+          B. a two-part division where at least one part exceeds five acres,
+             PROVIDED the tract "is not the result of a division of land within
+             the preceding twelve (12) months";
+          C. a division into two or more parts where all tracts have access on an
+             existing public road and no part is five acres or less.
+
+        Exception B carries a twelve-month anti-serial clock, the same device
+        Hardin uses with a five-year period. Exception C is the more useful one
+        for a large tract: it turns on existing road access and on keeping every
+        part above five acres, which is a different trade from the ordinary
+        ten-acre line.
+      - >
+        LOT SHAPE IS BOUNDED ON BOTH SIDES, which no other county in this file
+        does. "The allowable range of lot depth-to-width ratio shall be minimum
+        1.5:1 and maximum 2.5:1." Austin caps depth-to-width at 1:3 and stops;
+        Grimes forbids the SQUARE lot as well as the deep narrow one. Minimum lot
+        depth is 115 feet, or 125 feet backing on collectors or arterials, and
+        minimum width at the building setback runs 60 feet on a local road, 80 on
+        a collector and 100 on an arterial, with 40 feet at the front lot line on
+        a cul-de-sac or curve.
+
+        On a two-acre net lot the ratio band forces something between roughly
+        230 by 345 feet and 187 by 467 feet. Seventh county where geometry is
+        regulated alongside area, and the most tightly.
+      - >
+        Flag lots are permitted with the most detailed rules of any county here:
+        staff width at least 60 feet off a local road, 80 off a collector and 120
+        off a thoroughfare or rural arterial; staff length at least 500 feet plus
+        20 feet for every acre over ten; no two flag lot strips side by side; no
+        flag lot body behind another flag lot; and the County Engineer may refuse
+        conditional approval where the configuration is detrimental to health,
+        safety, welfare or the public interest. Note the flag pole area is also
+        excluded from the minimum lot area, so the staff is pure cost.
+      - >
+        Road construction standards split at exactly the acre this entry
+        encodes: "Residential subdivisions with lots greater than or equal to 1
+        acre may construct Local and Collector [roads to one standard]" while
+        "Residential subdivisions with lots less than 1 acre" face another. Both
+        rows of this county clear that line, so the scored product sits on the
+        cheaper side of the split.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        BLUEBONNET GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR. Read
+        earlier the same day while encoding Austin, which lies in the same
+        district; Grimes is the third of its four counties to be settled by that
+        one read, after Austin and Walker.
+
+        Rules as approved 2025-09-11. Rule 8.3(B)(1) exempts "a well or wells
+        used for domestic use on a single tract of land" from operating permits
+        with no tract-size condition and no gallons-per-day cap, and Rule 8.3(C)
+        forbids the District from restricting an exempt well's production at all.
+        Spacing under Rule 5.1(B) is the state's 16 TAC ch. 76 driller minimums;
+        Rule 5.1(D) reserves district-specific spacing for NONEXEMPT wells,
+        decided case by case from a hydrogeological report.
+
+        The Rule 8.3(G) ambiguity recorded in the Austin entry applies here
+        unchanged and matters no more: it would bite a shared-well layout, and
+        the scored strategy is one well on one lot.
+
+        Archived: sources/districts/bluebonnet-gcd-rules-approved-2025-09-11.pdf
+        sha256 92d195b0445d35e8218e6530f583a5cdd0031329bdb54667a0f33748ec7986e0
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and the regulations name it:
+        "Lot size shall comply with the rules of GRIMES COUNTY, TEXAS FOR PRIVATE
+        SEWAGE FACILITIES and the Texas Commission on Environmental Quality
+        (TCEQ)." Grimes Environmental Services publishes OSSF licence
+        applications, an affidavit to the public, a complaint form and a
+        seven-steps sheet, but not the order.
+
+        The exposure is the smallest of any county carrying this gap. The
+        encoded figures come from the county's own minimum-area table, not from
+        30 TAC, and two acres is already four times 285.4(a)(1)(A) and twice
+        285.4(a)(1)(B) — an unread order would have to be extraordinary to bind
+        above it.
+
+        THE ONE QUESTION, recorded for completeness rather than urgency: do the
+        Grimes County rules for Private Sewage Facilities set a lot-area minimum
+        above the Infrastructure Regulations' two acres?
+      - >
+        THE TWO-ACRE FIGURE NOW APPEARS TWICE IN ONE DAY AND DESERVES A CHECK
+        RATHER THAN AN ASSUMPTION. Polk and Grimes both set two acres on a well
+        and one on public water, both in documents adopted within the last two
+        years, and both lie in the eastern half of the state. Polk states its
+        reason — "to lessen the accidental contamination of adjacent water
+        wells" — and Grimes states none.
+
+        This entry does not claim a pattern from two counties. It records that
+        the next few East Texas reads should watch for the same pair of figures,
+        and that if a third county produces them the source is worth tracing:
+        both may be drawing on the same model language, in which case the figure
+        would be predictable rather than local, and that would change how much
+        weight an unread neighbouring county's silence deserves.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

@@ -226,6 +226,17 @@ _BASIS_TEXT = {
                             "cross-reference to the OSSF rules rather than "
                             "listed; this count divides gross acreage, so it "
                             "runs high",
+    # The broadest exclusion list in this file, and the only one that excludes
+    # STRUCTURES: "Minimum areas may not contain easements, roads, ponds, lakes,
+    # structures, flag pole areas of flag lots, and/or floodplain areas."
+    # net_useable_open_space is Kaufman's and expressly COUNTS floodplain;
+    # net_of_easements_and_water has no floodplain and no structures. Neither
+    # fits, and understating this county's exclusions understates by the most.
+    "net_of_easements_water_structures_and_floodplain":
+        "the county's minimum acre may not contain easements, roads, ponds, "
+        "lakes, STRUCTURES, flag-pole strips or floodplain — the broadest "
+        "exclusion list of any county here; the flood share IS netted out of "
+        "this count, the rest is not, so it runs high",
 }
 
 

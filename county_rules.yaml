@@ -9393,14 +9393,94 @@ research_backlog:
       counties, and assuming a district is uniform across its counties can get
       the date wrong.
   - priority: 7
+    item: "SEVEN ENCODED COUNTIES CARRY MODEL SUBDIVISION RULES THAT THEIR ENTRIES NEVER MENTION — Coryell, Fort Bend, Harris, Hidalgo, Liberty, Real and Van Zandt"
+    why: >
+      Found 2026-09-01 from the Texas Water Development Board's map "Counties
+      With Adopted Model Subdivision Rules", updated 2021-07-20, archived at
+      sources/statewide/twdb-counties-with-adopted-model-subdivision-rules-2021-07-20.pdf
+      (sha256 6971fb11f824f99dc5240a0aa4bbd3c40713fb772ddf42ce310c1990f7324561).
+
+      THE MAP IS AN INDEX THIS PROGRAM DID NOT HAVE. It names 62 Texas counties
+      that have adopted Model Subdivision Rules under Water Code 16.350 — the
+      voluntary EDAP-eligibility route — and it settles in one document a
+      question that would otherwise be asked county by county:
+
+        Baylor, Bee, Brewster, Briscoe, Brooks, Burleson, Cameron, Coleman,
+        Concho, Coryell, Culberson, Dimmit, Duval, El Paso, Falls, Fort Bend,
+        Freestone, Frio, Grimes, Hall, Harris, Henderson, Hidalgo, Hudspeth,
+        Jefferson, Jeff Davis, Jim Hogg, Jim Wells, Kerr, Kinney, La Salle,
+        Liberty, Limestone, Lynn, Marion, Maverick, McCulloch, Menard, Morris,
+        Newton, Nueces, Palo Pinto, Pecos, Polk, Presidio, Real, Reeves, Rusk,
+        Sabine, San Patricio, Schleicher, Somervell, Starr, Terrell, Trinity,
+        Uvalde, Val Verde, Van Zandt, Webb, Willacy, Zapata, Zavala.
+
+      Eleven of those are already encoded. Four say so — Bee, Cameron,
+      Jefferson, Webb. SEVEN DO NOT: Coryell, Fort Bend, Harris, Hidalgo,
+      Liberty, Real, Van Zandt.
+
+      NO ACREAGE FIGURE IS WRONG BECAUSE OF THIS, and that is why it is a
+      backlog item rather than a correction. The Model Rules set no lot-area
+      minimum in any version read so far — Bee, Jefferson and Nueces all send
+      on-site sewage to 30 TAC ch. 285 and stop. What those seven entries are
+      missing is a documented layer of COST: 30-year utility agreements with
+      prepaid connection fees, a groundwater availability study or a physically
+      drilled and lab-analysed test well for individual wells, a PE-sealed final
+      engineering report with per-lot cost estimates, financial guarantees for
+      unbuilt facilities, and a one-dwelling-per-lot restriction written onto
+      the plat and into every deed. On a multi-lot play that is real money the
+      lead does not currently mention.
+
+      Two drafting lineages are already distinguishable and should be checked
+      rather than assumed: Bee's individual-well clause cites 30 TAC
+      230.1-230.11 for the availability study, while Jefferson's and Nueces'
+      are word-for-word identical to each other and demand an actual test well
+      plus private-laboratory analysis. Which lineage a county carries changes
+      what the study costs by an order of magnitude.
+
+      The map is five years old and adoption is voluntary and ongoing, so it is
+      a floor on the list, not a ceiling — a county absent from it may still
+      have adopted since 2021-07-20.
+  - priority: 8
+    item: "The TWDB MSR map also covers ten counties still in the ordinance queue, including three that are BLOCKED"
+    why: >
+      Same source as priority 7. Queue counties on the adopted-MSR list, with
+      their lead counts at 2026-09-01:
+
+        Kerr        1,245  BLOCKED
+        Henderson     875  BLOCKED
+        Uvalde        758  BLOCKED
+        Nueces        555  BLOCKED (added this day)
+        Falls         496
+        Polk          491
+        Starr         483
+        Brewster      463
+        Grimes        448
+        Palo Pinto    392
+        Limestone     347
+
+      For each of these the water-and-wastewater half of the research is
+      predictable before the county's own document is opened, which narrows
+      what the county document still has to answer to one thing: does it set a
+      lot-area minimum of its own above 30 TAC 285.4?
+
+      That narrowing is worth the most on the blocked three. It is the same
+      move the Southeast Texas GCD read made for Hardin — the unknown does not
+      close, but it shrinks to a single question.
+
+      TWDB also hosts two of these counties' actual MSR texts directly, which
+      is how Nueces was read at all when nuecesco.com refused every request:
+      Nueces_County_MSRs.pdf and San_Patricio_Co_MSRs.pdf, both under
+      twdb.texas.gov/financial/programs/EDAP/msr/doc/. CHECK THAT DIRECTORY
+      BEFORE TREATING AN MSR COUNTY AS UNREACHABLE.
+  - priority: 9
     item: "EAA withdrawal-rights transfer market pricing"
     why: "Inside EAA counties, water is a purchasable asset with a price. Needs its own feed."
-  - priority: 8
+  - priority: 10
     item: "Per-county CAD ingest method and clerk online-deed availability for the 9 small counties"
-  - priority: 9
+  - priority: 11
     item: "Fee schedules + road construction standards into the cost model (Comal raised both June 2026; Gillespie, Medina, Atascosa freshly amended)"
 
-  - priority: 10
+  - priority: 12
     item: "Wise, Montague and Hood: the UTGCD two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Upper Trinity GCD Rule 4.3 sets a two-acre minimum tract size for any new
@@ -9421,7 +9501,7 @@ research_backlog:
       ones. Read only the county's subdivision regulations, take the max
       against 2.0 for the well case, and encode both rules together the way
       Parker's entry does. Combined they hold roughly 2,500 value leads.
-  - priority: 11
+  - priority: 13
     item: "Ellis, Hill and Somervell: the Prairielands two-acre well floor is already established — only their county platting minimums are unread"
     why: >
       Prairielands GCD Rule 4.4 sets a two-acre minimum tract size for any well
@@ -9438,7 +9518,7 @@ research_backlog:
       Hill, Somervell, and Parker/Johnson already done) share one well floor of
       two acres. That is worth knowing before reading any of them: in this part
       of Texas the district, not the county, is often the binding instrument.
-  - priority: 12
+  - priority: 14
     item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
     why: >
       cad_local holds 253 of 254 counties. Donley was missing from every --all

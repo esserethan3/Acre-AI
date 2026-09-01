@@ -7564,6 +7564,135 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ GAINES ----
+# 629 leads. The first county in this whole pass to state GROSS affirmatively
+# instead of leaving it to be inferred from silence.
+- fips: "48165"
+  name: Gaines
+  trerc_region: 12
+  primary_aquifers: [Ogallala, "Dockum", "Edwards-Trinity High Plains"]
+  etj_cities: [Seminole, Seagraves, Loop]
+
+  # Gaines County Subdivision and Manufactured Home Rental Community
+  # Regulations, dated 2025-02-12. DESIGN STANDARDS — Minimum lot dimensions,
+  # three bullets and then the sentence that matters:
+  #
+  #   * no community water and sewage systems      -> one (1) acre or more
+  #   * community water, no community sewage       -> one-half (0.5) acre or more
+  #   * community water AND sewage systems         -> may be less than 0.5 acre
+  #   * "All size requirements will INCLUDE easements and/or roadways."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.gaines.tx.us/upload/page/5477/docs/Gaines%20County%20Subdivision%20Regulations%20Feb.%2012%202025%20for%20web.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Design Standards, first bullet. Equals 285.4(a)(1)(B).
+
+            GROSS IS STATED, NOT INFERRED — and this is the first county in
+            this pass where that is true. "All size requirements will INCLUDE
+            easements and/or roadways." Thirteen counties read here measure on
+            net land and needed a popup line saying the lot count runs high;
+            the rest were read as gross because nothing said otherwise, which
+            is an inference from silence. Gaines closes the question in its own
+            words, in the affirmative direction. The lead correctly carries no
+            yield-basis row, and here that is a finding rather than a default.
+
+            Archived: sources/gaines/subdivision-regulations-2025-02-12.pdf
+            sha256 7f33fea9e5c82b4fbdb3ffc6d039667e7e8697abe9f1e5df32e1bab4642cd442
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.gaines.tx.us/upload/page/5477/docs/Gaines%20County%20Subdivision%20Regulations%20Feb.%2012%202025%20for%20web.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Design Standards, second bullet: a community water system but no
+            community sewage system gives half an acre, "provided a septic tank
+            system meets the minimum set-back distance requirements stated."
+            Equals 285.4(a)(1)(A), on the same explicitly gross basis.
+
+            THE TERM IS "COMMUNITY WATER SYSTEM", not the state's "public water
+            supply system" and not a CCN. It is undefined in the regulations.
+            Mapped to public_water_ccn as the closest available axis; a shared
+            subdivision well serving several lots would plausibly qualify while
+            falling outside a CCN, which would make this row easier to reach
+            than the axis name suggests. It is the labelled alternative, never
+            the scored figure.
+
+  platting:
+    regulations_url: "https://www.co.gaines.tx.us/page/gaines.Home"
+    document_title: "Gaines County Subdivision and Manufactured Home Rental Community Regulations (2025-02-12)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; 30 TAC ch. 285"
+    notes:
+      - >
+        SUB-ACRE LOTS ARE CLOSED BY A 1989 CUTOFF, NOT BY VARIANCE PRACTICE.
+        The South Plains Public Health District administers OSSF here for the
+        county, and its variance form states: "Variance requests will not be
+        considered on lots purposefully sized smaller than one acre after the
+        effective rule date of September 1, 1989. Variances for lot sizing will
+        only be considered on EXISTING SMALL LOTS THAT PREDATE" that date, and
+        then only when both the Authorized Agent and SPPHD are satisfied every
+        Table X setback in 30 TAC ch. 285 is met.
+
+        So the one-acre floor cannot be varied downward for anything created in
+        the last thirty-six years. A sub-acre Gaines lot is a pre-1989 artifact
+        or it is not permittable — which makes the floor harder here than in
+        counties where a variance path stays open.
+      - >
+        The OSSF permitting runs through SPPHD on a 45-day written-response
+        clock after the submittal is administratively complete, at $10 per lot
+        for the review. Gaines County remains the Authorized Agent of record;
+        SPPHD administers. Single agent, entire county, no overlapping band.
+      - >
+        The ten-acre platting exemption survives ("consists of lots more than
+        ten (10) acres in area"). Setbacks are 25 ft from the right of way,
+        with 10 ft rear on lots of half an acre or more and 5 ft below that.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE LLANO ESTACADO UWCD WAS NOT READ. Gaines sits in it, over the
+        OGALLALA — the most heavily irrigated aquifer in Texas and one in
+        long-term decline here. Nine district shapes have turned up so far and
+        none was predictable from a neighbour; a High Plains district's
+        spacing and production rules are shaped by irrigation, not by
+        subdivision, and Uvalde's voluntary-subdivision doctrine is proof that
+        such a district can bear directly on whether divided lots get wells at
+        all. Highest-value open item for this county.
+      - >
+        "Community water system" is undefined and is not the state's term. It
+        decides which of the two rows a parcel lands in, and Victoria is the
+        precedent for following such a reference rather than assuming it — but
+        there is nothing here to follow it to.
+      - >
+        No separate county OSSF order was located. Gaines is the authorized
+        agent and SPPHD administers, so an order exists; the subdivision
+        regulations reproduce SPPHD's variance form as an exhibit but not the
+        order itself. Under 30 TAC 285.10 an order may exceed ch. 285, so the
+        figures above are a floor — though the variance form's own reference to
+        "compliance with 30 TAC 285 regarding individual lot size
+        requirements" reads like adoption rather than augmentation.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

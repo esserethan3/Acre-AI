@@ -16,7 +16,7 @@ septic: 142 hold their own TCEQ-approved order, 6 are covered by another agent's
   10 Bowie                643    28%  own order                 NONE [BLOCKED]
   11 Upshur               625    30%  own order                 NONE [BLOCKED]
   12 Nueces               555    32%  own order                 Corpus Christi Aquifer Storage [BLOCKED]
-  13 Cass                 522    34%  own order                 NONE
+  13 Cass                 522    34%  own order                 NONE [BLOCKED]
   14 Wichita              520    35%  own order                 NONE
   15 Gregg                505    37%  own order                 NONE
   16 Austin               503    38%  own order                 Bluebonnet Groundwater Conserv
@@ -45,12 +45,13 @@ septic: 142 hold their own TCEQ-approved order, 6 are covered by another agent's
   39 San Patricio         334    67%  own order                 San Patricio Groundwater Conse
   40 Trinity              327    68%  own order                 NONE
 
-18 county(ies) whose primary document this environment cannot reach — they need a normal browser:
+19 county(ies) whose primary document this environment cannot reach — they need a normal browser:
   Bell-Clearwater    992 leads  Bell County's OSSF local order delegates every well-water subdivis
   Bowie              643 leads  Bowie County publishes neither subdivision regulations nor an OSSF
                           archived: http://web.archive.org/web/20260816171456/https://www.bowiecounty.org/
   Brazoria         1,294 leads  brazoriacountytx.gov returns 403 to every tool and every path trie
   Brazos-HealthDistrict   633 leads  health.brazoscountytx.gov returns 403 to every request, including 
+  Cass               522 leads  Cass County publishes no subdivision regulations and no OSSF order
   Cherokee         1,085 leads  Cherokee County publishes no regulations online at all — co.cherok
                           archived: http://web.archive.org/web/20260601162353/http://www.co.cherokee.tx.us/ips/cms/index.htm
   GCD-LostPines-BrazosValley 1,309 leads  Two groundwater districts resisted a documents sweep that read fou

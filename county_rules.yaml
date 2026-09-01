@@ -10012,6 +10012,194 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------- FALLS ----
+# 496 leads. One acre regardless of water source, stated twice — and the
+# documents were recovered from a host the county no longer links to.
+- fips: "48145"
+  name: Falls
+  trerc_region: 7
+  primary_aquifers: ["Trinity", "Brazos River Alluvium"]
+  etj_cities: [Marlin, Rosebud, Lott, Golinda, Chilton, Bruceville-Eddy, Riesel]
+
+  # Definition 104(14), Lot: "All lots shall have a minimum size of 1 acre and
+  # have a minimum road frontage of 100 feet unless served by a central sewer
+  # system."
+  #
+  # Design Standards, On-Site Sanitary Facilities: "Lots to be served by on-site
+  # wastewater disposal facilities shall be at least 100 feet wide and 1 acre in
+  # size."
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/0353/docs/Forms/Subdivision%20Requirements.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Said twice in the same document, once in the definitions and once in
+            the design standards, and equal to 285.4(a)(1)(B).
+
+            Gross was tested rather than assumed: a sweep of all 22 OCR'd pages
+            of the regulations and all 28 of the Model Rules exhibit for "net",
+            "gross", "exclusive", "shall not be included" and "useable" returns
+            only an "exclusively rental" in the mobile-home-park definition and
+            a "nonexclusive easement" in a form agreement. Neither is a
+            measurement basis.
+
+            Archived: sources/falls/subdivision-regulations-undated-scan.pdf
+            sha256 e04e0a2630987ec637383418e1cbd48c796b72ad6e4468e9aaa0dd5d093b1261
+            and sources/falls/model-subdivision-rules-exhibit-j-scan.pdf
+            sha256 3cceb5adea6fa5e0ace996c62b2661bbab7d061656fce959f18c2971cee5864c
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/0353/docs/Forms/Subdivision%20Requirements.pdf"
+          as_of: "2026-09-01"
+          note: >
+            THE SAME ONE ACRE. Both operative sentences condition on the SEWER
+            side alone — "unless served by a central sewer system", "lots to be
+            served by on-site wastewater disposal facilities" — and neither
+            mentions the water supply. 285.4(a)(1)(A) would give half an acre on
+            a public supply; Falls does not.
+
+            Fifth county encoded with this shape, after Cooke, Austin, Ellis and
+            Johnson. Austin is still the only one of the five whose text says
+            "regardless" out loud; the other four, this one included, rest on the
+            absence of a water qualifier in a sewer-side condition. That is a
+            weaker piece of evidence for the same reading and the distinction is
+            worth keeping visible.
+
+  platting:
+    regulations_url: "https://www.co.falls.tx.us/"
+    document_title: "Falls County Subdivision Regulations, with Model Subdivision Rules as Exhibit J (both undated in their own text)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Water Code 16.350; 30 TAC ch. 285"
+    notes:
+      - >
+        THE DOCUMENTS WERE RECOVERED FROM A HOST THE COUNTY NO LONGER LINKS TO,
+        and the technique generalises. co.falls.tx.us has been rebuilt: its
+        sitemap lists thirty-four pages and not one of them is subdivision,
+        septic, environmental, planning or permits. Road & Bridge exists and
+        describes road maintenance only. Every /upload/page/0353/ path the search
+        indexes still remember returns 404 on the county's own hostname.
+
+        The same paths return 200 on newtools.cira.state.tx.us, the shared CIRA
+        upload host that serves several Texas county ezTask sites — Cooke and
+        Austin both serve their live documents from it. So when a Texas county
+        ezTask site 404s an /upload/page/NNNN/ path, retry the identical path on
+        newtools.cira.state.tx.us before recording the county as blocked. That
+        move turned this county from a block into an encode.
+      - >
+        THE REGULATIONS ARE OLD AND THEIR OWN CITATIONS SAY SO. Section 101
+        claims authority under "Article 6702-1, Section 2.401 and 2.402, of the
+        Revised Civil Statutes" — repealed and recodified into the Transportation
+        Code in 1995. The wastewater sections defer to "the latest TNRCC rules",
+        and TNRCC became TCEQ in 2002. Road construction points at the State
+        Department of Highways and Public Transportation's 1982 Standard
+        Specifications. Every signature and certificate block is a blank ending
+        in "19__".
+
+        So the main ruleset predates 1995 and probably 1995 by some margin, and
+        the Model Rules exhibit was bolted on later — Water Code 16.350 voluntary
+        adoption postdates the mid-nineties colonia legislation. Neither document
+        carries a legible date: the Model Rules' Section 1.3 effective date is a
+        handwritten blank the scan cannot resolve under two OCR passes.
+
+        THE ONE QUESTION: has the Falls County Commissioners Court adopted
+        replacement subdivision regulations since? Nothing found suggests one
+        exists — these are the only regulations the county has ever published
+        and no successor appears anywhere — and running on decades-old
+        regulations is ordinary for a rural Texas county rather than a red flag.
+        Distinguish this from Kerr, which is NOT encoded because a specific
+        2022-11-28 replacement is known to exist. Here there is no known
+        successor, only an old document. The County Clerk can confirm in one call.
+      - >
+        A HUNDRED-FOOT MINIMUM LOT WIDTH RIDES WITH THE ACRE, in both operative
+        sentences: "a minimum road frontage of 100 feet" in the definition and
+        "at least 100 feet wide" in the design standard. A one-acre lot at
+        exactly 100 feet wide runs 436 feet deep. Fourth county in this file
+        where lot geometry is regulated alongside area, after Bee's 100-foot
+        property-line well setback, Jefferson's road-class frontage minimums and
+        Austin's 1:3 width-to-depth cap.
+      - >
+        SOILS TESTING IS A PRELIMINARY-PLAT COST HERE, NOT A PERMITTING ONE.
+        Design standard 6: in subdivisions without a wastewater system, "in the
+        Preliminary Plat Phase, soils tests by a licensed soil testing firm must
+        be provided to indicate for planning purposes the required lot size for
+        on-site waste disposal." Front-loaded expense before any lot is sold, the
+        same shape as Jasper's percolation testing and Coryell's site evaluation
+        letters, reached by a third mechanism.
+      - >
+        Platting trigger at Section 103: a division into "two (2) or more parts,
+        any part of which is less than ten (10) acres in size, for the purpose of
+        sale, rental, lease or building development". The regulations expressly
+        do not reach testamentary divisions or divisions on dissolution of a
+        corporation or partnership, and expressly DO reach subdivision into lots
+        for rental purposes including mobile home parks.
+
+        Note the phrasing is "less than ten (10) acres", where most counties in
+        this file write "more than ten acres" as the exemption. Same line, stated
+        from the other side.
+
+  completeness:
+    pct_verified: 65
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. Falls is a TCEQ authorized
+        agent by the register, so an order exists, and under 30 TAC 285.10 it may
+        exceed ch. 285 with written justification. The rebuilt county site has no
+        environmental, health or septic page at all, and the CIRA host recovery
+        that produced the subdivision documents produced nothing for OSSF.
+
+        The exposure here is smaller than in Taylor or Van Zandt. Those counties'
+        regulations point at 285.4 and stop, so an unread order is the only thing
+        between the entry and the state floor. Falls sets its own acre without
+        reference to 30 TAC in the operative sentences, and one acre already
+        exceeds 285.4 on the public-water row, so an unread order can only push
+        the figure up.
+      - >
+        MODEL SUBDIVISION RULES ARE PRESENT AS EXHIBIT J and match the Bee and
+        Nueces text closely: Section 1.1 adopts them under LGC ch. 232 and Water
+        Code 16.350, scoped to "a subdivision which creates two or more lots of
+        five acres or less intended for residential purposes"; Section 2.3 sends
+        on-site facilities to 30 TAC ch. 285 and names 285.4, 285.5 and
+        285.30-285.39; pit privies and portable toilets are added to the
+        unsatisfactory-system list.
+
+        No lot-area minimum appears anywhere in the exhibit, which is consistent
+        with every other Model Rules text read in this pass. Ninth county touched
+        by the TWDB Model Rules index found earlier the same day, and the second
+        after Austin where the exhibit sits inside a larger county ruleset rather
+        than standing alone.
+
+        The exhibit's Section 1.6-equivalent supersession language and its plat
+        requirement both reach only the five-acre-and-under band, so on lots
+        above five acres the county's own regulations are the whole of the local
+        law — and those still impose the one acre and the hundred feet, because
+        they apply to every lot under ten acres.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY, which the queue's register
+        column reported and neither document contradicts. Falls sits over the
+        Trinity and the Brazos River Alluvium with no GCD, so the well side is
+        governed by 16 TAC ch. 76 driller rules and nothing else — the same
+        position as Gregg, and the reason both counties' entries turn entirely on
+        what the county itself wrote.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

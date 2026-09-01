@@ -7078,6 +7078,168 @@ counties:
     ready_to_score: true
     verified_on: "2026-08-31"
 
+# ----------------------------------------------------------------- BASTROP ----
+# 676 leads. A tiered county — Rural / Suburban / Urban — where the tier is
+# decided by the water and sewer service, and the Rural tier carries a density
+# cap the layout section never repeats.
+- fips: "48021"
+  name: Bastrop
+  trerc_region: 10
+  primary_aquifers: [Carrizo-Wilcox, "Queen City", "Sparta", "Yegua-Jackson"]
+  etj_cities: [Bastrop, Elgin, Smithville, Cedar Creek, "Red Rock", "McDade",
+               "Paige", "Rockne", "Camp Swift"]
+
+  # Bastrop County Subdivision Regulations, 2026 Update (revised 2026-06-08) —
+  # the newest county document read in this whole pass. Section 2, SUBDIVISION
+  # TYPES, assigns the tier by service and sets a minimum for each:
+  #
+  #   Rural    — individual wells and individual OSSF   min 1 acre
+  #   Suburban — community water, may be individual OSSF min 1/2 acre
+  #   Urban    — community water AND wastewater          min 1/4 acre
+  #
+  # So the tier IS the water axis, and Urban is not this platform's inventory.
+  #
+  # BUT THE DEFINITIONS CARRY A SECOND NUMBER THE LAYOUT SECTION DOES NOT.
+  # Definition 55: "Rural Subdivision – A subdivision with a minimum lot size
+  # of one acre AND AN AVERAGE LOT SIZE OF MORE THAN TWO ACRES excluding areas
+  # within the 100-year floodplain and/or grades steeper than 10%."
+  #
+  # A well-served subdivision must be Rural — Suburban requires a community
+  # water system — so the two-acre average binds it, and the yield divisor is
+  # 2, not 1. Reading only Section 2's "minimum size ... is one acre" would
+  # double the lot count. Same trap as Kendall's density column and Blanco's
+  # divide-by-six.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_floodplain_and_slope
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        stated_min_lot_size: 1.0
+        max_density_acres_per_lot: 2
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bastropcounty.gov/upload/page/0157/docs/Bastrop%20County%20Subdivision%20Regulations%20-%202026%20Update.pdf"
+          as_of: "2026-09-01"
+          note: >
+            THE AVERAGE GOVERNS YIELD, THE MINIMUM GOVERNS THE SMALLEST LOT.
+            Definition 55 requires a Rural Subdivision to average MORE THAN two
+            acres per lot; Section 2.a(3) separately allows any single lot down
+            to one acre. A 40-acre tract therefore yields 20 lots, not 40, and
+            one of them may be an acre only if others are correspondingly
+            larger. Encoding the one-acre figure as the divisor would overstate
+            by 2x on every well-served lead in the county.
+
+            "More than two acres" is strictly greater, so a tract dividing to
+            exactly 2.0 ac/lot fails it. floor(usable / 2) is the conservative
+            arithmetic and is what is encoded; the true figure is at most this
+            and occasionally one lot fewer.
+
+            THE AVERAGE IS TAKEN ON NET LAND: "excluding areas within the
+            100-year floodplain and/or grades steeper than 10%". The flood half
+            of that is ALREADY modelled — yield_bound nets the SFHA share out
+            of the divisor — so only the slope half is missing, and it is
+            missing for a reason that can be fixed rather than an intrinsic
+            one: bulk/terrain_bulk.py --slope computes exactly this from 3DEP
+            and has not been run for Bastrop. Recorded in completeness.
+
+            Archived: sources/bastrop/subdivision-regulations-2026-update-rev-2026-06-08.pdf
+            sha256 1a605bbe849072da5376b190989434bde8f95596d4388376652fe976cf983bed
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bastropcounty.gov/upload/page/0157/docs/Bastrop%20County%20Subdivision%20Regulations%20-%202026%20Update.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Section 2.b: a Suburban Subdivision is "served by a community water
+            system and may be served by an individual on-site sewage facility",
+            minimum lot size one half acre. That is 285.4(a)(1)(A) reached by a
+            different route.
+
+            NO AVERAGE APPLIES HERE, AND THAT ASYMMETRY IS IN THE DOCUMENT.
+            The definitions list carries entries for Rural (55) and Urban (66),
+            each with an average-lot-size test, and NONE for Suburban — the
+            term is defined only by Section 2.b's characteristics. So a
+            community-water subdivision has a floor and no density cap, while a
+            well-served one has both. Encoded as written; it may equally be a
+            drafting gap, and it is flagged rather than repaired by assumption.
+
+  platting:
+    regulations_url: "https://www.co.bastrop.tx.us/page/ds.home"
+    document_title: "Bastrop County Subdivision Regulations, 2026 Update (revised 2026-06-08)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232"
+    notes:
+      - >
+        THE TIER IS NOT THE DEVELOPER'S FREE CHOICE — it follows the service.
+        Rural is the only tier available without a community water system, so a
+        tract with no CCN reach cannot escape the two-acre average by electing
+        Suburban. That is what makes the average binding rather than advisory.
+      - >
+        A partial-subdivision rule: where a parent tract exceeds ten acres,
+        "only the subdivided lots under 10 acres are required to be included"
+        in the plat. So the remainder can stay off the plat.
+      - >
+        THE LOST PINES HABITAT CONSERVATION PLAN IS A LIVE DEVELOPMENT GATE
+        HERE and appears nowhere in the acreage math. Development Services
+        publishes an "LPHCP Declination of Coverage" form in English and
+        Spanish alongside the plat forms. Bastrop County is the core of the
+        federally endangered Houston toad's remaining range, and the county
+        administers a regional habitat conservation plan under an ESA section
+        10(a)(1)(B) incidental-take permit: a developer either enrolls (paying
+        per-acre mitigation) or declines coverage and assumes ESA exposure
+        directly.
+
+        Not modelled — this platform holds no habitat layer — and it is
+        potentially the largest unpriced cost on a Bastrop subdivide play. It
+        is also the reason a Bastrop lead should not be compared like-for-like
+        against a Caldwell or Lee County lead next door.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        SLOPE IS MEASURABLE AND HAS NOT BEEN MEASURED. The Rural average is
+        taken off grades steeper than 10%, and bulk/terrain_bulk.py --slope
+        samples 3DEP per parcel to compute exactly that. It has not been run
+        for Bastrop — it is an hours-long, resumable job. Until it is, the
+        divisor is applied to flood-netted but not slope-netted acreage, so
+        the lot count runs high on the sandy Lost Pines uplands where the
+        relief actually is. This is a scheduled job, not an unknown.
+      - >
+        THE LOST PINES GCD WAS NOT READ. Bastrop lies in it, and the district
+        also spans Lee County. Eight distinct district shapes have turned up so
+        far, none predictable from a neighbour, and Bastrop's yield rests on a
+        well — so this is the highest-value open item here, as Pineywoods is
+        for Angelina and Coastal Bend for Wharton.
+      - >
+        NO SUBURBAN DEFINITION EXISTS in the definitions list, where Rural and
+        Urban both have one carrying an average-lot-size test. The public-water
+        row is encoded with no density cap on that basis. If the omission is a
+        drafting gap rather than a deliberate asymmetry, the public-water yield
+        is lower than encoded — but that row is the labelled "if public water"
+        alternative and never the scored figure.
+      - >
+        The county's OSSF order was not separately located; Development
+        Services publishes an OSSF application and two affidavits (aerobic
+        systems, and systems spanning multiple lots) but no order. Bastrop is
+        its own authorized agent, so one exists. The subdivision regulations
+        supply the lot figures above, so this does not block them, but under
+        30 TAC 285.10 an order may be stricter than ch. 285.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

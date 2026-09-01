@@ -8402,6 +8402,142 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# ------------------------------------------------------------------ JASPER ----
+# 582 leads. The first county in this pass with NO authorized agent over most
+# of its area — so 285.4 is not merely the floor, it is administered directly
+# by TCEQ, and no county order can legally sit on top of it.
+- fips: "48241"
+  name: Jasper
+  trerc_region: 14
+  primary_aquifers: [Gulf Coast, "Yegua-Jackson", "Catahoula"]
+  etj_cities: [Jasper, Kirbyville, Buna, Browndell, "Sam Rayburn"]
+
+  # Jasper County Subdivision Rules and Regulations, "AS AMENDED SEPTEMBER 10,
+  # 2018". They set NO lot-size minimum. What they require instead is proof
+  # per lot: where the subdivider intends purchasers to provide private sewage
+  # facilities, "copies of percolation tests performed by a Professional
+  # Engineer ... registered sanitarian, or a reputable testing laboratory must
+  # be provided, together with a letter stating the recommendations as to the
+  # type of sewage system to be installed", with each test location noted and
+  # its covered area outlined on the preliminary plat.
+  #
+  # So suitability is demonstrated lot by lot rather than presumed from an
+  # acreage, and the acreage itself comes from the state.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.jasper.tx.us/upload/page/0123/docs/Subdivision%20Rules%20%20Regs%202023.pdf"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B), and here that is unusually firm rather than
+            a fallback.
+
+            JASPER IS NOT AN AUTHORIZED AGENT. TCEQ's register lists exactly
+            one agent touching this county — the Angelina & Neches River
+            Authority — and ANRA's own Order Section 6 confines its Jasper
+            jurisdiction to the portion "that lie[s] within the 2,000-foot
+            zone" of Control Zone Rayburn. Outside that band no agent exists,
+            so TCEQ permits directly and under 30 TAC 285.10 no county order
+            can raise the floor, because only an authorized agent may hold one.
+
+            The subdivision regulations' reference to "the policies and
+            regulations of Jasper County" therefore cannot mean a stricter OSSF
+            order; it means the platting policies in the same document.
+
+            Inside the 2,000 ft band ANRA's order governs — and it was read in
+            full for Angelina: Section 8 adopts ch. 285 wholesale and Section
+            10's stricter list is procedural, with no acreage anywhere. So both
+            regimes land on the same number.
+
+            Gross was tested rather than assumed: a sweep of all 20 OCR'd pages
+            for "net area", "net acre", "shall not be included", "exclusive of
+            easement" and "useable" returns nothing.
+
+            Archived: sources/jasper/subdivision-rules-and-regulations-amended-2018-09-10-scan.pdf
+            sha256 6b56720bec49dd7936007c204af33f4ca59c6b17352358642bcec3dbbf6e2d84
+            and sources/angelina/anra-tceq-approved-ossf-order-2021-11-09.pdf
+            sha256 0ba79a2c45ed4093158db729a36636787470af9115be034c959238480d441efe
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.jasper.tx.us/upload/page/0123/docs/Subdivision%20Rules%20%20Regs%202023.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same reasoning. The county writes no figure
+            and, not being an authorized agent, cannot write one that binds
+            OSSF outside the ANRA band.
+
+  platting:
+    regulations_url: "https://www.co.jasper.tx.us/page/Subdivision.Development"
+    document_title: "Jasper County Subdivision Rules and Regulations (as amended 2018-09-10)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; 30 TAC ch. 285"
+    notes:
+      - >
+        THE FILENAME SAYS 2023 AND THE DOCUMENT SAYS 2018. The county publishes
+        it as "Subdivision Rules  Regs 2023.pdf" while page one reads "AS
+        AMENDED SEPTEMBER 10, 2018". The document's own date is recorded here.
+        A filename is not a citation, and this is the cheapest version of the
+        superseded-edition trap that Kerr, Montgomery, Grayson and Brazos each
+        set in more expensive forms.
+      - >
+        Platting trigger: a division into two or more parts "any of which is
+        not more than ten (10) acres in size". The regulations expressly do not
+        reach testamentary divisions, divisions among family members, divisions
+        on dissolution of a corporation or partnership, "or any other exception
+        to plat requirements as provided by Section 232.0015, Local Government
+        Code" — a blanket incorporation of the statutory exceptions rather than
+        the enumerated lists most counties write.
+      - >
+        PERCOLATION TESTING IS A PLATTING COST HERE, NOT A PERMITTING ONE. Each
+        test location must be noted on the preliminary plat and the area it
+        covers outlined, with an engineer's or sanitarian's letter recommending
+        the system type. On a multi-lot play that is front-loaded expense the
+        acreage figure does not capture — the same shape as Coryell's site
+        evaluation letter requirement, reached by a different mechanism.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE QUEUE CELL OVERSTATES ANRA'S REACH HERE, and the limitation is in
+        the classifier rather than the data. septic_col names the agent when
+        the county is not one, so Jasper reads "Angelina And Neches River
+        Authority order" — true, but ANRA holds only a 2,000 ft band around Sam
+        Rayburn in this county, where in Angelina it holds the entirety. The
+        cell cannot express partial coverage. It is still better than the
+        "30 TAC only" it printed before that fix, which was wrong for the band;
+        the register's area string carries the detail and this entry records it.
+      - >
+        THE SOUTHEAST TEXAS GCD WAS NOT READ. Jasper lies in it, as does Hardin
+        (blocked, 849 leads) and Newton. Four districts were read on 2026-09-01
+        and one removed the well exemption from newly subdivided lots outright,
+        so this cannot be waved through — and it would settle part of two
+        queued counties at once, which is the pattern that has paid best.
+      - >
+        No percolation or soil data is held per parcel, so the platting-stage
+        testing requirement is recorded and not modelled. In the Gulf Coast
+        clays of this county, percolation failure is a live risk rather than a
+        formality, and it bears on whether a lot yields at all.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+
 
 
 

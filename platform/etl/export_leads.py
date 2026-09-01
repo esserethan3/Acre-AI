@@ -214,6 +214,18 @@ _BASIS_TEXT = {
                          "area inside a public right of way — every other "
                          "easement still counts toward it; this count divides "
                          "gross acreage, so it runs slightly high",
+    # Hunt says NET in its design standard and then declines to enumerate:
+    # "a minimum of one (1) net acre of useable space in conformance with
+    # Section 10.05 ... Section 13 ... TAC Title 30, Chapter 285; and TLGC
+    # Section 233.032." The exclusions are set by cross-reference to the OSSF
+    # rules rather than listed, so no existing key fits — net_developable would
+    # name water features and steep ground the county never mentions. The text
+    # says what is knowable: it shrinks, and by how much is site-specific.
+    "net_useable_for_ossf": "county measures this acre as one NET acre USEABLE "
+                            "for a septic system, with the exclusions set by "
+                            "cross-reference to the OSSF rules rather than "
+                            "listed; this count divides gross acreage, so it "
+                            "runs high",
 }
 
 

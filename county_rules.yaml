@@ -9270,6 +9270,22 @@ counties:
         Wayback copy returns 403 through this environment, so the section was
         not read from a primary source and is therefore not cited as one.
 
+        SHARPENED 2026-09-01 FROM HUNT COUNTY'S RESTATEMENT, which enumerates
+        all seven scenarios by subsection. The ten-acre exemption is
+        232.0015(f), and it is CONDITIONAL: it requires both that each lot be
+        more than ten acres AND that the owner "does not lay out a part of the
+        land for streets, Alleys, squares, parks, or other parts for public
+        use." Hunt frames the section as one that "EXEMPTS land from any
+        requirement to Plat" — a prohibition on requiring rather than a
+        permission not to require — which supports the reading that Jefferson
+        cannot demand a plat for a streetless over-ten-acre division whatever
+        its own list says.
+
+        That is a second county's account of the statute, not the statute, so
+        the question stays open. But it narrows what has to be checked: not
+        whether an exemption exists, but whether (f)'s no-streets condition and
+        Jefferson's omission interact the way the plain reading suggests.
+
         Either way the practical answer is the same for a buyer: Section 3.1.6
         requires EVERY exemption to be "approved in writing by the County
         Engineer prior to the division of the property", supported by a sworn
@@ -10367,6 +10383,247 @@ counties:
         Carrizo-Wilcox with no GCD, the well side is governed by 16 TAC ch. 76
         driller rules and nothing else — the same position as Gregg next door and
         as Falls.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+# -------------------------------------------------------------------- HUNT ----
+# 869 leads. The most thoroughly drafted county ruleset read in this program —
+# 167 pages adopted 2020-12-22 — and the first whose lot floor is stated three
+# times in three different words.
+- fips: "48231"
+  name: Hunt
+  trerc_region: 11
+  primary_aquifers: ["Trinity", "Woodbine", "Nacatoch"]
+  etj_cities: [Greenville, Commerce, Quinlan, Caddo Mills, Royse City, Wolfe City,
+               West Tawakoni, Lone Oak, Campbell, Celeste, Neylandville, Hawk Cove]
+
+  # Three statements of the same floor, and they do not use the same words:
+  #
+  #   4.02.H  preliminary plat approval criterion — "each Lot provides at least
+  #           one (1) acre of Useable Surface Area"
+  #   5.04    Lot Area Related to Private Sewer Facilities — "must have a
+  #           minimum of one (1) NET acre of useable space in conformance with
+  #           Section 10.05 ... Section 13 ... TAC Title 30, Chapter 285; and
+  #           TLGC Section 233.032"
+  #   10.05.K.1  Minimum Land Area for an OSSF — "Any Lot with an OSSF must be a
+  #           minimum of one (1) acre to accommodate adequate drainage fields"
+  #
+  # All three condition on the SEWER side. None mentions the water supply.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_ossf
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.huntcounty.net/upload/page/0135/docs/Hunt%20County%20Subdivision%20and%20Land%20Development%20Regulations%20Adopted.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Equals 285.4(a)(1)(B) in number and beats it in substance, because
+            the state acre is gross and Section 5.04 says "one (1) NET acre of
+            useable space" in as many words.
+
+            THE BASIS IS NET AND THE EXCLUSIONS ARE NOT LISTED, which is why
+            this county gets its own basis key rather than borrowing one. Section
+            5.04 defines the acre by cross-reference — to Section 10.05 (the OSSF
+            rules, including the 285.31(c)(2) floodplain restrictions), Section
+            13 (Site Development Authorization), 30 TAC ch. 285 and TLGC 233.032
+            — and never enumerates what comes out. net_developable would have
+            credited Hunt with excluding water features and steep ground it never
+            mentions. The row says what is knowable: the acre shrinks, and by how
+            much is site-specific.
+
+            "Useable Surface Area" at 4.02.H is capitalised as a defined term and
+            is NOT in the definitions section; the whole of Sections 133-167 of
+            the document was searched for it. Section 5.04's "net acre of useable
+            space" is the substantive statement and is what this entry follows.
+
+            THE SUB-ACRE DISCRETION DOES NOT REACH NEW SUBDIVISION LOTS, and that
+            was nearly missed. Section 10.05.K.2 lets the OSSF Designated
+            Representative approve an OSSF on a lot under one acre — but the
+            three conditions that follow were SILENTLY DROPPED by pdftotext,
+            which rendered the clause as an unqualified grant of discretion
+            followed by a blank. Re-OCR of page 102 recovered them:
+
+              a. The Lot is a Lot of Record;
+              b. no threat or harm to an existing or proposed water supply
+                 system or to the public health; and
+              c. will not create a threat of pollution or nuisance conditions.
+
+            Condition (a) is decisive for this platform. A lot being created by a
+            new subdivision is not yet a Lot of Record, so the discretion is
+            closed to exactly the product scored here. The floor is firm for new
+            lots and soft only for pre-existing ones — the same shape as Gaines'
+            1989 cutoff and Gregg's 1988 cutoff, reached through a recording
+            status instead of a date.
+
+            Archived: sources/hunt/subdivision-and-land-development-regulations-adopted-2020-12-22.pdf
+            sha256 c0fdaba75066749972df7e89715dbfab1bbd0a53c69785477ee528be7eb7e63a
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_ossf
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.huntcounty.net/upload/page/0135/docs/Hunt%20County%20Subdivision%20and%20Land%20Development%20Regulations%20Adopted.pdf"
+          as_of: "2026-09-01"
+          note: >
+            THE SAME ONE NET ACRE. All three statements of the rule condition on
+            the sewer side — "Lots in the Subdivision will use OSSF", "Every Lot
+            that uses an On-Site Sanitary Sewer Facility", "Any Lot with an
+            OSSF" — and a sweep of the whole document for "public water",
+            "community water", "water supply corporation", "CCN", "half acre"
+            and "0.5 acre" returns nothing. 285.4(a)(1)(A) would give half an
+            acre; Hunt gives none of it back.
+
+            Sixth county encoded with this shape, after Cooke, Austin, Falls,
+            Ellis and Johnson.
+
+  platting:
+    regulations_url: "https://www.huntcounty.net/page/countydev"
+    document_title: "Hunt County Subdivision and Land Development Regulations (adopted 2020-12-22)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.103, 232.104, 233.032; 30 TAC ch. 285"
+    notes:
+      - >
+        THIS COUNTY ENUMERATES THE STATE PLATTING EXEMPTIONS BY SUBSECTION, and
+        that answers a question this file has been carrying open since Jefferson.
+        Section 1.06 lists seven "Plat Exemption Scenarios", each tied to its
+        clause of TLGC 232.0015:
+
+          (c) and (d)  agricultural, farm, ranch, wildlife management or timber
+                       use, AND no part laid out for streets, alleys, squares,
+                       parks or other public parts
+          (e)          each lot sold, given or transferred to an individual
+                       related within the third degree by consanguinity or
+                       affinity
+          (f)          EACH LOT MORE THAN TEN ACRES, AND no part laid out for
+                       streets, alleys, squares, parks or other public parts
+          (g)          all lots sold to veterans through the Veterans' Land Board
+          (h)          land owned by the state or the permanent school fund
+          (i)          political-subdivision land in a floodplain sold to
+                       adjoining landowners
+          (j)          division to sell part to a subdivider who will further
+                       subdivide
+
+        THE TEN-ACRE EXEMPTION IS 232.0015(f) AND IT IS CONDITIONAL. It requires
+        both the acreage and the absence of laid-out streets — a fact worth
+        having, because Jefferson County's own exemption list omits the ten-acre
+        scenario entirely and that entry records the preemption question as open.
+        This does not resolve Jefferson: Hunt's framing is "TLGC Section 232.0015
+        EXEMPTS land from any requirement to Plat", which reads as a prohibition
+        on requiring rather than a permission not to require, and that supports
+        the reading that Jefferson cannot demand a plat for a streetless
+        over-ten-acre division. But it is one county's restatement of a statute
+        this environment still cannot fetch, not the statute. Jefferson's
+        material_unverified is updated to name the subsection and the condition.
+      - >
+        MINIMUM LOT FRONTAGE SCALES WITH LOT SIZE, which is the reverse of the
+        usual pattern and bites hardest on exactly the acre this entry encodes.
+        Table 8, under TLGC 232.103:
+
+          less than 1.00 acres, or a cul-de-sac lot      80 feet
+          1.00 to 2.00 acres                            150 feet
+          2.01 to 5.00 acres                            200 feet
+          5.01 acres and greater                        275 feet
+
+        A one-acre lot needs 150 feet of frontage, nearly double what a
+        sub-acre lot needs, and the frontage "must be maintained across the
+        entire front setback" rather than merely at the road — so the lot cannot
+        neck down behind its frontage. Building setbacks under TLGC 232.104 are
+        50 feet from the right of way on state and federal roads and 25 feet
+        elsewhere. Flag lots exist only by variance from the Commissioners Court.
+
+        A drafting slip worth noting for anyone reading the document: the
+        frontage requirement text refers to "Table 9" while the table itself is
+        captioned "Table 8".
+
+        Fifth county in this file where geometry is regulated alongside area,
+        after Bee, Jefferson, Austin and Falls.
+      - >
+        AEROBIC MAINTENANCE IS EVERY FOUR MONTHS, CONTRACTED. Section 10.05
+        requires the owner of an aerobic OSSF to hold a maintenance contract with
+        a TCEQ-registered provider who "must inspect the OSSF every four (4)
+        months" and file the contract with the county within seven days of
+        signature. An owner-maintained aerobic system without a contract is
+        inspectable by the county at any time. Non-residential systems need
+        annual BOD/TSS testing.
+
+        Three contractor visits a year for the life of the system, on every lot.
+        Gregg requires four; Jefferson and Austin require a registered provider
+        without naming a frequency. That is now three of the last five counties
+        imposing a recurring per-lot operating cost the acreage figure does not
+        capture.
+      - >
+        Permit costs, from the county's own checklist: $335 residential, $500
+        commercial, plus a $40 development permit, with the 911 address, a
+        deed filed and stamped by the County Clerk, and a survey plat map all
+        required before payment is accepted.
+      - >
+        The document is unusually complete for a Texas county — 167 pages with a
+        table of contents, an Engineering Standards Manual, a Thoroughfare Plan
+        and a Transportation Plan beside it, plus a takings-impact assessment
+        answering the Attorney General's questions on plat expiration and
+        right-of-way dedication. It also carries no amendments: adopted
+        2020-12-22 and unchanged since, which for a document of this quality is
+        a sign of care rather than neglect.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        HOW MUCH THE NET BASIS ACTUALLY TAKES OFF IS THE OPEN QUESTION, and it is
+        a question of practice rather than of text. Section 5.04's "one (1) net
+        acre of useable space" is defined only by cross-reference, so whether a
+        two-acre gross lot with half an acre of floodplain satisfies it is
+        decided by the OSSF Designated Representative applying Section 10.05 and
+        30 TAC ch. 285, not by a rule this file can encode.
+
+        The platform already nets the FEMA flood share out of the divisor where
+        it is measured, so the largest single exclusion is probably already
+        modelled. What is not modelled is easements, drainage ways and any ground
+        that fails a site evaluation. The lead's basis row says the count runs
+        high and does not pretend to say by how much.
+
+        THE ONE QUESTION: what does Hunt County exclude from "useable space" in
+        practice? The OSSF Designated Representative at the Hunt County Health
+        Department, Environmental Services, 2701 Johnson Street, Greenville,
+        (903) 408-4140, applies it weekly.
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT SEPARATELY LOCATED, and here that
+        matters less than anywhere else so far. Section 10 of the subdivision
+        regulations IS a full OSSF chapter — permitting, inspection, maintenance
+        contracts, expansion of existing use, minimum land area, floodplain
+        siting — adopted by the Commissioners Court in the same instrument. A
+        separate order may exist, but the substantive rules this platform needs
+        are in the document that was read, and they set a figure above 285.4 on
+        the public-water row rather than resting on it.
+      - >
+        A LAKE TAWAKONI ZONING ORDINANCE SITS BESIDE THESE REGULATIONS AND IS NOT
+        READ. The county development page publishes "2023.04.06_LTZO_Public
+        Review Draft" together with an LTPZ plat application, an LTPZ meeting
+        schedule and a Tawakoni P and Z map. That is a fourth county lake-zoning
+        overlay after Cooke and Denton on Lake Ray Roberts and Fannin's.
+
+        NOT READ AND NOT ASSUMED, for a specific reason: the file the county
+        publishes is labelled a PUBLIC REVIEW DRAFT dated 2023-04-06, and this
+        repo has been burned by draft and superseded editions in Blanco, Comal,
+        Guadalupe and Kerr. What is adopted, if anything, has to be established
+        before any figure from it is used. Filed with the Lake Ray Roberts
+        overlay item in the backlog.
+
+        If it is adopted, part of this county is zoned and the lot minimums in
+        this entry are floors rather than the operative rule inside the
+        Tawakoni planning area — the same relationship Cooke's AG district has to
+        its county acre.
     ready_to_score: true
     verified_on: "2026-09-01"
 

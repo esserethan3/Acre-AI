@@ -11676,7 +11676,8 @@ counties:
 
 # ------------------------------------------------------------------ HOWARD ----
 # 448 leads. No lot-area minimum of its own, a hundred feet of frontage, and a
-# FIRE SUPPRESSION requirement no other county in this file imposes.
+# FIRE SUPPRESSION requirement shared with exactly one other county, Kimble,
+# which adopted the same model eight months later.
 - fips: "48227"
   name: Howard
   trerc_region: 12
@@ -11760,8 +11761,19 @@ counties:
 
         Several counties in this file mention fire flow in passing — Bee's
         setback rule and Nueces' both condition on the absence of "a nationally
-        recognized fire code" and fire-protection water lines — but Howard is the
-        only one that turns it into a construction obligation with a number.
+        recognized fire code" and fire-protection water lines — but only one other
+        turns it into a construction obligation with a number.
+
+        AMENDED 2026-09-01: that other one is KIMBLE, whose 2024 regulations
+        (effective 2024-08-27, eight months after Howard's) carry the identical
+        2,500 / 5,000 gallon provision under the identical statutory citations,
+        triggered by the identical absence of TCEQ-certified hydrants — and the
+        identical 100-foot frontage rule below. The two counties are working from
+        a shared model. Where they diverge is the 232.0032 waiver: Kimble keeps
+        both limbs, Howard keeps only the ten-parts limb, which means Howard's
+        drafter cut the aquifer limb deliberately rather than inheriting a western
+        variant of the model. The reasoning in the 232.0032 note below is
+        unchanged in its conclusion and narrowed in its evidence.
       - >
         ONE HUNDRED FEET OF FRONTAGE, MEASURED WHERE THE ROAD MEETS THE LOT.
         Exhibit C, under LGC 232.101-232.108: "The minimum lot frontage required
@@ -11799,7 +11811,10 @@ counties:
         Howard sits over the Ogallala, the Dockum and the Edwards-Trinity
         Plateau. None of those is a Gulf Coast or Carrizo-Wilcox aquifer, so that
         limb could never apply here and a county drafting its own version would
-        naturally drop it. That is consistent with the state_rules entry rather
+        naturally drop it. AMENDED 2026-09-01: Kimble, sharing this document's
+        model and also sitting on no Gulf Coast or Carrizo-Wilcox water, keeps the
+        limb anyway — so the cut is Howard's own editorial choice rather than a
+        western variant of the model. The conclusion below is unaffected. That is consistent with the state_rules entry rather
         than contradicting it, and it is worth having: the aquifer limb is
         location-specific, so its absence from a West Texas county's restatement
         is not evidence that the limb does not exist.
@@ -12321,6 +12336,374 @@ counties:
 
         THE ONE QUESTION, low priority: has the Commissioners Court amended these
         rules since 2000-06-19?
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+# ------------------------------------------------------------------ KIMBLE ----
+# 441 leads. No lot-area minimum, a 20-foot setback on ALL FOUR SIDES of every
+# lot, and a firearms-discharge ban on subdivision lots of 10 acres or smaller —
+# the first rule in this file that constrains USE rather than land.
+- fips: "48267"
+  name: Kimble
+  trerc_region: 8
+  primary_aquifers: ["Edwards-Trinity Plateau", "Hickory", "Ellenburger-San Saba"]
+  etj_cities: [Junction]
+
+  # The 2024 Subdivision and Manufactured Home Rental Community Regulations,
+  # dated and effective 2024-08-27, adopted by Order CC-2024-15 as Exhibit 1 to
+  # that order. Seventy-nine pages of plat procedure, design standards, drainage,
+  # bonding and MHRC rules — and no lot AREA anywhere in them.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.kimble.tx.us/upload/page/0104/FILE%20STAMP%20CC-2024-15%20ORDER%20APPR%202024%20SUBDIVISION%20REGULATIONS.pdf"
+          as_of: "2026-09-01"
+          note: >
+            30 TAC 285.4(a)(1)(B). Kimble sets no lot-area figure of its own. A
+            sweep of the full 79-page order for "minimum", "not less than" and
+            "at least", with the boilerplate "minimum state standards" phrases
+            filtered out, returns frontage, fire-suppression volumes, drainage
+            velocities, culvert sizes, road grades, bond terms and surety
+            capital ratios — and no lot area, in acres or square feet, anywhere.
+
+            The regulations route the septic question to the state twice over.
+            Section 6.1(B)(2)(a): "All lots, spaces, or other divided parts shall
+            comply with the minimum requirements of: (i) the County's on-site
+            sewage facilities order, or other applicable County sewer, septic, or
+            OSSF regulations; and (ii) the minimum requirements of state law
+            regarding sewer, septic, or OSSF systems." Section 4.1(Y)(3) then
+            makes the county's own OSSF officer certify on the plat that the
+            facilities are "in all things compliant with minimum state standards"
+            — certification runs to the STATE figure, not to a county one.
+
+            Gross: no net-measurement language appears in the document. Section
+            4.1(F) requires each lot to be "accurately but separately described
+            by metes and bounds" alongside the streets and public parts, which
+            describes the parts separately rather than netting one from another.
+
+            Archived: sources/kimble/order-cc-2024-15-approving-2024-subdivision-and-mhrc-regulations.pdf
+            sha256 2a291c76ab9f5cc049e14cf7eeff185105af96f50906c6bdaee05d7dd05b165a
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.kimble.tx.us/upload/page/0104/FILE%20STAMP%20CC-2024-15%20ORDER%20APPR%202024%20SUBDIVISION%20REGULATIONS.pdf"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same reasoning: the county writes no
+            public-water figure because it writes no lot-area figure at all.
+
+  platting:
+    regulations_url: "https://www.co.kimble.tx.us/page/SubdivistionRules"
+    document_title: "2024 Subdivision and Manufactured Home Rental Community Regulations for Kimble County, Texas (dated and effective 2024-08-27), adopted as Exhibit 1 to Order CC-2024-15"
+    authority_statute: "Tex. Loc. Gov't Code chs. 232, 233, 242, 229.001, 232.0015, 232.0032, 232.101-232.109, 232.104, 233.032; Tex. Health & Safety Code chs. 341, 343, 364, 366; 30 TAC chs. 230, 285; Tex. Water Code 16.343"
+    notes:
+      - >
+        A FIREARMS-DISCHARGE BAN ON SUBDIVISION LOTS OF TEN ACRES OR SMALLER, AND
+        A BOW-HUNTING BAN ALONGSIDE IT. This is the first rule collected in this
+        file that constrains what an owner may DO on the land rather than how the
+        land may be divided, and in a Hill Country county whose land market runs
+        substantially on hunting it is a value fact, not a curiosity.
+
+        Section 4.1(N)(2), under LGC 229.001: "To promote public safety, the
+        Commissioners Court hereby prohibits the discharge of firearms on lots
+        that are 10 acres or smaller and located in the unincorporated area of the
+        county IN A SUBDIVISION; however, this regulation shall not be construed
+        to prohibit the lawful discharge of air guns on the aforesaid lots or as
+        otherwise allowed by law." Section 4.1(N)(3) does the same for "hunting
+        with bows and arrows" on the same lots. Both are Class C misdemeanours,
+        Class B on a second conviction, and both are separately enforceable by
+        private injunction — any person is entitled to injunctive relief.
+
+        The economics are sharp and they run against the platform's own lot-yield
+        arithmetic. Kimble sits on the Llano River at Junction; recreational and
+        hunting use is a large part of what rural acreage here is worth. Dividing
+        a tract down to ten acres or less inside a platted subdivision strips the
+        resulting lots of legal rifle and bow use. Staying above ten acres keeps
+        it. So the yield-maximising split and the value-maximising split are not
+        the same split, and the crossover sits exactly at the ten-acre line.
+
+        Note the two conditions that bound it: the lot must be 10 acres or
+        smaller AND in a subdivision. An unsubdivided 8-acre tract is unaffected,
+        as is a 12-acre subdivision lot. Air guns are expressly preserved.
+      - >
+        A TWENTY-FOOT BUILDING AND SET-BACK LINE ON ALL FOUR SIDES OF EVERY LOT.
+        Section 4.1(P), under LGC 232.104 and 233.032: "the plat shall describe a
+        20-foot building and set-back line on the front, sides, and rear of all
+        lots or divided parts in the subdivision."
+
+        This is the eighth county here where geometry is a constraint distinct
+        from area, and the cleanest-stated of them. On a one-acre square lot
+        (about 209 ft on a side) a 20 ft strip on all four sides leaves a
+        169 x 169 ft envelope — roughly 65% of the lot. On the half-acre
+        public-water lot (about 148 ft square) the same strip leaves 108 x 108 ft,
+        about 53%.
+
+        The acreage floor does NOT move — that is the same conclusion reached for
+        Bee's well setback and Wood's septic setback, and for the same reason: a
+        setback governs where a structure may stand, not how much land must be
+        conveyed. But Wood is the county that actually DEDUCTS its setback strip
+        from the useable acre, and Kimble does not, which is why Kimble's rows
+        stay gross and Wood's do not. The two provisions look alike and do
+        different work; the difference is worth keeping in view.
+      - >
+        THE COUNTY EXPRESSLY REFUSES TO MAINTAIN ANYTHING, INCLUDING WHAT IS
+        DEDICATED TO THE PUBLIC. Section 4.1(Q) requires two all-caps statements
+        on the face of every plat. The first: "FOR ANY LAND, ROAD, EASEMENT,
+        IMPROVEMENT, FACILITY, OR OTHER PROPERTY DEDICATED FOR PUBLIC USE ON THIS
+        PLAT, AND UPON APPROVAL, IF ANY, OF THIS PLAT BY THE KIMBLE COUNTY
+        COMMISSIONERS COURT, KIMBLE COUNTY EXPRESSLY DOES NOT ACCEPT FOR
+        CONSTRUCTION OR MAINTENANCE PURPOSES SAID DEDICATED PROPERTY." The second
+        says the same for private property on the plat.
+
+        Section 4.1(X) reinforces it procedurally: on approval the County Clerk
+        "shall not in any way mark, record, recite, or describe the plat as
+        'accepted'", and acceptance "can only occur, if ever, by a subsequent,
+        separate acceptance order" passed at a public meeting.
+
+        For the pro forma this is a permanent carrying cost rather than a
+        development cost. A Kimble subdivision's roads are the owners' to
+        maintain in perpetuity unless the court later passes a separate
+        acceptance order, which the regulations pointedly decline to promise. Any
+        model that assumes county road takeover after a warranty period — as the
+        Orange regulations do explicitly, with a twelve-month developer warranty
+        running to acceptance — is wrong here.
+      - >
+        THE COUNTY, NOT THE CITY, PLATS THE JUNCTION ETJ — AND THAT IS IN WRITING.
+        Junction is the only municipality in Kimble County, so its ETJ is the only
+        place where the usual city-versus-county ambiguity could arise, and a ch.
+        242 interlocal agreement resolves it.
+
+        Article 4.01: regulation of subdivision platting under LGC 242.001 within
+        the ETJ "will be in accordance with the orders, rules, regulations, and
+        procedures of COUNTY". Article 4.02 makes the county the public's
+        point of contact and gives it "primary responsibility for enforcing
+        applicable laws, orders, rules, and regulations". Article 4.03 gives the
+        county the fees; Article 4.04 the recording. The city keeps one thing,
+        under Article 4.05: "exclusive jurisdiction to enforce Chapter 13 of the
+        CITY Code of Ordinances" — water quality control and pollution — within
+        its ETJ.
+
+        This is the answer the platform normally has to assume. In most counties
+        an ETJ city is a latent risk that the city's stricter rules govern; here
+        the whole county runs on one rulebook, and the exception is a
+        water-quality ordinance rather than a lot-size one. The agreement renews
+        annually and automatically unless either party gives sixty days' notice.
+
+        Archived: sources/kimble/interlocal-agreement-junction-etj-subdivision-plats.pdf
+        sha256 11d8840cdb1f01cec800283ca274319656d86da2df3d27416e01b73633f26eb0
+      - >
+        SECTION 232.0015 READ AS A GRANT OF POWER RATHER THAN A LIMIT ON IT — a
+        FOURTH grammar, and the one that bears hardest on the open preemption
+        question. Section 4.2(A)(1) adopts the statutory exceptions in the usual
+        prohibitory form ("The County shall not require the Developer... to have a
+        plat prepared or approved if one or more of the plat exceptions described
+        in 232.0015 exist"). Then Section 4.2(A)(2) does something none of the
+        other restatements do:
+
+          "LOCAL EXCEPTIONS - Pursuant to 232.0015(a) of the Texas Local
+           Government Code (in part stating that a county NEED NOT REQUIRE
+           PLATTING FOR EVERY DIVISION OF LAND otherwise within the scope of
+           Subchapter A of chapter 232 of said code), the following local
+           exceptions are hereby adopted..."
+
+        and then invents three of its own: a LITIGATION exception (division under
+        a final judgment in a lawsuit or probate proceeding); an INHERITANCE OR
+        GIFT exception (inherited property between heirs, donees under gift deed,
+        or a probate division, where the parties are within the third degree of
+        consanguinity or affinity under Gov't Code ch. 573, each resulting tract
+        still meets the regulations, and the division neither moves a boundary
+        between two platted lots nor decreases the area of a platted subdivision);
+        and a SMALL TRACT TRANSACTION exception between one grantor and one
+        grantee, capped at 10 acres and not more than 2 resulting parts, and
+        hedged with four written undertakings — a five-year no-further-division
+        covenant, GCD compliance for any future well, sign-off from the county's
+        OSSF officer, floodplain compliance, and a statement that neither party is
+        designating anything for public use.
+
+        So the four collected readings of 232.0015 now are: HUNT, exempting land;
+        HOWARD and JEFFERSON, prohibiting the county; ORANGE, grammatically
+        neutral; and KIMBLE, treating subsection (a) as authority for the county
+        to ADD exceptions the statute does not list. Kimble is the only one that
+        treats the statutory list as a floor rather than a ceiling.
+
+        This does not settle the preemption question either, but it sharpens it:
+        the question is no longer only whether a county may require MORE than
+        232.0015 allows, but whether it may exempt MORE than 232.0015 lists.
+        Recorded against research_backlog priority 4.
+      - >
+        THE HOWARD LINEAGE, CONFIRMED AND THEN COMPLICATED. Kimble's frontage rule
+        and fire-suppression rule are the same provisions as Howard County's, cited
+        to the same statutes, eight months apart:
+
+          frontage       "The minimum lot frontage required for lots located on
+                         county or other public roads is 100 feet unless otherwise
+                         required by state or federal law" (4.1(J)(4)(b)), under
+                         LGC 232.101, 232.103, 232.107
+          fire           fewer than 50 houses: a limited fire suppression system
+                         with a minimum of 2,500 gallons of storage; 50 or more:
+                         2,500 gallons with a centralized water system or 5,000
+                         without (4.1(K)), under LGC 232.101, 232.107, 232.109,
+                         applying where the subdivision "is not served by fire
+                         hydrants as part of a centralized water system certified
+                         by TCEQ"
+
+        Howard's regulations are effective 2023-12-11 and Kimble's 2024-08-27.
+        The numbers, the statutory citations and the triggering condition match.
+        The Howard entry's claim that "no other county in this file asks for one"
+        was true when written and is not any more; that note is amended below.
+
+        WHERE THEY DIVERGE IS INSTRUCTIVE. Howard restates the 232.0032
+        groundwater waiver with ONLY the ten-parts limb, and the Howard entry
+        reasons that a West Texas county would naturally drop the Gulf Coast /
+        Carrizo-Wilcox limb as inapplicable. Kimble, also West Texas and sitting
+        over the Edwards-Trinity Plateau, the Hickory and the Ellenburger-San
+        Saba, KEEPS BOTH LIMBS verbatim (4.1(M)(2)(b)): credible evidence of
+        sufficient groundwater AND either supply from "the Gulf Coast Aquifer or
+        the Carrizo-Wilcox Aquifer" or a division into "not more than 10 parts".
+
+        So the aquifer limb is not something the shared model drops for western
+        counties; Howard's drafter cut it deliberately. The state_rules entry,
+        which now has three independent county corroborations of the full
+        two-limb structure — Bluebonnet, Kimble, and Howard's partial — stands.
+      - >
+        THE GROUNDWATER CERTIFICATION IS SPLIT ON A JANUARY 1, 2024 DATE, and both
+        halves cite the same substance: a licensed engineer or geoscientist must
+        certify adequate groundwater, in compliance with 30 TAC 230.1-230.11 and
+        TCEQ Groundwater Availability Certification Form No. 20982 (effective
+        2023-12-22), attached to the regulations as Appendix Exhibit G. The
+        post-2024 half adds the waiver quoted above; the pre-2024 half has no
+        waiver at all.
+
+        The 30 TAC ch. 230 citation is the same lineage seen in Bee County's
+        regulations and distinct from the Jefferson / Nueces / Polk drafting that
+        demands a physically drilled test well. Kimble asks for a certification,
+        not a well.
+
+        The developer must also transmit the underlying information to the TWDB
+        and to whichever district covers the land, and confirm that transmission
+        in writing to the Commissioners Court before approval.
+      - >
+        TWO GROUNDWATER DISTRICTS SPLIT THIS COUNTY, and the regulations name both
+        without drawing the line: "either Kimble County GCD or Hickory UWCD No. 1
+        as the case may be". The phrase recurs four times — in the groundwater
+        certification, in the small-tract exception's well undertaking, and twice
+        in the plat certifications.
+
+        Section 4.1(Y)(1) makes whichever district has territorial jurisdiction a
+        SIGNING PARTY: it "shall certify on the plat that all lot owners in the
+        subdivision shall comply with the permitting, registration, use, spacing,
+        and pumping requirements of said district". Neither district's rules were
+        read for this entry; a district cannot set a lot-area minimum, but spacing
+        rules can bound how many wells a tract will support, which is the Bee
+        shape. Recorded in material_unverified.
+      - >
+        OTHER STANDARDS, for the pro forma. Electric and gas providers must
+        certify on the plat that service is available or can be made available to
+        ALL lots and that the platted easements suffice (4.1(Y)(2)). Drainage
+        follows Exhibit C: minimum velocity 2 ft/s, 1 ft freeboard, side slopes
+        3:1 or 2:1 by channel type, 30 ft minimum easement width, 0.10% minimum
+        slope, culverts sized at a minimum 125% of the design requirement
+        including entrance and exit losses with an 18-inch minimum. Minimum road
+        grade 0.2%. Finished floor elevations are set by rule. Road damage and
+        repair provisions (Exhibit E) require $1,500,000 per occurrence liability
+        cover for work on the county road system. Bonds run a minimum three-year
+        term with sureties rated at least B and banks meeting stated capital
+        ratios. Plat fees start at a $500.00 minimum.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and this is the Harrison and
+        Howard shape rather than the Falls one. The TCEQ authorized-agent register
+        records KIMBLE COUNTY AUTHORIZED AGENT serving the "entire County except
+        Town of Segovia" in Region 08 - San Angelo, so an order exists, and the
+        subdivision regulations refer to it directly at 6.1(B)(2)(a) as "the
+        County's on-site sewage facilities order".
+
+        It is not published. The county's Public Health Officer page carries
+        navigation and nothing else; the site's own search returns no hit for
+        septic, sewage or OSSF; the ezTask upload directory refuses listing on
+        both www.co.kimble.tx.us and the newtools.cira.state.tx.us mirror.
+
+        Because Kimble sets no lot-area figure of its own, BOTH rows here rest
+        entirely on 285.4, and an order that raises the minimum would make both
+        wrong in the permissive direction.
+
+        There is one piece of counter-evidence worth weighing. Section 4.1(Y)(3)
+        makes the county's own OSSF officer certify plat compliance with "minimum
+        STATE standards" — not with the county order. A county whose order
+        exceeded ch. 285 would more naturally have its officer certify to the
+        county order. That is suggestive, not dispositive.
+
+        THE ONE QUESTION: does the Kimble County OSSF order set a lot-area
+        minimum above 30 TAC 285.4? The county's main line is (325) 446-3353 and
+        the County Judge's office is (325) 446-2724.
+      - >
+        WHO REGULATES OSSF IN THE TOWN OF SEGOVIA. The register carves Segovia out
+        of the county's authorized-agent area, and Segovia is an unincorporated
+        community on I-10 east of Junction — not a municipality that could hold an
+        order of its own. Under 30 TAC 285.10 only a TCEQ-approved authorized
+        agent may hold one, so the carve-out either points to some other agent or
+        is a stale artifact of the register.
+
+        Material rather than blocking because Segovia is a small share of the
+        county's unincorporated acreage and because the fallback in the absence of
+        any agent is ch. 285 itself, which is what both rows already encode.
+
+        THE ONE QUESTION: which authorized agent, if any, serves the Town of
+        Segovia?
+      - >
+        NEITHER GROUNDWATER DISTRICT'S RULES WERE READ, and the county is split
+        between Kimble County GCD and Hickory UWCD No. 1 with no boundary given in
+        the regulations. Well spacing and production limits cannot move a
+        lot-area floor but can bound achievable lot yield on a tract, which is the
+        Bee shape.
+
+        THE ONE QUESTION: do either district's rules impose a well spacing that
+        would bind before the one-acre OSSF floor does?
+      - >
+        A NOTE ON THE DOCUMENT'S CONDITION. The county serves a scan of the
+        file-stamped order whose OCR is poor in a specific and recognisable way:
+        capital N renders as "l" or "I" ("AI\ ORDER", "AI\ID"), "TH" as "TII",
+        section symbols as "$" or "S", and section numbers lose their periods
+        ("232.t04", "5232.0032", "$ 163a3(c)(l)"). Every figure and citation
+        quoted in this entry was read against its surrounding sentence rather than
+        taken from a single token — the 100-foot frontage, the 2,500/5,000 gallon
+        volumes, the 20-foot setback and the ten-acre firearms threshold each
+        appear in prose that fixes them unambiguously.
+
+        Flagged for the same reason as Howard's: a future reader grepping this PDF
+        will get worse results than this entry suggests.
+      - >
+        A DRAFT WAS PUBLISHED ALONGSIDE THE ADOPTED TEXT AND WAS NOT USED. The
+        same page serves "Kimble Co. -- PUBLIC HEARING DRAFT 1 -- SENT at 6-2-2024
+        -- with Appendix -- Proposed 2024 Revisions -- Sub and MHRC Regs.pdf",
+        75 pages, whose PDF Title metadata reads "5-5-2022 ACTIVE -- Revised
+        Public Hearing Draft". Everything in this entry is read from the
+        79-page file-stamped Order CC-2024-15, which attaches the adopted
+        Regulations as Exhibit 1 and fixes them as "dated and effective August 27,
+        2024".
+
+        The same discipline applied to Hunt's Lake Tawakoni zoning draft. Noted
+        because the draft is the more prominent link on the page and a reader in a
+        hurry will take it.
     ready_to_score: true
     verified_on: "2026-09-01"
 

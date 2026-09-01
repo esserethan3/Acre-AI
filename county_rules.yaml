@@ -6388,7 +6388,7 @@ counties:
         a soil finding, the same subordination Victoria writes explicitly.
 
   completeness:
-    pct_verified: 70
+    pct_verified: 75
     blocking_unverified: []
     material_unverified:
       - >
@@ -6418,8 +6418,66 @@ counties:
         only". That is a clean split with no overlapping band — unlike Kaufman
         and Navarro, where TRWD holds a 2,000 ft ring around a reservoir — so
         no lead here answers to an agent this platform has not identified.
+      - >
+        PART OF THIS COUNTY IS ZONED, WITH MINIMUMS UP TO TEN TIMES THE COUNTY
+        ACRE, AND THIS ENTRY DID NOT SAY SO UNTIL 2026-09-01. Found while
+        reading Cooke, which sits on the other side of the same lake and has its
+        own ordinance; the general lesson is that an overlay found in one county
+        is a question to ask of its neighbours.
+
+        Lake Ray Roberts Land Use Ordinance, effective 2009-02-24, adopted under
+        Local Government Code ch. 231 — one of the narrow grants that lets a
+        Texas county zone at all. Article 2-100 establishes eight districts:
+
+          district                                          min lot   min width
+          AG   Agricultural                                 10 acres      300'
+          R-5  Residential Estate                            5 acres      200'
+          R-4  Residential Estate Medium Density             4 acres      175'
+          R-3  Residential Single Family Low Density         3 acres      150'
+          R-2  Residential Single Family Medium Density      2 acres      125'
+          R-1  Residential Single Family High Density        1 acre       100'
+          PD   Planned Development                           1 acre
+          R/C  Commercial / Recreational                     1 acre
+
+        Only R-1, PD and R/C match the county-wide one acre. Everything else
+        exceeds it, and an AG lead inside the planning area yields at one tenth
+        of what this entry's divisor says.
+
+        AND THE DISTRICT LABELS WERE REUSED WITH DIFFERENT MEANINGS IN 2009,
+        which is a trap for anyone reading an older plat or map. The county's
+        own "Zoning and Land Use Categories" sheet prints both schemes side by
+        side. Under the scheme effective 1997-09-30 there were four districts
+        and R-1 was Residential Estate at a FIVE acre minimum while R-2 was
+        Residential Medium Density at ONE acre. Under the 2009 scheme R-1 is one
+        acre and R-2 is two. The labels did not just shift, they inverted: a
+        pre-2009 R-1 is five times a post-2009 R-1.
+
+        NOT MODELLED, and the split is the same as Cooke's. The Planning Area is
+        defined analytically — Article 1-600 and TLGC 231.102, "the area bounded
+        by the shoreline of Lake Ray Roberts at its take line elevation of 645
+        feet mean sea level and a line 5000 feet from and following along said
+        take line except any land lying within a city's corporate limits" — so
+        the boundary is buildable from a DEM and the USACE take line without a
+        scanned map. Only the per-parcel DISTRICT needs the official Zoning
+        District Map, two signed originals of which are filed with the County
+        Clerk. Article 2-200 also makes the boundary move: "The take line, or
+        project boundary line shall be defined by the most current survey. Any
+        shift in the take line creating more land, will become part of the
+        adjacent, adjoining zoning."
+
+        One more difference from the county rule worth recording: the ordinance
+        defines Lot Area as "the net horizontal area of the lot excluding
+        portions of streets and alleys, and easements", so inside the planning
+        area the acre is net of streets, alleys and easements rather than net of
+        drainage easements and floodplain. Two netting bases in one county,
+        applying to different ground.
+
+        Archived: sources/denton/lake-ray-roberts-land-use-ordinance-effective-2009-02-24.pdf
+        sha256 7ea5214244cfdc6cce6b2cc96f5342a6ced449aa153d42599520561dad68644b
+        and sources/denton/lake-ray-roberts-zoning-and-land-use-categories-1997-and-2009.pdf
+        sha256 9da6782d79979afe58ed55217ab376504b3eeb6d0713a66e36dbfefdf5a31408
     ready_to_score: true
-    verified_on: "2026-08-30"
+    verified_on: "2026-09-01"
 
 # --------------------------------------------------------------- TOM GREEN ----
 # 694 leads. The state's own two numbers, restated — and then the county
@@ -9685,39 +9743,43 @@ research_backlog:
       twdb.texas.gov/financial/programs/EDAP/msr/doc/. CHECK THAT DIRECTORY
       BEFORE TREATING AN MSR COUNTY AS UNREACHABLE.
   - priority: 9
-    item: "COUNTY ZONING EXISTS AROUND LAKE RAY ROBERTS IN BOTH COOKE AND DENTON, and Denton is already encoded without it"
+    item: "BUILD THE LAKE RAY ROBERTS PLANNING-AREA OVERLAY — both counties' ordinances are now read, and the boundary needs no scanned map"
     why: >
-      Found 2026-09-01 while reading Cooke. Texas counties generally cannot
-      zone; Local Government Code ch. 231 subch. F lets them around certain
-      reservoirs, and both counties on Lake Ray Roberts have used it.
+      Opened and half-closed on 2026-09-01. Texas counties generally cannot
+      zone; Local Government Code ch. 231 lets them around certain reservoirs,
+      and BOTH counties on Lake Ray Roberts have used it. Both ordinances are
+      now read, archived and written into their county entries:
 
-      COOKE'S IS READ AND ARCHIVED at
-      sources/cooke/lake-ray-roberts-zoning-regulations-adopted-2019-03-11.pdf
-      (sha256 edc566f58c1a78cb51016064114bffa5cdc2c834f469417db3c5f0377465499d).
-      Minimum lot area by district: AG 10 acres, RA 2.5 acres, RL 20,000 sq ft,
-      C&I 1.5 acres. Against a county-wide OSSF floor of one acre, that is up to
-      a tenfold difference inside the zoning area.
+        Cooke, adopted 2019-03-11 — AG 10 ac, RA 2.5 ac, RL 20,000 sq ft,
+          C&I 1.5 ac; yard setbacks 100 ft in AG and 50 ft in RA.
+        Denton, effective 2009-02-24 — AG 10 ac, R-5 5 ac, R-4 4 ac, R-3 3 ac,
+          R-2 2 ac, R-1 1 ac, PD 1 ac, R/C 1 ac.
 
-      DENTON'S IS NOT READ. Its Lake Ray Roberts Land Use Ordinance was approved
-      by county-wide vote and adopted in December 1994 over the same geometry,
-      and is published at dentoncounty.gov/DocumentCenter/View/1560 with a
-      zoning map at /View/3308. Denton's encoded entry does not mention it, and
-      nothing has been changed there on the strength of a search result.
+      Against county-wide OSSF floors of one acre in both, that is up to a
+      tenfold difference for any lead inside the planning area, and the two
+      counties hold 1,000-plus leads between them.
 
-      NEXT: read the Denton ordinance and record its dimensional table; then
-      decide whether the overlay is worth building. The Lake Zoning AREA itself
-      is analytically defined in both counties — TLGC 231.102, the area within
-      5,000 feet of the 645-foot elevation take line, municipalities excluded —
-      so the boundary is buildable from a DEM and the USACE take line with no
-      scanned map at all. Only the per-parcel DISTRICT needs the official map.
-      The cheap half alone would let a lead say "inside the Lake Ray Roberts
-      Zoning Area, minimum lot size 1.5 to 10 acres by district" instead of
-      quoting one acre, which is most of the value.
+      WHAT REMAINS IS A BUILD, AND IT SPLITS INTO A CHEAP HALF AND AN EXPENSIVE
+      ONE. The planning area itself is defined analytically and identically in
+      both ordinances, from TLGC 231.102: the area within 5,000 feet of the
+      645-foot mean-sea-level take line, excluding land inside a municipality.
+      That is buildable from a DEM and the USACE take line with no scanned map
+      at all, and it alone would let a lead say "inside the Lake Ray Roberts
+      Planning Area — minimum lot size 1 to 10 acres by district" instead of
+      quoting one acre. Only the per-parcel DISTRICT needs the official zoning
+      map, which exists as signed hard copies with each County Clerk.
 
-      This is the second overlay of its kind after Fannin's lake zoning, and the
-      generalisation is now worth stating: an overlay found in one county is a
-      question to ask of its neighbours, exactly as the TWDB Model Subdivision
-      Rules map turned out to be.
+      Note two hazards for whoever builds it. Denton's take line MOVES —
+      "any shift in the take line creating more land will become part of the
+      adjacent, adjoining zoning" — so the boundary is survey-current, not
+      fixed. And Denton reused its district labels in 2009 with inverted
+      meanings: under the 1997 scheme R-1 was a five-acre Residential Estate
+      district and R-2 was one acre, where now R-1 is one acre and R-2 is two.
+      Any older map or plat must be read against the scheme in force when it
+      was drawn.
+
+      Fannin's lake zoning remains the unread third case, and it is the harder
+      one: its boundary is not analytically defined and does need the scan.
   - priority: 10
     item: "EAA withdrawal-rights transfer market pricing"
     why: "Inside EAA counties, water is a purchasable asset with a price. Needs its own feed."

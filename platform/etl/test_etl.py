@@ -1116,6 +1116,19 @@ check(_gr["yield_basis"] != _ko["yield_basis"],
       "...and it is not Kaufman's useable-open-space key, which counts "
       "floodplain toward the acre where Grimes excludes it")
 
+# Wood is the pair to Hunt: both say "useable", but Hunt leaves the exclusions to
+# cross-reference and Wood enumerates them. The row has to say the definition
+# EXISTS, or a reader cannot tell the two situations apart.
+_wd = lead_feature({**_t, "floor_measured_on":
+                    "net_useable_for_septic_defined"}, 1)["properties"]
+check("defines it" in _wd["yield_basis"] and "BUILDING SETBACKS" in _wd["yield_basis"],
+      "a DEFINED useable basis says so and names the exclusion no other county "
+      "makes — the setback strip runs every lot's whole perimeter")
+_hu = lead_feature({**_t, "floor_measured_on": "net_useable_for_ossf"}, 1)["properties"]
+check(_wd["yield_basis"] != _hu["yield_basis"],
+      "...and it is not Hunt's undefined useable basis: one county listed its "
+      "exclusions and the other did not, and the rows must not read alike")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

@@ -11857,6 +11857,182 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# -------------------------------------------------------------------- WOOD ----
+# 444 leads. The state floor on paper and considerably less than it in fact,
+# because Wood is the only county in this file that deducts the BUILDING SETBACK
+# strip from the acre it requires.
+- fips: "48499"
+  name: Wood
+  trerc_region: 18
+  primary_aquifers: ["Carrizo-Wilcox", "Queen City", "Sparta", "Nacatoch"]
+  etj_cities: [Quitman, Mineola, Winnsboro, Hawkins, Alba, Yantis]
+
+  # Land Planning and Site Evaluation (OSSF), Residential Lot Sizing:
+  #
+  #   i.  ... served by a public water supply and using individual OSSF for
+  #       sewage disposal shall have lots of at least 1/2-acre usable property.
+  #       (No easements/right of way/save and except property)
+  #   ii. ... not served by a public water supply and using individual OSSF,
+  #       shall have lots of at least 1-acre usable property.
+  #       (No easements/right-of-way/save and except property)
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_septic_defined
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.mywoodcounty.com/page/subdivision_info"
+          as_of: "2026-09-01"
+          note: >
+            Equal to 285.4(a)(1)(B) in number and materially stricter in
+            substance, because the state acre is gross and Wood's is USEABLE —
+            and Wood is the one county in this file that defines useable in a
+            way that bites on clean, dry, empty ground.
+
+            "USEABLE ACREAGE: Refers to the portion of property useable for
+            septic purposes. Any existing structures, ponds, lakes, creeks,
+            wells, septic systems, utilities, utility easements, BUILDING
+            SETBACKS and/or oil/gas pipeline easements take away from the
+            useable property."
+
+            Every other net basis in this file deducts things a particular tract
+            may or may not have — a pond, a floodplain, a drainage easement. The
+            building setback runs the entire perimeter of every lot without
+            exception, so Wood's useable acre is strictly smaller than its total
+            acre on every lot ever platted here. Wells and septic systems in the
+            list are the existing ones on the parent tract, which is the usual
+            reason a rural tract's first split is awkward.
+
+            THAT IS WHY THIS COUNTY GETS ITS OWN BASIS KEY RATHER THAN SHARING
+            HUNT'S. Both say "useable"; Hunt leaves the exclusions to
+            cross-reference and Wood enumerates them, and a reader has to be able
+            to tell those two situations apart.
+
+            Archived: sources/wood/subdivision-rules-and-regulations-revised-and-amended-2026-scan.pdf
+            sha256 e7fc437a5bf04ec4abe7bbdc9823a3db119f3e0e06251ad53c29bf0cfae5f716
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_septic_defined
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.mywoodcounty.com/page/subdivision_info"
+          as_of: "2026-09-01"
+          note: >
+            285.4(a)(1)(A), on the same useable basis, and the parenthetical is
+            repeated in both rows of the county's own text: "(No easements/right
+            of way/save and except property)".
+
+            Half a USEABLE acre on a lot whose setbacks, utility easements and
+            any pipeline easement are already deducted is a materially larger
+            gross lot than half an acre. In pipeline country — Wood sits in the
+            East Texas oil field — the oil/gas easement exclusion alone can be
+            the difference between a lot that qualifies and one that does not.
+
+  platting:
+    regulations_url: "https://www.mywoodcounty.com/page/subdivision_info"
+    document_title: "Wood County, Texas Subdivision Rules and Regulations, Revised and Amended 2026"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE USEABLE FIGURE IS CARRIED ONTO THE PLAT, not left to the permitting
+        stage. The preliminary and final plat content requirements both demand
+        "the dimensions of all lots with block and lot numbers including total
+        acreage AND USEABLE ACREAGE", and the regulations twice warn that
+        features shown on the preliminary plat "will take away from useable
+        acreage".
+
+        So the developer computes and publishes both numbers per lot before
+        approval, and the county reviews against the smaller one. Compare Midland,
+        where "Gross and net acreages" on the plat is a disclosure requirement
+        with the minimum applied to neither in particular — Wood applies its
+        minimum to the useable figure explicitly.
+      - >
+        SUB-MINIMUM LOTS ARE CLOSED BY A 1988 CUTOFF WITH A SECOND WINDOW.
+        Existing small lots may still get an OSSF if they "were either subdivided
+        before January 1, 1988, OR had a site-specific sewage disposal plan
+        approved between January 1, 1988, and the effective date of this
+        section", and then only where 30 TAC 285.31(d) separation distances are
+        met, the site is evaluated under 285.30, and all other treatment and
+        disposal requirements are satisfied.
+
+        Fourth county in this file with a hard pre-plat date rather than an open
+        variance path — Gaines 1989-09-01, Gregg 1988-01-01, Hunt's Lot of
+        Record, Wood 1988-01-01 — and the first to add a second qualifying route
+        through an already-approved sewage disposal plan. None of the four
+        reaches a lot being created today, which is the point for this platform.
+      - >
+        The county publishes a second, separate ruleset — "Wood County, Texas
+        Infrastructure Development Standards", also revised and amended 2026,
+        with its own application and checklist. It was NOT read here. The
+        subdivision rules carry the lot-size figures this entry encodes; the
+        infrastructure rules govern roads, drainage and utilities, and Wood is
+        the second county after Hunt to split those into two documents rather
+        than one. Recorded so a future reader knows the other half exists.
+      - >
+        Metes-and-bounds conveyance survives in two narrow places, both keyed to
+        ten acres: where a division leaves remaining tracts "less than ten (10)
+        acres" those may be conveyed by metes and bounds in the circumstances the
+        section describes, and the plat exemption applies where "both lots in the
+        subdivision are more than ten (10) acres in area". The regulations then
+        add the sentence most counties leave out — a resulting tract "shall, of
+        course, be subject to the minimum lot size requirements of these
+        Regulations" — which puts Wood on the Midland side of the divide rather
+        than the Hardin or Brewster side.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        HOW MUCH THE USEABLE BASIS ACTUALLY TAKES OFF IS NOT MODELLED, and here
+        the gap is larger than the usual net-basis caveat because one exclusion
+        applies universally. The building setback strip runs the whole perimeter
+        of every lot, so a one-acre useable lot in Wood is always a larger gross
+        lot — how much larger depends on the setback depth and the lot's shape,
+        neither of which this platform holds per hypothetical child lot.
+
+        A worked illustration rather than an encoded figure: a square lot with a
+        25-foot setback on all four sides loses a 25-foot band around its edge.
+        On a 209-foot square — one gross acre — that band is about 19,900 square
+        feet, which is 46% of the lot. To leave one USEABLE acre inside the
+        setbacks the gross lot has to be closer to 1.5 acres, before any pond,
+        creek, well or pipeline easement is counted.
+
+        This entry encodes the figure the county states and flags that the
+        divisor is optimistic. It does not invent a multiplier, because the
+        setback depth was not established from this document and lot shape is the
+        developer's choice.
+
+        THE ONE QUESTION: what building setback does Wood County require, and is
+        it measured from the right of way or the property line? That single
+        number would let the useable-to-gross relationship be modelled for a
+        rectangular lot, which is most of the value.
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT SEPARATELY LOCATED, and as in Hunt it
+        matters less than usual: the Land Planning and Site Evaluation section of
+        these subdivision rules IS an OSSF chapter, citing 30 TAC 285.4, 285.30
+        and 285.31(d) directly and referring to itself as "this order" in the
+        small-lot provision. The substantive rules this platform needs are in the
+        document that was read.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY per the queue's register
+        column, and the regulations never mention one. Over the Carrizo-Wilcox
+        with no GCD the well side is 16 TAC ch. 76 driller rules and nothing
+        else — the same position as Gregg, Falls, Harrison and Howard, and the
+        fifth county in that group today.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
 
 
 

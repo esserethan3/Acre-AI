@@ -42,6 +42,7 @@ AIR = "nonattainment"
 ELECTRIC = "electric_territories"
 PROTECTED = "protected_areas"
 PROTECTED_NEAR_M = 1000.0   # a park or refuge within a kilometre is a fact about the neighbourhood
+AMENITY_MIN_ACRES = 20.0    # ... if it is a park, not a half-acre playground
 FIELDS = ("parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
           "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
           "parcel.protected_area_type", "parcel.protected_area_m")
@@ -139,6 +140,18 @@ class NearTree:
         return out
 
 
+def is_amenity(props: dict) -> bool:
+    """Public land worth naming as the neighbour: fee or designation, twenty
+    acres or more. Inside-stamps take every category and size; this is only
+    for the park next door."""
+    try:
+        acres = float(props.get("ACRES") or 0)
+    except (TypeError, ValueError):
+        acres = 0.0
+    return (str(props.get("CATEGORY") or "").lower() in ("fee", "designation")
+            and acres >= AMENITY_MIN_ACRES)
+
+
 def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> dict:
     data, st = cadio.read(path)
     layers = set(ov.layer_names())
@@ -157,7 +170,7 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
         pad = PROTECTED_NEAR_M / 100000.0
         bb = (min(lons) - pad, min(lats) - pad, max(lons) + pad, max(lats) + pad)
         near_feats = [f for f in ov._layer(PROTECTED)["features"]
-                      if str((f.get("properties") or {}).get("CATEGORY") or "").lower() in ("fee", "designation")
+                      if is_amenity(f.get("properties") or {})
                       and f.get("bbox") and not (f["bbox"][2] < bb[0] or f["bbox"][0] > bb[2] or f["bbox"][3] < bb[1] or f["bbox"][1] > bb[3])]
         pr_near = NearTree(near_feats, sum(lats) / len(lats)).nearest_many(lons, lats, PROTECTED_NEAR_M)
     oz_hits = idx[LAYER].all_many(lons, lats)

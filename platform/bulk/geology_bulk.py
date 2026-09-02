@@ -83,6 +83,11 @@ def lithology_text(description: str | None, limit: int = 140) -> str | None:
     if not clauses:
         return None
     pick = next((c for c in clauses if any(k in c.lower() for k in _KEYWORDS)), clauses[0])
+    # A sheet's aside before the rock — 'The nonstippled areas, are "dominantly
+    # clay and mud ...' — reads as the rock from the quote on.
+    m = re.match(r"^(?:the|these|this|those)\b[^\"]{0,60}?\b(?:are|is)\b[,\s]*\"?\s*(.+)$", pick, re.I)
+    if m:
+        pick = m.group(1).strip().rstrip('"')
     if len(pick) > limit:
         pick = pick[:limit].rsplit(" ", 1)[0].rstrip(",") + "…"
     return pick[:1].upper() + pick[1:]

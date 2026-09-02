@@ -18,6 +18,7 @@ were invented during AI-assisted planning — treat anything flagged
 - **MRLC National Land Cover Database (NLCD 2021)** — 30 m land-cover raster served by MRLC's geoserver WCS (www.mrlc.gov/geoserver), public domain; `landcover_bulk` pulls each county's box and reads a parcel-sized window per centroid.
 - **USGS National Structures Dataset** — hospitals, fire/EMS stations, schools and cemeteries as points from The National Map's structures service (carto.nationalmap.gov), public domain; `build_structures` pulls Texas, `services_bulk` stamps the nearest per parcel. A compiled list, not a verification.
 - **USACE National Inventory of Dams** — the national CSV (nid.sec.usace.army.mil/api/nation/csv), public domain; `build_dams` keeps Texas's 7,421 dams as points with hazard class, height, storage and condition; `services_bulk` stamps a dam within 2 km. A point, not an inundation map.
+- **U.S. Wind Turbine Database** (USGS/LBNL/AWEA, eersc.usgs.gov/api/uswtdb) — every Texas turbine with its project, year, MW and hub height, public domain; `build_wind` pulls it, `services_bulk` stamps the nearest within 5 km and the count.
 - **OpenStreetMap** — highway=motorway_junction nodes (freeway exits) via Overpass, © OpenStreetMap contributors, ODbL 1.0; `build_interchanges` keeps Texas's 11,153 as points, `highway_bulk` stamps the nearest per parcel. Every sentence rendered from it carries the attribution.
 - **Texas GLO (Energy Resources)** — oil & gas + mineral leases. ArcGIS REST,
   **no key**. *(per-parcel connector: `landingest.GloMineralConnector`; bulk layer

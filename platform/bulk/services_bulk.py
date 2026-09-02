@@ -20,6 +20,9 @@ parcel, straight-line metres to:
     parcel.dam_hazard / parcel.dam_storage_af   within DAM_M, with its hazard class
                                                 (what is downstream, not its
                                                 condition) and NID storage
+    parcel.wind_project / parcel.wind_project_m the nearest wind turbine within
+    parcel.wind_project_mw / parcel.turbines_5km WIND_M (USWTDB): its project, the
+                                                project's MW, turbines within 5 km
 Straight-line miles are not drive time or a response time, and a point on a
 compiled list is not a verified emergency room — the sentence says so.
 """
@@ -33,22 +36,26 @@ from environment_bulk import Points                                # noqa: E402
 from build_facilities import FACILITIES                            # noqa: E402
 
 MI = 1609.344
-HOSPITAL_FAR_M, FIRE_FAR_M, SCHOOL_FAR_M, CEMETERY_M, DAM_M = 100 * MI, 50 * MI, 50 * MI, 500.0, 2000.0
-RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M, "dam": DAM_M}
-KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery", "dam": "dam"}
-EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storage_af"}}   # props carried beside the name
+HOSPITAL_FAR_M, FIRE_FAR_M, SCHOOL_FAR_M, CEMETERY_M, DAM_M, WIND_M = 100 * MI, 50 * MI, 50 * MI, 500.0, 2000.0, 5000.0
+RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M, "dam": DAM_M,
+          "turbine": WIND_M}
+KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery", "dam": "dam",
+       "turbine": "wind_project"}
+EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storage_af"},       # props carried beside the name
+         "turbine": {"PROJECT_MW": "parcel.wind_project_mw"}}
+COUNT = {"turbine": (WIND_M, "parcel.turbines_5km")}                  # a count within the radius, where one is a fact
 FIELDS = (tuple(f"parcel.{k}{s}" for k in KEY.values() for s in ("", "_m"))
-          + tuple(v for ex in EXTRA.values() for v in ex.values()))
-LAYERS = ("structures.geojson", "dams.geojson")
+          + tuple(v for ex in EXTRA.values() for v in ex.values()) + tuple(v[1] for v in COUNT.values()))
+LAYERS = {"structures.geojson": "build_structures", "dams.geojson": "build_dams", "wind_turbines.geojson": "build_wind"}
 
 
 def load_points() -> dict:
     """{KIND: [point features]} from the structures and dams layers."""
     by_kind: dict = {}
-    for name in LAYERS:
+    for name, builder in LAYERS.items():
         p = os.path.join(FACILITIES, name)
         if not os.path.exists(p):
-            raise SystemExit(f"{p} missing — run build_{'structures' if name.startswith('structures') else 'dams'}.py first")
+            raise SystemExit(f"{p} missing — run {builder}.py first")
         with open(p, encoding="utf-8") as fh:
             for f in json.load(fh).get("features", []):
                 by_kind.setdefault((f.get("properties") or {}).get("KIND"), []).append(f)
@@ -74,7 +81,8 @@ def run(path: str, points: dict, dry: bool = False) -> dict:
             if x is not None and bb[0] - pad <= x <= bb[2] + pad and bb[1] - pad <= y <= bb[3] + pad:
                 out.append(f)
         return out
-    hits = {kind: Points(near(kind), lat0).query(lons, lats, RADIUS[kind]) for kind in KEY}
+    hits = {kind: Points(near(kind), lat0).query(lons, lats, RADIUS[kind], count_within=COUNT.get(kind, (None,))[0])
+            for kind in KEY}
     n: dict = {k: 0 for k in KEY}
     med: dict = {}
     for i, rec in enumerate(recs):
@@ -84,8 +92,10 @@ def run(path: str, points: dict, dry: bool = False) -> dict:
             h = hits[kind][i]
             if h is None or h[0] is None:            # Points.query says (None, None, count) past the radius
                 continue
-            d, props, _cnt = h
+            d, props, cnt = h
             rec[f"parcel.{key}_m"] = round(d, 1)
+            if kind in COUNT and cnt:
+                rec[COUNT[kind][1]] = int(cnt)
             rec[f"parcel.{key}"] = props.get("NAME") or (f"unnamed {kind}" if kind != "fire" else "fire/EMS station")
             for prop, field in EXTRA.get(kind, {}).items():
                 if props.get(prop) is not None:
@@ -122,7 +132,7 @@ def main() -> None:
         s, m = r["stamped"], r["median_m"]
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  hospital {s['hospital']:9,d} (median {m.get('hospital', 0) / MI:5.1f} mi)  "
               f"fire {s['fire']:9,d} ({m.get('fire', 0) / MI:4.1f} mi)  school {s['school']:9,d} ({m.get('school', 0) / MI:4.1f} mi)  "
-              f"cemetery within 500 m {s['cemetery']:7,d}  dam within 2 km {s['dam']:7,d}  "
+              f"cemetery within 500 m {s['cemetery']:7,d}  dam within 2 km {s['dam']:7,d}  turbine within 5 km {s['turbine']:7,d}  "
               f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 

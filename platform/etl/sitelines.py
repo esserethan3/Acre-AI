@@ -469,7 +469,8 @@ def power_line(r: dict) -> str | None:
     sub = _num(r.get("parcel.substation_m"))
     util, kind = r.get("parcel.electric_utility"), r.get("parcel.electric_utility_type")
     grid = not (hv_m is None and any_m is None and sub is None)
-    if not grid and util is None:
+    wm = _num(r.get("parcel.wind_project_m"))
+    if not grid and util is None and wm is None:
         return None
     bits = []
     if util is not None:
@@ -489,6 +490,12 @@ def power_line(r: dict) -> str | None:
             s += f" · substation {sub / MI:,.1f} mi"
         bits.append(s)
     tail = " — proximity, not hosting capacity" if grid else " — a service territory, not a rate or a capacity"
+    if wm is not None:
+        mw = _num(r.get("parcel.wind_project_mw"))
+        n = _num(r.get("parcel.turbines_5km"))
+        bits.append(f"{r.get('parcel.wind_project') or 'a wind project'}" + (f" ({mw:,.0f} MW)" if mw else "")
+                    + f" {wm / MI:,.1f} mi" + (f", {n:,.0f} turbines within 5 km" if n and n > 1 else "")
+                    + " — USWTDB; a neighbour's turbines, not a lease offer")
     return " · ".join(bits) + tail
 
 
@@ -607,6 +614,7 @@ SITE_FIELDS = (
     "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
     "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",
     "parcel.dam", "parcel.dam_m", "parcel.dam_hazard", "parcel.dam_storage_af",
+    "parcel.wind_project", "parcel.wind_project_m", "parcel.wind_project_mw", "parcel.turbines_5km",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",

@@ -41,7 +41,8 @@ value lands early, network-heavy last:
     grid      HIFLD transmission and substations — only where grid_bulk has
               not already run (the 109 play counties carry it)
     facilities rail, airport and military distance/membership (local layers)
-    services  nearest hospital, fire/EMS station, school; a cemetery within 500 m, a dam within 2 km (local layers)
+    services  nearest hospital, fire/EMS station, school; a cemetery within 500 m, a dam within 2 km,
+              a wind turbine within 5 km (local layers)
     environment TCEQ registries — nearest listed remediation/waste/contamination
               site, petroleum tanks, wastewater outfall, water-right point
     wells     TWDB drillers' reports — supply-well count, median depth, on-site

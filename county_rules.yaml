@@ -8005,6 +8005,28 @@ counties:
         governed by those orders, not by the figures above. The Kaufman-TRWD
         entry in the blocked ledger is the precedent: river-authority OSSF
         orders are consistently the hardest documents to reach.
+
+        PARTLY ANSWERED 2026-09-02, while encoding Trinity County, which is
+        carved by the same TRA designation. The Trinity River Authority's ORDER
+        is still not published, but its Lake Livingston OSSF Application (2024)
+        and OSSF Affidavit (2023) were read and neither carries a lot-area
+        minimum, a setback or a density rule. Two river-authority reads have now
+        returned the state floor unchanged — the Brazos River Authority's Possum
+        Kingdom rules, read for Palo Pinto, are an express jurisdiction statement
+        pointing at ch. 285 and nothing more.
+
+        WHAT THE TRA AFFIDAVIT DOES CARRY IS A CONVEYANCE RESTRICTION, and it
+        bears directly on a splitting play inside the Lake Livingston band: "Two
+        or more tracts of land: This OSSF is located on two or more separate legal
+        tracts of land and the tracts CANNOT BE SOLD SEPARATELY. Said system being
+        on lots ____ shall BIND THESE LOTS AS ONE UNIT not to be sold or
+        transferred individually." A septic system spanning two lots permanently
+        merges them for conveyance. The affidavit also requires a continuous
+        maintenance contract filed with the TRA within 30 days of any transfer.
+        sources/districts/trinity-river-authority-lake-livingston-ossf-affidavit-2023.pdf
+        sha256 5c8320d499bb63ec6fb081a9595aeb71ccb0add185702234a8480238708e2ca7
+
+        San Jacinto RA's Lake Conroe band remains entirely unread.
       - >
         BLUEBONNET GCD READ 2026-09-01 — NO EFFECT ON THIS COUNTY'S FLOOR. This
         entry previously named the unread district as Walker's highest-value
@@ -11030,6 +11052,37 @@ counties:
         than 5 (5.0) acres" — which does not soften the two-acre floor, since a
         lot above five acres already clears it. Tenth county touched by the TWDB
         Model Rules index.
+      - >
+        LAKE LIVINGSTON IS NOT THE COUNTY'S TO REGULATE FOR SEPTIC — added
+        2026-09-02 while encoding Trinity County, which is carved by the same
+        designation. The TCEQ register lists TRINITY RIVER AUTHORITY AUTHORIZED
+        AGENT for "Lake Livingston, its islands, + w/in 2,000 ft of 131-ft msl"
+        alongside POLK COUNTY AUTHORIZED AGENT for the unincorporated county. Lake
+        Livingston's largest shoreline is in Polk, so this is a materially bigger
+        carve-out here than in Trinity, San Jacinto or Walker.
+
+        THE TRA PUBLISHES NO ACREAGE. Its order is not on the web, but its Lake
+        Livingston OSSF Application (2024) and OSSF Affidavit (2023) were read and
+        neither sets a lot-area minimum, a setback or a density rule. Two
+        river-authority reads have now returned the state floor unchanged, the
+        other being the Brazos River Authority's Possum Kingdom rules. So nothing
+        here displaces Polk's own two acres — but the county's figure comes from
+        the county's subdivision regulations, and inside the TRA band it is the
+        TRA that permits the septic, which is a seam no document read addresses.
+
+        WHAT THE AFFIDAVIT DOES CARRY BEARS DIRECTLY ON A SPLITTING PLAY: "Two or
+        more tracts of land: This OSSF is located on two or more separate legal
+        tracts of land and the tracts CANNOT BE SOLD SEPARATELY. Said system being
+        on lots ____ shall BIND THESE LOTS AS ONE UNIT not to be sold or
+        transferred individually." A septic system spanning two lots permanently
+        merges them for conveyance. The affidavit also requires a continuous
+        maintenance contract filed with the TRA within 30 days of any transfer,
+        renewal or change of provider.
+
+        On a lake county whose leads cluster near the water, that is a title
+        question to run before assuming a platted lakeside lot can be sold alone.
+        sources/districts/trinity-river-authority-lake-livingston-ossf-affidavit-2023.pdf
+        sha256 5c8320d499bb63ec6fb081a9595aeb71ccb0add185702234a8480238708e2ca7
 
   completeness:
     pct_verified: 80
@@ -15568,6 +15621,262 @@ counties:
 
         THE ONE QUESTION, low priority: have the San Patricio County Subdivision
         Rules been amended since 2006, and what is their executed effective date?
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
+# ----------------------------------------------------------------- TRINITY ----
+# 327 leads. The OSSF order was READ IN FULL and lists exactly one stricter
+# rule — a maintenance contract, not an acreage. Second county here to publish
+# the TCEQ approval alongside the order.
+- fips: "48455"
+  name: Trinity
+  trerc_region: 10
+  primary_aquifers: ["Gulf Coast", "Carrizo-Wilcox"]
+  etj_cities: [Groveton, Trinity, "Trinity Rural"]
+
+  # Trinity County Order regulating on-site sewage facilities, adopted
+  # 2007-11-13, approved by the TCEQ Executive Director April 2008, County Clerk
+  # certified January 2009 — served by the county together with that approval.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/3899/docs/Environmental/Preamble.%202008.Order%20Adopting%20Rules.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), and the county order was read end to end rather
+            than left as an open question.
+
+            Section XI, AMENDMENT, is the heading under which a county lists what
+            it adds to the Commission's rules. Trinity lists exactly one item, and
+            it is about maintenance rather than land: "(A) In order to provide
+            greater public health and safety protection, Trinity County shall
+            require the maintenance for all OSSF's identified in 285.91(12) to be
+            performed by a registered maintenance company FOR A PERIOD OF TWO
+            YEARS from the installation date", with an exception letting the owner
+            of an aerobic system for a single-family residence self-maintain after
+            those two years on manufacturer or installer training, reporting to
+            the permitting authority "every four months".
+
+            There is no acreage anywhere in the eight pages — not in Section XI,
+            not in the incorporation-by-reference section, not in the preamble.
+            This is the Jackson position rather than the Howard one: the order was
+            read and it does not raise the floor, so the exposure that Harrison,
+            Howard and Kimble carry is closed here.
+
+            Gross: no net-measurement language appears in the order.
+
+            Archived: sources/trinity/tceq-order-approving-trinity-county-ossf-order-adopted-2007-11-13-approved-2008-04.pdf
+            sha256 be9be78ce6e4f47b1ad5ba263a4f4fd8d5387aff5ee0695d36c2c773d272ac7c
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/3899/docs/Environmental/Preamble.%202008.Order%20Adopting%20Rules.pdf"
+          as_of: "2026-09-02"
+          note: >
+            285.4(a)(1)(A), on the same reading: the county's single stricter rule
+            concerns maintenance, and the order sets no lot-area figure for either
+            water source.
+
+  platting:
+    regulations_url: "https://newtools.cira.state.tx.us/page/trinity.InfoEnvironmentalSepticRegulations"
+    document_title: "Order Adopting Rules of Trinity County, Texas for On-Site Sewage Facilities (adopted 2007-11-13), served with the TCEQ Executive Director's approval order (issued April 2008) and the County Clerk's certified copy stamp (January 2009)"
+    authority_statute: "Tex. Health & Safety Code chs. 341, 366, 366.031; Tex. Water Code chs. 5, 26, 5.102; 30 TAC ch. 285, 285.91(12)"
+    notes:
+      - >
+        THE SECOND COUNTY IN THIS FILE TO PUBLISH THE TCEQ APPROVAL WITH THE
+        ORDER, after Titus. 30 TAC 285.10 makes only a TCEQ-approved authorized
+        agent capable of holding an OSSF order, and most entries here have to take
+        the register's word for it. Trinity serves the approval itself, and its
+        findings of fact walk the chain: the county drafted a proposed amendment;
+        published notice on 2007-10-25 of a public meeting; held that meeting on
+        2007-11-13; adopted the order the same day; and submitted certified copies
+        of both the minutes and the order. Finding 7 records that "the order is at
+        least equivalent to the standards of the Texas Commission on Environmental
+        Quality."
+
+        And the same operative sentence Titus carries: "ANY AMENDMENTS TO THE
+        TRINITY COUNTY ORDER MUST BE APPROVED BY THE TEXAS COMMISSION ON
+        ENVIRONMENTAL QUALITY."
+
+        That matters differently here than it does in Titus. There it means the
+        county's stricter acre cannot be relaxed by a county vote; here it means
+        the ABSENCE of a stricter acre cannot be cured by one either. A Trinity
+        Commissioners Court that wanted to raise the lot minimum would have to go
+        back to the Commission, which is a slower and more visible path than a
+        vote in open court.
+      - >
+        THE TEN-ACRE OSSF EXEMPTION SURVIVES, and the county's own fee schedule
+        proves it operationally rather than by silence. From the Environmental /
+        Septic page: "Affidavit (AEROBIC OR 10 ACRE EXEMPTION): $25.00 per
+        affidavit."
+
+        A county that had abolished the exemption would have no reason to charge
+        for filing an affidavit claiming it. Trinity therefore joins Jackson and
+        Brazoria on the keeping side of a line that seventeen counties in this
+        file have crossed.
+
+        The rest of the published fee schedule, for the pro forma: residential
+        standard permit $325.00; residential multi-family permit $325.00;
+        commercial/business permit $450.00; each additional RV at a business site
+        $50.00; maintenance reports and contracts $5.00 each. Entities serving
+        alcohol or food file monthly reports and take BOD and TSS tests every six
+        months.
+      - >
+        LAKE LIVINGSTON IS CARVED OUT OF THE COUNTY'S JURISDICTION AND HANDED TO
+        THE TRINITY RIVER AUTHORITY — a four-county overlay, two of whose counties
+        are already encoded here. The TCEQ register records TRINITY RIVER
+        AUTHORITY AUTHORIZED AGENT for "Lake Livingston, its islands, + w/in 2,000
+        ft of 131-ft msl", and Trinity County's own designation as agent for the
+        "unincorporated County, EXCEPT the area around Lake Livingston - see
+        Trinity River Authority."
+
+        Lake Livingston touches Trinity, Polk, San Jacinto and Walker. POLK AND
+        WALKER ARE ALREADY ENCODED IN THIS FILE, so the carve-out reaches entries
+        written before it was noticed. It is the same shape as the Brazos River
+        Authority's Possum Kingdom zone, read earlier today for Palo Pinto and
+        found to set no acreage.
+
+        THE TRA SETS NO ACREAGE EITHER, so far as it publishes. Its Lake
+        Livingston OSSF application (2024) and its OSSF Affidavit (2023) were both
+        read; neither carries a lot-area minimum, a setback or a density rule, and
+        the TRA's own OSSF order is not published. What the affidavit DOES carry is
+        a restriction worth knowing:
+
+          "TWO OR MORE TRACTS OF LAND: This OSSF is located on two or more
+           separate legal tracts of land and the tracts CANNOT BE SOLD SEPARATELY.
+           Said system being on lots ____ shall BIND THESE LOTS AS ONE UNIT not to
+           be sold or transferred individually."
+
+        So inside the Lake Livingston zone, a septic system that spans two lots
+        permanently merges them for conveyance purposes. That is a one-way
+        restriction on future division recorded against the land, and it is
+        exactly the kind of thing a buyer assembling or splitting lakeside lots
+        needs to check before assuming a platted lot can be sold alone.
+
+        The affidavit also requires a continuous maintenance contract with an
+        approved provider, filed with the TRA within 30 days of any transfer, any
+        renewal, or any change of provider — a transfer-triggered obligation the
+        county's own order does not impose outside the lake zone.
+
+        Archived: sources/districts/trinity-river-authority-lake-livingston-ossf-affidavit-2023.pdf
+        sha256 5c8320d499bb63ec6fb081a9595aeb71ccb0add185702234a8480238708e2ca7
+        and sources/districts/trinity-river-authority-lake-livingston-ossf-application-2024.pdf
+        sha256 892f0b5d5db7f5863555b84bcb0e411e78f842c683831e524d508f312945f3fe
+      - >
+        THE MAINTENANCE RULE IS THE MIDDLE POSITION OF THREE COLLECTED TODAY, and
+        the three together now bracket the range. Trinity requires a registered
+        maintenance company for two years and then lets the owner self-maintain on
+        training with four-monthly reports. FAYETTE bars homeowner maintenance
+        outright, grandfathering only owners certified before adoption. MATAGORDA
+        goes further still and bars homeowner INSTALLATION as well, requiring an
+        approved maintenance company for testing and reporting "regardless of
+        population". JACKSON is the loosest, permitting do-it-yourself
+        installation except for aerobic systems.
+
+        For a holding-cost model the spread is real: two years of contract in
+        Trinity, perpetual contract in Fayette and Matagorda, none required in
+        Jackson after the state's initial period. Trinity's four-monthly
+        self-reporting obligation is the administrative cost that replaces the
+        contract.
+      - >
+        THE COUNTY IS AGENT FOR THE UNINCORPORATED COUNTY ONLY, and the register
+        spells the exclusion out rather than leaving it implied — "unincorporated
+        County, except the area around Lake Livingston". Groveton and Trinity are
+        outside the county's OSSF jurisdiction; so is the lake zone. Every parcel
+        this platform screens is unincorporated, but not every one is outside the
+        lake zone, which is why the TRA note above matters for scoring rather than
+        only for completeness.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NO SUBDIVISION REGULATIONS WERE FOUND, AND THIS IS NOW THE ONLY WAY THE
+        FLOOR COULD RISE. The county's site navigation is complete — County
+        Offices, District Courts, Sheriff with five sub-pages, Financial
+        Transparency, Elections, Environment/Septic, 911 Addressing — with no
+        Subdivision, Platting, Permits, Development, Road & Bridge or Ordinances
+        page. Seven candidate ezTask page names each return 403, which is how that
+        CMS reports a page that does not exist. The County Clerk page publishes a
+        fee sheet, assumed-name and brand forms, birth and death record requests
+        and minor-account forms, and nothing about plats.
+
+        THE SHAPE OF THE EXPOSURE IS THE INVERSE OF THE USUAL ONE. In Harrison,
+        Howard, Kimble and San Patricio the subdivision rules were read and the
+        OSSF order was missing. Here the OSSF ORDER WAS READ IN FULL and the
+        subdivision regulations are missing. Since Parker's one-acre floor lives
+        in its subdivision regulations rather than its septic order — the caution
+        the queue document leads with — that is a live gap, not a formality.
+
+        THE ONE QUESTION: does Trinity County have ch. 232 subdivision
+        regulations, and if so do they set a lot-area minimum above 30 TAC 285.4?
+        The septic program is administered from the County Judge's office,
+        (936) 642-1746, which is the likeliest single place to ask.
+      - >
+        THE TRINITY RIVER AUTHORITY'S OWN OSSF ORDER WAS NOT LOCATED. The TRA
+        publishes an application, an affidavit and an interactive OSSF Jurisdiction
+        Zone map, but not the order itself. Its published documents set no
+        acreage, and a river authority acting as a TCEQ authorized agent
+        administers ch. 285 rather than displacing it — the Brazos River Authority
+        read earlier today is the precedent, and its rules turned out to be a
+        jurisdiction statement with no lot minimum.
+
+        Ranked material because the lake zone is a bounded share of the county and
+        because two independent river-authority reads have now returned the state
+        floor unchanged.
+
+        THE ONE QUESTION: does the Trinity River Authority's OSSF order for the
+        Lake Livingston Regulated Area set a lot-area minimum above 30 TAC 285.4,
+        and does the same order govern the Polk, San Jacinto and Walker County
+        shorelines?
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY IN ANY PRACTICAL SENSE — the
+        overlay reports no district on 24,254 of Trinity's parcels, with eight in
+        Lower Trinity GCD and one in Pineywoods GCD along the boundaries. The
+        aquifer picture is thin for a Pineywoods county: the Gulf Coast under
+        10,437 parcels, the Carrizo-Wilcox under 967, and NOTHING MAPPED under
+        12,859 — a majority of the county.
+
+        That combination is worth naming because it is the opposite of what a
+        buyer would assume in East Texas. There is no district collecting well
+        data, no district permitting regime, and no mapped aquifer under most
+        parcels, so a Trinity lead's well assumption rests on driller's reports
+        and neighbours rather than on any regulatory record.
+
+        THE ONE QUESTION, for diligence rather than scoring: what do TWDB
+        submitted driller's reports show for well depth and yield in the target
+        precincts?
+      - >
+        A NOTE ON THE DOCUMENT'S CONDITION. The order is a scan of a scan — the
+        county's copy of the TCEQ file copy, carrying both the Commission's
+        issuance stamp and the County Clerk's certification — with no text layer,
+        read by OCR at 200 dpi. The OCR is poor in the usual way for stamped legal
+        scans: "rules" renders as "ruies", "maintenance" as "maimenance",
+        "corresponding" as "corresponcing", "Section XIII" as "Section XU", and
+        the signature and date blocks dissolve.
+
+        The two facts this entry turns on both survive cleanly: the Section XI
+        heading with its single lettered item (A), and the absence of any acreage
+        figure across all eight pages, which was checked by sweeping the OCR for
+        "acre", "minimum", "285.4" and "stringent". The adoption date 2007-11-13
+        is taken from the TCEQ findings of fact, which OCR without ambiguity,
+        rather than from the execution block.
     ready_to_score: true
     verified_on: "2026-09-02"
 

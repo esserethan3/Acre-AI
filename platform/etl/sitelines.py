@@ -355,6 +355,35 @@ def _nfip() -> dict:
     return _NFIP
 
 
+_DISASTERS: dict | None = None
+DISASTERS_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "facilities", "disasters.json")
+
+
+def _disasters() -> dict:
+    """county -> {total, by_type, last_year} from build_disasters.py; {} unbuilt."""
+    global _DISASTERS
+    if _DISASTERS is None:
+        try:
+            with open(DISASTERS_TABLE, encoding="utf-8") as fh:
+                _DISASTERS = {k.lower(): v for k, v in (json.load(fh).get("counties") or {}).items()}
+        except (OSError, ValueError):
+            _DISASTERS = {}
+    return _DISASTERS
+
+
+def disasters_clause(r: dict) -> str | None:
+    """The county's federal disaster declarations since 2015 (OpenFEMA): what
+    Washington declared for the county, said as a county count."""
+    c = r.get("parcel.county")
+    d = _disasters().get(str(c).lower()) if c else None
+    if not d or not d.get("total"):
+        return None
+    kinds = ", ".join(f"{k.lower()} {n}" for k, n in sorted(d["by_type"].items(), key=lambda kv: -kv[1]))
+    last = f", last {d['last_year']}" if d.get("last_year") else ""
+    return (f"federal disaster declarations for the county since 2015: {d['total']} ({kinds}{last}) — OpenFEMA; "
+            "a county count, and the 2021 ice storm reached every county")
+
+
 def nfip_clause(r: dict) -> str | None:
     """The tract's NFIP claim history (OpenFEMA): the empirical complement to
     the flood map, said as a tract count and never as this parcel's."""
@@ -380,9 +409,9 @@ def floodzones_line(r: dict) -> str | None:
     """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
     share the flood row already carries. A floodway share is ground that
     cannot be filled; a 0.2% share is where a lender asks for insurance."""
-    nfip = nfip_clause(r)
+    extra = " · ".join(x for x in (nfip_clause(r), disasters_clause(r)) if x)
     if r.get("parcel.flood_zones_checked") is None:
-        return nfip or None
+        return extra or None
     fw = _num(r.get("parcel.floodway_fraction")) or 0.0
     f5 = _num(r.get("parcel.flood_500yr_fraction")) or 0.0
     ve = _num(r.get("parcel.flood_ve_fraction")) or 0.0
@@ -395,7 +424,7 @@ def floodzones_line(r: dict) -> str | None:
         bits.append(f"0.2% annual chance zone on {f5 * 100:.0f}% — insurance and freeboard, not a building ban")
     if not bits:
         bits.append("no floodway, velocity or 0.2% zone on the parcel")
-    return (" · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area") + (f" · {nfip}" if nfip else "")
+    return (" · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area") + (f" · {extra}" if extra else "")
 
 def project_line(r: dict) -> str | None:
     m = _num(r.get("parcel.txdot_project_m"))

@@ -19014,6 +19014,154 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Willacy County — 1995 rules that restate the state floors as county floors,
+# with a family-partition class that cannot go below half an acre without
+# public water and sewer, and a five-acre line under both the agricultural
+# carve-out and the residential presumption. No groundwater district; the
+# County Waste Water Order the rules incorporate is not published.
+- fips: "48489"
+  name: Willacy
+  trerc_region: 26
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Raymondville, Lyford, San Perlita]
+
+  # Willacy County Subdivision Regulations, As Amended & Restated July 1995,
+  # revised rules approved by Commissioners Court 2005-05-13 (49-page recorded
+  # scan, OCR'd); Willacy County Subdivision Plat Checklists (17 pp, text,
+  # Division A/B/C and Model Rules checklists); OSSF new-construction and
+  # modification application (5 pp).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.willacy.gov/upload/page/6539/docs/Building%20Inspector/14%20WILLALCY%20COUNTY%20SUBDIVISION%20RULES%20%20REGULATIONS%20REVISED%201996.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Regulations Section 9.5, Sewer Facilities: "Subdivisions
+            not serviced by a Potable Water Supplier that utilize water supply
+            wells and subsurface absorptive-type methods for sewage disposal,
+            shall show on the Final Plat: 9.5.4.1 The approved well location
+            and a one hundred fifty (150) foot radius sanitary zone around the
+            well within which no absorptive type disposal system may be
+            constructed. 9.5.4.2 EACH LOT IN SUCH A PLATTED OR UNPLATTED
+            SUBDIVISION SHALL CONTAIN AN AREA NOT LESS THAN THE GREATER OF ONE
+            ACRE (43,560 SQUARE FEET) or the area required by standards adopted
+            by the Commission."
+
+            The 30 TAC 285.4(a)(1)(B) acre, adopted as the county's own with a
+            ratchet — "the greater of one acre... or the area required by
+            standards adopted by the Commission" — so a future state increase
+            would bind without a county amendment. "Platted or unplatted"
+            reaches metes-and-bounds divisions. Section 9.5.1 puts the County
+            Waste Water Order above it: "All Subdividers shall, at a minimum,
+            comply with the provisions of the County Waste Water Order, Tex.
+            Health & Safety Code Ch. 366, and any regulations promulgated
+            thereunder, including, but not limited to 30 TAC Ch. 285." That
+            order — defined in Section 3 as "The waste water order officially
+            adopted by the County... on [blank], as amended", the date left
+            unfilled in the recorded text — is not published.
+
+            Gross: 9.5.4.2 states the acre with no exclusion. The county's
+            plat checklist asks for "Net Area (gross area less easements) of
+            lots to the nearest 1/100 of an acre" as a display item, and the
+            half-acre on the public-water row is written "(net)"; the acre is
+            not, and is encoded as written.
+
+            Archived: sources/willacy/subdivision-regulations-amended-restated-1995-07-scan.pdf
+            sha256 fee7b01494d24727d070788a35a5a006748d38ca5a5f1c51a12c12224dd69bd5
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.willacy.gov/upload/page/6539/docs/Building%20Inspector/14%20WILLALCY%20COUNTY%20SUBDIVISION%20RULES%20%20REGULATIONS%20REVISED%201996.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 9.5.3: "Subdivisions served by a Potable Water Supplier
+            but utilizing individual subsurface absorptive-type methods for
+            sewage disposal ('Septic Tanks') shall provide for individual Lots
+            having a surface area which is the greater of ONE-HALF ACRE
+            (21,780 (NET) SQUARE FEET), or the area standards adopted by the
+            Commission." The 285.4(a)(1)(A) half-acre with the same ratchet,
+            and the one place the rules say "net" of a lot minimum. Read with
+            the checklist's "Net Area (gross area less easements)", the
+            half-acre is measured after easements come out.
+
+            Section 9.5.2 sends a subdivision on city water AND sewer to the
+            city's minimum lot. Section 4.2's family-gift partition: "No
+            portion of the entire tract of land may be divided into any
+            Tract(s) that is less than 21,780 square feet, unless all portions
+            of the property divided are served by an approved public water
+            supply system and connected to a municipal or other sanitary Sewer
+            system", in which case 7,000 square feet, fifty feet of dedicated
+            street frontage, one residence per lot, and compliance with 9.4
+            and 9.5 — so a family lot on septic cannot fall below the
+            half-acre either.
+
+  platting:
+    regulations_url: "https://www.willacy.gov/page/willacy.Permits"
+    document_title: "Willacy County Subdivision Regulations, As Amended & Restated July 1995 (revised rules approved by Commissioners Court 2005-05-13); Willacy County Subdivision Plat Checklists (Divisions A, B, C and Model Rules); OSSF new-construction and modification application"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.021-232.043; Tex. Water Code 16.343; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        A BORDER-COUNTY RULEBOOK BUILT ON WATER CODE 16.343. The definitions
+        carry "MINIMUM STATE STANDARDS: The minimum standards set out for (A)
+        Drinking Water by or under Tex. Water Code § 16.343; (B) adequate
+        Sewer Facilities...", and the plat checklists split every subdivision
+        into Division A, Division B ("Residential lots less than ten (10)
+        acres" — bilingual description of water, sewer and roads, engineer's
+        documents, TWDB water quantity and quality) and Division C
+        ("Residential lots less than (5) five acres", the same list) with a
+        separate Model Rules checklist for any division creating "two (2) or
+        more lots of five (5) acres or less intended for residential purposes"
+        and an alternate-criteria track for land subdivided before
+        1989-09-01. Five acres is also the line under Section 4.3's
+        agricultural carve-out — "No portion of the entire tract of land may
+        be divided into any Tract(s) that is five (5) acres or smaller",
+        agricultural uses by SIC code 01-09 only — and under Section 3.40's
+        residential presumption ("A Lot is presumed to be intended for
+        residential use if the Lot is five (5) acres or less"; four or more
+        such lots make a Residential Subdivision). Section 9.5's groundwater
+        clause requires "a groundwater availability study which shall include
+        comments regarding the long term (30 years) quantity and quality".
+
+        Archived: sources/willacy/subdivision-plat-checklists.pdf
+        sha256 46f301be8817a5aa9e886dc61571b20af4a6856d7c807c098dd45a3ab5aab1f2
+      - >
+        THE DATES. The recorded text is titled "As Amended & Restated, July
+        1995"; the county's page calls it "Subdivision Rules and Regulations
+        Revised 1996"; and the bound minutes of 2005-05-13 record the
+        Commissioners Court vote "IN REGARD TO APPROVAL — REVISED SUBDIVISION
+        RULES AND REGULATIONS... Motion was declared Carried" (Commissioners
+        Tamez, McGee, Serrato and Garcia). The rules therefore date from the
+        1995 restatement as revised through 2005, and the checklists and OSSF
+        form are the live administrative layer. Thirty-one years old and still
+        the county's only subdivision instrument. No groundwater district
+        covers the county (12,112 of 12,131 parcels in none; a Kenedy County
+        GCD sliver of 19).
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "The County Waste Water Order that Section 9.5.1 incorporates is not published and its adoption date is blank in the recorded rules; the rules' own one-acre and half-acre floors are ratcheted to 'the greater of' the county figure or the Commission's, so an order above them is possible and unread"
+      - "Whether the 2005 revision changed Section 9.5's figures from the 1995 text — the recorded scan is the 1995 restatement with the 2005 approval minutes bound in front"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

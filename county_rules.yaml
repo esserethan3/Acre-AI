@@ -22077,6 +22077,111 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# MASON COUNTY (FIPS 48319) — FIVE acres per lot with individual water wells;
+# lots under five acres must be on a public water system (state half-acre).
+# ---------------------------------------------------------------------------
+- fips: "48319"
+  name: Mason
+  trerc_region: 7
+  primary_aquifers: ["Edwards-Trinity"]   # 848 of 8,398 parcels; the Hickory is the working aquifer but is not in the parcel layer
+  etj_cities: [Mason]
+
+  # Mason County Subdivision Regulations, "Approved and Accepted by Mason
+  # County Commissioners Court Date: 11-14-2022 (updated to reflect language
+  # in LGC 232, per 88th LS)"; posted as "SUBDIVISION REGULATIONS 1-8-24.pdf"
+  # (61-page scan OCR'd at 110 dpi).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.mason.tx.us/upload/page/11189/docs/SUBDIVISION%20REGULATIONS%201-8-24.pdf"
+          as_of: "2026-09-02"
+          note: >
+            §2.8 Housing density: "c. Lot sizes are established as follows:
+            Minimum of 5 acres per lot with individual water wells. d. Lots
+            less than 5 acres require a public water system." Paragraphs
+            (a) and (b) carry the Tyler/Archer template's TCEQ-density
+            compliance statement; (c) and (d) are Mason's own — the
+            Hamilton/Schleicher cliff, written as a water-source rule
+            rather than an OSSF rule. Every platted lot also needs "a
+            minimum of two-hundred (200') feet of lot frontage" (§3.1(a)),
+            a 50-foot setback from a public road and 25 feet from other lot
+            lines. The county is the OSSF authorized agent for the entire
+            county (OARS); its order is not posted and cannot lower the
+            county's five acres.
+
+            Gross: "5 acres per lot" with no net, usable or
+            exclusive-of-easements term anywhere in the regulations.
+
+            Archived: sources/mason/subdivision-regulations-approved-2022-11-14-scan.pdf
+            sha256 9e9b30448d2aeec2b73209be0227d87ddcc2a4c6615ff38e9d237d75befa3625
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.mason.tx.us/upload/page/11189/docs/SUBDIVISION%20REGULATIONS%201-8-24.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, because the regulations
+            set no figure for a lot on a public water system — §2.8(d) only
+            requires that "Lots less than 5 acres require a public water
+            system", and the OCR'd text was swept for "acre", "lot size" and
+            "minimum lot" with no other lot figure. The 200-foot frontage
+            (§3.1(a)) binds every lot regardless of water source, and a
+            subdivision without a centralized water system must provide
+            5,000 gallons of fire storage.
+
+  platting:
+    regulations_url: "https://www.co.mason.tx.us/page/mason.Subdivision%20Regulations"
+    document_title: "Mason County Subdivision Regulations (approved and accepted 2022-11-14; posted 2024-01-08)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.101; ch. 235 subch. B (235.020–235.045); Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE TYLER/ARCHER TEMPLATE WITH A FIVE-ACRE WELL RULE AND A
+        TWENTY-FIVE-ACRE EXIT. Exemptions (§1.3): agricultural tracts,
+        family tracts, "A division of land into tracts larger than 10 acres
+        ... All of the divided tracts are more than ten (10) acres in area"
+        with no streets laid out, "A division of land resulting in all
+        tracts of 25 acres or larger is exempt from the platting" rules
+        outright, veterans, public, future-development and partitioned
+        tracts, a one-acre financing tract, tract combinations, and
+        probate divisions within the third degree. Firearms and bow hunting
+        are prohibited "on lots that are 10 acres or smaller and located in
+        the unincorporated area of the county in a subdivision" (§1.4, the
+        Kimble/Kinney cliff).
+      - >
+        WATER IS THE GATE. Under five acres a lot must sit on a public
+        water system; on a well it must be five acres. Hickory Underground
+        Water Conservation District No. 1 covers 8,396 of 8,398 parcels and
+        its rules were not read — a district tract-size or spacing term
+        would bind beneath the county's five acres only if it exceeded them.
+        Manufactured-home and RV regulations are separate instruments on
+        the same page and were not read.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "County OSSF order (authorized agent, entire county) not posted; it cannot lower the five-acre well rule but could raise the public-water half-acre"
+      - "Hickory UWCD No. 1 rules unread; the district covers 99.9% of parcels"
+      - "Manufactured Home and Recreational Vehicle Regulations (same page) not read"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

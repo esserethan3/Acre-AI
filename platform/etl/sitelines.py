@@ -74,6 +74,27 @@ def highway_line(r: dict) -> str | None:
     return " · ".join(bits) + " — centreline distance, not an interchange"
 
 
+def traffic_line(r: dict) -> str | None:
+    """The nearest TxDOT annual count station (traffic_bulk): a count on the
+    road at the station, which the sentence says is not this frontage."""
+    aadt = _num(r.get("parcel.aadt"))
+    checked = _num(r.get("parcel.aadt_checked_m"))
+    if aadt is None and checked is None:
+        return None
+    if aadt is None:
+        return f"no TxDOT count station within {checked / 1000:,.0f} km — traffic unmeasured here"
+    year = _num(r.get("parcel.aadt_year"))
+    bits = [f"{r.get('parcel.aadt_road') or 'road'} {aadt:,.0f} vehicles/day"
+            + (f" ({year:.0f})" if year else "")]
+    d = _num(r.get("parcel.aadt_m"))
+    if d is not None:
+        bits.append(f"station {d:,.0f} m away")
+    g = _num(r.get("parcel.aadt_5yr_pct"))
+    if g is not None:
+        bits.append(f"{g:+.0f}% over 5 yr")
+    return " · ".join(bits) + " — TxDOT annual count at the nearest station, not this frontage"
+
+
 def city_line(r: dict) -> str | None:
     city, etj = r.get("parcel.in_city"), r.get("parcel.etj_of")
     if city is None and etj is None:
@@ -332,6 +353,8 @@ SITE_FIELDS = (
     "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
     "parcel.opportunity_zone", "parcel.nonattainment",
+    "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
+    "parcel.aadt_5yr_pct",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",
     "parcel.pipeline_operator", "parcel.gas_pipeline_m", "parcel.gas_pipeline_commodity",
 )
@@ -344,6 +367,7 @@ def site_fields(rec: dict) -> dict:
 LINES = {
     "utilities": utilities_line,
     "highway": highway_line,
+    "traffic": traffic_line,
     "city": city_line,
     "soil": soil_line,
     "geology": geology_line,

@@ -142,6 +142,7 @@ t.unref();
 # One synthetic lead carrying every row the popup can show, so a row that
 # stops rendering fails here instead of on someone's screen.
 _LEAD = {
+    "traffic": "RM 1431 4,900 vehicles/day (2025) · station 780 m away · +12% over 5 yr — TxDOT annual count at the nearest station, not this frontage",
     "air": "in attainment for every NAAQS — EPA Green Book; no nonattainment NSR offsets here",
     "incentives": "Opportunity Zone (rural) — 2018 designation of the census tract; capital-gains deferral for a qualified opportunity fund investing here, not a grant",
     "geology": "Valley Spring Gneiss (Precambrian) · Gneiss, schist, and granite · mapped fault 410 m — aseismic; a grading and groundwater fact — Geologic Atlas of Texas 1:250,000, not a boring log",
@@ -254,6 +255,7 @@ _SOLAR_MUST_SHOW = ["UTILITY", "~98 MW", "138 kV line 1,041 m", "FORT LANCASTER"
 # Product #4's popup: the site card. Its sub-scores are i_-prefixed; `cost`
 # and `buildable` exist in the solar set too and must not paint as solar.
 _INDUSTRIAL_LEAD = {
+    "traffic": "US 287 18,400 vehicles/day (2025) · station 1,200 m away · +21% over 5 yr — TxDOT annual count at the nearest station, not this frontage",
     "air": "Dallas-Fort Worth — 8-hour ozone (2015 NAAQS), Serious nonattainment — a new major source needs emission offsets and LAER; a permitting cost set by the project's own emissions, not a prohibition",
     "incentives": "Opportunity Zone (rural) — 2018 designation of the census tract; capital-gains deferral for a qualified opportunity fund investing here, not a grant",
     "geology": "Grayson Marl (Cretaceous) · Marl and limestone — Geologic Atlas of Texas 1:250,000, not a boring log",

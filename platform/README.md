@@ -51,6 +51,7 @@ platform/
 │   ├── geology_bulk.py       # Geologic Atlas formation, lithology, faults (build_geology.py)
 │   ├── designations_bulk.py  # Opportunity Zone + EPA nonattainment (build_incentives.py, build_air_quality.py)
 │   ├── rrc_infra_bulk.py     # RRC pipelines (nearest line, nearest gas line) + disposal wells
+│   ├── traffic_bulk.py       # nearest TxDOT annual count station (build_traffic.py)
 │   ├── projects_bulk.py      # nearest funded TxDOT project
 │   ├── growth_bulk.py        # county growth, tract jobs (Census PEP, LODES)
 │   ├── facilities_bulk.py    # rail, airports, military land (build_facilities.py)

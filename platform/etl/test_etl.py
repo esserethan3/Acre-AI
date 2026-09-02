@@ -2588,6 +2588,34 @@ check(_ib.nonattainment([{"AREA": "Rusk and Panola Counties", "POLLUTANT": "Sulf
                           "CLASS": None, "PART": True}]).endswith("(part of the county)"),
       "a partial-county designation says so on the stamp")
 
+# Traffic: the station's count, said as the station's; a measured absence;
+# the five-year change moves momentum a little either way.
+print("traffic: route sign, line, momentum")
+_bt = _mod("build_traffic"); _tb = _mod("traffic_bulk")
+check(_bt.pretty_road("SH0006") == "SH 6" and _bt.pretty_road("US0287") == "US 287"
+      and _bt.pretty_road("FM1431") == "FM 1431" and _bt.pretty_road("IH0035E") == "IH 35E"
+      and _bt.pretty_road(None) is None,
+      "TxDOT route codes read as signs")
+check(_tb.growth_pct(13000, 10793) == 20.4 and _tb.growth_pct(500, 0) is None and _tb.growth_pct(None, 5) is None,
+      "five-year change is a percentage of the earlier count, and needs one")
+_tl = _sl.traffic_line({"parcel.aadt": 13000, "parcel.aadt_year": 2025, "parcel.aadt_road": "SH 6",
+                        "parcel.aadt_m": 640.0, "parcel.aadt_5yr_pct": 20.4, "parcel.aadt_checked_m": 3000.0})
+check("SH 6 13,000 vehicles/day (2025)" in _tl and "station 640 m away" in _tl and "+20% over 5 yr" in _tl
+      and "not this frontage" in _tl,
+      "the traffic line: road, count, year, distance, change, and whose count it is")
+check("no TxDOT count station within 3 km" in _sl.traffic_line({"parcel.aadt_checked_m": 3000.0})
+      and _sl.traffic_line({}) is None,
+      "searched-and-found-nothing is said; unstamped is silent")
+check("traffic" in _sl.LINES and all(f in _sl.SITE_FIELDS for f in _tb.FIELDS),
+      "the traffic line is registered and every stamped field travels")
+_t0 = _isc.score_momentum({"parcel.growth_score": 50.0})
+_tup = _isc.score_momentum({"parcel.growth_score": 50.0, "parcel.aadt_5yr_pct": 21.0, "parcel.aadt_road": "US 287"})
+_tdn = _isc.score_momentum({"parcel.growth_score": 50.0, "parcel.aadt_5yr_pct": -12.0})
+_tfl = _isc.score_momentum({"parcel.growth_score": 50.0, "parcel.aadt_5yr_pct": 4.0})
+check(_tup.value > _t0.value == _tfl.value > _tdn.value and _tup.value - _t0.value <= 3
+      and any("US 287" in d for d in _tup.drivers),
+      "a strong five-year rise earns three points and names the road; flat earns nothing; a fall costs three")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

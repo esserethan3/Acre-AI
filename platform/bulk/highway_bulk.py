@@ -117,20 +117,43 @@ class Index:
                 meta.append((hsys, hwy))
         self.meta = meta
         self.n = len(meta)
+        self._tree = None
         if self.n:
             self.ax = np.array(ax) * self.kx; self.ay = np.array(ay) * self.ky
             self.bx = np.array(bx) * self.kx; self.by = np.array(by) * self.ky
             self.dx = self.bx - self.ax; self.dy = self.by - self.ay
             self.len2 = np.maximum(self.dx * self.dx + self.dy * self.dy, 1e-9)
+            # One tree of the segments: shapely finds each point's nearest
+            # segment in C for every point at once. Dallas's 693,556 parcels
+            # against 12,400 segments took twenty minutes in the chunked numpy
+            # search below, which stays as the fallback without shapely.
+            try:
+                import shapely
+                from shapely import STRtree
+                coords = np.stack([np.stack([self.ax, self.ay], axis=1),
+                                   np.stack([self.bx, self.by], axis=1)], axis=1)
+                self._tree = STRtree(shapely.linestrings(coords))
+            except ImportError:
+                self._tree = None
 
     def nearest_many(self, lons: list, lats: list, chunk: int = 512) -> list:
-        """[(metres, HSYS, HWY) or None] per point."""
+        """[(metres, HSYS, HWY) or None] per point — None past FAR_M."""
         np = self.np
         out = []
         if not self.n:
             return [None] * len(lons)
         px_all = np.array(lons) * self.kx
         py_all = np.array(lats) * self.ky
+        if self._tree is not None and len(lons):
+            import shapely
+            pts = shapely.points(px_all, py_all)
+            idx, dist = self._tree.query_nearest(pts, max_distance=FAR_M, return_distance=True,
+                                                 all_matches=False)
+            out = [None] * len(lons)
+            for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
+                hs, hw = self.meta[b]
+                out[a] = (float(d), hs, hw)
+            return out
         for s in range(0, len(lons), chunk):
             px = px_all[s:s + chunk][:, None]; py = py_all[s:s + chunk][:, None]
             t = ((px - self.ax) * self.dx + (py - self.ay) * self.dy) / self.len2

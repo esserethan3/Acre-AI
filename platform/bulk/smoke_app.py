@@ -167,6 +167,8 @@ _LEAD = {
                "let 2028-05 · $22.1M — 3.4 mi away",
     "growth": "county +12.3% 2020–24 (26,410 people) · 85 jobs/sq mi in the tract · "
               "growth 61/100 — Census PEP and LODES, not a demand forecast",
+    "rail": "no active rail line within 25 mi",
+    "airport": "Llano Municipal Airport (AQO) 9.8 mi — no runway length on this layer",
 }
 _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "unchecked", "Cow Creek", "Hill Country", "land basis alone",
@@ -176,7 +178,8 @@ _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "2.9 km to nearest mapped road",
               "not confirmed for 36d",
               "KINGSLAND WSC CCN", "SH 29 1.2 mi", "ETJ of Kingsland",
-              "Very limited", "SH 71", "+12.3%"]
+              "Very limited", "SH 71", "+12.3%", "no active rail line",
+              "Llano Municipal Airport"]
 
 # Product #2's popup, which shares the renderer and almost none of the fields.
 # The energy sub-scores are prefixed e_ at export precisely so they cannot be
@@ -253,13 +256,14 @@ _INDUSTRIAL_LEAD = {
     "utilities": "water: CITY OF CHICO CCN · sewer: CITY OF CHICO CCN — a CCN is an "
                  "obligation to serve, not a main at the fence",
     "highway": "SH 101 187 m · no interstate within 25 mi — centreline distance, not an interchange",
+    "rail": "BNSF main line (WICHITA FALLS) 0.6 mi — a spur is a switch agreement, not a distance",
     "confidence": "56% — scored on 4 of 6: freight, power, utilities, cost",
     "flags": "NOT measured: rail, hosting capacity, utility capacity at the fence, zoning",
     "i_freight": 60.0, "i_power": 75.4, "i_utilities": 95.0, "i_cost": 70.0,
 }
 _INDUSTRIAL_MUST_SHOW = ["SITE", "SMOKE-I1", "ASSUMED", "$668,796", "not asking",
                          "345-kV transmission", "CITY OF CHICO CCN", "SH 101 187 m",
-                         "NOT measured: rail", "scored on 4 of 6",
+                         "BNSF main line", "NOT measured: rail", "scored on 4 of 6",
                          "frei", "powe", "util", "cost"]
 
 

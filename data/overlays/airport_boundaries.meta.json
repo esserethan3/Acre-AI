@@ -1,0 +1,8 @@
+{
+ "source": "TxDOT Texas Airport Boundaries (Aviation Division), ArcGIS Online feature service",
+ "source_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/Texas_Airport_Boundaries/FeatureServer/0",
+ "note": "Airport property polygons for 192 airports. A parcel inside one is airport land, not a site.",
+ "simplify_tolerance_m": 30.0,
+ "retrieved": "2026-09-02",
+ "features": 192
+}

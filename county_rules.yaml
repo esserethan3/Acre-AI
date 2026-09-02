@@ -20180,6 +20180,140 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Mills County — the state floor, verified by a 2024 subdivision instrument that
+# says in terms "There is no minimum lot size" and a 2009 OSSF order whose only
+# stringent rules are permit-regardless-of-acreage and aerobic maintenance. A
+# 2021 order requires groundwater certification on every groundwater plat. No
+# groundwater district.
+- fips: "48333"
+  name: Mills
+  trerc_region: 8
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Goldthwaite, Mullin]
+
+  # Mills County Subdivision Regulations and County Road Standards, amended by
+  # Commissioners Court resolution and order 2024-11-25 (scan, OCR'd); Order
+  # Adopting Rules of Mills County for On-Site Sewage Facilities, passed
+  # 2009 (5-page scan, TCEQ template REV 08/09, clerk-certified 2010-12-15);
+  # Order Requiring Ground Water Certification with Certain Plats, adopted
+  # 2021-10-11; septic installation standards (30 TAC 285 excerpt).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.millscountytx.gov/upload/page/0105/Amended%20Subdivision%20Regulations%20-%2011.25.2024.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and both county
+            instruments say so on their face. Subdivision Regulations Article
+            5, Section D, "Minimum Standards of Design", 1.1: "THERE IS NO
+            MINIMUM LOT SIZE, but all lots must be designed to meet all
+            regulations from TCEQ and any regulatory agency with jurisdiction
+            regarding spacing between water wells, setbacks, entrances and or
+            sewage disposal facilities." Then the geometry the county does
+            set: "Lots must have a minimum Road frontage of one hundred
+            twenty-five (125) feet. Lots must front on a Road. The Building
+            Setback Line on any Road maintained by TxDOT or the County shall
+            be fifty (50) feet from the edge of the Right-of-Way", twenty-five
+            feet on other roads and twenty-five feet at every rear and side
+            line.
+
+            The OSSF Order's Section 10 lists the county's stringent rules
+            in full: "(A) A permit shall be required for all OSSF's
+            regardless of acreage. (B) All maintenance of an on-site sewage-
+            disposal system using aerobic treatment shall be conducted by a
+            TCEQ registered maintenance company/provider" unless the owner is
+            licensed or course-trained, with owners self-maintaining before
+            the order grandfathered "until such time as the system is altered
+            or repaired or is causing a nuisance." No lot size. So the acre
+            that TCEQ's 285.4 planning-materials review applies is the acre,
+            and the 125 feet of frontage — which on a one-acre lot is a lot
+            125 by 348 — is the county's own constraint. Twenty-sixth county
+            here to abolish the ten-acre exemption.
+
+            Gross: "The area of each lot must be shown to the nearest 100th
+            of an acre" with no exclusion, and no net term anywhere.
+
+            Archived: sources/mills/subdivision-regulations-amended-2024-11-25-scan.pdf
+            sha256 d1053955a1d4b956e3aa8fc0bd2ecb5a9a9beacd2c6c73971c1f3ceb2c847228
+            and sources/mills/ossf-order-adopted-2009-08-scan.pdf
+            sha256 b344a2c79675ead6fd348306cfb245df2a53567b83244925164103b23b142066
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.millscountytx.gov/upload/page/0095/2009%20Order%20Adopting%20Rules%20for%20On-Site%20Sewage%20Facilities%20August%202009.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives — "There is no minimum lot size" in the regulations and
+            none in the order. The 125-foot frontage and the fifty-foot
+            highway setback apply to this lot as to the well lot; on a half-
+            acre they are the binding geometry.
+
+  platting:
+    regulations_url: "https://www.millscountytx.gov/page/subdivisionreg"
+    document_title: "Mills County Subdivision Regulations and County Road Standards (amended 2024-11-25); Order Adopting Rules of Mills County for On-Site Sewage Facilities (2009); Order Requiring Ground Water Certification with Certain Plats (2021-10-11); Takings Impact Assessment (2022-02-28)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.0032; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, 285.10; Tex. Gov't Code ch. 2007"
+    notes:
+      - >
+        GROUNDWATER CERTIFICATION ON EVERY GROUNDWATER PLAT SINCE 2021. The
+        2021-10-11 order, under 232.0032(a): "every plat of any proposed
+        subdivision depending on groundwater for its water supply which is
+        submitted to the Commissioners Court for approval must contain the
+        required groundwater certification in form and content specified by
+        the Texas Commission" — a licensed engineer or geoscientist
+        certifying "that adequate groundwater is available for the
+        subdivision". Adopted three ayes to none, two years before the 2024
+        statute made the certification mandatory statewide. Article 5,
+        Section F of the 2024 regulations carries it as "Certification of
+        Water Availability". No groundwater district covers the county
+        (8,557 of 8,564 parcels in none; a Middle Trinity sliver of four),
+        so the certification is the county's only groundwater gate.
+
+        Archived: sources/mills/order-requiring-groundwater-certification-2021-10-11.pdf
+        sha256 de5cf2d23d00d7ab1fff87704081103624acb3ec9cc3e88655e91f123acd9c84
+      - >
+        PLAT MECHANICS. Article 3: every division "in two (2) or more parts"
+        outside a city is a subdivision; Section B adopts the 232.0015
+        exceptions by reference; Section C holds exempt divisions to "the
+        County's current Regulations and Development permit procedures
+        including but not limited to rules for driveway permits, OSSF, and
+        9-1-1 addressing"; Section D removes the exception "if it ceases" to
+        qualify. Preliminary plats "for all Subdivisions to allow the
+        Commissioners' Court to review the overall layout of the Development
+        with respect to roads, water, sewer or OSSF, and drainage"; lot area
+        to the hundredth of an acre; multi-county plats split acreage, lots
+        and road feet by county; applications expire after five years of
+        dormancy. The OSSF order names the Designated Representative
+        (285.2(17)), a $10 state fee, appeals to Commissioners Court, and the
+        285.10(d) relinquishment procedure; its certification page is dated
+        2009 with the day and month illegible and the clerk's notarised copy
+        2010-12-15.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "The OSSF order's passage date reads '2009' with the day and month illegible in the scan; TCEQ's approval order is not served with it"
+      - "The regulations are an OCR'd scan; Section D's lot text is clean, the road-standard tables were not transcribed"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

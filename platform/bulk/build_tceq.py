@@ -88,7 +88,11 @@ def pull(kind: str, spec: tuple) -> list:
         for f in got:
             g = f.get("geometry") or {}
             a = f.get("attributes") or {}
-            if g.get("x") is None or g.get("y") is None:
+            # ArcGIS serialises a missing coordinate as JSON NaN, which json
+            # parses without complaint and which then sorts FIRST in every
+            # nearest-point search — one NaN point made every parcel in Coke
+            # read "no water right within 40 km".
+            if g.get("x") is None or g.get("y") is None or g["x"] != g["x"] or g["y"] != g["y"]:
                 skipped += 1
                 continue
             acc = a.get("HORZ_ACC")

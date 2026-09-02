@@ -1259,6 +1259,19 @@ class LocalCadConnector(Connector):
                     continue
                 put(key, val)
 
+        # 1b) the water CCN stamp (platform/bulk/ccn_bulk, from the same PUC
+        #     layer TceqCcnConnector queries live) -> water strategy, so the
+        #     county file answers offline what the live connector answers online.
+        #     The live connector runs first and wins on a hit; this is the
+        #     fallback for a miss or an outage. Same asymmetry as live: a HIT
+        #     sets public_water_ccn; the pass's own "NONE" (checked, outside)
+        #     fills NOTHING, because a municipality can serve inside its limits
+        #     without a CCN and absence of a certificate is not absence of water.
+        ccn = rec.get("parcel.water_ccn")
+        if ccn and ccn != "NONE":
+            put("parcel.water_strategy", "public_water_ccn", 0.85,
+                f" [PUC water CCN #{rec.get('parcel.water_ccn_no') or '?'} {ccn}, stamped by ccn_bulk]")
+
         # 2) raw CAD / TxGIO StratMap common-schema columns -> derived, so a free
         #    county download works without reformatting.
         low = {k.lower(): v for k, v in rec.items()}

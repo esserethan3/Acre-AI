@@ -12,7 +12,7 @@ were invented during AI-assisted planning — treat anything flagged
 - **Census** — tract + ACS demographics. Geocoder is keyless; the **ACS API now
   requires a free key** (verified 2026-08-07). *(connector built — `landingest.CensusAcsConnector`)*
 - **TNRIS / TxGIO** — statewide parcels, aerial imagery. REST + bulk FTP.
-- **TxDOT Open Data** — infrastructure/road projects. ArcGIS REST.
+- **TxDOT Open Data** — infrastructure/road projects. ArcGIS REST. The Roadway Inventory layer feeds `highway_bulk` (the state system) and `roads_bulk` (every public road, statewide).
 - **Texas GLO (Energy Resources)** — oil & gas + mineral leases. ArcGIS REST,
   **no key**. *(per-parcel connector: `landingest.GloMineralConnector`; bulk layer
   downloads: `platform/bulk/glo_energy_bulk.py`)* See below.

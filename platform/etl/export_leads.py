@@ -471,6 +471,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         site = vet.get("site") or {}
         props["utilities"] = LINES["utilities"](site)
         props["groundwater"] = LINES["groundwater"](site)
+        props["road"] = LINES["road"](site)
         props["highway"] = LINES["highway"](site)
         props["traffic"] = LINES["traffic"](site)
         props["city"] = LINES["city"](site)

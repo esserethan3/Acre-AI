@@ -43,11 +43,11 @@ ELECTRIC = "electric_territories"
 PROTECTED = "protected_areas"
 PROTECTED_NEAR_M = 1000.0   # a park or refuge within a kilometre is a fact about the neighbourhood
 AMENITY_MIN_ACRES = 20.0    # ... if it is a park, not a half-acre playground
-GCD, AQUIFERS, EDWARDS, PGMA = "gcd", "aquifers", "edwards_zones", "pgma"
+GCD, AQUIFERS, EDWARDS, PGMA, LCRA = "gcd", "aquifers", "edwards_zones", "pgma", "lcra_wqz"
 FIELDS = ("parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
           "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
           "parcel.protected_area_type", "parcel.protected_area_m",
-          "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma")
+          "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma", "parcel.lcra_wqz")
 # which hit wins where PAD-US polygons overlap: the ground's ownership first
 KIND_RANK = {"fee": 0, "easement": 1, "designation": 2, "proclamation": 3, "marine": 4, "other": 5}
 SEVERITY = {"marginal": 1, "moderate": 2, "serious": 3, "severe": 4, "extreme": 5}
@@ -154,7 +154,7 @@ def is_amenity(props: dict) -> bool:
             and acres >= AMENITY_MIN_ACRES)
 
 
-def groundwater(gcd_hits: list, aq_hits: list, ed_hits: list, pgma_hits: list) -> dict:
+def groundwater(gcd_hits: list, aq_hits: list, ed_hits: list, pgma_hits: list, lcra_hits: list = ()) -> dict:
     """The stamps for the water under the parcel: the district that permits
     wells ("NONE" once checked — rule of capture, no district), the major
     aquifer(s), the TCEQ Edwards zone and the PGMA where the parcel sits."""
@@ -169,6 +169,8 @@ def groundwater(gcd_hits: list, aq_hits: list, ed_hits: list, pgma_hits: list) -
     pg = sorted({str(h.get("PGMA_SHORT") or h.get("PGMA_NAME") or "").strip() for h in pgma_hits} - {""})
     if pg:
         out["parcel.pgma"] = pg[0]
+    if lcra_hits:
+        out["parcel.lcra_wqz"] = True
     return out
 
 
@@ -176,7 +178,7 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
     data, st = cadio.read(path)
     layers = set(ov.layer_names())
     idx = idx if idx is not None else {}
-    for layer in (LAYER, AIR, ELECTRIC, PROTECTED, GCD, AQUIFERS, EDWARDS, PGMA):
+    for layer in (LAYER, AIR, ELECTRIC, PROTECTED, GCD, AQUIFERS, EDWARDS, PGMA, LCRA):
         if layer in layers and layer not in idx:
             idx[layer] = PolyTree(ov._layer(layer)["features"])     # the shared bulk tree lookup
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
@@ -184,7 +186,7 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
     pr_hits = idx[PROTECTED].all_many(lons, lats) if PROTECTED in layers else None
     water = None
     if GCD in layers and AQUIFERS in layers:
-        gw = [idx[L].all_many(lons, lats) if L in layers else [[] for _ in recs] for L in (GCD, AQUIFERS, EDWARDS, PGMA)]
+        gw = [idx[L].all_many(lons, lats) if L in layers else [[] for _ in recs] for L in (GCD, AQUIFERS, EDWARDS, PGMA, LCRA)]
         water = [groundwater(*hits) for hits in zip(*gw)]
     pr_near = None
     if PROTECTED in layers and recs:

@@ -261,6 +261,8 @@ def groundwater_line(r: dict) -> str | None:
         bits.append(f"{r['parcel.edwards_zone']} (30 TAC ch. 213)")
     if r.get("parcel.pgma"):
         bits.append(f"{r['parcel.pgma']} — TCEQ priority groundwater management area")
+    if r.get("parcel.lcra_wqz"):
+        bits.append("LCRA Water Quality Zone — impervious cover past 10,000 sq ft needs an LCRA permit")
     return " · ".join(bits) + " — TWDB and TCEQ boundaries; yield is a driller's question"
 
 
@@ -462,7 +464,7 @@ SITE_FIELDS = (
     "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
     "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
     "parcel.protected_area_type", "parcel.protected_area_m",
-    "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma",
+    "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma", "parcel.lcra_wqz",
     "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
     "parcel.aadt_5yr_pct",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",

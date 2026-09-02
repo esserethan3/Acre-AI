@@ -928,6 +928,67 @@ try:
           "the four TRWD bands carry 2.0 / 1.0 from the read orders")
 except FileNotFoundError:
     check(False, "lake_bands overlay present in data/overlays")
+
+# ---- the intake passes: overlays, index, and the pure helpers ---------------
+print("intake passes")
+import importlib.util as _ilu
+def _mod(name):
+    spec = _ilu.spec_from_file_location(name, os.path.join(BULK, name + ".py"))
+    m = _ilu.module_from_spec(spec); spec.loader.exec_module(m); return m
+BULK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bulk")
+from landoverlay import Overlays as _OVX, _in_geom as _ing, _bbox_ok as _bbo
+_ovx = _OVX()
+for _layer in ("ccn_water", "ccn_sewer", "cities", "lake_bands"):
+    check(_layer in _ovx.layer_names(), f"overlay layer {_layer} present with a meta sidecar"
+          and os.path.exists(os.path.join(_ovx.directory, _layer + ".meta.json")))
+# The grid index must return exactly what the brute-force scan returns — it
+# is a speed-up, never a different answer. Sampled on every layer at a spread
+# of Texas points, including ones on cell boundaries.
+_pts = [(31.98, -96.12), (32.7555, -97.3308), (30.659, -98.440), (29.99, -98.10), (31.7246, -96.1652),
+        (33.0, -97.0), (32.0, -96.0), (26.2, -98.2), (35.2, -101.8), (31.85, -102.35)]
+_agree = True
+for _layer in _ovx.layer_names():
+    feats = _ovx._layer(_layer).get("features", [])
+    for la, lo in _pts:
+        brute = [f.get("properties") or {} for f in feats
+                 if f.get("geometry") and _bbo(lo, la, f.get("bbox")) and _ing(lo, la, f["geometry"])]
+        if brute != _ovx.hits(la, lo, _layer):
+            _agree = False
+check(_agree, "overlay grid index agrees with the brute-force scan on every layer and point")
+_fw = [h.get("NAME") for h in _ovx.hits(32.7555, -97.3308, "cities")]
+check(_fw == ["Fort Worth"], f"cities overlay: downtown Fort Worth is inside Fort Worth ({_fw})")
+check(not _ovx.hits(30.659, -98.440, "cities"), "cities overlay: Kingsland (unincorporated) is in no city")
+_ff = [h.get("UTILITY") for h in _ovx.hits(31.7246, -96.1652, "ccn_water")]
+check("CITY OF FAIRFIELD" in _ff, f"ccn_water overlay: Fairfield square is in the City of Fairfield water CCN ({_ff})")
+_fs = [h.get("UTILITY") for h in _ovx.hits(31.7246, -96.1652, "ccn_sewer")]
+check("CITY OF FAIRFIELD" in _fs, f"ccn_sewer overlay: and in its sewer CCN ({_fs})")
+_hb = _mod("highway_bulk")
+check(_hb.pretty("IH0045", "IH") == "IH 45" and _hb.pretty("US0084", "US") == "US 84" and _hb.pretty("SL0007", "SL") == "SL 7",
+      "highway_bulk.pretty strips the zero padding TxDOT carries")
+check("FM" not in _hb.HIGHWAY and "IH" in _hb.HIGHWAY and "RM" not in _hb.HIGHWAY,
+      "highway classes exclude farm and ranch roads")
+_cb = _mod("city_bulk")
+_MI = 1609.344
+check([round(_cb.etj_radius_m(p) / _MI, 3) for p in (0, 4999, 5000, 24999, 25000, 49999, 50000, 99999, 100000)]
+      == [0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 3.5, 3.5, 5.0],
+      "city_bulk ETJ radius follows LGC 212.001 at every population step")
+_sb = _mod("soil_bulk")
+_g = _sb.parse_wkt("POLYGON ((-96.1 31.7, -96.0 31.7, -96.0 31.8, -96.1 31.8, -96.1 31.7))")
+check(_g and _g["type"] == "Polygon" and _ing(-96.05, 31.75, _g) and not _ing(-96.2, 31.75, _g),
+      "soil_bulk.parse_wkt: a POLYGON parses and contains its centre")
+_gm = _sb.parse_wkt("MULTIPOLYGON (((0 0, 1 0, 1 1, 0 1, 0 0)), ((2 2, 3 2, 3 3, 2 3, 2 2), (2.2 2.2, 2.8 2.2, 2.8 2.8, 2.2 2.8, 2.2 2.2)))")
+check(_gm and _gm["type"] == "MultiPolygon" and len(_gm["coordinates"]) == 2 and _ing(0.5, 0.5, _gm)
+      and not _ing(2.5, 2.5, _gm) and _ing(2.1, 2.1, _gm),
+      "soil_bulk.parse_wkt: a MULTIPOLYGON with a hole parses, and the hole excludes")
+_pb = _mod("projects_bulk")
+_lab = _pb.label({"HIGHWAY_NUMBER": "SH 114", "TYPE_OF_WORK": "Widen Non-Freeway", "PT_PHASE": "Construction begins within 4 years",
+                  "PROJ_ESTMTD_LET_D": 1890777600000, "EST_CONSTRUCTION_COST": 48200000})
+check(_lab.startswith("SH 114 · Widen Non-Freeway · Construction begins within 4 years · let 2029-") and _lab.endswith("$48.2M"),
+      f"projects_bulk.label reads highway, work, phase, let month and cost ({_lab})")
+_gb = _mod("growth_bulk")
+check(_gb.growth_score(None, None) == 0 and _gb.growth_score(12.5, 10000) == 100 and 0 <= _gb.growth_score(3.0, 50) <= 100
+      and _gb.growth_score(-5.0, None) == 0,
+      "growth_bulk.growth_score is bounded 0-100 and floors negative growth at zero")
 r = regex_parse("KINGSLAND ESTATES CONDO PHASE 2, LOT 14, BLK 3")
 check(r and r["kind"] == "platted_lot",
       "a lot-anchored parse always beats the condo fallback")

@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""
+highway_bulk — how far is each parcel from a state highway, and which one?
+
+    python3 platform/bulk/highway_bulk.py --county Freestone
+    python3 platform/bulk/highway_bulk.py --all
+
+access_bulk answers "is there ANY mapped road near this parcel" for leads.
+This answers the industrial-site question for every parcel: distance to the
+nearest ON-SYSTEM highway — interstate, US, state highway, loop, spur, toll or
+business route — and separately to the nearest interstate. Farm-to-market and
+ranch roads are state-maintained too but are not highways in the sense a
+freight tenant means, so they are excluded here and stay in access_bulk.
+
+Source: TxDOT Roadway Inventory (the same layer as access_bulk), filtered on
+HSYS. Straight-line centroid-to-centreline distance, flat-earth in metres —
+proximity, not an interchange or a curb cut. Written per parcel:
+
+    parcel.highway_m        metres to the nearest highway centreline (None if
+                            none within FAR_M)
+    parcel.highway_class    HSYS code of that highway: IH US SH SL SS TL BI BU BS BF
+    parcel.highway_name     e.g. "IH 45", "US 84", "SH 179"
+    parcel.interstate_m     metres to the nearest interstate, or None
+
+The county's highway segments are cached once in cad_local/.highways_<County>.json.
+"""
+from __future__ import annotations
+import argparse, glob, json, math, os, ssl, sys, time, urllib.parse, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+from access_bulk import _seg_dist_m, county_bbox                   # noqa: E402
+
+URL = ("https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/"
+       "TxDOT_Roadway_Inventory/FeatureServer/0/query")
+PAGE = 2000
+CELL = 0.1                         # 11 km cells: highway networks are sparse, so wide cells keep the ring search short
+FAR_M = 40000.0                    # 25 miles; beyond that "no highway" is the honest answer
+HIGHWAY = ("IH", "US", "SH", "SL", "SS", "TL", "BI", "BU", "BS", "BF")
+_CA = "/root/.ccr/ca-bundle.crt"
+
+
+def _get(params: dict, timeout: int = 90) -> dict | None:
+    ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
+    req = urllib.request.Request(f"{URL}?{urllib.parse.urlencode(params)}",
+                                 headers={"User-Agent": "Mozilla/5.0 (acre-highway)"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except Exception:
+            if attempt == 2:
+                return None
+            time.sleep(2 * (attempt + 1))
+    return None
+
+
+def pull(bbox: tuple, classes: tuple = HIGHWAY) -> list:
+    """[(HSYS, HWY, path), ...] for every segment of `classes` touching the box."""
+    xmin, ymin, xmax, ymax = bbox
+    out, offset = [], 0
+    where = "HSYS IN (" + ",".join(f"'{h}'" for h in classes) + ")"
+    while True:
+        d = _get({"geometry": f"{xmin},{ymin},{xmax},{ymax}",
+                  "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+                  "spatialRel": "esriSpatialRelIntersects", "where": where,
+                  "outFields": "OBJECTID,HSYS,HWY", "orderByFields": "OBJECTID",
+                  "returnGeometry": "true", "outSR": "4326",
+                  "maxAllowableOffset": "0.0002", "geometryPrecision": "6",
+                  "resultOffset": offset, "resultRecordCount": PAGE, "f": "json"})
+        feats = (d or {}).get("features")
+        if feats is None:
+            raise SystemExit(f"TxDOT roadway inventory unreachable at offset {offset} — "
+                             f"aborting rather than measuring against half a network")
+        for f in feats:
+            a = f.get("attributes") or {}
+            for path in (f.get("geometry") or {}).get("paths", []):
+                if len(path) >= 2:
+                    out.append((str(a.get("HSYS") or ""), str(a.get("HWY") or ""), path))
+        if len(feats) < PAGE:
+            return out
+        offset += PAGE
+
+
+def pretty(hwy: str, hsys: str) -> str:
+    """'IH0045' -> 'IH 45', 'US0084' -> 'US 84', 'SL0007' -> 'SL 7'."""
+    s = hwy.strip()
+    if len(s) > 2 and s[:2].isalpha():
+        num = s[2:].lstrip("0") or "0"
+        return f"{s[:2]} {num}"
+    return f"{hsys} {s}".strip()
+
+
+class Index:
+    """Vectorised nearest-segment search.
+
+    Every parcel in a county is measured against every highway segment in one
+    numpy pass, chunked so memory stays flat: 690,000 Tarrant parcels against
+    10,000 segments is seven billion point-segment distances, which numpy does
+    in a couple of minutes and a Python ring search does in a day. Flat-earth
+    metres scaled at the county's mean latitude — across one county the
+    latitude term moves by well under 1%, which is inside the centreline
+    offset the layer itself carries.
+    """
+
+    def __init__(self, segs: list, lat0: float):
+        import numpy as np
+        self.np = np
+        self.kx = 111320.0 * math.cos(math.radians(lat0))
+        self.ky = 110540.0
+        ax, ay, bx, by, meta = [], [], [], [], []
+        for hsys, hwy, path in segs:
+            for a, b in zip(path, path[1:]):
+                ax.append(a[0]); ay.append(a[1]); bx.append(b[0]); by.append(b[1])
+                meta.append((hsys, hwy))
+        self.meta = meta
+        self.n = len(meta)
+        if self.n:
+            self.ax = np.array(ax) * self.kx; self.ay = np.array(ay) * self.ky
+            self.bx = np.array(bx) * self.kx; self.by = np.array(by) * self.ky
+            self.dx = self.bx - self.ax; self.dy = self.by - self.ay
+            self.len2 = np.maximum(self.dx * self.dx + self.dy * self.dy, 1e-9)
+
+    def nearest_many(self, lons: list, lats: list, chunk: int = 512) -> list:
+        """[(metres, HSYS, HWY) or None] per point."""
+        np = self.np
+        out = []
+        if not self.n:
+            return [None] * len(lons)
+        px_all = np.array(lons) * self.kx
+        py_all = np.array(lats) * self.ky
+        for s in range(0, len(lons), chunk):
+            px = px_all[s:s + chunk][:, None]; py = py_all[s:s + chunk][:, None]
+            t = ((px - self.ax) * self.dx + (py - self.ay) * self.dy) / self.len2
+            t = np.clip(t, 0.0, 1.0)
+            cx = self.ax + t * self.dx; cy = self.ay + t * self.dy
+            d = np.hypot(px - cx, py - cy)
+            j = d.argmin(axis=1)
+            dm = d[np.arange(d.shape[0]), j]
+            for k in range(d.shape[0]):
+                if dm[k] <= FAR_M:
+                    hs, hw = self.meta[int(j[k])]
+                    out.append((float(dm[k]), hs, hw))
+                else:
+                    out.append(None)
+        return out
+
+
+def run(path: str, cad_dir: str) -> dict:
+    county = os.path.basename(path)[:-5]
+    data, st = cadio.read(path)
+    cache = os.path.join(cad_dir, f".highways_{county}.json")
+    if os.path.exists(cache):
+        with open(cache) as fh:
+            c = json.load(fh)
+        segs = [tuple(s) for s in c["highways"]]
+        ih = [tuple(s) for s in c["interstates"]]
+    else:
+        bb = county_bbox(data)
+        segs = pull(bb)
+        # Interstates are pulled from a box padded to FAR_M so a county with no
+        # interstate of its own still measures the one twenty miles away —
+        # the county-box pull alone made Wise read "no interstate" with IH-35W
+        # fifteen miles east of its line.
+        pad = FAR_M / 100000.0
+        ih = pull((bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad), classes=("IH",))
+        with open(cache, "w") as fh:
+            json.dump({"highways": segs, "interstates": ih}, fh)
+    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
+    lat0 = (sum(lats) / len(lats)) if lats else 31.0
+    idx = Index(segs, lat0)
+    idx_ih = Index(ih, lat0)
+    hits = idx.nearest_many(lons, lats)
+    hits_ih = idx_ih.nearest_many(lons, lats)
+    n = far = 0
+    vals = []
+    for rec, hit, hit_ih in zip(recs, hits, hits_ih):
+        n += 1
+        if hit is None:
+            far += 1
+            for k in ("parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m"):
+                rec.pop(k, None)
+            continue
+        d, hsys, hwy = hit
+        rec["parcel.highway_m"] = round(d, 1)
+        rec["parcel.highway_class"] = hsys
+        rec["parcel.highway_name"] = pretty(hwy, hsys)
+        vals.append(d)
+        if hit_ih is None:
+            rec.pop("parcel.interstate_m", None)
+        else:
+            rec["parcel.interstate_m"] = round(hit_ih[0], 1)
+    cadio.write(path, data, st)
+    vals.sort()
+    med = vals[len(vals) // 2] if vals else None
+    return {"parcels": n, "measured": len(vals), "far": far, "segments": len(segs), "ih_segments": len(ih), "median_m": med}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    a = ap.parse_args()
+    if not a.county and not a.all:
+        ap.error("--county NAME or --all")
+    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
+             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
+                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    for p in paths:
+        t0 = time.time()
+        try:
+            r = run(p, a.cad_dir)
+        except SystemExit as e:
+            print(f"{os.path.basename(p)[:-5]}: {e}")
+            continue
+        except Exception as e:
+            print(f"{os.path.basename(p)[:-5]}: FAILED {e}")
+            continue
+        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  {r['segments']:6,d} hwy / {r['ih_segments']:5,d} IH segs  "
+              f"measured {r['measured']:9,d}  none within 25 mi {r['far']:7,d}  "
+              f"median {r['median_m'] or 0:7,.0f} m  ({time.time()-t0:.0f}s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

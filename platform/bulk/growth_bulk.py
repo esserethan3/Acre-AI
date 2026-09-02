@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""
+growth_bulk — population growth and jobs, written onto every parcel, no API key.
+
+    python3 platform/bulk/growth_bulk.py --county Wise [--dry-run]
+    python3 platform/bulk/growth_bulk.py --all
+
+Three free files and one polygon join, all stdlib:
+  1. Census Population Estimates (PEP) county totals CSV — county population
+     2020-2024 and the five-year change
+  2. Census TIGERweb tract polygons for the county (one paged query)
+  3. LEHD LODES 8 Texas Workplace Area Characteristics (jobs by census
+     block) + the LODES crosswalk (block -> tract), summed to the tract
+  4. ACS tract median household income, ONLY if CENSUS_API_KEY is set — the
+     Census API now refuses keyless calls, so income is absent otherwise and
+     the field says so by not existing
+
+Written per parcel:
+    parcel.tract_geoid            11-digit census tract
+    parcel.county_pop_2024        PEP estimate
+    parcel.county_growth_5yr_pct  2020 -> 2024 change, per cent (four years of
+                                  estimates; the field name keeps the horizon
+                                  the scoring model already expects)
+    parcel.tract_jobs             LODES workplace jobs in the parcel's tract
+    parcel.tract_jobs_per_sqmi    the same per square mile of tract
+    parcel.area_income            ACS tract median household income (key only)
+    parcel.growth_score           0-100: county growth (0-50) + tract job
+                                  density (0-50); the same shape as
+                                  census_growth_batch, now without geopandas
+
+What it is not: a forecast. PEP is an estimate series that the Bureau revises;
+LODES lags two to three years; and a tract is a Census convenience, not a
+market. The location sub-score treats these as context, not as a claim that
+this parcel will appreciate.
+"""
+from __future__ import annotations
+import argparse, csv, glob, gzip, io, json, math, os, ssl, sys, time, urllib.parse, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+from landoverlay import _in_geom                                   # noqa: E402
+
+PEP = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv"
+TIGER = ("https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/0/query")
+LODES_WAC = "https://lehd.ces.census.gov/data/lodes/LODES8/tx/wac/tx_wac_S000_JT00_2022.csv.gz"
+LODES_XWALK = "https://lehd.ces.census.gov/data/lodes/LODES8/tx/tx_xwalk.csv.gz"
+ACS = "https://api.census.gov/data/2023/acs/acs5"
+_CA = "/root/.ccr/ca-bundle.crt"
+
+
+def _open(url: str, timeout: int = 300):
+    ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (acre-growth)"})
+    return urllib.request.urlopen(req, timeout=timeout, context=ctx)
+
+
+def _cached(cad_dir: str, name: str, fetch):
+    p = os.path.join(cad_dir, name)
+    if os.path.exists(p):
+        with open(p) as fh:
+            return json.load(fh)
+    v = fetch()
+    with open(p, "w") as fh:
+        json.dump(v, fh, separators=(",", ":"))
+    return v
+
+
+def pep_counties() -> dict:
+    """'48161' -> {'pop2020':..., 'pop2024':..., 'growth_pct':...}"""
+    with _open(PEP) as r:
+        text = r.read().decode("latin-1")
+    out = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        if row.get("STATE") != "48" or row.get("SUMLEV") != "050":
+            continue
+        fips = "48" + row["COUNTY"].zfill(3)
+        p20 = float(row.get("POPESTIMATE2020") or 0); p24 = float(row.get("POPESTIMATE2024") or 0)
+        name = (row.get("CTYNAME") or "").replace(" County", "").strip()
+        out[fips] = {"name": name, "pop2020": int(p20), "pop2024": int(p24),
+                     "growth_pct": round((p24 - p20) / p20 * 100, 2) if p20 else None}
+    return out
+
+
+def tracts(fips: str) -> list:
+    """[(geoid, geometry, bbox, area_sqmi)]"""
+    ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
+    out, offset = [], 0
+    while True:
+        q = urllib.parse.urlencode({"where": f"STATE='48' AND COUNTY='{fips[2:]}'", "outFields": "GEOID,AREALAND",
+                                    "returnGeometry": "true", "outSR": "4326", "geometryPrecision": "5",
+                                    "resultOffset": offset, "resultRecordCount": 1000, "f": "geojson"})
+        req = urllib.request.Request(f"{TIGER}?{q}", headers={"User-Agent": "Mozilla/5.0 (acre-growth)"})
+        with urllib.request.urlopen(req, timeout=180, context=ctx) as r:
+            d = json.loads(r.read().decode("utf-8", "replace"))
+        feats = d.get("features") or []
+        for f in feats:
+            g = f.get("geometry"); p = f.get("properties") or {}
+            if not g:
+                continue
+            xs, ys = [], []
+            polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            for rings in polys:
+                for x, y in rings[0]:
+                    xs.append(x); ys.append(y)
+            area = float(p.get("AREALAND") or 0) / 2589988.11      # TIGERweb serves it as text
+            out.append((p.get("GEOID"), g, (min(xs), min(ys), max(xs), max(ys)), round(area, 3)))
+        if len(feats) < 1000:
+            return out
+        offset += 1000
+
+
+def lodes_tract_jobs() -> dict:
+    """tract geoid -> total jobs (LODES WAC C000 summed over blocks)."""
+    with _open(LODES_XWALK) as r:
+        xw = {}
+        for row in csv.DictReader(io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(r.read())), encoding="utf-8")):
+            xw[row["tabblk2020"]] = row["trct"]
+    with _open(LODES_WAC) as r:
+        jobs: dict = {}
+        for row in csv.DictReader(io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(r.read())), encoding="utf-8")):
+            t = xw.get(row["w_geocode"])
+            if t:
+                jobs[t] = jobs.get(t, 0) + int(row["C000"])
+    return jobs
+
+
+def acs_income(fips: str, key: str) -> dict:
+    q = urllib.parse.urlencode({"get": "B19013_001E", "for": "tract:*", "in": f"state:48 county:{fips[2:]}", "key": key})
+    with _open(f"{ACS}?{q}", timeout=60) as r:
+        rows = json.loads(r.read().decode())
+    out = {}
+    for inc, st, co, tr in rows[1:]:
+        v = int(inc) if inc and int(inc) > 0 else None
+        out[st + co + tr] = v
+    return out
+
+
+def growth_score(county_growth_pct, jobs_per_sqmi) -> int:
+    g = max(0.0, min(50.0, (county_growth_pct or 0.0) * 4.0))          # 12.5% over the period saturates
+    j = 0.0
+    if jobs_per_sqmi:
+        j = max(0.0, min(50.0, 12.5 * math.log10(1 + jobs_per_sqmi)))  # 10,000 jobs/sq mi saturates
+    return int(round(g + j))
+
+
+def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bool) -> dict:
+    county = os.path.basename(path)[:-5]
+    # FIPS from the PEP file's own county names (cad_local files use the same
+    # spellings: DeWitt, La Salle, McMullen, El Paso).
+    fips = next((f for f, v in pep.items() if v.get("name", "").lower() == county.lower()), None)
+    if not fips:
+        raise SystemExit(f"no PEP county named {county}")
+    data, st = cadio.read(path)
+    tr = _cached(cad_dir, f".tracts_{county}.json", lambda: tracts(fips))
+    tr = [(g, geom, tuple(bb), a) for g, geom, bb, a in tr]
+    income = {}
+    if key:
+        try:
+            income = acs_income(fips, key)
+        except Exception:
+            income = {}
+    cty = pep.get(fips) or {}
+    n = joined = 0
+    for rec in data.values():
+        if not isinstance(rec, dict) or rec.get("location.lon") is None:
+            continue
+        n += 1
+        lon, lat = rec["location.lon"], rec["location.lat"]
+        hit = None
+        for geoid, geom, bb, area in tr:
+            if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3] and _in_geom(lon, lat, geom):
+                hit = (geoid, area); break
+        if cty.get("pop2024"):
+            rec["parcel.county_pop_2024"] = cty["pop2024"]
+            rec["parcel.county_growth_5yr_pct"] = cty["growth_pct"]
+        if hit is None:
+            for k in ("parcel.tract_geoid", "parcel.tract_jobs", "parcel.tract_jobs_per_sqmi", "parcel.area_income"):
+                rec.pop(k, None)
+            rec["parcel.growth_score"] = growth_score(cty.get("growth_pct"), None)
+            continue
+        joined += 1
+        geoid, area = hit
+        rec["parcel.tract_geoid"] = geoid
+        j = jobs.get(geoid)
+        jps = (j / area) if (j is not None and area) else None
+        if j is not None:
+            rec["parcel.tract_jobs"] = j
+            rec["parcel.tract_jobs_per_sqmi"] = round(jps, 1) if jps is not None else None
+        inc = income.get(geoid)
+        if inc:
+            rec["parcel.area_income"] = inc
+        else:
+            rec.pop("parcel.area_income", None)
+        rec["parcel.growth_score"] = growth_score(cty.get("growth_pct"), jps)
+    if not dry:
+        cadio.write(path, data, st)
+    return {"parcels": n, "joined": joined, "tracts": len(tr), "county": cty, "income": bool(income)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    a = ap.parse_args()
+    if not a.county and not a.all:
+        ap.error("--county NAME or --all")
+    key = os.getenv("CENSUS_API_KEY")
+    pep = _cached(a.cad_dir, ".pep_counties.json", pep_counties)
+    jobs = _cached(a.cad_dir, ".lodes_tract_jobs.json", lodes_tract_jobs)
+    print(f"PEP: {len(pep)} counties; LODES: {len(jobs):,} tracts with jobs; ACS income: {'on' if key else 'off (no CENSUS_API_KEY)'}")
+    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
+             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
+                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    for p in paths:
+        t0 = time.time()
+        try:
+            r = run(p, a.cad_dir, pep, jobs, key, a.dry_run)
+        except SystemExit as e:
+            print(f"{os.path.basename(p)[:-5]}: {e}"); continue
+        except Exception as e:
+            print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
+        c = r["county"]
+        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  tract-joined {r['joined']:9,d} of {r['tracts']} tracts  "
+              f"county {c.get('pop2024', 0):,} ({c.get('growth_pct')}% 2020-24)  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
+
+
+if __name__ == "__main__":
+    main()

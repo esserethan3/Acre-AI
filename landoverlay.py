@@ -84,10 +84,42 @@ class Overlays:
                 return json.load(fh)
         return {}
 
+    # Grid index per layer: cell -> feature indices whose bbox touches the
+    # cell. A statewide layer (4,000 CCN polygons, 1,200 cities) tested every
+    # feature's bbox for every one of 12 million parcels; the bucket cuts that
+    # to the handful that share a 0.05-degree cell. Results are identical.
+    _CELL = 0.05
+
+    def _index(self, name: str) -> dict:
+        key = "__index__" + name
+        if key not in self._layers:
+            grid: dict = {}
+            for i, f in enumerate(self._layer(name).get("features", [])):
+                bb = f.get("bbox")
+                if not bb:
+                    continue
+                c = self._CELL
+                for ci in range(int(bb[0] // c), int(bb[2] // c) + 1):
+                    for cj in range(int(bb[1] // c), int(bb[3] // c) + 1):
+                        grid.setdefault((ci, cj), []).append(i)
+            self._layers[key] = grid
+        return self._layers[key]
+
     def hits(self, lat: float, lon: float, layer: str) -> list[dict]:
         """Feature properties for every polygon in `layer` containing the point."""
         out = []
-        for f in self._layer(layer).get("features", []):
+        feats = self._layer(layer).get("features", [])
+        # Features without a bbox are never in the index, so they are tested
+        # every time; everything else comes from the cell the point falls in.
+        grid = self._index(layer)
+        c = self._CELL
+        cand = grid.get((int(lon // c), int(lat // c)), ())
+        unboxed = self._layers.get("__unboxed__" + layer)
+        if unboxed is None:
+            unboxed = [i for i, f in enumerate(feats) if not f.get("bbox")]
+            self._layers["__unboxed__" + layer] = unboxed
+        for i in list(cand) + unboxed:
+            f = feats[i]
             g = f.get("geometry")
             if not g:
                 continue

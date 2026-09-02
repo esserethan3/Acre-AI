@@ -2498,6 +2498,27 @@ check(_bfault.value == _b0.value and any("aseismic" in x for x in _bfault.driver
 check(_isc.score_buildable({"parcel.lithology_class": "limestone"}).value is not None,
       "geology alone is enough to score buildable (at low confidence)")
 
+# Opportunity Zones: a designation is a line and a cost-of-equity bonus; the
+# pass's NONE (checked, outside) and an unstamped parcel both say nothing.
+print("incentives: Opportunity Zone line and cost bonus")
+_ib = _mod("incentives_bulk")
+check(_ib.designation([{"GEOID": "48453001100", "RURAL": "N"}]) == "urban"
+      and _ib.designation([{"GEOID": "48019950300", "RURAL": "Y"}]) == "rural"
+      and _ib.designation([]) == "NONE",
+      "HUD's Rural flag becomes rural/urban; no hit is the checked-and-outside marker")
+_ol = _sl.incentives_line({"parcel.opportunity_zone": "rural"})
+check(_ol is not None and "Opportunity Zone (rural)" in _ol and "not a grant" in _ol,
+      "the line names the designation and says what it is not")
+check(_sl.incentives_line({"parcel.opportunity_zone": "NONE"}) is None and _sl.incentives_line({}) is None,
+      "NONE and unstamped are both silent — absence of this designation is not 'no incentives'")
+check("incentives" in _sl.LINES and "parcel.opportunity_zone" in _sl.SITE_FIELDS,
+      "the incentives line is in the registry and its field travels with the vet file")
+_c0 = _isc.score_cost({"parcel.land_value": 200000, "parcel.gross_acres": 40})
+_coz = _isc.score_cost({"parcel.land_value": 200000, "parcel.gross_acres": 40, "parcel.opportunity_zone": "urban"})
+_cno = _isc.score_cost({"parcel.land_value": 200000, "parcel.gross_acres": 40, "parcel.opportunity_zone": "NONE"})
+check(_coz.value > _c0.value and _cno.value == _c0.value and any("Opportunity Zone" in d for d in _coz.drivers),
+      "a designation lifts the cost sub-score; NONE scores exactly as unstamped")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

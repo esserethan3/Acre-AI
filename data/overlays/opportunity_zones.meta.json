@@ -1,0 +1,14 @@
+{
+ "source": "HUD Opportunity Zones feature layer (Treasury/CDFI Fund designations, 2018), Texas tracts \u2014 public domain",
+ "layer": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Opportunity_Zones/FeatureServer/13",
+ "simplified_m": 30,
+ "designation_year": 2018,
+ "fields": {
+  "GEOID": "2010 census tract",
+  "RURAL": "Y/N per HUD",
+  "COUNTY_FIPS": "3-digit county"
+ },
+ "note": "a designation, not a grant: capital-gains deferral and step-up for a qualified opportunity fund investing here; the tract, not the parcel, is what is designated",
+ "retrieved": "2026-09-02",
+ "features": 628
+}

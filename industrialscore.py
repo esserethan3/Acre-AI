@@ -458,6 +458,15 @@ def score_cost(rec: dict) -> SubScore:
          else 25.0 if vpa < 100000 else 10.0)
     if vpa >= 40000:
         pens.append("priced as developed ground already — the entitlement lift is spent")
+    # A designated Opportunity Zone (incentives_bulk) lowers the cost of the
+    # equity that buys the dirt — deferral and step-up for a qualified fund —
+    # which is a cost fact, not a demand fact. "NONE" and unstamped both
+    # score nothing: absence of a designation is not a penalty.
+    oz = rec.get("parcel.opportunity_zone")
+    if oz and str(oz).upper() != "NONE":
+        s += 8.0
+        drivers.append(f"Opportunity Zone ({oz}) — capital-gains deferral for a qualified "
+                       f"opportunity fund; a designation, not a grant")
     pens.append("assessed value is not asking and not a comparable")
     return SubScore("cost", clamp(s), drivers, pens, attenuate(1.0, 0.7))
 

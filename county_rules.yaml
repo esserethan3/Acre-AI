@@ -23387,6 +23387,112 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# LYNN COUNTY (FIPS 48305) — state floor; the regulations hand OSSF lot area
+# to 30 TAC 285 and "the county's OSSF order"; South Plains Public Health
+# District administers the county's agent program.
+# ---------------------------------------------------------------------------
+- fips: "48305"
+  name: Lynn
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [New Home, "O'Donnell", Tahoka, Wilson]
+
+  # Subdivision Regulations of Lynn County, Texas, "amended and effective
+  # ... 2010" (55-page scan posted as Subdivision_Regulations_2019.pdf, 44 MB,
+  # OCR'd at 90 dpi — the OCR text is archived, the scan is not: sha256
+  # e787e886fec53a824b84ce5c96d521f0d3cdf0ccf97fcb4ba09c827f1af7804c); revision of 2024-06-10 (one page: groundwater
+  # availability certification for platting); HPWD No. 1 rules (archived
+  # under sources/districts).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.lynn.tx.us/upload/page/8675/Subdivision_Regulations_2019.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the county's
+            regulations read for a figure they do not contain. Where OSSF
+            is proposed "the final engineering report shall include
+            planning materials required by 30 TAC §285.4(c), including the
+            site evaluation described by 30 TAC §285.30 and all other
+            information required by the county's OSSF order"; the sewage
+            chapter repeats the Model Rules' clause that "The commission or
+            its authorized agent shall review proposals ... in particular
+            §§285.4, 285.5 and 285.30-285.39", pit privies excluded; and
+            the block-design section says only that "If minimum lot area
+            as determined by the local regulations for private waste
+            disposal systems is in excess of 15,000 square feet, then the
+            minimum lot area for subdivisions shall be determined by
+            availability of water and wastewater as required by those
+            regulations." No county acre anywhere; the plat trigger is the
+            five-acre residential presumption. OARS: "LYNN COUNTY
+            AUTHORIZED AGENT entire County, administered by South Plains
+            Public Health Dist" — the order itself is not posted and is
+            recorded below.
+
+            Gross: no net or usable term; fees are charged per lot "in
+            excess of one (1) acre".
+
+            Archived: sources/lynn/subdivision-regulations-2010-as-posted-2019-ocr-text.txt
+            sources/lynn/subdivision-regulations-revision-groundwater-certification-2024-06-10.pdf
+            sha256 304a80e7f7377aea6f2cc191a9841c2038a0d454922868a61f090304d912abc6
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.lynn.tx.us/upload/page/8675/Subdivision_Revised_June_2024.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. The 2024-06-10 revision adds a groundwater availability
+            certification for platting (232.0031); High Plains UWCD No. 1
+            covers 6,937 of 6,938 parcels and its rules, read for Bailey,
+            Lamb and Floyd, carry no tract-size condition on the domestic
+            exemption.
+
+  platting:
+    regulations_url: "https://www.co.lynn.tx.us/page/lynn.subdivision"
+    document_title: "Subdivision Regulations of Lynn County, Texas (amended and effective 2010; posted 2019); Subdivision Regulations revision of 2024-06-10 (groundwater availability certification)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and B, 232.0015, 232.0031, 212.004; 31 TAC ch. 364; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, ch. 210"
+    notes:
+      - >
+        THE MODEL-RULES GRAMMAR IN A NON-BORDER COUNTY. §1 applies the
+        rules inside a municipal ETJ to divisions "in two or more parts of
+        five acres or less", outside the ETJ to every division laying out
+        lots or streets, and exempts ETJ divisions "into two or more parts
+        greater than five acres where each part has access and no public
+        improvement is being dedicated" (212.004). Blocks may run past
+        2,000 feet where "minimum lot size is ten (10) acres or larger."
+        Fees: a base plus $75 per lot for each lot over one acre.
+      - >
+        Revisions posted on the county page: 2017-02-13, 2019 (13.05),
+        and 2024-06-10; only the 2024 sheet is machine-readable. The order
+        administered by South Plains Public Health District (which also
+        serves Terry and Yoakum) was not read.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "Lynn County OSSF order (administered by South Plains Public Health District) not posted; the regulations reach it by reference and set no county figure"
+      - "The 2017 and 2019 revision sheets were not read; the 44 MB 2010 scan was OCR'd at 90 dpi and its cover date is partly illegible"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

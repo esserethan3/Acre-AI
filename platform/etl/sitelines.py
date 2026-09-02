@@ -242,6 +242,28 @@ def incentives_line(r: dict) -> str | None:
             f"deferral for a qualified opportunity fund investing here, not a grant")
 
 
+def groundwater_line(r: dict) -> str | None:
+    """The water under the parcel (designations_bulk): the district that
+    permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA."""
+    gcd, aq = r.get("parcel.gcd"), r.get("parcel.major_aquifer")
+    if gcd is None and aq is None:
+        return None
+    bits = []
+    if gcd and str(gcd).upper() != "NONE":
+        bits.append(f"{gcd} permits wells")
+    elif gcd:
+        bits.append("no groundwater district — wells under the rule of capture, no permit")
+    if aq and str(aq).upper() != "NONE":
+        bits.append(f"{aq} aquifer")
+    elif aq:
+        bits.append("outside every major aquifer")
+    if r.get("parcel.edwards_zone"):
+        bits.append(f"{r['parcel.edwards_zone']} (30 TAC ch. 213)")
+    if r.get("parcel.pgma"):
+        bits.append(f"{r['parcel.pgma']} — TCEQ priority groundwater management area")
+    return " · ".join(bits) + " — TWDB and TCEQ boundaries; yield is a driller's question"
+
+
 def protected_line(r: dict) -> str | None:
     """PAD-US over the parcel (designations_bulk): inside public land, under a
     conservation easement, inside a proclamation boundary, or next to a park."""
@@ -440,6 +462,7 @@ SITE_FIELDS = (
     "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
     "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
     "parcel.protected_area_type", "parcel.protected_area_m",
+    "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma",
     "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
     "parcel.aadt_5yr_pct",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",
@@ -465,6 +488,7 @@ LINES = {
     "incentives": incentives_line,
     "air": air_line,
     "protected": protected_line,
+    "groundwater": groundwater_line,
     "power": power_line,
     "rail": rail_line,
     "airport": airport_line,

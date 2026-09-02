@@ -470,6 +470,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # unmeasured pass is an absent row, never a blank one.
         site = vet.get("site") or {}
         props["utilities"] = LINES["utilities"](site)
+        props["groundwater"] = LINES["groundwater"](site)
         props["highway"] = LINES["highway"](site)
         props["traffic"] = LINES["traffic"](site)
         props["city"] = LINES["city"](site)

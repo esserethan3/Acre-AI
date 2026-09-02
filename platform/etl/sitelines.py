@@ -104,6 +104,29 @@ def streams_line(r: dict) -> str | None:
             "drainage setback as much as an amenity")
 
 
+def wetlands_line(r: dict) -> str | None:
+    """The nearest mapped vegetated wetland (wetlands_bulk, USFWS NWI): an
+    inventory drawn from imagery, which the sentence never calls a
+    jurisdictional determination."""
+    m, checked = _num(r.get("parcel.wetland_m")), _num(r.get("parcel.wetland_checked_m"))
+    if m is None and checked is None:
+        return None
+    tail = (" — USFWS NWI, an inventory drawn from imagery, not a jurisdictional determination; "
+            "fill in a water of the US needs a Section 404 permit")
+    if m is None:
+        return (f"no mapped vegetated wetland within {checked / 1000:,.0f} km; ponds and streams are on "
+                "their own row" + tail)
+    t = r.get("parcel.wetland_type") or "wetland"
+    code, ac = r.get("parcel.wetland_code"), _num(r.get("parcel.wetland_acres"))
+    size = "" if not ac else f"{ac:,.0f} ac" if ac >= 10 else f"{ac:,.1f} ac"
+    inner = ", ".join(x for x in (code, size) if x)
+    label = f"{t} ({inner})" if inner else t
+    head = f"centroid in a {label}" if m <= 0 else f"{label} {_dist(m)}"
+    n = _num(r.get("parcel.wetlands_500m"))
+    more = f" · {n:,.0f} mapped within 500 m" if n and n > 1 else ""
+    return head + more + tail
+
+
 def road_line(r: dict) -> str | None:
     """The nearest mapped public road (roads_bulk): a centroid-to-centreline
     distance the sentence refuses to call frontage or legal access."""
@@ -536,6 +559,8 @@ SITE_FIELDS = (
     "parcel.stream_checked_m", "parcel.stream_m", "parcel.stream_name", "parcel.stream_kind",
     "parcel.perennial_m", "parcel.perennial_name",
     "parcel.waterbody_m", "parcel.waterbody_kind", "parcel.waterbody_name", "parcel.waterbody_acres",
+    "parcel.wetland_checked_m", "parcel.wetland_m", "parcel.wetland_type", "parcel.wetland_code",
+    "parcel.wetland_acres", "parcel.wetlands_500m",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
@@ -585,6 +610,7 @@ LINES = {
     "soil": soil_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
+    "wetlands": wetlands_line,
     "project": project_line,
     "growth": growth_line,
     "incentives": incentives_line,

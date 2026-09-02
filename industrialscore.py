@@ -105,6 +105,19 @@ def _named(v) -> bool:
     return bool(v) and str(v).upper() != "NONE"
 
 
+def wetland_row(rec: dict) -> str:
+    """The nearest mapped wetland (wetlands_bulk), for the card."""
+    m = _num(rec.get("parcel.wetland_m"))
+    checked = _num(rec.get("parcel.wetland_checked_m"))
+    if m is None and checked is None:
+        return "unmeasured — wetlands pass not run here"
+    if m is None:
+        return f"no mapped vegetated wetland within {checked / 1000:,.0f} km — NWI, not a delineation"
+    t = rec.get("parcel.wetland_type") or "wetland"
+    return (f"centroid in a mapped {t} — Section 404 before a pad; NWI, not a delineation" if m <= 0
+            else f"mapped {t} {m:,.0f} m off — NWI, not a delineation")
+
+
 def road_access(rec: dict) -> str:
     """The nearest mapped public road (roads_bulk): a centroid distance the
     card refuses to call frontage or legal access."""
@@ -354,6 +367,18 @@ def score_buildable(rec: dict) -> SubScore:
     if f5 and f5 > 0.25:
         s -= 5.0
         pens.append(f"0.2% annual chance zone on {f5 * 100:.0f}% — lender insurance and freeboard")
+    # A mapped wetland (wetlands_bulk, USFWS NWI). A centroid inside one is a
+    # Section 404 permit and mitigation before a pad; one within 100 m is a
+    # buffer the site plan must draw. An inventory, not a delineation — said.
+    wm = _num(rec.get("parcel.wetland_m"))
+    if wm is not None:
+        if wm <= 0:
+            s -= 15.0
+            pens.append(f"centroid in a mapped {rec.get('parcel.wetland_type') or 'wetland'} — a Section 404 "
+                        f"permit and mitigation before a pad (NWI, not a delineation)")
+        elif wm <= 100:
+            s -= 5.0
+            pens.append(f"mapped wetland {wm:,.0f} m off — a buffer the site plan must draw")
     if slope is not None:
         if slope <= 2:
             s += 25.0
@@ -720,6 +745,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                             f"{hwy / MI:,.1f} mi" if hwy is not None else "no highway pass")
                            + (f" · interstate {ih / MI:,.1f} mi" if ih is not None else "")),
         "road_access": road_access(rec),
+        "wetlands": wetland_row(rec),
         "flood_risk": flood_risk(rec),
         "rail": rail_row,
         "environment": env_row,

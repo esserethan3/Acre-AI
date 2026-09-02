@@ -108,6 +108,7 @@ python3 platform/bulk/build_schools.py              # school districts + TEA rat
 python3 platform/bulk/build_geology.py              # Geologic Atlas: rock-unit table, faults, collapse structures
 python3 platform/bulk/build_incentives.py           # Opportunity Zone tracts (HUD)
 python3 platform/bulk/build_air_quality.py          # EPA nonattainment areas (Green Book)
+python3 platform/bulk/build_electric.py             # retail electric service territories (HIFLD)
 python3 platform/bulk/build_traffic.py              # TxDOT annual traffic-count stations
 python3 platform/bulk/intake_chain.py --workers 3   # highway, traffic, city/ETJ, designations, zoning,
                                                     # schools, TxDOT projects, growth, rail/airport,

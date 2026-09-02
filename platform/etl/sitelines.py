@@ -212,21 +212,35 @@ def air_line(r: dict) -> str | None:
 
 
 def power_line(r: dict) -> str | None:
+    """Who serves the meter (designations_bulk, HIFLD territories) and how close
+    the wires are (grid_bulk). Proximity is not hosting capacity, and a
+    territory is not a rate — the sentence says both."""
     hv_m, hv_kv = _num(r.get("parcel.grid_hv_m")), _num(r.get("parcel.grid_hv_kv"))
     any_m, any_kv = _num(r.get("parcel.grid_line_m")), _num(r.get("parcel.grid_line_kv"))
     sub = _num(r.get("parcel.substation_m"))
-    if hv_m is None and any_m is None and sub is None:
+    util, kind = r.get("parcel.electric_utility"), r.get("parcel.electric_utility_type")
+    grid = not (hv_m is None and any_m is None and sub is None)
+    if not grid and util is None:
         return None
-    if hv_m is not None and (hv_kv or 0) >= 100:
-        s = f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi"
-    elif any_m is not None:
-        s = (f"distribution only — {any_kv:,.0f} kV {any_m:,.0f} m" if any_kv
-             else f"line {any_m:,.0f} m, voltage unknown")
-    else:
-        s = "no line within reach"
-    if sub is not None:
-        s += f" · substation {sub / MI:,.1f} mi"
-    return s + " — proximity, not hosting capacity"
+    bits = []
+    if util is not None:
+        if str(util).upper() == "NONE":
+            bits.append("no retail electric territory mapped here — HIFLD's layer omits AEP Texas")
+        else:
+            bits.append(f"utility: {util}" + (f" ({kind})" if kind else ""))
+    if grid:
+        if hv_m is not None and (hv_kv or 0) >= 100:
+            s = f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi"
+        elif any_m is not None:
+            s = (f"distribution only — {any_kv:,.0f} kV {any_m:,.0f} m" if any_kv
+                 else f"line {any_m:,.0f} m, voltage unknown")
+        else:
+            s = "no line within reach"
+        if sub is not None:
+            s += f" · substation {sub / MI:,.1f} mi"
+        bits.append(s)
+    tail = " — proximity, not hosting capacity" if grid else " — a service territory, not a rate or a capacity"
+    return " · ".join(bits) + tail
 
 
 def rail_line(r: dict) -> str | None:
@@ -352,7 +366,8 @@ SITE_FIELDS = (
     "parcel.school_campuses", "parcel.school_year",
     "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
-    "parcel.opportunity_zone", "parcel.nonattainment",
+    "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
+    "parcel.electric_utility_type",
     "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
     "parcel.aadt_5yr_pct",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",

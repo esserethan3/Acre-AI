@@ -28,6 +28,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
+from polytree import PolyTree                                     # noqa: E402
 
 RATINGS = os.path.join(ROOT, "data", "facilities", "tea_accountability.json")
 FIELDS = ("parcel.school_district", "parcel.school_district_no", "parcel.school_rating",
@@ -51,18 +52,19 @@ def pick(rows: list, county: str) -> dict | None:
 def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
     data, st = cadio.read(path)
+    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
+    bb = (min(lons) - 0.01, min(lats) - 0.01, max(lons) + 0.01, max(lats) + 0.01) if lons else None
+    # Every parcel's district in one bulk tree query (polytree).
+    district_at = PolyTree(ov._layer("school_districts")["features"], bb).first_many(lons, lats)
     n = hit = rated = 0
     mix: dict = {}
-    for rec in data.values():
-        if not isinstance(rec, dict) or rec.get("location.lon") is None:
-            continue
+    for rec, h in zip(recs, district_at):
         n += 1
         for k in FIELDS:
             rec.pop(k, None)
-        hits = ov.hits(rec["location.lat"], rec["location.lon"], "school_districts")
-        if not hits:
+        if not h:
             continue
-        h = hits[0]
         hit += 1
         rec["parcel.school_district"] = pretty(h.get("NAME") or "")
         row = pick(ratings.get(h.get("KEY") or "", []), county)

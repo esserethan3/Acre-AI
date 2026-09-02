@@ -40,7 +40,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
-from landoverlay import _in_geom                                   # noqa: E402
+from landoverlay import _in_geom                                   # noqa: E402  (kept for the fallback)
+from polytree import PolyTree                                     # noqa: E402
 
 PEP = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv"
 TIGER = ("https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/0/query")
@@ -162,16 +163,16 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
         except Exception:
             income = {}
     cty = pep.get(fips) or {}
+    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    # Every parcel's tract in one bulk tree query (polytree), not a ring walk
+    # per parcel over the county's tracts.
+    tree = PolyTree([{"geometry": geom, "bbox": list(bb), "properties": {"GEOID": g, "AREA": a}}
+                     for g, geom, bb, a in tr])
+    tract_at = tree.first_many([r["location.lon"] for r in recs], [r["location.lat"] for r in recs])
     n = joined = 0
-    for rec in data.values():
-        if not isinstance(rec, dict) or rec.get("location.lon") is None:
-            continue
+    for rec, h in zip(recs, tract_at):
         n += 1
-        lon, lat = rec["location.lon"], rec["location.lat"]
-        hit = None
-        for geoid, geom, bb, area in tr:
-            if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3] and _in_geom(lon, lat, geom):
-                hit = (geoid, area); break
+        hit = (h["GEOID"], h["AREA"]) if h else None
         # A county constant on every record is 400 MB of disk statewide: the
         # population stays in .pep_counties.json, the growth rate — which the
         # score and the popup actually use — is stamped.

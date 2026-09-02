@@ -2776,6 +2776,25 @@ check(all((a is None) == (b is None) and (a is None or (a[0] == b[0] and abs(a[1
       "outside city limits — where the pass uses it — the tree's ETJ city and distance match the "
       "edge search within a metre (inside, the tree says 0 and the pass says in_city)")
 
+# polytree: the one bulk lookup zoning, growth and schools now share —
+# inside, in a hole, in a second part, outside, dropped by the county box;
+# and the ring-walk fallback gives the same answers without shapely.
+print("polytree: bulk lookup equals the ring walk")
+_pt = _mod("polytree")
+_ptf = [{"geometry": {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]}, "bbox": [0, 0, 1, 1], "properties": {"n": "A"}},
+        {"geometry": {"type": "MultiPolygon", "coordinates": [[[[2, 2], [3, 2], [3, 3], [2, 3], [2, 2]], [[2.2, 2.2], [2.8, 2.2], [2.8, 2.8], [2.2, 2.8], [2.2, 2.2]]],
+                                                              [[[5, 5], [6, 5], [6, 6], [5, 6], [5, 5]]]]}, "bbox": [2, 2, 6, 6], "properties": {"n": "B"}},
+        {"geometry": {"type": "Polygon", "coordinates": [[[40, 40], [41, 40], [41, 41], [40, 41], [40, 40]]]}, "bbox": [40, 40, 41, 41], "properties": {"n": "FAR"}}]
+_px = [0.5, 2.5, 2.1, 5.5, 9.0, 40.5]; _py = [0.5, 2.5, 2.1, 5.5, 9.0, 40.5]
+_want = ["A", None, "B", "B", None, "FAR"]
+check([h and h["n"] for h in _pt.PolyTree(_ptf).first_many(_px, _py)] == _want,
+      f"tree: inside, hole, ring, second part, outside, far ({[h and h['n'] for h in _pt.PolyTree(_ptf).first_many(_px, _py)]})")
+check([h and h["n"] for h in _pt.PolyTree(_ptf, bbox=(0, 0, 10, 10)).first_many(_px, _py)] == _want[:5] + [None],
+      "a county box drops the polygon that cannot touch it")
+_walk = _pt.PolyTree.__new__(_pt.PolyTree); _walk.props, _walk.geoms, _walk.tree = [], [], None
+_walk._fallback = [(f["properties"], f["geometry"], f["bbox"]) for f in _ptf]
+check([h and h["n"] for h in _walk.first_many(_px, _py)] == _want, "the ring-walk fallback answers the same")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

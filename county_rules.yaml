@@ -23781,6 +23781,99 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# HASKELL COUNTY (FIPS 48207) — state floor from the 2026 Tyler/Archer
+# template regulations; no authorized agent (TCEQ Region 3).
+# ---------------------------------------------------------------------------
+- fips: "48207"
+  name: Haskell
+  trerc_region: 15
+  primary_aquifers: ["Seymour"]
+  etj_cities: [Haskell, "O'Brien", Rochester, Rule, Stamford, Weinert]
+
+  # Haskell County Revised Subdivision Regulations, approved and accepted by
+  # the Commissioners Court 2026-02-10 (103-page scan OCR'd at 110 dpi).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.haskellcountytx.gov/upload/page/7687/docs/Subdivision%20Regulations%20Revised.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the 2026
+            regulations read for a figure they do not contain. The
+            instrument is the Tyler/Archer template (First and Second Tier
+            developments, RV parks at 20 spaces per acre, Model Rules with
+            the five-acre residential presumption): "The TNRCC or its
+            authorized agent shall review proposals for on-site sewage
+            disposal systems ... in particular §§285.4, 285.5 and
+            285.30-285.39", pit privies excluded; RV-park and tiny-home
+            sewage "must meet minimum standards established under Chapter
+            285.4 of the OSSF rules and Haskell County local order", with an
+            approval certificate "from the Haskell County OSSF Inspector or
+            Development Officer or designated representative" attached to
+            the plat. Unlike Archer, no local OSSF order is bound in, and
+            the TCEQ register shows no county agent ("REGION 03 -
+            ABILENE"), so the "local order" the clause names is either
+            unadopted or lapsed; the OCR'd text was swept for "acre", "one
+            acre", "1/2 acre", "two (2) acre" and "lot size" and returns
+            only the exemptions and the RV density.
+
+            Gross: no net or usable term.
+
+            Archived: sources/haskell/revised-subdivision-regulations-approved-2026-02-10-scan.pdf
+            sha256 6bd3e9bc8270166964a898feea230588766ffde4ce9b59b59bc23d913ab3a97a
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.haskellcountytx.gov/upload/page/7687/docs/Subdivision%20Regulations%20Revised.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives; the Model Rules' water chapter binds subdivisions of two
+            or more lots at five acres or less.
+
+  platting:
+    regulations_url: "https://www.haskellcountytx.gov/"
+    document_title: "Haskell County Revised Subdivision Regulations (approved and accepted 2026-02-10)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and C, 232.0015, 232.101; ch. 233; Tex. Water Code 16.343; 31 TAC ch. 364; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE ARCHER TEMPLATE, THREE MONTHS EARLIER AND WITHOUT THE ORDER.
+        Exemptions restate 232.0015 (all lots over ten acres and no streets
+        laid out; family; agricultural; veterans; partitions); Second Tier
+        developments are four or fewer lots with direct frontage on an
+        existing public road; RV parks, tiny-home developments and
+        campgrounds take the road standards by reference. Chapter 12
+        governs changes to subdivisions existing before the effective date.
+      - >
+        Rolling Plains GCD covers 8,075 of 8,079 parcels and was not read;
+        the Seymour is the aquifer under 5,674. With no county agent, TCEQ
+        Region 3 (Abilene) issues OSSF permits under the state rule.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "The regulations cite a 'Haskell County local order' for OSSF that the TCEQ register does not show; if one is adopted and delegated it could carry a county figure"
+      - "Rolling Plains GCD rules unread (99.9% of parcels)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

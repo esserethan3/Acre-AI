@@ -18251,6 +18251,154 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Comanche County — the Bosque template a county to the west: two acres on a
+# well, one on community water, in the 2021 Subdivision Regulations' sewage
+# article. Middle Trinity GCD's original 2004 cutoff applies here, so every lot
+# platted since has a non-exempt well. The OSSF order is not published.
+- fips: "48093"
+  name: Comanche
+  trerc_region: 8
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Comanche, De Leon, Gustine]
+
+  # Comanche County Subdivision Regulations adopted by Commissioners Court
+  # 2021-04-26 (24-page filed scan, OCR'd and read in full); Middle Trinity
+  # GCD Rules amended 2025-11-13; county OSSF application forms (2024, 2026)
+  # and the 2026-05-26 Commissioners Court minutes on OSSF fees.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.comanchecountytx.gov/DocumentCenter/View/339"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Regulations Article VII, Sewage Disposal Systems, "Lot
+            Adequate Sizes to Meet Sanitation Requirements": "All subdivision
+            lots that have individual septic systems shall contain a minimum
+            of 43,560 square feet (i.e., one (1) acre) for those with
+            community water system and a minimum of 87,120 SQUARE FEET (I.E.,
+            TWO (2) ACRES) for those without a community water system. It must
+            be noted that size alone does not assure sanitation requirement
+            can be met. The sub divider or owner shall ascertain and certify
+            that an acceptable septic tank with a proper drain field can be
+            installed on each tract platted or offered for sale, unless public
+            sanitary sewer collection facilities are made available to the
+            site. A licensed OSSF Installer II may be contacted for the
+            specifications. All subdivisions using a state permitted and
+            approved sewage disposal system must meet all state requirements
+            as to lot size."
+
+            Word for word Bosque's Article VI.B, down to the "sub divider"
+            spacing, with Bosque's "licensed sanitarian" swapped for "licensed
+            OSSF Installer II" — the two counties share a template and a
+            groundwater district. Double the 30 TAC 285.4(a)(1)(B) acre.
+
+            The same article's opening line, "All proposed on-site sewage
+            facilities must be in accordance with the policies and regulations
+            adopted by Comanche County", points at an OSSF order the county
+            does not publish; its site carries the 2024 and 2026 application
+            forms and the 2026-05-26 minutes setting new fees, but not the
+            order. As in Bosque, the two acres stand on the regulations' own
+            text and do not depend on it.
+
+            Gross: "shall contain a minimum of 87,120 square feet" with no
+            exclusion list and no net or usable measure anywhere in the
+            regulations. Soil tests on ten percent of lots, "prepared by a
+            Licensed OSSF Installer II or the Comanche County Designated
+            Representative", precede the plat.
+
+            Archived: sources/comanche/subdivision-regulations-adopted-2021-04-26-scan.pdf
+            sha256 c3c314ba954668407462820a4b781d62065cc6fe04c008f853e133ed252a3af6
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.comanchecountytx.gov/DocumentCenter/View/339"
+          as_of: "2026-09-02"
+          note: >
+            Article VII: "a minimum of 43,560 square feet (i.e., one (1) acre)
+            for those with community water system". Double the 285.4(a)(1)(A)
+            half-acre. "Community water system" is undefined, as in Bosque.
+            "Only one (1) habitable structure shall be connected to a single
+            septic system", so the acre is a per-dwelling figure as well as a
+            per-lot one.
+
+  platting:
+    regulations_url: "https://www.comanchecountytx.gov/DocumentCenter/View/339"
+    document_title: "Comanche County, Texas Subdivision Regulations (adopted by Commissioners Court 2021-04-26, effective for plats filed on or after that date); Middle Trinity GCD Rules amended 2025-11-13"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285; Tex. Water Code ch. 36"
+    notes:
+      - >
+        MIDDLE TRINITY GCD'S ORIGINAL CUTOFF APPLIES HERE. Rule 5.4(a)(1)
+        exempts a domestic well only on "a tract of land larger than 10 (ten)
+        acres"; 5.4(a)(2) rescues a smaller tract only if it "was platted prior
+        to May 11, 2004 for a well located in Comanche and Erath Counties"
+        and "is not further subdivided into smaller tracts of land after May
+        11, 2004". Fourth and last of the District's counties encoded (Erath,
+        Coryell, Bosque before it); Comanche and Erath share the 2004 date
+        because they were the District's founding counties. Every two-acre
+        lot platted under the 2021 regulations therefore carries a non-exempt
+        well that needs a District permit before drilling. The District covers
+        14,019 of 14,329 parcels.
+
+        Archived: sources/districts/middle-trinity-gcd-rules-amended-2025-11-13.pdf
+        sha256 2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0
+      - >
+        THE OSSF ORDER IS ADMINISTERED BUT NOT PUBLISHED. The application form
+        (2024, DocumentCenter View/256) authorises "the Comanche County On-Site
+        Sewage Agent to enter upon the above described property for the
+        purpose of lot evaluation"; a 3.4 MB "Sewage Application" was posted
+        2026-05-27; and the Commissioners Court minutes of 2026-05-26 record
+        that "application requirements and new fees for On Site Sewage
+        Facility Program were discussed. The fees include Standard System
+        $350, System Requiring Maintenance $450, Commercial Standard $500 and
+        Commercial Requiring Maintenance $650." The order those fees sit under
+        is not on the site. It is recorded as material rather than blocking:
+        the regulations' two acres bind every platted lot on their own text,
+        and an order figure could only matter for an unplatted tract.
+      - >
+        PLAT MECHANICS. Article III restates 232.0015's exemptions — the
+        agricultural-use division with no streets (platting applies again "if
+        a tract... ceases to be used primarily for agricultural use"), four or
+        fewer lots to relatives within the third degree, and "all of the lots
+        of the subdivision are more than 10 acres in area" with no streets.
+        Article VIII on roads: a gated subdivision "shall provide full time
+        access to and from the subdivision to all emergency personnel by
+        providing either a crash gate, a lock box, and/or an electronic device
+        for entry with entry code provided to Comanche County Dispatch", and
+        "A homeowner's association shall be formed requiring that all members
+        clearly mark their lot with the corresponding 911 address in
+        reflective numbers". Article VII also carries Bosque's planning-
+        materials list (site plan, topography, 100-year floodplain, soil
+        survey, wells, easements, drainage plan by a PE or RS), the outdoor-
+        toilet ban, and "All Sewage Disposal Regulations of Comanche County,
+        Texas, Must Be Met, With No Exceptions". The plat application (Appendix
+        A) offers four jurisdictions — County, and the ETJs of Comanche, De
+        Leon and Gustine — and expires under Gov't Code 245.005.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "The Comanche County OSSF order (the 'policies and regulations adopted by Comanche County' that Article VII cites) is not published; its application forms and 2026 fee minutes are, so the order exists and is in force"
+      - "The regulations are read from a filed scan with a poor embedded text layer, re-OCR'd at 150 dpi; the lot-size article is clean, but the road-standard tables in Articles VIII-IX were not transcribed"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -120,6 +120,7 @@ python3 platform/bulk/build_wind.py                 # U.S. Wind Turbine Database
 python3 platform/bulk/build_solar.py                # U.S. Large-Scale Solar PV Database, Texas
 python3 platform/bulk/build_quakes.py               # USGS earthquakes M2.5+ since 2015, Texas box
 python3 platform/bulk/build_freight.py              # NHS intermodal rail and port terminals, Texas
+python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
 python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per census tract, Texas
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)

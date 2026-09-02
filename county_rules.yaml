@@ -23169,6 +23169,122 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# GONZALES COUNTY (FIPS 48177) — TWO acres with a well and OSSF, 1.5 acres
+# with a public groundwater system and OSSF, "Acres outside of floodplain"
+# (Table J-1, Subdivision Rules & Regulations adopted 2024-10-28).
+# ---------------------------------------------------------------------------
+- fips: "48177"
+  name: Gonzales
+  trerc_region: 7
+  primary_aquifers: ["Carrizo", "Gulf Coast"]
+  etj_cities: [Gonzales, Nixon, Smiley, Waelder]
+
+  # Gonzales County Subdivision Rules & Regulations, adopted by the
+  # Commissioners Court 2024-10-28 (149 pages, text PDF, "New Gonzales
+  # County Subdivision Order 10-28-24"); Fire Marshal's Zoning and
+  # Permitting letter (2026).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_floodplain
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.gonzales.tx.us/upload/page/2427/docs/Code%20Enforcement/New%20Gonzales%20County%20Subdivision%20Order%2010-28-24.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Appendix, Lot Size/Road Frontage/Density and Setback
+            Regulations, §1(a): "A subdivision with lots reliant on
+            individual water well and individual on-site sewage facility
+            (OSSF) shall have: i. Minimum lot sizes of two (2) acres; ii.
+            Each lot shall have a minimum road frontage of 100 feet on a
+            state highway, county road, or a road constructed to county
+            specifications; and iii. Owners of lots served by individual
+            water well must comply with the rules of the Gonzales County
+            Underground Water Conservation District to obtain a well
+            permit." Table J-1 restates it as row 16.A — 2.0 acres, 100
+            feet — under the column heading "Minimum Lot Size (Acres
+            outside of floodplain)". The county is the OSSF authorized
+            agent for the unincorporated area (OARS); the Fire Marshal's
+            2026 letter confirms septic, floodplain and driveway permits
+            and no zoning.
+
+            Net of floodplain: Table J-1's own column heading. §2.1
+            defines the acre by "the gross square footage within the Lot",
+            so easements are not netted; only the flood share is.
+
+            Archived: sources/gonzales/subdivision-rules-and-regulations-adopted-2024-10-28.pdf
+            sha256 9d13f2dc17d1ca881e031330360720158b411de68714dcca7744da3b181ed68d
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_floodplain
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.gonzales.tx.us/upload/page/2427/docs/Code%20Enforcement/New%20Gonzales%20County%20Subdivision%20Order%2010-28-24.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Appendix §1(b): "Subdivisions served by a TCEQ approved public
+            water system using groundwater but using individual OSSF shall
+            have: i. Minimum lot sizes of one and one-half (1.5) acres; ii.
+            Each lot shall have minimum road frontage of 100 feet"; Table
+            J-1 row 16.B. Rows 16.C and 16.D (public water with a
+            TCEQ-approved wastewater treatment system, groundwater or
+            surface-water sourced) carry frontage only and no minimum
+            acreage. A surface-water public system with OSSF lots is not a
+            row of the table; 1.5 acres is applied to every public-water
+            OSSF lot here and the gap is recorded below.
+
+            Archived: sources/gonzales/zoning-and-permitting-letter-2026-scan.pdf
+            sha256 ffc452010d39eaeb356054b742463ba302d8d14a0965b46450ee0190d02d22ee
+
+  platting:
+    regulations_url: "https://www.co.gonzales.tx.us/page/gonzales.County.Permits"
+    document_title: "Gonzales County Subdivision Rules & Regulations (adopted 2024-10-28); Zoning and Permitting letter, Gonzales County Fire Marshal (2026)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and E, 232.0015, 232.001(a)(3), 232.0031, 232.101–232.109; ch. 233; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285; Tex. Water Code ch. 36"
+    notes:
+      - >
+        EXCEPTIONS WITH STRINGS. Article V restates 232.0015 and tightens
+        two: the over-ten-acres division also requires that "Each lot has
+        at least 100 feet of fee simple road frontage on a state highway,
+        county road or a road constructed to county specifications", and
+        the family division (four or fewer parts, third degree) must carry
+        plat notes and deed recitals that the property "cannot be sold,
+        given, or otherwise transferred to any person not related to the
+        grantor within the third degree ... without complying with the
+        Gonzales County development Rules and Regulations", "cannot be
+        further divided" without compliance, and must convey the roadway
+        easement. Short-form plats, plat revisions and fiscal security
+        (Articles IX–XI) and a 100-foot frontage floor in the definition of
+        a flag lot round it out.
+      - >
+        THE DISTRICT IS IN THE RULE. Every well-served lot must satisfy
+        Gonzales County Underground Water Conservation District (18,152 of
+        19,762 parcels; Evergreen 13) to obtain a well permit; the
+        district's rules were not read, so a district tract-size or spacing
+        term above two acres is the open item. Permits (septic, floodplain,
+        driveway, fire) run through the Office of Emergency Management and
+        Permits, 181 Water Street, Gonzales; the county "does not require
+        certificates of occupancy."
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "Table J-1 names 'public water system using groundwater'; a surface-water CCN with OSSF lots is not a row and takes 1.5 acres here"
+      - "Gonzales County UWCD rules unread; the regulations make district compliance a condition of every well lot"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

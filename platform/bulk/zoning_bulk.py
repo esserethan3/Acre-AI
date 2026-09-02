@@ -29,6 +29,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
+from polytree import PolyTree                                     # noqa: E402
 
 FIELDS = ("parcel.zoning_city", "parcel.zoning_code", "parcel.zoning_desc", "parcel.zoning_class")
 
@@ -41,11 +42,23 @@ def cities_on_file(ov: Overlays) -> list[str]:
 def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict:
     data, st = cadio.read(path)
     lower_cities = {c.lower() for c in cities}
+    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    # One bulk tree query for the parcels that can have zoning (inside a city
+    # on file, or where the city pass has not said), instead of a ring walk
+    # per parcel over the state's 134,000 zoning parts.
+    tested = [r for r in recs if r.get("parcel.in_city") is None
+              or (r["parcel.in_city"] != "NONE" and r["parcel.in_city"].lower() in lower_cities)]
+    found: dict = {}
+    if cities and tested:
+        lons = [r["location.lon"] for r in tested]; lats = [r["location.lat"] for r in tested]
+        bb = (min(lons) - 0.01, min(lats) - 0.01, max(lons) + 0.01, max(lats) + 0.01)
+        tree = PolyTree(ov._layer("zoning")["features"], bb)
+        for r, h in zip(tested, tree.first_many(lons, lats)):
+            if h:
+                found[id(r)] = h
     n = hit = 0
     mix: dict = {}
-    for rec in data.values():
-        if not isinstance(rec, dict) or rec.get("location.lon") is None:
-            continue
+    for rec in recs:
         n += 1
         for k in FIELDS:
             rec.pop(k, None)
@@ -62,10 +75,9 @@ def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict
         # tested, so nothing is skipped on a guess.
         if in_city is not None and (in_city == "NONE" or in_city.lower() not in lower_cities):
             continue
-        hits = ov.hits(rec["location.lat"], rec["location.lon"], "zoning") if cities else []
-        if not hits:
+        h = found.get(id(rec))
+        if not h:
             continue
-        h = hits[0]
         rec["parcel.zoning_city"] = h.get("CITY")
         if h.get("CODE"):
             rec["parcel.zoning_code"] = h["CODE"]

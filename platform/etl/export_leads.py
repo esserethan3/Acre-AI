@@ -469,6 +469,21 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # so two products never say different things about one parcel. An
         # unmeasured pass is an absent row, never a blank one.
         site = vet.get("site") or {}
+        # Observations from the intake passes that are not gates but change
+        # the read of a parcel the roll lists as land: built cover on it, a
+        # centroid in a mapped wetland, no public road within a kilometre.
+        notes = []
+        dev = site.get("parcel.developed_pct")
+        if dev is not None and dev >= 50:
+            notes.append(f"NLCD 2021 shows {dev:.0f}% developed cover over a parcel-sized window — a built site, "
+                         "or a roll that lists a house as land")
+        if site.get("parcel.wetland_m") == 0:
+            notes.append(f"centroid in a mapped {site.get('parcel.wetland_type') or 'wetland'} — Section 404 before "
+                         "fill (NWI, not a delineation)")
+        if site.get("parcel.road_checked_m") is not None and (site.get("parcel.nearest_road_m") or 9e9) > 1000:
+            notes.append("no mapped public road within a kilometre of the centroid — very probably landlocked")
+        if notes:
+            props["notes"] = "; ".join(notes)
         props["utilities"] = LINES["utilities"](site)
         props["groundwater"] = LINES["groundwater"](site)
         props["streams"] = LINES["streams"](site)

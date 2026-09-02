@@ -3065,6 +3065,17 @@ check(_isc.well_context({"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE"}) 
       and _isc.well_context({}) == "",
       "checked-and-outside is said; unstamped adds nothing")
 
+print("critical habitat")
+check(_ib3.habitat([{"SPECIES": "Texas hornshell", "STATUS": "proposed"}, {"SPECIES": "Fountain darter", "STATUS": "final"},
+                    {"SPECIES": "Fountain darter", "STATUS": "final"}]) == "Fountain darter (final) / Texas hornshell (proposed)"
+      and _ib3.habitat([]) is None,
+      "final before proposed, each species once, nothing outside")
+check("Section 7" in _sl.habitat_line({"parcel.critical_habitat": "Fountain darter (final)"}) and _sl.habitat_line({}) is None
+      and "habitat" in _sl.LINES and "parcel.critical_habitat" in _sl.SITE_FIELDS,
+      "the habitat line says what the designation means and is registered")
+_hm0 = _isc.score_momentum({"parcel.growth_score": 50.0}); _hm1 = _isc.score_momentum({"parcel.growth_score": 50.0, "parcel.critical_habitat": "Fountain darter (final)"})
+check(_hm0.value - 8 <= _hm1.value < _hm0.value and any("ESA" in x for x in _hm1.penalties), "critical habitat costs momentum single digits and names the consultation")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

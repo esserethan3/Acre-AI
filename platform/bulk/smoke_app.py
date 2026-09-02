@@ -142,6 +142,7 @@ t.unref();
 # One synthetic lead carrying every row the popup can show, so a row that
 # stops rendering fails here instead of on someone's screen.
 _LEAD = {
+    "habitat": "designated critical habitat: Fountain darter (final) — ESA Section 7 consultation with a federal nexus (a 404 permit, federal money), Section 9 take rules without one; time and survey cost, not a bar — USFWS",
     "groundwater": "no groundwater district — wells under the rule of capture, no permit · Ellenburger-San Saba aquifer — TWDB and TCEQ boundaries; yield is a driller's question",
     "protected": "Inks Lake State Park (state park) 640 m away — public land next door — PAD-US",
     "floodzones": "no floodway, velocity or 0.2% zone on the parcel — FEMA NFHL, inside FEMA's mapped area",
@@ -259,6 +260,7 @@ _SOLAR_MUST_SHOW = ["UTILITY", "~98 MW", "138 kV line 1,041 m", "FORT LANCASTER"
 # Product #4's popup: the site card. Its sub-scores are i_-prefixed; `cost`
 # and `buildable` exist in the solar set too and must not paint as solar.
 _INDUSTRIAL_LEAD = {
+    "habitat": "designated critical habitat: Texas hornshell (proposed) — ESA Section 7 consultation with a federal nexus (a 404 permit, federal money), Section 9 take rules without one; time and survey cost, not a bar — USFWS",
     "groundwater": "Upper Trinity GCD permits wells · Trinity aquifer — TWDB and TCEQ boundaries; yield is a driller's question",
     "protected": "under Hill Country Conservancy easement (conservation easement) — private ground whose development right was sold; the buyer inherits the restriction — PAD-US",
     "floodzones": "regulatory floodway on 8% — no fill, no structure there (44 CFR 60.3(d)) · 0.2% annual chance zone on 31% — insurance and freeboard, not a building ban — FEMA NFHL, inside FEMA's mapped area",

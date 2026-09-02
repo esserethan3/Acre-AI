@@ -474,6 +474,13 @@ def score_momentum(rec: dict) -> SubScore:
         s -= 3.0
         pens.append(f"traffic {tg:+.0f}% over 5 yr on {rec.get('parcel.aadt_road') or 'the road'} "
                     f"— TxDOT count station")
+    # USFWS critical habitat (designations_bulk): a Section 7 consultation on
+    # the federal nexus most industrial pads have (a 404 permit), and a
+    # species survey either way. Time and cost, so a momentum item.
+    hb = rec.get("parcel.critical_habitat")
+    if hb:
+        s -= 8.0
+        pens.append(f"critical habitat: {hb} — ESA consultation and surveys before a pad")
     # EPA nonattainment (designations_bulk): offsets and LAER for a new major
     # source, thresholds falling with the classification. A permitting cost
     # for the emitting projects only, so a small move; "NONE" says attainment

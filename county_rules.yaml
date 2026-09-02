@@ -13492,6 +13492,425 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-01"
 
+# --------------------------------------------------------------------- LEE ----
+# 381 leads. One flat acre whichever way the water comes — so the public-water
+# row is DOUBLE the state floor — measured net of roadway easements and rights
+# of way, and a three-rung ladder trading road standard against lot size.
+- fips: "48287"
+  name: Lee
+  trerc_region: 10
+  primary_aquifers: ["Carrizo-Wilcox"]
+  etj_cities: [Giddings, Lexington]
+
+  # Subdivision and Development Regulations as amended 2021-05-10, plus Lee
+  # County Sanitation's published OSSF requirements, plus Commissioners Court
+  # Order 22-0005 (2022), which supersedes the 2021 water-availability text and
+  # is served under a filename that says nothing about it.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_roadways
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.lee.tx.us/upload/page/5462/amended51021toinclude9.2.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Article IX, Section 9.1: "All Lots must be designed in compliance
+            with the Rules of Lee County for On-Site Sewage Facilities. LEE
+            COUNTY HAS A MINIMUM LOT SIZE OF 1 ACRE FOR ON-SITE SEWAGE
+            FACILITIES."
+
+            Corroborated independently by the permitting office. Lee County
+            Sanitation's published permit sheet, under "HOW TO OBTAIN A PERMIT
+            FOR ON-SITE SEWAGE FACILITY", item 1: "SINGLE FAMILY RESIDENT FEE:
+            $425.00 — MINIMUM LOT SIZE FOR SINGLE-FAMILY RESIDENCE: 1 ACRE."
+            Two documents, two departments, one figure.
+
+            NET OF ROADWAY EASEMENTS AND RIGHTS OF WAY. The "Facility Planning
+            for Developing New Lots" section, which governs "All proposed land
+            developments, WHETHER PLATTED OR NOT, which will utilize On-Site
+            Sewage Facilities", closes its list of required planning materials
+            with: "All lots must meet minimum lots size requirements (ROADWAY
+            EASEMENTS AND RIGHTS-OF-WAY ARE EXCLUDED WHEN CALCULATING ACREAGE)."
+
+            That is the Tom Green category set — roadway easements and public
+            right of way come out, every other easement still counts — so it
+            takes the existing net_of_roadways basis rather than a new key. It
+            reaches unplatted divisions as well as platted ones, which is where
+            most of this platform's Lee leads live.
+
+            Archived: sources/lee/subdivision-and-development-regulations-amended-2021-05-10.pdf
+            sha256 b85de2d503e4e1be6febd20bc9fb417e940dd43111d7c7cda9b93a7d9e6a36ad
+            and sources/lee/lee-county-sanitation-ossf-permit-requirements-2019-06.pdf
+            sha256 5e0dce7bf0449a1086456a017390546cc4df02137c0ed603a2fc5da4125bfd76
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_roadways
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.lee.tx.us/upload/page/5462/amended51021toinclude9.2.pdf"
+          as_of: "2026-09-02"
+          note: >
+            DOUBLE THE 285.4(a)(1)(A) HALF-ACRE, and it is double because the
+            county's figure does not turn on the water source at all.
+
+            Both sentences that state it are unqualified. Section 9.1: "Lee
+            County has a minimum lot size of 1 acre for On-Site Sewage
+            Facilities." Lee County Sanitation: "Minimum lot size for
+            single-family residence: 1 acre." Neither mentions a well, a public
+            supply or a CCN. Section 9.1 sits under the heading "Water and
+            Wastewater Standards" and applies to "All Lots".
+
+            A sweep of the full 40-page document for "1/2", "one-half acre",
+            "half acre", ".5 acre" and "285.4" returns nothing, so there is no
+            public-water reduction anywhere. The county wrote one number and
+            meant it for every lot.
+
+            Net of roadway easements and rights of way on the same reasoning as
+            the well row — the exclusion sentence is in the OSSF planning
+            section and is not conditioned on water source either.
+
+  platting:
+    regulations_url: "https://www.co.lee.tx.us/page/lee.PermittingDepartment"
+    document_title: "Lee County Subdivision and Development Regulations (as amended 2021-05-10 to include Section 9.2), as further amended by Commissioners Court Order 22-0005 (2022)"
+    authority_statute: "Tex. Loc. Gov't Code chs. 232, 242, 212, 232.001-232.005, 232.0015, 232.0032, 242.001; Tex. Health & Safety Code ch. 366; 30 TAC chs. 230, 285"
+    notes:
+      - >
+        A THREE-RUNG LADDER TRADING ROAD STANDARD AGAINST LOT SIZE, and it is the
+        most explicit statement of that trade in this file. The county does not
+        set one lot minimum and one road standard; it lets the developer pick a
+        rung, and the cheaper the road the larger the lots must be.
+
+          7.8  UNPAVED private street — permitted "only if each of the following
+               criteria are satisfied": (a) "All Lots with frontage or access onto
+               the street shall be 10 ACRES OR LARGER in size"; (b) a prescribed
+               all-caps plat note disclaiming county maintenance; (c) restrictive
+               covenants establishing an HOA responsible for the roads, recorded
+               with the plat; and (d) restrictive covenants on every fronting lot
+               "prohibiting any Regulated Development AND THE FUTURE
+               RE-SUBDIVISION of any tract onto lots smaller than ten acres unless
+               the road is first constructed to the County's standards then in
+               effect for paved roads and accepted for maintenance by the County."
+
+          7.9  PAVED private street — permitted only if "All Lots within the
+               Subdivision shall have an AVERAGE SIZE GREATER THAN 2 ACRES", or
+               the Commissioners Court has entered a Development Agreement for "a
+               master-planned community of no fewer than twenty (20) residential
+               lots."
+
+          —    COUNTY-DEDICATED street, built to the Lee County Road Design and
+               Construction Specifications and the TxDOT 1993 Standard
+               Specifications: no lot-size condition at all, so the 1-acre OSSF
+               minimum is the only floor.
+
+        FOR THE YIELD MODEL THIS IS THE SHARPEST CASE YET. Kimble puts a legal
+        cliff at ten acres and Palo Pinto a cost cliff at five; Lee makes the
+        acreage floor itself a FUNCTION OF THE ROAD the developer is willing to
+        build. A tract split on an unpaved private road yields at ten acres per
+        lot; the same tract on a dedicated public road yields at one. That is a
+        tenfold swing in lot count driven by a decision the platform's screen
+        cannot see from the parcel record.
+
+        AND RUNG 7.8 IS A ONE-WAY DOOR. The covenant against re-subdivision below
+        ten acres runs with the land and is only released by building the road to
+        paved county standards and getting it accepted. A buyer acquiring lots in
+        an existing unpaved-street Lee subdivision inherits that covenant, and the
+        cost of escaping it is the full road.
+
+        Requirements for the county to accept ANY street for maintenance are
+        stated separately: no street is accepted "until all drainage structures,
+        including drain pipes for all driveways constructed as of the acceptance
+        date, have been installed by the Owner or occupant(s) of the Lot(s) and
+        inspected and approved by a registered professional engineer." Dedicated
+        roadways need a 50 ft right of way, a 24 ft base crown at 2% cross slope
+        with 20 ft minimum pavement, prime coat plus surface treatment or hot mix,
+        and a minimum engineered 10-year design life.
+      - >
+        THE WATER-WELL REGIME WAS REPLACED IN 2022, AND THE REPLACEMENT IS FILED
+        UNDER A NAME THAT HIDES IT. The 40-page regulations PDF is the headline
+        document on the county's Permitting page, and its Article III "Water
+        Availability Requirements" is out of date. Order No. 22-0005, considered
+        in Regular Session 2022-02-22 and signed by the County Judge and all four
+        Commissioners, "amends SUBSECTION '1.' to read as follows" and rewrites it
+        wholesale.
+
+        The county serves that order under the link text "Water Well Regulations"
+        and the filename "Subdivision Amend.pdf" — while the actual subdivision
+        regulations are served under "amended51021toinclude9.2.pdf". The two
+        filenames point at each other's contents. Anyone matching on filenames
+        gets the wrong document; the link TEXT is the only reliable index.
+
+        WHAT CHANGED. The 2021 text required, unconditionally, that "Well analyses
+        SHALL be performed by a State of Texas Registered Professional Engineer or
+        Hydro geologist" with driller's-log and geophysical formation
+        identification, a mapped list by latitude and longitude of every known
+        well within 1,000 feet, static water level to a tenth of a foot equated to
+        mean sea level, a one-inch plug left in the test and monitor wells "to
+        facilitate possible future water level monitoring", and bacterial and
+        chemical analysis "as required for public water supplies".
+
+        Order 22-0005 keeps all of that but demotes it: the Commissioners Court
+        "MAY require a report prepared by an Engineer or Geoscientist... per the
+        requirements in Title 30, Part 1, Chapter 230", and the pump-test items
+        become information that "MAY ADDITIONALLY be required". So Lee moves from
+        the Jefferson / Nueces / Polk lineage — a physically drilled and tested
+        well — into the discretionary 232.0032 / 30 TAC ch. 230 certification
+        lineage of Bee, Kimble, Young and Palo Pinto, with the old apparatus held
+        in reserve.
+
+        Archived: sources/lee/order-22-0005-amending-water-availability-requirements-for-private-wells-2022.pdf
+        sha256 3c71527c88f74ce466a12622becf974d62e7faf4978812673ee6146c0e017304
+      - >
+        THE COUNTY CAN FORCE A SUBDIVISION ONTO PUBLIC WATER, AND NO OTHER COUNTY
+        IN THIS FILE CAN. Order 22-0005: "In the event that a TCEQ permitted public
+        water supply is located CLOSER THAN ONE-HALF MILE of any part of a
+        subdivision, the Commissioners Court MAY REQUIRE applicant to service the
+        subdivision with the public water supply provider."
+
+        The factors are named: "the size of each lot in the subdivision, the cost
+        to applicant to bring sufficient water to the subdivision, the availability
+        of potable groundwater, the anticipated cost to lot owners to obtain
+        potable groundwater, the number of lots in the subdivision, and any other
+        consideration relevant for the particular proposed subdivision."
+
+        THIS DOES NOT MOVE EITHER ROW, because Lee's acre is the same either way —
+        which is the reason the flat figure matters more here than it would
+        elsewhere. In a county with a 0.5/1.0 split, being forced onto public
+        water would halve the acreage and double the yield; in Lee it changes
+        nothing but the cost. Recorded because the platform's screen assumes a
+        well, and in Lee that assumption can be overridden by the Commissioners
+        Court on proximity grounds alone.
+      - >
+        BOTH ETJ AGREEMENTS APPLY "THE STRICTER OF EACH AND EVERY REQUIREMENT",
+        which is the opposite of the arrangement found in Kimble. Under LGC
+        242.001 the county and each city established "a single set of consolidated
+        and consistent regulations... The consolidated regulations shall consist of
+        THE STRICTER of each and every requirement of the City and County that
+        relates to plats, subdivision construction plans, and subdivision of land."
+
+        Identical sentence in both agreements. They differ on who administers:
+
+          GIDDINGS   the City takes any tract with any portion inside the city
+                     limits; the COUNTY takes tracts lying wholly in the ETJ, with
+                     exclusive jurisdiction, fees and approvals
+          LEXINGTON  the CITY takes any tract with any portion in its ETJ — the
+                     executed copy strikes out an earlier "fifty percent (50%) or
+                     more" and replaces it with "any portion" — and the county
+                     takes the remainder
+
+        Either way the SUBSTANTIVE rule in both ETJs is the maximum of city and
+        county on every requirement, so a city lot-size minimum above one acre
+        would govern there regardless of which body stamps the plat. Each side
+        must notify the other of applications and allow at least seven days to
+        comment. Kimble's agreement, by contrast, simply hands the county its own
+        rulebook for the whole ETJ.
+
+        Recorded in material_unverified, since neither city ordinance was read.
+
+        Archived: sources/lee/interlocal-agreement-giddings-etj-consolidated-subdivision-regulations.pdf
+        sha256 e75661da6799de06f3b2dad7f494b7d1aa627cb95613f61efab137bd30a6804f
+        and sources/lee/interlocal-agreement-lexington-etj-consolidated-subdivision-regulations-2018.pdf
+        sha256 f09b2b410a4cf68f0d184cad9e5c6e4209589adc70c9072125471ebdebaeaf19
+      - >
+        A HUNDRED-FOOT SANITARY CONTROL RADIUS AROUND EVERY WELL, WHICH ON A
+        ONE-ACRE LOT IS NEARLY THE WHOLE LOT. The OSSF planning materials must
+        "show the location of all existing and proposed water wells and A 100 FOOT
+        RADIUS SANITARY CONTROL EASEMENT AROUND EACH WELL".
+
+        A one-acre square lot is about 209 feet on a side. A 100-foot radius is a
+        200-foot-diameter circle — it fits inside that square with about four and
+        a half feet to spare on each side, and only if the well is dead centre.
+        Any well placed off-centre pushes the easement across a property line,
+        where it has to be obtained from the neighbour or the lot has to grow.
+
+        This is the eighth county where geometry binds separately from area and
+        the first where the geometry very nearly consumes the minimum lot itself.
+        Bee's 100-foot well-to-property-line setback is the same distance
+        expressed as a one-sided clearance; Lee expresses it as a full circle,
+        which is four times the constrained area.
+
+        It does not move the acreage floor — the county states one acre in two
+        documents and states the easement in a third place without linking them —
+        but on a one-acre well-and-septic lot in Lee County the well siting is
+        effectively determined, and any lot narrower than 200 feet cannot contain
+        the easement at all.
+      - >
+        WATER-AVAILABILITY EXEMPTIONS KEYED ON TWO ACRES AND TEN, not on lot
+        count alone. Article III exempts from the water-availability requirements:
+
+          a) subdivisions of five lots or less where all lots AVERAGE at least
+             2 acres each
+          b) subdivisions of ten lots or less where all lots are LARGER THAN
+             10 acres
+          c) subdivisions where all lots are restricted by plat note to be served
+             only by rainwater collection or surface water sources
+          d) conveyances to family members within the second degree of
+             consanguinity where all lots average at least 2 acres and each lot is
+             for the family member's personal single-family residence
+
+        Limb (c) is unusual and worth naming: a Lee County subdivision may opt out
+        of proving groundwater entirely by restricting itself to RAINWATER
+        HARVESTING or surface water on the face of the plat. No other county
+        collected here offers that route.
+
+        Limb (d)'s SECOND degree of consanguinity is narrower than the statutory
+        third degree that LGC 232.0015(e) uses and that Hunt, Howard, Kimble,
+        Orange, Young and Palo Pinto all restate — this is the county's own
+        water-availability exemption rather than the platting exemption, and it is
+        drawn tighter.
+
+        The county disclaims any assurance that its own rules work: "the
+        Commissioners Court of Lee County does not make any warranty — express,
+        implied, or otherwise — that subdivisions that comply with these rules
+        will be able to meet the water needs of those purchasing lots within the
+        subdivision."
+      - >
+        FRONTAGE IS FLAT AT A HUNDRED FEET AND FLAG LOTS ARE OUT. Section 7.4
+        sets 100 ft of minimum direct frontage on every road classification —
+        county-maintained curbed and guttered, county-maintained, and private —
+        with driveway spacing of 20 ft on the first and 25 ft on the other two.
+        Section 7.4(b): "Flag lots shall generally not be permitted." Commercial
+        driveways space at 150 ft.
+
+        A "Qualifying Lot" is exempt from both frontage and spacing with precinct
+        Commissioner and Commissioners Court approval, if it is restricted by plat
+        note to a single-family residence, has direct access onto a Permitted
+        Street, and meets the OSSF lot-size minimum. Up to one lot per shared
+        access driveway may be created without independent access.
+
+        Same hundred feet as Howard and Kimble, but applied flat across road
+        classes rather than scaled the way Palo Pinto, Jefferson, Hunt and Midland
+        scale it.
+      - >
+        THE FIVE-ACRE DRAINAGE INCENTIVE APPEARS HERE TOO, in nearly Palo Pinto's
+        words: "Incentive for Lots Larger than Five Acres. Notwithstanding the
+        preceding requirements, all county-maintained and private roads may be
+        designed based on a ten-year storm frequency if all Lots in the subdivision
+        are restricted by plat note limiting future development to one single
+        family residence per Lot AND PROHIBITING TCEQ REGULATED DEVELOPMENT and
+        the design of such drainage structures is approved by the County... This
+        incentive shall not apply to bridges."
+
+        Lee adds the TCEQ-Regulated-Development prohibition that Palo Pinto's
+        version does not carry, and grants the relief to county-maintained roads
+        as well as private ones. Two counties two hundred miles apart with the
+        same incentive and the same five-acre trigger is a drafting lineage worth
+        recording, though neither cites the other and the surrounding documents
+        are otherwise unalike.
+
+        Also required: a permanent depth gauge at every road crossing where a
+        100-year or lesser-frequency flow is expected over the road surface, with
+        the Commissioners Court able to require gates or warning devices. A
+        drainage area of 64 acres or greater is the county's threshold for
+        recognising a floodplain. Culverts have an 18-inch minimum diameter.
+      - >
+        OTHER PROVISIONS. Divisions of land occurring before 1984-06-01 are
+        grandfathered, and a complete application received before the effective
+        date is judged under the prior rules. No OSSF or development permit issues
+        on any parcel not in compliance with both these regulations and the Rules
+        for On-Site Sewerage. The plat must tabulate the Original Tract's lots into
+        five size bands — 10 acres or larger, 5 to 10, 2 to 5, 1 to 2, and under 1
+        — the same five bands Palo Pinto uses. Lot acreage is stated to the nearest
+        one-THOUSANDTH of an acre, where Palo Pinto asks for hundredths. Section
+        9.2, added 2021-05-10, gives the Commissioners Court discretion to require
+        a limited fire suppression system of 2,500 gallons under 50 residences or
+        5,000 at 50 or more — the same volumes as Howard, Kimble and Young, and
+        permissive like Young's rather than mandatory like Howard's and Kimble's.
+        The county separately publishes a Traffic Impact Analysis order, a
+        Manufactured Home Rental Community order, Lodging and RV Development
+        Regulations with a 2021 amending order, a Flood Damage Prevention
+        Ordinance, and a list of licensed installers.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NEITHER CITY'S SUBDIVISION ORDINANCE WAS READ, AND THE ETJ RULE IS THE
+        STRICTER OF THE TWO. This is the one exposure here that could raise a row
+        rather than merely add cost. If Giddings or Lexington sets a residential
+        lot minimum above one acre, that figure governs inside its ETJ under the
+        consolidated-regulations clause, whichever body administers the plat.
+
+        Bounded, though. Giddings and Lexington are small — the county's own
+        Permitting page treats ETJ tracts as the exception rather than the rule —
+        and city subdivision ordinances more often relax lot sizes on public water
+        than tighten them beyond an acre. Ranked material rather than blocking
+        because the county figure is already double the state floor, so a city
+        would have to exceed an acre to bind.
+
+        THE ONE QUESTION: does the City of Giddings or the City of Lexington
+        subdivision ordinance set a residential minimum lot size greater than one
+        acre?
+      - >
+        THE LOST PINES GROUNDWATER CONSERVATION DISTRICT COVERS THIS COUNTY AND
+        REMAINS UNREAD. The platform's overlay places 14,723 of Lee County's
+        parcels inside Lost Pines, with eighteen in Post Oak Savannah and four in
+        Fayette County GCD along the boundaries. Lost Pines is already recorded in
+        the blocked ledger as part of the GCD-LostPines-BrazosValley entry, where a
+        documents sweep that read four other districts failed on these two.
+
+        The county over the Carrizo-Wilcox is exactly where district rules bite
+        hardest — this is the aquifer limb named in the LGC 232.0032 waiver, and
+        Lee sits on it across 14,381 parcels. A district cannot set a lot-area
+        minimum, but the Upper Trinity precedent found this session shows a
+        district CAN set a minimum tract size for a well, which reaches the same
+        result by a different route.
+
+        THE ONE QUESTION: do the Lost Pines GCD rules impose a minimum tract size
+        or well spacing that would bind before Lee's one net acre does?
+      - >
+        THE OSSF DOCUMENT PUBLISHED IS A PERMIT PROCEDURE SHEET, NOT THE ORDER.
+        Lee County Sanitation's seven-page scan gives the fee schedule, the
+        one-acre minimum, the application steps, a soils and planning-materials
+        checklist and the inspection procedure. It is a procedure sheet with the
+        substantive figure in it, which is why the well row above can rest on two
+        independent statements rather than one.
+
+        What is not published is the Commissioners Court order that adopted the
+        Rules for On-Site Sewage Facilities, which the subdivision regulations
+        reference by name and direct readers to obtain by contacting "Lee County
+        designated representative of said Regulations". The register confirms LEE
+        COUNTY AUTHORIZED AGENT serving the entire county in Region 11 - Austin.
+
+        The exposure is smaller than Howard's or Kimble's: there, both rows rest
+        on 285.4 and any county order is news. Here the county's own one acre is
+        already stated twice and exceeds the state floor on the public-water side,
+        so an unread order could only raise it further.
+
+        THE ONE QUESTION, medium priority: does the Lee County Rules for On-Site
+        Sewage Facilities set any lot-area minimum above one acre, or add
+        exclusions to the acreage calculation beyond roadway easements and rights
+        of way? Lee County Sanitation is at 200 S Main Ste. 203, Giddings,
+        (979) 212-8070.
+      - >
+        A NOTE ON THE DOCUMENT SET'S CONDITION. Three of the five archived files
+        are image scans with no text layer and were read by OCR at 200 dpi — the
+        2022 order, the sanitation sheet and both interlocals. The OCR is
+        generally clean but mangles signatures, dates in signature blocks and
+        struck-through text; Order 22-0005's execution line reads "APPROVED AND
+        ADOPTED in open court this 13day of [illegible], A.D. 2022" against a
+        recital that the Regular Session was held "on the 22th day of February,
+        2022". This entry cites the order as 2022 without asserting a day.
+
+        The Lexington interlocal's Section 3 contains a visible strike-through
+        replacing "fifty percent (50%) or more" with "any portion", which the OCR
+        renders as overlapping text; the amended reading is taken from the
+        executed copy's surviving words and is consistent with the parallel
+        Giddings clause.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

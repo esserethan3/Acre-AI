@@ -21139,6 +21139,141 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# ARCHER COUNTY (FIPS 48009) — 2026 regulations bind the 2011 OSSF order:
+# one acre on public water, TWO acres on a private well. No GCD.
+# ---------------------------------------------------------------------------
+- fips: "48009"
+  name: Archer
+  trerc_region: 15
+  primary_aquifers: []   # Seymour touches 15 of 8,785 parcels; no GCD (parcel.gcd NONE county-wide)
+  etj_cities: [Archer City, Holliday, Lakeside City, Megargel, Scotland, Windthorst]
+
+  # Archer County Subdivision Regulations, approved and accepted by the
+  # Commissioners Court 2026-05-11 (120-page PDF: regulations, appendices
+  # A–Q, the recorded 2011 On-Site Sewage Facilities order with the TCEQ
+  # authorization order of 2011-09-23, the 2022 right-of-way ordinance and the
+  # flood damage prevention order); one-page OSSF permit note.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.archer.tx.us/upload/page/1351/docs/Other/Subdivision%20Regulations%2005112026.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Archer County's On-Site Sewage Facilities order, bound into the
+            2026 Subdivision Regulations after the appendices, Section 10
+            ("Listed below are the more stringent rules proposed by Archer
+            County, Texas"), item 7: "All new lots for single family
+            dwellings shall be of two (2) acre minimum size when served by a
+            private well." Item 8 puts commercial and multifamily lots at
+            "a minimum size of 2 acres and allow for doubling of the drain
+            field." The order adopts 30 TAC ch. 30 subch. A and G and ch. 285
+            (Sections 8–9) and was approved by the TCEQ Executive Director's
+            order "Issued this date: September 23, 2011" (received by TCEQ
+            Field Operations 2011-08-25; the county's own approval day is
+            illegible on the recorded scan, the year 2011). Section 6 applies
+            it to "all the area lying in Archer County, Texas, except for the
+            area regulated under an existing Rule and the areas within
+            incorporated cities."
+
+            The 2026 Regulations reach the order twice: §2.7 Housing density
+            — "A subdivision that will rely upon OSSF and water wells must
+            comply with TCEQ regulations and state law regarding the density
+            of housing units" with a compliance statement in the plat
+            application — and the RV-park / tiny-home / campground chapter,
+            whose sewage means-and-methods "must meet minimum standards
+            established under Chapter 285.4 of the OSSF rules and Archer
+            County local order. Approval by the Archer County OSSF
+            Inspector's certificate must be attached to the plat. See
+            Appendix G." The Regulations themselves carry no acre figure
+            (their only "minimum lot" terms are frontage), so the order's
+            two acres is the county number.
+
+            Gross: "two (2) acre minimum size" with no net, usable or
+            exclusive-of-easements term anywhere in the order.
+
+            Archived: sources/archer/subdivision-regulations-approved-2026-05-11-with-ossf-order-2011.pdf
+            sha256 e38e5efa6c184c7a4bfb3405422d9183839e6ecf852a3edc71b87041540ca43f
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.archer.tx.us/upload/page/1351/docs/Other/Subdivision%20Regulations%2005112026.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Same order, Section 10 item 6: "All new lots for single family
+            dwellings shall be one (1) acre minimum size when served by a
+            public water supply." That is double the 30 TAC 285.4(a)(1)(A)
+            half-acre — a county that wrote its own floor on both rows.
+            Item 1 requires an application, planning materials and a
+            construction inspection "regardless of the size of the tract of
+            land"; item 2 requires an inspection of every existing system
+            "before any sale and/or transfer of ownership rights"; item 11
+            prohibits surface-application spray systems outright.
+
+  platting:
+    regulations_url: "https://www.co.archer.tx.us/page/archer.Other.TCEQ.Permit.Requests"
+    document_title: "Archer County Subdivision Regulations (approved and accepted 2026-05-11), with the Archer County On-Site Sewage Facilities order (2011, TCEQ authorization 2011-09-23) bound in; On Site Sewer System Permit note"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, C and E, 232.0015, 232.010, 232.101–232.109; ch. 233; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE TYLER/LAVACA TEMPLATE WITH A LOCAL OSSF ORDER UNDERNEATH. Plat
+        exceptions §1.4 (a)–(h): agricultural tracts, family tracts, rural
+        home tracts ("All of the divided tracts are more than ten acres in
+        area" and no streets or parks laid out), veterans' tracts, public
+        tracts, public floodplain tracts, a tract for future development and
+        partitioned tracts — the 232.0015 set restated locally. Every
+        subdivision is classed First Tier or Second Tier (§1.5); a Second
+        Tier development that proposes OSSF must attach the county OSSF
+        certificate. Where a lot is served by a private OSSF the deed must
+        carry, in bold 14-point type, "Archer County makes no representation
+        that adequate sewerage facilities will be legally feasible within
+        this subdivision" and "All OSSF systems must comply with regulations
+        published by TCEQ."
+      - >
+        FRONTAGE AND ACCESS, NOT AREA, IN THE REGULATIONS PROPER. "Each lot
+        shall have a minimum frontage or front lot line of sixty (60') feet
+        frontage adjoining the road or street adjacent to the lot. This rule
+        may be reduced to thirty (30') feet for manufactured home, RV, Tiny
+        Home, and Camp Ground frontage." A flag lot's access strip may not be
+        "less than 60 feet wide"; every road needs a 60-foot right-of-way.
+        RV parks and tiny-home developments are capped at 20 spaces per acre
+        and take the subdivision road standards by reference.
+      - >
+        PERMITTING IS LOCAL AND CHEAP. "The current On Site Sewer System
+        Order for Archer County requires an application to be filled out
+        and on file with Archer County. The Cost of a On Site Sewer System
+        Permit is $300.00 ... obtained in the Emergency Management Office."
+        The order's Section 11 makes the Designated Representative a
+        TCEQ-certified county officer; appeals go to the Commissioners
+        Court (Section 13). No groundwater district covers any parcel
+        (parcel.gcd NONE for all 8,785), so the well row has no district
+        tract-size overlay to check; the Seymour aquifer touches 15 parcels
+        on the county's edge.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "The OSSF order's county approval day is illegible on the recorded scan (year 2011; TCEQ receipt 2011-08-25, TCEQ authorization 2011-09-23); any later amendment would need TCEQ approval and none is bound into the 2026 regulations"
+      - "Order Section 6 excepts 'the area regulated under an existing Rule' — no such other rule is published; treated as the incorporated-city carve-out only"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -5,7 +5,8 @@ landcover_bulk — what is on the land now, from the National Land Cover Databas
     python3 platform/bulk/landcover_bulk.py --all
 One WCS request per county pulls the NLCD 2021 land-cover raster over the
 county box (30 m pixels, MRLC's geoserver; Harris is 11 MB in three seconds)
-into cad_local/.nlcd_<County>.tif, and every parcel gets the class mix over a
+(fetched to cad_local/.nlcd_<County>.tif and dropped once read), and every
+parcel gets the class mix over a
 square window sized to its acreage at the centroid — the radius of a circle
 of the parcel's area, one to MAX_R_PX pixels. Stamps:
     parcel.landcover       the dominant class in the window — "shrub/scrub",
@@ -122,6 +123,12 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     with rasterio.open(tif) as ds:
         a = ds.read(1)
         tr = ds.transform
+    # The raster is not kept: the WCS answers a county in three seconds and
+    # 253 uncompressed county rasters are two gigabytes the disk does not have.
+    try:
+        os.remove(tif)
+    except OSError:
+        pass
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
     xs, ys = to_alb.transform(np.array([r["location.lon"] for r in recs], dtype=float),
                               np.array([r["location.lat"] for r in recs], dtype=float))

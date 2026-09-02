@@ -2232,6 +2232,11 @@ check([_bz.classify(c, d) for c, d in (("LI", "Light Industrial"), ("M-1", None)
       == ["industrial", "industrial", "industrial", "commercial", "commercial", "residential", "multifamily",
           "multifamily", "agricultural", "agricultural", "planned", "planned", "public", "industrial", "other"],
       "the zoning classifier folds the common Texas code tables into the seven classes, and leaves the rest 'other'")
+check([_bz.classify(c, d) for c, d in (("Single Family (SF-1)", None), ("NP-8", None), ("IDZ-1", None),
+                                        ("IHC", None), ("OCL", "Outside City Limits"), ("UZROW", "Unzoned Right of Way"))]
+      == ["residential", "residential", "planned", "commercial", "none", "none"],
+      "...reads a district name written in the code field, knows the city-specific codes the first build "
+      "left as 'other', and marks 'outside city limits' as not zoning at all")
 check(_sl.zoning_line({}) is None, "zoning unmeasured says nothing")
 _zl = _sl.zoning_line({"parcel.zoning_city": "Austin", "parcel.zoning_code": "LI", "parcel.zoning_desc": "Limited Industrial",
                        "parcel.zoning_class": "industrial"})

@@ -8,16 +8,6 @@
    "desc_field": "ZONE_NAME",
    "polygons_pulled": 21913,
    "districts": 47,
-   "classes": {
-    "residential": 12,
-    "commercial": 10,
-    "public": 2,
-    "multifamily": 10,
-    "planned": 3,
-    "industrial": 4,
-    "other": 5,
-    "agricultural": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Dallas": {
@@ -26,16 +16,6 @@
    "desc_field": "LONG_ZONE_DIST",
    "polygons_pulled": 3825,
    "districts": 1084,
-   "classes": {
-    "planned": 1012,
-    "residential": 7,
-    "agricultural": 1,
-    "multifamily": 13,
-    "commercial": 14,
-    "other": 34,
-    "industrial": 2,
-    "public": 1
-   },
    "retrieved": "2026-09-02"
   },
   "San Antonio": {
@@ -44,15 +24,6 @@
    "desc_field": "BaseDescription",
    "polygons_pulled": 766904,
    "districts": 265,
-   "classes": {
-    "other": 64,
-    "multifamily": 46,
-    "planned": 29,
-    "commercial": 78,
-    "residential": 24,
-    "industrial": 19,
-    "agricultural": 5
-   },
    "retrieved": "2026-09-02"
   },
   "El Paso": {
@@ -61,15 +32,6 @@
    "desc_field": "LABEL",
    "polygons_pulled": 7181,
    "districts": 289,
-   "classes": {
-    "agricultural": 58,
-    "residential": 33,
-    "commercial": 66,
-    "other": 59,
-    "public": 22,
-    "multifamily": 35,
-    "industrial": 16
-   },
    "retrieved": "2026-09-02"
   },
   "Frisco": {
@@ -78,14 +40,6 @@
    "desc_field": null,
    "polygons_pulled": 1297,
    "districts": 70,
-   "classes": {
-    "multifamily": 7,
-    "agricultural": 1,
-    "residential": 27,
-    "other": 17,
-    "commercial": 16,
-    "industrial": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Killeen": {
@@ -94,15 +48,6 @@
    "desc_field": null,
    "polygons_pulled": 5214,
    "districts": 35,
-   "classes": {
-    "commercial": 8,
-    "residential": 11,
-    "other": 9,
-    "multifamily": 2,
-    "agricultural": 2,
-    "industrial": 2,
-    "planned": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Lubbock": {
@@ -111,14 +56,6 @@
    "desc_field": null,
    "polygons_pulled": 3674,
    "districts": 28,
-   "classes": {
-    "residential": 3,
-    "commercial": 12,
-    "multifamily": 1,
-    "industrial": 2,
-    "agricultural": 3,
-    "other": 7
-   },
    "retrieved": "2026-09-02"
   },
   "Laredo": {
@@ -127,13 +64,6 @@
    "desc_field": "Class",
    "polygons_pulled": 3338,
    "districts": 30,
-   "classes": {
-    "commercial": 11,
-    "residential": 12,
-    "industrial": 5,
-    "multifamily": 1,
-    "planned": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Pflugerville": {
@@ -142,9 +72,6 @@
    "desc_field": null,
    "polygons_pulled": 725,
    "districts": 28,
-   "classes": {
-    "other": 28
-   },
    "retrieved": "2026-09-02"
   },
   "Leander": {
@@ -153,12 +80,6 @@
    "desc_field": null,
    "polygons_pulled": 18587,
    "districts": 171,
-   "classes": {
-    "other": 164,
-    "commercial": 3,
-    "planned": 3,
-    "multifamily": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Cedar Park": {
@@ -167,15 +88,6 @@
    "desc_field": "ZoningDescription",
    "polygons_pulled": 273,
    "districts": 29,
-   "classes": {
-    "other": 2,
-    "residential": 3,
-    "multifamily": 1,
-    "commercial": 5,
-    "industrial": 3,
-    "public": 3,
-    "planned": 12
-   },
    "retrieved": "2026-09-02"
   },
   "Round Rock": {
@@ -184,15 +96,6 @@
    "desc_field": null,
    "polygons_pulled": 856,
    "districts": 27,
-   "classes": {
-    "commercial": 3,
-    "residential": 4,
-    "planned": 5,
-    "industrial": 3,
-    "multifamily": 4,
-    "public": 4,
-    "other": 4
-   },
    "retrieved": "2026-09-02"
   },
   "San Marcos": {
@@ -201,16 +104,6 @@
    "desc_field": "ZONINGDISTRICT",
    "polygons_pulled": 1001,
    "districts": 40,
-   "classes": {
-    "other": 16,
-    "multifamily": 7,
-    "residential": 3,
-    "industrial": 2,
-    "commercial": 7,
-    "planned": 3,
-    "public": 1,
-    "agricultural": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Hutto": {
@@ -219,9 +112,6 @@
    "desc_field": null,
    "polygons_pulled": 38,
    "districts": 14,
-   "classes": {
-    "other": 14
-   },
    "retrieved": "2026-09-02"
   },
   "Kyle": {
@@ -230,16 +120,6 @@
    "desc_field": "Description",
    "polygons_pulled": 12414,
    "districts": 41,
-   "classes": {
-    "residential": 9,
-    "commercial": 8,
-    "planned": 6,
-    "industrial": 6,
-    "agricultural": 2,
-    "multifamily": 5,
-    "other": 4,
-    "public": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Buda": {
@@ -248,14 +128,6 @@
    "desc_field": "Zoning_Des",
    "polygons_pulled": 97,
    "districts": 21,
-   "classes": {
-    "commercial": 4,
-    "planned": 9,
-    "residential": 3,
-    "multifamily": 2,
-    "agricultural": 1,
-    "industrial": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Bastrop": {
@@ -264,13 +136,6 @@
    "desc_field": "PlaceType",
    "polygons_pulled": 563,
    "districts": 12,
-   "classes": {
-    "planned": 6,
-    "public": 1,
-    "other": 2,
-    "agricultural": 1,
-    "industrial": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Boerne": {
@@ -279,14 +144,6 @@
    "desc_field": null,
    "polygons_pulled": 7410,
    "districts": 22,
-   "classes": {
-    "residential": 6,
-    "commercial": 5,
-    "multifamily": 6,
-    "other": 2,
-    "public": 1,
-    "industrial": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Seguin": {
@@ -295,16 +152,6 @@
    "desc_field": null,
    "polygons_pulled": 15212,
    "districts": 21,
-   "classes": {
-    "agricultural": 1,
-    "residential": 3,
-    "industrial": 3,
-    "public": 1,
-    "commercial": 2,
-    "other": 6,
-    "multifamily": 4,
-    "planned": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Irving": {
@@ -313,16 +160,6 @@
    "desc_field": "Description",
    "polygons_pulled": 4227,
    "districts": 967,
-   "classes": {
-    "residential": 248,
-    "multifamily": 53,
-    "commercial": 391,
-    "other": 162,
-    "industrial": 55,
-    "planned": 5,
-    "public": 47,
-    "agricultural": 6
-   },
    "retrieved": "2026-09-02"
   },
   "Lewisville": {
@@ -331,16 +168,6 @@
    "desc_field": "Zoning_Desc",
    "polygons_pulled": 28879,
    "districts": 91,
-   "classes": {
-    "planned": 39,
-    "agricultural": 1,
-    "industrial": 11,
-    "commercial": 10,
-    "public": 2,
-    "multifamily": 14,
-    "other": 5,
-    "residential": 9
-   },
    "retrieved": "2026-09-02"
   },
   "Anna": {
@@ -349,15 +176,6 @@
    "desc_field": null,
    "polygons_pulled": 382,
    "districts": 48,
-   "classes": {
-    "agricultural": 1,
-    "residential": 11,
-    "commercial": 10,
-    "industrial": 2,
-    "multifamily": 10,
-    "planned": 1,
-    "other": 13
-   },
    "retrieved": "2026-09-02"
   },
   "Princeton": {
@@ -366,14 +184,6 @@
    "desc_field": "Zone_Type",
    "polygons_pulled": 145,
    "districts": 14,
-   "classes": {
-    "residential": 3,
-    "commercial": 2,
-    "multifamily": 5,
-    "planned": 2,
-    "industrial": 1,
-    "agricultural": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Royse City": {
@@ -382,14 +192,6 @@
    "desc_field": "Zoning_Description",
    "polygons_pulled": 108,
    "districts": 13,
-   "classes": {
-    "commercial": 4,
-    "agricultural": 1,
-    "planned": 2,
-    "residential": 2,
-    "industrial": 2,
-    "multifamily": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Midlothian": {
@@ -398,15 +200,6 @@
    "desc_field": "Full_Zone_Name",
    "polygons_pulled": 621,
    "districts": 248,
-   "classes": {
-    "agricultural": 51,
-    "commercial": 2,
-    "residential": 7,
-    "planned": 177,
-    "industrial": 3,
-    "multifamily": 5,
-    "other": 3
-   },
    "retrieved": "2026-09-02"
   },
   "Mansfield": {
@@ -415,15 +208,6 @@
    "desc_field": "ZONE_DESC",
    "polygons_pulled": 32,
    "districts": 14,
-   "classes": {
-    "industrial": 3,
-    "commercial": 3,
-    "multifamily": 2,
-    "planned": 3,
-    "residential": 1,
-    "other": 1,
-    "agricultural": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Weatherford": {
@@ -432,12 +216,6 @@
    "desc_field": null,
    "polygons_pulled": 97,
    "districts": 9,
-   "classes": {
-    "agricultural": 1,
-    "commercial": 4,
-    "industrial": 1,
-    "residential": 3
-   },
    "retrieved": "2026-09-02"
   },
   "Pearland": {
@@ -446,14 +224,6 @@
    "desc_field": "Zone_Description",
    "polygons_pulled": 1905,
    "districts": 33,
-   "classes": {
-    "planned": 5,
-    "residential": 6,
-    "multifamily": 6,
-    "industrial": 4,
-    "commercial": 5,
-    "other": 7
-   },
    "retrieved": "2026-09-02"
   },
   "League City": {
@@ -462,13 +232,6 @@
    "desc_field": null,
    "polygons_pulled": 196,
    "districts": 8,
-   "classes": {
-    "multifamily": 1,
-    "commercial": 3,
-    "residential": 2,
-    "other": 1,
-    "industrial": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Beaumont": {
@@ -477,15 +240,6 @@
    "desc_field": "Prop_Zone",
    "polygons_pulled": 16912,
    "districts": 18,
-   "classes": {
-    "planned": 6,
-    "public": 2,
-    "residential": 3,
-    "commercial": 3,
-    "multifamily": 1,
-    "other": 2,
-    "industrial": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Port Arthur": {
@@ -494,15 +248,6 @@
    "desc_field": null,
    "polygons_pulled": 260,
    "districts": 16,
-   "classes": {
-    "commercial": 3,
-    "multifamily": 4,
-    "industrial": 2,
-    "agricultural": 2,
-    "other": 1,
-    "planned": 3,
-    "residential": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Abilene": {
@@ -511,15 +256,6 @@
    "desc_field": null,
    "polygons_pulled": 6681,
    "districts": 25,
-   "classes": {
-    "residential": 4,
-    "other": 6,
-    "agricultural": 1,
-    "planned": 3,
-    "commercial": 6,
-    "multifamily": 3,
-    "industrial": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Longview": {
@@ -528,16 +264,6 @@
    "desc_field": "ZONING_DESCRIPTION",
    "polygons_pulled": 1730,
    "districts": 252,
-   "classes": {
-    "residential": 8,
-    "commercial": 12,
-    "other": 4,
-    "planned": 213,
-    "agricultural": 2,
-    "multifamily": 9,
-    "industrial": 3,
-    "public": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Lufkin": {
@@ -546,15 +272,6 @@
    "desc_field": null,
    "polygons_pulled": 2309,
    "districts": 18,
-   "classes": {
-    "industrial": 2,
-    "other": 6,
-    "residential": 1,
-    "commercial": 3,
-    "multifamily": 3,
-    "agricultural": 2,
-    "planned": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Tomball": {
@@ -563,14 +280,6 @@
    "desc_field": "District",
    "polygons_pulled": 627,
    "districts": 15,
-   "classes": {
-    "residential": 3,
-    "agricultural": 1,
-    "commercial": 4,
-    "industrial": 3,
-    "multifamily": 3,
-    "planned": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Fulshear": {
@@ -579,12 +288,6 @@
    "desc_field": "Zone_Rev",
    "polygons_pulled": 9,
    "districts": 9,
-   "classes": {
-    "planned": 2,
-    "industrial": 2,
-    "commercial": 1,
-    "residential": 4
-   },
    "retrieved": "2026-09-02"
   },
   "Angleton": {
@@ -593,15 +296,6 @@
    "desc_field": null,
    "polygons_pulled": 852,
    "districts": 18,
-   "classes": {
-    "residential": 3,
-    "commercial": 3,
-    "other": 6,
-    "multifamily": 2,
-    "agricultural": 1,
-    "industrial": 1,
-    "planned": 2
-   },
    "retrieved": "2026-09-02"
   },
   "El Campo": {
@@ -610,14 +304,6 @@
    "desc_field": null,
    "polygons_pulled": 732,
    "districts": 13,
-   "classes": {
-    "commercial": 2,
-    "planned": 2,
-    "industrial": 2,
-    "residential": 5,
-    "multifamily": 1,
-    "other": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Marble Falls": {
@@ -626,14 +312,6 @@
    "desc_field": "Zone_Name",
    "polygons_pulled": 249,
    "districts": 24,
-   "classes": {
-    "residential": 10,
-    "planned": 3,
-    "multifamily": 2,
-    "commercial": 5,
-    "agricultural": 2,
-    "industrial": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Kerrville": {
@@ -642,15 +320,6 @@
    "desc_field": "currentzoning",
    "polygons_pulled": 11256,
    "districts": 20,
-   "classes": {
-    "planned": 4,
-    "residential": 5,
-    "commercial": 4,
-    "multifamily": 3,
-    "public": 2,
-    "industrial": 1,
-    "agricultural": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Uvalde": {
@@ -659,14 +328,6 @@
    "desc_field": null,
    "polygons_pulled": 7187,
    "districts": 19,
-   "classes": {
-    "agricultural": 1,
-    "residential": 6,
-    "multifamily": 3,
-    "commercial": 6,
-    "other": 2,
-    "industrial": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Eagle Pass": {
@@ -675,14 +336,6 @@
    "desc_field": "DESCRIPTIO",
    "polygons_pulled": 1266,
    "districts": 36,
-   "classes": {
-    "commercial": 10,
-    "residential": 13,
-    "other": 1,
-    "industrial": 4,
-    "multifamily": 5,
-    "planned": 3
-   },
    "retrieved": "2026-09-02"
   },
   "Edinburg": {
@@ -691,15 +344,6 @@
    "desc_field": "DISTRICT",
    "polygons_pulled": 33686,
    "districts": 30,
-   "classes": {
-    "residential": 6,
-    "agricultural": 2,
-    "commercial": 7,
-    "multifamily": 7,
-    "industrial": 6,
-    "planned": 1,
-    "other": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Weslaco": {
@@ -708,13 +352,6 @@
    "desc_field": "DISTRICT",
    "polygons_pulled": 15449,
    "districts": 18,
-   "classes": {
-    "multifamily": 4,
-    "residential": 3,
-    "commercial": 7,
-    "industrial": 2,
-    "planned": 2
-   },
    "retrieved": "2026-09-02"
   },
   "Harlingen": {
@@ -723,15 +360,6 @@
    "desc_field": null,
    "polygons_pulled": 25423,
    "districts": 16,
-   "classes": {
-    "planned": 1,
-    "residential": 3,
-    "commercial": 3,
-    "industrial": 4,
-    "other": 3,
-    "multifamily": 1,
-    "public": 1
-   },
    "retrieved": "2026-09-02"
   },
   "Brownsville": {
@@ -740,19 +368,20 @@
    "desc_field": null,
    "polygons_pulled": 553,
    "districts": 32,
-   "classes": {
-    "agricultural": 2,
-    "industrial": 4,
-    "residential": 10,
-    "other": 10,
-    "commercial": 2,
-    "multifamily": 3,
-    "planned": 1
-   },
    "retrieved": "2026-09-02"
   }
  },
- "features": 139240,
+ "features": 134104,
  "simplify_tolerance_m": 10.0,
- "sliver_floor_m2": 400
+ "sliver_floor_m2": 400,
+ "classes": {
+  "residential": 51342,
+  "commercial": 31538,
+  "public": 1508,
+  "multifamily": 25316,
+  "planned": 10826,
+  "industrial": 5768,
+  "other": 4279,
+  "agricultural": 3527
+ }
 }

@@ -110,6 +110,69 @@ class Boundaries:
         return out
 
 
+class CityIndex:
+    """City membership and the statutory ETJ for every parcel in a few bulk
+    tree queries. Boundaries above measures every parcel against every edge
+    of every nearby city in numpy — Dallas's 693,556 parcels against its
+    cities' edges ran for most of an hour. Here each city polygon goes into
+    one tree in local metres; "within" gives the city a point is in, and
+    "dwithin" the cities whose ETJ radius could reach it, whose boundary
+    distances are then computed only for those pairs. Same answer, seconds."""
+
+    def __init__(self, feats: list, lat0: float):
+        import numpy as np, shapely
+        from shapely import STRtree
+        from shapely.affinity import scale
+        from shapely.geometry import shape
+        self.np, self.sh = np, shapely
+        self.kx = 111320.0 * math.cos(math.radians(lat0)); self.ky = 110540.0
+        self.names, self.radius, geoms = [], [], []
+        for f in feats:
+            p = f.get("properties") or {}
+            try:
+                g = shape(f["geometry"])
+            except Exception:
+                continue
+            if g.is_empty:
+                continue
+            geoms.append(scale(g, xfact=self.kx, yfact=self.ky, origin=(0, 0)))
+            self.names.append(p.get("NAME")); self.radius.append(etj_radius_m(p.get("POP2020") or p.get("POP2022")))
+        self.geoms = np.array(geoms, dtype=object) if geoms else None
+        self.tree = STRtree(geoms) if geoms else None
+        self.rmax = max(self.radius) if self.radius else 0.0
+
+    def classify(self, lons, lats):
+        """[(names inside or None, (city, metres) or None)] per point."""
+        np, sh = self.np, self.sh
+        n = len(lons)
+        inside = [None] * n; etj = [None] * n
+        if self.tree is None or not n:
+            return list(zip(inside, etj))
+        pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)
+        pi, gi = self.tree.query(pts, predicate="within")
+        for a, b in zip(pi.tolist(), gi.tolist()):
+            if self.names[b]:
+                (inside[a] or inside.__setitem__(a, set()) or inside[a]).add(self.names[b])
+        pi, gi = self.tree.query(pts, predicate="dwithin", distance=self.rmax)
+        if len(pi):
+            d = sh.distance(pts[pi], self.geoms[gi])
+            best: dict = {}
+            for a, b, dist in zip(pi.tolist(), gi.tolist(), d.tolist()):
+                if dist <= self.radius[b]:
+                    if a not in best or dist < best[a][1]:
+                        best[a] = (self.names[b], dist)
+            for a, v in best.items():
+                etj[a] = v
+        return list(zip(inside, etj))
+
+
+def make_city_index(feats: list, lat0: float):
+    try:
+        return CityIndex(feats, lat0)
+    except ImportError:
+        return None
+
+
 def run(path: str, ov: Overlays, dry: bool = False) -> dict:
     data, st = cadio.read(path)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
@@ -122,13 +185,19 @@ def run(path: str, ov: Overlays, dry: bool = False) -> dict:
     layer = ov._layer("cities")
     near = [f for f in layer["features"] if f.get("bbox") and not (
         f["bbox"][2] < bb[0] or f["bbox"][0] > bb[2] or f["bbox"][3] < bb[1] or f["bbox"][1] > bb[3])]
-    bnd = Boundaries(near, lat0)
-    etj = bnd.etj(lons, lats)
+    idx = make_city_index(near, lat0)
+    if idx is not None:
+        cls = idx.classify(lons, lats)
+        etj = [e for _, e in cls]
+        inside = [names for names, _ in cls]
+    else:                                             # no shapely: the edge search and the ring walk
+        etj = Boundaries(near, lat0).etj(lons, lats)
+        inside = [{h.get("NAME") for h in ov.hits(r["location.lat"], r["location.lon"], "cities") if h.get("NAME")} or None
+                  for r in recs]
     n_city = n_etj = 0
-    for rec, e in zip(recs, etj):
-        hits = ov.hits(rec["location.lat"], rec["location.lon"], "cities")
+    for rec, e, hits in zip(recs, etj, inside):
         if hits:
-            rec["parcel.in_city"] = " | ".join(sorted({h.get("NAME") for h in hits if h.get("NAME")}))
+            rec["parcel.in_city"] = " | ".join(sorted(hits))
             rec.pop("parcel.etj_of", None); rec.pop("parcel.etj_city_m", None)
             n_city += 1
             continue

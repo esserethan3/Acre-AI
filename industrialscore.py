@@ -180,6 +180,17 @@ def score_freight(rec: dict) -> SubScore:
                         f"interstate, logistics")
     else:
         pens.append("no interstate within 25 mi")
+    # Where freight changes mode (services_bulk, NHS intermodal connectors): an
+    # intermodal rail terminal within 15 miles is a drayage, not a line haul;
+    # a port terminal within 30 is the export market at the door.
+    im = _num(rec.get("parcel.intermodal_m"))
+    if im is not None and im <= 40 * MI:
+        s += 8.0 if im <= 15 * MI else 4.0
+        drivers.append(f"intermodal terminal {rec.get('parcel.intermodal') or 'unnamed'} {im / MI:,.0f} mi — drayage range")
+    pm = _num(rec.get("parcel.port_m"))
+    if pm is not None and pm <= 30 * MI:
+        s += 4.0
+        drivers.append(f"port terminal {rec.get('parcel.port') or 'unnamed'} {pm / MI:,.0f} mi")
     # The nearest mapped public road of any class, from roads_bulk. A centroid
     # more than 800 m from any road is not a truck site until an easement is
     # proved — said as a penalty, never as a frontage claim.

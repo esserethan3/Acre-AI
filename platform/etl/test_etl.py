@@ -3374,6 +3374,23 @@ check(_fzd is not None and _fzd.startswith("federal disaster declarations for th
 _sl._DISASTERS = None
 
 print()
+print("freight terminals")
+_rlf = _sl.rail_line({"parcel.rail_m": 900.0, "parcel.rail_owner": "BNSF", "parcel.rail_class": "main line", "parcel.intermodal": "BNSF Alliance",
+                      "parcel.intermodal_m": 14500.0, "parcel.port": "Port of Houston Barbours Cut", "parcel.port_m": 48000.0})
+check(_rlf.endswith("· intermodal terminal BNSF Alliance 9 mi · port terminal Port of Houston Barbours Cut 30 mi — NHS intermodal connectors, straight-line"),
+      "the rail row names the terminals where freight changes mode: " + _rlf)
+check(_sl.rail_line({"parcel.in_military": "NONE", "parcel.intermodal": "X", "parcel.intermodal_m": 60000.0}).startswith("no active rail line within 25 mi · intermodal terminal X 37 mi"),
+      "no line nearby still names the terminal")
+check(_sl.rail_line({"parcel.rail_m": 900.0}).endswith("not a distance"), "without the terminals the row reads as before")
+_ffb = {"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 3000.0}
+_ff0 = _is.score_freight(_ffb); _ff1 = _is.score_freight({**_ffb, "parcel.intermodal_m": 14500.0, "parcel.intermodal": "BNSF Alliance"})
+_ff2 = _is.score_freight({**_ffb, "parcel.intermodal_m": 50000.0, "parcel.intermodal": "BNSF Alliance", "parcel.port_m": 40000.0, "parcel.port": "Barbours Cut"})
+_ff3 = _is.score_freight({**_ffb, "parcel.intermodal_m": 120000.0, "parcel.port_m": 120000.0})
+check(_ff1.value == _ff0.value + 8 and _ff2.value == _ff0.value + 8 and _ff3.value == _ff0.value
+      and any("drayage" in x for x in _ff1.drivers), "an intermodal terminal within 15 mi pays eight, a far one and a port pay four each, beyond range nothing")
+check(all(k in _sl.SITE_FIELDS for k in ("parcel.intermodal", "parcel.intermodal_m", "parcel.port", "parcel.port_m")), "the terminal fields travel with the site document")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

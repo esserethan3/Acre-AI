@@ -583,19 +583,31 @@ def power_line(r: dict) -> str | None:
     return " · ".join(bits) + tail
 
 
+def freight_clause(r: dict) -> str:
+    """The nearest intermodal rail terminal and port terminal (services_bulk,
+    NHS intermodal connectors): where freight changes mode, straight-line."""
+    bits = []
+    im, pm = _num(r.get("parcel.intermodal_m")), _num(r.get("parcel.port_m"))
+    if im is not None:
+        bits.append(f"intermodal terminal {r.get('parcel.intermodal') or 'unnamed'} {im / MI:,.0f} mi")
+    if pm is not None:
+        bits.append(f"port terminal {r.get('parcel.port') or 'unnamed'} {pm / MI:,.0f} mi")
+    return (" · " + " · ".join(bits) + " — NHS intermodal connectors, straight-line") if bits else ""
+
+
 def rail_line(r: dict) -> str | None:
     """Distance to the nearest active line and whose it is — never a spur."""
     m = _num(r.get("parcel.rail_m"))
     if m is None:
         # facilities_bulk always writes in_military, so its presence means the
         # pass ran and found no active line within 25 mi.
-        return ("no active rail line within 25 mi"
+        return (("no active rail line within 25 mi" + freight_clause(r))
                 if r.get("parcel.in_military") is not None else None)
     who = r.get("parcel.rail_owner") or "railroad"
     cls = r.get("parcel.rail_class") or "rail"
     line = f" ({r['parcel.rail_line']})" if r.get("parcel.rail_line") else ""
     dist = f"{m:,.0f} m" if m < 400 else f"{m / MI:,.1f} mi"
-    return f"{who} {cls}{line} {dist} — a spur is a switch agreement, not a distance"
+    return f"{who} {cls}{line} {dist} — a spur is a switch agreement, not a distance" + freight_clause(r)
 
 
 def airport_line(r: dict) -> str | None:
@@ -701,6 +713,7 @@ SITE_FIELDS = (
     "parcel.wind_project", "parcel.wind_project_m", "parcel.wind_project_mw", "parcel.turbines_5km",
     "parcel.solar_project", "parcel.solar_project_m", "parcel.solar_project_mw",
     "parcel.quake", "parcel.quake_m", "parcel.quake_mag", "parcel.quakes_25km",
+    "parcel.intermodal", "parcel.intermodal_m", "parcel.port", "parcel.port_m",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",

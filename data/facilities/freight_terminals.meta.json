@@ -1,0 +1,13 @@
+{
+ "source": "BTS National Transportation Atlas Database \u2014 NHS intermodal connectors (2024), public domain",
+ "layer": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NHS_Intermodals_2024_05_08a/FeatureServer/0",
+ "state": "TX",
+ "kinds": {
+  "Truck/Rail Facility": "intermodal",
+  "Port/Rail Terminal": "intermodal",
+  "Port Terminal": "port"
+ },
+ "note": "terminals with an NHS connector: where freight changes mode, not every siding; straight-line only",
+ "retrieved": "2026-09-02",
+ "features": 63
+}

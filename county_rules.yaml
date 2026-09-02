@@ -21827,6 +21827,146 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# McMULLEN COUNTY (FIPS 48311) — state floor from the 2011 regulations; the
+# county's OSSF program is administered by Live Oak County and its order is
+# unposted; the Permits page serves Montgomery County's OSSF sheet.
+# McMullen GCD: 100-ft property-line spacing, subdivision wells not exempt.
+# ---------------------------------------------------------------------------
+- fips: "48311"
+  name: McMullen
+  trerc_region: 26
+  primary_aquifers: ["Carrizo", "Gulf Coast"]
+  etj_cities: []   # Tilden and Calliham are unincorporated
+
+  # Subdivision Regulations for McMullen County, Texas, effective 2011-08-30
+  # (with Exhibits A–G); the Permits page's "OSSF-Application.pdf", which is
+  # Montgomery County Environmental Health's septic instruction sheet (rev.
+  # 2023-03-22); McMullen Groundwater Conservation District Rules effective
+  # 2012-09-26 (47 pages).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://mcmullencounty.org/wp-content/uploads/2016/02/SUBDIVISION-REG.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            county's 2011 regulations read in full (11,567 words) for a
+            figure they do not contain. §1.9 adopts as authority "the
+            McMullen County sewer, septic, or OSSF regulations, as
+            authorized by ... the Texas Commission on Environmental Quality
+            (TCEQ), which are also adopted"; §4.6 Water/Sewer/OSSF Issues
+            requires every plat with developer-built facilities to "comply
+            with all state statutes, and all regulations and rules of the
+            Texas Commission on Environmental Quality (TCEQ) and the county,
+            relating to sewer, septic and on-site sewage facilities (OSSF),
+            which statutes, regulations and rules are incorporated by
+            reference"; groundwater-supplied plats carry the 232.0031
+            adequacy certification. Exhibit C sets the only dimension: "The
+            minimum lot frontage required for lots located on existing
+            county or other public roads is 100 feet." The regulations were
+            swept for "acre", "lot size" and "minimum lot" and return
+            frontage and the ten-acre exception only.
+
+            The county OSSF order those sections incorporate is not
+            posted. OARS lists "MCMULLEN COUNTY AUTHORIZED AGENT entire
+            County (administered by Live Oak Co)", and the county's own
+            Permits page serves, under the name "OSSF Application", the
+            Montgomery County Environmental Health Services instruction
+            sheet (rev. 2023-03-22), whose lot sizes — "at least three
+            quarters (.75) of an acre if there is not going to be a private
+            water well" and "at least one and one-half (1 ½) acres if a
+            septic system and a private water well are going to be
+            installed" — are Montgomery County's 1997 rules, not McMullen's.
+            That sheet is archived and recorded below as the material item;
+            it is not encoded, because no McMullen instrument adopts it.
+
+            McMullen GCD (3,161 of 3,293 parcels; rules effective
+            2012-09-26): wells incapable of more than 25,000 gpd are exempt
+            from permitting but must be registered (Rule 3(b)(1)), the
+            exemption "does not apply to a well if the groundwater withdrawn
+            is used to supply water for a subdivision of land for which a
+            plat approval is required by Chapter 232" (Rule 3(f)), and
+            "Wells may not be drilled within one hundred (100) feet of any
+            property line" plus one foot per gallon-per-minute from any
+            existing well (Rule 10(c)); production is capped at 10 gpm per
+            contiguous acre and one-half acre-foot per acre per year (Rule
+            11). No tract-size floor, but the 100-foot property-line setback
+            needs a lot at least 200 feet across to hold a well at all —
+            a one-acre square (208 feet) just clears it.
+
+            Gross: no net or usable term in the regulations.
+
+            Archived: sources/mcmullen/subdivision-regulations-effective-2011-08-30.pdf
+            sha256 6b99e92f25042f6305ff296f3fd6ba5c0822dc1379304015415a2f8b01e3ce0e
+            sources/districts/mcmullen-gcd-rules-effective-2012-09-26/mcmullen-gcd-rules-approved-2012-09-26.pdf
+            sha256 5ac8fa72190ff2c69cb0c88b45da7dda6636ca65d78de6a0141a52b561280af8
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://mcmullencounty.org/wp-content/uploads/2016/02/SUBDIVISION-REG.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. Exhibit D requires, where no CCN'd hydrant system serves
+            the subdivision, "a limited fire suppression system for the
+            subdivision with a minimum of 2,500 gallons of storage" for fewer
+            than 50 houses.
+
+            Archived: sources/mcmullen/permits-page-ossf-application-montgomery-county-form-rev-2023-03-22.pdf
+            sha256 1068042d3a7f8dfaaa251ceba814574bfaceaad457735d9d149c7bbd5bf8bc55
+
+  platting:
+    regulations_url: "https://mcmullencounty.org/permits/"
+    document_title: "Subdivision Regulations for McMullen County, Texas (effective 2011-08-30); McMullen GCD Rules (effective 2012-09-26); Permits-page OSSF application (Montgomery County form)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.0031, 232.010, 232.101–232.109; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285; Tex. Water Code ch. 36"
+    notes:
+      - >
+        THE ALLISON, BASS TEMPLATE, 2011 VINTAGE. Exhibit F adopts the
+        232.0015 exceptions one by one — agricultural use, four or fewer
+        parts within the third degree, all lots over ten acres, Veterans'
+        Land Board sales, state land, political-subdivision floodplain
+        tracts sold to adjoiners, the two-part retained/transferred split,
+        and co-tenant partitions — and lets the Commissioners Court allow
+        metes-and-bounds conveyances out of platted lots without a replat.
+        Part IV carries plat denial, dormant-plat and fee provisions; §4.7
+        needs an engineer's certification that water, sewer or septic
+        connections "meet, or will meet, the minimum state standards."
+      - >
+        THREE THINGS OFFLINE. The county OSSF order (administered from
+        Live Oak County, whose site carries no OSSF page either); the
+        Wintergarden GCD rules (126 parcels on the county's west edge; site
+        proxy-rejected); and any explanation of why a Montgomery County
+        septic sheet is the county's posted OSSF application. The Montgomery
+        figures (0.75 ac without a well, 1.5 ac with one) are the numbers to
+        ask about — if McMullen actually applies them, the well row here
+        understates by half an acre.
+
+  completeness:
+    pct_verified: 65
+    blocking_unverified: false
+    material_unverified:
+      - "County OSSF order unposted (authorized agent administered by Live Oak County); the 2011 regulations incorporate it without a figure"
+      - "The Permits page's 'OSSF Application' is Montgomery County's instruction sheet (0.75 ac without a well, 1.5 ac with one); whether McMullen applies those figures is the one question that would settle the well row"
+      - "Wintergarden GCD rules unread (proxy-rejected); 126 parcels"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -5990,7 +5990,7 @@ counties:
     pct_verified: 75
     blocking_unverified: []
     material_unverified:
-      - "TRWD 2,000-foot band around the Cedar Creek Reservoir flood pool (2.0 ac well / 1.0 ac public, order of 2011) not georeferenced; lakeside well leads carry the county floor and run high"
+      - "TRWD 2,000-foot band around Cedar Creek is georeferenced from TWDB's normal-pool outline (data/overlays/lake_bands.geojson); TRWD's 2.0/1.0 ties the county's 2.0/1.0 net-useable figures, so the band changes no count here"
       - >
         SEVENTH NET-MEASURED COUNTY and this platform divides gross, after
         Parker, Fort Bend, Collin, McLennan, Bexar and Victoria. Kaufman's
@@ -6260,6 +6260,38 @@ counties:
             to the Water Development Board where no district exists — the same
             arrangement found in Kaufman.
 
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      lake_band: TRWD_RICHLAND_CHAMBERS
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.trwd.com/wp-content/uploads/2019/07/2011rcwco.pdf"
+          as_of: "2026-09-02"
+          note: >
+            INSIDE THE TARRANT REGIONAL WATER DISTRICT BAND ONLY — the 2,000
+            feet around Richland-Chambers Reservoir, where TRWD rather than the
+            county is the OSSF authorized agent (TCEQ register) and its Waste
+            Control Order (adopted 2010-12-21, TCEQ 2011-04-08), Section 9(D),
+            requires that tracts "subdivided and/or platted ... after the
+            effective date of this Order must contain 1.0 acre if the property
+            is to be served by a public water supply and must contain 2.0
+            acres if the property is to be served [by] private water wells."
+            Double the county-wide one net acre on a well; the public-water figure (1.0) ties the county's and adds nothing. 5,190 of the county's 44,985 parcels sit in the band, on top of whichever lakeshore zoning district (still unresolved per parcel) applies. The band is data/overlays/lake_bands.geojson, TWDB's
+            reservoir outline buffered 2,000 feet; a parcel is inside it by
+            centroid. Where the order runs from the flood pool the drawn band
+            is narrower than the legal one, so the error is toward leaving a
+            lakeside parcel on the county figure, never toward moving one that
+            is outside.
+
+            Gross: "must contain 2.0 acres", no net term.
+
+            Archived: sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-richland-chambers-2011.pdf
   platting:
     regulations_url: "https://www.co.navarro.tx.us/page/Planning.Development"
     document_title: "Navarro County Subdivision Manual (rev. 2026-08-18)"
@@ -6336,7 +6368,7 @@ counties:
     pct_verified: 70
     blocking_unverified: []
     material_unverified:
-      - "TRWD 2,000-foot band around the Richland-Chambers flood pool (2.0 ac well / 1.0 ac public, order of 2011) not georeferenced; lakeside well leads carry the county floor and run high"
+      - "TRWD 2,000-foot band around Richland-Chambers is georeferenced from TWDB's normal-pool outline (data/overlays/lake_bands.geojson), not the 320-ft flood-pool contour; the lakeshore zoning districts remain unresolved per parcel"
       - >
         EIGHTH NET-MEASURED COUNTY against an engine that divides gross, after
         Parker, Fort Bend, Collin, McLennan, Bexar, Victoria and Kaufman. The
@@ -21779,6 +21811,70 @@ counties:
             Archived: sources/freestone/plat-application-updated-2026-05-20.pdf
             sha256 8a13142e5ba97160b44e735881823d8cb07af3851c4cfb71f3cc2c1abe7c493b
 
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      lake_band: TRWD_RICHLAND_CHAMBERS
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.trwd.com/wp-content/uploads/2019/07/2011rcwco.pdf"
+          as_of: "2026-09-02"
+          note: >
+            INSIDE THE TARRANT REGIONAL WATER DISTRICT BAND ONLY — the 2,000
+            feet around Richland-Chambers Reservoir, where TRWD rather than the
+            county is the OSSF authorized agent (TCEQ register) and its Waste
+            Control Order (adopted 2010-12-21, TCEQ 2011-04-08), Section 9(D),
+            requires that tracts "subdivided and/or platted ... after the
+            effective date of this Order must contain 1.0 acre if the property
+            is to be served by a public water supply and must contain 2.0
+            acres if the property is to be served [by] private water wells."
+            Double the county-wide state acre on a well; 1,113 of the county's 23,706 parcels sit in the band. The band is data/overlays/lake_bands.geojson, TWDB's
+            reservoir outline buffered 2,000 feet; a parcel is inside it by
+            centroid. Where the order runs from the flood pool the drawn band
+            is narrower than the legal one, so the error is toward leaving a
+            lakeside parcel on the county figure, never toward moving one that
+            is outside.
+
+            Gross: "must contain 2.0 acres", no net term.
+
+            Archived: sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-richland-chambers-2011.pdf
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      lake_band: TRWD_RICHLAND_CHAMBERS
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.trwd.com/wp-content/uploads/2019/07/2011rcwco.pdf"
+          as_of: "2026-09-02"
+          note: >
+            INSIDE THE TARRANT REGIONAL WATER DISTRICT BAND ONLY — the 2,000
+            feet around Richland-Chambers Reservoir, where TRWD rather than the
+            county is the OSSF authorized agent (TCEQ register) and its Waste
+            Control Order (adopted 2010-12-21, TCEQ 2011-04-08), Section 9(D),
+            requires that tracts "subdivided and/or platted ... after the
+            effective date of this Order must contain 1.0 acre if the property
+            is to be served by a public water supply and must contain 2.0
+            acres if the property is to be served [by] private water wells."
+            Double the county-wide state half-acre on public water. The band is data/overlays/lake_bands.geojson, TWDB's
+            reservoir outline buffered 2,000 feet; a parcel is inside it by
+            centroid. Where the order runs from the flood pool the drawn band
+            is narrower than the legal one, so the error is toward leaving a
+            lakeside parcel on the county figure, never toward moving one that
+            is outside.
+
+            Gross: "must contain 2.0 acres", no net term.
+
+            Archived: sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-richland-chambers-2011.pdf
   platting:
     regulations_url: "https://www.co.freestone.tx.us/page/freestone.PlatReplatSubdivision"
     document_title: "Order: Regulations for Subdivision Plats, Street Construction and Drainage (Freestone County, amended 2005-03-10); Freestone County On-Site Sewage Facilities Program (rev. 2026-04-01); Plat Application (updated 2026-05-20); TRWD Waste Control Order, Richland-Chambers Reservoir (2011)"
@@ -21823,7 +21919,7 @@ counties:
     blocking_unverified: false
     material_unverified:
       - "Freestone County Waste Control Order (the TCEQ-authorized OSSF order) unposted; it cannot lower the state acre and the application form is shaped for the state pair, but a county figure above it was not read"
-      - "TRWD 2,000-foot band around the Richland-Chambers flood pool (2.0 ac well / 1.0 ac public) not georeferenced; lakeside leads carry the county-wide floor here and run high"
+      - "TRWD 2,000-foot band around Richland-Chambers is georeferenced from TWDB's normal-pool outline (data/overlays/lake_bands.geojson), not the 320-ft flood-pool contour; parcels between the two contours' 2,000-ft lines still carry the county floor"
     ready_to_score: true
     verified_on: "2026-09-02"
 
@@ -23134,6 +23230,38 @@ counties:
             Archived: sources/tarrant/guidelines-for-development-in-unincorporated-areas.pdf
             sha256 7fae0d2e79559ecaf5a9fce7e0dfd44fdf4dba7b5e2bf32ac880c9546d4e8874
 
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      lake_band: TRWD_EAGLE_MOUNTAIN
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.trwd.com/wp-content/uploads/2019/07/2011emwco.pdf"
+          as_of: "2026-09-02"
+          note: >
+            INSIDE THE TARRANT REGIONAL WATER DISTRICT BAND ONLY — the 2,000
+            feet around Eagle Mountain Lake, where TRWD rather than the
+            county is the OSSF authorized agent (TCEQ register) and its Waste
+            Control Order (adopted 2010-12-21, TCEQ 2011-04-08), Section 9(D),
+            requires that tracts "subdivided and/or platted ... after the
+            effective date of this Order must contain 1.0 acre if the property
+            is to be served by a public water supply and must contain 2.0
+            acres if the property is to be served [by] private water wells."
+            Double the county-wide net acre on a well; the public-water figure (1.0) ties the county's. 8,329 of the county's 689,838 parcels sit in the band, which the order draws from the conservation pool, so here the drawn band is the legal one. The band is data/overlays/lake_bands.geojson, TWDB's
+            reservoir outline buffered 2,000 feet; a parcel is inside it by
+            centroid. Where the order runs from the flood pool the drawn band
+            is narrower than the legal one, so the error is toward leaving a
+            lakeside parcel on the county figure, never toward moving one that
+            is outside.
+
+            Gross: "must contain 2.0 acres", no net term.
+
+            Archived: sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-eagle-mountain-2011.pdf
   platting:
     regulations_url: "https://www.tarrantcountytx.gov/en/engineering-services/development/subdivision-and-land-use-regulations.html"
     document_title: "Tarrant County Development Regulations Manual — Subdivision and Land Development Regulations (effective 2023-10-03, March 2026 edition); Court Order #146317 (2025-11-11); Guidelines for Development in the Unincorporated Areas of Tarrant County"

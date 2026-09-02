@@ -151,6 +151,9 @@ def build_parcel(row: dict) -> Parcel:
                   # and the caller says so out loud.
                   over_trinity_or_edwards=bool(row.get("over_trinity_or_edwards")),
                   over_edwards_recharge=bool(row.get("over_edwards_recharge")),
+                  # Reservoir OSSF band id, where the caller stamped one from
+                  # the lake_bands overlay; absent, no band-qualified rule fires.
+                  lake_band=(str(row.get("lake_band")) if row.get("lake_band") else None),
                   ownership=own, location=loc)
 
 

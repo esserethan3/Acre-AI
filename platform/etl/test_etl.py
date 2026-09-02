@@ -892,6 +892,42 @@ _f_in, _, _ = _cfd(_hays, _CP(county="Hays", gross_acres=40.0, over_edwards_rech
 _f_out, _, _ = _cfd(_hays, _CP(county="Hays", gross_acres=40.0))
 check(_f_in > _f_out and int(40 // _f_in) < int(40 // _f_out),
       f"Hays recharge floor ({_f_in}) yields fewer lots than non-recharge ({_f_out})")
+# A reservoir band puts the septic permit with a river authority whose lot
+# minimum can exceed the county's. Freestone is the state floor county-wide
+# (1.0 on a well, 0.5 on public water); inside TRWD's 2,000 ft around
+# Richland-Chambers the order says 2.0 and 1.0. The qualifier must fire on the
+# band id and on nothing else — a parcel in a DIFFERENT band keeps the county
+# figure, and an unqualified county rule still applies inside the band.
+_fs = next(c for c in SPEC["counties"] if c["name"] == "Freestone")
+_fb, _fb_src, _ = _cfd(_fs, _CP(county="Freestone", gross_acres=40.0, lake_band="TRWD_RICHLAND_CHAMBERS"))
+_fo, _, _ = _cfd(_fs, _CP(county="Freestone", gross_acres=40.0))
+_fx, _, _ = _cfd(_fs, _CP(county="Freestone", gross_acres=40.0, lake_band="TRWD_CEDAR_CREEK"))
+check(_fb == 2.0 and _fo == 1.0 and _fx == 1.0,
+      f"Freestone well floor: 2.0 in the Richland-Chambers band, 1.0 outside and in another band ({_fb}/{_fo}/{_fx})")
+check("TRWD_RICHLAND_CHAMBERS" in _fb_src, f"the binding rule's label names the band ({_fb_src})")
+_fbp, _, _ = _cfd(_fs, _CP(county="Freestone", gross_acres=40.0, water_strategy="public_water_ccn", lake_band="TRWD_RICHLAND_CHAMBERS"))
+_fop, _, _ = _cfd(_fs, _CP(county="Freestone", gross_acres=40.0, water_strategy="public_water_ccn"))
+check(_fbp == 1.0 and _fop == 0.5, f"Freestone public-water floor: 1.0 in the band, 0.5 outside ({_fbp}/{_fop})")
+# Navarro's county-wide acre is NET of easements and water; the band's 2.0 is
+# gross and stricter on wells, while the band's public-water 1.0 only ties.
+_nv = next(c for c in SPEC["counties"] if c["name"] == "Navarro")
+_nb, _, _ = _cfd(_nv, _CP(county="Navarro", gross_acres=40.0, lake_band="TRWD_RICHLAND_CHAMBERS"))
+_no, _, _ = _cfd(_nv, _CP(county="Navarro", gross_acres=40.0))
+check(_nb == 2.0 and _no == 1.0, f"Navarro well floor doubles inside the TRWD band ({_nb} vs {_no})")
+# The overlay itself: a point on Richland-Chambers is in the band, downtown
+# Dallas is in none, and every band with a read order carries both figures.
+try:
+    from landoverlay import Overlays as _LBO
+    _lbo = _LBO()
+    _rc = [h.get("BAND") for h in _lbo.hits(31.98, -96.12, "lake_bands")]
+    _dl = [h.get("BAND") for h in _lbo.hits(32.78, -96.80, "lake_bands")]
+    check(_rc == ["TRWD_RICHLAND_CHAMBERS"] and _dl == [],
+          f"lake_bands overlay: Richland-Chambers point hits its band, Dallas hits none ({_rc}/{_dl})")
+    _read = [f["properties"] for f in _lbo._layer("lake_bands")["features"] if str(f["properties"].get("STATUS")) == "order read"]
+    check(len(_read) == 4 and all(p.get("WELL_AC") == 2.0 and p.get("PUBLIC_AC") == 1.0 for p in _read),
+          "the four TRWD bands carry 2.0 / 1.0 from the read orders")
+except FileNotFoundError:
+    check(False, "lake_bands overlay present in data/overlays")
 r = regex_parse("KINGSLAND ESTATES CONDO PHASE 2, LOT 14, BLK 3")
 check(r and r["kind"] == "platted_lot",
       "a lot-anchored parse always beats the condo fallback")

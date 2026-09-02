@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""
+intake_chain — run every intake pass on every county, three counties at a time.
+
+    python3 platform/bulk/intake_chain.py --workers 3
+    python3 platform/bulk/intake_chain.py --counties Wise,Llano --passes soil,flood
+    python3 platform/bulk/intake_chain.py --mark highway --counties Anderson,Andrews
+    python3 platform/bulk/intake_chain.py --status
+
+PARTITIONED BY COUNTY, NOT BY PASS. The first statewide run chained the passes
+(highway on all 254, then city on all 254, ...) in one process, which is both
+serial and the only arrangement under which two passes can touch one county
+file at the same time. cadio refuses a write when the file changed underneath,
+so a collision costs a rerun rather than data — but a county owned by one
+worker, running its passes back to back, never collides at all, and three
+workers use three of the four cores.
+
+THE LEDGER (cad_local/.intake_done.json) records each county's passes as ok
+or FAILED with the last line the pass printed. A pass marked ok is skipped, so
+the driver can be killed and restarted, and a failed pass is retried on the
+next run. Everything derived from parcel rows stays under cad_local, gitignored.
+
+MEMORY. Tarrant's file is a gigabyte on disk and several in memory; two of
+those at once on a 15 GB box is an OOM kill that takes the other workers with
+it. Files past BIG_MB take a lock so only one big county loads at a time, and
+the queue runs largest first so the big ones do not land as the tail.
+
+PASSES, in the order they run per county — fast and local first so partial
+value lands early, network-heavy last:
+    highway   TxDOT roadway inventory (cached per county)
+    city      city limits and statutory ETJ (local overlay)
+    projects  nearest funded TxDOT project (statewide cache)
+    growth    Census PEP, LODES, TIGERweb tracts
+    grid      HIFLD transmission and substations — only where grid_bulk has
+              not already run (the 109 play counties carry it)
+    soil      USDA Soil Data Access polygons and ratings
+    flood     FEMA NFHL SFHA polygons (terrain_bulk --flood)
+"""
+
+from __future__ import annotations
+import argparse, json, os, queue, re, subprocess, sys, threading, time
+from datetime import datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BULK = os.path.dirname(os.path.abspath(__file__))
+CAD = os.path.join(ROOT, "cad_local")
+LEDGER = os.path.join(CAD, ".intake_done.json")
+GRID_LEDGER = os.path.join(CAD, ".grid_play.json")
+BIG_MB = 250.0
+
+PASSES = {
+    "highway": ["highway_bulk.py", "--county"],
+    "city": ["city_bulk.py", "--county"],
+    "projects": ["projects_bulk.py", "--county"],
+    "growth": ["growth_bulk.py", "--county"],
+    "grid": ["grid_bulk.py", "--county"],
+    "soil": ["soil_bulk.py", "--county"],
+    "flood": ["terrain_bulk.py", "--flood", "--county"],
+}
+ORDER = ["highway", "city", "projects", "growth", "grid", "soil", "flood"]
+FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed", re.M)
+
+_lock = threading.Lock()
+_big = threading.Lock()
+
+
+def _load(path: str) -> dict:
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            try:
+                return json.load(fh)
+            except json.JSONDecodeError:
+                return {}
+    return {}
+
+
+def _save(path: str, data: dict) -> None:
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, sort_keys=True)
+    os.replace(tmp, path)
+
+
+def counties_on_disk() -> list[str]:
+    sys.path.insert(0, BULK)
+    import counties as _cty
+    found = _cty.report(CAD, ".json", "parcel file")
+    return sorted(found, key=lambda c: -os.path.getsize(os.path.join(CAD, f"{c}.json")))
+
+
+def wanted(county: str, passes: list[str], ledger: dict, grid_led: dict) -> list[str]:
+    done = ledger.get(county, {})
+    out = []
+    for p in passes:
+        if done.get(p) == "ok":
+            continue
+        if p == "grid" and grid_led.get(county) == "ok":
+            continue
+        out.append(p)
+    return out
+
+
+def run_pass(county: str, p: str, log) -> tuple[bool, str]:
+    cmd = [sys.executable, os.path.join(BULK, PASSES[p][0]), *PASSES[p][1:], county]
+    t0 = time.time()
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=6 * 3600)
+        text = (r.stdout or "") + (r.stderr or "")
+        ok = r.returncode == 0 and not FAIL_RE.search(text)
+    except subprocess.TimeoutExpired:
+        text, ok = "timeout after 6 h", False
+    lines = [ln for ln in text.strip().splitlines() if ln.strip()]
+    last = (lines[-1] if lines else "").strip()[:200]
+    if not ok:
+        bad = [ln for ln in lines if FAIL_RE.search(ln)]
+        last = ("; ".join(bad[-2:]) or last)[:300]
+    dt = time.time() - t0
+    stamp = datetime.now().strftime("%H:%M")
+    print(f"[{stamp}] {county:<14} {p:<9} {'ok     ' if ok else 'FAILED '} {dt:6.0f}s  {last}",
+          file=log, flush=True)
+    return ok, last
+
+
+def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event) -> None:
+    while not stop.is_set():
+        try:
+            county = q.get_nowait()
+        except queue.Empty:
+            return
+        big = os.path.getsize(os.path.join(CAD, f"{county}.json")) / 1048576 > BIG_MB
+        with _lock:
+            ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
+        todo = wanted(county, passes, ledger, grid_led)
+        if not todo:
+            q.task_done()
+            continue
+        if big:
+            _big.acquire()
+        try:
+            for p in todo:
+                if stop.is_set():
+                    break
+                ok, last = run_pass(county, p, log)
+                with _lock:
+                    ledger = _load(LEDGER)
+                    ledger.setdefault(county, {})[p] = "ok" if ok else f"FAILED: {last}"
+                    _save(LEDGER, ledger)
+        finally:
+            if big:
+                _big.release()
+            q.task_done()
+
+
+def status(passes: list[str]) -> None:
+    ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
+    all_c = counties_on_disk()
+    print(f"{'pass':<9} {'ok':>5} {'failed':>7} {'todo':>5}")
+    for p in passes:
+        ok = sum(1 for c in all_c if ledger.get(c, {}).get(p) == "ok"
+                 or (p == "grid" and grid_led.get(c) == "ok"))
+        bad = sum(1 for c in all_c if str(ledger.get(c, {}).get(p, "")).startswith("FAILED"))
+        print(f"{p:<9} {ok:>5} {bad:>7} {len(all_c) - ok - bad:>5}")
+    fails = [(c, p, v) for c, d in ledger.items() for p, v in d.items() if str(v).startswith("FAILED")]
+    for c, p, v in sorted(fails)[:40]:
+        print(f"  {c:<14} {p:<9} {v[:110]}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--passes", default=",".join(ORDER))
+    ap.add_argument("--counties", help="comma-separated; default every county on disk")
+    ap.add_argument("--mark", metavar="PASS", help="record PASS as ok for --counties without running")
+    ap.add_argument("--status", action="store_true")
+    ap.add_argument("--log", default="-")
+    args = ap.parse_args()
+    passes = [p for p in ORDER if p in set(args.passes.split(","))]
+    if args.status:
+        status(passes)
+        return
+    if args.mark:
+        ledger = _load(LEDGER)
+        for c in (args.counties or "").split(","):
+            if c:
+                ledger.setdefault(c, {})[args.mark] = "ok"
+        _save(LEDGER, ledger)
+        print(f"marked {args.mark} ok on {len([c for c in (args.counties or '').split(',') if c])} counties")
+        return
+    counties = counties_on_disk()
+    if args.counties:
+        want = set(args.counties.split(","))
+        counties = [c for c in counties if c in want]
+    log = sys.stdout if args.log == "-" else open(args.log, "a", encoding="utf-8")
+    print(f"[{datetime.now().strftime('%H:%M')}] intake chain: {len(counties)} counties, "
+          f"passes {','.join(passes)}, {args.workers} workers", file=log, flush=True)
+    q: "queue.Queue[str]" = queue.Queue()
+    for c in counties:
+        q.put(c)
+    stop = threading.Event()
+    threads = [threading.Thread(target=worker, args=(q, passes, log, stop), daemon=True)
+               for _ in range(args.workers)]
+    for t in threads:
+        t.start()
+    try:
+        while any(t.is_alive() for t in threads):
+            time.sleep(5)
+    except KeyboardInterrupt:
+        stop.set()
+        print("stopping after the passes in flight", file=log, flush=True)
+        for t in threads:
+            t.join()
+    ledger = _load(LEDGER)
+    fails = sum(1 for d in ledger.values() for v in d.values() if str(v).startswith("FAILED"))
+    print(f"[{datetime.now().strftime('%H:%M')}] CHAIN DONE — {fails} failed pass(es); "
+          f"rerun the same command to retry them", file=log, flush=True)
+
+
+if __name__ == "__main__":
+    main()

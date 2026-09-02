@@ -82,6 +82,37 @@ python3 platform/etl/lead_delta.py                 # -> cad_local/delta.md (what
 python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1
 ```
 
+A tract inside a PUC water CCN is screened and vetted on a public supply
+(`parcel.water_ccn`, from `ccn_bulk`); everything else assumes a well. The
+popup says which, and what the other assumption would yield.
+
+## The intake passes and the industrial product
+
+Seven bulk passes stamp site data onto every parcel in `cad_local`, and one
+driver runs them county by county, three counties at a time, with a ledger so
+it can be stopped and restarted:
+
+```bash
+python3 platform/bulk/ccn_bulk.py --all             # water + sewer CCN (fast, local)
+python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, TxDOT projects,
+                                                    # growth, grid, SSURGO soil, FEMA flood
+python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures
+python3 platform/bulk/intake_chain.py --counties Wise --passes soil,flood   # one county
+```
+
+Product #4 scores those fields as an industrial site — freight, power,
+utilities, buildable, momentum, cost — and exports the site card:
+
+```bash
+python3 platform/etl/export_industrial_leads.py --county Wise
+python3 platform/etl/export_industrial_leads.py --all   # -> app/leads_industrial_*.geojson
+```
+
+The card's acquisition figure is the appraisal roll's land value and says so;
+its entitled-value figure is an assumption table (`industrialscore.ENTITLED_PER_ACRE`)
+and says ASSUMED on every rendering. What is built, running and left:
+**docs/data-intake-plan.md**.
+
 Before shipping a change to `app/index.html`, load it for real:
 
 ```bash

@@ -26,6 +26,9 @@ parcel, straight-line metres to:
     parcel.solar_project / parcel.solar_project_m / parcel.solar_project_mw
                                                 the utility-scale solar project
                                                 within SOLAR_M (USPVDB), its MW ac
+    parcel.intermodal / parcel.intermodal_m     the nearest intermodal rail terminal
+    parcel.port / parcel.port_m                 and port terminal within FREIGHT_M
+                                                (NHS intermodal connectors)
     parcel.quake / parcel.quake_m / parcel.quake_mag / parcel.quakes_25km
                                                 the nearest M2.5+ earthquake since
                                                 2015 within QUAKE_M and the count —
@@ -45,11 +48,11 @@ from build_facilities import FACILITIES                            # noqa: E402
 
 MI = 1609.344
 HOSPITAL_FAR_M, FIRE_FAR_M, SCHOOL_FAR_M, CEMETERY_M, DAM_M, WIND_M = 100 * MI, 50 * MI, 50 * MI, 500.0, 2000.0, 5000.0
-SOLAR_M, QUAKE_M = 10000.0, 25000.0
+SOLAR_M, QUAKE_M, FREIGHT_M = 10000.0, 25000.0, 100 * MI
 RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M, "dam": DAM_M,
-          "turbine": WIND_M, "solar": SOLAR_M, "quake": QUAKE_M}
+          "turbine": WIND_M, "solar": SOLAR_M, "quake": QUAKE_M, "intermodal": FREIGHT_M, "port": FREIGHT_M}
 KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery", "dam": "dam",
-       "turbine": "wind_project", "solar": "solar_project", "quake": "quake"}
+       "turbine": "wind_project", "solar": "solar_project", "quake": "quake", "intermodal": "intermodal", "port": "port"}
 EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storage_af"},       # props carried beside the name
          "turbine": {"PROJECT_MW": "parcel.wind_project_mw"}, "solar": {"MW_AC": "parcel.solar_project_mw"},
          "quake": {"MAG": "parcel.quake_mag"}}
@@ -57,7 +60,8 @@ COUNT = {"turbine": (WIND_M, "parcel.turbines_5km"), "quake": (QUAKE_M, "parcel.
 FIELDS = (tuple(f"parcel.{k}{s}" for k in KEY.values() for s in ("", "_m"))
           + tuple(v for ex in EXTRA.values() for v in ex.values()) + tuple(v[1] for v in COUNT.values()))
 LAYERS = {"structures.geojson": "build_structures", "dams.geojson": "build_dams", "wind_turbines.geojson": "build_wind",
-          "solar_projects.geojson": "build_solar", "earthquakes.geojson": "build_quakes"}
+          "solar_projects.geojson": "build_solar", "earthquakes.geojson": "build_quakes",
+          "freight_terminals.geojson": "build_freight"}
 
 
 def load_points() -> dict:
@@ -145,6 +149,7 @@ def main() -> None:
               f"fire {s['fire']:9,d} ({m.get('fire', 0) / MI:4.1f} mi)  school {s['school']:9,d} ({m.get('school', 0) / MI:4.1f} mi)  "
               f"cemetery within 500 m {s['cemetery']:7,d}  dam within 2 km {s['dam']:7,d}  turbine within 5 km {s['turbine']:7,d}  "
               f"solar within 10 km {s['solar']:7,d}  quake within 25 km {s['quake']:7,d}  "
+              f"intermodal within 100 mi {s['intermodal']:7,d}  "
               f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 

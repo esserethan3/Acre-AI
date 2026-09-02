@@ -93,7 +93,8 @@ FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed|unreachable|
                      r"|no SSURGO survey area|no coordinates|missing — run|no PEP county", re.M)
 
 _lock = threading.Lock()
-_big = threading.Lock()
+BIG_SLOTS = 2               # big counties in memory at once: Collin measured 2 GB resident per 1 GB of file
+_big = threading.BoundedSemaphore(BIG_SLOTS)
 
 
 def _load(path: str) -> dict:

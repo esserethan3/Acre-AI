@@ -53,23 +53,26 @@ print(f"   re-queued soil on {len(stale)} counties: {', '.join(stale[:10])}{'...
 EOF
 python3 $BULK/intake_chain.py --workers 3 --passes soil
 
-echo "== 2b. pipelines stamped before the gas-line fix"
-# rrc_infra_bulk's ring search stopped at the first line of any kind and left
-# the nearest GAS line unreported a few rings further out; the 110 play
-# counties were stamped with it. Their pull caches are on disk, so the
-# re-run is the index and the stamp, not the pull.
+echo "== 2b. passes whose code changed while the chain was running"
+# Three passes were improved mid-run and the ledger cannot tell a county
+# stamped before from one stamped after: designations (the electric utility
+# and PAD-US protected land were added after most counties had run), geology
+# (the lithology clause was cleaned up) and pipelines (the ring search
+# under-reported the nearest gas line until the fix; the pull caches are on
+# disk so the re-run is the index and the stamp, not the pull). Every county
+# runs all three again; each answers in seconds to a minute.
 python3 - <<'PY2'
-import json, os, glob
+import json, os
 L = "cad_local/.intake_done.json"
 led = json.load(open(L)); n = 0
-for p in glob.glob("cad_local/.infra_*.json"):
-    c = os.path.basename(p)[len(".infra_"):-5]
-    if led.get(c, {}).get("pipelines") == "ok":
-        led[c].pop("pipelines"); n += 1
+for c, d in led.items():
+    for p in ("designations", "geology", "pipelines"):
+        if d.get(p) == "ok":
+            d.pop(p); n += 1
 json.dump(led, open(L + ".tmp", "w"), indent=1, sort_keys=True); os.replace(L + ".tmp", L)
-print(f"   re-queued pipelines on {n} counties")
+print(f"   re-queued {n} pass entries (designations, geology, pipelines)")
 PY2
-python3 $BULK/intake_chain.py --workers 3 --passes pipelines
+python3 $BULK/intake_chain.py --workers 3 --passes designations,geology,pipelines
 
 echo "== 3. drop pull caches"
 for pat in .sfha_ .firm_ .zones_ .highways_ .twdb_wells_ .tracts_ .infra_; do

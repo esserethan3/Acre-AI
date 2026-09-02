@@ -20,7 +20,7 @@ BULK=platform/bulk; ETL=platform/etl
 tests=1; [ "${1:-}" = "--no-tests" ] && tests=0
 
 echo "== 1. retry failed passes"
-python3 $BULK/intake_chain.py --status | head -14
+python3 $BULK/intake_chain.py --status | head -15
 python3 $BULK/intake_chain.py --workers 3
 
 echo "== 2. soil caches without slope/drainage"
@@ -69,5 +69,5 @@ fi
 echo "== 7. compress every finished county in place (a retried pass rewrites plain JSON)"
 python3 $BULK/intake_chain.py --compress | tail -3
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
-python3 $BULK/intake_chain.py --status | head -14
+python3 $BULK/intake_chain.py --status | head -15
 echo "done"

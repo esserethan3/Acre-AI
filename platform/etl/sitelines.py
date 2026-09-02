@@ -99,6 +99,29 @@ def soil_line(r: dict) -> str | None:
     return " · ".join(bits) + " — SSURGO dominant component, not a site evaluation"
 
 
+def geology_line(r: dict) -> str | None:
+    """What the Geologic Atlas maps under the parcel (geology_bulk). A
+    formation and its lithology, the nearest mapped fault, a collapse
+    structure — at 1:250,000, which the sentence says every time."""
+    fm = r.get("parcel.rock_formation")
+    period = r.get("parcel.rock_period")
+    lith = r.get("parcel.lithology")
+    fault = _num(r.get("parcel.fault_m"))
+    coll = r.get("parcel.collapse_structure")
+    if fm is None and lith is None and coll is None:
+        return None
+    bits = []
+    if fm:
+        bits.append(f"{fm} ({period})" if period and str(period).lower() != "water" else str(fm))
+    if lith:
+        bits.append(str(lith))
+    if fault is not None:
+        bits.append(f"mapped fault {fault:,.0f} m — aseismic; a grading and groundwater fact")
+    if coll:
+        bits.append(f"mapped {str(coll).lower()} — geotechnical before a pad")
+    return " · ".join(bits) + " — Geologic Atlas of Texas 1:250,000, not a boring log"
+
+
 def project_line(r: dict) -> str | None:
     m = _num(r.get("parcel.txdot_project_m"))
     if m is None:
@@ -268,6 +291,8 @@ SITE_FIELDS = (
     "parcel.zoning_read",
     "parcel.school_district", "parcel.school_district_no", "parcel.school_rating", "parcel.school_score",
     "parcel.school_campuses", "parcel.school_year",
+    "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
+    "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
 )
 
 
@@ -280,6 +305,7 @@ LINES = {
     "highway": highway_line,
     "city": city_line,
     "soil": soil_line,
+    "geology": geology_line,
     "project": project_line,
     "growth": growth_line,
     "power": power_line,

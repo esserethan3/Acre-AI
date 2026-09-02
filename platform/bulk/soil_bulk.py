@@ -216,7 +216,12 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
                 rec.pop(k, None)
             continue
         hit += 1
-        rec["parcel.soil_mukey"] = mukey
+        # The map-unit key and the drainage class are not written: the key is
+        # looked up by nobody and the hydrologic group says what drainage
+        # says, and each costs its key name on 12 million records — 800 MB
+        # of disk for two columns the popup does not need.
+        rec.pop("parcel.soil_mukey", None)
+        rec.pop("parcel.drainage_class", None)
         r = ratings.get(mukey)
         if r:
             muname, rating, hydgrp, resdept, slope_r, drain = (tuple(r) + (None, None))[:RATING_FIELDS]
@@ -225,10 +230,6 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
                 rec["parcel.soil_slope_pct"] = float(slope_r)
             else:
                 rec.pop("parcel.soil_slope_pct", None)
-            if drain:
-                rec["parcel.drainage_class"] = drain
-            else:
-                rec.pop("parcel.drainage_class", None)
             if rating:
                 rec["parcel.septic_suitability"] = rating
                 rated += 1

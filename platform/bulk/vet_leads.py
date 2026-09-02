@@ -38,7 +38,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-from landspec import load, run_gates, Parcel, Ownership          # noqa: E402
+from landspec import load, run_gates, Parcel, Ownership, GateResult   # noqa: E402
 from landscore import _terrain_class                             # noqa: E402
 from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
@@ -199,6 +199,15 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         # out, and that is not something this pass could infer from a name.
         starved |= {g.gate_id for g in results if g.starved}
         failed = [g for g in results if not g.passed and g.gate_id not in starved]
+        # Land that is not for sale. A parcel inside a military installation or
+        # on airport property (facilities_bulk) is federal or municipal ground
+        # whatever the appraisal roll says, and the PUBLICLY_OWNED gate only
+        # sees the owner name.
+        for fld, gate, why in (("parcel.in_military", "INSIDE_MILITARY_INSTALLATION", "inside {v}"),
+                               ("parcel.in_airport", "AIRPORT_PROPERTY", "on airport property ({v})")):
+            v = r.get(fld)
+            if v and str(v).upper() != "NONE":
+                failed.append(GateResult(gate, False, why.format(v=v), curable=False))
         unknown = sorted({g.gate_id for g in results if g.gate_id in starved})
         # A gate starved by a name in INPUT_STARVED has nothing to say beyond
         # its name. One starved by an input that AGED OUT does: what the

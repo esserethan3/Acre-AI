@@ -118,6 +118,8 @@ def growth_line(r: dict) -> str | None:
     bits = []
     if g5 is not None:
         bits.append(f"county {g5:+.1f}% 2020–24" + (f" ({pop:,.0f} people)" if pop else ""))
+    # (county_pop_2024 is no longer stamped — a county constant on 12M records
+    # is 400 MB of disk — so the population shows only on older stamps)
     if jobs is not None:
         bits.append(f"{jobs:,.0f} jobs/sq mi in the tract")
     if inc is not None:
@@ -234,8 +236,13 @@ def schools_line(r: dict) -> str | None:
     s = f"{d} rated {rating}" + (f" ({score:g}/100)" if score is not None else "")
     if r.get("parcel.school_campuses"):
         s += f" · campuses: {r['parcel.school_campuses']}"
-    s += f" — TEA {r.get('parcel.school_year') or ''} accountability; district line, not an attendance zone"
+    s += f" — TEA {r.get('parcel.school_year') or TEA_YEAR} accountability; district line, not an attendance zone"
     return s
+
+
+# The rated year the schools pass carries. Kept here rather than on every
+# record because a constant on 12 million records is 300 MB of disk.
+TEA_YEAR = "2024-25"
 
 
 # Every intake field the value-lead vet carries over, so export_leads can

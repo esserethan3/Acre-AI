@@ -87,7 +87,10 @@ def write(path: str, data: dict, stamp: Stamp | None = None) -> None:
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            json.dump(data, fh)
+            # Compact separators: the default ', ' and ': ' cost 6% of a county
+            # file, and at 30 GB statewide that is the difference between the
+            # intake passes fitting on the disk and not.
+            json.dump(data, fh, separators=(",", ":"))
             fh.flush()
             # The rename is atomic, but it can still publish a file whose
             # CONTENTS the kernel has not committed. fsync before replace, or a

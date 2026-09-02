@@ -37,9 +37,13 @@ import cadio                                                       # noqa: E402
 FACILITIES = os.path.join(ROOT, "data", "facilities")
 ENV_FAR_M = 10000.0        # a listed site 10 km away is not this parcel's problem
 NEAR_M = 1000.0            # the count radius
-PST_FAR_M = 5000.0
-OUTFALL_FAR_M = 40000.0
-WR_FAR_M = 40000.0
+# The far caps are also a DISK decision: every stamped field costs its key
+# name on 12 million records, so a distance nobody would act on is left
+# absent. A tank 2 km away, an outfall or a diversion point 10 km away are
+# not this parcel's facts.
+PST_FAR_M = 2000.0
+OUTFALL_FAR_M = 10000.0
+WR_FAR_M = 10000.0
 ENV_KINDS = ("superfund", "brownfield", "ihw", "msw", "landfill", "drycleaner", "gw_contam")
 
 FIELDS = ("parcel.env_checked_m", "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",

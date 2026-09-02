@@ -48,7 +48,11 @@ def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict
         n += 1
         for k in FIELDS:
             rec.pop(k, None)
-        rec["parcel.zoning_read"] = len(cities)
+        # The "pass ran" marker only matters inside a city — outside one there
+        # is no zoning to have missed — and a marker on 12M records is 300 MB.
+        rec.pop("parcel.zoning_read", None)
+        if rec.get("parcel.in_city") not in (None, "NONE"):
+            rec["parcel.zoning_read"] = len(cities)
         hits = ov.hits(rec["location.lat"], rec["location.lon"], "zoning") if cities else []
         if not hits:
             continue

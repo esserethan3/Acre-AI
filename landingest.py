@@ -69,7 +69,7 @@ def _http_get_json(url: str, params: dict, timeout: int = 45, retries: int = 2) 
         except (URLError, HTTPError, TimeoutError, OSError, ValueError):
             if attempt >= retries:
                 return None
-            time.sleep(0.6 * (2 ** attempt))    # 0.6s, then 1.2s
+            time.sleep(min(30.0, 0.6 * (2 ** attempt)))    # 0.6 s, 1.2, 2.4 ... capped at 30 s
     return None
 
 

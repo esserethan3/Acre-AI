@@ -2976,6 +2976,37 @@ _fi = _tb2.FloodIndex([_badrings, _good])
 check(_fi.union is not None and bool(_fi.inside_many([2.5], [2.5])[0]) and not bool(_fi.inside_many([9], [9])[0]),
       "the county's index builds and answers with a broken ring set among the polygons")
 
+# A 504 from FEMA is a dropped request, not an answer: the helper retries
+# with backoff as many times as the caller asks, and only then gives up.
+print("http retry")
+import io as _io8
+from urllib.error import HTTPError as _HE
+_calls = {"n": 0}
+class _FakeResp:
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def getcode(self): return 200
+    def read(self): return b'{"features": []}'
+class _FakeOpener:
+    def open(self, req, timeout=None):
+        _calls["n"] += 1
+        if _calls["n"] < 4:
+            raise _HE(req.full_url, 504, "Gateway Time-out", {}, _io8.BytesIO(b""))
+        return _FakeResp()
+_orig_bo, _orig_sleep = _li.build_opener, _li.time.sleep
+_li.build_opener = lambda *a, **k: _FakeOpener(); _li.time.sleep = lambda *_: None
+try:
+    _r6 = _li._http_get_json("https://example.invalid/q", {"f": "json"}, retries=6)
+    _calls["n"] = 0
+    _r1 = _li._http_get_json("https://example.invalid/q", {"f": "json"}, retries=1)
+finally:
+    _li.build_opener, _li.time.sleep = _orig_bo, _orig_sleep
+check(_r6 == {"features": []} and _r1 is None,
+      "three 504s then an answer: six retries get it, one retry gives up (None, never an empty result)")
+check('retries=6' in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "floodzones_bulk.py")).read()
+      and 'retries=6' in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "terrain_bulk.py")).read(),
+      "the county-scale FEMA pulls ask for six retries")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

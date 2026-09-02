@@ -50,14 +50,17 @@ def _get(params: dict, timeout: int = 90) -> dict | None:
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
     req = urllib.request.Request(f"{URL}?{urllib.parse.urlencode(params)}",
                                  headers={"User-Agent": "Mozilla/5.0 (acre-highway)"})
-    for attempt in range(3):
+    # The inventory service drops a page now and then in a long county pull
+    # (Dallas and Fort Bend both lost their roads pass at one offset); six
+    # tries with a capped backoff outlast a wobble without hiding an outage.
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 return json.loads(r.read().decode("utf-8", "replace"))
         except Exception:
-            if attempt == 2:
+            if attempt == 5:
                 return None
-            time.sleep(2 * (attempt + 1))
+            time.sleep(min(60, 3 * 2 ** attempt))
     return None
 
 

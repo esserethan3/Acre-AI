@@ -2468,6 +2468,9 @@ check(_gb.lithology_text("Flood-plain deposits, includes indistinct low terrace 
 check(len(_gb.lithology_text("limestone " * 40)) <= 141 and _gb.lithology_text("limestone " * 40).endswith("…"),
       "a long clause is cut at a word boundary and marked")
 check(_gb.lithology_text(None) is None and _gb.lithology_text("") is None, "no description, no clause")
+check(_gb.lithology_text('The nonstippled areas, are "dominantly clay and mud of low permeability, high water-holding capacity, poor drainage"; stippled areas are sand')
+      == "Dominantly clay and mud of low permeability, high water-holding capacity, poor drainage",
+      "a sheet's aside before the rock is dropped and the quote reads as the rock")
 _geo = {"parcel.rock_formation": "Edwards Limestone", "parcel.rock_period": "Cretaceous",
         "parcel.lithology": "Limestone, dolomite, and chert", "parcel.fault_m": 320.0}
 _gl = _sl.geology_line(_geo)

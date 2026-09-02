@@ -193,7 +193,9 @@ def score_buildable(rec: dict) -> SubScore:
     """Slope and floodplain. Returns None on most parcels, and says why."""
     slope = rec.get("parcel.avg_slope_pct")
     sfha = rec.get("parcel.sfha_fraction")
-    if slope is None and sfha is None:
+    fw = rec.get("parcel.floodway_fraction")
+    f5 = rec.get("parcel.flood_500yr_fraction")
+    if slope is None and sfha is None and fw is None:
         return SubScore("buildable", None,
                         penalties=["no terrain pass here — slope is measured per "
                                    "parcel against an elevation service and has "
@@ -222,6 +224,14 @@ def score_buildable(rec: dict) -> SubScore:
             drivers.append(f"{sfha*100:.0f}% in FEMA floodplain")
     else:
         conf = attenuate(conf, 0.85)
+    # The regulatory floodway (floodzones_bulk): no fill and no structure,
+    # and racking is a structure. The 0.2% zone is where arrays get built
+    # with elevated equipment pads — said, not scored.
+    if fw and fw > 0.02:
+        s -= 30.0 if fw > 0.25 else 15.0
+        pens.append(f"regulatory floodway on {fw*100:.0f}% — no racking, no fill there")
+    if f5 and f5 > 0.25:
+        drivers.append(f"0.2% annual chance zone on {f5*100:.0f}% — elevate the pads, insurable")
     return SubScore("buildable", clamp(s), drivers, pens, conf)
 
 

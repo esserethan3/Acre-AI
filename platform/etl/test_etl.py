@@ -2917,6 +2917,15 @@ check(all(_same(t[0], r[0]) and _same(t[1], r[1]) for t, r in zip(_bulk, _ref))
 check(all(_same(o[0], r[0]) and _same(o[1], r[1]) for o, r in zip(_one, _ref)),
       "ring search (the fallback) equals the brute-force answer too — it used to stop before the gas line")
 
+print("solar floodway")
+_sb0 = _ss.score_buildable({"parcel.avg_slope_pct": 1.0, "parcel.sfha_fraction": 0.1})
+_sbf = _ss.score_buildable({"parcel.avg_slope_pct": 1.0, "parcel.sfha_fraction": 0.1, "parcel.floodway_fraction": 0.4})
+check(_sbf.value < _sb0.value - 20 and any("no racking" in x for x in _sbf.penalties),
+      "a floodway share deducts from the solar buildable score and says why")
+check(_ss.score_buildable({"parcel.floodway_fraction": 0.3}).value is not None
+      and _ss.score_buildable({}).value is None,
+      "a floodway share alone is a measurement; nothing is nothing")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

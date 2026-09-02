@@ -3034,6 +3034,11 @@ check(_bg == {"features": [1]} and _raised, "two dropped requests then an answer
 check(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "twdb_wells_bulk.py")).read().count("retries=6") == 2,
       "both TWDB pulls ask for six retries")
 
+print("amenity")
+check(_ib3.is_amenity({"CATEGORY": "Fee", "ACRES": 640}) and not _ib3.is_amenity({"CATEGORY": "Fee", "ACRES": 0.6})
+      and not _ib3.is_amenity({"CATEGORY": "Easement", "ACRES": 900}) and not _ib3.is_amenity({"CATEGORY": "Fee"}),
+      "the park next door is fee or designation land of twenty acres or more; a playground or an easement is not")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

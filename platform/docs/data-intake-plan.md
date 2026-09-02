@@ -81,7 +81,7 @@ The card in the screenshot is an industrial-site score. It is built: `industrial
 5. `growth_bulk.py`: Census PEP county growth, LODES tract jobs, growth score. Adds `parcel.growth_score`, `parcel.county_growth_5yr_pct`, `parcel.tract_jobs_per_sqmi` and more.
 6. `soil_bulk.py`: SSURGO map unit and the Texas septic interpretation. Adds `parcel.soil_unit`, `parcel.septic_suitability`, `parcel.hydrologic_group`, `parcel.restrictive_depth_cm`.
 
-Still to run: `terrain_bulk --flood` for every county (the pass exists), and `grid_bulk` on the 145 counties outside the play list so the card's power row is statewide.
+All twelve passes (the six above plus rail/airports/military, TCEQ registries, city zoning, school ratings, TWDB wells, and `grid_bulk` on the 144 counties outside the play list, and `terrain_bulk --flood` everywhere) run through `platform/bulk/intake_chain.py`, county by county, three at a time, with a ledger; `platform/bulk/post_chain.sh` is the one command that follows a statewide run — retries, cache purge, the industrial export, the value-lead refresh and the test suites.
 
 **Phase 2, done in part.** The industrial engine and its export are built (section 3). The popup shows the intake rows on value leads too, through `platform/etl/sitelines.py`, so both products say the same sentence about the same parcel. Left: Geologic Atlas overlay, ERCOT planned generation, the DB path (`load_cad_local` and `score_to_db` do not yet carry the CCN, so database-scored parcels still assume a well).
 

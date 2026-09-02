@@ -142,6 +142,7 @@ t.unref();
 # One synthetic lead carrying every row the popup can show, so a row that
 # stops rendering fails here instead of on someone's screen.
 _LEAD = {
+    "protected": "Inks Lake State Park (state park) 640 m away — public land next door — PAD-US",
     "floodzones": "no floodway, velocity or 0.2% zone on the parcel — FEMA NFHL, inside FEMA's mapped area",
     "tax": "1.58% — Llano County 0.2595 + Llano ISD 0.7843 + Llano (city) 0.5387 (2025, per $100) · ≈ $1,240/yr on the assessed land value — MUD, ESD, hospital, college and water districts not counted",
     "traffic": "RM 1431 4,900 vehicles/day (2025) · station 780 m away · +12% over 5 yr — TxDOT annual count at the nearest station, not this frontage",
@@ -257,6 +258,7 @@ _SOLAR_MUST_SHOW = ["UTILITY", "~98 MW", "138 kV line 1,041 m", "FORT LANCASTER"
 # Product #4's popup: the site card. Its sub-scores are i_-prefixed; `cost`
 # and `buildable` exist in the solar set too and must not paint as solar.
 _INDUSTRIAL_LEAD = {
+    "protected": "under Hill Country Conservancy easement (conservation easement) — private ground whose development right was sold; the buyer inherits the restriction — PAD-US",
     "floodzones": "regulatory floodway on 8% — no fill, no structure there (44 CFR 60.3(d)) · 0.2% annual chance zone on 31% — insurance and freeboard, not a building ban — FEMA NFHL, inside FEMA's mapped area",
     "tax": "1.11% — Wise County 0.2175 + Decatur ISD 0.8968 (2025, per $100) · ≈ $7,450/yr on the assessed land value — MUD, ESD, hospital, college and water districts not counted",
     "traffic": "US 287 18,400 vehicles/day (2025) · station 1,200 m away · +21% over 5 yr — TxDOT annual count at the nearest station, not this frontage",

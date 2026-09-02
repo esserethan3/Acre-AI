@@ -40,8 +40,13 @@ from polytree import PolyTree                                     # noqa: E402
 LAYER = "opportunity_zones"
 AIR = "nonattainment"
 ELECTRIC = "electric_territories"
+PROTECTED = "protected_areas"
+PROTECTED_NEAR_M = 1000.0   # a park or refuge within a kilometre is a fact about the neighbourhood
 FIELDS = ("parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
-          "parcel.electric_utility_type")
+          "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
+          "parcel.protected_area_type", "parcel.protected_area_m")
+# which hit wins where PAD-US polygons overlap: the ground's ownership first
+KIND_RANK = {"fee": 0, "easement": 1, "designation": 2, "proclamation": 3, "marine": 4, "other": 5}
 SEVERITY = {"marginal": 1, "moderate": 2, "serious": 3, "severe": 4, "extreme": 5}
 
 
@@ -84,23 +89,99 @@ def utility(hits: list) -> tuple[str, str | None]:
     return " / ".join(names[:2]), next((k for k in kinds if k), None)
 
 
+def protected(hits: list) -> tuple | None:
+    """(name, kind, type) of the protected area the point is in — the fee
+    parcel over an easement over a designation over a proclamation."""
+    best = None
+    for h in hits:
+        kind = str(h.get("CATEGORY") or "other").lower()
+        rank = KIND_RANK.get(kind, 9)
+        if best is None or rank < best[0]:
+            best = (rank, h)
+    if best is None:
+        return None
+    h = best[1]
+    return (h.get("NAME") or h.get("MANAGER") or "unnamed", str(h.get("CATEGORY") or "other").lower(),
+            h.get("DESIGNATION") or None)
+
+
+class NearTree:
+    """Distance from each point to the nearest of a set of polygons' edges,
+    within a cutoff — the CityIndex idea, for the public land next door."""
+
+    def __init__(self, feats: list, lat0: float):
+        import math, numpy as np, shapely
+        from shapely import STRtree
+        from shapely.affinity import scale
+        from shapely.geometry import shape
+        self.np, self.sh = np, shapely
+        self.kx = 111320.0 * math.cos(math.radians(lat0)); self.ky = 110540.0
+        self.props, geoms = [], []
+        for f in feats:
+            try:
+                g = shape(f["geometry"])
+            except Exception:
+                continue
+            if g.is_empty:
+                continue
+            geoms.append(scale(g, xfact=self.kx, yfact=self.ky, origin=(0, 0))); self.props.append(f.get("properties") or {})
+        self.tree = STRtree(geoms) if geoms else None
+
+    def nearest_many(self, lons, lats, far_m: float) -> list:
+        np, sh = self.np, self.sh
+        out = [None] * len(lons)
+        if self.tree is None or not len(lons):
+            return out
+        pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)
+        idx, dist = self.tree.query_nearest(pts, max_distance=far_m, return_distance=True, all_matches=False)
+        for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
+            out[a] = (float(d), self.props[b])
+        return out
+
+
 def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> dict:
     data, st = cadio.read(path)
     layers = set(ov.layer_names())
     idx = idx if idx is not None else {}
-    for layer in (LAYER, AIR, ELECTRIC):
+    for layer in (LAYER, AIR, ELECTRIC, PROTECTED):
         if layer in layers and layer not in idx:
             idx[layer] = PolyTree(ov._layer(layer)["features"])     # the shared bulk tree lookup
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
+    pr_hits = idx[PROTECTED].all_many(lons, lats) if PROTECTED in layers else None
+    pr_near = None
+    if PROTECTED in layers and recs:
+        # the public land next door: fee and designation polygons only (an
+        # easement on a neighbour's ranch is not an amenity), within the county
+        # box padded by the cutoff
+        pad = PROTECTED_NEAR_M / 100000.0
+        bb = (min(lons) - pad, min(lats) - pad, max(lons) + pad, max(lats) + pad)
+        near_feats = [f for f in ov._layer(PROTECTED)["features"]
+                      if str((f.get("properties") or {}).get("CATEGORY") or "").lower() in ("fee", "designation")
+                      and f.get("bbox") and not (f["bbox"][2] < bb[0] or f["bbox"][0] > bb[2] or f["bbox"][3] < bb[1] or f["bbox"][1] > bb[3])]
+        pr_near = NearTree(near_feats, sum(lats) / len(lats)).nearest_many(lons, lats, PROTECTED_NEAR_M)
     oz_hits = idx[LAYER].all_many(lons, lats)
     air_hits = idx[AIR].all_many(lons, lats) if AIR in layers else None
     el_hits = idx[ELECTRIC].all_many(lons, lats) if ELECTRIC in layers else None
-    n = inside = rural = air = served = 0
+    n = inside = rural = air = served = prot = near = 0
     for i, rec in enumerate(recs):
         n += 1
         for k in FIELDS:
             rec.pop(k, None)
+        if pr_hits is not None:
+            pa = protected(pr_hits[i])
+            if pa:
+                rec["parcel.protected_area"], rec["parcel.protected_area_kind"] = pa[0], pa[1]
+                if pa[2]:
+                    rec["parcel.protected_area_type"] = pa[2]
+                prot += 1
+            elif pr_near is not None and pr_near[i] is not None:
+                d, ph = pr_near[i]
+                rec["parcel.protected_area_m"] = round(d, 1)
+                rec["parcel.protected_area"] = ph.get("NAME") or ph.get("MANAGER") or "unnamed"
+                if ph.get("DESIGNATION"):
+                    rec["parcel.protected_area_type"] = ph["DESIGNATION"]
+                near += 1
         d = designation(oz_hits[i])
         rec["parcel.opportunity_zone"] = d
         if d != "NONE":
@@ -120,7 +201,8 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
         cadio.write(path, data, st)
     return {"parcels": n, "opportunity_zone": inside, "rural": rural,
             "nonattainment": air if AIR in layers else None,
-            "electric": served if ELECTRIC in layers else None}
+            "electric": served if ELECTRIC in layers else None,
+            "protected": (prot, near) if PROTECTED in layers else None}
 
 
 def main() -> None:
@@ -137,6 +219,9 @@ def main() -> None:
     if AIR not in ov.layer_names():
         print(f"  !! data/overlays/{AIR}.geojson missing — run build_air_quality.py; "
               f"nonattainment stays UNSTAMPED (not 'NONE') on this run", flush=True)
+    if PROTECTED not in ov.layer_names():
+        print(f"  !! data/overlays/{PROTECTED}.geojson missing — run build_protected.py; "
+              f"protected land stays UNSTAMPED on this run", flush=True)
     if ELECTRIC not in ov.layer_names():
         print(f"  !! data/overlays/{ELECTRIC}.geojson missing — run build_electric.py; "
               f"the electric utility stays UNSTAMPED on this run", flush=True)
@@ -154,8 +239,10 @@ def main() -> None:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
         air = f"nonattainment {r['nonattainment']:8,d}" if r["nonattainment"] is not None else "nonattainment unread"
         el = f"electric utility {r['electric']:8,d}" if r["electric"] is not None else "electric utility unread"
+        pr = (f"protected land: inside {r['protected'][0]:,d}, within 1 km {r['protected'][1]:,d}"
+              if r["protected"] is not None else "protected land unread")
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  opportunity zone {r['opportunity_zone']:8,d} "
-              f"({r['rural']:,d} rural)  {air}  {el}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
+              f"({r['rural']:,d} rural)  {air}  {el}  {pr}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 
 if __name__ == "__main__":

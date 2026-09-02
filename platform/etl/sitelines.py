@@ -242,6 +242,29 @@ def incentives_line(r: dict) -> str | None:
             f"deferral for a qualified opportunity fund investing here, not a grant")
 
 
+def protected_line(r: dict) -> str | None:
+    """PAD-US over the parcel (designations_bulk): inside public land, under a
+    conservation easement, inside a proclamation boundary, or next to a park."""
+    name, kind = r.get("parcel.protected_area"), r.get("parcel.protected_area_kind")
+    typ, dist = r.get("parcel.protected_area_type"), _num(r.get("parcel.protected_area_m"))
+    if not name:
+        return None
+    what = f"{name}" + (f" ({typ})" if typ else "")
+    if kind == "fee":
+        return f"inside {what} — public land, not for sale — PAD-US"
+    if kind == "easement":
+        return f"under {what} — private ground whose development right was sold; the buyer inherits the restriction — PAD-US"
+    if kind == "designation":
+        return f"inside {what} — a management designation, usually on public land — PAD-US"
+    if kind == "proclamation":
+        return f"inside the {what} — a proclamation boundary that holds private inholdings; says nothing about this parcel's title — PAD-US"
+    if kind:
+        return f"inside {what} — PAD-US"
+    if dist is not None:
+        return f"{what} {dist:,.0f} m away — public land next door — PAD-US"
+    return None
+
+
 def air_line(r: dict) -> str | None:
     """EPA nonattainment (designations_bulk). Inside one, a new MAJOR source
     needs offsets and LAER under nonattainment NSR; whether that applies is
@@ -415,7 +438,8 @@ SITE_FIELDS = (
     "parcel.flood_zones_checked", "parcel.floodway_fraction", "parcel.flood_500yr_fraction",
     "parcel.flood_ve_fraction",
     "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
-    "parcel.electric_utility_type",
+    "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
+    "parcel.protected_area_type", "parcel.protected_area_m",
     "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
     "parcel.aadt_5yr_pct",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",
@@ -440,6 +464,7 @@ LINES = {
     "growth": growth_line,
     "incentives": incentives_line,
     "air": air_line,
+    "protected": protected_line,
     "power": power_line,
     "rail": rail_line,
     "airport": airport_line,

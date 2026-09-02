@@ -2937,6 +2937,34 @@ check("USDA prime farmland" in _sl.soil_line({"parcel.soil_unit": "Houston Black
       "the soil row names prime farmland and says nothing where the unit is not")
 check("parcel.farmland_class" in _sl.SITE_FIELDS, "the farmland class travels with the vet file")
 
+# Protected land: fee over easement over designation where PAD-US overlaps;
+# fee is not for sale, an easement is a lead with the restriction said, a
+# proclamation says nothing, and the park next door is a distance.
+print("protected land")
+_ib3 = _mod("designations_bulk")
+_ph = [{"CATEGORY": "Proclamation", "NAME": "Sam Houston National Forest", "DESIGNATION": "proclamation boundary"},
+       {"CATEGORY": "Fee", "NAME": "Huntsville State Park", "DESIGNATION": "state park"},
+       {"CATEGORY": "Easement", "NAME": "Big Thicket easement", "DESIGNATION": "conservation easement"}]
+check(_ib3.protected(_ph) == ("Huntsville State Park", "fee", "state park") and _ib3.protected([]) is None,
+      "the fee parcel wins over the easement and the proclamation; nothing is None")
+check("not for sale" in _sl.protected_line({"parcel.protected_area": "Huntsville State Park", "parcel.protected_area_kind": "fee", "parcel.protected_area_type": "state park"})
+      and "development right was sold" in _sl.protected_line({"parcel.protected_area": "X", "parcel.protected_area_kind": "easement"})
+      and "says nothing" in _sl.protected_line({"parcel.protected_area": "Sam Houston National Forest", "parcel.protected_area_kind": "proclamation"})
+      and "640 m away" in _sl.protected_line({"parcel.protected_area": "Inks Lake State Park", "parcel.protected_area_m": 640.0})
+      and _sl.protected_line({}) is None,
+      "the line says what each kind means for a buyer; unstamped is silent")
+check("protected" in _sl.LINES and all(f in _sl.SITE_FIELDS for f in ("parcel.protected_area", "parcel.protected_area_kind", "parcel.protected_area_m")),
+      "the line is registered and the fields travel")
+_vsrc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "vet_leads.py")).read()
+_isrc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "export_industrial_leads.py")).read()
+check("INSIDE_PROTECTED_AREA" in _vsrc and 'protected_area_kind") == "fee"' in _isrc,
+      "the vet gates fee land out and the industrial export skips it; easements pass through")
+_nt = _ib3.NearTree([{"geometry": {"type": "Polygon", "coordinates": [[[-98.00, 30.00], [-97.99, 30.00], [-97.99, 30.01], [-98.00, 30.01], [-98.00, 30.00]]]},
+                      "properties": {"NAME": "Park", "CATEGORY": "Fee"}}], 30.005)
+_nr = _nt.nearest_many([-97.985, -97.90], [30.005, 30.005], 1000.0)
+check(_nr[0] is not None and 400 < _nr[0][0] < 600 and _nr[0][1]["NAME"] == "Park" and _nr[1] is None,
+      "the park next door is a boundary distance within the cutoff; nothing past it")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

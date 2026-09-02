@@ -25,3 +25,6 @@ contacts/
 
 # advisory-lock sidecars the manifest writers leave beside datasets.json / leads.json
 platform/app/*.lock
+
+# PAD-US Texas polygons, tens of MB: rebuilt by platform/bulk/build_protected.py; the .meta.json is committed
+data/overlays/protected_areas.geojson

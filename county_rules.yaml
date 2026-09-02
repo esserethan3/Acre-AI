@@ -15880,6 +15880,273 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -------------------------------------------------------------------- HOOD ----
+# 324 leads. Encoded from the DISTRICT alone: the county's website is down, but
+# Upper Trinity GCD's rules name Hood in their boundary clause and impose a
+# two-acre minimum tract size on every new well, exempt domestic ones included.
+- fips: "48221"
+  name: Hood
+  trerc_region: 11
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Granbury, Lipan, Tolar, "Cresson (partial)"]
+
+  # Upper Trinity Groundwater Conservation District Rules, adopted 2021-02-22,
+  # already archived while correcting Parker and re-verified while encoding
+  # Young. The county's own instruments could not be reached — see
+  # material_unverified.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://uppertrinitygcd.com/wp-content/uploads/2021/02/UTGCD-RULES.pdf"
+          as_of: "2026-09-02"
+          note: >
+            THE COUNTY COULD NOT BE REACHED, SO THE DISTRICT IS THE RULE — the
+            same construction used for Montague, and on the same document.
+
+            Upper Trinity GCD Rules, Rule 4.3 "Well Spacing and Minimum Tract Size
+            Requirements": all new wells "shall comply with the spacing and
+            minimum tract size requirements in the following table", whose Minimum
+            Tract Size column reads "MINIMUM TRACT SIZE IS 2 ACRES" as a single
+            merged value spanning every production tier from under 17.36 gpm to
+            over 100 gpm. A household well sits in the lowest tier, so the two
+            acres bind it.
+
+            COVERAGE IS EXPLICIT AND COMPLETE. The Rules' preamble: "The
+            District's boundaries are COEXTENSIVE WITH THE BOUNDARIES OF MONTAGUE,
+            WISE, PARKER, AND HOOD COUNTIES, and all lands and other property
+            included within those boundaries." Corroborated by the platform's own
+            parcel overlay, which places 50,835 of Hood County's 50,876 parcels
+            inside UTGCD — the remaining 41 being edge slivers in Middle Trinity
+            and Prairielands GCD along the Somervell, Erath and Johnson lines.
+            Every one of those 50,876 parcels sits over the Trinity aquifer.
+
+            AND THE HOUSEHOLD-WELL EXEMPTION DOES NOT REACH IT. Rule 3.1(a)(1)
+            exempts "All wells, existing or new, of any size or capacity used
+            solely for domestic use", which invites the objection that a house
+            well escapes Rule 4.3 altogether. Rule 3.1(e) answers it: "The owner of
+            a new well that is exempt under this rule shall NONETHELESS register
+            the well with the District, as required under Section 2, and comply
+            with the MINIMUM TRACT SIZE AND WELL SPACING REQUIREMENTS OF SECTION
+            4." The exemption is from permitting, reporting, fee payment and
+            metering only — Rule 3.1's own title says so.
+
+            SCOPE. The rule governs NEW wells; wells drilled before the district's
+            effective date (2019-08-19) are exempt from spacing and location
+            requirements to the extent lawfully drilled. Every lot in a proposed
+            subdivision needs a new well, which is this platform's case exactly.
+
+            Twice the 30 TAC 285.4(a)(1)(B) acre, and it binds nearly every lead
+            here. Gross: the district measures a TRACT, with no exclusion list.
+
+            Archived: sources/parker/utgcd-rules-2021-02-22.pdf
+            sha256 13d41732fd6e62fc7785f295396156289bf72fad3ae90728db8d5f5fdd6d12e6
+            (re-downloaded from the district's published URL 2026-09-02; the
+            sha256 matches the archived file byte for byte)
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.tceq.texas.gov/downloads/permitting/ossf/285.4.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), and this row is the WEAKER of the two because
+            the district's tract-size rule governs wells rather than lots.
+
+            A Hood lot on a public supply needs no well, so UTGCD Rule 4.3 never
+            engages and nothing found for this entry raises the state's half-acre.
+            THAT IS AN ABSENCE OF EVIDENCE, NOT EVIDENCE OF ABSENCE: the county's
+            own OSSF order and any ch. 232 subdivision regulations were
+            unreachable, and either could carry a public-water figure above 0.5.
+            Recorded in material_unverified as the entry's main exposure.
+
+            Note the asymmetry this creates, which is the same one Parker carries:
+            the well row rests on a district rule that was read in full, and the
+            public-water row rests on the state floor with the county unread. The
+            two rows are not equally well evidenced, and the well row is the one
+            that governs almost every lead here — bulk screening assumes an
+            individual well.
+
+  platting:
+    regulations_url: "https://uppertrinitygcd.com/rules/"
+    document_title: "Upper Trinity Groundwater Conservation District Rules (adopted 2021-02-22); Hood County's own subdivision regulations and OSSF order were not reachable"
+    authority_statute: "Tex. Water Code ch. 36, 36.117; 16 TAC ch. 76; 30 TAC ch. 285, 285.4; Tex. Health & Safety Code ch. 366"
+    notes:
+      - >
+        THE COUNTY'S WEBSITE IS DOWN AT THE ORIGIN, NOT BLOCKED BY A WAF, and the
+        distinction matters for whether this is worth retrying. co.hood.tx.us and
+        www.co.hood.tx.us both resolve to 75.142.187.3, so DNS is healthy. Over
+        HTTPS the connection fails outright; over HTTP the server answers 503 with
+        the body "upstream connect error or disconnect/reset before headers.
+        retried and the latest reset reason: connection timeout". hoodcountytx.gov
+        and hoodcountytexas.gov do not resolve at all.
+
+        That is an origin server behind a healthy proxy failing to answer — a
+        transient or medium-term outage, unlike the Akamai "Access Denied" wall on
+        Galveston, Nueces and Brazoria, which is a deliberate refusal that will
+        not heal on its own. Hood is worth retrying on a later pass; the WAF
+        counties are not.
+
+        BECAUSE THE DISTRICT RULE IS THE BINDING ONE ON THE WELL SIDE, the outage
+        costs less here than it would in most counties. Whatever Hood's own
+        regulations say, they cannot authorise a well on less than two acres —
+        that is the district's call, not the county's, and UTGCD's rules were read
+        in full.
+      - >
+        FOURTH AND LAST OF THE UTGCD COUNTIES, COMPLETING THE SET. All four
+        counties whose boundaries the district is coextensive with are now
+        encoded, and the four together show the whole range of how a district
+        floor interacts with a county one:
+
+          PARKER    county allows 1.0 in its subdivision regulations; the district
+                    refuses a well below 2.0. The district figure BINDS and the
+                    county figure alone would double the yield. Parker's own plat
+                    note enforces it: a lot that falls below "2.0 acres of
+                    groundwater rights" makes its owner "ineligible to drill a
+                    water well" and an existing well "shall be plugged within
+                    ninety (90) days of such transfer."
+          WISE      county writes the district's number itself — "All lots shall
+                    have a minimum area of two (2) acres when on-site sewage
+                    facilities are used in conjunction with a private water well".
+                    Both instruments agree, so the floor survives a change to
+                    either one alone.
+          MONTAGUE  county writes no number and points at the district by name,
+                    noting that a developer "may seek a waiver or variance from
+                    the TCEQ, or the UPPER TRINITY GROUND WATER CONSERVATION
+                    DISTRICT, REGARDING MINIMUM LOT SIZES".
+          HOOD      county unreachable; the district is all there is.
+
+        Only Wise is robust to the district's rules changing. Parker, Montague and
+        Hood all depend on UTGCD Rule 4.3 staying put, and the district posted
+        Proposed Rules Amendments for a public hearing on 2026-08-27 — six days
+        before this entry. Those amendments are a DRAFT and were not read for any
+        figure here; whether they were adopted, and whether they touch Rule 4.3,
+        is recorded in material_unverified as an item affecting all four counties
+        at once.
+      - >
+        SPACING BINDS THE LOT SHAPE AS WELL AS ITS SIZE. Rule 4.3's table sets,
+        alongside the two-acre tract minimum:
+
+          under 17.36 gpm    150 ft from other well sites,   50 ft from property lines
+          17.36 - 30 gpm     500 ft,                        150 ft
+          30 - 50 gpm      1,000 ft,                        250 ft
+          50 - 80 gpm      1,750 ft,                        500 ft
+          80 - 100 gpm     2,500 ft,                        750 ft
+          over 100 gpm     3,250 ft,                      1,000 ft
+
+        A household well is in the top row. Two wells on adjacent two-acre lots,
+        each sited the minimum 50 feet off the shared line, are only 100 feet
+        apart and fail the 150-foot rule — so wells on abutting lots must be
+        STAGGERED rather than mirrored, and a run of narrow lots cannot repeat one
+        site plan. The same arithmetic was recorded for Saratoga UWCD in Lampasas,
+        whose numbers are identical in the lowest tier.
+
+        Rule 4.3(c) supplies an escape the Lampasas district does not: the spacing
+        requirement from existing wells does not apply where there is 100 feet or
+        more of VERTICAL OFFSET between the two wells' completion intervals, or
+        where the District finds an aquitard between them. On the Trinity, which
+        underlies all 50,876 Hood parcels in stacked water-bearing units, that is a
+        real route around a spacing failure — at the cost of drilling deeper.
+
+        Rule 4.3(b) also requires every non-exempt well registrant and every well
+        permit applicant to "schedule a PRE-APPLICATION MEETING with the General
+        Manager" before submitting a spacing or tract-size exception application.
+      - >
+        THE COUNTY IS THE OSSF AUTHORIZED AGENT FOR EVERYTHING BUT GRANBURY. The
+        TCEQ register lists HOOD COUNTY AUTHORIZED AGENT for the "entire County
+        (except City of Granbury)" and CITY OF GRANBURY AUTHORIZED AGENT for the
+        city limits — so unlike San Patricio, where the county administers four
+        cities' programs, Granbury runs its own. Every parcel this platform
+        screens is unincorporated, so no row moves.
+
+        Recorded because it confirms a county OSSF order EXISTS: a county cannot
+        hold an authorized-agent designation under 30 TAC 285.10 without a
+        TCEQ-approved order. It is the document the outage is hiding.
+
+  completeness:
+    pct_verified: 55
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NEITHER COUNTY INSTRUMENT WAS READ, AND THIS IS THE LOWEST-EVIDENCE ENTRY
+        IN THE FILE. Hood County holds a TCEQ-approved OSSF order — the register
+        proves that much — and may hold ch. 232 subdivision regulations. Neither
+        could be reached because the county's web origin is returning 503.
+
+        WHAT THE OUTAGE CANNOT CHANGE is the well row: UTGCD Rule 4.3 is a
+        district rule, read in full and archived, and a county cannot authorise a
+        well on a tract the district refuses. What it CAN change is the
+        public-water row, which rests on 285.4's half-acre with no county
+        instrument read — and Hood is a Granbury-adjacent county with substantial
+        public water service, so that row is doing more work here than in a purely
+        rural county.
+
+        Parker is the cautionary precedent in both directions: its ONE-ACRE floor
+        lives in its subdivision regulations rather than its septic order, so a
+        county's own lot minimum can sit in either instrument, and both of Hood's
+        are unread.
+
+        THE ONE QUESTION: does Hood County's OSSF order or its subdivision
+        regulations set a lot-area minimum above 30 TAC 285.4 for lots served by
+        a public water supply?
+      - >
+        UTGCD PROPOSED RULES AMENDMENTS WENT TO PUBLIC HEARING ON 2026-08-27 — six
+        days before this entry — and they were NOT read, on the standing rule
+        against encoding from drafts. The district publishes
+        "Proposed-UTGCD-Rules-Amendments-for-August-27-2026-Public-Hearing.pdf"
+        alongside the adopted 2021 rules, and continues to serve the 2021 rules as
+        current.
+
+        THIS AFFECTS FOUR ENCODED COUNTIES AT ONCE — Parker, Wise, Montague and
+        Hood — three of which depend on Rule 4.3 remaining in force. Only Wise
+        would survive its repeal, because Wise writes the two acres into its own
+        subdivision regulations.
+
+        The same discipline was applied to Kerr's 2007 regulations, Hunt's Lake
+        Tawakoni draft and Falls' and Brewster's superseded documents: a draft is
+        not encoded, and the fact that a draft exists is recorded so the next pass
+        knows to check whether it was adopted.
+
+        THE ONE QUESTION: were the UTGCD rules amendments heard on 2026-08-27
+        adopted, and do they alter Rule 4.3's two-acre minimum tract size or Rule
+        3.1(e)'s application of it to exempt domestic wells?
+      - >
+        THE ETJ CITY LIST IS INFERRED FROM GEOGRAPHY RATHER THAN READ. With the
+        county site down, the incorporated municipalities in Hood County could not
+        be confirmed from a county source; Granbury is confirmed independently by
+        the TCEQ register's separate authorized-agent entry for its city limits.
+        The remainder of the list should be treated as provisional until the
+        county's own pages come back.
+
+        This affects no encoded figure — etj_cities is metadata — but it is
+        flagged so a later reader does not take the list as verified when the rest
+        of the entry's provenance is unusually thin.
+      - >
+        FORTY-ONE PARCELS SIT OUTSIDE UTGCD, in Middle Trinity GCD (23) and
+        Prairielands GCD (14), along the Somervell, Erath and Johnson county
+        lines, with four in no district at all. Neither of those districts' rules
+        was read for this entry.
+
+        At 41 of 50,876 parcels this is a rounding error rather than an exposure,
+        and it is recorded only because the encoded well row states a district
+        rule as though it were universal within the county. On a boundary parcel
+        it may not be.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

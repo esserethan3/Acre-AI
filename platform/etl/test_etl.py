@@ -2727,6 +2727,21 @@ for _f in ("export_industrial_leads.py", "export_energy_leads.py", "export_solar
     check("write_manifest(man, entries)" in _src and 'with open(man, "w"' not in _src,
           f"{_f} writes leads.json only through the locked writer")
 
+# The big-county lock is about memory, and a gzipped county's file size is
+# a tenth of its memory: the test reads it back up before deciding.
+print("big county rule")
+import gzip as _gz6, tempfile as _tf6                     # noqa: E402
+with _tf6.TemporaryDirectory() as _d:
+    _small = os.path.join(_d, "Small.json"); open(_small, "wb").write(b"x" * (10 * 1048576))
+    _bigp = os.path.join(_d, "Big.json"); open(_bigp, "wb").write(b"x" * int(_ic.BIG_MB * 1048576) + b"x")
+    _gzp = os.path.join(_d, "Gz.json")
+    with _gz6.open(_gzp, "wb") as _fh: _fh.write(os.urandom(int(_ic.BIG_MB / _ic.GZ_RATIO * 1048576) + 4096))
+    _gzs = os.path.join(_d, "GzSmall.json")
+    with _gz6.open(_gzs, "wb") as _fh: _fh.write(os.urandom(2 * 1048576))
+    check(not _ic.is_big(_small) and _ic.is_big(_bigp), "a plain file is big past BIG_MB")
+    check(_ic.is_big(_gzp) and not _ic.is_big(_gzs),
+          "a gzipped file is judged by its size times GZ_RATIO — a finished small county is not big")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -3140,6 +3140,35 @@ check("streams" in _ic.PASSES and _ic.ORDER.index("streams") > _ic.ORDER.index("
       "streams runs with the network-heavy passes, roads right after highway")
 
 print()
+print("market")
+_cb2 = _mod("city_bulk")
+def _sq(x, y, s, name, pop):
+    return {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(x, y), (x + s, y), (x + s, y + s), (x, y + s), (x, y)]]},
+            "properties": {"NAME": name, "POP2022": pop}}
+_mk = _cb2.make_market_index([_sq(-98.0, 30.0, 0.05, "Bigtown", 80000), _sq(-98.3, 30.0, 0.02, "Smallville", 6000),
+                              _sq(-98.31, 30.2, 0.02, "Hamlet", 900)], 30.0)
+_r = _mk.nearest([-98.1, -98.29, -99.9], [30.02, 30.01, 30.0])
+check(_r[0][0][0] == "Bigtown" and 9000 < _r[0][0][1] < 10000 and _r[0][1][0] == "Bigtown",
+      "10 km west of a big city: it is both the city and the town, by boundary distance")
+check(_r[1][0][0] == "Bigtown" and _r[1][1][0] == "Smallville" and _r[1][1][1] < 1500, "beside a small town, the big city is 28 km east")
+check(_r[2] == (None, None), "180 km west of everything: nothing within the radii; a hamlet of 900 is never a town")
+_cl = _sl.city_line({"parcel.in_city": "NONE", "parcel.etj_of": "NONE", "parcel.city_50k": "Leander", "parcel.city_50k_m": 72773.0,
+                     "parcel.town_5k": "Granite Shoals", "parcel.town_5k_m": 31707.0})
+check(_cl.endswith("county platting only · nearest 50,000+ city Leander 45 mi · nearest 5,000+ town Granite Shoals 20 mi"), "the city row names the market: " + _cl)
+check("no city of 50,000 within 100 mi · nearest 5,000+ town Alpine 19 mi" in
+      _sl.city_line({"parcel.in_city": "NONE", "parcel.etj_of": "NONE", "parcel.city_50k": "NONE", "parcel.town_5k": "Alpine", "parcel.town_5k_m": 31108.0}),
+      "west of everything the row says so")
+check(_sl.city_line({"parcel.in_city": "Round Rock", "parcel.city_50k": "Round Rock", "parcel.city_50k_m": 0.0}) == "inside Round Rock — city zoning and platting apply"
+      and _sl.city_line({"parcel.in_city": "NONE", "parcel.etj_of": "NONE"}) == "unincorporated, outside any city's ETJ — county platting only",
+      "inside a city the market is the city; an older stamp without the fields reads as before")
+check(all(k in _sl.SITE_FIELDS for k in _cb2.MARKET_FIELDS), "the four market fields travel with the site document")
+_mmb = {"parcel.growth_score": 50.0, "parcel.in_city": "NONE", "parcel.etj_of": "NONE"}
+_mm0 = _is.score_momentum(_mmb); _mm1 = _is.score_momentum({**_mmb, "parcel.city_50k": "Leander", "parcel.city_50k_m": 30000.0})
+_mm2 = _is.score_momentum({**_mmb, "parcel.city_50k": "NONE"})
+check(_mm1.value > _mm0.value > _mm2.value and any("labour shed" in x for x in _mm2.penalties),
+      "a 50,000+ city within 25 mi lifts momentum five points; none within 60 costs five")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

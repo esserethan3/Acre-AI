@@ -185,9 +185,30 @@ def city_line(r: dict) -> str | None:
         return f"inside {city} — city zoning and platting apply"
     if _named(etj):
         d = _num(r.get("parcel.etj_city_m"))
-        return (f"ETJ of {etj}" + (f" ({d / MI:,.1f} mi from its limits)" if d else "")
+        base = (f"ETJ of {etj}" + (f" ({d / MI:,.1f} mi from its limits)" if d else "")
                 + " — city platting, no zoning (LGC 212)")
-    return "unincorporated, outside any city's ETJ — county platting only"
+    else:
+        base = "unincorporated, outside any city's ETJ — county platting only"
+    return base + market_clause(r)
+
+
+def market_clause(r: dict) -> str:
+    """city_bulk's market fields: the nearest city of 50,000+ within 100 mi
+    and town of 5,000+ within 50 mi, by boundary distance, not drive time."""
+    big, town = r.get("parcel.city_50k"), r.get("parcel.town_5k")
+    if big is None and town is None:
+        return ""
+    bm, tm = _num(r.get("parcel.city_50k_m")), _num(r.get("parcel.town_5k_m"))
+    bits = []
+    if _named(big) and bm is not None:
+        bits.append(f"nearest 50,000+ city {big} {bm / MI:,.0f} mi")
+    elif big is not None:
+        bits.append("no city of 50,000 within 100 mi")
+    if _named(town) and tm is not None:
+        bits.append(f"nearest 5,000+ town {town} {tm / MI:,.0f} mi")
+    elif town is not None:
+        bits.append("no town of 5,000 within 50 mi")
+    return (" · " + " · ".join(bits)) if bits else ""
 
 
 def soil_line(r: dict) -> str | None:
@@ -516,6 +537,7 @@ SITE_FIELDS = (
     "parcel.perennial_m", "parcel.perennial_name",
     "parcel.waterbody_m", "parcel.waterbody_kind", "parcel.waterbody_name", "parcel.waterbody_acres",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
+    "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
     "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
     "parcel.txdot_project_m", "parcel.txdot_project", "parcel.txdot_project_phase",

@@ -22840,6 +22840,115 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# LEON COUNTY (FIPS 48289) — state floor by the county's own OSSF program
+# sheet: "The LEON COUNTY order follows the rules as outlined in Chapter 285
+# with the following exceptions" — none of them a lot size. BRA Lake
+# Limestone regulated area; Mid-East Texas GCD.
+# ---------------------------------------------------------------------------
+- fips: "48289"
+  name: Leon
+  trerc_region: 7   # inferred; trerc_region is not consumed by any code path
+  primary_aquifers: ["Carrizo"]
+  etj_cities: [Buffalo, Centerville, Jewett, Leona, Marquez, Normangee, Oakwood]
+
+  # Leon County OSSF Compliance Program, "How to Obtain a Permit for an
+  # On-Site Sewage Facility", effective 2022-08-01 (6-page scan OCR'd at
+  # 110 dpi); Brazos River Authority Rules and Regulations for BRA lakes
+  # (2022-05-23, archived under sources/districts); Mid-East Texas GCD rules
+  # effective 2026-01-29 (archived under sources/districts).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.co.leon.tx.us/upload/page/9311/How%20to%20Obtain%20an%20OSSF%20Permit%20effective%2008-01-2022.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            county's own summary of its order: "The STATE OF TEXAS has
+            granted LEON COUNTY the authority to manage TEXAS COMMISSION ON
+            ENVIRONMENTAL QUALITY (TCEQ) regulations regarding permits and
+            enforcement of ON-SITE SEWAGE FACILITIES (OSSF) rules as
+            outlined in Title 30, Chapter 285 ... The LEON COUNTY order
+            follows the rules as outlined in Chapter 285 with the following
+            exceptions: All new installations whether standard septic or
+            aerobic systems must be permitted. All repairs or upgrades to a
+            system must be permitted. There are no acreage exceptions; the
+            'ten acre' rule does not apply." Three stricter items, none a
+            lot area — so the order's lot figure is the state's. OARS:
+            "LEON COUNTY AUTHORIZED AGENT entire County except Lake
+            Limestone Regulated Area (see Brazos River Authority)."
+
+            The county site's Permits page lists electric, floodplain,
+            septic, road-use and mass-gathering permits and no subdivision
+            or plat page; no ch. 232 order was found and that is recorded
+            below. Mid-East Texas GCD covers 25,384 of 25,390 parcels; its
+            2026 rules exempt wells incapable of more than 35 gpm (not wells
+            serving a platted subdivision) and space wells 50 feet from the
+            property line — no tract-size floor.
+
+            Gross: the state rule's acre; the program sheet asks for
+            "proof of ownership and acreage" and nets nothing.
+
+            Archived: sources/leon/ossf-compliance-program-how-to-obtain-a-permit-effective-2022-08-01-scan.pdf
+            sha256 12b70f3781e813ecd784ef98b6919310a4aca68ac0958cdff818478f731696ef
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.co.leon.tx.us/upload/page/9311/How%20to%20Obtain%20an%20OSSF%20Permit%20effective%2008-01-2022.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. Permit fee $460 (effective 2022-08-01); "A Floodplain
+            Permit is required for all OSSF (septic) permits"; standard
+            systems may be planned by a licensed installer, aerobic,
+            non-standard and commercial systems need an R.S. or P.E.
+
+  platting:
+    regulations_url: "https://www.co.leon.tx.us/page/leon.SepticPermit"
+    document_title: "Leon County OSSF Compliance Program — How to Obtain a Permit for an On-Site Sewage Facility (effective 2022-08-01); Brazos River Authority Rules and Regulations (2022-05-23); Mid-East Texas GCD Rules (effective 2026-01-29)"
+    authority_statute: "Tex. Health & Safety Code ch. 366; 30 TAC ch. 285; Tex. Water Code ch. 36; Tex. Loc. Gov't Code ch. 232 (no county order found)"
+    notes:
+      - >
+        LAKE LIMESTONE REGULATED AREA. Around Lake Limestone (Leon,
+        Limestone and Robertson counties) the Brazos River Authority is the
+        OSSF authorized agent; its rules, read for Stephens and Young,
+        permit every OSSF in the regulated area but set no lot-area
+        minimum, setback or density rule — so the state acre holds on the
+        lakeshore too, with the BRA rather than the county issuing the
+        permit. A recorded affidavit and maintenance contract follow
+        aerobic systems.
+      - >
+        NO PLAT RULE FOUND. The county's navigation carries Commissioners
+        Court, County Judge and a Permits page (electric, floodplain,
+        septic, road use, mass gathering) and no subdivision regulations;
+        the Commissioners Court page posts no PDF. If a ch. 232 order
+        exists it is unread, and it is the one document that could carry a
+        county figure above the state pair.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: false
+    material_unverified:
+      - "No ch. 232 subdivision order found on the county site; the OSSF program sheet fixes the septic side at the state pair but a plat-rule lot-area term, if any, is unread"
+      - "The county OSSF order itself is summarised on the program sheet, not posted"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

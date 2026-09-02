@@ -2501,7 +2501,7 @@ check(_isc.score_buildable({"parcel.lithology_class": "limestone"}).value is not
 # Opportunity Zones: a designation is a line and a cost-of-equity bonus; the
 # pass's NONE (checked, outside) and an unstamped parcel both say nothing.
 print("incentives: Opportunity Zone line and cost bonus")
-_ib = _mod("incentives_bulk")
+_ib = _mod("designations_bulk")
 check(_ib.designation([{"GEOID": "48453001100", "RURAL": "N"}]) == "urban"
       and _ib.designation([{"GEOID": "48019950300", "RURAL": "Y"}]) == "rural"
       and _ib.designation([]) == "NONE",
@@ -2540,6 +2540,53 @@ _ri = _mod("rrc_infra_bulk")
 check(_ri._more({"exceededTransferLimit": True}, [1] * 900) and _ri._more({}, [1] * _ri.PAGE)
       and not _ri._more({}, [1] * 900) and not _ri._more({"exceededTransferLimit": True}, []),
       "paging continues on the transfer-limit flag or a full page, and stops on a short page or none")
+
+# Nonattainment: the worst-classified area over the point, one sentence that
+# says what it costs and whom, attainment said out loud, a small momentum move.
+print("air quality: nonattainment stamp, line and momentum")
+_na = _ib.nonattainment([{"AREA": "Dallas-Fort Worth", "POLLUTANT": "8-hour ozone", "STANDARD": "2015 NAAQS", "CLASS": "Serious"},
+                         {"AREA": "Dallas-Fort Worth", "POLLUTANT": "8-hour ozone", "STANDARD": "2008 NAAQS", "CLASS": "Severe"}])
+check(_na.startswith("Dallas-Fort Worth — 8-hour ozone (2008 NAAQS), Severe"),
+      "several areas over one point: the worst classification is the stamp")
+check(_ib.nonattainment([]) == "NONE", "no area is the checked-and-outside marker")
+_al = _sl.air_line({"parcel.nonattainment": _na})
+check("Severe nonattainment" in _al and "offsets and LAER" in _al and "not a prohibition" in _al,
+      "the air line names the area and says offsets are a cost, not a bar")
+check("attainment" in _sl.air_line({"parcel.nonattainment": "NONE"}) and _sl.air_line({}) is None,
+      "NONE is said as attainment; unstamped is silent")
+check("air" in _sl.LINES and "parcel.nonattainment" in _sl.SITE_FIELDS, "the air line is registered and its field travels")
+_m0 = _isc.score_momentum({"parcel.growth_score": 50.0})
+_ms = _isc.score_momentum({"parcel.growth_score": 50.0, "parcel.nonattainment": _na})
+_mm = _isc.score_momentum({"parcel.growth_score": 50.0, "parcel.nonattainment": "El Paso — PM10 (1987 NAAQS), Moderate"})
+_mn = _isc.score_momentum({"parcel.growth_score": 50.0, "parcel.nonattainment": "NONE"})
+check(_ms.value < _mm.value < _m0.value == _mn.value and _m0.value - _ms.value <= 6,
+      "Severe costs more than Moderate, both single digits; NONE scores as unstamped")
+
+# The Green Book county list is the source the map service could not serve;
+# pin the parse on the page's own shape, including the partial-county mark.
+print("Green Book county list parse")
+_baq = _mod("build_air_quality")
+_gb = _baq.parse_green_book(
+    "<h2>NEW MEXICO</h2><tr><td>Dona Ana County</td><td>8-Hour Ozone (2015)</td><td></td><td></td><td></td>"
+    "<td>El Paso-Las Cruces, NM-TX - (Marginal)</td></tr>"
+    "<h2>TEXAS</h2>"
+    "<tr><td>Rusk County</td><td>Sulfur Dioxide (2010)</td><td></td><td>*</td><td></td>"
+    "<td>Rusk and Panola Counties, TX</td></tr>"
+    "<tr><td>Tarrant County</td><td>8-Hour Ozone (2008)</td><td></td><td></td><td></td>"
+    "<td>Dallas-Fort Worth, TX - (Severe 15)</td><td>8-Hour Ozone (2015)</td><td></td><td></td><td></td>"
+    "<td>Dallas-Fort Worth, TX - (Serious)</td></tr>"
+    "<tr><td>Harris County</td><td>8-Hour Ozone (2015)</td><td></td><td></td><td></td>"
+    "<td>Atlanta, GA - (Marginal)</td></tr><h2>UTAH</h2><tr><td>Davis County</td><td>8-Hour Ozone (2015)</td>"
+    "<td></td><td></td><td></td><td>Northern Wasatch Front, UT - (Moderate)</td></tr>")
+check([(r["county"], r["pollutant"], r["standard"], r["cls"], r["part"]) for r in _gb] == [
+      ("Rusk", "Sulfur Dioxide", "2010 NAAQS", None, True),
+      ("Tarrant", "8-Hour Ozone", "2008 NAAQS", "Severe 15", False),
+      ("Tarrant", "8-Hour Ozone", "2015 NAAQS", "Serious", False)],
+      "county, pollutant, standard, classification and the partial mark parse; the GA area and the "
+      "NM county of a NM-TX area (outside the Texas section) are dropped")
+check(_ib.nonattainment([{"AREA": "Rusk and Panola Counties", "POLLUTANT": "Sulfur Dioxide", "STANDARD": "2010 NAAQS",
+                          "CLASS": None, "PART": True}]).endswith("(part of the county)"),
+      "a partial-county designation says so on the stamp")
 
 print()
 if _fails:

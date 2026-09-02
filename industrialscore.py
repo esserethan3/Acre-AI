@@ -440,6 +440,15 @@ def score_momentum(rec: dict) -> SubScore:
         conf = attenuate(conf, 0.9)
     pens.append("momentum is a county and tract signal, not a buyer at the gate")
     conf = attenuate(conf, 0.8)
+    # EPA nonattainment (designations_bulk): offsets and LAER for a new major
+    # source, thresholds falling with the classification. A permitting cost
+    # for the emitting projects only, so a small move; "NONE" says attainment
+    # and scores nothing — as does an unstamped parcel.
+    air = rec.get("parcel.nonattainment")
+    if air and str(air).upper() != "NONE":
+        serious = any(w in str(air).lower() for w in ("serious", "severe", "extreme"))
+        s -= 6.0 if serious else 3.0
+        pens.append(f"{air} nonattainment — offsets and LAER for a new major source")
     return SubScore("momentum", clamp(s), drivers, pens, conf)
 
 

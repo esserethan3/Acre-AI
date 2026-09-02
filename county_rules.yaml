@@ -23285,6 +23285,108 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# SHERMAN COUNTY (FIPS 48421) — 1.5 acres of USABLE land for every lot on an
+# on-site sewage facility, public water or not (2010 regulations).
+# ---------------------------------------------------------------------------
+- fips: "48421"
+  name: Sherman
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Stratford, Texhoma]
+
+  # Sherman County Subdivision Regulations, adopted by the Commissioners'
+  # Court 2010-03-08 (44-page scan OCR'd at 100 dpi).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_ossf
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.shermancountytx.gov/upload/page/0074/18.%20Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Utilities standards, "B. Individual On-site Sewage Facilities:
+            1) Subdivisions served by on-site sewage facilities shall
+            provide for individual lots having a surface area of not less
+            than one and one-half (1.5) acres. The one and one-half acres
+            must be usable land." Repeated in the lot standards: "A. The
+            minimum lot size for subdivision of single family dwellings
+            utilizing individual on-site sewage facilities shall be one and
+            one-half (1.5) acre", and in the preliminary-plat checklist:
+            "The minimum lot size is one and one-half (1½) acres per lot
+            pursuant to the Sherman County On-Site Sewage Facility
+            Regulations." Three statements, one figure, no water-source
+            split — so the same 1.5 acres binds a well lot and a
+            public-water lot. The TCEQ register shows no county agent
+            ("REGION 01 - AMARILLO"), so the "Sherman County On-Site Sewage
+            Facility Regulations" the plat rule cites either lapsed or were
+            never delegated; the subdivision regulations carry the figure
+            regardless and TCEQ's regional office issues the permit under
+            285.4 beneath it. Subdivisions on wells must file an engineer's
+            groundwater-adequacy report and a suitability study with the
+            preliminary plat.
+
+            Net usable: "must be usable land", undefined in the
+            regulations — the exclusions are whatever the OSSF rules make
+            unusable, which is the cross-reference basis used here.
+
+            Archived: sources/sherman/subdivision-regulations-adopted-2010-03-08-scan.pdf
+            sha256 54e4486df3d3d77db18e96f75757db304075f7a71973b67bc29f719bf1655955
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_ossf
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.shermancountytx.gov/upload/page/0074/18.%20Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            The same 1.5 usable acres — the clause turns on the sewage
+            facility, not the water source. Frontage ladder: 80 feet under
+            one acre or in a cul-de-sac; 120 feet from one to two acres;
+            200 feet from two to five; 275 feet at five acres and up,
+            measured as chord length on curves; setbacks 50 feet from
+            state or federal highways, 25 feet elsewhere.
+
+  platting:
+    regulations_url: "https://www.shermancountytx.gov/page/Commissioners.Court"
+    document_title: "Sherman County Subdivision Regulations (adopted 2010-03-08)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.101; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        A PANHANDLE COUNTY WITH A REAL LOT RULE. Most of its neighbours
+        (Hansford, Hutchinson, Moore, Dallam) publish nothing or the state
+        floor; Sherman wrote 1.5 usable acres into a 2010 plat order with a
+        five-step frontage ladder, county floodplain regulations by
+        reference, and a requirement that every lot "abut and have direct
+        access to a County street or road." Where wastewater is collected,
+        the developer must hold a CCN and a TCEQ treatment permit before
+        final plat.
+      - >
+        North Plains GCD covers every parcel (3,466 of 3,466); its 2025
+        rules (read for Dallam) exempt wells under 25,000 gpd, require
+        registration and set no spacing or tract-size term — nothing binds
+        beneath the county's 1.5 acres.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "'Usable land' is undefined in the regulations; the OSSF-rules cross-reference basis is applied and lots with unusable ground run high"
+      - "The 'Sherman County On-Site Sewage Facility Regulations' the plat rule cites are not posted and the TCEQ register shows no county agent"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

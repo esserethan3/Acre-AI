@@ -67,6 +67,8 @@ python3 $BULK/value_screen.py --all | tail -3
 python3 $BULK/vet_leads.py --all | tail -2
 python3 $ETL/export_leads.py --all | tail -2
 python3 $ETL/digest_leads.py --top 25 | tail -2
+echo "== 5b. the ordinance research queue, re-ordered by the leads just found"
+python3 $BULK/research_queue.py --md > platform/docs/ordinance-queue.md && wc -l platform/docs/ordinance-queue.md
 
 if [ "$tests" = 1 ]; then
   echo "== 6. tests"

@@ -323,8 +323,16 @@ def geology_line(r: dict) -> str | None:
         bits.append(f"mapped fault {fault:,.0f} m — aseismic; a grading and groundwater fact")
     if coll:
         bits.append(f"mapped {str(coll).lower()} — geotechnical before a pad")
-    return " · ".join(bits) + " — Geologic Atlas of Texas 1:250,000, not a boring log"
-
+    # Induced seismicity (services_bulk, USGS catalog): a count within 25 km
+    # since 2015 is the neighbourhood's disposal wells, not a fault here.
+    qn = _num(r.get("parcel.quakes_25km"))
+    quake = ""
+    if qn:
+        qm, qmag = _num(r.get("parcel.quake_m")), _num(r.get("parcel.quake_mag"))
+        quake = (f" · {qn:,.0f} earthquake{'s' if qn != 1 else ''} M2.5+ within 25 km since 2015"
+                 + (f", nearest {r.get('parcel.quake') or f'M{qmag:.1f}'} {_dist(qm)}" if qm is not None else "")
+                 + " — USGS catalog; induced seismicity is a disposal-well fact, not a fault under the parcel")
+    return (" · ".join(bits) + " — Geologic Atlas of Texas 1:250,000, not a boring log") + quake
 
 def floodzones_line(r: dict) -> str | None:
     """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
@@ -470,7 +478,7 @@ def power_line(r: dict) -> str | None:
     util, kind = r.get("parcel.electric_utility"), r.get("parcel.electric_utility_type")
     grid = not (hv_m is None and any_m is None and sub is None)
     wm = _num(r.get("parcel.wind_project_m"))
-    if not grid and util is None and wm is None:
+    if not grid and util is None and wm is None and r.get("parcel.solar_project_m") is None:
         return None
     bits = []
     if util is not None:
@@ -496,6 +504,11 @@ def power_line(r: dict) -> str | None:
         bits.append(f"{r.get('parcel.wind_project') or 'a wind project'}" + (f" ({mw:,.0f} MW)" if mw else "")
                     + f" {wm / MI:,.1f} mi" + (f", {n:,.0f} turbines within 5 km" if n and n > 1 else "")
                     + " — USWTDB; a neighbour's turbines, not a lease offer")
+    sm = _num(r.get("parcel.solar_project_m"))
+    if sm is not None:
+        smw = _num(r.get("parcel.solar_project_mw"))
+        bits.append(f"{r.get('parcel.solar_project') or 'a solar project'}" + (f" ({smw:,.0f} MW ac)" if smw else "")
+                    + f" {sm / MI:,.1f} mi — USPVDB; an interconnection that exists, not this site's resource")
     return " · ".join(bits) + tail
 
 
@@ -615,6 +628,8 @@ SITE_FIELDS = (
     "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",
     "parcel.dam", "parcel.dam_m", "parcel.dam_hazard", "parcel.dam_storage_af",
     "parcel.wind_project", "parcel.wind_project_m", "parcel.wind_project_mw", "parcel.turbines_5km",
+    "parcel.solar_project", "parcel.solar_project_m", "parcel.solar_project_mw",
+    "parcel.quake", "parcel.quake_m", "parcel.quake_mag", "parcel.quakes_25km",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",

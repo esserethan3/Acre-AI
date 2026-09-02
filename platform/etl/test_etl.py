@@ -3248,7 +3248,9 @@ _svp = {"hospital": [{"type": "Feature", "geometry": {"type": "Point", "coordina
         "cemetery": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.002, 30.0]}, "properties": {"KIND": "cemetery", "NAME": "C"}}],
         "dam": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.01, 30.0]}, "properties": {"KIND": "dam", "NAME": "D", "HAZARD": "High", "STORAGE_AF": 2100.0}}],
         "turbine": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.02 - 0.001 * i, 30.0]},
-                     "properties": {"KIND": "turbine", "NAME": "Amadeus", "PROJECT_MW": 250.1}} for i in range(3)]}
+                     "properties": {"KIND": "turbine", "NAME": "Amadeus", "PROJECT_MW": 250.1}} for i in range(3)],
+        "solar": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.05, 30.0]}, "properties": {"KIND": "solar", "NAME": "Roadrunner", "MW_AC": 497.0}}],
+        "quake": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.1 - 0.02 * i, 30.0]}, "properties": {"KIND": "quake", "NAME": f"M3.{i} (2023)", "MAG": 3.0 + i / 10}} for i in range(4)]}
 import tempfile as _tf3, json as _js3, os as _os3
 _d3 = _tf3.mkdtemp(); _p3 = _os3.path.join(_d3, "T.json")
 _js3.dump({"A1": {"location.lon": -98.0005, "location.lat": 30.0}, "A2": {"location.lon": -98.1, "location.lat": 30.0}}, open(_p3, "w"))
@@ -3258,13 +3260,24 @@ check(_t3["A1"]["parcel.hospital"] == "H" and 40 < _t3["A1"]["parcel.hospital_m"
       and "parcel.cemetery_m" not in _t3["A2"] and _t3["A2"]["parcel.hospital"] == "H" and _r3["stamped"]["cemetery"] == 1
       and _t3["A1"]["parcel.dam"] == "D" and _t3["A1"]["parcel.dam_hazard"] == "High" and _t3["A1"]["parcel.dam_storage_af"] == 2100.0
       and "parcel.dam" not in _t3["A2"] and _t3["A1"]["parcel.wind_project"] == "Amadeus" and _t3["A1"]["parcel.turbines_5km"] == 3
-      and _t3["A1"]["parcel.wind_project_mw"] == 250.1 and "parcel.wind_project" not in _t3["A2"],
+      and _t3["A1"]["parcel.wind_project_mw"] == 250.1 and "parcel.wind_project" not in _t3["A2"]
+      and _t3["A1"]["parcel.solar_project"] == "Roadrunner" and _t3["A1"]["parcel.solar_project_mw"] == 497.0
+      and _t3["A1"]["parcel.quakes_25km"] == 4 and _t3["A1"]["parcel.quake"] == "M3.0 (2023)" and _t3["A1"]["parcel.quake_mag"] == 3.0
+      and _t3["A2"]["parcel.quakes_25km"] == 4 and _t3["A2"]["parcel.quake"] == "M3.0 (2023)" and "parcel.solar_project" in _t3["A2"],
       "the pass stamps the nearest of each kind, the cemetery only within 500 m, the dam within 2 km with its class, the turbines with their count, nothing for an empty kind")
 _pw = _sl.power_line({"parcel.electric_utility": "PEDERNALES ELECTRIC COOP", "parcel.wind_project": "Amadeus", "parcel.wind_project_m": 2090.0,
                       "parcel.wind_project_mw": 250.1, "parcel.turbines_5km": 37})
 check("Amadeus (250 MW) 1.3 mi, 37 turbines within 5 km — USWTDB; a neighbour's turbines, not a lease offer" in _pw, "the power row names the wind project: " + _pw)
+_ps = _sl.power_line({"parcel.solar_project": "Roadrunner", "parcel.solar_project_m": 4990.0, "parcel.solar_project_mw": 497.0})
+check(_ps is not None and "Roadrunner (497 MW ac) 3.1 mi — USPVDB" in _ps, "a solar project alone makes a power row: " + str(_ps))
+_gq = _sl.geology_line({"parcel.rock_formation": "Edwards Limestone", "parcel.lithology_class": "limestone", "parcel.quakes_25km": 14,
+                        "parcel.quake": "M3.8 (2023)", "parcel.quake_m": 6100.0, "parcel.quake_mag": 3.8})
+check(_gq.endswith("· 14 earthquakes M2.5+ within 25 km since 2015, nearest M3.8 (2023) 3.8 mi — USGS catalog; induced seismicity is a disposal-well fact, not a fault under the parcel"),
+      "the geology row counts the quakes and names the nearest: " + _gq)
+check(_sl.geology_line({"parcel.rock_formation": "Edwards Limestone", "parcel.lithology_class": "limestone"}).count("earthquake") == 0,
+      "no quake fields, no quake clause")
 check("services" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _svb.FIELDS) and "services" in _ic.PASSES
-      and _ic.ORDER.index("services") == _ic.ORDER.index("facilities") + 1, "the services line, its sixteen fields and the chain pass are registered")
+      and _ic.ORDER.index("services") == _ic.ORDER.index("facilities") + 1, "the services line, its twenty-three fields and the chain pass are registered")
 
 print()
 print("interchanges")

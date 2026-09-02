@@ -49,7 +49,7 @@ platform/
 │   ├── streams_bulk.py       # nearest NHD stream reach, perennial water, pond or lake (USGS)
 │   ├── wetlands_bulk.py      # nearest mapped vegetated wetland (USFWS NWI geodatabase)
 │   ├── landcover_bulk.py     # NLCD 2021 class mix over a parcel-sized window (MRLC WCS)
-│   ├── services_bulk.py      # nearest hospital, fire/EMS station, school; cemetery, dam, wind turbine nearby
+│   ├── services_bulk.py      # nearest hospital, fire/EMS, school; cemetery, dam, wind, solar, earthquakes nearby
 │   ├── city_bulk.py          # city limits, statutory ETJ, nearest 50k+ city / 5k+ town
 │   ├── zoning_bulk.py        # city zoning code + class (build_zoning.py, 45 cities)
 │   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)

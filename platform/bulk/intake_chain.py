@@ -42,7 +42,7 @@ value lands early, network-heavy last:
               not already run (the 109 play counties carry it)
     facilities rail, airport and military distance/membership (local layers)
     services  nearest hospital, fire/EMS station, school; a cemetery within 500 m, a dam within 2 km,
-              a wind turbine within 5 km (local layers)
+              a wind turbine within 5 km, a solar project within 10 km, earthquakes within 25 km (local layers)
     environment TCEQ registries — nearest listed remediation/waste/contamination
               site, petroleum tanks, wastewater outfall, water-right point
     wells     TWDB drillers' reports — supply-well count, median depth, on-site

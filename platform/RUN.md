@@ -110,6 +110,7 @@ python3 platform/bulk/build_incentives.py           # Opportunity Zone tracts (H
 python3 platform/bulk/build_air_quality.py          # EPA nonattainment areas (Green Book)
 python3 platform/bulk/build_electric.py             # retail electric service territories (HIFLD)
 python3 platform/bulk/build_protected.py            # PAD-US 4.1: parks, refuges, WMAs, easements (USGS)
+python3 platform/bulk/build_habitat.py              # USFWS critical habitat, final and proposed
 python3 platform/bulk/build_traffic.py              # TxDOT annual traffic-count stations
 python3 platform/bulk/build_tax_rates.py            # Comptroller statewide tax rates (needs openpyxl)
 python3 platform/bulk/intake_chain.py --workers 3   # highway, traffic, city/ETJ, designations, zoning,

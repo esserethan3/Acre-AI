@@ -1,0 +1,17 @@
+{
+ "source": "USFWS ECOS critical habitat (final and proposed), polygons touching the Texas envelope \u2014 public domain",
+ "layers": [
+  "https://services.arcgis.com/QVENGdaPbd4LUkLV/ArcGIS/rest/services/USFWS_Critical_Habitat/FeatureServer/0",
+  "https://services.arcgis.com/QVENGdaPbd4LUkLV/ArcGIS/rest/services/USFWS_Critical_Habitat/FeatureServer/2"
+ ],
+ "simplified_m": 30,
+ "fields": {
+  "SPECIES": "common name",
+  "SCI": "scientific name",
+  "STATUS": "final / proposed",
+  "UNIT": "unit name"
+ },
+ "note": "inside one, a project with a federal nexus consults under ESA Section 7; without one, Section 9's take prohibition still applies to the species \u2014 a permitting fact, not a bar on ownership",
+ "retrieved": "2026-09-02",
+ "features": 77
+}

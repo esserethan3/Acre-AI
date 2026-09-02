@@ -242,6 +242,17 @@ def incentives_line(r: dict) -> str | None:
             f"deferral for a qualified opportunity fund investing here, not a grant")
 
 
+def habitat_line(r: dict) -> str | None:
+    """USFWS critical habitat over the parcel (designations_bulk): a Section 7
+    consultation where there is a federal nexus, Section 9 take rules where
+    there is not — permitting time, not a bar on ownership."""
+    hb = r.get("parcel.critical_habitat")
+    if not hb:
+        return None
+    return (f"designated critical habitat: {hb} — ESA Section 7 consultation with a federal nexus "
+            f"(a 404 permit, federal money), Section 9 take rules without one; time and survey cost, not a bar — USFWS")
+
+
 def groundwater_line(r: dict) -> str | None:
     """The water under the parcel (designations_bulk): the district that
     permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA."""
@@ -465,6 +476,7 @@ SITE_FIELDS = (
     "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
     "parcel.protected_area_type", "parcel.protected_area_m",
     "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma", "parcel.lcra_wqz",
+    "parcel.critical_habitat",
     "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
     "parcel.aadt_5yr_pct",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",
@@ -491,6 +503,7 @@ LINES = {
     "air": air_line,
     "protected": protected_line,
     "groundwater": groundwater_line,
+    "habitat": habitat_line,
     "power": power_line,
     "rail": rail_line,
     "airport": airport_line,

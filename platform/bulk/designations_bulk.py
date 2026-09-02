@@ -44,10 +44,12 @@ PROTECTED = "protected_areas"
 PROTECTED_NEAR_M = 1000.0   # a park or refuge within a kilometre is a fact about the neighbourhood
 AMENITY_MIN_ACRES = 20.0    # ... if it is a park, not a half-acre playground
 GCD, AQUIFERS, EDWARDS, PGMA, LCRA = "gcd", "aquifers", "edwards_zones", "pgma", "lcra_wqz"
+HABITAT = "critical_habitat"
 FIELDS = ("parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
           "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
           "parcel.protected_area_type", "parcel.protected_area_m",
-          "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma", "parcel.lcra_wqz")
+          "parcel.gcd", "parcel.major_aquifer", "parcel.edwards_zone", "parcel.pgma", "parcel.lcra_wqz",
+          "parcel.critical_habitat")
 # which hit wins where PAD-US polygons overlap: the ground's ownership first
 KIND_RANK = {"fee": 0, "easement": 1, "designation": 2, "proclamation": 3, "marine": 4, "other": 5}
 SEVERITY = {"marginal": 1, "moderate": 2, "serious": 3, "severe": 4, "extreme": 5}
@@ -174,16 +176,28 @@ def groundwater(gcd_hits: list, aq_hits: list, ed_hits: list, pgma_hits: list, l
     return out
 
 
+def habitat(hits: list) -> str | None:
+    """'Fountain darter (final) / Texas hornshell (proposed)' for the critical
+    habitat over the point, final before proposed; None outside every unit."""
+    seen = []
+    for h in sorted(hits, key=lambda h: (0 if h.get("STATUS") == "final" else 1, str(h.get("SPECIES") or ""))):
+        tag = f"{h.get('SPECIES') or 'unnamed species'} ({h.get('STATUS') or 'final'})"
+        if tag not in seen:
+            seen.append(tag)
+    return " / ".join(seen) if seen else None
+
+
 def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> dict:
     data, st = cadio.read(path)
     layers = set(ov.layer_names())
     idx = idx if idx is not None else {}
-    for layer in (LAYER, AIR, ELECTRIC, PROTECTED, GCD, AQUIFERS, EDWARDS, PGMA, LCRA):
+    for layer in (LAYER, AIR, ELECTRIC, PROTECTED, GCD, AQUIFERS, EDWARDS, PGMA, LCRA, HABITAT):
         if layer in layers and layer not in idx:
             idx[layer] = PolyTree(ov._layer(layer)["features"])     # the shared bulk tree lookup
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
     pr_hits = idx[PROTECTED].all_many(lons, lats) if PROTECTED in layers else None
+    hab_hits = idx[HABITAT].all_many(lons, lats) if HABITAT in layers else None
     water = None
     if GCD in layers and AQUIFERS in layers:
         gw = [idx[L].all_many(lons, lats) if L in layers else [[] for _ in recs] for L in (GCD, AQUIFERS, EDWARDS, PGMA, LCRA)]
@@ -202,13 +216,18 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
     oz_hits = idx[LAYER].all_many(lons, lats)
     air_hits = idx[AIR].all_many(lons, lats) if AIR in layers else None
     el_hits = idx[ELECTRIC].all_many(lons, lats) if ELECTRIC in layers else None
-    n = inside = rural = air = served = prot = near = 0
+    n = inside = rural = air = served = prot = near = habitat_n = 0
     for i, rec in enumerate(recs):
         n += 1
         for k in FIELDS:
             rec.pop(k, None)
         if water is not None:
             rec.update(water[i])
+        if hab_hits is not None:
+            hb = habitat(hab_hits[i])
+            if hb:
+                rec["parcel.critical_habitat"] = hb
+                habitat_n += 1
         if pr_hits is not None:
             pa = protected(pr_hits[i])
             if pa:
@@ -243,7 +262,8 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
     return {"parcels": n, "opportunity_zone": inside, "rural": rural,
             "nonattainment": air if AIR in layers else None,
             "electric": served if ELECTRIC in layers else None,
-            "protected": (prot, near) if PROTECTED in layers else None}
+            "protected": (prot, near) if PROTECTED in layers else None,
+            "habitat": habitat_n if HABITAT in layers else None}
 
 
 def main() -> None:
@@ -283,7 +303,8 @@ def main() -> None:
         pr = (f"protected land: inside {r['protected'][0]:,d}, within 1 km {r['protected'][1]:,d}"
               if r["protected"] is not None else "protected land unread")
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  opportunity zone {r['opportunity_zone']:8,d} "
-              f"({r['rural']:,d} rural)  {air}  {el}  {pr}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
+              f"({r['rural']:,d} rural)  {air}  {el}  {pr}  critical habitat {r['habitat'] if r['habitat'] is not None else 'unread'}  "
+              f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 
 if __name__ == "__main__":

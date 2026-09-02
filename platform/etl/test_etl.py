@@ -2413,6 +2413,31 @@ for probe in ("app/leads_energy_midland.geojson", "app/leads_solar_crockett.geoj
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
     check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")
 
+# The per-parcel live route: the county file's own CCN stamp (ccn_bulk, from
+# the PUC layer the live connector queries) answers offline what the live
+# connector answers online, with the live connector's asymmetry — a hit sets
+# public_water_ccn, the pass's "NONE" fills nothing.
+print("stamped CCN -> water strategy on the live route")
+import tempfile as _tf3                                  # noqa: E402
+from landingest import LocalCadConnector, ParcelRef      # noqa: E402
+with _tf3.TemporaryDirectory() as _d:
+    json.dump({"A-1": {"parcel.gross_acres": 12.0, "parcel.water_ccn": "AQUA TEXAS INC",
+                       "parcel.water_ccn_no": "13203"},
+               "A-2": {"parcel.gross_acres": 12.0, "parcel.water_ccn": "NONE"},
+               "A-3": {"parcel.gross_acres": 12.0}},
+              open(os.path.join(_d, "Testland.json"), "w"))
+    _lc = LocalCadConnector(); _lc.DIR = _d
+    _hit = _lc.fetch(ParcelRef(county="Testland", apn="A-1"))
+    check(_hit.get("parcel.water_strategy") is not None
+          and _hit["parcel.water_strategy"].value == "public_water_ccn"
+          and "13203" in _hit["parcel.water_strategy"].source,
+          "a stamped CCN hit fills public_water_ccn with the certificate in its provenance")
+    check("parcel.water_strategy" not in _lc.fetch(ParcelRef(county="Testland", apn="A-2")),
+          "the pass's NONE (checked, outside) fills nothing — a miss proves nothing")
+    check("parcel.water_strategy" not in _lc.fetch(ParcelRef(county="Testland", apn="A-3")),
+          "an unstamped record fills nothing")
+    check("parcel.water_ccn" not in _hit, "the raw stamp itself is not an ingest target")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

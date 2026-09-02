@@ -1,12 +1,12 @@
 # Ordinance research queue
 
-**171 counties** score on statutory floors only, holding **21,027 value leads** — 87% of the statewide total. The top **15** hold half of them.
+**170 counties** score on statutory floors only, holding **20,732 value leads** — 87% of the statewide total. The top **15** hold half of them.
 
 Each needs one thing: a `lot_size_rules` entry in `county_rules.yaml` with a value, the water strategies it binds, and provenance carrying the primary source URL and the date it was read.
 
 There is no bulk source for the NUMBER. Municode carries 337 Texas clients and zero counties; American Legal and eCode360 refuse automated access; county domains rot and search returns superseded editions. This is document research, and the only lever is order.
 
-There **is** a bulk source for a narrower question: whether a county has any local septic instrument at all. 30 TAC 285.10 makes a county an OSSF *authorized agent* only after TCEQ approves its order, and TCEQ publishes the register. Of the counties below, **117** hold their own approved order, **6** sit under another authorized agent's order (a river authority or a city — named in the cell), and **48** have no order of any kind.
+There **is** a bulk source for a narrower question: whether a county has any local septic instrument at all. 30 TAC 285.10 makes a county an OSSF *authorized agent* only after TCEQ approves its order, and TCEQ publishes the register. Of the counties below, **116** hold their own approved order, **6** sit under another authorized agent's order (a river authority or a city — named in the cell), and **48** have no order of any kind.
 
 Read the column carefully, because the two values do not carry equal weight. **30 TAC only** settles the septic question: no local instrument exists, so 285.4's half-acre and one-acre figures are the operative law, and the only way left to raise a lot-size floor there is the county's ch. 232 subdivision regulations. **Own order** settles nothing — TCEQ publishes a model order precisely so a county can adopt Chapter 285 verbatim, and most do. It marks a county where a stricter rule *can* live, not one where it does.
 
@@ -19,43 +19,43 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 | 1 | Brazoria **[blocked]** | 1,294 | 6% | own order | Brazoria County Groundwater Conservation District |
 | 2 | Kerr **[blocked]** | 1,245 | 12% | own order | Headwaters Groundwater Conservation District |
 | 3 | Cherokee **[blocked]** | 1,085 | 17% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 4 | Henderson **[blocked]** | 875 | 21% | own order | Neches & Trinity Valleys Groundwater Conservation District |
+| 4 | Henderson **[blocked]** | 875 | 22% | own order | Neches & Trinity Valleys Groundwater Conservation District |
 | 5 | Lamar **[blocked]** | 766 | 25% | own order | NONE |
 | 6 | Uvalde **[blocked]** | 758 | 29% | own order | Uvalde County Underground Water Conservation District |
 | 7 | Bowie **[blocked]** | 643 | 32% | own order | NONE |
 | 8 | Upshur **[blocked]** | 625 | 35% | own order | NONE |
-| 9 | Nueces **[blocked]** | 555 | 37% | own order | Corpus Christi Aquifer Storage & Recovery Conservation District |
+| 9 | Nueces **[blocked]** | 555 | 38% | own order | Corpus Christi Aquifer Storage & Recovery Conservation District |
 | 10 | Cass **[blocked]** | 522 | 40% | own order | NONE |
-| 11 | Wichita **[blocked]** | 520 | 42% | own order | NONE |
+| 11 | Wichita **[blocked]** | 520 | 43% | own order | NONE |
 | 12 | Starr **[blocked]** | 483 | 45% | City Of Roma order | Starr County Groundwater Conservation District |
 | 13 | Maverick **[blocked]** | 447 | 47% | own order | NONE |
 | 14 | Anderson **[blocked]** | 430 | 49% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 15 | Lampasas **[blocked]** | 363 | 50% | own order | Saratoga Underground Water Conservation District |
-| 16 | Galveston **[blocked]** | 356 | 52% | own order | Harris-Galveston Coastal Subsidence District |
-| 17 | Limestone **[blocked]** | 347 | 54% | own order | NONE |
-| 18 | Waller | 295 | 55% | own order | Bluebonnet Groundwater Conservation District |
-| 19 | Burleson | 292 | 57% | own order | Post Oak Savannah Groundwater Conservation District |
-| 20 | Washington | 283 | 58% | own order | NONE |
-| 21 | Tyler | 275 | 59% | City Of Ivanhoe order | Southeast Texas Groundwater Conservation District |
-| 22 | Hockley | 269 | 61% | own order | High Plains Underground Water Conservation District No. 1 |
-| 23 | Bosque | 261 | 62% | own order | Middle Trinity Groundwater Conservation District |
-| 24 | Andrews | 254 | 63% | own order | NONE |
-| 25 | Madison | 249 | 64% | own order | Mid-East Texas Groundwater Conservation District |
-| 26 | Colorado | 229 | 65% | own order | Colorado County Underground Water Conservation District |
-| 27 | Caldwell | 228 | 66% | own order | Plum Creek Conservation District |
-| 28 | Aransas | 224 | 67% | own order | NONE |
-| 29 | Newton | 222 | 68% | Sabine River Authority order | Southeast Texas Groundwater Conservation District |
-| 30 | Brown | 220 | 70% | own order | NONE |
-| 31 | Comanche | 219 | 71% | own order | Middle Trinity Groundwater Conservation District |
-| 32 | Franklin | 217 | 72% | own order | NONE |
-| 33 | Scurry | 215 | 73% | own order | NONE |
-| 34 | San Jacinto | 209 | 74% | own order | Lower  Trinity Groundwater Conservation District |
-| 35 | Kleberg | 202 | 75% | own order | NONE |
-| 36 | Shelby | 201 | 76% | **30 TAC only** | NONE |
-| 37 | Hamilton | 197 | 76% | own order | NONE |
-| 38 | Somervell | 196 | 77% | own order | Prairielands Groundwater Conservation District |
-| 39 | Deaf Smith | 185 | 78% | own order | High Plains Underground Water Conservation District No. 1 |
-| 40 | Calhoun | 182 | 79% | own order | Calhoun Groundwater Conservation District |
+| 15 | Lampasas **[blocked]** | 363 | 51% | own order | Saratoga Underground Water Conservation District |
+| 16 | Galveston **[blocked]** | 356 | 53% | own order | Harris-Galveston Coastal Subsidence District |
+| 17 | Limestone **[blocked]** | 347 | 55% | own order | NONE |
+| 18 | Burleson | 292 | 56% | own order | Post Oak Savannah Groundwater Conservation District |
+| 19 | Washington | 283 | 57% | own order | NONE |
+| 20 | Tyler | 275 | 59% | City Of Ivanhoe order | Southeast Texas Groundwater Conservation District |
+| 21 | Hockley | 269 | 60% | own order | High Plains Underground Water Conservation District No. 1 |
+| 22 | Bosque | 261 | 61% | own order | Middle Trinity Groundwater Conservation District |
+| 23 | Andrews | 254 | 62% | own order | NONE |
+| 24 | Madison | 249 | 64% | own order | Mid-East Texas Groundwater Conservation District |
+| 25 | Colorado | 229 | 65% | own order | Colorado County Underground Water Conservation District |
+| 26 | Caldwell | 228 | 66% | own order | Plum Creek Conservation District |
+| 27 | Aransas | 224 | 67% | own order | NONE |
+| 28 | Newton | 222 | 68% | Sabine River Authority order | Southeast Texas Groundwater Conservation District |
+| 29 | Brown | 220 | 69% | own order | NONE |
+| 30 | Comanche | 219 | 70% | own order | Middle Trinity Groundwater Conservation District |
+| 31 | Franklin | 217 | 71% | own order | NONE |
+| 32 | Scurry | 215 | 72% | own order | NONE |
+| 33 | San Jacinto | 209 | 73% | own order | Lower  Trinity Groundwater Conservation District |
+| 34 | Kleberg | 202 | 74% | own order | NONE |
+| 35 | Shelby | 201 | 75% | **30 TAC only** | NONE |
+| 36 | Hamilton | 197 | 76% | own order | NONE |
+| 37 | Somervell | 196 | 77% | own order | Prairielands Groundwater Conservation District |
+| 38 | Deaf Smith | 185 | 78% | own order | High Plains Underground Water Conservation District No. 1 |
+| 39 | Calhoun | 182 | 79% | own order | Calhoun Groundwater Conservation District |
+| 40 | Goliad | 174 | 80% | own order | Goliad County Groundwater Conservation District |
 
 ## Blocked — need a normal browser
 
@@ -92,4 +92,4 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 - **Uvalde** (758 leads) — Uvalde County's subdivision regulations EXIST but are not published. The County Clerk's plat fee schedule is adopted by 'Commissioners Court Order September 25, 2006, Revised April 14, 2008' and states the Court may amend the fees 'without amending or affecting the remainder of these regulations' — so there is a body of regulations the fee schedule is a part of. The county site is Wix (uvaldecounty.gov; uvaldecounty.com is the dead predecessor); its 61-page inventory was enumerated from the Wix page manifest and carries no subdivision, planning or development page at all. The sanitarian page's own document links are almost all dead ('These links are currently being updated'), and the two live PDFs are an OSSF application and a trash schedule. The OSSF application cites only 'rules, TAC 30, Chapter 285' — no county figure. _Next:_ call Uvalde County Commissioners Court / the County Clerk for the subdivision regulations adopted 2006-09-25 and revised 2008-04-14, and the County's OSSF order. Ask specifically whether the regulations set a minimum lot area beyond 285.4, and whether they are measured gross or net. Until then Uvalde's leads carry the state-floor ceiling rather than a county yield
 - **Wichita** (520 leads) — Wichita County's site is behind Cloudflare and returns the 'Attention Required! | Cloudflare' 403 interstitial to every request from this environment (server: cloudflare, cf-ray present). The other three hostnames tried -- www.co.wichita.tx.us, www.wichitacountytx.gov, wichitacountytexas.gov -- do not resolve at all; the proxy logs them as connect_rejected, so wichitacountytx.com is the county's only live host and it is the one that refuses. Same class as Brazoria and Nueces, different vendor. _Next:_ open wichitacountytx.com in a normal browser and find the Commissioners Court orders or Public Works page. THE ONE QUESTION: does Wichita County's OSSF order, or any ch. 232 subdivision regulations, set a lot-area minimum above 30 TAC 285.4's 0.5/1.0 -- and does the joint city-county health district's jurisdiction extend to the unincorporated county or stop at the city limits? The second half matters because it decides which body's rules bind the leads at all
 
-_...and 131 more, holding 4,389 leads._
+_...and 130 more, holding 4,215 leads._

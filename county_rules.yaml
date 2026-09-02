@@ -19576,6 +19576,164 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Edwards County — ONE HUNDRED ACRES for a lot on its own well and septic, the
+# largest lot minimum in Texas, from the 2023 Subdivision and Land Development
+# Rules; a public-water lot on septic may be smaller under a road-appendix
+# item the scan does not legibly carry. Measured exclusive of the floodway.
+# Real-Edwards Conservation and Reclamation District registers every well.
+- fips: "48137"
+  name: Edwards
+  trerc_region: 7
+  primary_aquifers: ["Edwards-Trinity"]
+  etj_cities: [Rocksprings]
+
+  # Edwards County Subdivision and Land Development Rules and Regulations,
+  # served as "Sudivision Rules and Reg 03 14 2023" (118-page scan, OCR'd);
+  # Edwards County OSSF permit application (8-page scan, OCR'd); Real-Edwards
+  # CRD well application/registration page and Notice to Purchasers (2026-02).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_floodway
+      min_lot_acres:
+        value: 100.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.edwards.tx.us/upload/page/0102/Sudivision%20Rules%20and%20Reg%2003%2014%202023.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision and Land Development Rules, Article Eight, "Minimum
+            Lot Sizes and Lot Geometry", 8.1.1: "A Subdivision Lot served by an
+            individual water supply well and an individual on-site sewage
+            system (OSSF) SHALL HAVE A MINIMUM LOT SIZE OF 100 ACRES. a) These
+            Lots shall have a minimum road/street frontage of 200 feet unless
+            that frontage is on a cul-de-sac or cul-de-sac corner... b) So as
+            to provide adequate spacing for a home or commercial building
+            site, water well and an OSSF, the minimum Lots size must be
+            maintained exclusive of any floodway that may encroach on the
+            Lot."
+
+            One hundred times the 30 TAC 285.4(a)(1)(B) acre. Nothing else in
+            this file is within a factor of ten of it — Hamilton's five,
+            Kimble's ten-acre firearms line, Lee's ten-acre unpaved-road
+            tier. It is not a density ratio or a road tier; it is the lot.
+            8.1.4 closes the door on smaller lots: "In the event a Subdivision
+            would result in a lot of a size less than that required under
+            8.1.1, 8.1.2, 8.1.3... such Under-sized lot must be used
+            exclusively for commercial purposes, and such Subdivision shall be
+            subjected to consideration for approval by the Commissioners'
+            Court on a case by case" basis. Article Two: "these Rules shall
+            apply to all acts of division not excepted by the Local Government
+            Code in Section 232.0015" — so the ten-acre no-streets exemption
+            is the only residential route below a hundred acres, and a
+            hundred-acre ranch cut into two fifties with no road escapes the
+            plat but not the figure.
+
+            Article Four adds a groundwater gate written for lots this size:
+            30 TAC ch. 230 certification, and "For proposed subdivisions with
+            individual water wells on individual lots of 100 acres or more,
+            test wells and additional observation well(s) shall be completed
+            in the same aquifer or aquifer production zone for each 100
+            acres."
+
+            Net of the floodway only: "exclusive of any floodway that may
+            encroach on the Lot" — the regulated channel, not the 100-year
+            floodplain, and no easement exclusion.
+
+            Archived: sources/edwards/subdivision-and-land-development-rules-2023-03-14-scan.pdf
+            sha256 0124c2491f01c348d27e2761746ac90081079a8c3d4af13b7ffc5c1505dfbb7e
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_floodway
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.edwards.tx.us/upload/page/0102/Sudivision%20Rules%20and%20Reg%2003%2014%202023.pdf"
+          as_of: "2026-09-02"
+          note: >
+            8.1.2: "Lots served by a public water supply and having an
+            individual on-site sewage facility (OSSF) MAY HAVE A MINIMUM LOT
+            SIZE OF FEWER THAN ONE-HUNDRED ACRES and must meet the
+            specifications in #10 of APPENDICES A EDWARDS COUNTY ROAD DESIGN
+            AND CONSTRUCTION except lots for a mobile home community. a) These
+            Lots shall have a minimum main lot street frontage of 150 feet...
+            b)... the minimum Lot size must be maintained exclusive of any
+            floodway that may encroach on the Lot."
+
+            The county figure for this lot, if there is one, sits in item 10
+            of Appendix A. The appendix as served is a road design and
+            construction standard whose OCR'd text carries no lot-area item,
+            and the plat forms in the later appendices are the only other
+            place a lot figure appears. With no county number readable, the
+            row carries the 30 TAC 285.4(a)(1)(A) half-acre as the floor that
+            certainly applies, net of the floodway by 8.1.2(b), with 150 feet
+            of frontage; it is flagged below as the entry's open item. In
+            practice Rocksprings is the only public water supply in the
+            county, so the row governs almost nothing outside its ETJ.
+
+  platting:
+    regulations_url: "https://www.co.edwards.tx.us/page/Subdivision%20and%20Land%20Development%20Regulations"
+    document_title: "Edwards County Subdivision and Land Development Rules and Regulations (served 2023-03-14; Road Standards adopted 2023-02-14); Edwards County OSSF permit application; Real-Edwards Conservation and Reclamation District well registration and Notice to Purchasers (2026-02)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, ch. 230; Tex. Water Code ch. 36"
+    notes:
+      - >
+        WHY A HUNDRED ACRES, AND WHAT IT DOES TO YIELD. The Rules' preamble
+        ties the figure to water: Article Four requires a certification of
+        groundwater availability under 30 TAC ch. 230 for every plat, with
+        projected demand per housing unit in acre-feet per year, site-
+        specific aquifer tests, quality determinations, and a test well per
+        hundred acres for well-served lots. Edwards County is dry Edwards-
+        Trinity plateau with no public water outside Rocksprings, so the
+        hundred acres is the county's statement that a lot is a ranch. For
+        the platform, every well-and-septic subdivision yield here is gross
+        acreage divided by one hundred — a 320-acre tract makes three lots —
+        and any tract under a hundred acres cannot be divided for residential
+        use at all except through 232.0015's ten-acre no-streets exemption,
+        which escapes the plat but leaves the buyer without a county-approved
+        lot for permitting. Flag lots are "generally not permitted" (8.2) and
+        must meet the acreage "excluding 'flag pole'"; cul-de-sac frontage is
+        50 feet of chord.
+      - >
+        THE COUNTY IS THE OSSF AGENT, AND THE ORDER IS NOT ONLINE. The Septic
+        Inspections page names Charles McDonald, Designated Representative,
+        San Angelo (TCEQ Lic. OS0007644), and serves an eight-page
+        application packet (fees to the County Treasurer; source of water
+        private well or public supply; acreage; bedrooms) with the 30 TAC
+        30.244 owner-installer exemption reprinted. No order text. It is
+        recorded as material rather than blocking: no OSSF order could set a
+        figure above the hundred acres, and below it the state's half-acre
+        and acre are the only numbers a permit could turn on.
+
+        REAL-EDWARDS CONSERVATION AND RECLAMATION DISTRICT READ 2026-09-02 —
+        NO TRACT SIZE. Its well page: every new well is registered before
+        drilling and District staff make "preliminary determination as to
+        whether the well meets the exclusions/exceptions"; existing wells
+        (pre-2002) register on a separate form; the 2026-02 Notice to
+        Purchasers discloses the District's taxing and standby-fee authority
+        and nothing about lot area. The District covers 8,598 of 8,614
+        parcels.
+
+        Archived: sources/edwards/ossf-permit-application-scan.pdf
+        sha256 7d7727eefb19bdec5e5379027c3ea27d75c70df70a20bc380129339438af47a6
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "Appendix A item 10, which 8.1.2 makes the lot standard for a public-water lot on septic, is not legible in the scan the county serves; the public-water row carries the state half-acre until it is read"
+      - "The Rules' adoption order and date are carried by the file name (03 14 2023) and the Road Standards recital (2023-02-14) rather than a signed page in the OCR'd text"
+      - "Edwards County OSSF order unpublished; cannot exceed the hundred acres and is recorded for completeness"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

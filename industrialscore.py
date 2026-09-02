@@ -603,6 +603,21 @@ def property_tax(rec: dict) -> dict | None:
                      f"{t['not_counted']} not counted"}
 
 
+def well_context(rec: dict) -> str:
+    """Who permits a well here and what it draws from (designations_bulk)."""
+    gcd, aq = rec.get("parcel.gcd"), rec.get("parcel.major_aquifer")
+    bits = []
+    if gcd and str(gcd).upper() != "NONE":
+        bits.append(f"{gcd} permits wells")
+    elif gcd:
+        bits.append("no groundwater district (rule of capture)")
+    if aq and str(aq).upper() != "NONE":
+        bits.append(f"{aq} aquifer")
+    elif aq:
+        bits.append("outside every major aquifer")
+    return ("; " + " · ".join(bits)) if bits else ""
+
+
 def card(rec: dict, sc: dict | None = None) -> dict:
     """The site-selector card: what the screenshot showed, with the provenance
     each figure actually has. Pure; unit-tested."""
@@ -655,7 +670,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
         "acres": round(ac, 1),
         "water": (f"inside {water} water CCN — certificated to serve, capacity unverified"
                   if _named(water) else
-                  "no certificated water provider — well or extension agreement"
+                  "no certificated water provider — well or extension agreement" + well_context(rec)
                   if water is not None else "unmeasured — CCN pass not run"),
         "power": (f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi away"
                   if hv_m is not None and (hv_kv or 0) >= TRANSMISSION_KV else

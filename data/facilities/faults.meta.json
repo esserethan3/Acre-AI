@@ -1,0 +1,8 @@
+{
+ "source": "Bureau of Economic Geology, Geologic Atlas of Texas (1:250,000), GIS by TNRIS/TxGIO \u2014 public domain",
+ "layer": "https://feature.geographic.texas.gov/arcgis/rest/services/Geologic_Database/GeologicDatabaseofTexas_250k/MapServer/3",
+ "simplified_m": 30,
+ "note": "mapped surface faults, 1:250,000; Texas faults are aseismic \u2014 a grading and groundwater fact, not a shaking hazard",
+ "retrieved": "2026-09-02",
+ "features": 10256
+}

@@ -42,6 +42,7 @@ value lands early, network-heavy last:
               well — the only thing that makes the water sub-score vary
               parcel to parcel (twdb_wells_bulk, previously leads-only)
     soil      USDA Soil Data Access polygons and ratings
+    geology   Geologic Atlas of Texas rock unit, lithology, faults (TxGIO, per county)
     flood     FEMA NFHL SFHA polygons (terrain_bulk --flood)
 """
 
@@ -71,9 +72,10 @@ PASSES = {
     "environment": ["environment_bulk.py", "--county"],
     "zoning": ["zoning_bulk.py", "--county"],
     "schools": ["schools_bulk.py", "--county"],
+    "geology": ["geology_bulk.py", "--county"],
 }
 ORDER = ["highway", "city", "zoning", "schools", "projects", "growth", "facilities", "environment",
-         "wells", "grid", "soil", "flood"]
+         "wells", "grid", "soil", "geology", "flood"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a
 # county with no SSURGO survey named for it was being recorded as ok.

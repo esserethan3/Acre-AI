@@ -99,6 +99,9 @@ These county *names* are correct; the *websites* still need verifying per county
 Current pipeline:
 
     txgio_pull.py → cad_local/*.json → platform/etl/load_cad_local.py → parcels
+                          ↑                                              (parcels.site: the
+        platform/bulk/intake_chain.py                                     twelve passes' fields
+        stamps parcel.* site fields                                       as one JSONB document)
                                      → platform/etl/score_to_db.py   → parcel_scores
                                      → platform/etl/export_scored.py → the map
 

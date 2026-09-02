@@ -2438,6 +2438,66 @@ with _tf3.TemporaryDirectory() as _d:
           "an unstamped record fills nothing")
     check("parcel.water_ccn" not in _hit, "the raw stamp itself is not an ingest target")
 
+# The Geologic Atlas pass: the sheet's own words -> a lithology class a pad
+# budget can use, the first clause that names a rock, one sentence in the
+# popup, and single-digit moves in the buildable sub-score at lower confidence.
+print("geology: lithology class, description clause, line and sub-score")
+_gb = _mod("geology_bulk")
+check(_gb.lithology_class("limestone, dolomite, and chert; limestone aphanitic") == "limestone",
+      "Edwards: limestone")
+check(_gb.lithology_class("shale and limestone. Upper part-shale, compact") == "shale or clay",
+      "Eagle Ford: the first-named rock wins — shale before limestone")
+check(_gb.lithology_class("Flood-plain deposits, includes indistinct low terrace deposits; gravel, sand") == "alluvium",
+      "Qal: flood-plain deposits are alluvium, not the gravel named later")
+check(_gb.lithology_class("Gravel, sand, silt, and clay; contiguous terraces") == "sand and gravel",
+      "Qt: a terrace leads with gravel")
+check(_gb.lithology_class("Sandstone, fine grained, and sandy shale") == "sandstone",
+      "'sand' inside 'sandstone' is sandstone, not loose sand")
+check(_gb.lithology_class("Gypsum, anhydrite, and red shale") == "evaporite",
+      "Permian gypsum beds are evaporite before they are shale")
+check(_gb.lithology_class("Granite, coarse grained, pink") == "igneous or metamorphic rock",
+      "Town Mountain Granite is hard rock")
+check(_gb.lithology_class("body of water", "water") == "water" and _gb.lithology_class("", "Cretaceous") is None,
+      "water is water; a description naming no rock classifies as nothing")
+check(_gb.lithology_text("Lower part does not crop out within Waco Sheet. Limestone, clay, marl, and sand; limestone, fine grained")
+      == "Limestone, clay, marl, and sand",
+      "the popup clause is the first one that names a rock, not the sheet's aside")
+check(_gb.lithology_text("Flood-plain deposits, includes indistinct low terrace deposits; gravel, sand, silt")
+      == "Flood-plain deposits, includes indistinct low terrace deposits",
+      "a clause ends at the semicolon")
+check(len(_gb.lithology_text("limestone " * 40)) <= 141 and _gb.lithology_text("limestone " * 40).endswith("…"),
+      "a long clause is cut at a word boundary and marked")
+check(_gb.lithology_text(None) is None and _gb.lithology_text("") is None, "no description, no clause")
+_geo = {"parcel.rock_formation": "Edwards Limestone", "parcel.rock_period": "Cretaceous",
+        "parcel.lithology": "Limestone, dolomite, and chert", "parcel.fault_m": 320.0}
+_gl = _sl.geology_line(_geo)
+check("Edwards Limestone (Cretaceous)" in _gl and "Limestone, dolomite, and chert" in _gl
+      and "mapped fault 320 m" in _gl and "1:250,000" in _gl and "not a boring log" in _gl,
+      "geology line: formation, period, lithology, fault, and the scale caveat")
+check(_sl.geology_line({"parcel.collapse_structure": "Collapse structure"}) is not None
+      and "geotechnical before a pad" in _sl.geology_line({"parcel.collapse_structure": "Collapse structure"}),
+      "a collapse structure alone is a line, and it says what to do")
+check(_sl.geology_line({"parcel.fault_m": 100.0}) is None, "a fault with no formation is not a geology line")
+check(all(f in _sl.SITE_FIELDS for f in _gb.FIELDS), "every geology field the pass stamps travels with the vet file")
+check("geology" in _sl.LINES, "the geology line is in the registry the exports and the popup share")
+import industrialscore as _isc                            # noqa: E402
+_base = {"parcel.sfha_fraction": 0.0, "parcel.avg_slope_pct": 1.0}
+_b0 = _isc.score_buildable(_base)
+_bclay = _isc.score_buildable({**_base, "parcel.lithology_class": "shale or clay"})
+_bsand = _isc.score_buildable({**_base, "parcel.lithology_class": "sand and gravel"})
+check(_bclay.value < _b0.value < _bsand.value and _b0.value - _bclay.value <= 10,
+      "expansive clay costs single digits, sand and gravel earns a few, against the same flood and slope")
+check(_bclay.confidence < _b0.confidence and any("1:250,000" in x for x in _bclay.penalties),
+      "a lithology from a 1:250,000 map costs confidence and says its scale")
+_bcoll = _isc.score_buildable({**_base, "parcel.collapse_structure": "Collapse structure"})
+check(_bcoll.value < _b0.value - 10 and any("geotechnical" in x for x in _bcoll.penalties),
+      "a mapped collapse structure is a real deduction and a named next step")
+_bfault = _isc.score_buildable({**_base, "parcel.fault_m": 120.0})
+check(_bfault.value == _b0.value and any("aseismic" in x for x in _bfault.drivers),
+      "a mapped fault is a note, not a deduction")
+check(_isc.score_buildable({"parcel.lithology_class": "limestone"}).value is not None,
+      "geology alone is enough to score buildable (at low confidence)")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

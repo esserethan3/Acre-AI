@@ -262,6 +262,19 @@ def score_utilities(rec: dict) -> SubScore:
     return SubScore("utilities", clamp(s), drivers, pens, conf)
 
 
+# lithology_class -> (score adjustment, what it means for a pad, is it a penalty)
+LITHOLOGY_EFFECT = {
+    "limestone": (-3.0, "limestone at the surface — sound bearing, rock excavation for utilities and footings", False),
+    "shale or clay": (-8.0, "shale or clay at the surface — expansive soils; moisture-conditioned pad and stiffened slabs", True),
+    "alluvium": (-5.0, "young alluvium — variable bearing; borings before design", True),
+    "sand and gravel": (4.0, "sand and gravel — drains, bears, cheap to excavate", False),
+    "sandstone": (2.0, "sandstone — sound bearing", False),
+    "igneous or metamorphic rock": (-6.0, "hard rock at the surface — blasting for utilities", True),
+    "evaporite": (-10.0, "gypsum or salt beds — dissolution and sinkhole risk", True),
+    "water": (-10.0, "centroid mapped as water", True),
+}
+
+
 def score_buildable(rec: dict) -> SubScore:
     """Floodplain share, slope, and what SSURGO says the ground does with water."""
     sfha = _num(rec.get("parcel.sfha_fraction"))
@@ -272,9 +285,11 @@ def score_buildable(rec: dict) -> SubScore:
     # has not sampled the parcel: statewide, free, and the resolution of a
     # soil survey polygon rather than the tract. Used at lower confidence.
     soil_slope = _num(rec.get("parcel.soil_slope_pct"))
-    if sfha is None and slope is None and hyd is None and depth is None and soil_slope is None:
+    lith = rec.get("parcel.lithology_class")
+    if (sfha is None and slope is None and hyd is None and depth is None and soil_slope is None
+            and lith is None):
         return SubScore("buildable", None,
-                        penalties=["no terrain, flood or soil pass here"],
+                        penalties=["no terrain, flood, soil or geology pass here"],
                         confidence=0.4)
     drivers, pens = [], []
     s, conf = 55.0, 1.0
@@ -322,6 +337,22 @@ def score_buildable(rec: dict) -> SubScore:
     if depth is not None and depth < 50:
         s -= 8.0
         pens.append(f"restrictive layer at {depth:,.0f} cm — shallow rock or hardpan")
+    # The Geologic Atlas (geology_bulk): what a pad and a utility trench will
+    # meet. A 1:250,000 map, so it moves the score by single digits and costs
+    # confidence; it is a formation, not a boring log.
+    if lith is not None:
+        adj, note, bad = LITHOLOGY_EFFECT.get(lith, (0.0, f"{lith} at the surface", False))
+        s += adj
+        (pens if bad else drivers).append(note + " (Geologic Atlas, 1:250,000)")
+        conf = attenuate(conf, 0.9)
+    coll = rec.get("parcel.collapse_structure")
+    if coll:
+        s -= 12.0
+        pens.append(f"mapped {str(coll).lower()} — geotechnical investigation before any pad")
+    fault_m = _num(rec.get("parcel.fault_m"))
+    if fault_m is not None and fault_m <= 300:
+        drivers.append(f"mapped fault {fault_m:,.0f} m — aseismic in Texas; a grading and "
+                       f"groundwater fact, not a shaking hazard")
     # TCEQ registries, from environment_bulk. A listed site next door is a
     # Phase I before a pad, not a verdict; absence is not a clean site.
     env_m = _num(rec.get("parcel.env_site_m"))

@@ -48,6 +48,7 @@ platform/
 │   ├── city_bulk.py          # city limits + statutory ETJ (build_cities.py)
 │   ├── zoning_bulk.py        # city zoning code + class (build_zoning.py, 45 cities)
 │   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)
+│   ├── geology_bulk.py       # Geologic Atlas formation, lithology, faults (build_geology.py)
 │   ├── projects_bulk.py      # nearest funded TxDOT project
 │   ├── growth_bulk.py        # county growth, tract jobs (Census PEP, LODES)
 │   ├── facilities_bulk.py    # rail, airports, military land (build_facilities.py)

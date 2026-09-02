@@ -22301,6 +22301,114 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# SAN SABA COUNTY (FIPS 48411) — FIVE acres with a private well and OSSF,
+# THREE acres with a public groundwater system and OSSF, "to meet the
+# requirements of the San Saba County On-Site Sewage Facility Regulations".
+# ---------------------------------------------------------------------------
+- fips: "48411"
+  name: San Saba
+  trerc_region: 7
+  primary_aquifers: []   # no major/minor aquifer in the parcel layer; Hickory UWCD No. 1 covers 6,468 of 10,215 parcels
+  etj_cities: [Richland Springs, San Saba]
+
+  # San Saba County Subdivision Regulations, approved 2021-12-13, amended
+  # 2022-01-31, 2022-02-07 and 2022-03-14 (62-page scan OCR'd at 120 dpi);
+  # the 2007-04-23 regulations they replaced carry the same lot table.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.san-saba.tx.us/upload/page/6048/docs/SubRulesAmended03142022.pdf"
+          as_of: "2026-09-02"
+          note: >
+            "The following information on lots is required to meet the
+            requirements of the San Saba County On-Site Sewage Facility
+            Regulations as approved by the Texas Commission on
+            Environmental Quality: ... 1. When a private water well and an
+            approved on-site sewage facility is used, the tract size shall
+            be a minimum of five (5) acres to lessen the accidental
+            contamination of adjacent water wells." The clause is unchanged
+            from the 2007-04-23 regulations, so the county has held five
+            acres for two decades. The county is the OSSF authorized agent
+            (OARS); the order the regulations cite is not posted and, by
+            the regulations' own words, is the source of the figure.
+
+            Gross: "tract size shall be a minimum of five (5) acres" with
+            no net or usable term.
+
+            Archived: sources/san-saba/subdivision-regulations-approved-2021-12-13-amended-2022-03-14-scan.pdf
+            sha256 8d894883aae586065792d04fe143b32eb809144297d8c8289571c0c11263d6de
+            sources/san-saba/subdivision-regulations-2007-04-23-scan.pdf
+            sha256 cf7abcbff0d9ea874103ecb52bd1cca909319fd493226476bad2da5bdd9b7092
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 3.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.san-saba.tx.us/upload/page/6048/docs/SubRulesAmended03142022.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Same table, item 2: "When a TCEQ approved public ground water
+            supply system and an approved on-site sewage facility is used,
+            the lot or tract size shall be a minimum of three (3) acres in
+            size, to limit the possible accidental contamination of public
+            water supplies." As in Refugio, a surface-water utility is not
+            named; three acres is applied to every public-water OSSF lot
+            and the gap is recorded below. Where the subdivider chooses a
+            TCEQ-approved water or sewage system "all infrastructure costs
+            shall be the sole responsibility of the Subdivider" under a
+            performance bond posted with the County Judge.
+
+  platting:
+    regulations_url: "https://www.co.san-saba.tx.us/page/sansaba.Subdivsion.Regulations"
+    document_title: "San Saba County Subdivision Regulations (approved 2021-12-13, as amended 2022-01-31, 2022-02-07 and 2022-03-14); San Saba County Subdivision Regulations (2007-04-23)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.0031, 232.101; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        A TEN-ACRE ROAD RULE ON TOP OF THE FIVE-ACRE WELL RULE. Privately
+        maintained unpaved roads are permitted "only if ... All resulting
+        tracts with frontage or access onto the road shall be 10 acres or
+        larger", no more than eight single-family tracts use the road, the
+        plat carries the no-county-maintenance note, and every tract is
+        "prohibited from any future re-subdivision of any tract into lots
+        smaller than ten (10) acres unless the road is first constructed
+        to the County's standards." The plat application tallies lots in
+        five bands (10 acres or larger; 5–10; 2–5; 1–2; 1 acre or smaller).
+        The 2022 rewrite moved the platting exemption from the 2007 rules'
+        25 acres to the statutory "all of the lots ... more than 10 acres"
+        and restated the rest of 232.0015.
+      - >
+        Water Availability data (one test-and-monitor well pair per 100
+        acres, expert report) is required for well-served subdivisions
+        unless "all lots are 10 acres or greater." Hickory UWCD No. 1
+        covers 6,468 of 10,215 parcels and was not read. OARS lists the
+        Lower Colorado River Authority's Highland Lakes zones alongside the
+        county agent; no Highland Lake lies in San Saba County, so no lake
+        overlay is recorded.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "San Saba County OSSF Regulations (the TCEQ-approved order the lot table cites) not posted; the regulations restate its figures"
+      - "Lot table names 'public ground water supply system'; a surface-water CCN with OSSF lots is unnamed and takes three acres here"
+      - "Hickory UWCD No. 1 rules unread"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

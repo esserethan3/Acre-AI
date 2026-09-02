@@ -440,6 +440,18 @@ def score_momentum(rec: dict) -> SubScore:
         conf = attenuate(conf, 0.9)
     pens.append("momentum is a county and tract signal, not a buyer at the gate")
     conf = attenuate(conf, 0.8)
+    # TxDOT's count at the nearest station (traffic_bulk), five years apart:
+    # more trucks and cars on the road past the site is momentum a Census
+    # estimate lags. Small, because it is the road's count, not the site's.
+    tg = _num(rec.get("parcel.aadt_5yr_pct"))
+    if tg is not None and tg >= 15:
+        s += 3.0
+        drivers.append(f"traffic {tg:+.0f}% over 5 yr on {rec.get('parcel.aadt_road') or 'the road'} "
+                       f"— TxDOT count station")
+    elif tg is not None and tg <= -10:
+        s -= 3.0
+        pens.append(f"traffic {tg:+.0f}% over 5 yr on {rec.get('parcel.aadt_road') or 'the road'} "
+                    f"— TxDOT count station")
     # EPA nonattainment (designations_bulk): offsets and LAER for a new major
     # source, thresholds falling with the classification. A permitting cost
     # for the emitting projects only, so a small move; "NONE" says attainment

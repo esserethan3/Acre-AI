@@ -93,7 +93,7 @@ popup says which, and what the other assumption would yield.
 
 ## The intake passes and the industrial product
 
-Fifteen bulk passes stamp site data onto every parcel in `cad_local`, and one
+Sixteen bulk passes stamp site data onto every parcel in `cad_local`, and one
 driver runs them county by county, three counties at a time, with a ledger so
 it can be stopped and restarted:
 
@@ -108,7 +108,8 @@ python3 platform/bulk/build_schools.py              # school districts + TEA rat
 python3 platform/bulk/build_geology.py              # Geologic Atlas: rock-unit table, faults, collapse structures
 python3 platform/bulk/build_incentives.py           # Opportunity Zone tracts (HUD)
 python3 platform/bulk/build_air_quality.py          # EPA nonattainment areas (Green Book)
-python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, designations, zoning,
+python3 platform/bulk/build_traffic.py              # TxDOT annual traffic-count stations
+python3 platform/bulk/intake_chain.py --workers 3   # highway, traffic, city/ETJ, designations, zoning,
                                                     # schools, TxDOT projects, growth, rail/airport,
                                                     # TCEQ environment, TWDB wells, grid,
                                                     # SSURGO soil, geology, RRC pipelines,
@@ -120,7 +121,7 @@ python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   
 ```
 
 County files are **compressed at rest** once their passes are done: the
-fifteen passes add about 1.6 KB to each of 12 million records, and gzip takes
+sixteen passes add about 1.6 KB to each of 12 million records, and gzip takes
 a county file to a twentieth of its size (Tarrant 2,074 MB → 105 MB). The
 file keeps its name; `cadio.load()` and `cadio.read()` sniff the first two
 bytes, so open a county file through them, never with a bare `json.load`.

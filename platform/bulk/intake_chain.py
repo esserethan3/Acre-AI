@@ -28,6 +28,7 @@ the queue runs largest first so the big ones do not land as the tail.
 PASSES, in the order they run per county — fast and local first so partial
 value lands early, network-heavy last:
     highway   TxDOT roadway inventory (cached per county)
+    traffic   nearest TxDOT annual count station (local layer)
     city      city limits and statutory ETJ (local overlay)
     designations Opportunity Zone and EPA nonattainment area (local overlays)
     zoning    city zoning district, where the city publishes one (local overlay)
@@ -78,8 +79,9 @@ PASSES = {
     "geology": ["geology_bulk.py", "--county"],
     "designations": ["designations_bulk.py", "--county"],
     "pipelines": ["rrc_infra_bulk.py", "--county"],
+    "traffic": ["traffic_bulk.py", "--county"],
 }
-ORDER = ["highway", "city", "designations", "zoning", "schools", "projects", "growth", "facilities",
+ORDER = ["highway", "traffic", "city", "designations", "zoning", "schools", "projects", "growth", "facilities",
          "environment", "wells", "grid", "soil", "geology", "pipelines", "flood"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

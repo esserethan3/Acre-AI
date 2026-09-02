@@ -212,6 +212,13 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             v = r.get(fld)
             if v and str(v).upper() != "NONE":
                 failed.append(GateResult(gate, False, why.format(v=v), curable=False))
+        # PAD-US fee land — a state park, a WMA, a city park — is public ground
+        # and not for sale. An easement is private and stays a lead (the
+        # popup says the development right was sold); a proclamation boundary
+        # says nothing about title.
+        if r.get("parcel.protected_area_kind") == "fee" and not r.get("parcel.protected_area_m"):
+            failed.append(GateResult("INSIDE_PROTECTED_AREA", False,
+                                     f"inside {r.get('parcel.protected_area')} — public land", curable=False))
         unknown = sorted({g.gate_id for g in results if g.gate_id in starved})
         # A gate starved by a name in INPUT_STARVED has nothing to say beyond
         # its name. One starved by an input that AGED OUT does: what the

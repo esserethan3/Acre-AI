@@ -393,7 +393,7 @@ _LEAD_FIELDS = {"discount", "area_rank", "play", "vet", "vet_why", "vet_pending"
                 # the intake passes, rendered through sitelines on both products
                 "utilities", "highway", "city", "soil", "project", "growth", "power",
                 "rail", "airport", "environment", "zoning", "schools", "geology",
-                "incentives", "air", "traffic", "tax", "floodzones"}
+                "incentives", "air", "traffic", "tax", "floodzones", "protected"}
 for _f in sorted(_LEAD_FIELDS):
     check(_f in _written, f"export_leads emits '{_f}' (the popup reads it)")
 _orphans = sorted(_LEAD_FIELDS - _read)

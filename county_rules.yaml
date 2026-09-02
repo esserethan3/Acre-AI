@@ -5970,10 +5970,27 @@ counties:
         community wastewater package plant (Sec. 10.05). That is the point
         where the OSSF acre stops governing and a utility does.
 
+      - >
+        TRWD WASTE CONTROL ORDER — CEDAR CREEK RESERVOIR (adopted 2010-12-21, TCEQ
+        2011-04-08; read 2026-09-02). Within 2,000 linear feet of the
+        Cedar Creek Reservoir Flood Pool (the flood-pool contour named in Section 6), outside incorporated cities,
+        Tarrant Regional Water District is the OSSF authorized agent
+        (Henderson, Kaufman) and its Section 9(D) requires that tracts "subdivided
+        and/or platted ... after the effective date of this Order must
+        contain 1.0 acre if the property is to be served by a public water
+        supply and must contain 2.0 acres if the property is to be served
+        [by] private water wells"; every OSSF in the band is
+        District-permitted "regardless of tract size. This includes tracts
+        larger than ten (10) acres", and new surface-irrigation systems are
+        prohibited. Inside the band the well floor is two acres, above the
+        county figure; the band is not georeferenced here.
+        Archived: sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-cedar-creek-2011.pdf
+        sha256 9f3d0e65874c55fe9943585691c6e4157ae550ecf8df7f804f1881b910fa26bc
   completeness:
     pct_verified: 75
     blocking_unverified: []
     material_unverified:
+      - "TRWD 2,000-foot band around the Cedar Creek Reservoir flood pool (2.0 ac well / 1.0 ac public, order of 2011) not georeferenced; lakeside well leads carry the county floor and run high"
       - >
         SEVENTH NET-MEASURED COUNTY and this platform divides gross, after
         Parker, Fort Bend, Collin, McLennan, Bexar and Victoria. Kaufman's
@@ -6299,10 +6316,27 @@ counties:
         exempt" — so this platform's inventory, which is all one acre and up
         under the county floor, never triggers it.
 
+      - >
+        TRWD WASTE CONTROL ORDER — RICHLAND-CHAMBERS RESERVOIR (adopted 2010-12-21, TCEQ
+        2011-04-08; read 2026-09-02). Within 2,000 linear feet of the
+        Richland-Chambers Reservoir Flood Pool (the 320-foot msl contour), outside incorporated cities,
+        Tarrant Regional Water District is the OSSF authorized agent
+        (Freestone, Navarro) and its Section 9(D) requires that tracts "subdivided
+        and/or platted ... after the effective date of this Order must
+        contain 1.0 acre if the property is to be served by a public water
+        supply and must contain 2.0 acres if the property is to be served
+        [by] private water wells"; every OSSF in the band is
+        District-permitted "regardless of tract size. This includes tracts
+        larger than ten (10) acres", and new surface-irrigation systems are
+        prohibited. Inside the band the well floor is two acres, above the
+        county figure; the band is not georeferenced here.
+        Archived: sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-richland-chambers-2011.pdf
+        sha256 a3196538d073e833ea2bf8736199aaf508894da3dc6973ccce01caedb4ecf55a
   completeness:
     pct_verified: 70
     blocking_unverified: []
     material_unverified:
+      - "TRWD 2,000-foot band around the Richland-Chambers flood pool (2.0 ac well / 1.0 ac public, order of 2011) not georeferenced; lakeside well leads carry the county floor and run high"
       - >
         EIGHTH NET-MEASURED COUNTY against an engine that divides gross, after
         Parker, Fort Bend, Collin, McLennan, Bexar, Victoria and Kaufman. The
@@ -21658,6 +21692,138 @@ counties:
     material_unverified:
       - "County OSSF order (TCEQ-authorized) not posted; the regulations restate 285.4 and nothing in the permit guidelines suggests a stricter figure, but the order itself was not read"
       - "Adoption date read from an OCR'd signature line ('/0 th day of Movember 014'); the instrument is the Fifth Revised standards and no later revision is posted"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
+# ---------------------------------------------------------------------------
+# FREESTONE COUNTY (FIPS 48161) — state floor; the county's 2005 subdivision
+# order sets no lot area and its OSSF waste-control order is unposted.
+# TRWD's Richland-Chambers order (2 ac well / 1 ac public) within 2,000 ft
+# of the flood pool. Mid-East Texas GCD.
+# ---------------------------------------------------------------------------
+- fips: "48161"
+  name: Freestone
+  trerc_region: 4
+  primary_aquifers: ["Carrizo"]
+  etj_cities: [Fairfield, Kirvin, Oakwood, Streetman, Teague, Wortham]
+
+  # Order: Regulations for Subdivision Plats, Street Construction and
+  # Drainage, Freestone County, amended 2005-03-10 (original order
+  # 1981-06-08); Freestone County On-Site Sewage Facilities Program and
+  # application, revised 2026-04-01; Plat Application updated 2026-05-20;
+  # TRWD Waste Control Order, Richland-Chambers Reservoir (adopted
+  # 2010-12-21, TCEQ 2011-04-08); Mid-East Texas GCD rules effective
+  # 2026-01-29 (read for Leon/Madison, archived under sources/districts).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://newtools.cira.state.tx.us/upload/page/1942/Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            county's subdivision order read in full for a figure it does not
+            contain. The 2005 order (amending the 1981 original) is three
+            articles — Plats, Street Construction, Drainage — and its only
+            dimensions are the plat scale (200 feet per inch), the 100-year
+            floodplain line, and street rights-of-way (50 to 100 feet on
+            main arteries, 40 to 70 feet elsewhere); it was swept for
+            "acre", "lot size", "minimum lot", "sewage" and "septic" and
+            returns nothing. The county is the OSSF authorized agent for
+            the unincorporated area (OARS; the 2026 program sheet: "The
+            Texas Commission for Environmental Quality has approved
+            Freestone County to become an Authorized Agent") and its
+            application certifies compliance with "TCEQ's On-Site Sewage
+            Facility Rules (OSSF) and Freestone County's Waste Control
+            Order" — the order itself is not posted, so any county figure
+            above the acre is unread and recorded below as material. The
+            application asks for square footage only "IF LESS THAN 1 ACRE"
+            and for the water source, which is the state pair's shape.
+
+            Mid-East Texas GCD covers 23,669 of 23,706 parcels; its 2026
+            rules (Rule 8.9.A) exempt wells incapable of more than 35 gpm
+            but not wells serving a platted subdivision, and space every
+            well 50 feet from the property line — no tract-size floor.
+
+            Gross: no net or usable term in any county instrument.
+
+            Archived: sources/freestone/subdivision-plat-street-drainage-regulations-order-2005-03-10.pdf
+            sha256 01089a387bcf3e2a4d60e181f90948e15374c6c4bb8ae70b57dfd51df71cd628
+            sources/freestone/ossf-program-and-application-rev-2026-04-01.pdf
+            sha256 dbbce505bc6294fab8a5d837d931e5622433e64ebe6692d18481ae3525687e75
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.freestone.tx.us/upload/page/1901/FREESTONE%20COUNTY%20OSSF.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. The 2026 plat application (updated 2026-05-20) asks for a
+            water-supply availability letter and, for groundwater, the
+            232.0031 adequacy certification, and sets no lot figure.
+
+            Archived: sources/freestone/plat-application-updated-2026-05-20.pdf
+            sha256 8a13142e5ba97160b44e735881823d8cb07af3851c4cfb71f3cc2c1abe7c493b
+
+  platting:
+    regulations_url: "https://www.co.freestone.tx.us/page/freestone.PlatReplatSubdivision"
+    document_title: "Order: Regulations for Subdivision Plats, Street Construction and Drainage (Freestone County, amended 2005-03-10); Freestone County On-Site Sewage Facilities Program (rev. 2026-04-01); Plat Application (updated 2026-05-20); TRWD Waste Control Order, Richland-Chambers Reservoir (2011)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0031; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285; Tex. Water Code ch. 36"
+    notes:
+      - >
+        A 1981 ORDER, LIGHTLY AMENDED. §1.01 tracks the old 232.001 plat
+        trigger (a division "into two (2) or more parts for the purpose of
+        laying out any subdivision ... including an addition; lots; or
+        streets, alleys, or parks") with no local exceptions text; plats on
+        mylar at 200 feet per inch, monumented, with the 100-year floodplain
+        and every existing structure, well, pond and stock tank drawn. The
+        Commissioners Court accepted new plat and replat application forms
+        on 2026-05-20; the regulations themselves were not reissued.
+      - >
+        TRWD WASTE CONTROL ORDER — RICHLAND-CHAMBERS (adopted 2010-12-21,
+        TCEQ 2011-04-08). Within "2,000 linear feet of the Richland Chambers
+        Reservoir Flood Pool" (the 320-foot msl contour), outside
+        incorporated cities, Tarrant Regional Water District is the OSSF
+        authorized agent and its Section 9(D) requires that "All tracts of
+        land utilizing OSSF that are subdivided and/or platted within the
+        District's area of jurisdiction surrounding Richland Chambers
+        Reservoir after the effective date of this Order must contain 1.0
+        acre if the property is to be served by a public water supply and
+        must contain 2.0 acres if the property is to be served [by] private
+        water wells." Every OSSF in the band is District-permitted
+        "regardless of tract size. This includes tracts larger than ten
+        (10) acres", every system is designed by a sanitarian or engineer,
+        and new surface-irrigation systems are prohibited. Inside the band
+        the well floor is therefore two acres and the public-water floor one
+        — double the county-wide figures — and the band is not georeferenced
+        here. Archived: sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-richland-chambers-2011.pdf
+        sha256 a3196538d073e833ea2bf8736199aaf508894da3dc6973ccce01caedb4ecf55a
+      - >
+        Permits: Freestone County Services – OSSF, courthouse room 305
+        (903-389-8884); $310 residential, $510 commercial, five working
+        days to approve or deny, one-year authorization to construct;
+        aerobic systems need a recorded affidavit and maintenance contract.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: false
+    material_unverified:
+      - "Freestone County Waste Control Order (the TCEQ-authorized OSSF order) unposted; it cannot lower the state acre and the application form is shaped for the state pair, but a county figure above it was not read"
+      - "TRWD 2,000-foot band around the Richland-Chambers flood pool (2.0 ac well / 1.0 ac public) not georeferenced; lakeside leads carry the county-wide floor here and run high"
     ready_to_score: true
     verified_on: "2026-09-02"
 

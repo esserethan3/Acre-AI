@@ -21004,6 +21004,141 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Kinney County — the state floor, verified by reading 2024 Subdivision and
+# Manufactured Home Rental Community Regulations built on the Kimble/Howard
+# border-county template: Border County Rules for lots to ten acres, the TWDB
+# Model Rules beneath five, 100 feet of frontage, a firearms ban on lots of ten
+# acres or less, and no lot area of the county's own. The OSSF order is held by
+# the shared six-county Designated Representative and is not online.
+- fips: "48271"
+  name: Kinney
+  trerc_region: 7
+  primary_aquifers: ["Edwards-Trinity", "Edwards"]
+  etj_cities: [Brackettville, Spofford]
+
+  # Subdivision and Manufactured Home Rental Community Regulations, Kinney
+  # County, Texas, effective 2024-08-26, filed for record 2024-08-26 (141-page
+  # recorded scan, OCR'd at 100 dpi); county OSSF page and application.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.kinney.tx.us/upload/page/0067/docs/Subdivision%20and%20MGRC.8.26.24-approved.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is a
+            141-page county instrument read for a figure it does not contain.
+            The 2024 Regulations are three rulebooks bound together — the
+            Border County Rules (LGC ch. 232 subch. B), the TWDB Model
+            Subdivision Rules (31 TAC ch. 364, adopted verbatim as Article 3's
+            middle part), and the County Standard Rules — and every one of
+            them hands lot area to the state: the Model Rules "prohibit the
+            establishment of residential developments in the unincorporated
+            area with lots of five acres or less without adequate water
+            supply and sewer services", require that on-site facilities
+            "comply with 30 TAC Chapter 285", and set only the model
+            setbacks ("setbacks from roads and rights-of-way shall be a
+            minimum of 10 feet, setbacks from adjacent property lines shall be
+            a minimum of 5 feet"); the County Standard Rules set frontage,
+            not area: "The minimum lot frontage required for lots located on
+            county or other public roads is 100 feet unless otherwise
+            required by state or federal law." The OCR'd text was swept for
+            "one acre", "1/2 acre", "minimum lot" and "lot size" and returns
+            frontage alone.
+
+            The plat trigger is the border-county one: "a subdivider of land
+            must have a plat of the subdivision prepared if: (1) at least one
+            of the lots of the subdivision is five acres or less; or (2) if
+            none of the lots is five acres or less but at least one of the
+            lots of the subdivision is more than five acres but not more
+            than 10 acres. The Border County Rules do not apply if all of the
+            lots of the subdivision are more than 10 acres." So the state
+            acre binds a platted lot up to five acres through the Model
+            Rules' 285 incorporation, and a five-to-ten-acre lot through the
+            County Standard Rules' 285 references; above ten acres the
+            county's rules fall silent and the TCEQ permit is the only gate.
+
+            Gross: no net or usable term anywhere in the three rulebooks.
+
+            Archived: sources/kinney/subdivision-and-mhrc-regulations-effective-2024-08-26-scan.pdf
+            sha256 8a890962cd0289973de7c4e385f4e6860b8a3478a1a99954709bc894e8f4e7ae
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.kinney.tx.us/upload/page/0067/docs/Subdivision%20and%20MGRC.8.26.24-approved.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. The Model Rules' water chapter requires a thirty-year
+            supply agreement with a retail public utility or a new CCN'd
+            system, and "prohibit more than one single-family, detached
+            dwelling to be located on each subdivision lot" — a density
+            term the county does carry.
+
+  platting:
+    regulations_url: "https://www.co.kinney.tx.us/page/ossf"
+    document_title: "Subdivision and Manufactured Home Rental Community Regulations for Kinney County, Texas (effective 2024-08-26); Kinney County OSSF permit page and application"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and B, 232.0015, 232.010, 232.101, 232.103, 232.107, ch. 233, 242.001; Tex. Water Code 16.343, 16.350; 31 TAC ch. 364; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE KIMBLE AND HOWARD TEMPLATE, WITH A TEN-ACRE FIREARMS CLIFF.
+        Article 3's County Standard Rules: "the Commissioners Court hereby
+        prohibits the discharge of firearms on lots that are 10 acres or
+        smaller and located in the unincorporated area of the county in a
+        subdivision" (air guns excepted), and the same for "hunting with
+        bows and arrows on lots that are 10 acres or smaller" — Kimble's
+        legal cliff, now in a third county drafted by the same hand (the
+        shared Designated Representative's counties — Coleman, Concho,
+        Edwards, Menard, Schleicher, Sutton — and Kinney all show it or its
+        siblings). The Border County Rules' exceptions: a gift within the
+        third degree, all lots over ten acres, or a written 242.001 ETJ
+        agreement with a city; the 232.0015 statutory exceptions apply only
+        where the Border County or Model Rules expressly allow them; and one
+        local exception under 232.0015(a): "a subdivision plat is not
+        required to be filed if a division of land occurs pursuant to a
+        final judgment issued by a court in a lawsuit or probate
+        proceeding." Previously platted lots may be conveyed by metes and
+        bounds only with a variance (232.010). The plat application asks
+        for lots in three bands — five acres or less, five to ten, over ten.
+      - >
+        THE OSSF ORDER AND THE DISTRICT ARE BOTH OFFLINE. The county's OSSF
+        page routes every application by mail to Charles McDonald,
+        Designated Representative, San Angelo, "in compliance with state and
+        local regulation"; the order those local regulations sit in is not
+        served (the page's documents are the regulations above, a TAC
+        policy and an RV-park OSSF application). Recorded as material: the
+        regulations that would carry a county lot figure set none, and the
+        order cannot lower the state acre. Kinney County GCD (9,768 of 9,806
+        parcels) publishes at kinneycountygcd.org, whose home page carries
+        no rules link readable from here; the Edwards recharge zone under
+        the county's south half makes a district tract-size condition worth
+        one look from a browser.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "Kinney County OSSF order unpublished (administered by the shared Designated Representative); it cannot lower the state acre and the 2024 regulations set no county figure"
+      - "Kinney County GCD rules unread (site reachable, rules not linked from the home page); a tract-size condition on the domestic-well exemption would bind beneath the acre"
+      - "141-page recorded scan OCR'd at 100 dpi; the lot-frontage and firearms clauses are clean, the Model Rules appendices were not transcribed"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

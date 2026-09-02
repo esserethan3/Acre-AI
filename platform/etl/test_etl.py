@@ -2756,6 +2756,25 @@ check(_g == ["A", None, "B", "B", None] and _t == _g,
 check(_sb.TreeIndex([]).lookup_many([1.0], [1.0]) == [None] and _sb.make_index(_polys).lookup_many([0.5], [0.5]) == ["A"],
       "an empty survey answers None; make_index hands back a working index")
 
+# The city pass's tree index answers what the edge search and the ring walk
+# did: inside the city, in its ETJ at the boundary distance, beyond it, and
+# the nearest reaching city where two overlap.
+print("city index: tree equals edge search")
+_cb2 = _mod("city_bulk")                                  # _cb is rebound above
+_sqA = {"type": "Feature", "properties": {"NAME": "Alpha", "POP2020": 1000},
+        "geometry": {"type": "Polygon", "coordinates": [[[-98.00, 30.00], [-97.99, 30.00], [-97.99, 30.01], [-98.00, 30.01], [-98.00, 30.00]]]}}
+_sqB = {"type": "Feature", "properties": {"NAME": "Bravo", "POP2020": 30000},
+        "geometry": {"type": "Polygon", "coordinates": [[[-97.95, 30.00], [-97.94, 30.00], [-97.94, 30.01], [-97.95, 30.01], [-97.95, 30.00]]]}}
+_qx = [-97.995, -97.9885, -97.97, -97.96, -97.90]; _qy = [30.005, 30.005, 30.005, 30.005, 30.03]
+_ci = _cb2.CityIndex([_sqA, _sqB], 30.005).classify(_qx, _qy)
+_ed = _cb2.Boundaries([_sqA, _sqB], 30.005).etj(_qx, _qy)
+check(_ci[0][0] == {"Alpha"} and _ci[0][1] is not None and _ci[1][0] is None and _ci[1][1][0] == "Alpha"
+      and 100 < _ci[1][1][1] < 200 and _ci[2][1][0] == "Bravo" and _ci[3][1][0] == "Bravo" and _ci[4][1] is None,
+      f"inside Alpha; 145 m outside is Alpha's ETJ; further east only Bravo's 2-mile radius reaches; far away none ({[c[1] for c in _ci]})")
+check(all((a is None) == (b is None) and (a is None or (a[0] == b[0] and abs(a[1] - b[1]) < 1.0))
+          for a, b in zip([c[1] for c in _ci], _ed)),
+      "the tree's ETJ city and distance match the edge search within a metre on every point")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

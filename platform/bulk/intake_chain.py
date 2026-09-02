@@ -62,6 +62,7 @@ CAD = os.path.join(ROOT, "cad_local")
 LEDGER = os.path.join(CAD, ".intake_done.json")
 GRID_LEDGER = os.path.join(CAD, ".grid_play.json")
 BIG_MB = 250.0
+GZ_RATIO = 12.0             # plain bytes per gzipped byte, from the counties compressed so far
 
 PASSES = {
     "highway": ["highway_bulk.py", "--county"],
@@ -161,9 +162,13 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
         except queue.Empty:
             return
         cpath = os.path.join(CAD, f"{county}.json")
-        # A compressed county is a done county being retried; its on-disk size
-        # says nothing about its size in memory, so it counts as big.
-        big = cadio.is_gzipped(cpath) or os.path.getsize(cpath) / 1048576 > BIG_MB
+        # A compressed county is a done county being retried, and gzip takes
+        # a county file to a tenth or a twentieth of its size (Collin 1,006 MB
+        # -> 101 MB), so its on-disk size is read back up by GZ_RATIO before
+        # the big test — otherwise every finished county counts as big and
+        # the four passes added later run one county at a time behind Dallas.
+        mb = os.path.getsize(cpath) / 1048576
+        big = (mb * GZ_RATIO if cadio.is_gzipped(cpath) else mb) > BIG_MB
         with _lock:
             ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
         todo = wanted(county, passes, ledger, grid_led)

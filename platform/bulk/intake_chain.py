@@ -234,11 +234,12 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
                     ledger = _load(LEDGER)
                     ledger.setdefault(county, {})[p] = "ok" if ok else f"FAILED: {last}"
                     _save(LEDGER, ledger)
-            # Every pass done: compress the county in place so the disk stays
-            # flat. cadio sniffs on read, so a retry later still works.
-            with _lock:
-                ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
-            if not wanted(county, passes, ledger, grid_led) and not stop.is_set():
+            # The county's turn is over: compress it in place so the disk stays
+            # flat — failed passes included. A county left plain because one
+            # pass failed on an outage is how five big counties sat at 8 GB
+            # until the disk filled and the outage spread; cadio sniffs on
+            # read, so the retry round reads the gzip and costs a decompress.
+            if not stop.is_set():
                 compress_county(county, log)
         finally:
             if big:

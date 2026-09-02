@@ -299,6 +299,14 @@ class Parcel:
     # County defers OSSF lot sizing to LCRA entirely. None = unknown; the
     # overlay connector fills it from LCRA's own jurisdiction polygon.
     within_lcra_water_quality_zone: bool | None = None
+    # OSSF jurisdiction band around a reservoir where a river authority or
+    # water district, not the county, permits the septic system — TRWD's
+    # 2,000 ft around Richland-Chambers, Cedar Creek, Eagle Mountain and
+    # Bridgeport, SRA's around Lake Fork, and so on. The value is the band id
+    # from data/overlays/lake_bands.geojson (BAND), set by the overlay
+    # connector from the parcel centroid. None = not in any band, or not
+    # measured; a lot rule qualified with `lake_band:` matches only the id.
+    lake_band: str | None = None
     # Appraisal-district LAND value (not total, not improvements), in dollars.
     # The land basis the financial sub-score underwrites against: a real number
     # per parcel beats one assumed county-wide rate for everybody.
@@ -461,6 +469,16 @@ def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
             applies = (recharge if z3 == "edwards_recharge" else not recharge)
             if not applies:
                 continue
+        # Optional reservoir-band qualifier: the rule is the AUTHORITY's lot
+        # minimum inside its OSSF jurisdiction band (TRWD's 2.0 acres on a
+        # well within 2,000 ft of Richland-Chambers) and applies only to a
+        # parcel the overlay connector placed in that band. Unqualified county
+        # rules still apply inside the band, and the max-across-rules below
+        # picks whichever is stricter — the authority permits the septic, the
+        # county still approves the plat, and a lot must satisfy both.
+        lb = rule.get("lake_band")
+        if lb is not None and lb != parcel.lake_band:
+            continue
         mla = rule.get("min_lot_acres") or {}
         val = mla.get("value")
         if val is None:
@@ -471,6 +489,8 @@ def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
                 zone = " Edwards zone" if ez else " outside Edwards"
             elif z3 is not None:
                 zone = f" [{z3}]"
+            if lb is not None:
+                zone += f" [{lb}]"
             # A COPY, carrying the one field that lives on the RULE rather than
             # on min_lot_acres. `measured_on` says whether the county's acre is
             # gross or net of roads and easements, and every caller here gets

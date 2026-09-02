@@ -155,6 +155,16 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         well_m = r.get("parcel.nearest_well_m")
         well_status = r.get("parcel.nearest_well_status")
         wells_on = r.get("parcel.wells_on_site")
+        # Reservoir OSSF band (TRWD's 2,000 ft around four lakes, SRA's around
+        # Lake Fork, ...): the authority, not the county, permits the septic
+        # there, and its lot minimum can exceed the county's. The band id keys
+        # the lake_band-qualified rules in county_rules.yaml.
+        lake_band = None
+        if lat is not None and "lake_bands" in layers:
+            for h in ov.hits(lat, lon, "lake_bands"):
+                lake_band = str(h.get("BAND") or "") or None
+                if lake_band:
+                    break
         p = Parcel(county=county,
                    gross_acres=t["acres"],
                    sfha_fraction=sfha if sfha is not None else 0.0,
@@ -167,6 +177,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                    gcd=gcd,
                    within_lcra_water_quality_zone=lcra,
                    in_pgma=bool(pgma),
+                   lake_band=lake_band,
                    road_frontage_ft=frontage or 0.0,
                    land_value=r.get("parcel.land_value") or r.get("_mkt_value"),
                    ownership=own)

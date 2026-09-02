@@ -1056,6 +1056,12 @@ def overlay_checks() -> list[tuple[str, bool, str]]:
             out.append(("overlay: Wimberley sits in HTGCD",
                         any("HAYS TRINITY" in str(p.get("DISTNAME", "")) for p in
                             ov.hits(29.99, -98.10, "gcd")), ""))
+        if "lake_bands" in ov.layer_names():
+            out.append(("overlay: a point on Richland-Chambers is in TRWD's band",
+                        [h.get("BAND") for h in ov.hits(31.98, -96.12, "lake_bands")]
+                        == ["TRWD_RICHLAND_CHAMBERS"], ""))
+            out.append(("overlay: Kingsland is in no reservoir band",
+                        not ov.hits(30.659, -98.440, "lake_bands"), ""))
     except Exception as e:
         out.append(("overlay: layers loadable", False, str(e)))
     return out

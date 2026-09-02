@@ -289,10 +289,21 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "TRINITY" in str(h.get("AQ_NAME") or "").upper()
                 or "EDWARDS" in str(h.get("AQ_NAME") or "").upper()
                 for h in _ov.hits(_la, _lo, "aquifers")))
+            # A reservoir band puts the septic permit with a river authority
+            # whose lot minimum can exceed the county's (TRWD: 2.0 acres on a
+            # well within 2,000 ft of four lakes). The band id keys the
+            # lake_band-qualified rules in county_rules.yaml; no band, no id.
+            lake_band = None
+            if _ov is not None and _la is not None and "lake_bands" in _ov.layer_names():
+                for h in _ov.hits(_la, _lo, "lake_bands"):
+                    lake_band = str(h.get("BAND") or "") or None
+                    if lake_band:
+                        break
             p = Parcel(county=county, gross_acres=acres,
                        water_strategy="individual_well", sewer_strategy="ossf_septic",
                        over_edwards_recharge=in_recharge,
-                       over_trinity_or_edwards=over_aq)
+                       over_trinity_or_edwards=over_aq,
+                       lake_band=lake_band)
             # A flood measurement, where the terrain pass has made one, takes
             # land out of the buildable pool — see landspec.yield_bound.
             sfha = r.get("parcel.sfha_fraction")

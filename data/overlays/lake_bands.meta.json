@@ -1,0 +1,10 @@
+{
+ "source": "Texas Water Development Board \u2014 Existing Reservoirs (SWP2012 major reservoirs), buffered per each authority's OSSF order / the TCEQ authorized-agent register",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/Existing_Reservoirs.zip",
+ "vintage": "TWDB SWP2012 reservoir outlines (file dated 2014-10-29); band distances from the 2011 TRWD orders and the 2026-09-02 OARS register",
+ "note": "Each feature is a reservoir's TWDB normal-pool outline buffered by DIST_FT in the layer's own Lambert Conformal Conic metres, then reprojected. Where the order runs from a FLOOD-pool contour (Richland-Chambers 320 ft msl, Cedar Creek) the true band is wider than this one by the horizontal distance between the normal and flood contours \u2014 the error is toward UNDER-flagging lakeside parcels, never toward flagging one that is outside. WELL_AC / PUBLIC_AC are the authority's septic lot minimums where its order was read; null where unread (STATUS says which). A parcel is 'in the band' by its centroid.",
+ "retrieved": "2026-09-02",
+ "features": 7,
+ "simplify_tolerance_m": 25.0,
+ "crs_source": "PROJCS[\"Custom\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",S"
+}

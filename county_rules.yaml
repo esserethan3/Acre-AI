@@ -23594,6 +23594,99 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# POTTER COUNTY (FIPS 48375) — state floor; the 2023 regulations require
+# septic "meeting the specifications and conditions of state law" and hand
+# sewage plans to the Amarillo health district and TCEQ.
+# ---------------------------------------------------------------------------
+- fips: "48375"
+  name: Potter
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Amarillo, Bishop Hills]
+
+  # Potter County Subdivision Regulations, revised December 2023 (originally
+  # adopted 1994-04-25; 13-page text PDF); Panhandle GCD rules approved
+  # 2026-07-09 (archived under sources/districts).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.potter.tx.us/upload/page/0174/docs/RB/PC%20Subdivision%20Regulations2.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the county's
+            regulations read in full (4,823 words) for a figure they do not
+            contain. The plat must "Contain a provision that all dwellings,
+            trailers or mobile homes placed on subdivision lots or
+            ranchettes must be connected to septic or disposal facilities
+            meeting the specifications and conditions of state law", and
+            "A plan for sanitary sewage treatment throughout the proposed
+            subdivision, and all associated soil testing etc., must be
+            provided to and approved by the Amarillo Bi-City-County Health
+            District and the Texas Commission on Environmental Quality."
+            Swept for "acre", "lot size", "OSSF", "septic" and "square",
+            the text returns those two clauses, a 30-foot corner setback and
+            road specifications. OARS: "POTTER COUNTY AUTHORIZED AGENT
+            entire County; administered by Amarillo Area Public Health
+            District" — the district's order was not reachable (amarillo.gov
+            environmental-health paths return 404) and is recorded below.
+
+            Panhandle GCD covers 51,275 of 53,482 parcels (HPWD No. 1
+            2,207): wells of 17.5 gpm or less are exempt but registered and
+            held to Rule 8 spacing (25 yards from the property line for a
+            1-inch pump) — no tract-size floor.
+
+            Gross: no net or usable term.
+
+            Archived: sources/potter/subdivision-regulations-revised-2023-12.pdf
+            sha256 eff4952e9bd0ab0c6ec8870e1763811989c12dac171c9ac04134e0e1eed5da8c
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.potter.tx.us/upload/page/0174/docs/RB/PC%20Subdivision%20Regulations2.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. A potable-water plan with TCEQ groundwater-adequacy
+            certification (30 TAC ch. 230) accompanies every plat.
+
+  platting:
+    regulations_url: "https://www.co.potter.tx.us/page/RoadandBridge"
+    document_title: "Potter County Subdivision Regulations (originally adopted 1994-04-25, revised December 2023)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015; 30 TAC ch. 230; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        A SHORT ORDER. Thirteen pages: plat contents, a sewage plan, a
+        water plan, utility confirmations, tax certificates, road
+        specifications (prime coat, cul-de-sac access, 30-foot corner
+        setbacks) and mailbox and street-sign rules. The Amarillo Area
+        Public Health District administers OSSF permitting for Potter and
+        Randall alike; its order is the one document that could carry a
+        figure above the state pair.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "Amarillo Area Public Health District OSSF order (the county's authorized-agent instrument) unread; the regulations set no county figure"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

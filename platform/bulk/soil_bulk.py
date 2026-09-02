@@ -184,6 +184,51 @@ def pull_ratings(symbols: list[str]) -> dict:
 RATING_FIELDS = 6       # (muname, rating, hydgrp, resdept, slope_r, drainagecl)
 
 
+class TreeIndex:
+    """Every parcel against every map-unit polygon in one bulk STRtree query.
+
+    The Grid below walks each candidate polygon's rings once per parcel;
+    Collin County (387,673 parcels, 12,000 map units) took thirteen minutes
+    in it. shapely's tree answers "which polygon contains each of these
+    points" in C for all points at once — same polygons, same answer, well
+    under a minute. Grid stays as the fallback when shapely is missing."""
+
+    def __init__(self, polys: list):
+        import numpy as np
+        from shapely import STRtree
+        from shapely.geometry import shape
+        self.np, self.keys, geoms = np, [], []
+        for key, g, _bb in polys:
+            try:
+                geom = shape(g)
+            except Exception:
+                continue
+            if geom.is_empty:
+                continue
+            self.keys.append(key); geoms.append(geom)
+        self.tree = STRtree(geoms) if geoms else None
+
+    def lookup_many(self, lons: list, lats: list) -> list:
+        """[mukey or None] per point — the first containing polygon."""
+        import shapely
+        out = [None] * len(lons)
+        if self.tree is None or not lons:
+            return out
+        pts = shapely.points(self.np.asarray(lons, dtype=float), self.np.asarray(lats, dtype=float))
+        pi, gi = self.tree.query(pts, predicate="within")
+        for a, b in zip(pi.tolist(), gi.tolist()):
+            if out[a] is None:
+                out[a] = self.keys[b]
+        return out
+
+
+def make_index(polys: list):
+    try:
+        return TreeIndex(polys)
+    except ImportError:
+        return Grid(polys)
+
+
 class Grid:
     def __init__(self, polys: list, cell: float = CELL):
         self.cell, self.grid, self.polys = cell, {}, polys
@@ -198,6 +243,9 @@ class Grid:
             if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3] and _in_geom(lon, lat, g):
                 return mukey
         return None
+
+    def lookup_many(self, lons: list, lats: list) -> list:
+        return [self.lookup(lon, lat) for lon, lat in zip(lons, lats)]
 
 
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
@@ -226,14 +274,12 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         with open(cache, "w") as fh:
             json.dump({"symbols": symbols, "ratings": ratings}, fh, separators=(",", ":"))
     polys = pull_polygons(symbols)
-    grid = Grid(polys)
+    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    keys = make_index(polys).lookup_many([r["location.lon"] for r in recs], [r["location.lat"] for r in recs])
     n = hit = rated = 0
     counts: dict = {}
-    for rec in data.values():
-        if not isinstance(rec, dict) or rec.get("location.lon") is None:
-            continue
+    for rec, mukey in zip(recs, keys):
         n += 1
-        mukey = grid.lookup(rec["location.lon"], rec["location.lat"])
         if mukey is None:
             for k in ("parcel.soil_mukey", "parcel.soil_unit", "parcel.septic_suitability",
                       "parcel.hydrologic_group", "parcel.restrictive_depth_cm",

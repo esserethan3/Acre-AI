@@ -18692,6 +18692,153 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Hamilton County — a FIVE-ACRE minimum lot in the 2018 Subdivision Regulations,
+# the largest county floor in this file, applied to every platted lot regardless
+# of water source. The regulations reach only divisions into three or more lots
+# with one of ten acres or less and two sold within two years, so the cliff is
+# in the trigger as much as in the figure. No groundwater district; the OSSF
+# order the septic application cites is not published.
+- fips: "48193"
+  name: Hamilton
+  trerc_region: 8
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Hamilton, Hico, "Evant (partial)"]
+
+  # Hamilton County Subdivision Regulations, adopted 2018-10-09, revised
+  # 2018-10-30, amended 2020-04-28, cover and Driveway & Culvert Policy added
+  # 2020-10-27 (52 pp, clean text layer); Hamilton County septic application
+  # packet (13-page scan, OCR'd).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hamiltoncountytx.gov/upload/page/8824/Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Regulations Part 3, Section 301, "Lots and Easements":
+            "All plats submitted for approval in Hamilton County must clearly
+            show the location of all lots, streets, roads, and utility
+            easements, drawn to scale... All streets will be named and lots and
+            blocks numbered or lettered. MINIMUM LOT SIZES WILL BE FIVE (5)
+            ACRES (or in accordance with the minimum requirements established
+            by a municipality when in an ETJ). Building set-back lines shall be
+            shown on the plat and shall conform to the specifications in 301.1
+            below."
+
+            Five times the 30 TAC 285.4(a)(1)(B) acre and the largest county
+            floor encoded here — Kimble's ten acres is a firearms line, Lee's
+            ten is a road-surface ladder; Hamilton's five is a plain minimum
+            lot for every platted subdivision. It is not conditioned on water
+            source, septic, or anything else, which is why the public-water
+            row carries the same figure.
+
+            THE TRIGGER IS WHERE THE YIELD LIVES. Section 103: "A Subdivision
+            plan is required for all divisions of real property into THREE OR
+            MORE LOTS, which contain at least one lot that is 10 acres in size
+            or less, and TWO OR MORE OF SAID LOTS ARE SOLD WITHIN ANY 24 MONTH
+            PERIOD." The cover: "These Subdivision Regulations apply to
+            Subdivisions which contain lots that are 10 acres or less in
+            size." So a two-lot split, a division in which every lot exceeds
+            ten acres, or a division that sells one lot every two years never
+            enters the regulations and never meets the five acres; a
+            three-lot division with two quick sales meets it in full. Section
+            103.3 catches every conveyance form — metes and bounds, contract
+            for deed, "purchases option rental agreement, or using any other
+            method".
+
+            Gross: the regulations' one density term is "Average gross
+            density... determined by dividing the developed acreage (including
+            streets and common areas) by the number of lots", and Section 301
+            states the five acres with no exclusion.
+
+            Archived: sources/hamilton/subdivision-regulations-adopted-2018-10-09-amended-2020-04-28.pdf
+            sha256 f15c40b0b4d7a3921cdd1ec0096f55a5a1525f333f477563d9888046f66461f4
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hamiltoncountytx.gov/upload/page/8824/Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 301's five acres, which draws no water-source line. Ten
+            times the 285.4(a)(1)(A) half-acre. Inside a city's ETJ the
+            municipal minimum substitutes ("or in accordance with the minimum
+            requirements established by a municipality when in an ETJ"), and
+            Section 203.10 requires the city's approval of the preliminary
+            plat there; outside the ETJs, the five acres is the only figure.
+
+            The urban/rural street-standard table (Section 303) classes a
+            subdivision "urban" at "Lot area 1.0 ac or less" — a criterion no
+            lot platted under Section 301 can meet, so every Hamilton
+            subdivision outside an ETJ takes the rural street standard by
+            construction. The table is Coryell's, kept after the lot minimum
+            made half of it unreachable.
+
+  platting:
+    regulations_url: "https://www.hamiltoncountytx.gov/page/hamilton.permitsregulations"
+    document_title: "Hamilton County Subdivision Regulations (adopted 2018-10-09, revised 2018-10-30, amended 2020-04-28, cover amended and Driveway & Culvert Policy added 2020-10-27); Hamilton County On-Site Sewage Facility application packet"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, ch. 233; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE OSSF ORDER IS CITED BUT NOT PUBLISHED. The septic application's
+        maintenance affidavit warns that non-compliance "constitutes a
+        violation of the Texas Commission on Environmental Quality Rules and
+        of the Hamilton County Order for the On-Site Sewage Facilities"; the
+        packet sets fees (aerobic $450, conventional $350, commercial $550,
+        re-inspection $100, payable to the County Clerk) and asks for acreage,
+        water source (private or public well) and a site drawing. The order
+        itself is not on the permits page. It is recorded as material, not
+        blocking: a five-acre subdivision lot cannot be brought below any
+        figure an OSSF order would set, and an unplatted division escapes
+        Section 301 only by escaping Section 103 — in which case the order,
+        whatever it says, is the floor for that tract at the permit counter.
+
+        Archived: sources/hamilton/septic-application-scan.pdf
+        sha256 a104d7ad33cfeb8a27ebef4fde7f18748cc056d53bf5b840337fab2ec5f0931f
+      - >
+        WHAT ELSE THE REGULATIONS SET. Section 301.1 setbacks under LGC ch.
+        233: fifty feet from the right-of-way edge on TxDOT roads, twenty-five
+        on other public roads, fifteen in a cul-de-sac bulb, city rules in an
+        ETJ. Utility easements at least ten feet, approved in writing by the
+        serving utilities. Section 302: perimeter right-of-way on a county
+        road as wide as 120 feet where the road is "a potential major
+        artery". Section 307's "Incentive for Lots Larger than Five Acres":
+        where "all lots in a Subdivision are larger than five acres and
+        restricted by plat note limiting development to one single family
+        residence per lot, requirements for storm water detention may be
+        waived at the discretion of the Third Party Consulting Firm" — so the
+        minimum lot and the detention waiver sit one acre apart, and a
+        plat at exactly five acres gets the lot but not the waiver. Review
+        runs through a Third Party Consulting Firm on a 30-day clock (Section
+        201), and Section 407 lets Commissioners Court grant variances "when
+        the public interest or the requirements of justice demand relaxation
+        of the strict requirements", its decision final. No groundwater
+        district covers the county (11,754 of 11,767 parcels in none; a
+        Middle Trinity sliver of 13).
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "The Hamilton County Order for On-Site Sewage Facilities is cited by the septic packet but not published; it governs unplatted tracts and cannot lower a platted lot below five acres"
+      - "Whether Commissioners Court has used Section 407 to vary the five-acre minimum for any recent plat; variances are final and unpublished"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -66,5 +66,8 @@ if [ "$tests" = 1 ]; then
   python3 landbacktest.py | tail -1
   python3 $BULK/smoke_app.py | tail -1
 fi
+echo "== 7. compress every finished county in place (a retried pass rewrites plain JSON)"
+python3 $BULK/intake_chain.py --compress | tail -3
+df -h / | tail -1 | awk '{print "   disk free: " $4}'
 python3 $BULK/intake_chain.py --status | head -14
 echo "done"

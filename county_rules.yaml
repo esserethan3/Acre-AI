@@ -19866,6 +19866,153 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Gray County — the state floor, verified by reading 2022 Subdivision Rules
+# that route every well-and-septic lot to the groundwater district and TCEQ and
+# set no lot area of their own. No county OSSF agent: TCEQ Region 1 permits
+# directly. Panhandle GCD's 2026 rules exempt domestic wells to 17.5 gpm, but
+# registered wells must meet the District's property-line spacing.
+- fips: "48179"
+  name: Gray
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Pampa, Lefors, McLean]
+
+  # Gray County Texas Subdivision Rules, adopted by Commissioners Court
+  # 2022-09-30 (5-0), effective 2022-10-01 (served as a Word .doc, 68 pp,
+  # text extracted; the file's embedded title is "Moore County SUBDIVISON
+  # RULES"); Panhandle Groundwater Conservation District Rules approved
+  # 2026-07-09 (71 pp, text).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.gray.tx.us/upload/page/10922/2025/Gray%20County%20Sub%20Division%20Rules%20FINAL%2025.doc"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is a
+            county instrument read in full that sets no figure. The Gray
+            County Subdivision Rules (adopted 2022-09-30, effective
+            2022-10-01) are a Water Code 16.350 model-rules instrument
+            applying "only to a subdivision which creates two (2) or more
+            lots of ten (10) acres or less intended for residential
+            purposes"; on water and sewer they say: "If individual lots will
+            source their own water well and septic system then each lot must
+            meet the requirements of the Panhandle Groundwater Conservation
+            District and the Texas Commission on Environmental Quality to have
+            its own well and septic system"; and Section 5.2.2: "On-site
+            sewerage facilities, which serve single family or multi-family
+            residential dwellings with anticipated wastewater generations of
+            no greater than five thousand (5,000) gallons per day, must comply
+            with 30 TAC Chapter 285... The Texas Commission on Environmental
+            Quality or its authorized agent shall review proposals for on-site
+            sewage disposal systems... and in particular 285.4, 285.5 and
+            285.30-285.39 and the County OSSF Order."
+
+            THERE IS NO COUNTY OSSF ORDER. The TCEQ authorized-agent register
+            carries no Gray County line (the queue prints "30 TAC only"), so
+            "the County OSSF Order" in 5.2.2 is a template artefact — the
+            Word file's embedded title is "Moore County SUBDIVISON RULES"
+            (author Kyle Ingham), and Moore, also a non-agent, has the same
+            gap. Septic here is TCEQ Region 1 in Amarillo under 30 TAC 285
+            directly, and 285.4(a)(1)(B)'s acre is what Region 1 applies to
+            planning materials. Same vet shape as Tyler: register read (no
+            order exists), regulations read (no figure), state floor.
+
+            Gross: the rules define "RESIDENTIAL DENSITY - The number of
+            dwelling units per gross acre of residential land area including
+            streets, easements, and open space" and ask for each lot "in
+            square feet and acreage" with no exclusion.
+
+            Archived: sources/gray/subdivision-rules-adopted-2022-09-30.doc
+            sha256 fce49e55d4df8936d408cc655c7d0db1a13b0fc69cc74156b54511fdce814edb
+            with extracted text beside it.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.gray.tx.us/upload/page/10922/2025/Gray%20County%20Sub%20Division%20Rules%20FINAL%2025.doc"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. The rules' public-water route requires "Connection to an
+            existing or planned water and/or wastewater system which will
+            serve the entire subdivision. The system must provide
+            documentation that has sufficient water to supply the subdivision
+            for thirty (30) years", and where a subdivision uses "a
+            requirement that each lot owner install a Texas Commission on
+            Environmental Quality approved septic system", every system "must
+            be installed by an installer licensed to operate in Texas." No
+            county lot figure attaches.
+
+  platting:
+    regulations_url: "https://www.co.gray.tx.us/page/gray.County.Regulations"
+    document_title: "Gray County Texas Subdivision Rules (adopted 2022-09-30, effective 2022-10-01); Panhandle Groundwater Conservation District Rules (approved 2026-07-09)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.008; Tex. Water Code 16.350, ch. 36; 30 TAC ch. 285"
+    notes:
+      - >
+        PANHANDLE GCD READ 2026-09-02 — NO TRACT SIZE, BUT A PROPERTY-LINE
+        SETBACK THAT REACHES EXEMPT WELLS. Rules approved 2026-07-09, Rule
+        5.1(a): exempt from a Drilling/Operating Permit is "a well, used
+        solely for domestic use, or for providing water for livestock or
+        poultry: (A) if the well is drilled, completed, or equipped so that
+        it is incapable of producing more than 17.5 gallons per minute or,
+        (B) if the well is drilled and completed with production pipe less
+        than 2 inches in diameter or, (C) windmills and solar wells producing
+        17.5 gallons per minute or less" — registered under 5.1(b), no
+        acreage condition. Then: "All wells drilled and registered are
+        required to meet water well spacing requirements in Rule 8." Rule
+        8.1's smallest row — "permitted wells to be equipped with a 1-inch
+        pump shall be located at least 50 yards from the nearest well of the
+        same size and at least 25 yards from the nearest property line" — is
+        the one a domestic well meets. Seventy-five feet from every property
+        line on a one-acre lot (about 208 feet square) leaves a well site
+        roughly 58 feet square in the middle, which a 150-foot septic
+        separation then has to fit around; the District covers all 15,159
+        parcels. High Plains UWCD No. 1, read for Lubbock, starts its tables
+        above the exemption; Panhandle does not, and that is the difference
+        that matters on a small lot here.
+
+        Archived: sources/districts/panhandle-gcd-rules-approved-2026-07-09.pdf
+        sha256 55207b2ce0ba7fd665ce1d6fb7ae6dfe7197d85c225f09abe6d35b6aa3f02272
+      - >
+        THE RULES' MECHANICS. Platting exemptions restated: agricultural,
+        wildlife or timber use; sale or gift to a related individual; "lots
+        which exceed ten (10) acres in size" with nothing set aside for
+        streets or common purposes; veterans' sales. Water by connection to
+        a system with thirty years of documented supply, or by wells with
+        "an accredited and Texas licensed engineer, hydrologist, or other
+        recognized and approved professional" certifying sufficient
+        groundwater; pit privies and portable toilets not acceptable for
+        platted lots; sludge to 30 TAC 312/317; setbacks under LGC 235 where
+        no fire code applies. A County Regulations page serves the rules
+        beside nuisance-abatement, game-room and tax-abatement instruments;
+        the "Combined.pdf" there is a three-page scan of signatures. Only
+        Word-format text is served, and the extraction is archived beside
+        the .doc.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "The rules are served only as a Word .doc; text was extracted from the binary and reads cleanly, but tables and figures were not verified against a rendered copy"
+      - "The Moore County template origin means 'the County OSSF Order' in 5.2.2 refers to nothing in Gray; if Gray later becomes an agent the entry needs its order"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

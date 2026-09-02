@@ -18540,6 +18540,158 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Franklin County — one USABLE acre for every lot on septic, set by an OSSF
+# order amendment adopted 2026-02-23 and approved by TCEQ 2026-04-16, the
+# newest instrument in this file. The order defines usable area by three
+# exclusions and applies to "platted or unplatted subdivisions" alike. No
+# groundwater district.
+- fips: "48159"
+  name: Franklin
+  trerc_region: 5
+  primary_aquifers: ["Carrizo"]
+  etj_cities: [Mount Vernon, "Winnsboro (partial)"]
+
+  # Order Adopting Rules of Franklin County, Texas for On-Site Sewage
+  # Facilities, adopted 2026-02-23 and served with the TCEQ Executive
+  # Director's approval order issued 2026-04-16 (12-page scan, OCR'd); Franklin
+  # County Subdivision Regulations (24-page scan, OCR'd, adoption date not
+  # legible, served from the site's 2026 folder).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: usable_less_water_features_setback_easements_and_seeps
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.franklin.tx.us/upload/page/1866/OSSF/Order%20Adopting%20Rules%20of%20OSSF.pdf"
+          as_of: "2026-09-02"
+          note: >
+            OSSF Order Section 9(C): "All platted or unplatted subdivisions of
+            residential structures created after the effective date of this
+            Order and using OSSFs shall have lots of AT LEAST ONE ACRE OF
+            USABLE AREA (usable area excludes water features and easements
+            with a minimum required separation distance in 30 TAC §
+            285.91(10), and any slopes where seeps may occur)."
+
+            The 30 TAC 285.4(a)(1)(B) acre, but a usable one — and defined,
+            which is what separates this entry from Bosque's undefined
+            "Usable Acreage" and Titus's list. Three exclusions and only
+            three: water features; easements that carry a 285.91(10)
+            separation distance (a utility easement without one stays in);
+            and seep slopes. Floodplain is not among them. Section 9(F) makes
+            the same acre a design trigger: "All surface application systems
+            installed on one acre or less of usable area shall be controlled
+            by irrigation timers set to spray between midnight and 5:00 a.m."
+
+            "Platted or unplatted subdivisions" closes the metes-and-bounds
+            gap that Washington closed by other words; the acre attaches to
+            the division of land, not to the plat. Exhibit B's justification:
+            "Franklin County wants to ensure that OSSFs are installed on
+            properties that provide adequate separation for OSSF equipment,
+            appurtenances, and drain fields... to prevent soil saturation and
+            groundwater contamination".
+
+            THE SUBDIVISION REGULATIONS AGREE ON THE WELL SIDE. Exemption
+            A4, "Size of Lots": "Lots will be a minimum of 1/2 acre per single
+            family resident or one (1) acre if a private water well is to be
+            placed on land." Appendix B1, "Lot Size": "Minimum lot size shall
+            be one acre for lots that have private water well and septic
+            system. Drainage easements and road widening easements are to be
+            excluded from the one-acre calculation. There shall be a 100-foot
+            radius between the well and any septic system drain field." The
+            regulations' net (drainage and road-widening easements) and the
+            order's net (water, separation-distance easements, seeps) overlap
+            without matching; the order is the later, TCEQ-approved
+            instrument and its definition is the one encoded.
+
+            Archived: sources/franklin/tceq-approved-ossf-order-amendment-2026-04-16-scan.pdf
+            sha256 bd0591eedf90bdb2ed2bb935101f002dc6497fa7ef35939763300847efb837c1
+            and sources/franklin/subdivision-regulations-scan.pdf
+            sha256 c76c2c3c340b75421d17972982618a2f8570be1013749f30b5570cf9d2400140
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: usable_less_water_features_setback_easements_and_seeps
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.franklin.tx.us/upload/page/1866/OSSF/Order%20Adopting%20Rules%20of%20OSSF.pdf"
+          as_of: "2026-09-02"
+          note: >
+            The same Section 9(C) usable acre. The order draws no water-source
+            line — "using OSSFs" is the whole condition — so a lot on public
+            water is held to the acre the well lot is. Double the
+            285.4(a)(1)(A) half-acre.
+
+            The Subdivision Regulations' A4 gives a public-water lot "a
+            minimum of 1/2 acre per single family resident". That was the
+            county's figure before 2026-02-23; the order amendment, adopted
+            later and approved by TCEQ, supersedes it for any lot "using
+            OSSFs", and Section 9(C)'s "platted or unplatted" reach leaves
+            no class of septic lot for the half-acre to govern. A buyer
+            planning a public-water subdivision here should price the usable
+            acre, not the regulations' half.
+
+  platting:
+    regulations_url: "https://www.co.franklin.tx.us/page/franklin.SepticInspector"
+    document_title: "Order Adopting Rules of Franklin County, Texas for On-Site Sewage Facilities (order amendment adopted 2026-02-23; TCEQ Executive Director approval issued 2026-04-16); Franklin County Subdivision Regulations (adoption date not legible in the scan)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.003, 232.0015; Tex. Health & Safety Code ch. 366, 366.031; 30 TAC ch. 285, 285.10, 285.71, 285.91(10), 285.91(12)"
+    notes:
+      - >
+        THE NEWEST INSTRUMENT IN THIS FILE, AND THE NINTH COUNTY TO PUBLISH
+        THE TCEQ APPROVAL WITH ITS ORDER. Findings: "Franklin County drafted
+        a proposed Order amendment"; notice published 2026-02-18; public
+        meeting and adoption 2026-02-23; "Issued this date: April 16, 2026";
+        amendments require Commission approval. Washington's 2026-03-31
+        subdivision regulations were the previous record. The rest of Section
+        9: (A) "An application, permit, and inspection are required...
+        regardless of the size of the tract of land" — the twenty-fourth
+        county here to abolish the ten-acre exemption; (B) aerobic
+        maintenance by a registered technician or licensed provider unless
+        the owner is one or passes the county's homeowner course; (D) every
+        habitable structure connected to sewer or a permitted OSSF; (E) an
+        owner-maintainer who misses ten consecutive months of reports must
+        contract with a provider within 30 days, and every report carries
+        sludge levels and spray-area condition. Fees on the septic page:
+        residential $375, commercial $550. Designated Representative Max
+        Cannaday, 204 Texas Hwy 37, Mount Vernon.
+      - >
+        THE SUBDIVISION REGULATIONS' TEN-ACRE TRIGGER AND FAMILY GRANTS. A4:
+        "A plat is required if any daughter tract will be less than 10 acres
+        in area. If any daughter tract is out of compliance with this
+        requirement, the owner and/or developer must plat the entire
+        subdivision (including any tracts that do have 10 acres or more)" —
+        the Washington whole-parent-tract clawback in the plainest form here.
+        A2 infers "a unified plan for development" from "a form of
+        advertising or the sale of multiple tracts within a one-year period";
+        A3 always requires a plat to re-divide a platted lot; A5 exempts the
+        sale of distinct adjacent tracts "with a history of separate use";
+        A6 exempts four or fewer tracts to relatives within the third degree;
+        A8 lets boundary adjustments through but holds "Each resulting tract
+        shall, of course, be subject to the minimum lot size requirements of
+        these Regulations". A plat's dedication template still carries an
+        8,250-square-foot dwelling minimum from an older form; the order's
+        usable acre makes it a dead letter for any lot on septic. No
+        groundwater district covers the county (16,208 of 16,208 parcels in
+        none).
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "The Subdivision Regulations' adoption date is not legible in the scan the county serves; the instrument is current on the site and its A4/B1 figures are consistent with the 2026 order on the well side"
+      - "Whether the Designated Representative measures the regulations' easement exclusions (drainage, road-widening) in addition to the order's three when checking the usable acre"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

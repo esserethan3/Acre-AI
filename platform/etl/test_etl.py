@@ -1165,6 +1165,23 @@ check(_mg["yield_basis"] != _es["yield_basis"]
       "...nor the plain easements key, which drops the floodway exclusion "
       "Matagorda actually makes")
 
+# Franklin's 2026 order defines "usable area" by three exclusions — water
+# features, easements carrying a 285.91(10) separation distance, and seep
+# slopes — and none of them is a floodplain, so the row must say seeps and
+# must not be mistaken for the flood-aware usable keys.
+_fk = lead_feature({**_t, "floor_measured_on":
+                    "usable_less_water_features_setback_easements_and_seeps"}, 1)["properties"]
+check("seeps" in _fk["yield_basis"] and "285.91(10)" in _fk["yield_basis"],
+      "Franklin's usable acre names seep slopes and the 285.91(10) "
+      "separation-distance easements the order actually excludes")
+check(_fk["yield_basis"] != _ti["yield_basis"] and "flood" not in _fk["yield_basis"],
+      "...and it is not Titus's usable acre: Franklin's order never nets "
+      "floodplain, so the row must not claim a flood share came out")
+_uo = lead_feature({**_t, "floor_measured_on": "net_useable_for_ossf"}, 1)["properties"]
+check(_fk["yield_basis"] != _uo["yield_basis"],
+      "...nor the cross-referenced useable-for-OSSF key, whose exclusions "
+      "are unlisted where Franklin's are spelled out")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

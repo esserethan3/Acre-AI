@@ -3306,7 +3306,8 @@ _nvet = {"verdict": "CLEAR", "unknown_gates": ["NO_LEGAL_ACCESS"]}
 _nv = {**_nvet, "site": {"parcel.developed_pct": 64, "parcel.landcover_mix": "developed 64%, shrub/scrub 30%", "parcel.wetland_m": 0.0,
                          "parcel.wetland_type": "freshwater emergent wetland", "parcel.road_checked_m": 5000.0}}
 _nf = lead_feature(_nt, 1, _nv)["properties"]
-check("64% developed cover" in _nf.get("notes", "") and "Section 404" in _nf["notes"] and "very probably landlocked" in _nf["notes"],
+check("64% developed cover" in _nf.get("notes", "") and "one image year cannot say" in _nf["notes"] and "Section 404" in _nf["notes"]
+      and "very probably landlocked" in _nf["notes"],
       "a built, wet, roadless parcel gets three notes: " + _nf.get("notes", ""))
 check(lead_feature(_nt, 1, {**_nvet, "site": {"parcel.developed_pct": 12, "parcel.wetland_m": 300.0, "parcel.road_checked_m": 5000.0,
                                                "parcel.nearest_road_m": 40.0}})["properties"].get("notes") is None,
@@ -3425,6 +3426,22 @@ check(_lc2.analyse([0, 1], [0, 1], [1, 2]).get("note", "").startswith("fewer tha
 import numpy as _np2
 check(_lc2.fdr(_np2.array([0.001, 0.02, 0.3, 0.9])).tolist() == [True, True, False, False] and _lc2.fdr(_np2.array([0.5, 0.6])).tolist() == [False, False],
       "Benjamini-Hochberg keeps the small p-values and rejects none when all are large")
+
+print()
+print("well depth surface")
+_spec = _ilu2.spec_from_file_location("well_depth_surface", os.path.join(os.path.dirname(os.path.abspath(__file__)), "well_depth_surface.py"))
+_wds = _ilu2.module_from_spec(_spec); _spec.loader.exec_module(_wds)
+check(_wds.dedupe([(-98.0, 30.0, 100.0), (-98.0, 30.0, 300.0), (-98.1, 30.0, 50.0)]) == [(-98.0, 30.0, 200.0), (-98.1, 30.0, 50.0)],
+      "duplicate well coordinates are averaged before weighting")
+_r5 = _rnd2.Random(11)
+_w5 = [(-98.0 + 0.2 * _r5.random(), 30.0 + 0.2 * _r5.random()) for _ in range(300)]
+_w5 = [(x, y, 100.0 + 800.0 * (x + 98.0) / 0.2 + _r5.gauss(0, 10)) for x, y in _w5]     # depth rises east, a smooth field
+_idw = _wds.IDW(_w5)
+_cv = _idw.loocv()
+check(_cv["n"] == 300 and _cv["powers"][str(_cv["best_power"])]["RMSE"] < 0.3 * _cv["baseline_geomean_rmse"],
+      f"on a smooth field IDW beats the mean baseline by far (RMSE {_cv['powers'][str(_cv['best_power'])]['RMSE']:.0f} vs {_cv['baseline_geomean_rmse']:.0f} ft)")
+_est, _near = _idw.predict([-97.9, -97.0], [30.1, 30.1], _cv["best_power"])
+check(400 < _est[0] < 600 and _near[0] < 3000 and _near[1] > 3000, f"a target mid-field reads mid-depth ({_est[0]:.0f} ft) and a target 80 km east is beyond support")
 
 print()
 if _fails:

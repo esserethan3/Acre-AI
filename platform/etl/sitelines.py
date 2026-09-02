@@ -79,6 +79,8 @@ def soil_line(r: dict) -> str | None:
     hyd = r.get("parcel.hydrologic_group")
     unit = r.get("parcel.soil_unit")
     depth = _num(r.get("parcel.restrictive_depth_cm"))
+    slope = _num(r.get("parcel.soil_slope_pct"))
+    drain = r.get("parcel.drainage_class")
     if sept is None and hyd is None and unit is None:
         return None
     bits = []
@@ -88,6 +90,10 @@ def soil_line(r: dict) -> str | None:
         bits.append(f"septic absorption field: {sept}")
     if hyd:
         bits.append(f"hydrologic group {hyd}")
+    if drain:
+        bits.append(str(drain).lower())
+    if slope is not None:
+        bits.append(f"map-unit slope {slope:g}%")
     if depth is not None:
         bits.append(f"restrictive layer {depth:,.0f} cm")
     return " · ".join(bits) + " — SSURGO dominant component, not a site evaluation"
@@ -174,7 +180,7 @@ SITE_FIELDS = (
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
-    "parcel.restrictive_depth_cm",
+    "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class",
     "parcel.txdot_project_m", "parcel.txdot_project", "parcel.txdot_project_phase",
     "parcel.growth_score", "parcel.county_growth_5yr_pct", "parcel.county_pop_2024",
     "parcel.tract_jobs_per_sqmi", "parcel.area_income",

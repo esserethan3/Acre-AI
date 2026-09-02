@@ -18,6 +18,10 @@ Written per parcel (centroid in a map-unit polygon):
     parcel.septic_suitability    Not limited | Somewhat limited | Very limited | Not rated
     parcel.hydrologic_group      A B C D or dual (A/D ...); D drains worst
     parcel.restrictive_depth_cm  depth to bedrock/pan where SSURGO records one
+    parcel.soil_slope_pct        the component's representative slope (slope_r):
+                                 a map-unit figure, not a survey of the tract,
+                                 and the only statewide slope the platform has
+    parcel.drainage_class        "Well drained", "Poorly drained", ...
 
 WHAT THE RATING IS. NRCS rates the dominant component's suitability for a
 conventional absorption field from percolation, depth to water table and
@@ -139,16 +143,20 @@ def pull_ratings(symbols: list[str]) -> dict:
     syms = ",".join(f"'{s}'" for s in symbols)
     rows = sda(
         "SELECT m.mukey, m.muname, c.compname, c.comppct_r, c.hydgrp, i.interphrc, "
-        "(SELECT MIN(r.resdept_r) FROM corestrictions r WHERE r.cokey=c.cokey) AS resdept "
+        "(SELECT MIN(r.resdept_r) FROM corestrictions r WHERE r.cokey=c.cokey) AS resdept, "
+        "c.slope_r, c.drainagecl "
         "FROM legend l INNER JOIN mapunit m ON m.lkey=l.lkey INNER JOIN component c ON c.mukey=m.mukey "
         f"LEFT JOIN cointerp i ON i.cokey=c.cokey AND i.mrulename='{SEPTIC_RULE}' AND i.ruledepth=0 "
         f"WHERE l.areasymbol IN ({syms}) AND c.majcompflag='Yes'")
     best: dict = {}
-    for mukey, muname, comp, pct, hydgrp, rating, resdept in rows:
+    for mukey, muname, comp, pct, hydgrp, rating, resdept, slope_r, drain in rows:
         pct = float(pct or 0)
         if mukey not in best or pct > best[mukey][0]:
-            best[str(mukey)] = (pct, muname, rating, hydgrp, resdept)
+            best[str(mukey)] = (pct, muname, rating, hydgrp, resdept, slope_r, drain)
     return {k: v[1:] for k, v in best.items()}
+
+
+RATING_FIELDS = 6       # (muname, rating, hydgrp, resdept, slope_r, drainagecl)
 
 
 class Grid:
@@ -174,12 +182,18 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     # units run 25 MB as JSON, 254 counties would be six gigabytes of cache
     # for a pull that costs ten seconds, and the survey is re-issued yearly.
     cache = os.path.join(cad_dir, f".soils_{county}.json")
+    ratings = None
     if os.path.exists(cache):
         with open(cache) as fh:
             c = json.load(fh)
         ratings = {k: tuple(v) for k, v in c["ratings"].items()}
         symbols = c["symbols"]
-    else:
+        # A cache from before slope and drainage were pulled is re-pulled,
+        # not padded: the columns cost nothing and a None would read as
+        # "SSURGO has no slope here", which is a different fact.
+        if ratings and len(next(iter(ratings.values()))) != RATING_FIELDS:
+            ratings = None
+    if ratings is None:
         symbols = survey_areas(county)
         if not symbols:
             raise SystemExit(f"no SSURGO survey area named for {county} County")
@@ -197,15 +211,24 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         mukey = grid.lookup(rec["location.lon"], rec["location.lat"])
         if mukey is None:
             for k in ("parcel.soil_mukey", "parcel.soil_unit", "parcel.septic_suitability",
-                      "parcel.hydrologic_group", "parcel.restrictive_depth_cm"):
+                      "parcel.hydrologic_group", "parcel.restrictive_depth_cm",
+                      "parcel.soil_slope_pct", "parcel.drainage_class"):
                 rec.pop(k, None)
             continue
         hit += 1
         rec["parcel.soil_mukey"] = mukey
         r = ratings.get(mukey)
         if r:
-            muname, rating, hydgrp, resdept = r
+            muname, rating, hydgrp, resdept, slope_r, drain = (tuple(r) + (None, None))[:RATING_FIELDS]
             rec["parcel.soil_unit"] = muname
+            if slope_r is not None:
+                rec["parcel.soil_slope_pct"] = float(slope_r)
+            else:
+                rec.pop("parcel.soil_slope_pct", None)
+            if drain:
+                rec["parcel.drainage_class"] = drain
+            else:
+                rec.pop("parcel.drainage_class", None)
             if rating:
                 rec["parcel.septic_suitability"] = rating
                 rated += 1

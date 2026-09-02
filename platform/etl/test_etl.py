@@ -2179,6 +2179,20 @@ check(_sl.highway_line({"parcel.highway_m": 2438.9, "parcel.highway_name": "US 3
 check(set(_sl.site_fields({"parcel.water_ccn": "X", "parcel.gcd": "Y", "parcel.highway_m": None}))
       == {"parcel.water_ccn"},
       "site_fields carries only the intake fields, and only where measured")
+# SSURGO's representative slope stands in for 3DEP where the terrain pass has
+# not sampled — at lower confidence, and labelled as a map-unit figure.
+_sb_meas = _is.score_buildable({"parcel.avg_slope_pct": 1.0})
+_sb_proxy = _is.score_buildable({"parcel.soil_slope_pct": 1.0})
+check(_sb_proxy.value == _sb_meas.value and _sb_proxy.confidence < _sb_meas.confidence
+      and any("SSURGO map-unit slope" in d for d in _sb_proxy.drivers),
+      "a map-unit slope scores like a measured one at lower confidence, and says which it is")
+check(_is.score_buildable({"parcel.avg_slope_pct": 1.0, "parcel.soil_slope_pct": 12.0}).value
+      == _sb_meas.value,
+      "...and never overrides a measured slope")
+check("map-unit slope 3%" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel.soil_slope_pct": 3.0,
+                                             "parcel.drainage_class": "Well drained"})
+      and "well drained" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel.drainage_class": "Well drained"}),
+      "the soil line carries the map-unit slope and drainage class")
 # rail and airports, from facilities_bulk
 check(_sl.rail_line({}) is None, "rail unmeasured says nothing")
 check(_sl.rail_line({"parcel.in_military": "NONE"}) == "no active rail line within 25 mi",

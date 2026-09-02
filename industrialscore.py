@@ -267,12 +267,20 @@ def score_buildable(rec: dict) -> SubScore:
     slope = _num(rec.get("parcel.avg_slope_pct"))
     hyd = rec.get("parcel.hydrologic_group")
     depth = _num(rec.get("parcel.restrictive_depth_cm"))
-    if sfha is None and slope is None and hyd is None and depth is None:
+    # SSURGO's representative slope for the map unit is a proxy where 3DEP
+    # has not sampled the parcel: statewide, free, and the resolution of a
+    # soil survey polygon rather than the tract. Used at lower confidence.
+    soil_slope = _num(rec.get("parcel.soil_slope_pct"))
+    if sfha is None and slope is None and hyd is None and depth is None and soil_slope is None:
         return SubScore("buildable", None,
                         penalties=["no terrain, flood or soil pass here"],
                         confidence=0.4)
     drivers, pens = [], []
     s, conf = 55.0, 1.0
+    proxy = ""
+    if slope is None and soil_slope is not None:
+        slope, proxy = soil_slope, " (SSURGO map-unit slope, not a survey)"
+        conf = attenuate(conf, 0.85)
     if sfha is not None:
         if sfha <= 0.02:
             s += 15.0
@@ -288,15 +296,15 @@ def score_buildable(rec: dict) -> SubScore:
     if slope is not None:
         if slope <= 2:
             s += 25.0
-            drivers.append(f"{slope:.1f}% slope — pad-ready grade")
+            drivers.append(f"{slope:.1f}% slope — pad-ready grade{proxy}")
         elif slope <= 5:
             s += 12.0
-            drivers.append(f"{slope:.1f}% slope — workable")
+            drivers.append(f"{slope:.1f}% slope — workable{proxy}")
         elif slope <= 8:
-            drivers.append(f"{slope:.1f}% slope — terracing")
+            drivers.append(f"{slope:.1f}% slope — terracing{proxy}")
         else:
             s -= 25.0
-            pens.append(f"{slope:.1f}% slope — earthwork dominates the pad budget")
+            pens.append(f"{slope:.1f}% slope — earthwork dominates the pad budget{proxy}")
     else:
         conf = attenuate(conf, 0.8)
     if hyd:

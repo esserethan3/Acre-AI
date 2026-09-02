@@ -133,6 +133,10 @@ def run_pass(county: str, p: str, log) -> tuple[bool, str]:
     last = (lines[-1] if lines else "").strip()[:200]
     if not ok:
         bad = [ln for ln in lines if FAIL_RE.search(ln)]
+        # A traceback's matching line is just "Traceback (most recent call
+        # last):"; the exception itself is the last line printed.
+        if any("Traceback" in b for b in bad) and lines:
+            bad.append(lines[-1].strip())
         last = ("; ".join(bad[-2:]) or last)[:300]
     dt = time.time() - t0
     stamp = datetime.now().strftime("%H:%M")

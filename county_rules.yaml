@@ -22182,6 +22182,125 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# REFUGIO COUNTY (FIPS 48391) — FIVE acres with a private well and OSSF,
+# THREE acres with a public groundwater system and OSSF (Order 2019-O-01).
+# ---------------------------------------------------------------------------
+- fips: "48391"
+  name: Refugio
+  trerc_region: 26
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Austwell, Bayside, Refugio, Woodsboro]
+
+  # Order 2019-O-01, Refugio County, Texas, Subdivision Regulations, adopted
+  # by the Commissioners' Court 2019-01-08 (57-page scan OCR'd at 110 dpi);
+  # Refugio County OSSF Application Packet with checklist.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/8757/2019/Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            General Platting Requirements, lot table ("The following
+            information on lots is required in order to meet the
+            requirements of the Texas Commission on Environmental
+            Quality"): "1. When a private water well and an approved
+            on-site sewage facility is used, the tract size shall be a
+            minimum of five (5) acres to lessen the accidental
+            contamination of adjacent water wells." The same section
+            incorporates the TWDB Model Subdivision Rules "unless the
+            General Platting Requirements exceed the requirements of the
+            Model Subdivision Rules, in which case the more stringent rule
+            shall apply" — and five acres exceeds them. Subdivisions on
+            private wells must also file Water Availability data from one
+            test-and-monitor well pair per 100 acres unless every lot is
+            ten acres or more. The county is the OSSF authorized agent for
+            the entire county (OARS); its order is not posted.
+
+            Gross: "tract size shall be a minimum of five (5) acres" with
+            no net or usable term.
+
+            Archived: sources/refugio/subdivision-regulations-order-2019-o-01-adopted-2019-01-08-scan.pdf
+            sha256 bc4fadd3e85cf4fed4557d1c7d560ef688fd141b510f3f0efed01523bd945702
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 3.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://newtools.cira.state.tx.us/upload/page/8757/2019/Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Same table, item 2: "When a TCEQ approved public ground water
+            supply system and an approved on-site sewage facility is used,
+            the lot or tract size shall be a minimum of three (3) acres in
+            size, to limit the possible accidental contamination of public
+            water supplies." Item 3 (connection to an existing public water
+            system under a retail-utility agreement) carries no acre of its
+            own, and the half-acre / one-acre pair in the wastewater
+            section applies only where the developer provides "an organized
+            wastewater collection and treatment system" — not OSSF. A
+            surface-water utility with OSSF lots is therefore the one
+            combination the table does not name; three acres is applied to
+            every public-water OSSF lot here and the gap is recorded below.
+
+            Archived: sources/refugio/ossf-application-packet-with-checklist.pdf
+            sha256 fed8b54581db892f2ff7765155e1238314cc13ba2b12ff91a133c178f1e41bf8
+
+  platting:
+    regulations_url: "https://www.co.refugio.tx.us/page/refugio.Regulations"
+    document_title: "Order 2019-O-01, Refugio County Subdivision Regulations (adopted 2019-01-08); Refugio County OSSF Application Packet; Requirements for Manufactured Home Rental Communities (2019)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and E, 232.0015, 232.0031, 232.101; Tex. Water Code 16.343; 31 TAC ch. 364; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE SAN SABA/REFUGIO ENGINEERING TEMPLATE. Exemptions restate
+        232.0015 and add local ones: intra-family transfers, boundary-line
+        transactions, court-ordered partitions, partitions between spouses,
+        partners and joint tenants, "Tracts over ten (10) acres in size
+        regardless of number of tracts created", right-of-way or easement
+        transfers, political-subdivision floodplain lots sold to
+        adjoiners, and devises within the third degree. Preliminary and
+        final plats show acreage of every lot to two decimals; the
+        preliminary plat may be simplified for parent tracts over 320
+        acres, and plats with every lot at or over ten acres may be
+        approved on a lighter track.
+      - >
+        WATER AVAILABILITY IS A PLAT EXHIBIT. Subdivisions on private wells
+        file geologic maps, test and monitor wells (one pair per 100
+        acres), and a qualified expert's report, reviewed by a county
+        expert at the developer's cost; the exemption is "Subdivision of
+        property in which all lots are 10 acres or greater." Refugio
+        Groundwater Conservation District covers 7,191 of 7,212 parcels and
+        its rules were not read; a district tract-size term would bind only
+        above the county's five acres.
+      - >
+        Permits: Refugio County, 808 Commerce St. Rm. 104; the packet asks
+        for lot size in acres and a plat date, and the Requirements for
+        Manufactured Home Rental Communities (2019) sit on the same page
+        unread.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "Lot table item 2 names 'public ground water supply system'; a surface-water CCN with OSSF lots is not named — three acres is applied to all public-water OSSF lots and may overstate that combination"
+      - "County OSSF order (authorized agent, entire county) not posted; it cannot lower the county figures"
+      - "Refugio GCD rules unread (99.7% of parcels)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

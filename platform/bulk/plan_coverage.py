@@ -23,7 +23,7 @@ LABEL = {"highway": "state highway / interstate distance", "roads": "nearest map
          "city": "city limits / ETJ, nearest 50k+ city", "designations": "Opportunity Zone, nonattainment, electric utility",
          "zoning": "city zoning (where published)", "schools": "school district + TEA rating",
          "projects": "funded TxDOT project", "growth": "county growth, tract jobs",
-         "facilities": "rail, airport, military", "services": "hospital, fire station, school, cemetery", "environment": "TCEQ registries",
+         "facilities": "rail, airport, military", "services": "hospital, fire station, school, cemetery, dam", "environment": "TCEQ registries",
          "wells": "TWDB drillers' reports", "grid": "transmission and substations",
          "soil": "SSURGO map unit, septic, slope", "geology": "Geologic Atlas formation, lithology, faults",
          "pipelines": "RRC pipelines, gas line, disposal wells",

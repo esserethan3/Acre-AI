@@ -122,6 +122,13 @@ def services_line(r: dict) -> str | None:
     if cm is not None:
         bits.append(f"{r.get('parcel.cemetery') or 'a cemetery'} {cm:,.0f} m — the public has a right of "
                     "access to a cemetery across private land (Health & Safety Code 711.041)")
+    dm = _num(r.get("parcel.dam_m"))
+    if dm is not None:
+        haz = r.get("parcel.dam_hazard")
+        af = _num(r.get("parcel.dam_storage_af"))
+        inner = ", ".join(x for x in ((f"{haz.lower()} hazard" if haz else ""), (f"{af:,.0f} ac-ft" if af else "")) if x)
+        bits.append(f"{r.get('parcel.dam') or 'a dam'}" + (f" ({inner})" if inner else "") + f" {_dist(dm)} — NID; "
+                    "the hazard class is about what is downstream, not the dam's condition")
     return " · ".join(bits) + " — USGS structures points, straight-line miles, not drive time"
 
 
@@ -594,6 +601,7 @@ SITE_FIELDS = (
     "parcel.landcover", "parcel.landcover_mix", "parcel.developed_pct", "parcel.tree_pct",
     "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
     "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",
+    "parcel.dam", "parcel.dam_m", "parcel.dam_hazard", "parcel.dam_storage_af",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",

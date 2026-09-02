@@ -16,6 +16,10 @@ parcel, straight-line metres to:
                                                 has a right of reasonable access
                                                 to a cemetery across private land
                                                 (Health & Safety Code 711.041)
+    parcel.dam / parcel.dam_m                   a National Inventory of Dams dam
+    parcel.dam_hazard / parcel.dam_storage_af   within DAM_M, with its hazard class
+                                                (what is downstream, not its
+                                                condition) and NID storage
 Straight-line miles are not drive time or a response time, and a point on a
 compiled list is not a verified emergency room — the sentence says so.
 """
@@ -29,21 +33,25 @@ from environment_bulk import Points                                # noqa: E402
 from build_facilities import FACILITIES                            # noqa: E402
 
 MI = 1609.344
-HOSPITAL_FAR_M, FIRE_FAR_M, SCHOOL_FAR_M, CEMETERY_M = 100 * MI, 50 * MI, 50 * MI, 500.0
-RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M}
-KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery"}
-FIELDS = tuple(f"parcel.{k}{s}" for k in KEY.values() for s in ("", "_m"))
+HOSPITAL_FAR_M, FIRE_FAR_M, SCHOOL_FAR_M, CEMETERY_M, DAM_M = 100 * MI, 50 * MI, 50 * MI, 500.0, 2000.0
+RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M, "dam": DAM_M}
+KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery", "dam": "dam"}
+EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storage_af"}}   # props carried beside the name
+FIELDS = (tuple(f"parcel.{k}{s}" for k in KEY.values() for s in ("", "_m"))
+          + tuple(v for ex in EXTRA.values() for v in ex.values()))
+LAYERS = ("structures.geojson", "dams.geojson")
 
 
 def load_points() -> dict:
-    p = os.path.join(FACILITIES, "structures.geojson")
-    if not os.path.exists(p):
-        raise SystemExit(f"{p} missing — run build_structures.py first")
-    with open(p, encoding="utf-8") as fh:
-        feats = json.load(fh).get("features", [])
+    """{KIND: [point features]} from the structures and dams layers."""
     by_kind: dict = {}
-    for f in feats:
-        by_kind.setdefault((f.get("properties") or {}).get("KIND"), []).append(f)
+    for name in LAYERS:
+        p = os.path.join(FACILITIES, name)
+        if not os.path.exists(p):
+            raise SystemExit(f"{p} missing — run build_{'structures' if name.startswith('structures') else 'dams'}.py first")
+        with open(p, encoding="utf-8") as fh:
+            for f in json.load(fh).get("features", []):
+                by_kind.setdefault((f.get("properties") or {}).get("KIND"), []).append(f)
     return by_kind
 
 
@@ -79,6 +87,9 @@ def run(path: str, points: dict, dry: bool = False) -> dict:
             d, props, _cnt = h
             rec[f"parcel.{key}_m"] = round(d, 1)
             rec[f"parcel.{key}"] = props.get("NAME") or (f"unnamed {kind}" if kind != "fire" else "fire/EMS station")
+            for prop, field in EXTRA.get(kind, {}).items():
+                if props.get(prop) is not None:
+                    rec[field] = props[prop]
             n[kind] += 1
             med.setdefault(kind, []).append(d)
     if not dry:
@@ -111,7 +122,8 @@ def main() -> None:
         s, m = r["stamped"], r["median_m"]
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  hospital {s['hospital']:9,d} (median {m.get('hospital', 0) / MI:5.1f} mi)  "
               f"fire {s['fire']:9,d} ({m.get('fire', 0) / MI:4.1f} mi)  school {s['school']:9,d} ({m.get('school', 0) / MI:4.1f} mi)  "
-              f"cemetery within 500 m {s['cemetery']:7,d}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
+              f"cemetery within 500 m {s['cemetery']:7,d}  dam within 2 km {s['dam']:7,d}  "
+              f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 
 if __name__ == "__main__":

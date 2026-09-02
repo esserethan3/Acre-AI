@@ -23963,6 +23963,116 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# McCULLOCH COUNTY (FIPS 48307) — FIVE acres with a private well and OSSF,
+# THREE acres with a public groundwater system and OSSF (the San Saba /
+# Refugio template, adopted after the 2017-05-08 hearing).
+# ---------------------------------------------------------------------------
+- fips: "48307"
+  name: McCulloch
+  trerc_region: 7
+  primary_aquifers: ["Edwards-Trinity"]   # 1,516 of 9,549 parcels; Hickory UWCD No. 1 covers 8,111
+  etj_cities: [Brady, Melvin]
+
+  # McCulloch County Subdivision Regulations (54-page scan OCR'd at 110 dpi;
+  # undated, posted with the Public Notice of Hearing of 2017-05-08 on
+  # "adoption of subdivision regulations in unincorporated areas" and a
+  # Takings Impact Assessment).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.mcculloch.tx.us/upload/page/0670/docs/Subdivision%20Regulations/Subdivision%20Regulations%20B.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Design Standards, Lots: "The following information on lots is
+            required in order to meet the requirements of the Texas
+            Commission on Environmental Quality ... 1. When a private water
+            well and an approved on-site sewage facility is used, the tract
+            size shall be a minimum of five (5) acres to lessen the
+            accidental contamination of adjacent water wells." Word for
+            word the San Saba (2007 and 2022) and Refugio (2019) clause —
+            the same engineering template, here adopted after the
+            Commissioners Court's 2017-05-08 hearing. Water Availability
+            Regulations require one test-and-monitor well pair per 100
+            acres for well-served subdivisions unless every lot is ten
+            acres or more, and a Certificate of On-Site Sewage Facility
+            Inspector (Appendix H) goes on the plat. OARS: "MCCULLOCH
+            COUNTY AUTHORIZED AGENT entire County except City of Brady and
+            Town of Melvin" (Brady is its own agent); the county order is
+            not posted and cannot lower the county's five acres.
+
+            Gross: "tract size shall be a minimum of five (5) acres" with
+            no net or usable term.
+
+            Archived: sources/mcculloch/subdivision-regulations-2017-scan.pdf
+            sha256 57634ca2cf72719f57d6d6872003b448f59077846eb7978d239741226833746c
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 3.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.mcculloch.tx.us/upload/page/0670/docs/Subdivision%20Regulations/Subdivision%20Regulations%20B.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Same clause, item 2: "When a TCEQ approved public ground water
+            supply system and an approved on-site sewage facility is used,
+            the lot or tract size shall be a minimum of three (3) acres in
+            size, to limit the possible accidental contamination of public
+            water supplies." Item 3 (connection to an existing public water
+            system under a thirty-year retail-utility agreement) carries no
+            acre, and the half-acre / one-acre pair applies only with "an
+            organized wastewater collection and treatment system"; as in
+            San Saba and Refugio a surface-water utility with OSSF lots is
+            unnamed and takes three acres here.
+
+            Archived: sources/mcculloch/notice-of-hearing-on-subdivision-regulations-2017-05-08.pdf
+            sha256 f9ca8fcefeb796fd7e670e2e0824ffdfce878aab10c4211bec42c3c643c64137
+
+  platting:
+    regulations_url: "https://www.co.mcculloch.tx.us/page/mcculloch.SubdivisionRegulations"
+    document_title: "McCulloch County Subdivision Regulations (adopted after the 2017-05-08 hearing); Public Notice of Hearing (2017-05-08); Takings Impact Assessment"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and E, 232.0015, 232.0031; Tex. Gov't Code ch. 2007; Tex. Water Code ch. 16, ch. 35; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE SAN SABA TEMPLATE, THIRD COPY. Excluded transactions: intra-
+        family transfers, boundary-line transactions, court-ordered and
+        co-owner partitions, "Tracts over ten (10) acres in size regardless
+        of number of tracts created", right-of-way transfers, political-
+        subdivision floodplain lots sold to adjoiners. Preliminary plats
+        for parent tracts over 320 acres may be drawn at a coarser scale;
+        plats with every lot at or over ten acres take a lighter approval
+        track; lot acreage is shown to two decimals. The regulations cite
+        Water Code chapters 16 and 35 for the water-availability rules.
+      - >
+        Hickory Underground Water Conservation District No. 1 covers 8,111
+        of 9,549 parcels (1,436 in no district) and was not read; a
+        district tract-size term would bind only above the county's five
+        acres. The hearing notice was issued with a Takings Impact
+        Assessment under Government Code 2007.043.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "Adoption date not on the posted scan; the 2017-05-08 hearing notice is the only date and the instrument is treated as adopted then"
+      - "Lot clause names 'public ground water supply system'; a surface-water CCN with OSSF lots is unnamed and takes three acres here"
+      - "County OSSF order (authorized agent except Brady and Melvin) not posted; Hickory UWCD rules unread"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

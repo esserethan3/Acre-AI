@@ -18839,6 +18839,181 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Rains County — one acre of "effective useable surface area free of
+# impingements" for a lot on septic, set by the OSSF order and the 2020
+# Subdivision Regulations, and one and a half acres on a private well by the
+# county's own 2023 permit instruction sheet. Three county documents, two
+# figures; the sheet the permit counter hands out is the operative one.
+- fips: "48379"
+  name: Rains
+  trerc_region: 18
+  primary_aquifers: ["Carrizo"]
+  etj_cities: [Emory, Point, East Tawakoni, "Alba (partial)"]
+
+  # Rains County Subdivision Regulations approved by Commissioners Court
+  # 2020-05-28 (46-page scan, OCR'd); Rains County OSSF Order, "More Stringent
+  # Requirements" excerpt (1 page, text); "How to Obtain a Rains County Permit
+  # for an On-Site Sewage System" application packet revised 2023-09 (12 pp,
+  # text); RV Rental Community Regulations approved 2024-07 (19-page scan);
+  # Subdivision Regulations Amendment 2025-04-03 (flag lots).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_ossf
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.co.rains.tx.us/upload/page/2876/OSSF%20Application%20Revised%202023.pdf"
+          as_of: "2026-09-02"
+          note: >
+            The county's permit instruction sheet, "HOW TO OBTAIN A RAINS
+            COUNTY PERMIT FOR AN ON-SITE SEWAGE SYSTEM" (Environmental
+            Enforcement, 189 E. North St., Emory; packet revised September
+            2023): "Minimum lot size: One Acre, (1) if served by Public water
+            supply OR 1 1/2 ACRES IF SERVED BY INDIVIDUAL WELL WATER SUPPLY;
+            effective usable space, free of impingements. Contact Rains County
+            Environmental Office concerning lots that do not meet above
+            criteria."
+
+            Half again the 30 TAC 285.4(a)(1)(B) acre — Waller's and
+            Washington's 1.5 — and the figure the Designated Representative
+            applies at the counter. THE TWO OLDER INSTRUMENTS SAY ONE ACRE.
+            The OSSF Order's "More Stringent Requirements" (served as a
+            one-page excerpt): "C. All subdivisions of single-family dwellings
+            platted or created after the effective date of this Order using
+            individual OSSFs for sewage disposal shall have lots of at least
+            one (1) acre." The 2020 Subdivision Regulations, Chapter IX
+            Section 1: "Where each lot maintains an individual water supply
+            well and OSSF system, each lot should contain not less than 1 acre
+            of effective useable surface area free of impingements."
+
+            The 1.5 is encoded because it is the county's current published
+            statement of what it will permit, the excerpt carries no date, and
+            a buyer screened at one acre would be refused at the counter. The
+            source is an agency instruction rather than an adopted order, and
+            that is what the source_type says; the order text that raised the
+            well figure from one acre to one and a half has not been found,
+            and is the entry's open question.
+
+            MEASURED AS USEABLE AREA, BY EVERY ONE OF THE THREE DOCUMENTS: the
+            sheet's "effective usable space, free of impingements", the
+            regulations' "effective useable surface area free of
+            impingements", and the regulations' review rule — "if ground
+            surface features or topographies limit a lot's suitable area for
+            an OSSF system smaller than the minimum lot size, then the
+            replacement OSSF area on impacted lots needs to be addressed."
+            "Impingements" is not defined; the exclusions are whatever the
+            site evaluation finds, which is the cross-referenced usable
+            basis.
+
+            Archived: sources/rains/ossf-permit-application-revised-2023.pdf
+            sha256 e819fb7e86b55bfb9eb74a6acb30d4548eac34d8218a259ad710b47376b77683
+            and sources/rains/ossf-order-more-stringent-requirements-excerpt.pdf
+            sha256 c28f0c9c5be45f14332f5946d79a7ac6fbe7cb8edb7d5e2bd0baec09c62d1fc9
+            and sources/rains/subdivision-regulations-approved-2020-05-28-scan.pdf
+            sha256 34488da6b5a7bdb2a49e51fe81ee4eef5e82246fd377e80b2397ca92230ee1f4
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_useable_for_ossf
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.rains.tx.us/upload/page/2876/MORE%20STRINGENT%20REQUIREMENTS.pdf"
+          as_of: "2026-09-02"
+          note: >
+            OSSF Order, More Stringent Requirements, C: "All subdivisions of
+            single-family dwellings platted or created after the effective
+            date of this Order using individual OSSFs for sewage disposal
+            shall have lots of at least one (1) acre" — no water-source line,
+            so the acre reaches a lot on public water. The 2023 instruction
+            sheet agrees: "One Acre, (1) if served by Public water supply".
+            Double the 285.4(a)(1)(A) half-acre.
+
+            The 2020 Subdivision Regulations are the one document below it:
+            "The proposed subdivisions of single-family residences served by
+            a public water supply but utilizing OSSF for sewage disposal
+            should provide for individual lots having surface areas of at
+            least .7 acre of effective useable surface area free of
+            impingements." Seven-tenths, written as "should", is a plat-review
+            figure that the order's "shall have lots of at least one (1)
+            acre" overrides at the permit; it is recorded here so that a plat
+            drawn to the regulations is not mistaken for a permittable one.
+
+  platting:
+    regulations_url: "https://www.co.rains.tx.us/page/rains.PermitsandRegulations"
+    document_title: "Rains County Subdivision Regulations (approved by Commissioners Court 2020-05-28; Amendment 2025-04-03 on flag lots); Rains County OSSF Order, More Stringent Requirements; OSSF permit application and instruction sheet (revised 2023); Recreational Vehicle Rental Communities Regulations (approved 2024-07)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366, 366.031; 30 TAC ch. 285, 285.10, 285.71"
+    notes:
+      - >
+        THE REST OF THE ORDER EXCERPT: (A) "an application, permit, and
+        inspection for construction, alteration, extension, or repair to
+        OSSFs, regardless of the size of the tract of land" — the
+        twenty-fifth county here to abolish the ten-acre exemption; (B)
+        licensed installers only, "no homeowner installations unless the
+        homeowner is also a licensed Installer"; (D) every habitable structure
+        connected to sewer or an approved OSSF; the $10 TCEQ fee; appeals to
+        Commissioners Court; the 285.71 enforcement plan. The excerpt has no
+        adoption date, no signature page and no TCEQ approval bound in; the
+        full order is not on the site.
+      - >
+        THE 2020 REGULATIONS' PLAT REVIEW ON SEPTIC. Chapter IX, Section 1
+        requires, for any OSSF subdivision, "An overall Site Suitability
+        Summary that provides individual lot sizes and any existing water
+        well locations", a 7.5-minute topographic map with the subdivision
+        imposed, surface drainage, and — the sentence that makes the usable
+        acre a review standard — "Areas for replacement OSSF systems are
+        generally considered adequate when minimum lot sizes, as required by
+        Rains County Subdivision Regulations are provided. However, if ground
+        surface features or topographies limit a lot's suitable area for an
+        OSSF system smaller than the minimum lot size, then the replacement
+        OSSF area on impacted lots needs to be addressed." The definitions
+        carve agriculture and ten-acre tracts out of "subdivision" ("does not
+        include the division of land for agricultural purposes or in parcels
+        or tracts of ten (10) or more acres and not involving any new
+        streets, alley or easements of access") and split "Subdivision -
+        Rural" (outside every ETJ) from "Subdivision - Urban" (inside one).
+        Chapter IV opens with a Concept Plan to the Precinct Commissioner and
+        County Judge naming the water source, "including a letter of
+        commitment for water service", and the sewage method. Cul-de-sacs:
+        40-ft paved radius, 60-ft right-of-way. Plat fees: $995 plus $15 per
+        lot. The 2025 amendment: "Regarding flag lots, each lot shall have a
+        minimum of 60 feet of road frontage."
+      - >
+        RV RENTAL COMMUNITIES GET THEIR OWN FLOOR. The 2024 regulations for
+        "Camper trailers; motor homes; pickup-coaches, and travel trailers
+        Recreational Vehicle Rental Communities", Section 7.07: "Temporary
+        Rental Community and RV Park (TRC/RVP) developments shall not be
+        allowed on any tract of land less than 5 acres in size. The maximum
+        number of unit/RV spaces are (8) eight per acre. Flag lots are not
+        allowed." Section 3.02 routes their septic through the county OSSF
+        permit; 3.04 reminds that disturbing more than an acre needs a TCEQ
+        construction stormwater permit. No groundwater district covers the
+        county (12,018 of 12,020 parcels in none).
+
+        Archived: sources/rains/rv-rental-community-regulations-2024-07-scan.pdf
+        sha256 c67c49bc8053f60c448ff0c49efd8e257edb7c6213456ae194091662750febbb
+        and sources/rains/subdivision-regulations-amendment-2025-04-03.pdf
+        sha256 84039e708644c9e9e4c8fb83f2e17b5ed3241aaa6c8831e11a7b3ced1dde4542
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "The order text that sets 1.5 acres on a private well has not been found; the county's 2023 permit instruction sheet states it, the undated order excerpt and the 2020 regulations state one acre. Whether an order amendment after 2020 raised the well figure is the one question that would settle the well row's source"
+      - "The full OSSF order with adoption date, signatures and TCEQ approval is not published; only the More Stringent Requirements page is"
+      - "'Impingements' is undefined in every county document; the usable acre's exclusions are whatever the site evaluation identifies"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

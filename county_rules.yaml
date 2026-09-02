@@ -20531,6 +20531,140 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Stephens County — one acre on a well, half an acre on public water, a quarter
+# acre with public sewer, all measured exclusive of easements and road rights-
+# of-way, from Subdivision Rules adopted 2026-07-27 — five weeks old. The OSSF
+# agent for the county is the Brazos River Authority, whose Possum Kingdom
+# rules were read earlier and carry no acreage. No groundwater district.
+- fips: "48429"
+  name: Stephens
+  trerc_region: 11
+  primary_aquifers: []
+  etj_cities: [Breckenridge]
+
+  # Stephens County Subdivision Rules and Regulations, adopted by the
+  # Commissioners Court 2026-07-27 (36-page scan, OCR'd; Section 7.02 re-read
+  # at 220 dpi); TCEQ authorized-agent register (Brazos River Authority);
+  # Brazos River Authority OSSF rules as read 2026-09-01 for Palo Pinto,
+  # Jack and Young.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.stephens.tx.us/upload/page/2578/docs/Stephens%20County%20TX%20Subdivision%20Rules%20and%20Regulations%20Approved%207.27.2026.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Rules and Regulations Section 7.02, "Minimum Lot
+            Size": "Minimum Lot size depends on how water and wastewater
+            service will be provided:
+
+              Private well                         On-site septic (OSSF)    1 acre
+              Public or community water system     On-site septic (OSSF)    1/2 acre
+              Public or community water system     Public or community
+                                                   wastewater               1/4 acre
+
+            All minimum Lot size requirements are EXCLUSIVE OF EASEMENTS AND
+            ROAD RIGHTS-OF-WAY. The County may require larger Lots where soil
+            conditions, slope, drainage, or proximity to a watercourse or
+            floodplain so require, based on a written recommendation from a
+            licensed soil evaluator or the TCEQ-authorized agent with
+            jurisdiction over the area."
+
+            The 30 TAC 285.4(a)(1) figures adopted as county plat rules —
+            with two things the state rule does not have. First, the
+            measurement: net of easements and road rights-of-way, so a
+            one-acre lot must hold a full acre after the utility strip and
+            the road dedication are subtracted. Second, an upward ratchet on
+            recommendation: the County "may require larger Lots" on the word
+            of a soil evaluator or "the TCEQ-authorized agent with
+            jurisdiction over the area" — which in Stephens County is the
+            Brazos River Authority, not the county. Section 4.03 makes the
+            acre a plat-track line as well: a Standard Plat (full
+            engineering) is required for "Any division where any Lot relies
+            on an OSSF and any Lot is less than one (1) acre in size", so a
+            well-and-septic subdivision at the minimum acre takes the simpler
+            track only if every lot holds the acre.
+
+            Adopted 2026-07-27 — the newest county instrument in this file,
+            ahead of Franklin's 2026-04-16 order approval and Washington's
+            2026-03-31 regulations.
+
+            Archived: sources/stephens/subdivision-rules-and-regulations-adopted-2026-07-27-scan.pdf
+            sha256 1afc46c48bd9ef8d7ae75fc2bfb5f6880e5042c63350cf1db0e63f18c2ec01ce
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.stephens.tx.us/upload/page/2578/docs/Stephens%20County%20TX%20Subdivision%20Rules%20and%20Regulations%20Approved%207.27.2026.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 7.02's second row: "Public or community water system —
+            On-site septic (OSSF) — 1/2 acre", exclusive of easements and
+            road rights-of-way. The 285.4(a)(1)(A) half-acre, net. The third
+            row — a quarter acre with public water and public wastewater — is
+            recorded here because it shows the table is a service ladder,
+            not a septic rule: the county sets lot minimums for every
+            service combination, and the quarter-acre never meets an OSSF.
+
+  platting:
+    regulations_url: "https://www.co.stephens.tx.us/page/stephens.Commissioners.Court"
+    document_title: "Stephens County Subdivision Rules and Regulations (adopted by the Commissioners Court 2026-07-27); TCEQ OSSF authorized-agent register (Brazos River Authority); Brazos River Authority OSSF rules (read 2026-09-01)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.001, 232.0015, 232.008, 232.009, 232.011, 232.101(b), 232.901; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE OSSF AGENT IS THE BRAZOS RIVER AUTHORITY. The TCEQ register's
+        Stephens line reads "BRAZOS RIVER AUTHORITY AUTHORIZED AGENT
+        BILLING", and the BRA rules read 2026-09-01 for Possum Kingdom (Palo
+        Pinto, Jack, Young) carry permit, design and maintenance terms but
+        no acreage; the county's 7.02 table is therefore the only local lot
+        figure, and 7.02's "TCEQ-authorized agent with jurisdiction over the
+        area" is the BRA. Whether the BRA's Stephens designation is
+        county-wide or a Hubbard Creek / Possum Kingdom shoreline band is
+        not stated in the register line and is flagged below; in either
+        case the BRA order sets no lot size. No groundwater district covers
+        the county (all 10,274 parcels in none) and the parcel layer maps no
+        major aquifer beneath it.
+      - >
+        WHAT ELSE THE 2026 RULES DO. Section 3.02's exceptions — family
+        transfers within the third degree, "All Lots created by the
+        division are more than ten (10) acres in area, and no part of the
+        tract is laid out for public use", Veterans' Land Board sales — with
+        a loss-of-exception clause: the exception ends "if a Public Use
+        Dedication is later proposed, if a Lot less than ten (10) acres is
+        created from a tract that previously qualified under Section
+        3.02(C), or if a family transferee under Section 3.02(B) sells or
+        transfers the Lot to a non-family member." Section 1.05 recites the
+        232.101(b) limits the county may not cross (no use, bulk, height,
+        floor-area or units-per-acre regulation) — the lot minimum is
+        framed as a subdivision standard, not a density rule. Plat types
+        under 232.008, 232.009 and 232.011; fees under 232.901 limited to
+        actual review cost; a 75-percent-owner vacation procedure; and
+        7.03's frontage: "Every Lot shall have direct frontage on a public
+        road or... an approved private road."
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "The geographic scope of the Brazos River Authority's Stephens County OSSF designation (county-wide or a reservoir band) is not stated in the register line; the BRA order sets no acreage either way"
+      - "The rules are five weeks old and read from a scan; the 7.02 fractions were confirmed at 220 dpi, the exhibits (fee schedule, plat checklists) were not transcribed"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

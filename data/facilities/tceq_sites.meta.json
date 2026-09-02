@@ -1,0 +1,29 @@
+{
+ "source": "TCEQ ArcGIS REST services (gisweb.tceq.texas.gov): Outfalls, REM Superfund, Brownfield, IHW, Regulated Facilities (MSW), Landfills, DryCleaner, GW contamination cases (2023), PST",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/",
+ "layers": {
+  "outfall": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Outfalls/Outfalls/MapServer/0",
+  "superfund": "https://gisweb.tceq.texas.gov/arcgis/rest/services/REM/SuperfundPoints/MapServer/0",
+  "brownfield": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/Brownfield/MapServer/0",
+  "ihw": "https://gisweb.tceq.texas.gov/arcgis/rest/services/IHW/IHW_PRD/MapServer/0",
+  "msw": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Regulated_Facilities_Viewer/Regulated_Facilities_Viewer/MapServer/2",
+  "landfill": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/Landfills/MapServer/0",
+  "drycleaner": "https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/DryCleaner/MapServer/0",
+  "gw_contam": "https://gisweb.tceq.texas.gov/arcgis/rest/services/GW/GW_Contam_Viewer_PRD/MapServer/23",
+  "pst": "https://gisweb.tceq.texas.gov/arcgis/rest/services/PST/PSTViewer/MapServer/0"
+ },
+ "counts": {
+  "outfall": 4625,
+  "superfund": 168,
+  "brownfield": 213,
+  "ihw": 192,
+  "msw": 191,
+  "landfill": 193,
+  "drycleaner": 389,
+  "gw_contam": 2870,
+  "pst": 19405
+ },
+ "note": "Registry presence is not contamination and absence is not a clean site; several layers locate a facility at its address or a map digitisation (ACC_M carries the source's horizontal accuracy where given). A permitted wastewater outfall nearby is a plant, not a sewer tap. environment_bulk stamps distances; a Phase I ESA is the answer.",
+ "retrieved": "2026-09-02",
+ "features": 28246
+}

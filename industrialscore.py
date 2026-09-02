@@ -321,6 +321,18 @@ def score_buildable(rec: dict) -> SubScore:
     if depth is not None and depth < 50:
         s -= 8.0
         pens.append(f"restrictive layer at {depth:,.0f} cm — shallow rock or hardpan")
+    # TCEQ registries, from environment_bulk. A listed site next door is a
+    # Phase I before a pad, not a verdict; absence is not a clean site.
+    env_m = _num(rec.get("parcel.env_site_m"))
+    if env_m is not None and env_m <= 500:
+        s -= 15.0
+        pens.append(f"listed {rec.get('parcel.env_site_kind') or 'TCEQ'} site {env_m:,.0f} m away "
+                    f"— Phase I before a pad")
+    elif env_m is not None and rec.get("parcel.env_site_kind") == "superfund" and env_m <= 2000:
+        s -= 5.0
+        pens.append(f"Superfund site {env_m / 1000:,.1f} km away")
+    elif rec.get("parcel.env_checked_m") is None:
+        conf = attenuate(conf, 0.9)
     conf = attenuate(conf, 0.85)
     return SubScore("buildable", clamp(s), drivers, pens, conf)
 
@@ -485,8 +497,15 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                 else "unmeasured — facilities pass not run here")
     not_measured = (["rail"] if rail is None and rec.get("parcel.in_military") is None
                     else ["rail spur and switch agreement"])
-    not_measured += ["hosting capacity / spare bay", "utility capacity at the fence",
-                     "zoning", "title, easements, environmental condition"]
+    not_measured += ["hosting capacity / spare bay", "utility capacity at the fence", "zoning",
+                     "title, easements",
+                     ("Phase I environmental assessment" if rec.get("parcel.env_checked_m") is not None
+                      else "environmental condition")]
+    env_m = _num(rec.get("parcel.env_site_m"))
+    env_row = (f"{rec.get('parcel.env_site_kind') or 'listed'} site {env_m / MI:,.1f} mi — TCEQ registry, "
+               f"not a Phase I" if env_m is not None else
+               "no listed remediation, waste or contamination site within 10 km — not a Phase I"
+               if rec.get("parcel.env_checked_m") is not None else "unmeasured — environment pass not run here")
     return {
         "development_score": sc.get("score"),
         "band": sc.get("band"),
@@ -506,6 +525,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                            + (f" · interstate {ih / MI:,.1f} mi" if ih is not None else "")),
         "flood_risk": flood_risk(rec),
         "rail": rail_row,
+        "environment": env_row,
         "estimated_acquisition": (
             {"value": round(lv), "basis": "CAD assessed land value — not asking, not market"}
             if lv else {"value": round(mkt), "basis": "CAD market value — not asking"}

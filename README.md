@@ -143,9 +143,12 @@ honest too:
   the gate now reports UNKNOWN and carries the last reading with its age, so
   Hays parcels are evaluated rather than excluded on a fact nobody has confirmed
   in over a month.
-- **The bulk pass scores from stored attributes only**, so flood, slope, and
-  mineral status are unknown for most parcels and the bands say so. The deep
-  per-parcel pass (live connectors) is what narrows them.
+- **The bulk pass scores from stored attributes only.** The statewide intake
+  passes (`platform/bulk/intake_chain.py`) now stamp the FEMA flood share and
+  the regulatory floodway on every parcel inside FEMA's mapped area, so those
+  gates fire county-wide; slope is still SSURGO's map-unit proxy where 3DEP
+  has not sampled, and mineral status is unknown for most parcels — the bands
+  say so. The deep per-parcel pass (live connectors) is what narrows them.
 - **Calibration has not happened.** `landbacktest.py` checks the engine is
   self-consistent; nothing yet checks it against a broker's read of the same
   parcel. Until that exists, treat scores as triage, never as a bid.

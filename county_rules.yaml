@@ -20783,6 +20783,106 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Floyd County — 2025 regulations on the Bailey template: half an acre per
+# single-family residence, one acre where the lot will have its own well. No
+# county OSSF agent; TCEQ Region 2 permits. High Plains UWCD No. 1 read.
+- fips: "48153"
+  name: Floyd
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Floydada, Lockney]
+
+  # Floyd County Subdivision Regulations, applying to divisions on or after
+  # 2025-07-14 (served as a Word .docx, "2025Rev"; text extracted from the
+  # document XML, archived beside it); TCEQ authorized-agent register; High
+  # Plains UWCD No. 1 Rules amended 2023-11-15 (read for Lubbock).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.floyd.tx.us/upload/page/1781/2025/Floyd%20County%20Subdivision%20Rules%202025Rev.docx"
+          as_of: "2026-09-02"
+          note: >
+            Floyd County Subdivision Regulations, "Requirements for Laying
+            Out Subdivisions": "Lots in a subdivision must be at least
+            one-half acre in size per single family residence UNLESS A
+            PRIVATE WATER WELL IS TO BE PLACED ON THE LOT, IN WHICH CASE THE
+            LOT MUST BE AT LEAST ONE ACRE IN SIZE."
+
+            Word for word Bailey's Part IV, in regulations that "apply to the
+            subdivision of any real property in Floyd County that occurs on
+            or after July 14, 2025" — the two South Plains counties adopted
+            the same instrument four months apart. The 30 TAC 285.4(a)(1)(B)
+            acre as a county plat rule; "per single family residence" makes
+            it a density term. The county holds no OSSF agent designation
+            (the queue prints "30 TAC only"), so the permit is TCEQ Region
+            2's in Lubbock and the county's acre binds the lot at the plat.
+            Gross: "at least one acre in size" with no exclusion; the plat
+            shows "the amount of acreage within each lot". The covenant
+            template's 8,250-square-foot dwelling minimum (Bailey's, Goliad's
+            and Franklin's legacy clause) sits beneath the acre.
+
+            Archived: sources/floyd/subdivision-regulations-effective-2025-07-14.docx
+            sha256 09debb803a1c787064aec407949bb56ebac0d914da20b8c586f08e699dafd241
+            with extracted text beside it.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.floyd.tx.us/upload/page/1781/2025/Floyd%20County%20Subdivision%20Rules%202025Rev.docx"
+          as_of: "2026-09-02"
+          note: >
+            "Lots in a subdivision must be at least one-half acre in size per
+            single family residence" where no private well is placed on the
+            lot — the 285.4(a)(1)(A) half-acre as a county rule. Every lot
+            must be "connected to a sanitary sewer system or... contain an
+            approved and permitted on-site sewage facility" before a dwelling
+            is occupied (covenant template).
+
+  platting:
+    regulations_url: "https://www.co.floyd.tx.us/"
+    document_title: "Floyd County Subdivision Regulations (effective for divisions on or after 2025-07-14, served as a .docx); TCEQ OSSF authorized-agent register (no county designation); High Plains UWCD No. 1 Rules amended 2023-11-15"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.0032; 30 TAC ch. 285; Tex. Water Code ch. 36"
+    notes:
+      - >
+        THE BAILEY TEMPLATE, FOUR MONTHS EARLIER. Purpose (D) "To regulate
+        on-site sewage facilities and to protect the rights of landowners in
+        groundwater"; the 232.0015 exceptions "are hereby adopted" and must
+        be claimed in writing to the Commissioners Court with evidence, the
+        Court deciding whether a plat is required; streets aligned to
+        adjoining subdivisions, 100-foot cul-de-sac radius, "Dead End" signs,
+        9-1-1 numbering with the county coordinator, completion security for
+        roads and drainage. With no county OSSF program the regulations'
+        acre and half-acre are the only local figures a lot meets; the 2024
+        statewide groundwater-availability certification (232.0032) applies
+        to every plat on Ogallala groundwater. High Plains UWCD No. 1, read
+        for Lubbock: 25,000 gpd / 17.5 gpm domestic exemption, no tract
+        size, spacing tables starting above the exemption. The county serves
+        the regulations only in Word format; the text extraction is
+        archived with the file.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "Served only as a .docx without a signed adoption page; the instrument states its own effective date (2025-07-14)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

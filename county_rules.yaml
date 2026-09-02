@@ -22409,6 +22409,132 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# HOPKINS COUNTY (FIPS 48223) — TWO acres on individual wells, ONE acre on
+# public water, from the 2023-08-28 amendment to the OSSF and subdivision
+# regulations; half-acre lots only on new roads with an HOA and easement-
+# free spray area.
+# ---------------------------------------------------------------------------
+- fips: "48223"
+  name: Hopkins
+  trerc_region: 4
+  primary_aquifers: ["Carrizo"]   # 14,233 of 24,313 parcels; no GCD
+  etj_cities: [Como, Cumby, Sulphur Springs, Tira]
+
+  # Hopkins County Subdivision Regulations (adopted 2018-09-24); Amendment
+  # to the Hopkins County On-site Sewage Facility Regulations and
+  # Subdivision Regulations, passed and adopted 2023-08-28 (2-page scan,
+  # OCR'd); OSSF Program Subdivision Review Guidelines (2015).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hopkinscountytx.org/upload/page/3065/2024/Amendment.to.Subdivision.Regulations.20230828.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Amendment of 2023-08-28, "Hopkins County has adopted by Court
+            Order the following more stringent rules", item 3: "Platted or
+            un-platted subdivisions served by individual water systems
+            (wells) shall have individual lots with surface areas of at
+            least two (2) acres." Item 4: "All on-site sewage facilities
+            are required to obtain a permit including land tracts that are
+            ten (10) acres or larger." The 2018 regulations themselves set
+            no acre — their only area terms are the ten-acre plat exemption
+            and a local two-lot exception ("both lots in the subdivision are
+            two (2) acres or more in area ... each lot has at least 200
+            feet of frontage on a public road") — so the amendment is the
+            county number, and the county's OSSF Program Subdivision Review
+            Guidelines send every OSSF plat to the permitting authority for
+            "compliance with 30 TAC Chapter 285 regarding individual lot
+            size requirements." OARS: "HOPKINS COUNTY AUTHORIZED AGENT
+            entire County except near Lake Fork where Sabine River Auth is
+            the AA."
+
+            Gross: "surface areas of at least two (2) acres"; the
+            easement-free term applies only to the half-acre spray area on
+            the next row.
+
+            Archived: sources/hopkins/amendment-to-ossf-and-subdivision-regulations-adopted-2023-08-28.pdf
+            sha256 8691b3f52d6494c184ca993d6135b2074f016728ef2c5146183241b6218eb656
+            sources/hopkins/subdivision-regulations-adopted-2018-09-24.pdf
+            sha256 a24f15d2f5d5098ae0dde0a571522ea5e32228978815ab22cef4158e480c5ccd
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.hopkinscountytx.org/upload/page/3065/2024/Amendment.to.Subdivision.Regulations.20230828.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Amendment item 1: "Platted or un-platted subdivisions served by
+            a public water supply shall have individual lots with surface
+            areas of at least one (1) acre." Item 2 opens a half-acre door
+            for "Newly platted properties, where lots front along a new
+            public or private road or street which are constructed as part
+            of the subdivision", provided a permanent HOA exists and its
+            rules and each deed carry spray-area minimums — 5,800 square
+            feet "free of any easements" for homes up to three bedrooms and
+            2,500 square feet, 7,200 square feet up to 3,500 square feet,
+            case-by-case above that — with a sealed site plan per lot. That
+            is a new-road, HOA-bound yield path, not the by-right figure;
+            one acre is the divisor here and the half-acre path is recorded
+            below. The frontage ladder in the same amendment: 50 feet in a
+            cul-de-sac or curve; 100 feet for lots of one-half to one and a
+            half acres; 150 feet to two acres; 200 feet to five acres; 300
+            feet at five acres and up.
+
+            Archived: sources/hopkins/ossf-program-subdivision-review-guidelines-2015.pdf
+            sha256 4eba0f0a09b75a99395fd739a0ee30360af7c415b0cac2f0ec059477df383b2c
+
+  platting:
+    regulations_url: "https://www.hopkinscountytx.org/page/hopkins.SubdivisionRegulations"
+    document_title: "Hopkins County Subdivision Regulations (adopted 2018-09-24); Amendment to the On-site Sewage Facility Regulations and Subdivision Regulations (adopted 2023-08-28); OSSF Program Subdivision Review Guidelines (2015)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.001(a)(3), 232.101; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        NINE LOCAL EXCEPTIONS ON TOP OF 232.0015. Besides the statutory
+        set (family, over-ten-acres, veterans, state, floodplain,
+        partition), Article 1 adds: road-severed remainders under ten
+        acres, boundary adjustments that keep the same number of tracts
+        ("Each resulting tract shall, of course, be subject to the minimum
+        lot size requirements"), financing tracts, foreclosures, court
+        partitions, sales of historically distinct adjacent tracts, the
+        two-lot split at two acres and 200 feet of frontage each, and
+        reservoir land purchases. Drainage studies "pursuant to 30 TAC
+        285.4(c), as prepared by an engineer" attach to the plat.
+      - >
+        LAKE FORK OVERLAY, UNREAD. Within 2,000 feet of the Lake Fork
+        Reservoir project boundary the Sabine River Authority is the OSSF
+        authorized agent (OARS); its rules could not be fetched (sra.org
+        serves a captcha to this session) and are the one overlay above the
+        county figures worth a browser. No groundwater district covers the
+        county (parcel.gcd NONE on 24,312 of 24,313 parcels).
+      - >
+        The 2023 amendment also requires developers along existing county
+        roads to clear the new right-of-way, relocate fences and rebuild
+        the ditch and backslope before the final plat is filed.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "Half-acre lots are allowed on new subdivision roads with a permanent HOA and 5,800–7,200 sq ft easement-free spray areas (amendment item 2); not modelled — one acre is the divisor on public water"
+      - "Sabine River Authority OSSF rules for the 2,000-ft Lake Fork band unread (site captcha-walled)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

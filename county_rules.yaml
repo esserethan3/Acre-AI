@@ -13911,6 +13911,348 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ------------------------------------------------------------------- TITUS ----
+# 369 leads. One USABLE acre either way — the county says in terms that it
+# doubled the state's half-acre — and the only county here that publishes the
+# TCEQ approval of its own OSSF order alongside the order.
+- fips: "48449"
+  name: Titus
+  trerc_region: 5
+  primary_aquifers: ["Carrizo-Wilcox"]
+  etj_cities: ["Mount Pleasant", Talco, Winfield, "Miller's Cove"]
+
+  # The Titus County OSSF Order adopted 2017-01-23, approved by the TCEQ
+  # Executive Director 2017-03-27 and served by the county together with that
+  # approval. Section 10 lists the county's more stringent rules, and (D) is the
+  # lot-size rule. The 2025 Development/Subdivision Check-Off List restates it.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_usable_less_water_flood_and_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.titus.tx.us/upload/page/0112/docs/Titus_County_OSSF_Rules_TCEQ.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 10(D) of the Order, under the heading "Listed below are the
+            more stringent Rules adopted by Titus County, Texas": "All platted or
+            un-platted subdivisions of single family dwellings, whether site
+            built, manufactured housing or other, that use OSSFs for sewage
+            disposal shall have individual lots of AT LEAST ONE (1) ACRE OF
+            USABLE PROPERTY. (Usable property is less pools, ponds, lakes, flood
+            areas, and easements.)"
+
+            The figure equals 30 TAC 285.4(a)(1)(B) but the MEASUREMENT does not.
+            One acre of usable property is strictly less than one gross acre on
+            any tract carrying a pond, a flood fringe or an easement, so this row
+            is stricter than the state floor even where the number matches.
+
+            "Platted or un-platted" is the operative phrase for this platform:
+            the rule reaches divisions that never reach the Commissioners Court,
+            which is where most Titus leads sit.
+
+            Archived: sources/titus/tceq-order-approving-titus-county-ossf-order-adopted-2017-01-23-approved-2017-03-27.pdf
+            sha256 4c47cf9f74ea5d473d6fdbb770e3be2b3531c69f89cd825b1ee5991f3075af37
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_usable_less_water_flood_and_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.titus.tx.us/upload/page/0112/docs/Titus_County_OSSF_Rules_TCEQ.pdf"
+          as_of: "2026-09-02"
+          note: >
+            DOUBLE THE 285.4(a)(1)(A) HALF-ACRE, and the county says so in terms
+            rather than leaving it to be inferred. The Development/Subdivision
+            Check-Off List, restating the order's land-planning section:
+            "Subdivisions of single family dwellings platted or created after the
+            effective date of this section, SERVED BY A PUBLIC WATER SUPPLY and
+            using individual OSSFs for sewage disposal, shall have lots of at
+            least 1 acre usable property... LOT SIZE IS INCREASED FROM TAC 285.4
+            FACILITY PLANNING REQUIREMENT OF 1/2 ACRE TO 1 ACRE to meet the more
+            stringent rules adopted in Titus County OSSF Orders."
+
+            That sentence is the clearest self-description of a county stricture
+            collected here. Most counties state a number and leave the reader to
+            compare it to 285.4; Titus states the state number, states its own,
+            and names the delta.
+
+            Section 10(D) of the order itself draws no water-source distinction
+            at all — it applies to every subdivision using OSSFs — so the
+            public-water row and the well row are the same rule, and the acre is
+            usable in both.
+
+            Archived: sources/titus/development-subdivision-check-off-list-2025-02-21.pdf
+            sha256 5d4cc72bf6320d22906882f95bfb3001f70e2d7256aeedb9a33c9e4855a97a8d
+
+  platting:
+    regulations_url: "https://www.co.titus.tx.us/page/co.environmental"
+    document_title: "Titus County Order Regulating On-Site Sewage Facilities (adopted 2017-01-23; TCEQ Executive Director approval issued 2017-03-27), served with the TCEQ approval order; and the Titus County Development/Subdivision Check-Off List (2025-02-21)"
+    authority_statute: "Tex. Health & Safety Code ch. 366, 366.031, 366.032, ch. 367; Tex. Water Code ch. 5, 5.122; Tex. Loc. Gov't Code ch. 232, 232.004, 232.0045; 30 TAC ch. 285, 285.2(17), 285.4, 285.10, 285.30, 285.31(d), 285.91"
+    notes:
+      - >
+        THE ONLY COUNTY IN THIS FILE THAT PUBLISHES THE TCEQ APPROVAL WITH THE
+        ORDER, and it settles a question the other entries have to leave open.
+        30 TAC 285.10 makes only a TCEQ-approved authorized agent capable of
+        holding an OSSF order, and every entry here that rests on a county order
+        has had to take the register's word that approval exists. Titus serves the
+        approval itself.
+
+        The document is captioned "IN THE MATTER OF THE APPLICATION OF THE COUNTY
+        OF TITUS FOR A TEXAS HEALTH AND SAFETY CODE 366.031 ORDER — BEFORE THE
+        EXECUTIVE DIRECTOR OF THE TEXAS COMMISSION ON ENVIRONMENTAL QUALITY", and
+        its findings of fact walk the whole chain: the county drafted a proposed
+        order; published notice on 2017-01-18 of a public meeting; held that
+        meeting on 2017-01-23; adopted the order the same day; and submitted a
+        certified copy of the minutes. The conclusions of law record that notice
+        was proper, that the county agreed in writing, that the application was
+        uncontested, and that the order "incorporates the Commission's rules on
+        abatement or prevention of pollution... meets the Commission's minimum
+        requirements for on-site sewage disposal systems."
+
+        Then the operative paragraph: "The County of Titus is hereby authorized to
+        implement its new County Order regulating on-site sewage facilities. ANY
+        AMENDMENTS TO THE COUNTY OF TITUS ORDER MUST BE APPROVED BY THE
+        COMMISSION." Issued 2017-03-27 over the Executive Director's signature,
+        with the county's copy stamped RECEIVED / APR 08 2017 / TITUS COUNTY
+        JUDGE.
+
+        WHY THAT SECOND SENTENCE MATTERS FOR THIS ENTRY. It means the one-acre
+        usable rule cannot be relaxed by a county vote alone, and it means the
+        2017 text remains operative until a TCEQ-approved amendment replaces it.
+        Where other entries record "the order may have been amended" as an open
+        question, here the amendment path is itself a matter of record.
+      - >
+        TWO COUNTY DOCUMENTS, TWO DIFFERENT EXCLUSION LISTS, AND THE ORDER WINS.
+        This is the iteration's failure-that-looks-like-an-answer, and it would
+        have been invisible had only one document been read.
+
+          the ORDER, 10(D)      "Usable property is less pools, ponds, lakes,
+          (2017, TCEQ-approved)  FLOOD AREAS, and easements."
+
+          the CHECK-OFF LIST    "at least 1 acre usable property (NO EASEMENTS /
+          (2025, county-issued)  RIGHT-OF-WAY / SAVE AND EXCEPT PROPERTY)."
+
+        The lists overlap only on easements. The order excludes water bodies and
+        flood areas that the checklist never mentions; the checklist excludes
+        rights of way and save-and-except parcels that the order never mentions.
+
+        THE ORDER GOVERNS, on the approval order's own terms: amendments require
+        Commission approval, and a check-off list issued by the county is not an
+        approved amendment. So the encoded basis is the order's list.
+
+        But a developer meets the checklist at the counter, and a reviewer
+        applying it would deduct right-of-way and save-and-except acreage that
+        the order does not reach. The practical exposure runs one way — toward
+        MORE deduction than encoded, not less — because a lot satisfying both
+        lists satisfies the order. Recorded rather than resolved.
+
+        Note also that the checklist reproduces the land-planning section under a
+        heading and numbering ("a. Residential Lot Sizing. 1... 2...") that does
+        not match the order's Section 10 lettering, which is consistent with it
+        being a restatement rather than an excerpt.
+      - >
+        THE FIFTEENTH COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION, and the one
+        that translates itself. Section 10(A): "Elimination of 10 acre Exemption
+        for OSSF Permitting: Titus County, to provide greater health and safety
+        protection, shall require an application, permit and inspection for all
+        construction, alteration, extension, or non-emergency repair to a
+        residential, or commercial on-site sewage facility REGARDLESS OF THE SIZE
+        OF THE TRACT OF LAND. (plain language Titus County no longer recognizes
+        the 10 acre exemption for OSSF permitting.)"
+
+        The parenthetical "plain language" gloss appears three times in Section
+        10 — here, at 10(C) "(Each home will have its own individual OSSF.)" and
+        at 10(F) "[plain language each manufactured home is to be on its own
+        individual 1 acre lot (Same requirements as a subdivision).]" A drafter
+        writing plain-language glosses into a TCEQ-approved order is unusual and
+        makes this one of the least ambiguous documents in the file.
+      - >
+        ONE HOUSE, ONE SYSTEM, ONE ACRE — AND THE RULE FOLLOWS THE UNIT OF
+        OCCUPANCY RATHER THAN THE LOT. Section 10 builds a consistent scheme:
+
+          (C)  "All single family dwellings, whether site built, manufactured
+               housing or other, shall have individual OSSF systems", with an
+               express carve-out permitting "the connection of a recreational
+               vehicle (RV) or similar to a homeowner's OSSF for temporary use"
+          (E)  every manufactured home in a rental community gets its own OSSF
+          (F)  and its own one usable acre — "(Usable property is less pools,
+               ponds, lakes, and flood areas.)", a list that drops easements
+               where 10(D)'s keeps them
+          (G)  rental multifamily (apartments, duplexes) must size disposal areas
+               at TWICE the water volume Q of 30 TAC 285.91(3) Table III
+          (H)  owned multifamily (condominiums) must meet "the minimum lot sizing
+               requirement of 1 acre per unit" with an individual OSSF per unit,
+               or connect to a central plant
+
+        Limb (H) is the sharpest: a condominium in Titus County needs an acre PER
+        UNIT unless it is sewered. That converts the one-acre rule from a lot
+        standard into a density cap, and it forecloses the usual way a developer
+        escapes an acreage floor — stacking units on one lot.
+
+        Note the third exclusion list in (F), which drops easements from the
+        (D) list. Three lists in one document, no two identical.
+      - >
+        DESIGN MUST BE BY A SANITARIAN OR ENGINEER, NOT AN INSTALLER, EXCEPT FOR
+        STANDARD SYSTEMS. Section 10(B): "Designs plans and documents related to
+        the construction for all OSSFs in Titus County shall be completed by a
+        Registered Professional Sanitarian or Licensed Professional Engineer
+        before being submitted to the Designated Representative for review and
+        approval. OSSF systems designated as standard system type in TAC
+        285.91(9), Table IX, OSSF System Designation may be designed by a licensed
+        OSSF Installer."
+
+        For a well-and-septic lead this is a cost line rather than a feasibility
+        one, but it is a real one: on any site whose soils push it off the
+        standard-system table — and the Carrizo-Wilcox clays under this county
+        often will — the design is a professional engagement before a permit can
+        even be applied for.
+
+        Section 10(J) closes the loop on when a system is required at all: any
+        structure "equipped with kitchens, bathrooms, lavatories, toilets, sinks,
+        showers, and bathtubs or similar and serviced by a public water system or
+        by public or private water well must be connected to either a central
+        wastewater treatment sanitary sewage system... or an approved OSSF."
+      - >
+        EXISTING SMALL LOTS HAVE A GRANDFATHER ROUTE, DATED 1988. The
+        land-planning section provides that lots failing the one-acre requirement
+        "and were either subdivided BEFORE JANUARY 1, 1988, or had a site-specific
+        sewage disposal plan approved between January 1, 1988, and the effective
+        date of this section, may be approved for an OSSF provided" the 30 TAC
+        285.31(d) separation distances are maintained, separation requirements in
+        285.91(10) are met, the site is evaluated under 285.30, and all other
+        requirements of the order are satisfied.
+
+        So a sub-acre Titus lot platted before 1988 is not dead ground — it is
+        permittable on separation distances alone. That matters for the
+        cheap-relative-to-neighbourhood parcels this platform surfaces, some of
+        which are remnants of old plats rather than candidates for new ones.
+      - >
+        THE SUBDIVISION REGULATIONS THEMSELVES ARE COUNTER-COLLECTION ONLY. The
+        county's Platting page publishes a plat application, a contacts map, and
+        the Development/Subdivision Check-Off List, whose first line reads:
+        "Contact the County Clerk's Office for a copy of the Titus County Platting
+        Procedures, Subdivisions Regulations and an Application: 903 577-6796 or
+        100 W. 1st Street, Suite 204, Mt. Pleasant, TX 75455."
+
+        The checklist is not merely an index, though — it reproduces substantial
+        parts of the regulations, including the definitions section, the plat
+        procedure, the bond requirement and the road specifications. Enough of
+        the instrument is quoted to make it a usable secondary window on a
+        primary document, and the acreage rule it quotes is independently
+        confirmed by the order.
+
+        FROM THE QUOTED PARTS, for the pro forma: a Corporate Surety Bond or
+        Irrevocable Letter of Credit under LGC 232.004 and 232.0045 "in the
+        minimum amount of $189.00 PER LINEAR FOOT of road or street within such
+        subdivision", reducible if the developer shows actual construction cost is
+        lower, with a minimum two-year term released only by written request and
+        Commissioners' Court approval. Right of way minimum 60 feet. Culvert
+        diameter 12 inches minimum with end sections. Ditch depth at least 2 feet
+        below the shoulder of the new road.
+
+        The $189/linear-foot figure is worth setting beside Orange County's
+        $25.00 per linear foot, which is a 1959-to-2000 number never reindexed.
+        Titus's is a modern number and it is 7.6 times larger. On a 1,000-foot
+        interior road that is $189,000 of bond against Orange's $25,000 ceiling.
+      - >
+        THREE OUTSIDE LETTERS ARE REQUIRED BEFORE THE COURT WILL LOOK AT A PLAT,
+        and one of them is a body most counties never involve. The checklist
+        requires, at least 45 days before consideration: an OSSF Program Form from
+        Titus County Environmental Quality Control; a LETTER FROM THE TITUS COUNTY
+        FIRE DEPARTMENT; a LETTER FROM THE WATER SUPPLY DISTRICT; and a letter
+        from the ARK-TEX COUNCIL OF GOVERNMENTS approving the proposed road names
+        for 9-1-1 rural addressing, for which a reduced copy of the plat must be
+        submitted to Ark-Tex first.
+
+        Road-name approval by a council of governments is a gate held outside the
+        county entirely, and it sits on the critical path — Ark-Tex must approve
+        before the Commissioners' Court will consider the plat. Orange County's
+        checklist asks for school-bus, post-office and 911 letters; Titus routes
+        the addressing through a regional planning body.
+
+        Plat format: 18" x 24" landscape with 1" borders, four originals plus one
+        8.5" x 14" reduced copy for recording, with original tax certificates from
+        every taxing entity attached at submittal.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE PLATTING PROCEDURES AND SUBDIVISION REGULATIONS WERE NOT READ IN FULL
+        — they are available only from the County Clerk's counter. What is
+        published is the check-off list, which quotes the definitions, the plat
+        procedure, the bond and the road specifications but is explicitly a
+        checklist rather than the instrument.
+
+        The exposure is bounded and one-directional. The acreage figure does not
+        depend on the regulations at all: it comes from the TCEQ-approved OSSF
+        order, which reaches "platted or un-platted" subdivisions and therefore
+        binds regardless of what the platting rules say. Subdivision regulations
+        adopted under LGC ch. 232 could add a larger lot minimum on top, but
+        could not reduce the order's acre.
+
+        THE ONE QUESTION: do the Titus County Platting Procedures and Subdivision
+        Regulations set a lot-area minimum larger than one usable acre? The County
+        Clerk's Office is at 100 W. 1st Street, Suite 204, Mt. Pleasant, and
+        (903) 577-6796.
+      - >
+        WHICH EXCLUSION LIST A REVIEWER ACTUALLY APPLIES. Discussed at length
+        above: the 2017 order and the 2025 checklist give different lists, the
+        order governs as a matter of law, and the checklist is what a developer is
+        handed. The risk runs toward more deduction than encoded rather than less.
+
+        THE ONE QUESTION: when Titus County Environmental Quality reviews an OSSF
+        site plan, does it deduct rights of way and save-and-except parcels from
+        the usable acre as the check-off list says, or only the pools, ponds,
+        lakes, flood areas and easements the order names? The department is at
+        (903) 572-6641.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY. The platform's overlay reports
+        no district across all 20,038 Titus parcels, and the aquifer beneath is
+        the Carrizo-Wilcox on 18,197 of them. That is the aquifer named in the LGC
+        232.0032 waiver limb — a Titus subdivision drawing on Carrizo-Wilcox
+        groundwater is one of the two categories where a commissioners court may
+        waive the groundwater availability certification on credible evidence,
+        the other being a division into not more than ten parts.
+
+        Whether Titus exercises that waiver is not knowable from the published
+        documents: neither the OSSF order nor the check-off list mentions
+        232.0032, groundwater availability certification or 30 TAC ch. 230 at all.
+        The checklist asks instead for a "Letter from Water Supply District",
+        which is a service-availability letter rather than a groundwater finding.
+
+        THE ONE QUESTION, medium priority: do the Titus County Subdivision
+        Regulations require a LGC 232.0032 groundwater availability certification,
+        and if so is the Carrizo-Wilcox waiver limb applied as a matter of course?
+      - >
+        A NOTE ON THE DOCUMENT'S CONDITION. The OSSF order is a scan of a scan —
+        the TCEQ file copy, stamped and hand-signed — with no text layer at all,
+        and was read by OCR at 200 dpi. The OCR is poor in a characteristic way:
+        "OSSF" renders as "OSST'", "at least" as "at Jeast", section symbols and
+        signature blocks dissolve entirely, and the execution line reads "PASSED
+        AND APPROVED THIS_A.3_ DAY OF —- . 20/7". The adoption date used in this
+        entry, 2017-01-23, is taken from the TCEQ approval order's findings of
+        fact rather than from that line, and the approval date 2017-03-27 from
+        "Issued this date" on the same document — both of which OCR cleanly.
+
+        Every figure quoted here — the one acre, the exclusion lists, the twice-Q
+        multifamily sizing, the 1988 grandfather date — appears in prose that
+        fixes it unambiguously, and the one acre is independently confirmed by the
+        2025 checklist, which does have a text layer.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

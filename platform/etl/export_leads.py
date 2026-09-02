@@ -248,6 +248,17 @@ _BASIS_TEXT = {
         "structures, ponds, lakes, creeks, wells, septic systems, utilities "
         "and their easements, BUILDING SETBACKS and oil/gas pipeline easements "
         "all come out; this count divides gross acreage, so it runs high",
+    # Titus' TCEQ-approved order defines usable property as "less pools, ponds,
+    # lakes, flood areas, and easements". That is water plus flood plus
+    # easements and nothing else: no structures and no flag-pole strips, which
+    # rules out Grimes' key, and no floodplain in net_of_easements_and_water,
+    # which rules that one out in the other direction. Pools are named here and
+    # nowhere else in this table — a swimming pool is a small exclusion, but it
+    # is the county's own word and dropping it would be editing the order.
+    "net_usable_less_water_flood_and_easements":
+        "county measures this acre as USABLE property — less pools, ponds, "
+        "lakes, flood areas and easements; the flood share IS netted out of "
+        "this count, the water bodies and easements are not, so it runs high",
 }
 
 

@@ -237,6 +237,14 @@ _BASIS_TEXT = {
         "easements that carry a 30 TAC 285.91(10) separation distance, and "
         "any slope where seeps may occur; none of those is netted out of "
         "this count, which divides gross acreage, so it runs high",
+    "net_of_row_easements_and_floodplain":
+        "county measures this acre less right-of-way, drainage and utility "
+        "easements and any floodplain area; the flood share IS netted out of "
+        "this count, the right-of-way and easements are not, so it runs high",
+    "net_of_floodway":
+        "county measures this acre exclusive of any FLOODWAY that encroaches "
+        "on the lot — the channel only, not the wider 100-year floodplain and "
+        "not easements; this count divides gross acreage, so it runs high",
     "net_of_easements_water_structures_and_floodplain":
         "the county's minimum acre may not contain easements, roads, ponds, "
         "lakes, STRUCTURES, flag-pole strips or floodplain — the broadest "

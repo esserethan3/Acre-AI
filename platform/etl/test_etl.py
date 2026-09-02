@@ -1182,6 +1182,27 @@ check(_fk["yield_basis"] != _uo["yield_basis"],
       "...nor the cross-referenced useable-for-OSSF key, whose exclusions "
       "are unlisted where Franklin's are spelled out")
 
+# Rockwall's 2024 amendment excludes right-of-way, drainage easements, utility
+# easements AND floodplain area from the 1.5-acre minimum; the row must name
+# the utility easement and claim the flood share, and differ from the older
+# easements-and-floodplain key that says nothing about utility easements.
+_rk = lead_feature({**_t, "floor_measured_on":
+                    "net_of_row_easements_and_floodplain"}, 1)["properties"]
+check("utility" in _rk["yield_basis"] and "IS netted out" in _rk["yield_basis"],
+      "Rockwall's usable acre names utility easements and claims the flood share")
+_ef = lead_feature({**_t, "floor_measured_on": "net_of_easements_and_floodplain"}, 1)["properties"]
+check(_rk["yield_basis"] != _ef["yield_basis"],
+      "...and it is not the older easements-and-floodplain key")
+# Edwards excludes the floodway only — the channel, not the 100-year floodplain
+# and not easements — so the row must say so and must not read as a flood-
+# plain or easement exclusion.
+_ew = lead_feature({**_t, "floor_measured_on": "net_of_floodway"}, 1)["properties"]
+check("FLOODWAY" in _ew["yield_basis"] and "not the wider" in _ew["yield_basis"]
+      and "not easements" in _ew["yield_basis"],
+      "Edwards' floodway-only exclusion says channel only, not floodplain, not easements")
+check(_ew["yield_basis"] != _mg["yield_basis"],
+      "...and it is not Matagorda's useable surface, which also drops easements and ROW")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

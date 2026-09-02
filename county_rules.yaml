@@ -19443,6 +19443,139 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Rockwall County — one and a half acres for any lot with an on-site sewage
+# facility, measured after right-of-way, drainage and utility easements and
+# floodplain come out, from the Subdivision and Land Development Regulations as
+# amended 2024-11-26. The county's OSSF rules are Section 7.7 of the same
+# instrument. No groundwater district.
+- fips: "48397"
+  name: Rockwall
+  trerc_region: 11
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Rockwall, Royse City, Heath, Fate, McLendon-Chisholm, "Rowlett (partial)"]
+
+  # Rockwall County Subdivision and Land Development Regulations, effective
+  # 2020-09-22, amended by Commissioners Court 2021-03-23, 2023-02-14,
+  # 2024-02-13 and 2024-11-26 (185 pp, clean text layer, read in full).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_row_easements_and_floodplain
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.rockwallcountytexas.com/DocumentCenter/View/11603"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision and Land Development Regulations Sec. 5.4, "Lot Type
+            and Design — Minimum Lot Size" (amended 2024-11-26): "THE MINIMUM
+            LOT SIZE SHALL BE LIMITED TO 1.5 ACRES IF AN ON-SITE SEWAGE
+            FACILITY IS PLANNED FOR THE LOT. The minimum lot size shall not
+            include any Right-of-Way, drainage easement, utility easement or
+            floodplain area. Lot with an OSSF System: A Subdivider must comply
+            with the On-Site Sewage Facility Rules and Regulations contained
+            in Sec. 7.7.3 and will apply for a site development permit in
+            accordance with Section 7 Site Development Permit."
+
+            Half again the 30 TAC 285.4(a)(1)(B) acre — Waller's, Washington's
+            and Rains' 1.5 — and conditioned on the septic system alone, so a
+            lot on public water carries the same figure (row below). Sec.
+            7.7.3.C, "Minimum Land Area for an OSSF": "No Subdivision Waiver
+            will be granted for the minimum lot size requirement unless
+            natural site conditions prohibit the accommodation of such lot
+            area and the engineer or registered sanitarian can show that the
+            OSSF system can operate without causing threat to the existing
+            and proposed water supply, public health or cause pollution." The
+            waiver is Commissioners Court's under Sec. 6.1.
+
+            NET, BY A FOUR-ITEM LIST: right-of-way, drainage easements, utility
+            easements and floodplain area all come out before the 1.5 is
+            measured. The utility-easement exclusion is the unusual one — most
+            counties here net drainage easements and leave utility strips in
+            — and the floodplain exclusion is the whole 100-year area, not a
+            floodway. The county's Sec. 5.2 street standards turn on the same
+            figure from the other side: "For new subdivisions with lots less
+            than 1.5 acres, the Urban Collector Street or Urban Local Street
+            standard shall be used", so a septic subdivision is a rural-street
+            subdivision by construction.
+
+            Archived: sources/rockwall/subdivision-and-land-development-regulations-amended-2024-11-26.pdf
+            sha256 a31161aa04725f73ed409a713ceb56c3bf1919772166e73a479aa80506cd8795
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_row_easements_and_floodplain
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.rockwallcountytexas.com/DocumentCenter/View/11603"
+          as_of: "2026-09-02"
+          note: >
+            The same Sec. 5.4 acre and a half — "if an on-site sewage facility
+            is planned for the lot" is the only condition, and the water
+            source is not one. Triple the 285.4(a)(1)(A) half-acre, net of the
+            same four exclusions. Sec. 7.7.3's OSSF location rule adds ten
+            feet: "In no event shall an OSSF be installed within ten (10) feet
+            of the lot or tract's property lines when using spray as the
+            disposal method", TCEQ guidelines for every other system, and
+            "There shall be no off-site discharge of effluent."
+
+  platting:
+    regulations_url: "https://www.rockwallcountytexas.com/245/Environmental-Health-Coordinator"
+    document_title: "Rockwall County Subdivision and Land Development Regulations (effective 2020-09-22; amended 2021-03-23, 2023-02-14, 2024-02-13, 2024-11-26), including Sec. 7.7 On-Site Sewage Facility Permit rules"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.008, 232.103; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, ch. 30 subch. G"
+    notes:
+      - >
+        THE OSSF ORDER IS INSIDE THE SUBDIVISION REGULATIONS. Section 7.7 is
+        the county's on-site sewage facility permit rule — definitions name
+        the county as "the authorized agent (Rockwall County)" whose
+        designated representative reviews applications, site evaluations and
+        planning materials — and Sec. 7.7.3 carries the county's more
+        stringent standards: the minimum land area (above), the ten-foot
+        spray setback, a ban on injection wells, pit privies, cesspools and
+        any hole-or-cavity disposal, an installation inspection before cover
+        (7.7.3.F) and a licence to operate issued only after it (7.7.3.G.1).
+        One instrument, one amendment history, no separate order to hunt.
+        The Environmental Health Coordinator's page serves the permit
+        application, the affidavit to the public and a change-of-ownership
+        form beside the regulations.
+      - >
+        FRONTAGE AND FLAG LOTS ARE THE OTHER YIELD CONTROLS. Sec. 5.4.3
+        (232.103): "the County may require a minimum lot frontage of one
+        hundred and fifty (150) feet along an existing County road", and a
+        residential lot may front an arterial only if it is 150 feet wide at
+        the setback line with a circular drive; otherwise access comes from a
+        local or collector street. "A flag lot smaller than two (2) acres is
+        prohibited unless a Subdivision Waiver... is approved by the
+        Commissioners Court" for an accessibility or topographic constraint
+        "not created by the Applicant". The 232.0015 exemptions are restated
+        in full (family conveyances within the third degree, all lots over
+        ten acres with no streets, veterans' sales); Sec. 1.1 records
+        interlocal agreements with Fate, Heath, McLendon-Chisholm, Rockwall,
+        Rowlett and Royse City deciding whose development rules govern each
+        ETJ. No groundwater district covers the county (52,375 of 52,407
+        parcels in none; a North Texas GCD sliver of 32). Effective
+        2020-09-22 with transitional provisions for pending applications; the
+        cover carries a "DRAFT UPDATED JANUARY 2, 2025" table-of-contents
+        stamp over the 2024-11-26 adoption.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "The document served as current carries a 'DRAFT UPDATED JANUARY 2, 2025' stamp on its table of contents above the 2024-11-26 amendment date; whether a 2025 amendment has since been adopted is the one question that would change this entry"
+      - "Interlocal agreements with the six cities are referenced but not published; inside an ETJ the city's minimum may govern instead of the county's 1.5 acres"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

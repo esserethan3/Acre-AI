@@ -1,0 +1,13 @@
+{
+ "source": "OpenStreetMap highway=motorway_junction nodes via Overpass \u2014 \u00a9 OpenStreetMap contributors, ODbL 1.0",
+ "licence": "https://www.openstreetmap.org/copyright",
+ "bbox": "(25.8,-106.7,36.5,-93.5)",
+ "tagged": 5639,
+ "fields": {
+  "REF": "exit number as signed, where mapped",
+  "NAME": "exit name, where mapped"
+ },
+ "note": "an exit node is where a ramp leaves the freeway: the distance a truck drives, not the centreline",
+ "retrieved": "2026-09-02",
+ "features": 11082
+}

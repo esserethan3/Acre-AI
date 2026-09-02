@@ -72,7 +72,7 @@ for c, d in led.items():
 json.dump(led, open(L + ".tmp", "w"), indent=1, sort_keys=True); os.replace(L + ".tmp", L)
 print(f"   re-queued {n} pass entries (designations, geology, pipelines)")
 PY2
-python3 $BULK/intake_chain.py --workers 3 --passes designations,geology,pipelines,city
+python3 $BULK/intake_chain.py --workers 3 --passes designations,geology,pipelines,city,highway
 
 echo "== 3. drop pull caches"
 for pat in .sfha_ .firm_ .zones_ .highways_ .roadnet_ .streams_ .twdb_wells_ .tracts_ .infra_; do

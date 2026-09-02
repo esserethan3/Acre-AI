@@ -21,6 +21,10 @@ proximity, not an interchange or a curb cut. Written per parcel:
     parcel.highway_name     e.g. "IH 45", "US 84", "SH 179" — the HSYS class is
                             its prefix (IH US SH SL SS TL BI BU BS BF)
     parcel.interstate_m     metres to the nearest interstate, or None
+    parcel.interchange_m    metres to the nearest freeway exit (an OpenStreetMap
+    parcel.interchange      motorway_junction node, build_interchanges.py) within
+                            FAR_M — the ramp a truck uses, not the centreline —
+                            and its exit ref or name where mapped
 
 The county's highway segments are cached once in cad_local/.highways_<County>.json.
 """
@@ -171,7 +175,28 @@ class Index:
         return out
 
 
-def run(path: str, cad_dir: str) -> dict:
+INTERCHANGES = os.path.join(ROOT, "data", "facilities", "interchanges.geojson")
+
+
+def load_interchanges() -> list:
+    """The exit nodes, or [] when the layer is not built (the pass then leaves
+    the interchange fields off rather than stamping a guess)."""
+    if not os.path.exists(INTERCHANGES):
+        return []
+    with open(INTERCHANGES, encoding="utf-8") as fh:
+        return json.load(fh).get("features", [])
+
+
+def exit_label(props: dict) -> str:
+    ref, name = (props.get("REF") or "").strip(), (props.get("NAME") or "").strip()
+    if ref and name:
+        return f"exit {ref} ({name})"
+    if ref:
+        return f"exit {ref}"
+    return name or "freeway exit"
+
+
+def run(path: str, cad_dir: str, exits: list | None = None, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
     data, st = cadio.read(path)
     cache = os.path.join(cad_dir, f".highways_{county}.json")
@@ -198,10 +223,24 @@ def run(path: str, cad_dir: str) -> dict:
     idx_ih = Index(ih, lat0)
     hits = idx.nearest_many(lons, lats)
     hits_ih = idx_ih.nearest_many(lons, lats)
-    n = far = 0
-    vals = []
-    for rec, hit, hit_ih in zip(recs, hits, hits_ih):
+    exits = load_interchanges() if exits is None else exits
+    if exits:
+        from environment_bulk import Points
+        pad = FAR_M / 100000.0
+        x0, x1, y0, y1 = min(lons) - pad, max(lons) + pad, min(lats) - pad, max(lats) + pad
+        near = [f for f in exits if x0 <= f["geometry"]["coordinates"][0] <= x1 and y0 <= f["geometry"]["coordinates"][1] <= y1]
+        hits_ix = Points(near, lat0).query(lons, lats, FAR_M)
+    else:
+        hits_ix = [None] * len(recs)
+    n = far = n_ix = 0
+    vals, ix_vals = [], []
+    for rec, hit, hit_ih, hit_ix in zip(recs, hits, hits_ih, hits_ix):
         n += 1
+        rec.pop("parcel.interchange_m", None); rec.pop("parcel.interchange", None)
+        if hit_ix is not None and hit_ix[0] is not None:
+            rec["parcel.interchange_m"] = round(hit_ix[0], 1)
+            rec["parcel.interchange"] = exit_label(hit_ix[1])
+            n_ix += 1; ix_vals.append(hit_ix[0])
         if hit is None:
             far += 1
             for k in ("parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m"):
@@ -218,16 +257,20 @@ def run(path: str, cad_dir: str) -> dict:
             rec.pop("parcel.interstate_m", None)
         else:
             rec["parcel.interstate_m"] = round(hit_ih[0], 1)
-    cadio.write(path, data, st)
+    if not dry:
+        cadio.write(path, data, st)
     vals.sort()
     med = vals[len(vals) // 2] if vals else None
-    return {"parcels": n, "measured": len(vals), "far": far, "segments": len(segs), "ih_segments": len(ih), "median_m": med}
+    ix_vals.sort()
+    return {"parcels": n, "measured": len(vals), "far": far, "segments": len(segs), "ih_segments": len(ih), "median_m": med,
+            "exits": n_ix, "exit_median_m": ix_vals[len(ix_vals) // 2] if ix_vals else None}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
     if not a.county and not a.all:
@@ -235,10 +278,11 @@ def main() -> None:
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
              sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
                     if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    exits = load_interchanges()
     for p in paths:
         t0 = time.time()
         try:
-            r = run(p, a.cad_dir)
+            r = run(p, a.cad_dir, exits, a.dry_run)
         except SystemExit as e:
             print(f"{os.path.basename(p)[:-5]}: {e}")
             continue
@@ -247,7 +291,8 @@ def main() -> None:
             continue
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  {r['segments']:6,d} hwy / {r['ih_segments']:5,d} IH segs  "
               f"measured {r['measured']:9,d}  none within 25 mi {r['far']:7,d}  "
-              f"median {r['median_m'] or 0:7,.0f} m  ({time.time()-t0:.0f}s)", flush=True)
+              f"median {r['median_m'] or 0:7,.0f} m  exit within 25 mi {r['exits']:9,d} (median {(r['exit_median_m'] or 0) / 1609.344:5.1f} mi)  "
+              f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 
 if __name__ == "__main__":

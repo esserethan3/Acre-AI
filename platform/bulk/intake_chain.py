@@ -27,7 +27,7 @@ the queue runs largest first so the big ones do not land as the tail.
 
 PASSES, in the order they run per county — fast and local first so partial
 value lands early, network-heavy last:
-    highway   TxDOT roadway inventory (cached per county)
+    highway   TxDOT roadway inventory (cached per county) and the nearest freeway exit (OSM nodes, local)
     roads     nearest mapped public road of any class, same inventory (cached per county)
     traffic   nearest TxDOT annual count station (local layer)
     city      city limits, statutory ETJ, nearest 50,000+ city and 5,000+ town (local overlay)

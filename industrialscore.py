@@ -161,7 +161,15 @@ def score_freight(rec: dict) -> SubScore:
                         f"— a county road is not a truck route")
         if cls in ("IH", "US"):
             s += 5.0
-    if ih is not None:
+    # The nearest freeway exit (highway_bulk, from OpenStreetMap's junction
+    # nodes) is the distance a truck drives; where it is measured it replaces
+    # the interstate centreline term and the caveat that went with it.
+    ix = _num(rec.get("parcel.interchange_m"))
+    if ix is not None:
+        s += 30.0 / (1.0 + ix / 5000.0)
+        label = rec.get("parcel.interchange") or "freeway exit"
+        (drivers if ix <= 8000 else pens).append(f"{label} {ix / MI:,.1f} mi — the ramp, not the centreline")
+    elif ih is not None:
         s += 30.0 / (1.0 + ih / 5000.0)
         if ih <= 5000:
             drivers.append(f"interstate {ih / MI:,.1f} mi away")

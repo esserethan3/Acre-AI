@@ -116,6 +116,7 @@ python3 platform/bulk/build_tax_rates.py            # Comptroller statewide tax 
 python3 platform/bulk/build_wetlands.py             # USFWS NWI state geodatabase, 2.2 GB (needs pyogrio)
 python3 platform/bulk/build_structures.py           # USGS structures: hospitals, fire/EMS, schools, cemeteries
 python3 platform/bulk/build_dams.py                 # USACE National Inventory of Dams, Texas
+python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
 python3 platform/bulk/intake_chain.py --workers 3   # highway, roads, traffic, city/ETJ, designations, wetlands, land cover, zoning,
                                                     # schools, TxDOT projects, growth, rail/airport,
                                                     # TCEQ environment, TWDB wells, grid,

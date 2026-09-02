@@ -163,6 +163,7 @@ _LEAD = {
     "terrain": "21% slope — steep (earthwork)",
     "flood": "42% in FEMA floodplain",
     "access": "2.9 km to nearest mapped road — access unverified",
+    "notes": "no mapped public road within a kilometre of the centroid — very probably landlocked",
     "stale": "Hays Trinity GCD permit status not confirmed for 36d "
              "(was refusing new permits when last seen)",
     # the intake passes, as sitelines renders them

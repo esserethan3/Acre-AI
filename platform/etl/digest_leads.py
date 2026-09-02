@@ -38,7 +38,7 @@ APP = os.path.join(ROOT, "platform", "app")
 
 COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "basis_per_lot", "vet", "vet_pending", "tcad", "terrain", "flood",
-        "access", "stale",
+        "access", "stale", "notes",
         "cluster", "held", "flags", "legal", "district", "pgma",
         # the intake rows, as the map shows them — one sentence each
         "if_public_water", "utilities", "road", "highway", "streams", "rail", "airport", "city", "zoning",
@@ -130,7 +130,7 @@ def main() -> None:
                      "| county | APN | ac | $/ac | disc | play | notes |\n"
                      "|--------|-----|---:|-----:|-----:|------|-------|\n")
             for r in confirmed:
-                notes = " · ".join(x for x in (r.get("flood"), r.get("stale"),
+                notes = " · ".join(x for x in (r.get("flood"), r.get("stale"), r.get("notes"),
                                                short_access(r.get("access")),
                                                r.get("cluster"),
                                                r.get("flags")) if x)
@@ -170,7 +170,7 @@ def main() -> None:
                 # always, because any share of it is a constraint to weigh.
                 terr = r.get("terrain") or ""
                 notes = " · ".join(x for x in (
-                    r.get("tcad"), r.get("flood"), r.get("stale"),
+                    r.get("tcad"), r.get("flood"), r.get("stale"), r.get("notes"),
                     short_access(r.get("access")),
                     terr if ("hilly" in terr or "steep" in terr) else None,
                     r.get("cluster"), r.get("flags")) if x)

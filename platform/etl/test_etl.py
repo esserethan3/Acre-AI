@@ -3298,6 +3298,21 @@ check(all(k in _sl.SITE_FIELDS for k in ("parcel.interchange_m", "parcel.interch
       "the exit fields travel with the site document and post_chain re-runs the highway pass")
 
 print()
+print("lead notes")
+_nt = {"apn": "X-1", "acres": 5.06, "value_ratio": 0.31, "area_value_pct": 0.92, "local_comps": 44, "vpa": 4301,
+       "land_value": 21763, "play": "conforming_lot", "by_right_lots": 0, "assessed_basis_per_lot": None, "ag_suspect": True,
+       "value_basis": "assessed_land", "subdivision": "Oak Hills", "lat": 29.9, "lon": -98.7}
+_nvet = {"verdict": "CLEAR", "unknown_gates": ["NO_LEGAL_ACCESS"]}
+_nv = {**_nvet, "site": {"parcel.developed_pct": 64, "parcel.landcover_mix": "developed 64%, shrub/scrub 30%", "parcel.wetland_m": 0.0,
+                         "parcel.wetland_type": "freshwater emergent wetland", "parcel.road_checked_m": 5000.0}}
+_nf = lead_feature(_nt, 1, _nv)["properties"]
+check("64% developed cover" in _nf.get("notes", "") and "Section 404" in _nf["notes"] and "very probably landlocked" in _nf["notes"],
+      "a built, wet, roadless parcel gets three notes: " + _nf.get("notes", ""))
+check(lead_feature(_nt, 1, {**_nvet, "site": {"parcel.developed_pct": 12, "parcel.wetland_m": 300.0, "parcel.road_checked_m": 5000.0,
+                                               "parcel.nearest_road_m": 40.0}})["properties"].get("notes") is None,
+      "a lightly developed parcel beside a road with a wetland 300 m off has nothing to note")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

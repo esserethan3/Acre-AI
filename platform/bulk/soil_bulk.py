@@ -55,15 +55,18 @@ def sda(query: str, timeout: int = 240) -> list:
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
     body = urllib.parse.urlencode({"query": query, "format": "JSON"}).encode()
     req = urllib.request.Request(SDA, data=body, headers={"User-Agent": "Mozilla/5.0 (acre-soil)"})
-    for attempt in range(3):
+    # Soil Data Access answers 400 and 500 in bursts of a few minutes (Harris
+    # and El Paso both lost their pass to one); six tries with a capped
+    # backoff outlast a burst, and a real outage still surfaces.
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 d = json.loads(r.read().decode("utf-8", "replace") or "{}")
                 return d.get("Table") or []
         except Exception:
-            if attempt == 2:
+            if attempt == 5:
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(min(60, 3 * 2 ** attempt))
     return []
 
 

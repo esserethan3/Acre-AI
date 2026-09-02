@@ -1129,6 +1129,25 @@ check(_wd["yield_basis"] != _hu["yield_basis"],
       "...and it is not Hunt's undefined useable basis: one county listed its "
       "exclusions and the other did not, and the rows must not read alike")
 
+# Titus sits between Grimes and Navarro/Wharton: it excludes water AND flood AND
+# easements, but no structures and no flag-pole strips. Both neighbouring keys
+# are wrong in opposite directions, so the row has to carry flood and water
+# together and say which half is already in the divisor.
+_ti = lead_feature({**_t, "floor_measured_on":
+                    "net_usable_less_water_flood_and_easements"}, 1)["properties"]
+check("flood areas" in _ti["yield_basis"] and "pools" in _ti["yield_basis"]
+      and "flood share IS netted out" in _ti["yield_basis"],
+      "Titus's usable acre names flood areas and pools, and says the flood "
+      "share is already out of the divisor while the rest is not")
+check(_ti["yield_basis"] != _gr["yield_basis"],
+      "...and it is not Grimes's broadest list, which also takes structures "
+      "and flag-pole strips that Titus's order never mentions")
+_nw = lead_feature({**_t, "floor_measured_on": "net_of_easements_and_water"}, 1)["properties"]
+check(_ti["yield_basis"] != _nw["yield_basis"]
+      and "flood" not in _nw["yield_basis"],
+      "...nor the easements-and-water key, which stops short of floodplain "
+      "where Titus's order excludes it by name")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

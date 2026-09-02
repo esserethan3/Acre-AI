@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""
+soil_bulk — what soil is each parcel on, and will it take a septic field?
+
+    python3 platform/bulk/soil_bulk.py --county Freestone [--dry-run]
+    python3 platform/bulk/soil_bulk.py --all
+
+Source: USDA NRCS Soil Data Access (SSURGO), two queries per county:
+  1. the survey area's map-unit polygons as WKT, paged by mupolygonkey
+     (cached in cad_local/.soils_<County>.json so a re-run costs nothing)
+  2. per map unit, the dominant component's Texas septic interpretation
+     ("ENG - Septic Tank Absorption Fields (TX)"), hydrologic group and the
+     shallowest restrictive layer
+
+Written per parcel (centroid in a map-unit polygon):
+    parcel.soil_mukey            SSURGO map-unit key
+    parcel.soil_unit             e.g. "Tabor fine sandy loam, 1 to 3 percent slopes"
+    parcel.septic_suitability    Not limited | Somewhat limited | Very limited | Not rated
+    parcel.hydrologic_group      A B C D or dual (A/D ...); D drains worst
+    parcel.restrictive_depth_cm  depth to bedrock/pan where SSURGO records one
+
+WHAT THE RATING IS. NRCS rates the dominant component's suitability for a
+conventional absorption field from percolation, depth to water table and
+rock, slope and flooding. "Very limited" is the county's whole design world
+in one word: aerobic spray or drip instead of a gravity field, larger
+disposal areas, sometimes the difference between a half-acre lot that works
+and one that does not. It is NOT a site evaluation — 30 TAC 285.30 requires
+one per lot — and it says nothing a soil boring would contradict on a
+specific parcel; it says what the map unit usually is.
+
+WHAT "NOT MAPPED" MEANS. Water bodies, some urban land and unmapped survey
+areas carry no rating; the fields are left absent, not "Not limited".
+"""
+from __future__ import annotations
+import argparse, glob, json, os, re, ssl, sys, time, urllib.parse, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+from landoverlay import _in_geom                                   # noqa: E402
+
+SDA = "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest"
+_CA = "/root/.ccr/ca-bundle.crt"
+PAGE = 1000
+CELL = 0.02
+SEPTIC_RULE = "ENG - Septic Tank Absorption Fields (TX)"
+
+
+def sda(query: str, timeout: int = 240) -> list:
+    ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
+    body = urllib.parse.urlencode({"query": query, "format": "JSON"}).encode()
+    req = urllib.request.Request(SDA, data=body, headers={"User-Agent": "Mozilla/5.0 (acre-soil)"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                d = json.loads(r.read().decode("utf-8", "replace") or "{}")
+                return d.get("Table") or []
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+    return []
+
+
+def survey_areas(county: str) -> list[str]:
+    """SSURGO survey-area symbols for a county — usually one (TX161), sometimes
+    a main part and an outlying part (Culberson, Hudspeth, Brewster...)."""
+    c = county.replace("'", "''")
+    rows = sda(f"SELECT areasymbol FROM legend WHERE areasymbol LIKE 'TX%' AND areaname LIKE '{c} County%'")
+    return sorted(r[0] for r in rows)
+
+
+_NUM = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def parse_wkt(wkt: str) -> dict | None:
+    """POLYGON / MULTIPOLYGON WKT -> GeoJSON geometry (no shapely)."""
+    s = wkt.strip()
+    if s.startswith("MULTIPOLYGON"):
+        body = s[len("MULTIPOLYGON"):].strip()[1:-1]
+        polys = []
+        depth, start = 0, None
+        for i, ch in enumerate(body):
+            if ch == "(":
+                if depth == 0:
+                    start = i
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    polys.append(_rings(body[start:i + 1]))
+        return {"type": "MultiPolygon", "coordinates": polys}
+    if s.startswith("POLYGON"):
+        return {"type": "Polygon", "coordinates": _rings(s[len("POLYGON"):].strip())}
+    return None
+
+
+def _rings(poly: str) -> list:
+    rings = []
+    for ring in re.findall(r"\(([^()]+)\)", poly):
+        nums = _NUM.findall(ring)
+        rings.append([[round(float(nums[i]), 6), round(float(nums[i + 1]), 6)] for i in range(0, len(nums) - 1, 2)])
+    return rings
+
+
+def _bbox(g: dict):
+    xs, ys = [], []
+    polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+    for rings in polys:
+        for x, y in rings[0]:
+            xs.append(x); ys.append(y)
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+
+def pull_polygons(symbols: list[str]) -> list:
+    """[(mukey, geometry, bbox)] for every map-unit polygon in the survey areas."""
+    out = []
+    for sym in symbols:
+        last = 0
+        while True:
+            rows = sda(f"SELECT TOP {PAGE} mupolygonkey, mukey, mupolygongeo.STAsText() AS wkt "
+                       f"FROM mupolygon WHERE areasymbol='{sym}' AND mupolygonkey > {last} ORDER BY mupolygonkey")
+            for key, mukey, wkt in rows:
+                g = parse_wkt(wkt)
+                if g:
+                    bb = _bbox(g)
+                    if bb:
+                        out.append((str(mukey), g, bb))
+                last = int(key)
+            if len(rows) < PAGE:
+                break
+    return out
+
+
+def pull_ratings(symbols: list[str]) -> dict:
+    """mukey -> (muname, septic rating, hydrologic group, restrictive depth cm)
+    for the DOMINANT component (largest comppct_r) of each map unit."""
+    syms = ",".join(f"'{s}'" for s in symbols)
+    rows = sda(
+        "SELECT m.mukey, m.muname, c.compname, c.comppct_r, c.hydgrp, i.interphrc, "
+        "(SELECT MIN(r.resdept_r) FROM corestrictions r WHERE r.cokey=c.cokey) AS resdept "
+        "FROM legend l INNER JOIN mapunit m ON m.lkey=l.lkey INNER JOIN component c ON c.mukey=m.mukey "
+        f"LEFT JOIN cointerp i ON i.cokey=c.cokey AND i.mrulename='{SEPTIC_RULE}' AND i.ruledepth=0 "
+        f"WHERE l.areasymbol IN ({syms}) AND c.majcompflag='Yes'")
+    best: dict = {}
+    for mukey, muname, comp, pct, hydgrp, rating, resdept in rows:
+        pct = float(pct or 0)
+        if mukey not in best or pct > best[mukey][0]:
+            best[str(mukey)] = (pct, muname, rating, hydgrp, resdept)
+    return {k: v[1:] for k, v in best.items()}
+
+
+class Grid:
+    def __init__(self, polys: list, cell: float = CELL):
+        self.cell, self.grid, self.polys = cell, {}, polys
+        for i, (_, _, bb) in enumerate(polys):
+            for ci in range(int(bb[0] // cell), int(bb[2] // cell) + 1):
+                for cj in range(int(bb[1] // cell), int(bb[3] // cell) + 1):
+                    self.grid.setdefault((ci, cj), []).append(i)
+
+    def lookup(self, lon: float, lat: float) -> str | None:
+        for i in self.grid.get((int(lon // self.cell), int(lat // self.cell)), ()):
+            mukey, g, bb = self.polys[i]
+            if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3] and _in_geom(lon, lat, g):
+                return mukey
+        return None
+
+
+def run(path: str, cad_dir: str, dry: bool = False) -> dict:
+    county = os.path.basename(path)[:-5]
+    data, st = cadio.read(path)
+    # Ratings are cached (a few KB); the polygons are NOT — a county's map
+    # units run 25 MB as JSON, 254 counties would be six gigabytes of cache
+    # for a pull that costs ten seconds, and the survey is re-issued yearly.
+    cache = os.path.join(cad_dir, f".soils_{county}.json")
+    if os.path.exists(cache):
+        with open(cache) as fh:
+            c = json.load(fh)
+        ratings = {k: tuple(v) for k, v in c["ratings"].items()}
+        symbols = c["symbols"]
+    else:
+        symbols = survey_areas(county)
+        if not symbols:
+            raise SystemExit(f"no SSURGO survey area named for {county} County")
+        ratings = pull_ratings(symbols)
+        with open(cache, "w") as fh:
+            json.dump({"symbols": symbols, "ratings": ratings}, fh, separators=(",", ":"))
+    polys = pull_polygons(symbols)
+    grid = Grid(polys)
+    n = hit = rated = 0
+    counts: dict = {}
+    for rec in data.values():
+        if not isinstance(rec, dict) or rec.get("location.lon") is None:
+            continue
+        n += 1
+        mukey = grid.lookup(rec["location.lon"], rec["location.lat"])
+        if mukey is None:
+            for k in ("parcel.soil_mukey", "parcel.soil_unit", "parcel.septic_suitability",
+                      "parcel.hydrologic_group", "parcel.restrictive_depth_cm"):
+                rec.pop(k, None)
+            continue
+        hit += 1
+        rec["parcel.soil_mukey"] = mukey
+        r = ratings.get(mukey)
+        if r:
+            muname, rating, hydgrp, resdept = r
+            rec["parcel.soil_unit"] = muname
+            if rating:
+                rec["parcel.septic_suitability"] = rating
+                rated += 1
+                counts[rating] = counts.get(rating, 0) + 1
+            else:
+                rec.pop("parcel.septic_suitability", None)
+            if hydgrp:
+                rec["parcel.hydrologic_group"] = hydgrp
+            else:
+                rec.pop("parcel.hydrologic_group", None)
+            if resdept is not None:
+                rec["parcel.restrictive_depth_cm"] = float(resdept)
+            else:
+                rec.pop("parcel.restrictive_depth_cm", None)
+    if not dry:
+        cadio.write(path, data, st)
+    return {"parcels": n, "mapped": hit, "rated": rated, "polygons": len(polys), "symbols": symbols, "counts": counts}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    a = ap.parse_args()
+    if not a.county and not a.all:
+        ap.error("--county NAME or --all")
+    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
+             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
+                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    for p in paths:
+        t0 = time.time()
+        try:
+            r = run(p, a.cad_dir, a.dry_run)
+        except SystemExit as e:
+            print(f"{os.path.basename(p)[:-5]}: {e}"); continue
+        except Exception as e:
+            print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
+        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  mapped {r['mapped']:9,d}  rated {r['rated']:9,d}  "
+              f"{r['polygons']:6,d} polygons {r['symbols']}  {r['counts']}  ({time.time()-t0:.0f}s"
+              f"{', dry run' if a.dry_run else ''})", flush=True)
+
+
+if __name__ == "__main__":
+    main()

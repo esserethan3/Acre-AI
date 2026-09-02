@@ -20314,6 +20314,125 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Bailey County — 2025 regulations that adopt the state floors as county
+# floors: half an acre per single-family residence, one acre where the lot will
+# have its own well. No county OSSF agent; TCEQ Region 2 permits. High Plains
+# UWCD No. 1 read; groundwater certification required on every plat.
+- fips: "48017"
+  name: Bailey
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Muleshoe]
+
+  # Bailey County Subdivision Regulations, applying to divisions on or after
+  # 2025-11-01 (15-page scan, OCR'd); Commissioners Court groundwater
+  # availability certification notice; High Plains UWCD No. 1 Rules amended
+  # 2023-11-15 (read for Lubbock).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.bailey.tx.us/upload/page/8125/docs/Bailey%20County%20Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Regulations Part IV, "Requirements for Laying Out
+            Subdivisions": "Lots in a subdivision must be at least one-half
+            acre in size per single family residence UNLESS A PRIVATE WATER
+            WELL IS TO BE PLACED ON THE LOT, IN WHICH CASE THE LOT MUST BE AT
+            LEAST ONE ACRE IN SIZE."
+
+            The 30 TAC 285.4(a)(1)(B) acre, adopted as the county's own for
+            the well lot, in regulations that "apply to the subdivision of
+            any real property in Bailey County that occurs on or after 01
+            November, 2025" — new enough that the file's usual amendment
+            question does not arise. Purpose (D): "To regulate on-site sewage
+            facilities and to protect the rights of landowners in
+            groundwater." The county holds no OSSF agent designation (the
+            queue prints "30 TAC only"), so the permit itself is TCEQ Region
+            2's in Lubbock; the county's contribution is to write the state
+            acre into the plat rule, where it binds the lot before any permit
+            is sought. "Per single family residence" makes it a density term
+            as well: two residences on a lot need two acres.
+
+            Gross: "at least one acre in size" with no exclusion, and the plat
+            asks for "the amount of acreage within each lot" without a net
+            term. The plat covenant template's 8,250-square-foot dwelling
+            minimum (Part VIII, Statement 7) is the same legacy clause Goliad
+            and Franklin carry, and the acre governs over it.
+
+            Archived: sources/bailey/subdivision-regulations-effective-2025-11-01-scan.pdf
+            sha256 07a486da047df4cc713eee0815b8fda4ac146bca4ec89c34775b7c0737639c6b
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.bailey.tx.us/upload/page/8125/docs/Bailey%20County%20Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Part IV: "Lots in a subdivision must be at least one-half acre in
+            size per single family residence" where no private well is
+            placed on the lot. The 285.4(a)(1)(A) half-acre as a county plat
+            rule. The covenant template requires every lot to be "connected
+            to a sanitary sewer system or... contain an approved and
+            permitted on-site sewage facility" before occupancy.
+
+  platting:
+    regulations_url: "https://www.co.bailey.tx.us/"
+    document_title: "Bailey County Subdivision Regulations (effective for divisions on or after 2025-11-01); Commissioners Court groundwater availability certification requirement; High Plains UWCD No. 1 Rules amended 2023-11-15"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.0032; 30 TAC ch. 285, ch. 230; Tex. Water Code ch. 36"
+    notes:
+      - >
+        EXCEPTIONS MUST BE CLAIMED IN WRITING. Part III: "The exceptions to
+        the requirement for a plat found in Section 232.0015 of the Texas
+        Local Government Code are hereby adopted for the purposes of these
+        regulations. An owner or developer who claims an exception to the
+        plat requirement or to the application of these regulations must
+        state in writing to the Bailey Commissioners Court the exception
+        being claimed and provide evidence to substantiate that claim", and
+        the Court decides. Streets forty to a hundred feet wide with
+        completion security; cul-de-sacs on a 100-foot right-of-way radius;
+        9-1-1 addressing through the county coordinator.
+
+        GROUNDWATER CERTIFICATION ON EVERY PLAT. The Commissioners Court's
+        posted notice: "Requires all Subdivisions to supply the
+        commissioners Court with Groundwater Availability Certification",
+        reproducing TCEQ's guidance that "Effective January 1, 2024,
+        municipalities and counties must require certification of
+        groundwater availability for proposed subdivisions when the
+        groundwater beneath the land serves as the source of water supply"
+        (TCEQ-20982 and the plat attesting form). Every Bailey lot is on
+        Ogallala groundwater; the certification is the gate.
+
+        HIGH PLAINS UWCD NO. 1, read for Lubbock: 25,000 gpd / 17.5 gpm
+        domestic exemption with no tract-size condition and spacing tables
+        that begin above it; the District covers 5,812 of 5,817 parcels and
+        puts nothing under the acre.
+
+        Archived: sources/bailey/groundwater-availability-certification-notice-scan.pdf
+        sha256 600ff93e37c06e666c11041bb36bb5f654a965778fd690a82de0a4c285d62702
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "The regulations' adoption order and signature page are not in the served scan; the instrument states its own effective date (2025-11-01)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

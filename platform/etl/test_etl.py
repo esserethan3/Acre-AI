@@ -2795,6 +2795,28 @@ _walk = _pt.PolyTree.__new__(_pt.PolyTree); _walk.props, _walk.geoms, _walk.tree
 _walk._fallback = [(f["properties"], f["geometry"], f["bbox"]) for f in _ptf]
 check([h and h["n"] for h in _walk.first_many(_px, _py)] == _want, "the ring-walk fallback answers the same")
 
+# The nearest-segment and nearest-site searches: the tree answers what the
+# chunked numpy search did, on random segments, sites and points, including
+# the far cutoff and the within-radius count.
+print("nearest: tree equals numpy")
+import random as _rnd7                                     # noqa: E402
+_hb = _mod("highway_bulk"); _eb = _mod("environment_bulk")
+_rnd7.seed(7)
+_segs = [("SH", f"SH{i}", [[-98 + _rnd7.random(), 30 + _rnd7.random()], [-98 + _rnd7.random(), 30 + _rnd7.random()]]) for i in range(60)]
+_qx = [-98.5 + 2 * _rnd7.random() for _ in range(300)]; _qy = [29.5 + 2 * _rnd7.random() for _ in range(300)]
+_ti = _hb.Index(_segs, 30.5); _tree_hits = _ti.nearest_many(_qx, _qy)
+_ti._tree = None; _np_hits = _ti.nearest_many(_qx, _qy)
+check(_ti.n == 60 and all((a is None) == (b is None) and (a is None or (a[2] == b[2] and abs(a[0] - b[0]) < 0.5))
+                          for a, b in zip(_tree_hits, _np_hits))
+      and any(h is None for h in _tree_hits) and any(h is not None for h in _tree_hits),
+      "segments: the same nearest highway within half a metre on 300 random points, None past 25 miles")
+_sites = [{"geometry": {"type": "Point", "coordinates": [-98 + _rnd7.random(), 30 + _rnd7.random()]}, "properties": {"KIND": f"k{i}"}} for i in range(80)]
+_pe = _eb.Points(_sites, 30.5); _tq = _pe.query(_qx, _qy, 20000.0, 5000.0)
+_pe._tree = None; _nq = _pe.query(_qx, _qy, 20000.0, 5000.0)
+check(all((a[0] is None) == (b[0] is None) and (a[0] is None or (a[1] is b[1] and abs(a[0] - b[0]) < 0.5)) and a[2] == b[2]
+          for a, b in zip(_tq, _nq)) and any(a[2] > 0 for a in _tq),
+      "sites: the same nearest site, distance and within-5-km count on every point")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

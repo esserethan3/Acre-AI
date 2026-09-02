@@ -77,6 +77,17 @@ class Points:
                 continue            # a NaN coordinate sorts first in argmin
             xs.append(lon * self.kx); ys.append(lat * self.ky); meta.append(f.get("properties") or {})
         self.xs, self.ys, self.meta = np.array(xs), np.array(ys), meta
+        self._tree = None
+        if meta:
+            # One tree of the sites: nearest and within-radius counts for every
+            # parcel in two C calls. Tarrant took eighteen minutes in the
+            # chunked numpy search below, which stays as the fallback.
+            try:
+                import shapely
+                from shapely import STRtree
+                self._tree = STRtree(shapely.points(self.xs, self.ys))
+            except ImportError:
+                self._tree = None
 
     def query(self, lons: list, lats: list, far: float, count_within: float | None = None,
               chunk: int = 2048) -> list:
@@ -86,6 +97,19 @@ class Points:
         if not len(self.meta):
             return [None] * len(lons)
         px_all = np.array(lons) * self.kx; py_all = np.array(lats) * self.ky
+        if self._tree is not None and len(lons):
+            import shapely
+            pts = shapely.points(px_all, py_all)
+            idx, dist = self._tree.query_nearest(pts, max_distance=far, return_distance=True, all_matches=False)
+            cnt = np.zeros(len(lons), dtype=int)
+            if count_within:
+                pi, _ = self._tree.query(pts, predicate="dwithin", distance=count_within)
+                if len(pi):
+                    cnt = np.bincount(pi, minlength=len(lons))
+            out = [(None, None, int(c)) for c in cnt]
+            for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
+                out[a] = (float(d), self.meta[b], int(cnt[a]))
+            return out
         for s in range(0, len(lons), chunk):
             px = px_all[s:s + chunk][:, None]; py = py_all[s:s + chunk][:, None]
             d = np.hypot(px - self.xs, py - self.ys)

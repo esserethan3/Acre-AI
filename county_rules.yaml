@@ -22742,6 +22742,104 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# SAN AUGUSTINE COUNTY (FIPS 48405) — state floor by the County Judge's own
+# letter: no building permits, no zoning, "does not have restrictions or
+# requirements for septic systems"; no authorized agent outside ANRA's Sam
+# Rayburn control zone.
+# ---------------------------------------------------------------------------
+- fips: "48405"
+  name: San Augustine
+  trerc_region: 10   # inferred; trerc_region is not consumed by any code path
+  primary_aquifers: ["Carrizo"]   # 7,517 of 10,653 parcels; no GCD
+  etj_cities: [Broaddus, San Augustine]
+
+  # Letter of County Judge Jeff Boyd, 2021-04-30, posted as the county's
+  # "permits / septic info" document (one-page scan, OCR'd); TCEQ OARS
+  # register.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.san-augustine.tx.us/upload/page/10624/docs/permits_septic_info.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            county saying so in writing — the Lamb County path. The County
+            Judge's letter of 2021-04-30: "the County of San Augustine does
+            not require building permits or perform building inspections in
+            any unincorporated areas of the county, nor has the
+            Commissioners Court passed any ordinances regulating zoning.
+            Subdivisions within the County may have restrictions, so please
+            verify any subdivisions requirements with the County Clerk. San
+            Augustine County does not have restrictions or requirements for
+            septic systems. All questions regarding rules and regulations
+            pertaining to septic systems within San Augustine County should
+            be addressed to ... Angelina & Neches River Authority." The
+            TCEQ register agrees: the only authorized agent in the county
+            is ANRA for the "Sam Rayburn Reservoir Control Zone, Angelina
+            County, San Augustine County (except Sabine River Basin Area)";
+            everywhere else TCEQ Region 10 (Beaumont) permits under the
+            state rule. The county site's navigation carries no
+            subdivision, plat or permits page beyond this letter, and no
+            ch. 232 order was found — the "restrictions" the letter points
+            to are recorded deed restrictions, checked at the Clerk.
+
+            Gross: the state rule's acre, with no county instrument to
+            net it.
+
+            Archived: sources/san-augustine/county-judge-letter-no-permits-zoning-or-septic-requirements-2021-04-30.pdf
+            sha256 5efd66256af467763d0b3480b2bc2df5e8a530ed68c7f81234a3d930f054c1be
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.san-augustine.tx.us/upload/page/10624/docs/permits_septic_info.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives.
+
+  platting:
+    regulations_url: "https://www.co.san-augustine.tx.us/"
+    document_title: "County Judge's letter on permits, zoning and septic systems (2021-04-30); TCEQ OARS authorized-agent register"
+    authority_statute: "Tex. Health & Safety Code ch. 366; 30 TAC ch. 285 (TCEQ Region 10 permitting); Tex. Loc. Gov't Code ch. 232 (no county order found)"
+    notes:
+      - >
+        SAM RAYBURN CONTROL ZONE OVERLAY, UNREAD. Angelina & Neches River
+        Authority is the OSSF authorized agent in the Sam Rayburn Reservoir
+        Control Zone (OARS), the same overlay that touches Angelina and
+        Jasper; anra.org returned HTTP 500 to this session, so whether its
+        order sets a lakeside lot minimum is the one document question on
+        the county. Outside the zone the state rule is the only gate.
+      - >
+        No groundwater district (parcel.gcd NONE on 10,649 of 10,653
+        parcels; Pineywoods GCD touches 2). The county's only posted
+        development instrument is the Judge's letter; a ch. 232 subdivision
+        order, if one exists, is not on the site and is recorded below.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: false
+    material_unverified:
+      - "No ch. 232 subdivision order found on the county site; the Judge's letter addresses permits, zoning and septic, not platting — a county lot-area term, if any, is unread"
+      - "ANRA Sam Rayburn Reservoir Control Zone OSSF order unread (anra.org HTTP 500)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

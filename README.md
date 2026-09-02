@@ -71,7 +71,10 @@ a working map of Texas before you build anything. Details in
 **[platform/docs/texas-map.md](platform/docs/texas-map.md)**.
 
 The full stack (PostGIS + map, 100k+ parcels a county) is in
-**[platform/RUN.md](platform/RUN.md)**.
+**[platform/RUN.md](platform/RUN.md)**. What the statewide intake stamps on every
+parcel — twenty-two passes, a hundred-odd fields from public sources — is in
+**[platform/docs/data-intake-plan.md](platform/docs/data-intake-plan.md)** and the
+field-by-field **[platform/docs/site-fields.md](platform/docs/site-fields.md)**.
 
 ## How the score works
 

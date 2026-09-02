@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "skills": {
+    "arcgis-pro-automation": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/arcgis-pro-automation/SKILL.md",
+      "computedHash": "6276891521296a4b659096cb61383ce9b6f0c2cbddbfff2bec026b4ab9c720df"
+    },
+    "cartography-geoviz": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/cartography-geoviz/SKILL.md",
+      "computedHash": "7bbf991dc76f3fb102ada1a7fe2f8183f5d247df156f099abfd46e40d9a09cfe"
+    },
+    "change-detection": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/change-detection/SKILL.md",
+      "computedHash": "9bff94d4024b6c9128413892c834c03faa867c07cecff4431e263dcfbf4deb7e"
+    },
+    "geo-data-engineering": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/geo-data-engineering/SKILL.md",
+      "computedHash": "e3933244f8c474d0594a9d77645f9ff02e8aab7bd875f6780a0b2df0c8c88d76"
+    },
+    "geo-deep-learning": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/geo-deep-learning/SKILL.md",
+      "computedHash": "30f6aa909cdd7ab031b4a5d77502ccc59150b039ee73bba1b1a5bd1013055bb6"
+    },
+    "geoai-orchestrator": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/geoai-orchestrator/SKILL.md",
+      "computedHash": "4598a8b3aa4bfc618ebae9491818b502d668ba9bcd9882d1c85747dfe04a8926"
+    },
+    "geostatistics-interpolation": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/geostatistics-interpolation/SKILL.md",
+      "computedHash": "99c510cad668e0e48eb6241e3ab6e14cc8c177d60765cea138b730c73360ef70"
+    },
+    "google-earth-engine": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/google-earth-engine/SKILL.md",
+      "computedHash": "767b5b78442c19b112052a38b824c835084045b3af3649f72e56ebdfe9311e7a"
+    },
+    "mcda-suitability-analysis": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/mcda-suitability-analysis/SKILL.md",
+      "computedHash": "691e5dccd7f5cd22d1ffa857802723e82f68ea58f54764f29bfaa703e14b73c9"
+    },
+    "ml-experiment-standards": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ml-experiment-standards/SKILL.md",
+      "computedHash": "f5e43ada6b0649be91fd32ae68c50c9ce625f724a193df3e73c850dec3338652"
+    },
+    "movement-trajectory": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/movement-trajectory/SKILL.md",
+      "computedHash": "4cdb545dc5b48eaefce1c8871beb7fdc6d47bfa32ffba78a6497112a99b19d4c"
+    },
+    "network-accessibility-analysis": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/network-accessibility-analysis/SKILL.md",
+      "computedHash": "aa3a416484e637d7900aea48984bb248ee6d999f9ac4ea09224ea1a2fb942af8"
+    },
+    "point-cloud-lidar": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/point-cloud-lidar/SKILL.md",
+      "computedHash": "7447ff5ea2c5fda996cf3336c763887f4a7192ebc401cfb7a338a8c9efcbe718"
+    },
+    "postgis-spatial-sql": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/postgis-spatial-sql/SKILL.md",
+      "computedHash": "f85dcea7a90608a81639ba0cefbf0cacafe3496742e0175cbff9102a08662bff"
+    },
+    "remote-sensing-analysis": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/remote-sensing-analysis/SKILL.md",
+      "computedHash": "f430a1ab152c403ad03d28cdb01becc333e212e5aa9422104be4bb291ce9266b"
+    },
+    "spatial-statistics": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/spatial-statistics/SKILL.md",
+      "computedHash": "34bb1dbf9b148af80a88072afac3e11502b62f1844c1ade5330dcd094440fa55"
+    },
+    "swe-devops-standards": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/swe-devops-standards/SKILL.md",
+      "computedHash": "fde5be2eb292b3c9bf20dac92de60aed34855531172e75167d8ecb7a3bdc4671"
+    },
+    "terrain-hydrology": {
+      "source": "muend/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/terrain-hydrology/SKILL.md",
+      "computedHash": "0dd4d425fd96ca49e4dce6d64a6def10f99e94d243ee1c437dd15f14a5ef1fd7"
+    }
+  }
+}

@@ -3056,6 +3056,15 @@ check("rule of capture" in _gl2 and "Ellenburger-San Saba aquifer" in _gl2 and _
 check("groundwater" in _sl.LINES and "parcel.gcd" in _sl.SITE_FIELDS and "parcel.pgma" in _sl.SITE_FIELDS,
       "the groundwater line is registered and its fields travel")
 
+print("card water context")
+_cw = _isc.card({"parcel.gross_acres": 40.0, "parcel.highway_m": 900.0, "parcel.water_ccn": "NONE",
+                 "parcel.gcd": "Hill Country UWCD", "parcel.major_aquifer": "Trinity"})["water"]
+check("well or extension agreement; Hill Country UWCD permits wells · Trinity aquifer" in _cw,
+      "outside a CCN the card names the district and the aquifer")
+check(_isc.well_context({"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE"}) == "; no groundwater district (rule of capture) · outside every major aquifer"
+      and _isc.well_context({}) == "",
+      "checked-and-outside is said; unstamped adds nothing")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

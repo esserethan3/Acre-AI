@@ -156,6 +156,17 @@ _LEAD = {
     "access": "2.9 km to nearest mapped road — access unverified",
     "stale": "Hays Trinity GCD permit status not confirmed for 36d "
              "(was refusing new permits when last seen)",
+    # the intake passes, as sitelines renders them
+    "utilities": "water: KINGSLAND WSC CCN · sewer: none certificated — a CCN is "
+                 "an obligation to serve, not a main at the fence",
+    "highway": "SH 29 1.2 mi · interstate 38.0 mi — centreline distance, not an interchange",
+    "city": "ETJ of Kingsland (0.4 mi from its limits) — city platting, no zoning (LGC 212)",
+    "soil": "Brackett-Rock outcrop complex · septic absorption field: Very limited · "
+            "hydrologic group D — SSURGO dominant component, not a site evaluation",
+    "project": "SH 71 · Widen Non-Freeway · Construction begins within 4 years · "
+               "let 2028-05 · $22.1M — 3.4 mi away",
+    "growth": "county +12.3% 2020–24 (26,410 people) · 85 jobs/sq mi in the tract · "
+              "growth 61/100 — Census PEP and LODES, not a demand forecast",
 }
 _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "unchecked", "Cow Creek", "Hill Country", "land basis alone",
@@ -163,7 +174,9 @@ _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "$1,234/ac", "$15,425", "6 @ $2,570/lot", "SMOKE-1",
               "steep (earthwork)", "42% in FEMA floodplain",
               "2.9 km to nearest mapped road",
-              "not confirmed for 36d"]
+              "not confirmed for 36d",
+              "KINGSLAND WSC CCN", "SH 29 1.2 mi", "ETJ of Kingsland",
+              "Very limited", "SH 71", "+12.3%"]
 
 # Product #2's popup, which shares the renderer and almost none of the fields.
 # The energy sub-scores are prefixed e_ at export precisely so they cannot be
@@ -225,6 +238,29 @@ _SOLAR_LEAD = {
 _SOLAR_MUST_SHOW = ["UTILITY", "~98 MW", "138 kV line 1,041 m", "FORT LANCASTER",
                     "ERCOT queue", "other way round", "SMOKE-S1",
                     "inte", "asse"]
+
+# Product #4's popup: the site card. Its sub-scores are i_-prefixed; `cost`
+# and `buildable` exist in the solar set too and must not paint as solar.
+_INDUSTRIAL_LEAD = {
+    "rank": 1, "angle": "SITE", "score": 74.8, "band_lo": 55.2, "band_hi": 94.4,
+    "apn": "SMOKE-I1", "acres": 49.6,
+    "why": "25–100 acres — a single-user plant, a mid-box distribution building",
+    "flood": "unmeasured — FEMA pass not run on this parcel",
+    "acq_est": "$668,796 — CAD assessed land value — not asking, not market",
+    "entitled_est": "$4.5M — ASSUMED: 50 ac × $75,000/ac (SITE) × 1.2 (state highway "
+                    "within 2 km, water and sewer CCN). An expert prior, not a comp",
+    "power": "345-kV transmission 0.2 mi · substation 4.3 mi — proximity, not hosting capacity",
+    "utilities": "water: CITY OF CHICO CCN · sewer: CITY OF CHICO CCN — a CCN is an "
+                 "obligation to serve, not a main at the fence",
+    "highway": "SH 101 187 m · no interstate within 25 mi — centreline distance, not an interchange",
+    "confidence": "56% — scored on 4 of 6: freight, power, utilities, cost",
+    "flags": "NOT measured: rail, hosting capacity, utility capacity at the fence, zoning",
+    "i_freight": 60.0, "i_power": 75.4, "i_utilities": 95.0, "i_cost": 70.0,
+}
+_INDUSTRIAL_MUST_SHOW = ["SITE", "SMOKE-I1", "ASSUMED", "$668,796", "not asking",
+                         "345-kV transmission", "CITY OF CHICO CCN", "SH 101 187 m",
+                         "NOT measured: rail", "scored on 4 of 6",
+                         "frei", "powe", "util", "cost"]
 
 
 def _popup_checks(chrome: str) -> None:
@@ -320,6 +356,18 @@ def _popup_checks(chrome: str) -> None:
             check(bool(sbody) and "reso" not in sbody and "liab" not in sbody
                   and "phys" not in sbody,
                   "the solar popup shows NEITHER the energy nor the land engine's bars")
+
+            ibody, ierr = ev("(() => { openPopup([-97.4,33.27], " + json.dumps(_INDUSTRIAL_LEAD) +
+                             "); const e = document.querySelector('.maplibregl-popup-content');"
+                             " return e ? e.innerText.replace(/\\s+/g,' ') : 'NO POPUP'; })()")
+            check(ibody is not None and ibody != "NO POPUP",
+                  f"the industrial popup renders{'' if ibody else f' — {ierr}'}")
+            for token in _INDUSTRIAL_MUST_SHOW:
+                check(bool(ibody) and token in ibody, f"industrial popup shows {token!r}")
+            # "enti" is out: the card's own "entitled value" row contains it.
+            check(bool(ibody) and "reso" not in ibody and "avai" not in ibody
+                  and "phys" not in ibody and "liab" not in ibody,
+                  "the industrial popup shows only its own bars")
     finally:
         if proc:
             proc.terminate()

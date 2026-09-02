@@ -376,7 +376,7 @@ else:
 # error. Pin the lead-layer names both sides must agree on.
 print("\npopup contract")
 _doc = open(os.path.join(APP, "index.html"), encoding="utf-8").read()
-_pop = _doc.split("function openPopup", 1)[1].split("setHTML", 1)[1][:2600]
+_pop = _doc.split("function openPopup", 1)[1].split("setHTML", 1)[1][:6000]
 _read = set(re.findall(r"\bp\.([a-z_][a-z0-9_]*)", _pop))
 
 _el = open(os.path.join(os.path.dirname(APP), "etl", "export_leads.py"),
@@ -389,12 +389,29 @@ _LEAD_FIELDS = {"discount", "area_rank", "play", "vet", "vet_why", "vet_pending"
                 "district", "tcad", "cluster", "held", "lots", "basis_per_lot",
                 "comps", "flags", "land_val", "acres", "apn", "score", "rank",
                 "legal", "vpa", "pgma", "terrain", "flood", "access",
-                "stale", "wells", "if_public_water", "yield_basis", "ceiling"}
+                "stale", "wells", "if_public_water", "yield_basis", "ceiling",
+                # the intake passes, rendered through sitelines on both products
+                "utilities", "highway", "city", "soil", "project", "growth", "power"}
 for _f in sorted(_LEAD_FIELDS):
     check(_f in _written, f"export_leads emits '{_f}' (the popup reads it)")
 _orphans = sorted(_LEAD_FIELDS - _read)
 check(not _orphans, f"every exported lead field is shown somewhere in the popup "
                     f"(unshown: {_orphans})")
+# Product #4 writes the site card by name and the same popup must read every
+# row of it, or the card is a blank table. The shared lines are checked through
+# their registry rather than a copied list, so a line added there is caught.
+_ie = open(os.path.join(os.path.dirname(APP), "etl", "export_industrial_leads.py"),
+           encoding="utf-8").read()
+_iw = set(re.findall(r'^\s*"([a-z_][a-z0-9_]*)":', _ie, re.M))
+for _f in ("acq_est", "entitled_est", "flood", "angle", "why", "confidence", "flags"):
+    check(_f in _iw, f"export_industrial_leads emits '{_f}'")
+    check(_f in _read, f"the popup reads the industrial card row '{_f}'")
+sys.path.insert(0, os.path.join(os.path.dirname(APP), "etl"))
+import sitelines as _sl                                              # noqa: E402
+for _f in sorted(_sl.LINES):
+    check(_f in _read, f"the popup reads the shared site line '{_f}'")
+check("i_' + s" in _pop or "'i_' + s" in _doc,
+      "the popup picks up the i_-prefixed industrial sub-score bars")
 
 # ---------------------------------------------------------------- geometry ---
 # Parcel boundaries for the leads. The bulk path carried a centroid and a

@@ -18,8 +18,14 @@
 | Slope | 0.2% | USGS 3DEP | `terrain_bulk --slope` |
 | Distance to a public road, boundary frontage | 0.2% | TxDOT Roadway Inventory | `access_bulk`, `frontage_bulk` |
 | County lot rules (136 counties), 123 blocked with a question | — | county orders, TCEQ register | `county_rules.yaml` |
+| Water and sewer CCN service area | 100% (12,121,440 parcels; 63.8% inside a water CCN, 42.7% a sewer CCN) | PUC CCN layers | `ccn_bulk` |
+| State highway and interstate distance and class | running statewide | TxDOT Roadway Inventory | `highway_bulk` |
+| City limits and statutory ETJ | running statewide | TxDOT city boundaries, LGC 212.001 | `city_bulk` |
+| Nearest funded TxDOT project | running statewide | TxDOT Projects (UTP) | `projects_bulk` |
+| County growth, tract jobs, growth score | running statewide | Census PEP, LEHD LODES | `growth_bulk` |
+| SSURGO map unit, septic suitability, hydrologic group, restrictive depth | running statewide | USDA Soil Data Access | `soil_bulk` |
 
-Per-parcel connectors also exist for the PUC water CCN (`TceqCcnConnector`), OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide.
+Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
 
 ## 2. The eighteen categories
 
@@ -27,48 +33,52 @@ Per-parcel connectors also exist for the PUC water CCN (`TceqCcnConnector`), OSR
 |---:|---|---|---|---|---|
 | 1 | Ownership / parcel boundaries | **Have** | StratMap centroids and owners statewide; boundaries (`rings`) only where `rings_bulk` ran | Run `rings_bulk` for the counties the product targets; boundaries also unlock frontage, flood-by-polygon and slope-by-polygon | days |
 | 2 | Asking price or assessed value | **Partial** | Assessed land value on 72% of parcels; the value screen ranks on local $/acre medians. No asking prices anywhere | Assessed is the free half. Asking prices are listing data (MLS, LandWatch, Crexi, LoopNet) under licence or terms of service; a decision, not a connector | decision |
-| 3 | Water availability | **Have** | County lot rules, GCD overlay, drought feeds (EAA, HTGCD), well evidence on leads; water CCN per parcel only | Stamp the PUC water CCN county-wide (`ccn_bulk.py`); run `twdb_wells_bulk` beyond leads | days |
+| 3 | Water availability | **Have** | County lot rules, GCD overlay, drought feeds (EAA, HTGCD), well evidence on leads; water CCN on every parcel (`ccn_bulk`, done 2026-09-02). `value_screen` and `vet_leads` now score a tract inside a water CCN on a public supply and say so on the map | Run `twdb_wells_bulk` beyond leads | days |
 | 4 | Groundwater | **Have** | Aquifer overlay, GCD rules read for 20+ districts, PGMA, well depth and count on leads | Nothing new; keep reading district rules off the call sheet | — |
-| 5 | Utilities | **Partial** | Electric (see 6), gas pipelines, broadband per parcel. No water or sewer service areas at bulk | `ccn_bulk.py` for water and sewer CCNs; broadband from the FCC layer county-wide | days |
+| 5 | Utilities | **Have** | Electric (see 6), gas pipelines, water and sewer CCN on every parcel (`ccn_bulk`), rendered as one `utilities` row on both lead maps | Broadband from the FCC layer county-wide | days |
 | 6 | Transmission | **Have** | kV and distance to the nearest line and to the nearest 138 kV+ line, substation distance, on 40% of parcels | Run `grid_bulk` on the remaining counties. Hosting capacity and queue position are ERCOT questions the free layer cannot answer | days |
 | 7 | Energy resources | **Have** | GLO leases, RRC wells, plays, isopach depth and thickness; `energyscore` and `solarscore` engines | Nothing new | — |
-| 8 | Roads and highway access | **Partial** | Nearest-road distance and frontage on leads only; growth-corridor flag; OSRM drive time per parcel | Extend `access_bulk` to record the nearest state highway or interstate and its class from the same TxDOT inventory ("1.2 miles to a highway" is one extra field); run county-wide | days |
-| 9 | Sewer | **Missing** | Every parcel is scored as septic | Stamp the PUC sewer CCN; TCEQ permitted wastewater plants as a second layer. Inside a sewer CCN the lot floor drops to the county's sewered figure | days |
-| 10 | Zoning | **Missing** | Texas counties do not zone; the engine already carries each county's ETJ cities and the lakeshore zoning districts it found | Stamp city limits from TxDOT's 1,227-city layer and the statutory ETJ radius (LGC 212.001: half a mile to five miles by population). Municipal zoning polygons are per-city GIS; do the cities in the target counties, not the state | days for limits/ETJ; weeks for city zoning |
-| 11 | Floodplain | **Partial** | NFHL connector and a county-wide flood pass exist; run on 0.1% of parcels | Run `terrain_bulk --flood` county-wide (minutes per county) | days |
+| 8 | Roads and highway access | **Have (running)** | `highway_bulk` writes the nearest state highway (IH/US/SH/loops/spurs, not FM/RM), its class and name, and the nearest interstate within 25 mi, from the TxDOT Roadway Inventory; statewide run in progress | Interchange distance rather than centreline distance; rail spurs | days |
+| 9 | Sewer | **Have** | Sewer CCN on every parcel (`ccn_bulk`); the popup names the certificated provider or says none | TCEQ permitted wastewater plants as a second layer; score the sewered lot floor where a county writes one | days |
+| 10 | Zoning | **Partial (running)** | `city_bulk` stamps city limits from TxDOT's 1,227-city layer and the statutory ETJ (LGC 212.001) statewide; the popup says "inside <city>", "ETJ of <city>" or "county platting only" | Municipal zoning polygons are per-city GIS; do the cities in the target counties, not the state | weeks for city zoning |
+| 11 | Floodplain | **Partial** | NFHL connector and a county-wide flood pass exist; run on 0.1% of parcels | Run `terrain_bulk --flood` county-wide (minutes per county; NFHL was intermittently 504 on 2026-09-02) | days |
 | 12 | Topography | **Partial** | 3DEP slope pass exists; hours per county; 0.2% covered | Run it on shortlists, not counties; 12 million parcels at 10 points/sec is not a plan | weeks, shortlist-driven |
-| 13 | Soil / geology | **Missing** | Nothing | USDA Soil Data Access answers a point query with the map unit and the Texas septic interpretations ("ENG - Septic Tank Absorption Fields (TX)": Very limited / Somewhat limited / Not limited), hydrologic group and depth to a restrictive layer. Geologic Atlas of Texas polygons from TNRIS for geology. New `soil_bulk.py` | weeks |
-| 14 | Population growth | **Partial** | `census_growth_batch` computes county growth and tract income but needs geopandas and a Census key and writes a CSV nobody reads; `landlocation` weights job centers by hand | Rewrite the join with the stdlib overlay code, write `growth_score` and `area_income` into `cad_local`, and replace the hand weights with LEHD LODES workplace counts (a 4 MB free download) | days |
-| 15 | Nearby developments | **Missing** | Nothing | TxDOT Projects layer: 19,120 project lines with estimated let date, construction cost, type of work and freight/energy flags. Distance to the nearest funded project is one pass. ERCOT's monthly generation-interconnection report adds planned plants | days |
+| 13 | Soil / geology | **Have (running)** | `soil_bulk` pulls each county's SSURGO map-unit polygons from Soil Data Access and stamps the map unit, the Texas septic interpretation, hydrologic group and restrictive depth (dominant component); statewide run in progress | Geologic Atlas of Texas polygons (3.5 GB, deferred) | weeks |
+| 14 | Population growth | **Have (running)** | `growth_bulk` writes county 2020–24 growth (Census PEP), tract jobs per square mile (LEHD LODES) and a 0–100 growth score; tract income needs `CENSUS_API_KEY` | Set the key for ACS income | — |
+| 15 | Nearby developments | **Have (running)** | `projects_bulk` stamps the nearest funded TxDOT project (highway, work type, phase, let month, cost) within 10 mi; statewide run in progress | ERCOT's monthly generation-interconnection report for planned plants | days |
 | 16 | Entitlement potential | **Have** | Entitlement sub-score from platting, public process, fiscal surety and yield bound, for 136 counties | Keep encoding off the call sheet; add city ETJ subdivision rules for the cities stamped in 10 | ongoing |
 | 17 | Land-use restrictions | **Partial** | Pipeline and transmission proximity, mineral leases, lake bands, LCRA zone | Deed restrictions and platted covenants are county-clerk records (TexasFile licence). Conservation easements: the national database was unreachable from here; GLO PSF land is already in hand. Airport and military zones are small polygon sets worth one pass | licence for deeds; days for polygons |
 | 18 | Comparable transactions | **Missing** | Texas is non-disclosure; the platform uses assessed values and says so on every lead | Licensed: TexasFile deed index or Regrid sales, already scoped in `docs/data-licensing.md`. Free but thin: CAD sales lists where a CAD publishes one | licence |
 
 ## 3. The target card, field by field
 
-The card in the screenshot is an industrial-site score. The engine has four residential strategies; this is a fifth.
+The card in the screenshot is an industrial-site score. It is built: `industrialscore.py` is a fourth engine beside landscore, energyscore and solarscore (six sub-scores: freight, power, utilities, buildable, momentum, cost; freight is required, the rest widen the band when unmeasured), `platform/etl/export_industrial_leads.py` ranks the top 300 sites of 10+ acres per county on the low end of the band, and the map's popup shows the card rows. `industrialscore.card()` renders the card itself.
 
-| Card field | Where it comes from | Ready today? |
+| Card field | Where it comes from | Status |
 |---|---|---|
-| Development Score 94/100 | A new `industrial_site` strategy in `landscore.STRATEGIES` weighting power, highway, water and sewer service, flood, slope, soil and acquisition | after phases 1 and 2 |
-| Industrial suitability | Composite of 6, 8, 9, 11, 12, 13 with the engine's measured / assumed / absent confidence carried through | after phase 2 |
-| Water: Strong | Inside a water CCN, or well evidence plus a district with no tract floor | phase 1 |
-| Power: 138-kV transmission nearby | `parcel.grid_hv_kv` and `parcel.grid_hv_m`, already on 40% of parcels | now, where `grid_bulk` ran |
-| Highway access: 1.2 miles | `parcel.highway_m` and class, from the extended `access_bulk` | phase 1 |
-| Flood risk: Low | `parcel.sfha_fraction` from the county-wide flood pass | phase 1 |
-| Estimated acquisition: $4.2M | Assessed land value times the value screen's local discount band; labelled as an estimate from assessment, never as a price | now, where land value exists |
-| Potential entitled value: $11.5M | Needs an industrial land price per acre by market. Without licensed comps this is a stated assumption table, and the card must say so | phase 3 or an assumption table |
+| Development Score 94/100 | `industrialscore.score()` composite, with the band and confidence | built |
+| Industrial suitability | Size class (FLEX 10–25 ac, SITE 25–100, CAMPUS 100+) with a note, and the six sub-score bars | built |
+| Water: Strong | `parcel.water_ccn`: the certificated utility by name, or "no certificated provider" | built, statewide |
+| Power: 138-kV transmission nearby | `parcel.grid_hv_kv` and `parcel.grid_hv_m`; on the 109 play counties today, "unmeasured" elsewhere | built; extend `grid_bulk` |
+| Highway access: 1.2 miles | `parcel.highway_m`, name and class, and interstate distance | built; statewide run in progress |
+| Flood risk: Low | `parcel.sfha_fraction`: Low / Moderate / High, or "unmeasured" | built; flood pass pending |
+| Estimated acquisition: $4.2M | The appraisal roll's land value, labelled "not asking, not market" on every rendering | built |
+| Potential entitled value: $11.5M | `ENTITLED_PER_ACRE` by size class times a location factor (interstate, highway, CCNs). Every rendering says ASSUMED and that comps replace it | built as an assumption table |
 
 ## 4. Build order
 
-**Phase 1, free and within days.** Four bulk passes, each writing into `cad_local` like every existing pass, each with a `.meta` sidecar and a test:
+**Phase 1, free and within days — built 2026-09-02.** Six bulk passes, each writing into `cad_local` through `cadio` like every existing pass, each with a test in `test_etl`:
 
-1. `ccn_bulk.py`: water and sewer CCN membership from the PUC service-area layers the per-parcel connector already uses. Adds `parcel.water_ccn`, `parcel.sewer_ccn`. Inside a sewer CCN, `value_screen` should score the sewered lot floor instead of septic.
-2. `access_bulk.py` extension: nearest state highway or interstate distance and class from the TxDOT Roadway Inventory (1,027,891 segments). Adds `parcel.highway_m`, `parcel.highway_class`.
-3. `city_bulk.py`: city limits from TxDOT's city layer and the statutory ETJ radius. Adds `parcel.in_city`, `parcel.etj_of`. The engine's county rules stop at the city limit and the ETJ list already exists per county.
-4. `terrain_bulk --flood` for every county that scores.
+1. `ccn_bulk.py`: water and sewer CCN membership from the PUC service-area layers (`build_ccn.py` writes the overlays). Adds `parcel.water_ccn`, `parcel.sewer_ccn`. Done statewide. `value_screen` and `vet_leads` score a tract inside a water CCN on a public supply.
+2. `highway_bulk.py`: nearest state highway and interstate from the TxDOT Roadway Inventory. Adds `parcel.highway_m`, `parcel.highway_class`, `parcel.highway_name`, `parcel.interstate_m`.
+3. `city_bulk.py`: city limits and the statutory ETJ. Adds `parcel.in_city`, `parcel.etj_of`, `parcel.etj_city_m`.
+4. `projects_bulk.py`: nearest funded TxDOT project. Adds `parcel.txdot_project_m`, `parcel.txdot_project`, `parcel.txdot_project_phase`.
+5. `growth_bulk.py`: Census PEP county growth, LODES tract jobs, growth score. Adds `parcel.growth_score`, `parcel.county_growth_5yr_pct`, `parcel.tract_jobs_per_sqmi` and more.
+6. `soil_bulk.py`: SSURGO map unit and the Texas septic interpretation. Adds `parcel.soil_unit`, `parcel.septic_suitability`, `parcel.hydrologic_group`, `parcel.restrictive_depth_cm`.
 
-**Phase 2, free, weeks.** `soil_bulk.py` against Soil Data Access (point query per parcel, batched by county; the Texas septic interpretation is the field that changes yield); Geologic Atlas overlay; the Census rewrite plus LODES; `projects_bulk.py` against TxDOT Projects; ERCOT planned generation. Then the `industrial_site` strategy and its card.
+Still to run: `terrain_bulk --flood` for every county (the pass exists), and `grid_bulk` on the 145 counties outside the play list so the card's power row is statewide.
+
+**Phase 2, done in part.** The industrial engine and its export are built (section 3). The popup shows the intake rows on value leads too, through `platform/etl/sitelines.py`, so both products say the same sentence about the same parcel. Left: Geologic Atlas overlay, ERCOT planned generation, the DB path (`load_cad_local` and `score_to_db` do not yet carry the CCN, so database-scored parcels still assume a well).
 
 **Phase 3, money and decisions.** Asking prices, comparable sales and deed restrictions are licensed or scraped. `docs/data-licensing.md` already prices Regrid and TexasFile; a listing feed needs a partner or a terms-of-service review.
 

@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""
+industrialscore — what a parcel is worth as an INDUSTRIAL SITE. A fourth engine.
+
+landscore asks "can I subdivide this and sell lots". energyscore asks "what is
+under it". solarscore asks "can I land an array on the grid here". This asks
+the question a site selector asks: can a truck get in, can a plant get power
+and water, is the pad buildable, and is anyone else moving to the area.
+
+THE SAME INPUTS, A THIRD READING. A 345 kV line is an interconnection point to
+the solar engine and a large-load feed to this one; a water CCN halves a lot
+floor in landscore and is a service obligation here; a floodplain fraction that
+nets lots out of a subdivision nets pad out of a site. Six intake passes put
+these on every parcel (highway, CCN, city/ETJ, SSURGO, TxDOT projects, growth)
+and this engine is the first consumer that needs all of them at once.
+
+SIX SUB-SCORES:
+
+    freight     distance to a state highway, its class, and to an interstate
+    power       transmission voltage and distance, substation distance
+    utilities   water and sewer CCN service areas, gas pipeline distance
+    buildable   floodplain share, slope, soil drainage and restrictive depth
+    momentum    county growth, tract jobs, a funded TxDOT project, city/ETJ
+    cost        assessed land basis per acre
+
+WHAT DOMINATES. A site the trucks cannot reach is not a site, and the highway
+pass is the one input measured on every parcel in the state, so `freight` is
+the required sub-score: with no highway pass the composite is None rather than
+a ranking on acreage. Power is measured only where grid_bulk has run (the 109
+play counties); elsewhere it is missing weight, which widens the band and lowers
+confidence — the honest shape of "unmeasured", not a zero.
+
+THE CARD. `card()` renders the site-selector view — suitability, water, power,
+highway access, flood risk, an acquisition figure and an ENTITLED-VALUE figure.
+The acquisition figure is the appraisal roll's land value and says so; it is
+not an asking price. The entitled-value figure is an ASSUMPTION TABLE
+(ENTITLED_PER_ACRE × a location multiplier) and every rendering of it carries
+the word ASSUMED, because no free layer carries industrial comps and the number
+exists to be replaced by them, not quoted.
+
+WHAT IS NOT HERE, and must not be inferred from a high score:
+
+  * Rail. Spur access decides heavy industrial and is in no layer here.
+  * Hosting capacity, spare bay, queue position — the ERCOT questions.
+  * Whether the CCN holder has a main at the fence or capacity for a plant.
+    A CCN is an obligation to serve, not a pipe.
+  * Zoning. Unincorporated Texas has none; inside a city it applies and no
+    layer here reads the zoning map.
+  * Title, easements, environmental condition, and whether the owner will talk.
+"""
+
+from __future__ import annotations
+
+from landscore import SubScore, clamp, attenuate
+
+MIN_ACRES = 10.0            # below this it is a lot, not a site
+SITE_AC = 25.0              # single-user plant, mid-box
+CAMPUS_AC = 100.0           # a park, or one large-load campus
+
+# Transmission a plant can take a large load from. Below this it is a
+# distribution feeder — fine for flex space, not for a data hall or a mill.
+TRANSMISSION_KV = 100.0
+
+# EXPERT PRIORS, not fitted: $/acre of ENTITLED, served industrial ground by
+# size class. Smaller tracts trade higher per acre. These exist so the card can
+# show the shape of the upside; the moment comparable transactions are loaded
+# they should be replaced, and until then every figure derived from them says
+# ASSUMED.
+ENTITLED_PER_ACRE = {"CAMPUS": 60_000.0, "SITE": 75_000.0, "FLEX": 90_000.0}
+
+MI = 1609.344
+
+
+def site_class(ac: float) -> str:
+    if ac >= CAMPUS_AC:
+        return "CAMPUS"
+    if ac >= SITE_AC:
+        return "SITE"
+    return "FLEX"
+
+
+CLASS_NOTE = {
+    "CAMPUS": "100+ acres — a logistics park, a manufacturing campus, or one "
+              "large-load user on a single tract",
+    "SITE": "25–100 acres — a single-user plant, a mid-box distribution "
+            "building, or the anchor of a small park",
+    "FLEX": "10–25 acres — flex, light industrial, contractor and outdoor "
+            "storage yards",
+}
+
+
+def _num(v) -> float | None:
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f
+
+
+def _named(v) -> bool:
+    """A CCN field that names a utility. None = unchecked; 'NONE' = checked, absent."""
+    return bool(v) and str(v).upper() != "NONE"
+
+
+def score_freight(rec: dict) -> SubScore:
+    """Distance to a state highway and to an interstate, from highway_bulk.
+
+    Centreline distance, not interchange distance — a parcel beside a limited-
+    access freeway with the nearest ramp 6 km away scores as if it were on it.
+    Said in the penalties on every parcel rather than once in a docstring.
+    """
+    hwy = _num(rec.get("parcel.highway_m"))
+    ih = _num(rec.get("parcel.interstate_m"))
+    if hwy is None and ih is None:
+        return SubScore("freight", None,
+                        penalties=["no highway pass run — truck access decides "
+                                   "this and is unmeasured"],
+                        confidence=0.4)
+    drivers, pens = [], []
+    s, conf = 20.0, 1.0
+    cls = rec.get("parcel.highway_class") or ""
+    name = rec.get("parcel.highway_name") or (cls or "state highway")
+    if hwy is not None:
+        s += 45.0 / (1.0 + hwy / 1500.0)
+        if hwy <= 1500:
+            drivers.append(f"{name} {hwy:,.0f} m away")
+        elif hwy <= 8000:
+            drivers.append(f"{name} {hwy / MI:,.1f} mi away")
+        else:
+            pens.append(f"nearest state highway ({name}) is {hwy / MI:,.1f} mi "
+                        f"— a county road is not a truck route")
+        if cls in ("IH", "US"):
+            s += 5.0
+    if ih is not None:
+        s += 30.0 / (1.0 + ih / 5000.0)
+        if ih <= 5000:
+            drivers.append(f"interstate {ih / MI:,.1f} mi away")
+        elif ih <= 25000:
+            drivers.append(f"interstate {ih / MI:,.0f} mi away")
+        else:
+            pens.append(f"interstate {ih / MI:,.0f} mi away — regional, not "
+                        f"interstate, logistics")
+    else:
+        pens.append("no interstate within 25 mi")
+    pens.append("centreline distance, not interchange distance; rail is unmeasured")
+    conf = attenuate(conf, 0.8)
+    return SubScore("freight", clamp(s), drivers, pens, conf)
+
+
+def score_power(rec: dict) -> SubScore:
+    """Transmission voltage and distance, substation distance, from grid_bulk.
+
+    Same fields solarscore reads, opposite purpose: an array wants to PUT power
+    on the line, a plant wants to take it off. The physics of proximity is the
+    same and the queue question is the same, so the caveat rides along.
+    """
+    any_m = _num(rec.get("parcel.grid_line_m"))
+    hv_m = _num(rec.get("parcel.grid_hv_m"))
+    hv_kv = _num(rec.get("parcel.grid_hv_kv"))
+    sub_m = _num(rec.get("parcel.substation_m"))
+    if any_m is None and hv_m is None and sub_m is None:
+        return SubScore("power", None,
+                        penalties=["no grid pass here — grid_bulk has run on the "
+                                   "109 play counties only"],
+                        confidence=0.4)
+    drivers, pens = [], []
+    s, conf = 25.0, 1.0
+    if hv_m is not None and (hv_kv or 0) >= TRANSMISSION_KV:
+        s += 40.0 / (1.0 + hv_m / 2000.0)
+        drivers.append(f"{hv_kv:,.0f} kV transmission {hv_m:,.0f} m away"
+                       if hv_kv else f"transmission line {hv_m:,.0f} m away")
+        if hv_kv and hv_kv >= 345:
+            s += 5.0
+            drivers.append("EHV — a large-load campus without a line rebuild")
+    elif any_m is not None:
+        kv = _num(rec.get("parcel.grid_line_kv"))
+        s += 8.0 / (1.0 + any_m / 1000.0)
+        pens.append((f"nearest line is {kv:,.0f} kV" if kv else
+                     "nearest line voltage unknown")
+                    + " — a distribution feeder serves flex space, not a large load")
+    if sub_m is not None:
+        s += 20.0 / (1.0 + sub_m / 4000.0)
+        drivers.append(f"substation {sub_m / 1000:,.1f} km away")
+    else:
+        conf = attenuate(conf, 0.8)
+        pens.append("no substation within reach")
+    pens.append("proximity only — hosting capacity and spare bay are utility "
+                "questions no layer here answers")
+    conf = attenuate(conf, 0.6)
+    return SubScore("power", clamp(s), drivers, pens, conf)
+
+
+def score_utilities(rec: dict) -> SubScore:
+    """Water and sewer CCN service areas, and gas pipeline distance.
+
+    A CCN is the PUC's grant of an exclusive service area and, with it, an
+    obligation to serve (Water Code 13.250). It is not a main at the fence and
+    it is not capacity for a plant — both are a letter to the utility away.
+    """
+    water = rec.get("parcel.water_ccn")
+    sewer = rec.get("parcel.sewer_ccn")
+    gas = _num(rec.get("parcel.gas_pipeline_m"))
+    if water is None and sewer is None and gas is None:
+        return SubScore("utilities", None,
+                        penalties=["no CCN pass run — water and sewer service "
+                                   "areas unmeasured"],
+                        confidence=0.4)
+    drivers, pens = [], []
+    s, conf = 15.0, 1.0
+    if _named(water):
+        s += 35.0
+        drivers.append(f"inside {water} water CCN — certificated to serve, "
+                       f"capacity unverified")
+    elif water is not None:
+        pens.append("no certificated water provider — a well, or an extension "
+                    "agreement with the nearest CCN holder")
+    else:
+        conf = attenuate(conf, 0.7)
+    if _named(sewer):
+        s += 30.0
+        drivers.append(f"inside {sewer} sewer CCN")
+    elif sewer is not None:
+        s -= 5.0
+        pens.append("no certificated sewer — on-site treatment, or an extension")
+    else:
+        conf = attenuate(conf, 0.7)
+    if gas is not None:
+        if gas <= 2000:
+            s += 15.0
+            drivers.append(f"gas pipeline {gas:,.0f} m away — process gas is a tap, not a build")
+        elif gas <= 10000:
+            s += 5.0
+            drivers.append(f"gas pipeline {gas / 1000:,.1f} km away")
+    else:
+        conf = attenuate(conf, 0.9)
+    pens.append("a CCN is an obligation to serve, not a main at the fence")
+    conf = attenuate(conf, 0.7)
+    return SubScore("utilities", clamp(s), drivers, pens, conf)
+
+
+def score_buildable(rec: dict) -> SubScore:
+    """Floodplain share, slope, and what SSURGO says the ground does with water."""
+    sfha = _num(rec.get("parcel.sfha_fraction"))
+    slope = _num(rec.get("parcel.avg_slope_pct"))
+    hyd = rec.get("parcel.hydrologic_group")
+    depth = _num(rec.get("parcel.restrictive_depth_cm"))
+    if sfha is None and slope is None and hyd is None and depth is None:
+        return SubScore("buildable", None,
+                        penalties=["no terrain, flood or soil pass here"],
+                        confidence=0.4)
+    drivers, pens = [], []
+    s, conf = 55.0, 1.0
+    if sfha is not None:
+        if sfha <= 0.02:
+            s += 15.0
+            drivers.append("outside the FEMA floodplain")
+        else:
+            s -= 60.0 * min(sfha, 1.0)
+            (pens if sfha > 0.25 else drivers).append(
+                f"{sfha * 100:.0f}% in FEMA floodplain"
+                + (" — fill, a LOMR and detention before a pad" if sfha > 0.25 else ""))
+    else:
+        conf = attenuate(conf, 0.75)
+        pens.append("flood share unmeasured — FEMA pass not run here")
+    if slope is not None:
+        if slope <= 2:
+            s += 25.0
+            drivers.append(f"{slope:.1f}% slope — pad-ready grade")
+        elif slope <= 5:
+            s += 12.0
+            drivers.append(f"{slope:.1f}% slope — workable")
+        elif slope <= 8:
+            drivers.append(f"{slope:.1f}% slope — terracing")
+        else:
+            s -= 25.0
+            pens.append(f"{slope:.1f}% slope — earthwork dominates the pad budget")
+    else:
+        conf = attenuate(conf, 0.8)
+    if hyd:
+        h = str(hyd).upper()
+        if h.startswith("D"):
+            s -= 8.0
+            pens.append(f"hydrologic group {h} — slow-draining clay; detention "
+                        f"and pad prep cost more")
+        elif h[:1] in ("A", "B"):
+            s += 5.0
+            drivers.append(f"hydrologic group {h} — well-drained")
+        else:
+            drivers.append(f"hydrologic group {h}")
+    if depth is not None and depth < 50:
+        s -= 8.0
+        pens.append(f"restrictive layer at {depth:,.0f} cm — shallow rock or hardpan")
+    conf = attenuate(conf, 0.85)
+    return SubScore("buildable", clamp(s), drivers, pens, conf)
+
+
+def score_momentum(rec: dict) -> SubScore:
+    """Is anyone else coming: county growth, tract jobs, a funded TxDOT project,
+    and whether the parcel sits in a city or its ETJ."""
+    growth = _num(rec.get("parcel.growth_score"))
+    proj_m = _num(rec.get("parcel.txdot_project_m"))
+    city = rec.get("parcel.in_city")
+    if growth is None and proj_m is None and city is None:
+        return SubScore("momentum", None,
+                        penalties=["no growth, project or city pass here"],
+                        confidence=0.4)
+    drivers, pens = [], []
+    s, conf = 5.0, 1.0
+    if growth is not None:
+        s += 0.6 * growth
+        g5 = _num(rec.get("parcel.county_growth_5yr_pct"))
+        jobs = _num(rec.get("parcel.tract_jobs_per_sqmi"))
+        bits = []
+        if g5 is not None:
+            bits.append(f"county {g5:+.1f}% 2020–24")
+        if jobs is not None:
+            bits.append(f"{jobs:,.0f} jobs/sq mi in the tract")
+        (drivers if growth >= 40 else pens).append(
+            f"growth {growth:.0f}/100" + (" — " + ", ".join(bits) if bits else ""))
+    else:
+        conf = attenuate(conf, 0.75)
+    if proj_m is not None:
+        label = rec.get("parcel.txdot_project") or "a TxDOT project"
+        if proj_m <= 3000:
+            s += 25.0
+            drivers.append(f"{label} — {proj_m / 1000:,.1f} km away")
+        elif proj_m <= 8000:
+            s += 12.0
+            drivers.append(f"{label} — {proj_m / 1000:,.1f} km away")
+    else:
+        conf = attenuate(conf, 0.9)
+    if city is not None:
+        etj = rec.get("parcel.etj_of")
+        if _named(city):
+            s += 10.0
+            drivers.append(f"inside {city} — city water, sewer and zoning apply, "
+                           f"which cuts both ways")
+        elif _named(etj):
+            s += 5.0
+            drivers.append(f"in the ETJ of {etj} — city platting, no zoning")
+        else:
+            drivers.append("unincorporated and outside any ETJ — county platting only")
+    else:
+        conf = attenuate(conf, 0.9)
+    pens.append("momentum is a county and tract signal, not a buyer at the gate")
+    conf = attenuate(conf, 0.8)
+    return SubScore("momentum", clamp(s), drivers, pens, conf)
+
+
+def score_cost(rec: dict) -> SubScore:
+    """Assessed land basis per acre. Industrial ground is bought on the acre and
+    sold on the square foot, so the basis is most of the margin."""
+    lv = _num(rec.get("parcel.land_value"))
+    ac = _num(rec.get("parcel.gross_acres"))
+    if not lv or lv <= 0 or not ac or ac <= 0:
+        return SubScore("cost", None,
+                        penalties=["no land value published for this county"],
+                        confidence=0.5)
+    vpa = lv / ac
+    drivers, pens = [f"${vpa:,.0f}/acre assessed"], []
+    s = (90.0 if vpa < 5000 else 70.0 if vpa < 15000 else 45.0 if vpa < 40000
+         else 25.0 if vpa < 100000 else 10.0)
+    if vpa >= 40000:
+        pens.append("priced as developed ground already — the entitlement lift is spent")
+    pens.append("assessed value is not asking and not a comparable")
+    return SubScore("cost", clamp(s), drivers, pens, attenuate(1.0, 0.7))
+
+
+WEIGHTS = {"freight": 0.25, "power": 0.25, "utilities": 0.20,
+           "buildable": 0.10, "momentum": 0.10, "cost": 0.10}
+
+
+def score(rec: dict) -> dict:
+    """All six sub-scores and a composite over the ones that resolved.
+
+    Same shape as solarscore.score: the band is widened by the missing weight
+    and the confidence penalty added, not multiplied — see energyscore.score.
+    """
+    subs = {"freight": score_freight(rec), "power": score_power(rec),
+            "utilities": score_utilities(rec), "buildable": score_buildable(rec),
+            "momentum": score_momentum(rec), "cost": score_cost(rec)}
+    live = {k: v for k, v in subs.items() if v.value is not None}
+    if "freight" not in live:
+        return {"score": None, "band": None, "subscores": subs, "confidence": 0.0,
+                "why_none": "no highway pass — truck access decides this and is "
+                            "unmeasured here"}
+    wsum = sum(WEIGHTS[k] for k in live)
+    val = sum(subs[k].value * WEIGHTS[k] for k in live) / wsum
+    missing_w = 1.0 - wsum
+    conf_pen = sum(WEIGHTS[k] * (1.0 - subs[k].confidence) for k in live)
+    conf = max(0.0, min(1.0, 1.0 - missing_w - conf_pen))
+    half = 100.0 * (0.5 * missing_w + 0.4 * conf_pen)
+    return {"score": round(val, 1),
+            "band": (round(clamp(val - half), 1), round(clamp(val + half), 1)),
+            "subscores": subs, "confidence": round(conf, 3)}
+
+
+# ------------------------------------------------------------------ the card --
+
+def location_multiplier(rec: dict) -> tuple[float, str]:
+    """The part of ENTITLED_PER_ACRE that depends on where the tract is.
+    Stated as a factor and a reason so the card can print both."""
+    hwy = _num(rec.get("parcel.highway_m"))
+    ih = _num(rec.get("parcel.interstate_m"))
+    m, why = 1.0, "state highway within 2 km"
+    if ih is not None and ih <= 3000:
+        m, why = 1.4, "interstate within 3 km"
+    elif hwy is None or hwy > 8000:
+        m, why = 0.4, "no state highway within 8 km"
+    elif hwy > 2000:
+        m, why = 0.7, "state highway 2–8 km away"
+    if _named(rec.get("parcel.water_ccn")) and _named(rec.get("parcel.sewer_ccn")):
+        m *= 1.2
+        why += ", water and sewer CCN"
+    elif rec.get("parcel.water_ccn") is not None and not _named(rec.get("parcel.water_ccn")):
+        m *= 0.7
+        why += ", no certificated water"
+    return round(m, 2), why
+
+
+def flood_risk(rec: dict) -> str:
+    sfha = _num(rec.get("parcel.sfha_fraction"))
+    if sfha is None:
+        return "unmeasured — FEMA pass not run on this parcel"
+    if sfha <= 0.02:
+        return "Low — outside the FEMA floodplain"
+    if sfha <= 0.25:
+        return f"Moderate — {sfha * 100:.0f}% in the FEMA floodplain"
+    return f"High — {sfha * 100:.0f}% in the FEMA floodplain"
+
+
+def card(rec: dict, sc: dict | None = None) -> dict:
+    """The site-selector card: what the screenshot showed, with the provenance
+    each figure actually has. Pure; unit-tested."""
+    sc = sc or score(rec)
+    ac = _num(rec.get("parcel.gross_acres")) or 0.0
+    cls = site_class(ac)
+    lv = _num(rec.get("parcel.land_value"))
+    mkt = _num(rec.get("_mkt_value"))
+    water = rec.get("parcel.water_ccn")
+    hv_kv = _num(rec.get("parcel.grid_hv_kv"))
+    hv_m = _num(rec.get("parcel.grid_hv_m"))
+    any_m = _num(rec.get("parcel.grid_line_m"))
+    any_kv = _num(rec.get("parcel.grid_line_kv"))
+    hwy = _num(rec.get("parcel.highway_m"))
+    ih = _num(rec.get("parcel.interstate_m"))
+    mult, why = location_multiplier(rec)
+    entitled = ac * ENTITLED_PER_ACRE[cls] * mult if ac >= MIN_ACRES else None
+    return {
+        "development_score": sc.get("score"),
+        "band": sc.get("band"),
+        "suitability": f"Industrial — {cls}: {CLASS_NOTE[cls]}",
+        "acres": round(ac, 1),
+        "water": (f"inside {water} water CCN — certificated to serve, capacity unverified"
+                  if _named(water) else
+                  "no certificated water provider — well or extension agreement"
+                  if water is not None else "unmeasured — CCN pass not run"),
+        "power": (f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi away"
+                  if hv_m is not None and (hv_kv or 0) >= TRANSMISSION_KV else
+                  (f"distribution only — {any_kv:,.0f} kV line {any_m:,.0f} m away"
+                   if any_kv else f"line {any_m:,.0f} m away, voltage unknown")
+                  if any_m is not None else "unmeasured — grid pass not run here"),
+        "highway_access": ((f"{rec.get('parcel.highway_name') or 'state highway'} "
+                            f"{hwy / MI:,.1f} mi" if hwy is not None else "no highway pass")
+                           + (f" · interstate {ih / MI:,.1f} mi" if ih is not None else "")),
+        "flood_risk": flood_risk(rec),
+        "estimated_acquisition": (
+            {"value": round(lv), "basis": "CAD assessed land value — not asking, not market"}
+            if lv else {"value": round(mkt), "basis": "CAD market value — not asking"}
+            if mkt else None),
+        "potential_entitled_value": (
+            {"value": round(entitled, -3),
+             "basis": (f"ASSUMED: {ac:,.0f} ac × ${ENTITLED_PER_ACRE[cls]:,.0f}/ac "
+                       f"({cls}) × {mult:g} ({why}). An expert prior, not a comp — "
+                       f"replace with comparable transactions before quoting")}
+            if entitled else None),
+        "not_measured": ["rail", "hosting capacity / spare bay", "utility capacity at the fence",
+                         "zoning", "title, easements, environmental condition"],
+    }

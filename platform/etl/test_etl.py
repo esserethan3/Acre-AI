@@ -2086,7 +2086,127 @@ check(esl.feature("S1", {**_srec, "location.lon": None},
       "a parcel with no location is dropped rather than placed at null island")
 check(esl.export("Nosuchcounty") is None, "a county with no file exports nothing")
 
-for probe in ("app/leads_energy_midland.geojson", "app/leads_solar_crockett.geojson"):
+print()
+print("industrial sites export (product #4)")
+
+import industrialscore as _is                                          # noqa: E402
+import export_industrial_leads as eil                                  # noqa: E402
+import sitelines as _sl                                                # noqa: E402
+
+check(_is.site_class(150) == "CAMPUS" and _is.site_class(40) == "SITE"
+      and _is.site_class(12) == "FLEX",
+      "industrial site class follows the developer's size bands")
+check(set(_is.CLASS_NOTE) == {"CAMPUS", "SITE", "FLEX"},
+      "every industrial class carries a note")
+_irec = {"location.lon": -97.4, "location.lat": 33.27, "parcel.gross_acres": 49.6,
+         "parcel.land_value": 668796.0,
+         "parcel.highway_m": 187.0, "parcel.highway_class": "SH",
+         "parcel.highway_name": "SH 101",
+         "parcel.grid_hv_m": 293.0, "parcel.grid_hv_kv": 345, "parcel.grid_line_m": 293.0,
+         "parcel.grid_line_kv": 345, "parcel.substation_m": 4100.0,
+         "parcel.water_ccn": "CITY OF CHICO", "parcel.sewer_ccn": "CITY OF CHICO"}
+_isc = _is.score(_irec)
+check(_isc["score"] is not None and _isc["band"][0] < _isc["score"] < _isc["band"][1],
+      "a served, highway-front, transmission-adjacent tract scores, with a band around it")
+_nohwy = _is.score({k: v for k, v in _irec.items() if not k.startswith("parcel.highway")})
+check(_nohwy["score"] is None and "highway" in _nohwy["why_none"],
+      "no highway pass -> no score: truck access is the required input, not acreage")
+_nogrid = _is.score({k: v for k, v in _irec.items()
+                     if not k.startswith(("parcel.grid", "parcel.substation"))})
+check(_nogrid["score"] is not None
+      and (_nogrid["band"][1] - _nogrid["band"][0]) > (_isc["band"][1] - _isc["band"][0]),
+      "an unmeasured grid widens the band rather than scoring zero — 145 counties "
+      "have no grid pass")
+_none_w = _is.score_utilities({"parcel.water_ccn": "NONE", "parcel.sewer_ccn": "NONE"})
+check(_none_w.value is not None
+      and any("no certificated water" in p for p in _none_w.penalties),
+      "checked-and-absent CCN is a measured penalty, not an unknown")
+check(_is.score_utilities({}).value is None, "...and never-checked is an unknown")
+_cd = _is.card(_irec, _isc)
+check(_cd["development_score"] == _isc["score"]
+      and _cd["suitability"].startswith("Industrial — SITE"),
+      "the card carries the composite and the size class")
+check(_cd["estimated_acquisition"]["value"] == 668796
+      and "not asking" in _cd["estimated_acquisition"]["basis"],
+      "the acquisition figure is the appraisal roll's land value and says so")
+check("ASSUMED" in _cd["potential_entitled_value"]["basis"]
+      and "comparable" in _cd["potential_entitled_value"]["basis"],
+      "the entitled-value figure is labelled an ASSUMPTION on every rendering")
+check(_cd["potential_entitled_value"]["value"]
+      == round(49.6 * _is.ENTITLED_PER_ACRE["SITE"] * 1.2, -3),
+      "...and is the stated table times the stated multiplier, nothing hidden")
+check(_cd["power"].startswith("345-kV transmission")
+      and "CITY OF CHICO water CCN" in _cd["water"],
+      "power and water rows name the line and the utility")
+check("unmeasured" in _is.flood_risk({})
+      and _is.flood_risk({"parcel.sfha_fraction": 0.0}).startswith("Low")
+      and _is.flood_risk({"parcel.sfha_fraction": 0.4}).startswith("High"),
+      "flood risk is Low/Moderate/High on a measurement and 'unmeasured' without one")
+_if = eil.feature("I1", _irec, _isc, 1)
+_ip = _if["properties"]
+check(all(k in _ip for k in ("i_freight", "i_power", "i_utilities", "i_cost"))
+      and not any(k.startswith(("s_", "e_")) for k in _ip),
+      "industrial sub-scores are i_-prefixed and no other engine's key rides along")
+check("ASSUMED" in _ip["entitled_est"] and "rail" in _ip["flags"],
+      "the feature carries the labelled entitled value and says rail is unmeasured")
+check(_ip["utilities"].startswith("water: CITY OF CHICO CCN") and "SH 101" in _ip["highway"],
+      "the feature carries the shared site lines")
+check("owner" not in json.dumps(_if).lower(), "owner names never enter the export")
+check(eil.feature("I1", {**_irec, "location.lon": None}, _isc, 1) is None,
+      "a site with no location is dropped rather than placed at null island")
+check(eil.export("Nosuchcounty") is None, "a county with no file exports nothing")
+_me = eil.manifest_entry("Wise", 300, 5055, 40.0, 75.0, {"SITE": 200, "FLEX": 100},
+                         "Point", {"freight": 1.0, "power": 0.98})
+check(_me["strategy"] == "industrial_leads" and _me["key"] == "leads_industrial_wise"
+      and "ASSUMPTION" in _me["note"] and "power 98%" in _me["note"],
+      "the manifest entry names the product, repeats the entitled-value caveat "
+      "and states each sub-score's coverage")
+
+# the shared site lines
+check(_sl.utilities_line({}) is None, "unchecked CCNs make no claim")
+check("no certificated provider" in _sl.utilities_line({"parcel.water_ccn": "NONE"}),
+      "a checked-and-absent CCN is said, because blank is what 'never looked' looks like")
+check(_sl.city_line({"parcel.in_city": "NONE", "parcel.etj_of": "Decatur",
+                     "parcel.etj_city_m": 1200.0}).startswith("ETJ of Decatur")
+      and "no zoning" in _sl.city_line({"parcel.in_city": "NONE", "parcel.etj_of": "Decatur"}),
+      "the ETJ line names the city and says zoning does not reach")
+check("county platting only" in _sl.city_line({"parcel.in_city": "NONE", "parcel.etj_of": "NONE"}),
+      "outside every ETJ says so")
+check(_sl.highway_line({"parcel.highway_m": 2438.9, "parcel.highway_name": "US 380",
+                        "parcel.interstate_m": 20667.2})
+      .startswith("US 380 1.5 mi · interstate 12.8 mi"),
+      "the highway line reads in miles with the road's name")
+check(set(_sl.site_fields({"parcel.water_ccn": "X", "parcel.gcd": "Y", "parcel.highway_m": None}))
+      == {"parcel.water_ccn"},
+      "site_fields carries only the intake fields, and only where measured")
+
+# value leads carry the same lines from the vet file
+_vet = {"verdict": "CLEAR",
+        "site": {"parcel.water_ccn": "KINGSLAND WSC", "parcel.sewer_ccn": "NONE",
+                 "parcel.highway_m": 1900.0, "parcel.highway_name": "SH 29",
+                 "parcel.in_city": "NONE", "parcel.etj_of": "NONE"}}
+_vp = lead_feature(_t, 1, _vet)["properties"]
+check(_vp["utilities"].startswith("water: KINGSLAND WSC CCN") and "SH 29" in _vp["highway"]
+      and "county platting" in _vp["city"],
+      "a vetted value lead shows the intake lines the vet carried over")
+check("soil" not in _vp and "growth" not in _vp,
+      "...and unmeasured passes stay absent, not blank")
+_ccn = lead_feature({**_t, "water_strategy": "public_water_ccn",
+                     "water_utility": "KINGSLAND WSC", "by_right_lots": 10,
+                     "public_water_lots": 5, "public_water_min_ac": 1.0}, 1)["properties"]
+check(_ccn["if_public_water"].startswith("scored on a public supply")
+      and "KINGSLAND WSC" in _ccn["if_public_water"]
+      and "5 lots on a private well" in _ccn["if_public_water"],
+      "a lead inside a water CCN says it was scored on a public supply and what "
+      "a well would yield instead")
+_ccn0 = lead_feature({**_t, "water_strategy": "public_water_ccn",
+                      "water_utility": "KINGSLAND WSC"}, 1)["properties"]
+check("scored on a public supply" in _ccn0["if_public_water"]
+      and "main at the fence" in _ccn0["if_public_water"],
+      "...and says so even where the county has no rule for the well side")
+
+for probe in ("app/leads_energy_midland.geojson", "app/leads_solar_crockett.geojson",
+              "app/leads_industrial_wise.geojson"):
     rc = subprocess.run(["git", "check-ignore", "-q", probe],
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
     check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")

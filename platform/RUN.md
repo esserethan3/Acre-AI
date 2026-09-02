@@ -122,6 +122,11 @@ python3 platform/bulk/intake_chain.py --compress    # gzip every finished county
 python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   # every row, one parcel
 ```
 
+Every pass answers a county in seconds now (one bulk tree query per layer,
+`platform/bulk/polytree.py` and friends); the driver keeps at most two of
+the largest counties in memory at once (`intake_chain.BIG_SLOTS`) and fills
+the third worker with small ones.
+
 County files are **compressed at rest** once their passes are done: the
 seventeen passes add about 1.6 KB to each of 12 million records, and gzip takes
 a county file to a twentieth of its size (Tarrant 2,074 MB → 105 MB). The

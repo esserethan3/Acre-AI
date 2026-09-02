@@ -29,8 +29,35 @@
 | City zoning code, description and class | queued statewide (45 cities on file) | each city's published zoning layer | `build_zoning`, `zoning_bulk` |
 | Supply-well count, median depth, on-site well | queued statewide (was leads-only) | TWDB drillers' reports | `twdb_wells_bulk` |
 | School district, TEA 2024-25 A-F rating and score, campus spread | queued statewide | Census TIGERweb districts, data.texas.gov (TEA) | `build_schools`, `schools_bulk` |
+| Geologic Atlas formation, period, lithology clause and class, nearest mapped fault, collapse structure | queued statewide (post-chain) | BEG/TxGIO Geologic Atlas of Texas 1:250,000 | `build_geology`, `geology_bulk` |
+| Opportunity Zone, EPA nonattainment area, retail electric utility | queued statewide (post-chain) | HUD, EPA Green Book county list, HIFLD territories | `build_incentives`, `build_air_quality`, `build_electric`, `designations_bulk` |
+| Nearest pipeline and nearest gas pipeline, disposal well | 110 play counties done; queued statewide (post-chain) | RRC public viewer | `rrc_infra_bulk` |
+| Nearest TxDOT annual count station: road, AADT, year, five-year change | queued statewide (post-chain) | TxDOT AADT Annuals | `build_traffic`, `traffic_bulk` |
 
 Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
+
+<!-- coverage:start -->
+Intake ledger, 2026-09-02 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
+
+| pass | stamps | ok | failed | to run | |
+|---|---|---:|---:|---:|---|
+| `highway` | state highway / interstate distance | 248 | 0 | 5 |  |
+| `traffic` | TxDOT count station | 0 | 0 | 253 |  |
+| `city` | city limits / ETJ | 247 | 0 | 6 |  |
+| `designations` | Opportunity Zone, nonattainment, electric utility | 0 | 0 | 253 |  |
+| `zoning` | city zoning (where published) | 244 | 0 | 9 |  |
+| `schools` | school district + TEA rating | 244 | 0 | 9 |  |
+| `projects` | funded TxDOT project | 247 | 0 | 6 |  |
+| `growth` | county growth, tract jobs | 246 | 0 | 7 |  |
+| `facilities` | rail, airport, military | 245 | 0 | 8 |  |
+| `environment` | TCEQ registries | 244 | 0 | 9 |  |
+| `wells` | TWDB drillers' reports | 240 | 4 | 9 | failed: Bailey, McLennan, Travis, Yoakum |
+| `grid` | transmission and substations | 249 | 0 | 4 |  |
+| `soil` | SSURGO map unit, septic, slope | 244 | 0 | 9 |  |
+| `geology` | Geologic Atlas formation, lithology, faults | 0 | 0 | 253 |  |
+| `pipelines` | RRC pipelines, gas line, disposal wells | 109 | 0 | 144 |  |
+| `flood` | FEMA SFHA share | 211 | 34 | 8 | failed: Anderson, Baylor, Bee, Briscoe, Brooks, Calhoun… |
+<!-- coverage:end -->
 
 ## 2. The eighteen categories
 

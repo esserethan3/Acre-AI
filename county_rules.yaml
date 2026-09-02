@@ -23874,6 +23874,95 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# RUNNELS COUNTY (FIPS 48399) — state floor from the 2001 subdivision
+# regulations (no lot figure; MHRC spaces reported net of easements); no
+# authorized agent (TCEQ Region 3).
+# ---------------------------------------------------------------------------
+- fips: "48399"
+  name: Runnels
+  trerc_region: 15
+  primary_aquifers: []   # no major/minor aquifer in the parcel layer; Lipan-Kickapoo WCD covers 7,948 of 12,715 parcels
+  etj_cities: [Ballinger, Miles, Winters]
+
+  # Runnels County Subdivision Regulations, adopted 2001-05-08 under LGC
+  # 232.003 (9-page scan OCR'd at 110 dpi), posted at runnelscounty.org.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.runnelscounty.org/upload/page/5996/docs/subdivision%20regulations/2001%20Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the county's
+            2001 regulations read in full for a figure they do not contain.
+            They restate the 232.0015 exemptions (agricultural, family of
+            four or fewer parts, "All of the lots of the subdivision are
+            more than 10 acres in area", veterans, state land), set street
+            and setback standards (40 mph arterial design, setbacks that
+            yield to a city's in its ETJ), and, for manufactured-home
+            rental communities, require the plan to show "Net area (gross
+            area less easements) of rental spaces to the nearest 1/100 of
+            an acre for lots using on site sewage facilities and/or well
+            water" — a reporting basis, not a minimum. The OCR'd text was
+            swept for "acre", "lot size" and "minimum lot" and returns
+            that clause and the exemption only. The TCEQ register shows no
+            county agent ("REGION 03 - ABILENE"), so TCEQ permits under the
+            state rule.
+
+            Gross: the state acre; the county's net-of-easements basis
+            attaches to MHRC space reporting, not to a lot minimum.
+
+            Archived: sources/runnels/subdivision-regulations-adopted-2001-05-08-scan.pdf
+            sha256 3d9e0731cd54ec536db9293afe7472520d1b693497f9c56b58bbcfb88680e30d
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.runnelscounty.org/upload/page/5996/docs/subdivision%20regulations/2001%20Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives.
+
+  platting:
+    regulations_url: "https://www.runnelscounty.org/"
+    document_title: "Runnels County Subdivision Regulations (adopted 2001-05-08)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.003, 232.0015; ch. 233; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        A 2001 ORDER, STILL POSTED AS CURRENT. Nine pages under 232.003:
+        purpose, exemptions, plat contents, streets and drainage, MHRC
+        infrastructure plans (net area of spaces, flood limits and finished
+        floors), and setbacks. co.runnels.tx.us redirects to a forbidden
+        newtools page; the live site is runnelscounty.org.
+      - >
+        Lipan-Kickapoo Water Conservation District covers 7,948 of 12,715
+        parcels and was not read; with no county agent, TCEQ Region 3
+        (Abilene) issues OSSF permits.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "Lipan-Kickapoo WCD rules unread (63% of parcels)"
+      - "The 2001 order is the only posted instrument; a later amendment, if any, is not on the site"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

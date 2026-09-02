@@ -70,6 +70,8 @@
   /* ---- legend ---- */
   #legend{bottom:22px;left:12px;padding:10px 13px}
   #legend b{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  #legend .nodata{margin-top:5px;font-size:10px;color:var(--muted)}
+  #legend .nodata i{display:inline-block;width:10px;height:10px;background:#C9C9C9;vertical-align:middle;margin-right:5px;border-radius:2px}
   .ramp{width:180px;height:10px;border-radius:2px;margin-top:6px;
         background:linear-gradient(90deg,var(--low),var(--mid),var(--deep))}
   .ends{display:flex;justify-content:space-between;font-size:11px;
@@ -130,9 +132,11 @@
   <b id="legendlabel">Opportunity score</b>
   <div class="ramp"></div>
   <div class="ends"><span id="lo">—</span><span id="hi">—</span></div>
+  <div class="nodata"><i></i>no value — not the low end</div>
 </div>
 
 <script>
+const NODATA = '#C9C9C9';   // the legend's 'no value' swatch — never the ramp's low end
 const SUBS = ['water','physical','entitlement','financial','location','acquisition'];
 /* Product #2's engine. Deliberately a separate list — see the popup bars. */
 const ESUBS = ['resource','proven','availability','scale','water','takeaway','liability'];
@@ -188,8 +192,11 @@ function ramp(field) {
   if (hi - lo < 0.5) { lo -= 0.5; hi += 0.5; }        // avoid a degenerate stop
   el('lo').textContent = lo.toFixed(1);
   el('hi').textContent = hi.toFixed(1);
-  return ['interpolate', ['linear'], ['coalesce', ['get', field], lo],
-          lo, '#B8892F', (lo + hi) / 2, '#6E9F8E', hi, '#1F5560'];
+  // A parcel without this value is NOT the lowest class: it is painted
+  // neutral grey with its own legend entry (nodata is not zero).
+  return ['case', ['==', ['get', field], null], NODATA,
+          ['interpolate', ['linear'], ['get', field],
+           lo, '#B8892F', (lo + hi) / 2, '#6E9F8E', hi, '#1F5560']];
 }
 
 function paint() {

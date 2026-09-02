@@ -23,11 +23,16 @@ class PolyTree:
         """features: GeoJSON features. bbox (xmin, ymin, xmax, ymax) drops the
         ones that cannot touch the county before the tree is built."""
         self.props, self.geoms, self._fallback = [], [], []
+        # Accounting: an invalid ring (a self-touching city limit, a bow-tie
+        # wetland) is repaired with make_valid — buffer(0) can drop parts
+        # silently — and counted; one that cannot be repaired is dropped and
+        # counted too, so a county that lost polygons says so.
+        self.repaired = self.dropped = 0
         try:
-            from shapely import STRtree
+            from shapely import STRtree, make_valid
             from shapely.geometry import shape
         except ImportError:
-            STRtree = shape = None
+            STRtree = shape = make_valid = None
         for f in features:
             g = f.get("geometry") if isinstance(f, dict) else None
             if not g or g.get("type") not in ("Polygon", "MultiPolygon"):
@@ -41,9 +46,14 @@ class PolyTree:
                 continue
             try:
                 geom = shape(g)
+                if not geom.is_valid:
+                    geom = make_valid(geom)
+                    self.repaired += 1
             except Exception:
+                self.dropped += 1
                 continue
             if geom.is_empty:
+                self.dropped += 1
                 continue
             self.props.append(p); self.geoms.append(geom)
         self.tree = STRtree(self.geoms) if (STRtree is not None and self.geoms) else None

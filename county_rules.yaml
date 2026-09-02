@@ -14928,6 +14928,315 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# --------------------------------------------------------------- MATAGORDA ----
+# 340 leads. The state's two numbers exactly — and then the county redefines the
+# acre underneath them: USEABLE SURFACE, less easements, rights of way and
+# FLOODWAYS. First county here to name the floodway rather than the floodplain.
+- fips: "48321"
+  name: Matagorda
+  trerc_region: 14
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: ["Bay City", Palacios, Matagorda, Sargent, "Van Vleck", Blessing, Markham]
+
+  # Matagorda County Subdivision Regulations, adopted 2004-09-13 and revised
+  # three times, the third revision passed in open court 2023-11-13. Plus the
+  # county's On-Site Sewage Rules and Regulations, County Clerk certified copy
+  # dated 2006-10-09, whose Section 10 stricter rules set no acreage.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_useable_less_easements_row_and_floodways
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.matagordatx.gov/upload/page/0108/Subdivision%20Policy%202023%20signed.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 6.0, Subdivision Requirements, Minimum Lot Sizes, item 1:
+            "All lots in a subdivision platted for single family residences with
+            both potable water and sewage disposable facilities provided by
+            ONSITE UNITS shall contain a MINIMUM USEABLE SURFACE AREA OF ONE (1)
+            ACRE of land (EASEMENTS, RIGHT-OF-WAYS, AND FLOODWAYS ARE NOT
+            CONSIDERED USEABLE SURFACE)."
+
+            The number equals 30 TAC 285.4(a)(1)(B). The MEASUREMENT does not.
+            One useable acre net of every easement, every right of way and the
+            floodway is strictly less than one gross acre on most Gulf Coast
+            ground, and this county is entirely Gulf Coast.
+
+            THE FLOODWAY IS THE DISTINCTION WORTH HOLDING. Every other
+            flood-aware county in this file excludes the FLOODPLAIN — Denton,
+            Bastrop, Fannin, Grimes, Titus, Fayette. A floodway is the narrower
+            thing: the channel and adjacent land that must stay clear to pass the
+            base flood without raising it, typically a fraction of the 100-year
+            floodplain's width. So Matagorda deducts less than a floodplain
+            county would, and a reader who assumed floodplain would understate
+            the buildable acre. The basis key says so explicitly.
+
+            Corroborated by the county's own permit sheet, which states the
+            practical version for a homeowner: "There is a requirement of 1 acre
+            for a water well and septic system with a certain distance between the
+            septic tank lines and the water well."
+
+            Item 6 adds that lots must also meet "the minimum requirements as
+            outlined by 'rules of Matagorda County, Texas for private Sewage
+            Facilities' and the standards for 'Private Sewage Facilities' as
+            published by the Texas Commission on the Environmental Quality" —
+            and those county rules, read in full for this entry, set no acreage
+            of their own.
+
+            Archived: sources/matagorda/subdivision-policy-3rd-revision-adopted-2023-11-13-scan.pdf
+            sha256 c65c43dd0d700cadcd6b17fa6b5dbe9c95ebd65b1ba7e71560060f52cf653ff4
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_useable_less_easements_row_and_floodways
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.matagordatx.gov/upload/page/0108/Subdivision%20Policy%202023%20signed.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Same section, item 2: "All lots in a subdivision platted for single
+            family residences SERVED WITH PUBLIC WATER SYSTEM and on lot disposal
+            of sewage shall contain a minimum useable surface area of ONE-HALF
+            ACRE (21,780 SQUARE FEET) (easements, right-of-ways, and floodways are
+            not considered useable surface)."
+
+            Equal to 285.4(a)(1)(A) in figure, smaller in measurement, on the same
+            reasoning as the well row.
+
+            Item 3 completes the scheme and is the reason both rows above are
+            confined to OSSF parcels: "Single family residences in a platted
+            subdivision served by BOTH public water and public sewage disposal
+            system shall be exempt from the minimum size requirements provided
+            above." Sewered lots have no county minimum at all — the trigger is
+            on-lot disposal, and every parcel this platform screens has it.
+
+  platting:
+    regulations_url: "https://www.matagordatx.gov/page/EnvironmentalHealth"
+    document_title: "Matagorda County Subdivision Regulations (adopted 2004-09-13; 1st revision 2008-05-12, 2nd 2008-08-11, 3rd adopted in open court 2023-11-13), with the Rules of Matagorda County, Texas for On-Site Sewage Facilities (County Clerk certified 2006-10-09)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.001, 232.0015; Tex. Health & Safety Code ch. 366, 361.032; 30 TAC ch. 285, 285.4"
+    notes:
+      - >
+        THE SEVENTEENTH COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION, and the
+        only one that publishes its REASONS. Most orders state the stricter rule
+        and stop. Matagorda attaches a Section 10 "JUSTIFICATION" addendum ahead
+        of the amendments themselves:
+
+          "a. To better protect the waters in the State, the regulatory authority
+              must be aware of all OSSF's being installed on all tracts of land.
+              THERE ARE PROBLEMS WITH IMPROPERLY DESIGNED AND NON-APPROVED
+              SYSTEMS FOR THE SITE CONDITIONS BEING INSTALLED ON PROPERTIES TEN
+              ACRES OR LARGER. This amendment would provide the requirement of
+              permitting and inspecting all OSSF's, regardless of the size of
+              land.
+           b. A trained and licensed individual should perform the installation...
+              Homeowners whom have attempted to install their own OSSF have
+              resulted in non-compliance, thus costing more money and causing
+              problems for the homeowner.
+           c. To protect the environment, a Registered/Certified maintenance
+              provider will be required. Due to the technology and design of
+              aerobic on-site septic systems, and necessary parts for repair will
+              prove difficult for most property owners/homeowners to perform their
+              own maintenance, testing, and reporting."
+
+        Then Section 10 proper: "(a) A permit will be required for all On-Site
+        Sewage Facilities, regardless of the size of the lot or acreage onto which
+        they are installed. (b) All construction of any type of on-site sewage
+        facility shall be by a Registered Installer. THERE SHALL BE NO PROPERTY
+        OWNER/HOMEOWNER INSTALLATION unless the property owner/homeowner is also a
+        Registered Installer. (c) Testing and reporting of On-Site Sewage
+        Facilities must be performed by an approved maintenance company,
+        REGARDLESS OF POPULATION."
+
+        THE INSTALLER RULE IS THE STRICTEST OF ITS KIND COLLECTED HERE. Jackson
+        permits do-it-yourself installation except for aerobics. Fayette permits
+        owner installation but bars owner MAINTENANCE. Matagorda bars owner
+        installation outright and requires an approved maintenance company for
+        testing and reporting on every system, with no small-system carve-out —
+        that is what "regardless of population" forecloses.
+
+        Archived: sources/matagorda/on-site-sewage-rules-and-regulations-certified-2006-10-09-scan.pdf
+        sha256 cf8ba60c80d470e6d1553a4df5707a1faf620877acf110885ab1a88e2c498420
+      - >
+        A DRAINAGE DISTRICT MUST APPROVE THE PLAT IN WRITING BEFORE THE
+        COMMISSIONERS COURT WILL SEE IT. Section 6.0, Drainage Design, item 1:
+        "Prior to the submission of any plat of a proposed subdivision to the
+        Matagorda County Commissioners Court, the Applicant MUST SUBMIT THEIR PLAT
+        TO THE APPLICABLE DRAINAGE DISTRICT FOR REVIEW AND WRITTEN APPROVAL PRIOR
+        TO SUBMITTING THE PLAT to the Commissioners Court for approval."
+
+        Orange County's plat checklist names its drainage district as a signing
+        party; Matagorda puts the district FIRST in sequence and makes county
+        consideration conditional on the district's written approval. On a coastal
+        county laced with drainage districts, that is a gate held by a body with
+        its own board, its own standards and its own timetable, sitting on the
+        critical path ahead of the county.
+
+        The district's own requirements were not read for this entry, and could
+        not be without knowing which district a given tract sits in. Recorded in
+        material_unverified.
+      - >
+        SETBACKS ARE SMALL AND ARE TIED TO FIRE PROTECTION RATHER THAN TO ROADS.
+        Section 6.0, Setback: "IN AREAS THAT LACK WATER LINES FOR FIRE PROTECTION,
+        setbacks from roads and right-of-ways shall be a minimum of 10-feet,
+        setbacks from adjacent property lines shall be a minimum of five feet, and
+        shall not conflict with separation or setback distances required by rules
+        governing public utilities, on-site-sewerage facilities, or drinking water
+        supplies. Setback lines required elsewhere in the rules or orders of the
+        county shall [govern] to the extent greater setbacks are therein
+        required."
+
+        Ten feet and five feet are the smallest setbacks in this file — Kimble
+        asks twenty on all four sides, Young twenty-five to fifty at the front,
+        Jackson twenty-five to fifty from the right-of-way edge. They are also
+        conditional in an unusual way: the trigger is the ABSENCE of fire-flow
+        water lines, which is the condition every rural well-and-septic lead here
+        meets, so they apply in practice to the whole screening universe.
+
+        The saving clause at the end matters more than the numbers: OSSF
+        separation distances under 30 TAC 285.91(10) routinely exceed ten feet,
+        and the section subordinates itself to them expressly.
+      - >
+        THE MANUFACTURED-HOME PROVISIONS RESTATE THE NETTING IN DIFFERENT WORDS,
+        which is useful corroboration of the basis. The MHRC plat requirements ask
+        for "NET AREA (GROSS AREA LESS EASEMENTS) of rental spaces to the nearest
+        1/100 of an acre for lots using On Site Sewage Facilities and/or well
+        water" — the county spelling out net-equals-gross-minus-easements in a
+        parenthesis, on the same lots the minimum-lot-size section governs.
+
+        Section 6.0 item 5 ties the two together: "All mobile home lots shall
+        conform to the same requirements as single family residents contained
+        herein. Unless the lots are located in a Manufactured Home Rental
+        Community." Item 4 sends condominium, townhouse and multi-family
+        developments to the Commissioners Court for case-by-case review of
+        "adequate property size for parking, fire protection, emergency vehicles
+        or other required services" rather than setting a figure.
+      - >
+        THE PLATTING EXEMPTIONS RESTATE LGC 232.0015 IN THE NEUTRAL FORM — "a
+        Subdivision Plat is not required if the owner of a tract of land divides
+        that tract into two or more parts and does not lay out streets, alleys,
+        squares, parks... and: [agricultural use] or [four or fewer parts to third
+        degree relatives] or [all of the lots of the subdivision are more than ten
+        acres in area, provided that each lot has adequate legal access, including
+        road frontage...]".
+
+        NOTE THE ADDED CONDITION ON THE TEN-ACRE LIMB. The statute conditions it
+        on lot size and the absence of laid-out streets; Matagorda adds "provided
+        that each lot has adequate legal access, including road frontage". That is
+        a county gloss on a statutory exemption, and it points the same way as
+        Kimble's local exceptions: these drafters do not treat the 232.0015 list
+        as untouchable. Sixth county restatement collected, and the second — with
+        Kimble — to modify rather than merely restate.
+
+        The reach of the exemption is narrower than it looks in any event, because
+        the OSSF order's Section 10(a) permits every system regardless of tract
+        size. A ten-acre split escapes the plat and not the septic permit, which
+        is the Orange trap; Matagorda does not flag it, and this entry does.
+      - >
+        OTHER STANDARDS, for the pro forma. Sixty-foot minimum right of way on all
+        roads and streets, with cross sections conforming to the attached
+        "Matagorda County, subdivision Roads" drawings and TxDOT Standard
+        Specifications, latest edition. Utility easements at least ten feet wide,
+        normally along a property or lot line, with the developer responsible for
+        ensuring width and location suit the serving utilities. Plats must show
+        subdivision boundary lines in heavy line with computed acreage, front
+        building setback lines on all lots, and back and side setback lines by
+        note. The county requires a 911 address from the Matagorda County 911
+        Addressing office before any project begins, a septic permit before a
+        dwelling's building permit issues, and a letter from the MUD district
+        where a lot will connect to public sewer. Building permits are required
+        for "structures of any size" in and out of flood zones, including
+        detached garages, barns, workshops, sheds, carports, RV covers and
+        remodels — and separately for commercial buildings, substations, wind
+        turbines, solar farms and battery storage. Fill dirt in a flood zone
+        needs its own permit. There is a standing moratorium on construction of
+        aluminum carports and RV covers.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        WHICH DRAINAGE DISTRICT GOVERNS A GIVEN TRACT, AND WHAT IT REQUIRES. The
+        subdivision policy makes written drainage-district approval a condition
+        precedent to Commissioners Court consideration but names no district and
+        attaches no standards. Matagorda County contains several drainage
+        districts with separate boards.
+
+        A drainage district has no ch. 232 or ch. 366 authority and cannot set a
+        lot-area minimum, so this cannot move either row. It can impose detention,
+        outfall and fill requirements that consume a share of a tract, and on
+        Gulf Coast ground at low elevation those can be substantial. Same shape as
+        the Orange County Drainage District note and Hardin's legislative drainage
+        districts, and more binding than either, because here the approval is
+        sequenced ahead of the county rather than alongside it.
+
+        THE ONE QUESTION: for the drainage district covering a target tract, what
+        detention or fill-offset ratio does it require of a residential
+        subdivision, and what is its review timetable?
+      - >
+        HOW MUCH THE FLOODWAY EXCLUSION ACTUALLY TAKES, WHICH IS MEASURABLE AND
+        HAS NOT BEEN MEASURED. The platform already nets the 100-year floodplain
+        share out of the yield divisor. Matagorda's rule excludes the narrower
+        FLOODWAY instead, and the two are different polygons — FEMA publishes
+        both on the same FIRM panels.
+
+        Netting the floodplain where the county nets the floodway would understate
+        the buildable acre and therefore the lot count; netting nothing would
+        overstate it. The encoded basis names the distinction so the popup is
+        honest about it, but the divisor still uses the flood share the platform
+        already has.
+
+        THE ONE QUESTION, and it is a data question rather than a document one:
+        does the platform's flood overlay carry the FEMA floodway polygon
+        separately from the SFHA, and if so should the Matagorda divisor use it?
+      - >
+        THE COASTAL PLAINS GROUNDWATER CONSERVATION DISTRICT WAS NOT READ. The
+        overlay places 35,606 of Matagorda's 35,621 parcels inside it, with twelve
+        in Coastal Bend GCD and two in Brazoria County GCD along the boundaries.
+        Neither county instrument mentions a district; the permit sheet says only
+        that a well off public or community water must be "registered".
+
+        Same open question as Jackson, Fayette and Lee, and the same reason it
+        matters: Upper Trinity GCD sets a two-acre minimum tract size for any new
+        well including exempt domestic ones, and Saratoga UWCD makes new domestic
+        wells on ten acres or less permittable. Either shape would bind here
+        before the county's useable acre does.
+
+        THE ONE QUESTION: do the Coastal Plains GCD rules impose a minimum tract
+        size, spacing distance or permit requirement on new domestic wells?
+      - >
+        THE COUNTY IS AUTHORIZED AGENT FOR THE UNINCORPORATED COUNTY ONLY, as with
+        Jackson and Fayette. Bay City, Palacios and the other incorporated places
+        are outside its OSSF jurisdiction. No row moves, since every screened
+        parcel is unincorporated.
+      - >
+        A NOTE ON THE DOCUMENT SET. Both primary instruments are image scans with
+        no text layer: the 36-page subdivision policy and the 9-page OSSF rules.
+        Both were rendered and OCR'd in full at 150 and 200 dpi respectively, and
+        the whole subdivision policy was swept for "acre", "minimum lot", "lot
+        size", "lot area", "square feet", "frontage" and "setback" so the
+        minimum-lot-size section could be located rather than assumed.
+
+        OCR damage is confined to signatures, the County Clerk's certification
+        stamp and list numbering — "3RD REVISION" renders as "3®P REVISION",
+        "surface area" as "surface are", "two or more parts" as "two or more
+        paths", and the item numbers in Section 6.0 come through as "re", "eh"
+        and "i". Every figure quoted here — one acre, one-half acre, 21,780
+        square feet, ten feet, five feet, sixty feet — appears in prose that fixes
+        it, and the half-acre carries its own square-foot gloss in the original.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

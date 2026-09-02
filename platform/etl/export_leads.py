@@ -259,6 +259,18 @@ _BASIS_TEXT = {
         "county measures this acre as USABLE property — less pools, ponds, "
         "lakes, flood areas and easements; the flood share IS netted out of "
         "this count, the water bodies and easements are not, so it runs high",
+    # Matagorda excludes "easements, right-of-ways, and floodways" — and the
+    # FLOODWAY is a narrower thing than the floodplain every other key here
+    # names. A floodway is the channel that must stay clear to pass the base
+    # flood; the 100-year floodplain around it is wider and, in this county,
+    # often much wider. Borrowing a floodplain key would credit an exclusion
+    # Matagorda does not make and would double-count against the flood share
+    # yield_bound already removes; net_of_easements would drop the floodway
+    # entirely. The distinction is the whole of what this county adds.
+    "net_useable_less_easements_row_and_floodways":
+        "county measures this acre as USEABLE surface — less easements, "
+        "rights of way and FLOODWAYS (the channel, not the wider 100-year "
+        "floodplain); this count divides gross acreage, so it runs high",
 }
 
 

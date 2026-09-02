@@ -2772,8 +2772,9 @@ check(_ci[0][0] == {"Alpha"} and _ci[0][1] is not None and _ci[1][0] is None and
       and 100 < _ci[1][1][1] < 200 and _ci[2][1][0] == "Bravo" and _ci[3][1][0] == "Bravo" and _ci[4][1] is None,
       f"inside Alpha; 145 m outside is Alpha's ETJ; further east only Bravo's 2-mile radius reaches; far away none ({[c[1] for c in _ci]})")
 check(all((a is None) == (b is None) and (a is None or (a[0] == b[0] and abs(a[1] - b[1]) < 1.0))
-          for a, b in zip([c[1] for c in _ci], _ed)),
-      "the tree's ETJ city and distance match the edge search within a metre on every point")
+          for (inside, a), b in zip(_ci, _ed) if inside is None),
+      "outside city limits — where the pass uses it — the tree's ETJ city and distance match the "
+      "edge search within a metre (inside, the tree says 0 and the pass says in_city)")
 
 print()
 if _fails:

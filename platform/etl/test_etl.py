@@ -18,7 +18,7 @@ allowed to redistribute. See docs/data-licensing.md.
 """
 
 from __future__ import annotations
-import os, sys
+import os, sys, json
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
@@ -81,6 +81,46 @@ _ins_names = [c.strip() for c in _ins_cols.split(",")]
 check(_ins_names[:len(COLUMNS) - 2] == [c for c in COLUMNS if c not in ("lon", "lat")][:len(COLUMNS) - 2]
       or "sfha_fraction" in _ins_names,
       "sfha_fraction is in the INSERT column list")
+
+# The twelve intake passes ride the DB path as ONE jsonb document. Pin the
+# whole route: record -> row (prefix stripped, JSON string, None when no pass
+# has touched the parcel), INSERT template casts it, the scorer turns water_ccn
+# into the water strategy the screen and the vet already use, and the exporter
+# renders the popup rows from it on both paths.
+print("site document (intake passes on the DB path)")
+_site_rec = dict(REC, **{"parcel.water_ccn": "AQUA TEXAS INC", "parcel.water_ccn_no": "13203",
+                         "parcel.highway_m": 812.0, "parcel.highway_name": "FM 1431",
+                         "parcel.in_city": "NONE", "parcel.zoning_read": True})
+_site_row = row_from_rec("Comal", "S-1", _site_rec)
+check(isinstance(_site_row["site"], str), "site travels as a JSON string (psycopg2-free transform)")
+_site = json.loads(_site_row["site"])
+check(_site.get("water_ccn") == "AQUA TEXAS INC" and _site.get("highway_m") == 812.0
+      and not any(k.startswith("parcel.") for k in _site),
+      "site keys drop the parcel. prefix and carry the pass values")
+check(row_from_rec("Comal", "S-0", REC)["site"] is None,
+      "a record no pass has stamped loads as NULL, not as {}")
+check("site" in _ins_names and "%s::jsonb" in lcl._TEMPLATE,
+      "site is in the INSERT column list and the template casts it to jsonb")
+check(lcl.site_of(_site_row) == _site and lcl.site_of({"site": _site}) == _site
+      and lcl.site_of({}) == {},
+      "site_of reads the string form, the dict form psycopg2 hands back, and nothing")
+check(s2d.build_parcel(_site_row).water_strategy == "public_water_ccn",
+      "inside a water CCN the DB scorer scores on a public supply")
+check(s2d.build_parcel(row_from_rec("Comal", "S-2", dict(REC, **{"parcel.water_ccn": "NONE"})))
+      .water_strategy == "individual_well",
+      "checked-and-outside (NONE) scores on a well")
+check(s2d.build_parcel(row_from_rec("Comal", "S-3", REC)).water_strategy == "individual_well",
+      "an unstamped parcel keeps the engine's well default")
+check("site" in s2d._SELECT.split("FROM")[0], "the DB scorer selects the site column")
+import export_scored as _es                              # noqa: E402
+check("p.site" in _es._SELECT, "the DB exporter selects the site column")
+_site_feat = _es.feature_from({**_site_row, "score": 50.0, "geometry": {"type": "Point", "coordinates": [0, 0]}}, 1)
+check("AQUA TEXAS" in (_site_feat["properties"].get("utilities") or "")
+      and "FM 1431" in (_site_feat["properties"].get("highway") or ""),
+      "the exported feature carries the popup rows rendered from the site document")
+check("utilities" not in _es.feature_from({**row_from_rec("Comal", "S-4", REC), "score": 50.0,
+                                            "geometry": {"type": "Point", "coordinates": [0, 0]}}, 1)["properties"],
+      "no site document -> no intake rows, the export is exactly what it was")
 
 # Flood: computed by bulk/terrain_bulk.py, written to the county file, and — the
 # part that has bitten this project twice — actually carried into the engine.
@@ -1522,8 +1562,7 @@ check(_sa("Travis", None) is None,
 _tv = os.path.abspath(os.path.join(os.path.dirname(__file__),
                                    "..", "..", "cad_local", "Travis.json"))
 if os.path.exists(_tv):
-    with open(_tv) as _fh:
-        _hdr = json.load(_fh)
+    _hdr = lcl._cad_load(_tv)              # gzipped at rest once its passes finish
     check(bool(_hdr.get("_area_unit_corrected")),
           "the stored Travis file records that it was corrected, so a re-run cannot double-apply")
     _acres = sorted(r["parcel.gross_acres"] for r in _hdr.values()

@@ -48,7 +48,12 @@ python3 etl/import_deep_scan.py ../kingsland_top25.json \
 - **Schema** (`db/schema.sql`) is applied automatically on first DB start —
   `parcels` (system of record, EPSG:4326) + `parcel_scores` (engine output).
 - The loader is **idempotent** (upsert by APN) and streams in 5k batches, so a
-  full county (100k+ parcels) loads without holding it all in memory.
+  full county (100k+ parcels) loads without holding it all in memory. The
+  twelve intake passes and the PUC CCN ride along as one `parcels.site` JSONB
+  document (keys without the `parcel.` prefix; NULL until a pass has touched
+  the parcel): the scorer reads `water_ccn` from it to pick the water strategy,
+  and the exporter renders the popup's site rows from the rest — on the DB
+  path and `--from-cad` alike.
 - **Scoring** (`etl/score_to_db.py`) is the bulk/baseline pass: it scores every
   parcel from stored attributes + the county ordinance spec (no per-parcel network),
   so unknowns widen the confidence band honestly. The deep, live-connector path

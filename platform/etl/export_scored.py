@@ -72,8 +72,31 @@ def feature_from(row: dict, rank: int) -> dict:
             "financial": _round(row.get("financial"), 0),
             "location": _round(row.get("location"), 0),
             "acquisition": _round(row.get("acquisition"), 0),
+            # The intake rows the popup shows under the bars — utilities,
+            # highway, city / ETJ, zoning, schools, soil, TxDOT project,
+            # growth, power, rail, airport, environment — one sentence each,
+            # from the parcel's `site` document (both paths carry one).
+            **site_lines(row),
         },
     }
+
+
+def site_lines(row: dict) -> dict:
+    """sitelines.LINES over the row's site document: {name: sentence} for every
+    pass that has something to say, nothing for the rest — so a county the
+    passes have not reached exports exactly what it did before."""
+    from load_cad_local import site_of
+    from sitelines import LINES
+    site = site_of(row)
+    if not site:
+        return {}
+    rec = {f"parcel.{k}": v for k, v in site.items()}
+    out = {}
+    for name, fn in LINES.items():
+        line = fn(rec)
+        if line:
+            out[name] = line
+    return out
 
 
 # ---- license gating ---------------------------------------------------------
@@ -215,7 +238,7 @@ def _passes(rec: dict) -> bool:
 
 _SELECT = """
 SELECT p.apn, p.county, ST_AsGeoJSON(p.geom) AS geom_json, p.gross_acres,
-       p.owner_name, p.land_value, p.license,
+       p.owner_name, p.land_value, p.license, p.site,
        s.score, s.band_lo, s.band_hi, s.gates_passed, s.conduct,
        s.water, s.physical, s.entitlement, s.financial, s.location, s.acquisition
 FROM parcels p JOIN parcel_scores s USING (apn)

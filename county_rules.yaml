@@ -22535,6 +22535,108 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# MORRIS COUNTY (FIPS 48343) — state floor; the 2014 regulations hand lot
+# area to 30 TAC 285 (285.4, 285.5, 285.39) and set no county figure.
+# ---------------------------------------------------------------------------
+- fips: "48343"
+  name: Morris
+  trerc_region: 5
+  primary_aquifers: ["Carrizo"]   # no GCD
+  etj_cities: [Daingerfield, Lone Star, Naples, Omaha]
+
+  # Morris County Subdivision and Plat Regulations — Order Revising Plat
+  # Regulations and Establishing Rules and Regulations for Subdivisions,
+  # Street Construction and Drainage, County Road Standards ... Sewer/Septic
+  # System Specifications, adopted and effective 2014-07-14 (original order
+  # 1992-04-27; 19-page scan OCR'd at 110 dpi).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.morris.tx.us/upload/page/9252/2014%20Morris%20County%20Subdivision%20and%20Plat%20Regulations.PDF"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            county's 2014 order read in full for a figure it does not
+            contain. Its sewage section: "On-site facilities which serve
+            single family or multi-family residential dwellings with
+            anticipated wastewater generations of no greater than 5,000
+            gallons per day must comply with 30 TAC Chapter 285 ... The
+            commission or its authorized agent shall review proposals for
+            on-site sewage disposal systems ... in compliance with the Texas
+            Health and Safety Code, Chapter 366 and rule in 30 TAC Chapter
+            285, and in particular 285.4, 285.5 and 285.39"; pit privies and
+            portable toilets are not acceptable. §1.12 requires the plan for
+            sewage disposal to "show areas not suitable for ordinary septic
+            tank systems" and to be inserted in each deed. The OCR'd text
+            was swept for "acre", "lot size" and "minimum lot" and returns
+            only the plat trigger (§1.13) and the five-acre financial
+            guarantee threshold (§4.10). The county is the OSSF authorized
+            agent for the unincorporated area plus Daingerfield and Lone
+            Star (OARS); its order is not posted and cannot lower the state
+            acre.
+
+            Gross: no net, usable or exclusive-of-easements term.
+
+            Archived: sources/morris/subdivision-and-plat-regulations-revised-2014-07-14-scan.pdf
+            sha256 6c9ab6379ec092f90a67f82b7580276684609169c540fd0ee9ba22ee918f1819
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.morris.tx.us/upload/page/9252/2014%20Morris%20County%20Subdivision%20and%20Plat%20Regulations.PDF"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. §1.12: "Water supply must be approved and licensed by the
+            TCEQ before lots are sold"; §1.17 requires an engineering report
+            under seal on water and wastewater for every final plat.
+
+  platting:
+    regulations_url: "https://www.co.morris.tx.us/page/morris.Subdivision%20and%20Plat%20Regulations"
+    document_title: "Morris County Subdivision and Plat Regulations — Order Revising Plat Regulations and Establishing Rules and Regulations for Subdivisions (adopted and effective 2014-07-14)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, ch. 317"
+    notes:
+      - >
+        A 1992 ORDER REVISED IN 2014. §1.13 Plat Required, as OCR'd: the
+        owner "that divides the tract in any manner that creates two or
+        more lots of minimum one acre intended for residential purpose must
+        have a plat of the subdivision prepared", with the residential
+        presumption of the border-county grammar — an unusual trigger for a
+        non-border county and worth a clean copy (recorded below). §4.10
+        requires a bond or letter of credit where water or sewer is not
+        available "to serve lots intended for residential purposes of five
+        acres or less" — the Model Subdivision Rules' threshold, carried
+        without the rules themselves.
+      - >
+        No groundwater district covers the county (parcel.gcd NONE on
+        10,748 of 10,749 parcels); the Carrizo is the aquifer under nearly
+        every parcel. Plat amendment forms ("Amending a Plat") sit on the
+        same page.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "County OSSF order (authorized agent) not posted; the regulations reach 285.4 by reference and set no county figure"
+      - "§1.13's plat trigger reads 'two or more lots of minimum one acre' in the OCR; a clean copy would settle whether it is 'one acre or less'"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

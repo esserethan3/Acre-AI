@@ -21411,6 +21411,147 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# CHAMBERS COUNTY (FIPS 48071) — 0.75 ac on public water from the 2025 OSSF
+# order amendment (platted after 2006-06-01, exclusive of roadways and
+# ditches); state acre on a well; the 2022 Subdivision Manual nets drainage
+# easements, creek beds and banks, water bodies and road-widening easements.
+# ---------------------------------------------------------------------------
+- fips: "48071"
+  name: Chambers
+  trerc_region: 24
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Anahuac, Baytown, Beach City, Cove, Mont Belvieu, Old River-Winfree]
+
+  # Chambers County On-Site Sewage Facility Court Order (amendment adopted
+  # 2025-06-24, TCEQ Executive Director order 2025-10-09; 10-page scan OCR'd
+  # at 150 dpi); Chambers Subdivision Manual, June 2022 (DocumentCenter 1156,
+  # 1170 and 4451 are the same file); Chambers County Subdivision and Land
+  # Development Regulations, 2024 DRAFT (adoption line "xxx, xx, 2024",
+  # effective date blank).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.chamberscountytx.gov/DocumentCenter/View/758/On-site-Sewage-Facility-Court-Order-PDF"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified on the well row, and
+            the vet is the county's 2025 OSSF order read for a stricter well
+            figure it does not contain. Section 9 (More Stringent
+            Requirements) adopts four items — (A) an application, permit and
+            inspection "regardless of size of the tract of land"; (B) no
+            homeowner installations; (C) the public-water three-quarter acre
+            quoted on the next row; (D) food-establishment alarms — and
+            nothing for lots on private wells, which therefore take the
+            state acre. The TCEQ Executive Director's order of 2025-10-09
+            finds the amendment "adopted on June 24, 2025" and "at least
+            equivalent to the standards of the Commission"; the register
+            (OARS) lists "CHAMBERS COUNTY AUTHORIZED AGENT entire County
+            except cities of Anahuac and Beach City" (Old River-Winfree is
+            administered by the county).
+
+            Net, by the county's own manual: the June 2022 Subdivision
+            Manual, Appendix E (Lot Requirements), "For determining the area
+            required for an on-site sewage facility, the minimum lot size
+            shall be in accordance with the current regulations of Chambers
+            County ... Drainage easements, beds and banks of wet weather
+            creeks, bodies of water, and road widening easements shall not
+            be included when calculating the lot area." The manual sets no
+            acre of its own for full plats (widths only: 55 feet on curb and
+            gutter streets, 100 feet on open-ditch streets), so the OSSF
+            order and the state rule supply the area and the manual supplies
+            the measure.
+
+            Archived: sources/chambers/ossf-order-amendment-adopted-2025-06-24-tceq-2025-10-09.pdf
+            sha256 572cae0788ff9b0d67c27312427439aa56127540f574a1638791dadacaa13dc7
+            sources/chambers/subdivision-manual-june-2022.pdf
+            sha256 f5558d82daa877eb173376f50cfed1fa96b1a7784162f8e637d9b0430c495e39
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_water
+      min_lot_acres:
+        value: 0.75
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.chamberscountytx.gov/DocumentCenter/View/758/On-site-Sewage-Facility-Court-Order-PDF"
+          as_of: "2026-09-02"
+          note: >
+            OSSF order Section 9(C): "Platted subdivisions of single-family
+            dwellings, platted or created after June 1, 2006, served by a
+            public water system, but utilizing individual OSSFs must provide
+            for individual lots having surface areas of at least 32,670
+            square feet (.75 acres), exclusive of roadways and ditches." A
+            lot in a subdivision platted before 2006-06-01 keeps the state
+            half-acre; this platform's inventory is new-plat yield, so the
+            three-quarter acre is the count divisor. The order's own
+            exclusion (roadways and ditches) sits inside the manual's
+            broader one (drainage easements, creek beds and banks, water
+            bodies, road-widening easements), which is the key used here.
+
+            The 2024 draft regulations (Article 6, B1) would raise every lot
+            to "a minimum of 0.75 acres (32670 square feet)" regardless of
+            water source, with 60-foot widths on curb-and-gutter streets and
+            100-foot widths on open-ditch streets — unadopted as posted
+            (effective date blank), recorded below as material.
+
+            Archived: sources/chambers/subdivision-and-land-development-regulations-2024-draft.pdf
+            sha256 608270cdfbef8c8f3b7296c28ef6d25b20e993e8f6d68789179d230f2b27fb78
+
+  platting:
+    regulations_url: "https://www.chamberscountytx.gov/186/Engineering"
+    document_title: "Chambers Subdivision Manual (June 2022); Chambers County On-Site Sewage Facility Court Order (amendment adopted 2025-06-24, TCEQ 2025-10-09); Chambers County Subdivision and Land Development Regulations (2024 draft)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and E, 232.0015, 232.101–232.109; ch. 233; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE NAVARRO/LIBERTY ENGINEERING TEMPLATE. Minor plat (small
+        subdivision): no dedicated streets, "No more than four (4) parts
+        result from the subdivision of a tract of land and each part is at
+        least one (1) net acre in area; (i.e. easements do not count as part
+        of tract)", each part with "at least 60 feet of frontage" on a
+        publicly maintained road, the parent tract not itself a
+        small-subdivision product within five years, and a drainage-district
+        no-adverse-impact letter. Green space at a quarter acre per hundred
+        lots, from which "plats that have single family residential lots 1
+        acre in size or larger are exempt." The 232.0015 exceptions are
+        restated (agricultural, family, all-lots-over-ten-acres, veterans,
+        state, floodplain, partition).
+      - >
+        TWO INSTRUMENTS IN MOTION. The 2025 OSSF amendment (notice 2024-06-01,
+        adopted 2025-06-24, TCEQ 2025-10-09) is the county's first published
+        lot figure; the 2024 draft subdivision regulations would carry it
+        into the plat rules for every lot. Until the draft is adopted the
+        manual (June 2022, "effective immediately upon the adoption of a
+        resolution") governs plats and the order governs permits. No
+        groundwater district covers the county (Harris-Galveston Subsidence
+        District touches 23 of 35,986 parcels), so the well row has no
+        district overlay.
+      - >
+        Permitting sits with Environmental Health & Permitting (Darla J.
+        Branch, Designated Representative, 201A Airport Road, Anahuac;
+        409-267-2700); appeals go to the Commissioners Court (order §11);
+        aerobic and two-tract affidavits to the public are on the department
+        page.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "2024 draft Subdivision and Land Development Regulations (0.75 ac for every lot, 60/100-ft widths) posted with a blank effective date; if adopted the well row rises from the state acre only where the order is amended to match"
+      - "Order §9(C) reaches subdivisions platted after 2006-06-01 only; a re-plat of an older subdivision keeps the state half-acre on public water"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -446,7 +446,7 @@ class FemaNfhlConnector(Connector):
     name = "fema_nfhl"
     source = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     license = PUBLIC_DOMAIN
-    fills = ("parcel.sfha_fraction",)
+    fills = ("parcel.sfha_fraction", "parcel.floodway_fraction")
     QUERY = source + "/query"
     GRID = 9
 
@@ -475,13 +475,18 @@ class FemaNfhlConnector(Connector):
             "geometryType": "esriGeometryEnvelope",
             "inSR": "4326", "outSR": "4326",
             "spatialRel": "esriSpatialRelIntersects",
-            "outFields": "SFHA_TF", "returnGeometry": "true",
+            "outFields": "SFHA_TF,ZONE_SUBTY", "returnGeometry": "true",
             "maxAllowableOffset": "0.00005", "geometryPrecision": "6", "f": "json"})
         if not d or "features" not in d:
             return {}
         polys = [f["geometry"]["rings"] for f in d["features"]
                  if f.get("attributes", {}).get("SFHA_TF") == "T"
                  and f.get("geometry", {}).get("rings")]
+        # The regulatory floodway, the same way (floodzones_bulk's rule): the
+        # part of the SFHA where 44 CFR 60.3(d) allows no fill and no structure.
+        floodway = [f["geometry"]["rings"] for f in d["features"]
+                    if "FLOODWAY" in str(f.get("attributes", {}).get("ZONE_SUBTY") or "").upper()
+                    and f.get("geometry", {}).get("rings")]
         if not samples:                     # box fallback — every grid point counts
             n = self.GRID
             samples = [(xmin + (xmax - xmin) * (a + 0.5) / n,
@@ -495,8 +500,13 @@ class FemaNfhlConnector(Connector):
             conf = 0.9
         hits = sum(1 for px, py in samples if _inside_any(px, py, polys))
         frac = round(hits / len(samples), 3)
-        return {"parcel.sfha_fraction": FieldValue(
-            frac, src, date.today().isoformat(), conf)}
+        fw_hits = sum(1 for px, py in samples if _inside_any(px, py, floodway)) if floodway else 0
+        today = date.today().isoformat()
+        return {"parcel.sfha_fraction": FieldValue(frac, src, today, conf),
+                # Measured here, so 0.0 is a measurement — unlike the bulk
+                # path's absent field, which means the pass has not run.
+                "parcel.floodway_fraction": FieldValue(round(fw_hits / len(samples), 3),
+                                                       src.replace("layer 28", "layer 28 floodway"), today, conf)}
 
 
 class UsgsSlopeConnector(Connector):

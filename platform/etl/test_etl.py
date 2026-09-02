@@ -3106,6 +3106,30 @@ check(_is.road_access({}).startswith("unmeasured") and "landlocked" in _is.road_
       "the card's road_access row says the three states")
 
 print()
+print("streams")
+_sb = _mod("streams_bulk")
+check(_sb.reach(None, "Cold Creek", 46006) == ("perennial", "Cold Creek") and _sb.reach(None, None, 46003) == ("intermittent", "")
+      and _sb.reach(None, "Llano River", 55800) == ("perennial", "Llano River") and _sb.reach(None, None, 55800) is None
+      and _sb.reach(None, "Ditch", 33600) is None,
+      "perennial, intermittent and ephemeral reaches and NAMED paths are measured; an unnamed pond path and a canal are not")
+_stl = _sl.streams_line
+check(_stl({}) is None and "no mapped stream within 5 km" in _stl({"parcel.stream_checked_m": 5000.0}),
+      "no pass, no line; nothing within 5 km is a measured answer")
+_st1 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.stream_m": 140.0, "parcel.stream_name": "Sandy Creek",
+             "parcel.stream_kind": "intermittent", "parcel.perennial_m": 2900.0, "parcel.perennial_name": "Llano River"})
+check(_st1.startswith("Sandy Creek (intermittent) 140 m · nearest perennial water Llano River 1.8 mi") and "not a survey" in _st1
+      and "floodplain" in _st1, "a dry creek names the perennial water beyond it: " + _st1)
+_st2 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.stream_m": 610.0, "parcel.stream_kind": "ephemeral"})
+check(_st2.startswith("unnamed ephemeral stream 610 m · no perennial stream within 5 km"), "an unnamed draw with no perennial water in reach: " + _st2)
+_st3 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.stream_m": 60.0, "parcel.stream_name": "Llano River", "parcel.stream_kind": "perennial"})
+check(_st3.startswith("Llano River (perennial) 60 m —"), "a perennial reach needs no second clause: " + _st3)
+check("streams" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _sb.FIELDS), "the streams line and its six fields are registered")
+check("streams" in _ic.PASSES and _ic.ORDER.index("streams") > _ic.ORDER.index("pipelines")
+      and _ic.ORDER.index("streams") < _ic.ORDER.index("flood") and "roads" in _ic.PASSES
+      and _ic.ORDER.index("roads") == _ic.ORDER.index("highway") + 1,
+      "streams runs with the network-heavy passes, roads right after highway")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

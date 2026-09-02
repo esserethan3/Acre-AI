@@ -169,6 +169,8 @@ _LEAD = {
     "utilities": "water: KINGSLAND WSC CCN · sewer: none certificated — a CCN is "
                  "an obligation to serve, not a main at the fence",
     "road": "County Road 309 2.9 km — centroid to centreline, not frontage; legal access unverified",
+    "streams": "Sandy Creek (intermittent) 140 m · nearest perennial water Llano River 1.8 mi — NHD centreline, "
+               "not a survey; a creek is a floodplain and a drainage setback as much as an amenity",
     "highway": "SH 29 1.2 mi · interstate 38.0 mi — centreline distance, not an interchange",
     "city": "ETJ of Kingsland (0.4 mi from its limits) — city platting, no zoning (LGC 212)",
     "soil": "Brackett-Rock outcrop complex · septic absorption field: Very limited · "
@@ -281,6 +283,8 @@ _INDUSTRIAL_LEAD = {
     "utilities": "water: CITY OF CHICO CCN · sewer: CITY OF CHICO CCN — a CCN is an "
                  "obligation to serve, not a main at the fence",
     "road": "SH 101 (state highway) 187 m — centroid to centreline, not frontage; legal access unverified",
+    "streams": "unnamed ephemeral stream 610 m · no perennial stream within 5 km — NHD centreline, not a survey; "
+               "a creek is a floodplain and a drainage setback as much as an amenity",
     "highway": "SH 101 187 m · no interstate within 25 mi — centreline distance, not an interchange",
     "rail": "BNSF main line (WICHITA FALLS) 0.6 mi — a spur is a switch agreement, not a distance",
     "zoning": "Chico zoning I-1 — Light Industrial (industrial) — the ordinance governs; the class is a reading aid",

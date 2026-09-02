@@ -65,6 +65,30 @@ def utilities_line(r: dict) -> str | None:
     return " · ".join(bits) + tail
 
 
+def _dist(m: float) -> str:
+    return f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+
+
+def streams_line(r: dict) -> str | None:
+    """The nearest NHD reach (streams_bulk): an amenity, a floodplain and a
+    drainage setback in one sentence, from a 1:24,000 centreline."""
+    m, checked = _num(r.get("parcel.stream_m")), _num(r.get("parcel.stream_checked_m"))
+    if m is None and checked is None:
+        return None
+    if m is None:
+        return f"no mapped stream within {checked / 1000:,.0f} km — NHD 1:24,000 centrelines"
+    kind = r.get("parcel.stream_kind") or "stream"
+    name = r.get("parcel.stream_name")
+    bits = [f"{name} ({kind}) {_dist(m)}" if name else f"unnamed {kind} stream {_dist(m)}"]
+    pm = _num(r.get("parcel.perennial_m"))
+    if pm is not None:
+        bits.append(f"nearest perennial water {r.get('parcel.perennial_name') or 'unnamed'} {_dist(pm)}")
+    elif kind != "perennial" and checked is not None:
+        bits.append(f"no perennial stream within {checked / 1000:,.0f} km")
+    return (" · ".join(bits) + " — NHD centreline, not a survey; a creek is a floodplain and a "
+            "drainage setback as much as an amenity")
+
+
 def road_line(r: dict) -> str | None:
     """The nearest mapped public road (roads_bulk): a centroid-to-centreline
     distance the sentence refuses to call frontage or legal access."""
@@ -473,6 +497,8 @@ SITE_FIELDS = (
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.road_checked_m", "parcel.nearest_road_m", "parcel.nearest_road", "parcel.nearest_road_sys",
+    "parcel.stream_checked_m", "parcel.stream_m", "parcel.stream_name", "parcel.stream_kind",
+    "parcel.perennial_m", "parcel.perennial_name",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
     "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
@@ -527,6 +553,7 @@ LINES = {
     "air": air_line,
     "protected": protected_line,
     "groundwater": groundwater_line,
+    "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,
     "rail": rail_line,

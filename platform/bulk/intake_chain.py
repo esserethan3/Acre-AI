@@ -49,6 +49,7 @@ value lands early, network-heavy last:
     geology   Geologic Atlas of Texas rock unit, lithology, faults (TxGIO, per county)
     pipelines RRC pipelines and disposal wells — nearest line, nearest GAS line
               (rrc_infra_bulk, previously the play counties only)
+    streams   USGS NHD flowlines — nearest reach and nearest perennial water (per county)
     flood     FEMA NFHL SFHA polygons (terrain_bulk --flood)
 """
 
@@ -85,9 +86,10 @@ PASSES = {
     "traffic": ["traffic_bulk.py", "--county"],
     "floodzones": ["floodzones_bulk.py", "--county"],
     "roads": ["roads_bulk.py", "--county"],
+    "streams": ["streams_bulk.py", "--county"],
 }
 ORDER = ["highway", "roads", "traffic", "city", "designations", "zoning", "schools", "projects", "growth", "facilities",
-         "environment", "wells", "grid", "soil", "geology", "pipelines", "flood", "floodzones"]
+         "environment", "wells", "grid", "soil", "geology", "pipelines", "streams", "flood", "floodzones"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a
 # county with no SSURGO survey named for it was being recorded as ok.

@@ -17426,6 +17426,216 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Tyler County — the first county in this file that holds NO OSSF authorized-
+# agent designation. Septic outside the City of Ivanhoe is administered by TCEQ
+# Region 10 (Beaumont) directly under 30 TAC ch. 285, and the county's own
+# subdivision regulations route every OSSF question to that office. The floor
+# is the state floor, and there is no county order left unread behind it.
+- fips: "48457"
+  name: Tyler
+  trerc_region: 10
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Woodville, Ivanhoe, Chester, Colmesneil]
+
+  # Tyler County Subdivision Regulations, passed and approved 2023-11-13
+  # (69-page signed scan, OCR'd and read in full); Tyler County Building
+  # Permit Guidelines (January 2024); TCEQ authorized-agent register; Southeast
+  # Texas GCD Rules amended 2023-11-09.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), the state floor, GOVERNING UNMODIFIED — and
+            for a reason no other county in this file has presented: TYLER
+            COUNTY IS NOT AN OSSF AUTHORIZED AGENT. The TCEQ authorized-agent
+            register carries one line for the county, "CITY OF IVANHOE
+            AUTHORIZED AGENT (City limits)", and nothing for the county itself.
+            Outside Ivanhoe, septic permitting is administered by TCEQ Region
+            10 (Beaumont) directly under 30 TAC ch. 285. There is no county
+            OSSF order raising the acre because there is no county OSSF program
+            to adopt one; under 285.10 only an authorized agent holds an order.
+
+            The county's own Subdivision Regulations (passed and approved
+            2023-11-13, a 69-page signed scan, OCR'd and read in full) confirm
+            the arrangement rather than contradict it. Every OSSF requirement
+            in them is a referral: "If OSSF is proposed for the MINOR
+            subdivision, provide proof of TCEQ-Region 10 approval of planning
+            material as required by 30 TAC §285.4(c)"; "The TCEQ, Region 10
+            must: 1. Review planning materials for subdivisions that will use
+            OSSF"; "Proof of TCEQ Region 10 approval of OSSF application, must
+            be attached to the Plat". The regulations carry NO lot-area minimum
+            of their own — the OCR text was swept for "minimum lot", "lot size",
+            "square feet", "net", "usable" and "frontage" and none returns a
+            figure. So the planning-materials acre that Region 10 applies is
+            285.4(a)(1)(B)'s acre for a lot on a private well, and nothing in
+            the county's hands moves it.
+
+            This is a different kind of VERIFIED from the county-order kind.
+            The vet here is not "the order was read and says one acre"; it is
+            "the register was read and there is no order, and the regulations
+            that could have set a figure were read and set none". Both halves
+            are documents; neither is an inference from a neighbour.
+
+            Gross: the plat must state "Total area/acreage within the
+            subdivision", "Area/acreage of roads" and "The area/acreage of each
+            lot" as separate figures and nothing nets one against another; the
+            state rule measures the lot as platted.
+
+            Archived: sources/tyler/subdivision-regulations-amended-2023-11-13-scan.pdf
+            sha256 4ab4f8d3c39db357b569cfda5b1407f5d878cc061e27635c222bba46fd2e574e
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre for a lot served by a public
+            water supply, applied by TCEQ Region 10 for the reason the well row
+            gives. The regulations' one public-water clause is about hydrants —
+            "If fire hydrants or filler plugs are included in a plat
+            application, a certificate from the public utility serving the
+            subdivision to confirm sufficient water capacity is" required — and
+            touches lot size nowhere. The developer's plat certificate must
+            confirm "Availability of water and sewage service", which is a
+            statement of service, not of area.
+
+  platting:
+    regulations_url: "https://www.co.tyler.tx.us/upload/page/3270/Signed%20Updated%20Subdivision%20Regulations%20111323.pdf"
+    document_title: "Tyler County Subdivision Regulations (passed and approved by Commissioners Court 2023-11-13); Tyler County Building Permit Guidelines (2024-01); TCEQ OSSF authorized-agent register (no county designation); Southeast Texas GCD District Rules amended 2023-11-09"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, 285.4(a)(1), 285.4(c), 285.10; Tex. Water Code ch. 36"
+    notes:
+      - >
+        THE FIRST COUNTY IN THIS FILE WITHOUT AN OSSF AUTHORIZED AGENT, and
+        what that changes downstream. The "county OSSF office" line on the
+        human call sheet is TCEQ Region 10 in Beaumont for every Tyler parcel
+        outside Ivanhoe; there is no county sanitarian, no county permit fee
+        schedule and no county order to amend. The register-derived
+        county_is_agent flag is false for this county alone among the 85.
+
+        ONE TENSION THE REGULATIONS LEAVE OPEN. Chapter 4's variance clause
+        reads: "Only the Commissioners' Court may grant a variance when strict
+        application of these standards would work an unusual hardship.
+        Variances for OSSF can only be granted by Tyler County OSSF Designated
+        Representative." The register knows no such officer. Either the clause
+        is a carry-over from the template the regulations were drafted on, or
+        the county has an unregistered designation — and in neither case does
+        it reach the floor: a designated representative varies the technical
+        rules of ch. 285, and a variance that lowered the 285.4 planning acre
+        would need TCEQ, not a county officer. Recorded as a question, not as
+        a gap in the number. Whether the county has since applied for agent
+        status is the one fact that would rewrite this entry.
+      - >
+        THE FIVE-ACRE EXEMPTION — LAVACA'S REWRITE OF 232.0015(a), AGAIN.
+        Chapter 1: "A division of a tract of land into rural home tracts is
+        exempt if 1. All of the divided tracts are more than five (5) acres in
+        area; and, 2. The owner does not lay out a part of the tract as
+        streets, alleys, squares, parks, or other parts of the tract intended
+        to be dedicated to public use or for the use of purchasers or owners of
+        lots fronting on or adjacent to" them. The statute's figure is ten
+        acres; Lavaca was the first county here to write five, and Tyler is
+        the second. A ten-acre tract cut into two fives with no road escapes
+        the plat entirely.
+
+        THE SAME FIVE ACRES DRAWS THE DEVELOPMENT CLASSES. "Any subdivision of
+        land in the County established after the effective date of these
+        regulations will be classified as either a major development, rural
+        (with road) development or a minor development":
+
+          MAJOR          "more than four (4) lots or tracts and/or lays out a
+                         part of the tract as streets, alleys, squares, parks"
+                         — every chapter applies
+          RURAL (w/ROAD) "all of divided tracts which are more than five (5)
+                         acres in area and that lays out a part of the tract
+                         as street or road" — every chapter except Chapter 2
+                         applies, and the plat carries a rural-road note
+          MINOR          "not more than four (4) lots or tracts, with each lot
+                         or tract having direct frontage or side-access to an
+                         existing, publicly maintained road or highway" and no
+                         internal streets — only the minor checklist applies
+
+        And "Lots of five acres or less are presumed to be for residential
+        purposes, unless the land is restricted to nonresidential uses on the
+        Plat and all instruments of conveyance." So five acres is the county's
+        working line three times over: the plat exemption, the road-class
+        threshold and the residential presumption. For yield it is a cost
+        cliff of the Palo Pinto and Lee kind, not a legal one — below it a lot
+        is still lawful, it is simply platted under the full chapter set.
+      - >
+        WHAT THE PLAT AND THE DEED MUST SAY ABOUT WATER AND SEWER. Where a
+        subdivision will rely on OSSF, "any conveyance for that lot or tract
+        from a developer must bear the following notations in bold, 14-point
+        type: 'Tyler County makes no representation that adequate sewerage
+        facilities will be legally feasible within this subdivision.' 'All
+        OSSF systems must comply with regulations published by TCEQ.'" And
+        where no public water reaches the lot: "'Tyler County makes no
+        representation that adequate water suitable for human consumption will
+        be available within this subdivision.'" Sewage "in the amount of 5,000
+        gallons per day or greater must comply with 30 TAC Chapter 317" — the
+        regulations cite the chapter by its pre-2008 number. Recreational
+        vehicle parks "must be designed so as not to exceed a maximum of 20
+        recreational vehicle spaces per acre".
+
+        SOUTHEAST TEXAS GCD — the Hardin entry carries the full read; the one
+        clause with a subdivision in it is repeated here because Tyler is the
+        county where it does the most work. Rule 1.1's exempt-well definition
+        ends: "Wells to supply water for a subdivision of land for which plat
+        approval is required by law or regulation are not exempt." A
+        developer's community well for a platted subdivision therefore needs
+        a District operating permit; a lot owner's own domestic well registers
+        under Rule 3.3 if "incapable of producing more than 25,000 gallon of
+        groundwater a day (17.36 gallons per minute)". No tract-size floor
+        anywhere in the rulebook, and Rule 8's spacing exception is published
+        as "No longer applicable" — so on a one-acre platted lot the District
+        imposes neither a minimum area nor a setback of its own.
+
+        Archived: sources/districts/southeast-texas-gcd-rules-amended-2023-11-09.pdf
+        sha256 ea4f46a52c1229c8f4478a4edce7a249606345c42542af30a14c94b537794ad1
+      - >
+        NO COUNTY BUILDING PERMITS. The January 2024 guidelines: "Tyler
+        County: (This is any place outside the Woodville City Limits...that
+        would include, Chester, Colmesneil, Doucette, Warren, Hillister,
+        Spurger and Fred) These cities do not require any type of building
+        permits for construction or the installation of Solar Panels or other
+        permanent structures, as long as they have existing electrical and
+        water service." Woodville requires a Building Code Officer inspection
+        before construction; Ivanhoe an electrical permit from City Hall
+        counter-signed by the electric provider; Wildwood/Village Mills is
+        referred to its own office. The subdivision plat and the TCEQ septic
+        permit are therefore the only county-level approvals a rural lot
+        meets.
+
+        Archived: sources/tyler/building-permit-guidelines-2024-01.pdf
+        sha256 7791fef597d835c25905ad29e10c0371cfafe735103cd9362b0fc14baa1f0254
+        from https://www.co.tyler.tx.us/upload/page/3270/Tyler%20County%20Building%20Permit%20Guidelines.pdf
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "TCEQ Region 10's planning-materials review practice for Tyler County plats is not a published document; the acre applied is read from 285.4(a)(1) itself, which is the rule the regulations cite"
+      - "The 'Tyler County OSSF Designated Representative' named in the variance clause has no counterpart in the TCEQ register; whether the county has applied for authorized-agent status since 2023 is the one question that would change this entry"
+      - "City of Ivanhoe authorized-agent order (city limits only) unread; it governs no parcel outside the city"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

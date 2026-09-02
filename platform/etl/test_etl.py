@@ -3047,6 +3047,9 @@ check(_gw["parcel.gcd"] == "Hill Country UWCD" and _gw["parcel.major_aquifer"] =
       "district, aquifers (sorted, title case), Edwards zone and PGMA stamp")
 check(_ib3.groundwater([], [], [], []) == {"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE"},
       "checked and outside: NONE for the district and the aquifer, nothing for the zones")
+check(_ib3.groundwater([], [], [], [], [{"NAME": "LCRA Water Quality Zone"}]).get("parcel.lcra_wqz") is True
+      and "LCRA permit" in _sl.groundwater_line({"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE", "parcel.lcra_wqz": True}),
+      "the LCRA Water Quality Zone is stamped and said")
 _gl2 = _sl.groundwater_line({"parcel.gcd": "NONE", "parcel.major_aquifer": "Ellenburger-San Saba"})
 check("rule of capture" in _gl2 and "Ellenburger-San Saba aquifer" in _gl2 and _sl.groundwater_line({}) is None,
       "no district is said as the rule of capture; the aquifer is named; unstamped is silent")

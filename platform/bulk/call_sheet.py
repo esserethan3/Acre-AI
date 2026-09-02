@@ -65,6 +65,10 @@ def split_next(nxt, is_call_only):
         qs = [s for s in parts[1:] if "?" in s or re.search(r"question|whether|is it measured|does the", s, re.I)]
         q = " ".join(qs) if qs else " ".join(parts[1:])
     who = re.sub(r"\s+and$", "", who.strip())
+    if not re.search(r"\?|\bwhether\b|\bdoes\b|\bdo they\b|\bhas the\b|\bwhat\b|\bwhich\b|\bis it\b", q, re.I):
+        q = ("Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area "
+             "for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — "
+             "and is it measured gross or net?" + (" (" + q + ")" if q else ""))
     if is_call_only:
         who = re.sub(r"^(?:call|contact|phone)\s+(?:the\s+)?", "", who, flags=re.I)
     return who.strip(" ,;:"), q.strip()

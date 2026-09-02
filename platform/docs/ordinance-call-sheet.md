@@ -146,7 +146,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Reach:** open brazoriacountytx.gov/departments/engineering/development from a normal browser and pull the Subdivision Regulations and the Small Subdivision policy (979-864-1265, 979-864-1600)
 
-**Ask:** or call Engineering at 979-864-1265 / Environmental Health at 979-864-1600. If the county turns out to add nothing to 285.4, encode it the way Cameron and Harris are encoded
+**Ask:** Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? (or call Engineering at 979-864-1265 / Environmental Health at 979-864-1600. If the county turns out to add nothing to 285.4, encode it the way Cameron and Harris are encoded)
 
 **Why it is blocked:** brazoriacountytx.gov returns 403 to every tool and every path tried — plain fetch, browser user-agent, WebFetch, /home/showdocument?id=, /home/showpublisheddocument?id=, and the department pages themselves. This is a WAF refusing the datacenter range, not a missing document; the site is live and search indexes it fine
 
@@ -166,7 +166,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Reach:** request the OSSF order and any subdivision regulations from the County Clerk in Rusk (903-683-5478) or Cherokee County Public Health, 1502 S Bolton St, Jacksonville (903-586-6191). (903-586-6191, 903-683-5478)
 
-**Ask:** TCEQ Region 05 Tyler holds the approved order on file
+**Ask:** Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? (TCEQ Region 05 Tyler holds the approved order on file)
 
 **Why it is blocked:** Cherokee County publishes no regulations online at all — co.cherokee.tx.us is a legacy OpenCMS site whose entire document library is one ROW-dig application form, and the health department's own site (cctxphd.org) is a 719-byte stub. cherokeecountytx.gov does not resolve
 
@@ -176,7 +176,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Reach:** fetch the District Rules from cuwcd.org with a normal browser, or call the district at 254-933-0120 (254-933-0120)
 
-**Ask:** ask for the minimum lot size for a subdivision on individual wells
+**Ask:** Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? (ask for the minimum lot size for a subdivision on individual wells)
 
 **Why it is blocked:** Bell County's OSSF local order delegates every well-water subdivision's lot minimum to Clearwater UWCD, and Clearwater's District Rules cannot be fetched from this environment: staging.cuwcd.org returns 409 for CUWCD-DistrictRules.pdf and cuwcd.org/pdf/ 404s. Bell is ENCODED at the delegation clause's own floor (285.4's one acre) — this is not a blocked county, it is a blocked NUMBER inside a scored one
 
@@ -216,7 +216,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Reach:** Paris-Lamar County Health District for the OSSF order and the Commissioners Court / County Clerk for whether subdivision regulations were ever adopted.
 
-**Ask:** The question is binary and cheap: if no regulations exist, Lamar is a bare 30 TAC 285.4 county and encodes like Cameron and Webb; if the health district's order is stricter than 285 under 30 TAC 285.10, the well floor moves. ABSENCE FROM A WEBSITE IS NOT ABSENCE OF A DOCUMENT — do not encode 0.5/1.0 on the strength of a search returning nothing
+**Ask:** Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? (The question is binary and cheap: if no regulations exist, Lamar is a bare 30 TAC 285.4 county and encodes like Cameron and Webb; if the health district's order is stricter than 285 under 30 TAC 285.10, the well floor moves. ABSENCE FROM A WEBSITE IS NOT ABSENCE OF A DOCUMENT — do not encode 0.5/1.0 on the strength of a search returning nothing)
 
 **Why it is blocked:** Lamar County publishes no subdivision regulations and no OSSF order anywhere reachable. The site is CivicPlus on lamarcountytx.gov (co.lamar.tx.us 301s to it). Its Document Center is client-rendered — /DocumentCenter and /DocumentCenter/Index/N return the React shell with zero document links in the HTML, and the folder API the bundle names is admin-only — but the SERVER-SIDE site search does index documents, and /Search/Results?searchPhrase=subdivision returns one unrelated ISD election notice while searchPhrase=septic returns nothing at all. The sitemap's only development-adjacent pages are a culvert policy, a public-notices page and a housing in-fill program
 
@@ -236,7 +236,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Reach:** Health Inspections for the OSSF order, and the County Clerk or Commissioners Court for whether ch. 232 subdivision regulations were ever adopted. (903-628-6778, 903-628-6791)
 
-**Ask:** The question is binary and cheap: if no regulations exist and the order adopts ch. 285 unchanged, Bowie encodes at 0.5/1.0 gross like Jones. ABSENCE FROM TWO WEBSITES IS NOT ABSENCE OF A DOCUMENT — the neighbouring county Lamar sits in this same ledger for the same reason, and both are NE Texas counties whose orders exist but are unpublished
+**Ask:** Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? (The question is binary and cheap: if no regulations exist and the order adopts ch. 285 unchanged, Bowie encodes at 0.5/1.0 gross like Jones. ABSENCE FROM TWO WEBSITES IS NOT ABSENCE OF A DOCUMENT — the neighbouring county Lamar sits in this same ledger for the same reason, and both are NE Texas counties whose orders exist but are unpublished)
 
 **Why it is blocked:** Bowie County publishes neither subdivision regulations nor an OSSF order. It runs TWO CivicPlus sites — co.bowie.tx.us and bowiecounty.org — and both were searched server-side: 'subdivision' returns zero results on each, and 'septic'/'on-site sewage' return only a staff-directory entry and a permit application. The Health Inspections Department page (bowiecounty.org/1263) carries exactly two documents, a food-establishment application and an on-site sewage application, plus fees ($325 residential, $425 commercial, as of 2020-10-13). The sewage application was OCR'd: it is a blank form with fields for acreage and water source and states no minimum
 
@@ -256,7 +256,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Reach:** County Clerk or Commissioners Court for whether ch.
 
-**Ask:** 232 subdivision regulations were ever adopted, and the county's OSSF designated representative for the order. If neither adds to 285.4, Upshur encodes at 0.5/1.0 gross like Jones
+**Ask:** Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? (232 subdivision regulations were ever adopted, and the county's OSSF designated representative for the order. If neither adds to 285.4, Upshur encodes at 0.5/1.0 gross like Jones)
 
 **Why it is blocked:** Upshur County publishes no subdivision regulations, no OSSF order, and has no development, planning or environmental department at all. countyofupshur.com is a small eztask site whose ENTIRE link inventory was enumerated — roughly 60 pages, all offices, finance and notices — and the only development-adjacent entries are Roads & Bridges and Road & Bridge Audits. Its search returns zero relevant hits for 'subdivision'
 

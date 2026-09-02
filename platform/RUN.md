@@ -123,6 +123,7 @@ python3 platform/bulk/build_freight.py              # NHS intermodal rail and po
 python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
 python3 platform/etl/industrial_sensitivity.py      # weight sensitivity of the industrial ranking (needs the exports)
 python3 platform/etl/lead_clusters.py --county X    # Moran's I and Gi* on a county's value-screen discounts
+python3 platform/etl/well_depth_surface.py --county X  # IDW well depth at the targets with leave-one-out CV
 python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per census tract, Texas
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)

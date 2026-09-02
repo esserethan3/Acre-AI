@@ -475,8 +475,9 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         notes = []
         dev = site.get("parcel.developed_pct")
         if dev is not None and dev >= 50:
-            notes.append(f"NLCD 2021 shows {dev:.0f}% developed cover over a parcel-sized window — a built site, "
-                         "or a roll that lists a house as land")
+            notes.append(f"NLCD 2021 shows {dev:.0f}% developed cover over a parcel-sized window — built by 2021 on "
+                         "a parcel the roll lists as land; one image year cannot say whether the roll or the "
+                         "cover is the stale one, a permit date or a second image can")
         if site.get("parcel.wetland_m") == 0:
             notes.append(f"centroid in a mapped {site.get('parcel.wetland_type') or 'wetland'} — Section 404 before "
                          "fill (NWI, not a delineation)")

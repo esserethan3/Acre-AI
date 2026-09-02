@@ -260,13 +260,14 @@ _INDUSTRIAL_LEAD = {
                  "obligation to serve, not a main at the fence",
     "highway": "SH 101 187 m · no interstate within 25 mi — centreline distance, not an interchange",
     "rail": "BNSF main line (WICHITA FALLS) 0.6 mi — a spur is a switch agreement, not a distance",
+    "zoning": "Chico zoning I-1 — Light Industrial (industrial) — the ordinance governs; the class is a reading aid",
     "confidence": "56% — scored on 4 of 6: freight, power, utilities, cost",
     "flags": "NOT measured: rail, hosting capacity, utility capacity at the fence, zoning",
     "i_freight": 60.0, "i_power": 75.4, "i_utilities": 95.0, "i_cost": 70.0,
 }
 _INDUSTRIAL_MUST_SHOW = ["SITE", "SMOKE-I1", "ASSUMED", "$668,796", "not asking",
                          "345-kV transmission", "CITY OF CHICO CCN", "SH 101 187 m",
-                         "BNSF main line", "NOT measured: rail", "scored on 4 of 6",
+                         "BNSF main line", "Chico zoning I-1", "NOT measured: rail", "scored on 4 of 6",
                          "frei", "powe", "util", "cost"]
 
 

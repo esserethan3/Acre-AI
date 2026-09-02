@@ -29,6 +29,7 @@ PASSES, in the order they run per county — fast and local first so partial
 value lands early, network-heavy last:
     highway   TxDOT roadway inventory (cached per county)
     city      city limits and statutory ETJ (local overlay)
+    zoning    city zoning district, where the city publishes one (local overlay)
     projects  nearest funded TxDOT project (statewide cache)
     growth    Census PEP, LODES, TIGERweb tracts
     grid      HIFLD transmission and substations — only where grid_bulk has
@@ -65,8 +66,9 @@ PASSES = {
     "facilities": ["facilities_bulk.py", "--county"],
     "wells": ["twdb_wells_bulk.py", "--county"],
     "environment": ["environment_bulk.py", "--county"],
+    "zoning": ["zoning_bulk.py", "--county"],
 }
-ORDER = ["highway", "city", "projects", "growth", "facilities", "environment", "wells", "grid", "soil", "flood"]
+ORDER = ["highway", "city", "zoning", "projects", "growth", "facilities", "environment", "wells", "grid", "soil", "flood"]
 FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed", re.M)
 
 _lock = threading.Lock()

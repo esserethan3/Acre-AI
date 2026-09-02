@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""
+zoning_bulk — city zoning district per parcel, where a city publishes one.
+
+    python3 platform/bulk/zoning_bulk.py --county Travis
+    python3 platform/bulk/zoning_bulk.py --all
+
+Reads data/overlays/zoning.geojson (build_zoning.py) and stamps:
+
+    parcel.zoning_city     the city whose district the centroid falls in
+    parcel.zoning_code     the city's own code, verbatim ("LI", "SF-6", "PD-42")
+    parcel.zoning_desc     the city's description where its layer carries one
+    parcel.zoning_class    industrial | commercial | multifamily | residential |
+                           agricultural | planned | public | other
+    parcel.zoning_read     the list of cities on file, as a marker that the
+                           pass ran — so a parcel inside a city with no
+                           zoning stamped reads "city unread", not "unzoned"
+
+Only parcels whose centroid falls in a district polygon get a district; the
+rest keep parcel.in_city (city_bulk) and the popup says the city's zoning is
+not on file. The class is a reading aid across forty code tables; the code is
+what the ordinance actually says.
+"""
+from __future__ import annotations
+import argparse, glob, json, os, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+from landoverlay import Overlays                                   # noqa: E402
+
+FIELDS = ("parcel.zoning_city", "parcel.zoning_code", "parcel.zoning_desc", "parcel.zoning_class")
+
+
+def cities_on_file(ov: Overlays) -> list[str]:
+    feats = ov._layer("zoning").get("features", []) if "zoning" in ov.layer_names() else []
+    return sorted({(f.get("properties") or {}).get("CITY") for f in feats} - {None})
+
+
+def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict:
+    data, st = cadio.read(path)
+    n = hit = 0
+    mix: dict = {}
+    for rec in data.values():
+        if not isinstance(rec, dict) or rec.get("location.lon") is None:
+            continue
+        n += 1
+        for k in FIELDS:
+            rec.pop(k, None)
+        rec["parcel.zoning_read"] = len(cities)
+        hits = ov.hits(rec["location.lat"], rec["location.lon"], "zoning") if cities else []
+        if not hits:
+            continue
+        h = hits[0]
+        rec["parcel.zoning_city"] = h.get("CITY")
+        if h.get("CODE"):
+            rec["parcel.zoning_code"] = h["CODE"]
+        if h.get("DESC"):
+            rec["parcel.zoning_desc"] = h["DESC"]
+        rec["parcel.zoning_class"] = h.get("CLASS") or "other"
+        hit += 1
+        mix[rec["parcel.zoning_class"]] = mix.get(rec["parcel.zoning_class"], 0) + 1
+    if not dry:
+        cadio.write(path, data, st)
+    return {"parcels": n, "zoned": hit, "mix": mix}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    a = ap.parse_args()
+    if not a.county and not a.all:
+        ap.error("--county NAME or --all")
+    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
+             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
+                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    ov = Overlays()
+    cities = cities_on_file(ov)
+    if not cities:
+        raise SystemExit("zoning overlay missing — run build_zoning.py first")
+    for p in paths:
+        t0 = time.time()
+        try:
+            r = stamp(p, ov, cities, dry=a.dry_run)
+        except SystemExit as e:
+            print(f"{os.path.basename(p)[:-5]}: {e}")
+            continue
+        except Exception as e:
+            print(f"{os.path.basename(p)[:-5]}: FAILED {e}")
+            continue
+        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  in a zoning district {r['zoned']:9,d}  "
+              + " ".join(f"{k}:{v:,}" for k, v in sorted(r['mix'].items())) + f"  ({time.time()-t0:.0f}s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

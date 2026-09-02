@@ -69,6 +69,8 @@ class Points:
             if g.get("type") != "Point":
                 continue
             lon, lat = g["coordinates"][:2]
+            if not (math.isfinite(lon) and math.isfinite(lat)):
+                continue            # a NaN coordinate sorts first in argmin
             xs.append(lon * self.kx); ys.append(lat * self.ky); meta.append(f.get("properties") or {})
         self.xs, self.ys, self.meta = np.array(xs), np.array(ys), meta
 

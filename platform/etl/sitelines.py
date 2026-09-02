@@ -206,6 +206,21 @@ def environment_line(r: dict) -> str | None:
     return " · ".join(bits) + " — TCEQ registries, not a Phase I"
 
 
+def zoning_line(r: dict) -> str | None:
+    """The city's own code, verbatim, with the class as a reading aid. A city
+    without a layer on file is UNREAD, not unzoned, and the line says so."""
+    code, cls = r.get("parcel.zoning_code"), r.get("parcel.zoning_class")
+    if code or cls:
+        city = r.get("parcel.zoning_city") or r.get("parcel.in_city") or "city"
+        desc = f" — {r['parcel.zoning_desc']}" if r.get("parcel.zoning_desc") else ""
+        return (f"{city} zoning {code or '?'}{desc} ({cls or 'other'}) — the ordinance governs; "
+                f"the class is a reading aid")
+    if r.get("parcel.zoning_read") is not None and _named(r.get("parcel.in_city")):
+        return (f"inside {r['parcel.in_city']} — zoning applies, but this city's zoning layer is "
+                f"not on file ({r['parcel.zoning_read']} cities are)")
+    return None
+
+
 # Every intake field the value-lead vet carries over, so export_leads can
 # render the same lines from the vet file without re-reading cad_local.
 SITE_FIELDS = (
@@ -225,6 +240,8 @@ SITE_FIELDS = (
     "parcel.env_checked_m", "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",
     "parcel.env_sites_1km", "parcel.pst_m", "parcel.outfall_m", "parcel.outfall_permittee",
     "parcel.water_right_m", "parcel.water_right_id",
+    "parcel.zoning_city", "parcel.zoning_code", "parcel.zoning_desc", "parcel.zoning_class",
+    "parcel.zoning_read",
 )
 
 
@@ -243,4 +260,5 @@ LINES = {
     "rail": rail_line,
     "airport": airport_line,
     "environment": environment_line,
+    "zoning": zoning_line,
 }

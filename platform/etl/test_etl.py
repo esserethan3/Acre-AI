@@ -2193,6 +2193,36 @@ check("map-unit slope 3%" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel
                                              "parcel.drainage_class": "Well drained"})
       and "well drained" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel.drainage_class": "Well drained"}),
       "the soil line carries the map-unit slope and drainage class")
+# city zoning, from build_zoning / zoning_bulk
+_bz = _mod("build_zoning")
+check([_bz.classify(c, d) for c, d in (("LI", "Light Industrial"), ("M-1", None), ("BP-288", "Business Park"),
+                                        ("GR", "General Retail"), ("O-1", "Professional Office"), ("SF-6", None),
+                                        ("R-3", "Apartment District"), ("MH", None), ("AG", None), ("A-O", None),
+                                        ("PD", "Planned Development"), ("CBD", None), ("PF", "Public Facilities"),
+                                        ("P-EC", "Employment Center"), ("DR", "Development Reserve"))]
+      == ["industrial", "industrial", "industrial", "commercial", "commercial", "residential", "multifamily",
+          "multifamily", "agricultural", "agricultural", "planned", "planned", "public", "industrial", "other"],
+      "the zoning classifier folds the common Texas code tables into the seven classes, and leaves the rest 'other'")
+check(_sl.zoning_line({}) is None, "zoning unmeasured says nothing")
+_zl = _sl.zoning_line({"parcel.zoning_city": "Austin", "parcel.zoning_code": "LI", "parcel.zoning_desc": "Limited Industrial",
+                       "parcel.zoning_class": "industrial"})
+check(_zl.startswith("Austin zoning LI — Limited Industrial (industrial)") and "ordinance governs" in _zl,
+      "the zoning line carries the city's code verbatim and says the class is a reading aid")
+check("not on file" in _sl.zoning_line({"parcel.in_city": "Fort Worth", "parcel.zoning_read": 44}),
+      "a city without a layer is UNREAD, and the line says so rather than 'unzoned'")
+check(_sl.zoning_line({"parcel.in_city": "NONE", "parcel.zoning_read": 44}) is None,
+      "...and unincorporated ground leaves it to the city/ETJ line")
+_zi = _is.score_momentum({"parcel.in_city": "Chico", "parcel.zoning_class": "industrial", "parcel.zoning_code": "I-1"})
+_zr = _is.score_momentum({"parcel.in_city": "Chico", "parcel.zoning_class": "residential", "parcel.zoning_code": "SF-1"})
+_zu = _is.score_momentum({"parcel.in_city": "Chico", "parcel.zoning_read": 44})
+check(_zi.value > _zu.value > _zr.value and any("by right" in d for d in _zi.drivers)
+      and any("public hearing" in p for p in _zr.penalties) and any("unread" in p for p in _zu.penalties),
+      "industrial zoning lifts momentum, residential costs it, and an unread city says so")
+check("zoning" in _is.card(_irec)["not_measured"]
+      and "zoning" not in _is.card({**_irec, "parcel.in_city": "NONE"})["not_measured"]
+      and "zoning" in _is.card({**_irec, "parcel.in_city": "Chico", "parcel.zoning_read": 44})["not_measured"]
+      and "zoning" not in _is.card({**_irec, "parcel.in_city": "Chico", "parcel.zoning_class": "industrial"})["not_measured"],
+      "the card's not-measured list drops zoning when it is read or when there is none to read")
 # TCEQ registries, from environment_bulk
 check(_sl.environment_line({}) is None, "environment unmeasured says nothing")
 check(_sl.environment_line({"parcel.env_checked_m": 10000.0}).startswith("no listed remediation")

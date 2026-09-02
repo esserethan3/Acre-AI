@@ -46,8 +46,9 @@ WHAT IS NOT HERE, and must not be inferred from a high score:
   * Hosting capacity, spare bay, queue position — the ERCOT questions.
   * Whether the CCN holder has a main at the fence or capacity for a plant.
     A CCN is an obligation to serve, not a pipe.
-  * Zoning. Unincorporated Texas has none; inside a city it applies and no
-    layer here reads the zoning map.
+  * Zoning outside the cities whose layer build_zoning has read. Unincorporated
+    Texas has none; inside a city it applies, and where the city publishes a
+    district layer zoning_bulk stamps the code and momentum reads it.
   * Title, easements, environmental condition, and whether the owner will talk.
 """
 
@@ -378,6 +379,27 @@ def score_momentum(rec: dict) -> SubScore:
             s += 10.0
             drivers.append(f"inside {city} — city water, sewer and zoning apply, "
                            f"which cuts both ways")
+            # The zoning itself, where the city publishes a layer. Entitled
+            # for the use is the whole difference between a site and a
+            # rezoning case with a public hearing.
+            zc = rec.get("parcel.zoning_class")
+            code = rec.get("parcel.zoning_code") or zc or ""
+            if zc == "industrial":
+                s += 15.0
+                drivers.append(f"zoned {code} — industrial by right")
+            elif zc in ("commercial", "planned"):
+                s += 6.0
+                drivers.append(f"zoned {code} ({zc}) — a use permit or PD amendment, not a rezoning")
+            elif zc in ("residential", "multifamily"):
+                s -= 15.0
+                pens.append(f"zoned {code} ({zc}) — rezoning is a public hearing")
+            elif zc == "public":
+                s -= 25.0
+                pens.append(f"zoned {code} (public) — not a private site")
+            elif zc in ("agricultural", "other"):
+                pens.append(f"zoned {code} ({zc}) — rezoning needed")
+            elif rec.get("parcel.zoning_read") is not None:
+                pens.append(f"{city}'s zoning layer is not on file — zoning unread")
         elif _named(etj):
             s += 5.0
             drivers.append(f"in the ETJ of {etj} — city platting, no zoning")
@@ -497,8 +519,19 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                 else "unmeasured — facilities pass not run here")
     not_measured = (["rail"] if rail is None and rec.get("parcel.in_military") is None
                     else ["rail spur and switch agreement"])
-    not_measured += ["hosting capacity / spare bay", "utility capacity at the fence", "zoning",
-                     "title, easements",
+    zc = rec.get("parcel.zoning_class")
+    in_city = rec.get("parcel.in_city")
+    zoning_row = (f"{rec.get('parcel.zoning_city') or in_city} {rec.get('parcel.zoning_code') or zc}"
+                  + (f" — {rec['parcel.zoning_desc']}" if rec.get("parcel.zoning_desc") else "")
+                  + f" ({zc})" if zc else
+                  "unincorporated — no zoning; county platting only" if in_city is not None and not _named(in_city) else
+                  f"inside {in_city} — zoning applies; layer not on file" if _named(in_city) and rec.get("parcel.zoning_read") is not None else
+                  "unmeasured — city and zoning passes not run here")
+    zoning_measured = bool(zc) or (in_city is not None and not _named(in_city))
+    not_measured += ["hosting capacity / spare bay", "utility capacity at the fence"]
+    if not zoning_measured:
+        not_measured.append("zoning")
+    not_measured += ["title, easements",
                      ("Phase I environmental assessment" if rec.get("parcel.env_checked_m") is not None
                       else "environmental condition")]
     env_m = _num(rec.get("parcel.env_site_m"))
@@ -526,6 +559,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
         "flood_risk": flood_risk(rec),
         "rail": rail_row,
         "environment": env_row,
+        "zoning": zoning_row,
         "estimated_acquisition": (
             {"value": round(lv), "basis": "CAD assessed land value — not asking, not market"}
             if lv else {"value": round(mkt), "basis": "CAD market value — not asking"}

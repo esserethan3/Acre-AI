@@ -272,6 +272,11 @@ class Parcel:
     # absent geography asserts nothing, it does not assert "no stress".
     in_pgma: bool = False
     sfha_fraction: float = 0.0
+    # Share of the parcel in a REGULATORY FLOODWAY (floodzones_bulk). None is
+    # "not measured" and passes the gate; the vet starves the gate instead.
+    # Not 0.0 by default like sfha_fraction: a floodway is a building ban
+    # (44 CFR 60.3(d)), and silence must not read as "none".
+    floodway_fraction: float | None = None
     avg_slope_pct: float | None = None      # box relief from a DEM; drives the terrain deduction
     water_frontage_ft: float | None = None  # shoreline frontage on a lake/river; premium driver
     # None means NOT MEASURED, and the distinction is the whole point:
@@ -612,6 +617,15 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     fp_ok = parcel.sfha_fraction <= 0.60
     out.append(GateResult("FLOODPLAIN_DOMINANT", fp_ok,
                           "" if fp_ok else f"{parcel.sfha_fraction:.0%} in SFHA", curable=False))
+
+    # --- universal: regulatory floodway ----------------------------------
+    # 44 CFR 60.3(d): no fill and no structure in the floodway, so a tract
+    # mostly inside one cannot be platted into lots at all. Not curable.
+    fw = parcel.floodway_fraction
+    fw_ok = fw is None or fw <= 0.50
+    out.append(GateResult("FLOODWAY_DOMINANT", fw_ok,
+                          "" if fw_ok else f"{fw:.0%} in a regulatory floodway — no fill, no structure",
+                          curable=False))
 
     # --- universal: publicly owned, therefore not for sale ------------------
     # A high score on a parcel owned by the U.S. Fish & Wildlife Service or the

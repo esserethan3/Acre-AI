@@ -2842,6 +2842,28 @@ check("floodzones" in _ic.PASSES and _ic.ORDER.index("floodzones") == _ic.ORDER.
 check(_fz.ZONES["floodway"].startswith("ZONE_SUBTY") and "0.2 PCT" in _fz.ZONES["500yr"],
       "the NFHL selectors name the floodway subtype and the 0.2% label")
 
+# The floodway gate: more than half the tract in a regulatory floodway
+# excludes; less passes; unmeasured passes (the vet starves it instead).
+print("floodway gate")
+def _fw_row(fw, checked=True):
+    site = {"water_ccn": "NONE"}
+    if checked:
+        site["flood_zones_checked"] = True
+        if fw is not None:
+            site["floodway_fraction"] = fw
+    return {**row_from_rec("Comal", f"FW-{fw}", REC), "site": site, "sfha_fraction": 0.3}
+check("FLOODWAY_DOMINANT" in s2d.score_row(SPEC, _fw_row(0.7), "develop_and_sell_lots")["blocking"],
+      "70% floodway blocks the lot strategy")
+check("FLOODWAY_DOMINANT" not in s2d.score_row(SPEC, _fw_row(0.2), "develop_and_sell_lots")["blocking"],
+      "20% floodway does not")
+check(s2d.build_parcel(_fw_row(None, checked=False)).floodway_fraction is None
+      and "FLOODWAY_DOMINANT" not in s2d.score_row(SPEC, _fw_row(None, checked=False), "develop_and_sell_lots")["blocking"],
+      "unmeasured is None and passes — the vet reports it starved rather than clear")
+check(s2d.build_parcel(_fw_row(None, checked=True)).floodway_fraction is None,
+      "checked with no floodway share stays None on the Parcel (the pass writes no zero)")
+check("FLOODWAY_DOMINANT" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "county_rules.yaml")).read(),
+      "the rules file documents the gate")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

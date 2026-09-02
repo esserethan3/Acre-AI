@@ -3120,9 +3120,19 @@ _st1 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.stream_m": 140.0, "parce
 check(_st1.startswith("Sandy Creek (intermittent) 140 m · nearest perennial water Llano River 1.8 mi") and "not a survey" in _st1
       and "floodplain" in _st1, "a dry creek names the perennial water beyond it: " + _st1)
 _st2 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.stream_m": 610.0, "parcel.stream_kind": "ephemeral"})
-check(_st2.startswith("unnamed ephemeral stream 610 m · no perennial stream within 5 km"), "an unnamed draw with no perennial water in reach: " + _st2)
+check(_st2.startswith("unnamed ephemeral stream 610 m · no perennial stream within 5 km · no pond or lake within 2 km"),
+      "an unnamed draw with no perennial water in reach: " + _st2)
 _st3 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.stream_m": 60.0, "parcel.stream_name": "Llano River", "parcel.stream_kind": "perennial"})
-check(_st3.startswith("Llano River (perennial) 60 m —"), "a perennial reach needs no second clause: " + _st3)
+check(_st3.startswith("Llano River (perennial) 60 m · no pond"), "a perennial reach needs no second stream clause: " + _st3)
+_st4 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.stream_m": 60.0, "parcel.stream_name": "Llano River", "parcel.stream_kind": "perennial",
+             "parcel.waterbody_m": 0.0, "parcel.waterbody_kind": "lake", "parcel.waterbody_name": "Lake Buchanan", "parcel.waterbody_acres": 21983.0})
+check("centroid in Lake Buchanan (lake, 21,983 ac) — the parcel is water or shoreline" in _st4, "a centroid in the lake is said so: " + _st4)
+_st5 = _stl({"parcel.stream_checked_m": 5000.0, "parcel.waterbody_m": 210.0, "parcel.waterbody_kind": "pond", "parcel.waterbody_acres": 0.4})
+check(_st5.startswith("no mapped stream within 5 km · pond 0.4 ac 210 m"), "a stock tank beside a parcel with no stream: " + _st5)
+check(_sb.wb_kind(390, 39004, 0.4) == "pond" and _sb.wb_kind(390, 39009, 5940.0) == "lake" and _sb.wb_kind(390, 39001, 3.0) == "intermittent pond"
+      and _sb.wb_kind(436, 43600, 800.0) == "reservoir" and _sb.wb_kind(493, 49300, 5.0) is None,
+      "a LakePond is a pond under 10 acres and a lake over; the codes that dry say so; an estuary is not measured")
+check(_sb._ccw([(0, 0), (1, 0), (1, 1), (0, 1)]) and not _sb._ccw([(0, 0), (0, 1), (1, 1), (1, 0)]), "ring orientation tells a hole from an outer ring")
 check("streams" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _sb.FIELDS), "the streams line and its six fields are registered")
 check("streams" in _ic.PASSES and _ic.ORDER.index("streams") > _ic.ORDER.index("pipelines")
       and _ic.ORDER.index("streams") < _ic.ORDER.index("flood") and "roads" in _ic.PASSES

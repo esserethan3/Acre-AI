@@ -17636,6 +17636,207 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Bosque County — two acres on a well, one acre on community water, written
+# into the Subdivision Rules themselves (Article VI.B) because the OSSF order
+# the Rules point to for lot size sets none. TCEQ approval bound in with the
+# order; Middle Trinity GCD's 2009 platting cutoff strips the well exemption
+# from every lot created since.
+- fips: "48035"
+  name: Bosque
+  trerc_region: 8
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Clifton, Meridian, Valley Mills, Walnut Springs, Iredell, Morgan, Cranfills Gap]
+
+  # Subdivision Rules of Bosque County, revised and adopted 2023-05-15 (42 pp,
+  # clean text layer); Order Adopting Rules of Bosque County for On-Site Sewage
+  # Facilities adopted 2020-09-21, served with the TCEQ Executive Director's
+  # approval order of 2021-05-21 (8-page certified scan, OCR'd); Rural
+  # Development Rules (manufactured-home rental communities) 2018 revision and
+  # an undated re-adoption; Middle Trinity GCD Rules amended 2025-11-13.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bosquecounty.gov/DocumentCenter/View/123"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Rules Article VI.B, "Lot Adequate Sizes to Meet
+            Sanitation Requirements": "All subdivision lots that have individual
+            septic systems shall contain a minimum of 43,560 square feet (i.e.,
+            one (1) acre) for those with community water system and a minimum
+            of 87,120 SQUARE FEET (I.E., TWO (2) ACRES) for those without a
+            community water system. It must be noted that size alone does not
+            assure sanitation requirement can be met. The sub divider or owner
+            shall ascertain and certify that an acceptable septic tank with a
+            proper drain field can be installed on each tract platted or
+            offered for sale, unless public sanitary sewer collection
+            facilities are made available to the site."
+
+            Double the 30 TAC 285.4(a)(1)(B) acre, and the figure is in the
+            Subdivision Rules rather than the OSSF order — which matters,
+            because the Rules point the other way. Article IV.A.2, "Minimum Lot
+            Size": "The minimum lot size for lots not serviced by sanitary
+            sewer shall be in accordance with the rules and regulations
+            pertaining to the 'On-Site Sewage Facilities Rules' for Bosque
+            County." That order was read in full. Its Section 10 lists every
+            rule the county adopted above the state's — permits regardless of
+            tract size, aerobic maintenance, inspection reporting — and none
+            of them is a lot size. So the cross-reference resolves to the
+            state floor, and Article VI.B, which stands on its own text,
+            supplies the two acres. The same hollow reference appears in the
+            financing carve-out (Article III.C.2: each tract must conform "to
+            lot size criteria set forth in the Bosque County On-Site Sewage
+            Facilities Order"). Tyler's variance clause names an officer the
+            register does not know; Bosque's lot-size clause names a rule the
+            order does not contain. Both are recorded as drafting seams, not
+            as gaps in the number.
+
+            Gross: "shall contain a minimum of 87,120 square feet" with no
+            exclusion list, and the Rules define no net measure. The one
+            adjacent term is in the minor-plat clause — "[If any change in
+            Usable Acreage results, the Plat may be required to go through the
+            OSSF review and approval process]" — used once, capitalised, and
+            never defined. It signals that the OSSF reviewer looks at usable
+            ground, which is the 285.4 planning-materials review any county
+            performs; it does not convert the two-acre floor into a net count.
+
+            Archived: sources/bosque/subdivision-rules-adopted-2023-05-15.pdf
+            sha256 33611a392f9041192e5734289859e4e6147530ef9dc12fbb8e914e36f0f58475
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.bosquecounty.gov/DocumentCenter/View/123"
+          as_of: "2026-09-02"
+          note: >
+            Article VI.B: "a minimum of 43,560 square feet (i.e., one (1)
+            acre) for those with community water system". Double the
+            285.4(a)(1)(A) half-acre. "Community water system" rather than
+            "public water supply" — the Rules do not define the phrase, and a
+            subdivision's own central well system (Article VI.F contemplates
+            "individual wells or ... a central water system") reads as one.
+
+            The Rural Development Rules carry the identical pair for
+            manufactured-home rental communities — "All development lots that
+            have individual septic systems shall contain a minimum of 43,560
+            square feet (i.e., one (1) acre) for those with community water
+            system and a minimum of 87,120 square feet (i.e., two (2) acres)
+            for those without a community water system" — so a rental space
+            on septic is held to the same acre or two as a platted lot.
+
+            Archived: sources/bosque/rural-development-rules-revised-2018-08.pdf
+            sha256 3b2cb6cae6f1087d79379ae93c7251aa2efa0d1521b2d7e175343f9183294ae3
+            and sources/bosque/rural-development-rules-readoption-undated.pdf
+            sha256 6c27596f596b47a3d63291fe65714d426987cc5533b83bdefe1100723de742e7
+
+  platting:
+    regulations_url: "https://www.bosquecounty.gov/171/County-Clerk"
+    document_title: "Subdivision Rules of Bosque County, Texas (revised and adopted 2023-05-15); Order Adopting Rules of Bosque County for On-Site Sewage Facilities (adopted 2020-09-21, TCEQ Executive Director approval issued 2021-05-21); Rural Development Rules (2018 revision and undated re-adoption); Middle Trinity GCD Rules amended 2025-11-13"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.0031; Tex. Health & Safety Code ch. 366, 366.031; 30 TAC ch. 285, 285.10, 285.71; Tex. Water Code ch. 36"
+    notes:
+      - >
+        SEVENTH COUNTY TO PUBLISH THE TCEQ APPROVAL WITH THE ORDER, after
+        Titus, Trinity, Lavaca, Waller, Burleson and Washington. Findings:
+        notice published 2020-09-09; public meeting and adoption 2020-09-21;
+        "Issued this date: May 21, 2021"; "Any amendments to the Bosque County
+        Order must be approved by the Commission." The County Clerk's
+        business-records affidavit and certification stamps are bound in on
+        every page.
+
+        THE ORDER IS A DELEGATION ORDER, NOT A LOT-SIZE ORDER. Section 8
+        adopts 30 TAC ch. 285 wholesale; Section 10 is the county's entire
+        list of more-stringent rules: (A) "an application, permit and
+        inspection for construction, alteration, extension or repair to a
+        residential or commercial on-site facility, REGARDLESS OF THE SIZE OF
+        THE TRACT OF LAND" — the twenty-second county here to abolish the
+        ten-acre exemption; (B) aerobic maintenance by a licensed provider
+        unless the owner is licensed, holds a Class D wastewater licence, or
+        completes a county-approved maintenance class, with a two-strikes rule
+        that sends a self-maintaining owner back to a contractor; (C)
+        inspection reports on county forms. Section 11 makes the county's
+        TCEQ-certified Designated Representative the administrator; Section
+        13 sends appeals to Commissioners Court.
+
+        Archived: sources/bosque/tceq-approved-ossf-order-2021-05-21-scan.pdf
+        sha256 c0f14120a4df5eaff9868b9b8c6513fd2501a44a9d66320c67b9a50ab666d618
+      - >
+        MIDDLE TRINITY GCD REMOVES THE WELL EXEMPTION FROM EVERY LOT PLATTED
+        SINCE 2009-11-15. Rule 5.4(a)(1) exempts a domestic well only on "a
+        tract of land larger than 10 (ten) acres"; 5.4(a)(2) rescues a smaller
+        tract only if "the tract of land was platted prior to ... November 15,
+        2009, for a well located in Bosque County" AND "is not further
+        subdivided into smaller tracts of land after ... November 15, 2009".
+        Third of the District's four counties encoded (Erath and Coryell
+        before it; Comanche is in the queue), and the only thing that changes
+        between them is the date. A two-acre lot created today has a
+        non-exempt well that needs a District permit before it is drilled.
+
+        Article VI.F adds the county's own groundwater gate: where the source
+        "is groundwater under the land to be subdivided, whether the
+        development is to be supplied by individual wells or from a central
+        water system, no plat shall be approved unless the plat is accompanied
+        by a certification prepared by a professional engineer that there is
+        adequate groundwater from the intended source to serve the
+        subdivision" (232.0031).
+
+        Archived: sources/districts/middle-trinity-gcd-rules-amended-2025-11-13.pdf
+        sha256 2484ea5ea8f9a5dfdffab1d66b6ff8d7c3c6cceb870ebac9e7cc6e9281eb91b0
+      - >
+        WHAT ESCAPES THE PLAT, AND WHAT DOES NOT ESCAPE THE FLOOR. Article
+        II's definition carves out agriculture: "A division of land for
+        agricultural purposes into lots or tracts, not to exceed five (5) in
+        number, of ten (10) acres or more and not involving a new road or
+        alley shall not be deemed a subdivision. (Note: Each such tract must
+        include not less than one-hundred feet (100') of road frontage per
+        tract.)" — a five-tract cap and a frontage condition the statute does
+        not have, in the Matagorda manner. Article III.C.1 then reads, in
+        full: "A Plat is not required if the development has 10 lots or less,
+        the owner does not layout [roads] and no portion is located in the
+        100-year floodplain. Such a development is required to prepare a Final
+        Plat in accordance with Bosque County Subdivision Rules." The clause
+        contradicts itself in two sentences; the second governs in practice,
+        and Article III.C.3 warns that TCEQ planning materials are due "even
+        if platting the subdivision is not required". Article III.C.2 exempts
+        a tract cut out solely for financing if it keeps "50 feet of frontage
+        on a County Maintained Road" and meets the OSSF lot-size criteria.
+
+        Article IV's geometry: flag-lot staffs and shared-access easements
+        "thirty (30) feet for lots less than one (1) acre in size and fifty
+        (50) feet for lots one (1) acre or greater", flag lots at least 200
+        feet apart. Article VI: soil tests on at least ten percent of lots
+        before plat approval (VI.A); "Only one (1) habitable structure shall
+        be connected to a single septic system" (VI.C); planning materials by
+        a PE or RS with site plan, topography, 100-year floodplain, soil
+        survey, wells and easements; no outdoor toilets or cesspools (VI.D);
+        "All Sewage Disposal Regulations of Bosque County, Texas, Must Be Met,
+        With No Exceptions" (VI.E). The Commissioners Court is the designated
+        plat official and may consult "the County Designated OSSF Agent and a
+        Consulting Engineer" (Article III.C).
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "'Usable Acreage' in the minor-plat clause is undefined; whether the OSSF review nets easements or floodplain out of the two acres is a practice question the documents do not answer"
+      - "The Rural Development Rules re-adoption on the clerk's page carries a blank adoption date ('Revised and Adopted: ____, 202_'); the 2018 revision is the dated instrument and the lot figures are identical"
+      - "Whether Article III.C.1's ten-lots-or-less clause is applied as a plat waiver or as a lighter final-plat track; the floor applies either way because Article VI binds every subdivision lot on septic"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

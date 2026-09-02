@@ -210,8 +210,9 @@ function paint() {
   }
   if (map.getLayer('parcels-rank')) map.setFilter('parcels-rank', filter);
 
+  const bare = field.replace(/^[esi]_/, '');
   el('legendlabel').textContent =
-    field === 'score' ? 'Opportunity score' : field[0].toUpperCase() + field.slice(1) + ' sub-score';
+    field === 'score' ? 'Opportunity score' : bare[0].toUpperCase() + bare.slice(1) + ' sub-score';
 
   const visible = features.filter(f => (f.properties.score ?? -1) >= min);
   el('shown').textContent = visible.length;
@@ -436,12 +437,26 @@ async function show(key) {
   map.getSource('parcels').setData(fc);
   map.getSource('parcel-labels').setData(fc);
 
-  // sub-score coloring only makes sense where sub-scores exist
-  const hasSubs = features.some(f => SUBS.some(s => typeof f.properties[s] === 'number'));
-  [...el('colorby').options].forEach(o => {
-    if (o.value !== 'score') o.disabled = !hasSubs;
-  });
-  if (!hasSubs) el('colorby').value = 'score';
+  // Sub-score coloring only makes sense where sub-scores exist, and WHICH
+  // sub-scores depends on the engine that produced the dataset: the land
+  // engine's six ride unprefixed, the energy, solar and industrial engines'
+  // ride e_/s_/i_ so they can never be painted with another engine's meaning.
+  // Rebuild the dropdown from whatever the features actually carry.
+  const sets = [['', SUBS], ['e_', ESUBS], ['s_', SSUBS], ['i_', ISUBS]];
+  const found = sets.find(([pre, keys]) =>
+    features.some(f => keys.some(s => typeof f.properties[pre + s] === 'number')));
+  const sel2 = el('colorby');
+  sel2.innerHTML = '<option value="score">Composite score</option>';
+  if (found) {
+    const [pre, keys] = found;
+    keys.filter(s => features.some(f => typeof f.properties[pre + s] === 'number')).forEach(s => {
+      const o = document.createElement('option');
+      o.value = pre + s;
+      o.textContent = s[0].toUpperCase() + s.slice(1);
+      sel2.appendChild(o);
+    });
+  }
+  sel2.value = 'score';
 
   el('minscore').value = 0; el('minval').textContent = '0';
   paint();

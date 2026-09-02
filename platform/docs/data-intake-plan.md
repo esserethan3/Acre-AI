@@ -19,20 +19,20 @@
 | Distance to a public road, boundary frontage | 0.2% | TxDOT Roadway Inventory | `access_bulk`, `frontage_bulk` |
 | County lot rules (136 counties), 123 blocked with a question | — | county orders, TCEQ register | `county_rules.yaml` |
 | Water and sewer CCN service area | 100% (12,121,440 parcels; 63.8% inside a water CCN, 42.7% a sewer CCN) | PUC CCN layers | `ccn_bulk` |
-| State highway and interstate distance and class | running statewide | TxDOT Roadway Inventory | `highway_bulk` |
-| City limits and statutory ETJ | running statewide | TxDOT city boundaries, LGC 212.001 | `city_bulk` |
-| Nearest funded TxDOT project | running statewide | TxDOT Projects (UTP) | `projects_bulk` |
-| County growth, tract jobs, growth score | running statewide | Census PEP, LEHD LODES | `growth_bulk` |
-| SSURGO map unit, septic suitability, hydrologic group, restrictive depth, map-unit slope, drainage class | running statewide | USDA Soil Data Access | `soil_bulk` |
-| Nearest active rail line (owner, class, subdivision), nearest airport (FAA code, customs), military and airport property | running statewide | FRA/BTS North American Rail Network, TxDOT airports and military boundaries | `build_facilities`, `facilities_bulk` |
-| Nearest listed remediation/waste/contamination site and count within 1 km, petroleum tanks, wastewater outfall, water-right point | queued statewide | TCEQ ArcGIS registries | `build_tceq`, `environment_bulk` |
-| City zoning code, description and class | queued statewide (45 cities on file) | each city's published zoning layer | `build_zoning`, `zoning_bulk` |
-| Supply-well count, median depth, on-site well | queued statewide (was leads-only) | TWDB drillers' reports | `twdb_wells_bulk` |
-| School district, TEA 2024-25 A-F rating and score, campus spread | queued statewide | Census TIGERweb districts, data.texas.gov (TEA) | `build_schools`, `schools_bulk` |
-| Geologic Atlas formation, period, lithology clause and class, nearest mapped fault, collapse structure | queued statewide (post-chain) | BEG/TxGIO Geologic Atlas of Texas 1:250,000 | `build_geology`, `geology_bulk` |
-| Opportunity Zone, EPA nonattainment area, retail electric utility | queued statewide (post-chain) | HUD, EPA Green Book county list, HIFLD territories | `build_incentives`, `build_air_quality`, `build_electric`, `designations_bulk` |
-| Nearest pipeline and nearest gas pipeline, disposal well | 110 play counties done; queued statewide (post-chain) | RRC public viewer | `rrc_infra_bulk` |
-| Nearest TxDOT annual count station: road, AADT, year, five-year change | queued statewide (post-chain) | TxDOT AADT Annuals | `build_traffic`, `traffic_bulk` |
+| State highway and interstate distance and class | statewide — see the coverage block | TxDOT Roadway Inventory | `highway_bulk` |
+| City limits and statutory ETJ | statewide — see the coverage block | TxDOT city boundaries, LGC 212.001 | `city_bulk` |
+| Nearest funded TxDOT project | statewide — see the coverage block | TxDOT Projects (UTP) | `projects_bulk` |
+| County growth, tract jobs, growth score | statewide — see the coverage block | Census PEP, LEHD LODES | `growth_bulk` |
+| SSURGO map unit, septic suitability, hydrologic group, restrictive depth, map-unit slope, drainage class | statewide — see the coverage block | USDA Soil Data Access | `soil_bulk` |
+| Nearest active rail line (owner, class, subdivision), nearest airport (FAA code, customs), military and airport property | statewide — see the coverage block | FRA/BTS North American Rail Network, TxDOT airports and military boundaries | `build_facilities`, `facilities_bulk` |
+| Nearest listed remediation/waste/contamination site and count within 1 km, petroleum tanks, wastewater outfall, water-right point | statewide — see the coverage block | TCEQ ArcGIS registries | `build_tceq`, `environment_bulk` |
+| City zoning code, description and class | statewide (45 cities on file) — see the coverage block | each city's published zoning layer | `build_zoning`, `zoning_bulk` |
+| Supply-well count, median depth, on-site well | statewide — see the coverage block | TWDB drillers' reports | `twdb_wells_bulk` |
+| School district, TEA 2024-25 A-F rating and score, campus spread | statewide — see the coverage block | Census TIGERweb districts, data.texas.gov (TEA) | `build_schools`, `schools_bulk` |
+| Geologic Atlas formation, period, lithology clause and class, nearest mapped fault, collapse structure | statewide, post-chain — see the coverage block | BEG/TxGIO Geologic Atlas of Texas 1:250,000 | `build_geology`, `geology_bulk` |
+| Opportunity Zone, EPA nonattainment area, retail electric utility | statewide, post-chain — see the coverage block | HUD, EPA Green Book county list, HIFLD territories | `build_incentives`, `build_air_quality`, `build_electric`, `designations_bulk` |
+| Nearest pipeline and nearest gas pipeline, disposal well | statewide, post-chain (110 play counties first) — see the coverage block | RRC public viewer | `rrc_infra_bulk` |
+| Nearest TxDOT annual count station: road, AADT, year, five-year change | statewide, post-chain — see the coverage block | TxDOT AADT Annuals | `build_traffic`, `traffic_bulk` |
 
 Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
 

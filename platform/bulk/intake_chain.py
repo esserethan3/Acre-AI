@@ -167,8 +167,7 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
         # -> 101 MB), so its on-disk size is read back up by GZ_RATIO before
         # the big test — otherwise every finished county counts as big and
         # the four passes added later run one county at a time behind Dallas.
-        mb = os.path.getsize(cpath) / 1048576
-        big = (mb * GZ_RATIO if cadio.is_gzipped(cpath) else mb) > BIG_MB
+        big = is_big(cpath)
         with _lock:
             ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
         todo = wanted(county, passes, ledger, grid_led)
@@ -203,6 +202,14 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
             if big:
                 _big.release()
             q.task_done()
+
+
+def is_big(cpath: str) -> bool:
+    """Does this county file take the big lock? Plain files by size; gzipped
+    ones by their size read back up through GZ_RATIO, because gzip takes a
+    county to a tenth or a twentieth of itself and the lock is about memory."""
+    mb = os.path.getsize(cpath) / 1048576
+    return (mb * GZ_RATIO if cadio.is_gzipped(cpath) else mb) > BIG_MB
 
 
 def compress_county(county: str, log) -> None:

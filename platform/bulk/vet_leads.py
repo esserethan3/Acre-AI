@@ -42,6 +42,8 @@ from landspec import load, run_gates, Parcel, Ownership          # noqa: E402
 from landscore import _terrain_class                             # noqa: E402
 from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+from sitelines import site_fields                                # noqa: E402
 
 # Gates whose inputs this pass cannot supply. Reported UNKNOWN, never passed.
 # COMAL_ACCESS_FROM_MAINTAINED_ROAD asks whether the access road is COUNTY
@@ -69,13 +71,13 @@ ACCESS_GATE = "NO_LEGAL_ACCESS"
 # measuring it. Starvation is therefore a per-parcel fact here, not a constant.
 FLOOD_GATE = "FLOODPLAIN_DOMINANT"
 
-# Every parcel here is vetted as individual well + septic, because the CCN
-# service-area connector is a live one and this pass is local-only. That is
-# the SAFE direction — it blocks rather than clears — but it is still an
-# assumption, and for these gates it is the assumption that decides the
-# verdict: a parcel inside a water CCN would face a smaller lot floor, or
-# no groundwater gate at all. Blocked leads say so instead of implying the
-# county settled it.
+# A parcel is vetted on a public supply where ccn_bulk has put it inside a
+# PUC-certificated water service area, and as individual well + septic
+# everywhere else. Either is still an assumption for these gates — a CCN is an
+# obligation to serve, not a main at the fence, and a well outside one may
+# still be on a private system — and for these gates it is the assumption that
+# decides the verdict. Blocked leads say which was assumed instead of implying
+# the county settled it.
 WATER_ASSUMED = {"TRAVIS_AQUIFER_LOT_FLOOR", "HAYS_HTGCD_MORATORIUM",
                  "KENDALL_AQUIFER_TEST_REQUIRED", "EAA_CPM_STAGE",
                  "WILCO_UNMANAGED_AQUIFER"}
@@ -165,11 +167,16 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                 lake_band = str(h.get("BAND") or "") or None
                 if lake_band:
                     break
+        # The water strategy is a measurement where ccn_bulk has run, and the
+        # same one value_screen scored the lead on.
+        ccn = r.get("parcel.water_ccn")
+        on_ccn = bool(ccn) and str(ccn).upper() != "NONE"
+        ws = "public_water_ccn" if on_ccn else "individual_well"
         p = Parcel(county=county,
                    gross_acres=t["acres"],
                    sfha_fraction=sfha if sfha is not None else 0.0,
                    avg_slope_pct=slope,
-                   water_strategy="individual_well", sewer_strategy="ossf_septic",
+                   water_strategy=ws, sewer_strategy="ossf_septic",
                    over_edwards_recharge=recharge,
                    over_trinity_or_edwards=(any("TRINITY" in n or "EDWARDS" in n
                                                 for n in (aquifer or []))
@@ -205,10 +212,18 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             "blocked_by": [{"gate": g.gate_id, "why": g.reason} for g in failed] or None,
             "unknown_gates": unknown,
             "stale_reads": stale_reads or None,
-            "assumed_water": ("individual well + septic — a parcel on a water "
-                              "CCN would face a different floor"
+            "assumed_water": ((f"public supply — inside the {ccn} CCN, certificated "
+                               f"to serve; a main at the fence is not established"
+                               if on_ccn else
+                               "individual well + septic — a parcel on a water "
+                               "CCN would face a different floor")
                               if any(g.gate_id in WATER_ASSUMED for g in failed)
                               else None),
+            "water_strategy": ws,
+            # The intake passes' raw fields (CCNs, highway, city/ETJ, SSURGO,
+            # TxDOT project, growth, grid), carried so export_leads can render
+            # the shared site lines without re-reading cad_local.
+            "site": site_fields(r) or None,
             "gcd": gcd,
             "edwards_recharge": recharge or None,
             "sfha_fraction": sfha,

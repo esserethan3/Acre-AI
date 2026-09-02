@@ -299,8 +299,18 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                     lake_band = str(h.get("BAND") or "") or None
                     if lake_band:
                         break
+            # THE WATER STRATEGY IS A MEASUREMENT where ccn_bulk has run.
+            # Inside a PUC-certificated water service area the tract is
+            # scored on a public supply: the county's public-water rule fires
+            # and 30 TAC 285.4 halves the floor. Outside one, or where the
+            # pass has not run, the individual-well default stands — still
+            # the safe direction. A CCN is an obligation to serve, not a main
+            # at the fence, and the popup says so beside the utility's name.
+            _ccn = r.get("parcel.water_ccn")
+            _on_ccn = bool(_ccn) and str(_ccn).upper() != "NONE"
             p = Parcel(county=county, gross_acres=acres,
-                       water_strategy="individual_well", sewer_strategy="ossf_septic",
+                       water_strategy="public_water_ccn" if _on_ccn else "individual_well",
+                       sewer_strategy="ossf_septic",
                        over_edwards_recharge=in_recharge,
                        over_trinity_or_edwards=over_aq,
                        lake_band=lake_band)
@@ -316,12 +326,13 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             _yb = yield_bound(spec, cty, p)
             lots = _yb["underwritable_lots"]
             cty_floor_unknown = _yb.get("county_floor_ac") is None
-            # Every bulk-scored parcel is built as individual_well because
-            # nothing in the data says which lots are on a public supply. That
-            # is conservative, not correct, and it silently cost Hidalgo every
-            # one of its leads: the county's verified public-water rule never
-            # fired. Carry what the same tract would yield on a public supply
-            # so the assumption is visible rather than merely safe.
+            # What the same tract yields under the OTHER water strategy. Before
+            # ccn_bulk every parcel was built as individual_well because nothing
+            # in the data said which lots were on a public supply, and that
+            # silently cost Hidalgo every one of its leads: the county's
+            # verified public-water rule never fired. Now the CCN decides the
+            # scored strategy and this row carries the alternative, so the
+            # assumption is visible either way.
             alt_lots = _yb.get("alt_water_lots")
             alt_ac = _yb.get("alt_water_floor_ac")
             basis_val = r.get("parcel.land_value") or r.get("_mkt_value")
@@ -380,6 +391,11 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "state_floor_ac": _yb.get("state_floor_ac") if play == "ceiling_only" else None,
                 "public_water_lots": alt_lots, "public_water_min_ac": alt_ac,
                 "public_water_from_state_floor": _yb.get("alt_water_from_state_floor"),
+                # Which strategy the row above was scored on, and the utility
+                # whose CCN decided it. public_water_lots then means the WELL
+                # yield, and export_leads says so.
+                "water_strategy": p.water_strategy,
+                "water_utility": _ccn if _on_ccn else None,
                 # The county's acre is net of roads/easements in some counties
                 # and this lot count divides gross. Carried so the map says so.
                 "floor_measured_on": _yb.get("floor_measured_on"),

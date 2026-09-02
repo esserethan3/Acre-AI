@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""
+sitelines — one sentence per intake field, shared by every lead exporter.
+
+The six intake passes (highway_bulk, ccn_bulk, city_bulk, soil_bulk,
+projects_bulk, growth_bulk) write raw fields onto cad_local records. Two
+products read them — the value-lead popup through vet_leads, and the industrial
+export directly — and both want the same sentence for the same fact. One
+renderer, so the two maps cannot drift into saying different things about the
+same parcel.
+
+Every function takes a dict of `parcel.*` fields and returns a string or None.
+None means UNMEASURED and the popup makes no claim; a measured absence is a
+sentence ("no certificated water provider"), because blank is what "never
+looked" looks like and that is a different fact.
+"""
+
+from __future__ import annotations
+
+MI = 1609.344
+
+
+def _named(v) -> bool:
+    return bool(v) and str(v).upper() != "NONE"
+
+
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def utilities_line(r: dict) -> str | None:
+    """Water and sewer CCN service areas — an obligation to serve, not a main."""
+    w, s = r.get("parcel.water_ccn"), r.get("parcel.sewer_ccn")
+    if w is None and s is None:
+        return None
+    bits = []
+    if w is not None:
+        bits.append(f"water: {w} CCN" if _named(w) else "water: no certificated provider")
+    if s is not None:
+        bits.append(f"sewer: {s} CCN" if _named(s) else "sewer: none certificated")
+    return " · ".join(bits) + " — a CCN is an obligation to serve, not a main at the fence"
+
+
+def highway_line(r: dict) -> str | None:
+    hwy, ih = _num(r.get("parcel.highway_m")), _num(r.get("parcel.interstate_m"))
+    if hwy is None and ih is None:
+        return None
+    bits = []
+    if hwy is not None:
+        name = r.get("parcel.highway_name") or r.get("parcel.highway_class") or "state highway"
+        bits.append(f"{name} {hwy / MI:,.1f} mi" if hwy >= 400 else f"{name} {hwy:,.0f} m")
+    else:
+        bits.append("no state highway within 25 mi")
+    if ih is not None:
+        bits.append(f"interstate {ih / MI:,.1f} mi")
+    else:
+        bits.append("no interstate within 25 mi")
+    return " · ".join(bits) + " — centreline distance, not an interchange"
+
+
+def city_line(r: dict) -> str | None:
+    city, etj = r.get("parcel.in_city"), r.get("parcel.etj_of")
+    if city is None and etj is None:
+        return None
+    if _named(city):
+        return f"inside {city} — city zoning and platting apply"
+    if _named(etj):
+        d = _num(r.get("parcel.etj_city_m"))
+        return (f"ETJ of {etj}" + (f" ({d / MI:,.1f} mi from its limits)" if d else "")
+                + " — city platting, no zoning (LGC 212)")
+    return "unincorporated, outside any city's ETJ — county platting only"
+
+
+def soil_line(r: dict) -> str | None:
+    sept = r.get("parcel.septic_suitability")
+    hyd = r.get("parcel.hydrologic_group")
+    unit = r.get("parcel.soil_unit")
+    depth = _num(r.get("parcel.restrictive_depth_cm"))
+    if sept is None and hyd is None and unit is None:
+        return None
+    bits = []
+    if unit:
+        bits.append(str(unit))
+    if sept:
+        bits.append(f"septic absorption field: {sept}")
+    if hyd:
+        bits.append(f"hydrologic group {hyd}")
+    if depth is not None:
+        bits.append(f"restrictive layer {depth:,.0f} cm")
+    return " · ".join(bits) + " — SSURGO dominant component, not a site evaluation"
+
+
+def project_line(r: dict) -> str | None:
+    m = _num(r.get("parcel.txdot_project_m"))
+    if m is None:
+        return None
+    label = r.get("parcel.txdot_project") or "TxDOT project"
+    return f"{label} — {m / MI:,.1f} mi away"
+
+
+def growth_line(r: dict) -> str | None:
+    g = _num(r.get("parcel.growth_score"))
+    g5 = _num(r.get("parcel.county_growth_5yr_pct"))
+    jobs = _num(r.get("parcel.tract_jobs_per_sqmi"))
+    pop = _num(r.get("parcel.county_pop_2024"))
+    inc = _num(r.get("parcel.area_income"))
+    if g is None and g5 is None and jobs is None:
+        return None
+    bits = []
+    if g5 is not None:
+        bits.append(f"county {g5:+.1f}% 2020–24" + (f" ({pop:,.0f} people)" if pop else ""))
+    if jobs is not None:
+        bits.append(f"{jobs:,.0f} jobs/sq mi in the tract")
+    if inc is not None:
+        bits.append(f"median household income ${inc:,.0f}")
+    if g is not None:
+        bits.append(f"growth {g:.0f}/100")
+    return " · ".join(bits) + " — Census PEP and LODES, not a demand forecast"
+
+
+def power_line(r: dict) -> str | None:
+    hv_m, hv_kv = _num(r.get("parcel.grid_hv_m")), _num(r.get("parcel.grid_hv_kv"))
+    any_m, any_kv = _num(r.get("parcel.grid_line_m")), _num(r.get("parcel.grid_line_kv"))
+    sub = _num(r.get("parcel.substation_m"))
+    if hv_m is None and any_m is None and sub is None:
+        return None
+    if hv_m is not None and (hv_kv or 0) >= 100:
+        s = f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi"
+    elif any_m is not None:
+        s = (f"distribution only — {any_kv:,.0f} kV {any_m:,.0f} m" if any_kv
+             else f"line {any_m:,.0f} m, voltage unknown")
+    else:
+        s = "no line within reach"
+    if sub is not None:
+        s += f" · substation {sub / MI:,.1f} mi"
+    return s + " — proximity, not hosting capacity"
+
+
+# Every intake field the value-lead vet carries over, so export_leads can
+# render the same lines from the vet file without re-reading cad_local.
+SITE_FIELDS = (
+    "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
+    "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
+    "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
+    "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
+    "parcel.restrictive_depth_cm",
+    "parcel.txdot_project_m", "parcel.txdot_project", "parcel.txdot_project_phase",
+    "parcel.growth_score", "parcel.county_growth_5yr_pct", "parcel.county_pop_2024",
+    "parcel.tract_jobs_per_sqmi", "parcel.area_income",
+    "parcel.grid_hv_m", "parcel.grid_hv_kv", "parcel.grid_line_m", "parcel.grid_line_kv",
+    "parcel.substation_m",
+)
+
+
+def site_fields(rec: dict) -> dict:
+    return {k: rec[k] for k in SITE_FIELDS if rec.get(k) is not None}
+
+
+LINES = {
+    "utilities": utilities_line,
+    "highway": highway_line,
+    "city": city_line,
+    "soil": soil_line,
+    "project": project_line,
+    "growth": growth_line,
+    "power": power_line,
+}

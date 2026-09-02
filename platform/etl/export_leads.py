@@ -30,6 +30,8 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, "platform", "app")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sitelines import LINES                                              # noqa: E402
 
 def slug(county: str) -> str:
     """Filename/key form of a county name.
@@ -91,9 +93,22 @@ def _public_water_note(t: dict) -> str | None:
     """
     alt = t.get("public_water_lots")
     ac = t.get("public_water_min_ac")
+    modeled = t.get("by_right_lots")
+    # Scored ON a public supply — ccn_bulk put the tract inside a certificated
+    # water service area. Then the alternative row is the WELL, and the
+    # sentence has to say which way round it is.
+    if t.get("water_strategy") == "public_water_ccn":
+        util = t.get("water_utility") or "a certificated water utility"
+        head = f"scored on a public supply — inside the {util} CCN"
+        if alt is None or ac is None:
+            return head + " (certificated to serve; a main at the fence is not established)"
+        if modeled is not None and alt == modeled:
+            return (f"{head}; the county's {ac:g} ac minimum applies regardless of "
+                    f"water source ({alt} lots either way)")
+        return (f"{head}; {alt} lots on a private well instead ({ac:g} ac min). "
+                f"A CCN is an obligation to serve, not a main at the fence")
     if alt is None or ac is None:
         return None
-    modeled = t.get("by_right_lots")
     if modeled is not None and alt == modeled:
         return (f"no gain from a public supply — the county's {ac:g} ac minimum "
                 f"applies regardless of water source ({alt} lots either way)")
@@ -449,6 +464,18 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # must not quietly become an ordinary clear one.
         if vet.get("stale_reads"):
             props["stale"] = "; ".join(vet["stale_reads"])
+        # The intake passes — CCNs, highway, city/ETJ, SSURGO, TxDOT project,
+        # growth, grid — rendered by the same lines the industrial map uses,
+        # so two products never say different things about one parcel. An
+        # unmeasured pass is an absent row, never a blank one.
+        site = vet.get("site") or {}
+        props["utilities"] = LINES["utilities"](site)
+        props["highway"] = LINES["highway"](site)
+        props["city"] = LINES["city"](site)
+        props["soil"] = LINES["soil"](site)
+        props["project"] = LINES["project"](site)
+        props["growth"] = LINES["growth"](site)
+        props["power"] = LINES["power"](site)
     props["tcad"] = tcad_line(refine)
     return {"type": "Feature",
             "geometry": {"type": "Point",

@@ -26,7 +26,8 @@ LABEL = {"highway": "state highway / interstate distance", "roads": "nearest map
          "facilities": "rail, airport, military", "environment": "TCEQ registries",
          "wells": "TWDB drillers' reports", "grid": "transmission and substations",
          "soil": "SSURGO map unit, septic, slope", "geology": "Geologic Atlas formation, lithology, faults",
-         "pipelines": "RRC pipelines, gas line, disposal wells", "flood": "FEMA SFHA share"}
+         "pipelines": "RRC pipelines, gas line, disposal wells",
+         "streams": "NHD nearest reach, perennial water", "flood": "FEMA SFHA share"}
 
 
 def block() -> str:

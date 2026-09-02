@@ -19304,6 +19304,145 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Calhoun County — one acre where both water and sewer are on-site, 21,700
+# square feet where either is public, no minimum where both are, from the 2007
+# Regulations of Subdivision and Property Development. Calhoun County GCD's
+# 2024 rules register exempt domestic wells and set no tract size. The county
+# OSSF order is not published.
+- fips: "48057"
+  name: Calhoun
+  trerc_region: 26
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Port Lavaca, Seadrift, Point Comfort]
+
+  # Property Development / Subdivision Regulations for Calhoun County, amended
+  # 2007-12-13, served with the 2019 culvert policy (21-page scan, OCR'd);
+  # Calhoun County GCD Rules of the District adopted 2024-10-28 (99 pp, text).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.calhouncotx.org/em/Subdivision%20Regulations%202007%20Culvert%202019.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Regulations Part 3, Section 301, "Minimum Lot Sizes And Set
+            Backs": "1. All lots in a subdivision platted for single family
+            residences with both potable water and sewage disposal facilities
+            provided by on site units SHALL CONTAIN A MINIMUM SURFACE AREA OF
+            ONE (1) ACRE of land."
+
+            The 30 TAC 285.4(a)(1)(B) acre, adopted as the county's own for
+            the well-and-septic lot, and the regulations then add the state's
+            technical floor beneath it: "In addition to the minimum required
+            in Item 1-6 above, all lots shall have the minimum requirements as
+            outlined by the 'On-Site Sewage Facilities' as published by the
+            Texas Commission on Environmental Quality, latest addition." Mobile
+            home lots and trailer parks "shall conform to the same
+            requirements as single family residential lots".
+
+            Gross: "minimum surface area of one (1) acre of land" with no
+            exclusion, and the regulations carry no net or usable term.
+            Setbacks: twenty feet at the front on the garage side, five feet
+            side (ten on a corner lot's street side), ten feet rear.
+
+            Archived: sources/calhoun/subdivision-regulations-amended-2007-12-13-scan.pdf
+            sha256 5933d5e319adf8c90c6ea16f69112012dea4a91dadb9f7b10014546864d82231
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.498
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.calhouncotx.org/em/Subdivision%20Regulations%202007%20Culvert%202019.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 301: "All lots in a subdivision platted for single family
+            residences served with public water system and on site disposal of
+            sewage or lots with sewage disposal facilities and on site potable
+            water facilities SHALL CONTAIN A MINIMUM SURFACE AREA OF 21,700
+            SQUARE FEET. (1/2 acre)". Encoded as the county wrote it — 21,700
+            square feet is 0.498 acre, eighty square feet under the 21,780 of
+            the 285.4(a)(1)(A) half-acre the parenthetical names. The gap is a
+            drafting rounding and cannot lower a lot below the state figure
+            because the same section binds every lot to TCEQ's OSSF minimums;
+            it is kept at 0.498 so that the number on the page is the number
+            in the file.
+
+            The clause runs both ways: a lot on public water with a septic
+            system AND a lot on its own well with public sewer are both
+            21,700 square feet. "All single family residences in a platted
+            subdivision served by both public water and public sewage disposal
+            system shall not be mandated with a minimum lot size", subject to
+            setbacks "to ensure proper operation of water supply and sewer
+            services and reduce risk of fire hazards".
+
+  platting:
+    regulations_url: "http://www.calhouncotx.org/?page_id=96"
+    document_title: "Calhoun County Regulations of Subdivision and Property Development (amended 2007-12-13; served with the 2019 culvert policy); Calhoun County GCD Rules of the District (adopted 2024-10-28); Flood Damage Prevention Order (signed 2022-03-30); RV Park and Mobile Home Park regulations (2008)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.001, 232.023, 232.101, 232.108; Tex. Prop. Code 12.002; Tex. Water Code 16.343, ch. 36; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE FIRE-STORAGE RULE IS THE SUBDIVISION'S OTHER COST. Section 305:
+        where no TCEQ-certified centralized system supplies hydrants and the
+        subdivision is "not directly adjacent to a water source such as a
+        river, lake, bay, canal or stream", the developer builds "a limited
+        fire suppression system... (1) for a subdivision of fewer than 50
+        houses, 2,500 gallons of storage (2) for a subdivision of 50 or more
+        houses 2,500 gallons of storage with a centralized water system or
+        5,000 gallons of storage". Smaller than San Jacinto's 10,000 gallons
+        per 15-119 lots and Howard's tank, and waived on the bayfront, which
+        in Calhoun is most of the developable shoreline. Section 101 cites
+        232.001 AND 232.023 — the economically-distressed-area subchapter — so
+        the Water Code 16.343 model standards ride along with the county's
+        own; Section 104 defines "Board" as the Texas Water Development
+        Board. Review by the County Engineer or a retained firm at the
+        developer's cost (402); the Precinct Commissioner or County Engineer
+        administers (401).
+      - >
+        CALHOUN COUNTY GCD READ 2026-09-02 — NO TRACT SIZE. Rules of the
+        District adopted 2024-10-28: "EXEMPT-USE PURPOSES means: 1. producing
+        groundwater for domestic use purposes; 2. producing groundwater for
+        livestock or poultry watering purposes; 3. producing groundwater for
+        firefighting purposes; 4. producing groundwater for groundwater
+        monitoring purposes in a volume that does not exceed five thousand
+        gallons (5,000 gallons) of water per year; or 5. otherwise exempt
+        under Section 36.117, Water Code." A domestic well registers (the
+        applicant "shall specify that the subject well qualifies as an
+        exempt-use well") and the driller certifies the owner was told of
+        "well spacing; limitations for producing groundwater for
+        non-exempt-use purposes; registration of non-grandfathered and
+        replacement wells; and permitting" — but no acreage condition attaches
+        to the exemption and the spacing and production rules are written for
+        non-exempt-use wells. The District covers 22,414 of 22,425 parcels.
+        The county's OSSF order is administered through the Flood Plain
+        Administration / Development Permits office (Suite 301, Port Lavaca)
+        and is not on the site; recorded as material, the regulations' acre
+        and 21,700 square feet binding every platted lot on their own text.
+
+        Archived: sources/districts/calhoun-county-gcd-rules-adopted-2024-10-28.pdf
+        sha256 ba3be66fb1329170da924703ac2450a8a179c3029f7c0532f443a66f45ff2297
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "The Calhoun County OSSF order is not published; the 2007 regulations bind platted lots on their own text and cross-reference TCEQ's minimums for the rest"
+      - "The regulations are an OCR'd scan; Section 301 is clean, but the definitions and Part 2 procedure were not transcribed in full, and 232.0015 exemptions were not found in the text swept"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

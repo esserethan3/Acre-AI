@@ -22,7 +22,8 @@ next run. Everything derived from parcel rows stays under cad_local, gitignored.
 
 MEMORY. Tarrant's file is a gigabyte on disk and several in memory; two of
 those at once on a 15 GB box is an OOM kill that takes the other workers with
-it. Files past BIG_MB take a lock so only one big county loads at a time, and
+it. Files past BIG_MB share a memory budget (MEM_BUDGET_MB of plain file at
+once) so the two largest counties never load together, and
 the queue runs largest first so the big ones do not land as the tail.
 
 PASSES, in the order they run per county — fast and local first so partial
@@ -105,8 +106,33 @@ FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed|unreachable|
                      r"|no SSURGO survey area|no coordinates|missing — run|no PEP county", re.M)
 
 _lock = threading.Lock()
-BIG_SLOTS = 2               # big counties in memory at once: Collin measured 2 GB resident per 1 GB of file
-_big = threading.BoundedSemaphore(BIG_SLOTS)
+# Big counties share a budget of plain-file megabytes in memory at once, not a
+# count of slots: Collin measured 2 GB resident per 1 GB of file, Tarrant's
+# 2,446 MB ran 8.3 GB resident in the roads pass, and two of that size beside
+# a third worker is more than the box's 16 GB — the OOM killer took Tarrant's
+# roads, wetlands and land cover in one minute under a two-slot rule. A county
+# bigger than the whole budget still runs, alone.
+MEM_BUDGET_MB = 3000.0
+
+
+class MemGate:
+    def __init__(self, budget_mb: float):
+        self.budget, self.used, self._lk = budget_mb, 0.0, threading.Lock()
+
+    def try_acquire(self, mb: float) -> bool:
+        with self._lk:
+            need = min(mb, self.budget)
+            if self.used and self.used + need > self.budget:
+                return False
+            self.used += need
+            return True
+
+    def release(self, mb: float) -> None:
+        with self._lk:
+            self.used = max(0.0, self.used - min(mb, self.budget))
+
+
+_gate = MemGate(MEM_BUDGET_MB)
 
 
 def _load(path: str) -> dict:
@@ -182,18 +208,19 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
         # -> 101 MB), so its on-disk size is read back up by GZ_RATIO before
         # the big test — otherwise every finished county counts as big and
         # the four passes added later run one county at a time behind Dallas.
-        big = is_big(cpath)
+        mb = plain_mb(cpath)
+        big = mb > BIG_MB
         with _lock:
             ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
         todo = wanted(county, passes, ledger, grid_led)
         if not todo:
             q.task_done()
             continue
-        # NON-BLOCKING on the big lock: the queue runs largest first, so a
+        # NON-BLOCKING on the memory gate: the queue runs largest first, so a
         # blocking acquire here parks two of three workers behind Tarrant
         # for its whole pass list. A big county whose turn is not yet goes
         # to the back of the queue and the worker takes a small one instead.
-        if big and not _big.acquire(blocking=False):
+        if big and not _gate.try_acquire(mb):
             q.put(county)
             q.task_done()
             time.sleep(5)
@@ -215,16 +242,21 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
                 compress_county(county, log)
         finally:
             if big:
-                _big.release()
+                _gate.release(mb)
             q.task_done()
 
 
-def is_big(cpath: str) -> bool:
-    """Does this county file take the big lock? Plain files by size; gzipped
-    ones by their size read back up through GZ_RATIO, because gzip takes a
-    county to a tenth or a twentieth of itself and the lock is about memory."""
+def plain_mb(cpath: str) -> float:
+    """The county file's size as plain JSON: gzipped ones read back up through
+    GZ_RATIO, because gzip takes a county to a tenth or a twentieth of itself
+    and the gate is about memory."""
     mb = os.path.getsize(cpath) / 1048576
-    return (mb * GZ_RATIO if cadio.is_gzipped(cpath) else mb) > BIG_MB
+    return mb * GZ_RATIO if cadio.is_gzipped(cpath) else mb
+
+
+def is_big(cpath: str) -> bool:
+    """Does this county file go through the memory gate?"""
+    return plain_mb(cpath) > BIG_MB
 
 
 def compress_county(county: str, log) -> None:

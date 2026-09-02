@@ -133,9 +133,10 @@ python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   
 ```
 
 Every pass answers a county in seconds now (one bulk tree query per layer,
-`platform/bulk/polytree.py` and friends); the driver keeps at most two of
-the largest counties in memory at once (`intake_chain.BIG_SLOTS`) and fills
-the third worker with small ones.
+`platform/bulk/polytree.py` and friends); the driver keeps the largest
+counties inside a memory budget (`intake_chain.MEM_BUDGET_MB`, plain-file
+megabytes loaded at once — Tarrant's 2.4 GB runs alone among the big ones)
+and fills the other workers with small ones.
 
 County files are **compressed at rest** once their passes are done: the
 twenty-two passes add about 2.1 KB to each of 12 million records, and gzip takes

@@ -3349,6 +3349,20 @@ check(_bd1.value == _bd0.value - 8 and _bd2.value == _bd0.value - 3 and _bd3.val
 check(all(k in _sl.SITE_FIELDS for k in ("parcel.dwelling_suitability", "parcel.dwelling_limitation")), "the dwelling fields travel with the site document")
 
 print()
+print("memory gate")
+_mg = _ic.MemGate(3000.0)
+check(_mg.try_acquire(2446.0) and not _mg.try_acquire(1012.0) and _mg.try_acquire(300.0),
+      "Tarrant in memory leaves no room for Harris under a 3,000 MB budget, but a 300 MB county fits beside it")
+_mg.release(2446.0); _mg.release(300.0)
+check(_mg.used == 0.0 and _mg.try_acquire(1012.0) and _mg.try_acquire(1500.0) and not _mg.try_acquire(600.0),
+      "Harris and a 1,500 MB county fit together; a 600 MB one then waits")
+_mg2 = _ic.MemGate(3000.0)
+check(_mg2.try_acquire(5000.0) and not _mg2.try_acquire(1.0), "a county bigger than the whole budget still runs, alone")
+_mg2.release(5000.0)
+check(_mg2.used == 0.0 and _mg2.try_acquire(1.0), "and releases the whole budget when it is done")
+check(_ic.MEM_BUDGET_MB >= 2500 and not hasattr(_ic, "BIG_SLOTS"), "the slot count is gone; the budget is plain megabytes")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

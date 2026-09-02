@@ -435,6 +435,20 @@ universal_gates:
       reason_code: FLOODPLAIN_HEAVY
       curable: false
 
+  - gate_id: FLOODWAY_DOMINANT
+    description: >
+      More than half the parcel lies in a regulatory floodway, where 44 CFR
+      60.3(d) allows no fill and no structure; the tract cannot be platted
+      into lots. Unmeasured (no floodzones pass) passes the gate and is
+      reported as starved, never as clear.
+    evaluation:
+      expression: "parcel.floodway_fraction > 0.50"
+      inputs: [fema_nfhl_floodway]
+    on_fail:
+      action: EXCLUDE
+      reason_code: FLOODWAY_HEAVY
+      curable: false
+
   - gate_id: SPEC_INCOMPLETE
     description: "Refuse to score a county whose record has unresolved BLOCKING gaps."
     evaluation:

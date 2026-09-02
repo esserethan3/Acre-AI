@@ -135,6 +135,9 @@ def build_parcel(row: dict) -> Parcel:
                   # scores an unmeasured parcel as flood-free. Filling this
                   # column is what turns that assumption into a measurement.
                   sfha_fraction=_f(row.get("sfha_fraction")) or 0.0,
+                  # From the site document (floodzones_bulk); None where the
+                  # pass has not run, and None passes the gate honestly.
+                  floodway_fraction=(_f(site.get("floodway_fraction")) if site.get("flood_zones_checked") else None),
                   # No `or 0.0` here, and the asymmetry with the line above is
                   # deliberate. None means "not measured", which score_physical
                   # already handles honestly — it skips the terrain deduction

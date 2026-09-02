@@ -176,6 +176,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         p = Parcel(county=county,
                    gross_acres=t["acres"],
                    sfha_fraction=sfha if sfha is not None else 0.0,
+                   floodway_fraction=r.get("parcel.floodway_fraction") if r.get("parcel.flood_zones_checked") else None,
                    avg_slope_pct=slope,
                    water_strategy=ws, sewer_strategy="ossf_septic",
                    over_edwards_recharge=recharge,
@@ -193,6 +194,8 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         starved = set(INPUT_STARVED)
         if sfha is None:                      # no measurement -> no verdict
             starved.add(FLOOD_GATE)
+        if r.get("parcel.flood_zones_checked") is None:   # floodway unmeasured -> no verdict
+            starved.add("FLOODWAY_DOMINANT")
         if not frontage:                      # unmeasured != landlocked
             starved.add(ACCESS_GATE)
         # The engine can also declare a gate starved on the spot — a live

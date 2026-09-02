@@ -449,6 +449,15 @@ def score_momentum(rec: dict) -> SubScore:
             drivers.append(f"{label} — {proj_m / 1000:,.1f} km away")
     else:
         conf = attenuate(conf, 0.9)
+    # The labour shed (city_bulk's market fields): a city of 50,000 within
+    # 25 miles is a workforce; none within 60 is a commute nobody makes twice.
+    big, big_m = rec.get("parcel.city_50k"), _num(rec.get("parcel.city_50k_m"))
+    if big_m is not None and big_m <= 25 * MI:
+        s += 5.0
+        drivers.append(f"{big} {big_m / MI:,.0f} mi — a labour shed")
+    elif big is not None and (big_m is None or big_m > 60 * MI):
+        s -= 5.0
+        pens.append("no city of 50,000 within 60 mi — a thin labour shed")
     if city is not None:
         etj = rec.get("parcel.etj_of")
         if _named(city):

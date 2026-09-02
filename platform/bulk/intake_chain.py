@@ -30,7 +30,7 @@ value lands early, network-heavy last:
     highway   TxDOT roadway inventory (cached per county)
     roads     nearest mapped public road of any class, same inventory (cached per county)
     traffic   nearest TxDOT annual count station (local layer)
-    city      city limits and statutory ETJ (local overlay)
+    city      city limits, statutory ETJ, nearest 50,000+ city and 5,000+ town (local overlay)
     designations Opportunity Zone and EPA nonattainment area (local overlays)
     zoning    city zoning district, where the city publishes one (local overlay)
     schools   school district and its TEA A-F rating (local overlay + table)

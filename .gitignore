@@ -28,3 +28,6 @@ platform/app/*.lock
 
 # PAD-US Texas polygons, tens of MB: rebuilt by platform/bulk/build_protected.py; the .meta.json is committed
 data/overlays/protected_areas.geojson
+
+# USFWS National Wetlands Inventory state geodatabase (2.2 GB zip, public domain; wetlands_bulk reads it)
+data/nwi/

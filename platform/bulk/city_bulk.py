@@ -11,6 +11,11 @@ Writes per parcel:
                        centroid (LGC 212.001, by population), else "NONE";
                        set only for parcels outside every city limit
     parcel.etj_city_m  metres from the centroid to that city's limit
+    parcel.city_50k    the nearest city of 50,000 or more people (TxDOT's
+    parcel.city_50k_m  POP2022, else POP2020) within 100 miles, and the metres
+                       to its limit — 0 inside it; "NONE" when there is none
+    parcel.town_5k     the same for the nearest town of 5,000 or more within
+    parcel.town_5k_m   50 miles — a grocery, a school, a clinic
 
 Why it matters: county subdivision rules and county OSSF orders apply in the
 unincorporated area. Inside a city, the city's code governs and every county
@@ -35,6 +40,9 @@ import cadio                                                       # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
 
 MILE = 1609.344
+BIG_POP, TOWN_POP = 50000, 5000
+BIG_FAR_M, TOWN_FAR_M = 100 * MILE, 50 * MILE
+MARKET_FIELDS = ("parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m")
 
 
 def etj_radius_m(pop) -> float:
@@ -166,6 +174,61 @@ class CityIndex:
         return list(zip(inside, etj))
 
 
+class MarketIndex:
+    """The nearest city of BIG_POP+ and the nearest town of TOWN_POP+ people
+    for every parcel: every city in the state goes into one tree per set, in
+    this county's metres, and query_nearest answers all points at once. A
+    labour market and a grocery, by boundary distance — not drive time."""
+
+    def __init__(self, feats: list, lat0: float):
+        import numpy as np, shapely
+        from shapely import STRtree
+        from shapely.affinity import scale
+        from shapely.geometry import shape
+        self.np, self.sh = np, shapely
+        self.kx = 111320.0 * math.cos(math.radians(lat0)); self.ky = 110540.0
+        self.sets = {}
+        for key, minpop in (("big", BIG_POP), ("town", TOWN_POP)):
+            names, geoms = [], []
+            for f in feats:
+                p = f.get("properties") or {}
+                pop = p.get("POP2022") or p.get("POP2020") or 0
+                if pop < minpop or not p.get("NAME"):
+                    continue
+                try:
+                    g = shape(f["geometry"])
+                except Exception:
+                    continue
+                if g.is_empty:
+                    continue
+                geoms.append(scale(g, xfact=self.kx, yfact=self.ky, origin=(0, 0)))
+                names.append(p["NAME"])
+            self.sets[key] = (names, STRtree(geoms) if geoms else None)
+
+    def nearest(self, lons, lats) -> list:
+        """[((city, metres) or None, (town, metres) or None)] per point."""
+        np, sh = self.np, self.sh
+        n = len(lons)
+        pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky) if n else None
+        out = {}
+        for key, far in (("big", BIG_FAR_M), ("town", TOWN_FAR_M)):
+            names, tree = self.sets[key]
+            res = [None] * n
+            if tree is not None and n:
+                idx, dist = tree.query_nearest(pts, max_distance=far, return_distance=True, all_matches=False)
+                for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
+                    res[a] = (names[b], float(d))
+            out[key] = res
+        return list(zip(out["big"], out["town"]))
+
+
+def make_market_index(feats: list, lat0: float):
+    try:
+        return MarketIndex(feats, lat0)
+    except ImportError:
+        return None
+
+
 def make_city_index(feats: list, lat0: float):
     try:
         return CityIndex(feats, lat0)
@@ -194,8 +257,19 @@ def run(path: str, ov: Overlays, dry: bool = False) -> dict:
         etj = Boundaries(near, lat0).etj(lons, lats)
         inside = [{h.get("NAME") for h in ov.hits(r["location.lat"], r["location.lon"], "cities") if h.get("NAME")} or None
                   for r in recs]
-    n_city = n_etj = 0
-    for rec, e, hits in zip(recs, etj, inside):
+    mk = make_market_index(layer["features"], lat0)          # every city in the state, this county's metres
+    market = mk.nearest(lons, lats) if mk is not None else [(None, None)] * len(recs)
+    n_city = n_etj = n_big = 0
+    for rec, e, hits, (big, town) in zip(recs, etj, inside, market):
+        for k in MARKET_FIELDS:
+            rec.pop(k, None)
+        if mk is not None:
+            rec["parcel.city_50k"] = big[0] if big else "NONE"
+            rec["parcel.town_5k"] = town[0] if town else "NONE"
+            if big:
+                rec["parcel.city_50k_m"] = round(big[1], 1); n_big += 1
+            if town:
+                rec["parcel.town_5k_m"] = round(town[1], 1)
         if hits:
             rec["parcel.in_city"] = " | ".join(sorted(hits))
             rec.pop("parcel.etj_of", None); rec.pop("parcel.etj_city_m", None)
@@ -208,7 +282,7 @@ def run(path: str, ov: Overlays, dry: bool = False) -> dict:
             rec["parcel.etj_of"] = "NONE"; rec.pop("parcel.etj_city_m", None)
     if not dry:
         cadio.write(path, data, st)
-    return {"parcels": len(recs), "in_city": n_city, "etj": n_etj, "cities_near": len(near)}
+    return {"parcels": len(recs), "in_city": n_city, "etj": n_etj, "cities_near": len(near), "big_within_100mi": n_big}
 
 
 def main() -> None:
@@ -232,7 +306,8 @@ def main() -> None:
         except Exception as e:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  in city {r['in_city']:8,d}  "
-              f"in an ETJ {r['etj']:8,d}  ({r.get('cities_near',0)} cities near, {time.time()-t0:.0f}s"
+              f"in an ETJ {r['etj']:8,d}  50k+ city within 100 mi {r.get('big_within_100mi', 0):8,d}  "
+              f"({r.get('cities_near',0)} cities near, {time.time()-t0:.0f}s"
               f"{', dry run' if a.dry_run else ''})", flush=True)
 
 

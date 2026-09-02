@@ -19162,6 +19162,148 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Goliad County — two acres on a well, one acre on central water, each with 150
+# feet of paved frontage and measured net of drainage, road-widening and
+# roadway easements, from the county's Subdivision Regulations (2011 text).
+# Appendix C adds a groundwater-availability report and a four-acre
+# full-build-out density for well subdivisions, tied to the county GCD.
+- fips: "48175"
+  name: Goliad
+  trerc_region: 26
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Goliad]
+
+  # Goliad County Subdivision Regulations (PDF authored 2011-10-20, modified
+  # 2013-01-15; 26 pp, clean text layer, no adoption date in the text);
+  # Goliad County septic permit application (Emergency Management Office).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_roadways
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Regulations Appendix B, Engineering Guidelines, B 1.1:
+            "MINIMUM LOT SIZE SHALL BE TWO ACRES with a minimum paved street
+            frontage of 150' for lots that have an individual water well and
+            individual on-site sewage system. Drainage easements and road
+            widening easements are to be excluded from the two-acre
+            calculation. There shall be a 100-foot radius between the well and
+            any on-site sewage system drain field. The Goliad County or other
+            federal, state, or local laws or regulations may impose further
+            lot restrictions."
+
+            Double the 30 TAC 285.4(a)(1)(B) acre, and Appendix C says why:
+            C 6, "Density and Number of Lots": "For a subdivision with lots
+            utilizing a single private well and septic system, lots shall be
+            no less than two (2) acres in size. Using a groundwater recharge
+            of two (2) inches per year, and an average consumption of 500 to
+            600 gallons of water per day for a private residence, the minimum
+            subdivision density at full build-out including roads, easements,
+            etc., is to be four (4) acres." So the two-acre lot is the
+            sanitation floor and FOUR ACRES PER LOT, gross of roads and
+            easements, is the water floor — a well subdivision's yield is the
+            gross acreage divided by four, not the net acreage divided by two,
+            unless the Groundwater Availability Report that Appendix C
+            requires shows more water than the two-inch recharge assumption.
+
+            Net, by two clauses at once: B 1.1 removes "drainage easements and
+            road widening easements", and the definition of Acre (Section 2.1)
+            removes the road itself — "When calculating the acreage of any Lot
+            the gross square footage within the Lot shall be used, provided
+            any area within a roadway easement shall be excluded." Easements
+            and roadways; the utility easement and the pond stay in.
+
+            Archived: sources/goliad/subdivision-regulations-2011.pdf
+            sha256 7e4ef532e5d029c0438f05b5bb51326f14d7ba0dc0fdc4d0ad2a3a8a95d53dfc
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements_and_roadways
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            B 1.2: "Minimum one acre lots with a minimum paved street frontage
+            of 150' a lot must have central water system provided by the
+            Goliad County Water Supply Corporation or some other entity."
+            Double the 285.4(a)(1)(A) half-acre, with the same 150 feet of
+            paved frontage — which on a one-acre lot is a lot 150 by 290, and
+            "paved" is a county road standard few existing county roads here
+            meet, so the frontage may be the harder condition. Section 2.1's
+            roadway-easement exclusion applies to this acre as to the two.
+
+  platting:
+    regulations_url: "https://www.co.goliad.tx.us/page/goliad.UsefulFormsandInformation"
+    document_title: "Goliad County Subdivision Regulations (text authored 2011, modified 2013); Goliad County Subdivision Road Specs; septic permit application and site evaluation form (Emergency Management Office)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.001, 232.0015, 232.0032; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, ch. 230; Tex. Water Code ch. 36"
+    notes:
+      - >
+        THE GROUNDWATER AVAILABILITY REPORT IS THE COUNTY'S SECOND GATE.
+        Appendix C, under 30 TAC ch. 230 (Certification of Groundwater
+        Availability for Platting): "Goliad County Groundwater Conservation
+        District (GCGCD) is the authority that will provide data to show that
+        groundwater of sufficient quantity is available for the proposed
+        subdivision"; "Groundwater availability shall be defined as the amount
+        of groundwater available to a proposed platted subdivision, at full
+        build-out, to maintain the central Gulf Coast Aquifer in a sustainable
+        (do no harm) condition as noted in the GCGCD Management Plan"; a GAR
+        lists test wells, dry holes, pump tests, logs, static levels and
+        yields; C 5 exempts a subdivision only where the District already has
+        the data, has approved the wells, or the source is surface water or
+        rainwater; C 8: "GCCC will not approve a final plat for a subdivision
+        falling under the requirements of this exhibit unless a GAR, if
+        required, has been reviewed and accepted by GCGCD." The District's own
+        rules could not be read — the egress proxy rejects goliadcountygcd.org
+        and goliadgcd.org — so whether it adds a tract-size condition of its
+        own to an exempt domestic well is open; the county's four acres per
+        lot at full build-out is the figure to plan on meanwhile. The District
+        covers 9,525 of 9,544 parcels.
+      - >
+        PLAT MECHANICS AND THE UNPUBLISHED ORDER. Section 1.2(g) restates
+        232.0015's no-streets exemption; Article III's platting procedure runs
+        through the Precinct Commissioner and a registered engineer or
+        surveyor, with the city's approval first inside an ETJ. Appendix A's
+        plat covenants: "no dwelling unit shall be constructed and/or occupied
+        on any lot before a sanitary sewer system or septic tank system
+        meeting the approval of the County and State Health authorities shall
+        first have been extended to the lot", septic drainage into road
+        ditches "strictly prohibited", and a Director of Environmental
+        Services certificate on the plat. Storm-design incentives for
+        subdivisions whose lots are all five acres or larger with a one-house
+        plat note (five-year and ten-year design storms in place of ten and
+        twenty-five). The septic permit application (source of water private
+        well or public, acreage, bedrooms) goes to the Emergency Management
+        Office; the county's OSSF order is not on the site and is recorded as
+        material — the regulations' two acres and one acre bind every platted
+        lot on their own text.
+
+        Archived: sources/goliad/septic-application.pdf
+        sha256 0d9a6ddc182c5f74526e0a4a3f8ef6b82760f7e86c94ef4ada0580b5ad3cf523
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "The regulations carry no adoption date in their text; the PDF was authored 2011-10-20 and modified 2013-01-15, and the county serves it as current"
+      - "Goliad County GCD rules unread (site unreachable through the egress proxy); the county's Appendix C makes the District the groundwater gatekeeper for every well subdivision"
+      - "The Goliad County OSSF order is not published; the septic application shows the county administers permits through Emergency Management"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

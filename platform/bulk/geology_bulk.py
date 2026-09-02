@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from access_bulk import county_bbox                                # noqa: E402
 from highway_bulk import Index                                     # noqa: E402
-from soil_bulk import Grid, _bbox                                  # noqa: E402
+from soil_bulk import make_index, _bbox                            # noqa: E402
 from build_facilities import _get, FACILITIES                      # noqa: E402
 from build_geology import ROCK_UNITS, PAGE, more                   # noqa: E402
 
@@ -153,8 +153,8 @@ def run(path: str, units: dict, dry: bool = False) -> dict:
         raise SystemExit("no coordinates")
     bb = county_bbox(data)
     polys = pull_rock_polygons(bb)
-    grid = Grid(polys)
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
+    units_at = make_index(polys).lookup_many(lons, lats)      # one bulk tree query, as in soil_bulk
     lat0 = sum(lats) / len(lats)
     faults = Index(fault_segments(bb, FAULT_FAR_M / 100000.0), lat0).nearest_many(lons, lats)
     try:
@@ -165,10 +165,9 @@ def run(path: str, units: dict, dry: bool = False) -> dict:
         ov, collapse = None, False
     mapped = faulted = collapsed = 0
     counts: dict = {}
-    for rec, fault in zip(recs, faults):
+    for rec, fault, uid in zip(recs, faults, units_at):
         for k in FIELDS:
             rec.pop(k, None)
-        uid = grid.lookup(rec["location.lon"], rec["location.lat"])
         u = units.get(uid) if uid else None
         if u:
             mapped += 1

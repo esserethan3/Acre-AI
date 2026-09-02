@@ -142,6 +142,7 @@ t.unref();
 # One synthetic lead carrying every row the popup can show, so a row that
 # stops rendering fails here instead of on someone's screen.
 _LEAD = {
+    "incentives": "Opportunity Zone (rural) — 2018 designation of the census tract; capital-gains deferral for a qualified opportunity fund investing here, not a grant",
     "geology": "Valley Spring Gneiss (Precambrian) · Gneiss, schist, and granite · mapped fault 410 m — aseismic; a grading and groundwater fact — Geologic Atlas of Texas 1:250,000, not a boring log",
     "rank": 1, "score": 88, "apn": "SMOKE-1", "acres": 12.5, "vpa": 1234,
     "land_val": 15425, "discount": "88% under neighborhood",
@@ -252,6 +253,7 @@ _SOLAR_MUST_SHOW = ["UTILITY", "~98 MW", "138 kV line 1,041 m", "FORT LANCASTER"
 # Product #4's popup: the site card. Its sub-scores are i_-prefixed; `cost`
 # and `buildable` exist in the solar set too and must not paint as solar.
 _INDUSTRIAL_LEAD = {
+    "incentives": "Opportunity Zone (rural) — 2018 designation of the census tract; capital-gains deferral for a qualified opportunity fund investing here, not a grant",
     "geology": "Grayson Marl (Cretaceous) · Marl and limestone — Geologic Atlas of Texas 1:250,000, not a boring log",
     "rank": 1, "angle": "SITE", "score": 74.8, "band_lo": 55.2, "band_hi": 94.4,
     "apn": "SMOKE-I1", "acres": 49.6,

@@ -152,6 +152,17 @@ def growth_line(r: dict) -> str | None:
     return " · ".join(bits) + " — Census PEP and LODES, not a demand forecast"
 
 
+def incentives_line(r: dict) -> str | None:
+    """Place-based designations (incentives_bulk). Only a designation is a
+    line; "NONE" (checked, outside) says nothing rather than "no incentives",
+    because the state and local programs this pass does not read still exist."""
+    oz = r.get("parcel.opportunity_zone")
+    if not oz or str(oz).upper() == "NONE":
+        return None
+    return (f"Opportunity Zone ({oz}) — 2018 designation of the census tract; capital-gains "
+            f"deferral for a qualified opportunity fund investing here, not a grant")
+
+
 def power_line(r: dict) -> str | None:
     hv_m, hv_kv = _num(r.get("parcel.grid_hv_m")), _num(r.get("parcel.grid_hv_kv"))
     any_m, any_kv = _num(r.get("parcel.grid_line_m")), _num(r.get("parcel.grid_line_kv"))
@@ -293,6 +304,7 @@ SITE_FIELDS = (
     "parcel.school_campuses", "parcel.school_year",
     "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
+    "parcel.opportunity_zone",
 )
 
 
@@ -308,6 +320,7 @@ LINES = {
     "geology": geology_line,
     "project": project_line,
     "growth": growth_line,
+    "incentives": incentives_line,
     "power": power_line,
     "rail": rail_line,
     "airport": airport_line,

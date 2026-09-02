@@ -45,6 +45,15 @@ APP = os.path.join(ROOT, "platform", "app")
 import energyscore as es                                          # noqa: E402
 from export_leads import merge_manifest, slug                           # noqa: E402
 
+
+def _cad_load(path):
+    """County files may be gzipped at rest (platform/bulk/cadio); sniff, never assume."""
+    import importlib.util as _ilu, os as _os
+    _spec = _ilu.spec_from_file_location(
+        "cadio", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "bulk", "cadio.py"))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    return _m.load(path)
+
 TOP_N = 400          # per county; product #1 averages ~320 leads a county
 MIN_SUBS = 2         # a parcel scored on one sub-score is not a ranked lead
 
@@ -368,8 +377,7 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
     if not os.path.exists(src):
         print(f"  {county}: no cad_local file")
         return None
-    with open(src, encoding="utf-8") as fh:
-        data = json.load(fh)
+    data = _cad_load(src)                      # plain or gzipped at rest
 
     ranked = []
     for apn, rec in data.items():

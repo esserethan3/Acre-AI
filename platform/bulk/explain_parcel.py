@@ -31,14 +31,14 @@ from value_screen import (_unbuildable, band_of, band_label, PUBLIC_OWNER,   # n
                           MIN_COMPS)
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from sitelines import LINES                                                 # noqa: E402
+import cadio                                                                # noqa: E402
 
 
 def _load(county: str, suffix: str) -> dict:
     p = os.path.join(ROOT, "cad_local", f"{county}{suffix}")
     if not os.path.exists(p):
         return {}
-    with open(p, encoding="utf-8") as fh:
-        return json.load(fh)
+    return cadio.load(p)                       # county files may be gzipped at rest
 
 
 def explain(county: str, apn: str) -> list[str]:

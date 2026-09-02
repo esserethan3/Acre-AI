@@ -47,8 +47,7 @@ PAGE = 1000
 def county_bbox(cad_path: str, pad_deg: float = AREA_DEG * 1.5) -> tuple:
     """Bounding box of a county's parcels, padded so a parcel on the county line
     still sees the wells across it — well evidence does not stop at a boundary."""
-    with open(cad_path) as fh:
-        data = json.load(fh)
+    data = cadio.load(cad_path)                # plain or gzipped at rest
     xs, ys = [], []
     for r in data.values():
         if isinstance(r, dict) and r.get("location.lon") is not None:

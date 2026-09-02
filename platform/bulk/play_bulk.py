@@ -131,8 +131,7 @@ def main() -> None:
                 continue
             county = b[:-5]
             try:
-                with open(path) as fh:
-                    d = json.load(fh)
+                d = cadio.load(path)           # plain or gzipped at rest
             except Exception:
                 continue
             recs = [r for r in d.values() if isinstance(r, dict)

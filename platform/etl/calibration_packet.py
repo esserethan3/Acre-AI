@@ -48,6 +48,15 @@ are under an acre.
 from __future__ import annotations
 import os, sys, json, random, argparse
 
+
+def _cad_load(path):
+    """County files may be gzipped at rest (platform/bulk/cadio); sniff, never assume."""
+    import importlib.util as _ilu, os as _os
+    _spec = _ilu.spec_from_file_location(
+        "cadio", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "bulk", "cadio.py"))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    return _m.load(path)
+
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
@@ -138,8 +147,7 @@ def main():
     cad_dir = os.path.abspath(args.cad_dir)
     spec = load_live(os.path.join(cad_dir, "..", "county_rules.yaml"))
     county, _prov = s2d.county_for(spec, args.county)
-    with open(os.path.join(cad_dir, f"{args.county}.json")) as fh:
-        data = json.load(fh)
+    data = _cad_load(os.path.join(cad_dir, f"{args.county}.json"))   # plain or gzipped at rest
 
     raw = {}
     if args.raw:

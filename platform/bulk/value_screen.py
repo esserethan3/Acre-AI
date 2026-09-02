@@ -53,6 +53,9 @@ from landspec import (load, county_floor_detail, yield_bound, Parcel,  # noqa: E
                       recompute_readiness,
                       PUBLIC_OWNER)
 from landoverlay import Overlays                                     # noqa: E402
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
 
 
 def _provisional(name: str) -> dict:
@@ -137,8 +140,8 @@ def _overlays():
 def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                   ratio_max: float = 0.55, area_pct_min: float = 0.70) -> dict:
     path = os.path.join(ROOT, "cad_local", f"{county}.json")
-    with open(path, encoding="utf-8") as fh:
-        data = {k: v for k, v in json.load(fh).items()
+    if True:                                    # county files may be gzipped at rest — cadio sniffs
+        data = {k: v for k, v in cadio.load(path).items()
                 if isinstance(v, dict) and not k.startswith("_")}
     enr_path = os.path.join(ROOT, "cad_local", f"{county}.enrichment.json")
     enrich = {}

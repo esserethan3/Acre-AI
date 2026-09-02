@@ -1219,8 +1219,16 @@ class LocalCadConnector(Connector):
             if cached and cached[0] == mtime:
                 data = cached[1]
             else:
-                with open(path) as fh:
-                    data = json.load(fh)
+                # county files may be gzipped at rest (platform/bulk/cadio)
+                import gzip as _gz
+                with open(path, "rb") as _fh:
+                    _magic = _fh.read(2)
+                if _magic == b"\x1f\x8b":
+                    with _gz.open(path, "rt", encoding="utf-8") as fh:
+                        data = json.load(fh)
+                else:
+                    with open(path) as fh:
+                        data = json.load(fh)
                 self._cache[path] = (mtime, data)
         except (FileNotFoundError, ValueError, OSError):
             return {}

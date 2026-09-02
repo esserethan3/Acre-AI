@@ -47,6 +47,15 @@ Output: cad_local/<County>.enrichment.json — keyed by APN, join-ready
 from __future__ import annotations
 import argparse, json, os, re, sys
 
+
+def _cad_load(path):
+    """County files may be gzipped at rest (platform/bulk/cadio); sniff, never assume."""
+    import importlib.util as _ilu, os as _os
+    _spec = _ilu.spec_from_file_location(
+        "cadio", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "bulk", "cadio.py"))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    return _m.load(path)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
@@ -410,8 +419,7 @@ def _est_tokens(reqs: list[dict]) -> tuple[int, int]:
 
 def load_county(county: str) -> dict:
     path = os.path.join(ROOT, "cad_local", f"{county}.json")
-    with open(path, encoding="utf-8") as fh:
-        return {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
+    return {k: v for k, v in _cad_load(path).items() if not k.startswith("_")}
 
 
 def main() -> None:

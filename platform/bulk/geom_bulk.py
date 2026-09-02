@@ -41,6 +41,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from landingest import _ring_area_m2                        # noqa: E402
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
 
 # Which service answers for a county, and which of its fields carries the APN
 # our rows are keyed by. PARCELID and QuickRefID both match on Williamson;
@@ -161,8 +164,7 @@ def main() -> None:
     with open(scr) as fh:
         apns = [t["apn"] for t in json.load(fh).get("targets", [])]
     cad_path = os.path.join(args.cad_dir, f"{args.county}.json")
-    with open(cad_path) as fh:
-        cad = json.load(fh)
+    cad = cadio.load(cad_path)                 # plain or gzipped at rest
 
     todo = [a for a in apns if a in cad
             and (args.refresh or not cad[a].get("rings"))]

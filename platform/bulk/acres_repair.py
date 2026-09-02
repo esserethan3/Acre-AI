@@ -62,8 +62,7 @@ def factor(lat: float) -> float:
 def plan(path: str) -> dict | None:
     """What this county needs, without writing anything."""
     try:
-        with open(path, encoding="utf-8") as fh:
-            d = json.load(fh)
+        d = cadio.load(path)                   # plain or gzipped at rest
     except (OSError, json.JSONDecodeError):
         return None
     name = os.path.basename(path)[:-5]

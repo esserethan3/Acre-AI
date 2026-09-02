@@ -23050,6 +23050,125 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# TARRANT COUNTY (FIPS 48439) — ONE acre for every single-family OSSF lot,
+# public water or not, "net of drainage and floodplain easements" (Court
+# Order 146317, 2025-11-11, amending Development Regulations Manual §4.03(D)).
+# ---------------------------------------------------------------------------
+- fips: "48439"
+  name: Tarrant
+  trerc_region: 11
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Arlington, Azle, Bedford, Benbrook, Blue Mound, Burleson, Colleyville, Crowley, Dalworthington Gardens, Edgecliff Village, Euless, Everman, Flower Mound, Forest Hill, Fort Worth, Grand Prairie, Grapevine, Haltom City, Haslet, Hurst, Keller, Kennedale, Lake Worth, Lakeside, Mansfield, Newark, North Richland Hills, Pantego, Pelican Bay, Reno, Richland Hills, River Oaks, Roanoke, Saginaw, Sansom Park, Southlake, Trophy Club, Watauga, Westlake, Westover Hills, Westworth Village, White Settlement]
+
+  # Tarrant County Development Regulations Manual (Subdivision and Land
+  # Development Regulations), effective 2023-10-03, March 2026 edition;
+  # Commissioners Court Order #146317 of 2025-11-11 (OSSF licensing
+  # designee and amendment of §4.03(D)); Guidelines for Development in the
+  # Unincorporated Areas of Tarrant County.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements_and_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/engineering-updates/CourtOrder146317.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Development Regulations Manual §4.03(D), Lot Area Related to
+            Private Sewer Facilities, as amended by Court Order #146317 on
+            2025-11-11: "Every lot that uses On-Site Sewage Facility (OSSF)
+            must conform to TAC Title 30, Chapter 285 and 285.4. Per the
+            Texas Health and Safety Code 366.032, which allows for the
+            government entity to adopt more stringent standards for OSSF,
+            all subdivisions of single-family dwellings shall have lots of
+            at least one acre, net of drainage and floodplain easements."
+            The struck text had carried the state's split ("subdivisions
+            of single-family dwellings not served by a public water supply
+            using individual OSSFs shall have lots of at least one acre,
+            net of drainage and floodplain easements"); on a well the acre
+            is therefore unchanged and the county's net rule is the county
+            term. The same order moved the OSSF program from Public Health
+            (agent since Court Order #42703 of 1973-07-30) to
+            Transportation Services, which "plans to adopt the Public
+            Health rules and regulations for the OSSF program into the
+            Development Regulations Manual." OARS: Tarrant County is the
+            agent for the unincorporated area and two dozen contract
+            cities.
+
+            Net of drainage and floodplain easements, in the order's own
+            words; the manual's March 2026 edition still prints the
+            pre-order §4.03(D) heading and the order is the operative text.
+
+            Archived: sources/tarrant/court-order-146317-ossf-designee-and-section-4-03-d-2025-11-11.pdf
+            sha256 f89def091c715abbf4eb1d18d5703afc00f5817b480b3f54695eca312cac0fbf
+            sources/tarrant/development-regulations-manual-effective-2023-10-03-march-2026-edition.pdf
+            sha256 6b72cb605eed2240bb12c7372960beffa276b61c91a733437dd280c73aa4bb32
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements_and_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/engineering-updates/CourtOrder146317.pdf"
+          as_of: "2026-09-02"
+          note: >
+            The 2025-11-11 amendment's whole point: "all subdivisions of
+            single-family dwellings shall have lots of at least one acre,
+            net of drainage and floodplain easements" — the words "not
+            served by a public water supply" were struck, so a public-water
+            OSSF lot now needs the same acre as a well lot, double the
+            30 TAC 285.4(a)(1)(A) half-acre, adopted expressly under Health
+            & Safety Code 366.032. Approved as to form by the District
+            Attorney's office; no fiscal impact.
+
+            Archived: sources/tarrant/guidelines-for-development-in-unincorporated-areas.pdf
+            sha256 7fae0d2e79559ecaf5a9fce7e0dfd44fdf4dba7b5e2bf32ac880c9546d4e8874
+
+  platting:
+    regulations_url: "https://www.tarrantcountytx.gov/en/engineering-services/development/subdivision-and-land-use-regulations.html"
+    document_title: "Tarrant County Development Regulations Manual — Subdivision and Land Development Regulations (effective 2023-10-03, March 2026 edition); Court Order #146317 (2025-11-11); Guidelines for Development in the Unincorporated Areas of Tarrant County"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and B, 232.0015, 232.101–232.109; ch. 233; Tex. Health & Safety Code ch. 366, 366.032; 30 TAC ch. 285"
+    notes:
+      - >
+        A METROPOLITAN MANUAL. Section 4 (Subdivision Design Standards)
+        carries lot standards (setback, frontage, the OSSF acre), gated
+        entries and private roads, easements and dedications, roadway
+        design criteria, and a thoroughfare plan by reference to the
+        municipalities' where the county has none; the Engineering
+        Standards Manual (January 2026) and plan checklists sit beside it.
+        Variances "remain effective in perpetuity" once approved. The
+        unincorporated remainder of the county is small and largely inside
+        municipal ETJs, so a city's subdivision rules usually sit on top.
+      - >
+        THE OSSF PROGRAM MOVED IN 2025. Public Health had been the
+        authorized agent since 1973; on 2025-10-01 its Sanitarian II moved
+        to Transportation Services and the 2025-11-11 order appointed
+        Transportation Services the licensing designee, with the Public
+        Health OSSF rules to be folded into the manual. Those rules were
+        not read here; the order says they are to be adopted, not that
+        they change the acre. Northern Trinity GCD covers 687,882 of
+        689,838 parcels and was not read; a district tract-size term would
+        bind beneath the acre only if it exceeded it.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "Public Health's OSSF rules and regulations (pre-2025 program) not read; the 2025-11-11 order says Transportation Services will adopt them into the manual"
+      - "Northern Trinity GCD rules unread (99.7% of parcels)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

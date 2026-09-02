@@ -103,6 +103,16 @@ echo "== 4. industrial sites, every county"; date -u +%H:%M
 run_sharded $ETL/export_industrial_leads.py
 ls platform/app/leads_industrial_*.geojson 2>/dev/null | wc -l | awk '{print "   industrial datasets: " $1}'
 
+echo "== 4b. the lot-strategy maps the manifest already lists, re-scored with the site rows and the floodway gate"
+python3 - <<'PY3' | while read -r c; do python3 $ETL/export_scored.py --county "$c" --from-cad > /dev/null 2>&1 || echo "   FAILED export_scored $c"; done
+import json
+seen = set()
+for e in json.load(open("platform/app/datasets.json")):
+    if e.get("strategy") == "develop_and_sell_lots" and e.get("county") and e["county"] not in seen:
+        seen.add(e["county"]); print(e["county"])
+PY3
+ls platform/app/scored_*.geojson | wc -l | awk '{print "   scored datasets: " $1}'
+
 echo "== 5. value leads: screen, vet, export, digest"; date -u +%H:%M
 run_sharded $BULK/value_screen.py
 run_sharded $BULK/vet_leads.py

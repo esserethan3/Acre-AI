@@ -34,50 +34,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
+from polytree import PolyTree                                     # noqa: E402
 
-
-class PolyIndex:
-    """Every parcel against every polygon of one overlay in a few numpy passes.
-
-    landoverlay's per-point ring walk is fine for city limits; a retail
-    electric territory is one polygon with a hundred thousand vertices, and
-    walking it once per parcel made Wise County 85 seconds and Harris an
-    afternoon. Here each polygon is prepared once and asked about all the
-    points inside its box at once (shapely.contains_xy), the way the flood
-    pass does — same polygons, same answer, seconds."""
-
-    def __init__(self, ov: Overlays, layer: str):
-        import json, numpy as np
-        from shapely import prepare
-        from shapely.geometry import shape
-        self.np = np
-        self.items = []
-        with open(os.path.join(ROOT, "data", "overlays", f"{layer}.geojson"), encoding="utf-8") as fh:
-            feats = json.load(fh).get("features", [])
-        for f in feats:
-            g = f.get("geometry")
-            if not g:
-                continue
-            geom = shape(g)
-            if geom.is_empty:
-                continue
-            prepare(geom)
-            self.items.append((geom.bounds, geom, f.get("properties") or {}))
-
-    def hits_many(self, lons: list, lats: list) -> list:
-        """[[props, ...] per point] — every polygon containing the point."""
-        from shapely import contains_xy
-        np = self.np
-        xs, ys = np.asarray(lons, dtype=float), np.asarray(lats, dtype=float)
-        out = [[] for _ in lons]
-        for (x0, y0, x1, y1), geom, props in self.items:
-            cand = np.nonzero((xs >= x0) & (xs <= x1) & (ys >= y0) & (ys <= y1))[0]
-            if not len(cand):
-                continue
-            inside = contains_xy(geom, xs[cand], ys[cand])
-            for i in cand[inside]:
-                out[int(i)].append(props)
-        return out
 
 LAYER = "opportunity_zones"
 AIR = "nonattainment"
@@ -132,12 +90,12 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
     idx = idx if idx is not None else {}
     for layer in (LAYER, AIR, ELECTRIC):
         if layer in layers and layer not in idx:
-            idx[layer] = PolyIndex(ov, layer)
+            idx[layer] = PolyTree(ov._layer(layer)["features"])     # the shared bulk tree lookup
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
-    oz_hits = idx[LAYER].hits_many(lons, lats)
-    air_hits = idx[AIR].hits_many(lons, lats) if AIR in layers else None
-    el_hits = idx[ELECTRIC].hits_many(lons, lats) if ELECTRIC in layers else None
+    oz_hits = idx[LAYER].all_many(lons, lats)
+    air_hits = idx[AIR].all_many(lons, lats) if AIR in layers else None
+    el_hits = idx[ELECTRIC].all_many(lons, lats) if ELECTRIC in layers else None
     n = inside = rural = air = served = 0
     for i, rec in enumerate(recs):
         n += 1

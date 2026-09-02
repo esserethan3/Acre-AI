@@ -2253,7 +2253,7 @@ check(_sl.highway_line({"parcel.highway_m": 2438.9, "parcel.highway_name": "US 3
                         "parcel.interstate_m": 20667.2})
       .startswith("US 380 1.5 mi · interstate 12.8 mi"),
       "the highway line reads in miles with the road's name")
-check(set(_sl.site_fields({"parcel.water_ccn": "X", "parcel.gcd": "Y", "parcel.highway_m": None}))
+check(set(_sl.site_fields({"parcel.water_ccn": "X", "parcel.play_depth_ft": {"Spraberry": 1}, "parcel.highway_m": None}))
       == {"parcel.water_ccn"},
       "site_fields carries only the intake fields, and only where measured")
 # SSURGO's representative slope stands in for 3DEP where the terrain pass has
@@ -3038,6 +3038,20 @@ print("amenity")
 check(_ib3.is_amenity({"CATEGORY": "Fee", "ACRES": 640}) and not _ib3.is_amenity({"CATEGORY": "Fee", "ACRES": 0.6})
       and not _ib3.is_amenity({"CATEGORY": "Easement", "ACRES": 900}) and not _ib3.is_amenity({"CATEGORY": "Fee"}),
       "the park next door is fee or designation land of twenty acres or more; a playground or an easement is not")
+
+print("groundwater stamp and line")
+_gw = _ib3.groundwater([{"SHORTNAM": "Hill Country UWCD"}], [{"AQ_NAME": "TRINITY"}, {"AQ_NAME": "EDWARDS-TRINITY"}],
+                       [{"TYPE": "Edwards Aquifer Recharge Zone"}], [{"PGMA_SHORT": "Hill Country PGMA"}])
+check(_gw["parcel.gcd"] == "Hill Country UWCD" and _gw["parcel.major_aquifer"] == "Edwards-Trinity / Trinity"
+      and _gw["parcel.edwards_zone"].startswith("Edwards") and _gw["parcel.pgma"] == "Hill Country PGMA",
+      "district, aquifers (sorted, title case), Edwards zone and PGMA stamp")
+check(_ib3.groundwater([], [], [], []) == {"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE"},
+      "checked and outside: NONE for the district and the aquifer, nothing for the zones")
+_gl2 = _sl.groundwater_line({"parcel.gcd": "NONE", "parcel.major_aquifer": "Ellenburger-San Saba"})
+check("rule of capture" in _gl2 and "Ellenburger-San Saba aquifer" in _gl2 and _sl.groundwater_line({}) is None,
+      "no district is said as the rule of capture; the aquifer is named; unstamped is silent")
+check("groundwater" in _sl.LINES and "parcel.gcd" in _sl.SITE_FIELDS and "parcel.pgma" in _sl.SITE_FIELDS,
+      "the groundwater line is registered and its fields travel")
 
 print()
 if _fails:

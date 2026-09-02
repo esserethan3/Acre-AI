@@ -283,6 +283,13 @@ def compress_done(passes: list[str], log) -> None:
 
 
 def status(passes: list[str]) -> None:
+    try:
+        _status(passes)
+    except BrokenPipeError:            # `--status | head` closes the pipe early; that is not an error
+        pass
+
+
+def _status(passes: list[str]) -> None:
     ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
     all_c = counties_on_disk()
     print(f"{'pass':<9} {'ok':>5} {'failed':>7} {'todo':>5}")

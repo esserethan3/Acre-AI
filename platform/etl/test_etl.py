@@ -3363,6 +3363,17 @@ check(_mg2.used == 0.0 and _mg2.try_acquire(1.0), "and releases the whole budget
 check(_ic.MEM_BUDGET_MB >= 2500 and not hasattr(_ic, "BIG_SLOTS"), "the slot count is gone; the budget is plain megabytes")
 
 print()
+print("disaster declarations")
+_sl._DISASTERS = {"harris": {"total": 12, "by_type": {"Flood": 4, "Hurricane": 4, "Severe Ice Storm": 2, "Severe Storm": 2}, "last_year": 2024}}
+_dc = _sl.disasters_clause({"parcel.county": "Harris"})
+check(_dc == "federal disaster declarations for the county since 2015: 12 (flood 4, hurricane 4, severe ice storm 2, severe storm 2, last 2024) — OpenFEMA; "
+      "a county count, and the 2021 ice storm reached every county", "the county's declarations read as a county fact: " + _dc)
+check(_sl.disasters_clause({"parcel.county": "Loving"}) is None and _sl.disasters_clause({}) is None, "a county without declarations, or no county, says nothing")
+_fzd = _sl.floodzones_line({"parcel.county": "Harris"})
+check(_fzd is not None and _fzd.startswith("federal disaster declarations for the county since 2015: 12"), "with no flood zones pass and no tract, the row is the county's declarations: " + _fzd)
+_sl._DISASTERS = None
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

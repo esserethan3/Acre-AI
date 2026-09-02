@@ -207,7 +207,10 @@ def main():
     args = ap.parse_args()
 
     cad = os.path.abspath(os.path.join(args.cad_dir, f"{args.county}.json"))
-    cache = args.cache or os.path.join(os.path.dirname(cad), f".wells_{args.county}.json")
+    # .twdb_wells_, not .wells_: rrc_wells_bulk already caches the RRC oil and
+    # gas wells under .wells_<County>.json ({"orphans", "wells"}), and reading
+    # that here crashed the statewide run on the first county that had one.
+    cache = args.cache or os.path.join(os.path.dirname(cad), f".twdb_wells_{args.county}.json")
 
     if os.path.exists(cache):
         with open(cache) as fh:

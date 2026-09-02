@@ -45,7 +45,7 @@ EOF
 python3 $BULK/intake_chain.py --workers 3 --passes soil
 
 echo "== 3. drop pull caches"
-for pat in .sfha_ .firm_ .highways_ .wells_ .tracts_; do
+for pat in .sfha_ .firm_ .highways_ .twdb_wells_ .tracts_; do
   n=$(ls cad_local/${pat}*.json 2>/dev/null | wc -l); rm -f cad_local/${pat}*.json; echo "   removed $n ${pat}*.json"
 done
 df -h / | tail -1 | awk '{print "   disk free: " $4}'

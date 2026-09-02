@@ -232,6 +232,11 @@ _BASIS_TEXT = {
     # net_useable_open_space is Kaufman's and expressly COUNTS floodplain;
     # net_of_easements_and_water has no floodplain and no structures. Neither
     # fits, and understating this county's exclusions understates by the most.
+    "usable_less_water_features_setback_easements_and_seeps":
+        "county measures this acre as USABLE area — less water features, "
+        "easements that carry a 30 TAC 285.91(10) separation distance, and "
+        "any slope where seeps may occur; none of those is netted out of "
+        "this count, which divides gross acreage, so it runs high",
     "net_of_easements_water_structures_and_floodplain":
         "the county's minimum acre may not contain easements, roads, ponds, "
         "lakes, STRUCTURES, flag-pole strips or floodplain — the broadest "

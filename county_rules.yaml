@@ -23687,6 +23687,100 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# RANDALL COUNTY (FIPS 48381) — state floor; the 2023 regulations create an
+# "OSSF Plat" for the Amarillo Area Public Health District and set no acre.
+# ---------------------------------------------------------------------------
+- fips: "48381"
+  name: Randall
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Amarillo, Canyon, Happy, Lake Tanglewood, Palisades, Timbercreek Canyon]
+
+  # 2023 Randall County Subdivision Regulations, Final (50,616 words, text
+  # PDF); HPWD No. 1 rules (archived under sources/districts).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.randallcounty.gov/DocumentCenter/View/3014/2023-Randall-County-Subdivision-Regulations-Final"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the county's
+            2023 regulations read for a figure they do not contain. §3.07
+            OSSF Plat: "The purpose of an OSSF Plat is to provide basic
+            documentation required by the Amarillo Area Public Health
+            District for the On-Site Sewage Facility (OSSF) application"
+            — an owner of an unplatted lot files it, the Road
+            Superintendent checks conformance with the regulations and
+            construction specifications within 30 days, and the district
+            permits the system. Swept for "acre", "OSSF", "septic",
+            "sewage", "square feet", "lot size" and "lot area", the 50,616
+            words return the ten-acre exemption ("Exception for Tracts
+            Larger than 10 Acres ... where each part has access, and no
+            public improvement is being dedicated"), the 100,000-square-
+            foot contour rule for flood-zone plats, and plat contents. OARS:
+            "RANDALL COUNTY AUTHORIZED AGENT entire County; administered by
+            Amarillo Area Public Health District"; the district's order was
+            not reachable and is recorded below.
+
+            High Plains UWCD No. 1 covers 47,651 of 64,819 parcels (17,058
+            in no district, Panhandle GCD 110); its rules carry no
+            tract-size condition on the domestic exemption.
+
+            Gross: no net or usable term.
+
+            Archived: sources/randall/subdivision-regulations-2023-final.pdf
+            sha256 a38788ebc19dfb1d2a8f5a72c0dded9088a194dd59a6a62bafbb7f6ea27e7345
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.randallcounty.gov/DocumentCenter/View/3014/2023-Randall-County-Subdivision-Regulations-Final"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives.
+
+  platting:
+    regulations_url: "https://www.randallcounty.gov/461/subdivision-regulations-and-usps-guidelines"
+    document_title: "2023 Randall County Subdivision Regulations (Final)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.101; ch. 233; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        A CITY-STYLE MANUAL WITHOUT A LOT FIGURE. Development review team,
+        30-day action deadlines with waivers, plat vacation, storm-water
+        criteria manual, International Fire Code dead-end limits, and a
+        separate OSSF Plat track — but lot area is left to the health
+        district and the state rule. The ten-acre exception requires access
+        for each part and no public improvement.
+      - >
+        The Amarillo Area Public Health District administers OSSF for
+        Potter and Randall; amarillo.gov's environmental-health paths
+        returned 404 to this session, so its order — the one instrument
+        that could carry a figure above the state pair — is unread.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "Amarillo Area Public Health District OSSF order unread; the 2023 regulations set no county figure"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

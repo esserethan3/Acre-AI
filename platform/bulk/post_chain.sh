@@ -32,7 +32,7 @@ if python3 $BULK/intake_chain.py --status | grep -q "FAILED"; then
 fi
 date -u +%H:%M
 
-echo "== 2. soil caches without slope/drainage"
+echo "== 2. soil caches without slope/drainage/farmland"
 python3 - <<'EOF'
 import json, os
 L = "cad_local/.intake_done.json"
@@ -44,7 +44,7 @@ for c, d in led.items():
             r = json.load(open(p))["ratings"]; n = len(next(iter(r.values()))) if r else 0
         except Exception:
             n = 0
-        if n != 6:
+        if n != 7:
             stale.append(c); d.pop("soil", None)
             if os.path.exists(p): os.remove(p)
 if stale:

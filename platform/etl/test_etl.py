@@ -2929,6 +2929,14 @@ check(_ss.score_buildable({"parcel.floodway_fraction": 0.3}).value is not None
       and _ss.score_buildable({}).value is None,
       "a floodway share alone is a measurement; nothing is nothing")
 
+print("farmland class")
+check(_sb.RATING_FIELDS == 7 and "m.farmlndcl" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "soil_bulk.py")).read(),
+      "the soil ratings query carries USDA's farmland class as the seventh field")
+check("USDA prime farmland" in _sl.soil_line({"parcel.soil_unit": "Houston Black clay", "parcel.farmland_class": "Prime farmland"})
+      and "USDA" not in _sl.soil_line({"parcel.soil_unit": "Brackett-Rock outcrop complex"}),
+      "the soil row names prime farmland and says nothing where the unit is not")
+check("parcel.farmland_class" in _sl.SITE_FIELDS, "the farmland class travels with the vet file")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -1,0 +1,19 @@
+{
+ "source": "USGS ComCat earthquake catalog (FDSN event service) \u2014 public domain",
+ "query": {
+  "minlatitude": 25.8,
+  "maxlatitude": 36.5,
+  "minlongitude": -106.7,
+  "maxlongitude": -93.5,
+  "minmagnitude": 2.5,
+  "starttime": "2015-01-01"
+ },
+ "fields": {
+  "MAG": "magnitude",
+  "YEAR": "event year",
+  "DEPTH_KM": "hypocentre depth"
+ },
+ "note": "Texas's events since 2015 are overwhelmingly induced by disposal wells: a count is a fact about the neighbourhood's injection, not a fault under the parcel",
+ "retrieved": "2026-09-02",
+ "features": 9144
+}

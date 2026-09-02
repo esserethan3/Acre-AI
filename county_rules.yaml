@@ -20883,6 +20883,127 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Concho County — the state floor, verified by reading the county's 2007 OSSF
+# order amendment (TCEQ approval 2008-04-04 bound in), whose stringent rules
+# are permit-regardless-of-tract-size, aerobic maintenance and report content.
+# No subdivision regulations are published. The county shares its Designated
+# Representative with Coleman, Edwards, Menard, Schleicher and Sutton.
+- fips: "48095"
+  name: Concho
+  trerc_region: 11
+  primary_aquifers: ["Edwards-Trinity"]
+  etj_cities: [Eden, Paint Rock]
+
+  # Order Adopting Rules of Concho County, Texas for On-Site Sewage
+  # Facilities, amendment adopted 2007-09-11, served with the TCEQ Executive
+  # Director's approval order issued 2008-04-04 (8-page clerk-certified scan,
+  # OCR'd); Concho County OSSF permit application (7-page scan, OCR'd).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.concho.tx.us/upload/page/6123/docs/TCEQ%20adoption%20by%20concho%20county.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            county order read in full. Section 10, "Amendments", is the
+            whole of Concho County's more-stringent list: "(A) Concho County,
+            to provide greater public health and safety protection, shall
+            require an application, permit and inspection for construction,
+            alteration, extension or repair to a residential or commercial
+            on-site sewage facility, REGARDLESS OF THE SIZE OF THE TRACT OF
+            LAND. (B)... shall require the maintenance for all OSSF's
+            identified in 285.91(12) to be performed by a TCEQ registered
+            maintenance company unless" the owner is a registered provider,
+            was installer-trained under HB 2510 before HB 2482, or holds a
+            Class D licence with the manufacturer's certificate; "(C)
+            Maintenance Inspections and Reports" to the manufacturer's
+            standard, with "the sludge levels in the pump tank, and the
+            condition of the spray area" on every report. No lot size.
+            Twenty-seventh county here to abolish the ten-acre exemption,
+            and — clause for clause — Caldwell's 2007 order with the county
+            name changed: the same TCEQ template, the same year.
+
+            The order is the only county instrument found: the site's
+            "Septic Site Inspection" page serves the order and the permit
+            packet, and no subdivision regulations appear anywhere on
+            co.concho.tx.us. The permit is administered by Charles McDonald,
+            Designated Representative for "Coleman, Concho, Edwards, Menard,
+            Schleicher & Sutton Counties, City of Brady & Eden" — one
+            contractor for six counties — at $600 per system, "All systems
+            are required to be permitted."
+
+            Gross: the order counts "the size of the tract of land" without
+            exclusion and carries no measurement rule.
+
+            Archived: sources/concho/tceq-approved-ossf-order-amendment-2008-04-04-scan.pdf
+            sha256 cb624edc47455ddb4edcd758d77e8e93aa8138c5e98191893852ea5e80888c1e
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.concho.tx.us/upload/page/6123/docs/TCEQ%20adoption%20by%20concho%20county.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives: Section 10 raises nothing about lot size for any water
+            source. Section 6 limits the order to the county "except for the
+            area regulated under an existing Rule and the areas within
+            incorporated cities", reaching Eden and Paint Rock only by
+            interlocal contract.
+
+  platting:
+    regulations_url: "https://www.co.concho.tx.us/page/concho.SepticSiteInspection"
+    document_title: "Order Adopting Rules of Concho County, Texas for On-Site Sewage Facilities (amendment adopted 2007-09-11; TCEQ Executive Director approval issued 2008-04-04); Concho County OSSF permit application"
+    authority_statute: "Tex. Health & Safety Code ch. 366, 366.031; 30 TAC ch. 285, 285.10, 285.91(12); Tex. Loc. Gov't Code ch. 232 (no county regulations found)"
+    notes:
+      - >
+        TENTH COUNTY TO PUBLISH THE TCEQ APPROVAL WITH THE ORDER. Findings:
+        "The County of Concho drafted a proposed amendment to its order";
+        notice published 2007-09-06; public meeting and adoption 2007-09-11;
+        "Issued this date: APR 04 2008"; amendments require Commission
+        approval; the County Clerk's certification "True and Correct Copy of
+        Original Filed in Concho County Clerks Office" on every page. The
+        order names an "OSSF Inspector of Concho County" who "must be
+        certified by the Texas Commission on Environmental Quality"; the
+        inspector is the shared Designated Representative in San Angelo.
+
+        NO SUBDIVISION REGULATIONS FOUND. The county site's nav (Emergency
+        Management/9-1-1, Veterans, Probation, Extension, HR, Septic Site
+        Inspection, financial pages, public notices) has no subdivision,
+        planning or road page and no PDF mentioning LGC ch. 232. If the
+        Commissioners Court has adopted subdivision regulations they are not
+        published; a county lot figure would have to sit there, since the
+        order sets none, and that is the entry's open item. Lipan-Kickapoo
+        Water Conservation District (5,577 of 7,601 parcels) and Hickory
+        UWCD No. 1 (1,641) were not read.
+
+        Archived: sources/concho/ossf-permit-application-scan.pdf
+        sha256 2c7e1e642d815234f8e426c1170106a22f75898b5e11edd97cb5cb3a5b375540
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "No Concho County subdivision regulations are published; whether the Commissioners Court has adopted any under LGC ch. 232, and whether they set a lot floor above the order's silence, is the one question that would change this entry"
+      - "Lipan-Kickapoo WCD and Hickory UWCD No. 1 rules unread; a district tract-size condition on domestic wells would bind beneath the acre"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

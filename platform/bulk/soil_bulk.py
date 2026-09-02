@@ -169,19 +169,19 @@ def pull_ratings(symbols: list[str]) -> dict:
     rows = sda(
         "SELECT m.mukey, m.muname, c.compname, c.comppct_r, c.hydgrp, i.interphrc, "
         "(SELECT MIN(r.resdept_r) FROM corestrictions r WHERE r.cokey=c.cokey) AS resdept, "
-        "c.slope_r, c.drainagecl "
+        "c.slope_r, c.drainagecl, m.farmlndcl "
         "FROM legend l INNER JOIN mapunit m ON m.lkey=l.lkey INNER JOIN component c ON c.mukey=m.mukey "
         f"LEFT JOIN cointerp i ON i.cokey=c.cokey AND i.mrulename='{SEPTIC_RULE}' AND i.ruledepth=0 "
         f"WHERE l.areasymbol IN ({syms}) AND c.majcompflag='Yes'")
     best: dict = {}
-    for mukey, muname, comp, pct, hydgrp, rating, resdept, slope_r, drain in rows:
+    for mukey, muname, comp, pct, hydgrp, rating, resdept, slope_r, drain, farmland in rows:
         pct = float(pct or 0)
         if mukey not in best or pct > best[mukey][0]:
-            best[str(mukey)] = (pct, muname, rating, hydgrp, resdept, slope_r, drain)
+            best[str(mukey)] = (pct, muname, rating, hydgrp, resdept, slope_r, drain, farmland)
     return {k: v[1:] for k, v in best.items()}
 
 
-RATING_FIELDS = 6       # (muname, rating, hydgrp, resdept, slope_r, drainagecl)
+RATING_FIELDS = 7       # (muname, rating, hydgrp, resdept, slope_r, drainagecl, farmlndcl)
 
 
 class TreeIndex:
@@ -283,7 +283,7 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         if mukey is None:
             for k in ("parcel.soil_mukey", "parcel.soil_unit", "parcel.septic_suitability",
                       "parcel.hydrologic_group", "parcel.restrictive_depth_cm",
-                      "parcel.soil_slope_pct", "parcel.drainage_class"):
+                      "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class"):
                 rec.pop(k, None)
             continue
         hit += 1
@@ -295,8 +295,18 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         rec.pop("parcel.drainage_class", None)
         r = ratings.get(mukey)
         if r:
-            muname, rating, hydgrp, resdept, slope_r, drain = (tuple(r) + (None, None))[:RATING_FIELDS]
+            muname, rating, hydgrp, resdept, slope_r, drain, farmland = (tuple(r) + (None,) * 3)[:RATING_FIELDS]
             rec["parcel.soil_unit"] = muname
+            # USDA's farmland classification of the map unit — "Prime farmland",
+            # "Farmland of statewide importance", "Prime farmland if irrigated"
+            # ... — a NEPA/USDA-financing fact and the ag-value context; "Not
+            # prime farmland" is not written (absence with a soil unit means not
+            # prime).
+            fc = (farmland or "").strip()
+            if fc and not fc.lower().startswith("not prime"):
+                rec["parcel.farmland_class"] = fc
+            else:
+                rec.pop("parcel.farmland_class", None)
             if slope_r is not None:
                 rec["parcel.soil_slope_pct"] = float(slope_r)
             else:

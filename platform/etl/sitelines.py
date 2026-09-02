@@ -151,6 +151,9 @@ def soil_line(r: dict) -> str | None:
         bits.append(f"map-unit slope {slope:g}%")
     if depth is not None:
         bits.append(f"restrictive layer {depth:,.0f} cm")
+    fc = r.get("parcel.farmland_class")
+    if fc:
+        bits.append(f"USDA {str(fc).lower()}")
     return " · ".join(bits) + " — SSURGO dominant component, not a site evaluation"
 
 
@@ -391,7 +394,7 @@ SITE_FIELDS = (
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
-    "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class",
+    "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
     "parcel.txdot_project_m", "parcel.txdot_project", "parcel.txdot_project_phase",
     "parcel.growth_score", "parcel.county_growth_5yr_pct", "parcel.county_pop_2024",
     "parcel.tract_jobs_per_sqmi", "parcel.area_income",

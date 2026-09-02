@@ -18399,6 +18399,147 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Brown County — the state floor, verified by reading a 2023 OSSF order that
+# sets no lot size and a subdivision packet that sets none either. The order's
+# work is elsewhere: a ten-acre registration tier with a 100-ft line setback,
+# a 1,000-ft Lake Brownwood zone that needs an engineered plan, and a floodway
+# ban. No groundwater district.
+- fips: "48049"
+  name: Brown
+  trerc_region: 8
+  primary_aquifers: ["Trinity"]
+  etj_cities: [Brownwood, Early, Bangs, Blanket]
+
+  # Brown County On-Site Sewage Facilities Order passed 2023 (7-page scan,
+  # OCR'd, TCEQ approval not bound in); County Regulations for Subdivisions
+  # and Tract Surveys within the Cities and the County of Brown County, as
+  # re-approved 2019 and served in the 2025 Subdivision Packet with 30 TAC
+  # 285.4-285.5 excerpts (25-page scan, OCR'd); Lake Brownwood permit pamphlet.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.browncountytx.gov/upload/page/0833/docs/Permitting/OSSF%20Order%202023.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is a read
+            county order that declines to raise it. The 2023 Brown County OSSF
+            Order's Section 9, "MORE STRINGENT REQUIREMENTS", is the whole of
+            the county's list, and it contains no lot size:
+
+              (A) a single-residence OSSF "located on a land tract that is
+                  ten acres or larger in which the sewage disposal line is
+                  not closer than one-hundred feet from the property line of
+                  said tract is exempt from permitting requirements... but
+                  such facility must be registered" with an application and
+                  a site drawing showing the 100-ft line
+              (B) "All individual lots located within 1000 feet of the 1425'
+                  elevation boundary/shoreline of Lake Brownwood must have a
+                  site sewage disposal plan submitted by a Professional
+                  Engineer or Registered Sanitarian"
+              (C) "No On-site Sewage Facility shall be constructed in the
+                  regulated floodway"
+              (D) aerobic maintenance by a licensed provider unless the
+                  owner is licensed or has passed the homeowner course, with
+                  a county contract form and a three-strikes clause
+              (E) "Permit, inspection and fee required for any On-Site Sewage
+                  Facility on tracts of land less than 10 acres"
+              (F) maintenance providers must hand the owner the report
+
+            So Brown KEEPS the ten-acre exemption in the registration form
+            Jackson, Trinity and Brazoria keep it, and adds the 100-ft
+            disposal-line setback as its price. Below ten acres the acre is
+            the state's. The 2025 Subdivision Packet was read for a county
+            figure and has none: its County Regulations for Subdivisions and
+            Tract Surveys ask that "The area of each lot must be shown in
+            acres and/or fractions thereof in decimals to the nearest 100th
+            of an acre", set a fifty-foot right-of-way and a road base
+            specification, and append the state's own 285.4 and 285.5 text
+            ("planning materials must show adequate land area for doubling
+            the land needed for the treatment units") as the lot standard.
+
+            Gross: the order counts "tracts of land less than 10 acres" and
+            the packet counts lot area to the hundredth with no exclusion.
+
+            Archived: sources/brown/ossf-order-2023-scan.pdf
+            sha256 3160db94d8fd274c46ac2ee1e82005241abcfa88543904d76ce7753e3cecf1c4
+            and sources/brown/subdivision-packet-2025-scan.pdf
+            sha256 c7a2c58be56e958324bc3d92cc443cca2aba07481bfc9fce6b79565e7ac14d67
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.browncountytx.gov/upload/page/0833/docs/Permitting/OSSF%20Order%202023.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives: the order's Section 9 raises nothing about lot size for any
+            water source, and the packet's appended 285.4 excerpt is the only
+            lot-sizing text the county serves.
+
+  platting:
+    regulations_url: "https://www.browncountytx.gov/page/brown.Permitting"
+    document_title: "Brown County On-Site Sewage Facilities Order (passed 2023); County Regulations for Subdivisions and Tract Surveys within the Cities and the County of Brown County (re-approved 2019, served in the 2025 Subdivision Packet); Lake Brownwood permit pamphlet"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, 285.4, 285.5, 285.10; 44 CFR 60.3"
+    notes:
+      - >
+        LAKE BROWNWOOD IS THE COUNTY'S OVERLAY, AND IT IS A PLAN REQUIREMENT,
+        NOT AN ACREAGE. Section 9(B)'s 1,000-foot band above the 1425-ft
+        shoreline requires an engineered or sanitarian-designed disposal plan
+        for every individual lot; nothing in it changes the acre. The permit
+        pamphlet ties the same band to the Flood Damage Prevention Order and
+        the 1435-msl impoundment area: RVs in the flood hazard area "Be onsite
+        for less than 180 days" and "Be fully licensed and ready for highway
+        use" or meet the flood order's permit terms. Registration for a
+        ten-acre-plus tract costs $25; floodplain inspections $100 for two.
+
+        The order's certification page reads "PASSED AND APPROVED THIS 12 DAY
+        OF ___ 2023" with the month illegible in the scan, and the TCEQ
+        Executive Director's approval is not bound in — unlike the eight
+        counties here that serve the two together. The order is on a TCEQ
+        template ("REV 08/22") and recites 285.10, so the approval exists;
+        its date does not.
+
+        Archived: sources/brown/permit-pamphlet-lake-brownwood.pdf
+        sha256 a57bb7c1737df6c4fc0e2c54c2b696afa3b36f61bab35d14413d4edf98d3e2c6
+      - >
+        THE SUBDIVISION INSTRUMENT IS A PACKET, NOT A CODE. The 2025 packet
+        opens with "County Regulations for Subdivisions and Tract Surveys
+        within the Cities and the County of Brown County, Texas", a surveying
+        and plat-form standard signed by the County Judge in May 2007 and
+        re-approved by Commissioners Court in April 2019 with the County
+        Surveyor's fee schedule; its subdivision definition — "Any tract of
+        land which divided into two (2) or more parts, of which one or more
+        said tracts will be offered for sale to the Public" — reaches
+        "piecemeal subdivisions of land" and mobile-home parks alike. It sets
+        no lot size, no frontage and no exemption list of its own, and closes
+        with a City of Brownwood owner's certificate and 30 TAC 285.4-285.5
+        as revised May 2017. No groundwater district: 31,011 of 31,030 parcels
+        lie in none, the remainder a Middle Trinity sliver.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "The TCEQ approval order for the 2023 OSSF order is not served with it and its date is unknown; the county order's text is complete"
+      - "Whether Brown County has adopted LGC ch. 232 subdivision regulations beyond the surveying-standard packet the County Judge's page serves; none is on the site and the packet's own title claims the field"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

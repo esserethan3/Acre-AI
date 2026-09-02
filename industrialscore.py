@@ -565,6 +565,21 @@ def flood_risk(rec: dict) -> str:
     return f"High — {sfha * 100:.0f}% in the FEMA floodplain"
 
 
+def property_tax(rec: dict) -> dict | None:
+    """The known units' rate and what it comes to on the assessed land value
+    (landtax). Not a project's tax bill: taxable value after construction is
+    a different number, and the special districts are not counted."""
+    import landtax
+    t = landtax.rates_for(rec.get("parcel.county"), rec.get("parcel.in_city"), rec.get("parcel.school_district"))
+    if not t:
+        return None
+    lv = _num(rec.get("parcel.land_value"))
+    return {"rate_pct": t["total"], "year": t["year"], "units": t["units"],
+            "annual_on_land_value": (round(lv * t["total"] / 100.0) if lv else None),
+            "basis": f"{t['year']} county + school district + city rates per $100 of assessed land value; "
+                     f"{t['not_counted']} not counted"}
+
+
 def card(rec: dict, sc: dict | None = None) -> dict:
     """The site-selector card: what the screenshot showed, with the provenance
     each figure actually has. Pure; unit-tested."""
@@ -641,5 +656,6 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                        f"({cls}) × {mult:g} ({why}). An expert prior, not a comp — "
                        f"replace with comparable transactions before quoting")}
             if entitled else None),
+        "property_tax": property_tax(rec),
         "not_measured": not_measured,
     }

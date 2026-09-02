@@ -80,7 +80,7 @@ def explain(county: str, apn: str) -> list[str]:
     # one renderer), so this report and the popup cannot disagree. A pass
     # that has not run on this county leaves its line out — absence here is
     # "unmeasured", never "none".
-    site = [(k, fn(rec)) for k, fn in LINES.items()]
+    site = [(k, fn({**rec, "parcel.county": county})) for k, fn in LINES.items()]
     site = [(k, v) for k, v in site if v]
     if site:
         out += ["", "THE SITE (intake passes)"]

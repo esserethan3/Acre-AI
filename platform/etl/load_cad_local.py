@@ -68,12 +68,14 @@ COLUMNS = ("apn", "county", "lon", "lat", "gross_acres", "owner_name",
            "license")
 
 
-def site_document(rec: dict) -> str | None:
+def site_document(rec: dict, county: str | None = None) -> str | None:
     """The intake fields of a cad_local record as a JSON document, or None when
     no pass has stamped it. A JSON string rather than a dict so the transform
     stays psycopg2-free; the INSERT template casts it (`%s::jsonb`)."""
     from sitelines import site_fields
     site = {k[len("parcel."):]: v for k, v in site_fields(rec).items()}
+    if site and county:
+        site["county"] = county           # the tax line keys on it; a county alone is not a pass
     return json.dumps(site, separators=(",", ":"), sort_keys=True) if site else None
 
 
@@ -121,7 +123,7 @@ def record_to_row(county: str, apn: str, rec: dict, license: str = DEFAULT_LICEN
         rec.get("parcel.area_well_median_depth_ft"),
         rec.get("parcel.sfha_fraction"),
         rec.get("parcel.avg_slope_pct"),
-        site_document(rec),
+        site_document(rec, county),
         license,
     )
 

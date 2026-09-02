@@ -91,6 +91,7 @@ def site_lines(row: dict) -> dict:
     if not site:
         return {}
     rec = {f"parcel.{k}": v for k, v in site.items()}
+    rec.setdefault("parcel.county", row.get("county"))
     out = {}
     for name, fn in LINES.items():
         line = fn(rec)

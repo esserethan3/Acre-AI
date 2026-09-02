@@ -16,6 +16,9 @@ looked" looks like and that is a different fact.
 """
 
 from __future__ import annotations
+import os, sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+import landtax                                                             # noqa: E402
 
 MI = 1609.344
 
@@ -93,6 +96,24 @@ def traffic_line(r: dict) -> str | None:
     if g is not None:
         bits.append(f"{g:+.0f}% over 5 yr")
     return " · ".join(bits) + " — TxDOT annual count at the nearest station, not this frontage"
+
+
+def tax_line(r: dict) -> str | None:
+    """The rate the parcel's KNOWN taxing units charge (landtax, from the
+    Comptroller's statewide report): county, school district, city. Special
+    districts are not counted and the sentence says so; the dollar figure is
+    on the assessed land value, which is not the taxable value of a project."""
+    t = landtax.rates_for(r.get("parcel.county"), r.get("parcel.in_city"), r.get("parcel.school_district"))
+    if not t:
+        return None
+    bits = [f"{t['total']:.2f}% — " + " + ".join(t["units"]) + f" ({t['year']}, per $100)"]
+    lv = _num(r.get("parcel.land_value"))
+    if lv:
+        bits.append(f"≈ ${lv * t['total'] / 100:,.0f}/yr on the assessed land value")
+    tail = f" — {t['not_counted']} not counted"
+    if t["missing"]:
+        tail += f"; {', '.join(t['missing'])} rate not matched"
+    return " · ".join(bits) + tail
 
 
 def city_line(r: dict) -> str | None:
@@ -344,6 +365,7 @@ TEA_YEAR = "2024-25"
 # Every intake field the value-lead vet carries over, so export_leads can
 # render the same lines from the vet file without re-reading cad_local.
 SITE_FIELDS = (
+    "parcel.county",                      # injected by the callers that know it; the tax line keys on it
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
@@ -384,6 +406,7 @@ LINES = {
     "highway": highway_line,
     "traffic": traffic_line,
     "city": city_line,
+    "tax": tax_line,
     "soil": soil_line,
     "geology": geology_line,
     "project": project_line,

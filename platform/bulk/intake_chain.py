@@ -134,8 +134,15 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
         if not todo:
             q.task_done()
             continue
-        if big:
-            _big.acquire()
+        # NON-BLOCKING on the big lock: the queue runs largest first, so a
+        # blocking acquire here parks two of three workers behind Tarrant
+        # for its whole pass list. A big county whose turn is not yet goes
+        # to the back of the queue and the worker takes a small one instead.
+        if big and not _big.acquire(blocking=False):
+            q.put(county)
+            q.task_done()
+            time.sleep(5)
+            continue
         try:
             for p in todo:
                 if stop.is_set():

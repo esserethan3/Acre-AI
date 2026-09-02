@@ -33,6 +33,7 @@ value lands early, network-heavy last:
     city      city limits, statutory ETJ, nearest 50,000+ city and 5,000+ town (local overlay)
     designations Opportunity Zone and EPA nonattainment area (local overlays)
     wetlands  USFWS National Wetlands Inventory — nearest vegetated wetland (local geodatabase)
+    landcover NLCD 2021 class mix over a parcel-sized window (one WCS request per county)
     zoning    city zoning district, where the city publishes one (local overlay)
     schools   school district and its TEA A-F rating (local overlay + table)
     projects  nearest funded TxDOT project (statewide cache)
@@ -90,8 +91,9 @@ PASSES = {
     "roads": ["roads_bulk.py", "--county"],
     "streams": ["streams_bulk.py", "--county"],
     "wetlands": ["wetlands_bulk.py", "--county"],
+    "landcover": ["landcover_bulk.py", "--county"],
 }
-ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "zoning", "schools", "projects", "growth", "facilities",
+ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "zoning", "schools", "projects", "growth", "facilities",
          "environment", "wells", "grid", "soil", "geology", "pipelines", "streams", "flood", "floodzones"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

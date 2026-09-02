@@ -28,7 +28,8 @@ LABEL = {"highway": "state highway / interstate distance", "roads": "nearest map
          "soil": "SSURGO map unit, septic, slope", "geology": "Geologic Atlas formation, lithology, faults",
          "pipelines": "RRC pipelines, gas line, disposal wells",
          "streams": "NHD nearest reach, perennial water, pond or lake",
-         "wetlands": "NWI nearest vegetated wetland", "flood": "FEMA SFHA share"}
+         "wetlands": "NWI nearest vegetated wetland",
+         "landcover": "NLCD 2021 class mix", "flood": "FEMA SFHA share"}
 
 
 def block() -> str:

@@ -379,6 +379,16 @@ def score_buildable(rec: dict) -> SubScore:
         elif wm <= 100:
             s -= 5.0
             pens.append(f"mapped wetland {wm:,.0f} m off — a buffer the site plan must draw")
+    # What is on the land (landcover_bulk, NLCD 2021): a built site is not raw
+    # land, and a wooded one is cleared before it is graded.
+    dev = _num(rec.get("parcel.developed_pct"))
+    trees = _num(rec.get("parcel.tree_pct"))
+    if dev is not None and dev >= 50:
+        s -= 10.0
+        pens.append(f"{dev:.0f}% developed cover — an occupied or built site, not raw land (NLCD 2021)")
+    if trees is not None and trees >= 70:
+        s -= 5.0
+        pens.append(f"{trees:.0f}% tree cover — clearing before a pad (NLCD 2021)")
     if slope is not None:
         if slope <= 2:
             s += 25.0
@@ -746,6 +756,8 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                            + (f" · interstate {ih / MI:,.1f} mi" if ih is not None else "")),
         "road_access": road_access(rec),
         "wetlands": wetland_row(rec),
+        "land_cover": (f"{rec['parcel.landcover_mix']} — NLCD 2021 at the centroid" if rec.get("parcel.landcover_mix")
+                       else "unmeasured — land cover pass not run here"),
         "flood_risk": flood_risk(rec),
         "rail": rail_row,
         "environment": env_row,

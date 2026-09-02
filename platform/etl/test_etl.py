@@ -2519,6 +2519,28 @@ _cno = _isc.score_cost({"parcel.land_value": 200000, "parcel.gross_acres": 40, "
 check(_coz.value > _c0.value and _cno.value == _c0.value and any("Opportunity Zone" in d for d in _coz.drivers),
       "a designation lifts the cost sub-score; NONE scores exactly as unstamped")
 
+# Pipelines statewide: the utilities line carries the nearest gas line and a
+# measured absence, the chain runs rrc_infra_bulk as a pass, and its paging
+# stops on the server's transfer-limit flag rather than on a short page.
+print("pipelines: utilities line, chain pass, paging")
+_ul = _sl.utilities_line({"parcel.water_ccn": "AQUA TEXAS INC", "parcel.gas_pipeline_m": 1840.0,
+                          "parcel.gas_pipeline_commodity": "Natural Gas", "parcel.pipeline_checked_m": 25000.0})
+check("natural gas pipeline 1.8 km" in _ul and "tap to negotiate" in _ul,
+      "a gas line within reach is named by commodity and called a negotiation")
+_ul2 = _sl.utilities_line({"parcel.water_ccn": "NONE", "parcel.pipeline_checked_m": 25000.0})
+check("no gas pipeline within 25 km" in _ul2, "searched-and-found-nothing is said, not left blank")
+check(_sl.utilities_line({"parcel.pipeline_checked_m": 25000.0}) is not None
+      and _sl.utilities_line({}) is None,
+      "the pipeline pass alone is a utilities line; an unstamped parcel has none")
+_ic = _mod("intake_chain")
+check("pipelines" in _ic.PASSES and _ic.ORDER.index("pipelines") > _ic.ORDER.index("geology")
+      and _ic.ORDER.index("pipelines") < _ic.ORDER.index("flood"),
+      "the chain runs the pipeline pass, network-heavy, after geology and before flood")
+_ri = _mod("rrc_infra_bulk")
+check(_ri._more({"exceededTransferLimit": True}, [1] * 900) and _ri._more({}, [1] * _ri.PAGE)
+      and not _ri._more({}, [1] * 900) and not _ri._more({"exceededTransferLimit": True}, []),
+      "paging continues on the transfer-limit flag or a full page, and stops on a short page or none")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

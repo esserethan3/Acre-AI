@@ -22949,6 +22949,107 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# SMITH COUNTY (FIPS 48423) — state floor by reference ("in accordance with
+# all applicable state guidelines, including all TCEQ and county rules
+# concerning OSSF"), measured net of open-channel drainage easements.
+# ---------------------------------------------------------------------------
+- fips: "48423"
+  name: Smith
+  trerc_region: 5
+  primary_aquifers: ["Carrizo"]   # no GCD (NTVGCD 101 parcels, Rusk County GCD 12)
+  etj_cities: [Arp, Bullard, Hideaway, Lindale, New Chapel Hill, Noonday, Overton, Troup, Tyler, Whitehouse, Winona]
+
+  # Smith County Subdivision Regulations, adopted 2009-02-23 under ch. 232,
+  # revised 2023-07-14 (28,681 words, text PDF).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.smith-county.com/DocumentCenter/View/3067/Smith-County-Subdivision-Regulations-PDF"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing by the county's own
+            cross-reference. §5.1.1.1: "The minimum lot size shall be in
+            accordance with all applicable state guidelines, including all
+            TCEQ and county rules concerning On-Site Sewage Facilities
+            (OSSF) and sanitary sewer systems." §4.1.7 requires an OSSF
+            plan where "each lot purchaser shall provide an OSSF" and those
+            facilities "must meet" chapter 366 and the county's sewage
+            rules. The regulations set no acre of their own — swept for
+            "acre", "lot size" and "minimum lot", they return the ten-acre
+            exemption, impoundments over ten surface acres, and lot area
+            "shown in acres" on the plat. The county is the OSSF authorized
+            agent for the unincorporated area plus Tyler, Hideaway and
+            Bullard (OARS; Noonday is its own agent); the county OSSF order
+            the clause reaches is not in the DocumentCenter and is recorded
+            below.
+
+            Net of drainage easements: §5.1.3.4, "The area identified as
+            drainage easement for open channels will be subtracted from the
+            raw lot size in determination of acceptable lot size for
+            construction." Utility easements (10 feet across lot fronts)
+            are not subtracted.
+
+            Archived: sources/smith/subdivision-regulations-adopted-2009-02-23-revised-2023-07-14.pdf
+            sha256 f1346459690e7bb3e5088ce5055eb643115cfd281a7c49f9e9a13e1b988a4442
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.smith-county.com/DocumentCenter/View/3067/Smith-County-Subdivision-Regulations-PDF"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, by the same
+            cross-reference and the same drainage-easement subtraction.
+            Frontage: "Minimum average lot frontage for rural road sections
+            shall be 100 feet" (35 in cul-de-sacs), 50 feet on curb-and-
+            gutter sections (§5.1.1.2–5.1.1.3).
+
+  platting:
+    regulations_url: "https://www.smith-county.com/DocumentCenter/View/3067/Smith-County-Subdivision-Regulations-PDF"
+    document_title: "Smith County Subdivision Regulations (adopted 2009-02-23, revised 2023-07-14)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, 232.0015, 232.101; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        PLANNED DEVELOPMENTS CANNOT DODGE THE LOT SIZE. §5.1.8.2: "A
+        'planned development' shall not circumvent the lot size"
+        requirements; §5.1.1.4 wants side lot lines at right angles to the
+        road; drainage easements are sized by channel (top width plus 25
+        feet each side over 50 feet; 20 feet for pipes and shallow
+        swales), and "No fencing shall be allowed within any surface
+        drainage easement limits." The 232.0015 ten-acre exemption is
+        restated.
+      - >
+        LAKE PALESTINE OVERLAY. The Upper Neches River Municipal Water
+        Authority is the OSSF authorized agent in the "Lake Palestine Water
+        Quality Zone - w/in 525 ft of the 355 msl take line" (OARS); its
+        order was not read and is the one overlay that could carry a
+        lakeside lot minimum above the state pair. No groundwater district
+        covers the county (parcel.gcd NONE on 125,289 of 125,402 parcels).
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "Smith County OSSF order (authorized agent) not located in the DocumentCenter; §5.1.1.1 reaches it by reference and it could carry a county figure above the state pair"
+      - "UNRMWA Lake Palestine water-quality-zone OSSF order unread (525-ft band)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -221,6 +221,23 @@ def zoning_line(r: dict) -> str | None:
     return None
 
 
+def schools_line(r: dict) -> str | None:
+    """District and its TEA letter for the rated year — a boundary, not an
+    attendance zone, and one year's grade."""
+    d = r.get("parcel.school_district")
+    if not d:
+        return None
+    rating = r.get("parcel.school_rating")
+    if not rating:
+        return f"{d} — no TEA rating on file for this district"
+    score = _num(r.get("parcel.school_score"))
+    s = f"{d} rated {rating}" + (f" ({score:g}/100)" if score is not None else "")
+    if r.get("parcel.school_campuses"):
+        s += f" · campuses: {r['parcel.school_campuses']}"
+    s += f" — TEA {r.get('parcel.school_year') or ''} accountability; district line, not an attendance zone"
+    return s
+
+
 # Every intake field the value-lead vet carries over, so export_leads can
 # render the same lines from the vet file without re-reading cad_local.
 SITE_FIELDS = (
@@ -242,6 +259,8 @@ SITE_FIELDS = (
     "parcel.water_right_m", "parcel.water_right_id",
     "parcel.zoning_city", "parcel.zoning_code", "parcel.zoning_desc", "parcel.zoning_class",
     "parcel.zoning_read",
+    "parcel.school_district", "parcel.school_district_no", "parcel.school_rating", "parcel.school_score",
+    "parcel.school_campuses", "parcel.school_year",
 )
 
 
@@ -261,4 +280,5 @@ LINES = {
     "airport": airport_line,
     "environment": environment_line,
     "zoning": zoning_line,
+    "schools": schools_line,
 }

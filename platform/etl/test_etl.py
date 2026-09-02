@@ -2193,6 +2193,35 @@ check("map-unit slope 3%" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel
                                              "parcel.drainage_class": "Well drained"})
       and "well drained" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel.drainage_class": "Well drained"}),
       "the soil line carries the map-unit slope and drainage class")
+# school districts and TEA ratings, from build_schools / schools_bulk
+_bs = _mod("build_schools")
+check(_bs.district_key("Cypress-Fairbanks Independent School District") == _bs.district_key("CYPRESS-FAIRBANKS ISD")
+      == "CYPRESSFAIRBANKS"
+      and _bs.district_key("Comal Independent School District") == _bs.district_key("COMAL ISD")
+      and _bs.district_key("Big Sandy Consolidated Independent School District") == "BIGSANDY",
+      "the district key joins Census names to TEA names across ISD/CISD spellings")
+_sq = {"type": "Polygon", "coordinates": [[[0, 0], [0, 1], [1, 1], [1, 0], [0, 0]]]}
+_e = _bs._esri_to_geojson({"rings": [[[0, 0], [0, 1], [1, 1], [1, 0], [0, 0]],
+                                     [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8], [0.2, 0.2]]]})
+check(_e["type"] == "Polygon" and len(_e["coordinates"]) == 2,
+      "esri rings convert with the anticlockwise ring as a hole of the clockwise outer")
+_sb2 = _mod("schools_bulk")
+check(_sb2.pick([{"county": "DALLAS", "district_number": "057911"}, {"county": "POTTER", "district_number": "188903"}], "Potter")
+      ["district_number"] == "188903"
+      and _sb2.pick([{"county": "DALLAS"}, {"county": "POTTER"}], "Travis") is None
+      and _sb2.pick([{"county": "X", "district_number": "1"}], "Anywhere")["district_number"] == "1",
+      "two districts with one name are told apart by the parcel's county, and never guessed")
+check(_sb2.pretty("Llano Independent School District") == "Llano ISD"
+      and _sb2.pretty("Big Sandy Consolidated Independent School District") == "Big Sandy CISD",
+      "district names read the way Texans write them")
+check(_sl.schools_line({}) is None, "no district says nothing")
+_scl = _sl.schools_line({"parcel.school_district": "Llano ISD", "parcel.school_rating": "B",
+                         "parcel.school_score": 84.0, "parcel.school_campuses": "2 A, 3 B",
+                         "parcel.school_year": "2024-25"})
+check(_scl.startswith("Llano ISD rated B (84/100) · campuses: 2 A, 3 B") and "not an attendance zone" in _scl,
+      "the schools line carries the letter, the score, the campus spread and the caveat")
+check("no TEA rating on file" in _sl.schools_line({"parcel.school_district": "Llano ISD"}),
+      "a district without a rating says so rather than implying a grade")
 # city zoning, from build_zoning / zoning_bulk
 _bz = _mod("build_zoning")
 check([_bz.classify(c, d) for c, d in (("LI", "Light Industrial"), ("M-1", None), ("BP-288", "Business Park"),

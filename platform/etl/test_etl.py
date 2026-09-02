@@ -1148,6 +1148,23 @@ check(_ti["yield_basis"] != _nw["yield_basis"]
       "...nor the easements-and-water key, which stops short of floodplain "
       "where Titus's order excludes it by name")
 
+# Matagorda names the FLOODWAY, which is the channel rather than the wider
+# 100-year floodplain every other flood-aware key here names. The row has to
+# carry that distinction or a reader will assume the floodplain came out too.
+_mg = lead_feature({**_t, "floor_measured_on":
+                    "net_useable_less_easements_row_and_floodways"}, 1)["properties"]
+check("FLOODWAYS" in _mg["yield_basis"] and "not the wider" in _mg["yield_basis"],
+      "Matagorda's useable surface names floodways and says explicitly that "
+      "the wider 100-year floodplain is NOT what came out")
+check(_mg["yield_basis"] != _ti["yield_basis"],
+      "...and it is not Titus's usable acre, which excludes flood areas and "
+      "standing water that Matagorda's list never mentions")
+_es = lead_feature({**_t, "floor_measured_on": "net_of_easements"}, 1)["properties"]
+check(_mg["yield_basis"] != _es["yield_basis"]
+      and "flood" not in _es["yield_basis"],
+      "...nor the plain easements key, which drops the floodway exclusion "
+      "Matagorda actually makes")
+
 _drn = lead_feature({**_t, "floor_measured_on": "net_of_drainage_easements"}, 1)["properties"]
 check("drainage easements" in _drn["yield_basis"]
       and "roads" not in _drn["yield_basis"],

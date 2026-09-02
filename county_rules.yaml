@@ -22637,6 +22637,111 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# MENARD COUNTY (FIPS 48327) — state floor from the 2022 Allison, Bass
+# regulations (100-ft frontage, Model Rules, firearms cliff); OSSF order
+# offline with the shared Designated Representative.
+# ---------------------------------------------------------------------------
+- fips: "48327"
+  name: Menard
+  trerc_region: 7
+  primary_aquifers: ["Edwards-Trinity"]
+  etj_cities: [Menard]
+
+  # Order approving and adopting the Subdivision and Manufactured Home
+  # Rental Community Regulations for Menard County, Texas, dated and
+  # effective 2022-08-29 (89-page scan OCR'd at 110 dpi); Policy Related to
+  # Potential Subdivision Exceptions (2025).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.menard.tx.us/upload/page/0221/2022/Subdivision%20Rules%202022.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            2022 Regulations read for a figure they do not contain. The
+            instrument is the Allison, Bass & Magee template also used in
+            DeWitt and Kinney: lot frontage "required for lots located on
+            county or other public roads is 100 feet unless otherwise
+            required by state or federal law"; the Model Subdivision Rules
+            "apply only to a subdivision which creates two or more lots of
+            five acres or less intended for residential purposes", with the
+            residential presumption at five acres; OSSF proposals are
+            reviewed by "The Commission or its authorized agent ... in
+            particular §§ 285.4, 285.5 and 285.30-285.39", pit privies
+            excluded; and every plat carries the groundwater district and
+            232.0031 certifications. The OCR'd text was swept for "acre",
+            "one acre", "1/2 acre", "5 acres" and "lot size" and returns
+            frontage, the Model Rules' five-acre trigger and the ten-acre
+            firearms clause only. OARS: "MENARD COUNTY AUTHORIZED AGENT
+            entire County except City of Menard"; the order sits with the
+            shared San Angelo Designated Representative and is not online.
+
+            Gross: no net or usable term in the regulations.
+
+            Archived: sources/menard/subdivision-and-mhrc-regulations-effective-2022-08-29-scan.pdf
+            sha256 3f6db3daafb95a4f4ec796682a2af3e0ab817bccba061ca1fb31fc21b0a9b145
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.menard.tx.us/upload/page/0221/2022/Subdivision%20Rules%202022.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. The Model Rules' water chapter (31 TAC ch. 364) binds
+            subdivisions of two or more lots at five acres or less to a
+            certified water supply or a CCN'd system.
+
+            Archived: sources/menard/policy-related-to-potential-subdivision-exceptions-2025.pdf
+            sha256 6ab82e277948c350bbc8454d07544801d65cace05a44de0d3dca79dad17d1046
+
+  platting:
+    regulations_url: "https://www.co.menard.tx.us/"
+    document_title: "Subdivision and Manufactured Home Rental Community Regulations for Menard County, Texas (effective 2022-08-29); Policy Related to Potential Subdivision Exceptions (2025)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A, C and E, 232.0015, 232.0031, 232.007, 232.101–232.107; ch. 233; ch. 235 subch. B; Tex. Water Code 16.343, 16.350; 31 TAC 364.1–364.72; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE SHARED-DR COUNTIES' TEMPLATE, WITH THE TEN-ACRE FIREARMS CLIFF.
+        Like Kimble, Kinney, Coleman, Concho, Edwards, Schleicher and
+        Sutton, the Commissioners Court "prohibits the discharge of
+        firearms on lots that are 10 acres or smaller" in a subdivision and
+        "hunting with bows and arrows on lots that are 10 acres or smaller"
+        (ch. 235 subch. B). The 2025 exceptions policy formalises how a
+        landowner asks whether a conveyance needs a plat: a written request
+        to the County Judge naming the 232.0015 exception claimed, routed to
+        the County Attorney and precinct commissioner, answered as "a
+        non-binding opinion" and reported to the Court.
+      - >
+        Menard County Underground Water District covers 4,899 of 5,520
+        parcels (Hickory UWCD No. 1 another 616; Plateau UWCSD, whose site
+        is proxy-rejected, 4) and was not read; a district tract-size term
+        would bind beneath the state acre. The plat application asks which
+        district has "territorial jurisdiction regarding water wells".
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "Menard County OSSF order unpublished (administered by the shared Designated Representative in San Angelo); it cannot lower the state acre and the 2022 regulations set no county figure"
+      - "Menard County UWD rules unread (89% of parcels)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

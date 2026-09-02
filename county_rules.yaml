@@ -17837,6 +17837,201 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Andrews County — the 1988-vintage state lot-sizing text copied into county
+# regulations word for word, escape hatch included: one acre on a well, half an
+# acre on public water, "or shall have site-specific planning materials". The
+# county's 2020 plat checklist reads the acre as applying to any OSSF lot. No
+# groundwater district covers the county.
+- fips: "48003"
+  name: Andrews
+  trerc_region: 12
+  primary_aquifers: ["Ogallala", "Pecos Valley", "Edwards-Trinity"]
+  etj_cities: [Andrews]
+
+  # Andrews County Subdivision Regulations approved by Commissioners Court
+  # 2014-06-16 (39 pp, clean text layer); Andrews County Subdivision Checklist
+  # rev. 2020-09-01 (9-page scan, OCR'd); Andrews County Health Department OSSF
+  # permit procedure; Subdivision Application rev. 2025-08.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.andrews.tx.us/DocumentCenter/View/257"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Regulations Article 4, C.2.c, "Platted subdivisions
+            served by individual water systems": "In subdivisions platted or
+            created after January 1, 1988, for single family residences where
+            each lot maintains an individual water supply well and an On Site
+            Sewage Facilities (OSSF), the plat shall show the approved well
+            location and a sanitary control easement around the well within a
+            150-foot radius in which no subsurface sewerage system may be
+            constructed... To minimize the possibility of the transmission of
+            waterborne diseases due to the pollution of the water supplied for
+            domestic use, EACH LOT IN A SUBDIVISION SHALL CONTAIN NOT LESS
+            THAN ONE ACRE, or shall have site-specific planning materials
+            prepared by a Registered Professional Engineer or a Registered
+            Professional Sanitarian and approved by the Permitting Authority
+            or its designee. In no instance shall the area available for such
+            systems be less than two times the design area."
+
+            The 30 TAC 285.4(a)(1)(B) acre, restated in the county's own
+            instrument with the "January 1, 1988" date that marks the text as
+            the old Texas Department of Health lot-sizing rule carried
+            forward. The escape hatch — site-specific planning materials in
+            place of the acre, floored at twice the design area — is the
+            county's text and is recorded as such; whether it survives the
+            current state rule is a question for the permitting authority,
+            and the county's own checklist suggests it is not offered:
+
+            THE 2020 CHECKLIST STATES THE ACRE WITHOUT THE ESCAPE, AND
+            WIDER. Subdivision Checklist rev. 9/1/2020, citing "Article 4,
+            C.2.c": "A minimum lot size of 1 acre is required if the lot will
+            utilize a private well AND/OR AN OSSF. (One acre may include
+            County easement)." Read literally, the checklist holds every
+            septic lot to an acre whether or not it has a well, which is a
+            larger figure than Article 4, C.2.b gives a public-water lot (row
+            below). The regulations are the adopted instrument and govern
+            this entry; the checklist is the office's working reading and is
+            flagged.
+
+            Gross, on the checklist's own words: "One acre may include County
+            easement." Article 2's preliminary-plat list asks for "the net
+            area contained within each lot or tract to the nearest one tenth
+            (1/10) of an acre" as a display item, but no provision measures
+            the minimum against that net figure.
+
+            Archived: sources/andrews/subdivision-regulations-approved-2014-06-16.pdf
+            sha256 363b4d1ac0a659250ccf27c58c11b363b95df2ef2bf64354c68c246fb7f3151f
+            and sources/andrews/subdivision-checklist-rev-2020-09-01-scan.pdf
+            sha256 f29d0c6f5e722cfc655ded19295deb4d46d2391a114cb2b264c84ec6dd17ceed
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.andrews.tx.us/DocumentCenter/View/257"
+          as_of: "2026-09-02"
+          note: >
+            Article 4, C.2.b, "Platted subdivisions served by a public water
+            supply": "Subdivisions of a single family dwellings platted or
+            created after January 1, 1988, and served by a public water supply
+            but utilizing individual OSSF methods for sewage disposal, shall
+            provide for individual lots having surface areas of AT LEAST
+            ONE-HALF ACRE, or shall have a site-specific sewage disposal plan
+            submitted by a registered professional engineer or Registered
+            Professional Sanitarian and approved by the Permitting Authority
+            or its designee. In no instance, shall the area available for such
+            system be less than two times the design area. The location of an
+            OSSF under this paragraph shall be in accordance with TAC 285.91
+            (10) of the TCEQ Regulations."
+
+            The 285.4(a)(1)(A) half-acre. The checklist's "private well and/or
+            an OSSF" line would put this lot at an acre; see the well row. The
+            half-acre is what the Commissioners Court adopted and what a plat
+            drawn to the regulations can claim; a buyer pricing a public-water
+            subdivision here should expect the Health Department to ask for
+            the acre until the checklist is corrected or confirmed.
+
+  platting:
+    regulations_url: "https://www.co.andrews.tx.us/438/Subdivision"
+    document_title: "Andrews County Subdivision Regulations (approved by Commissioners Court 2014-06-16); Andrews County Subdivision Checklist (rev. 2020-09-01); Andrews County Health Department OSSF permit procedure; Subdivision Application (rev. 2025-08)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.001; Tex. Water Code 16.343, 16.350; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, 285.4, 285.30, 285.91"
+    notes:
+      - >
+        FOURTH VOLUNTARY ADOPTER OF THE TWDB MODEL SUBDIVISION RULES, after
+        Palo Pinto, San Patricio and Lavaca. Article 3: "These rules are
+        adopted by Andrews County, Texas under the authority of the Local
+        Government Code, Chapter 232 and Water Code, § 16.350." Applicability
+        (Article 1, D): "Model Subdivision Rules apply when the tract of land
+        being divided into two (2) or more parts, creates two (2) or more lots
+        of five (5) acres or less intended for residential purposes and
+        utilizes centralized water and/or wastewater service. Lots of five (5)
+        acres or less are presumed to be intended for residential purposes
+        unless the land is restricted to nonresidential uses on the plat...
+        General Platting Requirements apply when the tract of land being
+        divided creates two (2) or more lots greater than (5) five acres."
+        Article 3, Division 2: "The establishment of a residential development
+        with two (2) or more lots of five (5) acres or less where the water
+        supply and sewer services do not meet the minimum standards of this
+        Chapter is prohibited." Non-public water: a representative test well
+        with full chemical and bacteriological analysis before the plat.
+
+        So the five-acre line does the San Patricio work here — the MSR
+        chapter, with its thirty-year public-water supply agreement, CCN
+        requirement and Spanish-language notice, switches off above five
+        acres — and the lot-sizing floor in Article 4 applies on both sides
+        of it.
+      - >
+        NO GROUNDWATER DISTRICT, AND NO COUNTY OSSF ORDER ON THE WEBSITE. Of
+        10,468 parcels, 10,465 lie in no district; the three that do are
+        boundary slivers of Llano Estacado UWCD and Permian Basin UWCD. Nothing
+        stands between a lot and its Ogallala well but 16 TAC ch. 76 driller
+        setbacks.
+
+        Article 4, C.2.D reads "All subdivisions shall comply with the Andrews
+        County On-Site Sewage Facility Regulations", and the Health
+        Department's OSSF page publishes a permit procedure (fees: residential
+        $250, commercial $500; site evaluation, ACHD approval to construct,
+        inspection, mailed final approval), an application, an installer list
+        and an A&M extension leaflet — but not the order itself. The
+        subdivision regulations carry the floor on their own text, so the
+        unread order is recorded as material rather than blocking; a 2020
+        checklist maintained by the same office that restates one acre is the
+        best available evidence that the order does not exceed it.
+
+        Article 4, C.2.d grandfathers pre-1988 small lots for an OSSF if
+        285.91 separations are met and a 285.30 site evaluation is done; C.2.E
+        lets rented manufactured-housing communities on a central collection
+        system use smaller lots with an approved replacement-area plan, up to
+        5,000 gpd; C.2.F routes exemptions and variances to "the TCEQ or
+        licensing authority" on the designer's burden of proof. Article 1:
+        "no septic system permit or development permit shall be issued by the
+        Andrews County Environmental Services as to any property in an
+        unrecorded subdivision developed subsequent to this Order."
+
+        Archived: sources/andrews/ossf-permit-procedure-achd.pdf
+        sha256 d38efa80ac2d3a0cb45643f542f2c3854ed26e1f373e60b22675aeb861b689cb
+      - >
+        PLAT MECHANICS. 232.0015 is "incorporated by reference" in full
+        (Article 1, Exceptions to Plat Requirement), with the ten-acre
+        no-streets division restated. Preliminary plat: two-foot contours
+        where lots are under five acres, five-foot otherwise; net lot area to
+        the tenth of an acre; flood-hazard limits and finished-floor
+        elevations; "No lot that falls within the federally designated
+        100-year flood plain shall be sold by the original developer in any
+        subdivision unless it is so noted by agreeing parties." Inside a
+        city's ETJ "this procedure will be accomplished simultaneously with
+        the platting procedure of the city." The 2025-08 application form
+        expires after five years of dormancy under Gov't Code 245.005 and asks
+        for "NUMBER OF LOTS" and "TOTAL ACREAGE" — gross, as filed.
+
+        Archived: sources/andrews/subdivision-application-rev-2025-08.pdf
+        sha256 01320d3e5cde12b78d7b7d85285f85dd98f09beacc8f5544915ad7cb4f1992c4
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "Andrews County On-Site Sewage Facility Regulations (the county order Article 4, C.2.D cross-references) are not published on the county site; the 2020 checklist's one-acre restatement is the evidence that the order does not exceed the subdivision regulations' floor"
+      - "The 2020 checklist applies the acre to any lot with 'a private well and/or an OSSF', which is stricter than Article 4, C.2.b's half-acre for a public-water lot; which reading the Health Department enforces is the one question that would change the public-water row"
+      - "Whether the regulations' 'site-specific planning materials' alternative to the acre is still offered under the current 30 TAC 285.4 text"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

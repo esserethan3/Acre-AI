@@ -106,8 +106,15 @@ python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, zoning,
                                                     # SSURGO soil, FEMA flood
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures
 python3 platform/bulk/intake_chain.py --counties Wise --passes soil,flood   # one county
+python3 platform/bulk/intake_chain.py --compress    # gzip every finished county in place
 python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   # every row, one parcel
 ```
+
+County files are **compressed at rest** once their passes are done: the
+twelve passes add about 1.6 KB to each of 12 million records, and gzip takes
+a county file to a twentieth of its size (Tarrant 2,074 MB → 105 MB). The
+file keeps its name; `cadio.load()` and `cadio.read()` sniff the first two
+bytes, so open a county file through them, never with a bare `json.load`.
 
 Product #4 scores those fields as an industrial site — freight, power,
 utilities, buildable, momentum, cost — and exports the site card:

@@ -261,6 +261,14 @@ def main() -> None:
     for c in counties:
         q.put(c)
     stop = threading.Event()
+    # A driver launched as a background job from a non-interactive shell
+    # inherits SIGINT as IGNORED, and Python leaves an ignored signal alone —
+    # so `kill -INT` did nothing to the second launch of this driver. Restore
+    # the default, and make SIGTERM the same graceful stop: finish the passes
+    # in flight, record them, exit.
+    import signal
+    signal.signal(signal.SIGINT, signal.default_int_handler)
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt))
     threads = [threading.Thread(target=worker, args=(q, passes, log, stop), daemon=True)
                for _ in range(args.workers)]
     for t in threads:

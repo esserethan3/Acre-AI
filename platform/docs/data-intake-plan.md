@@ -83,6 +83,8 @@ The card in the screenshot is an industrial-site score. It is built: `industrial
 
 All twelve passes (the six above plus rail/airports/military, TCEQ registries, city zoning, school ratings, TWDB wells, and `grid_bulk` on the 144 counties outside the play list, and `terrain_bulk --flood` everywhere) run through `platform/bulk/intake_chain.py`, county by county, three at a time, with a ledger; `platform/bulk/post_chain.sh` is the one command that follows a statewide run — retries, cache purge, the industrial export, the value-lead refresh and the test suites.
 
+**Storage.** The passes add about 1.6 KB to each of 12 million records — the field names, repeated on every record, are most of it — which outgrew the machine's disk mid-run. County files are now gzipped in place once their passes are done (a twentieth of the size; `cadio` sniffs on read, writers write plain JSON), and the passes stop stamping constants, copies and distances nobody would act on. A pass that gives up prints why and the driver records it as a failure rather than a completion.
+
 **Phase 2, done in part.** The industrial engine and its export are built (section 3). The popup shows the intake rows on value leads too, through `platform/etl/sitelines.py`, so both products say the same sentence about the same parcel. Left: Geologic Atlas overlay, ERCOT planned generation, the DB path (`load_cad_local` and `score_to_db` do not yet carry the CCN, so database-scored parcels still assume a well).
 
 **Phase 3, money and decisions.** Asking prices, comparable sales and deed restrictions are licensed or scraped. `docs/data-licensing.md` already prices Regrid and TexasFile; a listing feed needs a partner or a terms-of-service review.

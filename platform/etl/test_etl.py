@@ -2616,6 +2616,41 @@ check(_tup.value > _t0.value == _tfl.value > _tdn.value and _tup.value - _t0.val
       and any("US 287" in d for d in _tup.drivers),
       "a strong five-year rise earns three points and names the road; flat earns nothing; a fall costs three")
 
+# The electric utility: both certificated names, said before the wires,
+# never scored, and HIFLD's gap named where nothing is mapped.
+print("electric utility: territory stamp, power line, power driver")
+_be = _mod("build_electric")
+check(_be.pretty("PEDERNALES ELECTRIC COOP, INC") == "Pedernales Electric Coop, Inc"
+      and _be.pretty("TEXAS-NEW MEXICO POWER CO") == "Texas-New Mexico Power Co"
+      and _be.pretty("CITY OF SAN ANTONIO - (TX)") == "City Of San Antonio"
+      and _be.pretty("ONCOR ELECTRIC DELIVERY COMPANY LLC") == "Oncor Electric Delivery Company LLC"
+      and _be.pretty("ENTERGY TEXAS INC.") == "Entergy Texas Inc",
+      "utility names read as names: hyphens, the state tag, LLC, a trailing period")
+check(_ib.utility([{"NAME": "Oncor Electric Delivery Company LLC", "TYPE": "investor owned"},
+                   {"NAME": "Denton County Elec Coop, Inc", "TYPE": "cooperative"}])
+      == ("Oncor Electric Delivery Company LLC / Denton County Elec Coop, Inc", "investor owned")
+      and _ib.utility([]) == ("NONE", None),
+      "dual-certificated ground keeps both names; nothing is the checked marker")
+_pl = _sl.power_line({"parcel.electric_utility": "Pedernales Electric Coop, Inc", "parcel.electric_utility_type": "cooperative",
+                      "parcel.grid_hv_m": 320.0, "parcel.grid_hv_kv": 138.0})
+check(_pl.startswith("utility: Pedernales Electric Coop, Inc (cooperative)") and "138-kV transmission" in _pl
+      and "not hosting capacity" in _pl,
+      "the power line leads with the utility and keeps the wires sentence")
+check("omits AEP Texas" in _sl.power_line({"parcel.electric_utility": "NONE"})
+      and "not a rate" in _sl.power_line({"parcel.electric_utility": "Oncor Electric Delivery Company LLC"})
+      and _sl.power_line({}) is None,
+      "no territory names the layer's gap; a territory alone is a line that disclaims rate and capacity")
+_pw0 = _isc.score_power({"parcel.grid_hv_m": 320.0, "parcel.grid_hv_kv": 138.0})
+_pwc = _isc.score_power({"parcel.grid_hv_m": 320.0, "parcel.grid_hv_kv": 138.0,
+                         "parcel.electric_utility": "Oncor Electric Delivery Company LLC", "parcel.electric_utility_type": "investor owned"})
+_pwk = _isc.score_power({"parcel.grid_hv_m": 320.0, "parcel.grid_hv_kv": 138.0,
+                         "parcel.electric_utility": "Pedernales Electric Coop, Inc", "parcel.electric_utility_type": "cooperative"})
+check(_pw0.value == _pwc.value == _pwk.value and any("competitive area" in d for d in _pwc.drivers)
+      and any("one supplier" in d for d in _pwk.drivers),
+      "the utility is named — competitive or single supplier — and never moves the power score")
+check("parcel.electric_utility" in _sl.SITE_FIELDS and "parcel.electric_utility_type" in _sl.SITE_FIELDS,
+      "both utility fields travel with the vet file")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

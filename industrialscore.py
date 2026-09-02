@@ -211,6 +211,16 @@ def score_power(rec: dict) -> SubScore:
     pens.append("proximity only — hosting capacity and spare bay are utility "
                 "questions no layer here answers")
     conf = attenuate(conf, 0.6)
+    # Who serves the meter (designations_bulk). Not scored: a co-op's rate can
+    # beat a competitive area's and the reverse, and nothing free says which.
+    # Said, because the interconnection request goes to this name.
+    util, kind = rec.get("parcel.electric_utility"), rec.get("parcel.electric_utility_type")
+    if util and str(util).upper() != "NONE":
+        competitive = any(w in str(util).upper() for w in ("ONCOR", "CENTERPOINT", "TEXAS-NEW MEXICO", "AEP"))
+        drivers.append(f"served by {util}" + (
+            " — competitive area: the wires company delivers, retail supply is shopped" if competitive
+            else f" ({kind}) — one supplier, its own rates" if kind in ("cooperative", "municipal")
+            else f" ({kind})" if kind else ""))
     return SubScore("power", clamp(s), drivers, pens, conf)
 
 

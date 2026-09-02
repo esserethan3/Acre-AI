@@ -9,11 +9,12 @@ Reads data/overlays/school_districts.geojson and data/facilities/
 tea_accountability.json (build_schools.py) and stamps:
 
     parcel.school_district      "Llano ISD"
-    parcel.school_district_no   TEA county-district number, e.g. "150901"
     parcel.school_rating        the district's overall A-F for the rated year
     parcel.school_score         its overall score (0-100)
-    parcel.school_campuses      "3 A, 2 B, 1 C" — the spread inside the district
-    parcel.school_year          which accountability year the rating is
+
+The district number, the campus spread and the rated year live in the
+ratings table (tea_accountability.json, keyed by district), not on every
+record — a field on 12 million records costs its key name in disk.
 
 Where two districts share a name the parcel's county picks the TEA row. A
 district boundary is not an attendance zone, and one year's letter is one
@@ -30,7 +31,7 @@ from landoverlay import Overlays                                   # noqa: E402
 
 RATINGS = os.path.join(ROOT, "data", "facilities", "tea_accountability.json")
 FIELDS = ("parcel.school_district", "parcel.school_district_no", "parcel.school_rating",
-          "parcel.school_score", "parcel.school_campuses", "parcel.school_year")
+          "parcel.school_score", "parcel.school_campuses", "parcel.school_year")   # last three: legacy, popped
 
 
 def pretty(name: str) -> str:
@@ -67,7 +68,10 @@ def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
         row = pick(ratings.get(h.get("KEY") or "", []), county)
         if not row:
             continue
-        rec["parcel.school_district_no"] = row.get("district_number")
+        # District number, campus spread and the rated year stay in the
+        # ratings table (keyed by district) rather than on 12 million
+        # records: sitelines reads the year from there, and the number and
+        # spread are one lookup away when a reader wants them.
         if row.get("overall_rating"):
             rec["parcel.school_rating"] = row["overall_rating"]
             rated += 1
@@ -76,10 +80,6 @@ def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
             rec["parcel.school_score"] = float(row.get("overall_score"))
         except (TypeError, ValueError):
             pass
-        camp = row.get("campuses") or {}
-        if camp:
-            rec["parcel.school_campuses"] = ", ".join(f"{camp[g]} {g}" for g in ("A", "B", "C", "D", "F") if camp.get(g))
-        rec["parcel.school_year"] = row.get("year")
     if not dry:
         cadio.write(path, data, st)
     return {"parcels": n, "in_district": hit, "rated": rated, "mix": mix}

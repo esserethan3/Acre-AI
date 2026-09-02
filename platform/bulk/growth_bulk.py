@@ -172,8 +172,11 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
         for geoid, geom, bb, area in tr:
             if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3] and _in_geom(lon, lat, geom):
                 hit = (geoid, area); break
+        # A county constant on every record is 400 MB of disk statewide: the
+        # population stays in .pep_counties.json, the growth rate — which the
+        # score and the popup actually use — is stamped.
+        rec.pop("parcel.county_pop_2024", None)
         if cty.get("pop2024"):
-            rec["parcel.county_pop_2024"] = cty["pop2024"]
             rec["parcel.county_growth_5yr_pct"] = cty["growth_pct"]
         if hit is None:
             for k in ("parcel.tract_geoid", "parcel.tract_jobs", "parcel.tract_jobs_per_sqmi", "parcel.area_income"):
@@ -185,9 +188,11 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
         rec["parcel.tract_geoid"] = geoid
         j = jobs.get(geoid)
         jps = (j / area) if (j is not None and area) else None
-        if j is not None:
-            rec["parcel.tract_jobs"] = j
-            rec["parcel.tract_jobs_per_sqmi"] = round(jps, 1) if jps is not None else None
+        rec.pop("parcel.tract_jobs", None)        # density is what is read; the count is a lookup away
+        if jps is not None:
+            rec["parcel.tract_jobs_per_sqmi"] = round(jps, 1)
+        else:
+            rec.pop("parcel.tract_jobs_per_sqmi", None)
         inc = income.get(geoid)
         if inc:
             rec["parcel.area_income"] = inc

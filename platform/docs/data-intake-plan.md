@@ -28,6 +28,7 @@
 | Nearest listed remediation/waste/contamination site and count within 1 km, petroleum tanks, wastewater outfall, water-right point | queued statewide | TCEQ ArcGIS registries | `build_tceq`, `environment_bulk` |
 | City zoning code, description and class | queued statewide (45 cities on file) | each city's published zoning layer | `build_zoning`, `zoning_bulk` |
 | Supply-well count, median depth, on-site well | queued statewide (was leads-only) | TWDB drillers' reports | `twdb_wells_bulk` |
+| School district, TEA 2024-25 A-F rating and score, campus spread | queued statewide | Census TIGERweb districts, data.texas.gov (TEA) | `build_schools`, `schools_bulk` |
 
 Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
 

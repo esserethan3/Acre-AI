@@ -130,7 +130,9 @@ def run(path: str, projs: list, dry: bool = False) -> dict:
         a = projs[int(hit[1])]
         rec["parcel.txdot_project_m"] = round(hit[0], 1)
         rec["parcel.txdot_project"] = label(a)
-        rec["parcel.txdot_project_phase"] = str(a.get("PT_PHASE") or "")
+        # The phase is inside the label already; a second copy on 12 million
+        # records is 540 MB of disk for nothing.
+        rec.pop("parcel.txdot_project_phase", None)
         near += 1
     if not dry:
         cadio.write(path, data, st)

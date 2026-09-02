@@ -37,7 +37,8 @@ from landoverlay import Overlays                                   # noqa: E402
 
 FACILITIES = os.path.join(ROOT, "data", "facilities")
 FAR_M = 40000.0            # 25 miles: past that "no rail" is the honest answer
-AIRPORT_FAR_M = 160000.0   # 100 miles; every parcel in Texas has one nearer than this
+AIRPORT_FAR_M = 25000.0    # ~15 miles; an airport further off is not a site fact, and
+                           # every stamped field costs its key on 12M records
 ACTIVE_NET = ("M", "O", "I", "S", "Y")
 
 

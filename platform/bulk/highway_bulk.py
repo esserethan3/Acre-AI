@@ -18,8 +18,8 @@ proximity, not an interchange or a curb cut. Written per parcel:
 
     parcel.highway_m        metres to the nearest highway centreline (None if
                             none within FAR_M)
-    parcel.highway_class    HSYS code of that highway: IH US SH SL SS TL BI BU BS BF
-    parcel.highway_name     e.g. "IH 45", "US 84", "SH 179"
+    parcel.highway_name     e.g. "IH 45", "US 84", "SH 179" — the HSYS class is
+                            its prefix (IH US SH SL SS TL BI BU BS BF)
     parcel.interstate_m     metres to the nearest interstate, or None
 
 The county's highway segments are cached once in cad_local/.highways_<County>.json.
@@ -186,7 +186,9 @@ def run(path: str, cad_dir: str) -> dict:
             continue
         d, hsys, hwy = hit
         rec["parcel.highway_m"] = round(d, 1)
-        rec["parcel.highway_class"] = hsys
+        # The class is the name's prefix ("SH 294" -> SH); a second field on
+        # 12 million records is 300 MB of disk. Readers split the name.
+        rec.pop("parcel.highway_class", None)
         rec["parcel.highway_name"] = pretty(hwy, hsys)
         vals.append(d)
         if hit_ih is None:

@@ -121,8 +121,8 @@ def score_freight(rec: dict) -> SubScore:
                         confidence=0.4)
     drivers, pens = [], []
     s, conf = 20.0, 1.0
-    cls = rec.get("parcel.highway_class") or ""
-    name = rec.get("parcel.highway_name") or (cls or "state highway")
+    name = rec.get("parcel.highway_name") or rec.get("parcel.highway_class") or "state highway"
+    cls = rec.get("parcel.highway_class") or (name.split()[0] if name and name[:2].isalpha() else "")
     if hwy is not None:
         s += 45.0 / (1.0 + hwy / 1500.0)
         if hwy <= 1500:

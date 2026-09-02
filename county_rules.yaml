@@ -20013,6 +20013,173 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# La Salle County — two acres on a well, an acre and a half on public water,
+# from the 2013 Comprehensive Subdivision Regulations, each halvable by a plat
+# note requiring engineered septic design. No county OSSF agent: the county
+# wrote the floors because TCEQ, not the county, issues the permits. The 2001
+# Model Rules underneath apply to lots of TEN acres or less, not five.
+- fips: "48283"
+  name: La Salle
+  trerc_region: 21
+  primary_aquifers: ["Carrizo"]
+  etj_cities: [Cotulla, Encinal]
+
+  # LaSalle County Subdivision Regulations adopted 2013-04-08 — a bound
+  # instrument of the Takings Impact Assessment, the Model Subdivision
+  # Regulation adopted 2001-05-25 (restated), the Comprehensive Subdivision
+  # Regulations adopted 2013-04-08, and Appendices A-F (178-page scan, OCR'd);
+  # Appendix A Design and Construction Specifications (12 pp, text).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.la-salle.tx.us/files/03_24_14_-_Adopted_and_Executed_Subdivision_Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Comprehensive Subdivision Regulations, Article IX, Sec. 9.3,
+            "Minimum Lot Sizes in General": "To protect the public health and
+            to comply with the responsibilities delegated to the County by
+            the state for the regulation of on-site wastewater facilities,
+            the County requires a minimum Lot size for Lots that rely on
+            wells or on-site sewage facilities (commonly referred to as septic
+            tanks). Provided there is adequate buildable area on the Lot, and
+            the topography and soils are typical of LaSalle County, and the
+            Lot otherwise complies with 9.2 above, minimum Lot sizes are:
+            9.3.1 WITH WELL AND ON-SITE SEWAGE FACILITY — TWO ACRES; 9.3.2
+            With state-permitted public water supply and on-site sewage
+            facility — 1.5 acres; 9.3.3 With state-permitted public water
+            supply and a state-permitted public sewer system, no minimum
+            other than compliance with the other requirements specified in
+            these Rules, including 50-foot Lot fronts required for Lots on
+            County streets and compliance with 9.2 above."
+
+            Double the 30 TAC 285.4(a)(1)(B) acre, written by a county that
+            is NOT an OSSF authorized agent. The bound Takings Impact
+            Assessment says so in terms: "Under State law pertaining to
+            off-site septic systems (OSSF), the Texas Commission on
+            Environmental Quality presently permits OSSF installations. The
+            County may, at some future date, qualify to administer OSSF
+            permitting. In order to comply with safe wastewater management,
+            it is necessary to regulate lot sizes and setbacks." So the
+            platting instrument carries the floor that elsewhere sits in an
+            order, and TCEQ Region 16 issues the permit on the platted lot;
+            Sec. 3.11: "Neither the TCEQ, or the County shall issue an
+            On-Site Sewage Facility Permit or development permit on any
+            parcel of land unless that property is in compliance with all the
+            requirements of TCEQ Rules, and the LaSalle County Rules for
+            On-Site Sewerage", with divisions before 1984-06-01 grandfathered.
+
+            THE HALVING CLAUSE IS THE YIELD STORY. 9.3.4: "If a Plat note is
+            included requiring that each on-site sewage system in the
+            Subdivision be designed by a licensed professional engineer, or
+            a registered sanitarian, then Lot sizes for 9.3.1 and 9.3.2 may
+            be halved." A developer who accepts engineered design for every
+            lot gets one acre on a well and three-quarters on public water —
+            the state's own acre and below it. The row carries the by-right
+            two acres; the plat-note acre is the developer's election, not
+            the county's floor, and is recorded here because it is the
+            number a subdivision will usually be built to.
+
+            Gross: "Provided there is adequate buildable area on the Lot" is
+            a condition, not a measurement; Sec. 9.5 supplies the buildable
+            test separately ("at least 3,000 square feet, exclusive of the
+            area required for on-site sewage facilities, and a slope of less
+            than 15%"), and the two acres are stated with no exclusion.
+
+            Archived: sources/la-salle/subdivision-regulations-adopted-2013-04-08-scan.pdf
+            sha256 caa581c6288c6724b6c3c9b7fcede6eee24773fed669b794586505fcf5bf51ee
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.la-salle.tx.us/files/03_24_14_-_Adopted_and_Executed_Subdivision_Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Sec. 9.3.2: "With state-permitted public water supply and on-site
+            sewage facility — 1.5 acres." Triple the 285.4(a)(1)(A) half-acre;
+            halvable to 0.75 by the 9.3.4 plat note, which would take it
+            below the state figure — TCEQ's half-acre would then be the
+            operative floor at the permit, and the county's 0.75 the plat's.
+            "State-permitted public water supply" is the condition, so a
+            subdivision's own unpermitted community well does not earn the
+            smaller lot. Sec. 9.2: "The area of each Lot must be sufficient
+            to comply with the LaSalle County Rules for On Site Sewage
+            Facilities as applicable, and also with the LaSalle County
+            Floodplain Rules."
+
+  platting:
+    regulations_url: "https://www.co.la-salle.tx.us/index.php/commissioners-court/model-subdivision-rules"
+    document_title: "LaSalle County Subdivision Regulations adopted 2013-04-08 (Takings Impact Assessment; Model Subdivision Regulation adopted 2001-05-25, restated; Comprehensive Subdivision Regulations adopted 2013-04-08; Appendices A-F including the Water Code ch. 16 Model Rules and a ch. 233 residential building code order)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, ch. 233, ch. 245; Tex. Water Code 16.350; Tex. Gov't Code ch. 2007; 30 TAC ch. 285"
+    notes:
+      - >
+        THE MODEL RULES UNDERNEATH APPLY TO TEN ACRES, NOT FIVE. The
+        restated 2001 Model Subdivision Regulation: "these rules apply only
+        to a subdivision which creates two or more lots of TEN ACRES OR LESS
+        intended for residential purposes. Lots of ten acres or less are
+        presumed to be for residential purposes unless the land is restricted
+        to nonresidential uses on the final plat", and Division 2's scope
+        repeats it. Every other Model-Rules adopter here (Palo Pinto, San
+        Patricio, Lavaca, Andrews, Newton) uses the statute's five; La Salle
+        doubled the reach, so the water-and-sewer service standards, the
+        thirty-year supply agreements and the Spanish-language notices attach
+        to any residential lot up to ten acres. The 2013 Comprehensive
+        regulations sit on top and take the lot-size work.
+      - >
+        EXCEPTIONS ARE REGISTERED, NOT SILENT. Article IV lists the 232.0015
+        exceptions — all lots over ten acres, agricultural use (platting
+        returns "if any part of a tract divided under this exception ceases
+        to be used primarily for agricultural use"), four or fewer parts to
+        relatives within the third degree "provided that the division is not
+        part of a larger planned development or a sham, or a contrivance to
+        avoid these regulations", veterans' sales, state and political-
+        subdivision land, floodplain lots sold to adjoining owners — and
+        then requires the owner to obtain a Determination Letter and
+        register the division with the County Clerk with the conveyance,
+        a sketch and the letter (4.2). Sec. 8.9's rural incentive: "a
+        Subdivision in which the minimum Lot size is five acres or larger,
+        and the Average Lot size is 10 acres or larger, may construct
+        privately maintained unpaved streets", with a covenant against
+        resubdividing below five acres unless the street is paved. Sec. 9.5:
+        a buildable area of 3,000 square feet outside the septic area at
+        under 15% slope on every lot. Appendix A's road and drainage
+        specifications were adopted 2013-04-08. The instrument was signed
+        and executed 2014-03-24 per its file name.
+
+        Archived: sources/la-salle/appendix-a-design-and-construction-specifications-2013-04-08.pdf
+        sha256 f2df5da70cdb0e18a51440e81752376167549bb1b85e10900dc9816cdd78c1fd
+      - >
+        WINTERGARDEN GCD COULD NOT BE READ. The District covers 7,919 of
+        7,923 parcels (and all of Dimmit); wintergardengcd.org is rejected by
+        the egress proxy, and the first guess, wgcd.org, is a Colorado soil-
+        conservation district. Whether the District conditions the domestic-
+        well exemption on tract size is open; the county's two acres already
+        double the state floor.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "The 'LaSalle County Rules for On-Site Sewerage' that Secs. 3.11 and 9.2 cross-reference are not among the served instruments; with no county agent they can only add conditions, not a permit"
+      - "Wintergarden GCD rules unread (proxy-rejected)"
+      - "How often the 9.3.4 halving plat note is used in practice — it converts the two acres to one for any subdivision willing to engineer every system"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

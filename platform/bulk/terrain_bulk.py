@@ -132,6 +132,26 @@ def pull_panels(bbox: tuple) -> list:
         offset += PAGE
 
 
+def _valid(g):
+    """A valid polygonal geometry from an invalid one, or None. make_valid
+    can return a collection with lines in it; only the polygons are kept."""
+    import shapely
+    try:
+        v = shapely.make_valid(g)
+    except Exception:
+        try:
+            v = g.buffer(0)
+        except Exception:
+            return None
+    if v.geom_type in ("Polygon", "MultiPolygon"):
+        return v
+    parts = [p for p in getattr(v, "geoms", []) if p.geom_type in ("Polygon", "MultiPolygon")]
+    if not parts:
+        return None
+    from shapely.ops import unary_union
+    return unary_union(parts)
+
+
 class FloodIndex:
     """Polygon index for point-in-polygon at county scale.
 
@@ -159,10 +179,10 @@ class FloodIndex:
             try:
                 g = Polygon(shell, [r for r in rings[1:] if len(r) >= 4])
                 if not g.is_valid:
-                    g = g.buffer(0)
+                    g = _valid(g)
             except Exception:
                 continue
-            if not g.is_empty:
+            if g is not None and not g.is_empty:
                 geoms.append(g)
         self.geoms = geoms
         # ONE prepared union, tested with contains_xy. Measured on Bell's 1,912
@@ -172,7 +192,14 @@ class FloodIndex:
         self.union = None
         if geoms:
             from shapely.ops import unary_union
-            u = unary_union(geoms)
+            try:
+                u = unary_union(geoms)
+            except Exception:
+                # NFHL ships the odd ring set whose hole is not inside its
+                # shell (Shelby County), and a union of one bad polygon
+                # throws for the whole county; repair every polygon first
+                # and union the ones that survive.
+                u = unary_union([x for x in (_valid(g) for g in geoms) if x is not None and not x.is_empty])
             if not u.is_empty:
                 shapely.prepare(u)
                 self.union = u

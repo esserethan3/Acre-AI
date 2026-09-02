@@ -2965,6 +2965,17 @@ _nr = _nt.nearest_many([-97.985, -97.90], [30.005, 30.005], 1000.0)
 check(_nr[0] is not None and 400 < _nr[0][0] < 600 and _nr[0][1]["NAME"] == "Park" and _nr[1] is None,
       "the park next door is a boundary distance within the cutoff; nothing past it")
 
+# A ring set whose hole lies outside its shell (NFHL, Shelby County) must
+# not throw for the whole county: the polygon is repaired and the rest of
+# the county still answers.
+print("flood index valid")
+_tb2 = _mod("terrain_bulk")
+_badrings = [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], [[5, 5], [5.5, 5], [5.5, 5.5], [5, 5.5], [5, 5]]]   # "hole" outside the shell
+_good = [[[2, 2], [3, 2], [3, 3], [2, 3], [2, 2]]]
+_fi = _tb2.FloodIndex([_badrings, _good])
+check(_fi.union is not None and bool(_fi.inside_many([2.5], [2.5])[0]) and not bool(_fi.inside_many([9], [9])[0]),
+      "the county's index builds and answers with a broken ring set among the polygons")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

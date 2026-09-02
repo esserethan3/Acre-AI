@@ -19,9 +19,18 @@ cd "$(dirname "$0")/../.."
 BULK=platform/bulk; ETL=platform/etl
 tests=1; [ "${1:-}" = "--no-tests" ] && tests=0
 
-echo "== 1. retry failed passes"
+echo "== 1. run what the ledger lacks — retries and the passes added since the chain started"
+date -u +%H:%M
 python3 $BULK/intake_chain.py --status | head -19
 python3 $BULK/intake_chain.py --workers 3
+# One more round for the outages: FEMA and TWDB drop for minutes at a time,
+# and a pass that failed on a 504 an hour ago usually passes now. Once — a
+# service that is down for the day stays FAILED in the ledger, on purpose.
+if python3 $BULK/intake_chain.py --status | grep -q "FAILED"; then
+  echo "   failed passes remain — second round in 10 minutes"; sleep 600
+  python3 $BULK/intake_chain.py --workers 3
+fi
+date -u +%H:%M
 
 echo "== 2. soil caches without slope/drainage"
 python3 - <<'EOF'

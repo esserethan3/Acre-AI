@@ -23493,6 +23493,107 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# RED RIVER COUNTY (FIPS 48387) — state floor from the 2021 OSSF order (its
+# one stricter rule: every OSSF permitted regardless of lot size).
+# ---------------------------------------------------------------------------
+- fips: "48387"
+  name: Red River
+  trerc_region: 4
+  primary_aquifers: ["Trinity"]   # 6,672 of 11,471 parcels; no GCD
+  etj_cities: [Annona, Avery, Bogata, Clarksville, Detroit]
+
+  # Red River County On-Site Sewage Facility Order (TCEQ draft-approval
+  # letter 2021-06-24, Authorized Agent ID AR 620258; order text on the
+  # 2013 TCEQ model, adopted 2021 — signature day illegible; 8-page scan
+  # OCR'd at 130 dpi); 2025 Red River County Septic Permit Application.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.red-river.tx.us/upload/page/11726/Permits/2021%20Red%20River%20County%20OSS%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the county's
+            own OSSF order. Section 10 (Amendments): "The County of Red
+            River wishing to adopt more stringent Rules for its OSSF Order
+            understands that the more stringent local Rule shall take
+            precedence over the corresponding TCEQ requirement. Listed
+            below are the more stringent Rules adopted by Red River County,
+            Texas: (A) All On-Site Sewage Facilities shall be permitted
+            regardless of lot size." One item, and it is not a lot area.
+            Section 8 adopts 30 TAC ch. 285 and Section 9 incorporates its
+            amendments. TCEQ's letter of 2021-06-24 to Judge L.D. Williamson
+            found "the enclosed draft order meets the States minimum
+            requirements" and set out the adoption steps; OARS lists "RED
+            RIVER COUNTY AUTHORIZED AGENT entire County."
+
+            The county's Permits page carries the order, the 2025 septic
+            application, overweight-vehicle and culvert permits and no
+            subdivision regulations; the Commissioners Court page posts
+            procedures and a participation form. No ch. 232 order was
+            found and that gap is recorded below.
+
+            Gross: no net or usable term in the order.
+
+            Archived: sources/red-river/ossf-order-tceq-draft-approval-2021-06-24-scan.pdf
+            sha256 02a20a3a80f2adac40ce02f74e38e3ddb2ffc0af1609e557e8e83f88913a7966
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.red-river.tx.us/upload/page/11726/Permits/2025%20Red%20River%20County%20Septic%20Permit%20Application.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives; the 2025 application asks for "Lot Size: ___ or
+            Acreage:" and the water source and sets no floor.
+
+            Archived: sources/red-river/septic-permit-application-2025.pdf
+            sha256 fe743ddc656709c5aa1ed4e4031e3fb594837b1d05871f70f9c6009645bfce62
+
+  platting:
+    regulations_url: "https://www.co.red-river.tx.us/page/redriver.Permits"
+    document_title: "Red River County On-Site Sewage Facility Order (2021; TCEQ letter 2021-06-24); Red River County Septic Permit Application (2025)"
+    authority_statute: "Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, 285.10; Tex. Loc. Gov't Code ch. 232 (no county order found)"
+    notes:
+      - >
+        A MODEL ORDER WITH ONE ADDITION. The order is TCEQ's REV 09/13
+        template — conflicts, chapter 366, area of jurisdiction, rules
+        adopted, incorporation by reference, amendments, duties and powers
+        (a TCEQ-certified Designated Representative), fees ($10 to the
+        Water Resources Management Account), appeals to the Commissioners
+        Court, enforcement plan, relinquishment — with the single stricter
+        rule that every OSSF is permitted "regardless of lot size", which
+        removes the ten-acre permit exemption.
+      - >
+        No groundwater district covers the county (parcel.gcd NONE on all
+        11,471 parcels). No subdivision regulations are posted; if a ch.
+        232 order exists it is the one instrument that could carry a lot
+        figure above the state pair.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "No ch. 232 subdivision order found on the county site; the OSSF order fixes the septic side at the state pair"
+      - "Order adoption day illegible on the scan (TCEQ draft approval 2021-06-24; the order carries a 2021 signature line)"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

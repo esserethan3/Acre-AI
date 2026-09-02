@@ -47,7 +47,7 @@ def pull_zone(bbox: tuple, where: str) -> list:
             "inSR": "4326", "spatialRel": "esriSpatialRelIntersects", "where": where,
             "outFields": "OBJECTID", "orderByFields": "OBJECTID", "returnGeometry": "true",
             "outSR": "4326", "maxAllowableOffset": "0.00005", "geometryPrecision": "6", "f": "json",
-            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90)
+            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90, retries=6)
         feats = (d or {}).get("features")
         if feats is None:
             raise SystemExit(f"FEMA NFHL unreachable at offset {offset} ({where}) — aborting "

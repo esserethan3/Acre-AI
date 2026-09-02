@@ -76,7 +76,7 @@ def pull_sfha(bbox: tuple, verbose: bool = True) -> list:
             # Same generalisation the per-parcel connector asks for, so the two
             # test against identical geometry rather than merely similar shapes.
             "maxAllowableOffset": "0.00005", "geometryPrecision": "6", "f": "json",
-            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90)
+            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90, retries=6)
         feats = (d or {}).get("features")
         if feats is None:
             raise SystemExit(f"FEMA NFHL unreachable at offset {offset} — aborting "
@@ -121,7 +121,7 @@ def pull_panels(bbox: tuple) -> list:
             "outFields": "OBJECTID", "orderByFields": "OBJECTID",
             "returnGeometry": "true", "outSR": "4326",
             "maxAllowableOffset": "0.0005", "geometryPrecision": "5", "f": "json",
-            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90)
+            "resultOffset": offset, "resultRecordCount": PAGE}, timeout=90, retries=6)
         feats = (d or {}).get("features")
         if feats is None:
             raise SystemExit(f"FEMA FIRM panels unreachable at offset {offset} — "

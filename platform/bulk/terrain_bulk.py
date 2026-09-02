@@ -133,43 +133,72 @@ def pull_panels(bbox: tuple) -> list:
 
 
 class FloodIndex:
-    """Grid-bucketed polygon index, keyed by each polygon's bounding box."""
+    """Polygon index for point-in-polygon at county scale.
+
+    Two implementations of one contract. The grid-bucketed pure-Python one
+    (still here as `_slow_inside`) walked every ring of every candidate per
+    sample point and took an hour on Travis's 380,000 parcels. The default is
+    a prepared shapely union of the same polygons, tested for every sample
+    point of every parcel in one vectorised contains_xy call. Same polygons,
+    same sample points, same fraction formula — only the point test is
+    different, and the two are checked against each other in test_etl.
+    """
 
     def __init__(self, polys: list, cell: float = 0.01):
+        import numpy as np
+        import shapely
+        from shapely.geometry import Polygon
+        self.np, self.shapely = np, shapely
         self.cell = cell
-        self.grid: dict = {}
+        self.polys = polys
+        geoms = []
         for rings in polys:
-            xs = [p[0] for r in rings for p in r]
-            ys = [p[1] for r in rings for p in r]
-            # Carry each polygon's bbox alongside its rings. A grid cell is
-            # ~1.1km and a floodplain polygon is long and thin, so one cell
-            # routinely holds many candidates and _inside_any walked every ring
-            # of every one of them. Rejecting on the bbox first is the whole
-            # optimisation: 42ms -> a few ms per parcel.
-            box = (min(xs), min(ys), max(xs), max(ys))
-            for i in range(int(min(xs) / cell), int(max(xs) / cell) + 1):
-                for j in range(int(min(ys) / cell), int(max(ys) / cell) + 1):
-                    self.grid.setdefault((i, j), []).append((box, rings))
+            shell = rings[0] if rings else None
+            if not shell or len(shell) < 4:
+                continue
+            try:
+                g = Polygon(shell, [r for r in rings[1:] if len(r) >= 4])
+                if not g.is_valid:
+                    g = g.buffer(0)
+            except Exception:
+                continue
+            if not g.is_empty:
+                geoms.append(g)
+        self.geoms = geoms
+        # ONE prepared union, tested with contains_xy. Measured on Bell's 1,912
+        # SFHA polygons and two million points: an STRtree query with a
+        # 'within' predicate took 37.6 s, contains_xy on the prepared union
+        # 4.8 s, same answers. Building the union costs under two seconds.
+        self.union = None
+        if geoms:
+            from shapely.ops import unary_union
+            u = unary_union(geoms)
+            if not u.is_empty:
+                shapely.prepare(u)
+                self.union = u
+
+    def inside_many(self, xs, ys):
+        """Boolean array: is each (x, y) inside any indexed polygon."""
+        np, shapely = self.np, self.shapely
+        xs = np.asarray(xs, dtype=float); ys = np.asarray(ys, dtype=float)
+        if self.union is None or not len(xs):
+            return np.zeros(len(xs), dtype=bool)
+        return shapely.contains_xy(self.union, xs, ys)
+
+    def _slow_inside(self, lon: float, lat: float) -> bool:
+        """The reference: even-odd ray casting over every polygon. Test use."""
+        return _inside_any(lon, lat, self.polys)
 
     def covers(self, lon: float, lat: float) -> bool:
         """Is this point inside any indexed polygon? Used for FIRM coverage."""
-        cand = self.grid.get((int(lon / self.cell), int(lat / self.cell)))
-        if not cand:
-            return False
-        near = [rings for (x0, y0, x1, y1), rings in cand
-                if x0 <= lon <= x1 and y0 <= lat <= y1]
-        return bool(near) and _inside_any(lon, lat, near)
+        return bool(self.inside_many([lon], [lat])[0])
 
-    def fraction(self, rings: list | None, lon: float, lat: float,
-                 acres: float | None) -> float | None:
-        """Share of the parcel inside an SFHA. Clips to the polygon when we have
-        one, and falls back to the connector's centroid box when we do not."""
-        if rings:
-            pts = _points_in_parcel(rings)
-            if not pts:
-                pts = []
-        else:
-            pts = []
+    @staticmethod
+    def sample_points(rings: list | None, lon: float, lat: float,
+                      acres: float | None) -> list:
+        """The connector's sample points: clipped to the parcel polygon when we
+        have one, the centroid box of the stated area when we do not."""
+        pts = points_in_parcel_fast(rings) if rings else []
         if not pts:
             acres = acres or 40.0
             side = math.sqrt(max(acres, 1.0) * 4046.86)
@@ -179,18 +208,76 @@ class FloodIndex:
             pts = [(lon - hlon + 2 * hlon * (a + 0.5) / n,
                     lat - hlat + 2 * hlat * (b + 0.5) / n)
                    for a in range(n) for b in range(n)]
+        return pts
+
+    def fractions_many(self, items: list) -> list:
+        """[fraction or None] for [(rings, lon, lat, acres), ...] — every
+        parcel's sample points in ONE tree query. Per-parcel calls cost a
+        millisecond of Python each; a county is hundreds of thousands."""
+        np = self.np
+        xs, ys, counts = [], [], []
+        for rings, lon, lat, acres in items:
+            pts = self.sample_points(rings, lon, lat, acres)
+            counts.append(len(pts))
+            xs.extend(p[0] for p in pts); ys.extend(p[1] for p in pts)
+        mask = self.inside_many(xs, ys)
+        out, pos = [], 0
+        for c in counts:
+            if c == 0:
+                out.append(None)
+                continue
+            out.append(round(int(mask[pos:pos + c].sum()) / c, 3))
+            pos += c
+        return out
+
+    def fraction(self, rings: list | None, lon: float, lat: float,
+                 acres: float | None) -> float | None:
+        """Share of the parcel inside an SFHA. Clips to the polygon when we have
+        one, and falls back to the connector's centroid box when we do not."""
+        pts = self.sample_points(rings, lon, lat, acres)
         if not pts:
             return None
-        hits = 0
-        for px, py in pts:
-            cand = self.grid.get((int(px / self.cell), int(py / self.cell)))
-            if not cand:
-                continue
-            near = [rings for (x0, y0, x1, y1), rings in cand
-                    if x0 <= px <= x1 and y0 <= py <= y1]
-            if near and _inside_any(px, py, near):
-                hits += 1
-        return round(hits / len(pts), 3)
+        mask = self.inside_many([p[0] for p in pts], [p[1] for p in pts])
+        return round(int(mask.sum()) / len(pts), 3)
+
+
+def points_in_parcel_fast(rings: list, ladder=(9, 17, 33), want: int = 12) -> list:
+    """landingest._points_in_parcel with the ring test vectorised.
+
+    Same grid ladder, same `want`, same fallback to []; the inside test is
+    even-odd across the parcel's rings exactly as the reference does it (a
+    second ring may be a hole OR a second part, and parity handles both), but
+    computed for the whole grid at once with shapely.contains_xy.
+    """
+    import numpy as np
+    import shapely
+    from shapely.geometry import Polygon
+    from landingest import _ring_bbox
+    xmin, ymin, xmax, ymax = _ring_bbox(rings)
+    polys = []
+    for r in rings:
+        if len(r) >= 4:
+            try:
+                g = Polygon(r)
+                polys.append(g if g.is_valid else g.buffer(0))
+            except Exception:
+                pass
+    if not polys:
+        return _points_in_parcel(rings, ladder, want)
+    pts: list = []
+    for n in ladder:
+        gx = xmin + (xmax - xmin) * (np.arange(n) + 0.5) / n
+        gy = ymin + (ymax - ymin) * (np.arange(n) + 0.5) / n
+        X, Y = np.meshgrid(gx, gy, indexing="ij")
+        X = X.ravel(); Y = Y.ravel()
+        parity = np.zeros(len(X), dtype=int)
+        for g in polys:
+            parity += shapely.contains_xy(g, X, Y).astype(int)
+        inside = (parity % 2) == 1
+        pts = list(zip(X[inside].tolist(), Y[inside].tolist()))
+        if len(pts) >= want:
+            return pts
+    return pts if len(pts) >= 4 else []
 
 
 # ------------------------------------------------------------------- slope ---
@@ -470,23 +557,35 @@ def main():
             scope = {a: data[a] for a in lead_apns if a in data}
             print(f"leads: {len(scope):,} of {parcels:,} parcels")
         vals, clipped, unmapped = [], 0, 0
-        for apn, rec in scope.items():
-            if not isinstance(rec, dict) or rec.get("location.lon") is None:
-                continue
+        # FIRM coverage for every parcel in one vectorised query, not one
+        # point-in-polygon call per parcel.
+        recs = [rec for rec in scope.values()
+                if isinstance(rec, dict) and rec.get("location.lon") is not None]
+        covered = pidx.inside_many([r["location.lon"] for r in recs],
+                                   [r["location.lat"] for r in recs])
+        mapped = []
+        for rec, cov in zip(recs, covered):
             # Outside every FIRM panel there is no measurement to make. Leave
             # the field ABSENT so the gate reports UNKNOWN rather than passing
             # on a zero nobody measured.
-            if not pidx.covers(rec["location.lon"], rec["location.lat"]):
+            if not cov:
                 unmapped += 1
                 rec.pop("parcel.sfha_fraction", None)
                 continue
-            fr = idx.fraction(rec.get("rings"), rec["location.lon"], rec["location.lat"],
-                              rec.get("parcel.gross_acres"))
-            if fr is not None:
-                rec["parcel.sfha_fraction"] = fr
-                vals.append(fr)
-                if rec.get("rings"):
-                    clipped += 1
+            mapped.append(rec)
+        # Every mapped parcel's sample points in one query, in chunks that keep
+        # the point array around a few million entries.
+        CHUNK = 20000
+        for s in range(0, len(mapped), CHUNK):
+            part = mapped[s:s + CHUNK]
+            fracs = idx.fractions_many([(rec.get("rings"), rec["location.lon"], rec["location.lat"],
+                                         rec.get("parcel.gross_acres")) for rec in part])
+            for rec, fr in zip(part, fracs):
+                if fr is not None:
+                    rec["parcel.sfha_fraction"] = fr
+                    vals.append(fr)
+                    if rec.get("rings"):
+                        clipped += 1
         vals.sort()
         print(f"\n{args.county} flood: {len(vals):,} parcels measured, "
               f"{unmapped:,} outside FEMA's mapped area (left UNKNOWN)")

@@ -21274,6 +21274,143 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# DEWITT COUNTY (FIPS 48123) — state floor, verified from the 2008 OSSF order
+# ("does not wish to adopt more stringent rules") and the 2021 regulations.
+# Administered by Victoria County Public Health; Pecan Valley GCD.
+# ---------------------------------------------------------------------------
+- fips: "48123"
+  name: DeWitt
+  trerc_region: 26
+  primary_aquifers: ["Gulf Coast"]   # Carrizo on 165 of 20,750 parcels
+  etj_cities: [Cuero, Nordheim, Yoakum, Yorktown]
+
+  # Subdivision and Manufactured Home Rental Community Regulations for DeWitt
+  # County, Texas, effective 2021-02-08 (with the signed approving order);
+  # Order Adopting Rules of DeWitt County, Texas, On-Site Sewage Facilities,
+  # adopted 2008-10-08, TCEQ Executive Director order 2008-11-25 (OSSF ID
+  # 620065; 10-page scan OCR'd at 150 dpi); Victoria County Public Health
+  # Department OSSF Application Packet rev. 2022-11-29 (Cuero-DeWitt County
+  # Health Department cover).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.dewitt.tx.us/upload/page/1604/docs/Order_Adopting_Rules_of_DeWitt_Countyx_Texas_On-Site_Sewage_Facilities%5B1%5D.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the vet is the
+            county's own OSSF order saying so. Section 10 (Amendments): "The
+            County of DeWitt, Texas does not wish to adopt more stringent
+            rules than the Texas Commission on Environmental Quality Rules
+            for its 'On-Site Sewage Facilities' Order." Section 8 adopts
+            "Administrative Rules 30 TAC 285.1–285.91" outright and Section 9
+            incorporates every future amendment. TCEQ's findings of fact fix
+            the dates — notice published 2008-10-03, public meeting and
+            adoption 2008-10-08, Executive Director order issued 2008-11-25
+            — and the TCEQ register (OARS) lists "DEWITT COUNTY AUTHORIZED
+            AGENT entire County (administered by Victoria County)."
+
+            The 2021 Subdivision and MHRC Regulations were read in full for
+            a county acre and carry none: §4.1's only lot term is frontage
+            ("The minimum lot frontage required for lots located on county
+            or other public roads is 100 feet unless otherwise required by
+            state or federal law"), and the Water/Sewer/OSSF Disclosures
+            (§4.1(G)) send every plat to "the applicable requirements of the
+            (i) minimum state standards for the proposed facilities, (ii)
+            County's water, drainage, sewer, septic, and/or OSSF regulations,
+            ... (iv) Victoria County Public Health Department's water,
+            drainage, sewer, and/or septic regulations, said entity being the
+            representative for the County regarding these issues, and (v)
+            Pecan Valley Groundwater Conservation District's regulations for
+            water wells." The administering agency's packet (Victoria County
+            PHD, rev. 2022-11-29, p. 35) restates the state figure for
+            subdivisions: "If the subdivision/development will have
+            individual water wells and waste disposal via OSSFs, the minimum
+            lot size is 1 acre if each lot will be owned individually."
+
+            Gross: neither the order nor the regulations carry a net,
+            usable or exclusive-of-easements term.
+
+            Archived: sources/dewitt/ossf-order-adopted-2008-10-08-tceq-2008-11-25-scan.pdf
+            sha256 7123d4d77595334d97e20d8c377660fff936e338711e1df3a219d4a7e4810cab
+            sources/dewitt/subdivision-and-mhrc-regulations-effective-2021-02-08-with-order.pdf
+            sha256 7bc818022da4ade032ab47c37958755b5a17951dee1febf6905302bb48fb7fe7
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.co.dewitt.tx.us/upload/page/1604/OSSF%20Application%20Package%20Fillable-2022.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives; the Victoria County PHD packet (p. 35): "If the
+            subdivision/development will have a public water supply and
+            waste disposal via OSSFs, the minimum lot size is ½ acre if each
+            lot will be owned individually." The packet also requires a plat
+            of the property with the OSSF location "for property 2 acres or
+            less" and the subdivision plat note that no home may be occupied
+            until connected to an approved system.
+
+            Archived: sources/dewitt/victoria-county-phd-ossf-application-packet-rev-2022-11-29.pdf
+            sha256 dad98b301345643da1ad5940a684eab62e8ba91f5ec283d3e8d21afea88f1f2f
+
+  platting:
+    regulations_url: "https://www.co.dewitt.tx.us/page/dewitt.Development%20Court%20Orders"
+    document_title: "Subdivision and Manufactured Home Rental Community Regulations for DeWitt County, Texas (effective 2021-02-08); Order Adopting Rules of DeWitt County, Texas, On-Site Sewage Facilities (adopted 2008-10-08, TCEQ 2008-11-25); Victoria County Public Health Department OSSF Application Packet (rev. 2022-11-29)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and E, 232.0015, 232.010, 232.101, 232.103, 232.107; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        THE ALLISON, BASS & MAGEE TEMPLATE, EXCEPTIONS ADOPTED WHOLESALE.
+        §4.2(A): "The plat exceptions (or exemptions) described in
+        §232.0015 of the Texas Local Government Code are adopted and
+        approved for use and application in the Regulations" — no local
+        narrowing, so the agricultural, family (four or fewer parts within
+        the third degree), all-lots-over-ten-acres, veterans, state, and
+        partition exceptions run at their statutory width. §4.2(B) allows a
+        metes-and-bounds conveyance out of a platted lot under §232.010
+        only with a variance. Every plat carries the groundwater
+        sufficiency disclosure and, where wells or OSSF are proposed,
+        suitability reports, calculations and percolation results (§4.1(G)).
+      - >
+        FRONTAGE IS THE ONLY DIMENSION. 100 feet on county or other public
+        roads (§4.1(2)(b), under 232.101–232.107), with curve standards by
+        reference; driveways onto county or state roads need county
+        approval. Manufactured home rental communities are regulated in the
+        same instrument (Ch. 232 subch. E), with their own variance track.
+      - >
+        TWO OVERLAYS, ONE UNREAD. Victoria County Public Health Department
+        administers OSSF permitting for the county under the 2008 order
+        (fees set by the Commissioners Court "from time to time"; appeals to
+        the Court, §13). Pecan Valley Groundwater Conservation District
+        covers 20,658 of 20,750 parcels and is named in every plat
+        disclosure; its rules could not be fetched from here
+        (pecanvalleygcd.org returns a proxy 502), so a district tract-size
+        condition on the exempt domestic well is the open item on the well
+        row.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "Pecan Valley GCD rules unread (site rejected by the proxy); a tract-size or spacing condition on the exempt domestic well would bind beneath the state acre on 99.6% of parcels"
+      - "The order's signature line OCRs as 2007; TCEQ's findings of fact (adoption 2008-10-08, order 2008-11-25) are taken as controlling"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

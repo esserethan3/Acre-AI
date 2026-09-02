@@ -32,9 +32,11 @@ if python3 $BULK/intake_chain.py --status | grep -q "FAILED"; then
 fi
 date -u +%H:%M
 
-echo "== 2. soil caches without slope/drainage/farmland"
+echo "== 2. soil caches without the current rating fields (slope, drainage, farmland, dwellings)"
 python3 - <<'EOF'
-import json, os
+import json, os, sys
+sys.path.insert(0, "platform/bulk")
+from soil_bulk import RATING_FIELDS
 L = "cad_local/.intake_done.json"
 led = json.load(open(L)); stale = []
 for c, d in led.items():
@@ -44,7 +46,7 @@ for c, d in led.items():
             r = json.load(open(p))["ratings"]; n = len(next(iter(r.values()))) if r else 0
         except Exception:
             n = 0
-        if n != 7:
+        if n != RATING_FIELDS:
             stale.append(c); d.pop("soil", None)
             if os.path.exists(p): os.remove(p)
 if stale:

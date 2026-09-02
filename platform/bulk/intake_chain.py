@@ -48,7 +48,7 @@ value lands early, network-heavy last:
     wells     TWDB drillers' reports — supply-well count, median depth, on-site
               well — the only thing that makes the water sub-score vary
               parcel to parcel (twdb_wells_bulk, previously leads-only)
-    soil      USDA Soil Data Access polygons and ratings
+    soil      USDA Soil Data Access polygons and ratings (septic, hydrologic group, slope, farmland, dwellings)
     floodzones FEMA floodway, 0.2% and velocity-zone shares (floodzones_bulk), after flood
     geology   Geologic Atlas of Texas rock unit, lithology, faults (TxGIO, per county)
     pipelines RRC pipelines and disposal wells — nearest line, nearest GAS line

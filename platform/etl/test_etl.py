@@ -2930,8 +2930,8 @@ check(_ss.score_buildable({"parcel.floodway_fraction": 0.3}).value is not None
       "a floodway share alone is a measurement; nothing is nothing")
 
 print("farmland class")
-check(_sb.RATING_FIELDS == 7 and "m.farmlndcl" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "soil_bulk.py")).read(),
-      "the soil ratings query carries USDA's farmland class as the seventh field")
+check(_sb.RATING_FIELDS >= 7 and "m.farmlndcl" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "soil_bulk.py")).read(),
+      "the soil ratings query carries USDA's farmland class among its fields")
 check("USDA prime farmland" in _sl.soil_line({"parcel.soil_unit": "Houston Black clay", "parcel.farmland_class": "Prime farmland"})
       and "USDA" not in _sl.soil_line({"parcel.soil_unit": "Brackett-Rock outcrop complex"}),
       "the soil row names prime farmland and says nothing where the unit is not")
@@ -3328,6 +3328,25 @@ check(_sl.floodzones_line({"parcel.tract_geoid": "48201311000"}).startswith("NFI
       and _sl.floodzones_line({}) is None and "parcel.tract_geoid" in _sl.SITE_FIELDS,
       "with no flood zones pass the row is the claims alone; the tract travels with the site document")
 _sl._NFIP = None
+
+print()
+print("dwellings on slab")
+_sb2 = _mod("soil_bulk")
+check(_sb2.RATING_FIELDS == 9 and "RATING_FIELDS" in open(_os3.path.join(BULK, "post_chain.sh")).read(),
+      "the ratings tuple carries the dwelling rating and limitation, and post_chain re-queues by the same count")
+_sd = _sl.soil_line({"parcel.soil_unit": "Houston Black clay, 1 to 3 percent slopes", "parcel.septic_suitability": "Very limited",
+                     "parcel.hydrologic_group": "D", "parcel.dwelling_suitability": "Very limited", "parcel.dwelling_limitation": "Shrink-swell"})
+check("dwellings on slab: Very limited (shrink-swell)" in _sd, "the soil row says what a slab meets: " + _sd)
+check("dwellings" not in _sl.soil_line({"parcel.soil_unit": "Brackett-Rock outcrop complex", "parcel.septic_suitability": "Very limited"}),
+      "no dwelling rating, no clause")
+_bd = {"parcel.sfha_fraction": 0.0, "parcel.avg_slope_pct": 1.0}
+_bd0 = _is.score_buildable(_bd); _bd1 = _is.score_buildable({**_bd, "parcel.dwelling_suitability": "Very limited", "parcel.dwelling_limitation": "Shrink-swell"})
+_bd2 = _is.score_buildable({**_bd, "parcel.dwelling_suitability": "Somewhat limited", "parcel.dwelling_limitation": "Depth to soft bedrock"})
+_bd3 = _is.score_buildable({**_bd, "parcel.dwelling_suitability": "Not limited"})
+check(_bd1.value == _bd0.value - 8 and _bd2.value == _bd0.value - 3 and _bd3.value == _bd0.value
+      and any("shrink-swell" in x and "foundation designed to the soil" in x for x in _bd1.penalties),
+      "a very limited dwelling rating costs buildable eight and names the limitation; somewhat limited three; not limited nothing")
+check(all(k in _sl.SITE_FIELDS for k in ("parcel.dwelling_suitability", "parcel.dwelling_limitation")), "the dwelling fields travel with the site document")
 
 print()
 if _fails:

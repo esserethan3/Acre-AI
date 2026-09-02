@@ -25,7 +25,7 @@ LABEL = {"highway": "state highway / interstate / freeway exit distance", "roads
          "projects": "funded TxDOT project", "growth": "county growth, tract jobs",
          "facilities": "rail, airport, military", "services": "hospital, fire station, school, cemetery, dam, wind, solar, quakes", "environment": "TCEQ registries",
          "wells": "TWDB drillers' reports", "grid": "transmission and substations",
-         "soil": "SSURGO map unit, septic, slope", "geology": "Geologic Atlas formation, lithology, faults",
+         "soil": "SSURGO map unit, septic, slope, dwellings", "geology": "Geologic Atlas formation, lithology, faults",
          "pipelines": "RRC pipelines, gas line, disposal wells",
          "streams": "NHD nearest reach, perennial water, pond or lake",
          "wetlands": "NWI nearest vegetated wetland",

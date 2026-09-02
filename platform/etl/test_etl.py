@@ -120,6 +120,44 @@ _flat = s2d.score_row(SPEC, row_from_rec("Comal", "S-3",
                       "develop_and_sell_lots")
 check(_steep["physical"] < _flat["physical"], "steeper ground scores lower on physical")
 
+# ---- the vectorised flood index agrees with the pure-Python reference -------
+# terrain_bulk's FloodIndex moved from grid-bucketed ray casting to a shapely
+# STRtree; the sample points and the fraction formula are unchanged, so the
+# only thing that can differ is the point test. Pin it on polygons with a
+# hole, a thin sliver, and points on both sides of every edge.
+print("flood index: vectorised == reference")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "bulk")))
+import terrain_bulk as _tbx                                             # noqa: E402
+import random as _rnd
+_rnd.seed(7)
+_sq = [[[-98.5, 30.2], [-98.4, 30.2], [-98.4, 30.3], [-98.5, 30.3], [-98.5, 30.2]],
+       [[-98.47, 30.23], [-98.43, 30.23], [-98.43, 30.27], [-98.47, 30.27], [-98.47, 30.23]]]   # with a hole
+_sliver = [[[-98.30, 30.10], [-98.10, 30.10], [-98.10, 30.101], [-98.30, 30.101], [-98.30, 30.10]]]
+_fi = _tbx.FloodIndex([_sq, _sliver])
+_probe = [(-98.5 + _rnd.random() * 0.45, 30.05 + _rnd.random() * 0.3) for _ in range(400)]
+_probe += [(-98.45, 30.25), (-98.42, 30.22), (-98.2, 30.1005), (-98.2, 30.102), (-98.6, 30.25)]
+_fast = _tbx.FloodIndex.inside_many(_fi, [p[0] for p in _probe], [p[1] for p in _probe])
+_slow = [_fi._slow_inside(x, y) for x, y in _probe]
+_dis = sum(1 for a, b in zip(_fast, _slow) if bool(a) != b)
+check(_dis == 0, f"prepared-union point test agrees with even-odd ray casting on {len(_probe)} points "
+                 f"(hole, sliver, edges; {_dis} disagree)")
+check(_fi.covers(-98.45, 30.25) is False and _fi.covers(-98.42, 30.22) is True,
+      "a point in the hole is outside, a point in the ring is inside")
+_par = [[[-98.46, 30.24], [-98.44, 30.24], [-98.44, 30.26], [-98.46, 30.26], [-98.46, 30.24]]]   # inside the hole
+_pf = _tbx.points_in_parcel_fast(_par)
+from landingest import _points_in_parcel as _pip_ref
+check(sorted(_pf) == sorted(_pip_ref(_par)),
+      "the vectorised parcel sampler returns exactly the reference sampler's points")
+_ring_par = [[[-98.49, 30.21], [-98.48, 30.21], [-98.48, 30.22], [-98.49, 30.22], [-98.49, 30.21]]]
+check(_fi.fraction(_par, -98.45, 30.25, 40.0) == 0.0
+      and _fi.fraction(_ring_par, -98.485, 30.215, 2.0) == 1.0,
+      "a parcel inside the hole reads 0% SFHA, one inside the ring reads 100%")
+_many = _fi.fractions_many([(_par, -98.45, 30.25, 40.0), (_ring_par, -98.485, 30.215, 2.0),
+                            (None, -98.485, 30.215, 2.0), (None, -98.45, 30.25, 1.0)])
+check(_many == [0.0, 1.0, 1.0, 0.0]
+      and _many[2] == _fi.fraction(None, -98.485, 30.215, 2.0),
+      "the batched fractions equal the one-at-a-time ones, with and without rings")
+
 # ---- 3DEP multipoint sampling: the service answers out of order -------------
 # The elevation service returns samples sorted by VALUE, not in request order,
 # and identifies each one only by `locationId`. Reading the array positionally

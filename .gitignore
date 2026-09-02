@@ -15,5 +15,10 @@ cad_local/*
 tea_ratings.json
 broadband_local.json
 
+# Public data, but 60 MB of it: 45 cities' zoning districts exploded to one
+# feature per part. Rebuilt in ~35 minutes by platform/bulk/build_zoning.py;
+# the .meta.json beside it (committed) records what was pulled and when.
+data/overlays/zoning.geojson
+
 # Outreach sheets — contain raw owner names/addresses from licensed sources
 contacts/

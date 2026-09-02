@@ -29,6 +29,8 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 from value_screen import (_unbuildable, band_of, band_label, PUBLIC_OWNER,   # noqa: E402
                           AG_ARTIFACT_VPA, ANY_ARTIFACT_VPA, RATIO_FLOOR,
                           MIN_COMPS)
+sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+from sitelines import LINES                                                 # noqa: E402
 
 
 def _load(county: str, suffix: str) -> dict:
@@ -73,6 +75,18 @@ def explain(county: str, apn: str) -> list[str]:
         flags.append(f"held {ten:.0f} yrs")
     if flags:
         out.append(f"  ownership      {', '.join(flags)}")
+
+    # The intake passes, in the same sentences the map uses (sitelines is the
+    # one renderer), so this report and the popup cannot disagree. A pass
+    # that has not run on this county leaves its line out — absence here is
+    # "unmeasured", never "none".
+    site = [(k, fn(rec)) for k, fn in LINES.items()]
+    site = [(k, v) for k, v in site if v]
+    if site:
+        out += ["", "THE SITE (intake passes)"]
+        out += [f"  {k:<14} {v}" for k, v in site]
+    else:
+        out += ["", "THE SITE", "  no intake pass has run on this county yet (bulk/intake_chain.py)"]
 
     # ---- stage 1: did it survive the pre-ranking filters? -----------------
     out += ["", "SCREEN"]

@@ -41,6 +41,21 @@ platform/
 │   │                         #  docs/texas-map.md)
 │   ├── smoke_app.py          # headless Chromium: does the map actually render?
 │   ├── explain_parcel.py     # why this parcel is a lead — or why it is not
+│   ├── intake_chain.py       # runs the twelve intake passes county by county,
+│   │                         #  three at a time, with a restartable ledger
+│   ├── ccn_bulk.py           # water + sewer CCN membership (build_ccn.py)
+│   ├── highway_bulk.py       # nearest state highway / interstate (TxDOT)
+│   ├── city_bulk.py          # city limits + statutory ETJ (build_cities.py)
+│   ├── zoning_bulk.py        # city zoning code + class (build_zoning.py, 45 cities)
+│   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)
+│   ├── projects_bulk.py      # nearest funded TxDOT project
+│   ├── growth_bulk.py        # county growth, tract jobs (Census PEP, LODES)
+│   ├── facilities_bulk.py    # rail, airports, military land (build_facilities.py)
+│   ├── environment_bulk.py   # TCEQ registries, outfalls, water rights (build_tceq.py)
+│   ├── twdb_wells_bulk.py    # supply-well evidence from drillers' reports
+│   ├── grid_bulk.py          # transmission kV/distance, substations (HIFLD)
+│   ├── soil_bulk.py          # SSURGO map unit, septic rating, slope (USDA SDA)
+│   ├── terrain_bulk.py       # FEMA flood share, 3DEP slope
 │   ├── tx_geom.py            # stdlib GeoJSON simplify/thin — no GDAL, no shapely
 │   └── test_tx_map.py        # offline tests for the above
 ├── scaffold/                 # Designed, not wired — deliberately NOT auto-run

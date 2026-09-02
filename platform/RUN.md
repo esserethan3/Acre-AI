@@ -88,16 +88,25 @@ popup says which, and what the other assumption would yield.
 
 ## The intake passes and the industrial product
 
-Seven bulk passes stamp site data onto every parcel in `cad_local`, and one
+Twelve bulk passes stamp site data onto every parcel in `cad_local`, and one
 driver runs them county by county, three counties at a time, with a ledger so
 it can be stopped and restarted:
 
 ```bash
 python3 platform/bulk/ccn_bulk.py --all             # water + sewer CCN (fast, local)
-python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, TxDOT projects,
-                                                    # growth, grid, SSURGO soil, FEMA flood
+# local layers the passes read (each pulled once from its public source):
+python3 platform/bulk/build_cities.py               # city limits
+python3 platform/bulk/build_facilities.py           # rail, airports, military land
+python3 platform/bulk/build_tceq.py                 # TCEQ registries, water rights
+python3 platform/bulk/build_zoning.py               # 45 cities' zoning districts
+python3 platform/bulk/build_schools.py              # school districts + TEA ratings
+python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, zoning, schools,
+                                                    # TxDOT projects, growth, rail/airport,
+                                                    # TCEQ environment, TWDB wells, grid,
+                                                    # SSURGO soil, FEMA flood
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures
 python3 platform/bulk/intake_chain.py --counties Wise --passes soil,flood   # one county
+python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   # every row, one parcel
 ```
 
 Product #4 scores those fields as an industrial site — freight, power,

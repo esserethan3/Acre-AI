@@ -1,0 +1,758 @@
+{
+ "source": "City zoning district layers published by each city on ArcGIS Online or its own ArcGIS Server; see cities",
+ "note": "Texas counties do not zone and no statewide layer exists. Dissolved per (city, code, description) and then exploded to one feature per part (so the point-in-polygon grid index prunes), simplified from each city's layer and simplified at 10 m. CLASS folds each city's code table into industrial / commercial / multifamily / residential / agricultural / planned / public / other and is a reading aid, not the ordinance: a PD permits what its ordinance says, and 'other' is not 'unzoned'. A city absent from this file is UNREAD, not unzoned; zoning_bulk says which.",
+ "cities": {
+  "Austin": {
+   "source_url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/Current_Zoning_gdb/FeatureServer/0",
+   "code_field": "BASE_ZONE",
+   "desc_field": "ZONE_NAME",
+   "polygons_pulled": 21913,
+   "districts": 47,
+   "classes": {
+    "residential": 12,
+    "commercial": 10,
+    "public": 2,
+    "multifamily": 10,
+    "planned": 3,
+    "industrial": 4,
+    "other": 5,
+    "agricultural": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Dallas": {
+   "source_url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Dallas_Zoning/FeatureServer/15",
+   "code_field": "ZONE_DIST",
+   "desc_field": "LONG_ZONE_DIST",
+   "polygons_pulled": 3825,
+   "districts": 1084,
+   "classes": {
+    "planned": 1012,
+    "residential": 7,
+    "agricultural": 1,
+    "multifamily": 13,
+    "commercial": 14,
+    "other": 34,
+    "industrial": 2,
+    "public": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "San Antonio": {
+   "source_url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/COSA_Zoning/FeatureServer/12",
+   "code_field": "Zoning",
+   "desc_field": "BaseDescription",
+   "polygons_pulled": 766904,
+   "districts": 265,
+   "classes": {
+    "other": 64,
+    "multifamily": 46,
+    "planned": 29,
+    "commercial": 78,
+    "residential": 24,
+    "industrial": 19,
+    "agricultural": 5
+   },
+   "retrieved": "2026-09-02"
+  },
+  "El Paso": {
+   "source_url": "https://gis.elpasotexas.gov/dev/rest/services/Planning/Zoning/FeatureServer/0",
+   "code_field": "ZONELABEL",
+   "desc_field": "LABEL",
+   "polygons_pulled": 7181,
+   "districts": 289,
+   "classes": {
+    "agricultural": 58,
+    "residential": 33,
+    "commercial": 66,
+    "other": 59,
+    "public": 22,
+    "multifamily": 35,
+    "industrial": 16
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Frisco": {
+   "source_url": "https://services6.arcgis.com/OGXLcOSnuy0GwFwi/arcgis/rest/services/FriscoZoning_ODH/FeatureServer/1",
+   "code_field": "ZONING",
+   "desc_field": null,
+   "polygons_pulled": 1297,
+   "districts": 70,
+   "classes": {
+    "multifamily": 7,
+    "agricultural": 1,
+    "residential": 27,
+    "other": 17,
+    "commercial": 16,
+    "industrial": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Killeen": {
+   "source_url": "https://services6.arcgis.com/1UWmeVkkResmC9lR/arcgis/rest/services/Killeen_Zoning/FeatureServer/0",
+   "code_field": "CODE",
+   "desc_field": null,
+   "polygons_pulled": 5214,
+   "districts": 35,
+   "classes": {
+    "commercial": 8,
+    "residential": 11,
+    "other": 9,
+    "multifamily": 2,
+    "agricultural": 2,
+    "industrial": 2,
+    "planned": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Lubbock": {
+   "source_url": "https://services2.arcgis.com/eYXun6c1pgy8Qpta/arcgis/rest/services/NewZoning_UDC/FeatureServer/0",
+   "code_field": "ZoningActual",
+   "desc_field": null,
+   "polygons_pulled": 3674,
+   "districts": 28,
+   "classes": {
+    "residential": 3,
+    "commercial": 12,
+    "multifamily": 1,
+    "industrial": 2,
+    "agricultural": 3,
+    "other": 7
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Laredo": {
+   "source_url": "https://services3.arcgis.com/h9QEFLHkUI1SIRs7/arcgis/rest/services/OL_Zoning_Districts/FeatureServer/164",
+   "code_field": "ZONE_CODE",
+   "desc_field": "Class",
+   "polygons_pulled": 3338,
+   "districts": 30,
+   "classes": {
+    "commercial": 11,
+    "residential": 12,
+    "industrial": 5,
+    "multifamily": 1,
+    "planned": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Pflugerville": {
+   "source_url": "https://maps.pflugervilletx.gov/arcgis/rest/services/Planning/Zoning_Districts/FeatureServer/0",
+   "code_field": "ZONING_DES",
+   "desc_field": null,
+   "polygons_pulled": 725,
+   "districts": 28,
+   "classes": {
+    "other": 28
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Leander": {
+   "source_url": "https://services1.arcgis.com/L0MLvN0Ay0iEjnCT/arcgis/rest/services/Leander_Current_Zoning/FeatureServer/3",
+   "code_field": "Descr",
+   "desc_field": null,
+   "polygons_pulled": 18587,
+   "districts": 171,
+   "classes": {
+    "other": 164,
+    "commercial": 3,
+    "planned": 3,
+    "multifamily": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Cedar Park": {
+   "source_url": "https://gis.cedarparktexas.gov/mapping/rest/services/VIEW/Zoning/FeatureServer/3",
+   "code_field": "ZoningAbbrev",
+   "desc_field": "ZoningDescription",
+   "polygons_pulled": 273,
+   "districts": 29,
+   "classes": {
+    "other": 2,
+    "residential": 3,
+    "multifamily": 1,
+    "commercial": 5,
+    "industrial": 3,
+    "public": 3,
+    "planned": 12
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Round Rock": {
+   "source_url": "https://maps.roundrocktexas.gov/arcgis/rest/services/Planning/Planning_Multi/MapServer/12",
+   "code_field": "BASE_ZONIN",
+   "desc_field": null,
+   "polygons_pulled": 856,
+   "districts": 27,
+   "classes": {
+    "commercial": 3,
+    "residential": 4,
+    "planned": 5,
+    "industrial": 3,
+    "multifamily": 4,
+    "public": 4,
+    "other": 4
+   },
+   "retrieved": "2026-09-02"
+  },
+  "San Marcos": {
+   "source_url": "https://smgis.sanmarcostx.gov/arcgis/rest/services/MPN/MyPermitNowFeatures/MapServer/6",
+   "code_field": "ZONECODE",
+   "desc_field": "ZONINGDISTRICT",
+   "polygons_pulled": 1001,
+   "districts": 40,
+   "classes": {
+    "other": 16,
+    "multifamily": 7,
+    "residential": 3,
+    "industrial": 2,
+    "commercial": 7,
+    "planned": 3,
+    "public": 1,
+    "agricultural": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Hutto": {
+   "source_url": "https://services.arcgis.com/YZhxlqU7ABWQBGTG/arcgis/rest/services/Hutto_Zoning_Districts/FeatureServer/0",
+   "code_field": "ZONING",
+   "desc_field": null,
+   "polygons_pulled": 38,
+   "districts": 14,
+   "classes": {
+    "other": 14
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Kyle": {
+   "source_url": "https://services5.arcgis.com/Zhdeglqfvv6JnrnU/arcgis/rest/services/Jurisdiction_and_Zoning_Finder/FeatureServer/4",
+   "code_field": "Z_Code",
+   "desc_field": "Description",
+   "polygons_pulled": 12414,
+   "districts": 41,
+   "classes": {
+    "residential": 9,
+    "commercial": 8,
+    "planned": 6,
+    "industrial": 6,
+    "agricultural": 2,
+    "multifamily": 5,
+    "other": 4,
+    "public": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Buda": {
+   "source_url": "https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Zoning_Buda_Clean_2022_08_08/FeatureServer/0",
+   "code_field": "Zoning_Cat",
+   "desc_field": "Zoning_Des",
+   "polygons_pulled": 97,
+   "districts": 21,
+   "classes": {
+    "commercial": 4,
+    "planned": 9,
+    "residential": 3,
+    "multifamily": 2,
+    "agricultural": 1,
+    "industrial": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Bastrop": {
+   "source_url": "https://services7.arcgis.com/qOeXJdBtGknaCJC4/arcgis/rest/services/PlaceTypesCharacterDistricts/FeatureServer/1",
+   "code_field": "PlaceTypeClass",
+   "desc_field": "PlaceType",
+   "polygons_pulled": 563,
+   "districts": 12,
+   "classes": {
+    "planned": 6,
+    "public": 1,
+    "other": 2,
+    "agricultural": 1,
+    "industrial": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Boerne": {
+   "source_url": "https://services1.arcgis.com/IdcmpjAKMhM2YdbF/arcgis/rest/services/Boerne_Zoning/FeatureServer/0",
+   "code_field": "Zoning",
+   "desc_field": null,
+   "polygons_pulled": 7410,
+   "districts": 22,
+   "classes": {
+    "residential": 6,
+    "commercial": 5,
+    "multifamily": 6,
+    "other": 2,
+    "public": 1,
+    "industrial": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Seguin": {
+   "source_url": "https://gis.seguintexas.gov/arcgis/rest/services/Data_Download/Zoning_Open_Data/FeatureServer/0",
+   "code_field": "zone",
+   "desc_field": null,
+   "polygons_pulled": 15212,
+   "districts": 21,
+   "classes": {
+    "agricultural": 1,
+    "residential": 3,
+    "industrial": 3,
+    "public": 1,
+    "commercial": 2,
+    "other": 6,
+    "multifamily": 4,
+    "planned": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Irving": {
+   "source_url": "https://services3.arcgis.com/OfsJXUlu8pSkbl7B/arcgis/rest/services/Planning_and_Zoning/FeatureServer/5",
+   "code_field": "BaseDistrict",
+   "desc_field": "Description",
+   "polygons_pulled": 4227,
+   "districts": 967,
+   "classes": {
+    "residential": 248,
+    "multifamily": 53,
+    "commercial": 391,
+    "other": 162,
+    "industrial": 55,
+    "planned": 5,
+    "public": 47,
+    "agricultural": 6
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Lewisville": {
+   "source_url": "https://services2.arcgis.com/kXGqZY4GIOcEYxoF/arcgis/rest/services/Zoning_Feature_view/FeatureServer/0",
+   "code_field": "ZONING_CLASS",
+   "desc_field": "Zoning_Desc",
+   "polygons_pulled": 28879,
+   "districts": 91,
+   "classes": {
+    "planned": 39,
+    "agricultural": 1,
+    "industrial": 11,
+    "commercial": 10,
+    "public": 2,
+    "multifamily": 14,
+    "other": 5,
+    "residential": 9
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Anna": {
+   "source_url": "https://services5.arcgis.com/DvFgDXTY4DS4ZXFx/arcgis/rest/services/Zoning_Base_Layer/FeatureServer/0",
+   "code_field": "Zoning_Abbreviation",
+   "desc_field": null,
+   "polygons_pulled": 382,
+   "districts": 48,
+   "classes": {
+    "agricultural": 1,
+    "residential": 11,
+    "commercial": 10,
+    "industrial": 2,
+    "multifamily": 10,
+    "planned": 1,
+    "other": 13
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Princeton": {
+   "source_url": "https://services6.arcgis.com/KL1aiRJt0tw3BM7h/arcgis/rest/services/princeton_zoning_districts/FeatureServer/79",
+   "code_field": "Zone",
+   "desc_field": "Zone_Type",
+   "polygons_pulled": 145,
+   "districts": 14,
+   "classes": {
+    "residential": 3,
+    "commercial": 2,
+    "multifamily": 5,
+    "planned": 2,
+    "industrial": 1,
+    "agricultural": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Royse City": {
+   "source_url": "https://services3.arcgis.com/65cjxRz7QPkb5HMT/arcgis/rest/services/Zoning/FeatureServer/0",
+   "code_field": "Zone",
+   "desc_field": "Zoning_Description",
+   "polygons_pulled": 108,
+   "districts": 13,
+   "classes": {
+    "commercial": 4,
+    "agricultural": 1,
+    "planned": 2,
+    "residential": 2,
+    "industrial": 2,
+    "multifamily": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Midlothian": {
+   "source_url": "https://maps.midlothian.tx.us/server/rest/services/Zoning20220803/FeatureServer/1",
+   "code_field": "Zoning",
+   "desc_field": "Full_Zone_Name",
+   "polygons_pulled": 621,
+   "districts": 248,
+   "classes": {
+    "agricultural": 51,
+    "commercial": 2,
+    "residential": 7,
+    "planned": 177,
+    "industrial": 3,
+    "multifamily": 5,
+    "other": 3
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Mansfield": {
+   "source_url": "https://services1.arcgis.com/qpT7MgjvrbV0T4gd/arcgis/rest/services/Zoning/FeatureServer/0",
+   "code_field": "ZONE_CODE",
+   "desc_field": "ZONE_DESC",
+   "polygons_pulled": 32,
+   "districts": 14,
+   "classes": {
+    "industrial": 3,
+    "commercial": 3,
+    "multifamily": 2,
+    "planned": 3,
+    "residential": 1,
+    "other": 1,
+    "agricultural": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Weatherford": {
+   "source_url": "https://services7.arcgis.com/cpyRdAfuizCFzBhp/arcgis/rest/services/Weatherford_Zoning/FeatureServer/0",
+   "code_field": "Name",
+   "desc_field": null,
+   "polygons_pulled": 97,
+   "districts": 9,
+   "classes": {
+    "agricultural": 1,
+    "commercial": 4,
+    "industrial": 1,
+    "residential": 3
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Pearland": {
+   "source_url": "https://services5.arcgis.com/iJ6DPCVBtManqbJU/arcgis/rest/services/Zoning/FeatureServer/215",
+   "code_field": "Zone_Name",
+   "desc_field": "Zone_Description",
+   "polygons_pulled": 1905,
+   "districts": 33,
+   "classes": {
+    "planned": 5,
+    "residential": 6,
+    "multifamily": 6,
+    "industrial": 4,
+    "commercial": 5,
+    "other": 7
+   },
+   "retrieved": "2026-09-02"
+  },
+  "League City": {
+   "source_url": "https://services3.arcgis.com/B9RpfHT8Gso9BEJP/arcgis/rest/services/Official_Zoning_Map/FeatureServer/5",
+   "code_field": "ZoningClass",
+   "desc_field": null,
+   "polygons_pulled": 196,
+   "districts": 8,
+   "classes": {
+    "multifamily": 1,
+    "commercial": 3,
+    "residential": 2,
+    "other": 1,
+    "industrial": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Beaumont": {
+   "source_url": "https://services3.arcgis.com/rUwYlNumaV2hTY7c/arcgis/rest/services/ZONING/FeatureServer/0",
+   "code_field": "ZONING",
+   "desc_field": "Prop_Zone",
+   "polygons_pulled": 16912,
+   "districts": 18,
+   "classes": {
+    "planned": 6,
+    "public": 2,
+    "residential": 3,
+    "commercial": 3,
+    "multifamily": 1,
+    "other": 2,
+    "industrial": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Port Arthur": {
+   "source_url": "https://services1.arcgis.com/kFBW8xGuknyS8WK0/arcgis/rest/services/PA_Zoning2023_Official/FeatureServer/0",
+   "code_field": "ZoneClass",
+   "desc_field": null,
+   "polygons_pulled": 260,
+   "districts": 16,
+   "classes": {
+    "commercial": 3,
+    "multifamily": 4,
+    "industrial": 2,
+    "agricultural": 2,
+    "other": 1,
+    "planned": 3,
+    "residential": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Abilene": {
+   "source_url": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/Zoning_Districts/FeatureServer/0",
+   "code_field": "ZoneClassification",
+   "desc_field": null,
+   "polygons_pulled": 6681,
+   "districts": 25,
+   "classes": {
+    "residential": 4,
+    "other": 6,
+    "agricultural": 1,
+    "planned": 3,
+    "commercial": 6,
+    "multifamily": 3,
+    "industrial": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Longview": {
+   "source_url": "https://services2.arcgis.com/L4ywDaHbEfVZyfpl/arcgis/rest/services/ArcGISHub_OpenData/FeatureServer/6",
+   "code_field": "ZONING",
+   "desc_field": "ZONING_DESCRIPTION",
+   "polygons_pulled": 1730,
+   "districts": 252,
+   "classes": {
+    "residential": 8,
+    "commercial": 12,
+    "other": 4,
+    "planned": 213,
+    "agricultural": 2,
+    "multifamily": 9,
+    "industrial": 3,
+    "public": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Lufkin": {
+   "source_url": "https://services6.arcgis.com/Cj2HGLAAprJTsy8b/arcgis/rest/services/Zoning/FeatureServer/0",
+   "code_field": "ZONE_",
+   "desc_field": null,
+   "polygons_pulled": 2309,
+   "districts": 18,
+   "classes": {
+    "industrial": 2,
+    "other": 6,
+    "residential": 1,
+    "commercial": 3,
+    "multifamily": 3,
+    "agricultural": 2,
+    "planned": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Tomball": {
+   "source_url": "https://services2.arcgis.com/Q162lMMZLeb8KwDU/arcgis/rest/services/Current_Zoning_(Public_View)/FeatureServer/344",
+   "code_field": "District_ID",
+   "desc_field": "District",
+   "polygons_pulled": 627,
+   "districts": 15,
+   "classes": {
+    "residential": 3,
+    "agricultural": 1,
+    "commercial": 4,
+    "industrial": 3,
+    "multifamily": 3,
+    "planned": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Fulshear": {
+   "source_url": "https://services5.arcgis.com/k1ZyjVw1fpWcwy7h/arcgis/rest/services/ZONING_NEWER/FeatureServer/0",
+   "code_field": "Zone_Distr",
+   "desc_field": "Zone_Rev",
+   "polygons_pulled": 9,
+   "districts": 9,
+   "classes": {
+    "planned": 2,
+    "industrial": 2,
+    "commercial": 1,
+    "residential": 4
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Angleton": {
+   "source_url": "https://services3.arcgis.com/KGWVkDBbmA3Jt2Ut/arcgis/rest/services/Zoning/FeatureServer/1",
+   "code_field": "ZoningDesig",
+   "desc_field": null,
+   "polygons_pulled": 852,
+   "districts": 18,
+   "classes": {
+    "residential": 3,
+    "commercial": 3,
+    "other": 6,
+    "multifamily": 2,
+    "agricultural": 1,
+    "industrial": 1,
+    "planned": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "El Campo": {
+   "source_url": "https://services2.arcgis.com/HNMIfnmUIg26wHJa/arcgis/rest/services/Zoning_7_1_2024/FeatureServer/0",
+   "code_field": "zone",
+   "desc_field": null,
+   "polygons_pulled": 732,
+   "districts": 13,
+   "classes": {
+    "commercial": 2,
+    "planned": 2,
+    "industrial": 2,
+    "residential": 5,
+    "multifamily": 1,
+    "other": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Marble Falls": {
+   "source_url": "https://services8.arcgis.com/IeXFMFwivjBzu9iB/arcgis/rest/services/Zoning_Official/FeatureServer/4",
+   "code_field": "Zone_ID",
+   "desc_field": "Zone_Name",
+   "polygons_pulled": 249,
+   "districts": 24,
+   "classes": {
+    "residential": 10,
+    "planned": 3,
+    "multifamily": 2,
+    "commercial": 5,
+    "agricultural": 2,
+    "industrial": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Kerrville": {
+   "source_url": "https://services1.arcgis.com/Ijqs2ihddUy84otW/arcgis/rest/services/ZoningDistrict_Current/FeatureServer/0",
+   "code_field": "maplabel",
+   "desc_field": "currentzoning",
+   "polygons_pulled": 11256,
+   "districts": 20,
+   "classes": {
+    "planned": 4,
+    "residential": 5,
+    "commercial": 4,
+    "multifamily": 3,
+    "public": 2,
+    "industrial": 1,
+    "agricultural": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Uvalde": {
+   "source_url": "https://services9.arcgis.com/rYuBOBpgZpvgUVEM/arcgis/rest/services/Current_Zoning_Map_4_11_2023_WFL1/FeatureServer/0",
+   "code_field": "Zone",
+   "desc_field": null,
+   "polygons_pulled": 7187,
+   "districts": 19,
+   "classes": {
+    "agricultural": 1,
+    "residential": 6,
+    "multifamily": 3,
+    "commercial": 6,
+    "other": 2,
+    "industrial": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Eagle Pass": {
+   "source_url": "https://services3.arcgis.com/BqkIAsYysjLDjmUf/arcgis/rest/services/Editable_Zoning/FeatureServer/0",
+   "code_field": "ZONING",
+   "desc_field": "DESCRIPTIO",
+   "polygons_pulled": 1266,
+   "districts": 36,
+   "classes": {
+    "commercial": 10,
+    "residential": 13,
+    "other": 1,
+    "industrial": 4,
+    "multifamily": 5,
+    "planned": 3
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Edinburg": {
+   "source_url": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/COE_ZONING_DISTRICTS/FeatureServer/0",
+   "code_field": "CODE",
+   "desc_field": "DISTRICT",
+   "polygons_pulled": 33686,
+   "districts": 30,
+   "classes": {
+    "residential": 6,
+    "agricultural": 2,
+    "commercial": 7,
+    "multifamily": 7,
+    "industrial": 6,
+    "planned": 1,
+    "other": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Weslaco": {
+   "source_url": "https://services7.arcgis.com/9yzEIJbAp0HzkDjg/arcgis/rest/services/WESLACO_ZONING_DISTRICTS/FeatureServer/106",
+   "code_field": "CODE",
+   "desc_field": "DISTRICT",
+   "polygons_pulled": 15449,
+   "districts": 18,
+   "classes": {
+    "multifamily": 4,
+    "residential": 3,
+    "commercial": 7,
+    "industrial": 2,
+    "planned": 2
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Harlingen": {
+   "source_url": "https://services3.arcgis.com/gSCPzHZGMdbiljnH/arcgis/rest/services/COH_Zoning_Map_Revised_03_26_2025/FeatureServer/2",
+   "code_field": "Zone",
+   "desc_field": null,
+   "polygons_pulled": 25423,
+   "districts": 16,
+   "classes": {
+    "planned": 1,
+    "residential": 3,
+    "commercial": 3,
+    "industrial": 4,
+    "other": 3,
+    "multifamily": 1,
+    "public": 1
+   },
+   "retrieved": "2026-09-02"
+  },
+  "Brownsville": {
+   "source_url": "https://services2.arcgis.com/6oaLMZEZlktbQpyi/arcgis/rest/services/Zoning_District_Boundaries_view/FeatureServer/0",
+   "code_field": "ZoningFNI",
+   "desc_field": null,
+   "polygons_pulled": 553,
+   "districts": 32,
+   "classes": {
+    "agricultural": 2,
+    "industrial": 4,
+    "residential": 10,
+    "other": 10,
+    "commercial": 2,
+    "multifamily": 3,
+    "planned": 1
+   },
+   "retrieved": "2026-09-02"
+  }
+ },
+ "features": 139240,
+ "simplify_tolerance_m": 10.0,
+ "sliver_floor_m2": 400
+}

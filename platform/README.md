@@ -49,7 +49,7 @@ platform/
 │   ├── zoning_bulk.py        # city zoning code + class (build_zoning.py, 45 cities)
 │   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)
 │   ├── geology_bulk.py       # Geologic Atlas formation, lithology, faults (build_geology.py)
-│   ├── incentives_bulk.py    # Opportunity Zone designation (build_incentives.py)
+│   ├── designations_bulk.py  # Opportunity Zone + EPA nonattainment (build_incentives.py, build_air_quality.py)
 │   ├── rrc_infra_bulk.py     # RRC pipelines (nearest line, nearest gas line) + disposal wells
 │   ├── projects_bulk.py      # nearest funded TxDOT project
 │   ├── growth_bulk.py        # county growth, tract jobs (Census PEP, LODES)

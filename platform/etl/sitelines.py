@@ -176,6 +176,20 @@ def incentives_line(r: dict) -> str | None:
             f"deferral for a qualified opportunity fund investing here, not a grant")
 
 
+def air_line(r: dict) -> str | None:
+    """EPA nonattainment (designations_bulk). Inside one, a new MAJOR source
+    needs offsets and LAER under nonattainment NSR; whether that applies is
+    the project's own emissions, which nothing here knows. Checked-and-outside
+    ("NONE") is said, because attainment is the fact a permit engineer wants."""
+    a = r.get("parcel.nonattainment")
+    if a is None:
+        return None
+    if str(a).upper() == "NONE":
+        return "in attainment for every NAAQS — EPA Green Book; no nonattainment NSR offsets here"
+    return (f"{a} nonattainment — a new major source needs emission offsets and LAER; "
+            f"a permitting cost set by the project's own emissions, not a prohibition")
+
+
 def power_line(r: dict) -> str | None:
     hv_m, hv_kv = _num(r.get("parcel.grid_hv_m")), _num(r.get("parcel.grid_hv_kv"))
     any_m, any_kv = _num(r.get("parcel.grid_line_m")), _num(r.get("parcel.grid_line_kv"))
@@ -317,7 +331,7 @@ SITE_FIELDS = (
     "parcel.school_campuses", "parcel.school_year",
     "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
-    "parcel.opportunity_zone",
+    "parcel.opportunity_zone", "parcel.nonattainment",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",
     "parcel.pipeline_operator", "parcel.gas_pipeline_m", "parcel.gas_pipeline_commodity",
 )
@@ -336,6 +350,7 @@ LINES = {
     "project": project_line,
     "growth": growth_line,
     "incentives": incentives_line,
+    "air": air_line,
     "power": power_line,
     "rail": rail_line,
     "airport": airport_line,

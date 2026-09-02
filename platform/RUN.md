@@ -107,7 +107,8 @@ python3 platform/bulk/build_zoning.py               # 45 cities' zoning district
 python3 platform/bulk/build_schools.py              # school districts + TEA ratings
 python3 platform/bulk/build_geology.py              # Geologic Atlas: rock-unit table, faults, collapse structures
 python3 platform/bulk/build_incentives.py           # Opportunity Zone tracts (HUD)
-python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, Opportunity Zone, zoning,
+python3 platform/bulk/build_air_quality.py          # EPA nonattainment areas (Green Book)
+python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, designations, zoning,
                                                     # schools, TxDOT projects, growth, rail/airport,
                                                     # TCEQ environment, TWDB wells, grid,
                                                     # SSURGO soil, geology, RRC pipelines,

@@ -29,7 +29,7 @@ PASSES, in the order they run per county — fast and local first so partial
 value lands early, network-heavy last:
     highway   TxDOT roadway inventory (cached per county)
     city      city limits and statutory ETJ (local overlay)
-    incentives Opportunity Zone designation (local overlay)
+    designations Opportunity Zone and EPA nonattainment area (local overlays)
     zoning    city zoning district, where the city publishes one (local overlay)
     schools   school district and its TEA A-F rating (local overlay + table)
     projects  nearest funded TxDOT project (statewide cache)
@@ -76,10 +76,10 @@ PASSES = {
     "zoning": ["zoning_bulk.py", "--county"],
     "schools": ["schools_bulk.py", "--county"],
     "geology": ["geology_bulk.py", "--county"],
-    "incentives": ["incentives_bulk.py", "--county"],
+    "designations": ["designations_bulk.py", "--county"],
     "pipelines": ["rrc_infra_bulk.py", "--county"],
 }
-ORDER = ["highway", "city", "incentives", "zoning", "schools", "projects", "growth", "facilities",
+ORDER = ["highway", "city", "designations", "zoning", "schools", "projects", "growth", "facilities",
          "environment", "wells", "grid", "soil", "geology", "pipelines", "flood"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

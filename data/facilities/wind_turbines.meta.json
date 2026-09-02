@@ -1,0 +1,16 @@
+{
+ "source": "U.S. Wind Turbine Database (USGS, LBNL, AWEA) \u2014 public domain",
+ "api": "https://eersc.usgs.gov/api/uswtdb/v1/turbines",
+ "state": "TX",
+ "fields": {
+  "NAME": "project name",
+  "YEAR": "project's first operating year",
+  "PROJECT_MW": "project capacity",
+  "PROJECT_TURBINES": "turbines in the project",
+  "TURBINE_KW": "this turbine",
+  "HUB_M": "hub height, m"
+ },
+ "note": "a turbine is a fact about the neighbourhood, not a lease offer",
+ "retrieved": "2026-09-02",
+ "features": 19464
+}

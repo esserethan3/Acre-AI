@@ -67,12 +67,36 @@ def sda(query: str, timeout: int = 240) -> list:
     return []
 
 
+_LEGEND: list | None = None
+
+
+def _legend() -> list:
+    """Every Texas survey area, once per process: [(symbol, [county, ...]), ...]."""
+    global _LEGEND
+    if _LEGEND is None:
+        rows = sda("SELECT areasymbol, areaname FROM legend WHERE areasymbol LIKE 'TX%'")
+        out = []
+        for sym, name in rows:
+            n = re.sub(r",?\s*Texas\s*$", "", name or "")
+            n = re.sub(r"\(?\bMain Part\b\)?", "", n)
+            if "Count" not in n:
+                continue                    # Big Bend and Guadalupe Mountains national parks
+            n = re.sub(r"\bCounties\b|\bCounty\b", "", n)
+            parts = [p.strip() for p in re.split(r",|\band\b", n) if p.strip()]
+            out.append((sym, [p.lower() for p in parts]))
+        _LEGEND = out
+    return _LEGEND
+
+
 def survey_areas(county: str) -> list[str]:
     """SSURGO survey-area symbols for a county — usually one (TX161), sometimes
-    a main part and an outlying part (Culberson, Hudspeth, Brewster...)."""
-    c = county.replace("'", "''")
-    rows = sda(f"SELECT areasymbol FROM legend WHERE areasymbol LIKE 'TX%' AND areaname LIKE '{c} County%'")
-    return sorted(r[0] for r in rows)
+    a main part and an outlying part (Culberson, Hudspeth, Brewster...), and
+    for 22 counties a survey shared with a neighbour ("Ector and Crane
+    Counties, Texas", "Camp, Franklin, Morris, and Titus Counties, Texas").
+    Matched on the whole county name, never a substring — Ward is not in
+    "Edwards and Real Counties"."""
+    c = county.lower()
+    return sorted(sym for sym, names in _legend() if c in names)
 
 
 _NUM = re.compile(r"-?\d+(?:\.\d+)?")

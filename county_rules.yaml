@@ -16924,6 +16924,247 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------- BURLESON ----
+# 292 leads. Two acres on a well, one on public water, both from a 2023 OSSF
+# order served with its TCEQ approval — and a groundwater district whose
+# subdivision rules set a minimum tract size PER AQUIFER FORMATION.
+- fips: "48051"
+  name: Burleson
+  trerc_region: 9
+  primary_aquifers: ["Carrizo-Wilcox"]
+  etj_cities: [Caldwell, Somerville, Snook]
+
+  # Burleson County OSSF Order adopted 2023-10-10, TCEQ approved 2023-10-26,
+  # recorded with the County Clerk 2023-10-12, served with the approval. Plus
+  # the Subdivision Regulations effective 2022-02-05, amended 2024-09-23 and
+  # 2025-03-18 (112 pages, clean text layer), which defer the lot size to the
+  # order and exclude drainage easements from it.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.burlesoncountytx.gov/page/open/1518/0/Order%20620346.pdf"
+          as_of: "2026-09-02"
+          note: >
+            OSSF Order Section 9(C), under MORE STRINGENT REQUIREMENTS: "Platted
+            or unplatted subdivisions served by individual water systems:
+            Subdivisions of single-family dwellings created after the effective
+            date of this order, and where each lot is not served by a public water
+            supply but utilizing individual OSSF methods for sewage disposal,
+            shall provide for individual lots having SURFACE AREAS OF AT LEAST 2
+            ACRES. Each living unit of a multi-family dwelling, including
+            duplexes, shall be considered a single-family dwelling for the purpose
+            of determining lot size."
+
+            Twice the 30 TAC 285.4(a)(1)(B) acre, reaching "platted or unplatted"
+            subdivisions, and a density cap as well as a lot floor — each living
+            unit needs its own two acres. Plats approved before the order are
+            grandfathered to ch. 285.
+
+            THE SUBDIVISION REGULATIONS DEFER AND THEN NARROW THE ACRE. Section
+            7.G.3: "For determining the area required for an On-site Sewage
+            Facility (OSSF), the minimum Lot size shall be in accordance with the
+            current regulations of the Burleson County Rules for On-Site Sewage
+            Facilities." Then Section 7.H.4: a drainage easement "may be located
+            within a platted Lot but SHALL NOT COUNT TOWARD THE MINIMUM LOT SIZE
+            FOR OSSF PERMITTING PURPOSES." That is Brazos County's exclusion
+            exactly — drainage easements only, for septic purposes only — so it
+            takes Brazos's basis. Section 7.H.3 goes further for mapped drainage
+            courses: they must sit in a common area that "shall not be a part of
+            any Lot", sized at top-of-bank or floodway plus twenty feet each side.
+
+            The two-tract platting exception separately excludes the SFHA from
+            the OSSF acre, but only for that exception; the general rule is
+            drainage easements, and that is what is encoded.
+
+            Archived: sources/burleson/tceq-approved-ossf-order-2023.pdf
+            sha256 4cc2769c4af1d1b77256271b574b75f3a53cb4005220917192739657eeed3d19
+            and sources/burleson/subdivision-regulations-2025.pdf
+            sha256 a37a3c85fb1067ef8c372700cf297363ed7ed5cb6eabd8cadc8ec62fe3a8b704
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_drainage_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.burlesoncountytx.gov/page/open/1518/0/Order%20620346.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 9(B): subdivisions "served by a public water supply may not
+            use individual OSSF methods of sewage disposal for individual lots
+            having surface areas of LESS THAN 1 ACRE", each living unit counted as
+            a dwelling. Double the 285.4(a)(1)(A) half-acre, net of drainage
+            easements on the same subdivision-regulation rule as the well row.
+
+  platting:
+    regulations_url: "https://www.burlesoncountytx.gov/page/living.subdivision.regs"
+    document_title: "Burleson County Subdivision Regulations (effective 2022-02-05; amended 2024-09-23 and 2025-03-18); Burleson County OSSF Order (adopted 2023-10-10), served with the TCEQ approval order issued 2023-10-26"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366, 366.031; Tex. Water Code chs. 5, 36; 30 TAC ch. 285, 285.2(59), 285.10"
+    notes:
+      - >
+        THE DISTRICT SETS A MINIMUM TRACT SIZE PER AQUIFER FORMATION, AND FOR TWO
+        OF THEM IT EXCEEDS THE COUNTY'S TWO ACRES. Post Oak Savannah GCD covers
+        20,681 of Burleson's parcels, and its Rules as amended 2025-11-18 added a
+        Section 18 in October 2024 aimed squarely at subdivisions. Rule 18.3: "A
+        well must meet the requirements of Section 7.10 of these Rules AND BOTH
+        THE MINIMUM TRACT SIZE AND MINIMUM DISTANCE TO PROPERTY LINE BOUNDARIES
+        as identified in TABLE 1 of this Section 18 to qualify as an exempt well
+        in a subdivision." Table 1:
+
+          Yegua-Jackson, Sparta, Hooper    10 acres per well    100 ft
+          Queen City, Calvert Bluff         5 acres per well    100 ft
+          Carrizo                           3 acres*             75 ft
+          Simsboro                          2 acres*             50 ft
+          * "Minimum Tract Size is determined by the current Municipal or
+             County Subdivision Rules when plat is submitted to District."
+
+        So on the Carrizo and Simsboro the district defers to the county — two
+        acres — and the table's own figures are a shape rather than a floor. On
+        the Queen City, Calvert Bluff, Hooper, Sparta or Yegua-Jackson the
+        district figure is its own, and at five or ten acres it BINDS ABOVE THE
+        COUNTY'S TWO. A well that does not meet the table needs a district
+        permit rather than a registration (Rule 18.3(9)), and a subdivision
+        meeting it may be waived from the groundwater availability study
+        (18.3(4)). Any applicant platting in Milam or Burleson "shall meet with
+        the District prior to plat application submittance" (18.3(2)).
+
+        WHY THIS IS NOT ENCODED AS A ROW. The platform's aquifer overlay carries
+        "Carrizo" on 18,436 Burleson parcels — the TWDB Carrizo-Wilcox major
+        aquifer polygon, which contains the Carrizo, Calvert Bluff, Simsboro and
+        Hooper FORMATIONS stacked at different depths. Which formation a given
+        lot's well is completed in is a driller's decision the parcel record
+        cannot see. On the same lot, a Carrizo well needs two acres and a Hooper
+        well needs ten. The encoded two acres is the county's floor and the
+        district's floor for the shallowest formation; the deeper-formation
+        figures are recorded here and in material_unverified as the reason a
+        Burleson well-and-septic yield can be overstated by up to five-fold on a
+        formation-by-formation basis.
+
+        Rule 7.12(1) separately makes every domestic well "on a tract of land
+        that is less than ten acres in size" subject to the rules regardless of
+        capacity — the Saratoga shape, permittable rather than exempt.
+
+        Archived: sources/districts/post-oak-savannah-gcd-rules-2025-11-18.pdf
+        sha256 b589900c1bd01f4c29f9e0937d2bf2d87ae50f15cd0d7ed787230b6f36a5c198
+      - >
+        FIFTH COUNTY TO PUBLISH THE TCEQ APPROVAL WITH THE ORDER, after Titus,
+        Trinity, Lavaca and Waller. Findings: order adopted 2023-10-10; "Issued
+        this date: October 26, 2023"; and "Any amendments to the Burleson County
+        Order must be approved by the Commission." The County Clerk's recording
+        stamp (2023-4837, 2023-10-12) is bound in.
+
+        TWENTIETH COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION — Section 9(A):
+        "A permit is required for all on-site sewage facilities within Burleson
+        County's area of jurisdiction regardless of acreage." Section 9(D) bars
+        homeowner installation outright: "Home owners or property owners may not
+        construct, install, extend or alter an on-site sewage facility of any
+        type" — the Matagorda position. Section 9(E) is unusual in an order: the
+        county "will aggressively enforce the provisions of this Order, both
+        criminally and civilly... especially those who would consciously seek to
+        circumvent it." Section 9(F) sets RV park design flow at 80 gallons per
+        space per day, and 9(G) routes any permit involving manufactured homes,
+        RVs, travel trailers or multi-family to the subdivision regulations'
+        infrastructure requirements.
+      - >
+        A TWO-TRACT PLATTING EXCEPTION PRICED IN ACRES AND FRONTAGE, and it is
+        the county's own rather than the statute's. Section 5, exception 7: "The
+        owner divides the tract into two (2) parts including the parent tract.
+        The daughter tract must contain AT LEAST TWO (2) ACRES and the remainder
+        of the parent tract must contain AT LEAST TEN (10) ACRES. All tracts shall
+        have a minimum road frontage of one hundred (100) feet. All Special Flood
+        Hazard Areas (SFHA) must be clearly delineated on the survey... The SFHA
+        SHALL NOT COUNT TOWARD THE MINIMUM LOT SIZE FOR OSSF PERMITTING
+        PURPOSES." The division is registered with the County Clerk with a deed,
+        metes and bounds and an affidavit; the daughter tract is restricted to
+        single-family or agricultural use; and "no further division of daughter
+        or parent tract may occur within one (1) year".
+
+        This is Kimble's small-tract exception with numbers in it. It sits
+        alongside the standard LGC 232.0015 limbs — family to the third degree
+        in four or fewer parts, all lots over ten acres, veterans, state land,
+        co-tenants — and the county's regulations route the reader to the
+        statute itself in Appendix E.2 rather than restating its grammar. Fourth
+        county to ADD to the 232.0015 list rather than merely restate it, after
+        Kimble, Matagorda and Lavaca.
+      - >
+        RURAL AND URBAN SUBDIVISIONS DIVIDE AT ONE ACRE, AND ONLY RURAL MAY USE
+        SEPTIC. Definitions: "Rural Subdivisions are any Subdivision with minimum
+        Lot sizes equal to or greater than one acre in size. Urban Subdivisions
+        are any Subdivision with minimum Lot sizes less than one acre in size."
+        Section 7.G.1: "Rural Subdivisions may have OSSF systems. URBAN
+        SUBDIVISIONS SHALL CONNECT TO AN APPROVED PUBLIC SANITARY SEWER SYSTEM."
+
+        That makes the OSSF order's one-acre public-water floor a hard line in a
+        second sense: below an acre a lot is not merely too small for a septic
+        system, it is in a class of subdivision that may not have one at all.
+        Frontage follows the same split — 75 feet in urban subdivisions (50 in a
+        cul-de-sac bulb), 100 feet in rural (70 in the bulb), and rural lots
+        "must front on a Public Road unless the Lot is within a Private
+        Subdivision".
+
+        Subdivisions "wherein all Lots are greater than five (5) acres" are
+        exempt from the 2,500-foot intersection-spacing rule — a sixth five-acre
+        line, this one on road layout.
+      - >
+        DRAINAGE COURSES COME OUT OF THE LOTS ENTIRELY, AND THE COUNTY WILL NOT
+        MAINTAIN THEM. Section 7.H: FEMA-mapped drainage courses "shall be
+        located within a drainage Common Area designated on the plat. This
+        drainage Common Area shall not be a part of any Lot within the plat",
+        sized at "the top of bank plus twenty (20) feet on both sides of the
+        drainage course or floodway plus twenty (20) feet on both sides of the
+        floodway, whichever is greater." Finished slabs must sit two feet above
+        the 100-year elevation. Combined drainage-and-utility easements are a
+        minimum of twenty feet. "Maintenance responsibility for drainage will not
+        be accepted by the County."
+
+        On a Post Oak Savannah tract crossed by a mapped creek, that common-area
+        rule removes acreage from every lot along it before the lot count is
+        even started — a netting that operates on the TRACT rather than on the
+        lot, and that the drainage-easement basis above does not capture.
+        Recorded here so the yield on creek-crossed leads is read with that in
+        mind.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        WHICH AQUIFER FORMATION A GIVEN LEAD'S WELL WOULD REACH, and therefore
+        whether the district's five- or ten-acre tract minimum applies instead of
+        the county's two. Discussed in full above. The exposure runs one way:
+        the encoded two acres is the smallest figure any instrument sets for a
+        Burleson well, so every error is toward overstating yield.
+
+        THE ONE QUESTION: for the target precincts, which Carrizo-Wilcox
+        formation do domestic wells typically complete in — Carrizo, Simsboro,
+        Calvert Bluff or Hooper — and does Post Oak Savannah GCD's Table 1
+        therefore hold them to 2, 5 or 10 acres? The district's Interactive Map
+        / Virtual Drilling Tool is the place to answer it.
+      - >
+        THE ORDER'S ATTACHMENT A JUSTIFICATION WAS NOT REPRODUCED IN THE SERVED
+        COPY'S TEXT LAYER. Section 9 says "The Justification for the more
+        stringent requirements is in Attachment A of this ORDER", and the ten
+        served pages include the TCEQ approval, the order and the clerk's stamp
+        but no attachment with that heading survives extraction. Matagorda's
+        justification addendum was the only one in this file read in full;
+        Burleson's exists and was not.
+
+        THE ONE QUESTION, low priority: what does Attachment A give as the
+        reason for the two-acre and one-acre figures?
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -17,6 +17,7 @@ were invented during AI-assisted planning — treat anything flagged
 - **USFWS National Wetlands Inventory** — the Texas state geodatabase (documentst.ecosphere.fws.gov, 2.2 GB, 2,233,914 polygons, public domain), fetched by `build_wetlands`; `wetlands_bulk` reads it per county with pyogrio. An inventory from imagery, not a jurisdictional determination.
 - **MRLC National Land Cover Database (NLCD 2021)** — 30 m land-cover raster served by MRLC's geoserver WCS (www.mrlc.gov/geoserver), public domain; `landcover_bulk` pulls each county's box and reads a parcel-sized window per centroid.
 - **USGS National Structures Dataset** — hospitals, fire/EMS stations, schools and cemeteries as points from The National Map's structures service (carto.nationalmap.gov), public domain; `build_structures` pulls Texas, `services_bulk` stamps the nearest per parcel. A compiled list, not a verification.
+- **USACE National Inventory of Dams** — the national CSV (nid.sec.usace.army.mil/api/nation/csv), public domain; `build_dams` keeps Texas's 7,421 dams as points with hazard class, height, storage and condition; `services_bulk` stamps a dam within 2 km. A point, not an inundation map.
 - **Texas GLO (Energy Resources)** — oil & gas + mineral leases. ArcGIS REST,
   **no key**. *(per-parcel connector: `landingest.GloMineralConnector`; bulk layer
   downloads: `platform/bulk/glo_energy_bulk.py`)* See below.

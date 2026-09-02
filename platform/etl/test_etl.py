@@ -3239,19 +3239,26 @@ _sv2 = _svl({"parcel.hospital_m": 22530.0, "parcel.hospital": "X", "parcel.fire_
 check("Oak Grove Cemetery 120 m — the public has a right of access to a cemetery across private land (Health & Safety Code 711.041)" in _sv2,
       "a cemetery within 500 m says the access right")
 check("no hospital within 100 mi" in _svl({"parcel.fire_station_m": 5150.0, "parcel.school_m": 3380.0}), "a missing hospital is said, not skipped")
+_sv3 = _svl({"parcel.hospital_m": 22530.0, "parcel.hospital": "X", "parcel.fire_station_m": 5150.0, "parcel.school_m": 3380.0, "parcel.school": "S",
+             "parcel.dam": "Leatherwood Dam", "parcel.dam_m": 980.0, "parcel.dam_hazard": "Significant", "parcel.dam_storage_af": 157.0})
+check("Leatherwood Dam (significant hazard, 157 ac-ft) 980 m — NID; the hazard class is about what is downstream, not the dam's condition" in _sv3,
+      "a dam within 2 km carries its hazard class and storage: " + _sv3)
 _svp = {"hospital": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.0, 30.0]}, "properties": {"KIND": "hospital", "NAME": "H"}}],
         "fire": [], "school": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.001, 30.0]}, "properties": {"KIND": "school", "NAME": "S"}}],
-        "cemetery": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.002, 30.0]}, "properties": {"KIND": "cemetery", "NAME": "C"}}]}
+        "cemetery": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.002, 30.0]}, "properties": {"KIND": "cemetery", "NAME": "C"}}],
+        "dam": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.01, 30.0]}, "properties": {"KIND": "dam", "NAME": "D", "HAZARD": "High", "STORAGE_AF": 2100.0}}]}
 import tempfile as _tf3, json as _js3, os as _os3
 _d3 = _tf3.mkdtemp(); _p3 = _os3.path.join(_d3, "T.json")
 _js3.dump({"A1": {"location.lon": -98.0005, "location.lat": 30.0}, "A2": {"location.lon": -98.1, "location.lat": 30.0}}, open(_p3, "w"))
 _r3 = _svb.run(_p3, _svp, dry=False); _t3 = _js3.load(open(_p3))
 check(_t3["A1"]["parcel.hospital"] == "H" and 40 < _t3["A1"]["parcel.hospital_m"] < 60 and _t3["A1"]["parcel.school"] == "S"
       and _t3["A1"]["parcel.cemetery"] == "C" and 100 < _t3["A1"]["parcel.cemetery_m"] < 200 and "parcel.fire_station_m" not in _t3["A1"]
-      and "parcel.cemetery_m" not in _t3["A2"] and _t3["A2"]["parcel.hospital"] == "H" and _r3["stamped"]["cemetery"] == 1,
-      "the pass stamps the nearest of each kind, the cemetery only within 500 m, nothing for an empty kind")
+      and "parcel.cemetery_m" not in _t3["A2"] and _t3["A2"]["parcel.hospital"] == "H" and _r3["stamped"]["cemetery"] == 1
+      and _t3["A1"]["parcel.dam"] == "D" and _t3["A1"]["parcel.dam_hazard"] == "High" and _t3["A1"]["parcel.dam_storage_af"] == 2100.0
+      and "parcel.dam" not in _t3["A2"],
+      "the pass stamps the nearest of each kind, the cemetery only within 500 m, the dam within 2 km with its class, nothing for an empty kind")
 check("services" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _svb.FIELDS) and "services" in _ic.PASSES
-      and _ic.ORDER.index("services") == _ic.ORDER.index("facilities") + 1, "the services line, its eight fields and the chain pass are registered")
+      and _ic.ORDER.index("services") == _ic.ORDER.index("facilities") + 1, "the services line, its twelve fields and the chain pass are registered")
 
 print()
 if _fails:

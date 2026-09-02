@@ -19734,6 +19734,138 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Schleicher County — five acres by right for a lot on its own well, three with
+# Commissioners Court approval, from 2010 Subdivision Regulations that require a
+# central water system for any subdivision of five-acre-or-smaller tracts and a
+# groundwater study for anything twenty acres or under. Plateau UWCSD's site is
+# proxy-blocked; the county OSSF order is not online.
+- fips: "48413"
+  name: Schleicher
+  trerc_region: 11
+  primary_aquifers: ["Edwards-Trinity"]
+  etj_cities: [Eldorado]
+
+  # Schleicher County Subdivision Regulations, approved 2010 (28-page scan
+  # served upside-down; rotated and OCR'd); county permits page.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 5.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.schleichercounty.gov/upload/page/0090/SubDivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Subdivision Regulations, Section 2 (plat content and water),
+            item 3: "PLATS FOR SUBDIVISIONS WITH TRACTS OF FIVE (5) OR FEWER
+            ACRES ARE REQUIRED TO INSTALL A CENTRAL WATER SYSTEM and restrict
+            the drilling of additional wells within the subdivision or, with
+            approval of the Commissioner's Court, A MINIMUM OF THREE (3) ACRES
+            MAY BE REQUIRED to install on-site sewage facilities (septic) and
+            a water well."
+
+            Read as written: a lot of five acres or less cannot have its own
+            well by right — the subdivision must build a central system and
+            the plat must forbid further wells — so the smallest lot that
+            keeps an individual well without a discretionary approval is one
+            larger than five acres, and the row carries 5.0 as the by-right
+            figure. Commissioners Court may allow well-and-septic lots down
+            to three acres, case by case; that is a variance path and is not
+            encoded as the floor. Five times the 30 TAC 285.4(a)(1)(B) acre
+            by right, three times it by approval — Hamilton's five and
+            Kimble's shape.
+
+            The same section stacks a water gate under it: "Plats that are
+            proposed with tracts of twenty or fewer acres must complete a
+            hydrology study as outlined under... 30 TAC Chapter 230,
+            Groundwater Availability Certification For Platting", and every
+            "known existing abandoned and inoperative well" must be mapped on
+            the plat. The plat-required clause itself is drawn at twenty
+            acres: "The owner of a tract... that divides the tract in any
+            manner that creates two or more lots of [twenty (20) acres or
+            less] intended for residential purpose must have a plat", and
+            "All lots are presumed to be for residential purposes unless the
+            land is restricted to nonresidential uses" — the OCR of the
+            rotated scan reads "of minimum twenty (20) acre", which is the
+            model-rules "of [N] acres or less" formula with the words
+            transposed.
+
+            Gross: the regulations count "tracts of five (5) or fewer acres"
+            and carry no net or usable term.
+
+            Archived: sources/schleicher/subdivision-regulations-approved-2010-scan.pdf
+            sha256 c28c4fbec931fa7fd76784ad6001b300b067747b0c0d730a6f613d7928a355a5
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.schleichercounty.gov/upload/page/0090/SubDivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, governing unmodified: the
+            regulations' five-acre clause is written for the individual well,
+            and a subdivision that builds the central water system it demands
+            is left with no county lot figure for its septic lots — only "The
+            design and installation, etc., of the septic system shall comply
+            with regulations of the Texas Commission on Environmental
+            Quality", planning materials under 30 TAC 285.4 and a site
+            evaluation under 285.30 in the final engineering report, and a
+            deed stipulation of the sewage plan for every purchaser. The
+            county's OSSF order (the queue's "own order") is not on the
+            permits page and is flagged below.
+
+  platting:
+    regulations_url: "https://www.schleichercounty.gov/page/permits"
+    document_title: "Schleicher County Subdivision Regulations (approved 2010; scan served rotated); county permits page (\"Below are the only Permits/Regulations Schleicher County has in place\")"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.033; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, 285.4, 285.30, ch. 230; Tex. Water Code ch. 36"
+    notes:
+      - >
+        THE COUNTY SAYS THIS IS ALL IT HAS. The permits page: "Below are the
+        only Permits/Regulations Schleicher County has in place, any updates
+        to our policies will be reflected here" — the Subdivision
+        Regulations, a road-crossing pipeline/utility permit, a driveway
+        permit, and "Septic Tank Permits and TCEQ information". The septic
+        item links no order; the queue's register-derived "own order" and
+        the page's silence are the tension, recorded as material. The
+        regulations themselves are a 2010 instrument ("Approved the ___ day
+        of ___, 2010", the day and month illegible in the scan) built on the
+        Water Code 16.343 model — 232.033's before-sale requirements, a
+        45-day preliminary plat lead, financial guarantees for water and
+        sewer where lots are five acres or less "and not available from a
+        retail public utility", and "the plan for sewage disposal shall show
+        areas not suitable for ordinary septic tank systems. Such areas shall
+        require special systems approved by the TCEQ."
+      - >
+        PLATEAU UNDERGROUND WATER CONSERVATION AND SUPPLY DISTRICT could not
+        be read — plateauwater.org, plateauuwcd.org and plateauuwcsd.org are
+        all rejected by the egress proxy. The county's own page for the
+        Plateau Water Board carries only a tax-abatement PDF. The District
+        covers 4,730 of 4,735 parcels; whether it conditions the domestic-well
+        exemption on tract size is open, and the county's five-acre central-
+        water line stands above any figure a district is likely to set.
+
+  completeness:
+    pct_verified: 75
+    blocking_unverified: false
+    material_unverified:
+      - "The Schleicher County OSSF order the TCEQ register implies is not on the county's permits page, which says the page lists 'the only Permits/Regulations Schleicher County has in place'; a county lot figure for central-water septic lots could sit in it"
+      - "Plateau UWCSD rules unread (proxy-rejected); a district tract-size condition on domestic wells would bind between three and five acres where the court grants approval"
+      - "The regulations' approval date is 2010 with the day and month illegible; the plat-required clause's acreage formula is transposed in the scan and read as twenty acres or less"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

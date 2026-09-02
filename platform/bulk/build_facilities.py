@@ -57,12 +57,22 @@ NET_LABEL = {"M": "main line", "O": "branch line", "I": "industrial lead", "Y": 
 ACTIVE_NET = ("M", "O", "I", "S", "Y")
 
 
-def _get(url: str, params: dict, timeout: int = 180) -> dict:
+def _get(url: str, params: dict, timeout: int = 180, retries: int = 4) -> dict:
+    """GET JSON, retrying a dropped request with backoff (2, 4, 8, 16 s). The
+    per-county pulls that build on this (geology, traffic, PAD-US, HIFLD) used
+    to fail a county on one hiccup of an ArcGIS host."""
+    import time
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
     req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(params)}",
                                  headers={"User-Agent": "Mozilla/5.0 (acre-facilities)"})
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except Exception:
+            if attempt >= retries:
+                raise
+            time.sleep(min(30.0, 2.0 * (2 ** attempt)))
 
 
 def _pull(url: str, where: str, fields: str, page: int = 1000) -> list:

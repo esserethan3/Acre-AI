@@ -65,7 +65,7 @@ def expected_count(bbox: tuple) -> int | None:
         "geometry": f"{xmin},{ymin},{xmax},{ymax}",
         "geometryType": "esriGeometryEnvelope", "inSR": "4326",
         "spatialRel": "esriSpatialRelIntersects",
-        "returnCountOnly": "true", "f": "json"})
+        "returnCountOnly": "true", "f": "json"}, retries=6)
     return (d or {}).get("count")
 
 
@@ -98,7 +98,7 @@ def pull_wells(bbox: tuple, verbose: bool = True) -> list[dict]:
             "outFields": "ObjectId,ProposedUse,BoreholeDepthFt,LocationError",
             "orderByFields": "ObjectId",          # <- stable paging window
             "returnGeometry": "true", "outSR": "4326", "f": "json",
-            "resultOffset": offset, "resultRecordCount": PAGE})
+            "resultOffset": offset, "resultRecordCount": PAGE}, retries=6)
         feats = (d or {}).get("features")
         if feats is None:
             raise SystemExit(f"TWDB service unreachable at offset {offset} — "

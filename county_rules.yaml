@@ -20665,6 +20665,124 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Dallam County — the state floor, verified by 2025 Subdivision Regulations
+# that hand every septic question to TCEQ's chapter 285 and the County
+# Inspector, set no lot area, and require a 30 TAC 230 groundwater plan on
+# every plat. North Plains GCD read; no tract size.
+- fips: "48111"
+  name: Dallam
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Dalhart, Texline]
+
+  # Dallam County Revised 2025 Subdivision Regulations, adopted by unanimous
+  # order of the Commissioners Court in 2025 (12 pp, clean text layer; day
+  # and month illegible in the signature line); North Plains GCD Rules
+  # effective 2025-09-01 (read for Moore, archived).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.dallam.org/DallamSD2025.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the county's
+            2025 regulations say where the septic rule lives. Section I,
+            "On-Site Sewage Facilities": "In Dallam County, OSSF's are
+            permitted, inspected, and approved under rules promulgated by the
+            Texas Commission on Environmental Quality. Minimum standards for
+            OSSF's are found at Title 30, Chapter 285, of the Texas
+            Administrative Code. 2. Owners of homes and other buildings
+            outside the city limits may arrange for installation of their own
+            septic systems by certified installers licensed by the State of
+            Texas Commission on Environmental Quality under the supervision
+            of the Environmental Health Department. All installations must
+            comply with the referenced standards and must be approved by the
+            County Inspector."
+
+            The regulations set no lot area anywhere — Section C's plat
+            contents ask for lot dimensions, road feet, setback lines and a
+            covenant "that all dwellings, trailers or mobile homes placed on
+            subdivision lots or ranchettes must be connected to septic or
+            disposal facilities meeting the specifications and conditions of
+            state law" — so the acre TCEQ's 285.4 planning-materials review
+            applies is the acre. The county is an OSSF authorized agent (the
+            "County Inspector" and "Environmental Health Department" above;
+            the queue prints "own order"); its order is not served on
+            dallam.org and is flagged below as material, the regulations
+            being the instrument that would carry a county lot figure if one
+            had been adopted.
+
+            Gross: no net or usable term in the regulations.
+
+            Archived: sources/dallam/subdivision-regulations-revised-2025.pdf
+            sha256 19a1604484e22fb435dce22c2f3b6162a43efbc2f00daba6916c0e9fa186e9f4
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: state_rule
+          source_url: "https://www.dallam.org/DallamSD2025.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. Section C(7)(c) requires, for every plat, "A plan for
+            sanitary sewage treatment throughout the proposed subdivision,
+            and all associated soil testing etc., must be provided to and
+            approved by the Texas Commission on Environmental Quality."
+
+  platting:
+    regulations_url: "https://www.dallam.org/"
+    document_title: "Dallam County Revised 2025 Subdivision Regulations (adopted by Commissioners Court order, 2025); North Plains GCD Rules effective 2025-09-01"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.001, 232.0015, 232.003, 118.011; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285, ch. 230; Tex. Water Code ch. 36"
+    notes:
+      - >
+        THE PLAT TRIGGER IS THE STATUTE'S, AND THE WATER GATE IS 30 TAC 230.
+        Section B: an owner "who proposes to subdivide one tract into two or
+        more parts to layout: (a) a subdivision, (b) individual lots, or (c)
+        areas or amenities dedicated to the use of the public such as roads,
+        alleyways, drainage systems, septic or other waste disposal systems,
+        parks, easements, centralized mail delivery points, etc., must
+        prepare a plat", "subject to the exemptions found at § 232.0015".
+        Section C(7)(b): "Pursuant to Texas Administrative Code, Title 30,
+        Part 1, Chapter 230, a plan for provision of potable water to and
+        throughout the proposed subdivision must be provided and must
+        include written certification and supporting data... that adequate
+        groundwater for all anticipated needs and uses within proposed
+        subdivision" is available — on every plat, groundwater being the
+        only water in the county. A comprehensive drainage plan by "a
+        qualified expert", ETJ approval from Dalhart or Texline, fire-
+        hydrant review by both fire departments, and sign-offs from Rita
+        Blanca Electric and XIT Communications round out the checklist.
+        Recording fees $275 per plat.
+
+        NORTH PLAINS GCD, read for Moore: Rule 2.15 exempts domestic and
+        livestock wells under 25,000 gpd "from permitting, Well spacing, and
+        metering Rules but must be registered with the District" — no tract
+        size. The District covers 5,907 of 5,909 parcels.
+
+  completeness:
+    pct_verified: 80
+    blocking_unverified: false
+    material_unverified:
+      - "The Dallam County OSSF order (the County Inspector's authority) is not served on dallam.org; the 2025 regulations that would carry a county lot figure set none"
+      - "The adoption date in the signature line is illegible in the served PDF beyond the year 2025"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

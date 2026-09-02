@@ -18032,6 +18032,225 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Caldwell County — one acre for any lot on septic, set by a 2007 OSSF order
+# whose grandfather clause reaches back to 1984, and restated by the 2023
+# Development Ordinance's rural-subdivision floor. TCEQ approval bound in with
+# the order. Plum Creek CD and the Edwards Aquifer Authority both read; neither
+# adds a tract size.
+- fips: "48055"
+  name: Caldwell
+  trerc_region: 7
+  primary_aquifers: ["Carrizo"]
+  etj_cities: [Lockhart, Luling, Martindale, Niederwald, Mustang Ridge, Uhland, "San Marcos (partial)"]
+
+  # Order Adopting Rules of Caldwell County for On-Site Sewage Facilities,
+  # passed 2007-09-24, served with the TCEQ Executive Director's approval
+  # order issued 2007-12-19 (9-page certified scan, OCR'd); Caldwell County
+  # Development Ordinance, amended ordinance adopted 2020-03-24, Amended Order
+  # 02-2023 of 2023-02-14 (77 pp, clean text layer); Plum Creek Conservation
+  # District Rules amended 2018-11-20; EAA Rules as read for Bexar.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.caldwell.tx.us/page/open/822/0/Caldwell%20County%20On%20Site%20Sewage%20Facilities%20Rules.pdf"
+          as_of: "2026-09-02"
+          note: >
+            OSSF Order Section 10, the county's list of rules more stringent
+            than 30 TAC ch. 285: "(D) Only lots of less than one acre existing
+            before October 18, 1984, will be grandfathered from THE ONE ACRE
+            MINIMUM LOT SIZE and only if existing lot is found to support an
+            on-site sewage facility. (E) Under no circumstances will more than
+            one habitable structure be utilized on a one acre lot/tract."
+
+            The floor is stated by its exception. Section 10 never writes
+            "each lot shall be at least one acre" as a rule of its own; it
+            writes who is excused from "the one acre minimum lot size" — lots
+            under an acre that already existed on 1984-10-18 — and thereby
+            fixes the figure and its reach for everyone else. No water-source
+            distinction anywhere in the order: the acre applies to a lot on a
+            private well and to a lot on public water alike, which is why the
+            public-water row below carries the same 1.0. The 1984 date is the
+            oldest lot-size anchor in this file — four years before the state
+            rule's own 1988-01-01 cutoff — and it marks the acre as a county
+            rule the 2007 order re-adopted rather than invented.
+
+            THE DEVELOPMENT ORDINANCE RESTATES IT FROM THE PLATTING SIDE.
+            Appendix A.2: "A Rural Subdivision under this Ordinance... may be
+            served by individual water wells and septic systems or connected
+            to a community water and wastewater system... B) The minimum lot
+            size for all lots in a Rural Subdivision is one (1) acre. This
+            minimum lot size does not apply to lots designated by plat note
+            for landscaping, drainage detention, parks, open space, or other
+            common community uses... F) For subdivisions without centralized
+            wastewater collection, lots shall be configured to comply with
+            TCEQ and Caldwell County septic system regulations and
+            requirements for sanitary easements around public and private
+            water wells." Definitions: "Rural Subdivision - Any subdivision...
+            that does not have any lots less than one (1) acre in area."
+
+            Section 10(E) is the density half: one habitable structure per
+            acre-lot, so a second dwelling on a lot needs a second acre —
+            Washington's habitations-times-1.5 multiplier in a blunter form.
+
+            Gross: the order says "lots of less than one acre" and "a one acre
+            lot/tract" with no exclusion, the ordinance's A.2.B excludes only
+            whole common-use lots, and neither instrument carries a net or
+            usable-area measure for lot size.
+
+            Archived: sources/caldwell/tceq-approved-ossf-order-2007-12-19-scan.pdf
+            sha256 b7daf902672603d7daaebd3c22eef9a57c378840f1804ea09cff9b5adb5a57dd
+            and sources/caldwell/development-ordinance-amended-2023-02-14.pdf
+            sha256 a01de175c35fd24c183dc02b040a7f06298fd5bbd013adbfea8b2566bd52b3e3
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.caldwell.tx.us/page/open/822/0/Caldwell%20County%20On%20Site%20Sewage%20Facilities%20Rules.pdf"
+          as_of: "2026-09-02"
+          note: >
+            The same Section 10(D) acre — the order does not lower it for a
+            lot on a public supply, and the Development Ordinance closes the
+            other route: the quarter-acre "Urban Subdivision" class (Appendix
+            A.3) is defined as one "connected to a community water AND
+            wastewater system" with curb-and-gutter streets and storm sewers,
+            so a lot below an acre is in a class that may not use a septic
+            system at all. Double the 285.4(a)(1)(A) half-acre; the Burleson
+            and Washington construction, here with a 2007 date on it.
+
+            Appendix A.5's conservation-subdivision incentives say the
+            quiet part: "Minimum lot sizes of this ordinance are waived;
+            however, lots served by on-site water wells or OSSF must comply
+            with applicable state and Caldwell County regulations for lot
+            size and setbacks." The ordinance's acre can be bargained away
+            for forty percent open space; the order's acre cannot.
+
+  platting:
+    regulations_url: "https://www.co.caldwell.tx.us/page/ordinances"
+    document_title: "Caldwell County Development Ordinance (amended ordinance adopted 2020-03-24; Amended Order 02-2023, 2023-02-14); Order Adopting Rules of Caldwell County for On-Site Sewage Facilities (passed 2007-09-24, TCEQ Executive Director approval issued 2007-12-19); Plum Creek Conservation District Rules amended 2018-11-20"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 232.007, 232.010, 232.101, 232.107; Tex. Health & Safety Code ch. 366, 366.031; 30 TAC ch. 285, 285.10, 285.91(12); Tex. Water Code ch. 36"
+    notes:
+      - >
+        EIGHTH COUNTY TO PUBLISH THE TCEQ APPROVAL WITH THE ORDER, and the
+        oldest of the eight: findings recite notice published 2007-09-20, a
+        public meeting and adoption 2007-09-24 ("proposed amendment to its
+        order" — so an earlier order existed), "Issued this date: DEC 19
+        2007", and "Any amendments to the Caldwell County Order must be
+        approved by the Texas Commission on Environmental Quality." Signed by
+        County Judge Cy Wright, attested by County Clerk Nina S. Sells, with
+        the clerk's business-records affidavit. Nineteen years old and still
+        the instrument on the county's ordinances page; the 2023 Development
+        Ordinance cross-references it as current.
+
+        Section 6 limits the order to the county "except for the area
+        regulated under an existing Rule and the areas within incorporated
+        cities", reaching cities only by interlocal contract. The rest of
+        Section 10: (A) permits "regardless of the size of the tract of land"
+        — the twenty-third county here to abolish the ten-acre exemption; (B)
+        aerobic maintenance by a registered company unless the owner is a
+        registered provider, was installer-trained under HB 2510 before HB
+        2482, or holds a Class D licence and the manufacturer's certificate;
+        (C) sludge levels and spray-area condition on every report; (F) no
+        owner installations unless the owner is a licensed installer; (G)
+        every occupied structure, RV park included, connected to an OSSF or
+        approved system; (H) portable toilets and holding tanks 180 days at
+        most.
+      - >
+        FRONTAGE IS THE RURAL SUBDIVISION'S REAL GEOMETRY. Appendix A.2.D
+        sets minimum lot frontage by road class, and the smallest figure is
+        the largest in this file:
+
+          Private gravel roadway   100 ft    setback 15 ft
+          Local street             125 ft    setback 20 ft
+          Minor collector          150 ft    setback 25 ft
+          Major collector          225 ft    setback 30 ft
+          Minor arterial           300 ft    setback 30 ft
+          Major arterial           375 ft    setback 30 ft
+
+        "All existing County Roads and Private Streets are assumed to be
+        Minor Collectors" and "All existing state roadways are assumed to be
+        Major Arterials" unless the developer's traffic counts show
+        otherwise. So a one-acre lot fronting an existing county road needs
+        150 feet of frontage — on a rectangular acre that is a lot 150 by 290
+        — and a lot on a state highway needs 375 feet, which no one-acre lot
+        can supply. Frontage, not area, sets the yield on any tract cut
+        along an existing road; on a new interior local street the 125-foot
+        figure makes the acre lot roughly 125 by 350. Appendix A.2.G lets
+        Commissioners Court reduce both lot size and frontage by development
+        agreement, and A.5 cuts frontage forty percent for conservation
+        subdivisions. Residential blocks capped at 3,000 feet.
+      - >
+        EXEMPTIONS AND THE ORIGINAL-TRACT DATE. Section 3.3.1 lists what
+        needs no plat: a family land grant of four or fewer lots to a
+        relative within the third degree, conditioned on public or private
+        street access, well and septic setbacks, an affidavit of kinship and
+        "a restrictive covenant... prohibiting a secondary sale or further
+        subdivision of the property for a period of five (5) years"; an
+        "Original Tract of Land (a tract of land which existed in its current
+        deeded configuration prior to September 1, 1997)"; a manufactured
+        home rental community under 232.007; a judicial partition; an
+        eminent-domain acquisition. Every exempt division still meets "the
+        County's current ordinances and development permit procedures
+        including but not limited to rules for driveway permits, OSSF,
+        floodplain hazard management, and 9-1-1 addressing" and "All tracts
+        must have fifty (50) feet frontage on a state roadway, County Road,
+        or Private Street." The acre therefore survives the plat exemption
+        by way of the OSSF permit, which Section 4.4 will not issue unless
+        the parcel "must be an Original Tract or a legally platted lot...
+        or exempt from platting".
+
+        Section 1.1 on the ETJ: "In the event no interlocal agreement exists,
+        all development must be approved by both the municipality and
+        Caldwell County with final approval to be granted by the County. To
+        the extent that ordinances conflict, the more stringent provisions
+        shall prevail." Final plats on OSSF need "a certification by the
+        Engineer or licensed sanitarian that lot(s)... satisfy State and
+        County requirements for septic systems" and, on wells, "a copy of the
+        water availability study prepared in accordance with TCEQ guidelines".
+      - >
+        PLUM CREEK CONSERVATION DISTRICT READ 2026-09-02 — NO TRACT SIZE, and
+        the subdivision-well clause again. Rules amended 2018-11-20, Rule
+        10.B: a domestic well is exempt from an operating permit if
+        "incapable of producing more than 25,000 gallons of groundwater per
+        day"; "A well producing water for domestic use purposes is not exempt
+        from the requirement to obtain an Operating Permit from the District
+        if the well is used solely to supply water to a subdivision of land
+        for which a plat approval is required by Chapter 232"; every exempt
+        well must be registered and its driller's log filed. No acreage
+        condition, so the District puts nothing under the county's acre.
+        Plum Creek covers 14,746 of 24,988 parcels; the Edwards Aquifer
+        Authority covers 5,521 more, and the EAA read recorded under Bexar
+        applies here unchanged — no tract size, no domestic spacing, and a
+        well piped to more than three connections in a platted subdivision
+        is not exempt.
+
+        Archived: sources/districts/plum-creek-cd-rules-amended-2018-11-20.pdf
+        sha256 a5397093ef2c87ed564391332a7c0245c9da0ea6153c6ef9300174e227301028
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "The 2007 order recites a 'proposed amendment to its order', so an earlier Caldwell order exists; its text is not on the site and would matter only for the 1984 grandfather boundary"
+      - "Whether the Sanitation Department applies the order's acre to a lot that is exempt from platting as an Original Tract cut before 1997-09-01 — Section 4.4 says the OSSF permit issues on such a tract, and the order's 1984 grandfather clause is the only relief written"
+      - "Interlocal agreements with Lockhart, Luling and the smaller cities on ETJ platting are referenced in Section 1.1 but not published; a city's ETJ rules could carry a different figure"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

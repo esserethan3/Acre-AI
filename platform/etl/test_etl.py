@@ -3007,6 +3007,33 @@ check('retries=6' in open(os.path.join(os.path.dirname(os.path.abspath(__file__)
       and 'retries=6' in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "terrain_bulk.py")).read(),
       "the county-scale FEMA pulls ask for six retries")
 
+print("builder retry")
+_bf = _mod("build_facilities"); import time as _time9
+_bcalls = {"n": 0}
+class _FakeR:
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self): return b'{"features": [1]}'
+def _fake_urlopen(req, timeout=None, context=None):
+    _bcalls["n"] += 1
+    if _bcalls["n"] < 3:
+        raise OSError("tunnel closed")
+    return _FakeR()
+_orig_uo, _orig_sl = _bf.urllib.request.urlopen, _time9.sleep
+_bf.urllib.request.urlopen = _fake_urlopen; _time9.sleep = lambda *_: None
+try:
+    _bg = _bf._get("https://example.invalid/x", {"f": "json"})
+    _bcalls["n"] = 0
+    try:
+        _bf._get("https://example.invalid/x", {"f": "json"}, retries=1); _raised = False
+    except OSError:
+        _raised = True
+finally:
+    _bf.urllib.request.urlopen = _orig_uo; _time9.sleep = _orig_sl
+check(_bg == {"features": [1]} and _raised, "two dropped requests then an answer: the default retries get it; one retry raises")
+check(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "twdb_wells_bulk.py")).read().count("retries=6") == 2,
+      "both TWDB pulls ask for six retries")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

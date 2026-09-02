@@ -41,6 +41,7 @@ value lands early, network-heavy last:
     grid      HIFLD transmission and substations — only where grid_bulk has
               not already run (the 109 play counties carry it)
     facilities rail, airport and military distance/membership (local layers)
+    services  nearest hospital, fire/EMS station, school; a cemetery within 500 m (local layer)
     environment TCEQ registries — nearest listed remediation/waste/contamination
               site, petroleum tanks, wastewater outfall, water-right point
     wells     TWDB drillers' reports — supply-well count, median depth, on-site
@@ -92,8 +93,9 @@ PASSES = {
     "streams": ["streams_bulk.py", "--county"],
     "wetlands": ["wetlands_bulk.py", "--county"],
     "landcover": ["landcover_bulk.py", "--county"],
+    "services": ["services_bulk.py", "--county"],
 }
-ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "zoning", "schools", "projects", "growth", "facilities",
+ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "zoning", "schools", "projects", "growth", "facilities", "services",
          "environment", "wells", "grid", "soil", "geology", "pipelines", "streams", "flood", "floodzones"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

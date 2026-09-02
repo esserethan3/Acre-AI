@@ -16,6 +16,7 @@ were invented during AI-assisted planning — treat anything flagged
 - **USGS National Hydrography Dataset** — flowlines and waterbodies at 1:24,000 from The National Map (hydro.nationalmap.gov), ArcGIS REST, public domain; `streams_bulk` measures the nearest reach, the nearest perennial water and the pond or lake within 2 km per parcel.
 - **USFWS National Wetlands Inventory** — the Texas state geodatabase (documentst.ecosphere.fws.gov, 2.2 GB, 2,233,914 polygons, public domain), fetched by `build_wetlands`; `wetlands_bulk` reads it per county with pyogrio. An inventory from imagery, not a jurisdictional determination.
 - **MRLC National Land Cover Database (NLCD 2021)** — 30 m land-cover raster served by MRLC's geoserver WCS (www.mrlc.gov/geoserver), public domain; `landcover_bulk` pulls each county's box and reads a parcel-sized window per centroid.
+- **USGS National Structures Dataset** — hospitals, fire/EMS stations, schools and cemeteries as points from The National Map's structures service (carto.nationalmap.gov), public domain; `build_structures` pulls Texas, `services_bulk` stamps the nearest per parcel. A compiled list, not a verification.
 - **Texas GLO (Energy Resources)** — oil & gas + mineral leases. ArcGIS REST,
   **no key**. *(per-parcel connector: `landingest.GloMineralConnector`; bulk layer
   downloads: `platform/bulk/glo_energy_bulk.py`)* See below.

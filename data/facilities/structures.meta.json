@@ -1,0 +1,20 @@
+{
+ "source": "USGS National Structures Dataset, The National Map structures service \u2014 public domain",
+ "service": "https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer",
+ "layers": {
+  "hospital": 14,
+  "fire": 16,
+  "school": 23,
+  "cemetery": 2
+ },
+ "state": "TX",
+ "fields": {
+  "KIND": "hospital | fire | school | cemetery",
+  "NAME": "as listed",
+  "CITY": "as listed",
+  "FCODE": "NSD feature code"
+ },
+ "note": "a listing, not a verification: a hospital is a hospital on USGS's compiled list, a fire station is a building, not a response time; straight-line distances only",
+ "retrieved": "2026-09-02",
+ "features": 23814
+}

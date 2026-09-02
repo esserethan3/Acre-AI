@@ -16651,6 +16651,279 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ------------------------------------------------------------------ WALLER ----
+# 295 leads. One and a half NET acres on a well, one net acre on public water,
+# every easement out — and a drafting seam that holds exempt divisions to a
+# different, lower floor than platted ones.
+- fips: "48473"
+  name: Waller
+  trerc_region: 4
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Hempstead, Waller, "Prairie View", Brookshire, "Pine Island", Pattison, "Katy (partial)"]
+
+  # Subdivision - Development Regulations, effective 2021-03-15, amended
+  # 2023-12-06 (REVISED FINAL). Plus the county's OSSF Local Order adopted
+  # 2017-11-01 and TCEQ-approved 2017-12-21, served with the approval. Both read
+  # in full from clean text layers.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.waller.tx.us/upload/page/0263/Subdivision%20-%20Development%20Regulations%20REVISED_FINAL-12-06-2023.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Design Standards, Section 2.1 Lot Size: "Minimum lot size shall be
+            ONE AND ONE-HALF (1.5) NET ACRES for lots which have a private water
+            well and private septic system and one (1.0) net acre for public
+            water and private septic system, PER DWELLING in each instance. ALL
+            EASEMENTS ARE TO BE EXCLUDED FROM THE ACREAGE CALCULATION. The Waller
+            County On-Site Sewage Facility Regulations or other Federal, State,
+            or Local laws or regulations may impose further lot restrictions."
+
+            Half again the 30 TAC 285.4(a)(1)(B) acre, and measured smaller than
+            it. 1.5 is the first figure between one and two acres on the well side
+            in this file — every other county sits at 1.0 or 2.0 — and "all
+            easements" is the county's own exclusion list, with nothing else named
+            and nothing else needed.
+
+            "PER DWELLING" is doing work: it makes the 1.5 acres a density cap as
+            well as a lot floor, so a second dwelling on a lot needs a second 1.5
+            net acres. Titus reaches the same result by a one-acre-per-condominium
+            rule; Waller states it in the lot-size sentence itself.
+
+            THE MHRC PROVISIONS CORROBORATE THE BASIS in the same words Matagorda
+            uses: the infrastructure development plan must show "Net area (gross
+            area less easements) of rental spaces and/or units to the nearest
+            1/100 of an acre." Net equals gross minus easements, stated twice.
+
+            THE OSSF ORDER ADDS NO ACREAGE. Section 10 of the Local Order lists
+            thirteen stricter rules, (A) through (M), and none is a lot size — see
+            the notes. So the county's figure lives in the subdivision
+            regulations, which is Parker's shape, and the OSSF order's own floor
+            is 285.4.
+
+            Archived: sources/waller/subdivision-development-regulations-revised-final-2023-12-06.pdf
+            sha256 dafee2b0f4373995efb492ea365f693151c9206a9d57cea78d2df1a838cd5ee6
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_easements
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.waller.tx.us/upload/page/0263/Subdivision%20-%20Development%20Regulations%20REVISED_FINAL-12-06-2023.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Same sentence: "one (1.0) net acre for public water and private
+            septic system, per dwelling". Double the 285.4(a)(1)(A) half-acre and
+            net of all easements on top.
+
+            Waller's ratio between the two rows — 1.5 to 1.0 — is the narrowest
+            in the file among counties that distinguish the water source at all.
+            The state's own ratio is 2:1; Young's and Wise's 2.0/1.0 keep it;
+            Waller compresses it, which means public water buys less yield here
+            than the state floor would suggest.
+
+  platting:
+    regulations_url: "https://www.co.waller.tx.us/page/Permits"
+    document_title: "Waller County Subdivision - Development Regulations (effective 2021-03-15, amended as noted 2023-12-06, REVISED FINAL); Waller County On-Site Sewage Facility Local Order (adopted 2017-11-01), served with the TCEQ approval order issued 2017-12-21"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366, 366.031; Tex. Water Code ch. 5; 30 TAC chs. 30, 285, 285.3(a)(4), 285.4(c), 285.91"
+    notes:
+      - >
+        A DRAFTING SEAM HOLDS EXEMPT DIVISIONS TO A LOWER FLOOR THAN PLATTED
+        ONES, and it is written into the exemption preamble. Section 13: "Under
+        these exemptions, a property owner may not be required to prepare a
+        subdivision plat for their division of their property, but the division
+        of property MUST STILL MEET THE MINIMUM LOT SIZE REQUIREMENTS SET FORTH IN
+        THE WALLER COUNTY ON-SITE SEWAGE FACILITY ORDER, if applicable."
+
+        The OSSF Order sets no lot size of its own — its Section 10 stricter rules
+        are permitting, maintenance and siting rules — so "the minimum lot size
+        requirements set forth in the OSSF Order" resolves to 30 TAC 285.4 as
+        incorporated: one gross acre on a well, half on public water. The 1.5 net
+        acres live in the SUBDIVISION regulations' design standards, which govern
+        plats.
+
+        SO WALLER HAS TWO FLOORS. A platted lot needs 1.5 net acres on a well; a
+        family, ten-acre or veterans division that escapes platting under
+        Section 13 needs 1.0 gross. The rows above encode the platted figure,
+        which is right for every subdivision play this platform scores, and this
+        note records that an exempt division sits a third lower and gross. The
+        ten-acre exemption at 13.2 is moot for lot size — every lot already
+        exceeds both floors — but the family provision at 13.1, capped at four
+        lots to third-degree relatives, is exactly where the seam bites.
+
+        Section 2.22 also defines "Subdivision" as "the division of a tract into
+        two or more parts with any of the tracts being 10 acres or less in area",
+        with an automatic-amendment clause: "Any amendment of the Local
+        Government Code shall amend these Regulations, without further action by
+        Commissioners Court." Rare, and useful: the exemption list here will not
+        drift from the statute the way Lavaca's did.
+      - >
+        THIRTEEN STRICTER OSSF RULES AND NOT ONE IS AN ACREAGE — the longest
+        Section 10 in this file, and worth listing because several bear on cost
+        or siting:
+
+          (A)  permit and inspection "regardless of acreage" — NINETEENTH county
+               to abolish the ten-acre exemption
+          (B)  no homeowner maintenance of a secondary treatment system without
+               manufacturer/installer training, a provider licence, or a
+               county-approved course
+          (C)  homeowner testing and reporting per 30 TAC 285.91(4)
+          (D)  "all other types of OSSF's" conditioned on MONTHLY testing per
+               285.3(a)(4)
+          (E)  "On-site sewage facilities WILL NOT BE INSTALLED IN THE FLOODWAY.
+               Only aerobic treatment systems with surface application will be
+               installed in the floodplain."
+          (F)  maintenance provider must respond to an owner complaint within
+               48 hours
+          (G)  disinfection devices must be NSF/ANSI Standard 46 listed
+          (H)  OSSF drawings at no smaller than 1 in = 60 ft
+          (I)  renewal maintenance contracts filed within 14 days of signing
+          (J)  a provider taking over an existing aerobic system inspects it
+               within 14 days
+          (K)  a failed final inspection is re-inspected within 10 days
+          (L)  "surface improvements" defined as "anything that has replaced the
+               natural dirt surface area", including risers, lids, slabs,
+               compressors and control panels
+          (M)  the installer of record must be present at the final inspection
+
+        RULE (E) IS THE ONE THAT MOVES LAND. It is a siting prohibition rather
+        than an acreage, but on Gulf Coast ground it does the same work: no
+        system at all in the floodway, and only aerobic-with-spray in the
+        100-year floodplain. A Waller lot whose only septic-capable ground is in
+        the floodway is unbuildable regardless of size, and one in the floodplain
+        is committed to the most expensive system type. Matagorda names the
+        floodway in its acreage exclusion; Waller names it in a siting bar. Same
+        county-level attention to the same polygon, reached by different routes.
+
+        Archived: sources/waller/ossf-local-order.pdf
+        sha256 354634aa10474a270abf5326d7490ea9d8a5b0bb6ae7c5e534c16e43192be581
+      - >
+        FOURTH COUNTY TO PUBLISH THE TCEQ APPROVAL WITH THE ORDER, after Titus,
+        Trinity and Lavaca. Findings of fact: notice published; public meeting
+        held 2017-11-01; order adopted the same day; certified copies submitted.
+        "Issued this date: December 21, 2017." And the operative sentence the
+        other three carry: "Any amendments to the County of Waller Order must be
+        approved by the Commission."
+
+        Here it stabilises the thirteen stricter rules rather than an acreage —
+        the county cannot quietly drop the floodway bar or the monthly testing
+        condition without going back to the Commission.
+      - >
+        FLAG LOTS ARE PERMITTED AND PRICED IN FEET. Section 2.10 defines a flag
+        lot as one "having gross disparities in width between side lot lines",
+        and permits it "if otherwise in compliance with the minimum lot size
+        requirements... and provided that no portion of any such lot is less
+        than sixty feet". Section 3.4.8 then sets the geometry: "a minimum strip
+        of land (Flag staff) width of 60 feet and staff length no longer than
+        500 feet + 20 feet for each acre greater than 10 acres. No more than two
+        flag lot strips shall be located side by side. The flag lots main body of
+        land cannot be located behind another flag lot."
+
+        Most counties here discourage or prohibit flag lots — Lee "shall
+        generally not" permit them, Palo Pinto polices them discretionarily.
+        Waller allows them with a formula, which is the friendlier posture for a
+        deep tract with limited road frontage. The 60-foot staff is also the
+        minimum dimension of the whole lot, so it bounds shape as well as access.
+
+        Block length scales with average lot size — 1,500 ft up to two acres,
+        2,000 ft at five, 2,500 at ten, 3,500 at twenty, 5,000 at forty — and
+        single-family lots may not front on urban arterials or collectors.
+      - >
+        A RURAL-RESIDENTIAL DRAINAGE TIER AT FIVE ACRES, which is Palo Pinto's
+        and Lee's incentive in Gulf Coast dress. The drainage criteria define a
+        "rural residential subdivision" as one with "Lot size of 5 acres or
+        greater per lot; roadside ditch drainage system; no major drainage
+        improvements that would significantly alter the natural drainage
+        patterns during extreme storm events; and consist only of residential
+        developments" — and relieve it of the detention analysis that every
+        other subdivision must run.
+
+        Below that line the criteria are heavy: detention storage never less than
+        0.55 acre-feet per acre, a simplified method available only to
+        developments under 10 residential acres, and full hydrograph analysis
+        above 640 acres. On flat coastal ground where detention consumes
+        developable land, the five-acre tier is a material yield decision, not a
+        paperwork one. Fifth five-acre line collected in this file, and the first
+        expressed as a drainage-design class.
+      - >
+        THE ENGINEERING REVIEW IS A GATE WITH A PROJECT NUMBER, and the county
+        publishes the whole path. The Permits page carries process flows for
+        preliminary plat, final plat and construction plans; replat checklists
+        dated 2025 and 2026; a construction-plan checklist dated 2026-07-08; an
+        IDP checklist dated 2026-04-16; predevelopment-meeting information; and
+        Engineering Review FAQs. Applications run through MGO Connect, with the
+        page's own instruction: "Please defer from making a payment until the
+        application is assigned a project number and the fee has been assessed."
+
+        Right-of-way is bonded two ways — a performance bond and a "perpetual
+        bond", both with published examples dated 2025-01-15 — and a
+        certificate-of-occupancy letter dated 2024-02-15 records that the county
+        issues no certificates of occupancy and has no zoning. A separate Sign
+        Standards sheet (2022-03-16) and a Major Thoroughfare Plan amendment
+        application round it out. This is the most process-documented county
+        found outside the original fourteen.
+      - >
+        THE BROOKSHIRE-KATY DRAINAGE DISTRICT IS A SECOND PERMITTING LAYER ON
+        THE COUNTY'S SOUTHEAST, named by the county's own economic development
+        partnership: "If you are considering a location within the Brookshire
+        Katy Drainage District, you will need to obtain additional permitting."
+        The Bluebonnet Groundwater Conservation District covers the county —
+        41,528 of 41,664 parcels — and was read while encoding Austin, where its
+        rules were found not to move the floor: registration and drilling
+        approval but no operating permit for a domestic well, and no minimum
+        tract size. Harris-Galveston Coastal Subsidence District touches 126
+        parcels on the Harris line.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: []
+    material_unverified:
+      - >
+        WHETHER THE OSSF REVIEWER HOLDS EXEMPT DIVISIONS TO 1.5 NET OR 1.0 GROSS
+        IN PRACTICE. The documents say 1.0 gross — the exemption preamble routes
+        exempt divisions to the OSSF Order, and the Order carries no acreage of
+        its own — but Section 2.1's closing sentence, "The Waller County On-Site
+        Sewage Facility Regulations... may impose further lot restrictions",
+        reads as if the county expects the OSSF side to be the stricter one. It
+        is not, on the documents read. The encoded rows are the platted figures
+        and are right for every scored play; this only affects what a family or
+        ten-acre split is held to.
+
+        THE ONE QUESTION: on a Section 13 plat-exempt division, does Waller County
+        Environmental apply 30 TAC 285.4's gross acre or the subdivision
+        regulations' 1.5 net acres?
+      - >
+        THE BROOKSHIRE-KATY DRAINAGE DISTRICT'S REQUIREMENTS WERE NOT READ. A
+        drainage district cannot set a lot minimum, but on the Katy-side
+        parcels — the county's fastest-growing quarter — its detention and
+        fill standards sit on top of the county's 0.55 acre-feet per acre and
+        can consume a share of a tract. District office (281) 375-5430.
+
+        THE ONE QUESTION: what detention or fill-offset ratio does the
+        Brookshire-Katy Drainage District require of a residential subdivision
+        beyond the county's own criteria?
+      - >
+        THE 2023 AMENDMENTS ARE "AS NOTED" AND THE SERVED FILE IS THE CONSOLIDATED
+        TEXT. The cover reads "Effective: March 15, 2021 / Amended as Noted:
+        December 6, 2023", and the Commissioners Court order of 2023-12-06 is
+        bound in. The lot-size section carries no amendment note, so 1.5/1.0 net
+        dates to at least 2021-03-15. Recorded because a reader may take the
+        2023 date as the rule's date.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

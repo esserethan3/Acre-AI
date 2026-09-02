@@ -20433,6 +20433,104 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -----------------------------------------------------------------------------
+# Lamb County — the state floor, verified by the County Judge's own letter:
+# "Lamb County does not currently have any Zoning or Permitting requirements."
+# No county OSSF agent; TCEQ Region 2 permits directly. High Plains UWCD No. 1
+# read.
+- fips: "48279"
+  name: Lamb
+  trerc_region: 12
+  primary_aquifers: ["Ogallala"]
+  etj_cities: [Littlefield, Olton, Amherst, Earth, Sudan, Springlake]
+
+  # Letter of the Lamb County Judge, James M. DeLoach, "Re: Zoning &
+  # Permitting", 2026-03-17, served on the county's Permits page (1-page
+  # scan, OCR'd); TCEQ authorized-agent register; High Plains UWCD No. 1
+  # Rules amended 2023-11-15 (read for Lubbock).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.co.lamb.tx.us/upload/page/0109/docs/Zoning%203.17.26.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), governing unmodified, and the county says
+            so in a signed letter rather than leaving it to inference. The
+            County Judge's letter of 2026-03-17, the only document on the
+            Permits page: "Lamb County does not currently have any Zoning or
+            Permitting requirements. However, if your project is located
+            within the City Limits or Extra Territorial Jurisdiction of any
+            of our incorporated areas you are required to contact that
+            entity. We do expect that all State and National requirements be
+            met and all construction meet industry standards." Signed by
+            Judge DeLoach for the Commissioners Court (Commissioners Peberry,
+            Lewis, Short and Logan; County Clerk Ritchie).
+
+            Read with the TCEQ register, which carries no Lamb County agent
+            line (the queue prints "30 TAC only"): no county OSSF order, no
+            county subdivision regulations, no permit of any kind outside a
+            city or its ETJ. Septic is TCEQ Region 2 in Lubbock under 30 TAC
+            285 directly, and 285.4(a)(1)(B)'s acre is the planning-materials
+            figure. The vet differs from Tyler's and Gray's only in that the
+            county's "no regulations" is a statement, not an absence; it is
+            the cleanest state-floor verification in the file.
+
+            Gross, because there is no county measurement rule at all.
+
+            Archived: sources/lamb/county-judge-letter-no-zoning-or-permitting-2026-03-17-scan.pdf
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_agency
+          source_url: "https://www.co.lamb.tx.us/upload/page/0109/docs/Zoning%203.17.26.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(A), the half-acre, for the reason the well row
+            gives. Inside a city's ETJ the letter sends the applicant to the
+            city, and Littlefield's, Olton's and the smaller towns' ETJ rules
+            are the only local instruments that could raise it.
+
+  platting:
+    regulations_url: "https://www.co.lamb.tx.us/page/permits"
+    document_title: "Lamb County Judge's letter, Re: Zoning & Permitting (2026-03-17); TCEQ OSSF authorized-agent register (no county designation); High Plains UWCD No. 1 Rules amended 2023-11-15"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 (no county regulations adopted); Tex. Health & Safety Code ch. 366; 30 TAC ch. 285; Tex. Water Code ch. 36"
+    notes:
+      - >
+        NO COUNTY INSTRUMENT MEANS NO PLAT TRIGGER EITHER. Without ch. 232
+        regulations the statutory plat requirement (232.001) still applies
+        to a division that lays out streets or lots, but the county has
+        adopted nothing that a plat must satisfy — no road standard, no
+        drainage rule, no lot geometry — and the letter says the county
+        issues no permits. The one statewide gate that does bind is the
+        2024 groundwater-availability certification under 232.0032 for any
+        plat on groundwater, which is every plat here. High Plains UWCD No.
+        1 covers all 12,433 parcels: 25,000 gpd / 17.5 gpm domestic
+        exemption, no tract size, spacing tables starting above the
+        exemption (read for Lubbock). The Permits page otherwise serves the
+        county holiday schedule.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: false
+    material_unverified:
+      - "The letter is dated 2026-03-17 and says 'currently'; a later adoption of subdivision regulations would supersede it"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

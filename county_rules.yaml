@@ -13059,6 +13059,38 @@ counties:
         Services Office is named in Section 6.09; the courthouse is at 516 Fourth
         Street, Graham.
       - >
+        PART OF THIS COUNTY IS NOT THE COUNTY'S TO REGULATE FOR SEPTIC — added
+        2026-09-01 while reading Palo Pinto. The TCEQ authorized-agent register
+        records "BRAZOS RIVER AUTHORITY AUTHORIZED AGENT" serving the "Possum
+        Kingdom Lake Regulated Area (Jack, Palo Pinto, Stephens, Young Co)", so
+        OSSF permitting for the Young County shoreline of Possum Kingdom runs
+        through the BRA rather than the county's Permitting and Public Services
+        Office.
+
+        THE BRA SETS NO ACREAGE, so this does not disturb either row above. Its
+        published Rules and Regulations for BRA Lakes, updated 2022-05-23,
+        Section 17.A, is a jurisdiction statement and nothing more: the BRA
+        "shall administer and enforce the OSSF program as the authorized agent of
+        the TCEQ in its area of jurisdiction and shall enforce Chapter 366 of the
+        Texas Health and Safety Code", with applicants told to "coordinate with
+        the local lake offices" on whether a permit is required. No lot-area
+        minimum, no setback, no density rule; the Possum Kingdom OSSF application
+        forms ask acreage as a blank with no threshold. Read and archived once
+        for all four counties at
+        sources/districts/brazos-river-authority-rules-and-regulations-bra-lakes-2022-05-23.pdf
+        sha256 d3c75de2ee44e755a1ec1d8bf299558274ae91adb3bd7031b093690570c3d8bc
+
+        WHAT IS UNRESOLVED is the county's own two acres inside that area. Young's
+        figures come from its subdivision regulations and its OSSF order, and ch.
+        232 platting authority stays with the county regardless of who permits the
+        septic — so the two acres should still bind. But an authorized agent
+        administering ch. 285 in a zone the county also plats is a seam, and no
+        document read for this entry addresses it.
+
+        THE ONE QUESTION: inside the Possum Kingdom Lake Regulated Area, does
+        Young County still apply its own two-acre and one-acre minimums, or does
+        it defer to the BRA's ch. 285 administration?
+      - >
         THE AQUIFER PICTURE IS THIN, AND THAT CUTS AGAINST THE ELEVEN-LOT WAIVER.
         The platform's own overlay finds a mapped aquifer under only 39 of Young
         County's 15,017 parcels — the Seymour, in small outcrops — and nothing
@@ -13088,6 +13120,375 @@ counties:
         Flagged because a .docx has no fixed pagination, so this entry cites
         section numbers rather than pages, and because a future reader expecting a
         PDF will not find one.
+    ready_to_score: true
+    verified_on: "2026-09-01"
+
+# -------------------------------------------------------------- PALO PINTO ----
+# 392 leads. The state floor, written as the county's own — and the clearest
+# voluntary adoption of the TWDB Model Subdivision Rules in this file, with a
+# graduated FIVE-ACRE INCENTIVE that reprices the engineering below that line.
+- fips: "48363"
+  name: Palo Pinto
+  trerc_region: 11
+  primary_aquifers: ["Trinity (minor coverage)"]
+  etj_cities: ["Mineral Wells", Graford, Gordon, Strawn, Mingus]
+
+  # Subdivision Regulations approved 2014-09-16, plus the Commissioners Court
+  # order filed 2021-05-10 that adopted LGC 232.0032 and replaced Article 6
+  # Section 6.1(d). The lot figures are the county's own sentences, and they
+  # land exactly on 30 TAC 285.4 rather than above it.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.palo-pinto.tx.us/upload/page/0102/docs/1Subdivision%20Regulations%20final%2009262014.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Section 7.2(c): "The minimum lot size for lots serviced by private
+            water well and on-site septic facilities shall be in accordance with
+            the rules and regulations pertaining to the 'On-Site Sewage
+            Facilities' in these rules, and IN NO CASE SHALL BE LESS THAN ONE (1)
+            ACRE in size."
+
+            The cross-reference resolves to the state floor rather than above it.
+            "The rules and regulations pertaining to On-Site Sewage Facilities in
+            these rules" is Section 9.2, which sets no acreage of its own: it
+            requires single- and multi-family systems under 5,000 gpd to "comply
+            with 30 TAC Chapter 285", systems at or above 5,000 gpd to comply with
+            ch. 317, and TCEQ or its authorized agent to review against H&SC ch.
+            366 "and in particular 285.4, 285.5 and 285.30-285.39". So the
+            operative figure is 285.4(a)(1)(B), and the county's own floor equals
+            it.
+
+            That is a different posture from Harrison, Howard and Kimble, which
+            write no figure at all, and from Orange, whose figure is far below the
+            state's. Palo Pinto states the state number as its own and adds "in no
+            case less than", which makes it a county commitment that survives a
+            change to ch. 285 in the permissive direction.
+
+            Gross: no net-measurement language anywhere. The definitions section
+            defines "Acre" as "a unit of area equal to 43,560 square feet" with no
+            exclusions, and Section 5.1 requires the plat to state "Acreage of all
+            lots, calculated to the nearest one-hundredth of an acre".
+
+            Archived: sources/palo-pinto/subdivision-regulations-approved-2014-09-16.pdf
+            sha256 02db153c0d09526fab9f13aba904627a781f15774ea6fb83f3cb1c8fa3577ed0
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.palo-pinto.tx.us/upload/page/0102/docs/1Subdivision%20Regulations%20final%2009262014.pdf"
+          as_of: "2026-09-01"
+          note: >
+            Section 7.2(b), in the same construction: "The minimum lot size for
+            lots serviced by public water supply and on-site septic facilities
+            shall be in accordance with the rules and regulations pertaining to
+            the 'On-Site Sewage Facilities' in these rules, and IN NO CASE SHALL
+            BE LESS THAN ONE-HALF (1/2) ACRE in size." Equal to 285.4(a)(1)(A).
+
+            Section 7.2(a) completes a 2x2 grid that most counties in this file
+            never draw: "The minimum lot size for lots serviced by private water
+            well and ORGANIZED SANITARY SEWER shall be not less than one-half
+            (1/2) acre." That combination — a well for supply, a public sewer for
+            waste — is outside this platform's schema, which assumes an OSSF on
+            every screened parcel. Recorded because it shows the county reasoned
+            about all four cells rather than two, which raises confidence that the
+            two cells that matter here were deliberate.
+
+  platting:
+    regulations_url: "https://www.co.palo-pinto.tx.us/page/PublicWorksDepartment"
+    document_title: "Subdivision Regulations of Palo Pinto County, Texas (approved 2014-09-16), as amended by the Commissioners Court order adopting LGC 232.0032, filed 2021-05-10"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.002, 232.0015, 232.0032; Tex. Health & Safety Code ch. 366; Tex. Water Code 16.350; 30 TAC chs. 210, 285, 312, 317; 31 TAC ch. 364 subch. B (TWDB Model Subdivision Rules)"
+    notes:
+      - >
+        THE CLEAREST VOLUNTARY ADOPTION OF THE TWDB MODEL SUBDIVISION RULES IN
+        THIS FILE, and it goes to research_backlog priority 7 directly. Section
+        1.4(c): "These Regulations meet the requirements of the Model Subdivision
+        Rules contained in Title 31 of the Texas Administrative Code, Chapter 364,
+        Subchapter B." The definitions section names them: "Model Rules — The
+        Model Subdivision Rules of the Texas Water Development Board, codified as
+        Chapter 364 of Title 31 of the Texas Administrative Code."
+
+        And unlike every other county collected here, Palo Pinto CITES THE MODEL
+        RULE IN THE SECTION HEADING, eleven times over:
+
+          3.7   Presumption of Residential Purpose        364.11
+          6.5   Final Engineering Report                  364.52
+          7.4   Lots - Number of Dwellings                364.37
+          9.1   Water Facilities Development              364.32
+          9.2   Wastewater Disposal                       364.33
+          9.3   Greywater Systems for Reuse               364.34
+          9.4   Sludge Disposal                           364.35
+          9.5   Financial Guarantees for Improvements     364.54
+          9.6   Review and Approval of Final Plats        364.55
+          9.7   Time Extensions for Providing Facilities  364.56
+          9.8   Subdivisions Prior to September 1, 1989   364.57
+          9.9   Oversight                                 364.71
+          9.10  General Enforcement Authority             364.72
+
+        Palo Pinto is nowhere near the border region, so this is Water Code
+        16.350 voluntary compliance rather than 16.343 mandatory compliance —
+        the posture that makes a county eligible for TWDB financial assistance
+        for water and wastewater in economically distressed areas.
+
+        THE PART THAT BITES: Section 3.8(b), on variances, reads "The
+        Commissioners Court SHALL NOT GRANT A VARIANCE from the terms of any
+        regulations set forth by the Model Rules." Every other requirement in the
+        document is waivable on an unnecessary-hardship showing; the model-rule
+        provisions are not. So in Palo Pinto the MSR-derived rules are a harder
+        floor than the county's own.
+      - >
+        A GRADUATED FIVE-ACRE INCENTIVE THAT REPRICES ENGINEERING BELOW THE LINE.
+        Three separate relaxations, each conditioned on the same two facts — all
+        lots larger than five acres AND a plat note limiting future development to
+        one single-family residence per lot:
+
+          10.1(c)  the subdivision "shall be deemed to be in compliance" with the
+                   drainage-analysis requirement, and no additional materials need
+                   be submitted to the County Engineer at all
+          10.2(b)  drainage structures on Local Streets and Minor Collectors may
+                   be designed to a FIVE-year storm instead of ten and fifteen
+          10.5(b)  Country Lanes, Local Streets and Minor Collectors (excluding
+                   bridges and culverts beneath them) may be designed to a TEN-year
+                   storm instead of twenty-five and one hundred
+
+        Set against the base table — 5/10/15/25/25/25-year by road class for
+        drainage structures, rising to 100-year on arterials for road design —
+        this is a real step in cost, not a paperwork courtesy. A subdivision of
+        six-acre lots skips a drainage study and designs to a fifth of the storm a
+        four-acre-lot subdivision must design to.
+
+        FOR THE YIELD MODEL THIS IS THE OPPOSITE SHAPE FROM KIMBLE'S. Kimble puts
+        a legal cliff at ten acres — below it you lose rifle and bow use. Palo
+        Pinto puts a cost cliff at five acres — below it you buy a drainage study
+        and heavier culverts. Both mean the yield-maximising split and the
+        value-maximising split diverge, and in both the divergence sits at a round
+        acreage the platform's arithmetic runs straight past.
+
+        The five-acre line recurs structurally. Section 3.7, quoting Model Rule
+        364.11: "Lots of five acres or less are presumed to be for residential
+        purposes unless the land is restricted to nonresidential uses on the final
+        plat and in all deeds." Section 9.5(a) triggers the financial-guarantee
+        requirement only for "lots intended for residential purposes of five acres
+        or less". The plat must tabulate the Original Tract's lots into five size
+        bands — 10.0 acres or larger, 5.0 to 10.0, 2.0 to 5.0, 1.0 to 2.0, and
+        under 1.0 (Section 4.2(2)) — so the county is measuring exactly this.
+      - >
+        THE DEFINITION OF "SUBDIVISION" NARROWS AND THE INTENT CLAUSE WIDENS IT
+        BACK, which is a trap worth naming. The definition reads: "Subdivision —
+        Any tract of land divided into two or more parts that results in the
+        creation of two or more lots of FIVE ACRES OR LESS intended for
+        residential purposes."
+
+        Read alone, that would put a subdivision into six-acre lots outside the
+        regulations entirely. The very next sentence forecloses it: "It is the
+        intent of the Commissioners Court that the term 'subdivision' be
+        interpreted to include all divisions of land that are not exempt under
+        Section 3.3 of these Regulations."
+
+        So the operative test is the Section 3.3 exemption list, not the five-acre
+        clause. Flagged because a reader who greps the definitions section and
+        stops there gets the wrong answer, and because the five-acre figure means
+        something quite different here than it does three notes above.
+      - >
+        FRONTAGE SCALES WITH ROAD CLASS, which is the Jefferson shape rather than
+        the flat hundred feet of Howard and Kimble. Section 7.3(a):
+
+          Country Lane      30 ft        Major Collector   150 ft
+          Local Street      50 ft        Minor Arterial    150 ft
+          Minor Collector  100 ft        Major Arterial    150 ft
+
+        Thirty feet on a country lane is the smallest frontage requirement in this
+        file — half of Brewster's nearest comparable and a fifth of Young's flat
+        150. On a one-acre lot it is no constraint at all. On an arterial the
+        150 ft matches Young's and starts to shape the lot.
+
+        Section 7.3(b) adds an anti-flag-lot policy with teeth in the drafting
+        rather than in a number: the county will "discourage the creation of any
+        lot which, by virtue of its relatively great depth in relation to its
+        width, is likely to facilitate future requests for re-subdivision to
+        create a flag lot", with the County Engineer flagging candidates and the
+        Commissioners Court deciding. A "Flag Lot" is defined as "a lot which does
+        not meet the minimum frontage requirements and is accessed" by a strip.
+
+        That is a forward-looking restriction: it targets lot shapes that would
+        make a FUTURE split easy, which is precisely the shape a buyer holding for
+        re-subdivision wants. Grimes bounds depth-to-width numerically at 1.5:1 to
+        2.5:1; Palo Pinto does the same work discretionarily.
+      - >
+        ONE DWELLING PER LOT, IN THE DEEDS AS WELL AS ON THE PLAT. Section 7.4,
+        Model Rule 364.37: "No more than one single family detached dwelling shall
+        be located on each lot. A notation of this restriction shall be placed on
+        the face of the final plat. This restriction shall be placed in all deeds
+        and contracts for deeds for real estate sold within the subdivision."
+
+        This is a density cap independent of the acreage floor, and it is the
+        reason the platform's screen reports several Palo Pinto parcels as
+        "conforming homesite (cannot split under density rule)" rather than as
+        multi-lot plays. It also explains why the five-acre incentives all require
+        the same plat note: the county is buying permanent single-family density
+        in exchange for lighter engineering.
+      - >
+        THE 2021 AMENDMENT ADOPTED LGC 232.0032 AND REWROTE THE FINAL-PLAT WATER
+        AND WASTEWATER REQUIREMENTS. Filed with the County Clerk 2021-05-10, the
+        order recites that the county "is authorized by Local Government Code,
+        Chapter 232.0032 to adopt additional requirements for the use of
+        groundwater when it is designated as the water source for the lots in a
+        subdivision plat", and then "adopts Local Government Code, Chapter
+        232.0032 as a requirement for all subdivision plats that are required to
+        receive County approval per Local Government Code 232.002".
+
+        It deletes Article 6 Section 6.1(d) and replaces it with five paragraphs
+        requiring: the location of a viable percolation area and proposed well
+        sites for each lot not on public sewer; certification that all lots comply
+        with the county's OSSF rules; a groundwater availability certificate
+        compliant with 30 TAC ch. 230 for any subdivision proposing wells; and two
+        plat statements in prescribed words —
+
+          "No structure in this subdivision shall be occupied until connected to a
+           public sewer system or to an on-site wastewater system that has been
+           approved and permitted by the Palo Pinto County Public Works
+           Department."
+
+          "No structure in this subdivision shall be occupied until connected to
+           an individual water supply well or state-approved community water
+           system."
+
+        No lot-area figure is touched. The 30 TAC ch. 230 citation puts Palo Pinto
+        in the Bee, Kimble and Young lineage — a certification, not the physically
+        drilled test well that Jefferson, Nueces and Polk demand — and unlike
+        Young there is no small-subdivision waiver: the certificate is required
+        wherever wells are the proposed source.
+
+        Note a small discrepancy, recorded rather than resolved: the order recites
+        that the regulations were "approved September 16, 2014", while the county
+        serves the regulations under the filename "1Subdivision Regulations final
+        09262014.pdf". The document title carries no date of its own. The order is
+        the file-stamped instrument, so 2014-09-16 is used here.
+
+        Archived: sources/palo-pinto/order-adopting-lgc-232.0032-and-amending-subdivision-regulations-filed-2021-05-10.pdf
+        sha256 b2cc428c062e7afa9f839568230f9d831f4e2c957bfc14ef4a5574700879100d
+      - >
+        THE POSSUM KINGDOM LAKE REGULATED AREA IS ADMINISTERED BY THE BRAZOS RIVER
+        AUTHORITY, AND THE BRA SETS NO ACREAGE OF ITS OWN. This is a four-county
+        overlay — the TCEQ authorized-agent register records "BRAZOS RIVER
+        AUTHORITY AUTHORIZED AGENT" serving the "Possum Kingdom Lake Regulated
+        Area (Jack, Palo Pinto, Stephens, Young Co)" alongside the Lake Limestone
+        Regulated Area in Leon, Limestone and Robertson — so it was worth reading
+        once for all of them.
+
+        The BRA's published Rules and Regulations for BRA Lakes, updated
+        2022-05-23, Section 17.A: "Pursuant to the authority granted in Title 30,
+        Chapter 285 of the Texas Administrative Code (TAC), the BRA shall
+        administer and enforce the OSSF program as the authorized agent of the
+        TCEQ in its area of jurisdiction and shall enforce Chapter 366 of the
+        Texas Health and Safety Code. It is the responsibility of individuals
+        installing, constructing, repairing, replacing, or modifying on-site
+        sewage facilities to coordinate with the local lake offices at Possum
+        Kingdom Lake and Lake Limestone to determine when and if a permit is
+        required."
+
+        That is the whole of it — a jurisdiction statement pointing at ch. 285 and
+        ch. 366, with no lot-area minimum, no setback and no density rule. The
+        BRA's Possum Kingdom OSSF application forms (2022 and 2024) ask for
+        acreage as a blank to be filled in and impose no threshold.
+
+        SO THE LAKE DOES NOT RAISE THE FLOOR in Palo Pinto, Jack, Stephens or
+        Young by anything the BRA publishes. That is a negative worth having: an
+        authorized agent in the register is a prompt to check, not evidence of a
+        stricter rule, and this is the second time reading one has returned the
+        state floor unchanged.
+
+        Archived: sources/districts/brazos-river-authority-rules-and-regulations-bra-lakes-2022-05-23.pdf
+        sha256 d3c75de2ee44e755a1ec1d8bf299558274ae91adb3bd7031b093690570c3d8bc
+      - >
+        PIT PRIVIES AND PORTABLE TOILETS ARE PROHIBITED BY NAME. Section
+        9.2(b)(3), after routing review to TCEQ or its authorized agent: "In
+        addition to the unsatisfactory on-site disposal systems listed in 30 TAC
+        285.3(i), pit privies and portable toilets are not acceptable waste
+        disposal systems for lots platted under these rules."
+
+        A small provision with a real consequence for the recreational-lot market
+        around Possum Kingdom: a platted lot cannot be held and used with a
+        portable toilet pending construction. The county requires a permitted
+        system before occupancy, and the 2021 plat note says so on the face of
+        every plat.
+      - >
+        OTHER STANDARDS, for the pro forma. Financial guarantees under Model Rule
+        364.54 are mandatory — "the commissioners court SHALL require" a bond,
+        irrevocable letter of credit or cash deposit — wherever an adequate water
+        or sewerage facility is neither available from a retail public utility nor
+        built by the subdivider, for lots of five acres or less. Plat content must
+        include the boundary lines and total acreage of the Original Tract and the
+        lot count in the five size bands. Lot lines must run at right angles to
+        the street or radial to curves. Variances require a hardship unique to the
+        property and not generally applicable, and may never touch the Model
+        Rules.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S SEPARATE OSSF ORDER, IF ONE EXISTS, WAS NOT LOCATED — but the
+        exposure is small and bounded, which is why this ranks material rather
+        than blocking. Section 7.2 defers to "the rules and regulations pertaining
+        to the 'On-Site Sewage Facilities' IN THESE RULES", and those rules are
+        Section 9.2 of this same document, which sets no acreage. The 2021
+        amendment refers to "the Rules of Palo Pinto County for on-site sewage
+        facilities" as a thing to certify compliance with, which may be this
+        document's Article 9 or may be a separate instrument.
+
+        Either way the "in no case shall be less than" floors in Section 7.2 are
+        the county's own and cannot be read down by an order; the only risk is an
+        order that reads them UP. The Public Works Department publishes an OSSF
+        application, an installers list and a property affidavit, none of which
+        carries an acreage threshold.
+
+        THE ONE QUESTION: is there a Palo Pinto County OSSF order separate from
+        Article 9 of the subdivision regulations, and does it set a lot-area
+        minimum above one acre? The Public Works Department is the named permitting
+        authority in the 2021 plat note.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY IN ANY PRACTICAL SENSE. The
+        platform's parcel overlay finds no district on 33,301 of 33,321 parcels,
+        with fourteen parcels touching the Upper Trinity GCD and six the Middle
+        Trinity GCD — edge slivers on the Parker and Erath boundaries rather than
+        coverage. The subdivision regulations mention no district at all, which is
+        consistent.
+
+        Set against Young County next door, where the regulations command
+        compliance with a district that does not cover the county, Palo Pinto's
+        silence is the correct drafting. Both counties are effectively
+        district-free; only one says so by saying nothing.
+
+        The aquifer picture is similarly thin — the overlay finds the Trinity
+        under 535 parcels and nothing under the remaining 32,788 — so the 30 TAC
+        ch. 230 groundwater certification the 2021 amendment requires is doing
+        real work here rather than confirming an obvious yes.
+      - >
+        THE REGULATIONS ARE TWELVE YEARS OLD AT THE BASE AND FIVE AT THE LAST
+        AMENDMENT. This is the Falls, Brewster and Orange position rather than the
+        Kerr one: the 2014 document is what the county publishes today, the 2021
+        order amends rather than replaces it, and the Public Works Department page
+        that serves both also serves a 2022 street-sign standards order and a
+        2021 public affidavit, so the page is maintained.
+
+        THE ONE QUESTION, low priority: has the Commissioners Court amended these
+        regulations since 2021-05-10?
     ready_to_score: true
     verified_on: "2026-09-01"
 

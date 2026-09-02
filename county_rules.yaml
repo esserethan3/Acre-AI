@@ -21552,6 +21552,115 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ---------------------------------------------------------------------------
+# FRIO COUNTY (FIPS 48163) — the county's own regulations restate 285.4:
+# one acre without public water, half an acre with it. MSR adopter.
+# ---------------------------------------------------------------------------
+- fips: "48163"
+  name: Frio
+  trerc_region: 7
+  primary_aquifers: ["Carrizo"]   # Edwards on 97 of 12,489 parcels
+  etj_cities: [Dilley, Pearsall]
+
+  # Order Adopting Fifth Revised Frio County Commissioners Court Standards
+  # for Subdivisions (Frio County Subdivision and Development Regulations),
+  # adopted 10 November 2014 (30-page recorded scan OCR'd at 130 dpi; the
+  # signature line's year reads "014"); Frio County Designated
+  # Representative septic permit guidelines (scan, county engineer page).
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.frio.tx.us/upload/page/0087/docs/Engineer/Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            §400.001 Lots and Easements: "In accordance with the
+            requirements of the Texas Administrative Code Chapter 285.4,
+            minimum lot sizes shall be as follows: 1. Subdivisions of single
+            family dwellings not served by a public water supply and using
+            individual OSSFs, shall have lots sized of at least one (1)
+            acre." The county wrote the state figure into its own plat
+            rules, so the acre is a county term as well as a state one; the
+            preamble recites that the Commissioners Court "has been
+            designated by the Texas Commission on Environmental Quality as
+            the authorized agent for the licensing and regulation of on-site
+            sewerage facilities within Frio County and these Regulations are
+            a necessary component of such regulation" (OARS: "FRIO COUNTY
+            AUTHORIZED AGENT entire County"). The county OSSF order itself
+            is not posted; the Designated Representative's guidelines
+            require every system to be designed by a professional engineer
+            or registered sanitarian and, because "FEMA maps are not
+            available for the unincorporated areas of Frio County", a flood
+            study with each permit.
+
+            Gross: no net, usable or exclusive-of-easements term; utility
+            easements are drawn on the plat (10 feet on shared back lines,
+            15 feet otherwise) but not netted from the acre.
+
+            Archived: sources/frio/fifth-revised-standards-for-subdivisions-adopted-2014-11-10-scan.pdf
+            sha256 d0ebe92ffaf5beddf3b45875573ce39544f38bba7e4d86d7669522a143a865ff
+            sources/frio/ossf-septic-application-and-guidelines-scan.pdf
+            sha256 c7ddb8ef98cf3ee424a4a7fe90438a90f41d270fedff47b4c2b7e179d6cad4eb
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.frio.tx.us/upload/page/0087/docs/Engineer/Subdivision%20Regulations.pdf"
+          as_of: "2026-09-02"
+          note: >
+            §400.001 item 2: "Subdivisions of single family dwellings served
+            by a public water supply and using individual OSSFs, shall have
+            lots sized of at least a half (1/2) acre." Item 3: with both
+            public water and public sewer, lots "shall not be restricted in
+            size" beyond the §400.002 setbacks (25 feet from the right-of-way
+            on all public roads, corner lots on both sides).
+
+  platting:
+    regulations_url: "https://www.co.frio.tx.us/page/dept.county-engineer"
+    document_title: "Order Adopting Fifth Revised Frio County Commissioners Court Standards for Subdivisions (adopted 2014-11-10); Frio County septic permit guidelines and application"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232 subch. A and B, 232.0015, 232.101; ch. 233 subch. B; Tex. Water Code 16.343; 31 TAC ch. 364; Tex. Health & Safety Code ch. 366; 30 TAC ch. 285"
+    notes:
+      - >
+        MODEL SUBDIVISION RULES ADOPTER. The order's preamble incorporates
+        "the provisions of Chapter 364, Model Subdivision Rules into
+        Subdivision Regulations of Frio County" — the TWDB rules that
+        prohibit residential lots of five acres or less without adequate
+        water and sewer — and restates the 232.0015 exceptions: family
+        conveyances of four or fewer parts within the third degree (with
+        proof of kinship), all lots over ten acres (with a survey or deed
+        "describing the lot size"), Veterans' Land Board sales, and the
+        rest of the statutory list. Every plat shows "the total acreage and
+        the proposed acreage of each lot", drainage and utility easements.
+      - >
+        THE DISTRICT WAS ALREADY CHECKED. Evergreen Underground Water
+        Conservation District covers 12,461 of 12,489 parcels (the Edwards
+        Aquifer Authority 28) and was read for Atascosa: no tract-size floor
+        on the exempt domestic well, but a real permitting cost. Permits run
+        through the Road & Bridge office in Pearsall (00 residential, 50
+        commercial or aerobic; money order or cashier's check only).
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: false
+    material_unverified:
+      - "County OSSF order (TCEQ-authorized) not posted; the regulations restate 285.4 and nothing in the permit guidelines suggests a stricter figure, but the order itself was not read"
+      - "Adoption date read from an OCR'd signature line ('/0 th day of Movember 014'); the instrument is the Fifth Revised standards and no later revision is posted"
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -501,8 +501,8 @@ check(set(_iso.NO_CONTOURS) >= {"Barnett", "Haynesville-Bossier", "Delaware"},
 _mid = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), "cad_local", "Midland.json")
 if os.path.exists(_mid):
-    with open(_mid) as _fh:
-        _md = json.load(_fh)
+    import cadio as _cadio                                             # noqa: E402
+    _md = _cadio.load(_mid)                # county files are gzipped at rest once their passes finish
     _pairs = [(r["parcel.play_depth_ft"]["Spraberry"]["nearest"],
                r["parcel.play_depth_ft"]["Wolfcamp - Midland"]["nearest"])
               for r in _md.values() if isinstance(r, dict)

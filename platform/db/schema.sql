@@ -39,6 +39,14 @@ CREATE TABLE IF NOT EXISTS parcels (
     -- way: score_physical skips the terrain deduction and attenuates
     -- confidence rather than assuming flat ground.
     avg_slope_pct              NUMERIC,
+    -- The twelve intake passes and the PUC water/sewer CCN as one document,
+    -- keyed without the `parcel.` prefix (etl/load_cad_local.site_document):
+    -- highway_m, in_city, zoning_class, school_rating, rail_m, env_site_m,
+    -- water_ccn ... NULL = no pass has touched the parcel. A pass that ran and
+    -- found nothing leaves its own marker inside ("NONE", env_checked_m), so
+    -- "unmeasured" and "measured absent" never share a value. The engine reads
+    -- water_ccn (public supply vs. well); the exporter renders the rest.
+    site                       JSONB,
     source              TEXT,
     -- What we are ALLOWED to do with this row's attribute values, as a
     -- landingest.License code ('public_record', 'proprietary:regrid', ...).
@@ -69,6 +77,7 @@ ALTER TABLE parcels ADD COLUMN IF NOT EXISTS area_supply_well_count INTEGER;
 ALTER TABLE parcels ADD COLUMN IF NOT EXISTS area_well_median_depth_ft NUMERIC;
 ALTER TABLE parcels ADD COLUMN IF NOT EXISTS sfha_fraction NUMERIC;
 ALTER TABLE parcels ADD COLUMN IF NOT EXISTS avg_slope_pct NUMERIC;
+ALTER TABLE parcels ADD COLUMN IF NOT EXISTS site JSONB;
 
 -- Partial: only licensed rows need finding, and they are the rare case.
 CREATE INDEX IF NOT EXISTS idx_parcels_license ON parcels (license)

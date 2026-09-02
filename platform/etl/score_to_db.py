@@ -99,6 +99,8 @@ def _f(v):
 
 
 def build_parcel(row: dict) -> Parcel:
+    from load_cad_local import site_of, water_strategy_for
+    site = site_of(row)
     own = Ownership(
         # Feeds the PUBLICLY_OWNED gate. The row has carried this since the
         # first loader; Ownership had nowhere to put it, so the engine scored
@@ -112,7 +114,12 @@ def build_parcel(row: dict) -> Parcel:
     if row.get("lat") is not None and row.get("lon") is not None:
         loc = LocationInputs(lat=_f(row["lat"]), lon=_f(row["lon"]))   # estimator, no OSRM
     return Parcel(county=row["county"], gross_acres=_f(row.get("gross_acres")) or 0.0,
-                  water_strategy="individual_well", recorded_access_easement=True,
+                  # A public supply inside a PUC water CCN, a well everywhere
+                  # else — the same call value_screen and vet_leads make from
+                  # parcel.water_ccn. Before the `site` column every DB-scored
+                  # parcel was a well parcel, so a tract in the Aqua Texas CCN
+                  # lost lots to a well floor it will never be held to.
+                  water_strategy=water_strategy_for(site), recorded_access_easement=True,
                   # Feeds the financial pro forma's land basis. It reached the
                   # `parcels` table and the map but never the engine, because
                   # Parcel had no such field and the dotted key was silently
@@ -179,8 +186,9 @@ def score_row(spec: dict, row: dict, strategy: str) -> dict:
 # ---- DB I/O (psycopg2 lazy) --------------------------------------------------
 
 _SELECT = """SELECT apn, county, ST_X(geom) AS lon, ST_Y(geom) AS lat, gross_acres, land_value,
-             owner_out_of_state, owner_is_entity, owner_occupied, tenure_years,
-             existing_well, area_supply_well_count, area_well_median_depth_ft
+             owner_name, owner_out_of_state, owner_is_entity, owner_occupied, tenure_years,
+             existing_well, area_supply_well_count, area_well_median_depth_ft,
+             sfha_fraction, avg_slope_pct, site
              FROM parcels {where}"""
 
 _UPSERT = """

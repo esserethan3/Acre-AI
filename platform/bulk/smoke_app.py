@@ -169,6 +169,8 @@ _LEAD = {
     "utilities": "water: KINGSLAND WSC CCN · sewer: none certificated — a CCN is "
                  "an obligation to serve, not a main at the fence",
     "road": "County Road 309 2.9 km — centroid to centreline, not frontage; legal access unverified",
+    "services": "hospital Baylor Scott & White Marble Falls 14 mi · fire/EMS station 3.2 mi · school Packsaddle "
+                "Elementary 2.1 mi — USGS structures points, straight-line miles, not drive time",
     "landcover": "shrub/scrub 62%, grassland/herbaceous 30%, developed 5% — NLCD 2021, 30 m pixels over a "
                  "parcel-sized window at the centroid, not a survey",
     "wetlands": "freshwater emergent wetland (PEM1C, 3.4 ac) 289 m — USFWS NWI, an inventory drawn from imagery, "
@@ -287,6 +289,9 @@ _INDUSTRIAL_LEAD = {
     "utilities": "water: CITY OF CHICO CCN · sewer: CITY OF CHICO CCN — a CCN is an "
                  "obligation to serve, not a main at the fence",
     "road": "SH 101 (state highway) 187 m — centroid to centreline, not frontage; legal access unverified",
+    "services": "hospital Wise Health System 9 mi · fire/EMS station 1.4 mi · school Chico Elementary 0.8 mi · "
+                "Chico Cemetery 310 m — the public has a right of access to a cemetery across private land "
+                "(Health & Safety Code 711.041) — USGS structures points, straight-line miles, not drive time",
     "landcover": "pasture/hay 71%, developed 18%, deciduous forest 8% — NLCD 2021, 30 m pixels over a "
                  "parcel-sized window at the centroid, not a survey",
     "wetlands": "no mapped vegetated wetland within 1 km; ponds and streams are on their own row — USFWS NWI, "

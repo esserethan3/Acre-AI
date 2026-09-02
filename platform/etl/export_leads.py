@@ -477,6 +477,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["traffic"] = LINES["traffic"](site)
         props["city"] = LINES["city"](site)
         props["tax"] = LINES["tax"](site)
+        props["services"] = LINES["services"](site)
         props["soil"] = LINES["soil"](site)
         props["landcover"] = LINES["landcover"](site)
         props["geology"] = LINES["geology"](site)

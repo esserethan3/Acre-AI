@@ -3226,6 +3226,34 @@ check("landcover" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _lc.FIELDS)
       and _ic.ORDER.index("landcover") == _ic.ORDER.index("wetlands") + 1, "the land cover line, its fields and the chain pass are registered")
 
 print()
+print("services")
+_svb = _mod("services_bulk")
+_svl = _sl.services_line
+check(_svl({}) is None, "no services pass, no line")
+_sv1 = _svl({"parcel.hospital": "CHRISTUS Mother Frances Hospital", "parcel.hospital_m": 22530.0, "parcel.fire_station": "Station 2",
+             "parcel.fire_station_m": 5150.0, "parcel.school": "Packsaddle Elementary", "parcel.school_m": 3380.0})
+check(_sv1 == "hospital CHRISTUS Mother Frances Hospital 14 mi · fire/EMS station 3.2 mi · school Packsaddle Elementary 2.1 mi"
+      " — USGS structures points, straight-line miles, not drive time", "the services row: " + _sv1)
+_sv2 = _svl({"parcel.hospital_m": 22530.0, "parcel.hospital": "X", "parcel.fire_station_m": 5150.0, "parcel.fire_station": "F",
+             "parcel.school_m": 3380.0, "parcel.school": "S", "parcel.cemetery": "Oak Grove Cemetery", "parcel.cemetery_m": 120.0})
+check("Oak Grove Cemetery 120 m — the public has a right of access to a cemetery across private land (Health & Safety Code 711.041)" in _sv2,
+      "a cemetery within 500 m says the access right")
+check("no hospital within 100 mi" in _svl({"parcel.fire_station_m": 5150.0, "parcel.school_m": 3380.0}), "a missing hospital is said, not skipped")
+_svp = {"hospital": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.0, 30.0]}, "properties": {"KIND": "hospital", "NAME": "H"}}],
+        "fire": [], "school": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.001, 30.0]}, "properties": {"KIND": "school", "NAME": "S"}}],
+        "cemetery": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.002, 30.0]}, "properties": {"KIND": "cemetery", "NAME": "C"}}]}
+import tempfile as _tf3, json as _js3, os as _os3
+_d3 = _tf3.mkdtemp(); _p3 = _os3.path.join(_d3, "T.json")
+_js3.dump({"A1": {"location.lon": -98.0005, "location.lat": 30.0}, "A2": {"location.lon": -98.1, "location.lat": 30.0}}, open(_p3, "w"))
+_r3 = _svb.run(_p3, _svp, dry=False); _t3 = _js3.load(open(_p3))
+check(_t3["A1"]["parcel.hospital"] == "H" and 40 < _t3["A1"]["parcel.hospital_m"] < 60 and _t3["A1"]["parcel.school"] == "S"
+      and _t3["A1"]["parcel.cemetery"] == "C" and 100 < _t3["A1"]["parcel.cemetery_m"] < 200 and "parcel.fire_station_m" not in _t3["A1"]
+      and "parcel.cemetery_m" not in _t3["A2"] and _t3["A2"]["parcel.hospital"] == "H" and _r3["stamped"]["cemetery"] == 1,
+      "the pass stamps the nearest of each kind, the cemetery only within 500 m, nothing for an empty kind")
+check("services" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _svb.FIELDS) and "services" in _ic.PASSES
+      and _ic.ORDER.index("services") == _ic.ORDER.index("facilities") + 1, "the services line, its eight fields and the chain pass are registered")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

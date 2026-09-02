@@ -104,6 +104,27 @@ def streams_line(r: dict) -> str | None:
             "drainage setback as much as an amenity")
 
 
+def services_line(r: dict) -> str | None:
+    """The nearest hospital, fire/EMS station and school (services_bulk, USGS
+    structures points), straight-line; and a cemetery within 500 m, which is a
+    right of access across the land (Health & Safety Code 711.041)."""
+    hm, fm, sm = (_num(r.get("parcel.hospital_m")), _num(r.get("parcel.fire_station_m")),
+                  _num(r.get("parcel.school_m")))
+    if hm is None and fm is None and sm is None:
+        return None
+    bits = []
+    bits.append(f"hospital {r.get('parcel.hospital') or 'unnamed'} {hm / MI:,.0f} mi" if hm is not None
+                else "no hospital within 100 mi")
+    bits.append(f"fire/EMS station {fm / MI:,.1f} mi" if fm is not None else "no fire station within 50 mi")
+    bits.append(f"school {r.get('parcel.school') or 'unnamed'} {sm / MI:,.1f} mi" if sm is not None
+                else "no school within 50 mi")
+    cm = _num(r.get("parcel.cemetery_m"))
+    if cm is not None:
+        bits.append(f"{r.get('parcel.cemetery') or 'a cemetery'} {cm:,.0f} m — the public has a right of "
+                    "access to a cemetery across private land (Health & Safety Code 711.041)")
+    return " · ".join(bits) + " — USGS structures points, straight-line miles, not drive time"
+
+
 def landcover_line(r: dict) -> str | None:
     """What is on the land (landcover_bulk): the NLCD 2021 class mix over a
     parcel-sized window at the centroid — pixels, not a boundary or a visit."""
@@ -571,6 +592,8 @@ SITE_FIELDS = (
     "parcel.wetland_checked_m", "parcel.wetland_m", "parcel.wetland_type", "parcel.wetland_code",
     "parcel.wetland_acres", "parcel.wetlands_500m",
     "parcel.landcover", "parcel.landcover_mix", "parcel.developed_pct", "parcel.tree_pct",
+    "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
+    "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
@@ -636,4 +659,5 @@ LINES = {
     "environment": environment_line,
     "zoning": zoning_line,
     "schools": schools_line,
+    "services": services_line,
 }

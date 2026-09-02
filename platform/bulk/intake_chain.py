@@ -51,6 +51,8 @@ from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BULK = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BULK)
+import cadio                                                       # noqa: E402
 CAD = os.path.join(ROOT, "cad_local")
 LEDGER = os.path.join(CAD, ".intake_done.json")
 GRID_LEDGER = os.path.join(CAD, ".grid_play.json")
@@ -145,7 +147,10 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
             county = q.get_nowait()
         except queue.Empty:
             return
-        big = os.path.getsize(os.path.join(CAD, f"{county}.json")) / 1048576 > BIG_MB
+        cpath = os.path.join(CAD, f"{county}.json")
+        # A compressed county is a done county being retried; its on-disk size
+        # says nothing about its size in memory, so it counts as big.
+        big = cadio.is_gzipped(cpath) or os.path.getsize(cpath) / 1048576 > BIG_MB
         with _lock:
             ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
         todo = wanted(county, passes, ledger, grid_led)
@@ -170,10 +175,39 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
                     ledger = _load(LEDGER)
                     ledger.setdefault(county, {})[p] = "ok" if ok else f"FAILED: {last}"
                     _save(LEDGER, ledger)
+            # Every pass done: compress the county in place so the disk stays
+            # flat. cadio sniffs on read, so a retry later still works.
+            with _lock:
+                ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
+            if not wanted(county, passes, ledger, grid_led) and not stop.is_set():
+                compress_county(county, log)
         finally:
             if big:
                 _big.release()
             q.task_done()
+
+
+def compress_county(county: str, log) -> None:
+    p = os.path.join(CAD, f"{county}.json")
+    if cadio.is_gzipped(p):
+        return
+    t0 = time.time()
+    try:
+        before, after = cadio.compress(p)
+    except Exception as e:
+        print(f"[{datetime.now().strftime('%H:%M')}] {county:<14} {'compress':<9} FAILED  {e}", file=log, flush=True)
+        return
+    print(f"[{datetime.now().strftime('%H:%M')}] {county:<14} {'compress':<9} ok      {time.time()-t0:6.0f}s  "
+          f"{before/1e6:,.0f} MB -> {after/1e6:,.0f} MB", file=log, flush=True)
+
+
+def compress_done(passes: list[str], log) -> None:
+    """Compress every county whose passes are all ok. Safe beside a running
+    driver: a done county is never dequeued for work again."""
+    ledger, grid_led = _load(LEDGER), _load(GRID_LEDGER)
+    for c in counties_on_disk():
+        if not wanted(c, passes, ledger, grid_led):
+            compress_county(c, log)
 
 
 def status(passes: list[str]) -> None:
@@ -197,11 +231,16 @@ def main() -> None:
     ap.add_argument("--counties", help="comma-separated; default every county on disk")
     ap.add_argument("--mark", metavar="PASS", help="record PASS as ok for --counties without running")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--compress", action="store_true",
+                    help="gzip in place every county whose passes are all ok, then exit")
     ap.add_argument("--log", default="-")
     args = ap.parse_args()
     passes = [p for p in ORDER if p in set(args.passes.split(","))]
     if args.status:
         status(passes)
+        return
+    if args.compress:
+        compress_done(passes, sys.stdout)
         return
     if args.mark:
         ledger = _load(LEDGER)

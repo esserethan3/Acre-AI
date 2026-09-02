@@ -40,6 +40,8 @@ APP = os.path.join(ROOT, "platform", "app")
 import industrialscore as isc                                          # noqa: E402
 from export_leads import merge_manifest, slug                          # noqa: E402
 from sitelines import LINES                                            # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+import cadio                                                           # noqa: E402
 
 TOP_N = 300
 
@@ -134,8 +136,7 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
     src = os.path.join(ROOT, "cad_local", f"{county}.json")
     if not os.path.exists(src):
         return None
-    with open(src, encoding="utf-8") as fh:
-        data = json.load(fh)
+    data = cadio.load(src)                     # plain or gzipped at rest
     ranked, n_meas, n_scored = [], {}, 0
     for apn, rec in data.items():
         if not isinstance(rec, dict) or rec.get("location.lon") is None:

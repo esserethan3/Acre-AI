@@ -43,7 +43,9 @@ from landscore import _terrain_class                             # noqa: E402
 from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelines import site_fields                                # noqa: E402
+import cadio                                                     # noqa: E402
 
 # Gates whose inputs this pass cannot supply. Reported UNKNOWN, never passed.
 # COMAL_ACCESS_FROM_MAINTAINED_ROAD asks whether the access road is COUNTY
@@ -89,8 +91,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         return None
     with open(src, encoding="utf-8") as fh:
         screen = json.load(fh)
-    with open(os.path.join(ROOT, "cad_local", f"{county}.json"), encoding="utf-8") as fh:
-        cad = json.load(fh)
+    cad = cadio.load(os.path.join(ROOT, "cad_local", f"{county}.json"))   # plain or gzipped at rest
     cty = next((c for c in spec["counties"] if c["name"] == county), None)
     if cty is None:
         return None

@@ -36,6 +36,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from landspec import load                                          # noqa: E402
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
 
 
 def gcd_of(county: str, cad_dir: str, cache: dict | None = None) -> str | None:
@@ -58,8 +61,7 @@ def gcd_of(county: str, cad_dir: str, cache: dict | None = None) -> str | None:
     if cache is not None and cache.get(county, {}).get("key") == key:
         return cache[county]["gcd"]
     try:
-        with open(p, encoding="utf-8") as fh:
-            d = json.load(fh)
+        d = cadio.load(p)                      # plain or gzipped at rest
     except (OSError, json.JSONDecodeError):
         return None
     tally: dict[str, int] = {}

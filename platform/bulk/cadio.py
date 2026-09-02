@@ -41,9 +41,22 @@ whatever nobody notices.
 """
 
 from __future__ import annotations
-import json, os, tempfile
+import gzip, json, os, tempfile
 
 Stamp = tuple[int, int]
+
+# COMPRESSED AT REST, SNIFFED ON READ. The twelve intake passes add about
+# 1.6 KB to every one of 12 million records — the field NAMES are most of it,
+# repeated on every record — and the county files outgrew the disk: 21 GB and
+# heading past 30 on a machine with 4 GB left. gzip takes a county file to
+# roughly an eighth of its size, so a county that no pass will write again is
+# compressed in place under the SAME name, and read() and load() look at the
+# first two bytes rather than the extension. A writer always writes plain
+# JSON (a pass about to run on a county is a pass that reads it back within
+# the hour); compress() is the deliberate step the intake driver takes when a
+# county's last pass is done. Nothing outside this module needs to know which
+# state a file is in, provided it opens county files through load().
+GZIP_MAGIC = b"\x1f\x8b"
 
 
 class Clobbered(RuntimeError):
@@ -58,6 +71,24 @@ def stamp_of(path: str) -> Stamp | None:
     return (st.st_mtime_ns, st.st_size)
 
 
+def is_gzipped(path: str) -> bool:
+    try:
+        with open(path, "rb") as fh:
+            return fh.read(2) == GZIP_MAGIC
+    except OSError:
+        return False
+
+
+def load(path: str) -> dict:
+    """Parse a county file whether it is plain or gzipped. The one call every
+    reader of cad_local/<County>.json should make instead of json.load."""
+    if is_gzipped(path):
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def read(path: str) -> tuple[dict, Stamp | None]:
     """Parse a county file and record what we saw, for write() to check.
 
@@ -66,8 +97,38 @@ def read(path: str) -> tuple[dict, Stamp | None]:
     clobber check would pass on data we never saw.
     """
     s = stamp_of(path)
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh), s
+    return load(path), s
+
+
+def compress(path: str, level: int = 6) -> tuple[int, int]:
+    """gzip a county file in place, atomically. Returns (bytes before, after).
+    A no-op on a file that is already compressed."""
+    if is_gzipped(path):
+        n = os.path.getsize(path)
+        return n, n
+    before = os.path.getsize(path)
+    d = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".gz.tmp")
+    try:
+        with os.fdopen(fd, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=level) as gz, \
+                open(path, "rb") as src:
+            while True:
+                chunk = src.read(8 << 20)
+                if not chunk:
+                    break
+                gz.write(chunk)
+            gz.close()
+            raw.flush()
+            os.fsync(raw.fileno())
+        os.replace(tmp, path)
+        tmp = None
+    finally:
+        if tmp is not None:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+    return before, os.path.getsize(path)
 
 
 def write(path: str, data: dict, stamp: Stamp | None = None) -> None:

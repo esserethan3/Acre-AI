@@ -627,6 +627,25 @@ with tempfile.TemporaryDirectory() as _td:
     cadio.write(_p, {"a": {"x": 4}}, None)
     check(cadio.read(_p)[0] == {"a": {"x": 4}}, "passing no stamp writes unconditionally")
 
+    # COMPRESSED AT REST. A done county is gzipped in place under the same
+    # name; read() and load() sniff the magic bytes, so no caller can tell —
+    # and a pass that rewrites it writes plain JSON again.
+    _cty = {"apn%d" % i: {"parcel.gross_acres": 12.5, "parcel.water_ccn": "NONE", "_situs": "700 CR 117"}
+            for i in range(300)}
+    cadio.write(_p, _cty)
+    _before, _after = cadio.compress(_p)
+    check(cadio.is_gzipped(_p) and _after < _before / 5,
+          f"compress() gzips in place under the same name ({_before:,} -> {_after:,} bytes)")
+    check(cadio.load(_p) == _cty and cadio.read(_p)[0] == _cty,
+          "load() and read() sniff a gzipped county and parse it")
+    _d5, _s5 = cadio.read(_p)
+    _d5["apn0"]["parcel.gross_acres"] = 5
+    cadio.write(_p, _d5, _s5)
+    check(not cadio.is_gzipped(_p) and cadio.load(_p)["apn0"]["parcel.gross_acres"] == 5,
+          "a write over a gzipped county lands as plain JSON, stamped and unclobbered")
+    check(cadio.compress(_p)[1] == cadio.compress(_p)[1],
+          "compressing twice is a no-op the second time")
+
     # TRUNCATE-THEN-WRITE. open(w) empties the file before writing a byte, and
     # Bexar is 283 MB — seconds of exposure. A kill in that window used to
     # destroy a county's entire enrichment, with no copy anywhere.

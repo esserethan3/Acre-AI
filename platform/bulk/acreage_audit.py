@@ -61,6 +61,9 @@ that seems too big.
 
 from __future__ import annotations
 import argparse, glob, json, math, os, sys
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SQM_PER_ACRE = 4046.8564224
@@ -120,8 +123,7 @@ def projection_check(path: str, ref: dict) -> dict | None:
         return None
     area, lat = ref[name]
     try:
-        with open(path, encoding="utf-8") as fh:
-            d = json.load(fh)
+        d = cadio.load(path)                   # plain or gzipped at rest
     except Exception:
         return None
     tot, dropped = 0.0, 0
@@ -159,8 +161,7 @@ def projection_check(path: str, ref: dict) -> dict | None:
 
 def audit_county(path: str) -> dict | None:
     try:
-        with open(path) as fh:
-            d = json.load(fh)
+        d = cadio.load(path)                   # plain or gzipped at rest
     except Exception:
         return None
     acres, lats, lons = 0.0, [], []
@@ -341,9 +342,7 @@ def main() -> None:
             note = ""
             if _ct:
                 try:
-                    with open(os.path.join(args.cad_dir, f"{r['county']}.json"),
-                              encoding="utf-8") as fh:
-                        d = json.load(fh)
+                    d = cadio.load(os.path.join(args.cad_dir, f"{r['county']}.json"))
                     tot = ded = 0.0
                     seen = set()
                     for rec in d.values():

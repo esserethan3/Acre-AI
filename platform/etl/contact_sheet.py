@@ -46,6 +46,15 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 # must agree about who is a government.
 from landspec import PUBLIC_OWNER                        # noqa: E402,F401
 
+
+def _cad_load(path):
+    """County files may be gzipped at rest (platform/bulk/cadio); sniff, never assume."""
+    import importlib.util as _ilu, os as _os
+    _spec = _ilu.spec_from_file_location(
+        "cadio", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "bulk", "cadio.py"))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    return _m.load(path)
+
 # Owner names that are a county's way of saying "we don't have one". Grouping on
 # these invents a landowner: Burnet's 86 'MULTIPLE OWNERS' parcels and 1,018
 # blank ones would otherwise merge into two fictional holders, and 'MULTIPLE
@@ -105,8 +114,7 @@ def build(county: str, min_acres: float, max_acres: float | None, top: int,
     import score_to_db as s2d
 
     spec = load_live(os.path.join(cad_dir, "..", "county_rules.yaml"))
-    with open(os.path.join(cad_dir, f"{county}.json")) as fh:
-        data = json.load(fh)
+    data = _cad_load(os.path.join(cad_dir, f"{county}.json"))   # plain or gzipped at rest
     lic = data.get("_license", "public_record")
 
     # Mailing addresses live in the source export, not the converted file, so

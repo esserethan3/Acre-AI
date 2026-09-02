@@ -19,6 +19,15 @@ from __future__ import annotations
 import os, sys, json, glob, argparse
 
 
+def _cad_load(path):
+    """County files may be gzipped at rest (platform/bulk/cadio); sniff, never assume."""
+    import importlib.util as _ilu, os as _os
+    _spec = _ilu.spec_from_file_location(
+        "cadio", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "bulk", "cadio.py"))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    return _m.load(path)
+
+
 # ---- pure transform (no DB, unit-tested) ------------------------------------
 
 COLUMNS = ("apn", "county", "lon", "lat", "gross_acres", "owner_name",
@@ -103,9 +112,8 @@ def iter_rows(cad_dir: str, county: str | None = None):
     for path in files:
         cty = os.path.splitext(os.path.basename(path))[0]
         try:
-            with open(path) as fh:
-                data = json.load(fh)
-        except (FileNotFoundError, ValueError) as e:
+            data = _cad_load(path)             # plain or gzipped at rest
+        except (FileNotFoundError, ValueError, OSError) as e:
             print(f"  skip {path}: {e}", file=sys.stderr)
             continue
         lic = file_license(data)

@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""
+environment_bulk — TCEQ registry distances per parcel.
+
+    python3 platform/bulk/environment_bulk.py --county Wise
+    python3 platform/bulk/environment_bulk.py --all
+
+Reads data/facilities/tceq_sites.geojson (build_tceq.py) and stamps:
+
+    parcel.env_checked_m      ENV_FAR_M — written on every parcel so an absent
+                              env_site_m reads "none within 10 km", not "unchecked"
+    parcel.env_site_m         metres to the nearest listed remediation, waste or
+                              contamination site (superfund, brownfield, ihw, msw,
+                              landfill, drycleaner, gw_contam)
+    parcel.env_site_kind      which registry
+    parcel.env_site_name      the site's name as the registry carries it
+    parcel.env_sites_1km      how many of those lie within 1 km
+    parcel.pst_m              metres to the nearest petroleum storage tank facility
+    parcel.outfall_m          metres to the nearest permitted wastewater outfall
+    parcel.outfall_permittee  who holds the permit (a city, a WSC, a plant)
+    parcel.water_right_m      metres to the nearest surface-water diversion point
+    parcel.water_right_id     the right's id
+
+Distances are straight-line metres from the parcel centroid to the registry's
+point, and several registries locate a site at its address or a digitised map
+position. A registry is not a Phase I: presence is not contamination, absence
+is not a clean site, and an outfall is a plant, not a sewer tap.
+"""
+from __future__ import annotations
+import argparse, glob, json, math, os, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+
+FACILITIES = os.path.join(ROOT, "data", "facilities")
+ENV_FAR_M = 10000.0        # a listed site 10 km away is not this parcel's problem
+NEAR_M = 1000.0            # the count radius
+PST_FAR_M = 5000.0
+OUTFALL_FAR_M = 40000.0
+WR_FAR_M = 40000.0
+ENV_KINDS = ("superfund", "brownfield", "ihw", "msw", "landfill", "drycleaner", "gw_contam")
+
+FIELDS = ("parcel.env_checked_m", "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",
+          "parcel.env_sites_1km", "parcel.pst_m", "parcel.outfall_m", "parcel.outfall_permittee",
+          "parcel.water_right_m", "parcel.water_right_id")
+
+
+def _load(name: str) -> list:
+    p = os.path.join(FACILITIES, f"{name}.geojson")
+    if not os.path.exists(p):
+        raise SystemExit(f"{p} missing — run build_tceq.py first")
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh).get("features", [])
+
+
+class Points:
+    """Nearest point and a within-radius count, vectorised, flat-earth metres."""
+
+    def __init__(self, feats: list, lat0: float):
+        import numpy as np
+        self.np = np
+        self.kx = 111320.0 * math.cos(math.radians(lat0))
+        self.ky = 110540.0
+        xs, ys, meta = [], [], []
+        for f in feats:
+            g = f.get("geometry") or {}
+            if g.get("type") != "Point":
+                continue
+            lon, lat = g["coordinates"][:2]
+            xs.append(lon * self.kx); ys.append(lat * self.ky); meta.append(f.get("properties") or {})
+        self.xs, self.ys, self.meta = np.array(xs), np.array(ys), meta
+
+    def query(self, lons: list, lats: list, far: float, count_within: float | None = None,
+              chunk: int = 2048) -> list:
+        """[(metres, props, count_within_radius) or None] per point."""
+        np = self.np
+        out = []
+        if not len(self.meta):
+            return [None] * len(lons)
+        px_all = np.array(lons) * self.kx; py_all = np.array(lats) * self.ky
+        for s in range(0, len(lons), chunk):
+            px = px_all[s:s + chunk][:, None]; py = py_all[s:s + chunk][:, None]
+            d = np.hypot(px - self.xs, py - self.ys)
+            j = d.argmin(axis=1)
+            dm = d[np.arange(d.shape[0]), j]
+            cnt = (d <= count_within).sum(axis=1) if count_within else None
+            for k in range(d.shape[0]):
+                if dm[k] <= far:
+                    out.append((float(dm[k]), self.meta[int(j[k])], int(cnt[k]) if cnt is not None else 0))
+                else:
+                    out.append((None, None, int(cnt[k]) if cnt is not None else 0))
+        return out
+
+
+def stamp(path: str, sites: list, rights: list, dry: bool = False) -> dict:
+    data, st = cadio.read(path)
+    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
+    lat0 = (sum(lats) / len(lats)) if lats else 31.0
+    env = [f for f in sites if (f.get("properties") or {}).get("KIND") in ENV_KINDS]
+    pst = [f for f in sites if (f.get("properties") or {}).get("KIND") == "pst"]
+    outf = [f for f in sites if (f.get("properties") or {}).get("KIND") == "outfall"]
+    q_env = Points(env, lat0).query(lons, lats, ENV_FAR_M, NEAR_M)
+    q_pst = Points(pst, lat0).query(lons, lats, PST_FAR_M)
+    q_out = Points(outf, lat0).query(lons, lats, OUTFALL_FAR_M)
+    q_wr = Points(rights, lat0).query(lons, lats, WR_FAR_M)
+    n_env = n_near = n_out = 0
+    for rec, e, p, o, w in zip(recs, q_env, q_pst, q_out, q_wr):
+        for k in FIELDS:
+            rec.pop(k, None)
+        rec["parcel.env_checked_m"] = ENV_FAR_M
+        if e and e[0] is not None:
+            rec["parcel.env_site_m"] = round(e[0], 1)
+            rec["parcel.env_site_kind"] = e[1].get("KIND")
+            if e[1].get("NAME"):
+                rec["parcel.env_site_name"] = e[1]["NAME"]
+            n_env += 1
+        if e and e[2]:
+            rec["parcel.env_sites_1km"] = e[2]
+            n_near += 1
+        if p and p[0] is not None:
+            rec["parcel.pst_m"] = round(p[0], 1)
+        if o and o[0] is not None:
+            rec["parcel.outfall_m"] = round(o[0], 1)
+            if o[1].get("NAME"):
+                rec["parcel.outfall_permittee"] = o[1]["NAME"]
+            n_out += 1
+        if w and w[0] is not None:
+            rec["parcel.water_right_m"] = round(w[0], 1)
+            if w[1].get("NAME"):
+                rec["parcel.water_right_id"] = w[1]["NAME"]
+    if not dry:
+        cadio.write(path, data, st)
+    return {"parcels": len(recs), "env": n_env, "near": n_near, "outfall": n_out,
+            "sites": len(env), "pst": len(pst), "outfalls": len(outf)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    a = ap.parse_args()
+    if not a.county and not a.all:
+        ap.error("--county NAME or --all")
+    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
+             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
+                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    sites, rights = _load("tceq_sites"), _load("tceq_water_rights")
+    for p in paths:
+        t0 = time.time()
+        try:
+            r = stamp(p, sites, rights, dry=a.dry_run)
+        except SystemExit as e:
+            print(f"{os.path.basename(p)[:-5]}: {e}")
+            continue
+        except Exception as e:
+            print(f"{os.path.basename(p)[:-5]}: FAILED {e}")
+            continue
+        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  listed site within 10 km {r['env']:9,d}  "
+              f"within 1 km {r['near']:7,d}  outfall within 25 mi {r['outfall']:9,d}  ({time.time()-t0:.0f}s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -34,6 +34,8 @@ value lands early, network-heavy last:
     grid      HIFLD transmission and substations — only where grid_bulk has
               not already run (the 109 play counties carry it)
     facilities rail, airport and military distance/membership (local layers)
+    environment TCEQ registries — nearest listed remediation/waste/contamination
+              site, petroleum tanks, wastewater outfall, water-right point
     wells     TWDB drillers' reports — supply-well count, median depth, on-site
               well — the only thing that makes the water sub-score vary
               parcel to parcel (twdb_wells_bulk, previously leads-only)
@@ -62,8 +64,9 @@ PASSES = {
     "flood": ["terrain_bulk.py", "--flood", "--county"],
     "facilities": ["facilities_bulk.py", "--county"],
     "wells": ["twdb_wells_bulk.py", "--county"],
+    "environment": ["environment_bulk.py", "--county"],
 }
-ORDER = ["highway", "city", "projects", "growth", "facilities", "wells", "grid", "soil", "flood"]
+ORDER = ["highway", "city", "projects", "growth", "facilities", "environment", "wells", "grid", "soil", "flood"]
 FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed", re.M)
 
 _lock = threading.Lock()

@@ -173,6 +173,39 @@ def airport_line(r: dict) -> str | None:
     return f"{name}{faa} {m / MI:,.1f} mi{cust}{on}{mil} — no runway length on this layer"
 
 
+KIND_LABEL = {"superfund": "Superfund site", "brownfield": "brownfield assessment site",
+              "ihw": "industrial/hazardous waste facility", "msw": "solid waste facility",
+              "landfill": "landfill", "drycleaner": "dry-cleaner remediation site",
+              "gw_contam": "open groundwater contamination case"}
+
+
+def environment_line(r: dict) -> str | None:
+    """TCEQ registry distances. A registry is not a Phase I, and the line says so."""
+    checked = _num(r.get("parcel.env_checked_m"))
+    if checked is None and r.get("parcel.outfall_m") is None:
+        return None
+    bits = []
+    m = _num(r.get("parcel.env_site_m"))
+    if m is not None:
+        kind = KIND_LABEL.get(r.get("parcel.env_site_kind") or "", "listed site")
+        name = f" ({r['parcel.env_site_name']})" if r.get("parcel.env_site_name") else ""
+        dist = f"{m:,.0f} m" if m < 1600 else f"{m / MI:,.1f} mi"
+        bits.append(f"{kind}{name} {dist}")
+    elif checked is not None:
+        bits.append(f"no listed remediation, waste or contamination site within {checked / 1000:g} km")
+    n = r.get("parcel.env_sites_1km")
+    if n:
+        bits.append(f"{n} listed site(s) within 1 km")
+    pst = _num(r.get("parcel.pst_m"))
+    if pst is not None and pst <= 500:
+        bits.append(f"petroleum storage tanks {pst:,.0f} m")
+    o = _num(r.get("parcel.outfall_m"))
+    if o is not None:
+        who = r.get("parcel.outfall_permittee") or "permitted"
+        bits.append(f"wastewater outfall ({who}) {o / MI:,.1f} mi — a plant, not a sewer tap")
+    return " · ".join(bits) + " — TCEQ registries, not a Phase I"
+
+
 # Every intake field the value-lead vet carries over, so export_leads can
 # render the same lines from the vet file without re-reading cad_local.
 SITE_FIELDS = (
@@ -189,6 +222,9 @@ SITE_FIELDS = (
     "parcel.rail_m", "parcel.rail_class", "parcel.rail_owner", "parcel.rail_line",
     "parcel.airport_m", "parcel.airport_name", "parcel.airport_faa", "parcel.airport_customs",
     "parcel.in_military", "parcel.in_airport",
+    "parcel.env_checked_m", "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",
+    "parcel.env_sites_1km", "parcel.pst_m", "parcel.outfall_m", "parcel.outfall_permittee",
+    "parcel.water_right_m", "parcel.water_right_id",
 )
 
 
@@ -206,4 +242,5 @@ LINES = {
     "power": power_line,
     "rail": rail_line,
     "airport": airport_line,
+    "environment": environment_line,
 }

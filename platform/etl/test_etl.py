@@ -2193,6 +2193,26 @@ check("map-unit slope 3%" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel
                                              "parcel.drainage_class": "Well drained"})
       and "well drained" in _sl.soil_line({"parcel.soil_unit": "Tabor", "parcel.drainage_class": "Well drained"}),
       "the soil line carries the map-unit slope and drainage class")
+# TCEQ registries, from environment_bulk
+check(_sl.environment_line({}) is None, "environment unmeasured says nothing")
+check(_sl.environment_line({"parcel.env_checked_m": 10000.0}).startswith("no listed remediation")
+      and "not a Phase I" in _sl.environment_line({"parcel.env_checked_m": 10000.0}),
+      "a checked-and-clear parcel says how far was looked, and that it is not a Phase I")
+_el = _sl.environment_line({"parcel.env_checked_m": 10000.0, "parcel.env_site_m": 640.0,
+                            "parcel.env_site_kind": "gw_contam", "parcel.env_site_name": "KINGSLAND CLEANERS",
+                            "parcel.env_sites_1km": 1, "parcel.outfall_m": 3400.0,
+                            "parcel.outfall_permittee": "KINGSLAND MUD"})
+check(_el.startswith("open groundwater contamination case (KINGSLAND CLEANERS) 640 m")
+      and "1 listed site(s) within 1 km" in _el and "not a sewer tap" in _el,
+      "the environment line names the registry, the site, the count and says an outfall is not a tap")
+_eb = _is.score_buildable({"parcel.sfha_fraction": 0.0, "parcel.env_checked_m": 10000.0,
+                           "parcel.env_site_m": 300.0, "parcel.env_site_kind": "landfill"})
+_cb = _is.score_buildable({"parcel.sfha_fraction": 0.0, "parcel.env_checked_m": 10000.0})
+check(_eb.value < _cb.value and any("Phase I" in p for p in _eb.penalties),
+      "a listed site within 500 m costs buildable points and asks for a Phase I")
+check("Phase I environmental assessment" in _is.card({**_irec, "parcel.env_checked_m": 10000.0})["not_measured"]
+      and "environmental condition" in _is.card(_irec)["not_measured"],
+      "the card's not-measured list says 'Phase I' once the registries were checked, 'condition' before")
 # rail and airports, from facilities_bulk
 check(_sl.rail_line({}) is None, "rail unmeasured says nothing")
 check(_sl.rail_line({"parcel.in_military": "NONE"}) == "no active rail line within 25 mi",

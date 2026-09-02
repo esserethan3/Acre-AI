@@ -478,6 +478,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["power"] = LINES["power"](site)
         props["rail"] = LINES["rail"](site)
         props["airport"] = LINES["airport"](site)
+        props["environment"] = LINES["environment"](site)
     props["tcad"] = tcad_line(refine)
     return {"type": "Feature",
             "geometry": {"type": "Point",

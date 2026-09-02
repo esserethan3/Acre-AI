@@ -16,7 +16,7 @@ looked" looks like and that is a different fact.
 """
 
 from __future__ import annotations
-import os, sys
+import json, os, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 import landtax                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -334,12 +334,51 @@ def geology_line(r: dict) -> str | None:
                  + " — USGS catalog; induced seismicity is a disposal-well fact, not a fault under the parcel")
     return (" · ".join(bits) + " — Geologic Atlas of Texas 1:250,000, not a boring log") + quake
 
+_NFIP: dict | None = None
+NFIP_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "facilities", "nfip_claims.json")
+
+
+def _nfip() -> dict:
+    """Tract -> [claims, since 2015, dollars paid, rated outside the SFHA],
+    from build_nfip.py; {} when the table is not built."""
+    global _NFIP
+    if _NFIP is None:
+        try:
+            with open(NFIP_TABLE, encoding="utf-8") as fh:
+                _NFIP = json.load(fh).get("tracts") or {}
+        except (OSError, ValueError):
+            _NFIP = {}
+    return _NFIP
+
+
+def nfip_clause(r: dict) -> str | None:
+    """The tract's NFIP claim history (OpenFEMA): the empirical complement to
+    the flood map, said as a tract count and never as this parcel's."""
+    t = r.get("parcel.tract_geoid")
+    row = _nfip().get(str(t)) if t else None
+    if not row or not row[0]:
+        return None
+    n, recent, paid, xzone = (list(row) + [0, 0, 0])[:4]
+    bits = [f"NFIP claims in this census tract since 1978: {n:,}"]
+    inner = []
+    if recent:
+        inner.append(f"{recent:,} since 2015")
+    if n and xzone:
+        inner.append(f"{100 * xzone / n:.0f}% outside the mapped SFHA")
+    if inner:
+        bits[0] += " (" + ", ".join(inner) + ")"
+    if paid:
+        bits.append(f"${paid / 1e6:,.1f}M paid" if paid >= 1e6 else f"${paid:,.0f} paid")
+    return ", ".join(bits) + " — OpenFEMA; a tract count over the programme's history, not this parcel's"
+
+
 def floodzones_line(r: dict) -> str | None:
     """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
     share the flood row already carries. A floodway share is ground that
     cannot be filled; a 0.2% share is where a lender asks for insurance."""
+    nfip = nfip_clause(r)
     if r.get("parcel.flood_zones_checked") is None:
-        return None
+        return nfip or None
     fw = _num(r.get("parcel.floodway_fraction")) or 0.0
     f5 = _num(r.get("parcel.flood_500yr_fraction")) or 0.0
     ve = _num(r.get("parcel.flood_ve_fraction")) or 0.0
@@ -352,8 +391,7 @@ def floodzones_line(r: dict) -> str | None:
         bits.append(f"0.2% annual chance zone on {f5 * 100:.0f}% — insurance and freeboard, not a building ban")
     if not bits:
         bits.append("no floodway, velocity or 0.2% zone on the parcel")
-    return " · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area"
-
+    return (" · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area") + (f" · {nfip}" if nfip else "")
 
 def project_line(r: dict) -> str | None:
     m = _num(r.get("parcel.txdot_project_m"))
@@ -636,7 +674,7 @@ SITE_FIELDS = (
     "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
     "parcel.txdot_project_m", "parcel.txdot_project", "parcel.txdot_project_phase",
     "parcel.growth_score", "parcel.county_growth_5yr_pct", "parcel.county_pop_2024",
-    "parcel.tract_jobs_per_sqmi", "parcel.area_income",
+    "parcel.tract_jobs_per_sqmi", "parcel.area_income", "parcel.tract_geoid",
     "parcel.grid_hv_m", "parcel.grid_hv_kv", "parcel.grid_line_m", "parcel.grid_line_kv",
     "parcel.substation_m",
     "parcel.rail_m", "parcel.rail_class", "parcel.rail_owner", "parcel.rail_line",

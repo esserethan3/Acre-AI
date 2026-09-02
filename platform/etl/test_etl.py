@@ -3313,6 +3313,23 @@ check(lead_feature(_nt, 1, {**_nvet, "site": {"parcel.developed_pct": 12, "parce
       "a lightly developed parcel beside a road with a wetland 300 m off has nothing to note")
 
 print()
+print("NFIP claims")
+_sl._NFIP = {"48201311000": [240, 98, 12400000.0, 146], "48453001100": [3, 0, 41000.0, 0]}
+_nc = _sl.nfip_clause({"parcel.tract_geoid": "48201311000"})
+check(_nc == "NFIP claims in this census tract since 1978: 240 (98 since 2015, 61% outside the mapped SFHA), $12.4M paid — OpenFEMA; "
+      "a tract count over the programme's history, not this parcel's", "the tract's claim history reads as a tract fact: " + _nc)
+check(_sl.nfip_clause({"parcel.tract_geoid": "48453001100"}) == "NFIP claims in this census tract since 1978: 3, $41,000 paid — OpenFEMA; "
+      "a tract count over the programme's history, not this parcel's" and _sl.nfip_clause({"parcel.tract_geoid": "48999999999"}) is None
+      and _sl.nfip_clause({}) is None, "small counts skip the empty brackets; an unknown tract says nothing")
+_fzn = _sl.floodzones_line({"parcel.flood_zones_checked": 1, "parcel.floodway_fraction": 0.0, "parcel.tract_geoid": "48201311000"})
+check(_fzn is not None and _fzn.endswith("· NFIP claims in this census tract since 1978: 240 (98 since 2015, 61% outside the mapped SFHA), $12.4M paid — OpenFEMA; a tract count over the programme's history, not this parcel's"),
+      "the flood zones row carries the tract's claims after the zones: " + _fzn)
+check(_sl.floodzones_line({"parcel.tract_geoid": "48201311000"}).startswith("NFIP claims in this census tract")
+      and _sl.floodzones_line({}) is None and "parcel.tract_geoid" in _sl.SITE_FIELDS,
+      "with no flood zones pass the row is the claims alone; the tract travels with the site document")
+_sl._NFIP = None
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

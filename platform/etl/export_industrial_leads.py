@@ -148,6 +148,7 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
         # military boundary or an airport polygon is dropped, not ranked.
         if rec.get("parcel.in_military") not in (None, "NONE") or rec.get("parcel.in_airport"):
             continue
+        rec["parcel.county"] = county            # the tax line keys on it; nothing here writes the file back
         sc = isc.score(rec)
         if sc["score"] is None:
             continue

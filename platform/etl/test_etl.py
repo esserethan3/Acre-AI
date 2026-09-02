@@ -2651,6 +2651,48 @@ check(_pw0.value == _pwc.value == _pwk.value and any("competitive area" in d for
 check("parcel.electric_utility" in _sl.SITE_FIELDS and "parcel.electric_utility_type" in _sl.SITE_FIELDS,
       "both utility fields travel with the vet file")
 
+# Property tax: the known units summed, the special districts named as not
+# counted, an ambiguous name left unmatched rather than guessed.
+print("property tax: landtax lookup, line, card")
+import landtax as _lt                                     # noqa: E402
+import tempfile as _tf4                                   # noqa: E402
+_tt = {"year": 2025, "units": {"150-000-00": ["Llano", 0.25953], "150-901-02": ["Llano ISD", 0.7843],
+                               "150-102-03": ["Llano", 0.5387], "246-283-04": ["7S Ranch MUD", 0.0],
+                               "027-000-00": ["Bell", 0.3], "027-903-02": ["Killeen ISD", 1.0],
+                               "220-000-00": ["Tarrant", 0.2], "220-115-03": ["Hudson Oaks", 0.3],
+                               "003-000-00": ["Angelina", 0.4], "003-105-03": ["Hudson", 0.2], "184-104-03": ["Hudson", 0.25]},
+       "county_code": {"Llano": "150", "Bell": "027", "Tarrant": "220", "Angelina": "003"}}
+with _tf4.TemporaryDirectory() as _d:
+    _tp = os.path.join(_d, "tax_rates.json"); json.dump(_tt, open(_tp, "w"))
+    _r = _lt.rates_for("Llano", in_city="Llano", school_district="Llano ISD", path=_tp)
+    check(_r and abs(_r["total"] - 1.58253) < 1e-6 and _r["units"][2].startswith("Llano (city)") and not _r["missing"],
+          "county + ISD + city sum, per $100, with the units named")
+    check(_lt.rates_for("Llano", in_city="NONE", school_district=None, path=_tp)["total"] == 0.25953,
+          "outside every city with no district read: the county rate alone")
+    _amb = _lt.rates_for("Bell", in_city="Hudson", school_district="Killeen ISD", path=_tp)
+    check(_amb["city"] is None and "city" in _amb["missing"] and abs(_amb["total"] - 1.3) < 1e-9,
+          "a city name filed under two other counties is left unmatched, not guessed")
+    check(_lt.rates_for("Angelina", in_city="Hudson", path=_tp)["city"] == 0.2,
+          "the same name is matched when one of them is filed under the parcel's county")
+    check(_lt.rates_for(None, path=_tp) is None and _lt.rates_for("Atlantis", path=_tp) is None,
+          "no county, or a county the report lacks, is no line")
+check(os.path.exists(_lt._TABLE) and (_lt.load() or {}).get("year", 0) >= 2024 and len(_lt.load()["county_code"]) == 254,
+      "the committed table is the Comptroller's current report with every county")
+_tl2 = _sl.tax_line({"parcel.county": "Llano", "parcel.in_city": "Llano", "parcel.school_district": "Llano ISD",
+                     "parcel.land_value": 80000})
+check(_tl2 is not None and _tl2.startswith("1.58% — Llano County") and "$1,266/yr" in _tl2
+      and "not counted" in _tl2,
+      "the tax line: rate, units, dollars on the land value, and what is not counted")
+check(_sl.tax_line({"parcel.in_city": "Llano"}) is None, "no county on the record, no tax line")
+_ptx = _isc.property_tax({"parcel.county": "Wise", "parcel.school_district": "Decatur ISD", "parcel.land_value": 670000})
+check(_ptx and _ptx["rate_pct"] > 1.0 and _ptx["annual_on_land_value"] > 6000 and "not counted" in _ptx["basis"],
+      "the industrial card carries the rate and the dollars with their basis")
+check("property_tax" in _isc.card({"parcel.gross_acres": 40.0, "parcel.highway_m": 900.0, "parcel.county": "Wise"}),
+      "card() includes property_tax")
+check(json.loads(lcl.site_document({"parcel.water_ccn": "AQUA TEXAS INC"}, "Comal"))["county"] == "Comal"
+      and lcl.site_document({}, "Comal") is None,
+      "the DB site document carries the county when a pass has stamped the parcel, and a county alone is not a document")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -233,7 +233,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             # The intake passes' raw fields (CCNs, highway, city/ETJ, SSURGO,
             # TxDOT project, growth, grid), carried so export_leads can render
             # the shared site lines without re-reading cad_local.
-            "site": site_fields(r) or None,
+            "site": ({**site_fields(r), "parcel.county": county} if site_fields(r) else None),
             "gcd": gcd,
             "edwards_recharge": recharge or None,
             "sfha_fraction": sfha,

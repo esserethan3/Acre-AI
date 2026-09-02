@@ -52,6 +52,7 @@ platform/
 │   ├── designations_bulk.py  # Opportunity Zone, EPA nonattainment, electric utility (build_incentives/air_quality/electric)
 │   ├── rrc_infra_bulk.py     # RRC pipelines (nearest line, nearest gas line) + disposal wells
 │   ├── traffic_bulk.py       # nearest TxDOT annual count station (build_traffic.py)
+│   ├── build_tax_rates.py    # Comptroller total tax rate per taxing unit -> landtax (no pass; rendered per parcel)
 │   ├── projects_bulk.py      # nearest funded TxDOT project
 │   ├── growth_bulk.py        # county growth, tract jobs (Census PEP, LODES)
 │   ├── facilities_bulk.py    # rail, airports, military land (build_facilities.py)

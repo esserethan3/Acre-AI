@@ -165,26 +165,55 @@ def pull_polygons(symbols: list[str]) -> list:
     return out
 
 
+DWELLING_RULE = "ENG - Dwellings W/O Basements"
+
+
+def dwelling_ratings(syms: str) -> dict:
+    """cokey -> (rating, worst reason) for the dwellings-without-basements
+    interpretation: 'Very limited' with 'Shrink-swell' is the Blackland Prairie's
+    foundation fact. The rating is the rule's depth-0 row; the reason the
+    depth-1 row with the highest limitation value, 'Not rated' ones dropped."""
+    rows = sda(
+        "SELECT c.cokey, i.ruledepth, i.interphrc, i.interphr "
+        "FROM legend l INNER JOIN mapunit m ON m.lkey=l.lkey INNER JOIN component c ON c.mukey=m.mukey "
+        f"INNER JOIN cointerp i ON i.cokey=c.cokey AND i.mrulename='{DWELLING_RULE}' "
+        f"WHERE l.areasymbol IN ({syms}) AND c.majcompflag='Yes'")
+    rating: dict = {}
+    reason: dict = {}
+    for cokey, depth, cls, value in rows:
+        cokey = str(cokey)
+        if str(depth) == "0":
+            rating[cokey] = cls
+        elif cls and not str(cls).lower().startswith("not rated"):
+            v = float(value or 0)
+            if cokey not in reason or v > reason[cokey][0]:
+                reason[cokey] = (v, cls)
+    return {k: (rating[k], (reason.get(k) or (0, None))[1]) for k in rating}
+
+
 def pull_ratings(symbols: list[str]) -> dict:
-    """mukey -> (muname, septic rating, hydrologic group, restrictive depth cm)
-    for the DOMINANT component (largest comppct_r) of each map unit."""
+    """mukey -> (muname, septic rating, hydrologic group, restrictive depth cm,
+    slope, drainage, farmland class, dwelling rating, dwelling limitation) for
+    the DOMINANT component (largest comppct_r) of each map unit."""
     syms = ",".join(f"'{s}'" for s in symbols)
     rows = sda(
         "SELECT m.mukey, m.muname, c.compname, c.comppct_r, c.hydgrp, i.interphrc, "
         "(SELECT MIN(r.resdept_r) FROM corestrictions r WHERE r.cokey=c.cokey) AS resdept, "
-        "c.slope_r, c.drainagecl, m.farmlndcl "
+        "c.slope_r, c.drainagecl, m.farmlndcl, c.cokey "
         "FROM legend l INNER JOIN mapunit m ON m.lkey=l.lkey INNER JOIN component c ON c.mukey=m.mukey "
         f"LEFT JOIN cointerp i ON i.cokey=c.cokey AND i.mrulename='{SEPTIC_RULE}' AND i.ruledepth=0 "
         f"WHERE l.areasymbol IN ({syms}) AND c.majcompflag='Yes'")
+    dwell = dwelling_ratings(syms)
     best: dict = {}
-    for mukey, muname, comp, pct, hydgrp, rating, resdept, slope_r, drain, farmland in rows:
+    for mukey, muname, comp, pct, hydgrp, rating, resdept, slope_r, drain, farmland, cokey in rows:
         pct = float(pct or 0)
-        if mukey not in best or pct > best[mukey][0]:
-            best[str(mukey)] = (pct, muname, rating, hydgrp, resdept, slope_r, drain, farmland)
+        if str(mukey) not in best or pct > best[str(mukey)][0]:
+            dr, dl = dwell.get(str(cokey), (None, None))
+            best[str(mukey)] = (pct, muname, rating, hydgrp, resdept, slope_r, drain, farmland, dr, dl)
     return {k: v[1:] for k, v in best.items()}
 
 
-RATING_FIELDS = 7       # (muname, rating, hydgrp, resdept, slope_r, drainagecl, farmlndcl)
+RATING_FIELDS = 9       # (muname, rating, hydgrp, resdept, slope_r, drainagecl, farmlndcl, dwelling rating, dwelling limitation)
 
 
 class TreeIndex:
@@ -286,7 +315,8 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         if mukey is None:
             for k in ("parcel.soil_mukey", "parcel.soil_unit", "parcel.septic_suitability",
                       "parcel.hydrologic_group", "parcel.restrictive_depth_cm",
-                      "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class"):
+                      "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
+                      "parcel.dwelling_suitability", "parcel.dwelling_limitation"):
                 rec.pop(k, None)
             continue
         hit += 1
@@ -298,8 +328,16 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         rec.pop("parcel.drainage_class", None)
         r = ratings.get(mukey)
         if r:
-            muname, rating, hydgrp, resdept, slope_r, drain, farmland = (tuple(r) + (None,) * 3)[:RATING_FIELDS]
+            muname, rating, hydgrp, resdept, slope_r, drain, farmland, dwelling, limitation = (tuple(r) + (None,) * 5)[:RATING_FIELDS]
             rec["parcel.soil_unit"] = muname
+            # The dwellings-without-basements interpretation: what a slab meets.
+            # 'Very limited — Shrink-swell' is the Blackland Prairie's foundation
+            # bill; the limitation is written only beside a rating.
+            rec.pop("parcel.dwelling_suitability", None); rec.pop("parcel.dwelling_limitation", None)
+            if dwelling and not str(dwelling).lower().startswith("not rated"):
+                rec["parcel.dwelling_suitability"] = dwelling
+                if limitation:
+                    rec["parcel.dwelling_limitation"] = limitation
             # USDA's farmland classification of the map unit — "Prime farmland",
             # "Farmland of statewide importance", "Prime farmland if irrigated"
             # ... — a NEPA/USDA-financing fact and the ag-value context; "Not

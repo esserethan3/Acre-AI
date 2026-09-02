@@ -297,6 +297,10 @@ def soil_line(r: dict) -> str | None:
         bits.append(f"map-unit slope {slope:g}%")
     if depth is not None:
         bits.append(f"restrictive layer {depth:,.0f} cm")
+    dw = r.get("parcel.dwelling_suitability")
+    if dw:
+        lim = r.get("parcel.dwelling_limitation")
+        bits.append(f"dwellings on slab: {dw}" + (f" ({str(lim).lower()})" if lim else ""))
     fc = r.get("parcel.farmland_class")
     if fc:
         bits.append(f"USDA {str(fc).lower()}")
@@ -672,6 +676,7 @@ SITE_FIELDS = (
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
     "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
+    "parcel.dwelling_suitability", "parcel.dwelling_limitation",
     "parcel.txdot_project_m", "parcel.txdot_project", "parcel.txdot_project_phase",
     "parcel.growth_score", "parcel.county_growth_5yr_pct", "parcel.county_pop_2024",
     "parcel.tract_jobs_per_sqmi", "parcel.area_income", "parcel.tract_geoid",

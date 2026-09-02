@@ -387,6 +387,17 @@ def score_buildable(rec: dict) -> SubScore:
         elif wm <= 100:
             s -= 5.0
             pens.append(f"mapped wetland {wm:,.0f} m off — a buffer the site plan must draw")
+    # The foundation (soil_bulk, SSURGO's dwellings interpretation): a slab on
+    # Blackland clay is a post-tension slab or piers, and the survey says so.
+    dw = str(rec.get("parcel.dwelling_suitability") or "").lower()
+    lim = rec.get("parcel.dwelling_limitation")
+    if dw.startswith("very limited"):
+        s -= 8.0
+        pens.append(f"SSURGO rates dwellings on this soil very limited" + (f" — {str(lim).lower()}" if lim else "")
+                    + ": a foundation designed to the soil, not a standard slab")
+    elif dw.startswith("somewhat limited"):
+        s -= 3.0
+        pens.append(f"SSURGO rates dwellings on this soil somewhat limited" + (f" — {str(lim).lower()}" if lim else ""))
     # What is on the land (landcover_bulk, NLCD 2021): a built site is not raw
     # land, and a wooded one is cleared before it is graded.
     dev = _num(rec.get("parcel.developed_pct"))

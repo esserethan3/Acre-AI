@@ -14605,6 +14605,329 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ----------------------------------------------------------------- JACKSON ----
+# 340 leads. The state floor, and the first county in this file that says so in
+# terms: its OSSF order declares it "does not wish to adopt more stringent
+# rules". An affirmative negative, not an inferred one.
+- fips: "48239"
+  name: Jackson
+  trerc_region: 14
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Edna, Ganado, "La Ward", Lolita, Vanderbilt, Francitas]
+
+  # Two documents, both read in full, both pointing at 30 TAC 285.4 and neither
+  # adding to it: the Order Adopting Rules for On-Site Sewage Facilities signed
+  # 2014-07-15, and the 80-page Subdivision Regulations approved 2021-10-26.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.jackson.tx.us/upload/page/0097/docs/Permitting/revised%20Signed%20OSSF%20Order%207-15-2014.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), and Jackson is the first county collected here
+            to RULE OUT a stricter figure rather than merely omit one.
+
+            Section 10 of the OSSF Order, which in every other county's copy of
+            this TCEQ model is the heading under which the stricter rules are
+            listed: "AMENDMENTS. The County of Jackson, Texas DOES NOT WISH TO
+            ADOPT MORE STRINGENT RULES than the Texas Commission on Environmental
+            Quality Rules for its 'On-Site Sewage Facilities' Order."
+
+            That sentence is worth more than a silence. Harrison, Howard and
+            Kimble also encode at the state floor, but each does so because no
+            figure was found and an unread county order could still raise it —
+            all three carry that exposure in material_unverified. Here the order
+            WAS read and it forecloses the possibility. The queue document's
+            standing caution — that "own order" in the TCEQ register settles
+            nothing, because the model order exists precisely so a county can
+            adopt ch. 285 verbatim — has its first documented instance.
+
+            THE SUBDIVISION REGULATIONS AGREE, and they were swept in full. All
+            80 pages were rendered and OCR'd; the only lot-area language in the
+            document is Section 2.7 "Housing density": "A subdivision that will
+            rely upon OSSF and water wells must comply with TCEQ regulations and
+            state law regarding the density of housing units. If OSSF or water
+            wells or both are included in a plat application, the developer must
+            provide with the application a statement that the subdivision
+            complies with TCEQ density requirements or limitations." A pointer,
+            not a number.
+
+            Gross: Section 7's plat requirements ask for "Total area/acreage
+            within the subdivision", "Area/acreage of roads", and "The
+            area/acreage of each lot" as three SEPARATE figures — the Orange
+            pattern of stating road acreage alongside lot acreage rather than
+            deducting one from the other. No net-measurement language appears
+            anywhere in the document.
+
+            Archived: sources/jackson/order-adopting-rules-for-on-site-sewage-facilities-signed-2014-07-15.pdf
+            sha256 6e4ff6ce90c19ca35d80397f2babf6af23057e5ddaecd3f40bf792402b6c3170
+            and sources/jackson/subdivision-regulations-approved-2021-10-26-scan.pdf
+            sha256 e6c949975bbc35d1bed8ab0347396c3940cf56d619b873a279154aa3250d81ad
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.jackson.tx.us/upload/page/0097/docs/Permitting/revised%20Signed%20OSSF%20Order%207-15-2014.pdf"
+          as_of: "2026-09-02"
+          note: >
+            285.4(a)(1)(A), on the same two documents and the same reasoning: the
+            county declines to exceed the Commission's rules, and its subdivision
+            regulations route density to TCEQ rather than setting a figure.
+
+  platting:
+    regulations_url: "https://www.co.jackson.tx.us/page/PermittingFloodPlain"
+    document_title: "Jackson County Subdivision Regulations (approved and accepted 2021-10-26), with the Order Adopting Rules of Jackson County, Texas for On-Site Sewage Facilities (signed 2014-07-15) and the On Site Sewage Facility Information and Guidelines (rev. 2019-02)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015, 233.032; Tex. Health & Safety Code ch. 366; 30 TAC chs. 285, 285.2, 285.3, 285.35"
+    notes:
+      - >
+        NINETY-FIVE PER CENT OF THIS COUNTY IS CLASS IV SOIL, AND THAT IS A
+        PER-LOT CAPITAL COST ON ALMOST EVERY LEAD HERE. From the county's own On
+        Site Sewage Facility Information and Guidelines:
+
+          "In Jackson County Texas the soil is 95% CLASS IV SOIL which means if
+           the Site & Soil evaluation shows that the soil conditions of the
+           property for which a sewage facility is planned for, is a Class IV (4)
+           soil, then only certain types of Sewage Facility systems can be
+           authorized by the permitting authority to be installed and only
+           installed by a current TCEQ licensed Installer I or II. There are a few
+           'pockets' of sandy soil but very rarely are they found."
+
+        The guidelines explain why: "A standard drain field cannot be used in a
+        clay soil... Because clay soils have a low conductivity, only NON-STANDARD
+        drain fields can be used in clay soil." And: "property owners do not get
+        to pick and choose what type of septic system they desire, the soil
+        evaluation will tell the property owner what type of septic system the
+        State of Texas mandates that they have installed."
+
+        This is the single most useful sentence found in this county. The
+        acreage floor here is the state's — the lowest in the file — but the
+        SYSTEM on every lot is a non-standard one, which in practice means an
+        aerobic treatment unit with spray or drip disposal rather than a
+        conventional trench field. That is roughly a two-to-three-fold difference
+        in per-lot septic cost, plus a mandatory maintenance contract, and it
+        applies to 95% of the county by the permitting authority's own estimate.
+
+        A yield model that reads Jackson's half-acre floor and prices the septic
+        at conventional-trench cost will be wrong on nearly every lot. Recorded
+        here rather than in the score because it is a cost, not a constraint.
+
+        Archived: sources/jackson/on-site-sewage-facility-information-and-guidelines-rev-2019-02.pdf
+        sha256 2e1365f22d68d6f9bfeeba4a611b6376bdc04a70eab6e197e753b392790ba870
+      - >
+        THE TEN-ACRE OSSF EXEMPTION SURVIVES HERE, AND THE COUNTY EXPLAINS IT
+        RATHER THAN ABOLISHING IT. Sixteen counties in this file have killed the
+        30 TAC 285.3(b) exemption; Jackson restates it as live law, with the four
+        conditions spelled out for homeowners:
+
+          "the tank must serve a single family residence on property that is 10
+           acres or larger (this SINGLE family residence can be the only residence
+           located on the property), and not cause a nuisance or pollute
+           groundwater, and must be located 50 feet or more from the property [line];
+           and the effluent is disposed of on the property."
+
+        With the caution that follows: "The 10+ Acre Rule does not exempt a
+        property owner from any other TAC Chapter 285 Regulations. ALL OTHER
+        REGULATIONS for OSSF Systems must still be followed including the Site &
+        Soil requirements that must be filed."
+
+        So in Jackson County a genuine ten-acre split escapes the OSSF PERMIT but
+        not the site-and-soil evaluation — which, given the Class IV finding
+        above, is the step that determines the system type and therefore most of
+        the cost. The exemption saves the permit fee and the inspection, not the
+        engineering.
+      - >
+        A TWO-TIER DEVELOPMENT CLASSIFICATION THAT TURNS ON INTERNAL STREETS AND
+        EIGHT LOTS. Section 1.4 sorts every post-effective-date subdivision into
+        one of two boxes:
+
+          FIRST TIER   any subdivision that "lays out a part of the tract as
+                       streets, alleys, squares, parks, or other parts... intended
+                       to be dedicated to public use or for the use of purchasers"
+          SECOND TIER  "not more than EIGHT (8) lots or tracts, with each lot or
+                       tract having DIRECT FRONTAGE OR SIDE-ACCESS to an existing,
+                       publicly maintained road or highway", no internal streets
+                       of any kind, "and there are no known drainage issues or
+                       FEMA 100-yr floodplains on the property"
+
+        A second-tier development files a short package: a plat with linear
+        dimensions and acreage per lot, a water-and-sewage availability note, a
+        developer's certificate on setbacks, a certificate dedicating utility
+        easements, a certificate on culverts (minimum 24-foot length, diameter set
+        by the precinct Commissioner), a topographic survey showing the
+        subdivision drains and does not alter flow to adjoining property, and — if
+        OSSF is proposed — "a certificate from the Jackson County Permitting
+        Officer stating that the subdivision plans comply with all applicable
+        TCEQ rules, including housing density requirements."
+
+        First-tier developments get everything else in the 80 pages: engineered
+        roads, drainage design, bonding, the lot.
+
+        FOR THE YIELD MODEL THIS IS A THIRD SHAPE. Kimble puts a legal cliff at
+        ten acres; Palo Pinto and Lee a cost cliff at five; Lee also ties the
+        floor to the road standard. Jackson's cliff is at EIGHT LOTS and at the
+        decision to build any internal street at all — a ninth lot, or one shared
+        driveway dedicated to the use of purchasers, moves the whole project into
+        the engineered tier. On a road-frontage tract the cheapest plan is eight
+        lots strung along the existing county road; the ninth lot costs the full
+        first-tier package.
+
+        The floodplain condition matters too: a second-tier development requires
+        "no known drainage issues or FEMA 100-yr floodplains on the property" at
+        all — not merely that lots avoid them.
+      - >
+        A ROAD VARIANCE PRICED IN TEN-ACRE LOTS. Section 3: "An applicant for a
+        subdivision with interior roads providing access to TWENTY (20) OR LESS
+        LOTS, EACH SUCH LOT BEING OF TEN (10) ACRES OR MORE, may seek a variance
+        from the foregoing road specifications, but must propose roads with the
+        following minimum specifications: have a limestone gravel base; of not
+        less than six (6) inches compacted to four (4) inches; driving road-bed of
+        not less than twenty (20) feet in width; with dedicated right-of-way
+        easement of not less than sixty (60) feet in width."
+
+        This is Lee County's ladder in a different key. Lee makes an unpaved
+        private street conditional on all lots being ten acres or larger; Jackson
+        makes a gravel INTERIOR road conditional on ten-acre lots AND a twenty-lot
+        cap. Otherwise every street, road and alley "must be paved in conformity
+        with the construction standards set out in these regulations", designed by
+        an independent geotechnical engineer at the developer's expense, with a
+        prime coat of 0.20 gallons of MC-30 per square yard and a 20-foot minimum
+        traveled road-bed.
+
+        Sixty feet of right-of-way is required for ALL roads and streets
+        "notwithstanding any provisions of these regulations to the contrary" —
+        including the gravel variance, which keeps the 60-foot easement.
+      - >
+        SETBACKS OF 25 AND 50 FEET FROM THE RIGHT-OF-WAY EDGE, under LGC 233.032.
+        Section 3.10: the Commissioners Court "prohibits the construction or
+        location of a new building any closer than 25 FEET from the edge of the
+        right-of-way of any public road in the County other than major highways
+        and roads; and no closer than 50 FEET from the edge of the right-of-way of
+        any major highways and roads in the County." Section 2 states the same
+        rule as a developer obligation to establish the set-back line on the plat.
+
+        "Major highway" is defined as any state or federal highway, plus any
+        county-maintained road the Commissioners Court designates after public
+        notice — and the Court "reserves the right" to make that designation for
+        roads that acquire higher traffic densities "as a result of development".
+        So a subdivision can itself trigger the reclassification that doubles the
+        setback on its own frontage.
+
+        These run from the right-of-way edge rather than the property line, and
+        the county requires 60 feet of right-of-way, so the effective building
+        line sits well back from the road centre. Unlike Kimble's 20-foot
+        four-sided setback and Young's 10-foot side and rear, Jackson sets no side
+        or rear setback at all — this is a road-frontage rule only.
+      - >
+        FIRE SUPPRESSION AT THE FAMILIAR VOLUMES, DISCRETIONARY IN FORM. Section
+        2.6: where a subdivision is not served by adequate fire hydrants, the
+        developer provides "fire suppression facilities of not less than 2,500
+        gallons of water storage, or if there are 50 or more lots suitable for
+        residential housing... not less than 2,500 gallons of water storage WITH a
+        centralized water system, or 5,000 gallons of water storage without a
+        centralized water system." All hydrants must meet International Fire Code
+        fire flow.
+
+        Fourth county with these exact volumes, after Howard, Kimble and Young,
+        and the second — with Lee — to carry them outside the Howard/Kimble
+        drafting lineage. The 2,500/5,000 pair is now common enough across
+        unrelated documents to read as a Texas county norm rather than a shared
+        template.
+      - >
+        THE PLATTING EXEMPTIONS RESTATE LGC 232.0015 IN THE FAMILIAR FORM, with
+        the ten-acre limb ("All of the divided tracts are more than ten (10) acres
+        in area; and, the owner does not lay out a part of the tract as streets,
+        alleys, squares, parks..."), the veterans' limb and the state-land limb
+        each set out as its own numbered exception. Section 1.3 heads them
+        "General exceptions to these regulations".
+
+        Note the drafting: Jackson writes each exemption as a stand-alone
+        proposition ("A division of a tract of land into veterans' tracts is
+        exempt if:") rather than as a restriction on the county's power, which is
+        Hunt's grammar rather than Howard's and Jefferson's. Fifth county
+        restatement collected, and it does not move the open preemption question
+        either way.
+      - >
+        OTHER STANDARDS, for the pro forma. Recreational vehicle parks are capped
+        at 20 spaces per acre (Chapter 5) and get their own chapter of
+        infrastructure, road and service-building standards. Traffic: "Lots that
+        are restricted by plat note to one single-family residence shall be
+        presumed to generate 10 one-way trips per day", with all other lots
+        assessed by the precinct Commissioner on "lot size, other plat
+        restrictions and the potential for future development." Side ditches must
+        be wholly within the right-of-way or a dedicated drainage easement, with
+        guardrails wherever ditch depth exceeds 8 feet on local streets, 6 feet on
+        minor collectors and 4 feet on anything larger. The county separately
+        publishes a 2014 Flood Damage Prevention Ordinance, a drainage ordinance
+        and fee sheet updated 2022-05-10, manufactured home regulations, and
+        restrictions specific to two named subdivisions — Sunrise Bay and Cape
+        Shores.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE TEXANA GROUNDWATER CONSERVATION DISTRICT WAS NOT READ. The platform's
+        overlay places 16,552 of Jackson County's parcels inside Texana GCD, with
+        23 in Coastal Plains GCD and 7 outside every district, over the Gulf Coast
+        aquifer everywhere. Neither the subdivision regulations nor the OSSF
+        order mentions any groundwater district.
+
+        This is the one live avenue by which Jackson's floor could rise above the
+        state's, and this session has now seen it happen once and not happen
+        twice. Upper Trinity GCD sets a two-acre minimum TRACT SIZE for any new
+        well including exempt domestic ones, which binds Parker at two acres.
+        Saratoga UWCD instead makes every new domestic well on ten acres or less
+        non-exempt and permittable, which is a gate rather than a floor. Fayette
+        County GCD is unread on the same question.
+
+        THE ONE QUESTION: do the Texana GCD rules impose a minimum tract size,
+        spacing distance or permit requirement on new domestic wells that would
+        bind before 30 TAC 285.4's one acre does?
+      - >
+        THE COUNTY IS AUTHORIZED AGENT FOR THE UNINCORPORATED COUNTY ONLY, which
+        the register states rather than the "entire County" wording that Lee,
+        Kimble, Titus and Howard carry. Edna, Ganado and the other incorporated
+        places are outside the county's OSSF jurisdiction. Every parcel this
+        platform screens is unincorporated, so no row moves — recorded because the
+        register wording differs from the common pattern and the difference is
+        real. Fayette carries the same wording.
+      - >
+        A NOTE ON THE DOCUMENT SET AND ON HOW THIS ENTRY WAS VERIFIED. The
+        subdivision regulations are an 80-page image scan, 34 MB, with no text
+        layer; the OSSF order is a 4-page image scan, also with no text layer.
+        Only the 2019 guidelines have selectable text.
+
+        The negative claim in this entry — that no lot-area minimum exists
+        anywhere in the subdivision regulations — is the kind of claim a partial
+        read cannot support, so all 80 pages were rendered and OCR'd in three
+        passes (pages 8-22 at 150 dpi, 23-50 at 150 dpi, 51-80 at 130 dpi, plus
+        the front matter) and swept for "acre", "minimum lot", "lot size", "lot
+        area", "square feet", "set-back" and "frontage". The only acreage hits are
+        the ten-acre platting exemption, the ten-acre road variance, the 20-RV-
+        spaces-per-acre cap, and the plat's requirement to state acreage figures.
+
+        OCR quality on the table of contents is poor — dotted leaders render as
+        strings of punctuation — but the body text is clean. The Section 10
+        sentence that carries this entry ("does not wish to adopt more stringent
+        rules") OCR'd without ambiguity.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

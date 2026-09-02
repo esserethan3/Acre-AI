@@ -16442,6 +16442,215 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ------------------------------------------------------------------- ECTOR ----
+# 296 leads. The EARLIEST member of the Howard/Kimble drafting lineage yet found
+# — same frontage, same firearms ban, same local-exception device — with a
+# Permian-only exception for oil, gas and wind sites, and no fire tank.
+- fips: "48135"
+  name: Ector
+  trerc_region: 12
+  primary_aquifers: ["Edwards-Trinity Plateau", "Ogallala", "Pecos Valley"]
+  etj_cities: [Odessa, Goldsmith]
+
+  # Subdivision and Manufactured Home Rental Community Regulations for Ector
+  # County, effective 2022-12-28. Ninety-five pages, read in full from a clean
+  # text layer. No lot AREA anywhere; the county's OSSF order, which the
+  # regulations cite by name, is not published.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.ectorcountytx.gov/DocumentCenter/View/679/Subdivision-and-MHRC-Regulations-PDF"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B). Ector sets no lot-area figure of its own. A
+            sweep of the full 95-page document for "acre", "square feet",
+            "minimum lot", "lot size", "lot area", "usable", "useable" and "net"
+            returns the ten-acre firearms threshold, the definition of "Parcel"
+            as un-platted land "with an acreage status", and nothing else that
+            quantifies a lot. Every "minimum" in the document is a plat standard,
+            a right-of-way width, an alley width or the hundred-foot frontage.
+
+            The regulations route the septic question out twice: the authority
+            clause incorporates "the County's active... sewer, septic, or OSSF
+            orders or regulations", and the plat certifications require
+            compliance with "the County's sewer, septic, or OSSF order, rules or
+            regulations". That order is not published — see
+            material_unverified — so both rows here rest on 285.4, the Howard and
+            Kimble position.
+
+            Gross: no net-measurement language anywhere in the document.
+
+            Archived: sources/ector/subdivision-and-mhrc-regulations-effective-2022-12-28.pdf
+            sha256 fcf65c8ee72b965fd32acd045a36fa1f799b3717f2eafd68f7860a8dd42e4dce
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.ectorcountytx.gov/DocumentCenter/View/679/Subdivision-and-MHRC-Regulations-PDF"
+          as_of: "2026-09-02"
+          note: >
+            285.4(a)(1)(A), on the same reasoning: the county writes no
+            public-water figure because it writes no lot-area figure at all.
+
+  platting:
+    regulations_url: "https://www.ectorcountytx.gov/263/Development-Services"
+    document_title: "Subdivision and Manufactured Home Rental Community Regulations for Ector County, Texas (effective 2022-12-28)"
+    authority_statute: "Tex. Loc. Gov't Code chs. 232, 233, 229.001, 232.0015, 232.0032, 232.101-232.109; Tex. Health & Safety Code chs. 341, 343, 364, 366; 30 TAC chs. 230, 285; 44 CFR pts. 59-60"
+    notes:
+      - >
+        THE EARLIEST INSTANCE OF THE HOWARD/KIMBLE DRAFTING MODEL, and it moves
+        the lineage's origin west and back a year. Ector's regulations took effect
+        2022-12-28; Howard's followed 2023-12-11 and Kimble's 2024-08-27. The
+        shared furniture is unmistakable:
+
+          frontage     "The minimum lot frontage required for lots located on
+                       county or other public roads is 100 feet unless otherwise
+                       required by state or federal law" — under LGC 232.101,
+                       232.103, 232.107, word for word Kimble's 4.1(J)(4)(b)
+          firearms     "the Commissioners Court hereby prohibits the discharge of
+                       firearms on lots that are 10 acres or smaller and located
+                       in the unincorporated area of the county in a subdivision"
+                       plus the bow-hunting limb, under LGC 229.001 — word for
+                       word Kimble's 4.1(N)
+          exceptions   "Local Exceptions. Pursuant to 232.0015(a)... (in part
+                       stating that a county need not require platting for every
+                       division of land otherwise within the scope of Subchapter
+                       A of Chapter 232...)" — the same sentence Kimble uses to
+                       claim power to add exceptions, with the same Litigation
+                       Exception first in the list
+          groundwater  232.0032 certification under 30 TAC 230.1-230.11
+
+        Three counties, one model, three years, and the same specialist county
+        counsel's fingerprints throughout. Ector is the template's proving ground.
+      - >
+        WHERE ECTOR DIVERGES IS INSTRUCTIVE: NO FIRE TANK. Howard and Kimble each
+        require a limited fire suppression system — 2,500 gallons under fifty
+        houses, 5,000 at fifty or more — as a construction obligation on every
+        subdivision without certified hydrants. Ector's document contains no such
+        provision: a sweep for "2,500", "5,000 gallons" and "gallons of storage"
+        returns nothing, and the only fire-related standard is an
+        emergency-vehicle access rule sized for "loaded fire suppression
+        vehicles".
+
+        So the fire tank was ADDED to the model between December 2022 and
+        December 2023, and the Howard entry's account of it as a fixed cost
+        "regressive on small plays" applies to Howard and Kimble and not to
+        Ector. That is the value of finding the earliest copy: it shows which
+        provisions are the template's and which were bolted on later.
+      - >
+        AN OIL, GAS AND ENERGY-FACILITY PLATTING EXCEPTION, WHICH ONLY A PERMIAN
+        BASIN COUNTY WOULD WRITE. The second local exception, under the
+        232.0015(a) classification power: the county "shall not require" a plat
+        for a division where, cumulatively, "(a) no part of the land is located
+        in a floodplain; (b) no land or improvements will be dedicated to public
+        use; (c) all parcels either have 100 feet of frontage in accordance with
+        these Regulations or have access by an approved access easement; (d) no
+        easements or right-of-way dedications normally required by the County for
+        approval of a plat remain undedicated; (e) each parcel or divided part
+        will be developed for the purpose directly related to: (i) the exploration
+        or production of oil, gas or other minerals; or (ii) the generation or
+        transmission of electricity, including wind farms or wind energy
+        production or transmission sites; (f) no buildings or structures on the
+        land are constructed to be occupied on a continuous basis; (g) no water
+        facilities, wells or services for the drinking of water by humans are to
+        be installed... (h) no sewer, wastewater, human excreta or other waste
+        removal, septic, or OSSF facilities or services are to be installed..."
+
+        FOR THIS PLATFORM IT IS A BOUNDARY MARKER RATHER THAN A ROUTE. Limbs (f),
+        (g) and (h) exclude exactly the residential well-and-septic use every
+        lead here is scored on, so no subdivision play can shelter under it. But
+        it matters for reading Ector's parcel record: a tract split under this
+        exception carries lots that look like a subdivision and were never
+        platted as one, and the platform's energy layers — plays, pipelines,
+        disposal wells, transmission — are precisely what such a split serves.
+        Kimble's local exceptions were litigation, inheritance and small-tract;
+        Ector's are litigation and this. Same device, tuned to the county.
+      - >
+        NO ZONING, IN WRITING, AND WHAT THE COUNTY PERMITS INSTEAD. Development
+        Services publishes a "No Zoning Letter" dated 2025-03-03: "Ector County
+        does not enforce development zones in the un-incorporated areas of the
+        County." It then lists what the county DOES require — "a Development
+        Structure permit and a Drive Approach permit for the dwellings or
+        businesses in the un-incorporated areas" — and does not: no certificates
+        of occupancy, no permits for solar panel installation.
+
+        Most counties in this file have no zoning and say nothing; Ector is the
+        only one that publishes a letter for lenders and buyers saying so. The
+        development-structure permit is the county's substitute for a building
+        permit, and it is the point at which the OSSF permit gets checked.
+
+        Archived: sources/ector/no-zoning-letter-2025-03-03.pdf
+        sha256 3318792b1038f21aae6c337263dde4e2af3ca2bde2b9c760ba49fef7a2eb80d7
+      - >
+        THE GROUNDWATER CERTIFICATION IS THE TEMPLATE'S, AND THE COUNTY PUBLISHES
+        A NAMED GEOSCIENTIST FOR IT. The plat standards require the 232.0032
+        certification "including without limitation 30 TAC 230.1-230.11" — the
+        Bee, Kimble, Young, Palo Pinto and Lee lineage of a certification rather
+        than a drilled test well. Development Services' page carries a one-page
+        "Groundwater Sufficiency Analysis" sheet that is simply the contact card
+        of a licensed professional geoscientist (TBPG #3678) and an Odessa
+        engineering firm — the county telling applicants who to call.
+
+        NO GROUNDWATER DISTRICT COVERS ECTOR. The overlay reports none on all
+        75,704 parcels, over the Edwards-Trinity Plateau with the Ogallala on
+        45,351 of them and the Pecos Valley on 927. Same position as Midland and
+        Howard next door: the well side is 16 TAC ch. 76 driller rules and the
+        232.0032 certification, with no district registration, spacing or
+        production regime between them.
+
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and the exposure is the
+        Howard and Kimble shape. The regulations cite "the County's sewer, septic,
+        or OSSF order, rules or regulations" as an instrument to certify
+        compliance with; the TCEQ register lists ECTOR COUNTY AUTHORIZED AGENT
+        for the entire county in Region 07 - Midland; so an order exists. The
+        Health Department's Environmental Section page publishes a licensed
+        installer and site evaluator list, pool regulations, daycare and foster
+        home inspection material, and no order.
+
+        Because Ector sets no lot-area figure of its own, BOTH rows here rest on
+        285.4, and an order that raises the minimum would make both wrong in the
+        permissive direction.
+
+        THE ONE QUESTION: does the Ector County OSSF order set a lot-area minimum
+        above 30 TAC 285.4? Development Services is at 1010 E 8th Street, Suite
+        114, Odessa, (432) 498-4241; the Health Department's Environmental
+        Section is the OSSF office.
+      - >
+        WHETHER THE FIRE-TANK PROVISION WAS ADDED TO ECTOR LATER. The 2022-12-28
+        document is what the county serves as current, and it has no fire
+        suppression requirement. Howard and Kimble, on the same model a year and
+        two later, both do. If Ector amended its regulations after adopting the
+        template's later revision, the served document is stale.
+
+        Low probability — CivicPlus DocumentCenter files are replaced in place
+        when updated, and the served copy was generated 2023-02-09 for a
+        2022-12-28 effective date, which is the ordinary lag — but recorded
+        because the Howard entry now leans on Ector as the pre-tank baseline.
+
+        THE ONE QUESTION, low priority: has Ector County amended its 2022-12-28
+        Subdivision and MHRC Regulations?
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

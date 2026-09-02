@@ -107,11 +107,31 @@ _AGR = re.compile(r"^(A|AG|AO|A-?1|A-?O|AR|A-?R|FR)(\b|[-\d ]|$)", re.I)
 _PUB = re.compile(r"^(P|PF|CIV|CS|OS|AV|AD|GOV|CP|REC|CF|PR|PK|PO)(\b|[-\d ]|$)", re.I)
 
 
+# Codes the prefix rules read wrong, seen in the first statewide build. "none"
+# is not a class: it marks rows that are not zoning at all (San Antonio maps
+# "OCL — Outside City Limits" and unzoned right-of-way as districts) and the
+# builder drops them.
+CODE_TABLE = {
+    "OCL": "none", "UZROW": "none",
+    "NP": "residential",          # San Antonio Neighborhood Preservation
+    "IDZ": "planned",             # San Antonio Infill Development Zone
+    "TOD": "planned",             # Austin Transit Oriented Development
+    "IHC": "commercial", "IHI": "industrial",   # Lubbock Interstate Highway Commercial / Industrial
+    "AM": "multifamily", "MD": "multifamily",   # Lubbock Apartment Medium; Abilene Medium Density
+    "RL": "residential", "N": "residential",    # Lufkin Residential Low; Harlingen Neighborhood
+}
+
+
 def classify(code: str | None, desc: str | None = None) -> str:
     """Seven classes from forty code tables. Description first, code prefix second."""
-    t = (desc or "").upper()
     c = (code or "").strip().upper()
     c = re.sub(r"^ZONE-", "", c)
+    head = re.split(r"[-\s/(]", c, 1)[0]
+    if head in CODE_TABLE:
+        return CODE_TABLE[head]
+    # Some cities put the district's NAME in the code field ("Single Family
+    # (SF-1)"), so the keyword test reads the code as well as the description.
+    t = ((desc or "") + " " + c).upper()
     if any(w in t for w in ("INDUSTR", "MANUFACTUR", "WAREHOUSE", "EMPLOYMENT CENT", "BUSINESS PARK")) or _IND.match(c):
         return "industrial"
     if any(w in t for w in ("MIXED", "PLANNED", "DOWNTOWN", "CENTRAL BUSINESS", "FORM DISTRICT", "TRANSECT",
@@ -197,8 +217,10 @@ def dissolve(city: str, rows: list, tol_m: float = 10.0) -> list:
             u = unary_union(geoms)
         except Exception:
             u = unary_union([g.buffer(0) for g in geoms])
-        props = {"CITY": city, "CODE": code or None, "DESC": desc or None,
-                 "CLASS": classify(code, desc), "N": len(geoms)}
+        cls = classify(code, desc)
+        if cls == "none":
+            continue                # not a district: outside city limits, right of way
+        props = {"CITY": city, "CODE": code or None, "DESC": desc or None, "CLASS": cls}
         # ONE FEATURE PER PART, not one multipolygon per district. A city's
         # "SF-3" is hundreds of separate patches spread over the whole city;
         # as one multipolygon its bbox covers every grid cell in town and

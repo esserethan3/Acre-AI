@@ -480,6 +480,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["airport"] = LINES["airport"](site)
         props["environment"] = LINES["environment"](site)
         props["zoning"] = LINES["zoning"](site)
+        props["schools"] = LINES["schools"](site)
     props["tcad"] = tcad_line(refine)
     return {"type": "Feature",
             "geometry": {"type": "Point",

@@ -172,6 +172,8 @@ _LEAD = {
     "environment": "open groundwater contamination case (KINGSLAND CLEANERS) 640 m · 1 listed "
                    "site(s) within 1 km · wastewater outfall (KINGSLAND MUD) 2.1 mi — a plant, "
                    "not a sewer tap — TCEQ registries, not a Phase I",
+    "schools": "Llano ISD rated B (84/100) · campuses: 2 A, 3 B — TEA 2024-25 accountability; "
+               "district line, not an attendance zone",
 }
 _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "unchecked", "Cow Creek", "Hill Country", "land basis alone",
@@ -182,7 +184,8 @@ _MUST_SHOW = ["88% under", "top 9%", "subdivide by right", "gates clear",
               "not confirmed for 36d",
               "KINGSLAND WSC CCN", "SH 29 1.2 mi", "ETJ of Kingsland",
               "Very limited", "SH 71", "+12.3%", "no active rail line",
-              "Llano Municipal Airport", "KINGSLAND CLEANERS", "not a Phase I"]
+              "Llano Municipal Airport", "KINGSLAND CLEANERS", "not a Phase I",
+              "Llano ISD rated B"]
 
 # Product #2's popup, which shares the renderer and almost none of the fields.
 # The energy sub-scores are prefixed e_ at export precisely so they cannot be

@@ -81,6 +81,9 @@ platform/
     ├── deployment-notes.md   # Docker/Windows setup + troubleshooting
     ├── scoring-model.md      # How the Opportunity Score works (plain English)
     ├── value-leads.md        # The deal-flow pipeline: screen → vet → export
+    ├── data-intake-plan.md   # Every statewide intake source, its pass, its coverage
+    ├── site-fields.md        # Every parcel.* field the passes stamp (generated)
+    ├── ordinance-queue.md    # County ordinance research, ordered by the leads
     └── architecture/         # Design standards + Texas data source catalog
 ```
 

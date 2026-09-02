@@ -567,14 +567,25 @@ def location_multiplier(rec: dict) -> tuple[float, str]:
 
 
 def flood_risk(rec: dict) -> str:
+    """The card's flood line: the SFHA share, then the floodway and 0.2% zone
+    where floodzones_bulk has measured them — a floodway is named first
+    because it is the part that cannot be built on at all."""
     sfha = _num(rec.get("parcel.sfha_fraction"))
     if sfha is None:
         return "unmeasured — FEMA pass not run on this parcel"
     if sfha <= 0.02:
-        return "Low — outside the FEMA floodplain"
-    if sfha <= 0.25:
-        return f"Moderate — {sfha * 100:.0f}% in the FEMA floodplain"
-    return f"High — {sfha * 100:.0f}% in the FEMA floodplain"
+        s = "Low — outside the FEMA floodplain"
+    elif sfha <= 0.25:
+        s = f"Moderate — {sfha * 100:.0f}% in the FEMA floodplain"
+    else:
+        s = f"High — {sfha * 100:.0f}% in the FEMA floodplain"
+    fw = _num(rec.get("parcel.floodway_fraction"))
+    f5 = _num(rec.get("parcel.flood_500yr_fraction"))
+    if fw:
+        s += f" · regulatory floodway on {fw * 100:.0f}% (no fill, no structure)"
+    if f5:
+        s += f" · 0.2% annual chance zone on {f5 * 100:.0f}%"
+    return s
 
 
 def property_tax(rec: dict) -> dict | None:

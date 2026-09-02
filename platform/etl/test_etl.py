@@ -2864,6 +2864,32 @@ check(s2d.build_parcel(_fw_row(None, checked=True)).floodway_fraction is None,
 check("FLOODWAY_DOMINANT" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "county_rules.yaml")).read(),
       "the rules file documents the gate")
 
+print("card flood line")
+check(_isc.flood_risk({"parcel.sfha_fraction": 0.3, "parcel.floodway_fraction": 0.12, "parcel.flood_500yr_fraction": 0.4})
+      == "High — 30% in the FEMA floodplain · regulatory floodway on 12% (no fill, no structure) · 0.2% annual chance zone on 40%",
+      "the card names the floodway and the 0.2% zone after the SFHA share")
+check(_isc.flood_risk({"parcel.sfha_fraction": 0.0}) == "Low — outside the FEMA floodplain",
+      "no zone shares, no extra clause")
+
+# The live NFHL connector measures the floodway share beside the SFHA share,
+# from one query, on the same sample points (the service is stubbed).
+print("live NFHL connector: floodway share")
+import landingest as _li                                  # noqa: E402
+_sq = lambda x0, y0, x1, y1: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]
+_stub = {"features": [{"attributes": {"SFHA_TF": "T", "ZONE_SUBTY": None}, "geometry": {"rings": _sq(-98.01, 30.00, -97.99, 30.02)}},
+                      {"attributes": {"SFHA_TF": "T", "ZONE_SUBTY": "FLOODWAY"}, "geometry": {"rings": _sq(-98.01, 30.00, -97.99, 30.01)}}]}
+_orig = _li._http_get_json
+_li._http_get_json = lambda *a, **k: _stub
+try:
+    _got = _li.FemaNfhlConnector().fetch(_li.ParcelRef(county="Comal", apn="X", lat=30.01, lon=-98.0, acres=200.0))
+finally:
+    _li._http_get_json = _orig
+check(_got["parcel.sfha_fraction"].value > 0.9 and 0.3 < _got["parcel.floodway_fraction"].value < 0.7
+      and "floodway" in _got["parcel.floodway_fraction"].source,
+      f"a box in the SFHA whose lower half is floodway: sfha ~1, floodway ~0.5 ({_got['parcel.sfha_fraction'].value}, {_got['parcel.floodway_fraction'].value})")
+check("parcel.floodway_fraction" in _li.FemaNfhlConnector.fills and _li._check("parcel.floodway_fraction"),
+      "the connector declares the fill and the field is an ingest target")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

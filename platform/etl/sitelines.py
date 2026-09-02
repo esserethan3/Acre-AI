@@ -195,6 +195,10 @@ def highway_line(r: dict) -> str | None:
         bits.append(f"interstate {ih / MI:,.1f} mi")
     else:
         bits.append("no interstate within 25 mi")
+    ix = _num(r.get("parcel.interchange_m"))
+    if ix is not None:
+        bits.append(f"{r.get('parcel.interchange') or 'freeway exit'} {ix / MI:,.1f} mi")
+        return " · ".join(bits) + " — highway figures are centreline distances; the exit is the ramp (© OpenStreetMap contributors)"
     return " · ".join(bits) + " — centreline distance, not an interchange"
 
 
@@ -592,6 +596,7 @@ SITE_FIELDS = (
     "parcel.county",                      # injected by the callers that know it; the tax line keys on it
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
+    "parcel.interchange_m", "parcel.interchange",
     "parcel.road_checked_m", "parcel.nearest_road_m", "parcel.nearest_road", "parcel.nearest_road_sys",
     "parcel.stream_checked_m", "parcel.stream_m", "parcel.stream_name", "parcel.stream_kind",
     "parcel.perennial_m", "parcel.perennial_name",

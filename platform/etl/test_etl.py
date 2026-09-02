@@ -3261,6 +3261,24 @@ check("services" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _svb.FIELDS)
       and _ic.ORDER.index("services") == _ic.ORDER.index("facilities") + 1, "the services line, its twelve fields and the chain pass are registered")
 
 print()
+print("interchanges")
+_hb2 = _mod("highway_bulk")
+check(_hb2.exit_label({"REF": "250", "NAME": "Wells Branch Pkwy"}) == "exit 250 (Wells Branch Pkwy)" and _hb2.exit_label({"REF": "250"}) == "exit 250"
+      and _hb2.exit_label({"NAME": "FM 1431"}) == "FM 1431" and _hb2.exit_label({}) == "freeway exit", "an exit is named by its ref, its name, or plainly")
+_hl0 = _sl.highway_line({"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 61000.0})
+_hl1 = _sl.highway_line({"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 61000.0,
+                         "parcel.interchange_m": 3860.0, "parcel.interchange": "exit 250 (Wells Branch Pkwy)"})
+check(_hl0.endswith("— centreline distance, not an interchange") and "exit 250 (Wells Branch Pkwy) 2.4 mi" in _hl1
+      and "OpenStreetMap" in _hl1 and "not an interchange" not in _hl1, "the highway row names the exit and drops the old caveat: " + _hl1)
+_fx0 = _is.score_freight({"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 3000.0})
+_fx1 = _is.score_freight({"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 3000.0, "parcel.interchange_m": 12000.0, "parcel.interchange": "exit 250"})
+_fx2 = _is.score_freight({"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 3000.0, "parcel.interchange_m": 1500.0, "parcel.interchange": "exit 250"})
+check(_fx1.value < _fx0.value < _fx2.value and any("the ramp, not the centreline" in x for x in _fx1.penalties + _fx1.drivers),
+      "freight scores the ramp where it is measured: a far exit beside a near centreline costs, a near exit pays")
+check(all(k in _sl.SITE_FIELDS for k in ("parcel.interchange_m", "parcel.interchange")) and "designations,geology,pipelines,city,highway" in open(_os3.path.join(BULK, "post_chain.sh")).read(),
+      "the exit fields travel with the site document and post_chain re-runs the highway pass")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

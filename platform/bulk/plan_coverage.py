@@ -18,7 +18,7 @@ import intake_chain as ic                                           # noqa: E402
 
 PLAN = os.path.join(ROOT, "platform", "docs", "data-intake-plan.md")
 START, END = "<!-- coverage:start -->", "<!-- coverage:end -->"
-LABEL = {"highway": "state highway / interstate distance", "roads": "nearest mapped public road",
+LABEL = {"highway": "state highway / interstate / freeway exit distance", "roads": "nearest mapped public road",
          "traffic": "TxDOT count station",
          "city": "city limits / ETJ, nearest 50k+ city", "designations": "Opportunity Zone, nonattainment, electric utility",
          "zoning": "city zoning (where published)", "schools": "school district + TEA rating",

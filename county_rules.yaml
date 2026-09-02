@@ -17165,6 +17165,267 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# -------------------------------------------------------------- WASHINGTON ----
+# 283 leads. One and a half acres on a well, one on public water, from an OSSF
+# order amended in 2025 and served with its TCEQ approval — under subdivision
+# regulations adopted 2026-03-31, the newest instrument in this file.
+- fips: "48477"
+  name: Washington
+  trerc_region: 9
+  primary_aquifers: ["Gulf Coast"]
+  etj_cities: [Brenham, Burton]
+
+  # Washington County Rules for On-Site Sewage Facilities, order amendment
+  # adopted 2025-05-13 and approved by the TCEQ Executive Director 2025-07-17,
+  # served with that approval. Subdivision and Development Regulations approved
+  # by Commissioners Court 2026-03-31. Both read in full from clean text layers,
+  # plus the county's 2020 Subdivision-Development FP-OSSF Guidance sheet.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.washington.tx.us/upload/page/0901/OSSF%20CO%202025.pdf"
+          as_of: "2026-09-02"
+          note: >
+            OSSF Order Section 9(B), under MORE STRINGENT REQUIREMENTS: "Parcels,
+            lots, or tracts of land subdivided or created on or after the
+            effective date of this Order not served by a centralized wastewater
+            treatment facility shall be subject to the following minimum acreage
+            requirements. 1. Each parcel, lot, or tract of land served by a
+            Public Water System shall be at least one (1) acre. 2. Each parcel,
+            lot, or tract of land NOT served by a Public Water System shall be AT
+            LEAST ONE AND ONE-HALF (1.5) ACRES."
+
+            Half again the 30 TAC 285.4(a)(1)(B) acre — the same 1.5 that Waller
+            sets, and the second county in this file to land between one and two
+            acres on the well side. "Parcels, lots, or tracts... subdivided or
+            created" reaches unplatted divisions as well as platted ones.
+
+            CORROBORATED BY THE COUNTY'S OWN GUIDANCE SHEET, which restates the
+            figures for planning-materials review and adds the multiplier the
+            order implies: "With one habitation per lot: If served by a water
+            well, minimum required lot size is 1.5 acres. With 2 or more
+            habitations per lot: minimum required lot size equals the number of
+            habitations times 1.5 acres." A density cap as well as a lot floor.
+
+            Gross: the order says "shall be at least one and one-half (1.5)
+            acres" of "parcel, lot, or tract" with no exclusion list, and neither
+            the order nor the subdivision regulations carries net-measurement
+            language for lot area. The one exclusion in the regulations is
+            specific to flag lots and is recorded in the notes rather than
+            encoded as a basis.
+
+            Archived: sources/washington/tceq-approved-ossf-order-amendment-2025.pdf
+            sha256 45a553b34e2f5ab425fa68500059cacc1f74e0c2a82c1e06be506cc01158184b
+            and sources/washington/subdivision-development-fp-ossf-guidance-2020-12.pdf
+            sha256 013df56b8a2b700375cf743af88934d36ce891dca66a5720c14139be7b3d2a36
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.washington.tx.us/upload/page/0901/OSSF%20CO%202025.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 9(B)(1): "Each parcel, lot, or tract of land served by a
+            Public Water System shall be at least one (1) acre." Double the
+            285.4(a)(1)(A) half-acre. The guidance sheet's version adds a
+            condition worth keeping — "If served by a public water supply AND NOT
+            SERVED BY A WATER WELL" — so a lot with both a public connection and a
+            well of its own is held to the well figure.
+
+            The subdivision regulations put a second line under this one: urban
+            subdivisions, defined as lots under one acre, "shall incorporate a
+            public or community water and wastewater system" — so below an acre a
+            lot is not merely too small for septic, it is in a class that may not
+            use one. Same construction as Burleson.
+
+  platting:
+    regulations_url: "https://www.co.washington.tx.us/page/washington.Road"
+    document_title: "Washington County Subdivision and Development Regulations (approved by Commissioners Court 2026-03-31); Washington County Rules for On-Site Sewage Facilities, order amendment adopted 2025-05-13, served with the TCEQ approval order issued 2025-07-17"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366, 366.002(9), 366.031; 30 TAC ch. 285, 285.10, 285.34(e), 285.91(3), 285.91(12)"
+    notes:
+      - >
+        THE NEWEST SUBDIVISION REGULATIONS IN THIS FILE, approved 2026-03-31 and
+        served with a May 2026 exemptions sheet. Fayette's June 2026 revision was
+        the previous record; Washington's is a full re-adoption rather than a
+        revision. Every figure in this entry is therefore current to within six
+        months, and the usual "has this been amended since" question does not
+        arise for either instrument — the OSSF order is a 2025 amendment.
+
+        SIXTH COUNTY TO PUBLISH THE TCEQ APPROVAL WITH THE ORDER, after Titus,
+        Trinity, Lavaca, Waller and Burleson. Findings: notice published
+        2025-05-08; public meeting and adoption 2025-05-13; "Issued this date:
+        July 17, 2025"; and "Any amendments to the Washington County Order must
+        be approved by the Commission." The County Clerk's certification stamp
+        of June 2025 is bound in.
+      - >
+        A DENSITY FORMULA IN GALLONS PER DAY PER ACRE, which no other county
+        here writes. Section 9(J): "When proposing more than one (1)
+        single-family dwelling, RV, or similar structure per one (1) acre, or a
+        commercial or institutional facility or multi-unit residential
+        development that will utilize an OSSF, the following applies: 1. Gallons
+        per day per acre (GPD/A) may not exceed 440 gallons. 2. Must show usable
+        reserve area equal to all OSSF disposal areas on the subject property.
+        3. 25% of all usable reserve areas count toward the GPD/A usage. 4. The
+        formula: GPD/A = 1.25Q/Ac".
+
+        For a single house on its own lot this never engages — the 1.5-acre and
+        1.0-acre floors do the work. For anything denser it converts the lot
+        floor into a hydraulic budget: at 285.91(3)'s residential design flows a
+        440 GPD/A cap is roughly one three-bedroom house per acre once the 25%
+        reserve loading is added, which is the same density the floors already
+        imply. The formula's value is that it scales — it is how the county
+        prices a duplex, an RV park or a commercial lot on septic, and it is why
+        Section 9(C) folds tiny homes, cabins, casitas and park-model RVs into
+        "a single-family dwelling per 285.91(3)".
+
+        TWENTY-FIRST COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION — Section
+        9(A): "Each new, altered, repaired, or extended OSSF shall require a
+        permit, regardless of acreage."
+      - >
+        RURAL AND URBAN SUBDIVISIONS DIVIDE AT ONE ACRE, WITH DIFFERENT SETBACKS
+        FOR EACH. Section 5.01: "Urban Subdivisions contain lots less than one
+        (1) acre in size and infrastructure appropriate to an urban setting
+        (community/public wastewater)"; "Rural Subdivisions contain all lots
+        equal to or greater than one (1) acre in size and infrastructure
+        appropriate to a rural setting (private/individual lot on site sewer
+        facility)."
+
+          RURAL   60 ft road frontage; 50 ft setback from a TxDOT right-of-way
+                  edge, 25 ft from any other road; 10 ft side and rear; 25 ft
+                  side-road on corner lots; lots must front a public road unless
+                  in a private subdivision on a privately maintained road
+          URBAN   60 ft frontage (40 ft arc in a cul-de-sac turnaround); 115 ft
+                  minimum depth, 125 ft on major thoroughfares or TxDOT roads;
+                  7,000 sq ft minimum lot area; 50/25 ft front, 20 ft rear,
+                  7.5 ft side, 15 ft side-road; storm sewer required, "no urban
+                  subdivision shall be permitted to utilize open ditch sections";
+                  water and wastewater to the City of Brenham Public
+                  Infrastructure Design Manual
+
+        The 7,000 sq ft urban minimum is the Orange County shape — a city lot
+        figure written into county rules — but here it is hedged correctly: an
+        urban lot must be sewered, so the figure never meets a septic system.
+        Sixty feet of frontage is the smallest rural frontage in this file apart
+        from Palo Pinto's thirty on a country lane; on a 1.5-acre lot it is no
+        constraint.
+      - >
+        FLAG POLES COME OUT OF THE LOT AREA, AND ONLY FLAG POLES. The
+        definitions: flag lots "shall not be prohibited if otherwise in
+        compliance with the minimum lot size requirements... provided that no
+        portion of any such lot is less than sixty (60) feet in width. LOT AREA
+        MINIMUMS SHALL EXCLUDE AREA INCLUDED WITHIN THE POLE SECTION OF THE FLAG
+        LOT."
+
+        This is a narrower exclusion than any basis key in this file — Grimes
+        excludes flag-pole strips alongside easements, roads, ponds, lakes,
+        structures and floodplain; Washington excludes the pole and nothing else.
+        It is recorded as a note rather than encoded, because it reaches only
+        lots that are flag-shaped, and the rows above are the county's general
+        rule. On a flag lot the 1.5 or 1.0 acres must sit in the flag alone.
+      - >
+        THE EXEMPTION TABLE IS THE MOST COMPLETE RESTATEMENT OF LGC 232.0015 IN
+        THIS FILE, and it is prefaced by the sentence that matters most. Section
+        2.02: "An Exemption does not release the Subdivider from the
+        responsibility to meet other requirements of these Subdivision
+        Regulations, including the following: 1. Minimum lot frontage
+        requirements; 2. Minimum setback requirements; 3. MINIMUM LOT AREA
+        REQUIREMENTS."
+
+        So in Washington County a family division, a ten-acre split or a
+        veterans sale escapes the plat and NOT the 1.5-acre floor, the 60-foot
+        frontage or the setbacks — the opposite of Waller, whose exemption
+        preamble routes exempt divisions to the lower OSSF-order floor. Two
+        adjacent Gulf Coast counties, the same 1.5/1.0 figures, and the seam
+        between platted and exempt divisions closed in one and left open in the
+        other.
+
+        The table itself runs subsections (D) through (K) with the statutory
+        text in one column and a plain-language "Scenario" in the other, in the
+        "exempts land from any requirement to Plat" grammar that Hunt uses.
+        Section 2.02 adds a clawback no other county writes: "All landowners of
+        daughter lots related to a subdivision utilizing an exemption... shall
+        plat the entirety of the area of the parent tract in the event that any
+        or all daughter lots lose the exemption status" — lose the family or
+        agricultural qualification and the WHOLE parent tract must be platted,
+        not just the offending lot. The county also "requests a courtesy
+        notification letter" from anyone claiming an exemption.
+
+        Archived: sources/washington/subdivision-and-development-regulations-approved-2026.pdf
+        sha256 74258277886a14c69a15695481de613857b93d0b46c556eda69e2823207644c6
+        and sources/washington/subdivision-exemptions-2026-05.pdf
+        sha256 85b9a3a3e02fa303aa5ef26fb9a76f9697c242f4a421d990e6e904deaefcfd19
+      - >
+        OSSF PLANNING MATERIALS ARE WAIVED FOR SMALL FAMILY DIVISIONS ABOVE
+        FIVE ACRES. From the guidance sheet: "A platted or unplatted subdivision
+        where one tract is divided into four or fewer parts; where each tract is
+        FIVE ACRES OR LARGER; and each tract is to be sold, given, or otherwise
+        transferred to an individual who is related to the owner within the
+        third degree... is exempt from submitting OSSF planning materials."
+        Seventh five-acre line collected, and the first that attaches to the
+        family exemption specifically. Otherwise planning materials — by a P.E.
+        or R.S., with a soil survey carrying USDA class and texture, a
+        comprehensive drainage plan, a topographic map at ten-foot contours, the
+        100-year floodplain delineated, and every existing OSSF and well
+        located — are required for any development using septic.
+
+        Other Section 9 rules, for the pro forma: existing tanks reused in a new
+        permit must have been pumped within five years by a registered sludge
+        transporter, with the manifest filed; perforated drainfield pipe must be
+        3,000-pound crush rated; clay liners are barred from evapotranspiration
+        beds; holding tanks may not serve more than one dwelling or structure on
+        a property; and food-service systems on maintenance contracts test and
+        report monthly.
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY. The overlay reports none on
+        22,267 of Washington's parcels, with 105 in Bluebonnet GCD and two in
+        Lost Pines along the boundaries, over the Gulf Coast on 20,956. That
+        closes the route that raised Parker, Wise, Montague and Hood and that
+        threatens Burleson formation by formation next door: the well side here
+        is 16 TAC ch. 76 driller rules and the county's own 1.5 acres, and
+        nothing more.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE ORDER'S EXHIBIT B JUSTIFICATION WAS NOT READ. Section 9 says "The
+        Justification for the more stringent requirements is in Exhibit B of
+        this ORDER", and the served eighteen pages carry the approval, the order
+        and the clerk's stamp; the justification text was not located in the
+        extraction. Matagorda's remains the only justification addendum in this
+        file read in full.
+
+        THE ONE QUESTION, low priority: what does Exhibit B give as the reason
+        for the 1.5-acre and 1.0-acre figures, and does it reference soil class?
+      - >
+        THE CITY OF BRENHAM'S ETJ ARRANGEMENT WAS NOT READ. The subdivision
+        regulations route urban water and wastewater design to "the City of
+        Brenham Public Infrastructure Design Manual Sections 3 and 4" and refer
+        to "Coordination with Other Jurisdictions" at Section 1.04, which was
+        not examined for a Lee-style "stricter of" clause. Brenham's ETJ is the
+        county's most active development ground.
+
+        THE ONE QUESTION: inside Brenham's ETJ, do the consolidated regulations
+        apply the stricter of city and county requirements, and does Brenham set
+        a residential lot minimum above 1.5 acres on septic?
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

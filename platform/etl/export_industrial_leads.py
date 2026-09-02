@@ -73,9 +73,10 @@ def feature(apn: str, rec: dict, sc: dict, rank: int) -> dict | None:
         "legal": rec.get("_legal"),
         "confidence": (f"{sc['confidence']:.0%} — scored on {len(measured)} "
                        f"of {len(subs)}: " + ", ".join(measured)),
-        "flags": ("NOT measured: rail, hosting capacity, utility capacity at the "
-                  "fence, zoning, title. Entitled value is an ASSUMPTION table, "
-                  "not a comp."),
+        "flags": ("NOT measured: " + ", ".join(cd["not_measured"]) + ". "
+                  + ("Rail is a distance to a line, not a spur. "
+                     if rec.get("parcel.rail_m") is not None else "")
+                  + "Entitled value is an ASSUMPTION table, not a comp."),
     }
     # The shared intake lines — the same sentences the value-lead popup shows.
     for key, fn in LINES.items():
@@ -141,6 +142,10 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
             continue
         ac = rec.get("parcel.gross_acres")
         if not isinstance(ac, (int, float)) or ac < isc.MIN_ACRES:
+            continue
+        # Federal land and airport property are not sites. A parcel inside a
+        # military boundary or an airport polygon is dropped, not ranked.
+        if rec.get("parcel.in_military") not in (None, "NONE") or rec.get("parcel.in_airport"):
             continue
         sc = isc.score(rec)
         if sc["score"] is None:

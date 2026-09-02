@@ -33,6 +33,7 @@ value lands early, network-heavy last:
     growth    Census PEP, LODES, TIGERweb tracts
     grid      HIFLD transmission and substations — only where grid_bulk has
               not already run (the 109 play counties carry it)
+    facilities rail, airport and military distance/membership (local layers)
     soil      USDA Soil Data Access polygons and ratings
     flood     FEMA NFHL SFHA polygons (terrain_bulk --flood)
 """
@@ -56,8 +57,9 @@ PASSES = {
     "grid": ["grid_bulk.py", "--county"],
     "soil": ["soil_bulk.py", "--county"],
     "flood": ["terrain_bulk.py", "--flood", "--county"],
+    "facilities": ["facilities_bulk.py", "--county"],
 }
-ORDER = ["highway", "city", "projects", "growth", "grid", "soil", "flood"]
+ORDER = ["highway", "city", "projects", "growth", "facilities", "grid", "soil", "flood"]
 FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed", re.M)
 
 _lock = threading.Lock()

@@ -139,6 +139,34 @@ def power_line(r: dict) -> str | None:
     return s + " — proximity, not hosting capacity"
 
 
+def rail_line(r: dict) -> str | None:
+    """Distance to the nearest active line and whose it is — never a spur."""
+    m = _num(r.get("parcel.rail_m"))
+    if m is None:
+        # facilities_bulk always writes in_military, so its presence means the
+        # pass ran and found no active line within 25 mi.
+        return ("no active rail line within 25 mi"
+                if r.get("parcel.in_military") is not None else None)
+    who = r.get("parcel.rail_owner") or "railroad"
+    cls = r.get("parcel.rail_class") or "rail"
+    line = f" ({r['parcel.rail_line']})" if r.get("parcel.rail_line") else ""
+    dist = f"{m:,.0f} m" if m < 400 else f"{m / MI:,.1f} mi"
+    return f"{who} {cls}{line} {dist} — a spur is a switch agreement, not a distance"
+
+
+def airport_line(r: dict) -> str | None:
+    m = _num(r.get("parcel.airport_m"))
+    if m is None:
+        return None
+    name = r.get("parcel.airport_name") or "airport"
+    faa = f" ({r['parcel.airport_faa']})" if r.get("parcel.airport_faa") else ""
+    cust = ", customs port of entry" if r.get("parcel.airport_customs") else ""
+    on = f" · ON airport property ({r['parcel.in_airport']})" if r.get("parcel.in_airport") else ""
+    mil = (f" · INSIDE {r['parcel.in_military']}"
+           if r.get("parcel.in_military") not in (None, "NONE") else "")
+    return f"{name}{faa} {m / MI:,.1f} mi{cust}{on}{mil} — no runway length on this layer"
+
+
 # Every intake field the value-lead vet carries over, so export_leads can
 # render the same lines from the vet file without re-reading cad_local.
 SITE_FIELDS = (
@@ -152,6 +180,9 @@ SITE_FIELDS = (
     "parcel.tract_jobs_per_sqmi", "parcel.area_income",
     "parcel.grid_hv_m", "parcel.grid_hv_kv", "parcel.grid_line_m", "parcel.grid_line_kv",
     "parcel.substation_m",
+    "parcel.rail_m", "parcel.rail_class", "parcel.rail_owner", "parcel.rail_line",
+    "parcel.airport_m", "parcel.airport_name", "parcel.airport_faa", "parcel.airport_customs",
+    "parcel.in_military", "parcel.in_airport",
 )
 
 
@@ -167,4 +198,6 @@ LINES = {
     "project": project_line,
     "growth": growth_line,
     "power": power_line,
+    "rail": rail_line,
+    "airport": airport_line,
 }

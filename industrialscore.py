@@ -40,7 +40,9 @@ exists to be replaced by them, not quoted.
 
 WHAT IS NOT HERE, and must not be inferred from a high score:
 
-  * Rail. Spur access decides heavy industrial and is in no layer here.
+  * A rail SPUR. facilities_bulk measures the distance to the nearest active
+    line and names the railroad; a switch, a siding agreement and the Class
+    I's industrial-development office decide whether a car ever arrives.
   * Hosting capacity, spare bay, queue position — the ERCOT questions.
   * Whether the CCN holder has a main at the fence or capacity for a plant.
     A CCN is an obligation to serve, not a pipe.
@@ -142,7 +144,28 @@ def score_freight(rec: dict) -> SubScore:
                         f"interstate, logistics")
     else:
         pens.append("no interstate within 25 mi")
-    pens.append("centreline distance, not interchange distance; rail is unmeasured")
+    # Rail, from facilities_bulk. The pass always writes parcel.in_military,
+    # so its presence says the pass ran and an absent rail_m means "no active
+    # line within 25 mi" rather than "nobody looked".
+    rail = _num(rec.get("parcel.rail_m"))
+    if rail is not None:
+        who = rec.get("parcel.rail_owner") or "railroad"
+        cls = rec.get("parcel.rail_class") or "rail"
+        if rail <= 1000:
+            s += 15.0
+            drivers.append(f"{who} {cls} {rail:,.0f} m away — a spur is a switch "
+                           f"agreement, not a distance")
+        elif rail <= 5000:
+            s += 6.0
+            drivers.append(f"{who} {cls} {rail / MI:,.1f} mi away")
+        else:
+            drivers.append(f"nearest active rail {rail / MI:,.0f} mi away")
+    elif rec.get("parcel.in_military") is not None:
+        pens.append("no active rail line within 25 mi")
+    else:
+        pens.append("rail unmeasured — facilities pass not run here")
+        conf = attenuate(conf, 0.9)
+    pens.append("centreline distance, not interchange distance")
     conf = attenuate(conf, 0.8)
     return SubScore("freight", clamp(s), drivers, pens, conf)
 
@@ -446,6 +469,16 @@ def card(rec: dict, sc: dict | None = None) -> dict:
     ih = _num(rec.get("parcel.interstate_m"))
     mult, why = location_multiplier(rec)
     entitled = ac * ENTITLED_PER_ACRE[cls] * mult if ac >= MIN_ACRES else None
+    rail = _num(rec.get("parcel.rail_m"))
+    rail_row = (f"{rec.get('parcel.rail_owner') or 'railroad'} {rec.get('parcel.rail_class') or 'rail'} "
+                f"{rail / MI:,.1f} mi — distance to a line, not a spur"
+                if rail is not None else
+                "no active rail line within 25 mi" if rec.get("parcel.in_military") is not None
+                else "unmeasured — facilities pass not run here")
+    not_measured = (["rail"] if rail is None and rec.get("parcel.in_military") is None
+                    else ["rail spur and switch agreement"])
+    not_measured += ["hosting capacity / spare bay", "utility capacity at the fence",
+                     "zoning", "title, easements, environmental condition"]
     return {
         "development_score": sc.get("score"),
         "band": sc.get("band"),
@@ -464,6 +497,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                             f"{hwy / MI:,.1f} mi" if hwy is not None else "no highway pass")
                            + (f" · interstate {ih / MI:,.1f} mi" if ih is not None else "")),
         "flood_risk": flood_risk(rec),
+        "rail": rail_row,
         "estimated_acquisition": (
             {"value": round(lv), "basis": "CAD assessed land value — not asking, not market"}
             if lv else {"value": round(mkt), "basis": "CAD market value — not asking"}
@@ -474,6 +508,5 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                        f"({cls}) × {mult:g} ({why}). An expert prior, not a comp — "
                        f"replace with comparable transactions before quoting")}
             if entitled else None),
-        "not_measured": ["rail", "hosting capacity / spare bay", "utility capacity at the fence",
-                         "zoning", "title, easements, environmental condition"],
+        "not_measured": not_measured,
     }

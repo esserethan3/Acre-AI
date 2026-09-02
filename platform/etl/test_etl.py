@@ -2179,6 +2179,33 @@ check(_sl.highway_line({"parcel.highway_m": 2438.9, "parcel.highway_name": "US 3
 check(set(_sl.site_fields({"parcel.water_ccn": "X", "parcel.gcd": "Y", "parcel.highway_m": None}))
       == {"parcel.water_ccn"},
       "site_fields carries only the intake fields, and only where measured")
+# rail and airports, from facilities_bulk
+check(_sl.rail_line({}) is None, "rail unmeasured says nothing")
+check(_sl.rail_line({"parcel.in_military": "NONE"}) == "no active rail line within 25 mi",
+      "the facilities pass having run, an absent rail distance is a measured absence")
+_rl = _sl.rail_line({"parcel.rail_m": 950.0, "parcel.rail_owner": "BNSF", "parcel.rail_class": "main line",
+                     "parcel.rail_line": "WICHITA FALLS", "parcel.in_military": "NONE"})
+check(_rl.startswith("BNSF main line (WICHITA FALLS) 0.6 mi") and "not a distance" in _rl,
+      "the rail line names the railroad, the class and the subdivision, and says a spur is not a distance")
+_al = _sl.airport_line({"parcel.airport_m": 15800.0, "parcel.airport_name": "Llano Municipal Airport",
+                        "parcel.airport_faa": "AQO"})
+check(_al.startswith("Llano Municipal Airport (AQO) 9.8 mi") and "runway" in _al,
+      "the airport line carries the FAA code and says runway length is not on the layer")
+check("INSIDE Fort Hood" in _sl.airport_line({"parcel.airport_m": 3000.0, "parcel.in_military": "Fort Hood"}),
+      "a parcel inside an installation says so on the airport/military row")
+_rf = _is.score_freight({**_irec, "parcel.rail_m": 600.0, "parcel.rail_owner": "UP",
+                         "parcel.rail_class": "industrial lead", "parcel.in_military": "NONE"})
+_nf = _is.score_freight({**_irec, "parcel.in_military": "NONE"})
+_uf = _is.score_freight(_irec)
+check(_rf.value > _nf.value and any("switch agreement" in d for d in _rf.drivers),
+      "rail within a kilometre lifts freight and says a spur is a switch agreement")
+check(any("no active rail" in p for p in _nf.penalties) and any("unmeasured" in p for p in _uf.penalties)
+      and _uf.confidence < _nf.confidence,
+      "no rail within 25 mi is a penalty; rail never measured is lower confidence, not a penalty")
+check(_is.card({**_irec, "parcel.in_military": "NONE"})["rail"] == "no active rail line within 25 mi"
+      and "rail" not in _is.card({**_irec, "parcel.in_military": "NONE"})["not_measured"]
+      and "rail" in _is.card(_irec)["not_measured"],
+      "the card's rail row and its not-measured list agree about whether rail was looked at")
 
 # value leads carry the same lines from the vet file
 _vet = {"verdict": "CLEAR",

@@ -50,6 +50,7 @@ platform/
 │   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)
 │   ├── geology_bulk.py       # Geologic Atlas formation, lithology, faults (build_geology.py)
 │   ├── polytree.py           # one bulk STRtree lookup the polygon passes share (ring walk as fallback)
+│   ├── spotcheck.py          # random finished parcels, read end to end (gates, site lines, screen)
 │   ├── designations_bulk.py  # Opportunity Zone, EPA nonattainment, electric utility (build_incentives/air_quality/electric)
 │   ├── rrc_infra_bulk.py     # RRC pipelines (nearest line, nearest gas line) + disposal wells
 │   ├── traffic_bulk.py       # nearest TxDOT annual count station (build_traffic.py)

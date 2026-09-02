@@ -2890,6 +2890,33 @@ check(_got["parcel.sfha_fraction"].value > 0.9 and 0.3 < _got["parcel.floodway_f
 check("parcel.floodway_fraction" in _li.FemaNfhlConnector.fills and _li._check("parcel.floodway_fraction"),
       "the connector declares the fill and the field is an ingest target")
 
+# The pipeline index: the tree's nearest line and nearest gas line equal the
+# ring search's on random lines and points, within the flat-earth tolerance.
+print("pipeline index: tree equals ring search")
+_ri2 = _mod("rrc_infra_bulk"); _rnd7.seed(11)
+_feats = [{"attributes": {"STATUS": "In Service", "COMMODITY_DESCRIPTION": ("Natural Gas" if i % 3 == 0 else "Crude Oil"),
+                          "DIAMETER": 6, "OPERATOR": f"OP{i}"},
+           "geometry": {"paths": [[[-102 + _rnd7.random() * 0.5, 31 + _rnd7.random() * 0.5], [-102 + _rnd7.random() * 0.5, 31 + _rnd7.random() * 0.5]]]}}
+          for i in range(40)]
+_cli = _ri2.CommodityLineIndex(_feats)
+_qx = [-102.1 + 0.7 * _rnd7.random() for _ in range(200)] + [-104.0, -100.0]
+_qy = [30.9 + 0.7 * _rnd7.random() for _ in range(200)] + [33.0, 29.0]        # two points far past 25 km
+_bulk = _cli.nearest_many(_qx, _qy); _one = [_cli.nearest(x, y) for x, y in zip(_qx, _qy)]
+_segs7 = [(f["geometry"]["paths"][0][0], f["geometry"]["paths"][0][1], f["attributes"]) for f in _feats]
+def _brute(x, y, gas_only=False):
+    c = [(_ri2._seg_dist_m(x, y, p[0], p[1], q[0], q[1]), a) for p, q, a in _segs7 if not gas_only or _ri2.is_gas(a["COMMODITY_DESCRIPTION"])]
+    d, a = min(c, key=lambda t: t[0])
+    return None if d > _ri2.FAR_M else (d, a["OPERATOR"])
+def _same(a, b):
+    if (a is None) != (b is None): return False
+    return a is None or (a[1][2] == b[1] and abs(a[0] - b[0]) <= max(2.0, 0.01 * a[0]))
+_ref = [(_brute(x, y), _brute(x, y, True)) for x, y in zip(_qx, _qy)]
+check(all(_same(t[0], r[0]) and _same(t[1], r[1]) for t, r in zip(_bulk, _ref))
+      and any(t[1] is not None for t in _bulk) and any(t[0] is None for t in _bulk),
+      "tree: nearest line and nearest gas line equal the brute-force answer on 202 points, None past the cutoff")
+check(all(_same(o[0], r[0]) and _same(o[1], r[1]) for o, r in zip(_one, _ref)),
+      "ring search (the fallback) equals the brute-force answer too — it used to stop before the gas line")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

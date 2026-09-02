@@ -191,6 +191,50 @@ class CommodityLineIndex(LineIndex):
                         for j in range(int(min(p[1], q[1]) / cell), int(max(p[1], q[1]) / cell) + 1):
                             self.grid.setdefault((i, j), []).append((p, q, tag))
 
+    def nearest_many(self, lons, lats, lat0=None):
+        """[((m, tag) nearest line, (m, tag) nearest GAS line)] per point, from
+        two shapely trees — every point's nearest segment in one C call each.
+        The ring search below is the fallback without shapely, and the suite
+        pins the two against each other."""
+        try:
+            import numpy as np, shapely
+            from shapely import STRtree
+        except ImportError:
+            return [self.nearest(lon, lat) for lon, lat in zip(lons, lats)]
+        n = len(lons)
+        if not n:
+            return []
+        lat0 = lat0 if lat0 is not None else sum(lats) / n
+        kx, ky = 111320.0 * math.cos(math.radians(lat0)), 110540.0
+        if not hasattr(self, "_trees"):
+            segs, tags, gas_i = [], [], []
+            for bucket in self.grid.values():
+                for p, q, tag in bucket:
+                    key = (p[0], p[1], q[0], q[1])
+                    segs.append(((p[0] * kx, p[1] * ky), (q[0] * kx, q[1] * ky))); tags.append(tag)
+            # a segment sits in every cell it crosses; dedupe by coordinates
+            uniq = {}
+            for sg, tag in zip(segs, tags):
+                uniq.setdefault(sg, tag)
+            segs = list(uniq); tags = [uniq[sg] for sg in segs]
+            lines = shapely.linestrings(np.array(segs)) if segs else np.array([])
+            gas_i = [i for i, t in enumerate(tags) if is_gas(t[0])]
+            self._trees = (STRtree(lines) if len(segs) else None, tags,
+                           STRtree(lines[gas_i]) if gas_i else None, gas_i)
+        tree, tags, gtree, gas_i = self._trees
+        pts = shapely.points(np.asarray(lons, dtype=float) * kx, np.asarray(lats, dtype=float) * ky)
+        out = [(None, None)] * n
+        best = [None] * n; best_gas = [None] * n
+        if tree is not None:
+            idx, dist = tree.query_nearest(pts, max_distance=FAR_M, return_distance=True, all_matches=False)
+            for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
+                best[a] = (float(d), tags[b])
+        if gtree is not None:
+            idx, dist = gtree.query_nearest(pts, max_distance=FAR_M, return_distance=True, all_matches=False)
+            for a, b, d in zip(idx[0].tolist(), idx[1].tolist(), dist.tolist()):
+                best_gas[a] = (float(d), tags[gas_i[b]])
+        return list(zip(best, best_gas))
+
     def nearest(self, lon, lat):
         """((m, tag) nearest line, (m, tag) nearest GAS line)."""
         best = best_gas = None
@@ -207,7 +251,13 @@ class CommodityLineIndex(LineIndex):
                             best = (d, tag)
                         if is_gas(tag[0]) and (best_gas is None or d < best_gas[0]):
                             best_gas = (d, tag)
-            if best and best[0] <= ring * self.cell * 100000:
+            # Stop only when BOTH answers are settled: the nearest line of any
+            # kind within this ring's reach, and the nearest gas line too — or
+            # the ring has passed FAR_M. Breaking on the first answer alone
+            # left best_gas None for a gas line a few rings further out, and
+            # 578 of 3,000 Andrews cells lost their gas distance to it.
+            reach = ring * self.cell * 100000
+            if best and best[0] <= reach and ((best_gas and best_gas[0] <= reach) or reach >= FAR_M):
                 break
         if best and best[0] > FAR_M:
             best = None
@@ -259,16 +309,23 @@ def main() -> None:
 
     n = memo_hit = 0
     memo: dict = {}
-    for rec in data.values():
-        if not isinstance(rec, dict) or rec.get("location.lat") is None:
-            continue
+    # One memo cell (~330 m) per neighbourhood, as before; the cells' nearest
+    # lines come from one bulk tree query instead of a ring search each.
+    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lat") is not None]
+    cell_of = {}
+    for rec in recs:
+        key = (round(rec["location.lat"] / MEMO_CELL), round(rec["location.lon"] / MEMO_CELL))
+        cell_of.setdefault(key, (rec["location.lon"], rec["location.lat"]))
+    keys = list(cell_of)
+    lines_at = pidx.nearest_many([cell_of[k][0] for k in keys], [cell_of[k][1] for k in keys])
+    for key, (best, best_gas) in zip(keys, lines_at):
+        lon, lat = cell_of[key]
+        memo[key] = (best, best_gas, didx.nearest(lon, lat))
+    for rec in recs:
         n += 1
         lon, lat = rec["location.lon"], rec["location.lat"]
         key = (round(lat / MEMO_CELL), round(lon / MEMO_CELL))
-        if key in memo:
-            memo_hit += 1
-        else:
-            memo[key] = (*pidx.nearest(lon, lat), didx.nearest(lon, lat))
+        memo_hit += 1
         best, best_gas, dm = memo[key]
         # A MEASURED absence, as everywhere else: searched-and-found-nothing has
         # to be distinguishable from never-searched, or every parcel in open

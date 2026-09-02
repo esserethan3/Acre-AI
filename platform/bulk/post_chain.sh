@@ -53,6 +53,24 @@ print(f"   re-queued soil on {len(stale)} counties: {', '.join(stale[:10])}{'...
 EOF
 python3 $BULK/intake_chain.py --workers 3 --passes soil
 
+echo "== 2b. pipelines stamped before the gas-line fix"
+# rrc_infra_bulk's ring search stopped at the first line of any kind and left
+# the nearest GAS line unreported a few rings further out; the 110 play
+# counties were stamped with it. Their pull caches are on disk, so the
+# re-run is the index and the stamp, not the pull.
+python3 - <<'PY2'
+import json, os, glob
+L = "cad_local/.intake_done.json"
+led = json.load(open(L)); n = 0
+for p in glob.glob("cad_local/.infra_*.json"):
+    c = os.path.basename(p)[len(".infra_"):-5]
+    if led.get(c, {}).get("pipelines") == "ok":
+        led[c].pop("pipelines"); n += 1
+json.dump(led, open(L + ".tmp", "w"), indent=1, sort_keys=True); os.replace(L + ".tmp", L)
+print(f"   re-queued pipelines on {n} counties")
+PY2
+python3 $BULK/intake_chain.py --workers 3 --passes pipelines
+
 echo "== 3. drop pull caches"
 for pat in .sfha_ .firm_ .zones_ .highways_ .twdb_wells_ .tracts_ .infra_; do
   n=$(ls cad_local/${pat}*.json 2>/dev/null | wc -l); rm -f cad_local/${pat}*.json; echo "   removed $n ${pat}*.json"

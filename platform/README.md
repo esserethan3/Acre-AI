@@ -47,6 +47,7 @@ platform/
 │   ├── highway_bulk.py       # nearest state highway / interstate (TxDOT)
 │   ├── roads_bulk.py         # nearest mapped public road of any class (TxDOT)
 │   ├── streams_bulk.py       # nearest NHD stream reach, perennial water, pond or lake (USGS)
+│   ├── wetlands_bulk.py      # nearest mapped vegetated wetland (USFWS NWI geodatabase)
 │   ├── city_bulk.py          # city limits, statutory ETJ, nearest 50k+ city / 5k+ town
 │   ├── zoning_bulk.py        # city zoning code + class (build_zoning.py, 45 cities)
 │   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)

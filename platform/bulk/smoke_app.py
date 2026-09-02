@@ -169,6 +169,8 @@ _LEAD = {
     "utilities": "water: KINGSLAND WSC CCN · sewer: none certificated — a CCN is "
                  "an obligation to serve, not a main at the fence",
     "road": "County Road 309 2.9 km — centroid to centreline, not frontage; legal access unverified",
+    "wetlands": "freshwater emergent wetland (PEM1C, 3.4 ac) 289 m — USFWS NWI, an inventory drawn from imagery, "
+                "not a jurisdictional determination; fill in a water of the US needs a Section 404 permit",
     "streams": "Sandy Creek (intermittent) 140 m · nearest perennial water Llano River 1.8 mi — NHD centreline, "
                "not a survey; a creek is a floodplain and a drainage setback as much as an amenity",
     "highway": "SH 29 1.2 mi · interstate 38.0 mi — centreline distance, not an interchange",
@@ -283,6 +285,9 @@ _INDUSTRIAL_LEAD = {
     "utilities": "water: CITY OF CHICO CCN · sewer: CITY OF CHICO CCN — a CCN is an "
                  "obligation to serve, not a main at the fence",
     "road": "SH 101 (state highway) 187 m — centroid to centreline, not frontage; legal access unverified",
+    "wetlands": "no mapped vegetated wetland within 1 km; ponds and streams are on their own row — USFWS NWI, "
+                "an inventory drawn from imagery, not a jurisdictional determination; fill in a water of the US "
+                "needs a Section 404 permit",
     "streams": "unnamed ephemeral stream 610 m · no perennial stream within 5 km — NHD centreline, not a survey; "
                "a creek is a floodplain and a drainage setback as much as an amenity",
     "highway": "SH 101 187 m · no interstate within 25 mi — centreline distance, not an interchange",

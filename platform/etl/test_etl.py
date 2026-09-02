@@ -3169,6 +3169,38 @@ check(_mm1.value > _mm0.value > _mm2.value and any("labour shed" in x for x in _
       "a 50,000+ city within 25 mi lifts momentum five points; none within 60 costs five")
 
 print()
+print("wetlands")
+_wb = _mod("wetlands_bulk")
+import shapely as _shp
+check(_wb.type_text("Freshwater Forested/Shrub Wetland") == "freshwater forested/shrub wetland" and _wb.type_text("Other") == "other mapped wetland"
+      and _wb.type_text(None) == "wetland", "NWI types read as a sentence says them")
+check(all(k in _wb.WHERE for k in ("Emergent", "Forested", "Estuarine", "'Other'")) and "Pond" not in _wb.WHERE and "Riverine" not in _wb.WHERE,
+      "the vegetated wetlands are kept; ponds, lakes and riverine belong to the streams row")
+_wi = _wb.WetlandIndex([_shp.box(-98.0, 30.0, -97.99, 30.01)], [("PEM1C", "Freshwater Emergent Wetland", 3.4)], 30.0)
+_wn, _wc = _wi.measure([-97.995, -98.003, -98.05], [30.005, 30.005, 30.005])
+check(_wn[0] is not None and _wn[0][0] == 0.0 and _wn[0][1][0] == "PEM1C" and 250 < _wn[1][0] < 320 and _wn[2] is None
+      and _wc[0] == 1 and _wc[1] == 1 and _wc[2] == 0, "inside is zero metres, 289 m west is measured, 4 km west is nothing; the count within 500 m")
+_wl = _sl.wetlands_line
+check(_wl({}) is None and _wl({"parcel.wetland_checked_m": 1000.0}).startswith("no mapped vegetated wetland within 1 km"),
+      "no pass, no line; nothing within 1 km is a measured answer")
+_w1 = _wl({"parcel.wetland_checked_m": 1000.0, "parcel.wetland_m": 0.0, "parcel.wetland_type": "freshwater emergent wetland",
+           "parcel.wetland_code": "PEM1C", "parcel.wetland_acres": 3.4, "parcel.wetlands_500m": 4})
+check(_w1.startswith("centroid in a freshwater emergent wetland (PEM1C, 3.4 ac) · 4 mapped within 500 m") and "Section 404" in _w1
+      and "not a jurisdictional determination" in _w1, "a centroid in a wetland says the permit and the caveat: " + _w1)
+_w2 = _wl({"parcel.wetland_checked_m": 1000.0, "parcel.wetland_m": 289.0, "parcel.wetland_type": "freshwater forested/shrub wetland",
+           "parcel.wetland_code": "PFO1A", "parcel.wetland_acres": 12.0, "parcel.wetlands_500m": 1})
+check(_w2.startswith("freshwater forested/shrub wetland (PFO1A, 12 ac) 289 m —"), "one wetland near is named without a count: " + _w2)
+_bwb = {"parcel.sfha_fraction": 0.0, "parcel.avg_slope_pct": 1.0}
+_bw0 = _is.score_buildable(_bwb); _bw1 = _is.score_buildable({**_bwb, "parcel.wetland_checked_m": 1000.0, "parcel.wetland_m": 0.0, "parcel.wetland_type": "freshwater emergent wetland"})
+_bw2 = _is.score_buildable({**_bwb, "parcel.wetland_checked_m": 1000.0, "parcel.wetland_m": 60.0})
+_bw3 = _is.score_buildable({**_bwb, "parcel.wetland_checked_m": 1000.0, "parcel.wetland_m": 600.0})
+check(_bw1.value < _bw2.value < _bw0.value == _bw3.value and any("Section 404" in x for x in _bw1.penalties),
+      "a centroid in a wetland costs buildable fifteen, one within 100 m five, one 600 m off nothing")
+check("wetlands" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _wb.FIELDS) and "wetlands" in _ic.PASSES
+      and _ic.ORDER.index("wetlands") == _ic.ORDER.index("designations") + 1 and "Section 404" in _is.wetland_row({"parcel.wetland_checked_m": 1000.0, "parcel.wetland_m": 0.0}),
+      "the wetlands line, its six fields, the chain pass and the card row are registered")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

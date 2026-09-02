@@ -78,6 +78,7 @@ echo "== 3. drop pull caches"
 for pat in .sfha_ .firm_ .zones_ .highways_ .roadnet_ .streams_ .twdb_wells_ .tracts_ .infra_; do
   n=$(ls cad_local/${pat}*.json 2>/dev/null | wc -l); rm -f cad_local/${pat}*.json; echo "   removed $n ${pat}*.json"
 done
+n=$(ls cad_local/.nlcd_*.tif 2>/dev/null | wc -l); rm -f cad_local/.nlcd_*.tif; echo "   removed $n .nlcd_*.tif"
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
 
 # Steps 4 and 5 read every county file once each. Three at a time for the

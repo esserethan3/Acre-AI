@@ -104,6 +104,15 @@ def streams_line(r: dict) -> str | None:
             "drainage setback as much as an amenity")
 
 
+def landcover_line(r: dict) -> str | None:
+    """What is on the land (landcover_bulk): the NLCD 2021 class mix over a
+    parcel-sized window at the centroid — pixels, not a boundary or a visit."""
+    mix, dom = r.get("parcel.landcover_mix"), r.get("parcel.landcover")
+    if not mix and not dom:
+        return None
+    return f"{mix or dom} — NLCD 2021, 30 m pixels over a parcel-sized window at the centroid, not a survey"
+
+
 def wetlands_line(r: dict) -> str | None:
     """The nearest mapped vegetated wetland (wetlands_bulk, USFWS NWI): an
     inventory drawn from imagery, which the sentence never calls a
@@ -561,6 +570,7 @@ SITE_FIELDS = (
     "parcel.waterbody_m", "parcel.waterbody_kind", "parcel.waterbody_name", "parcel.waterbody_acres",
     "parcel.wetland_checked_m", "parcel.wetland_m", "parcel.wetland_type", "parcel.wetland_code",
     "parcel.wetland_acres", "parcel.wetlands_500m",
+    "parcel.landcover", "parcel.landcover_mix", "parcel.developed_pct", "parcel.tree_pct",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
@@ -608,6 +618,7 @@ LINES = {
     "city": city_line,
     "tax": tax_line,
     "soil": soil_line,
+    "landcover": landcover_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
     "wetlands": wetlands_line,

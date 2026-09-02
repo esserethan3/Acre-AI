@@ -3201,6 +3201,31 @@ check("wetlands" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _wb.FIELDS) 
       "the wetlands line, its six fields, the chain pass and the card row are registered")
 
 print()
+print("land cover")
+_lc = _mod("landcover_bulk")
+import numpy as _np
+check(_lc.window_radius_px(0.5) == 1 and _lc.window_radius_px(10) == 4 and _lc.window_radius_px(5000) == 17 and _lc.window_radius_px(None) == 1,
+      "the window grows with the acreage — one pixel for half an acre, four for ten, seventeen at most")
+_ra = _np.full((11, 11), 52, dtype=_np.uint8); _ra[:, :3] = 71; _ra[0, 0] = 22; _ra[10, 10] = 0
+_cp = _lc.composition(_ra, 5, 5, 5)
+check(_cp["dominant"] == "shrub/scrub" and _cp["dominant_pct"] == 72 and _cp["mix"] == "shrub/scrub 72%, grassland/herbaceous 27%"
+      and _cp["developed_pct"] == 1 and _cp["tree_pct"] == 0, f"the mix names the top classes at five percent or more, nodata left out: {_cp}")
+check(_lc.composition(_ra, 20, 5, 2) is None and _lc.composition(_np.zeros((5, 5), dtype=_np.uint8), 2, 2, 1) is None,
+      "off the raster or all nodata is None, never a made-up class")
+check(_lc.composition(_ra, 0, 0, 0)["dominant"] == "developed", "a one-pixel window at a developed pixel is developed")
+check(_sl.landcover_line({}) is None and _sl.landcover_line({"parcel.landcover_mix": "cultivated crops 88%, developed 6%", "parcel.landcover": "cultivated crops"})
+      == "cultivated crops 88%, developed 6% — NLCD 2021, 30 m pixels over a parcel-sized window at the centroid, not a survey",
+      "the land cover row is the mix and its caveat")
+_lb = {"parcel.sfha_fraction": 0.0, "parcel.avg_slope_pct": 1.0}
+_lb0 = _is.score_buildable(_lb); _lb1 = _is.score_buildable({**_lb, "parcel.developed_pct": 64, "parcel.tree_pct": 2})
+_lb2 = _is.score_buildable({**_lb, "parcel.developed_pct": 3, "parcel.tree_pct": 85}); _lb3 = _is.score_buildable({**_lb, "parcel.developed_pct": 20, "parcel.tree_pct": 40})
+check(_lb1.value == _lb0.value - 10 and _lb2.value == _lb0.value - 5 and _lb3.value == _lb0.value
+      and any("not raw land" in x for x in _lb1.penalties) and any("clearing" in x for x in _lb2.penalties),
+      "a half-developed window costs buildable ten, a wooded one five, a mixed one nothing")
+check("landcover" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _lc.FIELDS) and "landcover" in _ic.PASSES
+      and _ic.ORDER.index("landcover") == _ic.ORDER.index("wetlands") + 1, "the land cover line, its fields and the chain pass are registered")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

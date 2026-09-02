@@ -15,6 +15,7 @@ were invented during AI-assisted planning — treat anything flagged
 - **TxDOT Open Data** — infrastructure/road projects. ArcGIS REST. The Roadway Inventory layer feeds `highway_bulk` (the state system) and `roads_bulk` (every public road, statewide).
 - **USGS National Hydrography Dataset** — flowlines and waterbodies at 1:24,000 from The National Map (hydro.nationalmap.gov), ArcGIS REST, public domain; `streams_bulk` measures the nearest reach, the nearest perennial water and the pond or lake within 2 km per parcel.
 - **USFWS National Wetlands Inventory** — the Texas state geodatabase (documentst.ecosphere.fws.gov, 2.2 GB, 2,233,914 polygons, public domain), fetched by `build_wetlands`; `wetlands_bulk` reads it per county with pyogrio. An inventory from imagery, not a jurisdictional determination.
+- **MRLC National Land Cover Database (NLCD 2021)** — 30 m land-cover raster served by MRLC's geoserver WCS (www.mrlc.gov/geoserver), public domain; `landcover_bulk` pulls each county's box and reads a parcel-sized window per centroid.
 - **Texas GLO (Energy Resources)** — oil & gas + mineral leases. ArcGIS REST,
   **no key**. *(per-parcel connector: `landingest.GloMineralConnector`; bulk layer
   downloads: `platform/bulk/glo_energy_bulk.py`)* See below.

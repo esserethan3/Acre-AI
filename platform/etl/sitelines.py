@@ -19,6 +19,11 @@ from __future__ import annotations
 import os, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 import landtax                                                             # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
+try:
+    from roads_bulk import ROAD_SYS                                        # noqa: E402
+except Exception:                                                          # pragma: no cover
+    ROAD_SYS = {}
 
 MI = 1609.344
 
@@ -58,6 +63,23 @@ def utilities_line(r: dict) -> str | None:
     if gas is not None:
         tail += "; a pipeline is a tap to negotiate, not a service line"
     return " · ".join(bits) + tail
+
+
+def road_line(r: dict) -> str | None:
+    """The nearest mapped public road (roads_bulk): a centroid-to-centreline
+    distance the sentence refuses to call frontage or legal access."""
+    m, checked = _num(r.get("parcel.nearest_road_m")), _num(r.get("parcel.road_checked_m"))
+    if m is None and checked is None:
+        return None
+    if m is None:
+        return (f"no mapped public road within {checked / 1000:,.0f} km — very probably landlocked; "
+                "TxDOT inventory, centroid distance")
+    name = r.get("parcel.nearest_road")
+    cls = ROAD_SYS.get(r.get("parcel.nearest_road_sys") or "")
+    what = (f"{name} ({cls})" if name and cls and cls.lower() not in name.lower()
+            else name or cls or "mapped road")
+    dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+    return f"{what} {dist} — centroid to centreline, not frontage; legal access unverified"
 
 
 def highway_line(r: dict) -> str | None:
@@ -450,6 +472,7 @@ SITE_FIELDS = (
     "parcel.county",                      # injected by the callers that know it; the tax line keys on it
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
+    "parcel.road_checked_m", "parcel.nearest_road_m", "parcel.nearest_road", "parcel.nearest_road_sys",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
     "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
@@ -490,6 +513,7 @@ def site_fields(rec: dict) -> dict:
 
 LINES = {
     "utilities": utilities_line,
+    "road": road_line,
     "highway": highway_line,
     "traffic": traffic_line,
     "city": city_line,

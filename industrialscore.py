@@ -105,6 +105,20 @@ def _named(v) -> bool:
     return bool(v) and str(v).upper() != "NONE"
 
 
+def road_access(rec: dict) -> str:
+    """The nearest mapped public road (roads_bulk): a centroid distance the
+    card refuses to call frontage or legal access."""
+    m = _num(rec.get("parcel.nearest_road_m"))
+    checked = _num(rec.get("parcel.road_checked_m"))
+    if m is None and checked is None:
+        return "unmeasured — roads pass not run here"
+    if m is None:
+        return f"no mapped public road within {checked / 1000:,.0f} km — very probably landlocked"
+    name = rec.get("parcel.nearest_road") or "mapped road"
+    dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+    return f"{name} {dist} — centroid to centreline, not frontage; legal access unverified"
+
+
 def score_freight(rec: dict) -> SubScore:
     """Distance to a state highway and to an interstate, from highway_bulk.
 
@@ -145,6 +159,15 @@ def score_freight(rec: dict) -> SubScore:
                         f"interstate, logistics")
     else:
         pens.append("no interstate within 25 mi")
+    # The nearest mapped public road of any class, from roads_bulk. A centroid
+    # more than 800 m from any road is not a truck site until an easement is
+    # proved — said as a penalty, never as a frontage claim.
+    road = _num(rec.get("parcel.nearest_road_m"))
+    if _num(rec.get("parcel.road_checked_m")) is not None and (road is None or road > 800):
+        s -= 8.0
+        pens.append((f"nearest mapped public road ({rec.get('parcel.nearest_road') or 'unnamed'}) is "
+                     f"{road / MI:,.1f} mi off" if road is not None else "no mapped public road within 5 km")
+                    + " — an access easement to prove before anything else")
     # Rail, from facilities_bulk. The pass always writes parcel.in_military,
     # so its presence says the pass ran and an absent rail_m means "no active
     # line within 25 mi" rather than "nobody looked".
@@ -687,6 +710,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
         "highway_access": ((f"{rec.get('parcel.highway_name') or 'state highway'} "
                             f"{hwy / MI:,.1f} mi" if hwy is not None else "no highway pass")
                            + (f" · interstate {ih / MI:,.1f} mi" if ih is not None else "")),
+        "road_access": road_access(rec),
         "flood_risk": flood_risk(rec),
         "rail": rail_row,
         "environment": env_row,

@@ -3077,6 +3077,35 @@ _hm0 = _isc.score_momentum({"parcel.growth_score": 50.0}); _hm1 = _isc.score_mom
 check(_hm0.value - 8 <= _hm1.value < _hm0.value and any("ESA" in x for x in _hm1.penalties), "critical habitat costs momentum single digits and names the consultation")
 
 print()
+print("roads")
+_rb = _mod("roads_bulk")
+check(_rb.pretty_street("COUNTY ROAD 131 ") == "County Road 131" and _rb.pretty_street("N WIRTZ DAM RD") == "N Wirtz Dam Rd"
+      and _rb.pretty_street("  ") is None, "street names read as a sign would print them")
+check(_rb.road_name("FM", "FM1980", None) == "FM 1980" and _rb.road_name("CR", None, "IROQUOIS DR") == "Iroquois Dr"
+      and _rb.road_name("LS", None, None) == "local street", "the route where there is one, else the street, else the class")
+_rl = _sl.road_line
+check(_rl({}) is None, "no roads pass, no road line")
+check("very probably landlocked" in _rl({"parcel.road_checked_m": 5000.0}), "nothing within 5 km says landlocked")
+_rl1 = _rl({"parcel.road_checked_m": 5000.0, "parcel.nearest_road_m": 37.2, "parcel.nearest_road": "County Road 131",
+            "parcel.nearest_road_sys": "CR"})
+check(_rl1.startswith("County Road 131 37 m") and "(county road)" not in _rl1 and "not frontage" in _rl1,
+      "a county road named as one is not re-labelled: " + _rl1)
+_rl2 = _rl({"parcel.road_checked_m": 5000.0, "parcel.nearest_road_m": 2600.0, "parcel.nearest_road": "Iroquois Dr",
+            "parcel.nearest_road_sys": "CR"})
+check(_rl2.startswith("Iroquois Dr (county road) 1.6 mi"), "a street-named county road carries its class and a mile figure: " + _rl2)
+check("road" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _rb.FIELDS), "the road line and its four fields are registered")
+_frb = {"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 30000.0}
+_fr0 = _is.score_freight(_frb)
+_fr1 = _is.score_freight({**_frb, "parcel.road_checked_m": 5000.0, "parcel.nearest_road_m": 2600.0, "parcel.nearest_road": "Iroquois Dr"})
+_fr2 = _is.score_freight({**_frb, "parcel.road_checked_m": 5000.0, "parcel.nearest_road_m": 40.0, "parcel.nearest_road": "County Road 131"})
+check(_fr1.value < _fr0.value == _fr2.value and any("easement" in x for x in _fr1.penalties),
+      "a centroid far from any public road costs freight and names the easement to prove")
+check(_is.road_access({}).startswith("unmeasured") and "landlocked" in _is.road_access({"parcel.road_checked_m": 5000.0})
+      and _is.road_access({"parcel.road_checked_m": 5000.0, "parcel.nearest_road_m": 37.2,
+                           "parcel.nearest_road": "County Road 131"}).startswith("County Road 131 37 m"),
+      "the card's road_access row says the three states")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

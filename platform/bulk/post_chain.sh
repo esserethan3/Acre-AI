@@ -75,7 +75,7 @@ PY2
 python3 $BULK/intake_chain.py --workers 3 --passes designations,geology,pipelines
 
 echo "== 3. drop pull caches"
-for pat in .sfha_ .firm_ .zones_ .highways_ .twdb_wells_ .tracts_ .infra_; do
+for pat in .sfha_ .firm_ .zones_ .highways_ .roadnet_ .twdb_wells_ .tracts_ .infra_; do
   n=$(ls cad_local/${pat}*.json 2>/dev/null | wc -l); rm -f cad_local/${pat}*.json; echo "   removed $n ${pat}*.json"
 done
 df -h / | tail -1 | awk '{print "   disk free: " $4}'

@@ -49,7 +49,8 @@ value lands early, network-heavy last:
     geology   Geologic Atlas of Texas rock unit, lithology, faults (TxGIO, per county)
     pipelines RRC pipelines and disposal wells — nearest line, nearest GAS line
               (rrc_infra_bulk, previously the play counties only)
-    streams   USGS NHD flowlines — nearest reach and nearest perennial water (per county)
+    streams   USGS NHD flowlines and waterbodies — nearest reach, nearest perennial
+              water, the pond or lake within 2 km (per county)
     flood     FEMA NFHL SFHA polygons (terrain_bulk --flood)
 """
 

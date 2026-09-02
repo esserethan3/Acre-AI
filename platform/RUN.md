@@ -116,7 +116,7 @@ python3 platform/bulk/build_tax_rates.py            # Comptroller statewide tax 
 python3 platform/bulk/intake_chain.py --workers 3   # highway, roads, traffic, city/ETJ, designations, zoning,
                                                     # schools, TxDOT projects, growth, rail/airport,
                                                     # TCEQ environment, TWDB wells, grid,
-                                                    # SSURGO soil, geology, RRC pipelines, NHD streams,
+                                                    # SSURGO soil, geology, RRC pipelines, NHD streams and ponds,
                                                     # FEMA flood, FEMA floodway / 0.2% zones
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures
 python3 platform/bulk/intake_chain.py --counties Wise --passes soil,flood   # one county

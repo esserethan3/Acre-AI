@@ -76,15 +76,30 @@ def streams_line(r: dict) -> str | None:
     if m is None and checked is None:
         return None
     if m is None:
-        return f"no mapped stream within {checked / 1000:,.0f} km — NHD 1:24,000 centrelines"
-    kind = r.get("parcel.stream_kind") or "stream"
-    name = r.get("parcel.stream_name")
-    bits = [f"{name} ({kind}) {_dist(m)}" if name else f"unnamed {kind} stream {_dist(m)}"]
-    pm = _num(r.get("parcel.perennial_m"))
-    if pm is not None:
-        bits.append(f"nearest perennial water {r.get('parcel.perennial_name') or 'unnamed'} {_dist(pm)}")
-    elif kind != "perennial" and checked is not None:
-        bits.append(f"no perennial stream within {checked / 1000:,.0f} km")
+        bits = [f"no mapped stream within {checked / 1000:,.0f} km"]
+    else:
+        kind = r.get("parcel.stream_kind") or "stream"
+        name = r.get("parcel.stream_name")
+        bits = [f"{name} ({kind}) {_dist(m)}" if name else f"unnamed {kind} stream {_dist(m)}"]
+        pm = _num(r.get("parcel.perennial_m"))
+        if pm is not None:
+            bits.append(f"nearest perennial water {r.get('parcel.perennial_name') or 'unnamed'} {_dist(pm)}")
+        elif kind != "perennial" and checked is not None:
+            bits.append(f"no perennial stream within {checked / 1000:,.0f} km")
+    # The pond, lake or reservoir (streams_bulk's waterbodies, within 2 km):
+    # a stock tank is a pond, and a centroid in the water is said so.
+    wm = _num(r.get("parcel.waterbody_m"))
+    if wm is not None:
+        wkind = r.get("parcel.waterbody_kind") or "pond"
+        wname = r.get("parcel.waterbody_name")
+        ac = _num(r.get("parcel.waterbody_acres"))
+        size = "" if not ac else f"{ac:,.0f} ac" if ac >= 10 else f"{ac:,.1f} ac"
+        label = (f"{wname} ({wkind}{', ' + size if size else ''})" if wname
+                 else f"{wkind}{' ' + size if size else ''}")
+        bits.append(f"centroid in {label} — the parcel is water or shoreline" if wm <= 0
+                    else f"{label} {_dist(wm)}")
+    elif checked is not None:
+        bits.append("no pond or lake within 2 km")
     return (" · ".join(bits) + " — NHD centreline, not a survey; a creek is a floodplain and a "
             "drainage setback as much as an amenity")
 
@@ -499,6 +514,7 @@ SITE_FIELDS = (
     "parcel.road_checked_m", "parcel.nearest_road_m", "parcel.nearest_road", "parcel.nearest_road_sys",
     "parcel.stream_checked_m", "parcel.stream_m", "parcel.stream_name", "parcel.stream_kind",
     "parcel.perennial_m", "parcel.perennial_name",
+    "parcel.waterbody_m", "parcel.waterbody_kind", "parcel.waterbody_name", "parcel.waterbody_acres",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
     "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",

@@ -2742,6 +2742,20 @@ with _tf6.TemporaryDirectory() as _d:
     check(_ic.is_big(_gzp) and not _ic.is_big(_gzs),
           "a gzipped file is judged by its size times GZ_RATIO — a finished small county is not big")
 
+# The soil pass's bulk tree lookup answers exactly what the ring walk did:
+# a point in a square, a point in a hole, a point in no polygon, a point in
+# the second polygon of a multipolygon.
+print("soil index: tree equals grid")
+_sq = _sb.parse_wkt("POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))")
+_holed = _sb.parse_wkt("MULTIPOLYGON (((2 2, 3 2, 3 3, 2 3, 2 2), (2.2 2.2, 2.8 2.2, 2.8 2.8, 2.2 2.8, 2.2 2.2)), ((5 5, 6 5, 6 6, 5 6, 5 5)))")
+_polys = [("A", _sq, _sb._bbox(_sq)), ("B", _holed, _sb._bbox(_holed))]
+_qx = [0.5, 2.5, 2.1, 5.5, 9.0]; _qy = [0.5, 2.5, 2.1, 5.5, 9.0]
+_g = _sb.Grid(_polys).lookup_many(_qx, _qy); _t = _sb.TreeIndex(_polys).lookup_many(_qx, _qy)
+check(_g == ["A", None, "B", "B", None] and _t == _g,
+      f"tree and grid agree: inside, in the hole, in the ring, in the second part, outside ({_t})")
+check(_sb.TreeIndex([]).lookup_many([1.0], [1.0]) == [None] and _sb.make_index(_polys).lookup_many([0.5], [0.5]) == ["A"],
+      "an empty survey answers None; make_index hands back a working index")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -43,7 +43,7 @@ sys.path.insert(0, ROOT)
 APP = os.path.join(ROOT, "platform", "app")
 
 import energyscore as es                                          # noqa: E402
-from export_leads import merge_manifest, slug                           # noqa: E402
+from export_leads import merge_manifest, write_manifest, slug                           # noqa: E402
 
 
 def _cad_load(path):
@@ -437,18 +437,7 @@ def main() -> None:
 
     entries = [e for c in counties if (e := export(c, args.top))]
     man = os.path.join(APP, "leads.json")
-    existing = []
-    if os.path.exists(man):
-        try:
-            with open(man, encoding="utf-8") as fh:
-                existing = json.load(fh)
-        except (json.JSONDecodeError, OSError):
-            existing = []
-    # Upsert by key — product #1's entries share this manifest and a one-sided
-    # refresh must not truncate them.
-    out = merge_manifest(existing, entries)
-    with open(man, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
+    out = write_manifest(man, entries)
     energy = [e for e in out if e.get("strategy") == "energy_leads"]
     print(f"wrote {man}: {len(out)} dataset(s), {len(energy)} energy "
           f"({sum(e['count'] for e in energy):,} ranked parcels), "

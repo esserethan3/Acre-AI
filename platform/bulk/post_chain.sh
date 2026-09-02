@@ -59,12 +59,35 @@ for pat in .sfha_ .firm_ .highways_ .twdb_wells_ .tracts_ .infra_; do
 done
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
 
-echo "== 4. industrial sites, every county"
-python3 $ETL/export_industrial_leads.py --all | tail -3
+# Steps 4 and 5 read every county file once each. Three at a time for the
+# small and middling counties; the eight largest one at a time, because
+# three of those in memory together is more than the box has.
+small=$(python3 - <<'PY'
+import os, glob
+fs = sorted(((os.path.getsize(p), os.path.basename(p)[:-5]) for p in glob.glob("cad_local/*.json")
+             if "." not in os.path.basename(p)[:-5]), reverse=True)
+print("\n".join(c for _, c in fs[8:]))
+PY
+)
+big=$(python3 - <<'PY'
+import os, glob
+fs = sorted(((os.path.getsize(p), os.path.basename(p)[:-5]) for p in glob.glob("cad_local/*.json")
+             if "." not in os.path.basename(p)[:-5]), reverse=True)
+print("\n".join(c for _, c in fs[:8]))
+PY
+)
+run_sharded() {   # run_sharded <script> — --county per county, 3-wide then the big ones alone
+  printf '%s\n' "$small" | xargs -P 3 -I{} sh -c "python3 $1 --county \"{}\" > /dev/null 2>&1 || echo \"   FAILED $1 {}\""
+  printf '%s\n' "$big"   | xargs -P 1 -I{} sh -c "python3 $1 --county \"{}\" > /dev/null 2>&1 || echo \"   FAILED $1 {}\""
+}
 
-echo "== 5. value leads: screen, vet, export, digest"
-python3 $BULK/value_screen.py --all | tail -3
-python3 $BULK/vet_leads.py --all | tail -2
+echo "== 4. industrial sites, every county"; date -u +%H:%M
+run_sharded $ETL/export_industrial_leads.py
+ls platform/app/leads_industrial_*.geojson 2>/dev/null | wc -l | awk '{print "   industrial datasets: " $1}'
+
+echo "== 5. value leads: screen, vet, export, digest"; date -u +%H:%M
+run_sharded $BULK/value_screen.py
+run_sharded $BULK/vet_leads.py
 python3 $ETL/export_leads.py --all | tail -2
 python3 $ETL/digest_leads.py --top 25 | tail -2
 echo "== 5b. the ordinance research queue, re-ordered by the leads just found"

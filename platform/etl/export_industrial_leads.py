@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "platform", "app")
 
 import industrialscore as isc                                          # noqa: E402
-from export_leads import merge_manifest, slug                          # noqa: E402
+from export_leads import merge_manifest, write_manifest, slug                          # noqa: E402
 from sitelines import LINES                                            # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import cadio                                                           # noqa: E402
@@ -204,16 +204,7 @@ def main() -> None:
 
     entries = [e for c in counties if (e := export(c, args.top))]
     man = os.path.join(APP, "leads.json")
-    existing = []
-    if os.path.exists(man):
-        try:
-            with open(man, encoding="utf-8") as fh:
-                existing = json.load(fh)
-        except (json.JSONDecodeError, OSError):
-            existing = []
-    out = merge_manifest(existing, entries)
-    with open(man, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
+    out = write_manifest(man, entries)
     ind = [e for e in out if e.get("strategy") == "industrial_leads"]
     print(f"wrote {man}: {len(out)} dataset(s), {len(ind)} industrial "
           f"({sum(e['count'] for e in ind):,} ranked sites), {date.today().isoformat()}")

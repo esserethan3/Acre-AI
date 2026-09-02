@@ -535,6 +535,30 @@ def manifest_entry(county: str, screen: dict, count: int) -> dict:
     }
 
 
+def write_manifest(man: str, entries: list) -> list:
+    """Read app/leads.json, merge these entries, write it back — under one
+    advisory lock and by atomic replace, because the post-chain runs three
+    exporters at once and a plain read-modify-write loses whichever county
+    wrote second, or leaves the map reading half a file."""
+    import fcntl
+    with open(man + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        existing = []
+        if os.path.exists(man):
+            try:
+                with open(man, encoding="utf-8") as fh:
+                    existing = json.load(fh)
+            except (json.JSONDecodeError, OSError):
+                existing = []
+        out = merge_manifest(existing, entries)
+        tmp = man + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=1)
+        os.replace(tmp, man)
+        fcntl.flock(lk, fcntl.LOCK_UN)
+    return out
+
+
 def merge_manifest(existing: list, entries: list) -> list:
     """Upsert freshly exported entries into the stored manifest, by key.
 
@@ -610,17 +634,7 @@ def main() -> None:
         sys.exit("--county <name> or --all")
     entries = [e for c in counties if (e := export(c))]
     man = os.path.join(APP, "leads.json")
-    # upsert by key: a one-county refresh must not truncate the manifest
-    existing = []
-    if os.path.exists(man):
-        try:
-            with open(man, encoding="utf-8") as fh:
-                existing = json.load(fh)
-        except (json.JSONDecodeError, OSError):
-            existing = []
-    out = merge_manifest(existing, entries)
-    with open(man, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
+    out = write_manifest(man, entries)
     print(f"wrote {man}: {len(out)} lead dataset(s) "
           f"({len(entries)} refreshed), "
           f"{sum(e['count'] for e in out):,} leads, {date.today().isoformat()}")

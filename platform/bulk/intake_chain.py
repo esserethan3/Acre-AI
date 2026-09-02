@@ -72,7 +72,11 @@ PASSES = {
 }
 ORDER = ["highway", "city", "zoning", "schools", "projects", "growth", "facilities", "environment",
          "wells", "grid", "soil", "flood"]
-FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed", re.M)
+# A pass that gives up prints "<County>: <reason>" from its SystemExit handler
+# and exits 0, so the reasons are matched as well as the FAILED tag — a
+# county with no SSURGO survey named for it was being recorded as ok.
+FAIL_RE = re.compile(r"^\S.*: FAILED\b|Traceback|MemoryError|Killed|unreachable|stopped answering"
+                     r"|no SSURGO survey area|no coordinates|missing — run|no PEP county", re.M)
 
 _lock = threading.Lock()
 _big = threading.Lock()

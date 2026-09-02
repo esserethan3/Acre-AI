@@ -39,7 +39,11 @@ APP = os.path.join(ROOT, "platform", "app")
 COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "basis_per_lot", "vet", "vet_pending", "tcad", "terrain", "flood",
         "access", "stale",
-        "cluster", "held", "flags", "legal", "district", "pgma", "lat", "lon"]
+        "cluster", "held", "flags", "legal", "district", "pgma",
+        # the intake rows, as the map shows them — one sentence each
+        "if_public_water", "utilities", "highway", "rail", "airport", "city", "zoning",
+        "schools", "soil", "project", "growth", "environment", "power",
+        "lat", "lon"]
 
 
 def short_access(s: str | None) -> str | None:

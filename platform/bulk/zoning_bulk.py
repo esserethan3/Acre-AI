@@ -40,6 +40,7 @@ def cities_on_file(ov: Overlays) -> list[str]:
 
 def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict:
     data, st = cadio.read(path)
+    lower_cities = {c.lower() for c in cities}
     n = hit = 0
     mix: dict = {}
     for rec in data.values():
@@ -51,8 +52,16 @@ def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict
         # The "pass ran" marker only matters inside a city — outside one there
         # is no zoning to have missed — and a marker on 12M records is 300 MB.
         rec.pop("parcel.zoning_read", None)
-        if rec.get("parcel.in_city") not in (None, "NONE"):
+        in_city = rec.get("parcel.in_city")
+        if in_city not in (None, "NONE"):
             rec["parcel.zoning_read"] = len(cities)
+        # Only parcels inside a city on file are tested: a point-in-polygon
+        # against the state's zoning for every rural parcel is wasted work,
+        # and a parcel the city pass put outside every city has no zoning.
+        # Where the city pass has not run (in_city absent) every parcel is
+        # tested, so nothing is skipped on a guess.
+        if in_city is not None and (in_city == "NONE" or in_city.lower() not in lower_cities):
+            continue
         hits = ov.hits(rec["location.lat"], rec["location.lon"], "zoning") if cities else []
         if not hits:
             continue

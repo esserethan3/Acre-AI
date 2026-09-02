@@ -26,10 +26,15 @@ ordinance says, and an "other" is not "no zoning". zoning_bulk stamps the
 city, the code, the description and the class; the popup shows the code.
 
 Polygons are dissolved per (city, code, description) with shapely so a city
-that publishes zoning per parcel (San Antonio: 766,908 polygons) becomes a few
-hundred district polygons, then simplified at 10 m. Cities not in the registry
-are not "unzoned" — they are unread, and the popup says so when a parcel sits
-inside one.
+that publishes zoning per parcel (San Antonio: 766,908 polygons) becomes its
+districts, then EXPLODED to one feature per part (a district's parts are
+scattered across the whole city, and one multipolygon per district defeats
+the point-in-polygon grid index — Travis ran past ten minutes that way) and
+simplified at 10 m. Parts under 400 m² are slivers of the dissolve and are
+dropped. The result is ~60 MB and 140,000 parts, so the .geojson is
+gitignored and rebuilt here; the .meta.json beside it is committed as the
+record of what was pulled. Cities not in the registry are not "unzoned" —
+they are unread, and the popup says so when a parcel sits inside one.
 """
 from __future__ import annotations
 import argparse, json, os, re, ssl, sys, time, urllib.parse, urllib.request
@@ -192,16 +197,26 @@ def dissolve(city: str, rows: list, tol_m: float = 10.0) -> list:
             u = unary_union(geoms)
         except Exception:
             u = unary_union([g.buffer(0) for g in geoms])
-        g = simplify_geometry(mapping(u), tol_m, nd=5)
-        if g is None:
-            continue
         props = {"CITY": city, "CODE": code or None, "DESC": desc or None,
                  "CLASS": classify(code, desc), "N": len(geoms)}
-        ff = {"type": "Feature", "properties": {k: v for k, v in props.items() if v is not None}, "geometry": g}
-        bb = bbox(g)
-        if bb:
-            ff["bbox"] = [round(v, 5) for v in bb]
-        feats.append(ff)
+        # ONE FEATURE PER PART, not one multipolygon per district. A city's
+        # "SF-3" is hundreds of separate patches spread over the whole city;
+        # as one multipolygon its bbox covers every grid cell in town and
+        # every parcel tests every district's thousands of vertices — Travis
+        # ran past ten minutes. As parts, the bbox test does its job.
+        parts = list(u.geoms) if u.geom_type == "MultiPolygon" else [u]
+        for part in parts:
+            if part.area * 111320.0 * 110540.0 < 400.0:      # a dissolve sliver, not a district
+                continue
+            g = simplify_geometry(mapping(part), tol_m, nd=5)
+            if g is None:
+                continue
+            ff = {"type": "Feature", "properties": {k: v for k, v in props.items() if v is not None},
+                  "geometry": g}
+            bb = bbox(g)
+            if bb:
+                ff["bbox"] = [round(v, 5) for v in bb]
+            feats.append(ff)
     return feats
 
 
@@ -243,8 +258,13 @@ def build(cities: list[str]) -> None:
 
 
 def _write(feats: list, meta_cities: dict) -> None:
-    with open(DEST, "w", encoding="utf-8") as fh:
+    # Atomic: the file is rewritten after every city, and anything that lists
+    # data/overlays (the tests, every Overlays() reader) must never see a
+    # half-written JSON.
+    tmp = DEST + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "features": feats}, fh, separators=(",", ":"))
+    os.replace(tmp, DEST)
     meta = {
         "source": "City zoning district layers published by each city on ArcGIS Online or its own ArcGIS Server; see cities",
         "note": ("Texas counties do not zone and no statewide layer exists. One polygon per (city, code, "

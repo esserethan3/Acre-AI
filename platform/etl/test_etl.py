@@ -3391,6 +3391,42 @@ check(_ff1.value == _ff0.value + 8 and _ff2.value == _ff0.value + 8 and _ff3.val
 check(all(k in _sl.SITE_FIELDS for k in ("parcel.intermodal", "parcel.intermodal_m", "parcel.port", "parcel.port_m")), "the terminal fields travel with the site document")
 
 print()
+print("geoai audit: geometry repair, weight sensitivity, discount clusters")
+_pt = _mod("polytree")
+_bow = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(0, 0), (2, 2), (2, 0), (0, 2), (0, 0)]]}, "properties": {"NAME": "bow-tie"}}
+_ok = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(5, 5), (6, 5), (6, 6), (5, 6), (5, 5)]]}, "properties": {"NAME": "square"}}
+_tr = _pt.PolyTree([_bow, _ok])
+check(_tr.repaired == 1 and _tr.dropped == 0 and _tr.first_many([0.5, 5.5, 9.0], [1.0, 5.5, 9.0]) == [{"NAME": "bow-tie"}, {"NAME": "square"}, None],
+      "an invalid ring is repaired with make_valid, counted, and still answers point-in-polygon")
+_sens = _mod2 = None
+import importlib.util as _ilu2
+_spec = _ilu2.spec_from_file_location("industrial_sensitivity", os.path.join(os.path.dirname(os.path.abspath(__file__)), "industrial_sensitivity.py"))
+_sens = _ilu2.module_from_spec(_spec); _spec.loader.exec_module(_sens)
+_sa = _sens.analyse(_sens.synthetic(300))
+check(_sa["n"] == 300 and len(_sa["rows"]) == 12 and 0.9 <= _sa["min_spearman"] <= 1.0 and 0 <= _sa["stable_pct"] <= 100
+      and all(abs(sum(w.values()) - 1.0) < 1e-9 for _, w in _sens.perturbations(_sens.isc.WEIGHTS)),
+      "twelve renormalised perturbations, a rank correlation and a stable share come back")
+check(abs(_sens.spearman([1, 2, 3, 4], [1, 2, 3, 4]) - 1.0) < 1e-9 and abs(_sens.spearman([1, 2, 3, 4], [4, 3, 2, 1]) + 1.0) < 1e-9
+      and _sens.klass(39.9) == 0 and _sens.klass(40) == 1 and _sens.klass(100) == 3, "rank correlation and the fixed classes behave")
+check(_sens.composite({"freight": None, "power": 80.0, "utilities": 70.0, "buildable": None, "momentum": None, "cost": None}, _sens.isc.WEIGHTS) is None
+      and abs(_sens.composite({"freight": 80.0, "power": 60.0, "utilities": None, "buildable": None, "momentum": None, "cost": None}, _sens.isc.WEIGHTS) - 70.0) < 1e-9,
+      "no freight, no composite; the rest renormalises over the resolved sub-scores")
+_spec = _ilu2.spec_from_file_location("lead_clusters", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lead_clusters.py"))
+_lc2 = _ilu2.module_from_spec(_spec); _spec.loader.exec_module(_lc2)
+import random as _rnd2
+_r = _rnd2.Random(3)
+_lons = [-98.7 + _r.random() * 0.2 for _ in range(200)]; _lats = [30.7 + _r.random() * 0.2 for _ in range(200)]
+_clustered = [0.2 + 0.1 * _r.random() if (lo < -98.65 and la < 30.75) else 0.8 + 0.1 * _r.random() for lo, la in zip(_lons, _lats)]
+_randv = [_r.random() for _ in range(200)]
+_ca, _ra = _lc2.analyse(_lons, _lats, _clustered), _lc2.analyse(_lons, _lats, _randv)
+check(_ca["moran"]["I"] > 0.5 and _ca["moran"]["p_sim"] <= 0.01 and _ca["gi_star"]["deep_discount_clusters"] > 0
+      and _ra["moran"]["p_sim"] > 0.05 and _ca["moran_alt"]["I"] > 0.4, f"a planted discount cluster is found (I={_ca['moran']['I']:.2f}) and a random field is not (p={_ra['moran']['p_sim']:.2f})")
+check(_lc2.analyse([0, 1], [0, 1], [1, 2]).get("note", "").startswith("fewer than 10"), "too few targets means no inference, not a number")
+import numpy as _np2
+check(_lc2.fdr(_np2.array([0.001, 0.02, 0.3, 0.9])).tolist() == [True, True, False, False] and _lc2.fdr(_np2.array([0.5, 0.6])).tolist() == [False, False],
+      "Benjamini-Hochberg keeps the small p-values and rejects none when all are large")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

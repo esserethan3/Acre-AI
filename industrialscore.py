@@ -186,7 +186,7 @@ def score_freight(rec: dict) -> SubScore:
     im = _num(rec.get("parcel.intermodal_m"))
     if im is not None and im <= 40 * MI:
         s += 8.0 if im <= 15 * MI else 4.0
-        drivers.append(f"intermodal terminal {rec.get('parcel.intermodal') or 'unnamed'} {im / MI:,.0f} mi — drayage range")
+        drivers.append(f"intermodal terminal {rec.get('parcel.intermodal') or 'unnamed'} {im / MI:,.0f} mi straight-line — drayage range")
     pm = _num(rec.get("parcel.port_m"))
     if pm is not None and pm <= 30 * MI:
         s += 4.0

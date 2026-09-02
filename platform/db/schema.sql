@@ -83,6 +83,14 @@ ALTER TABLE parcels ADD COLUMN IF NOT EXISTS site JSONB;
 CREATE INDEX IF NOT EXISTS idx_parcels_license ON parcels (license)
     WHERE license <> 'public_record';
 
+-- The site document is queried by containment — every parcel with
+-- site @> '{"water_ccn": "CITY OF CHICO"}', every one with a floodway share —
+-- and a GIN index over jsonb_path_ops is what makes @> an index scan rather
+-- than a scan of 12 million documents. Proximity questions belong to the
+-- GiST index above through ST_DWithin, never ST_Distance(...) < x, which
+-- cannot use it.
+CREATE INDEX IF NOT EXISTS idx_parcels_site ON parcels USING GIN (site jsonb_path_ops);
+
 -- Engine output — Phase 2 writes here (one row per parcel × strategy).
 CREATE TABLE IF NOT EXISTS parcel_scores (
     apn           TEXT REFERENCES parcels(apn) ON DELETE CASCADE,

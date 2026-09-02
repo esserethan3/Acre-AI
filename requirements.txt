@@ -1,0 +1,10 @@
+# The versions the statewide intake and the suites ran on (Python 3.11.15).
+# Pinned so a re-run reproduces the same geometry answers: shapely's tree
+# predicates, pyproj's datum grids and rasterio's GDAL all move between minors.
+numpy==2.4.6
+shapely==2.1.2
+pyproj==3.7.2
+pyogrio==0.13.0
+rasterio==1.4.4
+openpyxl==3.1.5
+PyYAML==6.0.1

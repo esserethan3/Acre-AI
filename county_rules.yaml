@@ -16147,6 +16147,301 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ------------------------------------------------------------------ LAVACA ----
+# 303 leads. The state floor, both instruments read in full — and a county that
+# rewrote a NUMBER in the LGC 232.0015 exemption list, exempting five-acre lots
+# where the statute exempts ten.
+- fips: "48285"
+  name: Lavaca
+  trerc_region: 14
+  primary_aquifers: ["Gulf Coast", "Carrizo-Wilcox"]
+  etj_cities: [Hallettsville, Yoakum, Shiner, Moulton]
+
+  # Two instruments, both read end to end: the OSSF Order adopted 2016-01-11 and
+  # served with its TCEQ approval, and the 90-page Subdivision Regulations
+  # effective 2021-01-11. Neither sets a lot-area minimum.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.lavaca.tx.us/upload/page/0109/docs/Adopted%20OSSF%20Order%201-11-16.pdf"
+          as_of: "2026-09-02"
+          note: >
+            30 TAC 285.4(a)(1)(B), and both county instruments were read rather
+            than left open — which is why this entry sits at 90 rather than at the
+            70 that Harrison, Howard and Kimble carry for the same figure.
+
+            SECTION 10 AMENDMENTS of the OSSF Order lists exactly two stricter
+            rules, and neither is an acreage:
+
+              (a) "Permitting shall be required for all On-Site Sewage Facilities
+                  installations, REGARDLESS OF ACREAGE. The County of Lavaca has
+                  chosen to grant no exceptions. This allows a more complete and
+                  equitable regulation, as well as increased health and
+                  environmental protection."
+              (b) "All Aerobic Systems shall be required to have an ongoing
+                  professional 'Maintenance Agreement' as part of the permitting
+                  process, REGARDLESS OF THE POPULATION OF THE COUNTY. The County
+                  of Lavaca has chosen to grant no exemptions due to population
+                  pertaining to maintenance agreements on Aerobic Septic Systems."
+
+            THE SUBDIVISION REGULATIONS AGREE, and the negative was earned. All 90
+            pages of a 27 MB image scan were rendered and OCR'd in two passes and
+            swept for "acre", "minimum lot", "lot size", "lot area" and "square
+            feet". The only acreage hits are the platting exceptions, the
+            twenty-RV-spaces-per-acre cap, the plat's requirement to state total
+            and per-lot acreage, and the five-acre residential presumption. There
+            is no minimum lot size section, and the chapter that would hold one —
+            Chapter 2, Scope of Standards — runs Water Facilities Development,
+            Wastewater Disposal, Greywater, Drainage, Sludge, Setbacks and Number
+            of Dwellings Per Lot without ever stating an area.
+
+            Gross: no net-measurement language anywhere in either document. The
+            plat must show "Total acreage within the proposed subdivision" and
+            "All lots shall show lot acreage" as separate figures, which is the
+            Orange and Jackson pattern of stating rather than deducting.
+
+            Archived: sources/lavaca/tceq-approved-ossf-order-adopted-2016-01-11.pdf
+            sha256 e0046a8a2b6eb06bfcbae8198c112a337b0972eb59b8da75ca275a8ad0927b64
+            and sources/lavaca/subdivision-regulations-effective-2021-01-11-scan.pdf
+            sha256 617fbd8744b75145f9686e9c4ad4cce6ff04f3a8b724f8deb637d1612b76064a
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 0.5
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.lavaca.tx.us/upload/page/0109/docs/Adopted%20OSSF%20Order%201-11-16.pdf"
+          as_of: "2026-09-02"
+          note: >
+            285.4(a)(1)(A), on the same two documents and the same full reads. The
+            county's Section 10 stricter rules concern permitting scope and
+            aerobic maintenance, not lot area, and the subdivision regulations set
+            no figure for either water source.
+
+  platting:
+    regulations_url: "https://www.co.lavaca.tx.us/page/Permits%20and%20Applications"
+    document_title: "Lavaca County Subdivision Regulations (effective and approved 2021-01-11, filed for record 2021-01-14); Order Adopting Rules of Lavaca County, Texas for On-Site Sewage Facilities (adopted 2016-01-11), served with the TCEQ approval order"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code chs. 364, 365, 366, 366.031, 366.032, ch. 367; Tex. Water Code chs. 5, 5.122; 30 TAC ch. 285, 285.1-285.91, 285.2(17), 285.10; 31 TAC ch. 364 (TWDB Model Subdivision Rules)"
+    notes:
+      - >
+        THE COUNTY REWROTE A NUMBER IN THE STATUTORY EXEMPTION LIST, and it is the
+        first county in this file to change a FIGURE rather than add a condition
+        or a limb. Section 1.3, restating LGC 232.0015 limb by limb in the
+        prohibitory grammar:
+
+          "c. Lavaca County may not require the owner of a tract of land located
+              outside the limits of a municipality who divides the tract into two
+              or more parts to have a plat of the subdivision prepared if:
+              1. ALL OF THE LOTS OF THE SUBDIVISION ARE MORE THAN FIVE (5) ACRES
+                 IN AREA; and
+              2. the owner does not lay out a part of the tract as streets,
+                 alleys, squares, parks, or other parts..."
+
+        The statute says TEN. LGC 232.0015(f) exempts a division only where "all
+        of the lots of the subdivision are more than 10 acres in area"; Lavaca
+        halves it. Every other restatement collected here — Hunt, Howard,
+        Jefferson, Orange, Young, Kimble, Palo Pinto, Jackson, Matagorda, San
+        Patricio — carries the ten.
+
+        THIS RUNS TOWARD MORE EXEMPTION, NOT LESS. A Lavaca split into lots all
+        above five acres escapes platting; the same split in any other county here
+        would need a plat unless every lot cleared ten. For a buyer working
+        five-to-ten-acre lots off an existing county road, that is the difference
+        between a certificate package and a full plat.
+
+        Kimble and Matagorda are the nearest comparisons and both go the other
+        way in kind: Kimble invents three local exceptions under 232.0015(a)'s
+        classification power, and Matagorda glosses the ten-acre limb with an
+        added road-frontage condition. Lavaca simply writes a different number
+        into the statutory text. Third county to modify 232.0015 rather than
+        restate it, and the first to do so by changing a figure.
+
+        Recorded against research_backlog priority 4 — the open preemption
+        question — where it is now the sharpest instance. A county writing a
+        five-acre limb into a ten-acre statute is either exercising 232.0015(a)
+        classification authority or exceeding it, and nothing in the document says
+        which it believes.
+      - >
+        THE EIGHTEENTH COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION, and the
+        county says so in two documents in two different registers of language.
+        The order's Section 10(a) is quoted in the well row above. The county's
+        OSSF Program Information sheet puts it in parentheses, describing the 1999
+        predecessor ordinance TNRCC approved on 1999-04-23:
+
+          "Under Section 6 of this ordinance it states 'The Rules shall apply to
+           all the area lying in Lavaca County, Texas except for the area regulated
+           under an existing Rule and the areas within incorporated cities.
+           (10 ACRE RULE DISALLOWED)'"
+
+        So the abolition is not new with the 2016 order — it dates to the 1999
+        ordinance and was carried forward. That is the longest-standing abolition
+        recorded in this file; Orange's dates to 2010, Titus's to 2017, Fayette's
+        and Matagorda's to the mid-2000s.
+
+        Note also the same "except for the area regulated under an existing Rule"
+        carve-out that Orange County's order carries and that the Orange entry
+        flags as undefined. Two counties, the same TCEQ model sentence, the same
+        silence about which area it means.
+      - >
+        THE THIRD COUNTY TO PUBLISH THE TCEQ APPROVAL WITH THE ORDER, after Titus
+        and Trinity. The approval's conclusions of law walk the designation chain —
+        Commission jurisdiction under Water Code ch. 5 and H&SC ch. 366, delegation
+        to the Executive Director under Water Code 5.122, proper notice under H&SC
+        366.031 and 30 TAC 285.10, the county's written agreement, the application
+        uncontested — and finding of fact 7 records that "The Order is at least
+        equivalent to the standards of the Commission."
+
+        And the same operative sentence the other two carry: "ANY AMENDMENTS TO THE
+        COUNTY OF LAVACA ORDER MUST BE APPROVED BY THE COMMISSION."
+
+        As in Trinity, that cuts toward stability of an ABSENCE: Lavaca's lack of a
+        county lot minimum cannot be cured by a vote in open court. Three counties
+        now publish the approval, and in all three it is the same short document
+        that settles what 30 TAC 285.10 otherwise leaves to the register.
+      - >
+        AEROBIC MAINTENANCE IS PERPETUAL HERE, WHICH PUTS LAVACA AT THE STRICT END
+        OF A RANGE NOW SPANNING FOUR COUNTIES. Section 10(b) requires "an ongoing
+        professional 'Maintenance Agreement' as part of the permitting process,
+        regardless of the population of the county", with no exemption granted.
+
+        Set against the others read this session:
+
+          JACKSON   DIY installation permitted except for aerobics; no county
+                    maintenance rule beyond the state's
+          TRINITY   registered maintenance company for TWO YEARS, then owner
+                    self-maintenance on training with four-monthly reports
+          LAVACA    ongoing professional agreement, no population exemption
+          FAYETTE   homeowner maintenance barred outright, grandfathering only
+                    owners certified before adoption
+          MATAGORDA homeowner INSTALLATION barred as well, and approved-company
+                    testing and reporting regardless of population
+
+        The "regardless of population" phrasing in Lavaca and Matagorda is the tell:
+        30 TAC 285 relaxes some maintenance obligations in less populous counties,
+        and both counties waive their own relief. For a holding-cost model on a
+        Gulf Coast clay county where aerobic systems are the norm, that is a
+        permanent annual line item rather than an optional one.
+      - >
+        THE MODEL SUBDIVISION RULES LINEAGE IS PRESENT BUT NOT CLAIMED. The
+        regulations carry the MSR furniture — the five-acre residential
+        presumption ("Lots of five acres or less are presumed to be for residential
+        purposes unless the land is restricted to nonresidential uses"), Chapter 2
+        running Water Facilities Development, Wastewater Disposal, Greywater and
+        Sludge in the model's order, a Number of Dwellings Per Lot section, and
+        financial-guarantee provisions citing "364.54" and "364.32(a)(1)".
+
+        BUT THE CITATIONS ARE MISATTRIBUTED. The document cites those as sections
+        "of the Texas Health and Safety Code" when 364.32 and 364.54 are 31 TAC ch.
+        364 — the TWDB Model Subdivision Rules — and H&SC ch. 364 is county solid
+        waste disposal systems, which the same document separately and correctly
+        cites in its authority clause. The drafter conflated two chapter 364s.
+
+        Recorded rather than corrected, because it does not change what the
+        provisions require, and because it is a useful marker: a reader searching
+        this file for MSR adopters by citation would miss Lavaca. Palo Pinto and
+        San Patricio state the adoption cleanly; Lavaca has the substance and a
+        broken citation. Third county in the MSR set, and the reason the
+        research_backlog priority 7 sweep cannot rely on citation matching alone.
+      - >
+        OTHER STANDARDS, for the pro forma. A 25-foot setback on all public roads.
+        Recreational vehicle parks capped at 20 spaces per acre with an office
+        required. Plat content must include contiguous tracts, total acreage within
+        the subdivision, total number of lots, all lot lines defined by bearing and
+        distance, and lot acreage on every lot. For manufactured-home and RV
+        developments the plat must state "acreage to the nearest one-hundredth of
+        each space" plus "a table of space square footage or acreage and the total
+        square footage or acreage". Traffic assessment is by the precinct
+        commissioner or designee, with "lot size, other plat restrictions and the
+        potential for future development" as the named factors — the same sentence
+        Jackson uses. Chapter 5 provides security/construction bonds, maintenance
+        bonds, bond extensions and irrevocable letters of credit. The county
+        separately publishes pipeline permits, road bond agreements, driveway and
+        culvert permits, temporary waterline permits with 90-day renewals, and an
+        oil-and-gas floodplain determination for well and platform placement.
+
+  completeness:
+    pct_verified: 90
+    blocking_unverified: []
+    material_unverified:
+      - >
+        NO GROUNDWATER DISTRICT COVERS THIS COUNTY. The overlay reports no district
+        on 18,795 of Lavaca's parcels, with nine in Colorado County UWCD and five
+        in Texana GCD along the boundaries. The aquifer beneath is the Gulf Coast
+        on 17,563 parcels and the Carrizo-Wilcox on 1,250 more, alone or with the
+        Gulf Coast.
+
+        That closes the avenue that has raised the floor elsewhere. Upper Trinity
+        GCD sets a two-acre minimum tract size that binds Parker, Wise, Montague
+        and Hood; Saratoga UWCD makes new domestic wells on ten acres or less
+        permittable in Lampasas. Neither shape can arise here, because there is no
+        district — the well side is 16 TAC ch. 76 driller rules and nothing more.
+
+        Recorded as a positive finding rather than a gap: with both county
+        instruments read in full AND no district, Lavaca's 0.5/1.0 has fewer live
+        routes to being wrong than almost any other state-floor county in this
+        file. Hence pct_verified 90.
+      - >
+        THE COUNTY IS AUTHORIZED AGENT FOR THE UNINCORPORATED COUNTY ONLY, as with
+        Jackson, Fayette, Matagorda and San Patricio. Hallettsville, Yoakum, Shiner
+        and Moulton are outside its OSSF jurisdiction. Every parcel this platform
+        screens is unincorporated, so no row moves.
+
+        Note the interaction with the order's own Section 6 carve-out, quoted in
+        the ten-acre note above: the rules apply to all of the county "except for
+        the area regulated under an existing Rule and the areas within incorporated
+        cities". The second limb matches the register. The first is undefined here
+        exactly as it is in Orange County's order.
+
+        THE ONE QUESTION, low priority: is any part of unincorporated Lavaca County
+        covered by a TCEQ-approved OSSF order other than the county's own?
+      - >
+        THE 2022 SUBDIVISION/FLOOD ORDINANCE COULD NOT BE FETCHED. The Permits and
+        Applications page links "2022 Subdivision/Flood Ordinance" at
+        /upload/page/0127/flood subdivision ordinance.pdf, and that URL returns 404
+        with an error page rather than a document — a broken link on the county's
+        own site, not a WAF refusal.
+
+        The encoded rows do not depend on it: a flood ordinance is the NFIP model
+        instrument and governs base flood elevation and development permits in the
+        SFHA rather than lot area, as the Limestone entry in the blocked ledger
+        records. But the title pairs "Subdivision" with "Flood", and if it amends
+        the 2021 subdivision regulations rather than merely accompanying them, it
+        would be the newer instrument.
+
+        THE ONE QUESTION: does Lavaca County's 2022 Subdivision/Flood Ordinance
+        amend the 2021 Subdivision Regulations, and if so does it add a lot-area
+        minimum?
+      - >
+        A NOTE ON THE DOCUMENT SET AND HOW THE NEGATIVE WAS EARNED. Both primary
+        instruments are image scans with no text layer — the 8-page OSSF order and
+        the 90-page, 27 MB subdivision regulations. Only the 2015 OSSF Program
+        Information sheet has selectable text.
+
+        The claim that no lot-area minimum exists is the kind a partial read cannot
+        support, so the whole subdivision document was rendered and OCR'd — pages
+        6-40 at 150 dpi and 41-90 at 130 dpi, plus the front matter — and swept.
+        The OSSF order was OCR'd in full at 200 dpi.
+
+        OCR damage is confined to the County Clerk's certification stamp, which
+        renders as "1, ELIZABETH A, KOUBA... do hereby cerlify that this is 4 true
+        and correct" and loses the file date, and to the table of contents' dotted
+        leaders. The two Section 10 rules and the five-acre exemption limb all
+        OCR'd cleanly and were each read against the surrounding paragraph.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

@@ -14253,6 +14253,358 @@ counties:
     ready_to_score: true
     verified_on: "2026-09-02"
 
+# ----------------------------------------------------------------- FAYETTE ----
+# 361 leads. TWO acres for a septic system from the OSSF order, on top of ONE
+# buildable acre outside the FEMA flood zone from subdivision regulations
+# revised nine weeks ago — two instruments, two different constraints, and the
+# stricter is four times the state's public-water floor.
+- fips: "48149"
+  name: Fayette
+  trerc_region: 10
+  primary_aquifers: ["Gulf Coast", "Carrizo-Wilcox"]
+  etj_cities: ["La Grange", Schulenburg, Flatonia, Fayetteville, Carmine, "Round Top", Warda]
+
+  # Two instruments that do not cross-reference each other. The Order Adopting
+  # Rules for On-Site Sewage Facilities sets the acreage; the Subdivision
+  # Regulations, signed as revised 2026-06-25, set a buildable-area floor
+  # measured outside the floodplain and a hard 170-foot lot dimension.
+  lot_size_rules:
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.fayette.tx.us/upload/page/1764/docs/OSSF_Regulation_2006.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 10 of the Order, under "Listed below are the more stringent
+            Rules adopted by Fayette County, Texas", limb (c): "A MINIMUM OF TWO
+            ACRES OF LAND IS REQUIRED FOR THE INSTALLATION OF AN OSSF unless a
+            variance is granted by the county environmental inspectors office."
+
+            Twice the 30 TAC 285.4(a)(1)(B) acre. The rule is written about the
+            SYSTEM rather than the lot — "required for the installation of an
+            OSSF" — so it reaches any tract on which a septic system is to be
+            installed, platted or not, which is the whole of this platform's
+            Fayette universe.
+
+            Gross: the sentence says "two acres of land" with no exclusion list,
+            no "usable", and no netting language anywhere in the order.
+
+            THE VARIANCE IS REAL AND IS NOT A LOOPHOLE TO SCORE ON. It is granted
+            by "the county environmental inspectors office" rather than by the
+            Commissioners Court, and the order sets no standard for it. A lead
+            underwritten on the assumption that variances are routine is
+            underwritten on an assumption this document does not support.
+
+            Archived: sources/fayette/order-adopting-rules-for-on-site-sewage-facilities-2006.pdf
+            sha256 3e1d8356a5f941890ae963585896774611f54aa7f21099a518d6eb32e4ddb739
+    - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: net_of_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.fayette.tx.us/upload/page/1764/docs/signed%20Subdivision%20Regs%20-%20Revised%20-%2006.25.26.pdf"
+          as_of: "2026-09-02"
+          note: >
+            THIS IS NOT THE BINDING NUMBER IN THE ORDINARY CASE, and it is kept
+            for the same reason Parker's one-acre platting rule is kept: deleting
+            the weaker of two true rules hides why the stronger one governs, and
+            on flood-heavy ground this one can bind harder than the other.
+
+            Subdivision Regulations Section 1(e), repeated verbatim at Section
+            3(g): "New lots shall have a MINIMUM BUILDABLE AREA OF 1 ACRE OUTSIDE
+            OF THE 1% ANNUAL CHANCE FEMA DETERMINED FLOOD ZONE. Variance request
+            shall be accompanied by an approved FEMA Letter of Map Amendment or a
+            Hydraulic and Hydrologic analysis prepared by a licensed engineer."
+
+            The two rules measure different things. The OSSF order's two acres are
+            gross land; this one acre is buildable area outside the SFHA. A lot
+            can satisfy either and fail the other: two gross acres that are 60%
+            floodplain yield only 0.8 buildable acres and fail here, while a dry
+            1.5-acre lot passes here and fails the order.
+
+            binding_lot_rule selects on VALUE, so it will pick the two-acre rule
+            on every parcel and report its gross basis. That is right in the
+            common case and understates on flood-heavy tracts — mitigated,
+            though not cured, by the fact that yield_bound already nets the flood
+            share out of the divisor independently.
+
+            The variance route here is narrower and better specified than the
+            OSSF order's: a FEMA Letter of Map Amendment or an engineer's H&H
+            analysis, not an inspector's discretion.
+
+            Archived: sources/fayette/subdivision-regulations-signed-revised-2026-06-25.pdf
+            sha256 81adb13fc757069d8cad3f4cd956a3bc0bc464a3874f50198993d2df38a4751f
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.fayette.tx.us/upload/page/1764/docs/OSSF_Regulation_2006.pdf"
+          as_of: "2026-09-02"
+          note: >
+            FOUR TIMES THE 285.4(a)(1)(A) HALF-ACRE, because Section 10(c) draws
+            no water-source distinction: "A minimum of two acres of land is
+            required for the installation of an OSSF." The trigger is the SEPTIC
+            SYSTEM, not the water supply, so a lot on a public main still needs
+            two acres if it disposes on site.
+
+            That is the widest gap between a county figure and the state floor
+            recorded in this file so far. Titus and Lee each double the half-acre;
+            Fayette quadruples it.
+
+            A sweep of the order and the subdivision regulations for "1/2",
+            "one-half acre", "half acre" and "285.4" returns one hit — Section
+            7(a) of the subdivision regulations, which is about aggregating
+            existing small lots in platted unincorporated towns and is discussed
+            in the notes below. There is no half-acre provision for new lots
+            anywhere.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_of_floodplain
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.co.fayette.tx.us/upload/page/1764/docs/signed%20Subdivision%20Regs%20-%20Revised%20-%2006.25.26.pdf"
+          as_of: "2026-09-02"
+          note: >
+            Section 1(e) and 3(g) again, which apply to "New lots" without regard
+            to water source. Same relationship to the two-acre rule as on the well
+            side, and kept for the same reason.
+
+  platting:
+    regulations_url: "https://www.co.fayette.tx.us/page/fayette.Sewage"
+    document_title: "Fayette County Subdivision Regulations (signed, revised 2026-06-25), with the Order Adopting Rules of Fayette County, Texas for On Site Sewage Facilities (published as OSSF_Regulation_2006)"
+    authority_statute: "Tex. Loc. Gov't Code ch. 232, 232.0015; Tex. Health & Safety Code ch. 366; Tex. Prop. Code 12.002; 30 TAC ch. 285"
+    notes:
+      - >
+        THE NEWEST SUBDIVISION REGULATIONS IN THIS FILE — signed as revised
+        2026-06-25, nine weeks before this entry was written, with the served PDF
+        generated 2026-06-22. Every other county's regulations here are between
+        one and sixty-seven years old. Fayette's are current enough that the
+        usual "has this been amended since?" question does not arise.
+
+        The pairing is odd, though, and worth naming: brand-new subdivision
+        regulations sitting on top of an OSSF order the county publishes as
+        "OSSF_Regulation_2006". The 2026 revision did not touch the acreage,
+        which still lives in the older instrument.
+      - >
+        A HARD 170-FOOT SQUARE ON EVERY LOT, PLATTED OR NOT. Section 1(d),
+        repeated at Section 3(f): "All lots, platted or exempt, MUST HAVE A
+        MINIMUM WIDTH AND DEPTH OF 170' except for Cul-de-sac frontage properties,
+        Flag lots, and irregular shaped tracts that shall be subject to approval
+        by the Commissioners' Court."
+
+        Both dimensions, not one — this is not a frontage rule. A lot must contain
+        a 170 x 170 foot rectangle, which is 28,900 square feet or 0.66 acres. On
+        the two-acre floor that is satisfied by any reasonably compact shape, but
+        it forecloses the long thin ribbon that a developer would otherwise use to
+        give every lot road frontage on a single county road.
+
+        "Platted or exempt" is the phrase that gives it reach: the dimension rule
+        binds divisions that escape platting under Section 2, so a family
+        conveyance or a ten-acre-lot split still has to produce 170-foot lots.
+
+        Ninth county where geometry binds separately from area, and the second —
+        after Grimes, which bounds depth-to-width between 1.5:1 and 2.5:1 — to
+        constrain lot SHAPE rather than just one dimension of it. Flag lots get
+        their own section (Section 6) and are permitted only where "lines,
+        topography and/or drainage require the use of flag lots to develop
+        property at similar intensity by similarly situated property".
+      - >
+        THE SIXTEENTH COUNTY TO ABOLISH THE TEN-ACRE OSSF EXEMPTION. Order
+        Section 10(a): "ALL OSSF's (On Site Sewage Facilities) installed in
+        Fayette County MUST be permitted, inspected and approved REGARDLESS OF
+        ACREAGE OR TRACT SIZE."
+
+        Section 10(b) adds a maintenance rule that is unusual and expensive:
+        "All state mandated maintenance on OSSF's in Fayette County must be
+        performed by the installer of the OSSF or by a licensed, manufacturer
+        certified maintenance provider. HOMEOWNER PERFORMED MAINTENANCE WILL NOT
+        BE ALLOWED except by those OSSF owners that have been certified to perform
+        said maintenance prior to the adoption of this rule."
+
+        Aerobic systems in Texas normally carry a maintenance contract for the
+        first two years and may then be owner-maintained on certification.
+        Fayette closes that door prospectively and grandfathers only owners
+        certified before adoption. For a buyer modelling holding costs on an
+        aerobic lot, that is a permanent annual contract rather than an optional
+        one — the counterpart to Orange County's night-timer requirement, which
+        is a capital cost where this is an operating cost.
+      - >
+        FIVE LOTS IN TWENTY-FOUR MONTHS IS THE PLATTING TRIGGER, which is a
+        rolling-window test rather than the usual per-transaction one. Section
+        1(c), repeated at 3(e): "Divisions of property creating 5 LOTS OR MORE
+        WITHIN A 24-MONTH PERIOD shall be platted."
+
+        Most counties in this file test a single division: two or more parts, or
+        four or fewer to family, or all lots over ten acres. Fayette aggregates
+        across two years, which forecloses the serial-division strategy of
+        creating four lots, waiting, and creating four more. A buyer planning
+        phased sales out of one parent tract has to count backwards twenty-four
+        months before the fifth lot.
+
+        The Section 2 exceptions otherwise restate LGC 232.0015 in the familiar
+        form, including "all lots of the subdivision are more than 10 acres in
+        area". Note the interaction with the OSSF order: a ten-acre-lot division
+        escapes platting and still needs two acres per septic system and a 170
+        foot square per lot, both of which apply to "exempt" lots by their own
+        terms. That is the Orange trap again, and Fayette's regulations resolve it
+        in the drafting rather than leaving it to be discovered.
+      - >
+        SMALL LOTS IN PLATTED UNINCORPORATED TOWNS GET THEIR OWN AGGREGATION
+        RULE, and it is the one place a half-acre appears. Section 7: "(a) If
+        public water is available, the aggregate of lots shall be no less than 1/2
+        acre excluding undeveloped alleys and the 170 foot lot dimension
+        requirements. (b) If no public water is available, THE AGGREGATE OF LOTS
+        SHALL BE A MINIMUM OF TWO ACRES to adequately accommodate a water well and
+        septic system."
+
+        This governs the old townsite plats — Ammannsville, Warda, Round Top and
+        the rest of Fayette's nineteenth-century German and Czech settlements —
+        where lots were laid out at urban dimensions and a modern buyer must
+        assemble several to build. It is an aggregation floor, not a subdivision
+        floor: it says how many existing small lots must be combined, not how
+        large a new lot must be.
+
+        It is NOT encoded, because the platform screens tracts for division rather
+        than town lots for assembly, and because Section 7(a)'s half-acre
+        expressly waives the 170-foot dimension rule that Section 1(d) applies to
+        every other lot in the county — a carve-out that only makes sense for
+        pre-existing plats.
+
+        Worth holding in view for a different reason: a Fayette lead inside one of
+        these townsites is subject to a materially different rule set than the
+        same-sized lead a mile outside it, and the parcel record does not say
+        which.
+      - >
+        THE COUNTY IS THE AUTHORIZED AGENT FOR THE UNINCORPORATED COUNTY ONLY,
+        which the register states as "unincorporated County" rather than the
+        "entire County" that Lee, Kimble, Titus and Howard each hold. So Fayette's
+        two acres do not reach inside La Grange, Schulenburg, Flatonia or the
+        other incorporated municipalities, where the city's own arrangements
+        govern. Every parcel this platform screens is unincorporated, so the
+        distinction does not change a row — it is recorded because the register
+        wording differs from the pattern and the difference is real.
+      - >
+        THE FAYETTE COUNTY GROUNDWATER CONSERVATION DISTRICT COVERS ESSENTIALLY
+        THE WHOLE COUNTY — the platform's overlay places 19,681 parcels inside it
+        against four outside every district and two in Gonzales County UWCD along
+        the boundary. The subdivision regulations name it once, at Section 8(a),
+        requiring an RV park's on-site well to "be permitted through the Fayette
+        Groundwater Conservation District and comply with TCEQ usage guidelines
+        for RV Parks."
+
+        That single mention is the only district reference in either instrument,
+        and it is in the RV park section rather than the residential one. The
+        district's own rules were not read for this entry; recorded in
+        material_unverified against the Upper Trinity precedent, where a district
+        turned out to set a minimum tract size for a well.
+      - >
+        OTHER PROVISIONS. Road specifications: 60-foot easement, 20-foot minimum
+        paved surface, shoulder to shoulder. Where a proposed subdivision contains
+        only lots or tracts of 50 acres or more, a lighter standard applies.
+        Section 5 requires lots or tracts "of not less than two (2) acres each, and
+        configured so that each may permit" — the sentence continues into the
+        septic and well siting requirement, and is the subdivision regulations'
+        own echo of the OSSF order's two acres. Plat review fees are $100.00 per
+        lot or tract with a $500.00 minimum. A lot with no public road access, or
+        with less than sixty feet of frontage on a public road, triggers the flag
+        lot provisions. Plats dedicating infrastructure to the public are subject
+        to a drainage review at the applicant's cost, and must demonstrate no
+        adverse post-construction impact on adjoining or downstream property. The
+        county separately publishes Flood Damage Prevention Regulations, RV Park
+        Guidelines, Driveway Standards, an Oil & Gas Pipeline Development
+        permitting packet, Mass Gathering Regulations and a Solid Waste Disposal
+        and Processing Ordinance.
+
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+      - >
+        THE OSSF ORDER'S DATE AND AMENDMENT HISTORY CANNOT BE READ FROM THE
+        DOCUMENT. The county publishes it as "OSSF_Regulation_2006.pdf" and labels
+        it "Fayette County OSSF Regulations" on its Sewage page; the served scan
+        was generated 2015-09-03; and Section 17 says only that the order takes
+        effect "from and after its date of approval as required by law and upon
+        the approval of the Texas Commission on Environmental Quality". The
+        execution block did not survive OCR.
+
+        The order's own first line is unambiguous about its status though: "WHEN
+        ADOPTED THIS ORDER EFFECTIVELY CANCELS AND SUPERCEDES ALL PREVIOUS ORDERS
+        FOR ON SITE SEWAGE FACILITIES IN FAYETTE COUNTY, TEXAS." And it is what
+        the county serves today, alongside subdivision regulations revised nine
+        weeks ago — a county that updated one instrument this summer and left the
+        other in place is publishing the other on purpose.
+
+        THE ONE QUESTION, low priority: has the Fayette County OSSF order been
+        amended since 2006, and does the current version still carry the two-acre
+        rule at Section 10(c)?
+      - >
+        THE FAYETTE COUNTY GCD RULES WERE NOT READ. The district covers 19,681 of
+        the county's 20,-odd thousand parcels, over the Gulf Coast aquifer on
+        12,588 of them and the Carrizo-Wilcox on 4,893 more. A district cannot set
+        a lot-area minimum, but the Upper Trinity GCD — read this session while
+        working Parker and Young — sets a two-acre minimum TRACT SIZE for any new
+        well including exempt domestic ones, which reaches the same result by
+        another route. Saratoga UWCD, read while working Lampasas, instead makes
+        every new domestic well on ten acres or less non-exempt and permittable.
+
+        Either shape would matter here, and neither would move the encoded floor,
+        which is already two acres.
+
+        THE ONE QUESTION: do the Fayette County GCD rules impose a minimum tract
+        size, a spacing distance, or a permitting requirement on new domestic
+        wells that would bind before the county's two acres do?
+      - >
+        HOW OFTEN THE TWO-ACRE VARIANCE IS GRANTED. Section 10(c) makes the floor
+        subject to "a variance granted by the county environmental inspectors
+        office" and supplies no standard, no criteria and no procedure. Every
+        other variance in Fayette's documents is better specified — the
+        buildable-area rule needs a FEMA Letter of Map Amendment or an engineer's
+        H&H analysis, and the 170-foot dimension rule needs Commissioners' Court
+        approval — which makes this one's silence conspicuous.
+
+        The encoded floor assumes no variance, which is the conservative
+        direction. If variances are in fact routine for, say, a 1.5-acre lot on
+        good soils, the floor overstates and the platform is leaving yield on the
+        table in a county where the floor is four times the state's.
+
+        THE ONE QUESTION: on what basis does the Fayette County environmental
+        inspector's office grant a variance from the two-acre OSSF minimum, and
+        how many were granted in the last three years?
+      - >
+        A NOTE ON THE DOCUMENT SET. The subdivision regulations have a clean text
+        layer and were read directly. The OSSF order is an image scan with no text
+        layer and was read by OCR at 200 dpi; its rendering is generally sound but
+        drops the signature block, mangles "order controlling" into "ordér
+        contyolling" and "individuals" into "jndividuals". The two-acre sentence
+        and the regardless-of-acreage sentence both appear in clean prose and were
+        each read against the surrounding paragraph.
+    ready_to_score: true
+    verified_on: "2026-09-02"
+
 
 
 

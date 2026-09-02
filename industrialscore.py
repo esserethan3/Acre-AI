@@ -319,6 +319,18 @@ def score_buildable(rec: dict) -> SubScore:
     else:
         conf = attenuate(conf, 0.75)
         pens.append("flood share unmeasured — FEMA pass not run here")
+    # The floodway and the 0.2% zone (floodzones_bulk). A floodway share is
+    # ground that cannot be filled or built on at all; the SFHA share above
+    # already paid for the flooding, this pays for the ban. The 0.2% zone is
+    # outside the SFHA: insurance and freeboard, a small move.
+    fw = _num(rec.get("parcel.floodway_fraction"))
+    if fw and fw > 0.02:
+        s -= 45.0 if fw > 0.5 else 25.0
+        pens.append(f"regulatory floodway on {fw * 100:.0f}% — no fill, no structure there")
+    f5 = _num(rec.get("parcel.flood_500yr_fraction"))
+    if f5 and f5 > 0.25:
+        s -= 5.0
+        pens.append(f"0.2% annual chance zone on {f5 * 100:.0f}% — lender insurance and freeboard")
     if slope is not None:
         if slope <= 2:
             s += 25.0

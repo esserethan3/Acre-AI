@@ -177,6 +177,27 @@ def geology_line(r: dict) -> str | None:
     return " · ".join(bits) + " — Geologic Atlas of Texas 1:250,000, not a boring log"
 
 
+def floodzones_line(r: dict) -> str | None:
+    """The floodway and the 0.2% zone (floodzones_bulk), beside the SFHA
+    share the flood row already carries. A floodway share is ground that
+    cannot be filled; a 0.2% share is where a lender asks for insurance."""
+    if r.get("parcel.flood_zones_checked") is None:
+        return None
+    fw = _num(r.get("parcel.floodway_fraction")) or 0.0
+    f5 = _num(r.get("parcel.flood_500yr_fraction")) or 0.0
+    ve = _num(r.get("parcel.flood_ve_fraction")) or 0.0
+    bits = []
+    if fw > 0:
+        bits.append(f"regulatory floodway on {fw * 100:.0f}% — no fill, no structure there (44 CFR 60.3(d))")
+    if ve > 0:
+        bits.append(f"coastal velocity zone on {ve * 100:.0f}%")
+    if f5 > 0:
+        bits.append(f"0.2% annual chance zone on {f5 * 100:.0f}% — insurance and freeboard, not a building ban")
+    if not bits:
+        bits.append("no floodway, velocity or 0.2% zone on the parcel")
+    return " · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area"
+
+
 def project_line(r: dict) -> str | None:
     m = _num(r.get("parcel.txdot_project_m"))
     if m is None:
@@ -388,6 +409,8 @@ SITE_FIELDS = (
     "parcel.school_campuses", "parcel.school_year",
     "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
+    "parcel.flood_zones_checked", "parcel.floodway_fraction", "parcel.flood_500yr_fraction",
+    "parcel.flood_ve_fraction",
     "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
     "parcel.electric_utility_type",
     "parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road", "parcel.aadt_m",
@@ -409,6 +432,7 @@ LINES = {
     "tax": tax_line,
     "soil": soil_line,
     "geology": geology_line,
+    "floodzones": floodzones_line,
     "project": project_line,
     "growth": growth_line,
     "incentives": incentives_line,

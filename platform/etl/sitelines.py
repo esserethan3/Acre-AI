@@ -32,16 +32,29 @@ def _num(v):
 
 
 def utilities_line(r: dict) -> str | None:
-    """Water and sewer CCN service areas — an obligation to serve, not a main."""
+    """Water and sewer CCN service areas — an obligation to serve, not a main —
+    and the nearest gas pipeline (rrc_infra_bulk), which is a tap to negotiate,
+    not a service line."""
     w, s = r.get("parcel.water_ccn"), r.get("parcel.sewer_ccn")
-    if w is None and s is None:
+    gas = _num(r.get("parcel.gas_pipeline_m"))
+    checked = _num(r.get("parcel.pipeline_checked_m"))
+    if w is None and s is None and gas is None and checked is None:
         return None
     bits = []
     if w is not None:
         bits.append(f"water: {w} CCN" if _named(w) else "water: no certificated provider")
     if s is not None:
         bits.append(f"sewer: {s} CCN" if _named(s) else "sewer: none certificated")
-    return " · ".join(bits) + " — a CCN is an obligation to serve, not a main at the fence"
+    if gas is not None:
+        what = r.get("parcel.gas_pipeline_commodity") or "gas"
+        bits.append(f"{str(what).lower()} pipeline {gas / 1000:,.1f} km" if gas >= 1000
+                    else f"{str(what).lower()} pipeline {gas:,.0f} m")
+    elif checked is not None:
+        bits.append(f"no gas pipeline within {checked / 1000:,.0f} km")
+    tail = " — a CCN is an obligation to serve, not a main at the fence"
+    if gas is not None:
+        tail += "; a pipeline is a tap to negotiate, not a service line"
+    return " · ".join(bits) + tail
 
 
 def highway_line(r: dict) -> str | None:
@@ -305,6 +318,8 @@ SITE_FIELDS = (
     "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
     "parcel.opportunity_zone",
+    "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",
+    "parcel.pipeline_operator", "parcel.gas_pipeline_m", "parcel.gas_pipeline_commodity",
 )
 
 

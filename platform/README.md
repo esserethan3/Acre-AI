@@ -50,6 +50,7 @@ platform/
 │   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)
 │   ├── geology_bulk.py       # Geologic Atlas formation, lithology, faults (build_geology.py)
 │   ├── incentives_bulk.py    # Opportunity Zone designation (build_incentives.py)
+│   ├── rrc_infra_bulk.py     # RRC pipelines (nearest line, nearest gas line) + disposal wells
 │   ├── projects_bulk.py      # nearest funded TxDOT project
 │   ├── growth_bulk.py        # county growth, tract jobs (Census PEP, LODES)
 │   ├── facilities_bulk.py    # rail, airports, military land (build_facilities.py)

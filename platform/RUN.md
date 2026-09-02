@@ -93,7 +93,7 @@ popup says which, and what the other assumption would yield.
 
 ## The intake passes and the industrial product
 
-Fourteen bulk passes stamp site data onto every parcel in `cad_local`, and one
+Fifteen bulk passes stamp site data onto every parcel in `cad_local`, and one
 driver runs them county by county, three counties at a time, with a ledger so
 it can be stopped and restarted:
 
@@ -110,7 +110,8 @@ python3 platform/bulk/build_incentives.py           # Opportunity Zone tracts (H
 python3 platform/bulk/intake_chain.py --workers 3   # highway, city/ETJ, Opportunity Zone, zoning,
                                                     # schools, TxDOT projects, growth, rail/airport,
                                                     # TCEQ environment, TWDB wells, grid,
-                                                    # SSURGO soil, geology, FEMA flood
+                                                    # SSURGO soil, geology, RRC pipelines,
+                                                    # FEMA flood
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures
 python3 platform/bulk/intake_chain.py --counties Wise --passes soil,flood   # one county
 python3 platform/bulk/intake_chain.py --compress    # gzip every finished county in place
@@ -118,7 +119,7 @@ python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   
 ```
 
 County files are **compressed at rest** once their passes are done: the
-fourteen passes add about 1.6 KB to each of 12 million records, and gzip takes
+fifteen passes add about 1.6 KB to each of 12 million records, and gzip takes
 a county file to a twentieth of its size (Tarrant 2,074 MB → 105 MB). The
 file keeps its name; `cadio.load()` and `cadio.read()` sniff the first two
 bytes, so open a county file through them, never with a bare `json.load`.

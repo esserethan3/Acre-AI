@@ -125,10 +125,16 @@ def pull(layer: int, bbox: tuple, fields: str, geom: bool = True) -> list[dict]:
             raise SystemExit(f"RRC layer {layer} stopped answering at offset {offset} "
                              f"— aborting rather than measuring against half a network")
         out += feats
-        if len(feats) < PAGE:
+        if not _more(d, feats):
             return out
-        offset += PAGE
+        offset += len(feats)
         time.sleep(PAUSE)
+
+
+def _more(d: dict, feats: list) -> bool:
+    """Another page? The server caps a page by size as well as by count, and
+    says so with exceededTransferLimit — "fewer than PAGE" alone is not the end."""
+    return bool(feats) and (bool(d.get("exceededTransferLimit")) or len(feats) >= PAGE)
 
 
 class PointIndex:

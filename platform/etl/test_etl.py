@@ -2817,6 +2817,31 @@ check(all((a[0] is None) == (b[0] is None) and (a[0] is None or (a[1] is b[1] an
           for a, b in zip(_tq, _nq)) and any(a[2] > 0 for a in _tq),
       "sites: the same nearest site, distance and within-5-km count on every point")
 
+# Flood zones: a floodway share is a ban and costs like one; the 0.2% zone is
+# insurance and costs a little; checked-and-clear is said; unchecked is silent.
+print("flood zones: line, buildable, chain")
+_fz = _mod("floodzones_bulk")
+check(set(_fz.FIELD.values()) <= set(_sl.SITE_FIELDS) and "parcel.flood_zones_checked" in _sl.SITE_FIELDS
+      and "floodzones" in _sl.LINES,
+      "every flood-zone field travels with the vet file and the line is registered")
+_fl = _sl.floodzones_line({"parcel.flood_zones_checked": True, "parcel.floodway_fraction": 0.12, "parcel.flood_500yr_fraction": 0.4})
+check("floodway on 12%" in _fl and "no fill" in _fl and "0.2% annual chance zone on 40%" in _fl and "not a building ban" in _fl,
+      "the line separates the ban from the insurance")
+check("no floodway" in _sl.floodzones_line({"parcel.flood_zones_checked": True}) and _sl.floodzones_line({}) is None,
+      "checked-and-clear is said; unchecked is silent")
+_bb0 = _isc.score_buildable({"parcel.sfha_fraction": 0.3, "parcel.avg_slope_pct": 1.0})
+_bfw = _isc.score_buildable({"parcel.sfha_fraction": 0.3, "parcel.avg_slope_pct": 1.0, "parcel.floodway_fraction": 0.3})
+_bfw2 = _isc.score_buildable({"parcel.sfha_fraction": 0.3, "parcel.avg_slope_pct": 1.0, "parcel.floodway_fraction": 0.7})
+_b5 = _isc.score_buildable({"parcel.sfha_fraction": 0.0, "parcel.avg_slope_pct": 1.0, "parcel.flood_500yr_fraction": 0.5})
+check(_bfw.value < _bb0.value - 20 and _bfw2.value <= _bfw.value and any("floodway" in x for x in _bfw.penalties),
+      "a floodway share is a large deduction on top of the SFHA share, larger past half the tract")
+check(0 < _isc.score_buildable({"parcel.sfha_fraction": 0.0, "parcel.avg_slope_pct": 1.0}).value - _b5.value <= 5,
+      "the 0.2% zone costs a few points")
+check("floodzones" in _ic.PASSES and _ic.ORDER.index("floodzones") == _ic.ORDER.index("flood") + 1,
+      "the chain runs flood zones right after the SFHA flood pass")
+check(_fz.ZONES["floodway"].startswith("ZONE_SUBTY") and "0.2 PCT" in _fz.ZONES["500yr"],
+      "the NFHL selectors name the floodway subtype and the 0.2% label")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -21,7 +21,7 @@ tests=1; [ "${1:-}" = "--no-tests" ] && tests=0
 
 echo "== 1. run what the ledger lacks — retries and the passes added since the chain started"
 date -u +%H:%M
-python3 $BULK/intake_chain.py --status | head -19
+python3 $BULK/intake_chain.py --status | head -20
 python3 $BULK/intake_chain.py --workers 3
 # One more round for the outages: FEMA and TWDB drop for minutes at a time,
 # and a pass that failed on a 504 an hour ago usually passes now. Once — a
@@ -54,7 +54,7 @@ EOF
 python3 $BULK/intake_chain.py --workers 3 --passes soil
 
 echo "== 3. drop pull caches"
-for pat in .sfha_ .firm_ .highways_ .twdb_wells_ .tracts_ .infra_; do
+for pat in .sfha_ .firm_ .zones_ .highways_ .twdb_wells_ .tracts_ .infra_; do
   n=$(ls cad_local/${pat}*.json 2>/dev/null | wc -l); rm -f cad_local/${pat}*.json; echo "   removed $n ${pat}*.json"
 done
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
@@ -103,5 +103,5 @@ fi
 echo "== 7. compress every finished county in place (a retried pass rewrites plain JSON)"
 python3 $BULK/intake_chain.py --compress | tail -3
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
-python3 $BULK/intake_chain.py --status | head -19
+python3 $BULK/intake_chain.py --status | head -20
 echo "done"

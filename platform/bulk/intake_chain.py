@@ -44,6 +44,7 @@ value lands early, network-heavy last:
               well — the only thing that makes the water sub-score vary
               parcel to parcel (twdb_wells_bulk, previously leads-only)
     soil      USDA Soil Data Access polygons and ratings
+    floodzones FEMA floodway, 0.2% and velocity-zone shares (floodzones_bulk), after flood
     geology   Geologic Atlas of Texas rock unit, lithology, faults (TxGIO, per county)
     pipelines RRC pipelines and disposal wells — nearest line, nearest GAS line
               (rrc_infra_bulk, previously the play counties only)
@@ -81,9 +82,10 @@ PASSES = {
     "designations": ["designations_bulk.py", "--county"],
     "pipelines": ["rrc_infra_bulk.py", "--county"],
     "traffic": ["traffic_bulk.py", "--county"],
+    "floodzones": ["floodzones_bulk.py", "--county"],
 }
 ORDER = ["highway", "traffic", "city", "designations", "zoning", "schools", "projects", "growth", "facilities",
-         "environment", "wells", "grid", "soil", "geology", "pipelines", "flood"]
+         "environment", "wells", "grid", "soil", "geology", "pipelines", "flood", "floodzones"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a
 # county with no SSURGO survey named for it was being recorded as ok.

@@ -83,7 +83,8 @@ def _legend() -> list:
                 continue                    # Big Bend and Guadalupe Mountains national parks
             n = re.sub(r"\bCounties\b|\bCounty\b", "", n)
             parts = [p.strip() for p in re.split(r",|\band\b", n) if p.strip()]
-            out.append((sym, [p.lower() for p in parts]))
+            # Spaces dropped on both sides: SSURGO writes "Liveoak County".
+            out.append((sym, [p.lower().replace(" ", "") for p in parts]))
         _LEGEND = out
     return _LEGEND
 
@@ -95,7 +96,7 @@ def survey_areas(county: str) -> list[str]:
     Counties, Texas", "Camp, Franklin, Morris, and Titus Counties, Texas").
     Matched on the whole county name, never a substring — Ward is not in
     "Edwards and Real Counties"."""
-    c = county.lower()
+    c = county.lower().replace(" ", "")
     return sorted(sym for sym, names in _legend() if c in names)
 
 

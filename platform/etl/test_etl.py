@@ -293,11 +293,12 @@ check(len({_nobasis(a) for a in (12, 40, 100, 400, 1000)}) == 1,
 # ---- score_row: spec county vs provisional county ---------------------------
 print("score_row")
 spec_rec = s2d.score_row(SPEC, row, "develop_and_sell_lots")
-# Llano GRADUATED on 2026-08-26 — it scores on a verified spec now, so it can
-# no longer play the provisional example. Mason (adjacent, genuinely absent
-# from county_rules.yaml) takes the role. If Mason ever gains a spec entry,
-# this test will fail again the same way, and that will again be progress.
-prov_row = row_from_rec("Mason", "M-1", REC)
+# Llano GRADUATED on 2026-08-26 and Mason on 2026-09-02 — each scores on a
+# verified spec now, so neither can play the provisional example. Delta
+# (no county website, genuinely absent from county_rules.yaml) takes the
+# role. If Delta ever gains a spec entry, this test will fail again the same
+# way, and that will again be progress.
+prov_row = row_from_rec("Delta", "D-1", REC)
 prov_rec = s2d.score_row(SPEC, prov_row, "develop_and_sell_lots")
 
 check(0 <= spec_rec["score"] <= 100, f"spec score in range ({spec_rec['score']})")

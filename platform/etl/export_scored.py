@@ -216,16 +216,28 @@ def dataset_key(county: str, strategy: str) -> str:
 
 
 def update_manifest(path: str, entry: dict) -> list[dict]:
-    """Upsert one dataset into app/datasets.json, keeping the rest."""
-    try:
-        with open(path) as fh:
-            items = json.load(fh)
-    except (FileNotFoundError, ValueError):
-        items = []
-    items = [i for i in items if i.get("key") != entry["key"]] + [entry]
-    items.sort(key=lambda i: (i.get("county", ""), i.get("strategy", "")))
-    with open(path, "w") as fh:
-        json.dump(items, fh, indent=1)
+    """Upsert one dataset into app/datasets.json, keeping the rest.
+
+    Locked and atomic: the post-chain runs three exporters at once, and a
+    plain read-modify-write loses whichever county wrote second — or leaves
+    the map reading half a file. One advisory lock on a sidecar, held across
+    the read and the replace."""
+    import fcntl
+    lock = path + ".lock"
+    with open(lock, "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            with open(path) as fh:
+                items = json.load(fh)
+        except (FileNotFoundError, ValueError):
+            items = []
+        items = [i for i in items if i.get("key") != entry["key"]] + [entry]
+        items.sort(key=lambda i: (i.get("county", ""), i.get("strategy", "")))
+        tmp = path + ".tmp"
+        with open(tmp, "w") as fh:
+            json.dump(items, fh, indent=1)
+        os.replace(tmp, path)
+        fcntl.flock(lk, fcntl.LOCK_UN)
     return items
 
 

@@ -2693,6 +2693,40 @@ check(json.loads(lcl.site_document({"parcel.water_ccn": "AQUA TEXAS INC"}, "Coma
       and lcl.site_document({}, "Comal") is None,
       "the DB site document carries the county when a pass has stamped the parcel, and a county alone is not a document")
 
+# The manifest under three exporters at once: every county's entry survives,
+# and the file is never half-written.
+print("manifest under concurrent exporters")
+import subprocess as _sp5, tempfile as _tf5                # noqa: E402
+with _tf5.TemporaryDirectory() as _d:
+    _mp = os.path.join(_d, "datasets.json")
+    _code = ("import sys; sys.path.insert(0, %r); import export_scored as es; "
+             "es.update_manifest(%r, {'key': 'k' + sys.argv[1], 'county': 'C' + sys.argv[1], 'strategy': 's'})"
+             % (os.path.dirname(os.path.abspath(__file__)), _mp))
+    _procs = [_sp5.Popen([sys.executable, "-c", _code, str(i)]) for i in range(8)]
+    _rcs = [p.wait() for p in _procs]
+    _keys = sorted(i["key"] for i in json.load(open(_mp)))
+    check(all(rc == 0 for rc in _rcs) and _keys == sorted(f"k{i}" for i in range(8)),
+          "eight concurrent upserts all land, none clobbered")
+check("fcntl.flock" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "export_scored.py")).read()
+      and "os.replace(tmp, path)" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "export_scored.py")).read(),
+      "the manifest write is locked and atomic")
+
+print("leads manifest under concurrent exporters")
+with _tf5.TemporaryDirectory() as _d:
+    _lm = os.path.join(_d, "leads.json")
+    _code = ("import sys; sys.path.insert(0, %r); import export_leads as el; "
+             "el.write_manifest(%r, [{'key': 'leads_k' + sys.argv[1], 'county': 'C' + sys.argv[1], 'strategy': 'value_leads', 'count': 1}])"
+             % (os.path.dirname(os.path.abspath(__file__)), _lm))
+    _procs = [_sp5.Popen([sys.executable, "-c", _code, str(i)]) for i in range(8)]
+    _rcs = [p.wait() for p in _procs]
+    _keys = sorted(i["key"] for i in json.load(open(_lm)))
+    check(all(rc == 0 for rc in _rcs) and _keys == sorted(f"leads_k{i}" for i in range(8)),
+          "eight concurrent lead exporters all land in leads.json")
+for _f in ("export_industrial_leads.py", "export_energy_leads.py", "export_solar_leads.py", "export_leads.py"):
+    _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f)).read()
+    check("write_manifest(man, entries)" in _src and 'with open(man, "w"' not in _src,
+          f"{_f} writes leads.json only through the locked writer")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

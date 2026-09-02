@@ -105,13 +105,31 @@ def stamp(path: str, sites: list, rights: list, dry: bool = False) -> dict:
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
     lat0 = (sum(lats) / len(lats)) if lats else 31.0
-    env = [f for f in sites if (f.get("properties") or {}).get("KIND") in ENV_KINDS]
-    pst = [f for f in sites if (f.get("properties") or {}).get("KIND") == "pst"]
-    outf = [f for f in sites if (f.get("properties") or {}).get("KIND") == "outfall"]
+    # Only the points that can possibly be within each cap: the layers are
+    # statewide (19,405 tank facilities, 15,787 diversion points) and a full
+    # distance matrix against every one of them took 160 s on a 100,000-parcel
+    # county. A point outside the county box padded by the cap cannot be the
+    # nearest within it, so the box filter changes nothing but the time.
+    xmin, xmax = min(lons), max(lons)
+    ymin, ymax = min(lats), max(lats)
+    kx = 111320.0 * math.cos(math.radians(lat0))
+
+    def near(feats: list, cap_m: float) -> list:
+        px, py = cap_m / kx, cap_m / 110540.0
+        out = []
+        for f in feats:
+            c = (f.get("geometry") or {}).get("coordinates") or (None, None)
+            if c[0] is not None and xmin - px <= c[0] <= xmax + px and ymin - py <= c[1] <= ymax + py:
+                out.append(f)
+        return out
+
+    env = near([f for f in sites if (f.get("properties") or {}).get("KIND") in ENV_KINDS], ENV_FAR_M)
+    pst = near([f for f in sites if (f.get("properties") or {}).get("KIND") == "pst"], PST_FAR_M)
+    outf = near([f for f in sites if (f.get("properties") or {}).get("KIND") == "outfall"], OUTFALL_FAR_M)
     q_env = Points(env, lat0).query(lons, lats, ENV_FAR_M, NEAR_M)
     q_pst = Points(pst, lat0).query(lons, lats, PST_FAR_M)
     q_out = Points(outf, lat0).query(lons, lats, OUTFALL_FAR_M)
-    q_wr = Points(rights, lat0).query(lons, lats, WR_FAR_M)
+    q_wr = Points(near(rights, WR_FAR_M), lat0).query(lons, lats, WR_FAR_M)
     n_env = n_near = n_out = 0
     for rec, e, p, o, w in zip(recs, q_env, q_pst, q_out, q_wr):
         for k in FIELDS:
@@ -166,7 +184,7 @@ def main() -> None:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}")
             continue
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  listed site within 10 km {r['env']:9,d}  "
-              f"within 1 km {r['near']:7,d}  outfall within 25 mi {r['outfall']:9,d}  ({time.time()-t0:.0f}s)", flush=True)
+              f"within 1 km {r['near']:7,d}  outfall within 10 km {r['outfall']:9,d}  ({time.time()-t0:.0f}s)", flush=True)
 
 
 if __name__ == "__main__":

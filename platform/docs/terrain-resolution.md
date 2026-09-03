@@ -1,6 +1,6 @@
-# Terrain at ten metres — the forty priority counties
+# Terrain at ten metres — the priority counties
 
-The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback) over the forty counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The numbers below are the two runs' own summaries: the median of every parcel's mean slope over its parcel-sized window, and the count of parcels whose mean slope exceeds 8% and 15% grade.
+The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback) over the counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The table lists every county the 10 m run has stamped so far; the numbers are the two runs' own summaries: the median of every parcel's mean slope over its parcel-sized window, and the count of parcels whose mean slope exceeds 8% and 15% grade.
 
 | county | parcels | median slope 30 m | 10 m | over 8% grade 30 m | 10 m | over 15% grade 30 m | 10 m |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -44,11 +44,20 @@ The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was r
 | Kendall | 28,560 | 4.6% | 5.1% | 6,666 | 8,313 | 1,882 | 2,877 |
 | Walker | 34,247 | 3.2% | 3.9% | 881 | 2,848 | 10 | 163 |
 | Hood | 50,876 | 3.1% | 3.7% | 5,355 | 7,473 | 908 | 1,957 |
+| Caldwell | 24,988 | 1.8% | 2.2% | 128 | 477 | 0 | 33 |
+| Burnet | 49,242 | 3.5% | 4.2% | 6,797 | 9,280 | 1,972 | 2,907 |
+| Van Zandt | 42,141 | 2.3% | 2.7% | 765 | 1,767 | 1 | 69 |
+| Webb | 98,220 | 2.0% | 2.5% | 536 | 2,109 | 33 | 288 |
+| Wilson | 28,006 | 2.5% | 2.9% | 85 | 378 | 0 | 19 |
+| Taylor | 67,750 | 0.8% | 1.3% | 819 | 1,457 | 223 | 443 |
+| Henderson | 86,755 | 3.0% | 3.6% | 2,721 | 9,268 | 72 | 412 |
+| Medina | 40,524 | 2.2% | 2.5% | 3,892 | 4,778 | 1,168 | 1,863 |
+| Harrison | 47,187 | 3.5% | 4.3% | 1,527 | 4,710 | 56 | 218 |
 
-counties with both: parcels 8,025,451  over 8%: 30 m 222,083 → 10 m 393,727 (×1.8)  over 15%: 40,183 → 79,296 (×2.0)
+counties with both: parcels 8,510,264  over 8%: 30 m 239,353 → 10 m 427,951 (×1.8)  over 15%: 43,708 → 85,548 (×2.0)
 
-Reading it: the medians barely move, the tails do. Horn's method over a 30 m cell averages a small lot's grade with its neighbours', so a lot on a creek bank or a cut slope reads flat; at 10 m the same lot keeps its own relief. Statewide the pass is a screen, and in these forty counties it is close to a survey-grade first look — still "not a survey", still the centroid window, now at the resolution 3DEP's lidar-derived tiles actually carry. The buildable ladder's confidence, the terrain row and the vet all name the resolution they read from `parcel.dem_res_m` rather than assuming 30 m.
+Reading it: the medians barely move, the tails do. Horn's method over a 30 m cell averages a small lot's grade with its neighbours', so a lot on a creek bank or a cut slope reads flat; at 10 m the same lot keeps its own relief. Statewide the pass is a screen, and in these counties it is close to a survey-grade first look — still "not a survey", still the centroid window, now at the resolution 3DEP's lidar-derived tiles actually carry. The buildable ladder's confidence, the terrain row and the vet all name the resolution they read from `parcel.dem_res_m` rather than assuming 30 m.
 
-Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles) and 3 h 41 min for the second twenty. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
+Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles), 3 h 41 min for the second twenty, and the third twenty ran 3 h 09 min but its last thirteen (Medina through Cherokee) met a refused connection after a container restart and stamped nothing — `slope_bulk` says so and exits, which is right, but the batch driver read that as success; those thirteen are re-running and land here when done. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
 
 Generated from the run logs of 2026-09-03 by the scratchpad's `compare_res.py`; regenerate after the next 10 m run.

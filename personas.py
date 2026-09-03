@@ -60,9 +60,10 @@ PERSONAS = {
         "criteria": [
             ("growth corridor", "parcel.growth_score", "high", 70.0, 20.0, 0.12),
             ("school district rating", "parcel.school_score", "high", 90.0, 60.0, 0.08),
-            ("water CCN", "parcel.water_ccn", "in", None, None, 0.12),
-            ("sewer CCN", "parcel.sewer_ccn", "in", None, None, 0.12),
-            ("public road at the line", "parcel.nearest_road_m", "low", 60.0, 800.0, 0.12),
+            ("water CCN", "parcel.water_ccn", "in", None, None, 0.10),
+            ("sewer CCN", "parcel.sewer_ccn", "in", None, None, 0.10),
+            ("public road at the line", "parcel.nearest_road_m", "low", 60.0, 800.0, 0.10),
+            ("grade under 8%", "parcel.dem_slope_pct", "low", 8.0, 20.0, 0.06),
             ("entitlement: city or ETJ known", "parcel.etj_of", "known", None, None, 0.08),
             ("town of 5,000+ within reach", "parcel.town_5k_m", "low", 8 * MI, 30 * MI, 0.08),
             ("flood share", "parcel.sfha_fraction", "low", 0.02, 0.30, 0.10),

@@ -160,8 +160,8 @@ def main() -> None:
     if a.synthetic:
         report(f"synthetic ({a.synthetic})", analyse(synthetic(a.synthetic)))
         return
-    paths = (sorted(glob.glob(os.path.join(APP, f"industrial_{a.county}.geojson"))) if a.county
-             else sorted(glob.glob(os.path.join(APP, "industrial_*.geojson"))))
+    paths = (sorted(glob.glob(os.path.join(APP, f"leads_industrial_{a.county.lower()}.geojson"))) if a.county
+             else sorted(glob.glob(os.path.join(APP, "leads_industrial_*.geojson"))))   # the export's file names
     if not paths:
         raise SystemExit("no industrial export on disk — run export_industrial_leads first, or --synthetic N")
     for p in paths:

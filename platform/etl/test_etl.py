@@ -3666,6 +3666,23 @@ _mg.release(700.0); _mg.release(50.0); _mg.release(2200.0)
 check(_mg.used == 0.0 and _mg.try_acquire(0.0), "releases balance to zero and an empty file still takes a token")
 
 print()
+print("product evidence: the statewide roll-up")
+import product_evidence as _pe
+_sens = [{"county": "a", "n": 300, "min_spearman": 0.95, "stable_pct": 97.0, "max_class_changed_pct": 2.0},
+         {"county": "b", "n": 100, "min_spearman": 0.82, "stable_pct": 80.0, "max_class_changed_pct": 12.0}]
+_clus = [{"county": "A", "n": 400, "I": 0.24, "p": 0.001, "I_alt": 0.2, "p_alt": 0.002, "deep_clusters": 53, "shallow_clusters": 4},
+         {"county": "B", "n": 50, "I": 0.01, "p": 0.4, "I_alt": 0.0, "p_alt": 0.6, "deep_clusters": 0, "shallow_clusters": 0},
+         {"county": "C", "n": 4, "note": "fewer than 10 targets — no inference"}]
+_sm = _pe.summarise(_sens, _clus)
+check(_sm["sensitivity"]["counties"] == 2 and _sm["sensitivity"]["worst_min_spearman"] == 0.82 and [x["county"] for x in _sm["sensitivity"]["fragile"]] == ["b"]
+      and _sm["clusters"]["counties"] == 2 and _sm["clusters"]["too_few"] == 1 and _sm["clusters"]["share_clustered_both_W"] == 0.5
+      and _sm["clusters"]["not_clustered"] == ["B"] and _sm["clusters"]["deep_clusters_total"] == 53,
+      "the roll-up names the fragile rankings and the unclustered counties and counts the deep-discount clusters")
+_pg = _pe.page(_sens, _clus, _sm)
+check("| worst Spearman anywhere | 0.820 |" in _pg and "| b | 100 | 0.820 |" in _pg and "no spatial structure" in _pg and "| A | 300 | 0.950 | 97.0% | 0.240 | 0.001 | 53 |" in _pg,
+      "and the page carries the tables per county")
+
+print()
 print("site memo: one parcel, every fact")
 import site_memo as _sm
 _mrec = {**_dc, "location.lat": 30.76, "location.lon": -98.58, "_owner": "JANE Q PUBLIC", "_legal": "ABS 123 SUR 4",

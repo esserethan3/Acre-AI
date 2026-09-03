@@ -3590,6 +3590,19 @@ check(_flat.value > _steep.value and any("3DEP" in d for d in _flat.drivers) and
       "the buildable term reads the DEM slope ahead of the SSURGO proxy, at higher confidence")
 
 print()
+print("permits: Census BPS per county")
+import growth_bulk as _gr
+_ent = {"units": {"2022": 263, "2023": 232, "2024": 226}}
+check(_gr.permits_per_1k(_ent, 50_000) == 4.5 and _gr.permits_per_1k({"units": {"2023": 100, "2024": None}}, 10_000) == 10.0
+      and _gr.permits_per_1k(None, 50_000) is None and _gr.permits_per_1k(_ent, None) is None,
+      "permits per 1,000 residents from the latest surveyed year; a county the survey does not cover is None, not zero")
+check("parcel.county_permits_per_1k" in _sl.SITE_FIELDS and "4.5 homes permitted per 1,000 people" in _sl.growth_line({"parcel.county_permits_per_1k": 4.5}),
+      "the permits field travels and the growth row says it")
+_pm = _gr.load_permits()
+check(_pm and _pm.get("48201", {}).get("units", {}).get("2024", 0) > 20000 and _pm.get("48201", {}).get("name") == "Harris County",
+      f"the permits layer is built: Harris permitted {_pm.get('48201', {}).get('units', {}).get('2024')} units in 2024")
+
+print()
 print("activity: lots within a mile")
 import activity_bulk as _ab
 _lon0, _lat0 = -98.6, 30.7

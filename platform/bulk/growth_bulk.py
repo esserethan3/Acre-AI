@@ -27,6 +27,11 @@ Written per parcel:
     parcel.growth_score           0-100: county growth (0-50) + tract job
                                   density (0-50); the same shape as
                                   census_growth_batch, now without geopandas
+    parcel.county_permits_per_1k  housing units permitted in the county in the
+                                  latest Building Permits Survey year per 1,000
+                                  residents (build_permits); absent where the
+                                  county has no permit-issuing place in the
+                                  survey — not covered, not zero
 
 What it is not: a forecast. PEP is an estimate series that the Bureau revises;
 LODES lags two to three years; and a tract is a Census convenience, not a
@@ -138,6 +143,30 @@ def acs_income(fips: str, key: str) -> dict:
     return out
 
 
+PERMITS = os.path.join(ROOT, "data", "facilities", "permits.json")
+
+
+def load_permits(path: str = PERMITS) -> dict:
+    """{fips: county entry} from build_permits, or {} when the layer is not built."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh).get("counties") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def permits_per_1k(entry: dict | None, pop: float | None) -> float | None:
+    """Units permitted in the latest surveyed year per 1,000 residents; None
+    where the county is not covered or the population is unknown."""
+    if not entry or not pop:
+        return None
+    units = entry.get("units") or {}
+    latest = max((yr for yr, v in units.items() if v is not None), default=None)
+    if latest is None:
+        return None
+    return round(units[latest] / pop * 1000.0, 1)
+
+
 def growth_score(county_growth_pct, jobs_per_sqmi) -> int:
     g = max(0.0, min(50.0, (county_growth_pct or 0.0) * 4.0))          # 12.5% over the period saturates
     j = 0.0
@@ -146,7 +175,7 @@ def growth_score(county_growth_pct, jobs_per_sqmi) -> int:
     return int(round(g + j))
 
 
-def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bool) -> dict:
+def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bool, permits: dict | None = None) -> dict:
     county = os.path.basename(path)[:-5]
     # FIPS from the PEP file's own county names (cad_local files use the same
     # spellings: DeWitt, La Salle, McMullen, El Paso).
@@ -163,6 +192,7 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
         except Exception:
             income = {}
     cty = pep.get(fips) or {}
+    per_1k = permits_per_1k((permits or {}).get(fips), cty.get("pop2024"))
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     # Every parcel's tract in one bulk tree query (polytree), not a ring walk
     # per parcel over the county's tracts.
@@ -179,6 +209,10 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
         rec.pop("parcel.county_pop_2024", None)
         if cty.get("pop2024"):
             rec["parcel.county_growth_5yr_pct"] = cty["growth_pct"]
+        if per_1k is not None:
+            rec["parcel.county_permits_per_1k"] = per_1k
+        else:
+            rec.pop("parcel.county_permits_per_1k", None)
         if hit is None:
             for k in ("parcel.tract_geoid", "parcel.tract_jobs", "parcel.tract_jobs_per_sqmi", "parcel.area_income"):
                 rec.pop(k, None)
@@ -202,7 +236,7 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
         rec["parcel.growth_score"] = growth_score(cty.get("growth_pct"), jps)
     if not dry:
         cadio.write(path, data, st)
-    return {"parcels": n, "joined": joined, "tracts": len(tr), "county": cty, "income": bool(income)}
+    return {"parcels": n, "joined": joined, "tracts": len(tr), "county": cty, "income": bool(income), "permits_per_1k": per_1k}
 
 
 def main() -> None:
@@ -216,6 +250,7 @@ def main() -> None:
     key = os.getenv("CENSUS_API_KEY")
     pep = _cached(a.cad_dir, ".pep_counties.json", pep_counties)
     jobs = _cached(a.cad_dir, ".lodes_tract_jobs.json", lodes_tract_jobs)
+    permits = load_permits()
     print(f"PEP: {len(pep)} counties; LODES: {len(jobs):,} tracts with jobs; ACS income: {'on' if key else 'off (no CENSUS_API_KEY)'}")
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
              sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
@@ -223,14 +258,14 @@ def main() -> None:
     for p in paths:
         t0 = time.time()
         try:
-            r = run(p, a.cad_dir, pep, jobs, key, a.dry_run)
+            r = run(p, a.cad_dir, pep, jobs, key, a.dry_run, permits)
         except SystemExit as e:
             print(f"{os.path.basename(p)[:-5]}: {e}"); continue
         except Exception as e:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
         c = r["county"]
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  tract-joined {r['joined']:9,d} of {r['tracts']} tracts  "
-              f"county {c.get('pop2024', 0):,} ({c.get('growth_pct')}% 2020-24)  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
+              f"county {c.get('pop2024', 0):,} ({c.get('growth_pct')}% 2020-24)  permits/1k {r['permits_per_1k']}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 
 if __name__ == "__main__":

@@ -266,6 +266,42 @@ def plain_mb(cpath: str) -> float:
     return mb * GZ_RATIO if cadio.is_gzipped(cpath) else mb
 
 
+DISK_WARN_GB, MEM_WARN_GB = 3.0, 2.0
+
+
+def resources() -> dict:
+    """Disk free under cad_local and memory available, in GB — the two numbers
+    that killed passes before anyone saw them coming (a full disk at 22:57,
+    the OOM killer at 8 GB)."""
+    st = os.statvfs(CAD)
+    disk = st.f_bavail * st.f_frsize / 1e9
+    mem = None
+    try:
+        with open("/proc/meminfo", encoding="utf-8") as fh:
+            for ln in fh:
+                if ln.startswith("MemAvailable:"):
+                    mem = int(ln.split()[1]) / 1e6
+                    break
+    except OSError:
+        pass
+    return {"disk_gb": disk, "mem_gb": mem,
+            "warn": (disk < DISK_WARN_GB) or (mem is not None and mem < MEM_WARN_GB)}
+
+
+def resources_line() -> str:
+    r = resources()
+    mem = f"{r['mem_gb']:.1f} GB memory available" if r["mem_gb"] is not None else "memory unknown"
+    return (f"disk {r['disk_gb']:.1f} GB free · {mem}"
+            + ("  !! LOW — a pass will die here; compress or free space" if r["warn"] else ""))
+
+
+def heartbeat(log, stop: threading.Event, every: float = 300.0) -> None:
+    """A resources line every few minutes while the workers run, so the log
+    shows the disk and the memory closing in before the killer arrives."""
+    while not stop.wait(every):
+        print(f"[{datetime.now().strftime('%H:%M')}] resources  {resources_line()}", file=log, flush=True)
+
+
 def is_big(cpath: str) -> bool:
     """Does this county file go through the memory gate?"""
     return plain_mb(cpath) > BIG_MB
@@ -282,7 +318,7 @@ def compress_county(county: str, log) -> None:
         print(f"[{datetime.now().strftime('%H:%M')}] {county:<14} {'compress':<9} FAILED  {e}", file=log, flush=True)
         return
     print(f"[{datetime.now().strftime('%H:%M')}] {county:<14} {'compress':<9} ok      {time.time()-t0:6.0f}s  "
-          f"{before/1e6:,.0f} MB -> {after/1e6:,.0f} MB", file=log, flush=True)
+          f"{before/1e6:,.0f} MB -> {after/1e6:,.0f} MB  ({resources_line()})", file=log, flush=True)
 
 
 def compress_done(passes: list[str], log) -> None:
@@ -418,6 +454,9 @@ def main() -> None:
                for _ in range(args.workers)]
     for t in threads:
         t.start()
+    hb = threading.Thread(target=heartbeat, args=(log, stop), daemon=True)
+    hb.start()
+    print(f"[{datetime.now().strftime('%H:%M')}] resources  {resources_line()}", file=log, flush=True)
     try:
         while any(t.is_alive() for t in threads):
             time.sleep(5)

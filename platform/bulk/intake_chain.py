@@ -115,7 +115,10 @@ _lock = threading.Lock()
 # 2,446 MB ran 8.3 GB resident in the roads pass, and two of that size beside
 # a third worker is more than the box's 16 GB — the OOM killer took Tarrant's
 # roads, wetlands and land cover in one minute under a two-slot rule. A county
-# bigger than the whole budget still runs, alone.
+# bigger than the whole budget still runs, and runs ALONE: every county, small
+# ones included, takes its plain megabytes from the gate, so while Bexar or
+# Dallas holds the whole budget nothing else starts — Bexar's soil pass was
+# OOM-killed at 7.6 GB resident with two small counties beside it.
 MEM_BUDGET_MB = 3000.0
 
 
@@ -125,7 +128,7 @@ class MemGate:
 
     def try_acquire(self, mb: float) -> bool:
         with self._lk:
-            need = min(mb, self.budget)
+            need = min(max(mb, 1.0), self.budget)
             if self.used and self.used + need > self.budget:
                 return False
             self.used += need
@@ -222,9 +225,10 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
             continue
         # NON-BLOCKING on the memory gate: the queue runs largest first, so a
         # blocking acquire here parks two of three workers behind Tarrant
-        # for its whole pass list. A big county whose turn is not yet goes
-        # to the back of the queue and the worker takes a small one instead.
-        if big and not _gate.try_acquire(mb):
+        # for its whole pass list. A county whose turn is not yet goes to
+        # the back of the queue and the worker tries the next one; while a
+        # giant holds the whole budget every worker waits, by design.
+        if not _gate.try_acquire(mb):
             q.put(county)
             q.task_done()
             time.sleep(5)
@@ -246,8 +250,7 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
             if not stop.is_set():
                 compress_county(county, log)
         finally:
-            if big:
-                _gate.release(mb)
+            _gate.release(mb)
             q.task_done()
 
 

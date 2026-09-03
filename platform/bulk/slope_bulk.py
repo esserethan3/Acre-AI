@@ -169,6 +169,28 @@ def window_stats(z, s, row: int, col: int, r: int) -> dict | None:
 
 
 def run(path: str, cad_dir: str, dry: bool = False, res: float = PX_M, tile_px: int = TILE_PX) -> dict:
+    """Stamp the county; when the service will not answer a tile at this
+    size (the gateway times out at about a minute, and a 2,700 px tile
+    took longer than that on a slow night while a 1,400 px one answered in
+    nine seconds), halve the tile and try again, down to a quarter."""
+    last = None
+    for tp in (tile_px, tile_px // 2, tile_px // 4):
+        try:
+            return _run(path, cad_dir, dry, res, tp, retries=3)
+        except SystemExit as e:
+            last = e
+            county = os.path.basename(path)[:-5]
+            for f in glob.glob(os.path.join(cad_dir, f".dem_{county}_*.tif")):
+                try:
+                    os.remove(f)
+                except OSError:
+                    pass
+            if "unreachable" not in str(e):
+                raise
+    raise SystemExit(str(last))
+
+
+def _run(path: str, cad_dir: str, dry: bool, res: float, tile_px: int, retries: int) -> dict:
     import numpy as np, pyproj, rasterio
     county = os.path.basename(path)[:-5]
     # Streamed, not loaded: the pass needs centroids and acreage, and a giant
@@ -201,7 +223,7 @@ def run(path: str, cad_dir: str, dry: bool = False, res: float = PX_M, tile_px: 
         def _get(ti):
             tif = os.path.join(cad_dir, f".dem_{county}_{ti}.tif")
             if not os.path.exists(tif):
-                fetch(None, tif, res=res, albers=plan[ti][1])
+                fetch(None, tif, res=res, albers=plan[ti][1], retries=retries)
         with ThreadPoolExecutor(max_workers=3) as ex:
             list(ex.map(_get, sorted(wanted)))
     for ti, (core, padded) in enumerate(plan):
@@ -210,7 +232,7 @@ def run(path: str, cad_dir: str, dry: bool = False, res: float = PX_M, tile_px: 
             continue
         tif = os.path.join(cad_dir, f".dem_{county}_{ti}.tif")
         if not os.path.exists(tif):
-            fetch(None, tif, res=res, albers=padded)
+            fetch(None, tif, res=res, albers=padded, retries=retries)
         with rasterio.open(tif) as ds:
             a = ds.read(1)
             tr = ds.transform

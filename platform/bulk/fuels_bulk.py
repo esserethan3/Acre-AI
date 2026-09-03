@@ -128,6 +128,26 @@ def composition(a, row: int, col: int, r: int) -> dict | None:
 
 
 def run(path: str, cad_dir: str, dry: bool = False, tile_px: int = TILE_PX) -> dict:
+    """Stamp the county; halve the tile size when the service will not
+    answer at this one (the same fallback the slope pass uses)."""
+    last = None
+    for tp in (tile_px, tile_px // 2, tile_px // 4):
+        try:
+            return _run(path, cad_dir, dry, tp, retries=3)
+        except SystemExit as e:
+            last = e
+            county = os.path.basename(path)[:-5]
+            for f in glob.glob(os.path.join(cad_dir, f".fbfm_{county}_*.tif")):
+                try:
+                    os.remove(f)
+                except OSError:
+                    pass
+            if "unreachable" not in str(e):
+                raise
+    raise SystemExit(str(last))
+
+
+def _run(path: str, cad_dir: str, dry: bool, tile_px: int, retries: int) -> dict:
     import numpy as np, pyproj, rasterio
     county = os.path.basename(path)[:-5]
     lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres"))   # streamed: giants stay under a gigabyte
@@ -150,7 +170,7 @@ def run(path: str, cad_dir: str, dry: bool = False, tile_px: int = TILE_PX) -> d
         def _get(ti):
             tif = os.path.join(cad_dir, f".fbfm_{county}_{ti}.tif")
             if not os.path.exists(tif):
-                fetch(None, tif, albers=plan[ti][1])
+                fetch(None, tif, albers=plan[ti][1], retries=retries)
         with ThreadPoolExecutor(max_workers=3) as ex:
             list(ex.map(_get, sorted(wanted)))
     stamped, groups, high, updates, shape, coded, total = 0, {}, 0, {}, None, 0, 0
@@ -160,7 +180,7 @@ def run(path: str, cad_dir: str, dry: bool = False, tile_px: int = TILE_PX) -> d
             continue
         tif = os.path.join(cad_dir, f".fbfm_{county}_{ti}.tif")
         if not os.path.exists(tif):
-            fetch(None, tif, albers=padded)
+            fetch(None, tif, albers=padded, retries=retries)
         with rasterio.open(tif) as ds:
             a = ds.read(1)
             tr = ds.transform

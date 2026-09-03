@@ -266,6 +266,10 @@ class CommodityLineIndex(LineIndex):
         return best, best_gas
 
 
+PIPE_FIELDS = ("parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity", "parcel.pipeline_diameter_in",
+               "parcel.pipeline_operator", "parcel.gas_pipeline_m", "parcel.gas_pipeline_commodity", "parcel.disposal_well_m")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county", required=True)
@@ -274,7 +278,9 @@ def main() -> None:
     args = ap.parse_args()
 
     path = os.path.join(args.cad_dir, f"{args.county}.json")
-    data, _stamp = cadio.read(path)
+    # Streamed, not loaded: centroids are all the pass reads, and a giant
+    # county loaded whole is eight gigabytes the box kills.
+    data, _stamp = cadio.read_lite(path, ("location.lon", "location.lat"))
     la = [r["location.lat"] for r in data.values()
           if isinstance(r, dict) and r.get("location.lat") is not None]
     lo = [r["location.lon"] for r in data.values()
@@ -351,7 +357,7 @@ def main() -> None:
         else:
             rec.pop("parcel.disposal_well_m", None)
 
-    cadio.write(path, data, _stamp)
+    cadio.stamp(path, data, _stamp, drop=PIPE_FIELDS)     # the light records carry the stamps
 
     def med(field):
         v = sorted(r[field] for r in data.values()

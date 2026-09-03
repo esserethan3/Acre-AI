@@ -108,7 +108,7 @@ def tiles(x0: float, y0: float, x1: float, y1: float, res: float, tile_px: int =
     return cores
 
 
-def fetch(bb: tuple, dest: str, retries: int = 5, res: float = PX_M, albers: tuple | None = None) -> str:
+def fetch(bb: tuple, dest: str, retries: int = 8, res: float = PX_M, albers: tuple | None = None) -> str:
     """A box of the DEM as a float32 GeoTIFF on disk (EPSG:5070, `res` metres):
     the county box in degrees, or a tile already in Albers metres."""
     x0, y0, x1, y1 = albers if albers else albers_box(bb)
@@ -135,7 +135,7 @@ def fetch(bb: tuple, dest: str, retries: int = 5, res: float = PX_M, albers: tup
             last = b[:160].decode("utf-8", "replace")
         except Exception as e:
             last = str(e)[:160]
-        time.sleep(min(60, 5 * 2 ** attempt))
+        time.sleep(min(120, 5 * 2 ** attempt))       # the service answers 500/504 in bursts of a few minutes; wait them out
     raise SystemExit(f"3DEP image service unreachable for the county box ({last}) — aborting rather than stamping nothing")
 
 

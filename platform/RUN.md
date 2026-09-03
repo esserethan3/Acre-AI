@@ -128,6 +128,7 @@ python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per c
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
 python3 platform/bulk/intake_chain.py --workers 3   # highway, roads, traffic, city/ETJ, designations, wetlands, land cover, zoning,
+                                                    # (--redo services: forget a pass ran and stamp it again everywhere)
                                                     # schools, TxDOT projects, growth, rail/airport,
                                                     # TCEQ environment, TWDB wells, grid,
                                                     # SSURGO soil, geology, RRC pipelines, NHD streams and ponds,

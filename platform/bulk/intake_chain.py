@@ -5,6 +5,7 @@ intake_chain — run every intake pass on every county, three counties at a time
     python3 platform/bulk/intake_chain.py --workers 3
     python3 platform/bulk/intake_chain.py --counties Wise,Llano --passes soil,flood
     python3 platform/bulk/intake_chain.py --mark highway --counties Anderson,Andrews
+    python3 platform/bulk/intake_chain.py --workers 3 --redo services      # forget 'ok' and run again, everywhere
     python3 platform/bulk/intake_chain.py --status
 
 PARTITIONED BY COUNTY, NOT BY PASS. The first statewide run chained the passes
@@ -283,6 +284,21 @@ def compress_done(passes: list[str], log) -> None:
             compress_county(c, log)
 
 
+def redo(ledger: dict, counties: list[str], passes: list[str]) -> int:
+    """Forget that these passes ran on these counties, so wanted() runs them
+    again: the way a pass whose code changed mid-run is re-stamped without
+    editing the ledger by hand. Returns the number of entries dropped."""
+    n = 0
+    for c in counties:
+        d = ledger.get(c)
+        if not d:
+            continue
+        for p in passes:
+            if p in d:
+                d.pop(p); n += 1
+    return n
+
+
 def status(passes: list[str]) -> None:
     try:
         _status(passes)
@@ -310,11 +326,15 @@ def main() -> None:
     ap.add_argument("--passes", default=",".join(ORDER))
     ap.add_argument("--counties", help="comma-separated; default every county on disk")
     ap.add_argument("--mark", metavar="PASS", help="record PASS as ok for --counties without running")
+    ap.add_argument("--redo", metavar="PASSES", help="drop these passes' ledger entries (all counties, or --counties) "
+                                                 "and run them again; implies --passes PASSES unless given")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--compress", action="store_true",
                     help="gzip in place every county whose passes are all ok, then exit")
     ap.add_argument("--log", default="-")
     args = ap.parse_args()
+    if args.redo and args.passes == ",".join(ORDER):
+        args.passes = args.redo
     passes = [p for p in ORDER if p in set(args.passes.split(","))]
     if args.status:
         status(passes)
@@ -331,6 +351,13 @@ def main() -> None:
         print(f"marked {args.mark} ok on {len([c for c in (args.counties or '').split(',') if c])} counties")
         return
     counties = counties_on_disk()
+    if args.redo:
+        with _lock:
+            ledger = _load(LEDGER)
+            n = redo(ledger, [c for c in (args.counties or "").split(",") if c] or counties,
+                     [p for p in args.redo.split(",") if p])
+            _save(LEDGER, ledger)
+        print(f"redo: dropped {n} ledger entries for {args.redo}", flush=True)
     if args.counties:
         want = set(args.counties.split(","))
         counties = [c for c in counties if c in want]

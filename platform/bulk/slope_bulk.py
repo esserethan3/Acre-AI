@@ -49,9 +49,9 @@ def radius_px(acres, res: float) -> int:
 SERVICE = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage"
 PX_M = 30.0
 MAX_PX = 8000               # the service's maxImageWidth/Height; a county box at 30 m is under 6,500
-TILE_PX = 3000              # the service answers a 3,000 px box in seconds and times out on a 6,000 px one
-                            # about one request in twelve (502/504 at the gateway); a county box is read in
-                            # tiles of this many pixels at every resolution
+TILE_PX = 1500              # the gateway in front of the service rejects a 2,700 px box outright on a slow
+                            # night (502 in four seconds) and answers a 1,400 px one in nine; a county box is
+                            # read in tiles of this many pixels at every resolution, halved again on failure
 FETCH_SLOTS = 2             # concurrent requests to the service across every worker on this box (a file lock)
 NODATA = -9999.0
 FIELDS = ("parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.dem_res_m")

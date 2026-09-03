@@ -122,6 +122,7 @@ python3 platform/bulk/build_quakes.py               # USGS earthquakes M2.5+ sin
 python3 platform/bulk/build_freight.py              # NHS intermodal rail and port terminals, Texas
 python3 platform/bulk/build_land_values.py          # USDA Texas land values, the ag floor the price card quotes
 python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
+python3 platform/bulk/ordinance_requests.py --list  # the blocked counties to write to (100+ leads); --csv, then fill addresses; --draft; --send (SMTP env, see the docstring)
 python3 platform/bulk/gate_table.py                 # regenerate platform/docs/gates.md after editing county_rules.yaml
 python3 personas.py                                 # the three buyers' fit on a demo record; exports carry the fits
 python3 platform/etl/industrial_sensitivity.py      # weight sensitivity of the industrial ranking (needs the exports)

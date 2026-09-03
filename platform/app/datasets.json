@@ -5,16 +5,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Atascosa County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 56.6,
-  "score_max": 57.8,
+  "count": 500,
+  "score_min": 69.8,
+  "score_max": 73.0,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 472
+    "reason": "yields no conforming lot",
+    "count": 12772
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 2191
+   },
+   {
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 1070
    }
   ],
   "attribution": [],
@@ -26,16 +34,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Bandera County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 51.6,
-  "score_max": 52.7,
+  "count": 500,
+  "score_min": 47.3,
+  "score_max": 60.8,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 72
+    "reason": "yields no conforming lot",
+    "count": 23631
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 2304
+   },
+   {
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 1081
    }
   ],
   "attribution": [],
@@ -48,15 +64,15 @@
   "kind": "bulk",
   "label": "Blanco County \u2014 Subdivide",
   "count": 500,
-  "score_min": 46.0,
-  "score_max": 50.9,
+  "score_min": 51.4,
+  "score_max": 67.4,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 7071
+    "count": 6983
    },
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
@@ -76,30 +92,28 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Burnet County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 62.1,
-  "score_max": 68.2,
+  "count": 500,
+  "score_min": 73.8,
+  "score_max": 75.6,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:FLOODPLAIN_DOMINANT",
-    "count": 3310
+    "reason": "yields no conforming lot",
+    "count": 24166
    },
    {
-    "reason": "gate:NO_ATTRIBUTE_DATA",
-    "count": 1018
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 3243
    },
    {
     "reason": "gate:PUBLICLY_OWNED",
-    "count": 750
+    "count": 710
    }
   ],
-  "attribution": [
-   "Parcel data \u00a9 <a href=\"https://regrid.com\" target=\"_blank\" rel=\"noopener\">Loveland Technologies / Regrid</a>"
-  ],
-  "redacted": true
+  "attribution": [],
+  "redacted": false
  },
  {
   "key": "comal_develop_and_sell_lots",
@@ -107,16 +121,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Comal County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 56.1,
-  "score_max": 56.4,
+  "count": 500,
+  "score_min": 75.1,
+  "score_max": 78.8,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 580
+    "reason": "yields no conforming lot",
+    "count": 66491
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 2576
+   },
+   {
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 1143
    }
   ],
   "attribution": [],
@@ -129,15 +151,15 @@
   "kind": "bulk",
   "label": "Gillespie County \u2014 Subdivide",
   "count": 500,
-  "score_min": 42.9,
-  "score_max": 53.2,
+  "score_min": 49.6,
+  "score_max": 71.1,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 10123
+    "count": 9957
    },
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
@@ -157,16 +179,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Guadalupe County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 58.2,
-  "score_max": 58.4,
+  "count": 500,
+  "score_min": 74.8,
+  "score_max": 77.0,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 963
+    "reason": "yields no conforming lot",
+    "count": 65537
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 6464
+   },
+   {
+    "reason": "gate:FLOODWAY_DOMINANT",
+    "count": 2854
    }
   ],
   "attribution": [],
@@ -178,20 +208,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Hays County \u2014 Subdivide",
-  "count": 0,
-  "score_min": null,
-  "score_max": null,
+  "count": 500,
+  "score_min": 72.6,
+  "score_max": 76.1,
   "geometry": "Point",
-  "provisional": true,
-  "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
+  "provisional": false,
+  "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:GCD_PERMIT_MORATORIUM",
-    "count": 115534
+    "reason": "yields no conforming lot",
+    "count": 82377
    },
    {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 2194
+    "reason": "gate:GCD_PERMIT_MORATORIUM",
+    "count": 21508
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 3595
    }
   ],
   "attribution": [],
@@ -204,23 +238,23 @@
   "kind": "bulk",
   "label": "Kendall County \u2014 Subdivide",
   "count": 500,
-  "score_min": 52.2,
-  "score_max": 62.4,
+  "score_min": 69.1,
+  "score_max": 73.3,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 23116
+    "count": 18905
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 1323
    },
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
     "count": 438
-   },
-   {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 184
    }
   ],
   "attribution": [],
@@ -233,8 +267,8 @@
   "kind": "bulk",
   "label": "Kenedy County \u2014 Subdivide",
   "count": 493,
-  "score_min": 40.6,
-  "score_max": 42.8,
+  "score_min": 38.9,
+  "score_max": 53.2,
   "geometry": "Point",
   "provisional": true,
   "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
@@ -258,8 +292,8 @@
   "kind": "bulk",
   "label": "Lampasas County \u2014 Subdivide",
   "count": 500,
-  "score_min": 48.8,
-  "score_max": 51.0,
+  "score_min": 60.4,
+  "score_max": 62.6,
   "geometry": "Point",
   "provisional": true,
   "note": "Bulk baseline: scored from stored attributes against statutory floors only \u2014 spec unverified, so bands are wide.",
@@ -271,6 +305,10 @@
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
     "count": 282
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 3
    }
   ],
   "attribution": [],
@@ -299,23 +337,23 @@
   "kind": "bulk",
   "label": "Llano County \u2014 Subdivide",
   "count": 500,
-  "score_min": 56.3,
-  "score_max": 58.4,
+  "score_min": 68.2,
+  "score_max": 70.0,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 25035
+    "count": 20420
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 2615
    },
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
     "count": 740
-   },
-   {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 186
    }
   ],
   "attribution": [],
@@ -327,16 +365,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Medina County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 48.9,
-  "score_max": 50.6,
+  "count": 500,
+  "score_min": 62.8,
+  "score_max": 66.8,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 306
+    "reason": "yields no conforming lot",
+    "count": 16878
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 3284
+   },
+   {
+    "reason": "gate:NO_ATTRIBUTE_DATA",
+    "count": 830
    }
   ],
   "attribution": [],
@@ -349,15 +395,15 @@
   "kind": "bulk",
   "label": "Real County \u2014 Subdivide",
   "count": 500,
-  "score_min": 41.2,
-  "score_max": 43.1,
+  "score_min": 45.6,
+  "score_max": 55.2,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 4508
+    "count": 3969
    },
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
@@ -378,23 +424,23 @@
   "kind": "bulk",
   "label": "Travis County \u2014 Subdivide",
   "count": 500,
-  "score_min": 54.9,
-  "score_max": 57.2,
+  "score_min": 73.6,
+  "score_max": 75.5,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
     "reason": "gate:TRAVIS_AQUIFER_LOT_FLOOR",
-    "count": 362731
+    "count": 359649
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 10737
    },
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
     "count": 6067
-   },
-   {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 5227
    }
   ],
   "attribution": [],
@@ -406,13 +452,21 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Williamson County \u2014 Subdivide",
-  "count": 400,
-  "score_min": 58.5,
-  "score_max": 59.0,
+  "count": 500,
+  "score_min": 70.5,
+  "score_max": 72.4,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
+   {
+    "reason": "yields no conforming lot",
+    "count": 239816
+   },
+   {
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 3158
+   },
    {
     "reason": "gate:PUBLICLY_OWNED",
     "count": 3010

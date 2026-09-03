@@ -1749,6 +1749,16 @@ _imp = [{"geometry": {"coordinates": [-98.0, 30.0]},
 check([r["apn"] for r in rows_of("T", _imp, 15)] == ["V"],
       "a lead TCAD found improved is off the call sheet — a house is not a land discount")
 check(_rw[0]["lat"] == 29.8 and _rw[0]["lon"] == -98.2, "coordinates unpack lat/lon")
+from digest_leads import point_of as _pt
+check(_pt({"type": "Point", "coordinates": [-97.5, 30.25]}) == (-97.5, 30.25),
+      "digest point_of returns a point's own coordinates")
+check(_pt({"type": "Polygon", "coordinates": [[[-97.0, 30.0], [-96.0, 30.0], [-96.0, 31.0], [-97.0, 31.0], [-97.0, 30.0]]]}) == (-96.5, 30.5),
+      "digest point_of gives a polygon its bounding-box centre — the energy and solar exports are outlines")
+check(_pt({"type": "MultiPolygon", "coordinates": [[[[-97.0, 30.0], [-96.0, 30.0], [-96.0, 31.0], [-97.0, 30.0]]]]}) == (-96.5, 30.5)
+      and _pt(None) == (None, None) and _pt({"type": "Point"}) == (None, None),
+      "digest point_of walks multipolygons and never raises on a missing geometry")
+_poly_feat = {"properties": {"apn": "P1", "vet": "CLEAR", "score": 60}, "geometry": {"type": "Polygon", "coordinates": [[[-97.0, 30.0], [-96.0, 30.0], [-96.0, 31.0], [-97.0, 30.0]]]}}
+check(rows_of("T", [_poly_feat], 5)[0]["lon"] == -96.5, "rows_of accepts an outline feature")
 from digest_leads import COLS as _DCOLS
 check("terrain" in _DCOLS and "flood" in _DCOLS and "access" in _DCOLS,
       "the CSV carries terrain, flood and access — the sheet a buyer sorts, "

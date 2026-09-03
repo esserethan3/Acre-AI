@@ -43,26 +43,35 @@
 Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
 
 <!-- coverage:start -->
-Intake ledger, 2026-09-02 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
+Intake ledger, 2026-09-03 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
 
 | pass | stamps | ok | failed | to run | |
 |---|---|---:|---:|---:|---|
-| `highway` | state highway / interstate distance | 248 | 0 | 5 |  |
-| `traffic` | TxDOT count station | 0 | 0 | 253 |  |
-| `city` | city limits / ETJ | 247 | 0 | 6 |  |
-| `designations` | Opportunity Zone, nonattainment, electric utility | 0 | 0 | 253 |  |
-| `zoning` | city zoning (where published) | 244 | 0 | 9 |  |
-| `schools` | school district + TEA rating | 244 | 0 | 9 |  |
-| `projects` | funded TxDOT project | 247 | 0 | 6 |  |
-| `growth` | county growth, tract jobs | 246 | 0 | 7 |  |
-| `facilities` | rail, airport, military | 245 | 0 | 8 |  |
-| `environment` | TCEQ registries | 244 | 0 | 9 |  |
-| `wells` | TWDB drillers' reports | 240 | 4 | 9 | failed: Bailey, McLennan, Travis, Yoakum |
-| `grid` | transmission and substations | 249 | 0 | 4 |  |
-| `soil` | SSURGO map unit, septic, slope | 244 | 0 | 9 |  |
-| `geology` | Geologic Atlas formation, lithology, faults | 0 | 0 | 253 |  |
-| `pipelines` | RRC pipelines, gas line, disposal wells | 109 | 0 | 144 |  |
-| `flood` | FEMA SFHA share | 211 | 34 | 8 | failed: Anderson, Baylor, Bee, Briscoe, Brooks, Calhoun… |
+| `highway` | state highway / interstate / freeway exit distance | 253 | 0 | 0 |  |
+| `roads` | nearest mapped public road | 253 | 0 | 0 |  |
+| `traffic` | TxDOT count station | 253 | 0 | 0 |  |
+| `city` | city limits / ETJ, nearest 50k+ city | 253 | 0 | 0 |  |
+| `designations` | Opportunity Zone, nonattainment, electric utility | 253 | 0 | 0 |  |
+| `wetlands` | NWI nearest vegetated wetland | 253 | 0 | 0 |  |
+| `landcover` | NLCD 2021 class mix | 253 | 0 | 0 |  |
+| `slope` | 3DEP elevation, slope, relief | 253 | 0 | 0 |  |
+| `fuels` | LANDFIRE fuel model, burnable share | 253 | 0 | 0 |  |
+| `zoning` | city zoning (where published) | 253 | 0 | 0 |  |
+| `schools` | school district + TEA rating | 253 | 0 | 0 |  |
+| `projects` | funded TxDOT project | 253 | 0 | 0 |  |
+| `growth` | county growth, tract jobs, permits per 1k | 253 | 0 | 0 |  |
+| `activity` | platted lots within a mile, tenure-guarded sales | 253 | 0 | 0 |  |
+| `facilities` | rail, airport, military | 253 | 0 | 0 |  |
+| `services` | hospital, fire station, school, cemetery, dam, wind, solar, quakes, freight terminals | 253 | 0 | 0 |  |
+| `environment` | TCEQ registries | 253 | 0 | 0 |  |
+| `wells` | TWDB drillers' reports | 253 | 0 | 0 |  |
+| `grid` | transmission and substations | 253 | 0 | 0 |  |
+| `soil` | SSURGO map unit, septic, slope, dwellings | 253 | 0 | 0 |  |
+| `geology` | Geologic Atlas formation, lithology, faults | 253 | 0 | 0 |  |
+| `pipelines` | RRC pipelines, gas line, disposal wells | 253 | 0 | 0 |  |
+| `streams` | NHD nearest reach, perennial water, pond or lake | 253 | 0 | 0 |  |
+| `flood` | FEMA SFHA share | 253 | 0 | 0 |  |
+| `floodzones` | NFHL floodway and 0.2% shares, NFIP claims, disasters | 253 | 0 | 0 |  |
 <!-- coverage:end -->
 
 ## 2. The eighteen categories
@@ -125,6 +134,8 @@ All twenty-two passes (the six above plus the nearest public road, the nearest s
 **Wildfire fuels (2026-09-03).** The hazard products (USFS Wildfire Hazard Potential, wildfirerisk.org) are not reachable from here, but the layer they are built on is: `fuels_bulk` pulls LANDFIRE's LF2024 Scott & Burgan fuel-model raster over each county box from the USGS image service (seconds a county) and stamps the dominant model, its family, the burnable share and the high-load share of a parcel-sized window at every centroid — what would burn, not whether it will; the wildfire row says so. Llano: 852 of 34,821 parcels sit on windows a quarter or more high-load fuel. LF2025 is a partial release with no data over the Hill Country, so the pass reads LF2024.
 
 **Priority counties (2026-09-03).** `platform/bulk/priority_counties.py` ranks the counties by people added 2020 → 2024 (Census PEP) and writes `docs/priority-counties.md`: for the top twenty with a parcel file, every intake pass's ledger status. Harris, Collin, Denton, Fort Bend, Montgomery, Tarrant, Bexar, Williamson, Travis and Kaufman lead; ground-truth verification — a parcel walked, a gate read against the county order, a comp pulled — starts there, not alphabetically.
+
+**Product evidence on the statewide exports (2026-09-03).** The two tests the audit added were run over every export on disk once the chain finished, and `platform/etl/product_evidence.py` writes the result to `docs/product-evidence.md` (rerun it after every `post_chain`). Industrial ranking: 252 counties, 75,591 ranked sites; with each of the six weights moved ±20% the median county's worst Spearman against its baseline ranking is 0.965, the worst anywhere 0.856 (Waller), and in the median county 92% of sites never change class. Ten counties fall under 0.90 — Waller, Leon, San Jacinto, Collin, Delta, Wharton, Foard, Dallas, Madison, Hidalgo; in those the order near the top of the list is partly a weight choice, and the page names them so a reader weighs the top ten there by hand. Value-lead discounts: 170 counties have ten or more targets (84 have fewer and get no inference), 82,236 targets; median Moran's I of the value ratio 0.133, 76% of counties clustered under both k-nearest weightings at p < 0.05 and only 2% under one weighting alone, 3,507 targets in deep-discount clusters statewide. A quarter of counties show no structure under either weighting (Anderson, Bailey, Blanco, Burleson, Fayette, Goliad, Hamilton…); there a deep discount is a parcel fact rather than an assessment neighbourhood, and the digest's cluster column is blank for them by design.
 
 **GeoAI module audit (2026-09-02).** The 18 GeoAI skills were run over the pipeline as a routed audit; what changed: the polygon tree repairs an invalid ring with `make_valid` and counts what it repaired or dropped (a bow-tie city limit used to be skipped in silence); the parcels table gains a GIN index over the site document so containment queries on it are index scans; the industrial composite has a one-at-a-time weight sensitivity (`industrial_sensitivity.py`: ±20% per weight, Spearman against the baseline, share of parcels changing a fixed class, the stable set) because a suitability ranking without one is an opinion with a legend; the value-screen discounts have a spatial-dependence test (`lead_clusters.py`: Moran's I with 999 permutations under two k-nearest weights, Getis-Ord Gi* hot and cold spots FDR-corrected) — Llano's 473 targets give I = 0.24, p = 0.001, with 53 targets in deep-discount clusters, which is the assessment practice showing and is why the digest counts clusters; every distance the engine speaks is straight-line by declaration (network costs are a later stage); the map paints a parcel without a value neutral grey with its own legend entry instead of the ramp's low end; and the library versions the run used are pinned in requirements.txt. Three more specialists left their mark: geostatistics — `well_depth_surface.py` interpolates the drillers' reports to each target (inverse-distance over the 16 nearest supply wells on log depth) and earns it by leave-one-out cross-validation against the geometric-mean baseline (Llano: RMSE 84 ft against 108 ft, power 1, no target beyond support), saying that IDW has no error model and kriging is the step up; ML experiment standards — `docs/calibration-protocol.md` fixes the spatial block split, the leakage list and the baseline before any sale price arrives; change detection — the built-cover lead note now says the image year and that one year cannot tell a stale roll from a new house. Remote sensing, Earth Engine, deep learning, LiDAR, trajectories and ArcGIS have no stage in this pipeline (no imagery, point clouds, tracks or Esri projects are consumed) and were not routed. Slope stays what it was — 3DEP elevations sampled at points inside the parcel, rise over run in metres, percent in the name — and SSURGO's map-unit slope is the declared proxy elsewhere.
 

@@ -188,7 +188,9 @@ def habitat(hits: list) -> str | None:
 
 
 def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded: the pass reads centroids only, and Bexar loaded
+    # whole is eight gigabytes — its designations pass died there, alone.
+    data, st = cadio.read_lite(path, ("location.lon", "location.lat"))
     layers = set(ov.layer_names())
     idx = idx if idx is not None else {}
     for layer in (LAYER, AIR, ELECTRIC, PROTECTED, GCD, AQUIFERS, EDWARDS, PGMA, LCRA, HABITAT):
@@ -258,7 +260,7 @@ def run(path: str, ov: Overlays, dry: bool = False, idx: dict | None = None) -> 
                 rec["parcel.electric_utility_type"] = kind
             served += u != "NONE"
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=FIELDS)      # the light records carry the stamps; every record loses the old ones first
     return {"parcels": n, "opportunity_zone": inside, "rural": rural,
             "nonattainment": air if AIR in layers else None,
             "electric": served if ELECTRIC in layers else None,

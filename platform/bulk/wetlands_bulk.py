@@ -107,7 +107,9 @@ class WetlandIndex:
 
 
 def run(path: str, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
@@ -138,10 +140,14 @@ def run(path: str, dry: bool = False) -> dict:
         elif d <= 100:
             close += 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     vals.sort()
     return {"parcels": len(recs), "polygons": len(geoms), "within_1km": len(vals), "inside": inside,
             "within_100m": close, "median_m": vals[len(vals) // 2] if vals else None}
+
+
+_OWN_FIELDS = ('parcel.wetland_acres', 'parcel.wetland_checked_m', 'parcel.wetland_code', 'parcel.wetland_m', 'parcel.wetland_type', 'parcel.wetlands_500m')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.wetland_acres', 'parcel.wetland_checked_m', 'parcel.wetland_code', 'parcel.wetland_m', 'parcel.wetland_type', 'parcel.wetlands_500m')
 
 
 def main() -> None:

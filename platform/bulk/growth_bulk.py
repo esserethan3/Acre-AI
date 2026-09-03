@@ -182,7 +182,9 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
     fips = next((f for f, v in pep.items() if v.get("name", "").lower() == county.lower()), None)
     if not fips:
         raise SystemExit(f"no PEP county named {county}")
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     tr = _cached(cad_dir, f".tracts_{county}.json", lambda: tracts(fips))
     tr = [(g, geom, tuple(bb), a) for g, geom, bb, a in tr]
     income = {}
@@ -235,8 +237,12 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
             rec.pop("parcel.area_income", None)
         rec["parcel.growth_score"] = growth_score(cty.get("growth_pct"), jps)
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": n, "joined": joined, "tracts": len(tr), "county": cty, "income": bool(income), "permits_per_1k": per_1k}
+
+
+_OWN_FIELDS = ('parcel.area_income', 'parcel.county_growth_5yr_pct', 'parcel.county_permits_per_1k', 'parcel.county_pop_2024', 'parcel.growth_score', 'parcel.tract_geoid', 'parcel.tract_jobs', 'parcel.tract_jobs_per_sqmi')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.area_income', 'parcel.county_growth_5yr_pct', 'parcel.county_permits_per_1k', 'parcel.county_pop_2024', 'parcel.growth_score', 'parcel.tract_geoid', 'parcel.tract_jobs', 'parcel.tract_jobs_per_sqmi')
 
 
 def main() -> None:

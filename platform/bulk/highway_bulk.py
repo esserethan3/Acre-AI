@@ -201,7 +201,9 @@ def exit_label(props: dict) -> str:
 
 def run(path: str, cad_dir: str, exits: list | None = None, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     cache = os.path.join(cad_dir, f".highways_{county}.json")
     if os.path.exists(cache):
         with open(cache) as fh:
@@ -261,12 +263,16 @@ def run(path: str, cad_dir: str, exits: list | None = None, dry: bool = False) -
         else:
             rec["parcel.interstate_m"] = round(hit_ih[0], 1)
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     vals.sort()
     med = vals[len(vals) // 2] if vals else None
     ix_vals.sort()
     return {"parcels": n, "measured": len(vals), "far": far, "segments": len(segs), "ih_segments": len(ih), "median_m": med,
             "exits": n_ix, "exit_median_m": ix_vals[len(ix_vals) // 2] if ix_vals else None}
+
+
+_OWN_FIELDS = ('parcel.highway_class', 'parcel.highway_m', 'parcel.highway_name', 'parcel.interchange', 'parcel.interchange_m', 'parcel.interstate_m')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.highway_class', 'parcel.highway_m', 'parcel.highway_name', 'parcel.interchange', 'parcel.interchange_m', 'parcel.interstate_m')
 
 
 def main() -> None:

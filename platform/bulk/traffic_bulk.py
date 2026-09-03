@@ -45,7 +45,9 @@ def growth_pct(now, before) -> float | None:
 
 
 def run(path: str, stations: list, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
@@ -80,10 +82,14 @@ def run(path: str, stations: list, dry: bool = False) -> dict:
         hit += 1
         vals.append(float(p["AADT"]))
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     vals.sort()
     return {"parcels": n, "stationed": hit, "stations": len(near),
             "median_aadt": vals[len(vals) // 2] if vals else None}
+
+
+_OWN_FIELDS = ('parcel.aadt', 'parcel.aadt_5yr_pct', 'parcel.aadt_checked_m', 'parcel.aadt_m', 'parcel.aadt_road', 'parcel.aadt_year')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.aadt', 'parcel.aadt_5yr_pct', 'parcel.aadt_checked_m', 'parcel.aadt_m', 'parcel.aadt_road', 'parcel.aadt_year')
 
 
 def main() -> None:

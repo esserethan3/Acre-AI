@@ -159,7 +159,9 @@ def pull(bb: tuple) -> list:
 
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     cache = os.path.join(cad_dir, f".streams_{county}.json")
     c = None
     if os.path.exists(cache):
@@ -230,11 +232,15 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         if wacres:
             rec["parcel.waterbody_acres"] = wacres
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     vals.sort()
     return {"parcels": len(recs), "segments": len(segs), "perennial_segments": len(per), "measured": len(vals),
             "far": far, "within_100m": near, "perennial_nearest": perennial, "waterbodies": len(wbs),
             "ponded": ponded, "in_water": wet, "median_m": vals[len(vals) // 2] if vals else None}
+
+
+_OWN_FIELDS = ('parcel.perennial_m', 'parcel.perennial_name', 'parcel.stream_checked_m', 'parcel.stream_kind', 'parcel.stream_m', 'parcel.stream_name', 'parcel.waterbody_acres', 'parcel.waterbody_kind', 'parcel.waterbody_m', 'parcel.waterbody_name')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.perennial_m', 'parcel.perennial_name', 'parcel.stream_checked_m', 'parcel.stream_kind', 'parcel.stream_m', 'parcel.stream_name', 'parcel.waterbody_acres', 'parcel.waterbody_kind', 'parcel.waterbody_m', 'parcel.waterbody_name')
 
 
 def main() -> None:

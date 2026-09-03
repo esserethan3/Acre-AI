@@ -104,7 +104,9 @@ def load_projects(cad_dir: str) -> list:
 
 
 def run(path: str, projs: list, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         return {"parcels": 0, "near": 0}
@@ -135,8 +137,12 @@ def run(path: str, projs: list, dry: bool = False) -> dict:
         rec.pop("parcel.txdot_project_phase", None)
         near += 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": len(recs), "near": near, "segments": len(segs)}
+
+
+_OWN_FIELDS = ('parcel.txdot_project', 'parcel.txdot_project_m', 'parcel.txdot_project_phase')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.txdot_project', 'parcel.txdot_project_m', 'parcel.txdot_project_phase')
 
 
 def main() -> None:

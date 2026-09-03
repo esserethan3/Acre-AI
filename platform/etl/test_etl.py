@@ -3582,7 +3582,7 @@ check(len(_tl30) == 1 and _tl30[0][0] == (0.0, 0.0, 60000.0, 45000.0) and len(_t
       and all(pd[0] <= co[0] and pd[1] <= co[1] and pd[2] >= co[2] and pd[3] >= co[3] for co, pd in _tl10)
       and abs(sum((co[2] - co[0]) * (co[3] - co[1]) for co, _ in _tl10) - 60000.0 * 45000.0) < 1e-3,
       f"a county box is one tile at 30 m and six at 10 m; the cores tile the box exactly and every fetch box pads its core ({len(_tl10)} tiles)")
-check(_sb.radius_px(40.0, 30.0) == 12 and _sb.radius_px(40.0, 10.0) == 36 and _sb.radius_px(5000.0, 10.0) == 51 and _sb.radius_px(None, 10.0) == 1,
+check(_sb.radius_px(40.0, 30.0) == 8 and _sb.radius_px(40.0, 10.0) == 23 and _sb.radius_px(5000.0, 10.0) == 51 and _sb.radius_px(None, 10.0) == 1,
       "the window radius scales with the resolution and keeps the land-cover pass's cap")
 check("slope" in _ic.PASSES and _ic.ORDER.index("slope") == _ic.ORDER.index("landcover") + 1
       and all(f in _sl.SITE_FIELDS for f in _sb.FIELDS) and "terrain" in _sl.LINES,

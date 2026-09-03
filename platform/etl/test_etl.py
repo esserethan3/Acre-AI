@@ -3482,6 +3482,14 @@ check(_fl is None or ("Pasture" in _fl and _fl["Pasture"][1] > 1000), "the USDA 
 check(_pc.load_market("Nowhere") == {}, "no market file, no market facts — nothing invented")
 
 print()
+print("road tiles")
+_rb3 = _mod("roads_bulk")
+_tl = _rb3.tiles((-97.05, 32.5, -96.5, 33.05))
+check(len(_tl) == 9 and all(t[2] - t[0] <= 0.25 + 1e-9 and t[3] - t[1] <= 0.25 + 1e-9 for t in _tl)
+      and abs(min(t[0] for t in _tl) + 97.05) < 1e-9 and abs(max(t[2] for t in _tl) + 96.5) < 1e-9 and len(_rb3.tiles((-98.7, 30.7, -98.6, 30.8))) == 1,
+      "a county box is cut into tiles no wider than a quarter degree that cover it exactly; a small box stays whole")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

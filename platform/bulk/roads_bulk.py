@@ -21,7 +21,7 @@ out. (access_bulk measured the same thing for a few counties' value leads from
 the 2023 snapshot; this is the statewide pass on the current layer.)
 """
 from __future__ import annotations
-import argparse, glob, json, os, sys, time
+import argparse, glob, json, math, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -67,32 +67,52 @@ def road_name(hsys: str | None, hwy: str | None, street: str | None) -> str:
     return pretty_street(street) or ROAD_SYS.get(str(hsys or ""), "road")
 
 
-def pull(bb: tuple) -> list:
-    """[(HSYS, name, path), ...] for every public road segment touching the box."""
+TILE_DEG = 0.25             # a county box is pulled in tiles this wide: the service sorts every
+                            # matching segment before paging, and Dallas's whole box times out at page one
+
+
+def tiles(bb: tuple, size: float = TILE_DEG) -> list:
+    """The county box cut into tiles no wider than size, in degrees."""
     xmin, ymin, xmax, ymax = bb
-    out, offset = [], 0
-    while True:
-        d = _get({"geometry": f"{xmin},{ymin},{xmax},{ymax}",
-                  "geometryType": "esriGeometryEnvelope", "inSR": "4326",
-                  "spatialRel": "esriSpatialRelIntersects", "where": "1=1",
-                  "outFields": "OBJECTID,HSYS,HWY,STE_NAM", "orderByFields": "OBJECTID",
-                  "returnGeometry": "true", "outSR": "4326",
-                  "maxAllowableOffset": "0.0002", "geometryPrecision": "6",
-                  "resultOffset": offset, "resultRecordCount": PAGE, "f": "json"})
-        feats = (d or {}).get("features")
-        if feats is None:
-            raise SystemExit(f"TxDOT roadway inventory unreachable at offset {offset} — "
-                             f"aborting rather than measuring against half a network")
-        for f in feats:
-            a = f.get("attributes") or {}
-            hsys = str(a.get("HSYS") or "")
-            name = road_name(hsys, a.get("HWY"), a.get("STE_NAM"))
-            for path in (f.get("geometry") or {}).get("paths", []):
-                if len(path) >= 2:
-                    out.append((hsys, name, path))
-        if len(feats) < PAGE and not d.get("exceededTransferLimit"):
-            return out
-        offset += len(feats)
+    nx = max(1, math.ceil((xmax - xmin) / size)); ny = max(1, math.ceil((ymax - ymin) / size))
+    dx, dy = (xmax - xmin) / nx, (ymax - ymin) / ny
+    return [(xmin + i * dx, ymin + j * dy, xmin + (i + 1) * dx, ymin + (j + 1) * dy) for i in range(nx) for j in range(ny)]
+
+
+def pull(bb: tuple) -> list:
+    """[(HSYS, name, path), ...] for every public road segment touching the box,
+    pulled tile by tile and de-duplicated by OBJECTID (a segment crossing a
+    tile edge is returned by both tiles)."""
+    out, seen = [], set()
+    for xmin, ymin, xmax, ymax in tiles(bb):
+        offset = 0
+        while True:
+            d = _get({"geometry": f"{xmin:.5f},{ymin:.5f},{xmax:.5f},{ymax:.5f}",
+                      "geometryType": "esriGeometryEnvelope", "inSR": "4326",
+                      "spatialRel": "esriSpatialRelIntersects", "where": "1=1",
+                      "outFields": "OBJECTID,HSYS,HWY,STE_NAM", "orderByFields": "OBJECTID",
+                      "returnGeometry": "true", "outSR": "4326",
+                      "maxAllowableOffset": "0.0002", "geometryPrecision": "6",
+                      "resultOffset": offset, "resultRecordCount": PAGE, "f": "json"})
+            feats = (d or {}).get("features")
+            if feats is None:
+                raise SystemExit(f"TxDOT roadway inventory unreachable at offset {offset} of tile "
+                                 f"{xmin:.2f},{ymin:.2f} — aborting rather than measuring against half a network")
+            for f in feats:
+                a = f.get("attributes") or {}
+                oid = a.get("OBJECTID")
+                if oid in seen:
+                    continue
+                seen.add(oid)
+                hsys = str(a.get("HSYS") or "")
+                name = road_name(hsys, a.get("HWY"), a.get("STE_NAM"))
+                for path in (f.get("geometry") or {}).get("paths", []):
+                    if len(path) >= 2:
+                        out.append((hsys, name, path))
+            if len(feats) < PAGE and not d.get("exceededTransferLimit"):
+                break
+            offset += len(feats)
+    return out
 
 
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:

@@ -508,6 +508,8 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["services"] = LINES["services"](site)
         props["soil"] = LINES["soil"](site)
         props["landcover"] = LINES["landcover"](site)
+        if not props.get("terrain"):
+            props["terrain"] = LINES["terrain"](site)
         props["geology"] = LINES["geology"](site)
         props["floodzones"] = LINES["floodzones"](site)
         props["wetlands"] = LINES["wetlands"](site)

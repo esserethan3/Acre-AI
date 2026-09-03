@@ -132,6 +132,30 @@ def services_line(r: dict) -> str | None:
     return " · ".join(bits) + " — USGS structures points, straight-line miles, not drive time"
 
 
+def terrain_line(r: dict) -> str | None:
+    """Ground under the centroid (slope_bulk): elevation, the mean and the
+    90th-percentile slope over a parcel-sized window of the 3DEP 30 m DEM,
+    and its relief. A sampled-inside-the-parcel slope (terrain_bulk --slope)
+    is quoted first when it exists."""
+    dem, p90 = _num(r.get("parcel.dem_slope_pct")), _num(r.get("parcel.dem_slope_p90_pct"))
+    elev, relief = _num(r.get("parcel.elev_m")), _num(r.get("parcel.relief_m"))
+    sampled = _num(r.get("parcel.avg_slope_pct"))
+    if dem is None and sampled is None:
+        return None
+    bits = []
+    if sampled is not None:
+        bits.append(f"{sampled:g}% slope sampled inside the parcel")
+    if dem is not None:
+        grade = ("pad-ready" if dem <= 2 else "workable" if dem <= 5 else "terracing" if dem <= 8
+                 else "steep — earthwork dominates")
+        bits.append(f"mean slope {dem:g}% ({grade})" + (f", 90th pct {p90:g}%" if p90 is not None else ""))
+    if elev is not None:
+        bits.append(f"{elev:,.0f} m elevation")
+    if relief is not None:
+        bits.append(f"{relief:g} m relief across the window")
+    return " · ".join(bits) + " — 3DEP 30 m at the centroid, not a survey"
+
+
 def landcover_line(r: dict) -> str | None:
     """What is on the land (landcover_bulk): the NLCD 2021 class mix over a
     parcel-sized window at the centroid — pixels, not a boundary or a visit."""
@@ -713,6 +737,7 @@ SITE_FIELDS = (
     "parcel.wetland_checked_m", "parcel.wetland_m", "parcel.wetland_type", "parcel.wetland_code",
     "parcel.wetland_acres", "parcel.wetlands_500m",
     "parcel.landcover", "parcel.landcover_mix", "parcel.developed_pct", "parcel.tree_pct",
+    "parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.avg_slope_pct",
     "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
     "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",
     "parcel.dam", "parcel.dam_m", "parcel.dam_hazard", "parcel.dam_storage_af",
@@ -770,6 +795,7 @@ LINES = {
     "tax": tax_line,
     "soil": soil_line,
     "landcover": landcover_line,
+    "terrain": terrain_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
     "wetlands": wetlands_line,

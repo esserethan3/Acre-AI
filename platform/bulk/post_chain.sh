@@ -18,18 +18,20 @@
 set -u
 cd "$(dirname "$0")/../.."
 BULK=platform/bulk; ETL=platform/etl
+# Every pass streams its county now, so a worker costs under a gigabyte; four is a safe default on 16 GB.
+WORKERS=${WORKERS:-4}
 tests=1; [ "${1:-}" = "--no-tests" ] && tests=0
 
 echo "== 1. run what the ledger lacks — retries and the passes added since the chain started"
 date -u +%H:%M
 python3 $BULK/intake_chain.py --status | head -20
-python3 $BULK/intake_chain.py --workers 3
+python3 $BULK/intake_chain.py --workers "$WORKERS"
 # One more round for the outages: FEMA and TWDB drop for minutes at a time,
 # and a pass that failed on a 504 an hour ago usually passes now. Once — a
 # service that is down for the day stays FAILED in the ledger, on purpose.
 if python3 $BULK/intake_chain.py --status | grep -q "FAILED"; then
   echo "   failed passes remain — second round in 10 minutes"; sleep 600
-  python3 $BULK/intake_chain.py --workers 3
+  python3 $BULK/intake_chain.py --workers "$WORKERS"
 fi
 date -u +%H:%M
 
@@ -54,7 +56,7 @@ if stale:
     json.dump(led, open(L + ".tmp", "w"), indent=1, sort_keys=True); os.replace(L + ".tmp", L)
 print(f"   re-queued soil on {len(stale)} counties: {', '.join(stale[:10])}{'...' if len(stale) > 10 else ''}")
 EOF
-python3 $BULK/intake_chain.py --workers 3 --passes soil
+python3 $BULK/intake_chain.py --workers "$WORKERS" --passes soil
 
 echo "== 2b. passes whose code changed while the chain was running"
 # The ledger cannot tell a county stamped before a pass was improved from
@@ -64,7 +66,7 @@ echo "== 2b. passes whose code changed while the chain was running"
 # disk, so a re-run is the index and the stamp, not the pull:
 #     REDO=services,designations bash platform/bulk/post_chain.sh
 if [ -n "${REDO:-}" ]; then
-  python3 $BULK/intake_chain.py --workers 3 --redo "$REDO"
+  python3 $BULK/intake_chain.py --workers "$WORKERS" --redo "$REDO"
 else
   echo "   REDO is empty — nothing re-queued"
 fi

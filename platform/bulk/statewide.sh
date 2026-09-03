@@ -11,6 +11,6 @@
 # there before anything is exported.
 set -u
 cd "$(dirname "$0")/../.."
-python3 platform/bulk/intake_chain.py --workers "${WORKERS:-3}"
+python3 platform/bulk/intake_chain.py --workers "${WORKERS:-4}"
 echo "== chain driver exited $(date -u +%H:%M) — post_chain"
 bash platform/bulk/post_chain.sh

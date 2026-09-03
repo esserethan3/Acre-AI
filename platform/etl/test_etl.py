@@ -3580,8 +3580,9 @@ check("slope" in _ic.PASSES and _ic.ORDER.index("slope") == _ic.ORDER.index("lan
       and all(f in _sl.SITE_FIELDS for f in _sb.FIELDS) and "terrain" in _sl.LINES,
       "the slope pass is in the chain after land cover, its fields travel, the terrain line is registered")
 _tl = _sl.terrain_line({"parcel.dem_slope_pct": 3.2, "parcel.dem_slope_p90_pct": 7.8, "parcel.elev_m": 312.4, "parcel.relief_m": 14.0})
-check(_tl.startswith("mean slope 3.2% (workable), 90th pct 7.8% · 312 m elevation · 14 m relief") and "not a survey" in _tl
-      and _sl.terrain_line({}) is None, f"the terrain row reads the DEM window and says what it is ({_tl})")
+check(_tl.startswith("mean slope 3.2% (workable), 90th pct 7.8% · 312 m elevation · 14 m relief") and "3DEP 30 m" in _tl and "not a survey" in _tl
+      and "3DEP 10 m" in _sl.terrain_line({"parcel.dem_slope_pct": 3.2, "parcel.dem_res_m": 10})
+      and _sl.terrain_line({}) is None, f"the terrain row reads the DEM window, names its resolution and says what it is ({_tl})")
 import industrialscore as _is2
 _flat = _is2.score_buildable({"parcel.dem_slope_pct": 1.4, "parcel.sfha_fraction": 0.0})
 _steep = _is2.score_buildable({"parcel.dem_slope_pct": 11.0, "parcel.sfha_fraction": 0.0})

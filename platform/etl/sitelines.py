@@ -153,7 +153,8 @@ def terrain_line(r: dict) -> str | None:
         bits.append(f"{elev:,.0f} m elevation")
     if relief is not None:
         bits.append(f"{relief:g} m relief across the window")
-    return " · ".join(bits) + " — 3DEP 30 m at the centroid, not a survey"
+    res = _num(r.get("parcel.dem_res_m")) or 30
+    return " · ".join(bits) + f" — 3DEP {res:g} m at the centroid, not a survey"
 
 
 def wildfire_line(r: dict) -> str | None:
@@ -758,7 +759,7 @@ SITE_FIELDS = (
     "parcel.wetland_checked_m", "parcel.wetland_m", "parcel.wetland_type", "parcel.wetland_code",
     "parcel.wetland_acres", "parcel.wetlands_500m",
     "parcel.landcover", "parcel.landcover_mix", "parcel.developed_pct", "parcel.tree_pct",
-    "parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.avg_slope_pct",
+    "parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.dem_res_m", "parcel.avg_slope_pct",
     "parcel.fuel_model", "parcel.fuel_group", "parcel.burnable_pct", "parcel.high_fuel_pct",
     "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
     "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",

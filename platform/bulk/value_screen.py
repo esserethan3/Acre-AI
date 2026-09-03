@@ -137,12 +137,18 @@ def _overlays():
     return _OV
 
 
+SCREEN_FIELDS = ("_legal", "_mkt_value", "_owner", "_year_built", "location.lat", "location.lon",
+                 "ownership.owner_out_of_state", "ownership.tenure_years", "parcel.gross_acres",
+                 "parcel.land_value", "parcel.sfha_fraction", "parcel.water_ccn")
+
+
 def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                   ratio_max: float = 0.55, area_pct_min: float = 0.70) -> dict:
     path = os.path.join(ROOT, "cad_local", f"{county}.json")
-    if True:                                    # county files may be gzipped at rest — cadio sniffs
-        data = {k: v for k, v in cadio.load(path).items()
-                if isinstance(v, dict) and not k.startswith("_")}
+    # Streamed, not loaded (cadio.read_lite): the screen reads a dozen fields
+    # of every parcel, and a giant county loaded whole is eight gigabytes.
+    data = {k: v for k, v in cadio.read_lite(path, SCREEN_FIELDS)[0].items()
+            if isinstance(v, dict) and not k.startswith("_")}
     enr_path = os.path.join(ROOT, "cad_local", f"{county}.enrichment.json")
     enrich = {}
     if os.path.exists(enr_path):

@@ -91,7 +91,10 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         return None
     with open(src, encoding="utf-8") as fh:
         screen = json.load(fh)
-    cad = cadio.load(os.path.join(ROOT, "cad_local", f"{county}.json"))   # plain or gzipped at rest
+    # Only the screen's targets are vetted, so only their records are kept:
+    # the county streams past (cadio.iter_records) instead of loading whole.
+    wanted = {t["apn"] for t in screen.get("targets", []) if t.get("apn")}
+    cad = {apn: rec for apn, rec in cadio.iter_records(os.path.join(ROOT, "cad_local", f"{county}.json")) if apn in wanted}
     cty = next((c for c in spec["counties"] if c["name"] == county), None)
     if cty is None:
         return None

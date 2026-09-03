@@ -3646,6 +3646,7 @@ check(_rs["disk_gb"] > 0 and (_rs["mem_gb"] is None or _rs["mem_gb"] > 0) and "G
 _ic.DISK_WARN_GB = 10 ** 6
 check(_ic.resources()["warn"] and "LOW" in _ic.resources_line(), "and shouts when either is under the line")
 _ic.DISK_WARN_GB = 3.0
+check(_ic.disk_fits(1.0) and not _ic.disk_fits(10 ** 9), "a county is admitted only when twice its plain size plus a margin is free on the disk")
 
 print()
 print("driver: orphaned temp files are swept")

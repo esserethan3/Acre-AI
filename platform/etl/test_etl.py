@@ -3613,6 +3613,21 @@ try:
     _cadio.stamp(_cp, {}, (0, 0)); check(False, "a stale stamp is refused")
 except _cadio.Clobbered:
     check(True, "a stale stamp is refused — nothing overwritten")
+_tricky = {f"B{i}": {"s": "brace } in string , : {", "q": '}{,:"' + '"}', "u": "café — 字", "n": {"a": [1, {"b": None}]}} for i in range(400)}
+_tricky["odd"] = 5; _tricky["empty"] = {}
+_tp = _os3.path.join(_sd, "U.json"); _cadio.write(_tp, _tricky)
+_ref = _json_mod.load(open(_tp)) if "_json_mod" in dir() else __import__("json").load(open(_tp))
+_chunk0, _bad = _cadio._CHUNK, []
+for _c in (7, 50, 333, 1 << 20):
+    _cadio._CHUNK = _c
+    if dict(_cadio.iter_records(_tp)) != _ref:
+        _bad.append(_c)
+_cadio._CHUNK = 11
+_cadio.stamp(_tp, {"B5": {"new": 1}}, _cadio.stamp_of(_tp), drop=("s",))
+_cadio._CHUNK = _chunk0
+_b2 = __import__("json").load(open(_tp))
+check(not _bad and _b2["B5"]["new"] == 1 and "s" not in _b2["B6"] and _b2["odd"] == 5 and _b2["empty"] == {} and _b2["B7"]["q"] == _ref["B7"]["q"],
+      f"records that straddle a chunk boundary, with braces and quotes inside strings, parse and stamp whole (chunks failing: {_bad})")
 
 print()
 print("memory gate: a giant runs alone")

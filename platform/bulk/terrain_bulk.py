@@ -547,7 +547,15 @@ def main():
         ap.error("pick --flood, --slope, or both")
 
     cad = os.path.abspath(os.path.join(args.cad_dir, f"{args.county}.json"))
-    data, _stamp = cadio.read(cad)
+    # Streamed, not loaded: the pass reads centroids, rings, acreage and its
+    # own two fields; a giant county loaded whole is eight gigabytes. Only
+    # the mode's own field is dropped first, so a flood run never erases the
+    # slope a shortlist run sampled, and untouched records keep their values.
+    if args.slope or args.shortlist:
+        data, _stamp = cadio.read(cad)          # the shortlist scores whole records; it is a hand-run mode on one county
+    else:
+        data, _stamp = cadio.read_lite(cad, ("location.lon", "location.lat", "rings", "parcel.gross_acres",
+                                             "parcel.avg_slope_pct", "parcel.sfha_fraction"))
     parcels = sum(1 for r in data.values() if isinstance(r, dict))
 
     if args.flood:
@@ -654,7 +662,7 @@ def main():
     if args.dry_run:
         print("\ndry run — county file not written")
         return
-    cadio.write(cad, data, _stamp)
+    cadio.stamp(cad, data, _stamp, drop=(("parcel.sfha_fraction",) if args.flood else ()) + (("parcel.avg_slope_pct",) if args.slope else ()))
     print(f"\nwrote {cad}")
 
 

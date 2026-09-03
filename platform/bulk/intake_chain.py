@@ -72,13 +72,14 @@ CAD = os.path.join(ROOT, "cad_local")
 LEDGER = os.path.join(CAD, ".intake_done.json")
 GRID_LEDGER = os.path.join(CAD, ".grid_play.json")
 BIG_MB = 250.0
-GZ_RATIO = 12.0             # plain bytes per gzipped byte, from the counties compressed so far
+GZ_RATIO = 17.0             # plain bytes per gzipped byte: Dallas 2,920 MB -> 175 MB, Bexar 3,153 -> 192; 12 let Dallas share the budget and soil was OOM-killed at 8.9 GB
 
 PASSES = {
     "highway": ["highway_bulk.py", "--county"],
     "city": ["city_bulk.py", "--county"],
     "projects": ["projects_bulk.py", "--county"],
     "growth": ["growth_bulk.py", "--county"],
+    "activity": ["activity_bulk.py", "--county"],
     "grid": ["grid_bulk.py", "--county"],
     "soil": ["soil_bulk.py", "--county"],
     "flood": ["terrain_bulk.py", "--flood", "--county"],
@@ -98,7 +99,7 @@ PASSES = {
     "landcover": ["landcover_bulk.py", "--county"],
     "services": ["services_bulk.py", "--county"],
 }
-ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "zoning", "schools", "projects", "growth", "facilities", "services",
+ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "zoning", "schools", "projects", "growth", "activity", "facilities", "services",
          "environment", "wells", "grid", "soil", "geology", "pipelines", "streams", "flood", "floodzones"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

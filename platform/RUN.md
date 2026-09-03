@@ -123,6 +123,7 @@ python3 platform/bulk/build_freight.py              # NHS intermodal rail and po
 python3 platform/bulk/build_land_values.py          # USDA Texas land values, the ag floor the price card quotes
 python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
 python3 platform/bulk/gate_table.py                 # regenerate platform/docs/gates.md after editing county_rules.yaml
+python3 personas.py                                 # the three buyers' fit on a demo record; exports carry the fits
 python3 platform/etl/industrial_sensitivity.py      # weight sensitivity of the industrial ranking (needs the exports)
 python3 platform/etl/lead_clusters.py --county X    # Moran's I and Gi* on a county's value-screen discounts
 python3 platform/etl/well_depth_surface.py --county X  # IDW well depth at the targets with leave-one-out CV

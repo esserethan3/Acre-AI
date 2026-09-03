@@ -163,6 +163,7 @@ _LEAD = {
     "terrain": "21% slope — steep (earthwork)",
     "flood": "42% in FEMA floodplain",
     "access": "2.9 km to nearest mapped road — access unverified",
+    "buyers": "residential developer fit 71/100 on 88% of the criteria · unmeasured: school district rating, nearby subdivision activity",
     "price": "acquisition $27,204 (appraisal roll) · comparable implied $96,000 · spread +$68,796 (+253%) — evidence: roll only; "
              "the appraisal roll only — Texas is a non-disclosure state, no sale price is public; a licensed comps feed is what "
              "turns this into a bid figure",
@@ -307,6 +308,8 @@ _INDUSTRIAL_LEAD = {
     "rail": "BNSF main line (WICHITA FALLS) 0.6 mi — a spur is a switch agreement, not a distance",
     "zoning": "Chico zoning I-1 — Light Industrial (industrial) — the ordinance governs; the class is a reading aid",
     "confidence": "56% — scored on 4 of 6: freight, power, utilities, cost",
+    "buyers": "data-center developer: not a fit — 100+ acres · residential developer fit 64/100 on 90% of the criteria · "
+              "unmeasured: nearby subdivision activity · industrial developer fit 88/100 on 100% of the criteria",
     "price": "acquisition $1.13M (appraisal roll) — evidence: roll only; the appraisal roll only — Texas is a non-disclosure "
              "state, no sale price is public; a licensed comps feed is what turns this into a bid figure",
     "flags": "NOT measured: rail, hosting capacity, utility capacity at the fence, zoning",

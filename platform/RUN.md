@@ -127,6 +127,8 @@ python3 platform/etl/well_depth_surface.py --county X  # IDW well depth at the t
 python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per census tract, Texas
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
+bash platform/bulk/statewide.sh                     # the chain and then post_chain, as one resumable command
+#   or the two halves by hand:
 python3 platform/bulk/intake_chain.py --workers 3   # highway, roads, traffic, city/ETJ, designations, wetlands, land cover, zoning,
                                                     # (--redo services: forget a pass ran and stamp it again everywhere)
                                                     # schools, TxDOT projects, growth, rail/airport,

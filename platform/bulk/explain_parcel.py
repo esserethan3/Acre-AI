@@ -43,8 +43,9 @@ def _load(county: str, suffix: str) -> dict:
 
 def explain(county: str, apn: str) -> list[str]:
     """The report as lines. Pure given the on-disk state; unit-tested shape."""
-    cad = _load(county, ".json")
-    rec = cad.get(apn)
+    # One record from a county that streams past, not eight gigabytes of Bexar loaded whole.
+    cp = os.path.join(ROOT, "cad_local", f"{county}.json")
+    rec = next((r for a, r in cadio.iter_records(cp) if a == apn), None) if os.path.exists(cp) else None
     out = [f"{county} · APN {apn}", "=" * (len(county) + len(apn) + 9)]
     if rec is None:
         return out + ["", "NOT IN THE COUNTY FILE. Either the APN is wrong, or this",

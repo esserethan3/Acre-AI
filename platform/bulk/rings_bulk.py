@@ -135,7 +135,9 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
     if not os.path.exists(path):
         print(f"  {county}: no cad_local file — nothing to merge into")
         return (0, 0)
-    data, stamp = cadio.read(path)
+    # Streamed: the want test reads three fields, and the boundaries are
+    # stamped onto the file as it streams past a second time.
+    data, stamp = cadio.read_lite(path, ("parcel.gross_acres", "rings", "parcel.nearest_well_m"))
     want = {a for a, r in data.items()
             if isinstance(r, dict) and (force_all or wants_rings(r))}
     if not want:
@@ -193,9 +195,7 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
                 if h not in marks:
                     marks.add(h)
                     bucket.append(ring)
-        for apn, rg in by_apn.items():
-            data[apn]["rings"] = rg
-        cadio.write(path, data, stamp)
+        cadio.stamp(path, {apn: {"rings": rg} for apn, rg in by_apn.items()}, stamp)
         return (len(want), len(by_apn))
     finally:
         # The zip is the bulk of the disk cost and is re-downloadable; the

@@ -1,6 +1,6 @@
 # Terrain at ten metres — the priority counties
 
-The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback) over the counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The table lists every county the 10 m run has stamped so far; the numbers are the two runs' own summaries: the median of every parcel's mean slope over its parcel-sized window, and the count of parcels whose mean slope exceeds 8% and 15% grade.
+The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback; `terrain10.sh` drives a batch) over the counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The table lists every county the 10 m run has stamped so far — the first sixty in full, and the fourth batch of twenty as it lands; the numbers are the two runs' own summaries: the median of every parcel's mean slope over its parcel-sized window, and the count of parcels whose mean slope exceeds 8% and 15% grade.
 
 | county | parcels | median slope 30 m | 10 m | over 8% grade 30 m | 10 m | over 15% grade 30 m | 10 m |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -52,12 +52,41 @@ The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was r
 | Taylor | 67,750 | 0.8% | 1.3% | 819 | 1,457 | 223 | 443 |
 | Henderson | 86,755 | 3.0% | 3.6% | 2,721 | 9,268 | 72 | 412 |
 | Medina | 40,524 | 2.2% | 2.5% | 3,892 | 4,778 | 1,168 | 1,863 |
+| Ector | 75,704 | 0.7% | 1.0% | 0 | 71 | 0 | 5 |
+| Grimes | 26,787 | 2.2% | 2.8% | 53 | 376 | 0 | 1 |
+| Polk | 57,394 | 2.9% | 3.5% | 2,962 | 7,434 | 196 | 1,029 |
+| Wood | 42,240 | 3.2% | 3.9% | 2,201 | 5,166 | 34 | 274 |
+| Navarro | 44,985 | 1.7% | 2.1% | 220 | 884 | 2 | 24 |
+| Atascosa | 34,637 | 1.8% | 2.1% | 31 | 96 | 1 | 3 |
+| Coryell | 31,473 | 3.4% | 3.9% | 2,701 | 3,784 | 495 | 799 |
+| Upshur | 28,485 | 4.3% | 5.2% | 1,867 | 4,797 | 72 | 274 |
+| Hill | 38,620 | 2.4% | 2.8% | 1,351 | 2,303 | 206 | 452 |
+| Fannin | 27,500 | 1.8% | 2.2% | 62 | 343 | 3 | 10 |
+| San Patricio | 37,762 | 0.4% | 1.1% | 83 | 319 | 0 | 38 |
+| Cherokee | 44,449 | 4.0% | 4.7% | 4,218 | 8,085 | 286 | 845 |
 | Harrison | 47,187 | 3.5% | 4.3% | 1,527 | 4,710 | 56 | 218 |
+| Cooke | 27,602 | 2.6% | 2.7% | 1,319 | 2,231 | 164 | 437 |
+| Burleson | 20,699 | 2.4% | 2.8% | 99 | 570 | 0 | 6 |
+| Austin | 21,608 | 1.7% | 2.3% | 43 | 201 | 0 | 10 |
+| Gregg | 57,739 | 3.3% | 4.0% | 1,335 | 5,362 | 7 | 235 |
+| Hardin | 36,553 | 0.8% | 1.4% | 27 | 147 | 1 | 3 |
+| Washington | 22,374 | 3.6% | 4.3% | 98 | 598 | 0 | 1 |
+| Hopkins | 24,312 | 1.8% | 2.4% | 6 | 85 | 0 | 1 |
+| Blanco | 13,552 | 4.9% | 5.5% | 2,678 | 3,637 | 401 | 861 |
+| Montague | 22,454 | 3.6% | 4.1% | 1,972 | 3,416 | 210 | 532 |
+| Llano | 34,821 | 3.8% | 4.8% | 4,597 | 7,473 | 737 | 1,470 |
+| Bandera | 32,743 | 5.6% | 6.4% | 11,044 | 13,198 | 4,644 | 6,290 |
+| Lampasas | 15,126 | 4.0% | 4.5% | 1,055 | 1,732 | 208 | 270 |
+| San Jacinto | 34,736 | 2.5% | 3.2% | 3,310 | 6,088 | 133 | 796 |
+| Palo Pinto | 33,321 | 3.0% | 3.4% | 5,897 | 6,864 | 1,952 | 2,735 |
+| Erath | 24,029 | 2.7% | 3.2% | 1,519 | 2,239 | 196 | 420 |
+| Aransas | 24,961 | 0.5% | 1.4% | 3 | 56 | 0 | 1 |
+| Angelina | 54,180 | 2.4% | 3.0% | 495 | 1,545 | 5 | 49 |
 
-counties with both: parcels 8,510,264  over 8%: 30 m 239,353 → 10 m 427,951 (×1.8)  over 15%: 43,708 → 85,548 (×2.0)
+counties with both: parcels 9,501,110  over 8%: 30 m 290,599 → 10 m 517,051 (×1.8)  over 15%: 53,661 → 103,419 (×1.9)
 
 Reading it: the medians barely move, the tails do. Horn's method over a 30 m cell averages a small lot's grade with its neighbours', so a lot on a creek bank or a cut slope reads flat; at 10 m the same lot keeps its own relief. Statewide the pass is a screen, and in these counties it is close to a survey-grade first look — still "not a survey", still the centroid window, now at the resolution 3DEP's lidar-derived tiles actually carry. The buildable ladder's confidence, the terrain row and the vet all name the resolution they read from `parcel.dem_res_m` rather than assuming 30 m.
 
-Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles), 3 h 41 min for the second twenty, and the third twenty ran 3 h 09 min but its last thirteen (Medina through Cherokee) met a refused connection after a container restart and stamped nothing — `slope_bulk` says so and exits, which is right, but the batch driver read that as success; those thirteen are re-running and land here when done. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
+Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles), 3 h 41 min for the second twenty, 3 h 09 min for the third — whose last thirteen met a refused connection after a container restart and stamped nothing, which the batch driver read as success; `slope_bulk` now exits non-zero for an unstamped county, and the thirteen were re-run over 6 h 41 min on a slow evening gateway alongside the fourth batch. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
 
 Generated from the run logs of 2026-09-03 by the scratchpad's `compare_res.py`; regenerate after the next 10 m run.

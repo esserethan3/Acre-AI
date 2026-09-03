@@ -3590,6 +3590,16 @@ check(_flat.value > _steep.value and any("3DEP" in d for d in _flat.drivers) and
       "the buildable term reads the DEM slope ahead of the SSURGO proxy, at higher confidence")
 
 print()
+print("memory gate: a giant runs alone")
+_mg = _ic.MemGate(3000.0)
+check(_mg.try_acquire(3200.0) and not _mg.try_acquire(50.0) and not _mg.try_acquire(700.0), "while a county past the whole budget holds the gate, nothing else starts — not even a small one")
+_mg.release(3200.0)
+check(_mg.try_acquire(700.0) and _mg.try_acquire(50.0) and _mg.try_acquire(2200.0) and not _mg.try_acquire(100.0),
+      "under the budget, counties share it by their plain megabytes")
+_mg.release(700.0); _mg.release(50.0); _mg.release(2200.0)
+check(_mg.used == 0.0 and _mg.try_acquire(0.0), "releases balance to zero and an empty file still takes a token")
+
+print()
 print("site memo: one parcel, every fact")
 import site_memo as _sm
 _mrec = {**_dc, "location.lat": 30.76, "location.lon": -98.58, "_owner": "JANE Q PUBLIC", "_legal": "ABS 123 SUR 4",

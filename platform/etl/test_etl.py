@@ -3495,7 +3495,8 @@ import personas as _ps
 _dc = {"parcel.gross_acres": 630.0, "parcel.land_value": 7_182_000.0, "parcel.grid_hv_m": 640.0, "parcel.substation_m": 2600.0,
        "parcel.water_ccn": "CITY OF X", "parcel.sewer_ccn": "NONE", "parcel.highway_m": 1770.0, "parcel.interchange_m": 4200.0,
        "parcel.sfha_fraction": 0.032, "parcel.in_city": "NONE", "parcel.etj_of": "NONE", "parcel.city_50k_m": 20 * _ps.MI,
-       "parcel.growth_score": 78.0, "parcel.school_score": 85.0, "parcel.nearest_road_m": 30.0, "parcel.town_5k_m": 6 * _ps.MI, "parcel.rail_m": 900.0}
+       "parcel.growth_score": 78.0, "parcel.school_score": 85.0, "parcel.nearest_road_m": 30.0, "parcel.town_5k_m": 6 * _ps.MI, "parcel.rail_m": 900.0,
+       "parcel.dem_slope_pct": 1.2}
 _f = _ps.fits(_dc)
 check(_f["data_center"]["fit"] is not None and _f["data_center"]["fit"] >= 85 and "fiber route within reach" in _f["data_center"]["unmeasured"]
       and _f["data_center"]["fit"] <= 90.0, f"the brief's 630-acre site fits a data-center developer ({_f['data_center']['fit']}) with fiber unmeasured and the fit capped for it")
@@ -3513,6 +3514,33 @@ _busy = _ps.fit("residential", {**_dc, "parcel.lots_1mi": 400})
 _raw = _ps.fit("residential", {**_dc, "parcel.lots_1mi": 0})
 check(_busy["fit"] > _raw["fit"] and any("platted lots" in x for x in _raw["penalties"]) and not _ps.PERSONAS["residential"]["unmeasured"],
       "platted lots within a mile are measured for the residential buyer now, and raw land pays for their absence")
+
+print()
+print("slope: 3DEP DEM under every parcel")
+import slope_bulk as _sb
+import numpy as _np
+_plane = _np.fromfunction(lambda i, j: 100.0 + 3.0 * j, (9, 9))        # rises 3 m per 30 m cell to the east: 10%
+_s, _z = _sb.horn_slope_pct(_plane.astype("float32"), 30.0)
+check(abs(float(_s[4, 4]) - 10.0) < 1e-6 and _np.isnan(_s[0, 0]), f"Horn's slope on a 10% plane is 10%, and an edge cell with no neighbour is NaN ({float(_s[4, 4]):.3f})")
+_hole = _plane.copy(); _hole[4, 4] = _sb.NODATA
+_s2, _z2 = _sb.horn_slope_pct(_hole.astype("float32"), 30.0)
+check(_np.isnan(_s2[4, 4]) and _np.isnan(_z2[4, 4]) and _sb.window_stats(_z2, _s2, 4, 4, 1) is None
+      and _sb.window_stats(_z2, _s2, 1, 1, 1)["slope"] == 10.0,
+      "nodata is a hole, never an elevation: no stamp at the hole, the plane's slope beside it")
+_w = _sb.window_stats(_z, _s, 4, 4, 2)
+check(_w == {"elev": 112.0, "slope": 10.0, "p90": 10.0, "relief": 12.0}, f"window stats: centroid elevation, mean and p90 slope, relief ({_w})")
+check("slope" in _ic.PASSES and _ic.ORDER.index("slope") == _ic.ORDER.index("landcover") + 1
+      and all(f in _sl.SITE_FIELDS for f in _sb.FIELDS) and "terrain" in _sl.LINES,
+      "the slope pass is in the chain after land cover, its fields travel, the terrain line is registered")
+_tl = _sl.terrain_line({"parcel.dem_slope_pct": 3.2, "parcel.dem_slope_p90_pct": 7.8, "parcel.elev_m": 312.4, "parcel.relief_m": 14.0})
+check(_tl.startswith("mean slope 3.2% (workable), 90th pct 7.8% · 312 m elevation · 14 m relief") and "not a survey" in _tl
+      and _sl.terrain_line({}) is None, f"the terrain row reads the DEM window and says what it is ({_tl})")
+import industrialscore as _is2
+_flat = _is2.score_buildable({"parcel.dem_slope_pct": 1.4, "parcel.sfha_fraction": 0.0})
+_steep = _is2.score_buildable({"parcel.dem_slope_pct": 11.0, "parcel.sfha_fraction": 0.0})
+_proxy = _is2.score_buildable({"parcel.soil_slope_pct": 1.4, "parcel.sfha_fraction": 0.0})
+check(_flat.value > _steep.value and any("3DEP" in d for d in _flat.drivers) and _flat.confidence > _proxy.confidence,
+      "the buildable term reads the DEM slope ahead of the SSURGO proxy, at higher confidence")
 
 print()
 print("activity: lots within a mile")

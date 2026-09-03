@@ -97,9 +97,10 @@ PASSES = {
     "streams": ["streams_bulk.py", "--county"],
     "wetlands": ["wetlands_bulk.py", "--county"],
     "landcover": ["landcover_bulk.py", "--county"],
+    "slope": ["slope_bulk.py", "--county"],
     "services": ["services_bulk.py", "--county"],
 }
-ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "zoning", "schools", "projects", "growth", "activity", "facilities", "services",
+ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "slope", "zoning", "schools", "projects", "growth", "activity", "facilities", "services",
          "environment", "wells", "grid", "soil", "geology", "pipelines", "streams", "flood", "floodzones"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

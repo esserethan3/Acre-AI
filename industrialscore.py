@@ -350,16 +350,23 @@ def score_buildable(rec: dict) -> SubScore:
     # has not sampled the parcel: statewide, free, and the resolution of a
     # soil survey polygon rather than the tract. Used at lower confidence.
     soil_slope = _num(rec.get("parcel.soil_slope_pct"))
+    # slope_bulk: the 3DEP 30 m DEM's mean slope over a parcel-sized window at
+    # the centroid — statewide, the ground itself rather than a soil polygon,
+    # but a smoothed surface around a point rather than a survey of the tract.
+    dem_slope = _num(rec.get("parcel.dem_slope_pct"))
     lith = rec.get("parcel.lithology_class")
     if (sfha is None and slope is None and hyd is None and depth is None and soil_slope is None
-            and lith is None):
+            and dem_slope is None and lith is None):
         return SubScore("buildable", None,
                         penalties=["no terrain, flood, soil or geology pass here"],
                         confidence=0.4)
     drivers, pens = [], []
     s, conf = 55.0, 1.0
     proxy = ""
-    if slope is None and soil_slope is not None:
+    if slope is None and dem_slope is not None:
+        slope, proxy = dem_slope, " (3DEP 30 m at the centroid, not a survey)"
+        conf = attenuate(conf, 0.95)
+    elif slope is None and soil_slope is not None:
         slope, proxy = soil_slope, " (SSURGO map-unit slope, not a survey)"
         conf = attenuate(conf, 0.85)
     if sfha is not None:
@@ -788,6 +795,9 @@ def card(rec: dict, sc: dict | None = None) -> dict:
         "wetlands": wetland_row(rec),
         "land_cover": (f"{rec['parcel.landcover_mix']} — NLCD 2021 at the centroid" if rec.get("parcel.landcover_mix")
                        else "unmeasured — land cover pass not run here"),
+        "terrain": (f"mean slope {rec['parcel.dem_slope_pct']:g}%, 90th pct {rec.get('parcel.dem_slope_p90_pct', 0):g}%, "
+                    f"relief {rec.get('parcel.relief_m', 0):g} m — 3DEP 30 m at the centroid"
+                    if rec.get("parcel.dem_slope_pct") is not None else "unmeasured — slope pass not run here"),
         "flood_risk": flood_risk(rec),
         "rail": rail_row,
         "environment": env_row,

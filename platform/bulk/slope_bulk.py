@@ -49,10 +49,39 @@ def radius_px(acres, res: float) -> int:
 SERVICE = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage"
 PX_M = 30.0
 MAX_PX = 8000               # the service's maxImageWidth/Height; a county box at 30 m is under 6,500
-TILE_PX = 6000              # at 10 m a county box is up to 18,000 px: it is read in tiles of this many
+TILE_PX = 3000              # the service answers a 3,000 px box in seconds and times out on a 6,000 px one
+                            # about one request in twelve (502/504 at the gateway); a county box is read in
+                            # tiles of this many pixels at every resolution
+FETCH_SLOTS = 2             # concurrent requests to the service across every worker on this box (a file lock)
 NODATA = -9999.0
 FIELDS = ("parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.dem_res_m")
 _CA = "/root/.ccr/ca-bundle.crt"
+
+
+class _slot:
+    """One of FETCH_SLOTS file locks under cad_local, so four workers do not
+    put four county-sized requests on the service at once — that is when
+    the gateway starts answering 504."""
+    def __init__(self, d: str):
+        self.d, self.fh = d, None
+
+    def __enter__(self):
+        import fcntl
+        while True:
+            for i in range(FETCH_SLOTS):
+                fh = open(os.path.join(self.d, f".3dep-slot-{i}.lock"), "w")
+                try:
+                    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    self.fh = fh
+                    return self
+                except OSError:
+                    fh.close()
+            time.sleep(1.0)
+
+    def __exit__(self, *exc):
+        import fcntl
+        if self.fh:
+            fcntl.flock(self.fh, fcntl.LOCK_UN); self.fh.close()
 
 
 def albers_box(bb: tuple) -> tuple:
@@ -93,8 +122,9 @@ def fetch(bb: tuple, dest: str, retries: int = 5, res: float = PX_M, albers: tup
     last = ""
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(SERVICE + "?" + q, headers={"User-Agent": "Mozilla/5.0 (acre-slope)"}),
-                                        timeout=600, context=ctx) as r:
+            with _slot(os.path.dirname(dest)), urllib.request.urlopen(
+                    urllib.request.Request(SERVICE + "?" + q, headers={"User-Agent": "Mozilla/5.0 (acre-slope)"}),
+                    timeout=300, context=ctx) as r:
                 b = r.read()
             if b[:4] in (b"II*\x00", b"MM\x00*"):
                 tmp = dest + ".part"

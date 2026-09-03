@@ -294,6 +294,31 @@ def compress_done(passes: list[str], log) -> None:
             compress_county(c, log)
 
 
+def sweep_temps(cad_dir: str = CAD) -> tuple[int, int]:
+    """Delete cadio temp files no process holds open. A pass killed mid-write
+    (the OOM killer, a container restart) leaves its .cadio-*.tmp behind —
+    seven gigabytes of them had gathered under cad_local — and nothing else
+    ever removes them. Returns (files removed, megabytes freed)."""
+    import glob as _glob
+    open_targets = set()
+    for fd in _glob.glob("/proc/[0-9]*/fd/*"):
+        try:
+            open_targets.add(os.path.realpath(fd))
+        except OSError:
+            continue
+    n = mb = 0
+    for t in _glob.glob(os.path.join(cad_dir, ".cadio-*.tmp")):
+        if os.path.realpath(t) in open_targets:
+            continue
+        try:
+            mb += os.path.getsize(t) / 1e6
+            os.unlink(t)
+            n += 1
+        except OSError:
+            continue
+    return n, int(mb)
+
+
 def redo(ledger: dict, counties: list[str], passes: list[str]) -> int:
     """Forget that these passes ran on these counties, so wanted() runs them
     again: the way a pass whose code changed mid-run is re-stamped without
@@ -343,6 +368,9 @@ def main() -> None:
                     help="gzip in place every county whose passes are all ok, then exit")
     ap.add_argument("--log", default="-")
     args = ap.parse_args()
+    swept, swept_mb = sweep_temps()
+    if swept:
+        print(f"  swept {swept} orphaned cadio temp file(s), {swept_mb:,} MB")
     if args.redo and args.passes == ",".join(ORDER):
         args.passes = args.redo
     passes = [p for p in ORDER if p in set(args.passes.split(","))]

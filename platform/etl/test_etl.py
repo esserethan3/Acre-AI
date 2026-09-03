@@ -3630,6 +3630,14 @@ check(not _bad and _b2["B5"]["new"] == 1 and "s" not in _b2["B6"] and _b2["odd"]
       f"records that straddle a chunk boundary, with braces and quotes inside strings, parse and stamp whole (chunks failing: {_bad})")
 
 print()
+print("driver: orphaned temp files are swept")
+_td = _tf.mkdtemp()
+_orph = _os3.path.join(_td, ".cadio-orphan.tmp"); open(_orph, "w").write("x" * 100)
+_live = _os3.path.join(_td, ".cadio-live.tmp"); _lfh = open(_live, "w"); _lfh.write("y")
+_sw = _ic.sweep_temps(_td); _lfh.close()
+check(_sw[0] == 1 and not _os3.path.exists(_orph) and _os3.path.exists(_live), "a temp no process holds open is removed; one still being written is kept")
+
+print()
 print("memory gate: a giant runs alone")
 _mg = _ic.MemGate(3000.0)
 check(_mg.try_acquire(3200.0) and not _mg.try_acquire(50.0) and not _mg.try_acquire(700.0), "while a county past the whole budget holds the gate, nothing else starts — not even a small one")

@@ -102,13 +102,15 @@ def window_stats(z, s, row: int, col: int, r: int) -> dict | None:
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     import numpy as np, pyproj, rasterio
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
-    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    # Streamed, not loaded: the pass needs centroids and acreage, and a giant
+    # county loaded whole is eight gigabytes the box does not have.
+    lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres"))
+    recs = [(apn, r) for apn, r in lite.items() if r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
     tif = os.path.join(cad_dir, f".dem_{county}.tif")
     if not os.path.exists(tif):
-        fetch(county_bbox(data), tif)
+        fetch(county_bbox(lite), tif)
     with rasterio.open(tif) as ds:
         a = ds.read(1)
         tr = ds.transform
@@ -120,24 +122,20 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     s, z = horn_slope_pct(a, res)
     del a
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
-    xs, ys = to_alb.transform(np.array([r["location.lon"] for r in recs], dtype=float),
-                              np.array([r["location.lat"] for r in recs], dtype=float))
+    xs, ys = to_alb.transform(np.array([r["location.lon"] for _, r in recs], dtype=float),
+                              np.array([r["location.lat"] for _, r in recs], dtype=float))
     cols = np.floor((xs - tr.c) / tr.a).astype(int)
     rows = np.floor((ys - tr.f) / tr.e).astype(int)          # tr.e is negative: rows count down from the top
-    stamped, slopes = 0, []
-    for rec, row, col in zip(recs, rows.tolist(), cols.tolist()):
-        for k in FIELDS:
-            rec.pop(k, None)
+    stamped, slopes, updates = 0, [], {}
+    for (apn, rec), row, col in zip(recs, rows.tolist(), cols.tolist()):
         w = window_stats(z, s, row, col, window_radius_px(rec.get("parcel.gross_acres")))
         if w is None:
             continue
-        rec["parcel.elev_m"] = w["elev"]
-        rec["parcel.dem_slope_pct"] = w["slope"]
-        rec["parcel.dem_slope_p90_pct"] = w["p90"]
-        rec["parcel.relief_m"] = w["relief"]
+        updates[apn] = {"parcel.elev_m": w["elev"], "parcel.dem_slope_pct": w["slope"],
+                        "parcel.dem_slope_p90_pct": w["p90"], "parcel.relief_m": w["relief"]}
         slopes.append(w["slope"]); stamped += 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, updates, st, drop=FIELDS)       # every record loses the old fields, the stamped ones get new
     slopes.sort()
     return {"parcels": len(recs), "stamped": stamped, "raster": z.shape,
             "median_slope": slopes[len(slopes) // 2] if slopes else None,

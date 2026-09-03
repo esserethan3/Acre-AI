@@ -83,8 +83,9 @@ def tenure_is_real(tenures, small_mask) -> bool:
 
 
 def run(path: str, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
-    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres", "ownership.tenure_years"))   # streamed
+    apns = [apn for apn, r in lite.items() if r.get("location.lon") is not None]
+    recs = [lite[a] for a in apns]
     if not recs:
         raise SystemExit("no coordinates")
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
@@ -94,14 +95,11 @@ def run(path: str, dry: bool = False) -> dict:
     real = tenure_is_real(ten, small)
     recent = [real and isinstance(t, (int, float)) and t <= RECENT_YRS for t in ten]
     all_c, new_c = counts(lons, lats, small, recent, sum(lats) / len(lats))
-    for rec, a, b in zip(recs, all_c.tolist(), new_c.tolist()):
-        rec["parcel.lots_1mi"] = a
-        if real:
-            rec["parcel.new_lots_1mi"] = b
-        else:
-            rec.pop("parcel.new_lots_1mi", None)
+    updates = {}
+    for apn, a, b in zip(apns, all_c.tolist(), new_c.tolist()):
+        updates[apn] = {"parcel.lots_1mi": a, **({"parcel.new_lots_1mi": b} if real else {})}
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, updates, st, drop=FIELDS)        # new_lots_1mi dropped everywhere the roll's tenure is a constant
     dense = sum(1 for a in all_c.tolist() if a >= 50)
     return {"parcels": len(recs), "small": sum(small), "tenure_real": real,
             "recent_small": sum(1 for s, r in zip(small, recent) if s and r),

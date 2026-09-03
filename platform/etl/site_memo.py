@@ -144,9 +144,10 @@ def lead_apns(county: str, kind: str, top: int) -> list[str]:
     """The top N apns of the county's exported leads, in the export's rank
     order — industrial (leads_industrial_<County>.geojson) or value
     (leads_<County>.geojson); [] when the export is not on disk."""
-    name = f"leads_industrial_{county}.geojson" if kind == "industrial" else f"leads_{county}.geojson"
-    p = os.path.join(ROOT, "platform", "app", name)
-    if not os.path.exists(p):
+    stem = "leads_industrial_" if kind == "industrial" else "leads_"
+    cands = [os.path.join(ROOT, "platform", "app", f"{stem}{c}.geojson") for c in (county, county.lower(), county.lower().replace(" ", "_"))]
+    p = next((c for c in cands if os.path.exists(c)), None)     # the exports key the county in lower case
+    if p is None:
         return []
     with open(p, encoding="utf-8") as fh:
         feats = json.load(fh).get("features", [])

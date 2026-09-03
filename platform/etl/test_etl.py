@@ -3590,6 +3590,31 @@ check(_flat.value > _steep.value and any("3DEP" in d for d in _flat.drivers) and
       "the buildable term reads the DEM slope ahead of the SSURGO proxy, at higher confidence")
 
 print()
+print("cadio streaming: a county one record at a time")
+import tempfile as _tf
+_cadio = _mod("cadio")
+_sd = _tf.mkdtemp()
+_cd = {f"A{i}": {"_owner": "X Y", "location.lon": -98.0 - i * 0.001, "location.lat": 30.0, "parcel.gross_acres": float(i), "old": 1} for i in range(300)}
+_cd["odd"] = {"location.lon": None}
+_cp = _os3.path.join(_sd, "T.json"); _cadio.write(_cp, _cd)
+_lite, _cst = _cadio.read_lite(_cp, ("location.lon", "parcel.gross_acres"))
+check(len(_lite) == 301 and _lite["A7"] == {"location.lon": -98.007, "parcel.gross_acres": 7.0} and _lite["odd"] == {"location.lon": None},
+      "read_lite keeps only the fields asked for, every record")
+_n = _cadio.stamp(_cp, {"A7": {"parcel.new": 42}}, _cst, drop=("old",))
+_back = _cadio.load(_cp)
+check(_n == 301 and _back["A7"]["parcel.new"] == 42 and "old" not in _back["A8"] and _back["A8"]["_owner"] == "X Y" and _back["odd"] == {"location.lon": None},
+      "stamp lays the updates over the records, drops what it is told to and leaves everything else")
+check(open(_cp).read().startswith('{"A0":{"_owner":"X Y","location.lon":-98.0') and ", " not in open(_cp).read()[:300], "the streamed file has json.dump's compact bytes")
+_cadio.compress(_cp)
+_l2, _st2 = _cadio.read_lite(_cp, ("parcel.new",))
+check(_l2["A7"] == {"parcel.new": 42} and _l2["A8"] == {} and _cadio.stamp(_cp, {}, _st2) == 301 and not _cadio.is_gzipped(_cp),
+      "a gzipped county streams the same way and stamps back out plain")
+try:
+    _cadio.stamp(_cp, {}, (0, 0)); check(False, "a stale stamp is refused")
+except _cadio.Clobbered:
+    check(True, "a stale stamp is refused — nothing overwritten")
+
+print()
 print("memory gate: a giant runs alone")
 _mg = _ic.MemGate(3000.0)
 check(_mg.try_acquire(3200.0) and not _mg.try_acquire(50.0) and not _mg.try_acquire(700.0), "while a county past the whole budget holds the gate, nothing else starts — not even a small one")

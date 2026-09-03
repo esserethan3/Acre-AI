@@ -1,0 +1,70 @@
+# Data rights — every dataset, its terms, and the words to use
+
+The position to defend: **public-domain data with no recurring vendor licence
+fee**, not "no licence". Every layer the passes read is listed with the terms
+it actually carries, what attribution it needs, whether a derived score may
+leave the building, and what it costs. The parcel roll itself is the one
+exception and has its own page (`docs/data-licensing.md`).
+
+## The parcel roll
+
+| Source | Terms | What that means for a derived score | Cost |
+|---|---|---|---|
+| TxGIO StratMap parcels (statewide download) | TxGIO states its downloadable data is public domain. The parcel *service* metadata names TxGIO, the counties and their vendors in the copyright field: the county appraisal rolls are the underlying public record, the vendor is the compiler. | A score computed from the attributes is ours to deliver; the raw roll rows are not resold, and the export redaction keeps owner-level values out of anything that leaves. Say "public-domain data with no recurring vendor licence fee" and keep this matrix current. | none |
+| Regrid (Burnet, standing permission on file) | Data Store licence: attribution, no resale, no sublicensing, delete on expiry; AI-assisted development permitted, no AI training, no third-party sharing | derived output needs the enterprise rider before a product ships on it | licensed |
+| TexasFile (records) | vendor terms, derivative works prohibited under standard terms | same: a derived-output rider first | licensed |
+
+## Public-domain federal and state layers (no recurring fee, attribution as noted)
+
+| Layer | Publisher | Terms | Attribution to carry |
+|---|---|---|---|
+| FEMA NFHL flood zones, floodway, 0.2% | FEMA | public domain | "FEMA NFHL" and the effective date |
+| OpenFEMA NFIP claims, disaster declarations | FEMA | public domain (OpenFEMA terms of use) | "OpenFEMA" |
+| SSURGO soils, interpretations, farmland class | USDA NRCS Soil Data Access | public domain | "USDA NRCS SSURGO" |
+| NLCD 2021 land cover | USGS / MRLC | public domain | "MRLC NLCD 2021" |
+| National Hydrography Dataset flowlines, waterbodies | USGS | public domain | "USGS NHD" |
+| National Structures Dataset (hospitals, fire, schools, cemeteries) | USGS | public domain | "USGS NSD" |
+| 3DEP elevation samples | USGS | public domain | "USGS 3DEP" |
+| Earthquake catalog | USGS ComCat | public domain | "USGS" |
+| National Wetlands Inventory (state geodatabase) | USFWS | public domain; NWI asks that its data be cited and not represented as a jurisdictional determination | "USFWS NWI" and the caveat |
+| Critical habitat | USFWS | public domain | "USFWS" |
+| PAD-US 4.1 protected areas | USGS | public domain (some contributed polygons carry their contributor's terms; PAD-US is redistributable) | "USGS PAD-US 4.1" |
+| National Inventory of Dams | USACE | public domain | "USACE NID" |
+| U.S. Wind Turbine Database, Large-Scale Solar PV Database | USGS / LBNL | public domain | "USGS USWTDB / USPVDB" |
+| NHS intermodal connectors, rail network, airports | BTS / FRA / FAA | public domain | "BTS NTAD" |
+| Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |
+| Opportunity Zones | HUD / Treasury | public domain | "HUD" |
+| Nonattainment areas (Green Book) | EPA | public domain | "EPA Green Book" |
+| HIFLD electric territories, transmission, substations | DHS HIFLD Open (mirrored by NBAM for territories) | HIFLD Open layers are public; the territory layer's licence is the contributor's (open); AEP Texas absent | "HIFLD Open" |
+| TxDOT Roadway Inventory, city boundaries, AADT, projects, airports, military | TxDOT Open Data Portal | TxDOT open data, free use with attribution | "TxDOT" |
+| Geologic Atlas of Texas | BEG / TxGIO | public domain | "BEG Geologic Atlas of Texas, TxGIO" |
+| TWDB aquifers, GCDs, PGMAs, wells, reservoirs | TWDB | public domain | "TWDB" |
+| TCEQ registries, water rights, Edwards zones, CCNs (via PUC) | TCEQ / PUC | public records; TCEQ asks for attribution | "TCEQ" / "PUC of Texas" |
+| Railroad Commission pipelines, wells | RRC | public records; the public viewer's terms allow use with attribution | "RRC" |
+| Comptroller property tax rates | Texas Comptroller | public record | "Texas Comptroller" |
+| TEA accountability ratings | TEA (data.texas.gov) | public record, ODbL-like open data terms on the portal | "TEA" |
+| GLO energy leases | GLO | public record | "Texas GLO" |
+| County subdivision regulations, GCD rules (archived PDFs) | counties, districts | public documents; archived copies kept under `sources/` with retrieval dates | cite the order and its date |
+
+## Open data with share-alike terms
+
+| Layer | Publisher | Terms | Obligation |
+|---|---|---|---|
+| Freeway exit nodes | OpenStreetMap | ODbL 1.0 | "© OpenStreetMap contributors" on every rendering (the highway row carries it); the extracted node file is a derivative database and is kept with its attribution and licence in its meta |
+
+## Sources that are not on the shelf (and why)
+
+| Wanted | Source | Status |
+|---|---|---|
+| Closed sale prices, asking prices | MLS, CoStar, LandWatch and peers | Texas is a non-disclosure state: no public record of sale prices. A licensed feed is the only route; the price card defines the interface and says "assessed comps, not sales" until one exists |
+| Regional rural land price series | Texas A&M Real Estate Research Center | published, but the site refuses this environment; usable by a person as a benchmark |
+| Wildfire risk | USFS Wildfire Risk to Communities | services refuse this environment |
+| Broadband / fiber | FCC BDC | requires a login; not bulk-downloadable without one |
+| ERCOT interconnection queue | ERCOT | endpoint unreachable from here |
+| Sewer plant capacity | TCEQ wastewater permits | the outfall layer carries the permit number, not the design flow; the flow is in the permit documents |
+
+## How to say it
+
+- "Built on public-domain federal and state data with no recurring vendor licence fee; the parcel roll is TxGIO's public-domain StratMap release, whose service metadata credits the counties and their compilers."
+- Never "no licence": every layer above has terms, and the ones with obligations (OSM, USFWS's caveat, TxDOT's attribution) are met in the sentences the product renders.
+- Keep this matrix beside `source-catalog.md`; a new pass adds a row here before it ships.

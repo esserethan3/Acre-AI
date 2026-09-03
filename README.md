@@ -190,6 +190,8 @@ honest too:
 | [docs/county-call-sheet.md](docs/county-call-sheet.md) | The phone call that verifies a county — script + contacts |
 | [docs/MERGE-PLAN.md](docs/MERGE-PLAN.md) | How the engine and platform branches were reconciled |
 | [docs/data-licensing.md](docs/data-licensing.md) | What each source permits, and what the engine enforces |
+| [platform/docs/data-rights.md](platform/docs/data-rights.md) | Every dataset with its terms, attribution and cost — public-domain data with no recurring vendor licence fee, and the exceptions |
+| [platform/docs/gates.md](platform/docs/gates.md) | Every gate the engine scores on, with its citation and verification status (generated) |
 | [docs/regrid-call-playbook.md](docs/regrid-call-playbook.md) | Buying or licensing Regrid data — terms to get in writing |
 | [docs/inherited-research.md](docs/inherited-research.md) | Claims carried in from earlier AI chats: verified, known, or wrong |
 

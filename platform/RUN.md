@@ -142,8 +142,9 @@ python3 platform/bulk/intake_chain.py --workers 4   # highway, roads, traffic, c
                                                     # RRC pipelines, NHD streams and ponds, FEMA flood, floodway / 0.2% zones
                                                     # (--redo services: forget a pass ran and stamp it again everywhere)
 python3 platform/bulk/slope_bulk.py --county Collin --res 10   # ten-metre terrain, tiled, for a priority county
-# the twenty priority counties were re-read at 10 m on 2026-09-03; docs/terrain-resolution.md compares the two runs.
-# slope_bulk leaves the county plain: run intake_chain.py --compress (or compress_county) behind a batch so twenty giants never sit on disk at once
+platform/bulk/terrain10.sh --priority 20 --from 81      # ten-metre terrain over a run of the priority table, one county at a time,
+#   gzipping each county behind it and exiting non-zero if any county was not stamped; a file of county names works too.
+#   Sixty counties were read at 10 m on 2026-09-03; docs/terrain-resolution.md compares the two runs.
 python3 platform/etl/market_import.py listings.csv --county Llano --source "Broker export" --licence "licensed:x"  # the price card's feed
 python3 platform/etl/site_memo.py --county Llano --from-leads industrial --top 10   # one buy memo per lead, contacts/memos/
 python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.json --answers answers.csv   # the broker's buckets vs the key

@@ -152,7 +152,7 @@ def fault_segments(bb: tuple, pad_deg: float) -> list:
 
 
 def run(path: str, units: dict, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    data, st = cadio.read_lite(path, ("location.lon", "location.lat"))     # streamed: a giant stays under a gigabyte
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
@@ -197,7 +197,7 @@ def run(path: str, units: dict, dry: bool = False) -> dict:
                 rec["parcel.collapse_structure"] = names[0]
                 collapsed += 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=FIELDS)
     return {"parcels": len(recs), "mapped": mapped, "polygons": len(polys), "faulted": faulted,
             "collapsed": collapsed, "counts": dict(sorted(counts.items(), key=lambda kv: -kv[1]))}
 

@@ -3607,6 +3607,12 @@ _steep = _is2.score_buildable({"parcel.dem_slope_pct": 11.0, "parcel.sfha_fracti
 _proxy = _is2.score_buildable({"parcel.soil_slope_pct": 1.4, "parcel.sfha_fraction": 0.0})
 check(_flat.value > _steep.value and any("3DEP" in d for d in _flat.drivers) and _flat.confidence > _proxy.confidence,
       "the buildable term reads the DEM slope ahead of the SSURGO proxy, at higher confidence")
+_ten = _is2.score_buildable({"parcel.dem_slope_pct": 1.4, "parcel.sfha_fraction": 0.0, "parcel.dem_res_m": 10})
+check(_is2.dem_res_m({}) == 30 and _is2.dem_res_m({"parcel.dem_res_m": 10}) == 10
+      and any("3DEP 10 m" in d for d in _ten.drivers) and any("3DEP 30 m" in d for d in _flat.drivers)
+      and "3DEP 10 m" in _is2.card({"parcel.dem_slope_pct": 1.4, "parcel.dem_res_m": 10})["terrain"]
+      and "3DEP 30 m" in _is2.card({"parcel.dem_slope_pct": 1.4})["terrain"],
+      "the buildable driver and the card's terrain row name the resolution the slope pass read, 30 m unless the county was re-read at 10")
 
 print()
 print("cadio streaming: a county one record at a time")

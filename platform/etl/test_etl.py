@@ -3294,8 +3294,8 @@ _fx1 = _is.score_freight({"parcel.highway_m": 900.0, "parcel.highway_name": "SH 
 _fx2 = _is.score_freight({"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 3000.0, "parcel.interchange_m": 1500.0, "parcel.interchange": "exit 250"})
 check(_fx1.value < _fx0.value < _fx2.value and any("the ramp, not the centreline" in x for x in _fx1.penalties + _fx1.drivers),
       "freight scores the ramp where it is measured: a far exit beside a near centreline costs, a near exit pays")
-check(all(k in _sl.SITE_FIELDS for k in ("parcel.interchange_m", "parcel.interchange")) and "designations,geology,pipelines,city,highway" in open(_os3.path.join(BULK, "post_chain.sh")).read(),
-      "the exit fields travel with the site document and post_chain re-runs the highway pass")
+check(all(k in _sl.SITE_FIELDS for k in ("parcel.interchange_m", "parcel.interchange")) and '--redo "$REDO"' in open(_os3.path.join(BULK, "post_chain.sh")).read(),
+      "the exit fields travel with the site document and post_chain re-stamps the passes named in REDO through --redo")
 
 print()
 print("lead notes")
@@ -3514,6 +3514,31 @@ _busy = _ps.fit("residential", {**_dc, "parcel.lots_1mi": 400})
 _raw = _ps.fit("residential", {**_dc, "parcel.lots_1mi": 0})
 check(_busy["fit"] > _raw["fit"] and any("platted lots" in x for x in _raw["penalties"]) and not _ps.PERSONAS["residential"]["unmeasured"],
       "platted lots within a mile are measured for the residential buyer now, and raw land pays for their absence")
+
+print()
+print("market import: the licensed-feed door")
+import market_import as _mi
+_rows = [{"APN": "12345", "Asking": "$1,250,000", "Date": "2026-08-01", "Acres": "630"},
+         {"APN": "", "Asking": "900000", "Date": "", "Acres": ""},
+         {"APN": "67890", "Asking": "n/a", "Date": "", "Acres": "5"}]
+_new, _rej = _mi.parse_rows(_rows, "asking", "Broker export", "licensed:test")
+check(_new == {"12345": {"asking": 1250000.0, "asking_source": "Broker export", "asking_licence": "licensed:test",
+                         "asking_date": "2026-08-01", "acres": 630.0}} and [r for _, r in _rej] == ["no apn", "asking price is not a number"],
+      f"an asking price arrives with its source and licence; a row without an apn or a price is rejected, not guessed ({_rej})")
+_c1, _ = _mi.parse_rows([{"apn": "12345", "price_per_acre": "22500", "date": "2026-03-15", "acres": "412", "distance_mi": "3.2"}], "comps", "Title co", "licensed:test")
+_m = _mi.merge(_mi.merge({"parcels": _new}, _c1), _c1)
+check(len(_m["parcels"]["12345"]["comps"]) == 1 and _m["parcels"]["12345"]["asking"] == 1250000.0
+      and _m["parcels"]["12345"]["comps"][0]["licence"] == "licensed:test",
+      "re-importing the same comps is idempotent and the asking price survives the merge")
+_s, _srej = _mi.parse_rows([{"apn": "1", "price": "500000"}], "sales", "x", "y")
+check(not _s and _srej[0][1] == "a closed sale needs its date", "a closed sale without a date is not a comp")
+import pricecard as _pcm
+_card = _pcm.price_card({"acres": 630.0, "land_value": 7_182_000.0, "local_band_median_vpa": 18000.0, "local_comps": 12},
+                        _m["parcels"]["12345"], dev_score=94.0)
+check(_card["tier"] == "CLOSED_SALES" and abs(_card["comparable_implied_value"]["value"] - 22500.0 * 630.0) < 1
+      and abs(_card["estimated_acquisition"]["value"] - 1_250_000.0) < 1 and _card["estimated_acquisition"]["source"] == "Broker export"
+      and _card["acquisition_score"] == 94.0,
+      f"the imported asking price and closed comp carry the card to CLOSED_SALES: {_card['tier']}, implied {_card['comparable_implied_value']['value']:,.0f}, score {_card['acquisition_score']}")
 
 print()
 print("slope: 3DEP DEM under every parcel")

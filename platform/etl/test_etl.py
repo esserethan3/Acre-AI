@@ -3630,6 +3630,15 @@ check(not _bad and _b2["B5"]["new"] == 1 and "s" not in _b2["B6"] and _b2["odd"]
       f"records that straddle a chunk boundary, with braces and quotes inside strings, parse and stamp whole (chunks failing: {_bad})")
 
 print()
+print("driver: disk and memory on the log")
+_rs = _ic.resources()
+check(_rs["disk_gb"] > 0 and (_rs["mem_gb"] is None or _rs["mem_gb"] > 0) and "GB free" in _ic.resources_line(),
+      f"the driver can say how much disk and memory are left ({_ic.resources_line()})")
+_ic.DISK_WARN_GB = 10 ** 6
+check(_ic.resources()["warn"] and "LOW" in _ic.resources_line(), "and shouts when either is under the line")
+_ic.DISK_WARN_GB = 3.0
+
+print()
 print("driver: orphaned temp files are swept")
 _td = _tf.mkdtemp()
 _orph = _os3.path.join(_td, ".cadio-orphan.tmp"); open(_orph, "w").write("x" * 100)

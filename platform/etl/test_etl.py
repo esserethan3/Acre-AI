@@ -3509,6 +3509,30 @@ check(_bare["fit"] is None and _bare["why_none"] == "nothing measured", "no pass
 check(_ps.fit_line(_small).startswith("data-center developer: not a fit — 100+ acres") and "fit " in _ps.fit_line(_f["industrial"]),
       "the buyers row says the fit or why there is none")
 check(all(abs(sum(c[5] for c in p["criteria"]) - 1.0) < 1e-9 for p in _ps.PERSONAS.values()), "every persona's weights sum to one")
+_busy = _ps.fit("residential", {**_dc, "parcel.lots_1mi": 400})
+_raw = _ps.fit("residential", {**_dc, "parcel.lots_1mi": 0})
+check(_busy["fit"] > _raw["fit"] and any("platted lots" in x for x in _raw["penalties"]) and not _ps.PERSONAS["residential"]["unmeasured"],
+      "platted lots within a mile are measured for the residential buyer now, and raw land pays for their absence")
+
+print()
+print("activity: lots within a mile")
+import activity_bulk as _ab
+_lon0, _lat0 = -98.6, 30.7
+_dlon = 1.0 / (111320.0 * __import__("math").cos(__import__("math").radians(_lat0)))
+_lons = [_lon0, _lon0 + 500 * _dlon, _lon0 + 1200 * _dlon, _lon0 + 5000 * _dlon, _lon0 + 100 * _dlon]
+_lats = [_lat0] * 5
+_small = [True, True, True, True, False]           # the fifth is a 40-acre tract 100 m away
+_all, _new = _ab.counts(_lons, _lats, _small, [True, False, True, True, False], _lat0)
+check(_all.tolist() == [2, 2, 2, 0, 3] and _new.tolist() == [1, 2, 1, 0, 2],
+      f"lots within a mile exclude the lot itself and the big tract; the 5 km lot stands alone ({_all.tolist()}, {_new.tolist()})")
+check(not _ab.tenure_is_real([1.6] * 40, [True] * 40) and _ab.tenure_is_real([0.5, 2.0, 7.0, 12.0, 31.0, 1.6], [True] * 6),
+      "a per-county tenure constant is not tenure; a spread of deed dates is")
+check(all(f in _sl.SITE_FIELDS for f in _ab.FIELDS) and "activity" in __import__("intake_chain").PASSES,
+      "the activity fields travel with the vet file and the pass is in the chain")
+check("312 lots under 2 ac within a mile" in _sl.growth_line({"parcel.lots_1mi": 312})
+      and "sold" not in _sl.growth_line({"parcel.lots_1mi": 312})
+      and "(40 sold in the last 3 yrs)" in _sl.growth_line({"parcel.lots_1mi": 312, "parcel.new_lots_1mi": 40}),
+      "the growth row counts lots, and sales only where the roll carries real tenure")
 
 print()
 if _fails:

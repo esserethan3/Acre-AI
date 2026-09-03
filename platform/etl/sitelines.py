@@ -440,9 +440,15 @@ def growth_line(r: dict) -> str | None:
     jobs = _num(r.get("parcel.tract_jobs_per_sqmi"))
     pop = _num(r.get("parcel.county_pop_2024"))
     inc = _num(r.get("parcel.area_income"))
-    if g is None and g5 is None and jobs is None:
+    lots, new_lots = _num(r.get("parcel.lots_1mi")), _num(r.get("parcel.new_lots_1mi"))
+    if g is None and g5 is None and jobs is None and lots is None:
         return None
     bits = []
+    if lots is not None:
+        # activity_bulk: lots under two acres within a mile, from the roll's
+        # own acreage; sales counted only where the roll carries real tenure
+        bits.append(f"{lots:,.0f} lots under 2 ac within a mile" +
+                    (f" ({new_lots:,.0f} sold in the last 3 yrs)" if new_lots is not None else ""))
     if g5 is not None:
         bits.append(f"county {g5:+.1f}% 2020–24" + (f" ({pop:,.0f} people)" if pop else ""))
     # (county_pop_2024 is no longer stamped — a county constant on 12M records
@@ -722,6 +728,7 @@ SITE_FIELDS = (
     "parcel.txdot_project_m", "parcel.txdot_project", "parcel.txdot_project_phase",
     "parcel.growth_score", "parcel.county_growth_5yr_pct", "parcel.county_pop_2024",
     "parcel.tract_jobs_per_sqmi", "parcel.area_income", "parcel.tract_geoid",
+    "parcel.lots_1mi", "parcel.new_lots_1mi",
     "parcel.grid_hv_m", "parcel.grid_hv_kv", "parcel.grid_line_m", "parcel.grid_line_kv",
     "parcel.substation_m",
     "parcel.rail_m", "parcel.rail_class", "parcel.rail_owner", "parcel.rail_line",

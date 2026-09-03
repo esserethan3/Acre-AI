@@ -65,7 +65,9 @@ def pull_zone(bbox: tuple, where: str) -> list:
 
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
+    # Streamed: the pass reads centroids, acreage and the parcel rings where
+    # rings_bulk drew them; a giant loaded whole is eight gigabytes.
+    data, st = cadio.read_lite(path, ("location.lon", "location.lat", "rings", "parcel.gross_acres") + FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
@@ -107,7 +109,7 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
                     r[FIELD[key]] = fr
                     counts[key] += 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=FIELDS)
     return {"parcels": len(recs), "mapped": len(mapped), "unmapped": len(recs) - len(mapped),
             "polygons": {k: len(v) for k, v in zones.items()}, "touched": counts}
 

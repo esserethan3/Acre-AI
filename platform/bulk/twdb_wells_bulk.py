@@ -195,6 +195,9 @@ class WellIndex:
         return out
 
 
+WELL_FIELDS = ("parcel.area_supply_well_count", "parcel.area_well_median_depth_ft", "parcel.existing_well")
+
+
 def main():
     ap = argparse.ArgumentParser(description="County-wide TWDB well evidence.")
     ap.add_argument("--county", required=True)
@@ -228,7 +231,9 @@ def main():
           "injection, soil borings or flagged coordinates)")
     idx = WellIndex(wells)
 
-    data, _stamp = cadio.read(cad)
+    # Streamed: centroids and acreage are all the pass reads; a giant loaded
+    # whole is eight gigabytes the box kills.
+    data, _stamp = cadio.read_lite(cad, ("location.lon", "location.lat", "parcel.gross_acres") + WELL_FIELDS)
     filled = onsite = 0
     depths_seen = []
     for apn, rec in data.items():
@@ -256,7 +261,7 @@ def main():
     if args.dry_run:
         print("\ndry run — county file not written")
         return
-    cadio.write(cad, data, _stamp)
+    cadio.stamp(cad, data, _stamp, drop=WELL_FIELDS)
     print(f"\nwrote {cad}")
 
 

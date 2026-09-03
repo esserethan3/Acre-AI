@@ -78,7 +78,7 @@ def load_points() -> dict:
 
 
 def run(path: str, points: dict, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    data, st = cadio.read_lite(path, ("location.lon", "location.lat") + FIELDS)   # streamed: a giant stays under a gigabyte
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
@@ -118,7 +118,7 @@ def run(path: str, points: dict, dry: bool = False) -> dict:
             n[kind] += 1
             med.setdefault(kind, []).append(d)
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=FIELDS)
     for k, v in med.items():
         v.sort(); med[k] = v[len(v) // 2]
     return {"parcels": len(recs), "stamped": n, "median_m": med}

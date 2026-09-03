@@ -171,7 +171,8 @@ def main() -> None:
     apns = [a.apn] if a.apn else lead_apns(a.county, a.from_leads, a.top)
     if not apns:
         sys.exit(f"no {a.from_leads} leads exported for {a.county} — run the export first")
-    data = cadio.load(src)
+    wanted = set(apns)
+    data = {apn: rec for apn, rec in cadio.iter_records(src) if apn in wanted}   # the county streams past; only the memo's parcels stay
     market, bands, gates = load_market(a.county), screen_bands(a.county), gates_for(a.county)
     if a.from_leads and not a.out_dir:
         a.out_dir = os.path.join(ROOT, "contacts", "memos")

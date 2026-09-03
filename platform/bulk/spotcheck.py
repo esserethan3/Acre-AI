@@ -40,7 +40,8 @@ def main() -> None:
         counties = [rnd.choice(done) for _ in range(a.n)]
         print(f"{len(done)} counties have every pass; sampling {a.n}")
     for c in counties:
-        data, _ = cadio.read(os.path.join(ic.CAD, f"{c}.json"))
+        # Streamed: centroids and acreage are all the pick needs; a giant loaded whole is eight gigabytes.
+        data, _ = cadio.read_lite(os.path.join(ic.CAD, f"{c}.json"), ("location.lon", "parcel.gross_acres"))
         apns = [k for k, v in data.items() if isinstance(v, dict) and v.get("location.lon") is not None
                 and (v.get("parcel.gross_acres") or 0) >= 2.0]
         if not apns:

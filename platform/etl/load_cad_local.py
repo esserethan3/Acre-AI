@@ -19,13 +19,35 @@ from __future__ import annotations
 import os, sys, json, glob, argparse
 
 
-def _cad_load(path):
-    """County files may be gzipped at rest (platform/bulk/cadio); sniff, never assume."""
+def _cadio():
     import importlib.util as _ilu, os as _os
     _spec = _ilu.spec_from_file_location(
         "cadio", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "bulk", "cadio.py"))
     _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
-    return _m.load(path)
+    return _m
+
+
+def _cad_load(path):
+    """County files may be gzipped at rest (platform/bulk/cadio); sniff, never assume."""
+    return _cadio().load(path)
+
+
+def _file_license_streamed(path) -> str:
+    """The county's declared licence without loading the county: the
+    converters write the top-level `_license` member first, so the scan
+    stops at the first parcel; a file that carries it later is scanned
+    through (light) rather than guessed."""
+    cadio = _cadio()
+    meta = {}
+    for key, val in cadio.iter_records(path):
+        if isinstance(val, dict):
+            break
+        meta[key] = val
+    if "_license" not in meta:
+        for key, val in cadio.iter_records(path):
+            if not isinstance(val, dict):
+                meta[key] = val
+    return file_license(meta)
 
 
 # ---- pure transform (no DB, unit-tested) ------------------------------------
@@ -153,15 +175,17 @@ def iter_rows(cad_dir: str, county: str | None = None):
                    if not f.endswith(".example.json")])
     for path in files:
         cty = os.path.splitext(os.path.basename(path))[0]
+        # Streamed, not loaded (cadio.iter_records): the loader reads every
+        # record once, and a giant county loaded whole is eight gigabytes.
         try:
-            data = _cad_load(path)             # plain or gzipped at rest
+            lic = _file_license_streamed(path)
+            records = _cadio().iter_records(path)
+            for apn, rec in records:
+                if isinstance(rec, dict):
+                    yield cty, record_to_row(cty, apn, rec, lic)
         except (FileNotFoundError, ValueError, OSError) as e:
             print(f"  skip {path}: {e}", file=sys.stderr)
             continue
-        lic = file_license(data)
-        for apn, rec in data.items():
-            if isinstance(rec, dict):
-                yield cty, record_to_row(cty, apn, rec, lic)
 
 
 # ---- DB load (psycopg2, imported lazily) ------------------------------------

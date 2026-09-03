@@ -39,8 +39,11 @@ import cadio                                                       # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
 
 
+CCN_FIELDS = ("parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no")
+
+
 def stamp(path: str, ov: Overlays) -> dict:
-    data, st = cadio.read(path)
+    data, st = cadio.read_lite(path, ("location.lat", "location.lon") + CCN_FIELDS)   # streamed: a giant stays under a gigabyte
     n = w = s = 0
     for rec in data.values():
         if not isinstance(rec, dict):
@@ -63,7 +66,7 @@ def stamp(path: str, ov: Overlays) -> dict:
                     w += 1
                 else:
                     s += 1
-    cadio.write(path, data, st)
+    cadio.stamp(path, data, st, drop=CCN_FIELDS)
     return {"parcels": n, "water": w, "sewer": s}
 
 

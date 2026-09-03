@@ -172,7 +172,8 @@ def main() -> None:
     args = ap.parse_args()
 
     cad = os.path.join(args.cad_dir, f"{args.county}.json")
-    data, _stamp = cadio.read(cad)
+    # Streamed: centroids and the field it stamps; untouched records keep their value through the light read.
+    data, _stamp = cadio.read_lite(cad, ("location.lon", "location.lat", "parcel.nearest_road_m"))
 
     cache = os.path.join(args.cad_dir, f".roads_{args.county}.json")
     if os.path.exists(cache):
@@ -218,7 +219,7 @@ def main() -> None:
               f"max {vals[-1]:,.0f} m")
         print(f"  over 400 m from any mapped road: "
               f"{sum(1 for v in vals if v > 400):,}")
-    cadio.write(cad, data, _stamp)
+    cadio.stamp(cad, data, _stamp, drop=("parcel.nearest_road_m",))
     print(f"\nwrote {cad}")
 
 

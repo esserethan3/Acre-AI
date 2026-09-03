@@ -3444,6 +3444,12 @@ _est, _near = _idw.predict([-97.9, -97.0], [30.1, 30.1], _cv["best_power"])
 check(400 < _est[0] < 600 and _near[0] < 3000 and _near[1] > 3000, f"a target mid-field reads mid-depth ({_est[0]:.0f} ft) and a target 80 km east is beyond support")
 
 print()
+print("driver --redo")
+_led = {"Llano": {"roads": "ok", "services": "ok"}, "Wise": {"services": "FAILED: x"}, "Kerr": {"roads": "ok"}}
+check(_ic.redo(_led, ["Llano", "Wise", "Kerr", "Nowhere"], ["services"]) == 2 and "services" not in _led["Llano"] and "services" not in _led["Wise"]
+      and _led["Llano"]["roads"] == "ok" and _led["Kerr"] == {"roads": "ok"}, "redo drops only the named passes, counts them, and leaves the rest of the ledger alone")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

@@ -509,12 +509,20 @@ def _dom(chrome: str) -> str | None:
                                    capture_output=True, text=True, timeout=60)
                 return json.loads(r.stdout or "null") if r.returncode == 0 else None
 
+            # The dropdown fills when datasets.json lands; the ranked list fills
+            # when the first dataset's geojson lands, a second fetch later. A
+            # DOM read between the two showed a dropdown and an empty list once
+            # in ten CI runs, so wait for a list row too — and if the list
+            # never fills, hand back the DOM anyway so the row check can say so.
+            dom = None
             for _ in range(160):          # 80 s: a cold Chromium on a shared CI runner takes longer than 20
                 if ev("Array.isArray(DATASETS) && DATASETS.length > 0 && "
                       "document.querySelectorAll('option').length > 0") is True:
-                    return ev("document.documentElement.outerHTML")
+                    dom = ev("document.documentElement.outerHTML")
+                    if ev("document.querySelectorAll('.item').length > 0") is True:
+                        return ev("document.documentElement.outerHTML")
                 time.sleep(0.5)
-            return None
+            return dom
     finally:
         if proc:
             proc.terminate()

@@ -93,9 +93,9 @@ popup says which, and what the other assumption would yield.
 
 ## The intake passes and the industrial product
 
-Twenty-two bulk passes stamp site data onto every parcel in `cad_local`, and one
-driver runs them county by county, three counties at a time, with a ledger so
-it can be stopped and restarted:
+Twenty-five bulk passes stamp site data onto every parcel in `cad_local`, and one
+driver runs them county by county, four counties at a time (`WORKERS`), with a
+ledger so it can be stopped and restarted:
 
 ```bash
 python3 platform/bulk/ccn_bulk.py --all             # water + sewer CCN (fast, local)
@@ -130,14 +130,21 @@ python3 platform/etl/well_depth_surface.py --county X  # IDW well depth at the t
 python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per census tract, Texas
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
+python3 platform/bulk/build_permits.py              # Census Building Permits Survey, units per county 2022-24
+python3 platform/bulk/priority_counties.py --md platform/docs/priority-counties.md   # people added 2020-24 x pass status
 bash platform/bulk/statewide.sh                     # the chain and then post_chain, as one resumable command
+REDO=services,growth WORKERS=4 bash platform/bulk/post_chain.sh   # re-stamp named passes everywhere, then the products
 #   or the two halves by hand:
-python3 platform/bulk/intake_chain.py --workers 3   # highway, roads, traffic, city/ETJ, designations, wetlands, land cover, zoning,
+python3 platform/bulk/intake_chain.py --workers 4   # highway, roads, traffic, city/ETJ, designations, wetlands, land cover,
+                                                    # 3DEP slope, LANDFIRE fuels, zoning, schools, TxDOT projects, growth
+                                                    # (+ permits), subdivision density, rail/airport, services,
+                                                    # TCEQ environment, TWDB wells, grid, SSURGO soil, geology,
+                                                    # RRC pipelines, NHD streams and ponds, FEMA flood, floodway / 0.2% zones
                                                     # (--redo services: forget a pass ran and stamp it again everywhere)
-                                                    # schools, TxDOT projects, growth, rail/airport,
-                                                    # TCEQ environment, TWDB wells, grid,
-                                                    # SSURGO soil, geology, RRC pipelines, NHD streams and ponds,
-                                                    # FEMA flood, FEMA floodway / 0.2% zones
+python3 platform/bulk/slope_bulk.py --county Collin --res 10   # ten-metre terrain, tiled, for a priority county
+python3 platform/etl/market_import.py listings.csv --county Llano --source "Broker export" --licence "licensed:x"  # the price card's feed
+python3 platform/etl/site_memo.py --county Llano --from-leads industrial --top 10   # one buy memo per lead, contacts/memos/
+python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.json --answers answers.csv   # the broker's buckets vs the key
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures
 python3 platform/bulk/intake_chain.py --counties Wise --passes soil,flood   # one county
 python3 platform/bulk/intake_chain.py --compress    # gzip every finished county in place
@@ -145,16 +152,21 @@ python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   
 ```
 
 Every pass answers a county in seconds now (one bulk tree query per layer,
-`platform/bulk/polytree.py` and friends); the driver keeps the largest
-counties inside a memory budget (`intake_chain.MEM_BUDGET_MB`, plain-file
-megabytes loaded at once — Tarrant's 2.4 GB runs alone among the big ones)
-and fills the other workers with small ones.
+`platform/bulk/polytree.py` and friends), and every pass **streams its county
+file** (`cadio.iter_records`, `read_lite`, `stamp`): a pass reads the
+centroids and its own fields one record at a time and writes its fields back
+through a temp file that replaces the original, so Bexar costs a gigabyte
+resident rather than the eight that used to get it killed. The driver still
+keeps a memory budget (`intake_chain.MEM_BUDGET_MB`, a third of the plain
+megabytes per county), sweeps temp files a killed pass left behind, and logs
+disk free and memory available every five minutes with a LOW warning.
 
 County files are **compressed at rest** once their passes are done: the
-twenty-two passes add about 2.1 KB to each of 12 million records, and gzip takes
-a county file to a twentieth of its size (Tarrant 2,074 MB → 105 MB). The
-file keeps its name; `cadio.load()` and `cadio.read()` sniff the first two
-bytes, so open a county file through them, never with a bare `json.load`.
+passes add about 2.5 KB to each of 12 million records, and gzip takes a
+county file to a twentieth of its size (Tarrant 3,374 MB → 169 MB). The file
+keeps its name; `cadio.load()`, `cadio.read()` and `cadio.iter_records()`
+sniff the first two bytes, so open a county file through them, never with a
+bare `json.load`.
 
 Product #4 scores those fields as an industrial site — freight, power,
 utilities, buildable, momentum, cost — and exports the site card:

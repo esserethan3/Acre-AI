@@ -530,6 +530,23 @@ def score_momentum(rec: dict) -> SubScore:
     elif big is not None and (big_m is None or big_m > 60 * MI):
         s -= 5.0
         pens.append("no city of 50,000 within 60 mi — a thin labour shed")
+    # Builders' own vote (growth_bulk's Census BPS permits): a county
+    # permitting eight homes per thousand residents a year is being built;
+    # one permitting under two is not. Absent where no place issues permits.
+    permits = _num(rec.get("parcel.county_permits_per_1k"))
+    if permits is not None:
+        if permits >= 8.0:
+            s += 5.0
+            drivers.append(f"{permits:g} homes permitted per 1,000 people a year — builders are active in the county")
+        elif permits <= 1.5:
+            s -= 4.0
+            pens.append(f"{permits:g} homes permitted per 1,000 people a year — little building in the county")
+    # And the plats next door (activity_bulk): two hundred lots under two
+    # acres within a mile is a subdivided market, whatever the county says.
+    lots = _num(rec.get("parcel.lots_1mi"))
+    if lots is not None and lots >= 200:
+        s += 3.0
+        drivers.append(f"{lots:,.0f} lots under 2 ac within a mile — a platted market next door")
     if city is not None:
         etj = rec.get("parcel.etj_of")
         if _named(city):

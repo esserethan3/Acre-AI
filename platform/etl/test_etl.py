@@ -3603,6 +3603,15 @@ check(_pm and _pm.get("48201", {}).get("units", {}).get("2024", 0) > 20000 and _
       f"the permits layer is built: Harris permitted {_pm.get('48201', {}).get('units', {}).get('2024')} units in 2024")
 
 print()
+print("momentum: permits and plats")
+_mo0 = _is.score_momentum({"parcel.growth_score": 50.0, "parcel.in_city": "NONE"})
+_mo1 = _is.score_momentum({"parcel.growth_score": 50.0, "parcel.in_city": "NONE", "parcel.county_permits_per_1k": 9.4, "parcel.lots_1mi": 320})
+_mo2 = _is.score_momentum({"parcel.growth_score": 50.0, "parcel.in_city": "NONE", "parcel.county_permits_per_1k": 0.8})
+check(_mo1.value > _mo0.value > _mo2.value and any("builders are active" in d for d in _mo1.drivers) and any("platted market" in d for d in _mo1.drivers)
+      and any("little building" in p for p in _mo2.penalties),
+      f"momentum reads the county's permits and the plats next door ({_mo2.value:.0f} < {_mo0.value:.0f} < {_mo1.value:.0f})")
+
+print()
 print("activity: lots within a mile")
 import activity_bulk as _ab
 _lon0, _lat0 = -98.6, 30.7

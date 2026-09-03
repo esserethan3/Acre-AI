@@ -40,7 +40,9 @@ def cities_on_file(ov: Overlays) -> list[str]:
 
 
 def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     lower_cities = {c.lower() for c in cities}
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     # One bulk tree query for the parcels that can have zoning (inside a city
@@ -87,8 +89,12 @@ def stamp(path: str, ov: Overlays, cities: list[str], dry: bool = False) -> dict
         hit += 1
         mix[rec["parcel.zoning_class"]] = mix.get(rec["parcel.zoning_class"], 0) + 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": n, "zoned": hit, "mix": mix}
+
+
+_OWN_FIELDS = ('parcel.zoning_city', 'parcel.zoning_class', 'parcel.zoning_code', 'parcel.zoning_desc', 'parcel.zoning_read')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.in_city', 'parcel.zoning_city', 'parcel.zoning_class', 'parcel.zoning_code', 'parcel.zoning_desc', 'parcel.zoning_read')
 
 
 def main() -> None:

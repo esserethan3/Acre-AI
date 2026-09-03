@@ -106,7 +106,9 @@ class Points:
 
 
 def stamp(path: str, rail: list, airports: list, ov: Overlays, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
     lat0 = (sum(lats) / len(lats)) if lats else 31.0
@@ -157,11 +159,15 @@ def stamp(path: str, rail: list, airports: list, ov: Overlays, dry: bool = False
             if k in rec and rec[k] is None:
                 del rec[k]
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     rail_vals.sort()
     return {"parcels": len(recs), "rail": n_rail, "segments": len(segs),
             "rail_median_m": rail_vals[len(rail_vals) // 2] if rail_vals else None,
             "airports": n_apt, "military": n_mil}
+
+
+_OWN_FIELDS = ('parcel.airport_customs', 'parcel.airport_faa', 'parcel.airport_m', 'parcel.airport_name', 'parcel.in_airport', 'parcel.in_military', 'parcel.rail_class', 'parcel.rail_line', 'parcel.rail_m', 'parcel.rail_owner')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.airport_customs', 'parcel.airport_faa', 'parcel.airport_m', 'parcel.airport_name', 'parcel.in_airport', 'parcel.in_military', 'parcel.rail_class', 'parcel.rail_line', 'parcel.rail_m', 'parcel.rail_owner')
 
 
 def main() -> None:

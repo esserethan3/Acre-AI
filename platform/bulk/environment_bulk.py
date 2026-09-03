@@ -125,7 +125,9 @@ class Points:
 
 
 def stamp(path: str, sites: list, rights: list, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
     lat0 = (sum(lats) / len(lats)) if lats else 31.0
@@ -180,9 +182,13 @@ def stamp(path: str, sites: list, rights: list, dry: bool = False) -> dict:
             if w[1].get("NAME"):
                 rec["parcel.water_right_id"] = w[1]["NAME"]
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": len(recs), "env": n_env, "near": n_near, "outfall": n_out,
             "sites": len(env), "pst": len(pst), "outfalls": len(outf)}
+
+
+_OWN_FIELDS = ('parcel.env_checked_m', 'parcel.env_site_kind', 'parcel.env_site_m', 'parcel.env_site_name', 'parcel.env_sites_1km', 'parcel.outfall_m', 'parcel.outfall_permittee', 'parcel.pst_m', 'parcel.water_right_id', 'parcel.water_right_m')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.env_checked_m', 'parcel.env_site_kind', 'parcel.env_site_m', 'parcel.env_site_name', 'parcel.env_sites_1km', 'parcel.outfall_m', 'parcel.outfall_permittee', 'parcel.pst_m', 'parcel.water_right_id', 'parcel.water_right_m')
 
 
 def main() -> None:

@@ -237,7 +237,9 @@ def make_city_index(feats: list, lat0: float):
 
 
 def run(path: str, ov: Overlays, dry: bool = False) -> dict:
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         return {"parcels": 0, "in_city": 0, "etj": 0}
@@ -281,8 +283,12 @@ def run(path: str, ov: Overlays, dry: bool = False) -> dict:
         else:
             rec["parcel.etj_of"] = "NONE"; rec.pop("parcel.etj_city_m", None)
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": len(recs), "in_city": n_city, "etj": n_etj, "cities_near": len(near), "big_within_100mi": n_big}
+
+
+_OWN_FIELDS = ('parcel.city_50k', 'parcel.city_50k_m', 'parcel.etj_city_m', 'parcel.etj_of', 'parcel.in_city', 'parcel.town_5k', 'parcel.town_5k_m')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.city_50k', 'parcel.city_50k_m', 'parcel.etj_city_m', 'parcel.etj_of', 'parcel.in_city', 'parcel.town_5k', 'parcel.town_5k_m')
 
 
 def main() -> None:

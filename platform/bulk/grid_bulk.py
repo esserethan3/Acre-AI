@@ -131,6 +131,10 @@ class LineIndex:
         return best, best_hv
 
 
+_OWN_FIELDS = ('parcel.grid_hv_kv', 'parcel.grid_hv_m', 'parcel.grid_line_class', 'parcel.grid_line_kv', 'parcel.grid_line_m', 'parcel.substation_m', 'parcel.substation_name')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.grid_hv_kv', 'parcel.grid_hv_m', 'parcel.grid_line_class', 'parcel.grid_line_kv', 'parcel.grid_line_m', 'parcel.substation_m', 'parcel.substation_name')
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county", required=True)
@@ -138,7 +142,9 @@ def main() -> None:
     args = ap.parse_args()
 
     path = os.path.join(args.cad_dir, f"{args.county}.json")
-    data, _stamp = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, _stamp = cadio.read_lite(path, _LITE_FIELDS)
     la = [r["location.lat"] for r in data.values()
           if isinstance(r, dict) and r.get("location.lat") is not None]
     lo = [r["location.lon"] for r in data.values()
@@ -206,7 +212,7 @@ def main() -> None:
         else:
             rec.pop("parcel.substation_m", None); rec.pop("parcel.substation_name", None)
 
-    cadio.write(path, data, _stamp)
+    cadio.stamp(path, data, _stamp, drop=_OWN_FIELDS)
     d1 = sorted(r["parcel.grid_line_m"] for r in data.values()
                 if isinstance(r, dict) and r.get("parcel.grid_line_m") is not None)
     print(f"\n{args.county}: {hit:,} of {n:,} parcels within {FAR_M/1000:.0f} km of a line "

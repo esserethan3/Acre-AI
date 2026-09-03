@@ -117,7 +117,9 @@ def pull(bb: tuple) -> list:
 
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     cache = os.path.join(cad_dir, f".roadnet_{county}.json")
     if os.path.exists(cache):
         with open(cache) as fh:
@@ -148,12 +150,16 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
             by_sys[hsys] = by_sys.get(hsys, 0) + 1
         vals.append(d)
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     vals.sort()
     return {"parcels": len(recs), "segments": len(segs), "measured": len(vals), "far": far,
             "over_400": sum(1 for v in vals if v > 400), "over_1km": sum(1 for v in vals if v > 1000),
             "median_m": vals[len(vals) // 2] if vals else None,
             "by_sys": dict(sorted(by_sys.items(), key=lambda kv: -kv[1])[:5])}
+
+
+_OWN_FIELDS = ('parcel.nearest_road', 'parcel.nearest_road_m', 'parcel.nearest_road_sys', 'parcel.road_checked_m')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.nearest_road', 'parcel.nearest_road_m', 'parcel.nearest_road_sys', 'parcel.road_checked_m')
 
 
 def main() -> None:

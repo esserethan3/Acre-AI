@@ -51,7 +51,9 @@ def pick(rows: list, county: str) -> dict | None:
 
 def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
+    # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
+    # gigabytes the box kills; the pass reads centroids and its own fields only.
+    data, st = cadio.read_lite(path, _LITE_FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
     bb = (min(lons) - 0.01, min(lats) - 0.01, max(lons) + 0.01, max(lats) + 0.01) if lons else None
@@ -83,8 +85,12 @@ def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
         except (TypeError, ValueError):
             pass
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": n, "in_district": hit, "rated": rated, "mix": mix}
+
+
+_OWN_FIELDS = ('parcel.school_district', 'parcel.school_rating', 'parcel.school_score')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'county', 'parcel.school_district', 'parcel.school_rating', 'parcel.school_score')
 
 
 def main() -> None:

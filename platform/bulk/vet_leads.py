@@ -142,7 +142,12 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                         owner_out_of_state=r.get("ownership.owner_out_of_state"),
                         owner_is_entity=r.get("ownership.owner_is_entity"))
         sfha = r.get("parcel.sfha_fraction")
+        # A slope sampled inside the parcel (terrain_bulk --slope) first; the
+        # 3DEP DEM window at the centroid (slope_bulk, statewide) otherwise.
         slope = r.get("parcel.avg_slope_pct")
+        slope_src = "sampled inside the parcel" if slope is not None else None
+        if slope is None and r.get("parcel.dem_slope_pct") is not None:
+            slope, slope_src = r.get("parcel.dem_slope_pct"), "3DEP 30 m at the centroid"
         # Distance to the nearest mapped road. This is PROXIMITY, not frontage,
         # so it never touches road_frontage_ft and NO_LEGAL_ACCESS stays
         # starved: a parcel on a road may still lack a recorded easement. It
@@ -250,6 +255,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             # the band comes from landscore, not restated here: it is what
             # landcost prices earthwork on, and two copies would drift
             "slope_pct": slope,
+            "slope_source": slope_src,
             "nearest_road_m": road_m,
             "road_frontage_ft": frontage,
             "nearest_well_m": well_m,

@@ -431,7 +431,8 @@ def feature(t: dict, rank: int, vet: dict | None = None,
             props["district"] = vet["gcd"].title()
         if vet.get("terrain"):
             props["terrain"] = (f"{vet['slope_pct']:.0f}% slope — {vet['terrain']}"
-                                + (" (earthwork)" if vet["terrain"] in ("hilly", "steep") else ""))
+                                + (" (earthwork)" if vet["terrain"] in ("hilly", "steep") else "")
+                                + (f" — {vet['slope_source']}" if vet.get("slope_source") else ""))
         # One access row, and MEASURED frontage outranks proximity: a boundary
         # walked against the road centrelines is a stronger statement than a
         # distance from the centroid, and printing both would invite the reader

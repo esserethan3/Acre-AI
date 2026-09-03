@@ -1759,6 +1759,20 @@ check(_pt({"type": "MultiPolygon", "coordinates": [[[[-97.0, 30.0], [-96.0, 30.0
       "digest point_of walks multipolygons and never raises on a missing geometry")
 _poly_feat = {"properties": {"apn": "P1", "vet": "CLEAR", "score": 60}, "geometry": {"type": "Polygon", "coordinates": [[[-97.0, 30.0], [-96.0, 30.0], [-96.0, 31.0], [-97.0, 30.0]]]}}
 check(rows_of("T", [_poly_feat], 5)[0]["lon"] == -96.5, "rows_of accepts an outline feature")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
+import ordinance_requests as _orq
+check(_orq.salutation("Lampasas County Clerk or the County Judge at (512) 556-8271 / the courthouse", "Lampasas") == "Lampasas County Clerk"
+      and _orq.salutation("Cass County Judge's office or the Commissioners Court", "Cass") == "Cass County Judge's office"
+      and _orq.salutation("Brazoria County Clerk (records) and the County Judge's office", "Brazoria") == "Brazoria County Clerk"
+      and _orq.salutation("", "Kerr") == "Kerr County Clerk",
+      "the request letter addresses the office, shorn of phones, alternatives and browser instructions")
+check(_orq.clean_question("ask whether the order sets a minimum above 285.4? If so Kerr encodes as a divisor county.") == "Whether the order sets a minimum above 285.4?"
+      and _orq.clean_question("Henderson is an authorized agent, so an order exists").startswith("Does the county's OSSF order"),
+      "the letter's question is the ledger's own up to its question mark, or the standard one when the ledger has none")
+_m = _orq.message({"county": "Kerr", "office": "Kerr County Clerk", "email": "clerk@example.org", "question": "Q?"}, "A Name", "me@example.org", None)
+check(_m["To"] == "clerk@example.org" and "Kerr County" in _m["Subject"] and "Government Code chapter 552" in _m.get_content()
+      and "To the Kerr County Clerk," in _m.get_content() and "Q?" in _m.get_content(),
+      "a request is a Public Information Act letter to the county's address with its question inside")
 from digest_leads import COLS as _DCOLS
 check("terrain" in _DCOLS and "flood" in _DCOLS and "access" in _DCOLS,
       "the CSV carries terrain, flood and access — the sheet a buyer sorts, "

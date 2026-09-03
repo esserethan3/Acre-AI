@@ -214,6 +214,9 @@ def pull_ratings(symbols: list[str]) -> dict:
 
 
 RATING_FIELDS = 9       # (muname, rating, hydgrp, resdept, slope_r, drainagecl, farmlndcl, dwelling rating, dwelling limitation)
+SOIL_FIELDS = ("parcel.soil_mukey", "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
+               "parcel.restrictive_depth_cm", "parcel.soil_slope_pct", "parcel.drainage_class", "parcel.farmland_class",
+               "parcel.dwelling_suitability", "parcel.dwelling_limitation")
 
 
 class TreeIndex:
@@ -282,7 +285,9 @@ class Grid:
 
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
+    # Streamed, not loaded: centroids are all the pass reads, and Bexar and
+    # Dallas loaded whole were killed at eight gigabytes in this very pass.
+    data, st = cadio.read_lite(path, ("location.lon", "location.lat"))
     # Ratings are cached (a few KB); the polygons are NOT — a county's map
     # units run 25 MB as JSON, 254 counties would be six gigabytes of cache
     # for a pull that costs ten seconds, and the survey is re-issued yearly.
@@ -367,7 +372,7 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
             else:
                 rec.pop("parcel.restrictive_depth_cm", None)
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, data, st, drop=SOIL_FIELDS)      # the light records carry the stamps
     return {"parcels": n, "mapped": hit, "rated": rated, "polygons": len(polys), "symbols": symbols, "counts": counts}
 
 

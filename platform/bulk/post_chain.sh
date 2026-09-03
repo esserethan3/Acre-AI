@@ -80,8 +80,8 @@ n=$(ls cad_local/.dem_*.tif 2>/dev/null | wc -l); rm -f cad_local/.dem_*.tif; ec
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
 
 # Steps 4 and 5 read every county file once each. Three at a time for the
-# small and middling counties; the eight largest one at a time, because
-# three of those in memory together is more than the box has.
+# small and middling counties; the eight largest two at a time — they stream
+# now (cadio.iter_records), so one costs a gigabyte or two, not eight.
 small=$(python3 - <<'PY'
 import os, glob
 fs = sorted(((os.path.getsize(p), os.path.basename(p)[:-5]) for p in glob.glob("cad_local/*.json")
@@ -98,7 +98,7 @@ PY
 )
 run_sharded() {   # run_sharded <script> — --county per county, 3-wide then the big ones alone
   printf '%s\n' "$small" | xargs -P 3 -I{} sh -c "python3 $1 --county \"{}\" > /dev/null 2>&1 || echo \"   FAILED $1 {}\""
-  printf '%s\n' "$big"   | xargs -P 1 -I{} sh -c "python3 $1 --county \"{}\" > /dev/null 2>&1 || echo \"   FAILED $1 {}\""
+  printf '%s\n' "$big"   | xargs -P 2 -I{} sh -c "python3 $1 --county \"{}\" > /dev/null 2>&1 || echo \"   FAILED $1 {}\""
 }
 
 echo "== 4. industrial sites, every county"; date -u +%H:%M

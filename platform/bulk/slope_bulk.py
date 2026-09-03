@@ -3,6 +3,7 @@
 slope_bulk — terrain under every parcel from the USGS 3DEP elevation service.
     python3 platform/bulk/slope_bulk.py --county Llano [--dry-run]
     python3 platform/bulk/slope_bulk.py --all
+    python3 platform/bulk/slope_bulk.py --county Collin --res 10       # the priority counties, tiled
 One exportImage request per county pulls the 3DEP DEM over the county box at
 30 m in EPSG:5070 (metres both ways, so rise over run needs no z-factor),
 slope is Horn's 3×3 on that grid, and every parcel reads the square window
@@ -13,6 +14,8 @@ one to MAX_R_PX pixels — the same window the land-cover pass uses:
     parcel.dem_slope_p90_pct the window's 90th-percentile slope — the steep
                              pockets a mean hides
     parcel.relief_m          highest minus lowest elevation in the window
+    parcel.dem_res_m         the pixel size the window was read at (30 statewide;
+                             10 where --res 10 was run — the priority counties)
 Thirty-metre pixels resampled from 3DEP's best available product (1 m lidar
 over most of Texas, 10 m elsewhere) are a smoothed surface: a 30 m mean
 slope understates a bluff and misses a drainage ditch. The number is the
@@ -28,25 +31,61 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from access_bulk import county_bbox                                # noqa: E402
-from landcover_bulk import window_radius_px                        # noqa: E402
+from landcover_bulk import MAX_R_PX                                 # noqa: E402
+
+
+def radius_px(acres, res: float) -> int:
+    """Half-width in pixels of a parcel's window at `res` metres: the radius
+    of a circle of its area, one pixel at least, and the same 1.05 km cap
+    the land-cover pass uses (MAX_R_PX at 30 m) whatever the resolution."""
+    try:
+        a = float(acres or 0)
+    except (TypeError, ValueError):
+        a = 0.0
+    r = math.sqrt(a * 4046.86 / math.pi) / res if a > 0 else 1.0
+    cap = max(1, int(round(MAX_R_PX * 30.0 / res)))
+    return int(min(cap, max(1, round(r))))
 
 SERVICE = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage"
 PX_M = 30.0
 MAX_PX = 8000               # the service's maxImageWidth/Height; a county box at 30 m is under 6,500
+TILE_PX = 6000              # at 10 m a county box is up to 18,000 px: it is read in tiles of this many
 NODATA = -9999.0
-FIELDS = ("parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m")
+FIELDS = ("parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.dem_res_m")
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
-def fetch(bb: tuple, dest: str, retries: int = 5) -> str:
-    """The county box of the DEM as a float32 GeoTIFF on disk (EPSG:5070, 30 m)."""
+def albers_box(bb: tuple) -> tuple:
     import pyproj
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
     xs, ys = to_alb.transform([bb[0], bb[2], bb[0], bb[2]], [bb[1], bb[1], bb[3], bb[3]])
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    w, h = int((x1 - x0) / PX_M) + 1, int((y1 - y0) / PX_M) + 1
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def tiles(x0: float, y0: float, x1: float, y1: float, res: float, tile_px: int = TILE_PX, pad_px: int = MAX_R_PX + 2):
+    """Metre-grid tiles covering the box: (core box, padded box) pairs. The
+    padded box is what is fetched, so every window and every Horn kernel at
+    a core edge has its neighbours; the core box is who each tile answers
+    for, so a parcel is stamped by exactly one tile."""
+    cores = []
+    nx, ny = max(1, int(math.ceil((x1 - x0) / (res * tile_px)))), max(1, int(math.ceil((y1 - y0) / (res * tile_px))))
+    cw, ch = (x1 - x0) / nx, (y1 - y0) / ny
+    pad = pad_px * res
+    for j in range(ny):
+        for i in range(nx):
+            cx0, cy0 = x0 + i * cw, y0 + j * ch
+            cx1, cy1 = (x1 if i == nx - 1 else cx0 + cw), (y1 if j == ny - 1 else cy0 + ch)
+            cores.append(((cx0, cy0, cx1, cy1), (cx0 - pad, cy0 - pad, cx1 + pad, cy1 + pad)))
+    return cores
+
+
+def fetch(bb: tuple, dest: str, retries: int = 5, res: float = PX_M, albers: tuple | None = None) -> str:
+    """A box of the DEM as a float32 GeoTIFF on disk (EPSG:5070, `res` metres):
+    the county box in degrees, or a tile already in Albers metres."""
+    x0, y0, x1, y1 = albers if albers else albers_box(bb)
+    w, h = int((x1 - x0) / res) + 1, int((y1 - y0) / res) + 1
     if w > MAX_PX or h > MAX_PX:
-        raise SystemExit(f"county box is {w}x{h} px at 30 m, past the service's {MAX_PX} — tile it")
+        raise SystemExit(f"box is {w}x{h} px at {res:g} m, past the service's {MAX_PX} — tile it")
     q = urllib.parse.urlencode({"bbox": f"{x0:.1f},{y0:.1f},{x1:.1f},{y1:.1f}", "bboxSR": 5070, "imageSR": 5070,
                                 "size": f"{w},{h}", "format": "tiff", "pixelType": "F32", "noData": int(NODATA),
                                 "interpolation": "RSP_BilinearInterpolation", "f": "image"})
@@ -99,7 +138,7 @@ def window_stats(z, s, row: int, col: int, r: int) -> dict | None:
             "relief": round(float(np.nanmax(zw) - np.nanmin(zw)), 1)}
 
 
-def run(path: str, cad_dir: str, dry: bool = False) -> dict:
+def run(path: str, cad_dir: str, dry: bool = False, res: float = PX_M, tile_px: int = TILE_PX) -> dict:
     import numpy as np, pyproj, rasterio
     county = os.path.basename(path)[:-5]
     # Streamed, not loaded: the pass needs centroids and acreage, and a giant
@@ -108,36 +147,67 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     recs = [(apn, r) for apn, r in lite.items() if r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
-    tif = os.path.join(cad_dir, f".dem_{county}.tif")
-    if not os.path.exists(tif):
-        fetch(county_bbox(lite), tif)
-    with rasterio.open(tif) as ds:
-        a = ds.read(1)
-        tr = ds.transform
-        res = float(ds.res[0])
-    try:
-        os.remove(tif)
-    except OSError:
-        pass
-    s, z = horn_slope_pct(a, res)
-    del a
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
     xs, ys = to_alb.transform(np.array([r["location.lon"] for _, r in recs], dtype=float),
                               np.array([r["location.lat"] for _, r in recs], dtype=float))
-    cols = np.floor((xs - tr.c) / tr.a).astype(int)
-    rows = np.floor((ys - tr.f) / tr.e).astype(int)          # tr.e is negative: rows count down from the top
-    stamped, slopes, updates = 0, [], {}
-    for (apn, rec), row, col in zip(recs, rows.tolist(), cols.tolist()):
-        w = window_stats(z, s, row, col, window_radius_px(rec.get("parcel.gross_acres")))
-        if w is None:
+    bx0, by0, bx1, by1 = albers_box(county_bbox(lite))
+    # One tile at 30 m (a county box is under 6,500 px); at 10 m the box is
+    # cut into tiles of tile_px, each fetched with a padded margin so windows
+    # and kernels at a core edge see their neighbours, each answering only
+    # for the parcels inside its core.
+    plan = tiles(bx0, by0, bx1, by1, res, tile_px)
+    stamped, slopes, updates, shape = 0, [], {}, None
+    wanted = {}
+    for ti, (core, padded) in enumerate(plan):
+        inside = np.nonzero((xs >= core[0]) & (xs < core[2] + (res if ti == len(plan) - 1 else 0)) &
+                            (ys >= core[1]) & (ys < core[3] + (res if ti == len(plan) - 1 else 0)))[0]
+        if len(inside):
+            wanted[ti] = inside
+    # The service resamples 10 m from its 1 m lidar and answers a tile in about
+    # a minute; the tiles a county needs are fetched three at a time, then
+    # read one at a time so only one is ever in memory.
+    if len(wanted) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        def _get(ti):
+            tif = os.path.join(cad_dir, f".dem_{county}_{ti}.tif")
+            if not os.path.exists(tif):
+                fetch(None, tif, res=res, albers=plan[ti][1])
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            list(ex.map(_get, sorted(wanted)))
+    for ti, (core, padded) in enumerate(plan):
+        inside = wanted.get(ti)
+        if inside is None:
             continue
-        updates[apn] = {"parcel.elev_m": w["elev"], "parcel.dem_slope_pct": w["slope"],
-                        "parcel.dem_slope_p90_pct": w["p90"], "parcel.relief_m": w["relief"]}
-        slopes.append(w["slope"]); stamped += 1
+        tif = os.path.join(cad_dir, f".dem_{county}_{ti}.tif")
+        if not os.path.exists(tif):
+            fetch(None, tif, res=res, albers=padded)
+        with rasterio.open(tif) as ds:
+            a = ds.read(1)
+            tr = ds.transform
+            rres = float(ds.res[0])
+        try:
+            os.remove(tif)
+        except OSError:
+            pass
+        s, z = horn_slope_pct(a, rres)
+        del a
+        shape = z.shape
+        cols = np.floor((xs[inside] - tr.c) / tr.a).astype(int)
+        rows = np.floor((ys[inside] - tr.f) / tr.e).astype(int)          # tr.e is negative: rows count down from the top
+        for k, row, col in zip(inside.tolist(), rows.tolist(), cols.tolist()):
+            apn, rec = recs[k]
+            w = window_stats(z, s, row, col, radius_px(rec.get("parcel.gross_acres"), rres))
+            if w is None:
+                continue
+            updates[apn] = {"parcel.elev_m": w["elev"], "parcel.dem_slope_pct": w["slope"],
+                            "parcel.dem_slope_p90_pct": w["p90"], "parcel.relief_m": w["relief"],
+                            "parcel.dem_res_m": int(round(rres))}
+            slopes.append(w["slope"]); stamped += 1
+        del s, z
     if not dry:
         cadio.stamp(path, updates, st, drop=FIELDS)       # every record loses the old fields, the stamped ones get new
     slopes.sort()
-    return {"parcels": len(recs), "stamped": stamped, "raster": z.shape,
+    return {"parcels": len(recs), "stamped": stamped, "raster": shape or (0, 0), "tiles": len(plan), "res": res,
             "median_slope": slopes[len(slopes) // 2] if slopes else None,
             "over_8": sum(1 for v in slopes if v > 8.0), "over_15": sum(1 for v in slopes if v > 15.0)}
 
@@ -146,6 +216,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--res", type=float, default=PX_M, help="pixel size in metres: 30 statewide, 10 for the priority counties")
+    ap.add_argument("--tile-px", type=int, default=TILE_PX)
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
     if not a.county and not a.all:
@@ -156,12 +228,12 @@ def main() -> None:
     for p in paths:
         t0 = time.time()
         try:
-            r = run(p, a.cad_dir, a.dry_run)
+            r = run(p, a.cad_dir, a.dry_run, a.res, a.tile_px)
         except SystemExit as e:
             print(f"{os.path.basename(p)[:-5]}: {e}"); continue
         except Exception as e:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
-        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  stamped {r['stamped']:9,d}  raster {r['raster'][0]}x{r['raster'][1]}  "
+        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  stamped {r['stamped']:9,d}  {r['res']:g} m in {r['tiles']} tile(s), last {r['raster'][0]}x{r['raster'][1]}  "
               f"median slope {r['median_slope']}%  over 8% {r['over_8']:,d}  over 15% {r['over_15']:,d}  "
               f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 

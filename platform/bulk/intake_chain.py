@@ -232,7 +232,11 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
         # for its whole pass list. A county whose turn is not yet goes to
         # the back of the queue and the worker tries the next one; while a
         # giant holds the whole budget every worker waits, by design.
-        if not _gate.try_acquire(mb / STREAM_FACTOR):
+        # DISK, not just memory: a county's turn holds its plain file plus a
+        # temp copy while a pass stamps it, so a giant needs twice its plain
+        # size free — three giants at once took the disk from 14 GB to 1 GB
+        # in nine minutes. A county whose turn would not fit waits its turn.
+        if not disk_fits(mb) or not _gate.try_acquire(mb / STREAM_FACTOR):
             q.put(county)
             q.task_done()
             time.sleep(5)
@@ -267,6 +271,20 @@ def plain_mb(cpath: str) -> float:
 
 
 DISK_WARN_GB, MEM_WARN_GB = 3.0, 2.0
+
+
+DISK_MARGIN_MB = 3000.0
+
+
+def disk_fits(plain_mb: float) -> bool:
+    """Is there room for this county's turn: its plain file, a temp copy of
+    it while a pass stamps, and a margin for everyone else's?"""
+    try:
+        st = os.statvfs(CAD)
+    except OSError:
+        return True
+    free_mb = st.f_bavail * st.f_frsize / 1e6
+    return free_mb >= 2.0 * plain_mb + DISK_MARGIN_MB
 
 
 def resources() -> dict:

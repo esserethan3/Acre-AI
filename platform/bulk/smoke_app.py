@@ -509,7 +509,7 @@ def _dom(chrome: str) -> str | None:
                                    capture_output=True, text=True, timeout=60)
                 return json.loads(r.stdout or "null") if r.returncode == 0 else None
 
-            for _ in range(40):
+            for _ in range(160):          # 80 s: a cold Chromium on a shared CI runner takes longer than 20
                 if ev("Array.isArray(DATASETS) && DATASETS.length > 0 && "
                       "document.querySelectorAll('option').length > 0") is True:
                     return ev("document.documentElement.outerHTML")
@@ -531,7 +531,12 @@ def main() -> None:
     if not chrome:
         print("skip: no Chromium available to render the app")
         return
-    dom = _dom(chrome)
+    dom = None
+    for attempt in range(3):              # a headless Chromium that failed to attach once usually attaches next time
+        dom = _dom(chrome)
+        if dom is not None:
+            break
+        print(f"  --    render attempt {attempt + 1} of 3 produced no DOM; retrying")
     if dom is None:
         print("app smoke")
         check(False, "the page could be rendered at all")

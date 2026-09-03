@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from access_bulk import county_bbox                                # noqa: E402
 from landcover_bulk import window_radius_px                        # noqa: E402
+from slope_bulk import tiles, albers_box, _slot, TILE_PX            # noqa: E402  (the same 3,000 px tiles and two request slots)
 
 SERVICE = "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2024/LF2024_FBFM40_CONUS/ImageServer/exportImage"
 VERSION = "LANDFIRE LF2024"
@@ -70,12 +71,12 @@ HIGH = {105, 106, 107, 108, 109, 123, 124, 145, 146, 147, 148, 149, 164, 165, 18
 _CA = "/root/.ccr/ca-bundle.crt"
 
 
-def fetch(bb: tuple, dest: str, retries: int = 5) -> str:
-    """The county box of the fuel-model raster as an int16 GeoTIFF (EPSG:5070, 30 m)."""
-    import pyproj
-    to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
-    xs, ys = to_alb.transform([bb[0], bb[2], bb[0], bb[2]], [bb[1], bb[1], bb[3], bb[3]])
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+def fetch(bb: tuple, dest: str, retries: int = 8, albers: tuple | None = None) -> str:
+    """A box of the fuel-model raster as an int16 GeoTIFF (EPSG:5070, 30 m):
+    the county box in degrees, or a tile already in Albers metres. The
+    service answers 500 on a West Texas county box (Pecos is 6,700 px
+    across), so counties are read in tiles."""
+    x0, y0, x1, y1 = albers if albers else albers_box(bb)
     w, h = int((x1 - x0) / PX_M) + 1, int((y1 - y0) / PX_M) + 1
     if w > MAX_PX or h > MAX_PX:
         raise SystemExit(f"county box is {w}x{h} px at 30 m, past {MAX_PX} — tile it")
@@ -86,8 +87,9 @@ def fetch(bb: tuple, dest: str, retries: int = 5) -> str:
     last = ""
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(SERVICE + "?" + q, headers={"User-Agent": "Mozilla/5.0 (acre-fuels)"}),
-                                        timeout=600, context=ctx) as r:
+            with _slot(os.path.dirname(dest)), urllib.request.urlopen(
+                    urllib.request.Request(SERVICE + "?" + q, headers={"User-Agent": "Mozilla/5.0 (acre-fuels)"}),
+                    timeout=300, context=ctx) as r:
                 b = r.read()
             if b[:4] in (b"II*\x00", b"MM\x00*"):
                 tmp = dest + ".part"
@@ -98,7 +100,7 @@ def fetch(bb: tuple, dest: str, retries: int = 5) -> str:
             last = b[:160].decode("utf-8", "replace")
         except Exception as e:
             last = str(e)[:160]
-        time.sleep(min(60, 5 * 2 ** attempt))
+        time.sleep(min(120, 5 * 2 ** attempt))
     raise SystemExit(f"LANDFIRE image service unreachable for the county box ({last}) — aborting rather than stamping nothing")
 
 
@@ -125,44 +127,67 @@ def composition(a, row: int, col: int, r: int) -> dict | None:
             "burnable_pct": round(100 * burn / total), "high_pct": round(100 * high / total)}
 
 
-def run(path: str, cad_dir: str, dry: bool = False) -> dict:
+def run(path: str, cad_dir: str, dry: bool = False, tile_px: int = TILE_PX) -> dict:
     import numpy as np, pyproj, rasterio
     county = os.path.basename(path)[:-5]
     lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres"))   # streamed: giants stay under a gigabyte
     recs = [(apn, r) for apn, r in lite.items() if r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
-    tif = os.path.join(cad_dir, f".fbfm_{county}.tif")
-    if not os.path.exists(tif):
-        fetch(county_bbox(lite), tif)
-    with rasterio.open(tif) as ds:
-        a = ds.read(1)
-        tr = ds.transform
-    try:
-        os.remove(tif)
-    except OSError:
-        pass
-    coded = int(((a > 0) & (a < 300)).sum())
-    if coded < 0.2 * a.size:
-        raise SystemExit(f"only {coded:,} of {a.size:,} pixels carry a fuel model — the service answered nodata; not stamping")
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
     xs, ys = to_alb.transform(np.array([r["location.lon"] for _, r in recs], dtype=float),
                               np.array([r["location.lat"] for _, r in recs], dtype=float))
-    cols = np.floor((xs - tr.c) / tr.a).astype(int)
-    rows = np.floor((ys - tr.f) / tr.e).astype(int)
-    stamped, groups, high, updates = 0, {}, 0, {}
-    for (apn, rec), row, col in zip(recs, rows.tolist(), cols.tolist()):
-        comp = composition(a, row, col, window_radius_px(rec.get("parcel.gross_acres")))
-        if comp is None:
+    bx0, by0, bx1, by1 = albers_box(county_bbox(lite))
+    plan = tiles(bx0, by0, bx1, by1, PX_M, tile_px)
+    wanted = {}
+    for ti, (core, padded) in enumerate(plan):
+        inside = np.nonzero((xs >= core[0]) & (xs < core[2] + (PX_M if ti == len(plan) - 1 else 0)) &
+                            (ys >= core[1]) & (ys < core[3] + (PX_M if ti == len(plan) - 1 else 0)))[0]
+        if len(inside):
+            wanted[ti] = inside
+    if len(wanted) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        def _get(ti):
+            tif = os.path.join(cad_dir, f".fbfm_{county}_{ti}.tif")
+            if not os.path.exists(tif):
+                fetch(None, tif, albers=plan[ti][1])
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            list(ex.map(_get, sorted(wanted)))
+    stamped, groups, high, updates, shape, coded, total = 0, {}, 0, {}, None, 0, 0
+    for ti, (core, padded) in enumerate(plan):
+        inside = wanted.get(ti)
+        if inside is None:
             continue
-        updates[apn] = {"parcel.fuel_model": comp["model"], "parcel.fuel_group": comp["group"],
-                        "parcel.burnable_pct": comp["burnable_pct"], "parcel.high_fuel_pct": comp["high_pct"]}
-        groups[comp["group"]] = groups.get(comp["group"], 0) + 1
-        high += comp["high_pct"] >= 25
-        stamped += 1
+        tif = os.path.join(cad_dir, f".fbfm_{county}_{ti}.tif")
+        if not os.path.exists(tif):
+            fetch(None, tif, albers=padded)
+        with rasterio.open(tif) as ds:
+            a = ds.read(1)
+            tr = ds.transform
+        try:
+            os.remove(tif)
+        except OSError:
+            pass
+        shape = a.shape
+        coded += int(((a > 0) & (a < 300)).sum()); total += a.size
+        cols = np.floor((xs[inside] - tr.c) / tr.a).astype(int)
+        rows = np.floor((ys[inside] - tr.f) / tr.e).astype(int)
+        for k, row, col in zip(inside.tolist(), rows.tolist(), cols.tolist()):
+            apn, rec = recs[k]
+            comp = composition(a, row, col, window_radius_px(rec.get("parcel.gross_acres")))
+            if comp is None:
+                continue
+            updates[apn] = {"parcel.fuel_model": comp["model"], "parcel.fuel_group": comp["group"],
+                            "parcel.burnable_pct": comp["burnable_pct"], "parcel.high_fuel_pct": comp["high_pct"]}
+            groups[comp["group"]] = groups.get(comp["group"], 0) + 1
+            high += comp["high_pct"] >= 25
+            stamped += 1
+        del a
+    if total and coded < 0.2 * total:
+        raise SystemExit(f"only {coded:,} of {total:,} pixels carry a fuel model — the service answered nodata; not stamping")
     if not dry:
         cadio.stamp(path, updates, st, drop=FIELDS)
-    return {"parcels": len(recs), "stamped": stamped, "raster": a.shape, "high_25": high,
+    return {"parcels": len(recs), "stamped": stamped, "raster": shape or (0, 0), "tiles": len(plan), "high_25": high,
             "groups": dict(sorted(groups.items(), key=lambda kv: -kv[1]))}
 
 
@@ -170,6 +195,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--tile-px", type=int, default=TILE_PX)
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
     if not a.county and not a.all:
@@ -180,12 +206,12 @@ def main() -> None:
     for p in paths:
         t0 = time.time()
         try:
-            r = run(p, a.cad_dir, a.dry_run)
+            r = run(p, a.cad_dir, a.dry_run, a.tile_px)
         except SystemExit as e:
             print(f"{os.path.basename(p)[:-5]}: {e}"); continue
         except Exception as e:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
-        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  stamped {r['stamped']:9,d}  raster {r['raster'][0]}x{r['raster'][1]}  "
+        print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  stamped {r['stamped']:9,d}  {r['tiles']} tile(s), last {r['raster'][0]}x{r['raster'][1]}  "
               f"high-load fuel on 25%+ of the window {r['high_25']:8,d}  {r['groups']}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 

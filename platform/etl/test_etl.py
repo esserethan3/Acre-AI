@@ -3450,6 +3450,38 @@ check(_ic.redo(_led, ["Llano", "Wise", "Kerr", "Nowhere"], ["services"]) == 2 an
       and _led["Llano"]["roads"] == "ok" and _led["Kerr"] == {"roads": "ok"}, "redo drops only the named passes, counts them, and leaves the rest of the ledger alone")
 
 print()
+print("price card")
+_spec = _ilu2.spec_from_file_location("pricecard", os.path.join(os.path.dirname(os.path.abspath(__file__)), "pricecard.py"))
+_pc = _ilu2.module_from_spec(_spec); _spec.loader.exec_module(_pc)
+_tgt = {"acres": 630.0, "land_value": 7_182_000.0, "local_band_median_vpa": 18_000.0, "value_ratio": 0.63, "area_value_pct": 0.9, "local_comps": 41}
+_c0 = _pc.price_card(_tgt, None, dev_score=91.0)
+check(_c0["tier"] == "ASSESSED" and _c0["estimated_acquisition"]["value"] == round(7_182_000 * _pc.ASSESSED_TO_MARKET)
+      and _c0["comparable_implied_value"]["value"] == round(18_000 * _pc.ASSESSED_TO_MARKET * 630) and _c0["spread"] > 0
+      and _c0["acquisition_score"] is not None and _c0["acquisition_score"] <= 70.0 and "non-disclosure" in _c0["provenance"],
+      f"roll-only evidence gives an assessed comparison capped at 70: score {_c0['acquisition_score']}, spread {_c0['spread_pct']:+.0f}%")
+_c1 = _pc.price_card(_tgt, {"asking": 8_820_000.0, "asking_source": "listing"}, dev_score=91.0)
+check(_c1["tier"] == "ASKING" and _c1["estimated_acquisition"]["value"] == 8_820_000 and _c1["estimated_acquisition"]["source"] == "listing"
+      and _c1["acquisition_score"] <= 85.0, "an asking price sets the acquisition figure and lifts the cap to 85")
+_c2 = _pc.price_card(_tgt, {"asking": 8_820_000.0, "comps": [{"price_per_acre": 22_500.0, "source": "MLS", "licence": "licensed"},
+                                                          {"price_per_acre": 21_000.0, "source": "MLS", "licence": "licensed"},
+                                                          {"price_per_acre": 24_000.0, "source": "MLS", "licence": "licensed"}]}, dev_score=91.0)
+check(_c2["tier"] == "CLOSED_SALES" and _c2["comparable_implied_value"]["value"] == round(22_500 * 630) and _c2["spread"] == round(22_500 * 630 - 8_820_000)
+      and abs(_c2["spread_pct"] - 60.7) < 0.2 and _c2["acquisition_score"] == 91.0 and _c2["label"].startswith("potentially undervalued"),
+      f"closed comps: implied {_c2['comparable_implied_value']['value']:,}, spread {_c2['spread']:,} ({_c2['spread_pct']:+.1f}%), score {_c2['acquisition_score']}")
+_c3 = _pc.price_card({"acres": 12.0, "land_value": 480_000.0}, None, dev_score=None)
+check(_c3["tier"] == "ASSESSED" and _c3["comparable_implied_value"] is None and _c3["spread"] is None and _c3["acquisition_score"] is None,
+      "no roll comparison and no development score: an acquisition figure, no spread, no score")
+check(_pc.price_card({"land_value": 1000.0}).get("why_none") == "no acreage on record", "no acres, no card")
+_pl = _pc.price_line(_c2)
+check(_pl.startswith("acquisition $8.82M (listing) · comparable implied $14.18M · spread +$5.36M (+61%) · ACQUISITION SCORE 91/100 — potentially undervalued development land")
+      and "evidence: closed comps" in _pl, "the price row reads like the brief's example: " + _pl)
+check(_pc.price_line(_c0).endswith("Texas is a non-disclosure state, no sale price is public; a licensed comps feed is what turns this into a bid figure"),
+      "roll-only evidence says so in the row")
+_fl = _pc.usda_floor()
+check(_fl is None or ("Pasture" in _fl and _fl["Pasture"][1] > 1000), "the USDA floor loads when built and is a state average per acre")
+check(_pc.load_market("Nowhere") == {}, "no market file, no market facts — nothing invented")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

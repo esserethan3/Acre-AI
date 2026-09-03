@@ -120,6 +120,7 @@ python3 platform/bulk/build_wind.py                 # U.S. Wind Turbine Database
 python3 platform/bulk/build_solar.py                # U.S. Large-Scale Solar PV Database, Texas
 python3 platform/bulk/build_quakes.py               # USGS earthquakes M2.5+ since 2015, Texas box
 python3 platform/bulk/build_freight.py              # NHS intermodal rail and port terminals, Texas
+python3 platform/bulk/build_land_values.py          # USDA Texas land values, the ag floor the price card quotes
 python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
 python3 platform/bulk/gate_table.py                 # regenerate platform/docs/gates.md after editing county_rules.yaml
 python3 platform/etl/industrial_sensitivity.py      # weight sensitivity of the industrial ranking (needs the exports)

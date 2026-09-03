@@ -223,16 +223,23 @@ def main() -> None:
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
              sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
                     if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    failed = 0
     for p in paths:
         t0 = time.time()
         try:
             r = run(p, a.cad_dir, a.dry_run, a.tile_px)
         except SystemExit as e:
-            print(f"{os.path.basename(p)[:-5]}: {e}"); continue
+            print(f"{os.path.basename(p)[:-5]}: {e}", flush=True); failed += 1; continue
         except Exception as e:
-            print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
+            print(f"{os.path.basename(p)[:-5]}: FAILED {e}", flush=True); failed += 1; continue
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  stamped {r['stamped']:9,d}  {r['tiles']} tile(s), last {r['raster'][0]}x{r['raster'][1]}  "
               f"high-load fuel on 25%+ of the window {r['high_25']:8,d}  {r['groups']}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
+    if failed:
+        # A county that could not be read or reached prints its reason and the
+        # run goes on to the next one, but the process must not exit 0: a batch
+        # driver reading the status would otherwise record an unstamped county
+        # as done (thirteen priority counties were, on a refused connection).
+        raise SystemExit(f"{failed} of {len(paths)} county(ies) not stamped")
 
 
 if __name__ == "__main__":

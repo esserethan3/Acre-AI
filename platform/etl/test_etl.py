@@ -3541,6 +3541,28 @@ check(_card["tier"] == "CLOSED_SALES" and abs(_card["comparable_implied_value"][
       f"the imported asking price and closed comp carry the card to CLOSED_SALES: {_card['tier']}, implied {_card['comparable_implied_value']['value']:,.0f}, score {_card['acquisition_score']}")
 
 print()
+print("calibration score: the broker's buckets against the key")
+import calibration_score as _cs
+check(_cs.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0 and _cs.spearman([1, 2, 3, 4], [40, 30, 20, 10]) == -1.0
+      and _cs.spearman([1, 1, 1], [1, 2, 3]) is None and _cs._rank([5, 1, 5]) == [2.5, 1.0, 2.5],
+      "Spearman on ranks with ties averaged; a constant is not rankable")
+check(_cs.concordance([90, 80, 20, 10], [3, 2, 1, 0]) == 1.0 and _cs.concordance([10, 20, 80, 90], [3, 2, 1, 0]) == 0.0
+      and _cs.concordance([50, 50], [3, 0]) == 0.5, "concordance: every chase/look above every pass/not_touch is 1, reversed is 0, a tie is a coin")
+_key = [{"packet_index": i + 1, "apn": f"A{i}", "acres": 40 + 10 * i, "engine_score": s, "band_lo": s - 12, "band_hi": s + 12, "bulk_score": s}
+        for i, s in enumerate([82, 75, 66, 61, 55, 48, 41, 33, 24, 15])]
+_ans = [{"packet_index": str(i + 1), "bucket": b, "human_score": ""} for i, b in
+        enumerate(["chase", "chase", "look", "look", "look", "pass", "pass", "not touch", "pass", "not_touch"])]
+_ev = _cs.evaluate(_key, _ans + [{"packet_index": "11", "bucket": "chase", "human_score": ""}, {"packet_index": "3", "bucket": "meh", "human_score": ""}])
+check(_ev["n"] == 10 and len(_ev["rejected"]) == 2 and _ev["engine"]["spearman"] > 0.9 and _ev["engine"]["p_perm"] < 0.05
+      and _ev["engine"]["auc"] == 1.0 and _ev["class_agreement"]["within_one"] == 1.0 and "acres" in _ev["baselines"],
+      f"a broker who sorts like the engine gives rho {_ev['engine']['spearman']:+.2f} (p {_ev['engine']['p_perm']:.3f}); unknown parcels and buckets are rejected, not guessed")
+_rev = _cs.evaluate(_key, list(reversed([dict(a, packet_index=str(10 - i)) for i, a in enumerate(_ans)])))
+check(_rev["engine"]["spearman"] < -0.9 and "AGAINST" in _rev["verdict"], "a broker who sorts the other way is a directional error, named as one")
+check(_cs.bucket_of("Not Touch") == "not_touch" and _cs.bucket_of("buy") == "chase" and _cs.bucket_of("") is None
+      and _cs.engine_class(70) == "chase" and _cs.engine_class(29.9) == "not_touch", "bucket spellings and the declared class cuts")
+check("Spearman" in _cs.report("Demo", _ev) and "Finding:" in _cs.report("Demo", _ev), "the report has the protocol's shape")
+
+print()
 print("slope: 3DEP DEM under every parcel")
 import slope_bulk as _sb
 import numpy as _np

@@ -36,6 +36,18 @@ its recipe are the canonical one in
 - The live GCD state (`load_state`) is a today value; a backtest against
   past sales must use the state as of the sale date or drop the gate.
 
+## The packet, scored
+
+`calibration_packet.py` hands a broker ten real parcels, blind and shuffled,
+for a bucket each (chase / look / pass / not_touch); `calibration_score.py`
+reads the answers back against the key: Spearman of the engine score
+against the bucket with a permutation p-value and a bootstrap interval,
+concordance (the chance a chase/look parcel outranks a pass/not_touch one),
+the acreage-only and bulk-score baselines the engine must beat, class
+agreement at declared cuts, and band coverage where a human score is
+given. Ten parcels give a wide interval; the interval is the result, and
+"no clear difference" is a finding. Runs land in `runs/<date>_calibration_<County>.json`.
+
 ## Metric, baseline, uncertainty
 
 - Target: sale price per acre (log). Metric: MAE on log price (robust to

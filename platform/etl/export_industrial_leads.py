@@ -162,9 +162,14 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
     src = os.path.join(ROOT, "cad_local", f"{county}.json")
     if not os.path.exists(src):
         return None
-    data = cadio.load(src)                     # plain or gzipped at rest
-    ranked, n_meas, n_scored = [], {}, 0
-    for apn, rec in data.items():
+    # The county streams past (cadio.iter_records) and only the top sites are
+    # kept, so Bexar's export costs a few hundred records of memory, not eight
+    # gigabytes: every parcel is scored, a bounded heap keeps the best.
+    import heapq
+    heap: list = []                            # (band_lo, seq, apn, rec, sc)
+    seq = 0
+    n_meas, n_scored = {}, 0
+    for apn, rec in cadio.iter_records(src):
         if not isinstance(rec, dict) or rec.get("location.lon") is None:
             continue
         ac = rec.get("parcel.gross_acres")
@@ -184,15 +189,20 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
         for k, v in sc["subscores"].items():
             if v.value is not None:
                 n_meas[k] = n_meas.get(k, 0) + 1
-        ranked.append((sc["band"][0], apn, rec, sc))
-    if not ranked:
+        seq += 1
+        item = (sc["band"][0], -seq, apn, rec, sc)      # ties keep the earlier record first, as the sort did
+        if len(heap) < top_n:
+            heapq.heappush(heap, item)
+        elif item[:2] > heap[0][:2]:
+            heapq.heapreplace(heap, item)
+    if not heap:
         print(f"  {county}: nothing scored — run bulk/highway_bulk.py first")
         return None
-    ranked.sort(key=lambda t: -t[0])
+    ranked = sorted(heap, key=lambda t: (-t[0], -t[1]))
     market = load_market(county)
     bands = screen_bands(county)
     feats = []
-    for i, (_, apn, rec, sc) in enumerate(ranked[:top_n], start=1):
+    for i, (_, _s, apn, rec, sc) in enumerate(ranked[:top_n], start=1):
         f = feature(apn, rec, sc, i, market.get(apn), bands.get(apn))
         if f:
             feats.append(f)

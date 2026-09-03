@@ -2,6 +2,7 @@
 """
 site_memo — one parcel, every fact the platform holds on it, as a memo.
     python3 platform/etl/site_memo.py --county Llano --apn 12345 [--out memo.md]
+    python3 platform/etl/site_memo.py --county Llano --from-leads value --top 10      # contacts/memos/<County>_<apn>.md each
 The map popup answers "is this interesting"; the memo answers "should I buy
 it" the way an acquisitions analyst would want it on one page: the verdict
 (development score with its band and confidence, the three buyers' fits,
@@ -139,25 +140,54 @@ def memo(county: str, apn: str, rec: dict, market: dict | None, band: dict | Non
     return "\n".join(L) + "\n"
 
 
+def lead_apns(county: str, kind: str, top: int) -> list[str]:
+    """The top N apns of the county's exported leads, in the export's rank
+    order — industrial (leads_industrial_<County>.geojson) or value
+    (leads_<County>.geojson); [] when the export is not on disk."""
+    name = f"leads_industrial_{county}.geojson" if kind == "industrial" else f"leads_{county}.geojson"
+    p = os.path.join(ROOT, "platform", "app", name)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8") as fh:
+        feats = json.load(fh).get("features", [])
+    feats.sort(key=lambda f: (f.get("properties") or {}).get("rank") or 10 ** 9)
+    return [str((f.get("properties") or {}).get("apn")) for f in feats[:top] if (f.get("properties") or {}).get("apn")]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--county", required=True); ap.add_argument("--apn", required=True)
-    ap.add_argument("--out"); ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    ap.add_argument("--county", required=True); ap.add_argument("--apn")
+    ap.add_argument("--from-leads", choices=("industrial", "value"), help="memo the county's top exported leads instead of one apn")
+    ap.add_argument("--top", type=int, default=10)
+    ap.add_argument("--out"); ap.add_argument("--out-dir", help="with --from-leads: one memo file per parcel here")
+    ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
     src = os.path.join(a.cad_dir, f"{a.county}.json")
     if not os.path.exists(src):
         sys.exit(f"no county file {src}")
+    if not a.apn and not a.from_leads:
+        ap.error("--apn APN or --from-leads industrial|value")
+    apns = [a.apn] if a.apn else lead_apns(a.county, a.from_leads, a.top)
+    if not apns:
+        sys.exit(f"no {a.from_leads} leads exported for {a.county} — run the export first")
     data = cadio.load(src)
-    rec = data.get(a.apn)
-    if not isinstance(rec, dict):
-        sys.exit(f"no parcel {a.apn} in {a.county}")
-    text = memo(a.county, a.apn, rec, load_market(a.county).get(a.apn), screen_bands(a.county).get(a.apn), gates_for(a.county))
-    if a.out:
-        with open(a.out, "w", encoding="utf-8") as fh:
-            fh.write(text)
-        print(f"wrote {a.out}")
-    else:
-        sys.stdout.write(text)
+    market, bands, gates = load_market(a.county), screen_bands(a.county), gates_for(a.county)
+    if a.from_leads and not a.out_dir:
+        a.out_dir = os.path.join(ROOT, "contacts", "memos")
+    if a.out_dir:
+        os.makedirs(a.out_dir, exist_ok=True)
+    for apn in apns:
+        rec = data.get(apn)
+        if not isinstance(rec, dict):
+            print(f"   no parcel {apn} in {a.county}"); continue
+        text = memo(a.county, apn, rec, market.get(apn), bands.get(apn), gates)
+        dest = a.out if (a.out and len(apns) == 1) else (os.path.join(a.out_dir, f"{a.county}_{apn}.md".replace("/", "_")) if a.out_dir else None)
+        if dest:
+            with open(dest, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            print(f"wrote {dest}")
+        else:
+            sys.stdout.write(text)
 
 
 if __name__ == "__main__":

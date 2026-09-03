@@ -121,6 +121,7 @@ python3 platform/bulk/build_solar.py                # U.S. Large-Scale Solar PV 
 python3 platform/bulk/build_quakes.py               # USGS earthquakes M2.5+ since 2015, Texas box
 python3 platform/bulk/build_freight.py              # NHS intermodal rail and port terminals, Texas
 python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
+python3 platform/bulk/gate_table.py                 # regenerate platform/docs/gates.md after editing county_rules.yaml
 python3 platform/etl/industrial_sensitivity.py      # weight sensitivity of the industrial ranking (needs the exports)
 python3 platform/etl/lead_clusters.py --county X    # Moran's I and Gi* on a county's value-screen discounts
 python3 platform/etl/well_depth_surface.py --county X  # IDW well depth at the targets with leave-one-out CV

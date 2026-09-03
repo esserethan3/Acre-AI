@@ -32,7 +32,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | National Inventory of Dams | USACE | public domain | "USACE NID" |
 | U.S. Wind Turbine Database, Large-Scale Solar PV Database | USGS / LBNL | public domain | "USGS USWTDB / USPVDB" |
 | NHS intermodal connectors, rail network, airports | BTS / FRA / FAA | public domain | "BTS NTAD" |
-| Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |
+| Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES, Building Permits Survey county files | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |
 | Opportunity Zones | HUD / Treasury | public domain | "HUD" |
 | Nonattainment areas (Green Book) | EPA | public domain | "EPA Green Book" |
 | HIFLD electric territories, transmission, substations | DHS HIFLD Open (mirrored by NBAM for territories) | HIFLD Open layers are public; the territory layer's licence is the contributor's (open); AEP Texas absent | "HIFLD Open" |

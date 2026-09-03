@@ -6,6 +6,7 @@
 #
 # 1. retry the passes the ledger marks FAILED (FEMA outages, mostly)
 # 2. re-queue any soil pass whose cache predates the slope/drainage columns
+#    (2b: re-stamp the passes named in REDO through the driver's --redo)
 # 3. drop the per-county pull caches the passes no longer need
 # 4. product #4: industrial sites for every county
 # 5. value leads: re-screen (the water CCN now decides the water strategy),
@@ -56,31 +57,24 @@ EOF
 python3 $BULK/intake_chain.py --workers 3 --passes soil
 
 echo "== 2b. passes whose code changed while the chain was running"
-# Three passes were improved mid-run and the ledger cannot tell a county
-# stamped before from one stamped after: designations (the electric utility
-# and PAD-US protected land were added after most counties had run), geology
-# (the lithology clause was cleaned up) and pipelines (the ring search
-# under-reported the nearest gas line until the fix; the pull caches are on
-# disk so the re-run is the index and the stamp, not the pull). Every county
-# runs all three again; each answers in seconds to a minute.
-python3 - <<'PY2'
-import json, os
-L = "cad_local/.intake_done.json"
-led = json.load(open(L)); n = 0
-for c, d in led.items():
-    for p in ("designations", "geology", "pipelines"):
-        if d.get(p) == "ok":
-            d.pop(p); n += 1
-json.dump(led, open(L + ".tmp", "w"), indent=1, sort_keys=True); os.replace(L + ".tmp", L)
-print(f"   re-queued {n} pass entries (designations, geology, pipelines)")
-PY2
-python3 $BULK/intake_chain.py --workers 3 --passes designations,geology,pipelines,city,highway
+# The ledger cannot tell a county stamped before a pass was improved from
+# one stamped after, so name the passes to re-stamp in REDO and every county
+# runs them again through the driver's --redo (which forgets their ledger
+# entries); with REDO empty nothing is re-queued. The pull caches are on
+# disk, so a re-run is the index and the stamp, not the pull:
+#     REDO=services,designations bash platform/bulk/post_chain.sh
+if [ -n "${REDO:-}" ]; then
+  python3 $BULK/intake_chain.py --workers 3 --redo "$REDO"
+else
+  echo "   REDO is empty — nothing re-queued"
+fi
 
 echo "== 3. drop pull caches"
 for pat in .sfha_ .firm_ .zones_ .highways_ .roadnet_ .streams_ .twdb_wells_ .tracts_ .infra_; do
   n=$(ls cad_local/${pat}*.json 2>/dev/null | wc -l); rm -f cad_local/${pat}*.json; echo "   removed $n ${pat}*.json"
 done
 n=$(ls cad_local/.nlcd_*.tif 2>/dev/null | wc -l); rm -f cad_local/.nlcd_*.tif; echo "   removed $n .nlcd_*.tif"
+n=$(ls cad_local/.dem_*.tif 2>/dev/null | wc -l); rm -f cad_local/.dem_*.tif; echo "   removed $n .dem_*.tif"
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
 
 # Steps 4 and 5 read every county file once each. Three at a time for the

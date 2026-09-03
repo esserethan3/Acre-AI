@@ -33,6 +33,7 @@ APP = os.path.join(ROOT, "platform", "app")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelines import LINES                                              # noqa: E402
 from pricecard import price_card, price_line, load_market                # noqa: E402
+from personas import fit, fit_line                                       # noqa: E402
 
 def slug(county: str) -> str:
     """Filename/key form of a county name.
@@ -359,6 +360,11 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # comparison, not a sale". No development score here: the map score
         # IS the discount, and weighting the discount by itself is nothing.
         "price": price_line(price_card(t, market, dev_score=None)),
+        # The residential developer's read of the same tract, over the site
+        # document the vet carried (None until the passes have run here).
+        "buyers": (fit_line(fit("residential", {**(vet.get("site") or {}), "parcel.gross_acres": t.get("acres"),
+                                              "parcel.land_value": t.get("land_value")}))
+                   if vet and vet.get("site") else None),
         # The water assumption, stated. Scoring assumes an individual well
         # because nothing in the parcel data says otherwise; where the county
         # has a public-water rule, this is what the same tract would yield on

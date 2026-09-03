@@ -41,6 +41,7 @@ import industrialscore as isc                                          # noqa: E
 from export_leads import merge_manifest, write_manifest, slug                          # noqa: E402
 from sitelines import LINES                                            # noqa: E402
 from pricecard import price_card, price_line, load_market              # noqa: E402
+from personas import fits, fit_line                                     # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import cadio                                                           # noqa: E402
 
@@ -79,6 +80,10 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, market: dict | None = None
                                               **(band or {})}, market, dev_score=sc["score"])),
         "acq_score": _pc.get("acquisition_score"),
         "spread_pct": _pc.get("spread_pct"),
+        # The three buyers, scored over the stamped fields with their
+        # must-haves and their unmeasured criteria named.
+        "buyers": " · ".join(x for x in (fit_line(f) for f in fits(rec).values()) if x) or None,
+        **{f"fit_{k}": v["fit"] for k, v in fits(rec).items() if v.get("fit") is not None},
         "land_val": rec.get("parcel.land_value"),
         "legal": rec.get("_legal"),
         "confidence": (f"{sc['confidence']:.0%} — scored on {len(measured)} "

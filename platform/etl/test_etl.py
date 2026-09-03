@@ -3490,6 +3490,27 @@ check(len(_tl) == 9 and all(t[2] - t[0] <= 0.25 + 1e-9 and t[3] - t[1] <= 0.25 +
       "a county box is cut into tiles no wider than a quarter degree that cover it exactly; a small box stays whole")
 
 print()
+print("buyer personas")
+import personas as _ps
+_dc = {"parcel.gross_acres": 630.0, "parcel.land_value": 7_182_000.0, "parcel.grid_hv_m": 640.0, "parcel.substation_m": 2600.0,
+       "parcel.water_ccn": "CITY OF X", "parcel.sewer_ccn": "NONE", "parcel.highway_m": 1770.0, "parcel.interchange_m": 4200.0,
+       "parcel.sfha_fraction": 0.032, "parcel.in_city": "NONE", "parcel.etj_of": "NONE", "parcel.city_50k_m": 20 * _ps.MI,
+       "parcel.growth_score": 78.0, "parcel.school_score": 85.0, "parcel.nearest_road_m": 30.0, "parcel.town_5k_m": 6 * _ps.MI, "parcel.rail_m": 900.0}
+_f = _ps.fits(_dc)
+check(_f["data_center"]["fit"] is not None and _f["data_center"]["fit"] >= 85 and "fiber route within reach" in _f["data_center"]["unmeasured"]
+      and _f["data_center"]["fit"] <= 90.0, f"the brief's 630-acre site fits a data-center developer ({_f['data_center']['fit']}) with fiber unmeasured and the fit capped for it")
+check(_f["industrial"]["fit"] >= 85 and _f["residential"]["fit"] >= 75, "and the industrial and residential buyers")
+_small = _ps.fit("data_center", {**_dc, "parcel.gross_acres": 60.0})
+check(_small["fit"] is None and "100+ acres" in _small["why_none"], "sixty acres is not a data-center site whatever the power")
+_zoned = _ps.fit("industrial", {**_dc, "parcel.in_city": "Fort Worth", "parcel.zoning_class": "residential"})
+check(_zoned["fit"] < _f["industrial"]["fit"] and any("entitlement" in x for x in _zoned["penalties"]), "residential zoning inside a city costs the industrial fit")
+_bare = _ps.fit("residential", {"parcel.gross_acres": 12.0})
+check(_bare["fit"] is None and _bare["why_none"] == "nothing measured", "no passes, no fit — not a made-up number")
+check(_ps.fit_line(_small).startswith("data-center developer: not a fit — 100+ acres") and "fit " in _ps.fit_line(_f["industrial"]),
+      "the buyers row says the fit or why there is none")
+check(all(abs(sum(c[5] for c in p["criteria"]) - 1.0) < 1e-9 for p in _ps.PERSONAS.values()), "every persona's weights sum to one")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

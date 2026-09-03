@@ -16,44 +16,44 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 
 | # | county | leads | cumulative | septic rule can come from | groundwater district |
 |--:|---|--:|--:|---|---|
-| 1 | Brazoria **[blocked]** | 1,294 | 8% | own order | Brazoria County Groundwater Conservation District |
-| 2 | Kerr **[blocked]** | 1,245 | 15% | own order | Headwaters Groundwater Conservation District |
-| 3 | Cherokee **[blocked]** | 1,085 | 22% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 4 | Henderson **[blocked]** | 875 | 27% | own order | Neches & Trinity Valleys Groundwater Conservation District |
+| 1 | Brazoria **[blocked]** | 1,294 | 8% | own order | Brazoria County GCD |
+| 2 | Kerr **[blocked]** | 1,245 | 15% | own order | Headwaters UWCD |
+| 3 | Cherokee **[blocked]** | 1,085 | 22% | own order | Neches & Trinity Valleys GCD |
+| 4 | Henderson **[blocked]** | 875 | 27% | own order | Neches & Trinity Valleys GCD |
 | 5 | Lamar **[blocked]** | 766 | 32% | own order | NONE |
-| 6 | Uvalde **[blocked]** | 758 | 37% | own order | Uvalde County Underground Water Conservation District |
+| 6 | Uvalde **[blocked]** | 758 | 37% | own order | Edwards Aquifer Authority / Uvalde County UWCD |
 | 7 | Bowie **[blocked]** | 643 | 41% | own order | NONE |
 | 8 | Upshur **[blocked]** | 625 | 44% | own order | NONE |
-| 9 | Nueces **[blocked]** | 555 | 48% | own order | Corpus Christi Aquifer Storage & Recovery Conservation District |
+| 9 | Nueces **[blocked]** | 555 | 48% | own order | Corpus Christi ASRCD |
 | 10 | Cass **[blocked]** | 522 | 51% | own order | NONE |
 | 11 | Wichita **[blocked]** | 520 | 54% | own order | NONE |
-| 12 | Starr **[blocked]** | 483 | 57% | City Of Roma order | Starr County Groundwater Conservation District |
+| 12 | Starr **[blocked]** | 483 | 57% | City Of Roma order | Starr County GCD |
 | 13 | Maverick **[blocked]** | 447 | 60% | own order | NONE |
-| 14 | Anderson **[blocked]** | 430 | 62% | own order | Neches & Trinity Valleys Groundwater Conservation District |
-| 15 | Lampasas **[blocked]** | 363 | 65% | own order | Saratoga Underground Water Conservation District |
+| 14 | Anderson **[blocked]** | 430 | 62% | own order | Neches & Trinity Valleys GCD |
+| 15 | Lampasas **[blocked]** | 363 | 65% | own order | Saratoga UWCD |
 | 16 | Galveston **[blocked]** | 356 | 67% | own order | Harris-Galveston Coastal Subsidence District |
 | 17 | Limestone **[blocked]** | 347 | 69% | own order | NONE |
-| 18 | Hockley **[blocked]** | 269 | 71% | own order | High Plains Underground Water Conservation District No. 1 |
-| 19 | Madison **[blocked]** | 249 | 72% | own order | Mid-East Texas Groundwater Conservation District |
-| 20 | Colorado **[blocked]** | 229 | 74% | own order | Colorado County Underground Water Conservation District |
+| 18 | Hockley **[blocked]** | 269 | 71% | own order | High Plains UWCD No.1 |
+| 19 | Madison **[blocked]** | 249 | 72% | own order | Mid-East Texas GCD |
+| 20 | Colorado **[blocked]** | 229 | 74% | own order | Colorado County GCD |
 | 21 | Aransas **[blocked]** | 224 | 75% | own order | NONE |
-| 22 | Newton **[blocked]** | 222 | 76% | Sabine River Authority order | Southeast Texas Groundwater Conservation District |
+| 22 | Newton **[blocked]** | 222 | 76% | Sabine River Authority order | Southeast Texas GCD |
 | 23 | Scurry **[blocked]** | 215 | 78% | own order | NONE |
-| 24 | San Jacinto **[blocked]** | 209 | 79% | own order | Lower  Trinity Groundwater Conservation District |
+| 24 | San Jacinto **[blocked]** | 209 | 79% | own order | Lower Trinity GCD |
 | 25 | Kleberg **[blocked]** | 202 | 80% | own order | NONE |
 | 26 | Shelby **[blocked]** | 201 | 81% | **30 TAC only** | NONE |
-| 27 | Somervell **[blocked]** | 196 | 83% | own order | Prairielands Groundwater Conservation District |
-| 28 | Deaf Smith **[blocked]** | 185 | 84% | own order | High Plains Underground Water Conservation District No. 1 |
+| 27 | Somervell **[blocked]** | 196 | 83% | own order | Prairielands GCD |
+| 28 | Deaf Smith **[blocked]** | 185 | 84% | own order | High Plains UWCD No.1 |
 | 29 | Zapata **[blocked]** | 168 | 85% | own order | NONE |
-| 30 | Milam **[blocked]** | 149 | 86% | own order | Post Oak Savannah Groundwater Conservation District |
-| 31 | Dimmit **[blocked]** | 146 | 86% | own order | Wintergarden Groundwater Conservation District |
-| 32 | Moore **[blocked]** | 143 | 87% | **30 TAC only** | North Plains Groundwater Conservation District |
-| 33 | Parmer **[blocked]** | 134 | 88% | **30 TAC only** | High Plains Underground Water Conservation District No. 1 |
+| 30 | Milam **[blocked]** | 149 | 86% | own order | Post Oak Savannah GCD |
+| 31 | Dimmit **[blocked]** | 146 | 86% | own order | Wintergarden GCD |
+| 32 | Moore **[blocked]** | 143 | 87% | **30 TAC only** | North Plains GCD |
+| 33 | Parmer **[blocked]** | 134 | 88% | **30 TAC only** | High Plains UWCD No.1 |
 | 34 | Delta **[blocked]** | 131 | 89% | own order | NONE |
-| 35 | Brooks **[blocked]** | 124 | 90% | own order | Brush Country Groundwater Conservation District |
+| 35 | Brooks **[blocked]** | 124 | 90% | own order | Brush Country GCD |
 | 36 | Marion **[blocked]** | 122 | 90% | own order | NONE |
 | 37 | Shackelford **[blocked]** | 122 | 91% | **30 TAC only** | NONE |
-| 38 | Duval **[blocked]** | 119 | 92% | own order | Duval County Groundwater Conservation District |
+| 38 | Duval **[blocked]** | 119 | 92% | own order | Duval County GCD |
 | 39 | Camp **[blocked]** | 117 | 93% | own order | NONE |
 | 40 | Wilbarger **[blocked]** | 107 | 93% | **30 TAC only** | NONE |
 

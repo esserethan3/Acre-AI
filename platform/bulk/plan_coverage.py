@@ -29,7 +29,10 @@ LABEL = {"highway": "state highway / interstate / freeway exit distance", "roads
          "pipelines": "RRC pipelines, gas line, disposal wells",
          "streams": "NHD nearest reach, perennial water, pond or lake",
          "wetlands": "NWI nearest vegetated wetland",
-         "landcover": "NLCD 2021 class mix", "flood": "FEMA SFHA share"}
+         "landcover": "NLCD 2021 class mix", "flood": "FEMA SFHA share",
+         "floodzones": "NFHL floodway and 0.2% shares, NFIP claims, disasters",
+         "slope": "3DEP elevation, slope, relief", "fuels": "LANDFIRE fuel model, burnable share",
+         "activity": "platted lots within a mile, tenure-guarded sales", "growth": "county growth, tract jobs, permits per 1k"}
 
 
 def block() -> str:

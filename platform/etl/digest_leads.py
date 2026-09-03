@@ -58,6 +58,29 @@ def short_access(s: str | None) -> str | None:
     return "nearest road " + s.split(" to ")[0]
 
 
+def point_of(geom: dict | None) -> tuple[float | None, float | None]:
+    """A lead's (lon, lat): the point itself, or a polygon's bounding-box
+    centre. The value-lead exports are points; the energy and solar products
+    export the parcel outline and the digest must not die on them. Pure;
+    unit-tested."""
+    if not geom or "coordinates" not in geom:
+        return None, None
+    if geom.get("type") == "Point":
+        lon, lat = geom["coordinates"][:2]
+        return lon, lat
+    xs, ys = [], []
+    stack = [geom["coordinates"]]
+    while stack:
+        c = stack.pop()
+        if isinstance(c, (list, tuple)) and c and isinstance(c[0], (int, float)):
+            xs.append(c[0]); ys.append(c[1])
+        elif isinstance(c, (list, tuple)):
+            stack.extend(c)
+    if not xs:
+        return None, None
+    return round((min(xs) + max(xs)) / 2, 6), round((min(ys) + max(ys)) / 2, 6)
+
+
 def rows_of(county: str, feats: list, top: int) -> list[dict]:
     """Top CLEAR leads as flat dicts. Pure; unit-tested."""
     out = []
@@ -68,7 +91,7 @@ def rows_of(county: str, feats: list, top: int) -> list[dict]:
         # TCAD says a house stands on it; that is not a land discount
         if (p.get("tcad") or "").startswith("⛔"):
             continue
-        lon, lat = f["geometry"]["coordinates"]
+        lon, lat = point_of(f.get("geometry"))
         out.append({**{c: p.get(c) for c in COLS if c not in ("county", "lat", "lon")},
                     "county": county, "lat": lat, "lon": lon})
         if len(out) >= top:
@@ -91,6 +114,12 @@ def main() -> None:
     for src in sorted(glob.glob(os.path.join(APP, "leads_*.geojson"))):
         key = os.path.basename(src)[:-8]
         entry = manifest.get(key)
+        # The energy, solar and industrial products have their own sheets and
+        # columns; this digest is the value-lead sheet only.
+        if entry and entry.get("strategy") not in (None, "value_leads"):
+            continue
+        if not entry and key.split("_")[1] in ("energy", "solar", "industrial"):
+            continue
         county = entry["county"] if entry else key.split("_", 1)[1].title()
         with open(src, encoding="utf-8") as fh:
             feats = json.load(fh)["features"]     # already rank-ordered

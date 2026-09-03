@@ -32,6 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 APP = os.path.join(ROOT, "platform", "app")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelines import LINES                                              # noqa: E402
+from pricecard import price_card, price_line, load_market                # noqa: E402
 
 def slug(county: str) -> str:
     """Filename/key form of a county name.
@@ -335,7 +336,7 @@ def _ceiling_note(t: dict) -> str | None:
 
 
 def feature(t: dict, rank: int, vet: dict | None = None,
-            refine: dict | None = None) -> dict | None:
+            refine: dict | None = None, market: dict | None = None) -> dict | None:
     """One lead as a map feature. Pure; unit-tested in test_etl."""
     if t.get("lat") is None or t.get("lon") is None:
         return None
@@ -353,6 +354,11 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         "play": PLAY_LABEL.get(t.get("play") or "unknown", "yield unverified"),
         "lots": t.get("by_right_lots"),
         "basis_per_lot": t.get("assessed_basis_per_lot"),
+        # The price card: what it would cost, what the comparison implies, the
+        # spread — with its evidence tier, which on the roll alone is "assessed
+        # comparison, not a sale". No development score here: the map score
+        # IS the discount, and weighting the discount by itself is nothing.
+        "price": price_line(price_card(t, market, dev_score=None)),
         # The water assumption, stated. Scoring assumes an individual well
         # because nothing in the parcel data says otherwise; where the county
         # has a public-water rule, this is what the same tract would yield on
@@ -626,9 +632,10 @@ def export(county: str) -> dict | None:
     if os.path.exists(ref_path):
         with open(ref_path, encoding="utf-8") as fh:
             refines = json.load(fh).get("parcels", {})
+    market = load_market(county)             # a licensed feed or a hand entry, or nothing
     feats = []
     for i, t in enumerate(screen.get("targets", []), start=1):
-        f = feature(t, i, vets.get(t["apn"]), refines.get(t["apn"]))
+        f = feature(t, i, vets.get(t["apn"]), refines.get(t["apn"]), market.get(t["apn"]))
         if f:
             feats.append(f)
     fc = {"type": "FeatureCollection", "features": feats}

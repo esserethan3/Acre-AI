@@ -389,7 +389,7 @@ _LEAD_FIELDS = {"discount", "area_rank", "play", "vet", "vet_why", "vet_pending"
                 "district", "tcad", "cluster", "held", "lots", "basis_per_lot",
                 "comps", "flags", "land_val", "acres", "apn", "score", "rank",
                 "legal", "vpa", "pgma", "terrain", "flood", "access",
-                "stale", "notes", "wells", "if_public_water", "yield_basis", "ceiling",
+                "stale", "notes", "price", "wells", "if_public_water", "yield_basis", "ceiling",
                 # the intake passes, rendered through sitelines on both products
                 "utilities", "highway", "city", "soil", "project", "growth", "power",
                 "rail", "airport", "environment", "zoning", "schools", "geology",

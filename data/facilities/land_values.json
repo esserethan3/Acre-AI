@@ -1,0 +1,32 @@
+{
+ "note": "agricultural land, a floor for raw dirt and not a development comp",
+ "release": "2026-07-31",
+ "retrieved": "2026-09-03",
+ "source": "USDA NASS, Land Values Summary \u2014 public domain",
+ "state": "Texas",
+ "texas": {
+  "Cropland": {
+   "2022": 2360.0,
+   "2023": 2490.0,
+   "2024": 2570.0,
+   "2025": 2710.0,
+   "2026": 2790.0
+  },
+  "Farm Real Estate": {
+   "2022": 2440.0,
+   "2023": 2610.0,
+   "2024": 2800.0,
+   "2025": 2970.0,
+   "2026": 3100.0
+  },
+  "Pasture": {
+   "2022": 1940.0,
+   "2023": 2070.0,
+   "2024": 2200.0,
+   "2025": 2300.0,
+   "2026": 2420.0
+  }
+ },
+ "unit": "dollars per acre, state average",
+ "url": "https://usda.library.cornell.edu/sites/default/release-files/795999/land0726.txt"
+}

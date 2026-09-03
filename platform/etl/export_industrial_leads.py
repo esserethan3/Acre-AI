@@ -40,6 +40,7 @@ APP = os.path.join(ROOT, "platform", "app")
 import industrialscore as isc                                          # noqa: E402
 from export_leads import merge_manifest, write_manifest, slug                          # noqa: E402
 from sitelines import LINES                                            # noqa: E402
+from pricecard import price_card, price_line, load_market              # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import cadio                                                           # noqa: E402
 
@@ -50,7 +51,8 @@ def _money(v) -> str:
     return f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v:,.0f}"
 
 
-def feature(apn: str, rec: dict, sc: dict, rank: int) -> dict | None:
+def feature(apn: str, rec: dict, sc: dict, rank: int, market: dict | None = None,
+            band: dict | None = None) -> dict | None:
     lon, lat = rec.get("location.lon"), rec.get("location.lat")
     if lon is None or lat is None or sc.get("score") is None:
         return None
@@ -71,6 +73,12 @@ def feature(apn: str, rec: dict, sc: dict, rank: int) -> dict | None:
         "flood": cd["flood_risk"],
         "acq_est": (f"{_money(acq['value'])} — {acq['basis']}" if acq else None),
         "entitled_est": (f"{_money(ent['value'])} — {ent['basis']}" if ent else None),
+        # The price card, with the development score as its merit term: the
+        # ACQUISITION SCORE is capped by the evidence — 70 on the roll alone.
+        "price": price_line(_pc := price_card({"acres": ac, "land_value": rec.get("parcel.land_value") or rec.get("_mkt_value"),
+                                              **(band or {})}, market, dev_score=sc["score"])),
+        "acq_score": _pc.get("acquisition_score"),
+        "spread_pct": _pc.get("spread_pct"),
         "land_val": rec.get("parcel.land_value"),
         "legal": rec.get("_legal"),
         "confidence": (f"{sc['confidence']:.0%} — scored on {len(measured)} "
@@ -132,6 +140,19 @@ def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
     }
 
 
+def screen_bands(county: str) -> dict:
+    """{apn: the value screen's roll comparison fields} where the county has
+    been screened — the local band median $/acre and the neighbour count the
+    price card compares against; {} otherwise (acquisition only, no spread)."""
+    p = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as fh:
+        ts = json.load(fh).get("targets", [])
+    keys = ("local_band_median_vpa", "value_ratio", "area_value_pct", "local_comps")
+    return {t["apn"]: {k: t.get(k) for k in keys if t.get(k) is not None} for t in ts if t.get("apn")}
+
+
 def export(county: str, top_n: int = TOP_N) -> dict | None:
     src = os.path.join(ROOT, "cad_local", f"{county}.json")
     if not os.path.exists(src):
@@ -163,9 +184,11 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
         print(f"  {county}: nothing scored — run bulk/highway_bulk.py first")
         return None
     ranked.sort(key=lambda t: -t[0])
+    market = load_market(county)
+    bands = screen_bands(county)
     feats = []
     for i, (_, apn, rec, sc) in enumerate(ranked[:top_n], start=1):
-        f = feature(apn, rec, sc, i)
+        f = feature(apn, rec, sc, i, market.get(apn), bands.get(apn))
         if f:
             feats.append(f)
     if not feats:

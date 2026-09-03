@@ -150,7 +150,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         slope = r.get("parcel.avg_slope_pct")
         slope_src = "sampled inside the parcel" if slope is not None else None
         if slope is None and r.get("parcel.dem_slope_pct") is not None:
-            slope, slope_src = r.get("parcel.dem_slope_pct"), "3DEP 30 m at the centroid"
+            slope, slope_src = r.get("parcel.dem_slope_pct"), f"3DEP {int(r.get('parcel.dem_res_m') or 30)} m at the centroid"
         # Distance to the nearest mapped road. This is PROXIMITY, not frontage,
         # so it never touches road_frontage_ft and NO_LEGAL_ACCESS stays
         # starved: a parcel on a road may still lack a recorded easement. It

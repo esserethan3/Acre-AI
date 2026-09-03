@@ -92,6 +92,13 @@ CLASS_NOTE = {
 }
 
 
+def dem_res_m(rec: dict) -> int:
+    """The pixel size the slope pass read the DEM at: 30 statewide, 10 where the
+    priority counties were re-read (parcel.dem_res_m); 30 when unstamped."""
+    v = _num(rec.get("parcel.dem_res_m"))
+    return int(round(v)) if v else 30
+
+
 def _num(v) -> float | None:
     try:
         f = float(v)
@@ -364,7 +371,7 @@ def score_buildable(rec: dict) -> SubScore:
     s, conf = 55.0, 1.0
     proxy = ""
     if slope is None and dem_slope is not None:
-        slope, proxy = dem_slope, " (3DEP 30 m at the centroid, not a survey)"
+        slope, proxy = dem_slope, f" (3DEP {dem_res_m(rec)} m at the centroid, not a survey)"
         conf = attenuate(conf, 0.95)
     elif slope is None and soil_slope is not None:
         slope, proxy = soil_slope, " (SSURGO map-unit slope, not a survey)"
@@ -813,7 +820,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
         "land_cover": (f"{rec['parcel.landcover_mix']} — NLCD 2021 at the centroid" if rec.get("parcel.landcover_mix")
                        else "unmeasured — land cover pass not run here"),
         "terrain": (f"mean slope {rec['parcel.dem_slope_pct']:g}%, 90th pct {rec.get('parcel.dem_slope_p90_pct', 0):g}%, "
-                    f"relief {rec.get('parcel.relief_m', 0):g} m — 3DEP 30 m at the centroid"
+                    f"relief {rec.get('parcel.relief_m', 0):g} m — 3DEP {dem_res_m(rec)} m at the centroid"
                     if rec.get("parcel.dem_slope_pct") is not None else "unmeasured — slope pass not run here"),
         "flood_risk": flood_risk(rec),
         "rail": rail_row,

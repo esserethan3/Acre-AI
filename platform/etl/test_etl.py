@@ -3590,6 +3590,24 @@ check(_flat.value > _steep.value and any("3DEP" in d for d in _flat.drivers) and
       "the buildable term reads the DEM slope ahead of the SSURGO proxy, at higher confidence")
 
 print()
+print("site memo: one parcel, every fact")
+import site_memo as _sm
+_mrec = {**_dc, "location.lat": 30.76, "location.lon": -98.58, "_owner": "JANE Q PUBLIC", "_legal": "ABS 123 SUR 4",
+         "parcel.landcover_mix": "shrub/scrub 76%, grassland/herbaceous 23%", "parcel.landcover": "shrub/scrub",
+         "parcel.dem_slope_pct": 1.2, "parcel.elev_m": 300.0, "parcel.relief_m": 4.0, "parcel.fuel_model": "GR2 — low-load, dry-climate grass",
+         "parcel.fuel_group": "grass", "parcel.burnable_pct": 90, "parcel.high_fuel_pct": 3}
+_mtxt = _sm.memo("Llano", "X-1", _mrec, {"asking": 8_820_000.0, "asking_source": "listing", "comps": [{"price_per_acre": 22500.0, "date": "2026-03-01", "acres": 400.0}]},
+                 {"local_band_median_vpa": 9000.0, "local_comps": 12}, _sm.gates_for("Llano"))
+check(all(h in _mtxt for h in ("## Verdict", "## The site", "## The card", "## The county's gates", "## What this memo does not know"))
+      and "Development score" in _mtxt and "data-center developer: fit" in _mtxt and "CLOSED_SALES" in _mtxt and "ACQUISITION SCORE" in _mtxt
+      and "- **wildfire**:" in _mtxt and "- **terrain**:" in _mtxt and "- **landcover**:" in _mtxt,
+      "the memo carries the verdict, the buyers, the price tier and every stamped row")
+check("JANE Q PUBLIC" not in _mtxt and "ABS 123" not in _mtxt, "owner names and legal descriptions never reach the memo")
+check("cited rule nodes for Llano" in _mtxt and "Load-bearing ones:" in _mtxt, "the county's gates are cited on the memo")
+_mnone = _sm.memo("Nowhere", "Y", {"parcel.gross_acres": 12.0, "location.lat": 30.0, "location.lon": -98.0}, None, None, [])
+check("No development score" in _mnone or "not a fit" in _mnone, "a bare parcel gets an honest memo, not a made-up score")
+
+print()
 print("wildfire fuels: LANDFIRE FBFM40")
 import fuels_bulk as _fb
 _grid = _np.full((9, 9), 102, dtype="int16")            # GR2 grass

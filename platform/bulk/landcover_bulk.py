@@ -113,13 +113,13 @@ def fetch(bb: tuple, dest: str, retries: int = 4) -> str:
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     import numpy as np, pyproj, rasterio
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
-    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres"))   # streamed: giants stay under a gigabyte
+    recs = [(apn, r) for apn, r in lite.items() if r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
     tif = os.path.join(cad_dir, f".nlcd_{county}.tif")
     if not os.path.exists(tif):
-        fetch(county_bbox(data), tif)
+        fetch(county_bbox(lite), tif)
     with rasterio.open(tif) as ds:
         a = ds.read(1)
         tr = ds.transform
@@ -130,26 +130,23 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     except OSError:
         pass
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
-    xs, ys = to_alb.transform(np.array([r["location.lon"] for r in recs], dtype=float),
-                              np.array([r["location.lat"] for r in recs], dtype=float))
+    xs, ys = to_alb.transform(np.array([r["location.lon"] for _, r in recs], dtype=float),
+                              np.array([r["location.lat"] for _, r in recs], dtype=float))
     cols = np.floor((xs - tr.c) / tr.a).astype(int)
     rows = np.floor((ys - tr.f) / tr.e).astype(int)          # tr.e is negative: rows count down from the top
     stamped = 0
     counts: dict = {}
-    for rec, row, col in zip(recs, rows.tolist(), cols.tolist()):
-        for k in FIELDS:
-            rec.pop(k, None)
+    updates: dict = {}
+    for (apn, rec), row, col in zip(recs, rows.tolist(), cols.tolist()):
         comp = composition(a, row, col, window_radius_px(rec.get("parcel.gross_acres")))
         if comp is None:
             continue
-        rec["parcel.landcover"] = comp["dominant"]
-        rec["parcel.landcover_mix"] = comp["mix"]
-        rec["parcel.developed_pct"] = comp["developed_pct"]
-        rec["parcel.tree_pct"] = comp["tree_pct"]
+        updates[apn] = {"parcel.landcover": comp["dominant"], "parcel.landcover_mix": comp["mix"],
+                        "parcel.developed_pct": comp["developed_pct"], "parcel.tree_pct": comp["tree_pct"]}
         counts[comp["dominant"]] = counts.get(comp["dominant"], 0) + 1
         stamped += 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, updates, st, drop=FIELDS)
     return {"parcels": len(recs), "stamped": stamped, "raster": a.shape,
             "counts": dict(sorted(counts.items(), key=lambda kv: -kv[1])[:5])}
 

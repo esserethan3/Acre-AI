@@ -42,6 +42,7 @@ whatever nobody notices.
 
 from __future__ import annotations
 import gzip, json, os, tempfile
+from typing import Iterator
 
 Stamp = tuple[int, int]
 
@@ -165,3 +166,123 @@ def write(path: str, data: dict, stamp: Stamp | None = None) -> None:
                 os.unlink(tmp)
             except OSError:
                 pass
+
+
+# STREAMING FOR THE GIANTS. json.load turns Bexar's 3.1 GB of text into eight
+# gigabytes of dicts, and the box kills a process at about that size: Bexar's
+# soil and designations passes and Dallas's soil pass all died there, alone.
+# A pass that needs only centroids and acreage can instead walk the file one
+# record at a time — the top level is one object, apn -> record, and each
+# record decodes on its own with raw_decode — keep the handful of fields it
+# reads, compute, and then stream the file a second time, stamping its fields
+# into each record on the way to a temp file that replaces the original. Peak
+# memory is one chunk of text plus the light records: under a gigabyte for
+# Bexar. Plain or gzipped input, plain output, the same bytes json.dump with
+# compact separators would have written.
+_CHUNK = 32 << 20
+_DEC = json.JSONDecoder()
+
+
+def _open_text(path: str):
+    if is_gzipped(path):
+        return gzip.open(path, "rt", encoding="utf-8")
+    return open(path, encoding="utf-8")
+
+
+def iter_records(path: str) -> Iterator[tuple[str, object]]:
+    """Yield (apn, record) from a county file without loading it whole."""
+    with _open_text(path) as fh:
+        buf, pos = fh.read(_CHUNK), 0
+        buf = buf.lstrip()
+        if not buf.startswith("{"):
+            raise ValueError(f"{os.path.basename(path)}: a county file is one JSON object")
+        pos = 1
+        while True:
+            # skip whitespace and separators between members
+            while pos < len(buf) and buf[pos] in " \t\r\n,":
+                pos += 1
+            if pos >= len(buf):
+                more = fh.read(_CHUNK)
+                if not more:
+                    return
+                buf, pos = buf[pos:] + more, 0
+                continue
+            if buf[pos] == "}":
+                return
+            try:
+                key, end = _DEC.raw_decode(buf, pos)
+                colon = end
+                while buf[colon] in " \t\r\n":
+                    colon += 1
+                if buf[colon] != ":":
+                    raise ValueError(f"{os.path.basename(path)}: expected ':' after a key")
+                vpos = colon + 1
+                while buf[vpos] in " \t\r\n":
+                    vpos += 1
+                value, end = _DEC.raw_decode(buf, vpos)
+            except (json.JSONDecodeError, IndexError):
+                more = fh.read(_CHUNK)
+                if not more:
+                    raise ValueError(f"{os.path.basename(path)}: truncated county file") from None
+                buf, pos = buf[pos:] + more, 0
+                continue
+            yield key, value
+            pos = end
+
+
+def read_lite(path: str, fields: tuple) -> tuple[dict, Stamp | None]:
+    """{apn: {field: value for the fields present}} for every record, and the
+    stamp for stamp() to check — a county in a few hundred megabytes rather
+    than eight gigabytes. Records that are not objects are skipped."""
+    st = stamp_of(path)
+    out = {}
+    for apn, rec in iter_records(path):
+        if isinstance(rec, dict):
+            out[apn] = {f: rec[f] for f in fields if f in rec}
+    return out, st
+
+
+def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()) -> int:
+    """Stream the county file through a temp file, dropping `drop` from every
+    record and laying updates[apn] over it, then replace the original
+    atomically (clobber-checked like write()). Returns the records written."""
+    if stamp is not None:
+        now = stamp_of(path)
+        if now is not None and now != stamp:
+            raise Clobbered(
+                f"{os.path.basename(path)} changed under us "
+                f"(size {stamp[1]:,} -> {now[1]:,}) — another tool is writing it. "
+                f"Nothing was overwritten; re-run this county when it is free.")
+    d = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".tmp")
+    n = 0
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write("{")
+            first = True
+            for apn, rec in iter_records(path):
+                if isinstance(rec, dict):
+                    for k in drop:
+                        rec.pop(k, None)
+                    u = updates.get(apn)
+                    if u:
+                        rec.update(u)
+                if not first:
+                    fh.write(",")
+                first = False
+                fh.write(json.dumps(apn))
+                fh.write(":")
+                fh.write(json.dumps(rec, separators=(",", ":")))
+                n += 1
+            fh.write("}")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+        tmp = None
+    finally:
+        if tmp is not None:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+    return n

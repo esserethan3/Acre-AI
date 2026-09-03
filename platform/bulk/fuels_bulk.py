@@ -128,13 +128,13 @@ def composition(a, row: int, col: int, r: int) -> dict | None:
 def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     import numpy as np, pyproj, rasterio
     county = os.path.basename(path)[:-5]
-    data, st = cadio.read(path)
-    recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
+    lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres"))   # streamed: giants stay under a gigabyte
+    recs = [(apn, r) for apn, r in lite.items() if r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
     tif = os.path.join(cad_dir, f".fbfm_{county}.tif")
     if not os.path.exists(tif):
-        fetch(county_bbox(data), tif)
+        fetch(county_bbox(lite), tif)
     with rasterio.open(tif) as ds:
         a = ds.read(1)
         tr = ds.transform
@@ -146,26 +146,22 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     if coded < 0.2 * a.size:
         raise SystemExit(f"only {coded:,} of {a.size:,} pixels carry a fuel model — the service answered nodata; not stamping")
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
-    xs, ys = to_alb.transform(np.array([r["location.lon"] for r in recs], dtype=float),
-                              np.array([r["location.lat"] for r in recs], dtype=float))
+    xs, ys = to_alb.transform(np.array([r["location.lon"] for _, r in recs], dtype=float),
+                              np.array([r["location.lat"] for _, r in recs], dtype=float))
     cols = np.floor((xs - tr.c) / tr.a).astype(int)
     rows = np.floor((ys - tr.f) / tr.e).astype(int)
-    stamped, groups, high = 0, {}, 0
-    for rec, row, col in zip(recs, rows.tolist(), cols.tolist()):
-        for k in FIELDS:
-            rec.pop(k, None)
+    stamped, groups, high, updates = 0, {}, 0, {}
+    for (apn, rec), row, col in zip(recs, rows.tolist(), cols.tolist()):
         comp = composition(a, row, col, window_radius_px(rec.get("parcel.gross_acres")))
         if comp is None:
             continue
-        rec["parcel.fuel_model"] = comp["model"]
-        rec["parcel.fuel_group"] = comp["group"]
-        rec["parcel.burnable_pct"] = comp["burnable_pct"]
-        rec["parcel.high_fuel_pct"] = comp["high_pct"]
+        updates[apn] = {"parcel.fuel_model": comp["model"], "parcel.fuel_group": comp["group"],
+                        "parcel.burnable_pct": comp["burnable_pct"], "parcel.high_fuel_pct": comp["high_pct"]}
         groups[comp["group"]] = groups.get(comp["group"], 0) + 1
         high += comp["high_pct"] >= 25
         stamped += 1
     if not dry:
-        cadio.write(path, data, st)
+        cadio.stamp(path, updates, st, drop=FIELDS)
     return {"parcels": len(recs), "stamped": stamped, "raster": a.shape, "high_25": high,
             "groups": dict(sorted(groups.items(), key=lambda kv: -kv[1]))}
 

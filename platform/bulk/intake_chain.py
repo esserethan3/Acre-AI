@@ -120,6 +120,10 @@ _lock = threading.Lock()
 # Dallas holds the whole budget nothing else starts — Bexar's soil pass was
 # OOM-killed at 7.6 GB resident with two small counties beside it.
 MEM_BUDGET_MB = 3000.0
+# Every pass streams its county now (cadio.read_lite / stamp): a pass on
+# Bexar runs near a gigabyte resident instead of eight, so a county weighs a
+# third of its plain megabytes at the gate and three giants can run at once.
+STREAM_FACTOR = 3.0
 
 
 class MemGate:
@@ -228,7 +232,7 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
         # for its whole pass list. A county whose turn is not yet goes to
         # the back of the queue and the worker tries the next one; while a
         # giant holds the whole budget every worker waits, by design.
-        if not _gate.try_acquire(mb):
+        if not _gate.try_acquire(mb / STREAM_FACTOR):
             q.put(county)
             q.task_done()
             time.sleep(5)
@@ -250,7 +254,7 @@ def worker(q: "queue.Queue[str]", passes: list[str], log, stop: threading.Event)
             if not stop.is_set():
                 compress_county(county, log)
         finally:
-            _gate.release(mb)
+            _gate.release(mb / STREAM_FACTOR)
             q.task_done()
 
 

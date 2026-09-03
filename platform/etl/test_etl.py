@@ -3590,6 +3590,25 @@ check(_flat.value > _steep.value and any("3DEP" in d for d in _flat.drivers) and
       "the buildable term reads the DEM slope ahead of the SSURGO proxy, at higher confidence")
 
 print()
+print("wildfire fuels: LANDFIRE FBFM40")
+import fuels_bulk as _fb
+_grid = _np.full((9, 9), 102, dtype="int16")            # GR2 grass
+_grid[0:3, 0:3] = 145                                    # SH5 high-load shrub in a corner
+_grid[8, 8] = 98                                         # water
+_fc = _fb.composition(_grid, 4, 4, 4)
+check(_fc["model"].startswith("GR2") and _fc["group"] == "grass" and _fc["burnable_pct"] == 99 and _fc["high_pct"] == 11,
+      f"the window reads the dominant model, the burnable share and the high-load share ({_fc})")
+check(_fb.composition(_grid, 1, 1, 1)["model"].startswith("SH5") and _fb.composition(_grid, 1, 1, 1)["high_pct"] == 100
+      and _fb.composition(_np.full((3, 3), -9999, dtype="int16"), 1, 1, 1) is None and _fb.composition(_grid, 20, 20, 1) is None,
+      "a shrub corner reads SH5 at 100% high-load; nodata and off-raster windows stamp nothing")
+check(all(_fb.MODELS[c][2] != "non-burnable" for c in _fb.HIGH) and all(c in _fb.MODELS for c in _fb.HIGH), "every high-load code is a burnable model in the table")
+check("fuels" in _ic.PASSES and _ic.ORDER.index("fuels") == _ic.ORDER.index("slope") + 1 and all(f in _sl.SITE_FIELDS for f in _fb.FIELDS)
+      and "wildfire" in _sl.LINES, "the fuels pass is in the chain after slope, its fields travel, the wildfire line is registered")
+_wl = _sl.wildfire_line({"parcel.fuel_model": "GS2 — moderate-load, dry-climate grass-shrub", "parcel.fuel_group": "grass-shrub", "parcel.burnable_pct": 88, "parcel.high_fuel_pct": 31})
+check(_wl.startswith("GS2 — moderate-load, dry-climate grass-shrub · 88% of the window burnable · 31% high-load") and "reads this first" in _wl
+      and "not a hazard rating" in _wl and _sl.wildfire_line({}) is None, f"the wildfire row says what would burn and that it is not a hazard rating ({_wl[:60]})")
+
+print()
 print("permits: Census BPS per county")
 import growth_bulk as _gr
 _ent = {"units": {"2022": 263, "2023": 232, "2024": 226}}

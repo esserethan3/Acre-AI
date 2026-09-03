@@ -156,6 +156,22 @@ def terrain_line(r: dict) -> str | None:
     return " · ".join(bits) + " — 3DEP 30 m at the centroid, not a survey"
 
 
+def wildfire_line(r: dict) -> str | None:
+    """Fuel under the centroid (fuels_bulk): the dominant LANDFIRE fuel model,
+    the burnable share of the window and the share carrying a high-load
+    model. What would burn, not whether it will — no hazard rating here."""
+    model, group = r.get("parcel.fuel_model"), r.get("parcel.fuel_group")
+    burn, high = _num(r.get("parcel.burnable_pct")), _num(r.get("parcel.high_fuel_pct"))
+    if not model:
+        return None
+    bits = [f"{model}" + (f" ({group})" if group and group not in str(model) else "")]
+    if burn is not None:
+        bits.append(f"{burn:g}% of the window burnable")
+    if high is not None:
+        bits.append(f"{high:g}% high-load shrub, timber or grass fuel" + (" — a wildfire assessment reads this first" if high >= 25 else ""))
+    return " · ".join(bits) + " — LANDFIRE 2024 fuel models at the centroid: what would burn, not a hazard rating"
+
+
 def landcover_line(r: dict) -> str | None:
     """What is on the land (landcover_bulk): the NLCD 2021 class mix over a
     parcel-sized window at the centroid — pixels, not a boundary or a visit."""
@@ -743,6 +759,7 @@ SITE_FIELDS = (
     "parcel.wetland_acres", "parcel.wetlands_500m",
     "parcel.landcover", "parcel.landcover_mix", "parcel.developed_pct", "parcel.tree_pct",
     "parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.avg_slope_pct",
+    "parcel.fuel_model", "parcel.fuel_group", "parcel.burnable_pct", "parcel.high_fuel_pct",
     "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
     "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",
     "parcel.dam", "parcel.dam_m", "parcel.dam_hazard", "parcel.dam_storage_af",
@@ -801,6 +818,7 @@ LINES = {
     "soil": soil_line,
     "landcover": landcover_line,
     "terrain": terrain_line,
+    "wildfire": wildfire_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
     "wetlands": wetlands_line,

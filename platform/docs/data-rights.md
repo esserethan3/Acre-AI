@@ -25,6 +25,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | National Hydrography Dataset flowlines, waterbodies | USGS | public domain | "USGS NHD" |
 | National Structures Dataset (hospitals, fire, schools, cemeteries) | USGS | public domain | "USGS NSD" |
 | 3DEP elevation samples and the 3DEP DEM (image service, 30 m per county) | USGS | public domain | "USGS 3DEP" |
+| LANDFIRE LF2024 fuel models (FBFM40, image service, 30 m per county) | USGS / USFS LANDFIRE | public domain | "LANDFIRE" |
 | Earthquake catalog | USGS ComCat | public domain | "USGS" |
 | National Wetlands Inventory (state geodatabase) | USFWS | public domain; NWI asks that its data be cited and not represented as a jurisdictional determination | "USFWS NWI" and the caveat |
 | Critical habitat | USFWS | public domain | "USFWS" |

@@ -4531,43 +4531,69 @@ counties:
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: 1.0
+        value: 2.0
+        state_floor_fallback: 1.0
         unit: acres
         provenance:
           status: VERIFIED
           severity: BLOCKING
-          source_type: primary_ordinance
-          source_url: "https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/index.php"
-          as_of: "2026-08-29"
+          source_type: primary_agency
+          source_url: "https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf"
+          as_of: "2026-09-04"
           note: >
-            A FLOOR, AND KNOWN TO BE ONE. Same local order, rule 3: "All
-            subdivisions, approved after the date of these Rules, not served by
-            a public water supply, must meet the minimum lot size requirements
-            set by the CLEARWATER UNDERGROUND WATER CONSERVATION DISTRICT as
-            long as those lot size requirements exceed TAC 30 Chapter 285."
+            TWO ACRES, FROM THE DISTRICT, AS THE COUNTY'S OWN ORDER SAYS. Bell's
+            local order, rule 3: "All subdivisions, approved after the date of
+            these Rules, not served by a public water supply, must meet the
+            minimum lot size requirements set by the CLEARWATER UNDERGROUND
+            WATER CONSERVATION DISTRICT as long as those lot size requirements
+            exceed TAC 30 Chapter 285." Clearwater's District Rules (approved
+            2026-08-26, read in full 2026-09-04) set that figure. Rule 6.3(a): a
+            domestic well is EXEMPT only on a tract larger than ten acres, or
+            on a ten-acre-or-smaller tract that was platted or lawfully
+            configured before 2004-03-01 and not further subdivided since — so
+            a well on a lot cut out of a new subdivision is a Non-exempt New
+            Well. Rule 9.5.2 and Figures 1-3 then set the MINIMUM TRACT SIZE for
+            a non-exempt new well by column pipe size in every management zone
+            and every aquifer: 1-1/4 inch column pipe (the domestic size, up
+            to 17.36 gpm) needs TWO ACRES with 150 ft well spacing and a 75 ft
+            property-line setback; 1-1/2 inch needs five acres; 2 inch ten;
+            larger pipe twenty to fifty. Rule 6.6.4 issues a Combined Drilling
+            and Operating Permit for exactly this case — a tract of two to ten
+            acres producing no more than one acre-foot a year. Two acres is
+            therefore the smallest lot that can drill its own well in a new
+            Bell County subdivision, which is what the Bell order's delegation
+            makes the county's well-lot floor. Upper Trinity and Prairielands
+            set the same two acres by a different route.
 
-            Bell writes no well-water number of its own. It delegates to the
-            district, and the delegation carries its own floor: the district's
-            figure governs only where it EXCEEDS Chapter 285, so 285.4(a)(1)(B)'s
-            one acre is the minimum this can be. That is what is encoded.
+            Exceptions exist and are the buyer's path, not the underwriter's:
+            Rule 9.5.5 lets the Board relax tract size for a Shared Well
+            Agreement or an Encumbrance Agreement that assigns an adjacent
+            owner's groundwater rights to the well tract (definition ee), and a
+            retail public water utility's well inside its CCN is exempt from
+            tract size altogether (Figure notes) — so a subdivision served by a
+            CCN utility's own wells is bound by the public-water half acre, not
+            by this row.
 
-            Clearwater's rules could not be read from this environment —
-            staging.cuwcd.org returns 409 for CUWCD-DistrictRules.pdf and every
-            other path 404s; its Notice to Buyers carries no lot figure. So if
-            Clearwater sets something above an acre, this entry is PERMISSIVE
-            by that amount, and it is the one open question for Bell.
-
-            This is the clause Parker had to be discovered: there the district
-            held a two-acre well floor the county's regulations never mentioned,
-            and reading the county alone doubled the yield. Bell says out loud
-            that the district governs. Worth noting that a county CAN write
-            this down, and that most do not.
+            Archived: sources/districts/cuwcd-rules-2026-08-26.pdf sha256
+            89c0dd72cc5aa1b8ce437d8ba4258fce672b4f0d5c19bb3c67eaa84e7795fbfb
+            (77 pp, text); the Bell local order remains at
+            sources/bell/ossf-local-order-additional-rules-2018.pdf.
 
   platting:
     regulations_url: "https://www.bellcountytx.com/departments/engineer_2/subdivision_regulations.php"
     document_title: "County of Bell Subdivision Regulations (adopted 2001-04-02); Bell County Public Health District Additional Rules beyond Chapter 285"
     authority_statute: "Tex. Loc. Gov't Code ch. 232; Tex. Health & Safety Code ch. 366"
     notes:
+      - >
+        CLEARWATER UWCD RULES READ 2026-09-04 (approved 2026-08-26). The
+        district, not the county, sets the well-lot floor: two acres for a
+        domestic (1-1/4 inch) well on a newly subdivided tract, rising with pipe
+        size, with a ten-acre threshold for the permit exemption. The well row
+        above carries it. Exempt wells on qualifying tracts observe 75 ft from
+        property lines and 150 ft from other wells in the same aquifer (Rule
+        6.3); a Groundwater Availability Certification under LGC 232.0032 is
+        filed with the permit application when the well supplies a Rural Tract
+        (Rule 6.9, definition mmm).
       - >
         THE TEN-ACRE OSSF EXEMPTION IS CLOSED HERE. Local order rule 1: "All
         construction of, alteration, extension or repair to on-site sewage
@@ -4595,30 +4621,16 @@ counties:
         (rule 6). Subdivision evaluation fee is $100 plus $20 per lot.
 
   completeness:
-    pct_verified: 65
+    pct_verified: 85
     blocking_unverified: []
     material_unverified:
-      - >
-        CLEARWATER UWCD'S LOT-SIZE REQUIREMENT IS THE OPEN QUESTION, and Bell's
-        own order makes it the governing one for every well-water subdivision.
-        The district covers all of Bell County. Its rules are published at
-        cuwcd.org but no reachable copy exists from here — staging.cuwcd.org
-        returns 409, cuwcd.org/pdf/ 404s.
-
-        Direction of error is known and stated: if Clearwater exceeds an acre,
-        Bell yields here are optimistic by that ratio. Given Upper Trinity and
-        Prairielands both set two acres, two is the figure to expect, and it
-        would halve this county's lot counts.
-
-        Next step is a normal browser on cuwcd.org, or a call to the district
-        at 254-933-0120.
       - >
         Bell carries 22 parcels over the Edwards recharge zone (Northern
         segment). 30 TAC 285.40(c)(1) puts an acre under those regardless of
         water source, which state_floor now applies — so the public-water 0.5
         above does not reach them.
     ready_to_score: true
-    verified_on: "2026-08-29"
+    verified_on: "2026-09-04"
 
 # ------------------------------------------------------------------ WISE -----
 # 897 leads. Second Upper Trinity county after Parker, and the first where the
@@ -5203,6 +5215,17 @@ counties:
           acreage.
     notes:
       - >
+        RED RIVER GCD RULES READ 2026-09-04 (Rules for Water Wells in Fannin
+        and Grayson Counties, as amended 2022-10-20; 65-page scan, OCR'd). NO
+        TRACT-SIZE CONDITION: Rule 3.7(a)(3) exempts every well equipped to
+        produce 17.36 gpm or less, and Rule 4.2(b) spaces all new wells 50 ft
+        from property lines and, for wells at 17.36 gpm or less, 100 ft from
+        existing registered wells in the same aquifer. That is the North Texas
+        GCD shape, not the Upper Trinity one, so the county's one-acre well
+        figure is not raised by the district. Archived
+        sources/districts/rrgcd-rules-2022-10-20.pdf sha256
+        af708960d7fb527bd0a55cd9db65d0f11d7980224be3dd970cf9a8d6af2c923d.
+      - >
         Building setbacks are 50 ft from the right of way on any state or
         federal road or any road on the county Thoroughfare Plan, 25 ft
         elsewhere. Property in the Lake Ray Roberts Zoning District follows
@@ -5215,29 +5238,16 @@ counties:
         exempt from some plat requirements (3.4.10).
 
   completeness:
-    pct_verified: 65
+    pct_verified: 75
     blocking_unverified: []
     material_unverified:
-      - >
-        DISTRICT NOT CHECKED — the site is unreachable. Red River Groundwater
-        Conservation District covers Grayson and Fannin. redrivergcd.org resets
-        the connection from this environment and redrivergcd.org's older
-        district-information page does not respond either; only a 2017
-        management plan is mirrored at TWDB, which is not a rules document.
-
-        RRGCD is also young, so it may not have adopted tract-size rules at
-        all. Either way this is the Parker exposure and it is open: if the
-        district sets a minimum tract size above one acre, Grayson's well
-        yields here are optimistic by that ratio. Neighbouring districts set
-        two acres (Upper Trinity, Prairielands) and neighbouring North Texas
-        GCD sets none, so the prior is genuinely split.
       - >
         The county's own OSSF Order was not located; 4.4.2 defers lot sizes to
         it by name. Collin's and McLennan's both turned out to be TCEQ's model
         form adopting Chapter 285 verbatim, which is the expectation, but a
         prior is not a reading.
     ready_to_score: true
-    verified_on: "2026-08-29"
+    verified_on: "2026-09-04"
 
 # -------------------------------------------------------------- MONTAGUE -----
 # 1,063 leads. Third Upper Trinity county, and the one that completes the
@@ -7393,6 +7403,17 @@ counties:
     authority_statute: "Tex. Loc. Gov't Code ch. 232"
     notes:
       - >
+        LOST PINES GCD RULES READ 2026-09-04 (last amended 2025-10-15). The
+        district sets no lot-area minimum and the county's two-acre Rural average
+        stands, but the domestic-well EXEMPTION is conditioned on a tract larger
+        than ten acres (Rule 3.1.A(2), wells since 2013). A lot under ten acres
+        gets its well either through the General Manager's discretionary
+        exemption introduced 2025-10-15 (Rule 3.1.A(4)) or through an Operating
+        Permit that must sit 1,500 ft from other owners' wells in the same
+        aquifer unit (Rule 8.2.B) unless varied. The LPGCD_SMALL_TRACT_WELL gate
+        flags every well-strategy layout under ten acres a lot; the number is
+        unchanged, the certainty is not.
+      - >
         THE TIER IS NOT THE DEVELOPER'S FREE CHOICE — it follows the service.
         Rural is the only tier available without a community water system, so a
         tract with no CCN reach cannot escape the two-acre average by electing
@@ -7417,8 +7438,33 @@ counties:
         is also the reason a Bastrop lead should not be compared like-for-like
         against a Caldwell or Lee County lead next door.
 
+  gates:
+  - gate_id: LPGCD_SMALL_TRACT_WELL
+    description: Lost Pines GCD exempts a domestic well from permitting only on a tract larger than ten acres;
+      a well on a smaller lot created after 2013 needs an Operating Permit (100 ft property-line setback and
+      1,500 ft spacing from other owners' wells in the same aquifer unit, or a variance) unless the General
+      Manager grants the discretionary exemption the district added on 2025-10-15. A subdivision on
+      individual wells at under ten acres a lot is therefore permitted lot by lot at the district's discretion.
+    evaluation:
+      expression: parcel.water_strategy IN ('individual_well','centralized_groundwater') AND proposed_lot_acres < 10
+    on_fail:
+      action: FLAG_ONLY
+      reason_code: LPGCD_DISCRETIONARY_EXEMPTION
+      curable: true
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://www.lostpineswater.org/DocumentCenter/View/818
+      as_of: '2026-09-04'
+      note: Lost Pines GCD Rules last amended 2025-10-15, Rule 3.1.A(2) (exempt on a tract larger than ten acres),
+        3.1.A(3) (a well supplying a platted subdivision is never exempt), 3.1.A(4) (wells completed on or after
+        2025-10-15 on tracts under ten acres exempt at the General Manager's sole discretion, or referred to the
+        Board), Rule 8.1.B and 8.2 (spacing applies to non-exempt wells; 50 ft property line for exempt wells).
+        Archived sources/districts/lpgcd-rules-2025-10-15.pdf sha256
+        97dc9d5f338a00e94e2dc51afe8a7b80b0f14297409f46c4c3445a2e1904f4bd.
   completeness:
-    pct_verified: 75
+    pct_verified: 80
     blocking_unverified: []
     material_unverified:
       - >
@@ -7429,12 +7475,6 @@ counties:
         divisor is applied to flood-netted but not slope-netted acreage, so
         the lot count runs high on the sandy Lost Pines uplands where the
         relief actually is. This is a scheduled job, not an unknown.
-      - >
-        THE LOST PINES GCD WAS NOT READ. Bastrop lies in it, and the district
-        also spans Lee County. Eight distinct district shapes have turned up so
-        far, none predictable from a neighbour, and Bastrop's yield rests on a
-        well — so this is the highest-value open item here, as Pineywoods is
-        for Angelina and Coastal Bend for Wharton.
       - >
         NO SUBURBAN DEFINITION EXISTS in the definitions list, where Rural and
         Urban both have one carrying an average-lot-size test. The public-water
@@ -7734,6 +7774,16 @@ counties:
     document_title: "Brazos County Subdivision and Development Regulations (adopted 2016-07-05)"
     authority_statute: "Tex. Loc. Gov't Code ch. 232"
     notes:
+      - >
+        BRAZOS VALLEY GCD RULES READ 2026-09-04 (last amended 2024-09-12; a
+        rules hearing was held 2026-07-15 and the site still serves the 2024
+        text). Rule 8.1(a): every domestic or livestock well in Brazos and
+        Robertson counties incapable of producing more than 50,000 gallons a day
+        is outside the permit rules, with NO tract-size condition; Rule 6.1(d)
+        spaces exempt wells only 50 ft from property lines under 16 TAC 76.100.
+        The district does not raise the county's acre. Archived
+        sources/districts/bvgcd-rules-2024-09-12.pdf sha256
+        8d04582b1e97ea9daa58c97aded310752b1fd8c52487cc2c7fa981fbc0df727b.
       - >
         DRAINAGE IS TAKEN OUT OF THE LOT TWO DIFFERENT WAYS. Mapped FEMA
         drainage courses must sit in a drainage COMMON AREA that "shall not be
@@ -8360,6 +8410,13 @@ counties:
     document_title: "Fannin County Subdivision Regulations (updated 2026-01-20)"
     authority_statute: "Tex. Loc. Gov't Code ch. 232; ch. 231 subch. E (lake area zoning)"
     notes:
+      - >
+        RED RIVER GCD RULES READ 2026-09-04 (as amended 2022-10-20): wells
+        equipped for 17.36 gpm or less are exempt with no tract-size condition
+        (Rule 3.7(a)(3)); spacing is 50 ft from property lines and 100 ft from
+        existing registered wells in the same aquifer (Rule 4.2(b)). The district
+        does not raise the county's well-lot figure. Archived
+        sources/districts/rrgcd-rules-2022-10-20.pdf.
       - >
         THE PLATTING EXEMPTION WAS TIGHTENED THIS YEAR, which is the opposite
         of the direction these things usually move. The revision log records
@@ -13719,6 +13776,14 @@ counties:
     authority_statute: "Tex. Loc. Gov't Code chs. 232, 242, 212, 232.001-232.005, 232.0015, 232.0032, 242.001; Tex. Health & Safety Code ch. 366; 30 TAC chs. 230, 285"
     notes:
       - >
+        LOST PINES GCD RULES READ 2026-09-04 (last amended 2025-10-15): no
+        tract-size minimum for a well as such, but the domestic-well permit
+        exemption needs a tract larger than ten acres; smaller lots created after
+        2013 rely on the General Manager's discretionary exemption (since
+        2025-10-15) or an Operating Permit with 1,500 ft spacing from other
+        owners' wells. Lee's one net acre stands as the county floor; the
+        LPGCD_SMALL_TRACT_WELL gate carries the district's condition.
+      - >
         A THREE-RUNG LADDER TRADING ROAD STANDARD AGAINST LOT SIZE, and it is the
         most explicit statement of that trade in this file. The county does not
         set one lot minimum and one road standard; it lets the developer pick a
@@ -13964,8 +14029,33 @@ counties:
         Regulations with a 2021 amending order, a Flood Damage Prevention
         Ordinance, and a list of licensed installers.
 
+  gates:
+  - gate_id: LPGCD_SMALL_TRACT_WELL
+    description: Lost Pines GCD exempts a domestic well from permitting only on a tract larger than ten acres;
+      a well on a smaller lot created after 2013 needs an Operating Permit (100 ft property-line setback and
+      1,500 ft spacing from other owners' wells in the same aquifer unit, or a variance) unless the General
+      Manager grants the discretionary exemption the district added on 2025-10-15. A subdivision on
+      individual wells at under ten acres a lot is therefore permitted lot by lot at the district's discretion.
+    evaluation:
+      expression: parcel.water_strategy IN ('individual_well','centralized_groundwater') AND proposed_lot_acres < 10
+    on_fail:
+      action: FLAG_ONLY
+      reason_code: LPGCD_DISCRETIONARY_EXEMPTION
+      curable: true
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://www.lostpineswater.org/DocumentCenter/View/818
+      as_of: '2026-09-04'
+      note: Lost Pines GCD Rules last amended 2025-10-15, Rule 3.1.A(2) (exempt on a tract larger than ten acres),
+        3.1.A(3) (a well supplying a platted subdivision is never exempt), 3.1.A(4) (wells completed on or after
+        2025-10-15 on tracts under ten acres exempt at the General Manager's sole discretion, or referred to the
+        Board), Rule 8.1.B and 8.2 (spacing applies to non-exempt wells; 50 ft property line for exempt wells).
+        Archived sources/districts/lpgcd-rules-2025-10-15.pdf sha256
+        97dc9d5f338a00e94e2dc51afe8a7b80b0f14297409f46c4c3445a2e1904f4bd.
   completeness:
-    pct_verified: 85
+    pct_verified: 90
     blocking_unverified: []
     material_unverified:
       - >
@@ -13985,23 +14075,6 @@ counties:
         THE ONE QUESTION: does the City of Giddings or the City of Lexington
         subdivision ordinance set a residential minimum lot size greater than one
         acre?
-      - >
-        THE LOST PINES GROUNDWATER CONSERVATION DISTRICT COVERS THIS COUNTY AND
-        REMAINS UNREAD. The platform's overlay places 14,723 of Lee County's
-        parcels inside Lost Pines, with eighteen in Post Oak Savannah and four in
-        Fayette County GCD along the boundaries. Lost Pines is already recorded in
-        the blocked ledger as part of the GCD-LostPines-BrazosValley entry, where a
-        documents sweep that read four other districts failed on these two.
-
-        The county over the Carrizo-Wilcox is exactly where district rules bite
-        hardest — this is the aquifer limb named in the LGC 232.0032 waiver, and
-        Lee sits on it across 14,381 parcels. A district cannot set a lot-area
-        minimum, but the Upper Trinity precedent found this session shows a
-        district CAN set a minimum tract size for a well, which reaches the same
-        result by a different route.
-
-        THE ONE QUESTION: do the Lost Pines GCD rules impose a minimum tract size
-        or well spacing that would bind before Lee's one net acre does?
       - >
         THE OSSF DOCUMENT PUBLISHED IS A PERMIT PROCEDURE SHEET, NOT THE ORDER.
         Lee County Sanitation's seven-page scan gives the fee schedule, the

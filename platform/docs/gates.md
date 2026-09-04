@@ -50,7 +50,7 @@ Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 140 counties) b
 | Jones County (48253) | 2 | 2 | 0 | 0 |
 | Angelina County (48005) | 2 | 2 | 0 | 0 |
 | Wharton County (48481) | 2 | 2 | 0 | 0 |
-| Bastrop County (48021) | 2 | 2 | 0 | 0 |
+| Bastrop County (48021) | 3 | 3 | 0 | 0 |
 | Erath County (48143) | 2 | 2 | 0 | 0 |
 | Brazos County (48041) | 2 | 2 | 0 | 0 |
 | Gaines County (48165) | 2 | 2 | 0 | 0 |
@@ -79,7 +79,7 @@ Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 140 counties) b
 | Kimble County (48267) | 2 | 2 | 0 | 0 |
 | Young County (48503) | 2 | 2 | 0 | 0 |
 | Palo Pinto County (48363) | 2 | 2 | 0 | 0 |
-| Lee County (48287) | 2 | 2 | 0 | 0 |
+| Lee County (48287) | 3 | 3 | 0 | 0 |
 | Titus County (48449) | 2 | 2 | 0 | 0 |
 | Fayette County (48149) | 4 | 4 | 0 | 0 |
 | Jackson County (48239) | 2 | 2 | 0 | 0 |
@@ -148,7 +148,7 @@ Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 140 counties) b
 | Shackelford County (48417) | 6 | 6 | 0 | 0 |
 | Zapata County (48505) | 7 | 6 | 1 | 1 |
 
-Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 435.
+Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 437.
 
 ## State rules
 
@@ -524,7 +524,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 435.
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bellcountyhealth.org/environmental_health/on-sit…](https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/index.php) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bellcountyhealth.org/environmental_health/on-sit…](https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/index.php) | 2026-08-29 |
+| `lot_size_rules[1].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_…](https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf) | 2026-09-04 |
 
 ## Wise County (48497)
 
@@ -686,12 +686,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 435.
 
 ## Bastrop County (48021)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bastropcounty.gov/upload/page/0157/docs/Bastrop%…](https://www.bastropcounty.gov/upload/page/0157/docs/Bastrop%20County%20Subdivision%20Regulations%20-%202026%20Update.pdf) | 2026-09-01 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bastropcounty.gov/upload/page/0157/docs/Bastrop%…](https://www.bastropcounty.gov/upload/page/0157/docs/Bastrop%20County%20Subdivision%20Regulations%20-%202026%20Update.pdf) | 2026-09-01 |
+| `gates[0]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.lostpineswater.org/DocumentCenter/View/818](https://www.lostpineswater.org/DocumentCenter/View/818) | 2026-09-04 |
 
 ## Erath County (48143)
 
@@ -947,12 +948,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 435.
 
 ## Lee County (48287)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.lee.tx.us/upload/page/5462/amended51021toincl…](https://www.co.lee.tx.us/upload/page/5462/amended51021toinclude9.2.pdf) | 2026-09-02 |
 | `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.lee.tx.us/upload/page/5462/amended51021toincl…](https://www.co.lee.tx.us/upload/page/5462/amended51021toinclude9.2.pdf) | 2026-09-02 |
+| `gates[0]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.lostpineswater.org/DocumentCenter/View/818](https://www.lostpineswater.org/DocumentCenter/View/818) | 2026-09-04 |
 
 ## Titus County (48449)
 

@@ -1,146 +1,133 @@
 # Ordinance call sheet
 
-Generated 2026-09-04 from the research ledger. **121 blocked items, 20,068 value leads**, sorted by leads. Each row names who can settle it and the one question to ask; the answer either encodes the county at the state floor (30 TAC 285.4: one acre on a well, half an acre on public water) or gives the county figure. Items named `County-District` are a district rule inside an already-scored county.
+Generated 2026-09-04 from the research ledger. **118 blocked items, 16,993 value leads**, sorted by leads. Each row names who can settle it and the one question to ask; the answer either encodes the county at the state floor (30 TAC 285.4: one acre on a well, half an acre on public water) or gives the county figure. Items named `County-District` are a district rule inside an already-scored county.
 
 Route: **Call** = phone the office named; **Records** = written request to the clerk or district; **Browser** = the document is online but walled off from this environment (WAF, captcha, proxy) — a person with a normal browser can download it.
 
 | # | County / item | Leads | Route | Reach | Phone |
 |---:|---|---:|---|---|---|
-| 1 | GCD-LostPines-BrazosValley | 1,309 | Call / Browser | open both sites from a normal browser, or call: Lost Pines 512-360-5088 area, Brazos Valley 979-279-9350 (clopez@brazosvalleygcd.org, PO Box | 512-360-5088, 979-279-9350 |
-| 2 | Brazoria | 1,294 | Call / Browser | open brazoriacountytx.gov/departments/engineering/development from a normal browser and pull the Subdivision Regulations and the Small Subdi | 979-864-1265, 979-864-1600 |
-| 3 | Cherokee | 1,085 | Records / Browser | request the OSSF order and any subdivision regulations from the County Clerk in Rusk (903-683-5478) or Cherokee County Public Health, 1502 S | 903-586-6191, 903-683-5478 |
-| 4 | Bell-Clearwater | 992 | Call / Browser | fetch the District Rules from cuwcd.org with a normal browser, or call the district at 254-933-0120 | 254-933-0120 |
-| 5 | Henderson | 875 | Browser | open the showpublisheddocument URL in a normal browser, or ask Henderson County Environmental Health / the County Judge's office in Athens. |  |
-| 6 | Kaufman-TRWD | 812 | Records / Browser | public information request to TRWD (trwd.com has a Public Information Request link) for the current OSSF order and its minimum lot area; or  |  |
-| 7 | Grayson-RedRiver | 774 | Call / Browser | fetch the District Rules from redrivergcd.org with a normal browser, or call the district at 903-786-3340 (5100 Airport Drive, Denison) | 903-786-3340 |
-| 8 | Lamar | 766 | Call | Paris-Lamar County Health District for the OSSF order and the Commissioners Court / County Clerk for whether subdivision regulations were ev |  |
-| 9 | Uvalde | 758 | Call | Uvalde County Commissioners Court / the County Clerk for the subdivision regulations adopted 2006-09-25 and revised 2008-04-14, and the Coun |  |
-| 10 | Bowie | 643 | Call | Health Inspections for the OSSF order, and the County Clerk or Commissioners Court for whether ch. 232 subdivision regulations were ever ado | 903-628-6778, 903-628-6791 |
-| 11 | Brazos-HealthDistrict | 633 | Call / Browser | open health.brazoscountytx.gov from a normal browser and pull the District's OSSF regulations, or call the Health District. |  |
-| 12 | Upshur | 625 | Call | County Clerk or Commissioners Court for whether ch. |  |
-| 13 | Hill-CountyInstruments | 584 | Call | Hill County Development Services for the OSSF order and for whether ch. |  |
-| 14 | Nueces | 555 | Browser | reach two documents from a normal browser via nuecesco.com/county-services/public-works/subdivision-and-platting-requirements: (1) CHAPTER I |  |
-| 15 | Cass | 522 | Call / Browser | call the Cass County Judge's office (903-756-5071) or the Commissioners Court | 903-756-5071 |
-| 16 | Wichita | 520 | Browser | open wichitacountytx.com in a normal browser and find the Commissioners Court orders or Public Works page. |  |
-| 17 | Starr | 483 | Records | request the Starr County Model Subdivision Rules and any OSSF order from the County Judge's office or the County Clerk in Rio Grande City. |  |
-| 18 | Maverick | 447 | Records / Browser | MAVERICK IS A BORDER COUNTY, so it is in the MANDATORY Model Subdivision Rules region under Water Code 16.343 rather than the voluntary 16.3 |  |
-| 19 | Anderson | 430 | Call / Records | call the Anderson County Judge's office at (903) 723-7406 or the main switchboard at (903) 723-7403 | (903) 723-7403, (903) 723-7406 |
-| 20 | Lampasas | 363 | Call / Records / Browser | call the Lampasas County Clerk or the County Judge at (512) 556-8271 / the courthouse at 501 E. 4th Street, Lampasas 76550, or file an open- | (512) 556-8271 |
-| 21 | Galveston | 356 | Call / Browser | open galvestoncountytx.gov and gchd.org from a normal browser and pull the Galveston County Health District's On-Site Sewage Facility order  |  |
-| 22 | Limestone | 347 | Call / Records / Browser | call the Limestone County Judge's office or the Commissioners Court at the Groesbeck courthouse |  |
-| 23 | Hockley | 269 | Call / Records / Browser | call Jason Turner, Hockley County OSSF designated representative, at 806-241-5066 (or hockleycountyseptic@gmail.com) | 806-241-5066, 806-894-3178 |
-| 24 | Madison | 249 | Call / Records | call Madison County Rural Development at (936) 348-2152 (Tom McWhorter, DR, cell (575) 218-6976, tom.mcwhorter@madisoncountytx.org) | (575) 218-6976, (936) 348-2152, (936) 348-2637 |
-| 25 | Colorado | 229 | Records / Browser | request from Colorado County (ccpermits@co.colorado.tx.us): the TCEQ-approved On-Site Sewage Facility Order (the 'Rules of Colorado County f |  |
-| 26 | Aransas | 224 | Browser | open https://www.aransascountytx.gov/ in a normal browser, find the Environmental Health / OSSF and Subdivision (Commissioners Court or Coun | (361) 790-0121 |
-| 27 | Newton | 222 | Browser | open https://sratx.org/ in a normal browser, find the OSSF / Environmental Services page, and download the SRA authorized-agent OSSF order a | (409) 379-5691, (409) 746-2192 |
-| 28 | Scurry | 215 | Call / Records / Browser | call the Scurry County Health Unit, Kyle Lomax, OSSF Inspector, (325) 573-3508, healthunit@co.scurry.tx.us | (325) 573-3508 |
-| 29 | San Jacinto | 209 | Call / Records / Browser | call the San Jacinto County Permit Department, 1 State Hwy 150 Room 3, Coldspring, (936) 653-3823 | (936) 653-3823 |
-| 30 | Kleberg | 202 | Call / Records | call the Kleberg County Judge's office, (361) 595-8585 | (361) 595-8585 |
-| 31 | Shelby | 201 | Call | Shelby County Judge's office, (936) 598-3863 | (409) 898-3838, (936) 598-3863 |
-| 32 | Somervell | 196 | Browser | open the Somervell County site from a normal network, find the Environmental / OSSF and Subdivision pages, download the TCEQ-approved OSSF o | (254) 897-4427 |
-| 33 | Deaf Smith | 185 | Call / Records | call the Deaf Smith County Judge's office, (806) 363-7000 | (806) 363-7000 |
-| 34 | Zapata | 168 | Records / Browser | request from the Zapata County Environmental Department / County Clerk, (956) 765-9920: (1) the Zapata County Subdivision Regulations and (2 | (956) 765-9920 |
-| 35 | Milam | 149 | Call / Records | call the Milam County Health Department, Sam Thomas, Designated Representative, (254) 697-7039 | (254) 697-7039 |
-| 36 | Dimmit | 146 | Call / Records / Browser | call the Dimmit County Judge's office in Carrizo Springs, (830) 876-4200 | (830) 876-4200 |
-| 37 | Moore | 143 | Call / Records | call the Moore County Judge's office in Dumas, (806) 935-5588 | (806) 935-5588 |
-| 38 | Parmer | 134 | Call / Browser | call the Parmer County Judge's office in Farwell, (806) 481-3383 | (806) 481-3383 |
-| 39 | Delta | 131 | Call / Records / Browser | call the Delta County Judge's office in Cooper, (903) 395-4400 | (903) 395-4400 |
-| 40 | Brooks | 124 | Call / Records | call the Brooks County Judge's office in Falfurrias, (361) 325-5604 | (361) 325-5604 |
-| 41 | Marion | 122 | Call / Records | call the Marion County Judge's office in Jefferson, (903) 665-3971 | (903) 665-3971 |
-| 42 | Duval | 119 | Call / Records | call the Duval County Judge's office in San Diego, (361) 279-6200 | (361) 279-6200 |
-| 43 | Camp | 117 | Call / Records | call the Camp County Judge's office, A.J. Mason, 126 Church Street Rm 303, Pittsburg, (903) 856-3845 | (903) 856-3845 |
-| 44 | Wilbarger | 107 | Call | Wilbarger County Judge's office in Vernon, (940) 553-2100 | (940) 553-2100 |
-| 45 | Zavala | 105 | Call / Browser | call the Zavala County Judge, Hon. Jesse Gonzales, 200 East Uvalde St Suite 9, Crystal City, (830) 374-3810 | (830) 374-3810 |
-| 46 | Callahan | 90 | Call / Records | call the Callahan County Judge's office in Baird, (325) 854-5800 | (325) 854-5800 |
-| 47 | Presidio | 85 | Call / Records / Browser | call the Presidio County Judge's office in Marfa, (432) 729-4452 | (432) 729-4452 |
-| 48 | Reeves | 85 | Records / Browser | open https://www.reevescountytx.gov/ from a normal browser, find the Environmental / OSSF and Subdivision pages, and download the OSSF order |  |
-| 49 | Sutton | 79 | Call / Records | call the Sutton County Judge's office in Sonora, (325) 387-5380 | (325) 387-5380 |
-| 50 | Ochiltree | 77 | Call | Ochiltree County Judge's office in Perryton, (806) 435-8039 | (806) 435-8039 |
-| 51 | Castro | 75 | Call | Castro County Judge's office in Dimmitt, (806) 647-4451 | (806) 647-4451 |
-| 52 | Sabine | 75 | Browser | open https://www.anra.org/ from a normal browser, find the OSSF program page, and download the ANRA authorized-agent order for Sabine County | (409) 787-2044, (936) 632-7795 |
-| 53 | Hartley | 69 | Call / Records | call the Hartley County Judge's office in Channing, (806) 235-3582 | (806) 235-3582 |
-| 54 | Oldham | 59 | Call | Oldham County Judge's office in Vega, (806) 267-2607 | (806) 267-2607 |
-| 55 | Mitchell | 56 | Call / Records | call the Mitchell County Judge's office in Colorado City, (325) 728-3481 | (325) 728-3481 |
-| 56 | Coleman | 49 | Call / Records | call the Coleman County Judge's office, (325) 625-4218 | (325) 625-4218 |
-| 57 | Coke | 28 | Call / Records | call the Coke County Judge's office in Robert Lee, (325) 453-2641 | (325) 453-2641 |
-| 58 | Swisher | 25 | Call | Swisher County Judge's office in Tulia, (806) 995-3504 | (806) 995-3504 |
-| 59 | Knox | 22 | Call / Browser | call the Knox County Judge's office in Benjamin, (940) 459-2191 | (940) 459-2191 |
-| 60 | Baylor | 15 | Call / Records | call the Baylor County Judge's office in Seymour, (940) 889-3322 | (940) 889-3322 |
-| 61 | Briscoe | 15 | Call | Briscoe County Judge's office in Silverton, (806) 823-2131 | (806) 823-2131 |
-| 62 | Winkler | 12 | Call / Records | call the Winkler County Judge's office in Kermit, (432) 586-6658 | (432) 586-6658 |
-| 63 | Cochran | 8 | Call | Cochran County Judge's office in Morton, (806) 266-5508 | (806) 266-5508 |
-| 64 | Roberts | 5 | Call | Roberts County Judge's office in Miami, (806) 868-3721 | (806) 868-3721 |
-| 65 | Armstrong | 0 | Call | Armstrong County Judge's office in Claude |  |
-| 66 | Borden | 0 | Call | Borden County Judge's office in Gail |  |
-| 67 | Carson | 0 | Call | Carson County Judge's office in Panhandle |  |
-| 68 | Childress | 0 | Call / Browser | call the Childress County Judge's office in Childress |  |
-| 69 | Clay | 0 | Call / Browser | call the Clay County OSSF Designated Representative in Henrietta |  |
-| 70 | Collingsworth | 0 | Call | Collingsworth County Judge's office in Wellington |  |
-| 71 | Cottle | 0 | Call | Cottle County Judge's office in Paducah |  |
-| 72 | Crane | 0 | Call | Crane County Judge's office in Crane |  |
-| 73 | Crockett | 0 | Call | Crockett County Judge's office in Ozona |  |
-| 74 | Crosby | 0 | Call | Crosby County OSSF Designated Representative (Garza County administers the program from Post) |  |
-| 75 | Culberson | 0 | Call | Culberson County Judge's office in Van Horn |  |
-| 76 | Dawson | 0 | Call | Dawson County OSSF Designated Representative in Lamesa |  |
-| 77 | Dickens | 0 | Call | Dickens County Judge's office in Dickens |  |
-| 78 | Eastland | 0 | Call / Browser | call the Eastland County Judge's office in Eastland |  |
-| 79 | Fisher | 0 | Call / Browser | call the Fisher County Judge's office in Roby |  |
-| 80 | Foard | 0 | Call / Browser | call the Foard County Judge's office in Crowell |  |
-| 81 | Garza | 0 | Call / Browser | call the Garza County OSSF Designated Representative in Post |  |
-| 82 | Glasscock | 0 | Call / Browser | call the Glasscock County OSSF Designated Representative in Garden City |  |
-| 83 | Hale | 0 | Call / Browser | call the Hale County OSSF Designated Representative in Plainview |  |
-| 84 | Hall | 0 | Call | Hall County Judge's office in Memphis |  |
-| 85 | Hansford | 0 | Call | Hansford County Judge's office in Spearman |  |
-| 86 | Hardeman | 0 | Call | Hardeman County Judge's office in Quanah |  |
-| 87 | Hemphill | 0 | Call | Hemphill County Judge's office in Canadian |  |
-| 88 | Houston | 0 | Call | Houston County OSSF Designated Representative in Crockett |  |
-| 89 | Hudspeth | 0 | Call | Hudspeth County OSSF Designated Representative in Sierra Blanca, or the TCEQ Region 6 office (915) 834-4949 that administers it | (915) 834-4949 |
-| 90 | Hutchinson | 0 | Call | Hutchinson County OSSF Designated Representative in Stinnett |  |
-| 91 | Irion | 0 | Call | Irion County Judge's office in Mertzon |  |
-| 92 | Jack | 0 | Call / Browser | call the Jack County Judge's office in Jacksboro |  |
-| 93 | Jeff Davis | 0 | Call | Jeff Davis County OSSF Designated Representative in Fort Davis |  |
-| 94 | Jim Hogg | 0 | Call | Jim Hogg County OSSF Designated Representative in Hebbronville |  |
-| 95 | Jim Wells | 0 | Call | Jim Wells County OSSF Designated Representative in Alice |  |
-| 96 | Karnes | 0 | Call | Karnes County OSSF Designated Representative in Karnes City (210 W Calvert Ave, Ste. 155) |  |
-| 97 | Kenedy | 0 | Call | Kenedy County OSSF Designated Representative in Sarita |  |
-| 98 | Kent | 0 | Call | Kent County Judge's office in Jayton |  |
-| 99 | King | 0 | Call | King County Judge's office in Guthrie |  |
-| 100 | Lipscomb | 0 | Call | Lipscomb County Judge's office in Lipscomb |  |
-| 101 | Live Oak | 0 | Call | Live Oak County OSSF Designated Representative in George West |  |
-| 102 | Loving | 0 | Call | Loving County OSSF Designated Representative in Mentone |  |
-| 103 | Martin | 0 | Call | Martin County OSSF Designated Representative in Stanton |  |
-| 104 | Motley | 0 | Call | Motley County Judge's office in Matador |  |
-| 105 | Nacogdoches | 0 | Call | Nacogdoches County OSSF Designated Representative in Nacogdoches |  |
-| 106 | Nolan | 0 | Call | Nolan County Judge's office in Sweetwater |  |
-| 107 | Panola | 0 | Call | Panola County Judge's office in Carthage |  |
-| 108 | Pecos | 0 | Call | Pecos County OSSF Designated Representative in Fort Stockton |  |
-| 109 | Reagan | 0 | Call | Reagan County Judge's office in Big Lake |  |
-| 110 | Robertson | 0 | Call | Robertson County Judge's office in Franklin |  |
-| 111 | Rusk | 0 | Call | Rusk County OSSF Designated Representative (Jeff Harman, 903-854-2760) | 903-854-2760 |
-| 112 | Sterling | 0 | Call | Sterling County Judge's office in Sterling City |  |
-| 113 | Stonewall | 0 | Call / Browser | call the Stonewall County Judge's office in Aspermont |  |
-| 114 | Terrell | 0 | Call | Terrell County OSSF Designated Representative in Sanderson |  |
-| 115 | Terry | 0 | Call | Terry County OSSF Designated Representative (South Plains Public Health District administers the program) |  |
-| 116 | Throckmorton | 0 | Call / Browser | call the Throckmorton County OSSF Designated Representative in Throckmorton |  |
-| 117 | Upton | 0 | Call | Upton County OSSF Designated Representative in Rankin |  |
-| 118 | Val Verde | 0 | Call | Val Verde County OSSF Designated Representative in Del Rio |  |
-| 119 | Ward | 0 | Call | Ward County OSSF Designated Representative in Monahans |  |
-| 120 | Wheeler | 0 | Call | Wheeler County Judge's office in Wheeler |  |
-| 121 | Yoakum | 0 | Call | Yoakum County OSSF Designated Representative (South Plains Public Health District administers the program) |  |
+| 1 | Brazoria | 1,294 | Call / Browser | open brazoriacountytx.gov/departments/engineering/development from a normal browser and pull the Subdivision Regulations and the Small Subdi | 979-864-1265, 979-864-1600 |
+| 2 | Cherokee | 1,085 | Records / Browser | request the OSSF order and any subdivision regulations from the County Clerk in Rusk (903-683-5478) or Cherokee County Public Health, 1502 S | 903-586-6191, 903-683-5478 |
+| 3 | Henderson | 875 | Browser | open the showpublisheddocument URL in a normal browser, or ask Henderson County Environmental Health / the County Judge's office in Athens. |  |
+| 4 | Kaufman-TRWD | 812 | Records / Browser | public information request to TRWD (trwd.com has a Public Information Request link) for the current OSSF order and its minimum lot area; or  |  |
+| 5 | Lamar | 766 | Call | Paris-Lamar County Health District for the OSSF order and the Commissioners Court / County Clerk for whether subdivision regulations were ev |  |
+| 6 | Uvalde | 758 | Call | Uvalde County Commissioners Court / the County Clerk for the subdivision regulations adopted 2006-09-25 and revised 2008-04-14, and the Coun |  |
+| 7 | Bowie | 643 | Call | Health Inspections for the OSSF order, and the County Clerk or Commissioners Court for whether ch. 232 subdivision regulations were ever ado | 903-628-6778, 903-628-6791 |
+| 8 | Brazos-HealthDistrict | 633 | Call / Browser | open health.brazoscountytx.gov from a normal browser and pull the District's OSSF regulations, or call the Health District. |  |
+| 9 | Upshur | 625 | Call | County Clerk or Commissioners Court for whether ch. |  |
+| 10 | Hill-CountyInstruments | 584 | Call | Hill County Development Services for the OSSF order and for whether ch. |  |
+| 11 | Nueces | 555 | Browser | reach two documents from a normal browser via nuecesco.com/county-services/public-works/subdivision-and-platting-requirements: (1) CHAPTER I |  |
+| 12 | Cass | 522 | Call / Browser | call the Cass County Judge's office (903-756-5071) or the Commissioners Court | 903-756-5071 |
+| 13 | Wichita | 520 | Browser | open wichitacountytx.com in a normal browser and find the Commissioners Court orders or Public Works page. |  |
+| 14 | Starr | 483 | Records | request the Starr County Model Subdivision Rules and any OSSF order from the County Judge's office or the County Clerk in Rio Grande City. |  |
+| 15 | Maverick | 447 | Records / Browser | MAVERICK IS A BORDER COUNTY, so it is in the MANDATORY Model Subdivision Rules region under Water Code 16.343 rather than the voluntary 16.3 |  |
+| 16 | Anderson | 430 | Call / Records | call the Anderson County Judge's office at (903) 723-7406 or the main switchboard at (903) 723-7403 | (903) 723-7403, (903) 723-7406 |
+| 17 | Lampasas | 363 | Call / Records / Browser | call the Lampasas County Clerk or the County Judge at (512) 556-8271 / the courthouse at 501 E. 4th Street, Lampasas 76550, or file an open- | (512) 556-8271 |
+| 18 | Galveston | 356 | Call / Browser | open galvestoncountytx.gov and gchd.org from a normal browser and pull the Galveston County Health District's On-Site Sewage Facility order  |  |
+| 19 | Limestone | 347 | Call / Records / Browser | call the Limestone County Judge's office or the Commissioners Court at the Groesbeck courthouse |  |
+| 20 | Hockley | 269 | Call / Records / Browser | call Jason Turner, Hockley County OSSF designated representative, at 806-241-5066 (or hockleycountyseptic@gmail.com) | 806-241-5066, 806-894-3178 |
+| 21 | Madison | 249 | Call / Records | call Madison County Rural Development at (936) 348-2152 (Tom McWhorter, DR, cell (575) 218-6976, tom.mcwhorter@madisoncountytx.org) | (575) 218-6976, (936) 348-2152, (936) 348-2637 |
+| 22 | Colorado | 229 | Records / Browser | request from Colorado County (ccpermits@co.colorado.tx.us): the TCEQ-approved On-Site Sewage Facility Order (the 'Rules of Colorado County f |  |
+| 23 | Aransas | 224 | Browser | open https://www.aransascountytx.gov/ in a normal browser, find the Environmental Health / OSSF and Subdivision (Commissioners Court or Coun | (361) 790-0121 |
+| 24 | Newton | 222 | Browser | open https://sratx.org/ in a normal browser, find the OSSF / Environmental Services page, and download the SRA authorized-agent OSSF order a | (409) 379-5691, (409) 746-2192 |
+| 25 | Scurry | 215 | Call / Records / Browser | call the Scurry County Health Unit, Kyle Lomax, OSSF Inspector, (325) 573-3508, healthunit@co.scurry.tx.us | (325) 573-3508 |
+| 26 | San Jacinto | 209 | Call / Records / Browser | call the San Jacinto County Permit Department, 1 State Hwy 150 Room 3, Coldspring, (936) 653-3823 | (936) 653-3823 |
+| 27 | Kleberg | 202 | Call / Records | call the Kleberg County Judge's office, (361) 595-8585 | (361) 595-8585 |
+| 28 | Shelby | 201 | Call | Shelby County Judge's office, (936) 598-3863 | (409) 898-3838, (936) 598-3863 |
+| 29 | Somervell | 196 | Browser | open the Somervell County site from a normal network, find the Environmental / OSSF and Subdivision pages, download the TCEQ-approved OSSF o | (254) 897-4427 |
+| 30 | Deaf Smith | 185 | Call / Records | call the Deaf Smith County Judge's office, (806) 363-7000 | (806) 363-7000 |
+| 31 | Zapata | 168 | Records / Browser | request from the Zapata County Environmental Department / County Clerk, (956) 765-9920: (1) the Zapata County Subdivision Regulations and (2 | (956) 765-9920 |
+| 32 | Milam | 149 | Call / Records | call the Milam County Health Department, Sam Thomas, Designated Representative, (254) 697-7039 | (254) 697-7039 |
+| 33 | Dimmit | 146 | Call / Records / Browser | call the Dimmit County Judge's office in Carrizo Springs, (830) 876-4200 | (830) 876-4200 |
+| 34 | Moore | 143 | Call / Records | call the Moore County Judge's office in Dumas, (806) 935-5588 | (806) 935-5588 |
+| 35 | Parmer | 134 | Call / Browser | call the Parmer County Judge's office in Farwell, (806) 481-3383 | (806) 481-3383 |
+| 36 | Delta | 131 | Call / Records / Browser | call the Delta County Judge's office in Cooper, (903) 395-4400 | (903) 395-4400 |
+| 37 | Brooks | 124 | Call / Records | call the Brooks County Judge's office in Falfurrias, (361) 325-5604 | (361) 325-5604 |
+| 38 | Marion | 122 | Call / Records | call the Marion County Judge's office in Jefferson, (903) 665-3971 | (903) 665-3971 |
+| 39 | Duval | 119 | Call / Records | call the Duval County Judge's office in San Diego, (361) 279-6200 | (361) 279-6200 |
+| 40 | Camp | 117 | Call / Records | call the Camp County Judge's office, A.J. Mason, 126 Church Street Rm 303, Pittsburg, (903) 856-3845 | (903) 856-3845 |
+| 41 | Wilbarger | 107 | Call | Wilbarger County Judge's office in Vernon, (940) 553-2100 | (940) 553-2100 |
+| 42 | Zavala | 105 | Call / Browser | call the Zavala County Judge, Hon. Jesse Gonzales, 200 East Uvalde St Suite 9, Crystal City, (830) 374-3810 | (830) 374-3810 |
+| 43 | Callahan | 90 | Call / Records | call the Callahan County Judge's office in Baird, (325) 854-5800 | (325) 854-5800 |
+| 44 | Presidio | 85 | Call / Records / Browser | call the Presidio County Judge's office in Marfa, (432) 729-4452 | (432) 729-4452 |
+| 45 | Reeves | 85 | Records / Browser | open https://www.reevescountytx.gov/ from a normal browser, find the Environmental / OSSF and Subdivision pages, and download the OSSF order |  |
+| 46 | Sutton | 79 | Call / Records | call the Sutton County Judge's office in Sonora, (325) 387-5380 | (325) 387-5380 |
+| 47 | Ochiltree | 77 | Call | Ochiltree County Judge's office in Perryton, (806) 435-8039 | (806) 435-8039 |
+| 48 | Castro | 75 | Call | Castro County Judge's office in Dimmitt, (806) 647-4451 | (806) 647-4451 |
+| 49 | Sabine | 75 | Browser | open https://www.anra.org/ from a normal browser, find the OSSF program page, and download the ANRA authorized-agent order for Sabine County | (409) 787-2044, (936) 632-7795 |
+| 50 | Hartley | 69 | Call / Records | call the Hartley County Judge's office in Channing, (806) 235-3582 | (806) 235-3582 |
+| 51 | Oldham | 59 | Call | Oldham County Judge's office in Vega, (806) 267-2607 | (806) 267-2607 |
+| 52 | Mitchell | 56 | Call / Records | call the Mitchell County Judge's office in Colorado City, (325) 728-3481 | (325) 728-3481 |
+| 53 | Coleman | 49 | Call / Records | call the Coleman County Judge's office, (325) 625-4218 | (325) 625-4218 |
+| 54 | Coke | 28 | Call / Records | call the Coke County Judge's office in Robert Lee, (325) 453-2641 | (325) 453-2641 |
+| 55 | Swisher | 25 | Call | Swisher County Judge's office in Tulia, (806) 995-3504 | (806) 995-3504 |
+| 56 | Knox | 22 | Call / Browser | call the Knox County Judge's office in Benjamin, (940) 459-2191 | (940) 459-2191 |
+| 57 | Baylor | 15 | Call / Records | call the Baylor County Judge's office in Seymour, (940) 889-3322 | (940) 889-3322 |
+| 58 | Briscoe | 15 | Call | Briscoe County Judge's office in Silverton, (806) 823-2131 | (806) 823-2131 |
+| 59 | Winkler | 12 | Call / Records | call the Winkler County Judge's office in Kermit, (432) 586-6658 | (432) 586-6658 |
+| 60 | Cochran | 8 | Call | Cochran County Judge's office in Morton, (806) 266-5508 | (806) 266-5508 |
+| 61 | Roberts | 5 | Call | Roberts County Judge's office in Miami, (806) 868-3721 | (806) 868-3721 |
+| 62 | Armstrong | 0 | Call | Armstrong County Judge's office in Claude |  |
+| 63 | Borden | 0 | Call | Borden County Judge's office in Gail |  |
+| 64 | Carson | 0 | Call | Carson County Judge's office in Panhandle |  |
+| 65 | Childress | 0 | Call / Browser | call the Childress County Judge's office in Childress |  |
+| 66 | Clay | 0 | Call / Browser | call the Clay County OSSF Designated Representative in Henrietta |  |
+| 67 | Collingsworth | 0 | Call | Collingsworth County Judge's office in Wellington |  |
+| 68 | Cottle | 0 | Call | Cottle County Judge's office in Paducah |  |
+| 69 | Crane | 0 | Call | Crane County Judge's office in Crane |  |
+| 70 | Crockett | 0 | Call | Crockett County Judge's office in Ozona |  |
+| 71 | Crosby | 0 | Call | Crosby County OSSF Designated Representative (Garza County administers the program from Post) |  |
+| 72 | Culberson | 0 | Call | Culberson County Judge's office in Van Horn |  |
+| 73 | Dawson | 0 | Call | Dawson County OSSF Designated Representative in Lamesa |  |
+| 74 | Dickens | 0 | Call | Dickens County Judge's office in Dickens |  |
+| 75 | Eastland | 0 | Call / Browser | call the Eastland County Judge's office in Eastland |  |
+| 76 | Fisher | 0 | Call / Browser | call the Fisher County Judge's office in Roby |  |
+| 77 | Foard | 0 | Call / Browser | call the Foard County Judge's office in Crowell |  |
+| 78 | Garza | 0 | Call / Browser | call the Garza County OSSF Designated Representative in Post |  |
+| 79 | Glasscock | 0 | Call / Browser | call the Glasscock County OSSF Designated Representative in Garden City |  |
+| 80 | Hale | 0 | Call / Browser | call the Hale County OSSF Designated Representative in Plainview |  |
+| 81 | Hall | 0 | Call | Hall County Judge's office in Memphis |  |
+| 82 | Hansford | 0 | Call | Hansford County Judge's office in Spearman |  |
+| 83 | Hardeman | 0 | Call | Hardeman County Judge's office in Quanah |  |
+| 84 | Hemphill | 0 | Call | Hemphill County Judge's office in Canadian |  |
+| 85 | Houston | 0 | Call | Houston County OSSF Designated Representative in Crockett |  |
+| 86 | Hudspeth | 0 | Call | Hudspeth County OSSF Designated Representative in Sierra Blanca, or the TCEQ Region 6 office (915) 834-4949 that administers it | (915) 834-4949 |
+| 87 | Hutchinson | 0 | Call | Hutchinson County OSSF Designated Representative in Stinnett |  |
+| 88 | Irion | 0 | Call | Irion County Judge's office in Mertzon |  |
+| 89 | Jack | 0 | Call / Browser | call the Jack County Judge's office in Jacksboro |  |
+| 90 | Jeff Davis | 0 | Call | Jeff Davis County OSSF Designated Representative in Fort Davis |  |
+| 91 | Jim Hogg | 0 | Call | Jim Hogg County OSSF Designated Representative in Hebbronville |  |
+| 92 | Jim Wells | 0 | Call | Jim Wells County OSSF Designated Representative in Alice |  |
+| 93 | Karnes | 0 | Call | Karnes County OSSF Designated Representative in Karnes City (210 W Calvert Ave, Ste. 155) |  |
+| 94 | Kenedy | 0 | Call | Kenedy County OSSF Designated Representative in Sarita |  |
+| 95 | Kent | 0 | Call | Kent County Judge's office in Jayton |  |
+| 96 | King | 0 | Call | King County Judge's office in Guthrie |  |
+| 97 | Lipscomb | 0 | Call | Lipscomb County Judge's office in Lipscomb |  |
+| 98 | Live Oak | 0 | Call | Live Oak County OSSF Designated Representative in George West |  |
+| 99 | Loving | 0 | Call | Loving County OSSF Designated Representative in Mentone |  |
+| 100 | Martin | 0 | Call | Martin County OSSF Designated Representative in Stanton |  |
+| 101 | Motley | 0 | Call | Motley County Judge's office in Matador |  |
+| 102 | Nacogdoches | 0 | Call | Nacogdoches County OSSF Designated Representative in Nacogdoches |  |
+| 103 | Nolan | 0 | Call | Nolan County Judge's office in Sweetwater |  |
+| 104 | Panola | 0 | Call | Panola County Judge's office in Carthage |  |
+| 105 | Pecos | 0 | Call | Pecos County OSSF Designated Representative in Fort Stockton |  |
+| 106 | Reagan | 0 | Call | Reagan County Judge's office in Big Lake |  |
+| 107 | Robertson | 0 | Call | Robertson County Judge's office in Franklin |  |
+| 108 | Rusk | 0 | Call | Rusk County OSSF Designated Representative (Jeff Harman, 903-854-2760) | 903-854-2760 |
+| 109 | Sterling | 0 | Call | Sterling County Judge's office in Sterling City |  |
+| 110 | Stonewall | 0 | Call / Browser | call the Stonewall County Judge's office in Aspermont |  |
+| 111 | Terrell | 0 | Call | Terrell County OSSF Designated Representative in Sanderson |  |
+| 112 | Terry | 0 | Call | Terry County OSSF Designated Representative (South Plains Public Health District administers the program) |  |
+| 113 | Throckmorton | 0 | Call / Browser | call the Throckmorton County OSSF Designated Representative in Throckmorton |  |
+| 114 | Upton | 0 | Call | Upton County OSSF Designated Representative in Rankin |  |
+| 115 | Val Verde | 0 | Call | Val Verde County OSSF Designated Representative in Del Rio |  |
+| 116 | Ward | 0 | Call | Ward County OSSF Designated Representative in Monahans |  |
+| 117 | Wheeler | 0 | Call | Wheeler County Judge's office in Wheeler |  |
+| 118 | Yoakum | 0 | Call | Yoakum County OSSF Designated Representative (South Plains Public Health District administers the program) |  |
 
 ## The question for each
 
-### 1. GCD-LostPines-BrazosValley — 1,309 leads — Call / Browser
-
-**Reach:** open both sites from a normal browser, or call: Lost Pines 512-360-5088 area, Brazos Valley 979-279-9350 (clopez@brazosvalleygcd.org, PO Box 528 Hearne). (512-360-5088, 979-279-9350)
-
-**Ask:** does the district condition the domestic-well permit exemption on a minimum tract size, and does any spacing rule reach an EXEMPT well? Those two answers settle Bastrop and Brazos
-
-**Why it is blocked:** Two groundwater districts resisted a documents sweep that read four others the same day. Lost Pines GCD (lostpineswater.org, CivicPlus) resolves and serves /101/Forms-Documents and /166/Permits, but neither carries a district rules PDF and there is no /rules page. Brazos Valley GCD (brazosvalleygcd.org, WordPress) has a /rules/ path that returns only news posts, and its files endpoint (?catid=317) returns no PDF links
-
-**Already known:** Both matter for counties already encoded. Lost Pines covers BASTROP, whose well-served yield rests on a two-acre average, and also Lee County. Brazos Valley covers BRAZOS, whose one-acre floor is derived from the subdivision classification. Four sibling districts were read successfully on 2026-09-01 — Coastal Bend, Llano Estacado, Pineywoods (all three no tract-size condition on an exempt domestic well) and Middle Trinity (a ten-acre tract test that removes the exemption from newly subdivided lots). Middle Trinity proves the question is not rhetorical
-
-### 2. Brazoria — 1,294 leads — Call / Browser
+### 1. Brazoria — 1,294 leads — Call / Browser
 
 **Reach:** open brazoriacountytx.gov/departments/engineering/development from a normal browser and pull the Subdivision Regulations and the Small Subdivision policy (979-864-1265, 979-864-1600)
 
@@ -150,7 +137,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** Subdivision Regulations adopted by Commissioners Court Order No. 49 on 2006-10-24. The index preserves two useful fragments: the county KEEPS the ten-acre OSSF exemption in full ('no planning materials, permit or inspection is required' for a single-family dwelling on one single ten-acre-plus tract with all OSSF parts 100 ft inside the boundaries) — notable because Bell, Wise, McLennan and Bexar all abolish it; and it uses a category called 'Rural Subdivisions (1/2 acre or more)', which suggests a half-acre threshold rather than a stricter county floor. Neither is enough to encode
 
-### 3. Cherokee — 1,085 leads — Records / Browser
+### 2. Cherokee — 1,085 leads — Records / Browser
 
 **Reach:** request the OSSF order and any subdivision regulations from the County Clerk in Rusk (903-683-5478) or Cherokee County Public Health, 1502 S Bolton St, Jacksonville (903-586-6191). (903-586-6191, 903-683-5478)
 
@@ -160,17 +147,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** Cherokee IS a TCEQ authorized agent (area served: unincorporated County + City of New Summerfield), so a TCEQ-approved OSSF order exists — it is simply not published. Search for it returns Cherokee County GEORGIA and NORTH CAROLINA, both of which publish OSSF lot-size tables that must not be mistaken for this one
 
-### 4. Bell-Clearwater — 992 leads — Call / Browser
-
-**Reach:** fetch the District Rules from cuwcd.org with a normal browser, or call the district at 254-933-0120 (254-933-0120)
-
-**Ask:** Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? (ask for the minimum lot size for a subdivision on individual wells)
-
-**Why it is blocked:** Bell County's OSSF local order delegates every well-water subdivision's lot minimum to Clearwater UWCD, and Clearwater's District Rules cannot be fetched from this environment: staging.cuwcd.org returns 409 for CUWCD-DistrictRules.pdf and cuwcd.org/pdf/ 404s. Bell is ENCODED at the delegation clause's own floor (285.4's one acre) — this is not a blocked county, it is a blocked NUMBER inside a scored one
-
-**Already known:** Bell's order makes the district's figure govern only where it 'exceeds TAC 30 Chapter 285', so one acre is the floor and any Clearwater figure only raises it. Upper Trinity and Prairielands both set two acres; two is the figure to expect, and it would halve Bell's 992 leads' lot counts
-
-### 5. Henderson — 875 leads — Browser
+### 3. Henderson — 875 leads — Browser
 
 **Reach:** open the showpublisheddocument URL in a normal browser, or ask Henderson County Environmental Health / the County Judge's office in Athens.
 
@@ -180,7 +157,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** the indexed excerpt establishes only the platting trigger — a subdivision is created where a tract is divided into two or more lots of five acres or less intended for residential purposes. No lot-size figure was recoverable. TRAP: hendersontx.us is the CITY of Henderson, which is in RUSK County, not Henderson County — a same-state name collision, and its subdivision ordinance is a city zoning document that must not be read as the county's
 
-### 6. Kaufman-TRWD — 812 leads — Records / Browser
+### 4. Kaufman-TRWD — 812 leads — Records / Browser
 
 **Reach:** public information request to TRWD (trwd.com has a Public Information Request link) for the current OSSF order and its minimum lot area; or ask Kaufman County Development Services how they route a permit inside the 2,000 ft band.
 
@@ -190,17 +167,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** TCEQ's authorized-agent register names TARRANT REGIONAL WATER DISTRICT as the OSSF authorized agent 'w/in 2000 ft of: Cedar Creek Reservoir Flood Pool (Henderson, Kaufman); Richland-Chambers Reservoir Flood Pool (Freestone, Navarro); Eagle Mountain Lake Conservation Pool (Tarrant, Wise); Lake Bridgeport Conservation Pool (Jack, Wise)'. So a lakefront parcel inside that band is permitted under TRWD's order rather than the county's, in SIX counties, three of which are already encoded (Kaufman 2.0 ac useable on a well, Wise, Navarro pending). Kaufman County's own regulations are silent about the split
 
-### 7. Grayson-RedRiver — 774 leads — Call / Browser
-
-**Reach:** fetch the District Rules from redrivergcd.org with a normal browser, or call the district at 903-786-3340 (5100 Airport Drive, Denison) (903-786-3340)
-
-**Ask:** ask whether a minimum tract size applies to a new domestic well
-
-**Why it is blocked:** Red River GCD covers Grayson and Fannin and its site is unreachable from this environment — redrivergcd.org resets the connection, and the older redrivergcd.org/district-information.html does not respond. Only a 2017 management plan is mirrored at TWDB, which is not a rules document. Grayson is ENCODED at its county figure (1.0/1.0); this is a blocked NUMBER inside a scored county, like Bell-Clearwater
-
-**Already known:** RRGCD is a young district and may not have adopted tract-size rules at all. The prior is genuinely split: neighbouring Upper Trinity and Prairielands both set two acres, neighbouring North Texas GCD sets none and uses a capacity-based exemption instead
-
-### 8. Lamar — 766 leads — Call
+### 5. Lamar — 766 leads — Call
 
 **Reach:** Paris-Lamar County Health District for the OSSF order and the Commissioners Court / County Clerk for whether subdivision regulations were ever adopted.
 
@@ -210,7 +177,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** TCEQ's register lists a LAMAR COUNTY AUTHORIZED AGENT covering 'unincorporated County + City of Paris; administered by Paris Lamar County Health District' — an unusual shape, since the county's agent absorbs the city rather than the city holding its own. So an approved order exists and the health district holds it. parislamarhd.org and parislamarcountyhealth.org both fail to resolve through the proxy (502 on CONNECT, i.e. no such host, not a block), and paristexas.gov links to no health department page. Lamar is in no groundwater conservation district
 
-### 9. Uvalde — 758 leads — Call
+### 6. Uvalde — 758 leads — Call
 
 **Reach:** Uvalde County Commissioners Court / the County Clerk for the subdivision regulations adopted 2006-09-25 and revised 2008-04-14, and the County's OSSF order.
 
@@ -220,7 +187,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** TWO groundwater districts cover essentially every target: Uvalde County UWCD (coextensive with the county) and the Edwards Aquifer Authority. UCUWCD Rules revised 2023-11-28 WERE read and are archived; see county_rules research notes. 163 of 758 targets sit on the Edwards Aquifer Recharge Zone, where 30 TAC 285.40(c)(1) supplies a one-acre floor with no water qualifier and no county input needed; the other 595 are on the Contributing Zone
 
-### 10. Bowie — 643 leads — Call
+### 7. Bowie — 643 leads — Call
 
 **Reach:** Health Inspections for the OSSF order, and the County Clerk or Commissioners Court for whether ch. 232 subdivision regulations were ever adopted. (903-628-6778, 903-628-6791)
 
@@ -230,7 +197,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** TCEQ's register shows a clean split with no overlapping band: BOWIE COUNTY AUTHORIZED AGENT for the 'entire County except City of Texarkana', and a CITY OF TEXARKANA agent for the city limits. So a county order exists and is simply not published. Bowie is in no groundwater conservation district. Contact on file: Roy Beckett, Health Inspections, 903-628-6778; septic office 903-628-6791, 710 James Bowie Drive, New Boston
 
-### 11. Brazos-HealthDistrict — 633 leads — Call / Browser
+### 8. Brazos-HealthDistrict — 633 leads — Call / Browser
 
 **Reach:** open health.brazoscountytx.gov from a normal browser and pull the District's OSSF regulations, or call the Health District.
 
@@ -240,7 +207,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** Brazos County's adopted Subdivision and Development Regulations (2016-07-05) defer the septic lot area to 'the current regulations of the Brazos County Health District'. The county figure is nonetheless SETTLED without it: Urban Subdivisions (lots under an acre) must connect to public sewer, so an OSSF lot must be Rural, and Rural is defined as lots of an acre or more. The District can only raise that floor. What is unknown is whether it does
 
-### 12. Upshur — 625 leads — Call
+### 9. Upshur — 625 leads — Call
 
 **Reach:** County Clerk or Commissioners Court for whether ch.
 
@@ -250,7 +217,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** TCEQ's register lists an UPSHUR COUNTY AUTHORIZED AGENT for the unincorporated county with no other agent, so an order exists. Upshur is in no groundwater conservation district
 
-### 13. Hill-CountyInstruments — 584 leads — Call
+### 10. Hill-CountyInstruments — 584 leads — Call
 
 **Reach:** Hill County Development Services for the OSSF order and for whether ch.
 
@@ -260,7 +227,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** UNLIKE Lamar, Bowie and Upshur, Hill's scored figure does NOT depend on the missing documents. Prairielands GCD Rules effective 2023-01-01 are boundary-coextensive with Ellis, Hill, Johnson and Somervell, and Rule 4.4(a) requires a two-acre minimum tract for any well drilled after 2017-05-15 — twice the state floor, and Rule 4.4(c) carves out only substantially-altered small domestic wells and Board exceptions, so a new well on a new lot is bound. Hill is encoded at 2.0 on that basis. What is missing is the PUBLIC-WATER row, left at the bare state 0.5
 
-### 14. Nueces — 555 leads — Browser
+### 11. Nueces — 555 leads — Browser
 
 **Reach:** reach two documents from a normal browser via nuecesco.com/county-services/public-works/subdivision-and-platting-requirements: (1) CHAPTER I, the general Nueces County Subdivision Regulations -- the document read here is expressly 'CHAPTER II', so a Chapter I exists and is where any county lot-area minimum would live; and (2) the County OSSF Order that Chapter II names by reference.
 
@@ -270,7 +237,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** CHAPTER II WAS FOUND AND READ IN FULL on 2026-09-01, from the Texas Water Development Board: Nueces County Model Subdivision Rules, 44 pages, archived at sources/nueces/model-subdivision-rules-chapter-ii.pdf sha256 036e9cd9b6f6e2c7f098eda815a0facfced176ed1636b7dcef94de7310290732. It sets NO lot-area minimum -- II-2.3.2(a) sends on-site facilities under 5,000 gpd to 30 TAC ch. 285, and II-2.3.2(c) names 285.4, 285.5, 285.30-285.39 'and the County OSSF Order'. Its individual-well clause II-2.2.2 is word for word Jefferson's 8.2(b): the subdivider must physically drill a representative test well, sample it, and submit the water to a private laboratory for complete chemical and bacteriological analysis, plus a 30-year availability study, with the result meeting 30 TAC 290.103, 290.105, 290.106 and 290.110 untreated or with a named treatment system. One dwelling per lot, noted on the plat and in every deed. Setbacks 10 ft from roads and 5 ft from property lines
 
-### 15. Cass — 522 leads — Call / Browser
+### 12. Cass — 522 leads — Call / Browser
 
 **Reach:** call the Cass County Judge's office (903-756-5071) or the Commissioners Court (903-756-5071)
 
@@ -280,7 +247,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none. A web search returns Cass County MISSOURI's wastewater ordinance, which cites 19 CSR 20-3.060 -- the Missouri Code of State Regulations. Same trap as the Jefferson County ALABAMA subdivision regulations that surfaced while reading Jefferson County, Texas. Neither was used
 
-### 16. Wichita — 520 leads — Browser
+### 13. Wichita — 520 leads — Browser
 
 **Reach:** open wichitacountytx.com in a normal browser and find the Commissioners Court orders or Public Works page.
 
@@ -290,7 +257,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** the Wichita Falls / Wichita County Public Health District is the designated representative for OSSF enforcement, but the only text reachable for it is the CITY code -- Wichita Falls' own ordinance, which by its terms governs 'within the city' and so does not reach the unincorporated leads scored here. The city's Environmental Health page on wichitafallstx.gov is reachable and publishes floodplain material only, no OSSF order and no county rules. The register says Wichita holds its own TCEQ-approved order
 
-### 17. Starr — 483 leads — Records
+### 14. Starr — 483 leads — Records
 
 **Reach:** request the Starr County Model Subdivision Rules and any OSSF order from the County Judge's office or the County Clerk in Rio Grande City.
 
@@ -300,7 +267,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** STARR IS ON THE TWDB LIST OF COUNTIES WITH ADOPTED MODEL SUBDIVISION RULES (map updated 2021-07-20, archived at sources/statewide/twdb-counties-with-adopted-model-subdivision-rules-2021-07-20.pdf), and as a county on the Texas-Mexico border it is within the mandatory MSR region rather than the voluntary Water Code 16.350 route that Bee, Jefferson, Nueces, Falls, Polk and Grimes took. So Model Subdivision Rules certainly exist here. TWDB hosts the MSR text for Nueces and San Patricio but not for Starr -- both Starr_County_MSRs.pdf and Starr_Co_MSRs.pdf return the TWDB 404 page. A real-estate blog asserts Starr enforces a two-acre residential minimum; that is a secondary source of the kind this repo does not encode from, and it is NOT relied on here
 
-### 18. Maverick — 447 leads — Records / Browser
+### 15. Maverick — 447 leads — Records / Browser
 
 **Reach:** MAVERICK IS A BORDER COUNTY, so it is in the MANDATORY Model Subdivision Rules region under Water Code 16.343 rather than the voluntary 16.350 route -- and it appears on the TWDB list of counties with adopted Model Subdivision Rules (map updated 2021-07-20, archived at sources/statewide/twdb-counties-with-adopted-model-subdivision-rules-2021-07-20.pdf). So MSRs certainly exist. TWDB does not host them: Maverick_County_MSRs.pdf returns the TWDB 404 page, as Starr's did. Request them from the Maverick County Clerk in Eagle Pass.
 
@@ -310,7 +277,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** search returns only the CITY OF EAGLE PASS's subdivision regulations -- Code of Ordinances ch. 23, with a Subdivision Information Packet on eaglepasstx.gov. Those govern inside the city and its ETJ and do NOT reach the unincorporated county where these leads sit, so they were not used. The city's chapter does confirm that final plats are recorded with the Maverick County Clerk, which is where a county ruleset would surface if one exists
 
-### 19. Anderson — 430 leads — Call / Records
+### 16. Anderson — 430 leads — Call / Records
 
 **Reach:** call the Anderson County Judge's office at (903) 723-7406 or the main switchboard at (903) 723-7403 ((903) 723-7403, (903) 723-7406)
 
@@ -320,7 +287,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. The register also names two other agents inside this county, which is the useful part of what was learned: CITY OF PALESTINE AUTHORIZED AGENT for the city limits, and UPPER NECHES RIVER MWA AUTHORIZED AGENT LAKE PALESTINE for the 'Lake Palestine Water Quality Zone - w/in 525 ft of the 355 msl take line'
 
-### 20. Lampasas — 363 leads — Call / Records / Browser
+### 17. Lampasas — 363 leads — Call / Records / Browser
 
 **Reach:** call the Lampasas County Clerk or the County Judge at (512) 556-8271 / the courthouse at 501 E. 4th Street, Lampasas 76550, or file an open-records request to openrecordsrequest@co.lampasas.tx.us -- the county publishes that address on its homepage -- for the Lampasas County Subdivision Rules including Appendix T, and for the county's OSSF order. ((512) 556-8271)
 
@@ -330,7 +297,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** NOT NEEDED, AND THIS IS THE UNUSUAL PART: the county's subdivision rules are PROVEN TO EXIST AND TO BE DETAILED, by a third party that has to work with them. The Saratoga Underground Water Conservation District -- the groundwater district covering Lampasas County, and linked from the county's own homepage -- publishes 'SUBMITTAL AND REVIEW PROCEDURES: CERTIFICATION OF GROUNDWATER AVAILABILITY FOR PLATTING FORM, adopted by SUWCD Board of Directors April 1, 2022, As Required by SUWCD Rules & LAMPASAS COUNTY SUBDIVISION RULES'. It names the county instrument twice more: the certification form is '(Lampasas County Subdivision Rules, APPENDIX T)', and the district's Rule 7.3 reviews groundwater availability 'for development in Lampasas County pursuant to Texas Administrative Code Title 30 Chapter 230'. A document with an Appendix T has at least twenty appendices. This is not a county without rules; it is a county whose rules are off the web
 
-### 21. Galveston — 356 leads — Call / Browser
+### 18. Galveston — 356 leads — Call / Browser
 
 **Reach:** open galvestoncountytx.gov and gchd.org from a normal browser and pull the Galveston County Health District's On-Site Sewage Facility order and the county's ch. 232 subdivision regulations; or call the Health District's environmental health line.
 
@@ -340,7 +307,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No figure was taken from any secondary source. What the register does establish is WHICH document to ask for and from whom: the order is held by the Galveston County Health District, not by the Commissioners Court, which is unusual -- of the counties encoded so far only Brazos routes its OSSF authority to a health district in this way
 
-### 22. Limestone — 347 leads — Call / Records / Browser
+### 19. Limestone — 347 leads — Call / Records / Browser
 
 **Reach:** call the Limestone County Judge's office or the Commissioners Court at the Groesbeck courthouse
 
@@ -350,7 +317,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used, and one document was fetched and correctly set aside. The Floodplain Administrator page serves the Limestone County FLOOD DAMAGE PREVENTION ORDER dated October 23, 2018, 21 pages, an image scan with no text layer. A flood damage prevention order is the FEMA model instrument for NFIP participation; it governs base flood elevation, development permits in the SFHA and substantial improvement, and does not set lot-area minimums. It was not relied on for any figure and is not archived, because the question it answers is not the question this entry needs answered
 
-### 23. Hockley — 269 leads — Call / Records / Browser
+### 20. Hockley — 269 leads — Call / Records / Browser
 
 **Reach:** call Jason Turner, Hockley County OSSF designated representative, at 806-241-5066 (or hockleycountyseptic@gmail.com) (806-241-5066, 806-894-3178)
 
@@ -360,7 +327,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. High Plains UWCD No. 1 covers the whole county and its rules (amended 2023-11-15) were read in full for Lubbock: Rule 4.1(b)(1) exempts wells under 25,000 gpd / 17.5 gpm with no tract-size condition and the spacing tables start at 17.5 gpm, so the District imposes no floor and no setback on a domestic well here either -- the district half of this county is done and archived at sources/districts/high-plains-uwcd-no1-rules-amended-2023-11-15.pdf
 
-### 24. Madison — 249 leads — Call / Records
+### 21. Madison — 249 leads — Call / Records
 
 **Reach:** call Madison County Rural Development at (936) 348-2152 (Tom McWhorter, DR, cell (575) 218-6976, tom.mcwhorter@madisoncountytx.org) ((575) 218-6976, (936) 348-2152, (936) 348-2637)
 
@@ -370,7 +337,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. Mid-East Texas GCD (Leon, Madison, Freestone; 9,935 of 9,943 Madison parcels) Rules effective 2026-01-29 were read in full and archived at sources/districts/mid-east-texas-gcd-rules-effective-2026-01-29.pdf (sha256 81cb0afbec6f5eebbc3b36ed5462e7341397c323b3cbe7108f25297cf1ee8f71): Rule 8.9.A exempts from an operating permit 'a well used solely for domestic use, for providing water to livestock, poultry, or wildlife if the well is drilled, completed, or equipped so that it is incapable of producing more than 35 gallons of groundwater per minute, unless the well will be used to supply water for a subdivision of land for which a plat approval is required by Chapter 232, Local Government Code' -- no tract-size condition, so the District sets no floor; every exempt well must still be registered (8.1); Rule 5.6.B(1) puts every new well, exempt or not, 'no closer than 50 feet from the property line of any adjoining landowner', which on a narrow lot is the District's only bite; non-exempt Carrizo-Wilcox/Queen City-Sparta/Yegua-Jackson wells space 1,000 ft (to 500 gpm) or 1,500 ft (above) from other wells in the same sands. The district half of Madison, Leon and Freestone is done
 
-### 25. Colorado — 229 leads — Records / Browser
+### 22. Colorado — 229 leads — Records / Browser
 
 **Reach:** request from Colorado County (ccpermits@co.colorado.tx.us): the TCEQ-approved On-Site Sewage Facility Order (the 'Rules of Colorado County for On-Site Sewage Facilities' that the 2006 Development Regulations cite) and the Colorado County GCD rules.
 
@@ -380,7 +347,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. Colorado County GCD (21,083 of 21,135 parcels) publishes at www.ccgcd.net, which serves a Cloudflare JavaScript challenge (window._cf_chl_opt) to every request, so its rules could not be read either; the first guess ccgcd.org is Cow Creek GCD (Kendall County) and was discarded
 
-### 26. Aransas — 224 leads — Browser
+### 23. Aransas — 224 leads — Browser
 
 **Reach:** open https://www.aransascountytx.gov/ in a normal browser, find the Environmental Health / OSSF and Subdivision (Commissioners Court or County Judge) pages, and download the TCEQ-approved OSSF order and the subdivision regulations; then answer ((361) 790-0121)
 
@@ -390,7 +357,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 27. Newton — 222 leads — Browser
+### 24. Newton — 222 leads — Browser
 
 **Reach:** open https://sratx.org/ in a normal browser, find the OSSF / Environmental Services page, and download the SRA authorized-agent OSSF order and any lot-size rule it applies in Newton County (SRA also administers Toledo Bend shoreline OSSF rules); then answer ((409) 379-5691, (409) 746-2192)
 
@@ -400,7 +367,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. Southeast Texas GCD covers 16,154 of 16,176 parcels and was read for Hardin and Tyler (Rules amended 2023-11-09, archived): no tract-size floor, no district spacing, and 'Wells to supply water for a subdivision of land for which plat approval is required by law or regulation are not exempt' -- the district half of Newton is done. The 2004 Model Rules scan is archived at sources/newton/model-subdivision-rules-adopted-2004-04-14-scan.pdf (sha256 52b357b945d6b54729bbd293898face43375356cc8a2522f378c9a1a65490426)
 
-### 28. Scurry — 215 leads — Call / Records / Browser
+### 25. Scurry — 215 leads — Call / Records / Browser
 
 **Reach:** call the Scurry County Health Unit, Kyle Lomax, OSSF Inspector, (325) 573-3508, healthunit@co.scurry.tx.us ((325) 573-3508)
 
@@ -410,7 +377,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. 13,096 of 13,258 parcels lie in no groundwater district (Clear Fork GCD 88, Lone Wolf GCD 59 -- boundary slivers), so there is no district read owed
 
-### 29. San Jacinto — 209 leads — Call / Records / Browser
+### 26. San Jacinto — 209 leads — Call / Records / Browser
 
 **Reach:** call the San Jacinto County Permit Department, 1 State Hwy 150 Room 3, Coldspring, (936) 653-3823 ((936) 653-3823)
 
@@ -420,7 +387,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. The Trinity River Authority's Lake Livingston OSSF overlay (affidavit 2023, application 2024) was read for Polk, Trinity and Walker and applies to this county's shoreline unchanged -- no acreage, multi-lot systems bound as one unit. Lower Trinity GCD (34,723 of 34,736 parcels) could not be reached: the egress proxy rejects CONNECT to lowertrinitygcd.com and ltgcd.org, as it did when Polk was encoded. The regulations are archived at sources/san-jacinto/regulations-for-subdivisions-and-development-adopted-2021-11-19-scan.pdf (sha256 74ade1f5867093ad7604648ad755b4a0c7bdb8423e463416cf09e8c03f3bd6b4)
 
-### 30. Kleberg — 202 leads — Call / Records
+### 27. Kleberg — 202 leads — Call / Records
 
 **Reach:** call the Kleberg County Judge's office, (361) 595-8585 ((361) 595-8585)
 
@@ -430,7 +397,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. 14,387 of 14,826 parcels lie in no groundwater district; Kenedy County GCD covers 435 along the south line and was not read (it would bind only that sliver)
 
-### 31. Shelby — 201 leads — Call
+### 28. Shelby — 201 leads — Call
 
 **Reach:** Shelby County Judge's office, (936) 598-3863 ((409) 898-3838, (936) 598-3863)
 
@@ -440,7 +407,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. 19,171 of 19,174 parcels lie in no groundwater district
 
-### 32. Somervell — 196 leads — Browser
+### 29. Somervell — 196 leads — Browser
 
 **Reach:** open the Somervell County site from a normal network, find the Environmental / OSSF and Subdivision pages, download the TCEQ-approved OSSF order and the subdivision regulations, and answer ((254) 897-4427)
 
@@ -450,7 +417,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. Prairielands GCD covers the county and was read for Ellis, Johnson and Hill (Rules effective 2023-01-01, archived under sources/johnson/): a two-acre district floor for exempt wells binds every new lot on a private well here as it does in those three, so the district half is done and 2.0 ac on a well is the figure to expect once the county order is read
 
-### 33. Deaf Smith — 185 leads — Call / Records
+### 30. Deaf Smith — 185 leads — Call / Records
 
 **Reach:** call the Deaf Smith County Judge's office, (806) 363-7000 ((806) 363-7000)
 
@@ -460,7 +427,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. High Plains UWCD No. 1 covers 9,306 of 10,392 parcels and was read for Lubbock (Rules amended 2023-11-15, archived): a 25,000 gpd / 17.5 gpm domestic exemption with no tract-size condition and spacing tables that start above the exemption, so the District puts nothing under the county's floor -- the district half is done
 
-### 34. Zapata — 168 leads — Records / Browser
+### 31. Zapata — 168 leads — Records / Browser
 
 **Reach:** request from the Zapata County Environmental Department / County Clerk, (956) 765-9920: (1) the Zapata County Subdivision Regulations and (2) the Zapata Sewage Facility Order (TCEQ-approved OSSF order), both named in Section 101.A of the Falcon Lake Area Zoning Regulations; and (3) the current Falcon Lake Area boundary map. ((956) 765-9920)
 
@@ -470,7 +437,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. 10,829 of 10,830 parcels lie in no groundwater district
 
-### 35. Milam — 149 leads — Call / Records
+### 32. Milam — 149 leads — Call / Records
 
 **Reach:** call the Milam County Health Department, Sam Thomas, Designated Representative, (254) 697-7039 ((254) 697-7039)
 
@@ -480,7 +447,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. Post Oak Savannah GCD covers 20,466 of 20,481 parcels and was read for Burleson (Rules 2025-11-18, archived): Section 18 Table 1 sets per-formation minimum tract sizes for exempt wells -- Yegua-Jackson, Sparta and Hooper 10 acres, Queen City and Calvert Bluff 5 acres, Carrizo 3 and Simsboro 2 with the asterisk deferring to county rules -- so on most of Milam's formations the District floor already exceeds the state acre, and the county order decides only the Carrizo and Simsboro lots
 
-### 36. Dimmit — 146 leads — Call / Records / Browser
+### 33. Dimmit — 146 leads — Call / Records / Browser
 
 **Reach:** call the Dimmit County Judge's office in Carrizo Springs, (830) 876-4200 ((830) 876-4200)
 
@@ -490,7 +457,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. Wintergarden GCD covers all 9,134 parcels (and La Salle's); its site wintergardengcd.org is rejected by the egress proxy, and wgcd.org, the first guess, is a Colorado soil-conservation district and was discarded
 
-### 37. Moore — 143 leads — Call / Records
+### 34. Moore — 143 leads — Call / Records
 
 **Reach:** call the Moore County Judge's office in Dumas, (806) 935-5588 ((806) 935-5588)
 
@@ -500,7 +467,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. North Plains GCD covers 10,670 of 11,537 parcels and its Rules adopted 2025-08-13, effective 2025-09-01, were read (Rule 2.15: 'Domestic Wells and Livestock Wells that are not capable of producing more than 25,000 gallons of Water per day are exempt from permitting, Well spacing, and metering Rules but must be registered with the District' -- no tract-size condition), and archived at sources/districts/north-plains-gcd-rules-effective-2025-09-01.pdf (sha256 ecbb64a5a41915010b2b5a7d9e5f1968b35ac735a7302dd8cd9d38681a1b0259). The district half is done
 
-### 38. Parmer — 134 leads — Call / Browser
+### 35. Parmer — 134 leads — Call / Browser
 
 **Reach:** call the Parmer County Judge's office in Farwell, (806) 481-3383 ((806) 481-3383)
 
@@ -510,7 +477,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. High Plains UWCD No. 1 covers 5,758 of 5,802 parcels and was read for Lubbock (Rules amended 2023-11-15, archived): 25,000 gpd / 17.5 gpm domestic exemption with no tract-size condition and spacing tables that begin above it -- the district half is done
 
-### 39. Delta — 131 leads — Call / Records / Browser
+### 36. Delta — 131 leads — Call / Records / Browser
 
 **Reach:** call the Delta County Judge's office in Cooper, (903) 395-4400 ((903) 395-4400)
 
@@ -520,7 +487,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. 6,041 of 6,043 parcels lie in no groundwater district
 
-### 40. Brooks — 124 leads — Call / Records
+### 37. Brooks — 124 leads — Call / Records
 
 **Reach:** call the Brooks County Judge's office in Falfurrias, (361) 325-5604 ((361) 325-5604)
 
@@ -530,7 +497,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Brush Country GCD rules not read
 
-### 41. Marion — 122 leads — Call / Records
+### 38. Marion — 122 leads — Call / Records
 
 **Reach:** call the Marion County Judge's office in Jefferson, (903) 665-3971 ((903) 665-3971)
 
@@ -540,7 +507,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 42. Duval — 119 leads — Call / Records
+### 39. Duval — 119 leads — Call / Records
 
 **Reach:** call the Duval County Judge's office in San Diego, (361) 279-6200 ((361) 279-6200)
 
@@ -550,7 +517,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Duval County GCD rules not read
 
-### 43. Camp — 117 leads — Call / Records
+### 40. Camp — 117 leads — Call / Records
 
 **Reach:** call the Camp County Judge's office, A.J. Mason, 126 Church Street Rm 303, Pittsburg, (903) 856-3845 ((903) 856-3845)
 
@@ -560,7 +527,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. No groundwater district covers the county
 
-### 44. Wilbarger — 107 leads — Call
+### 41. Wilbarger — 107 leads — Call
 
 **Reach:** Wilbarger County Judge's office in Vernon, (940) 553-2100 ((940) 553-2100)
 
@@ -570,7 +537,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 45. Zavala — 105 leads — Call / Browser
+### 42. Zavala — 105 leads — Call / Browser
 
 **Reach:** call the Zavala County Judge, Hon. Jesse Gonzales, 200 East Uvalde St Suite 9, Crystal City, (830) 374-3810 ((830) 374-3810)
 
@@ -580,7 +547,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Wintergarden GCD could not be reached (wintergardengcd.org rejected by the egress proxy)
 
-### 46. Callahan — 90 leads — Call / Records
+### 43. Callahan — 90 leads — Call / Records
 
 **Reach:** call the Callahan County Judge's office in Baird, (325) 854-5800 ((325) 854-5800)
 
@@ -590,7 +557,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 47. Presidio — 85 leads — Call / Records / Browser
+### 44. Presidio — 85 leads — Call / Records / Browser
 
 **Reach:** call the Presidio County Judge's office in Marfa, (432) 729-4452 ((432) 729-4452)
 
@@ -600,7 +567,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Presidio County UWCD rules not read
 
-### 48. Reeves — 85 leads — Records / Browser
+### 45. Reeves — 85 leads — Records / Browser
 
 **Reach:** open https://www.reevescountytx.gov/ from a normal browser, find the Environmental / OSSF and Subdivision pages, and download the OSSF order and subdivision regulations; answer
 
@@ -610,7 +577,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Reeves County GCD rules not read
 
-### 49. Sutton — 79 leads — Call / Records
+### 46. Sutton — 79 leads — Call / Records
 
 **Reach:** call the Sutton County Judge's office in Sonora, (325) 387-5380 ((325) 387-5380)
 
@@ -620,7 +587,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Sutton County UWCD rules not read
 
-### 50. Ochiltree — 77 leads — Call
+### 47. Ochiltree — 77 leads — Call
 
 **Reach:** Ochiltree County Judge's office in Perryton, (806) 435-8039 ((806) 435-8039)
 
@@ -630,7 +597,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. North Plains GCD Rules effective 2025-09-01 read for Moore
 
-### 51. Castro — 75 leads — Call
+### 48. Castro — 75 leads — Call
 
 **Reach:** Castro County Judge's office in Dimmitt, (806) 647-4451 ((806) 647-4451)
 
@@ -640,7 +607,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. High Plains UWCD No. 1 read for Lubbock
 
-### 52. Sabine — 75 leads — Browser
+### 49. Sabine — 75 leads — Browser
 
 **Reach:** open https://www.anra.org/ from a normal browser, find the OSSF program page, and download the ANRA authorized-agent order for Sabine County; answer ((409) 787-2044, (936) 632-7795)
 
@@ -650,7 +617,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 53. Hartley — 69 leads — Call / Records
+### 50. Hartley — 69 leads — Call / Records
 
 **Reach:** call the Hartley County Judge's office in Channing, (806) 235-3582 ((806) 235-3582)
 
@@ -660,7 +627,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. North Plains GCD Rules effective 2025-09-01 read and archived for Moore: no tract-size condition on the domestic exemption
 
-### 54. Oldham — 59 leads — Call
+### 51. Oldham — 59 leads — Call
 
 **Reach:** Oldham County Judge's office in Vega, (806) 267-2607 ((806) 267-2607)
 
@@ -670,7 +637,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 55. Mitchell — 56 leads — Call / Records
+### 52. Mitchell — 56 leads — Call / Records
 
 **Reach:** call the Mitchell County Judge's office in Colorado City, (325) 728-3481 ((325) 728-3481)
 
@@ -680,7 +647,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Lone Wolf GCD rules not read
 
-### 56. Coleman — 49 leads — Call / Records
+### 53. Coleman — 49 leads — Call / Records
 
 **Reach:** call the Coleman County Judge's office, (325) 625-4218 ((325) 625-4218)
 
@@ -690,7 +657,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure. No groundwater district covers the county
 
-### 57. Coke — 28 leads — Call / Records
+### 54. Coke — 28 leads — Call / Records
 
 **Reach:** call the Coke County Judge's office in Robert Lee, (325) 453-2641 ((325) 453-2641)
 
@@ -700,7 +667,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Coke County UWCD rules not read
 
-### 58. Swisher — 25 leads — Call
+### 55. Swisher — 25 leads — Call
 
 **Reach:** Swisher County Judge's office in Tulia, (806) 995-3504 ((806) 995-3504)
 
@@ -710,7 +677,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. High Plains UWCD No. 1 read for Lubbock
 
-### 59. Knox — 22 leads — Call / Browser
+### 56. Knox — 22 leads — Call / Browser
 
 **Reach:** call the Knox County Judge's office in Benjamin, (940) 459-2191 ((940) 459-2191)
 
@@ -720,7 +687,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Rolling Plains GCD rules not read
 
-### 60. Baylor — 15 leads — Call / Records
+### 57. Baylor — 15 leads — Call / Records
 
 **Reach:** call the Baylor County Judge's office in Seymour, (940) 889-3322 ((940) 889-3322)
 
@@ -730,7 +697,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Rolling Plains GCD rules not read
 
-### 61. Briscoe — 15 leads — Call
+### 58. Briscoe — 15 leads — Call
 
 **Reach:** Briscoe County Judge's office in Silverton, (806) 823-2131 ((806) 823-2131)
 
@@ -740,7 +707,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 62. Winkler — 12 leads — Call / Records
+### 59. Winkler — 12 leads — Call / Records
 
 **Reach:** call the Winkler County Judge's office in Kermit, (432) 586-6658 ((432) 586-6658)
 
@@ -750,7 +717,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. No secondary source was relied on for any figure
 
-### 63. Cochran — 8 leads — Call
+### 60. Cochran — 8 leads — Call
 
 **Reach:** Cochran County Judge's office in Morton, (806) 266-5508 ((806) 266-5508)
 
@@ -760,7 +727,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. High Plains UWCD No. 1 read for Lubbock
 
-### 64. Roberts — 5 leads — Call
+### 61. Roberts — 5 leads — Call
 
 **Reach:** Roberts County Judge's office in Miami, (806) 868-3721 ((806) 868-3721)
 
@@ -770,7 +737,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Panhandle GCD Rules approved 2026-07-09 read for Gray
 
-### 65. Armstrong — 0 leads — Call
+### 62. Armstrong — 0 leads — Call
 
 **Reach:** Armstrong County Judge's office in Claude
 
@@ -780,7 +747,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** Panhandle GCD rules (approved 2026-07-09) already read for Gray
 
-### 66. Borden — 0 leads — Call
+### 63. Borden — 0 leads — Call
 
 **Reach:** Borden County Judge's office in Gail
 
@@ -788,7 +755,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Borden County holds no OSSF authorized-agent designation (TCEQ OARS register: REGION 07 - MIDLAND, no agent) and publishes no subdivision regulations; co.borden.tx.us Commissioners Court and County Judge pages carry a landfill policy (2023) and the adopted Gail voting-precinct map only
 
-### 67. Carson — 0 leads — Call
+### 64. Carson — 0 leads — Call
 
 **Reach:** Carson County Judge's office in Panhandle
 
@@ -798,7 +765,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** Panhandle GCD rules (approved 2026-07-09) already read for Gray: <=17.5 gpm wells exempt but registered and held to Rule 8 spacing (25 yards from the property line for a 1-inch pump)
 
-### 68. Childress — 0 leads — Call / Browser
+### 65. Childress — 0 leads — Call / Browser
 
 **Reach:** call the Childress County Judge's office in Childress
 
@@ -808,7 +775,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Gateway GCD rules not read
 
-### 69. Clay — 0 leads — Call / Browser
+### 66. Clay — 0 leads — Call / Browser
 
 **Reach:** call the Clay County OSSF Designated Representative in Henrietta
 
@@ -816,7 +783,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Clay County is an OSSF authorized agent for the county except the City of Bellevue (Petrolia is its own agent; TCEQ OARS register) whose order is not online; co.clay.tx.us fails TLS (SSL_ERROR_SYSCALL) on https and returns nothing on http, so no county page could be read for subdivision regulations
 
-### 70. Collingsworth — 0 leads — Call
+### 67. Collingsworth — 0 leads — Call
 
 **Reach:** Collingsworth County Judge's office in Wellington
 
@@ -826,7 +793,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Mesquite GCD rules not read
 
-### 71. Cottle — 0 leads — Call
+### 68. Cottle — 0 leads — Call
 
 **Reach:** Cottle County Judge's office in Paducah
 
@@ -836,7 +803,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Gateway GCD rules not read
 
-### 72. Crane — 0 leads — Call
+### 69. Crane — 0 leads — Call
 
 **Reach:** Crane County Judge's office in Crane
 
@@ -844,7 +811,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Crane County holds no OSSF authorized-agent designation (TCEQ OARS register: REGION 07 - MIDLAND, no agent) and publishes no subdivision regulations; co.crane.tx.us Commissioners Court page carries the Rules of Procedure (2019, amended 2026-07-28) and an employment application; County Judge page nothing on subdivision or septic
 
-### 73. Crockett — 0 leads — Call
+### 70. Crockett — 0 leads — Call
 
 **Reach:** Crockett County Judge's office in Ozona
 
@@ -854,7 +821,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Crockett County GCD rules not read
 
-### 74. Crosby — 0 leads — Call
+### 71. Crosby — 0 leads — Call
 
 **Reach:** Crosby County OSSF Designated Representative (Garza County administers the program from Post)
 
@@ -864,7 +831,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** HPWD No. 1 rules already read for Bailey/Lamb/Floyd; no tract-size condition on the domestic exemption
 
-### 75. Culberson — 0 leads — Call
+### 72. Culberson — 0 leads — Call
 
 **Reach:** Culberson County Judge's office in Van Horn
 
@@ -874,7 +841,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Culberson County GCD rules not read
 
-### 76. Dawson — 0 leads — Call
+### 73. Dawson — 0 leads — Call
 
 **Reach:** Dawson County OSSF Designated Representative in Lamesa
 
@@ -884,7 +851,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Mesa UWCD rules not read
 
-### 77. Dickens — 0 leads — Call
+### 74. Dickens — 0 leads — Call
 
 **Reach:** Dickens County Judge's office in Dickens
 
@@ -892,7 +859,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Dickens County holds no OSSF authorized-agent designation (TCEQ OARS register: REGION 02 - LUBBOCK, no agent) and publishes no subdivision regulations; co.dickens.tx.us Commissioners Court page carries only the Rules of Procedure, Conduct and Decorum (3-page scan) and a roll-off site notice; County Judge page nothing
 
-### 78. Eastland — 0 leads — Call / Browser
+### 75. Eastland — 0 leads — Call / Browser
 
 **Reach:** call the Eastland County Judge's office in Eastland
 
@@ -902,7 +869,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Middle Trinity GCD (17 parcels) already read
 
-### 79. Fisher — 0 leads — Call / Browser
+### 76. Fisher — 0 leads — Call / Browser
 
 **Reach:** call the Fisher County Judge's office in Roby
 
@@ -912,7 +879,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Clear Fork GCD rules not read
 
-### 80. Foard — 0 leads — Call / Browser
+### 77. Foard — 0 leads — Call / Browser
 
 **Reach:** call the Foard County Judge's office in Crowell
 
@@ -922,7 +889,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Gateway GCD rules not read
 
-### 81. Garza — 0 leads — Call / Browser
+### 78. Garza — 0 leads — Call / Browser
 
 **Reach:** call the Garza County OSSF Designated Representative in Post
 
@@ -932,7 +899,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Garza County UCD rules not read
 
-### 82. Glasscock — 0 leads — Call / Browser
+### 79. Glasscock — 0 leads — Call / Browser
 
 **Reach:** call the Glasscock County OSSF Designated Representative in Garden City
 
@@ -942,7 +909,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. glasscockgcd.org is rejected by the proxy (CONNECT 502)
 
-### 83. Hale — 0 leads — Call / Browser
+### 80. Hale — 0 leads — Call / Browser
 
 **Reach:** call the Hale County OSSF Designated Representative in Plainview
 
@@ -952,7 +919,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** HPWD No. 1 rules already read for Bailey/Lamb/Floyd; no tract-size condition on the domestic exemption (district covers all 13,187 parcels)
 
-### 84. Hall — 0 leads — Call
+### 81. Hall — 0 leads — Call
 
 **Reach:** Hall County Judge's office in Memphis
 
@@ -960,7 +927,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Hall County holds no OSSF authorized-agent designation (TCEQ OARS: REGION 01 - AMARILLO) and publishes no subdivision regulations; co.hall.tx.us Commissioners and County Judge pages carry holiday schedules and approved minutes only
 
-### 85. Hansford — 0 leads — Call
+### 82. Hansford — 0 leads — Call
 
 **Reach:** Hansford County Judge's office in Spearman
 
@@ -970,7 +937,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. North Plains GCD rules already read for Dallam (no tract-size term)
 
-### 86. Hardeman — 0 leads — Call
+### 83. Hardeman — 0 leads — Call
 
 **Reach:** Hardeman County Judge's office in Quanah
 
@@ -980,7 +947,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Gateway GCD rules not read
 
-### 87. Hemphill — 0 leads — Call
+### 84. Hemphill — 0 leads — Call
 
 **Reach:** Hemphill County Judge's office in Canadian
 
@@ -990,7 +957,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Hemphill County UWCD rules not read
 
-### 88. Houston — 0 leads — Call
+### 85. Houston — 0 leads — Call
 
 **Reach:** Houston County OSSF Designated Representative in Crockett
 
@@ -998,7 +965,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Houston County is an OSSF authorized agent for the unincorporated county and Crockett (OARS) whose order is not online, and publishes no subdivision regulations; co.houston.tx.us Commissioners Court and County Judge pages carry audit reports, hotel-tax forms, court rules and a premises policy only
 
-### 89. Hudspeth — 0 leads — Call
+### 86. Hudspeth — 0 leads — Call
 
 **Reach:** Hudspeth County OSSF Designated Representative in Sierra Blanca, or the TCEQ Region 6 office (915) 834-4949 that administers it ((915) 834-4949)
 
@@ -1006,7 +973,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Hudspeth County is an OSSF authorized agent for the entire county with 'TCEQ Reg 6 (El Paso) temporarily assisting w/ administration' (OARS); its Sewage & Septic page refers every question to the TCEQ El Paso office and posts no order; no subdivision regulations on co.hudspeth.tx.us (Commissioner and County Judge pages carry no PDF)
 
-### 90. Hutchinson — 0 leads — Call
+### 87. Hutchinson — 0 leads — Call
 
 **Reach:** Hutchinson County OSSF Designated Representative in Stinnett
 
@@ -1016,7 +983,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. North Plains GCD (1,072 parcels) and Panhandle GCD (95) rules already read
 
-### 91. Irion — 0 leads — Call
+### 88. Irion — 0 leads — Call
 
 **Reach:** Irion County Judge's office in Mertzon
 
@@ -1026,7 +993,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Irion County WCD rules not read
 
-### 92. Jack — 0 leads — Call / Browser
+### 89. Jack — 0 leads — Call / Browser
 
 **Reach:** call the Jack County Judge's office in Jacksboro
 
@@ -1036,7 +1003,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** BRA lake rules (no lot minimum) and TRWD's Lake Bridgeport waste-control order (2.0 ac well / 1.0 ac public within 2,000 ft of the flood pool) already archived under sources/districts
 
-### 93. Jeff Davis — 0 leads — Call
+### 90. Jeff Davis — 0 leads — Call
 
 **Reach:** Jeff Davis County OSSF Designated Representative in Fort Davis
 
@@ -1044,7 +1011,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Jeff Davis County is an OSSF authorized agent for the unincorporated county (OARS) whose order is not online, and publishes no subdivision regulations; jeffdaviscounty.texas.gov Commissioners Court and County Judge pages carry calendars, a public-participation form and a receiving-station notice only
 
-### 94. Jim Hogg — 0 leads — Call
+### 91. Jim Hogg — 0 leads — Call
 
 **Reach:** Jim Hogg County OSSF Designated Representative in Hebbronville
 
@@ -1054,7 +1021,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Brush Country GCD rules not read
 
-### 95. Jim Wells — 0 leads — Call
+### 92. Jim Wells — 0 leads — Call
 
 **Reach:** Jim Wells County OSSF Designated Representative in Alice
 
@@ -1062,7 +1029,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Jim Wells County is an OSSF authorized agent for the unincorporated county (OARS) whose order is not online, and publishes no subdivision regulations; co.jim-wells.tx.us Commissioners page carries the precinct map only
 
-### 96. Karnes — 0 leads — Call
+### 93. Karnes — 0 leads — Call
 
 **Reach:** Karnes County OSSF Designated Representative in Karnes City (210 W Calvert Ave, Ste. 155)
 
@@ -1072,7 +1039,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** Evergreen UWCD rules already read for Atascosa (no tract-size floor)
 
-### 97. Kenedy — 0 leads — Call
+### 94. Kenedy — 0 leads — Call
 
 **Reach:** Kenedy County OSSF Designated Representative in Sarita
 
@@ -1082,7 +1049,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Kenedy County GCD rules not read
 
-### 98. Kent — 0 leads — Call
+### 95. Kent — 0 leads — Call
 
 **Reach:** Kent County Judge's office in Jayton
 
@@ -1090,7 +1057,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Kent County holds no OSSF authorized-agent designation (OARS: REGION 03 - ABILENE) and publishes no subdivision regulations; co.kent.tx.us County Judge, Public Health and Road & Bridges pages carry no PDF
 
-### 99. King — 0 leads — Call
+### 96. King — 0 leads — Call
 
 **Reach:** King County Judge's office in Guthrie
 
@@ -1098,7 +1065,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** King County holds no OSSF authorized-agent designation (OARS: REGION 02 - LUBBOCK) and publishes no subdivision regulations; co.king.tx.us Commissioner and County Judge pages carry debt reports, election notices and a road-closure notice only
 
-### 100. Lipscomb — 0 leads — Call
+### 97. Lipscomb — 0 leads — Call
 
 **Reach:** Lipscomb County Judge's office in Lipscomb
 
@@ -1108,7 +1075,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. North Plains GCD rules already read for Dallam
 
-### 101. Live Oak — 0 leads — Call
+### 98. Live Oak — 0 leads — Call
 
 **Reach:** Live Oak County OSSF Designated Representative in George West
 
@@ -1118,7 +1085,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Live Oak UWCD rules not read
 
-### 102. Loving — 0 leads — Call
+### 99. Loving — 0 leads — Call
 
 **Reach:** Loving County OSSF Designated Representative in Mentone
 
@@ -1126,7 +1093,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Loving County is an OSSF authorized agent for the entire county (OARS) whose order is not online, and publishes no subdivision regulations; co.loving.tx.us Commissioners and County Judge pages carry no PDF
 
-### 103. Martin — 0 leads — Call
+### 100. Martin — 0 leads — Call
 
 **Reach:** Martin County OSSF Designated Representative in Stanton
 
@@ -1136,7 +1103,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Permian Basin UWCD rules not read
 
-### 104. Motley — 0 leads — Call
+### 101. Motley — 0 leads — Call
 
 **Reach:** Motley County Judge's office in Matador
 
@@ -1144,7 +1111,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Motley County holds no OSSF authorized-agent designation (OARS: REGION 02 - LUBBOCK) and publishes no subdivision regulations; co.motley.tx.us Commissioners Court page carries a public-participation form only
 
-### 105. Nacogdoches — 0 leads — Call
+### 102. Nacogdoches — 0 leads — Call
 
 **Reach:** Nacogdoches County OSSF Designated Representative in Nacogdoches
 
@@ -1154,7 +1121,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Pineywoods GCD rules already read (archived under sources/districts)
 
-### 106. Nolan — 0 leads — Call
+### 103. Nolan — 0 leads — Call
 
 **Reach:** Nolan County Judge's office in Sweetwater
 
@@ -1162,7 +1129,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Nolan County holds no OSSF authorized-agent designation (OARS: REGION 03 - ABILENE) and publishes no subdivision regulations; co.nolan.tx.us Commissioners Court and County Judge pages carry a financial public-information form only
 
-### 107. Panola — 0 leads — Call
+### 104. Panola — 0 leads — Call
 
 **Reach:** Panola County Judge's office in Carthage
 
@@ -1172,7 +1139,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Panola County GCD rules not read
 
-### 108. Pecos — 0 leads — Call
+### 105. Pecos — 0 leads — Call
 
 **Reach:** Pecos County OSSF Designated Representative in Fort Stockton
 
@@ -1182,7 +1149,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Middle Pecos GCD rules not read
 
-### 109. Reagan — 0 leads — Call
+### 106. Reagan — 0 leads — Call
 
 **Reach:** Reagan County Judge's office in Big Lake
 
@@ -1190,7 +1157,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Reagan County holds no OSSF authorized-agent designation (OARS: REGION 08 - SAN ANGELO) and publishes no subdivision regulations; co.reagan.tx.us County Judge page carries the cemetery policy only
 
-### 110. Robertson — 0 leads — Call
+### 107. Robertson — 0 leads — Call
 
 **Reach:** Robertson County Judge's office in Franklin
 
@@ -1200,7 +1167,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** OSSF order archived at sources/robertson/ossf-order-adopting-rules-for-on-site-sewage-facilities-scan.pdf; BRA lake rules already read (no lot minimum); Brazos Valley GCD rules not read
 
-### 111. Rusk — 0 leads — Call
+### 108. Rusk — 0 leads — Call
 
 **Reach:** Rusk County OSSF Designated Representative (Jeff Harman, 903-854-2760) (903-854-2760)
 
@@ -1210,7 +1177,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Rusk County GCD rules not read
 
-### 112. Sterling — 0 leads — Call
+### 109. Sterling — 0 leads — Call
 
 **Reach:** Sterling County Judge's office in Sterling City
 
@@ -1220,7 +1187,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Sterling County UWCD rules not read
 
-### 113. Stonewall — 0 leads — Call / Browser
+### 110. Stonewall — 0 leads — Call / Browser
 
 **Reach:** call the Stonewall County Judge's office in Aspermont
 
@@ -1228,7 +1195,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Stonewall County holds no OSSF authorized-agent designation (OARS: REGION 03 - ABILENE) and publishes no subdivision regulations; stonewallcounty.org Commissioners and County Judge pages carry no PDF (co.stonewall.tx.us does not resolve)
 
-### 114. Terrell — 0 leads — Call
+### 111. Terrell — 0 leads — Call
 
 **Reach:** Terrell County OSSF Designated Representative in Sanderson
 
@@ -1238,7 +1205,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Terrell County GCD rules not read
 
-### 115. Terry — 0 leads — Call
+### 112. Terry — 0 leads — Call
 
 **Reach:** Terry County OSSF Designated Representative (South Plains Public Health District administers the program)
 
@@ -1248,7 +1215,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. South Plains UWCD rules not read
 
-### 116. Throckmorton — 0 leads — Call / Browser
+### 113. Throckmorton — 0 leads — Call / Browser
 
 **Reach:** call the Throckmorton County OSSF Designated Representative in Throckmorton
 
@@ -1256,7 +1223,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Throckmorton County is an OSSF authorized agent for the entire county, with North Central Texas MWA the agent around Millers Creek Reservoir (OARS); co.throckmorton.tx.us is unreachable (000) on https and http
 
-### 117. Upton — 0 leads — Call
+### 114. Upton — 0 leads — Call
 
 **Reach:** Upton County OSSF Designated Representative in Rankin
 
@@ -1264,7 +1231,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Upton County is an OSSF authorized agent for the unincorporated county (OARS) whose order is not online, and publishes no subdivision regulations; co.upton.tx.us Commissioners Court page carries an employment application and rules of procedure only
 
-### 118. Val Verde — 0 leads — Call
+### 115. Val Verde — 0 leads — Call
 
 **Reach:** Val Verde County OSSF Designated Representative in Del Rio
 
@@ -1272,7 +1239,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Val Verde County is an OSSF authorized agent for the entire county, administering Del Rio's program (OARS), whose order is not online; valverdecounty.texas.gov (CivicPlus) searches for 'subdivision regulations', 'development regulations', 'platting' and 'septic' return replat notices and septic-installation bid packets only
 
-### 119. Ward — 0 leads — Call
+### 116. Ward — 0 leads — Call
 
 **Reach:** Ward County OSSF Designated Representative in Monahans
 
@@ -1280,7 +1247,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Why it is blocked:** Ward County is an OSSF authorized agent for the unincorporated county (OARS) whose order is not online, and publishes no subdivision regulations; co.ward.tx.us Commissioners Court and County Judge pages carry ballot-by-mail forms only
 
-### 120. Wheeler — 0 leads — Call
+### 117. Wheeler — 0 leads — Call
 
 **Reach:** Wheeler County Judge's office in Wheeler
 
@@ -1290,7 +1257,7 @@ Route: **Call** = phone the office named; **Records** = written request to the c
 
 **Already known:** none used. Panhandle GCD rules already read for Gray
 
-### 121. Yoakum — 0 leads — Call
+### 118. Yoakum — 0 leads — Call
 
 **Reach:** Yoakum County OSSF Designated Representative (South Plains Public Health District administers the program)
 
@@ -1312,7 +1279,6 @@ These already score. Each rests on a county or district order that was not reada
 | Montague | 2.0 | 0.5 | 60 | The county's own OSSF local order is named in the regulations but was not located. Collin's and McLennan's both turned out to be TCEQ's model form adopting Chapter 285 verbatim; that is the expectation here and it is a prior, not a reading. |
 | Taylor | 1.0 | 0.5 | 60 | THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. Taylor is a TCEQ authorized agent, so a local order exists, and the regulations defer to "Chapter 285.4 of the OSSF rules AND the Taylor County Environmental Director" — that second clause is a person with discretion, not a number. The county's Development & Permitting page publishes permit applications, an aerobic maintenance contract and an installer list, but no order. If that order raises a lot-area minimum above 285.4, this entry is wrong in the permissive direction. Same open question as Harris, and the same reasoning applies: the subdivision regulations cite 285.4 rather than the local order for lot sizing, which is evidence the order carries no competing figure, but it is inference rather than reading. |
 | Falls | 1.0 | 1.0 | 65 | THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. Falls is a TCEQ authorized agent by the register, so an order exists, and under 30 TAC 285.10 it may exceed ch. 285 with written justification. The rebuilt county site has no environmental, health or septic page at all, and the CIRA host recovery that produced the subdivision documents produced nothing for OSSF. The exposure here is smaller than in Taylor or Van Zandt. Those counties' regulations point at 285.4 and stop, so an unread order is the only thing between the entry and the state floor. Falls sets its own acre without reference to 30 TAC in the operative sentences, and one acre already exceeds 285.4 on the public-water row, so an unread order can only push the figure up. |
-| Grayson | 1.0 | 1.0 | 65 | The county's own OSSF Order was not located; 4.4.2 defers lot sizes to it by name. Collin's and McLennan's both turned out to be TCEQ's model form adopting Chapter 285 verbatim, which is the expectation, but a prior is not a reading. |
 | McMullen | 1.0 | 0.5 | 65 | County OSSF order unposted (authorized agent administered by Live Oak County); the 2011 regulations incorporate it without a figure |
 | Webb | 1.0 | 0.5 | 65 | THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. TCEQ's register lists a WEBB COUNTY AUTHORIZED AGENT for the unincorporated county and a CITY OF LAREDO AUTHORIZED AGENT for the city limits — a clean jurisdictional split with no overlapping band, unlike Kaufman's. But an authorized agent holds an approved order, and webbcountytx.gov publishes no health or environmental department page at all: /Health, /HealthDepartment and /EnvironmentalHealth all 404, and neither the Planning nor the Engineering document list carries it. §364.33(b)(1) says the order must comply with ch. 285; under 30 TAC §285.10 it may be stricter than 285 with written justification, so the figures above are the floor and not provably the whole rule. |
 | Bee | 1.0 | 0.5 | 70 | THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED. Bee is a TCEQ authorized agent — its Community Affairs Department issues OSSF permits under TCEQ Region 14 and the register lists the county — so an order exists, and under 30 TAC 285.10 it may exceed ch. 285 with written justification. What beecounty.gov publishes is the 2025 permit packet: an application, a technical information sheet and a site drawing form, with no order text and no acreage. Site search for "sewage", "septic", "OSSF" and "order" returns nothing further, and the old beecounty.texas.gov and co.bee.tx.us hosts are dead — the ezTask site returns Bad Request and every /upload/page/8176/ path 404s since the move to CivicPlus. Same shape as Taylor and Van Zandt: if that order raises a lot-area minimum above 285.4, this entry is wrong in the permissive direction. It is weaker here than there in one respect and stronger in another — weaker because no county document names the order, stronger because the subdivision rules themselves cite 30 TAC ch. 285 as the standard and Section 1.6 supersedes conflicting county regulations. Archived as evidence of what is published: sources/bee/ossf-permit-packet-2025.pdf sha256 0e225213a13f2c2208bac926678f39ea1a6ef1968f8a6c08a9b3c8710a9ca38c |
@@ -1325,6 +1291,7 @@ These already score. Each rests on a county or district order that was not reada
 | San Augustine | 1.0 | 0.5 | 70 | No ch. 232 subdivision order found on the county site; the Judge's letter addresses permits, zoning and septic, not platting — a county lot-area term, if any, is unread |
 | Trinity | 1.0 | 0.5 | 70 | THE TRINITY RIVER AUTHORITY'S OWN OSSF ORDER WAS NOT LOCATED. The TRA publishes an application, an affidavit and an interactive OSSF Jurisdiction Zone map, but not the order itself. Its published documents set no acreage, and a river authority acting as a TCEQ authorized agent administers ch. 285 rather than displacing it — the Brazos River Authority read earlier today is the precedent, and its rules turned out to be a jurisdiction statement with no lot minimum. Ranked material because the lake zone is a bounded share of the county and because two independent river-authority reads have now returned the state floor unchanged. THE ONE QUESTION: does the Trinity River Authority's OSSF order for the Lake Livingston Regulated Area set a lot-area minimum above 30 TAC 285.4, and does the same order govern the Polk, San Jacinto and Walker County shorelines? |
 | Cooke | 1.0 | 1.0 | 75 | THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and here the county says so itself. Cooke is a TCEQ authorized agent — the queue's register column reads "own order" and the county employs a named OSS Inspector — but its Septic Permits & Inspections page publishes a phone number, an email address and the sentence "Information & Forms coming soon." No order, no forms, no fee schedule. This matters less here than in Taylor or Van Zandt. Those two counties' subdivision regulations point at 285.4 and stop, so the unread order is the only thing standing between the entry and the state floor. Cooke's regulations set their own acre without reference to 30 TAC at all, so the order can only push the figure UP from one acre, and one acre already exceeds 285.4 on the public-water row. |
+| Grayson | 1.0 | 1.0 | 75 | The county's own OSSF Order was not located; 4.4.2 defers lot sizes to it by name. Collin's and McLennan's both turned out to be TCEQ's model form adopting Chapter 285 verbatim, which is the expectation, but a prior is not a reading. |
 | Kaufman | 2.0 | 1.0 | 75 | A SECOND AUTHORIZED AGENT OVERLAPS THIS COUNTY. TCEQ's register lists Kaufman County as authorized agent for the unincorporated county, and separately the TARRANT REGIONAL WATER DISTRICT as authorized agent "w/in 2000 ft of: Cedar Creek Reservoir Flood Pool (Henderson, Kaufman)". Lakefront parcels in that band are permitted by TRWD under TRWD's order, not the county's, and TRWD's OSSF order text was not reachable from trwd.com (search returns nothing, /permits/ and /septic-systems/ both 404). Recorded in the blocked ledger. Whether TRWD's minimum is above 2.0 useable acres is unknown. Cedar Creek's Kaufman shoreline is a meaningful share of this county's waterfront inventory, so this is the one gap here worth a phone call. |
 | Kimble | 1.0 | 0.5 | 75 | THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and this is the Harrison and Howard shape rather than the Falls one. The TCEQ authorized-agent register records KIMBLE COUNTY AUTHORIZED AGENT serving the "entire County except Town of Segovia" in Region 08 - San Angelo, so an order exists, and the subdivision regulations refer to it directly at 6.1(B)(2)(a) as "the County's on-site sewage facilities order". It is not published. The county's Public Health Officer page carries navigation and nothing else; the site's own search returns no hit for septic, sewage or OSSF; the ezTask upload directory refuses listing on both www.co.kimble.tx.us and the newtools.cira.state.tx.us mirror. Because Kimble sets no lot-area figure of its own, BOTH rows here rest entirely on 285.4, and an order that raises the minimum would make both wrong in the permissive direction. There is one piece of counter-evidence worth weighing. Section 4.1(Y)(3) makes the county's own OSSF officer certify plat compliance with "minimum STATE standards" — not with the county order. A county whose order exceeded ch. 285 would more naturally have its officer certify to the county order. That is suggestive, not dispositive. THE ONE QUESTION: does the Kimble County OSSF order set a lot-area minimum above 30 TAC 285.4? The county's main line is (325) 446-3353 and the County Judge's office is (325) 446-2724. |
 | Kinney | 1.0 | 0.5 | 75 | Kinney County OSSF order unpublished (administered by the shared Designated Representative); it cannot lower the state acre and the 2024 regulations set no county figure |
@@ -1341,7 +1308,6 @@ These already score. Each rests on a county or district order that was not reada
 | Willacy | 1.0 | 0.5 | 80 | The County Waste Water Order that Section 9.5.1 incorporates is not published and its adoption date is blank in the recorded rules; the rules' own one-acre and half-acre floors are ratcheted to 'the greater of' the county figure or the Commission's, so an order above them is possible and unread |
 | Frio | 1.0 | 0.5 | 85 | County OSSF order (TCEQ-authorized) not posted; the regulations restate 285.4 and nothing in the permit guidelines suggests a stricter figure, but the order itself was not read |
 | Grimes | 2.0 | 1.0 | 85 | THE COUNTY'S OWN OSSF ORDER WAS NOT LOCATED, and the regulations name it: "Lot size shall comply with the rules of GRIMES COUNTY, TEXAS FOR PRIVATE SEWAGE FACILITIES and the Texas Commission on Environmental Quality (TCEQ)." Grimes Environmental Services publishes OSSF licence applications, an affidavit to the public, a complaint form and a seven-steps sheet, but not the order. The exposure is the smallest of any county carrying this gap. The encoded figures come from the county's own minimum-area table, not from 30 TAC, and two acres is already four times 285.4(a)(1)(A) and twice 285.4(a)(1)(B) — an unread order would have to be extraordinary to bind above it. THE ONE QUESTION, recorded for completeness rather than urgency: do the Grimes County rules for Private Sewage Facilities set a lot-area minimum above the Infrastructure Regulations' two acres? |
-| Lee | 1.0 | 1.0 | 85 | THE OSSF DOCUMENT PUBLISHED IS A PERMIT PROCEDURE SHEET, NOT THE ORDER. Lee County Sanitation's seven-page scan gives the fee schedule, the one-acre minimum, the application steps, a soils and planning-materials checklist and the inspection procedure. It is a procedure sheet with the substantive figure in it, which is why the well row above can rest on two independent statements rather than one. What is not published is the Commissioners Court order that adopted the Rules for On-Site Sewage Facilities, which the subdivision regulations reference by name and direct readers to obtain by contacting "Lee County designated representative of said Regulations". The register confirms LEE COUNTY AUTHORIZED AGENT serving the entire county in Region 11 - Austin. The exposure is smaller than Howard's or Kimble's: there, both rows rest on 285.4 and any county order is news. Here the county's own one acre is already stated twice and exceeds the state floor on the public-water side, so an unread order could only raise it further. THE ONE QUESTION, medium priority: does the Lee County Rules for On-Site Sewage Facilities set any lot-area minimum above one acre, or add exclusions to the acreage calculation beyond roadway easements and rights of way? Lee County Sanitation is at 200 S Main Ste. 203, Giddings, (979) 212-8070. |
 | Mason | 5.0 | 0.5 | 85 | County OSSF order (authorized agent, entire county) not posted; it cannot lower the five-acre well rule but could raise the public-water half-acre |
 | McCulloch | 5.0 | 3.0 | 85 | County OSSF order (authorized agent except Brady and Melvin) not posted; Hickory UWCD rules unread |
 | Palo Pinto | 1.0 | 0.5 | 85 | THE COUNTY'S SEPARATE OSSF ORDER, IF ONE EXISTS, WAS NOT LOCATED — but the exposure is small and bounded, which is why this ranks material rather than blocking. Section 7.2 defers to "the rules and regulations pertaining to the 'On-Site Sewage Facilities' IN THESE RULES", and those rules are Section 9.2 of this same document, which sets no acreage. The 2021 amendment refers to "the Rules of Palo Pinto County for on-site sewage facilities" as a thing to certify compliance with, which may be this document's Article 9 or may be a separate instrument. Either way the "in no case shall be less than" floors in Section 7.2 are the county's own and cannot be read down by an order; the only risk is an order that reads them UP. The Public Works Department publishes an OSSF application, an installers list and a property affidavit, none of which carries an acreage threshold. THE ONE QUESTION: is there a Palo Pinto County OSSF order separate from Article 9 of the subdivision regulations, and does it set a lot-area minimum above one acre? The Public Works Department is the named permitting authority in the 2021 plat note. |
@@ -1350,4 +1316,5 @@ These already score. Each rests on a county or district order that was not reada
 | Tyler | 1.0 | 0.5 | 85 | City of Ivanhoe authorized-agent order (city limits only) unread; it governs no parcel outside the city |
 | Young | 2.0 | 1.0 | 85 | THE OSSF ORDER ITSELF WAS NOT LOCATED, BUT ITS OPERATIVE CONTENT WAS. This is a materially better position than Harrison, Howard or Kimble, where both rows rest on 285.4 and an unread order could raise them. Here the subdivision regulations quote the county's more-stringent OSSF rules directly and by name — "Young County has adopted by Court Order the following more stringent rules" — and the three quoted rules are the one-acre public-water figure, the two-acre well figure, and the abolition of the ten-acre permit exemption. Those are exactly the provisions that would move this entry. What remains unread is whether the order contains anything FURTHER that the subdivision regulations did not think worth quoting. The residual risk is that a fourth stricter rule exists and is omitted; the regulations were revised 2021-03-29 and the quotation is presented as complete. THE ONE QUESTION: does the Young County On-Site Sewage Facility Order contain any lot-area or siting rule beyond the three quoted in Section 6.09 of the subdivision regulations? The county's Permitting and Public Services Office is named in Section 6.09; the courthouse is at 516 Fourth Street, Graham. |
 | El Paso | 1.0 | 0.5 | 90 | County OSSF order (authorized agent, entire county) not located in the DocumentCenter; the subdivision regulations already carry 285.4's pair and any order figure above it was not read |
+| Lee | 1.0 | 1.0 | 90 | THE OSSF DOCUMENT PUBLISHED IS A PERMIT PROCEDURE SHEET, NOT THE ORDER. Lee County Sanitation's seven-page scan gives the fee schedule, the one-acre minimum, the application steps, a soils and planning-materials checklist and the inspection procedure. It is a procedure sheet with the substantive figure in it, which is why the well row above can rest on two independent statements rather than one. What is not published is the Commissioners Court order that adopted the Rules for On-Site Sewage Facilities, which the subdivision regulations reference by name and direct readers to obtain by contacting "Lee County designated representative of said Regulations". The register confirms LEE COUNTY AUTHORIZED AGENT serving the entire county in Region 11 - Austin. The exposure is smaller than Howard's or Kimble's: there, both rows rest on 285.4 and any county order is news. Here the county's own one acre is already stated twice and exceeds the state floor on the public-water side, so an unread order could only raise it further. THE ONE QUESTION, medium priority: does the Lee County Rules for On-Site Sewage Facilities set any lot-area minimum above one acre, or add exclusions to the acreage calculation beyond roadway easements and rights of way? Lee County Sanitation is at 200 S Main Ste. 203, Giddings, (979) 212-8070. |
 | Washington | 1.5 | 1.0 | 90 | THE ORDER'S EXHIBIT B JUSTIFICATION WAS NOT READ. Section 9 says "The Justification for the more stringent requirements is in Exhibit B of this ORDER", and the served eighteen pages carry the approval, the order and the clerk's stamp; the justification text was not located in the extraction. Matagorda's remains the only justification addendum in this file read in full. THE ONE QUESTION, low priority: what does Exhibit B give as the reason for the 1.5-acre and 1.0-acre figures, and does it reference soil class? |

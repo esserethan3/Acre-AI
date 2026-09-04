@@ -1,12 +1,12 @@
 # Ordinance research queue
 
-**113 counties** score on statutory floors only, holding **14,633 value leads** — 87% of the statewide total. The top **10** hold half of them.
+**112 counties** score on statutory floors only, holding **13,758 value leads** — 87% of the statewide total. The top **10** hold half of them.
 
 Each needs one thing: a `lot_size_rules` entry in `county_rules.yaml` with a value, the water strategies it binds, and provenance carrying the primary source URL and the date it was read.
 
 There is no bulk source for the NUMBER. Municode carries 337 Texas clients and zero counties; American Legal and eCode360 refuse automated access; county domains rot and search returns superseded editions. This is document research, and the only lever is order.
 
-There **is** a bulk source for a narrower question: whether a county has any local septic instrument at all. 30 TAC 285.10 makes a county an OSSF *authorized agent* only after TCEQ approves its order, and TCEQ publishes the register. Of the counties below, **71** hold their own approved order, **3** sit under another authorized agent's order (a river authority or a city — named in the cell), and **39** have no order of any kind.
+There **is** a bulk source for a narrower question: whether a county has any local septic instrument at all. 30 TAC 285.10 makes a county an OSSF *authorized agent* only after TCEQ approves its order, and TCEQ publishes the register. Of the counties below, **70** hold their own approved order, **3** sit under another authorized agent's order (a river authority or a city — named in the cell), and **39** have no order of any kind.
 
 Read the column carefully, because the two values do not carry equal weight. **30 TAC only** settles the septic question: no local instrument exists, so 285.4's half-acre and one-acre figures are the operative law, and the only way left to raise a lot-size floor there is the county's ch. 232 subdivision regulations. **Own order** settles nothing — TCEQ publishes a model order precisely so a county can adopt Chapter 285 verbatim, and most do. It marks a county where a stricter rule *can* live, not one where it does.
 
@@ -17,45 +17,45 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 | # | county | leads | cumulative | septic rule can come from | groundwater district |
 |--:|---|--:|--:|---|---|
 | 1 | Brazoria **[blocked]** | 1,294 | 9% | own order | Brazoria County GCD |
-| 2 | Cherokee **[blocked]** | 1,085 | 16% | own order | Neches & Trinity Valleys GCD |
-| 3 | Henderson **[blocked]** | 875 | 22% | own order | Neches & Trinity Valleys GCD |
-| 4 | Lamar **[blocked]** | 766 | 27% | own order | NONE |
-| 5 | Uvalde **[blocked]** | 758 | 33% | own order | Edwards Aquifer Authority / Uvalde County UWCD |
-| 6 | Bowie **[blocked]** | 643 | 37% | own order | NONE |
-| 7 | Upshur **[blocked]** | 625 | 41% | own order | NONE |
-| 8 | Nueces **[blocked]** | 555 | 45% | own order | Corpus Christi ASRCD |
-| 9 | Cass **[blocked]** | 522 | 49% | own order | NONE |
-| 10 | Wichita **[blocked]** | 520 | 52% | own order | NONE |
-| 11 | Starr **[blocked]** | 483 | 56% | City Of Roma order | Starr County GCD |
-| 12 | Maverick **[blocked]** | 447 | 59% | own order | NONE |
-| 13 | Anderson **[blocked]** | 430 | 62% | own order | Neches & Trinity Valleys GCD |
-| 14 | Lampasas **[blocked]** | 363 | 64% | own order | Saratoga UWCD |
-| 15 | Galveston **[blocked]** | 356 | 66% | own order | Harris-Galveston Coastal Subsidence District |
-| 16 | Limestone **[blocked]** | 347 | 69% | own order | NONE |
-| 17 | Hockley **[blocked]** | 269 | 71% | own order | High Plains UWCD No.1 |
-| 18 | Madison **[blocked]** | 249 | 72% | own order | Mid-East Texas GCD |
-| 19 | Aransas **[blocked]** | 224 | 74% | own order | NONE |
-| 20 | Newton **[blocked]** | 222 | 75% | Sabine River Authority order | Southeast Texas GCD |
-| 21 | Scurry **[blocked]** | 215 | 77% | own order | NONE |
-| 22 | San Jacinto **[blocked]** | 209 | 78% | own order | Lower Trinity GCD |
-| 23 | Kleberg **[blocked]** | 202 | 80% | own order | NONE |
-| 24 | Shelby **[blocked]** | 201 | 81% | **30 TAC only** | NONE |
-| 25 | Somervell **[blocked]** | 196 | 82% | own order | Prairielands GCD |
-| 26 | Deaf Smith **[blocked]** | 185 | 84% | own order | High Plains UWCD No.1 |
-| 27 | Milam **[blocked]** | 149 | 85% | own order | Post Oak Savannah GCD |
-| 28 | Dimmit **[blocked]** | 146 | 86% | own order | Wintergarden GCD |
-| 29 | Moore **[blocked]** | 143 | 87% | **30 TAC only** | North Plains GCD |
-| 30 | Parmer **[blocked]** | 134 | 88% | **30 TAC only** | High Plains UWCD No.1 |
-| 31 | Delta **[blocked]** | 131 | 88% | own order | NONE |
-| 32 | Brooks **[blocked]** | 124 | 89% | own order | Brush Country GCD |
-| 33 | Marion **[blocked]** | 122 | 90% | own order | NONE |
-| 34 | Duval **[blocked]** | 119 | 91% | own order | Duval County GCD |
-| 35 | Camp **[blocked]** | 117 | 92% | own order | NONE |
-| 36 | Wilbarger **[blocked]** | 107 | 92% | **30 TAC only** | NONE |
-| 37 | Zavala **[blocked]** | 105 | 93% | own order | Wintergarden GCD |
-| 38 | Callahan **[blocked]** | 90 | 94% | own order | NONE |
-| 39 | Presidio **[blocked]** | 85 | 94% | own order | Presidio County UWCD |
-| 40 | Reeves **[blocked]** | 85 | 95% | own order | Reeves County GGD |
+| 2 | Cherokee **[blocked]** | 1,085 | 17% | own order | Neches & Trinity Valleys GCD |
+| 3 | Lamar **[blocked]** | 766 | 23% | own order | NONE |
+| 4 | Uvalde **[blocked]** | 758 | 28% | own order | Edwards Aquifer Authority / Uvalde County UWCD |
+| 5 | Bowie **[blocked]** | 643 | 33% | own order | NONE |
+| 6 | Upshur **[blocked]** | 625 | 38% | own order | NONE |
+| 7 | Nueces **[blocked]** | 555 | 42% | own order | Corpus Christi ASRCD |
+| 8 | Cass **[blocked]** | 522 | 45% | own order | NONE |
+| 9 | Wichita **[blocked]** | 520 | 49% | own order | NONE |
+| 10 | Starr **[blocked]** | 483 | 53% | City Of Roma order | Starr County GCD |
+| 11 | Maverick **[blocked]** | 447 | 56% | own order | NONE |
+| 12 | Anderson **[blocked]** | 430 | 59% | own order | Neches & Trinity Valleys GCD |
+| 13 | Lampasas **[blocked]** | 363 | 62% | own order | Saratoga UWCD |
+| 14 | Galveston **[blocked]** | 356 | 64% | own order | Harris-Galveston Coastal Subsidence District |
+| 15 | Limestone **[blocked]** | 347 | 67% | own order | NONE |
+| 16 | Hockley **[blocked]** | 269 | 69% | own order | High Plains UWCD No.1 |
+| 17 | Madison **[blocked]** | 249 | 71% | own order | Mid-East Texas GCD |
+| 18 | Aransas **[blocked]** | 224 | 72% | own order | NONE |
+| 19 | Newton **[blocked]** | 222 | 74% | Sabine River Authority order | Southeast Texas GCD |
+| 20 | Scurry **[blocked]** | 215 | 75% | own order | NONE |
+| 21 | San Jacinto **[blocked]** | 209 | 77% | own order | Lower Trinity GCD |
+| 22 | Kleberg **[blocked]** | 202 | 78% | own order | NONE |
+| 23 | Shelby **[blocked]** | 201 | 80% | **30 TAC only** | NONE |
+| 24 | Somervell **[blocked]** | 196 | 81% | own order | Prairielands GCD |
+| 25 | Deaf Smith **[blocked]** | 185 | 83% | own order | High Plains UWCD No.1 |
+| 26 | Milam **[blocked]** | 149 | 84% | own order | Post Oak Savannah GCD |
+| 27 | Dimmit **[blocked]** | 146 | 85% | own order | Wintergarden GCD |
+| 28 | Moore **[blocked]** | 143 | 86% | **30 TAC only** | North Plains GCD |
+| 29 | Parmer **[blocked]** | 134 | 87% | **30 TAC only** | High Plains UWCD No.1 |
+| 30 | Delta **[blocked]** | 131 | 88% | own order | NONE |
+| 31 | Brooks **[blocked]** | 124 | 89% | own order | Brush Country GCD |
+| 32 | Marion **[blocked]** | 122 | 90% | own order | NONE |
+| 33 | Duval **[blocked]** | 119 | 90% | own order | Duval County GCD |
+| 34 | Camp **[blocked]** | 117 | 91% | own order | NONE |
+| 35 | Wilbarger **[blocked]** | 107 | 92% | **30 TAC only** | NONE |
+| 36 | Zavala **[blocked]** | 105 | 93% | own order | Wintergarden GCD |
+| 37 | Callahan **[blocked]** | 90 | 93% | own order | NONE |
+| 38 | Presidio **[blocked]** | 85 | 94% | own order | Presidio County UWCD |
+| 39 | Reeves **[blocked]** | 85 | 95% | own order | Reeves County GGD |
+| 40 | Sutton **[blocked]** | 79 | 95% | own order | Sutton County UWCD |
 
 ## Blocked — need a normal browser
 
@@ -112,7 +112,7 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 - **Hardeman** (0 leads) — Hardeman County holds no OSSF authorized-agent designation (OARS: REGION 03 - ABILENE) and publishes no subdivision regulations; co.hardeman.tx.us County Judge and District Judge pages carry no PDF or subdivision/septic text. _Next:_ call the Hardeman County Judge's office in Quanah and ask ONE question: has the Commissioners Court adopted subdivision regulations under LGC ch. 232, and if so do they set a minimum lot area for lots on septic and is it measured gross or net; if not, the county encodes at the state floor exactly as Tyler and Lamb did
 - **Hartley** (69 leads) — Hartley County publishes no OSSF order and no subdivision regulations. co.hartley.tx.us (ezTask): the County Judge page serves a 2022 septic application, a common On-Site Sewage Application form and a 2025 installer list; the Commissioners Court page nothing. The TCEQ register lists the county as an authorized agent. _Next:_ call the Hartley County Judge's office in Channing, (806) 235-3582, and ask ONE question: does the county's OSSF order set a minimum lot size above 30 TAC 285.4(a)(1) -- one acre on a private well, half an acre on public water -- and if so what is it and is it measured gross or net; request the order and any LGC ch. 232 subdivision regulations
 - **Hemphill** (0 leads) — Hemphill County holds no OSSF authorized-agent designation (OARS: REGION 01 - AMARILLO) and publishes no subdivision regulations; co.hemphill.tx.us County Judge forms are road-crossing permits (cutting, underground, waterline); Commissioners Court page nothing. _Next:_ call the Hemphill County Judge's office in Canadian and ask ONE question: has the Commissioners Court adopted subdivision regulations under LGC ch. 232, and if so do they set a minimum lot area for lots on septic and is it measured gross or net; if not, the county encodes at the state floor exactly as Tyler and Lamb did
-- **Henderson** (875 leads) — henderson-county.com serves 'RULES AND REGULATIONS FOR NEW SUBDIVISIONS IN HENDERSON COUNTY, TEXAS' at /home/showpublisheddocument/8696/636670070988770000, which is indexed by search but returns 404 to every fetch tried (plain, browser user-agent, and both shortened forms). The site's own pages expose no crawlable link to it 2026-09-02: the Wayback Machine captured the document on 2026-04-15 (the county site 404s it to every fetch). web.archive.org is unreachable from this environment. THE ONE STEP: open the capture in a normal browser and save it to sources/henderson/.. _Next:_ open the showpublisheddocument URL in a normal browser, or ask Henderson County Environmental Health / the County Judge's office in Athens. Henderson is a TCEQ authorized agent, so an OSSF order exists too; its district is Neches & Trinity Valleys GCD, which also covers Cherokee and is worth reading once for both
+- **Henderson** (875 leads) — henderson-county.com serves 'RULES AND REGULATIONS FOR NEW SUBDIVISIONS IN HENDERSON COUNTY, TEXAS' at /home/showpublisheddocument/8696/636670070988770000, which is indexed by search but returns 404 to every fetch tried (plain, browser user-agent, and both shortened forms). The site's own pages expose no crawlable link to it 2026-09-02: the Wayback Machine captured the document on 2026-04-15 (the county site 404s it to every fetch). web.archive.org is unreachable from this environment. THE ONE STEP: open the capture in a normal browser and save it to sources/henderson/.. _Next:_ request from Henderson County Environmental Health / Development Office in Athens: the TCEQ-approved Henderson County OSSF order (the 2024 regulations name a County OSSF Inspector and defer density to it); and from UNRMWA the Lake Palestine Water Quality Zone OSSF order. ONE QUESTION: does the county order set a lot minimum above 30 TAC 285.4 (one acre well, half acre public water), gross or net
   - _Archived copy:_ https://web.archive.org/web/20260415043257/https://www.henderson-county.com/home/showpublisheddocument/8696/636670070988770000 — Wayback capture of 2026-04-15 (the county site 404s the document). web.archive.org is unreachable from this environment; open it in a normal browser and save to sources/henderson/
 - **Hill-CountyInstruments** (584 leads) — Hill County publishes neither subdivision regulations nor an OSSF order. co.hill.tx.us has exactly one development-adjacent page, 'Development Services / OSSF Permits', carrying an application and an installer list; the site search returns zero hits for 'subdivision' and zero for 'plat'. The application was fetched and is a blank form with an acreage field and no stated minimum. _Next:_ call Hill County Development Services for the OSSF order and for whether ch. 232 subdivision regulations were adopted. The specific question: what is the minimum lot size where a lot is served by a public water supply and an OSSF? Both other encoded Prairielands counties — Ellis and Johnson — set 1.0 acre in their OWN regulations, so 1.0 is the expected answer; it was deliberately NOT written by analogy, because two neighbours agreeing is a reason to expect a figure, not evidence of it
 - **Hockley** (269 leads) — Hockley County publishes no subdivision regulations and no OSSF order. co.hockley.tx.us is an ezTask site whose sitemap is complete and short -- Audit Report, Budgets, Check Register, Commissioners Court, Court Minutes, Constable, Assessor-Collector, County Attorney, County Clerk, County Judge, Treasurer, Auditor, Court Dockets, Library, DC Calendar, Debt Report, District Attorney/Clerk/Court, Elections, Emergency, Foreclosures, Indigent Healthcare, Jobs, Jury Service, Justice, Probation, Public Notices, Public Info Request, Sheriff, Tax Rate, Utility Reports, Veterans -- with no Engineering, Road and Bridge, Environmental, Subdivision, Septic, OSSF, Permits or Development page anywhere in it; every guessed page name (Subdivision, Septic, OSSF, Environmental, Permits, Development, Platting, Floodplain, Road, Engineer) 301s to a bare /page/<name> that returns 403 'This type of page is not served'. THE ONE SEPTIC DOCUMENT ON THE SITE IS A CONTACT SLIP: upload/page/0054/'For information regarding septic inspections.pdf' (34,961 bytes, 15 words) reads in its entirety 'For information regarding septic inspections contact Jason Turner at 806-241-5066 or by email at hockleycountyseptic@gmail.com'. The Commissioners Court, County Judge and Public Notices pages were fetched and swept for subdivision/septic/OSSF/plat and return nothing. Yet the TCEQ authorized-agent register lists HOCKLEY COUNTY AUTHORIZED AGENT serving the entire county in Region 02 - Lubbock, so a TCEQ-approved county OSSF order exists and is administered by a designated representative reachable only by phone or gmail. _Next:_ call Jason Turner, Hockley County OSSF designated representative, at 806-241-5066 (or hockleycountyseptic@gmail.com) and ask ONE question: does the Hockley County OSSF order set a minimum lot size above 30 TAC 285.4(a)(1) -- one acre on a private well, half an acre on public water -- and if so what is it and is it measured gross or net; then request the order and any subdivision regulations the Commissioners Court has adopted under LGC ch. 232 (County Judge's office 806-894-3178 as fallback)
@@ -192,4 +192,4 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 - **Zapata** (168 leads) — Zapata County publishes no OSSF order and no subdivision regulations. co.zapata.tx.us (ezTask) was walked from its full nav: the Environmental Department page says the office 'inspects septic tanks for compliance with state regulations' alongside animal control, complaints and the San Ygnacio landfill hours, and links nothing; the County Judge and Commissioners Court pages carry no PDF mentioning subdivision, plat, septic, sewage or regulation; a guessed Planning page 403. The TCEQ register lists the county as an authorized agent (the queue prints 'own order'), so an approved order exists behind a page that names only the inspection function. _Next:_ request from the Zapata County Environmental Department / County Clerk, (956) 765-9920: (1) the Zapata County Subdivision Regulations and (2) the Zapata Sewage Facility Order (TCEQ-approved OSSF order), both named in Section 101.A of the Falcon Lake Area Zoning Regulations; and (3) the current Falcon Lake Area boundary map. ONE QUESTION: outside the Falcon Lake Area, does either instrument set a lot minimum above 30 TAC 285.4 (one acre well, half acre public water), and is it gross or net; and does Section 101.E mean ten or twenty acres
 - **Zavala** (105 leads) — Zavala County adopted 'Subdivision and Manufactured Home Rental Community Regulations' on 2026-04-01 -- the county's bilingual public notice (2-page scan, OCR'd) says they 'may be inspected/copied' at the County Judge's office and 'reviewed/downloaded at www.co.zavala.tx.us' -- but the site serves only the two notices and a projects list under the same folder (/page/open/907/0/), and every plausible file name for the regulations returns the site's not-found stub. No OSSF order is posted either. The TCEQ register lists the county as an authorized agent. _Next:_ call the Zavala County Judge, Hon. Jesse Gonzales, 200 East Uvalde St Suite 9, Crystal City, (830) 374-3810, and ask for the PDF of the Subdivision and Manufactured Home Rental Community Regulations adopted 2026-04-01 and the county OSSF order; then answer ONE question: what minimum lot size applies to a lot on septic with a private well and with public water, and is it measured gross or net
 
-_...and 73 more, holding 735 leads._
+_...and 72 more, holding 656 leads._

@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 138 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 140 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -145,8 +145,10 @@ Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 138 counties) b
 | McCulloch County (48307) | 2 | 2 | 0 | 0 |
 | Kerr County (48265) | 8 | 8 | 0 | 0 |
 | Colorado County (48089) | 7 | 6 | 1 | 1 |
+| Shackelford County (48417) | 6 | 6 | 0 | 0 |
+| Zapata County (48505) | 7 | 6 | 1 | 1 |
 
-Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 6, VERIFIED 423.
+Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 435.
 
 ## State rules
 
@@ -1552,3 +1554,30 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 6, VERIFIED 423.
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
 | `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | The county OSSF order is named by the subdivision regulations and by the TCEQ au | 2026-09-04 |
+
+## Shackelford County (48417)
+
+6 cited nodes — VERIFIED 6
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.shackelfordcounty.org/upload/page/12229/2025/sha…](https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf) | 2026-09-04 |
+| `platting.last_amended` | 2022-03-01 | VERIFIED | MATERIAL | primary_ordinance | [https://www.shackelfordcounty.org/upload/page/12229/2025/sha…](https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf) | 2026-09-04 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 / LGC 232.0032 applies statewide; the 2022 regulations carry no county c | 2026-09-04 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.shackelfordcounty.org/upload/page/12229/2025/sha…](https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf) | 2026-09-04 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.shackelfordcounty.org/upload/page/12229/2025/sha…](https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf) | 2026-09-04 |
+| `ossf_order` |  | VERIFIED | MATERIAL | primary_agency | [https://www.tceq.texas.gov/permitting/ossf](https://www.tceq.texas.gov/permitting/ossf) | 2026-09-04 |
+
+## Zapata County (48505)
+
+7 cited nodes — UNVERIFIED 1, VERIFIED 6
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances…](https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf) | 2026-09-04 |
+| `platting.last_amended` | 2011-06-13 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances…](https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf) | 2026-09-04 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 / LGC 232.0032 applies statewide. | 2026-09-04 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | statute | [https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances…](https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf) | 2026-09-04 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances…](https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf) | 2026-09-04 |
+| `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | The TCEQ register lists Zapata County as an authorized agent under its own order | 2026-09-04 |
+| `gates[0]` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances…](https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf) | 2026-09-04 |

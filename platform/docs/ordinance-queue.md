@@ -1,12 +1,12 @@
 # Ordinance research queue
 
-**111 counties** score on statutory floors only, holding **13,746 value leads** — 87% of the statewide total. The top **10** hold half of them.
+**110 counties** score on statutory floors only, holding **13,661 value leads** — 87% of the statewide total. The top **10** hold half of them.
 
 Each needs one thing: a `lot_size_rules` entry in `county_rules.yaml` with a value, the water strategies it binds, and provenance carrying the primary source URL and the date it was read.
 
 There is no bulk source for the NUMBER. Municode carries 337 Texas clients and zero counties; American Legal and eCode360 refuse automated access; county domains rot and search returns superseded editions. This is document research, and the only lever is order.
 
-There **is** a bulk source for a narrower question: whether a county has any local septic instrument at all. 30 TAC 285.10 makes a county an OSSF *authorized agent* only after TCEQ approves its order, and TCEQ publishes the register. Of the counties below, **69** hold their own approved order, **3** sit under another authorized agent's order (a river authority or a city — named in the cell), and **39** have no order of any kind.
+There **is** a bulk source for a narrower question: whether a county has any local septic instrument at all. 30 TAC 285.10 makes a county an OSSF *authorized agent* only after TCEQ approves its order, and TCEQ publishes the register. Of the counties below, **68** hold their own approved order, **3** sit under another authorized agent's order (a river authority or a city — named in the cell), and **39** have no order of any kind.
 
 Read the column carefully, because the two values do not carry equal weight. **30 TAC only** settles the septic question: no local instrument exists, so 285.4's half-acre and one-acre figures are the operative law, and the only way left to raise a lot-size floor there is the county's ch. 232 subdivision regulations. **Own order** settles nothing — TCEQ publishes a model order precisely so a county can adopt Chapter 285 verbatim, and most do. It marks a county where a stricter rule *can* live, not one where it does.
 
@@ -19,27 +19,27 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 | 1 | Brazoria **[blocked]** | 1,294 | 9% | own order | Brazoria County GCD |
 | 2 | Cherokee **[blocked]** | 1,085 | 17% | own order | Neches & Trinity Valleys GCD |
 | 3 | Lamar **[blocked]** | 766 | 23% | own order | NONE |
-| 4 | Uvalde **[blocked]** | 758 | 28% | own order | Edwards Aquifer Authority / Uvalde County UWCD |
+| 4 | Uvalde **[blocked]** | 758 | 29% | own order | Edwards Aquifer Authority / Uvalde County UWCD |
 | 5 | Bowie **[blocked]** | 643 | 33% | own order | NONE |
 | 6 | Upshur **[blocked]** | 625 | 38% | own order | NONE |
 | 7 | Nueces **[blocked]** | 555 | 42% | own order | Corpus Christi ASRCD |
-| 8 | Cass **[blocked]** | 522 | 45% | own order | NONE |
-| 9 | Wichita **[blocked]** | 520 | 49% | own order | NONE |
+| 8 | Cass **[blocked]** | 522 | 46% | own order | NONE |
+| 9 | Wichita **[blocked]** | 520 | 50% | own order | NONE |
 | 10 | Starr **[blocked]** | 483 | 53% | City Of Roma order | Starr County GCD |
 | 11 | Maverick **[blocked]** | 447 | 56% | own order | NONE |
 | 12 | Anderson **[blocked]** | 430 | 59% | own order | Neches & Trinity Valleys GCD |
 | 13 | Lampasas **[blocked]** | 363 | 62% | own order | Saratoga UWCD |
-| 14 | Galveston **[blocked]** | 356 | 64% | own order | Harris-Galveston Coastal Subsidence District |
+| 14 | Galveston **[blocked]** | 356 | 65% | own order | Harris-Galveston Coastal Subsidence District |
 | 15 | Limestone **[blocked]** | 347 | 67% | own order | NONE |
 | 16 | Hockley **[blocked]** | 269 | 69% | own order | High Plains UWCD No.1 |
 | 17 | Madison **[blocked]** | 249 | 71% | own order | Mid-East Texas GCD |
-| 18 | Aransas **[blocked]** | 224 | 72% | own order | NONE |
+| 18 | Aransas **[blocked]** | 224 | 73% | own order | NONE |
 | 19 | Newton **[blocked]** | 222 | 74% | Sabine River Authority order | Southeast Texas GCD |
-| 20 | Scurry **[blocked]** | 215 | 75% | own order | NONE |
+| 20 | Scurry **[blocked]** | 215 | 76% | own order | NONE |
 | 21 | San Jacinto **[blocked]** | 209 | 77% | own order | Lower Trinity GCD |
-| 22 | Kleberg **[blocked]** | 202 | 78% | own order | NONE |
+| 22 | Kleberg **[blocked]** | 202 | 79% | own order | NONE |
 | 23 | Shelby **[blocked]** | 201 | 80% | **30 TAC only** | NONE |
-| 24 | Somervell **[blocked]** | 196 | 81% | own order | Prairielands GCD |
+| 24 | Somervell **[blocked]** | 196 | 82% | own order | Prairielands GCD |
 | 25 | Deaf Smith **[blocked]** | 185 | 83% | own order | High Plains UWCD No.1 |
 | 26 | Milam **[blocked]** | 149 | 84% | own order | Post Oak Savannah GCD |
 | 27 | Dimmit **[blocked]** | 146 | 85% | own order | Wintergarden GCD |
@@ -48,14 +48,14 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 | 30 | Delta **[blocked]** | 131 | 88% | own order | NONE |
 | 31 | Brooks **[blocked]** | 124 | 89% | own order | Brush Country GCD |
 | 32 | Marion **[blocked]** | 122 | 90% | own order | NONE |
-| 33 | Duval **[blocked]** | 119 | 90% | own order | Duval County GCD |
-| 34 | Camp **[blocked]** | 117 | 91% | own order | NONE |
-| 35 | Wilbarger **[blocked]** | 107 | 92% | **30 TAC only** | NONE |
+| 33 | Duval **[blocked]** | 119 | 91% | own order | Duval County GCD |
+| 34 | Camp **[blocked]** | 117 | 92% | own order | NONE |
+| 35 | Wilbarger **[blocked]** | 107 | 93% | **30 TAC only** | NONE |
 | 36 | Zavala **[blocked]** | 105 | 93% | own order | Wintergarden GCD |
 | 37 | Callahan **[blocked]** | 90 | 94% | own order | NONE |
-| 38 | Presidio **[blocked]** | 85 | 94% | own order | Presidio County UWCD |
-| 39 | Reeves **[blocked]** | 85 | 95% | own order | Reeves County GGD |
-| 40 | Sutton **[blocked]** | 79 | 95% | own order | Sutton County UWCD |
+| 38 | Presidio **[blocked]** | 85 | 95% | own order | Presidio County UWCD |
+| 39 | Sutton **[blocked]** | 79 | 95% | own order | Sutton County UWCD |
+| 40 | Ochiltree **[blocked]** | 77 | 96% | **30 TAC only** | North Plains GCD |
 
 ## Blocked — need a normal browser
 
@@ -192,4 +192,4 @@ Parker is the caution. Parker is an authorized agent, but its one-acre floor is 
 - **Zapata** (168 leads) — Zapata County publishes no OSSF order and no subdivision regulations. co.zapata.tx.us (ezTask) was walked from its full nav: the Environmental Department page says the office 'inspects septic tanks for compliance with state regulations' alongside animal control, complaints and the San Ygnacio landfill hours, and links nothing; the County Judge and Commissioners Court pages carry no PDF mentioning subdivision, plat, septic, sewage or regulation; a guessed Planning page 403. The TCEQ register lists the county as an authorized agent (the queue prints 'own order'), so an approved order exists behind a page that names only the inspection function. _Next:_ request from the Zapata County Environmental Department / County Clerk, (956) 765-9920: (1) the Zapata County Subdivision Regulations and (2) the Zapata Sewage Facility Order (TCEQ-approved OSSF order), both named in Section 101.A of the Falcon Lake Area Zoning Regulations; and (3) the current Falcon Lake Area boundary map. ONE QUESTION: outside the Falcon Lake Area, does either instrument set a lot minimum above 30 TAC 285.4 (one acre well, half acre public water), and is it gross or net; and does Section 101.E mean ten or twenty acres
 - **Zavala** (105 leads) — Zavala County adopted 'Subdivision and Manufactured Home Rental Community Regulations' on 2026-04-01 -- the county's bilingual public notice (2-page scan, OCR'd) says they 'may be inspected/copied' at the County Judge's office and 'reviewed/downloaded at www.co.zavala.tx.us' -- but the site serves only the two notices and a projects list under the same folder (/page/open/907/0/), and every plausible file name for the regulations returns the site's not-found stub. No OSSF order is posted either. The TCEQ register lists the county as an authorized agent. _Next:_ call the Zavala County Judge, Hon. Jesse Gonzales, 200 East Uvalde St Suite 9, Crystal City, (830) 374-3810, and ask for the PDF of the Subdivision and Manufactured Home Rental Community Regulations adopted 2026-04-01 and the county OSSF order; then answer ONE question: what minimum lot size applies to a lot on septic with a private well and with public water, and is it measured gross or net
 
-_...and 71 more, holding 644 leads._
+_...and 70 more, holding 567 leads._

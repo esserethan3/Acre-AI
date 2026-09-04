@@ -25225,6 +25225,133 @@ counties:
     water, tracts of ten acres and above exempt from OSSF permitting — with no Special Condition in the order and
     no district to raise the figures. Only unpublished subdivision regulations could still move them.
 
+- fips: '48389'
+  name: Reeves
+  trerc_region: 12
+  primary_aquifers: ["Pecos Valley", "Edwards-Trinity Plateau"]
+  etj_cities:
+  - Pecos
+  - Balmorhea
+  - Toyah
+  groundwater_districts:
+  - district_name: Reeves County Groundwater Conservation District
+    district_type: gcd_ch36
+    coverage: countywide
+    live_feed:
+      url: https://reevescountygcd.org/
+      parser_id: null
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://reevescountygcd.org/wp-content/uploads/2024/08/RCGCD-Rules-Sept-1-2024.pdf
+      as_of: '2026-09-04'
+      note: 'District Rules effective 2024-09-01 (59-page image scan, read at Rules 14-15). Rule 15.A.1 exempts
+        from permitting a well producing 20 gallons per minute or less used exclusively for domestic use or for
+        livestock or poultry, and Rule 15.B bars the District from restricting production from such a well; there
+        is NO tract-size condition on the exemption. Rule 14.D spacing: a well of 20 gpm or less is exempt from
+        well-to-well spacing and sits at least 10 feet from the property line (exempt wells drilled after
+        2021-09-01); larger wells step from 100 to 1,200 feet by pumping rate, 50 feet from the line. So the
+        district shapes nothing in a lot-size table. Archived: sources/districts/rcgcd-rules-2024-09-01.pdf,
+        sha256 b573f21bea074a0dd8b0d81cf57b203d64818e88813d24c9f4bc1834e8dd88e9.'
+  special_district_overlays: []
+  platting:
+    regulations_url: null
+    document_title: null
+    last_amended:
+      value: null
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: null
+        as_of: '2026-09-04'
+        note: 'Reeves County''s websites are walled from here (reevescountytx.gov and reevescounty.org answer 403 to
+          every request; co.reeves.tx.us does not resolve), so whether the county adopted chapter 232 subdivision
+          regulations, and what they say, is unread. In the records letter (contacts/ordinance_requests.csv).'
+    groundwater_cert_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        as_of: '2026-09-04'
+        note: SB 2440 / LGC 232.0032 applies statewide; no county text is on file that could carve it out.
+    additional_requirements: []
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: null
+      as_of: '2026-09-04'
+      note: No subdivision regulations reachable; the OSSF side is settled by the TCEQ evaluation below and the
+        district side by its 2024 rules, so only unpublished chapter 232 regulations could still raise a figure.
+  lot_size_rules:
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_agency
+        source_url: https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External
+        as_of: '2026-09-04'
+        note: 'The 30 TAC 285.4(a)(1)(B) statute floor, verified here to be the county''s own figure: TCEQ''s
+          authorized-agent evaluation of the Reeves County OSSF program (Investigation 1691408, conducted
+          2020-11-20 to 2020-11-30, Midland Region, signed 2020-11-30; 90 pages, electronic) records that the
+          county''s On-Site Sewage Facility Order No. 620159, approved by the Executive Director 2000-04-28
+          (authorized agent since that date), "met the minimum rules and laws of the State of Texas and this
+          agency", that "There are no Special Conditions for Reeves County in the order", and that the county
+          exempts tracts of ten acres and above (checklist items 7 and 8, COMPLIANT; lot size and water source
+          are checked before final plat, items 31-32). A more-stringent lot-area minimum would be a Special
+          Condition, so the order carries none and one acre on a private well is the binding figure. The Reeves
+          County GCD adds no tract condition (district node). Archived:
+          sources/reeves/tceq-authorized-agent-evaluation-2020-11-30.pdf, sha256
+          b2a13ccd4567ff2f510e4866e7b234298891dfa0a11aa28d1736dbf68487ee8b.'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 0.5
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_agency
+        source_url: https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External
+        as_of: '2026-09-04'
+        note: Same reading — 285.4(a)(1)(A)'s half acre on public water, with the 2020 TCEQ evaluation confirming
+          the county order adds no Special Condition above it.
+  ossf_order:
+    passed: true
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External
+      as_of: '2026-09-04'
+      note: 'Reeves County OSSF Order No. 620159, approved 2000-04-28, no Special Conditions, ten-acre exemption
+        kept; jurisdiction is the unincorporated county — Pecos, Balmorhea and Toyah hold no interlocal agreement.
+        Read from the 2020 TCEQ agent evaluation; the order text itself is not on the web.'
+  gates: []
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+    - Whether Reeves County adopted chapter 232 subdivision regulations, and if so whether they set a lot minimum
+      (county sites walled; in the records letter)
+    - Whether Order No. 620159 has been amended since the 2020 TCEQ evaluation
+    overlays_resolved:
+    - Reeves County GCD covers the county and exempts domestic wells at 20 gpm with no tract-size condition
+    ready_to_score: true
+    verified_on: '2026-09-04'
+  underwriting_flags:
+  - Reeves is a state-floor county by TCEQ's own evaluation of its program — one acre on a well, half an acre on
+    public water, tracts of ten acres and above exempt from OSSF permitting — and its groundwater district exempts
+    the domestic well outright. Only unpublished subdivision regulations could still move the figures.
 
 research_backlog:
   # 2026-08-26 document pass: former priorities 1-3 CLOSED (Williamson GCD — none,

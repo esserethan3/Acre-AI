@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 142 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 143 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -149,8 +149,9 @@ Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 142 counties) b
 | Zapata County (48505) | 7 | 6 | 1 | 1 |
 | Henderson County (48213) | 10 | 7 | 3 | 3 |
 | Winkler County (48495) | 6 | 4 | 2 | 2 |
+| Reeves County (48389) | 7 | 5 | 2 | 2 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 10, VERIFIED 448.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 12, VERIFIED 453.
 
 ## State rules
 
@@ -1615,3 +1616,17 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 10, VERIFIED 448.
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External) | 2026-09-04 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External) | 2026-09-04 |
 | `ossf_order` |  | VERIFIED | MATERIAL | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External) | 2026-09-04 |
+
+## Reeves County (48389)
+
+7 cited nodes — UNVERIFIED 2, VERIFIED 5
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Reeves County Groundwater Conservation District | VERIFIED | MATERIAL | primary_agency | [https://reevescountygcd.org/wp-content/uploads/2024/08/RCGCD…](https://reevescountygcd.org/wp-content/uploads/2024/08/RCGCD-Rules-Sept-1-2024.pdf) | 2026-09-04 |
+| `platting` |  | UNVERIFIED | MATERIAL | primary_ordinance | No subdivision regulations reachable; the OSSF side is settled by the TCEQ evalu | 2026-09-04 |
+| `platting.last_amended` |  | UNVERIFIED | MATERIAL | primary_ordinance | Reeves County's websites are walled from here (reevescountytx.gov and reevescoun | 2026-09-04 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 / LGC 232.0032 applies statewide; no county text is on file that could c | 2026-09-04 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External) | 2026-09-04 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External) | 2026-09-04 |
+| `ossf_order` |  | VERIFIED | MATERIAL | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External) | 2026-09-04 |

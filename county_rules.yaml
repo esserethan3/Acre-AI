@@ -24536,6 +24536,270 @@ counties:
   - Limited Land Divisions (four lots plus a remainder at one acre each) are the cheap path here — no fees and no
     full plat.
 
+- fips: '48417'
+  name: Shackelford
+  trerc_region: 12
+  primary_aquifers: []   # no major aquifer; no groundwater district (queue: NONE)
+  etj_cities:
+  - Albany
+  - Moran
+  groundwater_districts: []
+  special_district_overlays: []
+  platting:
+    regulations_url: https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf
+    document_title: Shackelford County Subdivision Regulations (2022)
+    last_amended:
+      value: '2022-03-01'
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf
+        as_of: '2026-09-04'
+        note: 'Cover sheet: "Effective as of the __ day of ____, 2022 / Approved and Accepted by Shackelford County
+          Commissioner''s Court on the __ day of March, 2022" — the day figures are handwritten and illegible in the
+          scan, so the month is the best precision on file. The county site (shackelfordcounty.org, reachable
+          2026-09-04 after earlier sessions could not resolve it) serves the file under a 2025 path as the current
+          regulations. 74-page image scan, OCR''d. Archived: sources/shackelford/subdivision-regulations-2022.pdf,
+          sha256 6acc12e3a442491d44d09e7aa2128d6ea6e617949272d1a589268486781cedb4.'
+    groundwater_cert_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        as_of: '2026-09-04'
+        note: SB 2440 / LGC 232.0032 applies statewide; the 2022 regulations carry no county carve-out.
+    additional_requirements:
+    - 'Standard state platting exception adopted: no plat where every lot is more than ten acres and no street or
+      public part is laid out (Chapter 1, "may not require the owner ... if (1) all of the lots of the subdivision
+      are more than 10 acres in area").'
+    - 'A subdivision with lots of five acres or less is presumed residential unless the plat and every deed restrict
+      the land to nonresidential use (Chapter 1(b) and 2.1 Scope of Standards).'
+    - '2.7: no more than two single-family detached dwellings on any lot under one acre, noted on the plat and in
+      every deed.'
+    - 'Flood Plains: the Flood Plain area of each lot is subtracted from the overall lot size to determine the
+      minimum lot size; a county flooding permit is required for any construction in the Flood Plain.'
+    - 'Water supply must be approved before lots are sold; OSSF design and installation must comply with TCEQ rules
+      and be approved by the Commissioners Court or the TCEQ designated representative; areas not suitable for
+      ordinary OSSF systems must be designated on the plat.'
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf
+      as_of: '2026-09-04'
+      note: Retrieved and read in full 2026-09-04 (3,365 OCR lines); the lot-size question is answered by omission
+        plus the two clauses that shape it (2.7 and the Flood Plain netting).
+  lot_size_rules:
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: net_of_floodplain
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf
+        as_of: '2026-09-04'
+        note: 'The 2022 regulations set no lot-area minimum of their own. OSSF lots go to TCEQ ("must comply with
+          TCEQ regulations and state law regarding the density of housing units", 2.7; plat notation that OSSF
+          design and installation comply with TCEQ rules), and Shackelford holds no OSSF authorized-agent
+          designation (TCEQ register: 30 TAC only), so 30 TAC 285.4(a)(1)(B) — one acre on a private well — is the
+          binding figure with no county order that could raise it. The county''s one addition is the measurement:
+          "the Flood Plain area of each lot shall be subtracted from the overall lot size to determine minimum lot
+          size", so the acre is net of the mapped Flood Plain (FIRM), which is the SFHA netting yield_bound already
+          applies. No groundwater district, so no district tract-size rule either.'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: net_of_floodplain
+    min_lot_acres:
+      value: 0.5
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf
+        as_of: '2026-09-04'
+        note: 'Same reading: 285.4(a)(1)(A)''s half acre on public water, net of the Flood Plain per the county''s
+          subtraction clause. 2.7 then caps a sub-acre lot at two detached dwellings, which is a density cap rather
+          than a lot floor and does not move the half-acre figure.'
+  ossf_order:
+    passed: false
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://www.tceq.texas.gov/permitting/ossf
+      as_of: '2026-09-04'
+      note: Shackelford County is not a TCEQ OSSF authorized agent (the research queue prints "30 TAC only" from the
+        register); TCEQ regional staff permit directly under 30 TAC 285, and the 2022 regulations confirm the
+        arrangement by sending every OSSF question to "TCEQ or its authorized agent".
+  gates: []
+  completeness:
+    pct_verified: 85
+    blocking_unverified: []
+    material_unverified:
+    - The handwritten adoption day and month on the 2022 cover sheet (read as March 2022 from the scan)
+    - Whether the Commissioners Court has amended the 2022 text since (the site serves it as current under a 2025
+      path; the 2025 agendas on the site carry no subdivision item)
+    overlays_resolved:
+    - No groundwater district and no major aquifer under any parcel, so no district tract-size rule applies
+    ready_to_score: true
+    verified_on: '2026-09-04'
+  underwriting_flags:
+  - Shackelford is a state-floor county by its own document — one acre on a well, half an acre on public water —
+    and the county adds only the Flood Plain netting and a two-dwelling cap on sub-acre lots. With no OSSF order and
+    no district there is nothing left to raise the figures.
+  - Lots over ten acres with no new road need no plat, and lots of five acres or less are presumed residential and
+    must carry approved water and sewer before sale.
+
+- fips: '48505'
+  name: Zapata
+  trerc_region: 21
+  primary_aquifers: []   # 10,829 of 10,830 parcels lie in no groundwater district; Gulf Coast/Carrizo edges only
+  etj_cities: []   # no incorporated city; Zapata, San Ygnacio, Lopeno and Falcon are unincorporated communities
+  groundwater_districts: []
+  special_district_overlays:
+  - 'Falcon Lake Area zoning jurisdiction under Tex. Loc. Gov''t Code 231.172 (the lake shore from San Ygnacio to
+    Falcon Dam, as drawn on the Zapata Falcon Lake Area Vision Plan land-use map) — the county zones land there and
+    nowhere else; boundary polygon not on file'
+  platting:
+    regulations_url: https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf
+    document_title: Zapata County and Falcon Lake Area Zoning Regulations (effective 2010-01-01, amended 2011-06-13)
+    last_amended:
+      value: '2011-06-13'
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf
+        as_of: '2026-09-04'
+        note: 'Section 004: "originally adopted and become effective on January 1, 2010"; the copy on the county
+          site is the County Clerk''s recorded instrument 2011-00162332 (recorded 2011-06-23) carrying the
+          2011-06-13 Commissioners Court order that created the Farmers and Ranchers Market District inside Zone
+          T3A. 62-page image scan, OCR''d. These are ZONING regulations for the Falcon Lake Area only; the Zapata
+          Subdivision Regulations and the Zapata Sewage Facility Order that Section 101.A names are NOT on the
+          county site and remain unread. Archived: sources/zapata/falcon-lake-area-zoning-regulations.pdf, sha256
+          93a90c8abd2b44493ccc987ca9880d832a766b34a911bfb69ce01b8dddcaae4b.'
+    groundwater_cert_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        as_of: '2026-09-04'
+        note: SB 2440 / LGC 232.0032 applies statewide.
+    additional_requirements:
+    - 'Zapata is a border county: Chapter 232 Subchapter B and the Water Code 16.343 Model Subdivision Rules apply
+      to residential subdivisions, so lots must have an approved water and wastewater arrangement before sale.'
+    - 'Inside the Falcon Lake Area the zoning districts carry residential density caps of their own — Zone T3A
+      Sub-Urban/Agricultural: not more than one residence per 20-acre tract in the recorded text (the 2011 order
+      quotes the same clause as "per 10 acre tract"); Zone T2/T3 rural districts likewise one residence per 20 acres
+      — and Section 022 assigns a lot of two acres or less to the district holding its larger part.'
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf
+      as_of: '2026-09-04'
+      note: Retrieved and read in full 2026-09-04 (3,656 OCR lines). Countywide subdivision regulations and the
+        county OSSF order are still to be obtained from the county (contacts/ordinance_requests.csv).
+  lot_size_rules:
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf
+        as_of: '2026-09-04'
+        note: 'COUNTYWIDE the figure is the 30 TAC 285.4(a)(1)(B) statute floor, which is verified as a statute; what
+          is unverified is whether the county raises it, because the Zapata Subdivision
+          Regulations and the Zapata Sewage Facility Order (both named in Section 101.A of the zoning regulations)
+          are unread — the county is a TCEQ authorized agent with its own order, so this row can still move.
+          INSIDE THE FALCON LAKE AREA it is ten acres: Section 101.E, "The minimum lot size for lots utilizing
+          non-public water systems and onsite sewage disposal systems, shall be no less than ten (2O) acres in
+          area." The recorded page itself reads "ten (2O)" — the words say ten and the figure says twenty, and the
+          district texts (one residence per 20-acre tract in T3A and the rural zones) make twenty the number the
+          drafters had in mind; words control figures under ordinary construction, so ten is the floor and twenty
+          is the exposure. The gate ZAPATA_FALCON_LAKE_WELL_LOT carries it because the area boundary is not on
+          file.'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 0.5
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf
+        as_of: '2026-09-04'
+        note: 'Section 101.D: "The minimum lot size for lots with approved public water systems but no approved
+          organized off-site waste water facilities shall be no less one half (1/2) acre in area" — the same half
+          acre as 285.4(a)(1)(A), so the figure holds inside and outside the Falcon Lake Area unless the unread
+          county OSSF order raises it.'
+  ossf_order:
+    passed: null
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: null
+      as_of: '2026-09-04'
+      note: The TCEQ register lists Zapata County as an authorized agent under its own order (the queue prints "own
+        order"); the zoning regulations call it the Zapata Sewage Facility Order. Not on the county site; requested
+        through the ordinance records letter (contacts/ordinance_requests.csv).
+  gates:
+  - gate_id: ZAPATA_FALCON_LAKE_WELL_LOT
+    description: Inside the Falcon Lake Area zoning jurisdiction a lot on a private well and septic must be at least
+      ten acres (Section 101.E, written "ten (2O)"), and the rural zoning districts cap density at one residence per
+      twenty acres; the area boundary is not on file, so every well-strategy parcel under ten acres is flagged for
+      a boundary check.
+    evaluation:
+      expression: parcel.water_strategy IN ('individual_well','centralized_groundwater') AND parcel.acres < 10
+    on_fail:
+      action: FLAG_ONLY
+      reason_code: FALCON_LAKE_ZONING_10AC
+      curable: false
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf
+      as_of: '2026-09-04'
+      note: Sections 003 (jurisdiction), 101.D-E (minimum lot size) and the Article VI district texts. The lake
+        shore is where Zapata's residential demand and most of its leads sit, so the flag is expected to fire on
+        the leads that matter and to be moot on the eastern ranchland.
+  completeness:
+    pct_verified: 55
+    blocking_unverified: []
+    material_unverified:
+    - The Zapata Subdivision Regulations and the Zapata Sewage Facility Order (countywide well and septic lot
+      floors above the statute; named in Section 101.A, not published) — the Colorado shape, requested by letter
+    - Falcon Lake Area boundary polygon (LGC 231.172 as amended; the Vision Plan land-use map)
+    - Whether the zoning text has been amended since the 2011 recording (the county site serves the 2011 instrument
+      as current)
+    overlays_resolved: []
+    ready_to_score: true
+    verified_on: '2026-09-04'
+  underwriting_flags:
+  - On the lake the county zones, and the zoning says ten acres on a well (arguably twenty) and half an acre on
+    public water; away from the lake the county's unread subdivision regulations and OSSF order govern and the
+    statute floor is the by-right assumption until they are read.
+  - Zapata is a border county under the Model Subdivision Rules, so every residential lot needs an approved water
+    supply and wastewater arrangement before it can be sold; a well-and-septic layout inside the Falcon Lake Area is
+    a ten-acre product.
+
 research_backlog:
   # 2026-08-26 document pass: former priorities 1-3 CLOSED (Williamson GCD — none,
   # confirmed + PGMA ruled out; Comal — Order 565 adopted 6/11/2026, 5.01 confirmed

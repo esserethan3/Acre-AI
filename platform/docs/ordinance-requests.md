@@ -2,6 +2,8 @@
 
 Generated 2026-09-04 by `platform/bulk/ordinance_requests.py --md` from the research ledger: every blocked county holding 100+ value leads (14,035 leads together). Each gets one Public Information Act request for its OSSF order and its chapter 232 subdivision regulations, with the county's own question in the letter. The address column is what the ledger already knew; the rest come from the county's site (the County Clerk's records address or the County Judge's office) into `contacts/ordinance_requests.csv`, then `--draft` and `--send`.
 
+**The one-office route.** Every county below runs its own OSSF program as a TCEQ authorized agent, and TCEQ Records Online (records.tceq.texas.gov, record series *OCE / On-Site Sewage Facilities County General*) lists a paper pocket for each — Compliance and Correspondence volumes held at the Central File Room in Austin, none of it electronic, so nothing downloads from here. One Public Information Act request to TCEQ for the approved orders of all these counties reaches the same documents through a single office; `--tceq` writes that letter (`contacts/outbox/TCEQ_central_file_room.eml`) naming every county in this set. It does not replace the county letters for the chapter 232 subdivision regulations, which TCEQ does not hold.
+
 | # | county | leads | write to | email on file | phone | the question the records must answer |
 |--:|---|--:|---|---|---|---|
 | 1 | Brazoria | 1,294 | Brazoria County Clerk (records) and the County Judge's office | — | 979-864-1265; 979-864-1600 | Does the county's OSSF order or its ch. 232 subdivision regulations set a minimum lot area for lots on septic — above 30 TAC 285.4's acre on a well and half-acre on public water — and is it measured gross or net? |

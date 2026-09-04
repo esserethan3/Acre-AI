@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-03 from `county_rules.yaml` (spec 0.3.0-alpha, 136 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 138 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -143,8 +143,10 @@ Generated 2026-09-03 from `county_rules.yaml` (spec 0.3.0-alpha, 136 counties) b
 | Haskell County (48207) | 2 | 2 | 0 | 0 |
 | Runnels County (48399) | 2 | 2 | 0 | 0 |
 | McCulloch County (48307) | 2 | 2 | 0 | 0 |
+| Kerr County (48265) | 8 | 8 | 0 | 0 |
+| Colorado County (48089) | 7 | 6 | 1 | 1 |
 
-Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 5, VERIFIED 409.
+Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 6, VERIFIED 423.
 
 ## State rules
 
@@ -1521,3 +1523,32 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 5, VERIFIED 409.
 |---|---|---|---|---|---|---|
 | `lot_size_rules[0].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.mcculloch.tx.us/upload/page/0670/docs/Subdivi…](https://www.co.mcculloch.tx.us/upload/page/0670/docs/Subdivision%20Regulations/Subdivision%20Regulations%20B.pdf) | 2026-09-02 |
 | `lot_size_rules[1].min_lot_acres` | 3.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.mcculloch.tx.us/upload/page/0670/docs/Subdivi…](https://www.co.mcculloch.tx.us/upload/page/0670/docs/Subdivision%20Regulations/Subdivision%20Regulations%20B.pdf) | 2026-09-02 |
+
+## Kerr County (48265)
+
+8 cited nodes — VERIFIED 8
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Headwaters Groundwater Conservation District | VERIFIED | MATERIAL | primary_agency | [https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea9…](https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf) | 2026-09-04 |
+| `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [http://legacy.co.kerr.tx.us/engineer/docs/2023-02-13_Subdivi…](http://legacy.co.kerr.tx.us/engineer/docs/2023-02-13_Subdivision_Regulations_2022-11-28.pdf) | 2026-09-04 |
+| `platting.last_amended` | 2023-02-13 | VERIFIED | MATERIAL | primary_ordinance | [http://legacy.co.kerr.tx.us/engineer/docs/2023-02-13Kerr_Cou…](http://legacy.co.kerr.tx.us/engineer/docs/2023-02-13Kerr_County_Subdivision_Regulations_Addendum_No_1_2_3_Court_Order_39815.pdf) | 2026-09-04 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | primary_ordinance | [http://legacy.co.kerr.tx.us/engineer/docs/2023-02-13_Subdivi…](http://legacy.co.kerr.tx.us/engineer/docs/2023-02-13_Subdivision_Regulations_2022-11-28.pdf) | 2026-09-04 |
+| `lot_size_rules[0].min_lot_acres` | 10.0 | VERIFIED | BLOCKING | primary_agency | [https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea9…](https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf) | 2026-09-04 |
+| `lot_size_rules[1].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea9…](https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf) | 2026-09-04 |
+| `ossf_order` |  | VERIFIED | MATERIAL | primary_ordinance | [http://legacy.co.kerr.tx.us/envhealth/docs/2026-08-17--Appro…](http://legacy.co.kerr.tx.us/envhealth/docs/2026-08-17--ApprovedKerrCountyOSSFOrder.pdf) | 2026-09-04 |
+| `gates[0]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea9…](https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf) | 2026-09-04 |
+
+## Colorado County (48089)
+
+7 cited nodes — UNVERIFIED 1, VERIFIED 6
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Colorado County Groundwater Conservation District | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/groundwater/conservation_district…](https://www.twdb.texas.gov/groundwater/conservation_districts/) | 2026-09-04 |
+| `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
+| `platting.last_amended` | 2006-06-26 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 / LGC 232.0032 applies statewide; no county carve-out in the 2006 regula | 2026-09-04 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
+| `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | The county OSSF order is named by the subdivision regulations and by the TCEQ au | 2026-09-04 |

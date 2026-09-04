@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 140 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 141 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -147,8 +147,9 @@ Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 140 counties) b
 | Colorado County (48089) | 7 | 6 | 1 | 1 |
 | Shackelford County (48417) | 6 | 6 | 0 | 0 |
 | Zapata County (48505) | 7 | 6 | 1 | 1 |
+| Henderson County (48213) | 10 | 7 | 3 | 3 |
 
-Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 437.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 8, VERIFIED 444.
 
 ## State rules
 
@@ -1583,3 +1584,20 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 7, VERIFIED 437.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances…](https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf) | 2026-09-04 |
 | `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | The TCEQ register lists Zapata County as an authorized agent under its own order | 2026-09-04 |
 | `gates[0]` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances…](https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf) | 2026-09-04 |
+
+## Henderson County (48213)
+
+10 cited nodes — IN_FLUX 2, UNVERIFIED 1, VERIFIED 7
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Neches and Trinity Valleys Groundwater Conservation District | IN_FLUX | MATERIAL | primary_agency | [https://ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL…](https://ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf) | 2026-09-04 |
+| `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
+| `platting.last_amended` | 2024-01-01 | VERIFIED | MATERIAL | primary_ordinance | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | primary_ordinance | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | statute | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | statute | [https://www.henderson-county.com/DocumentCenter/View/579/Sub…](https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF) | 2026-09-04 |
+| `lot_size_rules[2].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pd…](https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf) | 2026-09-04 |
+| `lot_size_rules[3].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pd…](https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf) | 2026-09-04 |
+| `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | Henderson County's TCEQ-approved OSSF order (the register's "own order") is not | 2026-09-04 |
+| `gates[0]` |  | IN_FLUX | MATERIAL | primary_agency | [https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.p…](https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.pdf) | 2026-09-04 |

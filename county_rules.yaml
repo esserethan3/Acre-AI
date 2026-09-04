@@ -6023,18 +6023,20 @@ counties:
         here is the worst of the seven. The popup says so on every Kaufman lead;
         no percentage is invented.
       - >
-        A SECOND AUTHORIZED AGENT OVERLAPS THIS COUNTY. TCEQ's register lists
-        Kaufman County as authorized agent for the unincorporated county, and
-        separately the TARRANT REGIONAL WATER DISTRICT as authorized agent
-        "w/in 2000 ft of: Cedar Creek Reservoir Flood Pool (Henderson,
-        Kaufman)". Lakefront parcels in that band are permitted by TRWD under
-        TRWD's order, not the county's, and TRWD's OSSF order text was not
-        reachable from trwd.com (search returns nothing, /permits/ and
-        /septic-systems/ both 404). Recorded in the blocked ledger.
-
-        Whether TRWD's minimum is above 2.0 useable acres is unknown. Cedar
-        Creek's Kaufman shoreline is a meaningful share of this county's
-        waterfront inventory, so this is the one gap here worth a phone call.
+        A SECOND AUTHORIZED AGENT OVERLAPS THIS COUNTY, AND ITS ORDER IS READ.
+        TCEQ's register lists Kaufman County as authorized agent for the
+        unincorporated county and the TARRANT REGIONAL WATER DISTRICT "w/in 2000
+        ft of: Cedar Creek Reservoir Flood Pool (Henderson, Kaufman)". TRWD's
+        Waste Control Order for Cedar Creek (adopted 2010-12-21, TCEQ 2011-04-08)
+        was retrieved from trwd.com on 2026-09-02 and re-confirmed 2026-09-04:
+        Section 9(D) requires 1.0 acre on public water and 2.0 acres on private
+        wells for tracts platted after the order, every OSSF in the band is
+        District-permitted regardless of tract size, and new surface-irrigation
+        systems are prohibited. The band is drawn in data/overlays/lake_bands.geojson
+        (TRWD_CEDAR_CREEK). TRWD's 2.0 equals the county's 2.0 useable acres in
+        number and is gross rather than useable, so inside the band the county
+        figure is the tighter one; what remains open is only the permit routing
+        (TRWD, not the county) for a lakefront lot.
       - >
         Sec. 9.04 is the subdivision regulations' restatement of the county's
         OSSF order; the ORDER ITSELF was not read. The county's document center
@@ -6415,8 +6417,10 @@ counties:
         District listed separately for the 2,000 ft band around it. That is
         worth recording twice over: it confirms the same TRWD split found at
         Kaufman's Cedar Creek shoreline, where the county's row was silent and
-        only TRWD's own row revealed it. TRWD's OSSF order text remains
-        unreachable — see the Kaufman-TRWD entry in the blocked ledger.
+        only TRWD's own row revealed it. TRWD's Richland-Chambers order was
+        read 2026-09-02 (2.0 acres on wells, 1.0 on public water inside the
+        band) and is the lake_band row above; the Kaufman-TRWD ledger entry is
+        resolved.
     ready_to_score: true
     verified_on: "2026-08-30"
 
@@ -24872,6 +24876,244 @@ counties:
   - Zapata is a border county under the Model Subdivision Rules, so every residential lot needs an approved water
     supply and wastewater arrangement before it can be sold; a well-and-septic layout inside the Falcon Lake Area is
     a ten-acre product.
+
+- fips: '48213'
+  name: Henderson
+  trerc_region: 18
+  primary_aquifers:
+  - Carrizo-Wilcox
+  - Queen City (minor)
+  - Sparta (minor)
+  etj_cities:
+  - Athens
+  - Malakoff
+  - Gun Barrel City
+  - Mabank
+  - Tool
+  - Seven Points
+  - Trinidad
+  - Eustace
+  - Brownsboro
+  - Chandler
+  - Murchison
+  - Payne Springs
+  - Star Harbor
+  - Enchanted Oaks
+  - Caney City
+  - Log Cabin
+  - Berryville
+  - Coffee City
+  - Moore Station
+  - Poynor
+  groundwater_districts:
+  - district_name: Neches and Trinity Valleys Groundwater Conservation District
+    district_type: gcd_ch36
+    coverage: countywide
+    live_feed:
+      url: https://ntvgcd.org/rules-and-documents
+      parser_id: null
+    provenance:
+      status: IN_FLUX
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf
+      as_of: '2026-09-04'
+      ttl_days: 45
+      note: >
+        District Rules amended 2024-07-18 (24 pp, read in full): an exempt well is a domestic or agricultural
+        well incapable of more than 36,000 gallons a day, with NO tract-size condition (Rule 1.1(l)); a well
+        supplying a platted subdivision is never exempt; non-exempt wells sit 50 ft from property lines and the
+        Board may limit wells per tract (Rule 7). Rule 7(a)(3) carries the VOLUNTARY-SUBDIVISION clause found at
+        Uvalde County UWCD: a tract cut after the spacing rule that needs a spacing exception before a well can
+        be drilled is a voluntary subdivision and "not entitled to a permit to prevent confiscation".
+
+        IN FLUX ON TWO COUNTS. (1) Resolution and Order 2026-001 declares a TEMPORARY MORATORIUM on accepting new
+        NON-EXEMPT drilling, operating and transport permit applications through 2026-10-01 or until amended
+        rules are adopted, whichever is later; exempt-well registrations continue. A subdivision on a community
+        well (centralized groundwater) cannot get its permit until the moratorium lifts. (2) The PROPOSED 2026
+        rules (97 pp, June 2026 stakeholder draft) rewrite the exemption as sec. 5.401(a)(1): domestic wells up to
+        25,000 gpd are exempt only "on a tract of land equal to or greater than 10 acres", or wells exempt before
+        adoption, or a domestic well capped at 1,500 gpd that meets spacing where no public water supply is
+        available. If adopted as drafted, a new lot under ten acres on its own well needs a permit — the Lost
+        Pines and Clearwater shape arriving in East Texas. Not adopted as of 2026-09-04; re-read after the
+        hearing. Archived: sources/districts/ntvgcd-rules-2024-07-18.pdf, ntvgcd-moratorium-2026-001.pdf,
+        ntvgcd-proposed-amendments-2026-06.pdf.
+  special_district_overlays:
+  - TRWD 2,000 ft band around the Cedar Creek Reservoir Flood Pool (data/overlays/lake_bands.geojson,
+    TRWD_CEDAR_CREEK) — Tarrant Regional Water District is the OSSF authorized agent there, not the county
+  - Upper Neches River Municipal Water Authority Lake Palestine Water Quality Zone (525 ft of the 355 msl take
+    line; UNRMWA_LAKE_PALESTINE band) — UNRMWA is the OSSF authorized agent; order unread
+  platting:
+    regulations_url: https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF
+    document_title: Henderson County Subdivision Regulations (2024)
+    last_amended:
+      value: '2024-01-01'
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF
+        as_of: '2026-09-04'
+        note: 'Every page header reads "Henderson County Subdivision Regulations (2024)"; the adoption order on
+          page 3 is a blank-day form ("this ______ day of _____________, 2024"), so the year is the precision on
+          file. The county moved to a CivicPlus site: the old showpublisheddocument/8696 URL (a 2018-era "Rules
+          and Regulations for New Subdivisions") now 404s and the Development / Floodplain Administration page
+          links this 82-page text as current (2026-09-04). Archived: sources/henderson/subdivision-regulations-2024.pdf
+          sha256 76475bfa7377e4d39f4850a522db454350334a5116c708caf7fee2b818ca10ac; the Flood Damage Prevention
+          Ordinance (18-page scan) alongside it.'
+    groundwater_cert_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF
+        as_of: '2026-09-04'
+        note: 2.6(b) requires a developer statement that a well-and-OSSF subdivision complies with TCEQ density
+          limits; SB 2440 / LGC 232.0032 applies statewide.
+    additional_requirements:
+    - 'Two development tiers (1.4): a second-tier development is four lots or fewer, each fronting an existing
+      publicly maintained road, no internal streets and no drainage issue or FEMA floodplain on the property —
+      it files a plat, a water-and-sewage note, setback and easement certificates, culvert (15 in) and topographic
+      survey, and, if on OSSF, a certificate from the County OSSF Inspector that the plans meet TCEQ rules
+      "including housing density requirements" (1.4(d)(7)). Everything else is first tier.'
+    - 'Standard ten-acre exemption adopted (1.3(d), LGC 232.0015(f)); veterans'', public, floodplain, future-
+      development and partition exemptions restated (1.3(e)-(i)).'
+    - '2.1: a subdivision whose water and sewer do not meet Chapter 2 is prohibited; 2.3(a): an OSSF plat carries
+      a TCEQ-compliance notation; 2.6: density on OSSF and wells is TCEQ''s.'
+    - 'Recreational parks: 14 RV spaces per acre; tiny homes defined as under 400 sq ft (3.x).'
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF
+      as_of: '2026-09-04'
+      note: Retrieved and read in full 2026-09-04 (82 pp, 3,569 text lines). No lot-area minimum anywhere in the
+        text; lot size is TCEQ density (30 TAC 285.4) plus whatever the county OSSF order adds.
+  lot_size_rules:
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF
+        as_of: '2026-09-04'
+        note: 'The 2024 regulations set no lot area of their own and send density to TCEQ (2.6), so 30 TAC
+          285.4(a)(1)(B)''s one acre on a private well is the countywide figure. Henderson is a TCEQ authorized
+          agent under its own order (the register''s "own order"; the regulations name a County OSSF Inspector),
+          and that order is unread — the Colorado shape: verified as the statute, open as to whether the county
+          raises it. NTVGCD sets no tract minimum today; its proposed 2026 rules would (ten acres for the
+          exemption) and are carried IN_FLUX on the district node.'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 0.5
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF
+        as_of: '2026-09-04'
+        note: Same reading; 285.4(a)(1)(A)'s half acre on public water unless the unread county OSSF order raises
+          it.
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: gross
+    lake_band: TRWD_CEDAR_CREEK
+    min_lot_acres:
+      value: 2.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_agency
+        source_url: https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf
+        as_of: '2026-09-04'
+        note: 'INSIDE THE TARRANT REGIONAL WATER DISTRICT BAND ONLY — 2,000 ft around the Cedar Creek Reservoir
+          Flood Pool outside incorporated cities, where TRWD is the OSSF authorized agent (TCEQ register:
+          "Henderson, Kaufman"). Waste Control Order adopted 2010-12-21, TCEQ 2011-04-08, Section 10(D): tracts
+          "subdivided and/or platted ... after the effective date of this Order must contain 1.0 acre if the
+          property is to be served by a public water supply and must contain 2.0 acres if the property is to be
+          served [by] private water wells"; every OSSF in the band is District-permitted regardless of tract
+          size; new surface-irrigation systems prohibited; professional design required. Double the countywide
+          acre. Cedar Creek''s eastern shore — Gun Barrel City, Tool, Seven Points, Payne Springs, Star Harbor,
+          Enchanted Oaks, Caney City — is the county''s lake-lot inventory, so this row will bind often. Archived:
+          sources/districts/trwd-waste-control-orders-adopted-2010-12-21-tceq-2011-04-08/trwd-waste-control-order-cedar-creek-2011.pdf.'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: gross
+    lake_band: TRWD_CEDAR_CREEK
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_agency
+        source_url: https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf
+        as_of: '2026-09-04'
+        note: TRWD Cedar Creek order Section 10(D), the public-water half of the same clause — double the
+          statewide half acre inside the band.
+  ossf_order:
+    passed: null
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: null
+      as_of: '2026-09-04'
+      note: Henderson County's TCEQ-approved OSSF order (the register's "own order") is not on the CivicPlus site's
+        Development page or DocumentCenter; requested through the ordinance records letter
+        (contacts/ordinance_requests.csv). The UNRMWA Lake Palestine order is likewise unread.
+  gates:
+  - gate_id: NTVGCD_NONEXEMPT_MORATORIUM
+    description: Neches and Trinity Valleys GCD is not accepting new non-exempt drilling, operating or transport
+      permit applications through 2026-10-01 or until its amended rules are adopted, whichever is later
+      (Resolution and Order 2026-001); a subdivision supplied by a community well cannot be permitted until it
+      lifts. Individual domestic wells stay exempt and unaffected.
+    evaluation:
+      expression: parcel.water_strategy == 'centralized_groundwater'
+    on_fail:
+      action: FLAG_ONLY
+      reason_code: GCD_PERMIT_MORATORIUM
+      curable: true
+    provenance:
+      status: IN_FLUX
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.pdf
+      as_of: '2026-09-04'
+      ttl_days: 45
+      note: Two-page signed order; re-read after 2026-10-01. Archived sources/districts/ntvgcd-moratorium-2026-001.pdf.
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+    - Henderson County OSSF order (authorized agent; could raise both countywide rows)
+    - UNRMWA Lake Palestine Water Quality Zone OSSF order (525 ft band on the county's eastern shore)
+    - NTVGCD proposed 2026 rules (ten-acre exemption threshold) — hearing pending; moratorium through at least
+      2026-10-01
+    overlays_resolved:
+    - TRWD Cedar Creek band drawn from TWDB's normal-pool outline buffered 2,000 ft (lake_bands.geojson); the
+      legal band runs from the flood pool, so the drawn band errs toward leaving a lakefront lot on the
+      countywide figure
+    ready_to_score: true
+    verified_on: '2026-09-04'
+  underwriting_flags:
+  - Countywide Henderson is a state-floor county by its 2024 regulations; the lake is where the numbers change
+    — two acres on a well and one on public water within 2,000 ft of Cedar Creek under TRWD, and an unread
+    UNRMWA order at Lake Palestine.
+  - The groundwater district is mid-rewrite. Today a domestic well needs no permit at any lot size; the June 2026
+    draft would make ten acres the exemption line, and the district has frozen non-exempt permits meanwhile.
+    Anything on a community well waits; anything on individual wells under ten acres should be underwritten
+    on the assumption the draft passes.
 
 research_backlog:
   # 2026-08-26 document pass: former priorities 1-3 CLOSED (Williamson GCD — none,

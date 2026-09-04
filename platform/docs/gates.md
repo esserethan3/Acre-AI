@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 141 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 142 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -148,8 +148,9 @@ Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 141 counties) b
 | Shackelford County (48417) | 6 | 6 | 0 | 0 |
 | Zapata County (48505) | 7 | 6 | 1 | 1 |
 | Henderson County (48213) | 10 | 7 | 3 | 3 |
+| Winkler County (48495) | 6 | 4 | 2 | 2 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 8, VERIFIED 444.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 10, VERIFIED 448.
 
 ## State rules
 
@@ -1601,3 +1602,16 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 8, VERIFIED 444.
 | `lot_size_rules[3].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pd…](https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf) | 2026-09-04 |
 | `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | Henderson County's TCEQ-approved OSSF order (the register's "own order") is not | 2026-09-04 |
 | `gates[0]` |  | IN_FLUX | MATERIAL | primary_agency | [https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.p…](https://ntvgcd.org/documents/1966/Temp_Moratorium_2026-001.pdf) | 2026-09-04 |
+
+## Winkler County (48495)
+
+6 cited nodes — UNVERIFIED 2, VERIFIED 4
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `platting` |  | UNVERIFIED | MATERIAL | primary_ordinance | No subdivision regulations reachable; the OSSF side is settled by the TCEQ audit | 2026-09-04 |
+| `platting.last_amended` |  | UNVERIFIED | MATERIAL | primary_ordinance | Winkler County publishes no chapter 232 subdivision regulations: co.winkler.tx.u | 2026-09-04 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 / LGC 232.0032 applies statewide; no county text is on file that could c | 2026-09-04 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External) | 2026-09-04 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External) | 2026-09-04 |
+| `ossf_order` |  | VERIFIED | MATERIAL | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External) | 2026-09-04 |

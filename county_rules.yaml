@@ -25115,6 +25115,117 @@ counties:
     Anything on a community well waits; anything on individual wells under ten acres should be underwritten
     on the assumption the draft passes.
 
+- fips: '48495'
+  name: Winkler
+  trerc_region: 12
+  primary_aquifers: ["Pecos Valley", "Dockum"]   # no groundwater district (queue: NONE)
+  etj_cities:
+  - Kermit
+  - Wink
+  groundwater_districts: []
+  special_district_overlays: []
+  platting:
+    regulations_url: null
+    document_title: null
+    last_amended:
+      value: null
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: null
+        as_of: '2026-09-04'
+        note: 'Winkler County publishes no chapter 232 subdivision regulations: co.winkler.tx.us (CivicPlus) has no
+          development, environmental or permits page, and its site search returns nothing for "subdivision" or
+          "septic" beyond election notices. Whether the Commissioners Court ever adopted regulations is the open
+          question; it is in the records letter (contacts/ordinance_requests.csv).'
+    groundwater_cert_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        as_of: '2026-09-04'
+        note: SB 2440 / LGC 232.0032 applies statewide; no county text is on file that could carve it out.
+    additional_requirements: []
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: null
+      as_of: '2026-09-04'
+      note: No subdivision regulations reachable; the OSSF side is settled by the TCEQ audit below, so the only way a
+        county figure could still rise is through unpublished chapter 232 regulations.
+  lot_size_rules:
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_agency
+        source_url: https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External
+        as_of: '2026-09-04'
+        note: 'The 30 TAC 285.4(a)(1)(B) statute floor, and here it is verified to be the county''s own figure as
+          well: TCEQ''s authorized-agent compliance investigation of the Winkler County OSSF program (Investigation
+          1672183, conducted 2020-08-25, Midland Region, report signed 2020-08-31) records that the county''s
+          On-Site Sewage Facility Order No. 620327 (authorized by the Executive Director 2008-10-24; authorized
+          agent since 1998-12-11) "was reviewed, and met the minimum rules and laws of the State of Texas", that
+          "There are no Special Conditions for Winkler County in the order", and that the county exempts tracts of
+          ten acres and above (checklist items 7 and 8, COMPLIANT). A more-stringent lot-area minimum would be a
+          Special Condition, so the order carries none and one acre on a private well is the binding figure.
+          Archived: sources/winkler/tceq-authorized-agent-investigation-2020-08-25.pdf, sha256
+          b88374c2fe6ee0f4a34c414f15f5613cb5d92534d65712d9e1fa3a1172818116. The audit is the most recent
+          electronic item in TCEQ Records Online for the county (record series OCE / On-Site Sewage Facilities
+          County General); an amendment after 2020 would show there or in the county''s answer to the records
+          letter.'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 0.5
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_agency
+        source_url: https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External
+        as_of: '2026-09-04'
+        note: Same reading — 285.4(a)(1)(A)'s half acre on public water, with the 2020 TCEQ audit confirming the
+          county order adds no Special Condition above it.
+  ossf_order:
+    passed: true
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External
+      as_of: '2026-09-04'
+      note: 'Winkler County OSSF Order No. 620327, authorized 2008-10-24 (amended and updated that date), no Special
+        Conditions, ten-acre exemption kept; jurisdiction is the unincorporated county — Kermit and Wink hold no
+        interlocal agreement, so lots inside those cities permit through TCEQ or the city. Read from the 2020
+        TCEQ compliance investigation; the order text itself is not on the web.'
+  gates: []
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+    - Whether Winkler County ever adopted chapter 232 subdivision regulations, and if so whether they set a lot
+      minimum (nothing published; in the records letter)
+    - Whether Order No. 620327 has been amended since the 2020 TCEQ audit
+    overlays_resolved:
+    - No groundwater district over any parcel, so no district tract-size rule applies
+    ready_to_score: true
+    verified_on: '2026-09-04'
+  underwriting_flags:
+  - Winkler is a state-floor county by TCEQ's own audit of its program — one acre on a well, half an acre on public
+    water, tracts of ten acres and above exempt from OSSF permitting — with no Special Condition in the order and
+    no district to raise the figures. Only unpublished subdivision regulations could still move them.
+
+
 research_backlog:
   # 2026-08-26 document pass: former priorities 1-3 CLOSED (Williamson GCD — none,
   # confirmed + PGMA ruled out; Comal — Order 565 adopted 6/11/2026, 5.01 confirmed

@@ -78,6 +78,8 @@ def blocked_rows():
     d = json.load(open(BLOCKED, encoding="utf-8"))
     rows = []
     for name, e in d.items():
+        if e.get("resolved"):
+            continue                    # settled from here since; the note says how
         rts = routes(e)
         who, q = split_next(e.get("next"), rts == ["Call"])
         text = " ".join(str(e.get(k) or "") for k in ("why", "next", "secondary"))

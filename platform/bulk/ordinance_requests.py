@@ -13,6 +13,16 @@ it from your mailbox.
     python3 platform/bulk/ordinance_requests.py --draft                # one .eml per county into contacts/outbox/ — read them first
     python3 platform/bulk/ordinance_requests.py --send                 # send every row with an address, once; contacts/ordinance_sent.json remembers
     python3 platform/bulk/ordinance_requests.py --send --county Kerr   # just one
+    python3 platform/bulk/ordinance_requests.py --tceq                 # ONE request to TCEQ's Central File Room for every county's OSSF order at once
+
+The TCEQ route: every county that runs its own OSSF program is a TCEQ
+"authorized agent", and TCEQ Records Online (records.tceq.texas.gov, record
+series "OCE / On-Site Sewage Facilities County General") lists a paper pocket
+per county — Compliance and Correspondence, held at the Central File Room in
+Austin, none of it electronic. One Public Information Act request to TCEQ for
+the approved orders of all the blocked counties therefore reaches the same
+documents through a single office; --tceq writes that letter (contacts/outbox/
+TCEQ_central_file_room.eml) with every county in the set named in it.
 
 Which counties: by default every blocked county that holds value leads
 (--min-leads 100 by default: the forty-one holding a hundred or more); --min-leads 1 widens to every county with a lead;
@@ -48,6 +58,26 @@ EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.\w+")
 COLS = ["county", "leads", "office", "email", "phone", "question", "status"]
 
 SUBJECT = "Public information request - {county} County subdivision and OSSF lot-size rules"
+
+TCEQ_TO = "records@tceq.texas.gov"   # TCEQ Central File Room / public information requests (Office of the Chief Clerk)
+TCEQ_SUBJECT = "Public information request - approved county OSSF orders ({n} counties)"
+TCEQ_BODY = """\
+To the TCEQ Central File Room / Public Information Coordinator,
+
+Under the Texas Public Information Act (Government Code chapter 552), I request copies of the following records held by the Commission's On-Site Sewage Facility program:
+
+1. The current On-Site Sewage Facility (OSSF) order of each county listed below, as approved by the Executive Director under 30 TAC chapter 285 for that county as an authorized agent, together with any approved amendment that sets a minimum lot area or a lot-size table for lots served by an on-site system.
+2. Where a county's approved order simply adopts 30 TAC chapter 285 without a lot-area minimum above 30 TAC 285.4 (one acre on a private well, half an acre on public water), a statement to that effect is enough for that county.
+
+Counties ({n}):
+{counties}
+
+TCEQ Records Online lists a paper pocket for each of these counties in record series "OCE / On-Site Sewage Facilities County General"; if the approved orders are filed elsewhere in the program's records, please treat this as a request for wherever they are kept. Electronic copies by reply email are preferred; if any charge applies above the statutory no-charge threshold, please send an itemized estimate before proceeding.
+
+Thank you,
+{name}
+{from_addr}
+"""
 
 BODY = """\
 {office_greeting}
@@ -169,6 +199,22 @@ def message(row: dict, name: str, from_addr: str, cc: str | None) -> EmailMessag
     return m
 
 
+def tceq_message(data: list[dict], name: str, from_addr: str, cc: str | None) -> EmailMessage:
+    """The single TCEQ letter: one request for every county's approved OSSF order. Pure; unit-tested."""
+    m = EmailMessage()
+    m["Subject"] = TCEQ_SUBJECT.format(n=len(data))
+    m["From"] = f"{name} <{from_addr}>" if name else from_addr
+    m["To"] = TCEQ_TO
+    if cc:
+        m["Cc"] = cc
+    m["Reply-To"] = from_addr
+    m["Date"] = formatdate(localtime=True)
+    m["Message-ID"] = make_msgid(domain=from_addr.split("@")[-1])
+    counties = "\n".join(f"  - {r['county']} County" for r in sorted(data, key=lambda r: r["county"]))
+    m.set_content(TCEQ_BODY.format(n=len(data), counties=counties, name=name or from_addr, from_addr=from_addr))
+    return m
+
+
 def load_sent() -> dict:
     try:
         with open(SENT_PATH, encoding="utf-8") as fh:
@@ -189,9 +235,10 @@ def main() -> None:
     ap.add_argument("--all", action="store_true", help="every blocked county, leads or not")
     ap.add_argument("--districts", action="store_true", help="the district items instead of the counties")
     ap.add_argument("--resend", action="store_true", help="send even if the sent log already has the county")
+    ap.add_argument("--tceq", action="store_true", help="write the single TCEQ Central File Room request naming every county in the set")
     a = ap.parse_args()
-    if not (a.list or a.csv or a.md or a.draft or a.send):
-        ap.error("one of --list, --csv, --md, --draft, --send")
+    if not (a.list or a.csv or a.md or a.draft or a.send or a.tceq):
+        ap.error("one of --list, --csv, --md, --draft, --send, --tceq")
 
     data = build(a.min_leads, a.all, a.districts)
     if a.county:
@@ -209,6 +256,17 @@ def main() -> None:
             print(f"       ask:    {r['question'][:220]}{'…' if len(r['question']) > 220 else ''}")
         return
 
+    if a.tceq:
+        os.makedirs(OUTBOX, exist_ok=True)
+        m = tceq_message(data, os.environ.get("MAIL_NAME") or "(your name)", os.environ.get("MAIL_FROM") or "you@example.com",
+                         os.environ.get("MAIL_CC") or None)
+        p = os.path.join(OUTBOX, "TCEQ_central_file_room.eml")
+        with open(p, "wb") as fh:
+            fh.write(bytes(m))
+        print(f"wrote {os.path.relpath(p, ROOT)}: one request to {TCEQ_TO} naming {len(data)} counties "
+              f"({sum(r['leads'] for r in data):,} leads) — read it, then send it from your mailbox")
+        return
+
     if a.md:
         os.makedirs(os.path.dirname(a.md), exist_ok=True)
         with open(a.md, "w", encoding="utf-8") as fh:
@@ -219,6 +277,13 @@ def main() -> None:
                      "with the county's own question in the letter. The address column is what the ledger already knew; the rest "
                      "come from the county's site (the County Clerk's records address or the County Judge's office) into "
                      "`contacts/ordinance_requests.csv`, then `--draft` and `--send`.\n\n"
+                     "**The one-office route.** Every county below runs its own OSSF program as a TCEQ authorized agent, and "
+                     "TCEQ Records Online (records.tceq.texas.gov, record series *OCE / On-Site Sewage Facilities County General*) "
+                     "lists a paper pocket for each — Compliance and Correspondence volumes held at the Central File Room in Austin, "
+                     "none of it electronic, so nothing downloads from here. One Public Information Act request to TCEQ for the "
+                     "approved orders of all these counties reaches the same documents through a single office; "
+                     "`--tceq` writes that letter (`contacts/outbox/TCEQ_central_file_room.eml`) naming every county in this set. "
+                     "It does not replace the county letters for the chapter 232 subdivision regulations, which TCEQ does not hold.\n\n"
                      "| # | county | leads | write to | email on file | phone | the question the records must answer |\n"
                      "|--:|---|--:|---|---|---|---|\n")
             for i, r in enumerate(data, 1):

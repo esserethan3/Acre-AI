@@ -1773,6 +1773,10 @@ _m = _orq.message({"county": "Kerr", "office": "Kerr County Clerk", "email": "cl
 check(_m["To"] == "clerk@example.org" and "Kerr County" in _m["Subject"] and "Government Code chapter 552" in _m.get_content()
       and "To the Kerr County Clerk," in _m.get_content() and "Q?" in _m.get_content(),
       "a request is a Public Information Act letter to the county's address with its question inside")
+_tq = _orq.tceq_message([{"county": "Zavala", "leads": 1}, {"county": "Cass", "leads": 2}], "A Name", "me@example.org", None)
+check(_tq["To"] == _orq.TCEQ_TO and "(2 counties)" in _tq["Subject"] and "30 TAC chapter 285" in _tq.get_content()
+      and _tq.get_content().index("Cass County") < _tq.get_content().index("Zavala County"),
+      "the TCEQ letter goes to the Central File Room, counts the set and lists the counties alphabetically")
 from digest_leads import COLS as _DCOLS
 check("terrain" in _DCOLS and "flood" in _DCOLS and "access" in _DCOLS,
       "the CSV carries terrain, flood and access — the sheet a buyer sorts, "

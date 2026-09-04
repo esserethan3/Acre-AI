@@ -1,6 +1,6 @@
 # Terrain at ten metres — the priority counties
 
-The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback; `terrain10.sh` drives a batch) over the counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The table lists the one hundred counties the 10 m run has stamped (five batches of twenty, 2026-09-03 and 2026-09-04); the numbers are the two runs' own summaries: the median of every parcel's mean slope over its parcel-sized window, and the count of parcels whose mean slope exceeds 8% and 15% grade.
+The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback; `terrain10.sh` drives a batch) over the counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The table lists the one hundred and twenty counties the 10 m run has stamped (six batches of twenty, 2026-09-03 and 2026-09-04); the numbers are the two runs' own summaries: the median of every parcel's mean slope over its parcel-sized window, and the count of parcels whose mean slope exceeds 8% and 15% grade.
 
 | county | parcels | median slope 30 m | 10 m | over 8% grade 30 m | 10 m | over 15% grade 30 m | 10 m |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -104,11 +104,31 @@ The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was r
 | Robertson | 15,420 | 2.1% | 2.6% | 84 | 428 | 1 | 4 |
 | Callahan | 11,027 | 1.6% | 2.0% | 228 | 349 | 15 | 30 |
 | Trinity | 24,263 | 2.4% | 3.1% | 448 | 2,056 | 19 | 150 |
+| Colorado | 21,135 | 1.3% | 1.7% | 62 | 207 | 1 | 15 |
+| Falls | 17,663 | 1.4% | 1.7% | 24 | 171 | 0 | 3 |
+| Bosque | 19,509 | 3.4% | 3.8% | 2,258 | 3,098 | 461 | 777 |
+| Camp | 11,177 | 3.2% | 4.0% | 393 | 1,355 | 8 | 151 |
+| Tyler | 23,241 | 3.3% | 3.8% | 1,085 | 2,558 | 23 | 116 |
+| Comanche | 14,329 | 2.6% | 3.2% | 278 | 658 | 16 | 57 |
+| Starr | 34,384 | 1.3% | 1.7% | 551 | 1,294 | 45 | 211 |
+| Victoria | 43,970 | 0.4% | 1.1% | 28 | 132 | 0 | 12 |
+| Live Oak | 14,731 | 2.5% | 3.0% | 570 | 1,142 | 39 | 259 |
+| Moore | 11,537 | 0.4% | 0.7% | 148 | 336 | 15 | 49 |
+| Archer | 8,785 | 1.5% | 1.9% | 18 | 83 | 3 | 11 |
+| Uvalde | 20,754 | 1.3% | 1.6% | 2,616 | 2,997 | 1,604 | 1,887 |
+| Brown | 31,030 | 2.0% | 2.2% | 1,791 | 2,746 | 198 | 659 |
+| Franklin | 16,208 | 3.3% | 4.1% | 977 | 2,914 | 39 | 329 |
+| Panola | 15,829 | 2.5% | 3.3% | 115 | 605 | 1 | 19 |
+| Eastland | 19,844 | 2.1% | 2.6% | 664 | 1,136 | 60 | 191 |
+| Clay | 13,148 | 2.0% | 2.4% | 40 | 133 | 0 | 7 |
+| Wharton | 29,600 | 0.3% | 0.8% | 27 | 131 | 0 | 15 |
+| Delta | 6,043 | 1.5% | 1.9% | 0 | 23 | 0 | 0 |
+| Limestone | 20,186 | 1.9% | 2.4% | 116 | 368 | 3 | 13 |
 
-counties with both: parcels 9,980,446  over 8%: 30 m 317,087 → 10 m 563,335 (×1.8)  over 15%: 58,618 → 112,150 (×1.9)
+counties with both: parcels 10,373,549  over 8%: 30 m 328,848 → 10 m 585,422 (×1.8)  over 15%: 61,134 → 116,931 (×1.9)
 
 Reading it: the medians barely move, the tails do. Horn's method over a 30 m cell averages a small lot's grade with its neighbours', so a lot on a creek bank or a cut slope reads flat; at 10 m the same lot keeps its own relief. Statewide the pass is a screen, and in these counties it is close to a survey-grade first look — still "not a survey", still the centroid window, now at the resolution 3DEP's lidar-derived tiles actually carry. The buildable ladder's confidence, the terrain row and the vet all name the resolution they read from `parcel.dem_res_m` rather than assuming 30 m.
 
-Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles), 3 h 41 min for the second twenty, 3 h 09 min for the third — whose last thirteen met a refused connection after a container restart and stamped nothing, which the batch driver read as success; `slope_bulk` now exits non-zero for an unstamped county, and the thirteen were re-run over 6 h 41 min on a slow evening gateway alongside the fourth batch, which itself took 7 h 23 min for the same reason. The fifth batch took 5 h 32 min of stamping across the day: Nacogdoches met a 3DEP 502 mid-batch, the driver stalled on a dead proxy port after a harness restart with Lee in flight, and the last eight counties were relaunched under the live proxy and finished in 92 minutes. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
+Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles), 3 h 41 min for the second twenty, 3 h 09 min for the third — whose last thirteen met a refused connection after a container restart and stamped nothing, which the batch driver read as success; `slope_bulk` now exits non-zero for an unstamped county, and the thirteen were re-run over 6 h 41 min on a slow evening gateway alongside the fourth batch, which itself took 7 h 23 min for the same reason. The fifth batch took 5 h 32 min of stamping across the day: Nacogdoches met a 3DEP 502 mid-batch, the driver stalled on a dead proxy port after a harness restart with Lee in flight, and the last eight counties were relaunched under the live proxy and finished in 92 minutes. The sixth batch ran clean: twenty counties in 4 h 37 min with no retries. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
 
 Generated from the run logs of 2026-09-03 and 2026-09-04 by the scratchpad's `compare_res.py`; regenerate after the next 10 m run.

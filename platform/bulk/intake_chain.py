@@ -43,6 +43,7 @@ value lands early, network-heavy last:
     growth    Census PEP, LODES, TIGERweb tracts
     grid      HIFLD transmission and substations — only where grid_bulk has
               not already run (the 109 play counties carry it)
+    energy    the county's ERCOT interconnection queue and the nearest EIA-860 power plant (local layers)
     facilities rail, airport and military distance/membership (local layers)
     services  nearest hospital, fire/EMS station, school; a cemetery within 500 m, a dam within 2 km,
               a wind turbine within 5 km, a solar project within 10 km, earthquakes within 25 km (local layers)
@@ -82,6 +83,7 @@ PASSES = {
     "growth": ["growth_bulk.py", "--county"],
     "activity": ["activity_bulk.py", "--county"],
     "grid": ["grid_bulk.py", "--county"],
+    "energy": ["energy_bulk.py", "--county"],
     "soil": ["soil_bulk.py", "--county"],
     "flood": ["terrain_bulk.py", "--flood", "--county"],
     "facilities": ["facilities_bulk.py", "--county"],
@@ -105,7 +107,7 @@ PASSES = {
     "roll": ["roll_diff.py", "--county"],
 }
 ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "zoning", "schools", "projects", "growth", "activity", "facilities", "services",
-         "environment", "wells", "grid", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "roll"]
+         "environment", "wells", "grid", "energy", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "roll"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a
 # county with no SSURGO survey named for it was being recorded as ok.

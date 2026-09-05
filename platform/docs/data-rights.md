@@ -33,6 +33,8 @@ exception and has its own page (`docs/data-licensing.md`).
 | National Inventory of Dams | USACE | public domain | "USACE NID" |
 | U.S. Wind Turbine Database, Large-Scale Solar PV Database | USGS / LBNL | public domain | "USGS USWTDB / USPVDB" |
 | Form 477 fixed broadband deployment (June 2021, fiber by census block); TIGER/Line 2010 blocks | FCC / Census Bureau | public domain | "FCC Form 477, June 2021" |
+| Generator Interconnection Status (GIS) report, monthly | ERCOT | public market information; ERCOT's disclaimer applies (a queue is not a commitment) | "ERCOT GIS Report, <month>" |
+| EIA-860 annual generator survey (plant coordinates, nameplate, dates) | U.S. Energy Information Administration | public domain | "EIA-860 2024" |
 | NHS intermodal connectors, rail network, airports | BTS / FRA / FAA | public domain | "BTS NTAD" |
 | Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES, Building Permits Survey county files | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |
 | Opportunity Zones | HUD / Treasury | public domain | "HUD" |

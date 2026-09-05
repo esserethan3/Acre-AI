@@ -1,0 +1,13 @@
+{
+ "source": "ERCOT Generator Interconnection Status (GIS) Report, GIS_Report_August2026.xlsx (MIS report type 15933)",
+ "licence": "ERCOT public market information; the report's own disclaimer applies (a queue is not a commitment to build)",
+ "as_of": "2026-08",
+ "retrieved": "2026-09-05",
+ "projects_large": 1778,
+ "projects_small": 32,
+ "counties": 194,
+ "queue_mw_total": 438265,
+ "ia_mw_total": 137206,
+ "unit": "county; the report locates a project by its point of interconnection (a substation or line), not a coordinate",
+ "not_in_it": "large-load (data-center) interconnection requests, which ERCOT tracks separately; inactive and cancelled projects"
+}

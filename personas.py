@@ -44,14 +44,17 @@ PERSONAS = {
         "label": "data-center developer",
         "must": [("100+ acres", "parcel.gross_acres", "high", 100.0)],
         "criteria": [
-            ("transmission within a mile", "parcel.grid_hv_m", "low", 800.0, 8000.0, 0.16),
-            ("substation nearby", "parcel.substation_m", "low", 3000.0, 16000.0, 0.10),
+            ("transmission within a mile", "parcel.grid_hv_m", "low", 800.0, 8000.0, 0.14),
+            ("substation nearby", "parcel.substation_m", "low", 3000.0, 16000.0, 0.08),
+            # energy_bulk (ERCOT GIS report): megawatts with a signed interconnection
+            # agreement in the county — substations and lines about to be built
+            ("grid coming: county MW with an interconnection agreement", "parcel.ercot_queue_ia_mw", "high", 2000.0, 0.0, 0.06),
             # fiber_bulk: a fiber provider in this census block (0 m) or one within a
             # few kilometres — Form 477's unit is the block, so this is "a carrier is
             # already here", never a lit building
             ("fiber provider in the block or within reach (Form 477)", "parcel.fiber_m", "low", 0.0, 5000.0, 0.10),
             ("water certificated or a productive aquifer", "parcel.water_ccn", "in", None, None, 0.12),
-            ("highway access", "parcel.highway_m", "low", 1500.0, 12000.0, 0.08),
+            ("highway access", "parcel.highway_m", "low", 1500.0, 12000.0, 0.06),
             ("freeway exit", "parcel.interchange_m", "low", 5000.0, 30000.0, 0.04),
             # slope_bulk: a hall pad wants a flat site; 3DEP's mean slope over a parcel-sized window
             ("grade under 2%", "parcel.dem_slope_pct", "low", 2.0, 8.0, 0.08),
@@ -92,7 +95,8 @@ PERSONAS = {
         "criteria": [
             ("interstate or freeway exit", "parcel.interchange_m", "low", 5000.0, 30000.0, 0.14),
             ("rail line", "parcel.rail_m", "low", 1500.0, 12000.0, 0.10),
-            ("transmission", "parcel.grid_hv_m", "low", 1500.0, 12000.0, 0.12),
+            ("transmission", "parcel.grid_hv_m", "low", 1500.0, 12000.0, 0.10),
+            ("grid coming: county MW with an interconnection agreement", "parcel.ercot_queue_ia_mw", "high", 2000.0, 0.0, 0.02),
             ("labour: 50,000+ city", "parcel.city_50k_m", "low", 25 * MI, 60 * MI, 0.10),
             ("grade under 2%", "parcel.dem_slope_pct", "low", 2.0, 8.0, 0.08),
             ("water CCN", "parcel.water_ccn", "in", None, None, 0.08),

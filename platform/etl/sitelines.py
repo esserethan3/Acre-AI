@@ -629,7 +629,8 @@ def power_line(r: dict) -> str | None:
     util, kind = r.get("parcel.electric_utility"), r.get("parcel.electric_utility_type")
     grid = not (hv_m is None and any_m is None and sub is None)
     wm = _num(r.get("parcel.wind_project_m"))
-    if not grid and util is None and wm is None and r.get("parcel.solar_project_m") is None:
+    if (not grid and util is None and wm is None and r.get("parcel.solar_project_m") is None
+            and r.get("parcel.plant_checked_m") is None and r.get("parcel.ercot_queue_mw") is None):
         return None
     bits = []
     if util is not None:
@@ -649,6 +650,34 @@ def power_line(r: dict) -> str | None:
             s += f" · substation {sub / MI:,.1f} mi"
         bits.append(s)
     tail = " — proximity, not hosting capacity" if grid else " — a service territory, not a rate or a capacity"
+    pm = _num(r.get("parcel.plant_m"))
+    if pm is not None:
+        # energy_bulk (EIA-860): the nearest operating plant — where a
+        # transmission connection already exists, which says nothing about room
+        tech = r.get("parcel.plant_tech") or "power"
+        pmw = _num(r.get("parcel.plant_mw"))
+        ret = _num(r.get("parcel.plant_retire"))
+        bits.append(f"{r.get('parcel.plant_name') or 'a plant'} ({tech}" + (f", {pmw:,.0f} MW" if pmw else "") + ")"
+                    + f" {pm / MI:,.1f} mi" + (f", retiring {ret:.0f}" if ret else "") + " — EIA-860; a connection exists there, not room on it")
+    elif r.get("parcel.plant_checked_m") is not None:
+        bits.append("no operating power plant within 25 km (EIA-860)")
+    ppm = _num(r.get("parcel.plant_proposed_m"))
+    if ppm is not None:
+        ppmw = _num(r.get("parcel.plant_proposed_mw"))
+        bits.append(f"{r.get('parcel.plant_proposed') or 'a plant'}" + (f" ({ppmw:,.0f} MW)" if ppmw else "")
+                    + f" proposed {ppm / MI:,.1f} mi — told to EIA, not built")
+    qmw = _num(r.get("parcel.ercot_queue_mw"))
+    if qmw is not None:
+        # energy_bulk (ERCOT GIS report): the county's interconnection queue,
+        # by county because ERCOT locates a project by its substation, not a coordinate
+        qia = _num(r.get("parcel.ercot_queue_ia_mw")) or 0
+        qn = _num(r.get("parcel.ercot_queue_n")) or 0
+        if qmw > 0:
+            bits.append(f"ERCOT queue in the county: {qmw:,.0f} MW in {qn:,.0f} projects, {qia:,.0f} MW with a signed agreement"
+                        + (f" — largest {r['parcel.ercot_queue_top']}" if r.get("parcel.ercot_queue_top") else "")
+                        + f" ({r.get('parcel.ercot_queue_asof') or 'ERCOT'}; a queue is a request, not a build)")
+        else:
+            bits.append(f"nothing queued with ERCOT in the county ({r.get('parcel.ercot_queue_asof') or 'ERCOT'})")
     if wm is not None:
         mw = _num(r.get("parcel.wind_project_mw"))
         n = _num(r.get("parcel.turbines_5km"))
@@ -858,6 +887,9 @@ SITE_FIELDS = (
     "parcel.fiber_providers", "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.fiber_business",
     "parcel.roll_prev", "parcel.roll_new", "parcel.roll_owner_changed", "parcel.roll_acres_prev",
     "parcel.roll_new_1mi", "parcel.roll_turnover_1mi_pct",
+    "parcel.ercot_queue_mw", "parcel.ercot_queue_ia_mw", "parcel.ercot_queue_n", "parcel.ercot_queue_top", "parcel.ercot_queue_asof",
+    "parcel.plant_checked_m", "parcel.plant_m", "parcel.plant_name", "parcel.plant_tech", "parcel.plant_mw", "parcel.plant_since",
+    "parcel.plant_retire", "parcel.plant_proposed_m", "parcel.plant_proposed", "parcel.plant_proposed_mw",
 )
 
 

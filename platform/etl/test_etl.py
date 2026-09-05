@@ -3986,6 +3986,46 @@ _ic4 = __import__("intake_chain")
 check("energy" in _ic4.PASSES and _ic4.ORDER.index("energy") == _ic4.ORDER.index("grid") + 1 and all(f in _sl.SITE_FIELDS for f in _eb.FIELDS),
       "the energy pass is in the chain after grid, and its fields travel with the site document")
 
+# Drive time: the OSM graph builder's speeds and edges, the routing pass's
+# minutes from a super-source, the rows' minute clauses, the chain pass.
+print("drive time: graph, routing, rows, chain")
+_bo = _mod("build_roads_osm")
+check(abs(_bo.speed_mps({"highway": "residential"}) - 30 * 0.44704) < 1e-6 and abs(_bo.speed_mps({"highway": "motorway", "maxspeed": "75 mph"}) - 75 * 0.44704) < 1e-6
+      and abs(_bo.speed_mps({"highway": "primary", "maxspeed": "80"}) - 80 / 1.609 * 0.44704) < 1e-3 and abs(_bo.speed_mps({"highway": "primary", "maxspeed": "999"}) - 55 * 0.44704) < 1e-6,
+      "a tagged maxspeed in mph or km/h is used, an absurd one falls back to the class default")
+_gw = _bo.build_graph([{"id": 1, "tags": {"highway": "residential"}, "nodes": [10, 11, 12],
+                        "geometry": [{"lon": -98.0, "lat": 30.0}, {"lon": -98.001, "lat": 30.0}, {"lon": -98.002, "lat": 30.0}]},
+                       {"id": 2, "tags": {"highway": "primary", "oneway": "yes"}, "nodes": [12, 13], "geometry": [{"lon": -98.002, "lat": 30.0}, {"lon": -98.003, "lat": 30.0}]},
+                       {"id": 3, "tags": {"highway": "service"}, "nodes": [13, 14], "geometry": [{"lon": -98.003, "lat": 30.0}, {"lon": -98.004, "lat": 30.0}]},
+                       {"id": 4, "tags": {"highway": "residential", "access": "private"}, "nodes": [14, 15], "geometry": [{"lon": -98.004, "lat": 30.0}, {"lon": -98.005, "lat": 30.0}]}])
+check(len(_gw["nodes"]) == 4 and len(_gw["edges"]) == 3 and sum(1 for e in _gw["edges"] if e[4]) == 1 and all(90 < e[2] < 100 for e in _gw["edges"]),
+      "ways become edges between consecutive nodes with metres and seconds; a one-way stays directed; service and private ways are left out")
+_db = _mod("drivetime_bulk")
+import gzip as _gz, tempfile as _tf
+_tmp = _tf.mkdtemp(); _db.ROADS = _tmp
+_line = {"nodes": {str(100 + i): [-98.0 - i * 0.01, 30.0] for i in range(11)},
+         "edges": [[100 + i, 101 + i, 964.0, 60.0, 0] for i in range(10)]}      # ten links of a minute each, two-way
+with _gz.open(os.path.join(_tmp, "48999.json.gz"), "wt", encoding="utf-8") as _fh:
+    json.dump(_line, _fh)
+_lon, _lat, _csr, _n = _db.load_graph("48999")
+_sn = _db.Snapper(_lon, _lat, 30.0)
+_d = _db.minutes_from(_csr, _n, _sn, [(-98.10, 30.0)])                  # a target at the far end
+_node, _sd = _sn.snap([-98.0, -98.05], [30.0, 30.0], 3000.0)
+check(_n == 11 and _csr.nnz == 20 and abs(_d[_node[0]] / 60 - 10) < 0.01 and abs(_d[_node[1]] / 60 - 5) < 0.01 and _sd[0] < 1,
+      "a chain of one-minute links routes ten minutes from one end and five from the middle, from a super-source at the target")
+_dn = _db.minutes_from(_csr, _n, _sn, [(-99.5, 30.0)])
+check(_dn is None or not __import__("numpy").isfinite(_dn).any(), "a target too far from any road is no target")
+check("freeway exit 2.1 mi, 9 min by road" in _sl.highway_line({"parcel.highway_m": 500.0, "parcel.highway_name": "US 84", "parcel.interstate_m": 3000.0,
+                                                                 "parcel.interchange_m": 3400.0, "parcel.drive_exit_min": 9.4})
+      and "hospital X 12 mi, 21 min by road" in _sl.services_line({"parcel.hospital_m": 19312.0, "parcel.hospital": "X", "parcel.drive_hospital_min": 21.0, "parcel.drive_checked": "osm 2026-09-05"})
+      and "planning drive times" in _sl.services_line({"parcel.hospital_m": 19312.0, "parcel.hospital": "X", "parcel.drive_hospital_min": 21.0, "parcel.drive_checked": "osm 2026-09-05"})
+      and "not drive time" in _sl.services_line({"parcel.hospital_m": 19312.0, "parcel.hospital": "X"})
+      and "town T 20 mi, 26 min by road" in _sl.market_clause({"parcel.town_5k": "T", "parcel.town_5k_m": 32187.0, "parcel.drive_town_min": 26.0}),
+      "the exit, hospital and town read their minutes by road beside the straight-line miles, and the caveat changes with them")
+_ic5 = __import__("intake_chain")
+check("drivetime" in _ic5.PASSES and _ic5.ORDER.index("drivetime") == _ic5.ORDER.index("services") + 1 and all(f in _sl.SITE_FIELDS for f in _db.FIELDS),
+      "the drive-time pass is in the chain after services, and its fields travel with the site document")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

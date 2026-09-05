@@ -113,7 +113,7 @@ def services_line(r: dict) -> str | None:
     if hm is None and fm is None and sm is None:
         return None
     bits = []
-    bits.append(f"hospital {r.get('parcel.hospital') or 'unnamed'} {hm / MI:,.0f} mi" if hm is not None
+    bits.append(f"hospital {r.get('parcel.hospital') or 'unnamed'} {hm / MI:,.0f} mi" + drive_clause(r, "parcel.drive_hospital_min") if hm is not None
                 else "no hospital within 100 mi")
     bits.append(f"fire/EMS station {fm / MI:,.1f} mi" if fm is not None else "no fire station within 50 mi")
     bits.append(f"school {r.get('parcel.school') or 'unnamed'} {sm / MI:,.1f} mi" if sm is not None
@@ -129,7 +129,8 @@ def services_line(r: dict) -> str | None:
         inner = ", ".join(x for x in ((f"{haz.lower()} hazard" if haz else ""), (f"{af:,.0f} ac-ft" if af else "")) if x)
         bits.append(f"{r.get('parcel.dam') or 'a dam'}" + (f" ({inner})" if inner else "") + f" {_dist(dm)} — NID; "
                     "the hazard class is about what is downstream, not the dam's condition")
-    return " · ".join(bits) + " — USGS structures points, straight-line miles, not drive time"
+    return " · ".join(bits) + (" — USGS structures points, straight-line miles; the minutes are planning drive times on OpenStreetMap"
+                               if r.get("parcel.drive_checked") else " — USGS structures points, straight-line miles, not drive time")
 
 
 def terrain_line(r: dict) -> str | None:
@@ -238,9 +239,16 @@ def highway_line(r: dict) -> str | None:
         bits.append("no interstate within 25 mi")
     ix = _num(r.get("parcel.interchange_m"))
     if ix is not None:
-        bits.append(f"{r.get('parcel.interchange') or 'freeway exit'} {ix / MI:,.1f} mi")
+        bits.append(f"{r.get('parcel.interchange') or 'freeway exit'} {ix / MI:,.1f} mi" + drive_clause(r, "parcel.drive_exit_min"))
         return " · ".join(bits) + " — highway figures are centreline distances; the exit is the ramp (© OpenStreetMap contributors)"
     return " · ".join(bits) + " — centreline distance, not an interchange"
+
+
+def drive_clause(r: dict, field: str) -> str:
+    """", 9 min by road" from drivetime_bulk, or nothing where the parcel was
+    not routed. Planning minutes on OpenStreetMap at tagged or class speeds."""
+    m = _num(r.get(field))
+    return f", {m:,.0f} min by road" if m is not None else ""
 
 
 def traffic_line(r: dict) -> str | None:
@@ -310,7 +318,7 @@ def market_clause(r: dict) -> str:
     elif big is not None:
         bits.append("no city of 50,000 within 100 mi")
     if _named(town) and tm is not None:
-        bits.append(f"nearest 5,000+ town {town} {tm / MI:,.0f} mi")
+        bits.append(f"nearest 5,000+ town {town} {tm / MI:,.0f} mi" + drive_clause(r, "parcel.drive_town_min"))
     elif town is not None:
         bits.append("no town of 5,000 within 50 mi")
     return (" · " + " · ".join(bits)) if bits else ""
@@ -890,6 +898,7 @@ SITE_FIELDS = (
     "parcel.ercot_queue_mw", "parcel.ercot_queue_ia_mw", "parcel.ercot_queue_n", "parcel.ercot_queue_top", "parcel.ercot_queue_asof",
     "parcel.plant_checked_m", "parcel.plant_m", "parcel.plant_name", "parcel.plant_tech", "parcel.plant_mw", "parcel.plant_since",
     "parcel.plant_retire", "parcel.plant_proposed_m", "parcel.plant_proposed", "parcel.plant_proposed_mw",
+    "parcel.drive_checked", "parcel.drive_exit_min", "parcel.drive_hospital_min", "parcel.drive_town_min", "parcel.drive_snap_m",
 )
 
 

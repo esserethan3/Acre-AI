@@ -24982,6 +24982,19 @@ counties:
     - '2.1: a subdivision whose water and sewer do not meet Chapter 2 is prohibited; 2.3(a): an OSSF plat carries
       a TCEQ-compliance notation; 2.6: density on OSSF and wells is TCEQ''s.'
     - 'Recreational parks: 14 RV spaces per acre; tiny homes defined as under 400 sq ft (3.x).'
+    - >
+      SUPERSEDED EDITION ON FILE, read 2026-09-05 from the Wayback capture of 2026-04-15 (the county
+      URL 404s): "Rules and Regulations for New Subdivisions in Henderson County, Texas", effective
+      2008-11-18, revised 2018-04-24 (51 pp; sources/henderson/rules-and-regulations-for-new-subdivisions-2008-11-18-rev-2018-04-24-SUPERSEDED.pdf,
+      sha256 bb020fdb18c11f2c52c4474f38d97eb576ed123ec60ce0b417927523c5ee6fb3). Its 7.4.3 set the
+      lot minimum in the county's own words and on NET acreage: one net acre on OSSF without a public
+      water supply, never below one-half net acre with one; 7.4.4 capped public-water-and-sewer
+      subdivisions at one lot per half acre (four lots an acre with curb and gutter); "One Acre Net"
+      (3.38) subtracted drainage easements, rights of way and floodplain from the gross lot. The 2024
+      rewrite dropped the section and sends density to TCEQ, so the encoded rows stand on 30 TAC 285.4
+      as read from the 2024 text; nothing is encoded from this edition. It is kept because it shows
+      the county's historical practice was net-acre measurement, which a County OSSF Inspector may
+      still apply under 1.4(d)(7) — the question to ask when the OSSF order is read.
     provenance:
       status: VERIFIED
       severity: BLOCKING

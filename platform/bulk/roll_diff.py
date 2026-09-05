@@ -159,6 +159,8 @@ def older_roll(county: str, vintage: int, keep: bool = False) -> tuple[dict, str
 
 MATCH_M = 15.0            # a parcel's centroid moves less than this between vintages of the same geometry
 MATCH_ACRES = 0.05        # ... and its acreage by less than this share
+PLACE_SHARE_MIN = 0.20    # a county matched by place for more than this share of its parcels was renumbered ...
+AGREE_MIN = 0.50          # ... and its owners must then agree at least this often, or the vintages are not comparable
 
 
 def match_by_place(cur: dict, old: dict, unmatched: list) -> dict:
@@ -223,6 +225,19 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
     if abs(scale - 1.0) > MATCH_ACRES:
         print(f"  acreage unit differs between vintages: the older file's figure is {1 / scale:.2f}x today's; scaled before comparing", flush=True)
     matched_old = set(by_place.values())
+    # A renumbered county keeps most of its owners: when the parcels matched
+    # by place disagree on the owner more often than not, the older file's
+    # attributes do not sit on its geometries (Panola's 2024 file: 768 of
+    # 13,485 co-located parcels agree) and no owner comparison is honest.
+    agree = sum(1 for apn, okey in by_place.items() if not tokens_differ(old[okey][0], norm_owner(cur[apn].get("_owner"))))
+    place_share = len(by_place) / max(len(cur), 1)
+    agree_share = agree / max(len(by_place), 1)
+    if place_share > PLACE_SHARE_MIN and agree_share < AGREE_MIN:
+        summary = {"prev": prev_label, "parcels_prev": len(old), "parcels": len(cur), "new": 0, "gone": 0,
+                   "renumbered": len(by_place), "owner_changed": 0, "status": "incomparable",
+                   "why": f"{agree:,} of {len(by_place):,} parcels matched by place agree on the owner ({agree_share:.0%}); "
+                          "the older file's attributes do not sit on its geometries"}
+        return cur, summary
     for apn, r in cur.items():
         lon, lat = r.get("location.lon"), r.get("location.lat")
         o = old.get(apn)
@@ -254,8 +269,8 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
     gone = len(set(old) - set(cur) - matched_old)
     summary = {"prev": prev_label, "parcels_prev": len(old), "parcels": len(cur),
                "new": sum(1 for r in cur.values() if r.get("parcel.roll_new")), "gone": gone,
-               "renumbered": len(by_place),
-               "owner_changed": sum(1 for r in cur.values() if r.get("parcel.roll_owner_changed"))}
+               "renumbered": len(by_place), "place_agree_pct": round(100.0 * agree_share, 1) if by_place else None,
+               "owner_changed": sum(1 for r in cur.values() if r.get("parcel.roll_owner_changed")), "status": "ok"}
     return cur, summary
 
 
@@ -271,6 +286,11 @@ def run(path: str, vintage: int = DEFAULT_VINTAGE, dry: bool = False, keep: bool
     cur, summary = diff(cur, old, prev_label)
     for r in cur.values():
         r.pop("_owner", None)                                  # compared, never re-stamped
+    if summary.get("status") == "incomparable":
+        print(f"  {county}: not stamped — {summary['why']}", flush=True)
+        for r in cur.values():
+            for k in FIELDS:
+                r.pop(k, None)
     if not dry:
         cadio.stamp(path, data, st, drop=FIELDS)
         if was_gz:                                              # the stamp writes plain; a giant left plain is 3 GB of disk

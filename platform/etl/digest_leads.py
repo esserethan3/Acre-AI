@@ -39,7 +39,7 @@ APP = os.path.join(ROOT, "platform", "app")
 COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "basis_per_lot", "vet", "vet_pending", "tcad", "terrain", "flood",
         "access", "stale", "notes", "price", "buyers",
-        "cluster", "held", "flags", "legal", "district", "pgma",
+        "cluster", "held", "recent_buyer", "flags", "legal", "district", "pgma",
         # the intake rows, as the map shows them — one sentence each
         "if_public_water", "utilities", "road", "highway", "streams", "rail", "airport", "city", "zoning",
         "schools", "services", "soil", "landcover", "wildfire", "geology", "floodzones", "wetlands", "incentives", "air", "protected", "habitat", "groundwater", "traffic", "tax", "project", "growth", "environment", "power", "fiber",

@@ -554,6 +554,21 @@ def score_momentum(rec: dict) -> SubScore:
     if lots is not None and lots >= 200:
         s += 3.0
         drivers.append(f"{lots:,.0f} lots under 2 ac within a mile — a platted market next door")
+    # The roll's own motion (roll_diff): accounts new since the earlier
+    # StratMap vintage within a mile are plats being filed, before any house
+    # shows in an image; neighbours changing hands is the market trading.
+    new1 = _num(rec.get("parcel.roll_new_1mi"))
+    prev = rec.get("parcel.roll_prev")
+    if new1 is not None and new1 >= 100:
+        s += 6.0
+        drivers.append(f"{new1:,.0f} accounts new within a mile since the {prev} roll — plats are being filed")
+    elif new1 is not None and new1 >= 25:
+        s += 3.0
+        drivers.append(f"{new1:,.0f} accounts new within a mile since the {prev} roll")
+    turn = _num(rec.get("parcel.roll_turnover_1mi_pct"))
+    if turn is not None and turn >= 10.0:
+        s += 2.0
+        drivers.append(f"{turn:g}% of neighbours changed hands since the {prev} roll — a trading market (the roll's fact, not sales)")
     if city is not None:
         etj = rec.get("parcel.etj_of")
         if _named(city):

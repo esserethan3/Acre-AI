@@ -156,15 +156,18 @@ def match_by_place(cur: dict, old: dict, unmatched: list) -> dict:
     # carries a planar figure 14.4x the ground acreage the enriched file was
     # corrected to. The county's median ratio over the centroid matches is
     # the unit; a pair is the same parcel when its ratio sits within 5% of it.
-    ratios = []
+    ratios, tight = [], []
     for d, qi, ci in pairs:
         a0, a1 = cands[ci][1][1], pts[qi][1].get("parcel.gross_acres")
         try:
             if a0 and a1 and float(a0) > 0:
                 ratios.append(float(a1) / float(a0))
+                if d <= 1.0:                       # the same geometry, redrawn nowhere: the unit and nothing else
+                    tight.append(ratios[-1])
         except (TypeError, ValueError):
             pass
-    scale = sorted(ratios)[len(ratios) // 2] if ratios else 1.0
+    src = tight if len(tight) >= 3 or not ratios else ratios
+    scale = sorted(src)[len(src) // 2] if src else 1.0
     out, taken = {}, set()
     for d, qi, ci in pairs:
         apn, r = pts[qi]

@@ -152,6 +152,19 @@ def match_by_place(cur: dict, old: dict, unmatched: list) -> dict:
     q = shapely.points(np.asarray([r["location.lon"] for _, r in pts]) * kx, np.asarray([r["location.lat"] for _, r in pts]) * ky)
     idx, dist = tree.query_nearest(q, max_distance=MATCH_M, return_distance=True, all_matches=False)
     pairs = sorted(zip(dist.tolist(), idx[0].tolist(), idx[1].tolist()))
+    # The two vintages need not share an acreage unit: Travis's 2024 file
+    # carries a planar figure 14.4x the ground acreage the enriched file was
+    # corrected to. The county's median ratio over the centroid matches is
+    # the unit; a pair is the same parcel when its ratio sits within 5% of it.
+    ratios = []
+    for d, qi, ci in pairs:
+        a0, a1 = cands[ci][1][1], pts[qi][1].get("parcel.gross_acres")
+        try:
+            if a0 and a1 and float(a0) > 0:
+                ratios.append(float(a1) / float(a0))
+        except (TypeError, ValueError):
+            pass
+    scale = sorted(ratios)[len(ratios) // 2] if ratios else 1.0
     out, taken = {}, set()
     for d, qi, ci in pairs:
         apn, r = pts[qi]
@@ -160,11 +173,12 @@ def match_by_place(cur: dict, old: dict, unmatched: list) -> dict:
             continue
         a0, a1 = ov[1], r.get("parcel.gross_acres")
         try:
-            if a0 and a1 and abs(float(a1) - float(a0)) / float(a0) > MATCH_ACRES:
+            if a0 and a1 and abs(float(a1) - float(a0) * scale) / (float(a0) * scale) > MATCH_ACRES:
                 continue
         except (TypeError, ValueError):
             continue
         out[apn] = okey; taken.add(okey)
+    out["__scale__"] = scale
     return out
 
 
@@ -173,6 +187,9 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
     county summary. `cur` is APN -> record with _owner, acres, lon, lat."""
     lons, lats, new_mask, both_mask, chg_mask, keys = [], [], [], [], [], []
     by_place = match_by_place(cur, old, [apn for apn in cur if apn not in old])
+    scale = by_place.pop("__scale__", 1.0)
+    if abs(scale - 1.0) > MATCH_ACRES:
+        print(f"  acreage unit differs between vintages: the older file's figure is {1 / scale:.2f}x today's; scaled before comparing", flush=True)
     matched_old = set(by_place.values())
     for apn, r in cur.items():
         lon, lat = r.get("location.lon"), r.get("location.lat")
@@ -187,8 +204,8 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
         if not is_new:
             a0, a1 = o[1], r.get("parcel.gross_acres")
             try:
-                if a0 and a1 and abs(float(a1) - float(a0)) / float(a0) > ACRES_TOL:
-                    r["parcel.roll_acres_prev"] = round(float(a0), 3)
+                if a0 and a1 and abs(float(a1) - float(a0) * scale) / (float(a0) * scale) > ACRES_TOL:
+                    r["parcel.roll_acres_prev"] = round(float(a0) * scale, 3)
             except (TypeError, ValueError):
                 pass
         if lon is not None and lat is not None:

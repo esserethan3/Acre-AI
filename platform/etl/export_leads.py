@@ -496,6 +496,17 @@ def feature(t: dict, rank: int, vet: dict | None = None,
                          "fill (NWI, not a delineation)")
         if site.get("parcel.road_checked_m") is not None and (site.get("parcel.nearest_road_m") or 9e9) > 1000:
             notes.append("no mapped public road within a kilometre of the centroid — very probably landlocked")
+        # roll_diff: an owner who took the parcel since the earlier StratMap
+        # vintage is a recent buyer and seldom a seller — said as the roll's
+        # fact (a death, a deed into a trust or a corrected name move it too)
+        if site.get("parcel.roll_owner_changed"):
+            props["recent_buyer"] = True
+            notes.append(f"changed hands on the roll since the {site.get('parcel.roll_prev')} vintage — a recent owner, "
+                         "seldom a seller (the roll's fact, not a sale record)")
+        elif site.get("parcel.roll_new"):
+            props["recent_buyer"] = True
+            notes.append(f"a new account on the roll since the {site.get('parcel.roll_prev')} vintage — a split or a plat, "
+                         "and an owner who just took it")
         if notes:
             props["notes"] = "; ".join(notes)
         props["utilities"] = LINES["utilities"](site)

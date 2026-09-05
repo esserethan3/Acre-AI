@@ -35,3 +35,8 @@ data/nwi/
 data/broadband/*
 !data/broadband/*.meta.json
 data/census/
+# ERCOT GIS report and EIA-860 workbooks (build_power_queue.py, build_generators.py); the meta travels
+data/ercot/*
+!data/ercot/*.meta.json
+data/eia/*
+!data/eia/*.meta.json

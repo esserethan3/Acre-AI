@@ -3919,6 +3919,31 @@ check(_sum14["renumbered"] == 2 and _s14["Z1"]["parcel.roll_new"] is False and _
       and "parcel.roll_acres_prev" not in _s14["Z1"],
       "a vintage in another acreage unit still matches by place at the county's ratio, and the previous acreage is said in today's unit")
 
+# Roll signals in the scoring: new accounts within a mile and neighbourhood
+# turnover lift momentum, a recent owner is flagged on the lead and in the
+# digest, and the residential persona reads turnover as a criterion.
+print("roll signals: momentum, recent buyer, residential persona")
+_m0 = _is.score_momentum({"parcel.growth_score": 50, "parcel.in_city": "NONE"})
+_m1 = _is.score_momentum({"parcel.growth_score": 50, "parcel.in_city": "NONE", "parcel.roll_prev": "2024-02", "parcel.roll_new_1mi": 140,
+                          "parcel.roll_turnover_1mi_pct": 12.5})
+_m2 = _is.score_momentum({"parcel.growth_score": 50, "parcel.in_city": "NONE", "parcel.roll_prev": "2024-02", "parcel.roll_new_1mi": 30})
+check(_m1.value > _m2.value > _m0.value and any("plats are being filed" in d for d in _m1.drivers)
+      and any("trading market" in d for d in _m1.drivers) and not any("roll" in d for d in _m0.drivers),
+      "momentum rises with accounts new within a mile and with neighbours trading, and says the roll's fact")
+_prb = {"parcel.growth_score": 70, "parcel.school_score": 90, "parcel.water_ccn": "CITY", "parcel.sewer_ccn": "CITY",
+        "parcel.nearest_road_m": 30, "parcel.dem_slope_pct": 2, "parcel.etj_of": "X", "parcel.town_5k_m": 5000,
+        "parcel.sfha_fraction": 0.0, "parcel.land_value": 400000, "parcel.gross_acres": 100, "parcel.lots_1mi": 250}
+_pr = _ps.fit("residential", _prb)
+_pr2 = _ps.fit("residential", dict(_prb, **{"parcel.roll_turnover_1mi_pct": 9.0}))
+check(any("turnover" in u for u in _pr["unmeasured"]) and not _pr2["unmeasured"] and _pr2["fit"] >= _pr["fit"]
+      and _pr2["measured_weight"] > _pr["measured_weight"]
+      and abs(sum(w for *_, w in _ps.PERSONAS["residential"]["criteria"]) - 1.0) < 1e-9,
+      "turnover is a measured residential criterion: unstamped is unmeasured, a trading neighbourhood lifts the fit; weights still sum to one")
+_here = os.path.dirname(os.path.abspath(__file__))
+check('props["recent_buyer"] = True' in open(os.path.join(_here, "export_leads.py"), encoding="utf-8").read()
+      and '"recent_buyer"' in open(os.path.join(_here, "digest_leads.py"), encoding="utf-8").read(),
+      "the lead export flags a recent owner with a note that calls it the roll's fact, and the digest has the column")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -66,8 +66,8 @@ PERSONAS = {
         "label": "residential developer",
         "must": [],
         "criteria": [
-            ("growth corridor", "parcel.growth_score", "high", 70.0, 20.0, 0.12),
-            ("school district rating", "parcel.school_score", "high", 90.0, 60.0, 0.08),
+            ("growth corridor", "parcel.growth_score", "high", 70.0, 20.0, 0.10),
+            ("school district rating", "parcel.school_score", "high", 90.0, 60.0, 0.06),
             ("water CCN", "parcel.water_ccn", "in", None, None, 0.10),
             ("sewer CCN", "parcel.sewer_ccn", "in", None, None, 0.10),
             ("public road at the line", "parcel.nearest_road_m", "low", 60.0, 800.0, 0.10),
@@ -75,10 +75,14 @@ PERSONAS = {
             ("entitlement: city or ETJ known", "parcel.etj_of", "known", None, None, 0.08),
             ("town of 5,000+ within reach", "parcel.town_5k_m", "low", 8 * MI, 30 * MI, 0.08),
             ("flood share", "parcel.sfha_fraction", "low", 0.02, 0.30, 0.10),
-            ("land price per acre", "parcel.land_value_per_acre", "low", 6000.0, 80000.0, 0.08),
+            ("land price per acre", "parcel.land_value_per_acre", "low", 6000.0, 80000.0, 0.06),
             # activity_bulk: a cloud of lots under two acres is what a platted
             # subdivision looks like in the roll — the residential market next door
             ("platted lots within a mile", "parcel.lots_1mi", "high", 200.0, 10.0, 0.10),
+            # roll_diff: neighbours changing hands since the earlier vintage is
+            # the market trading — the one observed velocity a non-disclosure
+            # state gives up (a death or a trust deed moves it too; said as such)
+            ("neighbourhood turnover since the earlier roll", "parcel.roll_turnover_1mi_pct", "high", 8.0, 1.0, 0.06),
         ],
         "unmeasured": [],
     },

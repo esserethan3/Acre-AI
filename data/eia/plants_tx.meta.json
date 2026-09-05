@@ -1,0 +1,12 @@
+{
+ "source": "EIA-860 2024 (Plant and Generator schedules), U.S. Energy Information Administration",
+ "licence": "public domain (U.S. federal government work)",
+ "as_of": "2024-12-31",
+ "retrieved": "2026-09-05",
+ "plants": 1264,
+ "operable_mw": 179581,
+ "proposed_mw": 88939,
+ "skipped_no_coordinate": 0,
+ "unit": "one point per plant at EIA's coordinate; nameplate megawatts, not output; a planned retirement is the owner's stated plan",
+ "not_in_it": "generators under 1 MW; anything filed after the survey year"
+}

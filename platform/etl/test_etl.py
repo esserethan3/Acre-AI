@@ -3524,7 +3524,7 @@ _dc = {"parcel.gross_acres": 630.0, "parcel.land_value": 7_182_000.0, "parcel.gr
        "parcel.water_ccn": "CITY OF X", "parcel.sewer_ccn": "NONE", "parcel.highway_m": 1770.0, "parcel.interchange_m": 4200.0,
        "parcel.sfha_fraction": 0.032, "parcel.in_city": "NONE", "parcel.etj_of": "NONE", "parcel.city_50k_m": 20 * _ps.MI,
        "parcel.growth_score": 78.0, "parcel.school_score": 85.0, "parcel.nearest_road_m": 30.0, "parcel.town_5k_m": 6 * _ps.MI, "parcel.rail_m": 900.0,
-       "parcel.dem_slope_pct": 1.2}
+       "parcel.dem_slope_pct": 1.2, "parcel.ercot_queue_ia_mw": 5180}
 _f = _ps.fits(_dc)
 check(_f["data_center"]["fit"] is not None and _f["data_center"]["fit"] >= 85 and any("fiber" in u for u in _f["data_center"]["unmeasured"])
       and _f["data_center"]["fit"] <= 90.0, f"the brief's 630-acre site fits a data-center developer ({_f['data_center']['fit']}) with fiber unstamped, listed as unmeasured and the fit capped for it")
@@ -3839,7 +3839,7 @@ check("no fiber-served census block within 10 km" in _sl.fiber_line({"parcel.fib
 _pz = _ps
 _base = {"parcel.gross_acres": 300, "parcel.grid_hv_m": 500, "parcel.substation_m": 2000, "parcel.water_ccn": "CITY", "parcel.highway_m": 800,
          "parcel.interchange_m": 3000, "parcel.dem_slope_pct": 1.0, "parcel.sfha_fraction": 0.0, "parcel.in_city": "NONE",
-         "parcel.land_value": 600000, "parcel.city_50k_m": 20000}
+         "parcel.land_value": 600000, "parcel.city_50k_m": 20000, "parcel.ercot_queue_ia_mw": 1000}
 _f0 = _pz.fit("data_center", _base)
 _f1 = _pz.fit("data_center", dict(_base, **{"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 0.0}))
 _f2 = _pz.fit("data_center", dict(_base, **{"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 4000.0}))
@@ -3943,6 +3943,48 @@ _here = os.path.dirname(os.path.abspath(__file__))
 check('props["recent_buyer"] = True' in open(os.path.join(_here, "export_leads.py"), encoding="utf-8").read()
       and '"recent_buyer"' in open(os.path.join(_here, "digest_leads.py"), encoding="utf-8").read(),
       "the lead export flags a recent owner with a note that calls it the roll's fact, and the digest has the column")
+
+# Energy: the county's ERCOT queue and the nearest EIA-860 plant, the power
+# row's clauses, the personas' grid-coming criterion, the chain pass.
+print("energy: queue summary, plant stamp, power row, personas, chain")
+_bq = _mod("build_power_queue")
+check(_bq.fuel_group("OTH", "BA") == "battery" and _bq.fuel_group("SOL", "PV") == "solar" and _bq.fuel_group("GAS", "CC") == "gas"
+      and _bq.fuel_group("WIN", "WT") == "wind" and _bq.fuel_group("OTH", "OT") == "other",
+      "ERCOT's technology code decides the fuel group — a battery is filed as OTH/BA")
+check(_bq.phase_of("SS Completed, FIS Started, IA Not Signed") == "full study" and _bq.phase_of("SS Completed, FIS Complete, IA Signed") == "agreement"
+      and _bq.phase_of("SS Started") == "screening", "the study-phase text reads screening / full study / agreement, and 'IA Not Signed' is not an agreement")
+_qs = _bq.summarise([{"INR": "25INR0001", "Project Name": "Big Sun", "County": "Pecos", "Fuel": "SOL", "Technology": "PV", "Capacity (MW)": 400,
+                      "GIM Study Phase": "SS Completed, FIS Started, IA Not Signed", "IA Signed": None, "Projected COD": __import__("datetime").datetime(2028, 6, 30)},
+                     {"INR": "24INR0002", "Project Name": "Pecos Peaker", "County": "Pecos", "Fuel": "GAS", "Technology": "GT", "Capacity (MW)": 900,
+                      "GIM Study Phase": "SS Completed, FIS Complete, IA Signed", "IA Signed": __import__("datetime").datetime(2025, 12, 1), "Projected COD": "2027"}], [])
+check(_qs["Pecos"]["queue_mw"] == 1300 and _qs["Pecos"]["ia_mw"] == 900 and _qs["Pecos"]["queue_n"] == 2 and _qs["Pecos"]["fuel_mw"]["gas"] == 900
+      and _qs["Pecos"]["top"]["name"] == "Pecos Peaker" and _qs["Pecos"]["top"]["phase"] == "agreement" and _qs["Pecos"]["cod_first"] == "2027",
+      "a county's queue sums megawatts, counts projects, splits by fuel and agreement, and names the largest")
+_eb = _mod("energy_bulk")
+_qf = _eb.queue_fields(_qs["Pecos"], "2026-08")
+check(_qf["parcel.ercot_queue_mw"] == 1300 and _qf["parcel.ercot_queue_ia_mw"] == 900 and "Pecos Peaker — gas, 900 MW, agreement signed, COD 2027" == _qf["parcel.ercot_queue_top"]
+      and _eb.queue_fields(None, "2026-08")["parcel.ercot_queue_mw"] == 0,
+      "the county stamp carries the megawatts, the agreement share and the largest project; a county with nothing queued reads zero, not absent")
+_pf = _eb.plant_fields((3200.0, {"NAME": "W A Parish", "TECH": "coal", "MW": 4008.4, "SINCE": 1958, "RETIRE": None}),
+                       (12000.0, {"NAME": "Sunny BESS", "PROPOSED_MW": 200.0}))
+check(_pf["parcel.plant_m"] == 3200.0 and _pf["parcel.plant_name"] == "W A Parish" and _pf["parcel.plant_tech"] == "coal" and "parcel.plant_retire" not in _pf
+      and _pf["parcel.plant_proposed"] == "Sunny BESS" and _pf["parcel.plant_proposed_mw"] == 200.0 and _pf["parcel.plant_checked_m"] == _eb.FAR_M,
+      "the plant stamp carries the nearest operating plant and the nearest proposed one; no stated retirement is no field")
+_pl = _sl.power_line({"parcel.electric_utility": "Oncor", "parcel.plant_checked_m": 25000.0, "parcel.plant_m": 3200.0, "parcel.plant_name": "W A Parish",
+                      "parcel.plant_tech": "coal", "parcel.plant_mw": 4008.4, "parcel.ercot_queue_mw": 8503, "parcel.ercot_queue_ia_mw": 5180,
+                      "parcel.ercot_queue_n": 41, "parcel.ercot_queue_top": "EmberGreen — gas, 1,036 MW, agreement signed, COD 2028-01", "parcel.ercot_queue_asof": "2026-08"})
+check("W A Parish (coal, 4,008 MW) 2.0 mi" in _pl and "a connection exists there, not room on it" in _pl
+      and "ERCOT queue in the county: 8,503 MW in 41 projects, 5,180 MW with a signed agreement — largest EmberGreen" in _pl and "a queue is a request, not a build" in _pl,
+      "the power row names the plant with its fuel and size and the county's queue with its agreement share, and says what neither means")
+check("no operating power plant within 25 km" in _sl.power_line({"parcel.plant_checked_m": 25000.0}) and "nothing queued with ERCOT" in _sl.power_line({"parcel.ercot_queue_mw": 0, "parcel.ercot_queue_asof": "2026-08"}),
+      "a measured absence of plants and an empty county queue are both said")
+check(all(abs(sum(w for *_, w in p["criteria"]) - 1.0) < 1e-9 for p in _ps.PERSONAS.values())
+      and any(f == "parcel.ercot_queue_ia_mw" for _, f, *_ in _ps.PERSONAS["data_center"]["criteria"])
+      and any(f == "parcel.ercot_queue_ia_mw" for _, f, *_ in _ps.PERSONAS["industrial"]["criteria"]),
+      "the data-center and industrial personas read the county's agreement megawatts as the grid coming; weights still sum to one")
+_ic4 = __import__("intake_chain")
+check("energy" in _ic4.PASSES and _ic4.ORDER.index("energy") == _ic4.ORDER.index("grid") + 1 and all(f in _sl.SITE_FIELDS for f in _eb.FIELDS),
+      "the energy pass is in the chain after grid, and its fields travel with the site document")
 
 print()
 if _fails:

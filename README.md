@@ -1,8 +1,8 @@
 # Acre-AI — Texas land acquisition intelligence
 
-A parcel-scoring engine for Texas land: it reads **1.2 million parcels** from free
-public records, disqualifies the ones that legally cannot work, ranks what
-survives 0–100, and shows the result on a map.
+A parcel-scoring engine for Texas land: it reads **12.1 million parcels in 254
+counties** from free public records, disqualifies the ones that legally cannot
+work, ranks what survives 0–100, and shows the result on a map.
 
 The architecture is **gate-then-score**. Hard binary gates — water permitting,
 legal access, floodplain dominance, lot-size floors — run *before* any score is
@@ -37,7 +37,7 @@ county_rules.yaml ─→ landspec (gates) ─→ landscore (six sub-scores)┤
 ## Quick start
 
 **See the map with no database and no Docker** — this works from a fresh clone,
-because 15 scored datasets are checked in:
+because 18 scored datasets are checked in:
 
 ```bash
 python3 -m http.server -d platform/app 8080     # then open localhost:8080
@@ -108,7 +108,7 @@ carries status, severity, source URL, and TTL.
 | `landingest.py` | The connector layer — parcel reference → populated parcel with per-field provenance. `python3 landingest.py` prints the registry. |
 | `landfeeds.py` | Live drought / Edwards critical-period stages, overlaid in memory so the curated YAML stays pristine. |
 | `score_parcel.py` | Front door: score one parcel, showing the source of every attribute. |
-| `landbacktest.py` | Regression suite (30 checks, 9 on fact freshness) + calibration scaffold awaiting broker verdicts. |
+| `landbacktest.py` | Regression suite (177 checks, 9 on fact freshness) + calibration scaffold awaiting broker verdicts. |
 | `landfeeds.py` | Polls district drought/CPM feeds onto the spec. Records blocked sources rather than dropping them, and a blocked poll keeps the last good reading at its original date rather than deleting it — see [docs/spec-freshness.md](docs/spec-freshness.md). |
 | `txgio_pull.py` | Any Texas county's parcels, free, from TxGIO StratMap. |
 
@@ -119,8 +119,16 @@ carries status, severity, source URL, and TTL.
 Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
-- **1.2M parcels loaded** across 14 counties; 15 scored datasets on the map.
-- **All 14 counties score against verified ordinance specs** as of 2026-08-27.
+- **12.1M parcels loaded** across 254 counties; twenty-five intake passes stamp
+  129 fields on every one, and 723 lead datasets (234,140 leads) are exported
+  statewide; 18 scored datasets are checked in for the map.
+- **Terrain at 10 m in all 253 priority counties** (2026-09-05): the 30 m 3DEP
+  read remains the statewide screen; where a lead's grade matters, the priority
+  counties quote a 10 m figure. See [platform/docs/terrain-resolution.md](platform/docs/terrain-resolution.md).
+- **143 counties carry ordinance rule sets** (453 verified nodes, 12 not yet);
+  115 of them still hold a question only the county can answer, and the
+  Public Information Act letters for them are drafted. The first 14 counties
+  scored against verified specs as of 2026-08-27.
   Blanco was the last holdout — its published rules self-labelled DRAFT, and the
   adopted copy turned out to be a different file on a different path on the same
   county site, verbatim identical. Real still has a few MATERIAL (non-blocking)

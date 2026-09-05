@@ -44,6 +44,7 @@ value lands early, network-heavy last:
     grid      HIFLD transmission and substations — only where grid_bulk has
               not already run (the 109 play counties carry it)
     energy    the county's ERCOT interconnection queue and the nearest EIA-860 power plant (local layers)
+    drivetime minutes by road to the nearest freeway exit, hospital and 5,000+ town on the OpenStreetMap graph (local, build_roads_osm)
     facilities rail, airport and military distance/membership (local layers)
     services  nearest hospital, fire/EMS station, school; a cemetery within 500 m, a dam within 2 km,
               a wind turbine within 5 km, a solar project within 10 km, earthquakes within 25 km (local layers)
@@ -104,9 +105,10 @@ PASSES = {
     "slope": ["slope_bulk.py", "--county"],
     "fuels": ["fuels_bulk.py", "--county"],
     "services": ["services_bulk.py", "--county"],
+    "drivetime": ["drivetime_bulk.py", "--county"],
     "roll": ["roll_diff.py", "--county"],
 }
-ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "zoning", "schools", "projects", "growth", "activity", "facilities", "services",
+ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "zoning", "schools", "projects", "growth", "activity", "facilities", "services", "drivetime",
          "environment", "wells", "grid", "energy", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "roll"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

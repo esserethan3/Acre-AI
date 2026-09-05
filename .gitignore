@@ -40,3 +40,5 @@ data/ercot/*
 !data/ercot/*.meta.json
 data/eia/*
 !data/eia/*.meta.json
+# OpenStreetMap road graphs, ~1 GB statewide, rebuilt by build_roads_osm.py; the meta file is kept
+data/osm/roads/

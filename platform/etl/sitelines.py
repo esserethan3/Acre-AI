@@ -635,6 +635,30 @@ def power_line(r: dict) -> str | None:
     return " · ".join(bits) + tail
 
 
+def fiber_line(r: dict) -> str | None:
+    """A fiber provider in the parcel's census block, or the nearest block
+    with one (fiber_bulk, FCC Form 477 June 2021). A block is served when one
+    location in it is, so the sentence says "in this block" and never "at this
+    parcel", and says the filing's date."""
+    chk = _num(r.get("parcel.fiber_checked_m"))
+    d = _num(r.get("parcel.fiber_m"))
+    if chk is None and d is None:
+        return None
+    src = "FCC Form 477, June 2021 (the last block-level filing)"
+    if d is None:
+        return f"no fiber-served census block within {chk / 1000:,.0f} km — {src}; a long-haul route would not show here"
+    prov, n = r.get("parcel.fiber_provider"), _num(r.get("parcel.fiber_providers"))
+    who = (prov or "a provider") + (f" and {n - 1:,.0f} more" if n and n > 1 else "")
+    down, up = _num(r.get("parcel.fiber_down_mbps")), _num(r.get("parcel.fiber_up_mbps"))
+    speed = f" (up to {down:,.0f}/{up:,.0f} Mbps advertised)" if down and up else (f" (up to {down:,.0f} Mbps advertised)" if down else "")
+    biz = ", business service reported" if r.get("parcel.fiber_business") else ""
+    if d <= 0:
+        return (f"{who} report{'s' if not (n and n > 1) else ''} fiber to the premises in this census block{speed}{biz} — {src}; "
+                "a block counts as served if one location in it is: a carrier in the block, not a drop at this parcel")
+    return (f"no fiber reported in this block; the nearest fiber-served block is {d / 1000:,.1f} km ({who}{speed}) — {src}; "
+            "an extension is a construction quote, not a fact")
+
+
 def freight_clause(r: dict) -> str:
     """The nearest intermodal rail terminal and port terminal (services_bulk,
     NHS intermodal connectors): where freight changes mode, straight-line."""
@@ -802,6 +826,8 @@ SITE_FIELDS = (
     "parcel.aadt_5yr_pct",
     "parcel.pipeline_checked_m", "parcel.pipeline_m", "parcel.pipeline_commodity",
     "parcel.pipeline_operator", "parcel.gas_pipeline_m", "parcel.gas_pipeline_commodity",
+    "parcel.fiber_checked_m", "parcel.fiber_m", "parcel.fiber_block", "parcel.fiber_provider",
+    "parcel.fiber_providers", "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.fiber_business",
 )
 
 
@@ -832,6 +858,7 @@ LINES = {
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,
+    "fiber": fiber_line,
     "rail": rail_line,
     "airport": airport_line,
     "environment": environment_line,

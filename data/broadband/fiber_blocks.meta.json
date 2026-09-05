@@ -1,0 +1,12 @@
+{
+ "source": "FCC Form 477 Fixed Broadband Deployment Data, June 2021 Status V1 (opendata.fcc.gov jdr4-3q4p), technology code 50 (fiber to the premises), Texas; TIGER/Line 2010 census blocks (census.gov)",
+ "licence": "public domain (U.S. federal government works)",
+ "as_of": "2021-06-30",
+ "retrieved": "2026-09-05",
+ "rows": 308166,
+ "served_blocks": 256022,
+ "blocks_written": 256022,
+ "counties": 252,
+ "unit": "a 2010 census block is served when at least one provider reports fiber-to-the-premises at one or more locations in it; speeds are advertised maxima as filed; business/consumer flags as filed",
+ "not_in_it": "long-haul routes, dark fiber, middle-mile; anything filed after June 2021 (the BDC replaced Form 477 and its host refuses this network)"
+}

@@ -31,3 +31,7 @@ data/overlays/protected_areas.geojson
 
 # USFWS National Wetlands Inventory state geodatabase (2.2 GB zip, public domain; wetlands_bulk reads it)
 data/nwi/
+# FCC Form 477 rows, the per-county fiber blocks and the TIGER 2010 blocks (build_fiber.py); the meta travels
+data/broadband/*
+!data/broadband/*.meta.json
+data/census/

@@ -3526,8 +3526,8 @@ _dc = {"parcel.gross_acres": 630.0, "parcel.land_value": 7_182_000.0, "parcel.gr
        "parcel.growth_score": 78.0, "parcel.school_score": 85.0, "parcel.nearest_road_m": 30.0, "parcel.town_5k_m": 6 * _ps.MI, "parcel.rail_m": 900.0,
        "parcel.dem_slope_pct": 1.2}
 _f = _ps.fits(_dc)
-check(_f["data_center"]["fit"] is not None and _f["data_center"]["fit"] >= 85 and "fiber route within reach" in _f["data_center"]["unmeasured"]
-      and _f["data_center"]["fit"] <= 90.0, f"the brief's 630-acre site fits a data-center developer ({_f['data_center']['fit']}) with fiber unmeasured and the fit capped for it")
+check(_f["data_center"]["fit"] is not None and _f["data_center"]["fit"] >= 85 and any("fiber" in u for u in _f["data_center"]["unmeasured"])
+      and _f["data_center"]["fit"] <= 90.0, f"the brief's 630-acre site fits a data-center developer ({_f['data_center']['fit']}) with fiber unstamped, listed as unmeasured and the fit capped for it")
 check(_f["industrial"]["fit"] >= 85 and _f["residential"]["fit"] >= 75, "and the industrial and residential buyers")
 _small = _ps.fit("data_center", {**_dc, "parcel.gross_acres": 60.0})
 check(_small["fit"] is None and "100+ acres" in _small["why_none"], "sixty acres is not a data-center site whatever the power")
@@ -3795,6 +3795,62 @@ check("312 lots under 2 ac within a mile" in _sl.growth_line({"parcel.lots_1mi":
       and "sold" not in _sl.growth_line({"parcel.lots_1mi": 312})
       and "(40 sold in the last 3 yrs)" in _sl.growth_line({"parcel.lots_1mi": 312, "parcel.new_lots_1mi": 40}),
       "the growth row counts lots, and sales only where the roll carries real tenure")
+
+# Fiber: Form 477 rows summarised per block, the pass's stamp for a parcel
+# inside or near a served block, the popup row's caveats, the data-center
+# persona measuring fiber instead of capping on it, and the chain pass.
+print("fiber: block summary, stamp, row, persona, chain")
+_bf = _mod("build_fiber")
+_fs = _bf.summarise([
+    {"blockcode": "480010001001001", "techcode": "50", "consumer": "1", "business": "0", "maxaddown": "1000", "maxadup": "1000",
+     "providername": "AT&T", "dbaname": "AT&T Southwest", "hocofinal": "AT&T Inc."},
+    {"blockcode": "480010001001001", "techcode": "50", "consumer": "0", "business": "1", "maxaddown": "0", "maxadup": "0",
+     "providername": "AT&T", "dbaname": "AT&T Business", "hocofinal": "AT&T Inc."},
+    {"blockcode": "480010001001001", "techcode": "50", "consumer": "1", "business": "0", "maxaddown": "300", "maxadup": "300",
+     "providername": "Vexus", "dbaname": "Vexus", "hocofinal": "NTS, Inc."},
+    {"blockcode": "480010001001002", "techcode": "10", "consumer": "1", "business": "0", "maxaddown": "25", "maxadup": "3",
+     "providername": "DSL Co", "dbaname": "DSL Co", "hocofinal": "DSL Co"},
+])
+check(list(_fs) == ["480010001001001"] and _fs["480010001001001"]["N"] == 2 and _fs["480010001001001"]["DOWN"] == 1000
+      and _fs["480010001001001"]["BUS"] is True and _fs["480010001001001"]["CONS"] is True
+      and _fs["480010001001001"]["PROV"].startswith("AT&T Southwest; Vexus"),
+      "a block is summarised per holding company: two providers, the fastest named first, business and consumer flags; DSL is not fiber")
+_fb = _mod("fiber_bulk")
+_st = _fb.fields_of(_fs["480010001001001"], 0.0)
+check(_st["parcel.fiber_m"] == 0.0 and _st["parcel.fiber_provider"] == "AT&T Southwest" and _st["parcel.fiber_providers"] == 2
+      and _st["parcel.fiber_down_mbps"] == 1000 and _st["parcel.fiber_business"] is True and _st["parcel.fiber_block"] == "480010001001001",
+      "inside a served block the stamp is 0 m with the block's provider, count, speed and business flag")
+_st2 = _fb.fields_of({"GEOID": "480010001001009", "N": 1, "PROV": "Frontier", "DOWN": 0, "UP": 0, "BUS": False}, 2340.4)
+check(_st2["parcel.fiber_m"] == 2340.4 and "parcel.fiber_down_mbps" not in _st2 and _st2["parcel.fiber_business"] is False,
+      "near a served block the stamp carries the distance; a zero advertised speed is not stamped as a speed")
+check(_fb.fips_for("Travis") == "48453" and _fb.fips_for("DeWitt") == "48123" and _fb.fips_for("Nowhere") is None,
+      "county names resolve to FIPS through the map's county layer")
+_fl = _sl.fiber_line({"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 0.0, "parcel.fiber_provider": "AT&T Southwest",
+                      "parcel.fiber_providers": 2, "parcel.fiber_down_mbps": 1000, "parcel.fiber_up_mbps": 1000, "parcel.fiber_business": True})
+check("AT&T Southwest and 1 more report fiber to the premises in this census block" in _fl and "1,000/1,000 Mbps" in _fl
+      and "business service reported" in _fl and "June 2021" in _fl and "not a drop at this parcel" in _fl,
+      "the fiber row names the providers, the speed, the filing date and says a block is not a drop")
+_fn = _sl.fiber_line({"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 2340.4, "parcel.fiber_provider": "Frontier", "parcel.fiber_providers": 1})
+check("nearest fiber-served block is 2.3 km (Frontier)" in _fn and "construction quote" in _fn,
+      "outside a served block the row gives the distance to the nearest one and calls an extension a quote")
+check("no fiber-served census block within 10 km" in _sl.fiber_line({"parcel.fiber_checked_m": 10000.0})
+      and _sl.fiber_line({}) is None and "fiber" in _sl.LINES and all(f in _sl.SITE_FIELDS for f in _fb.FIELDS),
+      "a measured absence says so; unstamped is silent; the row and its fields are registered")
+_pz = _ps
+_base = {"parcel.gross_acres": 300, "parcel.grid_hv_m": 500, "parcel.substation_m": 2000, "parcel.water_ccn": "CITY", "parcel.highway_m": 800,
+         "parcel.interchange_m": 3000, "parcel.dem_slope_pct": 1.0, "parcel.sfha_fraction": 0.0, "parcel.in_city": "NONE",
+         "parcel.land_value": 600000, "parcel.city_50k_m": 20000}
+_f0 = _pz.fit("data_center", _base)
+_f1 = _pz.fit("data_center", dict(_base, **{"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 0.0}))
+_f2 = _pz.fit("data_center", dict(_base, **{"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 4000.0}))
+check(any("fiber" in u for u in _f0["unmeasured"]) and not _f1["unmeasured"] and _f1["fit"] > _f0["fit"]
+      and _f1["fit"] > _f2["fit"] and _f1["measured_weight"] > _f0["measured_weight"]
+      and abs(sum(w for *_, w in _pz.PERSONAS["data_center"]["criteria"]) - 1.0) < 1e-9,
+      "fiber is a measured data-center criterion: unstamped stays unmeasured and capped, a provider in the block lifts the fit, a distant one lifts it less; weights still sum to one")
+check(not _pz.PERSONAS["data_center"]["unmeasured"], "the flat unmeasured-fiber cap is gone now that fiber is stamped")
+_ic2 = __import__("intake_chain")
+check("fiber" in _ic2.PASSES and _ic2.ORDER.index("fiber") == _ic2.ORDER.index("designations") - 1,
+      "the fiber pass is in the chain, a local layer right before the designations pass")
 
 print()
 if _fails:

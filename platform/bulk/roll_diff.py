@@ -78,24 +78,53 @@ def owner_changed(a, b) -> bool:
     return tokens_differ(norm_owner(a), norm_owner(b))
 
 
-def collection_for(vintage: int) -> dict:
-    from txgio_pull import _get_json, API
-    cols = [c for c in _get_json(f"{API}/collections/?search=parcel")["results"]
+def _get_json_retry(url: str, tries: int = 5) -> dict:
+    """The TxGIO API resets connections under a chain's worth of calls; wait and ask again."""
+    from txgio_pull import _get_json
+    for attempt in range(tries):
+        try:
+            return _get_json(url)
+        except Exception as e:                                          # URLError, ConnectionResetError, HTTPError 5xx
+            if attempt == tries - 1:
+                raise SystemExit(f"TxGIO API would not answer {url.split('?')[0]}: {type(e).__name__} {e}")
+            time.sleep(3 * 2 ** attempt)
+    return {}
+
+
+def catalogue(vintage: int) -> dict:
+    """The vintage's collection and its county files, listed once per
+    process and kept under the scratch directory so a chain's worth of
+    counties asks the API once instead of 253 times."""
+    from txgio_pull import API
+    os.makedirs(SCRATCH, exist_ok=True)
+    cache = os.path.join(SCRATCH, f"catalogue.{vintage}.json")
+    if os.path.exists(cache) and time.time() - os.path.getmtime(cache) < 7 * 86400:
+        with open(cache, encoding="utf-8") as fh:
+            return json.load(fh)
+    cols = [c for c in _get_json_retry(f"{API}/collections/?search=parcel")["results"]
             if "land parcel" in (c.get("name", "").lower()) and str(c.get("acquisition_date", "")).startswith(str(vintage))]
     if not cols:
         raise SystemExit(f"no StratMap Land Parcels collection for {vintage}")
-    return cols[0]
+    col, out, url = cols[0], [], f"{API}/resources/?collection_id={cols[0]['collection_id']}"
+    while url:
+        d = _get_json_retry(url)
+        out += [r for r in d["results"] if "_lp.zip" in r["resource"]]
+        url = d.get("next")
+    cat = {"collection": col, "resources": out}
+    with open(cache, "w", encoding="utf-8") as fh:
+        json.dump(cat, fh)
+    return cat
+
+
+def collection_for(vintage: int) -> dict:
+    return catalogue(vintage)["collection"]
 
 
 def resource_for(county: str, col: dict) -> dict:
-    from txgio_pull import _get_json, API
-    url = f"{API}/resources/?collection_id={col['collection_id']}"
-    while url:
-        d = _get_json(url)
-        for r in d["results"]:
-            if "_lp.zip" in r["resource"] and (r.get("area_type_name") or "").strip().lower() == county.lower():
-                return r
-        url = d.get("next")
+    cat = catalogue(int(str(col.get("acquisition_date", ""))[:4]))
+    for r in cat["resources"]:
+        if (r.get("area_type_name") or "").strip().lower() == county.lower():
+            return r
     raise SystemExit(f"{county}: not in the {col.get('acquisition_date', '')[:7]} Land Parcels collection")
 
 

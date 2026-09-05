@@ -1,6 +1,6 @@
 # Terrain at ten metres — the priority counties
 
-The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback; `terrain10.sh` drives a batch) over the counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The table lists the one hundred and forty-six counties the 10 m run has stamped (seven batches of twenty and the first six of the eighth, 2026-09-03 and 2026-09-04).
+The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was re-run at 10 m (`slope_bulk.py --county X --res 10`, tiled at 1,500 px with the adaptive fallback; `terrain10.sh` drives a batch) over the counties that lead `priority-counties.md`, and each parcel there now carries `parcel.dem_res_m = 10`. The table lists the one hundred and seventy-seven counties the 10 m run has stamped (eight batches of twenty, most of the ninth and the first of the tenth, 2026-09-03 to 2026-09-05).
 
 | county | parcels | median slope 30 m | 10 m | over 8% grade 30 m | 10 m | over 15% grade 30 m | 10 m |
 |---|--:|--:|--:|--:|--:|--:|--:|
@@ -150,11 +150,42 @@ The slope pass reads the USGS 3DEP DEM at 30 m statewide. On 2026-09-03 it was r
 | Shelby | 19,174 | 3.7% | 4.7% | 984 | 2,516 | 22 | 162 |
 | Red River | 11,471 | 1.8% | 2.4% | 1 | 81 | 0 | 3 |
 | Houston | 24,935 | 2.8% | 3.5% | 636 | 1,746 | 0 | 64 |
+| Mills | 8,564 | 3.5% | 4.0% | 479 | 867 | 28 | 69 |
+| Kimble | 8,962 | 4.6% | 5.3% | 1,719 | 2,369 | 357 | 617 |
+| Matagorda | 35,620 | 0.3% | 0.9% | 3 | 171 | 0 | 9 |
+| Throckmorton | 4,418 | 2.2% | 2.7% | 156 | 257 | 3 | 14 |
+| Coke | 6,454 | 2.6% | 3.2% | 606 | 927 | 150 | 248 |
+| Briscoe | 3,517 | 0.9% | 1.1% | 497 | 677 | 198 | 400 |
+| Baylor | 5,757 | 1.4% | 1.8% | 83 | 370 | 1 | 33 |
+| Culberson | 12,025 | 2.1% | 2.4% | 1,723 | 2,234 | 902 | 1,186 |
+| Kinney | 9,806 | 1.2% | 1.4% | 607 | 740 | 161 | 312 |
+| Oldham | 3,791 | 1.2% | 1.4% | 259 | 600 | 11 | 82 |
+| Shackelford | 4,875 | 2.1% | 2.5% | 158 | 295 | 5 | 10 |
+| Castro | 6,240 | 0.7% | 0.9% | 0 | 1 | 0 | 0 |
+| Glasscock | 2,524 | 1.2% | 1.4% | 0 | 5 | 0 | 0 |
+| Hall | 5,604 | 1.7% | 2.2% | 349 | 735 | 16 | 126 |
+| Carson | 6,271 | 0.7% | 1.0% | 50 | 178 | 1 | 11 |
+| La Salle | 7,923 | 1.5% | 1.8% | 1 | 15 | 0 | 0 |
+| Real | 7,772 | 5.1% | 6.3% | 3,019 | 3,363 | 2,131 | 2,398 |
+| Childress | 5,656 | 1.5% | 1.9% | 12 | 124 | 0 | 2 |
+| Cochran | 4,964 | 0.7% | 1.1% | 0 | 4 | 0 | 0 |
+| Mason | 8,398 | 3.9% | 4.6% | 1,118 | 1,585 | 101 | 246 |
+| Irion | 2,950 | 3.0% | 3.3% | 90 | 141 | 0 | 2 |
+| Roberts | 2,218 | 5.5% | 7.1% | 521 | 882 | 44 | 236 |
+| Concho | 7,601 | 1.8% | 2.0% | 48 | 115 | 4 | 16 |
+| Hockley | 15,678 | 0.6% | 0.9% | 1 | 5 | 0 | 0 |
+| Sterling | 2,231 | 2.0% | 2.4% | 133 | 157 | 15 | 25 |
+| Haskell | 8,078 | 0.8% | 1.1% | 24 | 40 | 2 | 5 |
+| Refugio | 7,208 | 0.4% | 1.0% | 1 | 54 | 0 | 2 |
+| Jim Wells | 27,856 | 0.7% | 1.0% | 100 | 250 | 0 | 20 |
+| Stonewall | 4,709 | 1.7% | 2.3% | 144 | 508 | 1 | 37 |
+| Fisher | 6,379 | 1.8% | 2.2% | 76 | 163 | 10 | 54 |
+| Jasper | 30,492 | 2.7% | 3.3% | 2,508 | 4,485 | 153 | 626 |
 
-counties with both: parcels 10,819,161  over 8%: 30 m 343,274 → 10 m 613,406 (×1.8)  over 15%: 64,008 → 122,382 (×1.9)
+counties with both: parcels 11,093,702  over 8%: 30 m 357,759 → 10 m 635,723 (×1.8)  over 15%: 68,302 → 129,168 (×1.9)
 
 Reading it: the medians barely move, the tails do. Horn's method over a 30 m cell averages a small lot's grade with its neighbours', so a lot on a creek bank or a cut slope reads flat; at 10 m the same lot keeps its own relief. Statewide the pass is a screen, and in these counties it is close to a survey-grade first look — still "not a survey", still the centroid window, now at the resolution 3DEP's lidar-derived tiles actually carry. The buildable ladder's confidence, the terrain row and the vet all name the resolution they read from `parcel.dem_res_m` rather than assuming 30 m.
 
-Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles), 3 h 41 min for the second twenty, 3 h 09 min for the third — whose last thirteen met a refused connection after a container restart and stamped nothing, which the batch driver read as success; `slope_bulk` now exits non-zero for an unstamped county, and the thirteen were re-run over 6 h 41 min on a slow evening gateway alongside the fourth batch, which itself took 7 h 23 min for the same reason. The fifth batch took 5 h 32 min of stamping across the day: Nacogdoches met a 3DEP 502 mid-batch, the driver stalled on a dead proxy port after a harness restart with Lee in flight, and the last eight counties were relaunched under the live proxy and finished in 92 minutes. The sixth batch ran clean: twenty counties in 4 h 37 min with no retries. The seventh took 7 h 50 min of wall time (11:18 to 19:08 UTC) for a different reason: from 15:55 it shared the gateway with the eighth batch, run side by side at the user's direction to halve the remaining calendar time, and a container restart at 18:00 moved the proxy port under both drivers, so their last counties were relaunched on the live port at 18:04 and finished without a retry. Two batches at once roughly halve the wall time per county pair while each county takes about twice as long. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
+Run time: 3 h 47 min for the first twenty (Harris 5 min at 30 tiles; Fort Bend 35 min after the gateway forced 400 px tiles), 3 h 41 min for the second twenty, 3 h 09 min for the third — whose last thirteen met a refused connection after a container restart and stamped nothing, which the batch driver read as success; `slope_bulk` now exits non-zero for an unstamped county, and the thirteen were re-run over 6 h 41 min on a slow evening gateway alongside the fourth batch, which itself took 7 h 23 min for the same reason. The fifth batch took 5 h 32 min of stamping across the day: Nacogdoches met a 3DEP 502 mid-batch, the driver stalled on a dead proxy port after a harness restart with Lee in flight, and the last eight counties were relaunched under the live proxy and finished in 92 minutes. The sixth batch ran clean: twenty counties in 4 h 37 min with no retries. The seventh took 7 h 50 min of wall time (11:18 to 19:08 UTC) for a different reason: from 15:55 it shared the gateway with the eighth batch, run side by side at the user's direction to halve the remaining calendar time, and a container restart at 18:00 moved the proxy port under both drivers, so their last counties were relaunched on the live port at 18:04 and finished without a retry. Two batches at once roughly halve the wall time per county pair while each county takes about twice as long. The eighth batch bears that out: 10 h 0 min of wall time (16:18 to 02:17 UTC) beside the seventh and then the ninth, including the same restart relaunch, with Culberson alone taking 1 h 39 min for its ninety-odd tiles. Extending 10 m to the remaining counties is a matter of the same driver and gateway time; nothing in the code changes.
 
 Generated from the run logs of 2026-09-03 and 2026-09-04 by the scratchpad's `compare_res.py`; regenerate after the next 10 m run.

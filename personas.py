@@ -9,9 +9,13 @@ for Texas land, scored over the fields the passes stamp.
 A persona is a list of criteria, each a (field, direction, good, bad) with a
 weight, plus MUST-HAVES that gate the fit to None with the reason named:
 a data-center developer does not look at 60 acres however good the power
-is. Criteria the passes cannot measure (fiber) are listed as unmeasured and
-cap the fit rather than being imputed — the brief's ask is "tell me whether
-I should buy", and "fiber unknown" is part of that answer.
+is. A criterion whose field a pass has not stamped is listed as unmeasured
+and the fit is capped by the weight it could not claim — the brief's ask is
+"tell me whether I should buy", and "fiber unknown" is part of that answer.
+Fiber is measured since fiber_bulk: the distance to a census block where a
+provider reports fiber to the premises (FCC Form 477, June 2021) — a
+provider in the block, not a drop at the fence and not a long-haul route,
+which the label says.
 
 Directions: "low" means less is better (a distance), "high" means more is
 better (a count, a score), "in" means the field must name something (a CCN,
@@ -40,19 +44,23 @@ PERSONAS = {
         "label": "data-center developer",
         "must": [("100+ acres", "parcel.gross_acres", "high", 100.0)],
         "criteria": [
-            ("transmission within a mile", "parcel.grid_hv_m", "low", 800.0, 8000.0, 0.18),
-            ("substation nearby", "parcel.substation_m", "low", 3000.0, 16000.0, 0.12),
+            ("transmission within a mile", "parcel.grid_hv_m", "low", 800.0, 8000.0, 0.16),
+            ("substation nearby", "parcel.substation_m", "low", 3000.0, 16000.0, 0.10),
+            # fiber_bulk: a fiber provider in this census block (0 m) or one within a
+            # few kilometres — Form 477's unit is the block, so this is "a carrier is
+            # already here", never a lit building
+            ("fiber provider in the block or within reach (Form 477)", "parcel.fiber_m", "low", 0.0, 5000.0, 0.10),
             ("water certificated or a productive aquifer", "parcel.water_ccn", "in", None, None, 0.12),
-            ("highway access", "parcel.highway_m", "low", 1500.0, 12000.0, 0.10),
+            ("highway access", "parcel.highway_m", "low", 1500.0, 12000.0, 0.08),
             ("freeway exit", "parcel.interchange_m", "low", 5000.0, 30000.0, 0.04),
             # slope_bulk: a hall pad wants a flat site; 3DEP's mean slope over a parcel-sized window
             ("grade under 2%", "parcel.dem_slope_pct", "low", 2.0, 8.0, 0.08),
-            ("flood share", "parcel.sfha_fraction", "low", 0.02, 0.30, 0.12),
+            ("flood share", "parcel.sfha_fraction", "low", 0.02, 0.30, 0.10),
             ("entitlement: unzoned or industrial-zoned", "parcel.in_city", "unincorporated", None, None, 0.08),
-            ("land price per acre", "parcel.land_value_per_acre", "low", 8000.0, 60000.0, 0.08),
+            ("land price per acre", "parcel.land_value_per_acre", "low", 8000.0, 60000.0, 0.06),
             ("labour shed: 50,000+ city", "parcel.city_50k_m", "low", 30 * MI, 90 * MI, 0.08),
         ],
-        "unmeasured": [("fiber route within reach", "no public fiber layer; a carrier map or an FCC BDC pull is needed")],
+        "unmeasured": [],
     },
     "residential": {
         "label": "residential developer",

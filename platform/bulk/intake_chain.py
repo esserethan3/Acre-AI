@@ -33,6 +33,7 @@ value lands early, network-heavy last:
     roads     nearest mapped public road of any class, same inventory (cached per county)
     traffic   nearest TxDOT annual count station (local layer)
     city      city limits, statutory ETJ, nearest 50,000+ city and 5,000+ town (local overlay)
+    fiber     a fiber provider in the census block, or the nearest block with one (FCC Form 477, local layer)
     designations Opportunity Zone and EPA nonattainment area (local overlays)
     wetlands  USFWS National Wetlands Inventory — nearest vegetated wetland (local geodatabase)
     landcover NLCD 2021 class mix over a parcel-sized window (one WCS request per county)
@@ -90,6 +91,7 @@ PASSES = {
     "schools": ["schools_bulk.py", "--county"],
     "geology": ["geology_bulk.py", "--county"],
     "designations": ["designations_bulk.py", "--county"],
+    "fiber": ["fiber_bulk.py", "--county"],
     "pipelines": ["rrc_infra_bulk.py", "--county"],
     "traffic": ["traffic_bulk.py", "--county"],
     "floodzones": ["floodzones_bulk.py", "--county"],
@@ -101,7 +103,7 @@ PASSES = {
     "fuels": ["fuels_bulk.py", "--county"],
     "services": ["services_bulk.py", "--county"],
 }
-ORDER = ["highway", "roads", "traffic", "city", "designations", "wetlands", "landcover", "slope", "fuels", "zoning", "schools", "projects", "growth", "activity", "facilities", "services",
+ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "zoning", "schools", "projects", "growth", "activity", "facilities", "services",
          "environment", "wells", "grid", "soil", "geology", "pipelines", "streams", "flood", "floodzones"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

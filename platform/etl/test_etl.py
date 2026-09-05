@@ -3893,6 +3893,20 @@ check("new account on the roll" in _sl.roll_clause({"parcel.roll_prev": "2024-02
       "a new account, a quiet neighbourhood and an unstamped parcel each read right")
 _ic3 = __import__("intake_chain")
 check("roll" in _ic3.PASSES and _ic3.ORDER[-1] == "roll", "the roll pass is in the chain, last — it downloads a county per run")
+# Panola's 2024 file pairs a different owner with almost every co-located
+# parcel: its attributes do not sit on its geometries. A county matched
+# mostly by place whose owners disagree more often than not is incomparable
+# and nothing is stamped.
+_oldx = {f"O{i}": (frozenset({"OWNER", f"N{i}"}), 10.0, -98.5 + i * 0.01, 30.5) for i in range(10)}
+_curx = {f"C{i}": {"_owner": f"SOMEONE ELSE {i}", "parcel.gross_acres": 10.0, "location.lon": -98.5 + i * 0.01, "location.lat": 30.5} for i in range(10)}
+_sx, _sumx = _rd.diff(_curx, _oldx, "2024-02")
+check(_sumx["status"] == "incomparable" and _sumx["renumbered"] == 10 and "do not sit on its geometries" in _sumx["why"]
+      and _sumx["owner_changed"] == 0,
+      "a renumbered county whose place matches disagree on the owner is incomparable, not 100% turnover")
+_cury = {f"C{i}": {"_owner": f"OWNER N{i}" if i < 8 else "NEW BUYER", "parcel.gross_acres": 10.0, "location.lon": -98.5 + i * 0.01, "location.lat": 30.5} for i in range(10)}
+_sy, _sumy = _rd.diff(_cury, _oldx, "2024-02")
+check(_sumy["status"] == "ok" and _sumy["owner_changed"] == 2 and _sumy["place_agree_pct"] == 80.0,
+      "the same county with most owners agreeing is comparable, and the agreement share is recorded")
 # Travis's 2024 file carries a planar acreage 14.4x the ground figure the
 # enriched file was corrected to: the place match scales by the county's
 # median ratio, and the previous acreage is stamped in today's unit.

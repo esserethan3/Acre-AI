@@ -505,7 +505,35 @@ def growth_line(r: dict) -> str | None:
         bits.append(f"median household income ${inc:,.0f}")
     if g is not None:
         bits.append(f"growth {g:.0f}/100")
+    roll = roll_clause(r)
+    if roll:
+        bits.append(roll)
     return " · ".join(bits) + " — Census PEP and LODES, not a demand forecast"
+
+
+def roll_clause(r: dict) -> str | None:
+    """What the appraisal roll did between two StratMap vintages (roll_diff):
+    this account new or changed hands, new accounts within a mile, the share
+    of neighbours that changed hands. A roll change is a sale, a death, a deed
+    into a trust or a corrected spelling, so it is said as the roll's fact."""
+    prev = r.get("parcel.roll_prev")
+    if not prev:
+        return None
+    bits = []
+    if r.get("parcel.roll_new"):
+        bits.append("new account on the roll")
+    elif r.get("parcel.roll_owner_changed"):
+        bits.append("changed hands on the roll")
+    ap = _num(r.get("parcel.roll_acres_prev"))
+    if ap is not None:
+        bits.append(f"was {ap:,.1f} ac")
+    n1 = _num(r.get("parcel.roll_new_1mi"))
+    if n1 is not None and n1 > 0:
+        bits.append(f"{n1:,.0f} new accounts within a mile")
+    tp = _num(r.get("parcel.roll_turnover_1mi_pct"))
+    if tp is not None:
+        bits.append(f"{tp:g}% of neighbours changed hands")
+    return f"since the {prev} roll: " + (", ".join(bits) if bits else "no change here or within a mile") + " (StratMap vintages, not sales)"
 
 
 def incentives_line(r: dict) -> str | None:
@@ -828,6 +856,8 @@ SITE_FIELDS = (
     "parcel.pipeline_operator", "parcel.gas_pipeline_m", "parcel.gas_pipeline_commodity",
     "parcel.fiber_checked_m", "parcel.fiber_m", "parcel.fiber_block", "parcel.fiber_provider",
     "parcel.fiber_providers", "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.fiber_business",
+    "parcel.roll_prev", "parcel.roll_new", "parcel.roll_owner_changed", "parcel.roll_acres_prev",
+    "parcel.roll_new_1mi", "parcel.roll_turnover_1mi_pct",
 )
 
 

@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-04 from `county_rules.yaml` (spec 0.3.0-alpha, 143 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-09-05 from `county_rules.yaml` (spec 0.3.0-alpha, 143 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 

@@ -213,6 +213,7 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
 def run(path: str, vintage: int = DEFAULT_VINTAGE, dry: bool = False, keep: bool = False) -> dict:
     county = os.path.basename(path).split(".")[0]
     old, prev_label = older_roll(county, vintage, keep)
+    was_gz = cadio.is_gzipped(path)
     data, st = cadio.read_lite(path, ("_owner", "parcel.gross_acres", "location.lon", "location.lat"))
     cur = {k: r for k, r in data.items() if isinstance(r, dict)}
     for r in cur.values():
@@ -223,6 +224,8 @@ def run(path: str, vintage: int = DEFAULT_VINTAGE, dry: bool = False, keep: bool
         r.pop("_owner", None)                                  # compared, never re-stamped
     if not dry:
         cadio.stamp(path, data, st, drop=FIELDS)
+        if was_gz:                                              # the stamp writes plain; a giant left plain is 3 GB of disk
+            cadio.compress(path)
         led = {}
         if os.path.exists(LEDGER):
             with open(LEDGER, encoding="utf-8") as fh:

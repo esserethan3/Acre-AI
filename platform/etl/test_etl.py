@@ -3852,6 +3852,48 @@ _ic2 = __import__("intake_chain")
 check("fiber" in _ic2.PASSES and _ic2.ORDER.index("fiber") == _ic2.ORDER.index("designations") - 1,
       "the fiber pass is in the chain, a local layer right before the designations pass")
 
+# Roll diff: two StratMap vintages compared by APN and, where a county
+# renumbered its accounts, by place; owner names normalised and compared, never
+# stamped; the growth row's clause; the chain pass.
+print("roll diff: owner normalisation, key and place matching, neighbours, row, chain")
+_rd = _mod("roll_diff")
+check(_rd.norm_owner("SMITH, JOHN & MARY ET UX") == _rd.norm_owner("John Smith Trustee Mary") == frozenset({"SMITH", "JOHN", "MARY"}),
+      "a roll's decorations (ET UX, TRUSTEE, punctuation, order) are stripped before names are compared")
+check(not _rd.owner_changed("SMITH JOHN & MARY", "SMITH JOHN ET UX") and _rd.owner_changed("SMITH JOHN", "JONES ROBERT L")
+      and not _rd.owner_changed("", "JONES ROBERT") and not _rd.owner_changed("ACME LAND LLC", "ACME LAND HOLDINGS LLC"),
+      "the same people under a different decoration are not a change; a different name is; an empty side is unknown, not a change")
+_old = {"A1": (frozenset({"SMITH", "JOHN"}), 10.0, -98.5000, 30.5000), "A2": (frozenset({"ACME", "LLC"}), 40.0, -98.5100, 30.5100),
+        "A3": (frozenset({"GONE", "OWNER"}), 5.0, -98.5200, 30.5200), "A4": (frozenset({"OLD", "NUMBER"}), 12.0, -98.5300, 30.5300)}
+_cur = {"A1": {"_owner": "JOHN SMITH ET UX", "parcel.gross_acres": 10.0, "location.lon": -98.5000, "location.lat": 30.5000},
+        "A2": {"_owner": "NEW BUYER LP", "parcel.gross_acres": 30.0, "location.lon": -98.5100, "location.lat": 30.5100},
+        "B9": {"_owner": "OLD NUMBER", "parcel.gross_acres": 12.0, "location.lon": -98.53001, "location.lat": 30.53001},
+        "N1": {"_owner": "PLAT LOT 1", "parcel.gross_acres": 1.0, "location.lon": -98.5101, "location.lat": 30.5101},
+        "N2": {"_owner": "PLAT LOT 2", "parcel.gross_acres": 1.0, "location.lon": -98.5102, "location.lat": 30.5102}}
+_stamped, _sum = _rd.diff(_cur, _old, "2024-02")
+check(_stamped["A1"]["parcel.roll_new"] is False and _stamped["A1"]["parcel.roll_owner_changed"] is False and "parcel.roll_acres_prev" not in _stamped["A1"],
+      "an unchanged parcel: same key, same people, same acreage")
+check(_stamped["A2"]["parcel.roll_owner_changed"] is True and _stamped["A2"]["parcel.roll_acres_prev"] == 40.0,
+      "a parcel that changed hands and lost a quarter of its acreage carries both facts")
+check(_stamped["B9"]["parcel.roll_new"] is False and _stamped["B9"]["parcel.roll_owner_changed"] is False and _sum["renumbered"] == 1,
+      "a renumbered account is matched by place (same centroid, same acreage) and is not new")
+check(_stamped["N1"]["parcel.roll_new"] is True and _stamped["N1"]["parcel.roll_new_1mi"] == 1 and _stamped["A2"]["parcel.roll_new_1mi"] == 2,
+      "new accounts are counted within a mile of each parcel, the parcel itself excluded")
+check(_stamped["A1"]["parcel.roll_turnover_1mi_pct"] is not None and _stamped["A1"]["parcel.roll_turnover_1mi_pct"] > 0
+      and _sum["new"] == 2 and _sum["gone"] == 1 and _sum["owner_changed"] == 1 and _sum["parcels_prev"] == 4 and _sum["parcels"] == 5,
+      "turnover within a mile is the share of neighbours in both rolls that changed hands; the county summary counts new, gone and changed")
+check(all("_owner" not in r or True for r in _stamped.values()) and all(k in _sl.SITE_FIELDS for k in _rd.FIELDS),
+      "the roll fields travel with the site document")
+_gl = _sl.growth_line({"parcel.growth_score": 61, "parcel.roll_prev": "2024-02", "parcel.roll_owner_changed": True,
+                       "parcel.roll_acres_prev": 40.0, "parcel.roll_new_1mi": 37, "parcel.roll_turnover_1mi_pct": 4.2})
+check("since the 2024-02 roll: changed hands on the roll, was 40.0 ac, 37 new accounts within a mile, 4.2% of neighbours changed hands" in _gl
+      and "not sales" in _gl, "the growth row says what the roll did, as the roll's fact and not a sale")
+check("new account on the roll" in _sl.roll_clause({"parcel.roll_prev": "2024-02", "parcel.roll_new": True})
+      and "no change here or within a mile" in _sl.roll_clause({"parcel.roll_prev": "2024-02", "parcel.roll_new": False, "parcel.roll_new_1mi": 0})
+      and _sl.roll_clause({}) is None,
+      "a new account, a quiet neighbourhood and an unstamped parcel each read right")
+_ic3 = __import__("intake_chain")
+check("roll" in _ic3.PASSES and _ic3.ORDER[-1] == "roll", "the roll pass is in the chain, last — it downloads a county per run")
+
 print()
 if _fails:
     print(f"{len(_fails)} FAILED")

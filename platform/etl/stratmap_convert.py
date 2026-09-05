@@ -48,7 +48,10 @@ def legal_acres(v) -> float | None:
     return float(m.group(1)) if m else None
 
 
-def convert(county: str, zip_path: str) -> str:
+def convert(county: str, zip_path: str, dest: str | None = None) -> str:
+    """The county's parcels in the dotted cad_local shape, written to `dest`
+    (default cad_local/<County>.json — a roll diff passes a scratch path so an
+    older vintage never lands on the enriched file)."""
     import shapefile
     z = zipfile.ZipFile(zip_path)
     shp = next(n for n in z.namelist() if n.endswith(".shp"))
@@ -186,7 +189,7 @@ def convert(county: str, zip_path: str) -> str:
         out[apn] = row
         n += 1
 
-    dest = os.path.join(ROOT, "cad_local", f"{county}.json")
+    dest = dest or os.path.join(ROOT, "cad_local", f"{county}.json")
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump(out, fh)
     geom_note = f", {bad_geom} empty-geometry record(s) kept without centroid" if bad_geom else ""

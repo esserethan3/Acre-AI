@@ -3893,6 +3893,17 @@ check("new account on the roll" in _sl.roll_clause({"parcel.roll_prev": "2024-02
       "a new account, a quiet neighbourhood and an unstamped parcel each read right")
 _ic3 = __import__("intake_chain")
 check("roll" in _ic3.PASSES and _ic3.ORDER[-1] == "roll", "the roll pass is in the chain, last — it downloads a county per run")
+# Travis's 2024 file carries a planar acreage 14.4x the ground figure the
+# enriched file was corrected to: the place match scales by the county's
+# median ratio, and the previous acreage is stamped in today's unit.
+_old14 = {k: (v[0], v[1] * 14.4, v[2], v[3]) for k, v in _old.items()}
+_cur14 = {k: dict(v) for k, v in _cur.items()}
+_cur14["Z1"] = _cur14.pop("A1"); _cur14["Z2"] = _cur14.pop("A2")
+_s14, _sum14 = _rd.diff(_cur14, _old14, "2024-02")
+check(_sum14["renumbered"] == 3 and _s14["Z1"]["parcel.roll_new"] is False and _s14["Z1"]["parcel.roll_owner_changed"] is False
+      and _s14["Z2"]["parcel.roll_owner_changed"] is True and abs(_s14["Z2"]["parcel.roll_acres_prev"] - 40.0) < 0.5
+      and "parcel.roll_acres_prev" not in _s14["Z1"],
+      "a vintage in another acreage unit still matches by place at the county's ratio, and the previous acreage is said in today's unit")
 
 print()
 if _fails:

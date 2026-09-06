@@ -25,8 +25,11 @@ else
   LIST=$(cat "${1:?COUNTIES.txt or --all}")
 fi
 log(){ echo "[$(date -u +%H:%M)] $*"; }
-log "resume: tenure (--skip-done)"
-nice -n 10 python3 platform/bulk/roll_diff.py --tenure --counties "$LIST" --skip-done
+log "resume: tenure (--skip-done), one process per county — a single process held 12 GB after ninety counties"
+IFS=',' read -ra CS <<< "$LIST"
+for c in "${CS[@]}"; do
+  nice -n 10 python3 platform/bulk/roll_diff.py --tenure --counties "$c" --skip-done 2>&1 | grep -v "^  \|converted\|LEGAL_AREA"
+done
 log "resume: highway (counties not yet ok in the ledger)"
 nice -n 10 python3 platform/bulk/intake_chain.py --passes highway --counties "$LIST" --workers 1
 log "resume: energy (re-run for the planned-grid fields)"

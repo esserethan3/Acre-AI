@@ -1,0 +1,48 @@
+# app.acreai.com: the portal behind Caddy (automatic HTTPS), the monitor beside it.
+#
+#   cp deploy/.env.example deploy/.env      # set ACRE_DOMAIN and ACRE_DATA
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+services:
+  portal:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      ACRE_DEMO_PASSWORD: ${ACRE_DEMO_PASSWORD:-}
+      ACRE_SEARCH_LIMIT: ${ACRE_SEARCH_LIMIT:-15000}
+    volumes:
+      - ${ACRE_DATA:?set ACRE_DATA to the host directory holding cad_local}/cad_local:/data/cad_local:ro
+      - acre-state:/state
+    expose: ["8300"]
+    mem_limit: 6g
+
+  monitor:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    command: ["python3", "platform/portal/monitor.py", "--every", "6h"]
+    volumes:
+      - ${ACRE_DATA}/cad_local:/data/cad_local:ro
+      - acre-state:/state
+    depends_on: [portal]
+    mem_limit: 4g
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      ACRE_DOMAIN: ${ACRE_DOMAIN:?set ACRE_DOMAIN, e.g. app.acreai.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [portal]
+
+volumes:
+  acre-state:
+  caddy-data:
+  caddy-config:

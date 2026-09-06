@@ -47,16 +47,16 @@
 Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
 
 <!-- coverage:start -->
-Intake ledger, 2026-09-05 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
+Intake ledger, 2026-09-06 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
 
 | pass | stamps | ok | failed | to run | |
 |---|---|---:|---:|---:|---|
 | `highway` | state highway / interstate / freeway exit distance | 253 | 0 | 0 |  |
-| `roads` | nearest mapped public road | 253 | 0 | 0 |  |
+| `roads` | nearest mapped public road | 252 | 1 | 0 | failed: Dallas |
 | `traffic` | TxDOT count station | 253 | 0 | 0 |  |
 | `city` | city limits / ETJ, nearest 50k+ city | 253 | 0 | 0 |  |
 | `fiber` | fiber | 253 | 0 | 0 |  |
-| `designations` | Opportunity Zone, nonattainment, electric utility | 253 | 0 | 0 |  |
+| `designations` | Opportunity Zone, nonattainment, electric utility | 249 | 1 | 3 | failed: Bexar |
 | `wetlands` | NWI nearest vegetated wetland | 253 | 0 | 0 |  |
 | `landcover` | NLCD 2021 class mix | 253 | 0 | 0 |  |
 | `slope` | 3DEP elevation, slope, relief | 253 | 0 | 0 |  |
@@ -68,12 +68,14 @@ Intake ledger, 2026-09-05 — counties of 253 on disk (`python3 platform/bulk/pl
 | `activity` | platted lots within a mile, tenure-guarded sales | 253 | 0 | 0 |  |
 | `facilities` | rail, airport, military | 253 | 0 | 0 |  |
 | `services` | hospital, fire station, school, cemetery, dam, wind, solar, quakes, freight terminals | 253 | 0 | 0 |  |
+| `drivetime` | drivetime | 251 | 0 | 2 |  |
 | `environment` | TCEQ registries | 253 | 0 | 0 |  |
 | `wells` | TWDB drillers' reports | 253 | 0 | 0 |  |
 | `grid` | transmission and substations | 253 | 0 | 0 |  |
-| `soil` | SSURGO map unit, septic, slope, dwellings | 253 | 0 | 0 |  |
-| `geology` | Geologic Atlas formation, lithology, faults | 253 | 0 | 0 |  |
-| `pipelines` | RRC pipelines, gas line, disposal wells | 253 | 0 | 0 |  |
+| `energy` | energy | 253 | 0 | 0 |  |
+| `soil` | SSURGO map unit, septic, slope, dwellings | 251 | 2 | 0 | failed: Bexar, Dallas |
+| `geology` | Geologic Atlas formation, lithology, faults | 250 | 0 | 3 |  |
+| `pipelines` | RRC pipelines, gas line, disposal wells | 250 | 0 | 3 |  |
 | `streams` | NHD nearest reach, perennial water, pond or lake | 253 | 0 | 0 |  |
 | `flood` | FEMA SFHA share | 253 | 0 | 0 |  |
 | `floodzones` | NFHL floodway and 0.2% shares, NFIP claims, disasters | 253 | 0 | 0 |  |

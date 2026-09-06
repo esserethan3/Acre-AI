@@ -4048,7 +4048,7 @@ check(_fw["verdict"] == "LIKELY NO-GO" and any("floodway" in r for r in _fw["rea
 _un = _rd.readiness({"parcel.gross_acres": 300.0}, "data_center")
 check(_un["components"]["power"]["score"] is None and _un["components"]["water"]["score"] is None and _un["verdict"] == "INVESTIGATE"
       and _un["coverage"] < 0.3, "unmeasured components stay None, the verdict is INVESTIGATE and the coverage says how little was read")
-check(all(any(src in f for src in ("(HIFLD", "(TWDB", "(PUC", "(FEMA", "(NWI", "(3DEP", "(Geologic", "(RRC", "(TCEQ", "(TxDOT", "(FRA", "(EIA", "(ERCOT", "(roll", "(StratMap", "(Census", "(NHD", "(NHS", "(OSM", "(SSURGO", "(HIFLD lines", "(HIFLD territories", "PAD-US", "NFHL", "roll", "OSM", "LGC", "airport", "on the roll", "Regional", "USFWS", "EPA", "LANDFIRE", "Opportunity", "Draughon"))
+check(all(any(src in f for src in ("(HIFLD", "(TWDB", "(PUC", "(FEMA", "(NWI", "(3DEP", "(Geologic", "(RRC", "(TCEQ", "(TxDOT", "(FRA", "(EIA", "(ERCOT", "(roll", "(StratMap", "(Census", "(NHD", "(NHS", "(OSM", "(SSURGO", "(HIFLD lines", "(HIFLD territories", "PAD-US", "NFHL", "roll", "OSM", "LGC", "airport", "on the roll", "Regional", "USFWS", "EPA", "LANDFIRE", "Opportunity", "Draughon", "TPIT", "Rules", "rules"))
           for f in _r["facts"]) and _r["confirm"] and _r["estimates"],
       "every fact names its source; the estimate and confirm lists are populated")
 _sp = _rd.success_probability(_r["detail"], "data_center", model_path="/nonexistent/.outcomes_model.json")
@@ -4061,6 +4061,38 @@ check(_sp2["value"] is not None and 0.5 < _sp2["value"] < 1.0 and "250 recorded 
 check(all(abs(sum(w.values()) - 1.0) < 1e-9 for w in _rd.WEIGHTS.values()), "readiness weights sum to one for every use")
 _land = _rd.readiness(dict(_rd.DEMO, **{"parcel.gross_acres": 60.0}), "data_center")
 check(_land["verdict"] == "LIKELY NO-GO" and any("assemblage" in r for r in _land["reasons"]), "sixty acres against a 200-acre floor is a no-go for an assemblage reason")
+
+import criteria as _cr
+
+# --- district rules, the tenure bracket and the planned grid on the readiness read ---------------------------
+_hp = dict(_rd.DEMO, **{"parcel.gcd": "High Plains UWCD No.1", "parcel.gross_acres": 423.0})
+_w = _rd.readiness(_hp, "data_center")["detail"]["water"]
+check(any("634 acre-ft/yr on this tract's 423 acres" in f and "VERIFIED" in f for f in _w["facts"]), "a district's per-acre cap is stated as a cited fact with the tract's permitted volume")
+check(any("district cap short of the target" in p_ for p_ in _w["penalties"]), "a cap below the target volume is a penalty naming the shortfall")
+_w2 = _rd.readiness(dict(_hp, **{"parcel.gross_acres": 1200.0}), "data_center")["detail"]["water"]
+check(_w2["score"] > _w["score"] and any("supports 1,500 acre-ft/yr on this acreage alone" in e for e in _w2["estimates"]), "enough acreage under the same cap scores higher and says the rule supports the target")
+_w3 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Brazos Valley GCD"}), "data_center")["detail"]["water"]
+check(any("no per-acre production cap" in f for f in _w3["facts"]), "a district read with no cap says so rather than inventing one")
+_w4 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Hays Trinity GCD"}), "data_center")["detail"]["water"]
+check(any("halt on new production permits" in c_ for c_ in _w4["confirm"]) or any("no new production permits" in p_ for p_ in _w4["penalties"]), "a permit moratorium is a penalty while fresh and a confirmation once past its check window")
+_w5 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Some New GCD"}), "data_center")["detail"]["water"]
+check(any("not yet encoded" in c_ for c_ in _w5["confirm"]), "a district without an entry is a confirmation that names the gap")
+_t = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_min_years": 7.5, "ownership.tenure_basis": "owner unchanged since the 2019-03 roll", "ownership.tenure_checked": "2019,2022"}), "data_center")["detail"]["commercial"]
+check(any(f.startswith("held at least 8 years") for f in _t["facts"]), "the tenure bracket reads as 'held at least N years' with its basis")
+_t2 = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_max_years": 4.2, "ownership.tenure_basis": "owner changed after the 2022-07 roll"}), "data_center")["detail"]["commercial"]
+check(any(f.startswith("held under 4 years") for f in _t2["facts"]), "a changed owner reads as 'held under N years'")
+_pq = _cr.parse("100 to 1,000 acres within 40 miles of Houston held more than 15 years")
+check("ownership.tenure_min_years" in _cr.where_sql(_pq) and "reaches 7.5 years" in " ".join(_pq["understood"]), "the screen reads the tenure bracket and says how far back the rolls reach")
+_up = dict(_rd.DEMO, **{"parcel.grid_upgrade_m": 2400.0, "parcel.grid_upgrade": "Oasis 345kV Substation Expansion — CNP, 345 kV, Planned, in service 2027", "parcel.grid_upgrade_kv": 345.0,
+                        "parcel.grid_upgrade_status": "Planned", "parcel.grid_upgrades_10mi": 3, "parcel.grid_upgrade_asof": "2026-07-13"})
+_p0 = _rd.readiness(_rd.DEMO, "data_center")["detail"]["power"]; _p1 = _rd.readiness(_up, "data_center")["detail"]["power"]
+check(_p1["score"] > _p0["score"] and any("planned transmission: Oasis" in f and "TPIT 2026-07-13" in f for f in _p1["facts"]), "a planned project at the nearest substation lifts power and is cited to the TPIT report")
+check(any(c_.startswith("whether Oasis 345kV") for c_ in _p1["confirm"]), "the confirmation names the project the TSP must answer for")
+_p2 = _rd.readiness(dict(_rd.DEMO, **{"parcel.grid_upgrade_asof": "2026-07-13", "parcel.grid_upgrades_10mi": 0}), "data_center")["detail"]["power"]
+check(any("no planned or future ERCOT transmission project" in f for f in _p2["facts"]), "a parcel the layer measured with nothing near says so")
+import importlib as _il, sys as _sys2
+_bgu = _il.import_module("build_grid_upgrades")
+check(_bgu.norm("W A Parish Switching Station") == "WAPARISH" and _bgu.norm("Rio Medina_x000D_") == "RIOMEDINA" and _bgu.norm("5380") == "5380", "terminal names normalise to the substation key")
 
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -25,6 +25,13 @@ stamps, per parcel:
     parcel.plant_proposed_m   metres to the nearest plant a utility has told
     parcel.plant_proposed     EIA it is building (name), and
     parcel.plant_proposed_mw  its megawatts
+    parcel.grid_upgrade_m     metres to the nearest planned or future transmission
+    parcel.grid_upgrade       project terminal (ERCOT TPIT, build_grid_upgrades.py),
+    parcel.grid_upgrade_kv    "Oasis 345kV Substation Expansion — CNP, 345 kV,
+    parcel.grid_upgrade_year  Planned, in service 2027", its voltage, its year,
+    parcel.grid_upgrade_status  its status (Planned, Under Construction, Conceptual)
+    parcel.grid_upgrades_10mi   how many project terminals within 10 mi
+    parcel.grid_upgrade_asof    the TPIT report date
 A queue is a request, not a build, so the queue numbers are said with the
 agreement share beside them. A plant next door is where a transmission
 connection already exists; nothing in it says a substation has room. The
@@ -41,10 +48,15 @@ import cadio                                                       # noqa: E402
 QUEUE = os.path.join(ROOT, "data", "ercot", "queue_by_county.json")
 QUEUE_META = os.path.join(ROOT, "data", "ercot", "queue_by_county.meta.json")
 PLANTS = os.path.join(ROOT, "data", "eia", "plants_tx.geojson")
+UPGRADES = os.path.join(ROOT, "data", "ercot", "grid_upgrades.geojson")
+UPGRADES_META = os.path.join(ROOT, "data", "ercot", "grid_upgrades.meta.json")
 FAR_M = 25000.0
+NEAR_M = 16093.44                                                  # ten miles
 FIELDS = ("parcel.ercot_queue_mw", "parcel.ercot_queue_ia_mw", "parcel.ercot_queue_n", "parcel.ercot_queue_top", "parcel.ercot_queue_asof",
           "parcel.plant_checked_m", "parcel.plant_m", "parcel.plant_name", "parcel.plant_tech", "parcel.plant_mw", "parcel.plant_since",
-          "parcel.plant_retire", "parcel.plant_proposed_m", "parcel.plant_proposed", "parcel.plant_proposed_mw")
+          "parcel.plant_retire", "parcel.plant_proposed_m", "parcel.plant_proposed", "parcel.plant_proposed_mw",
+          "parcel.grid_upgrade_m", "parcel.grid_upgrade", "parcel.grid_upgrade_kv", "parcel.grid_upgrade_year", "parcel.grid_upgrade_status",
+          "parcel.grid_upgrades_10mi", "parcel.grid_upgrade_asof")
 
 
 def queue_fields(entry: dict | None, asof: str | None) -> dict:
@@ -85,6 +97,36 @@ class PointTree:
         return out
 
 
+    def count_within(self, lons, lats, r_m: float) -> list:
+        """How many features lie within r_m of each point."""
+        np, sh = self.np, self.sh
+        if self.tree is None or not len(lons):
+            return [0] * len(lons)
+        pts = sh.points(np.asarray(lons, dtype=float) * self.kx, np.asarray(lats, dtype=float) * self.ky)
+        idx = self.tree.query(pts, predicate="dwithin", distance=r_m)
+        out = [0] * len(lons)
+        for a in idx[0].tolist():
+            out[a] += 1
+        return out
+
+
+def upgrade_fields(near: tuple | None, n10: int, asof: str | None) -> dict:
+    if asof is None:
+        return {}
+    out = {"parcel.grid_upgrades_10mi": int(n10), "parcel.grid_upgrade_asof": asof}
+    if near is not None:
+        d, p = near
+        kv = p.get("kv")
+        out.update({"parcel.grid_upgrade_m": round(d, 1), "parcel.grid_upgrade_status": p.get("status"),
+                    "parcel.grid_upgrade": f"{p.get('title') or p.get('project')} — {p.get('owner') or 'TSP'}" + (f", {kv:,.0f} kV" if kv else "")
+                                           + (f", {p.get('status')}" if p.get("status") else "") + (f", in service {p['year']}" if p.get("year") else "")})
+        if kv:
+            out["parcel.grid_upgrade_kv"] = kv
+        if p.get("year"):
+            out["parcel.grid_upgrade_year"] = int(p["year"])
+    return out
+
+
 def plant_fields(near: tuple | None, proposed: tuple | None) -> dict:
     out = {"parcel.plant_checked_m": FAR_M}
     if near is not None:
@@ -116,7 +158,18 @@ def layers() -> dict:
             feats = json.load(fh)["features"]
         _LAYERS["operating"] = [f for f in feats if (f["properties"].get("MW") or 0) >= 1]
         _LAYERS["proposed"] = [f for f in feats if f["properties"].get("PROPOSED_MW")]
-    return _LAYERS
+    ups, ups_asof = [], None
+    if os.path.exists(UPGRADES):
+        with open(UPGRADES, encoding="utf-8") as fh:
+            ups = json.load(fh).get("features", [])
+        try:
+            with open(UPGRADES_META, encoding="utf-8") as fh:
+                ups_asof = json.load(fh).get("asof")
+        except (OSError, ValueError):
+            ups_asof = time.strftime("%Y-%m")
+    out = _LAYERS
+    out["upgrades"] = ups; out["upgrades_asof"] = ups_asof
+    return out
 
 
 def run(path: str, dry: bool = False) -> dict:
@@ -133,6 +186,8 @@ def run(path: str, dry: bool = False) -> dict:
     inbox = lambda f: bb[0] <= f["geometry"]["coordinates"][0] <= bb[2] and bb[1] <= f["geometry"]["coordinates"][1] <= bb[3]
     op = PointTree([f for f in L["operating"] if inbox(f)], lat0).nearest_many(lons, lats, FAR_M)
     pr = PointTree([f for f in L["proposed"] if inbox(f)], lat0).nearest_many(lons, lats, FAR_M)
+    ut = PointTree([f for f in L["upgrades"] if inbox(f)], lat0)
+    up = ut.nearest_many(lons, lats, FAR_M); up_n = ut.count_within(lons, lats, NEAR_M)
     q = queue_fields(L["queue"].get(county), L["asof"])
     n = near = prop = 0
     for i, rec in enumerate(recs):
@@ -141,10 +196,12 @@ def run(path: str, dry: bool = False) -> dict:
             rec.pop(k, None)
         rec.update(q)
         rec.update(plant_fields(op[i], pr[i]))
+        rec.update(upgrade_fields(up[i], up_n[i], L["upgrades_asof"]))
         near += op[i] is not None; prop += pr[i] is not None
     if not dry:
         cadio.stamp(path, data, st, drop=FIELDS)
-    return {"parcels": n, "near_plant": near, "near_proposed": prop, "queue_mw": q["parcel.ercot_queue_mw"], "queue_ia_mw": q["parcel.ercot_queue_ia_mw"]}
+    return {"parcels": n, "near_plant": near, "near_proposed": prop, "queue_mw": q["parcel.ercot_queue_mw"], "queue_ia_mw": q["parcel.ercot_queue_ia_mw"],
+            "near_upgrade": sum(1 for u in up if u is not None), "upgrades_asof": L["upgrades_asof"]}
 
 
 def main() -> None:

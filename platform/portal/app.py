@@ -200,6 +200,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         "zoning_desc": rec.get("parcel.zoning_desc"), "land_value": lv, "land_value_per_acre": (lv / ac if lv and ac else None),
         "owner_is_entity": rec.get("ownership.owner_is_entity"), "owner_out_of_state": rec.get("ownership.owner_out_of_state"),
         "tenure_years": rec.get("ownership.tenure_years"), "recent_buyer": rec.get("parcel.recent_buyer"),
+        "tenure_min_years": rec.get("ownership.tenure_min_years"), "tenure_max_years": rec.get("ownership.tenure_max_years"), "tenure_basis": rec.get("ownership.tenure_basis"),
+        "grid_upgrade": rec.get("parcel.grid_upgrade"), "grid_upgrade_m": rec.get("parcel.grid_upgrade_m"),
         "roll_new": rec.get("parcel.roll_new"), "roll_owner_changed": rec.get("parcel.roll_owner_changed"),
         "electric_utility": rec.get("parcel.electric_utility"), "water_ccn": rec.get("parcel.water_ccn"), "sewer_ccn": rec.get("parcel.sewer_ccn"),
         "aquifer": rec.get("parcel.aquifer"), "gcd": rec.get("parcel.gcd"), "elev_m": rec.get("parcel.elev_m"), "slope_pct": rec.get("parcel.dem_slope_pct"),

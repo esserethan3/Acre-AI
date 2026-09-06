@@ -59,7 +59,8 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.lots_1mi", "
 BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parcel.roll_new", "parcel.roll_owner_changed",
               "parcel.flood_zones_checked", "parcel.existing_well", "parcel.airport_customs", "parcel.orphan_well_near",
               "parcel.wells_on_site", "parcel.fiber_business", "parcel.lcra_wqz", "parcel.built_cover", "parcel.recent_buyer"}
-KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years")
+KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years",
+            "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
 
 
 def kind(field: str) -> str:

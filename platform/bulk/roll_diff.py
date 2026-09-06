@@ -27,6 +27,19 @@ parcel on the current roll:
     parcel.roll_turnover_1mi_pct  the share of parcels within a mile, present
                               in both rolls, whose owner changed — how fast the
                               neighbourhood is trading, without a sale price
+Tenure (--tenure): the same comparison against the earliest vintages the
+catalogue holds, stamped as a bracket rather than a flag, so "held N+
+years" is a measured floor:
+    ownership.tenure_min_years   the owner of record is unchanged since this
+                                 many years ago (the oldest vintage that
+                                 still shows the same owner)
+    ownership.tenure_max_years   the owner changed between the vintages, so
+                                 the hold is shorter than this
+    ownership.tenure_basis       "unchanged since 2019-03" / "changed between
+                                 2019-03 and 2022-07" / "new account since 2022-07"
+    ownership.tenure_checked     the vintages compared, "2019,2022"
+The roll_* stamps from the 2024 comparison are not touched.
+
 A county summary (parcels in each roll, new, gone, owner changes) goes to
 cad_local/.roll_diff.json. The owner names themselves are compared and
 discarded; nothing stamped names a person. An owner change is a roll fact:
@@ -50,6 +63,9 @@ DEFAULT_VINTAGE = 2024
 ACRES_TOL = 0.05
 FIELDS = ("parcel.roll_prev", "parcel.roll_new", "parcel.roll_owner_changed", "parcel.roll_acres_prev",
           "parcel.roll_new_1mi", "parcel.roll_turnover_1mi_pct")
+TENURE_FIELDS = ("ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
+TENURE_VINTAGES = (2019, 2022)
+TENURE_LEDGER = os.path.join(ROOT, "cad_local", ".tenure.json")
 
 # what a roll appends to a name without the ownership changing
 _SUFFIX = re.compile(r"\b(ET\s*UX|ET\s*AL|ETAL|ETUX|ET\s*VIR|AND\s+WIFE|&\s*WIFE|AND\s+HUSBAND|&\s*HUSBAND|TRUSTEES?|TRS?|"
@@ -318,19 +334,115 @@ def run(path: str, vintage: int = DEFAULT_VINTAGE, dry: bool = False, keep: bool
     return summary
 
 
+def _years_ago(label: str) -> float:
+    """"2019-03" -> years between that month and now."""
+    y, m = int(label[:4]), int(label[5:7] or 1)
+    now = time.localtime()
+    return round((now.tm_year + (now.tm_mon - 0.5) / 12.0) - (y + (m - 0.5) / 12.0), 1)
+
+
+def tenure(path: str, vintages: tuple = TENURE_VINTAGES, dry: bool = False, keep: bool = False) -> dict:
+    """Bracket every parcel's hold between the vintages: unchanged since the
+    oldest → tenure_min_years; changed between two → both bounds; absent from
+    every older roll → a new account, tenure_max from the newest older roll."""
+    county = os.path.basename(path).split(".")[0]
+    olds = []                                                    # oldest first: (label, {apn: owner tokens}, by_place)
+    for v in sorted(vintages):
+        try:
+            old, label = older_roll(county, v, keep)
+        except SystemExit as e:
+            print(f"  {county}: {e}", flush=True); continue
+        olds.append((v, label, old))
+    if not olds:
+        return {"status": "no_vintage", "why": "no older vintage would download or convert"}
+    was_gz = cadio.is_gzipped(path)
+    data, st = cadio.read_lite(path, ("_owner", "parcel.gross_acres", "location.lon", "location.lat"))
+    cur = {k: r for k, r in data.items() if isinstance(r, dict)}
+    for r in cur.values():
+        for k in TENURE_FIELDS:
+            r.pop(k, None)
+    # match each older roll by APN, then by place for the renumbered
+    matched = []
+    for v, label, old in olds:
+        by_place = match_by_place(cur, old, [apn for apn in cur if apn not in old]); by_place.pop("__scale__", None)
+        agree = sum(1 for apn, okey in by_place.items() if not tokens_differ(old[okey][0], norm_owner(cur[apn].get("_owner"))))
+        if len(by_place) / max(len(cur), 1) > PLACE_SHARE_MIN and agree / max(len(by_place), 1) < AGREE_MIN:
+            print(f"  {county}: the {label} roll is renumbered and its owners do not sit on its geometries; skipped", flush=True); continue
+        matched.append((label, old, by_place))
+    if not matched:
+        return {"status": "incomparable", "why": "no older roll is comparable"}
+    n_min = n_max = n_new = 0
+    for apn, r in cur.items():
+        mine = norm_owner(r.get("_owner"))
+        unchanged_since = None; changed_after = None; newest_seen = None
+        for label, old, by_place in matched:                   # oldest first
+            o = old.get(apn) or (old.get(by_place[apn]) if apn in by_place else None)
+            if o is None:
+                continue
+            newest_seen = label
+            if tokens_differ(o[0], mine):
+                changed_after = label                            # the owner then was someone else
+            elif unchanged_since is None:
+                unchanged_since = label                          # the same owner already held it then
+                break
+        checked = ",".join(l[:4] for l, _, _ in matched)
+        if unchanged_since:
+            r["ownership.tenure_min_years"] = _years_ago(unchanged_since); r["ownership.tenure_basis"] = f"owner unchanged since the {unchanged_since} roll"
+            if changed_after:
+                r["ownership.tenure_max_years"] = _years_ago(changed_after); r["ownership.tenure_basis"] = f"owner changed between the {changed_after} and {unchanged_since} rolls"
+            n_min += 1
+        elif changed_after:
+            r["ownership.tenure_max_years"] = _years_ago(changed_after); r["ownership.tenure_basis"] = f"owner changed after the {changed_after} roll"; n_max += 1
+        elif newest_seen is None:
+            r["ownership.tenure_max_years"] = _years_ago(matched[-1][0]); r["ownership.tenure_basis"] = f"new account since the {matched[-1][0]} roll"; n_new += 1
+        r["ownership.tenure_checked"] = checked
+        r.pop("_owner", None)
+    summary = {"status": "ok", "vintages": [l for l, _, _ in matched], "parcels": len(cur), "unchanged": n_min, "changed": n_max, "new": n_new}
+    if not dry:
+        cadio.stamp(path, data, st, drop=TENURE_FIELDS)
+        if was_gz:
+            cadio.compress(path)
+        led = {}
+        if os.path.exists(TENURE_LEDGER):
+            with open(TENURE_LEDGER, encoding="utf-8") as fh:
+                led = json.load(fh)
+        led[county] = dict(summary, stamped=time.strftime("%Y-%m-%d"))
+        with open(TENURE_LEDGER, "w", encoding="utf-8") as fh:
+            json.dump(led, fh, indent=1, sort_keys=True)
+    return summary
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--tenure", action="store_true", help=f"the tenure bracket against the {TENURE_VINTAGES} vintages instead of the roll diff")
+    ap.add_argument("--counties", help="comma-separated list (with --tenure or the roll diff)")
+    ap.add_argument("--skip-done", action="store_true", help="with --tenure: skip counties already in the tenure ledger")
     ap.add_argument("--vintage", type=int, default=DEFAULT_VINTAGE, help="the older StratMap year to compare against")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--keep", action="store_true", help="keep the converted older roll under cad_local/src/roll/")
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
-    if not a.county and not a.all:
-        ap.error("--county NAME or --all")
+    if not a.county and not a.all and not a.counties:
+        ap.error("--county NAME, --counties A,B or --all")
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
+             [os.path.join(a.cad_dir, f"{c.strip()}.json") for c in a.counties.split(",") if c.strip()] if a.counties else
              sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".") and os.path.basename(p)[:-5] != "lead_history"))
+    if a.tenure:
+        done = {}
+        if a.skip_done and os.path.exists(TENURE_LEDGER):
+            with open(TENURE_LEDGER, encoding="utf-8") as fh:
+                done = json.load(fh)
+        for p in paths:
+            c = os.path.basename(p)[:-5]
+            if c in done:
+                continue
+            t0 = time.time()
+            s = tenure(p, dry=a.dry_run, keep=a.keep)
+            print(f"{c:<14} tenure {s.get('status')}  " + (f"{s['parcels']:>8,} parcels  unchanged {s['unchanged']:>7,}  changed {s['changed']:>7,}  new {s['new']:>7,}  vintages {','.join(s['vintages'])}"
+                                                          if s.get("status") == "ok" else s.get("why", "")) + f"  ({time.time() - t0:.0f}s)", flush=True)
+        return
     for p in paths:
         t0 = time.time()
         try:

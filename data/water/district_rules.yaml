@@ -1,0 +1,183 @@
+# Groundwater district production rules, as stamped against parcel.gcd.
+#
+# What the water read uses: production_limit_afy_per_acre (acre-feet per
+# contiguous acre per year, the district's cap on a permitted well field),
+# exempt_gpd (the statutory 25,000 gallons-a-day / 17.5 gpm domestic and
+# livestock exemption unless the district says otherwise), min_tract_acres,
+# spacing, export (whether moving water out of the district needs a permit or
+# pays a fee), and moratorium (a verified halt on new production permits).
+#
+# status: VERIFIED  the rule text was read (the PDF under sources/ or the
+#                   district's own page) and the value is quoted with its rule
+#         REPORTED  a secondary source or the district's summary states it;
+#                   the rule text has not been read here
+#         PARTIAL   the rules were read and set a per-acre cap, but the figure
+#                   sits in a table this pass did not extract
+#         NO_CAP    the rules were read and set no per-acre production cap
+#                   (permits are set by need, spacing and historic use)
+# Nothing here is a permit. A district's board decides every operating
+# permit; a value below is the ceiling its own rules state.
+as_of: "2026-09-06"
+districts:
+  "High Plains UWCD No.1":
+    production_limit_afy_per_acre: 1.50
+    basis: "Rule 5.2(a): maximum Allowable Production Rate for Permitted Wells is 1.50 acre-feet per Contiguous Acre per year (from 1 January 2015)"
+    applies_to: "permitted (non-exempt) wells; a contiguous acre counts once (Rule 5.2(b)-(c))"
+    exempt_gpd: 25000
+    export: "no export permit in the rules; transport in unlined ditches prohibited (Rule 10)"
+    source_title: "Rules of the High Plains Water District, adopted 14 November 2023"
+    source_url: "https://www.hpwd.org/rules"
+    as_of: "2023-11-14"
+    status: VERIFIED
+  "North Plains GCD":
+    production_limit_afy_per_acre: 1.50
+    basis: "Rule 8.3: the Allowable Annual Production limit is 1.5 acre-feet per acre per year per Groundwater Production Unit (a GPU of up to 1,600 acres); Rule 6.3 lets a reserve add up to 0.50 af/ac"
+    applies_to: "Groundwater Production Units; may be reduced by management zone to reach the desired future condition (Rule 8.4)"
+    exempt_gpd: 25000
+    export: "export permit required (Rule 2.17); export fee (Rule 10.7)"
+    source_title: "North Plains GCD District Rules, adopted 13 August 2025, effective 1 September 2025"
+    source_url: "https://northplainsgcd.org/aquifer-management-rules/district-rules/"
+    as_of: "2025-09-01"
+    status: VERIFIED
+  "Panhandle GCD":
+    production_limit_afy_per_acre: 1.00
+    basis: "Definitions (r): maximum allowable volume shall not exceed 1 acre-foot/acre/year on any contiguous acreage tract, all aquifers combined; (q): maximum allowable rate 2,880 gpm per square mile (640 acres), 4.5 gpm per contiguous acre on smaller tracts"
+    applies_to: "permitted wells (over 17.5 gpm) on a contiguous acreage tract"
+    exempt_gpd: 25000
+    export: "not stated in the definitions read; ask the district"
+    source_title: "Panhandle GCD Rules (current as of 9 July 2026)"
+    source_url: "https://www.pgcd.us/rules"
+    as_of: "2026-07-09"
+    status: VERIFIED
+  "Evergreen UWCD":
+    production_limit_afy_per_acre: 2.00
+    basis: "Rule 7.9(b)(1): up to 652,000 gallons per acre per year (approximately 2 acre-feet/acre/year) for the Carrizo, Wilcox, Sparta, Queen City and Edwards aquifers; 7.9(d): the cumulative permitted production may in no case exceed 652,000 gallons per surface acre per year for all aquifers combined; 7.9(b)(2): not more than 75% of the well's annual production capability"
+    applies_to: "permitted wells on the applicant's acreage or groundwater rights"
+    exempt_gpd: 25000
+    export: "transport permit required to move groundwater outside the district (Definitions 55-56; Rule 9)"
+    source_title: "Evergreen UWCD Adopted District Rules, last amended 25 April 2025"
+    source_url: "https://evergreenuwcd.org/"
+    as_of: "2025-04-25"
+    status: VERIFIED
+  "Prairielands GCD":
+    production_limit_afy_per_acre: 0.153
+    basis: "Operating Permits: the maximum annual amount that can be authorized is 50,000 gallons per surface acre of land around the well (0.153 acre-feet per acre), which the Board can reduce to meet aquifer management goals; Historic Use Permits are separate"
+    applies_to: "operating permits for non-exempt wells; retail public utilities are handled by their service-area acreage"
+    exempt_gpd: 25000
+    min_tract_acres: 2
+    spacing: "50 ft from the property line, 100 ft from the nearest well in the same aquifer"
+    export: "not read in this pass"
+    source_title: "Prairielands GCD Rules as amended and effective 1 January 2023"
+    source_url: "https://www.prairielandsgcd.org/wp-content/uploads/2023/01/Prairielands-GCD-Rules-as-Amended-and-Effective-January-1-2023.pdf"
+    as_of: "2023-01-01"
+    status: VERIFIED
+  "Middle Trinity GCD":
+    production_limit_afy_per_acre: 3.00
+    basis: "Rule 5.9 (operating permits): for an applicant other than a retail public utility, not more than 3 acre-feet per contiguous acre of land per calendar year from all wells on the property; a retail public utility meeting the Rule 7.4(a) and (d) spacing may be permitted 6 acre-feet per contiguous acre"
+    applies_to: "operating permits; the quantity is also limited to the demonstrated beneficial-use need"
+    exempt_gpd: 25000
+    export: "no separate permit; a transport fee or surcharge of up to 20 cents per thousand gallons may be set by the Board (Rule 12.1)"
+    source_title: "Middle Trinity GCD Rules, amended 13 November 2025"
+    source_url: "https://www.middletrinitygcd.org/rules"
+    as_of: "2025-11-13"
+    status: VERIFIED
+  "Upper Trinity GCD":
+    production_limit_afy_per_acre: null
+    basis: "Rule 5.2(d): for the Trinity Aquifer Group the annual production allowable per contiguous controlled acre is the greater of 500 gallons per acre per foot of aquifer thickness at the well (or the property's average thickness, whichever is less) and 25,000 gallons per acre; 5.2(e): 25,000 gallons per acre (0.077 acre-ft) from the Cross Timbers or any other source; 5.4 lets the Board reduce it toward the desired future condition — the cap here depends on the Trinity's thickness under the tract (about 0.9 acre-ft per acre where it is 600 ft thick)"
+    formula: "max(500 gal/acre x Trinity thickness in feet, 25,000 gal/acre) per contiguous controlled acre per year"
+    applies_to: "operating permits; retail public utilities under Rule 5.3"
+    exempt_gpd: 25000
+    min_tract_acres: 2
+    spacing: "50 ft from the property line, 150 ft from any registered well; 5-acre minimum lots from 2027 where the Trinity thins to 60 ft or less (western Wise County)"
+    export: "groundwater transport fee (Rule 6.2); transportation out of the district under Section 7"
+    source_title: "Upper Trinity GCD District Rules, as adopted 22 February 2021 (with later amendments)"
+    source_url: "https://uppertrinitygcd.com/rules/"
+    as_of: "2021-02-22"
+    status: PARTIAL
+  "Post Oak Savannah GCD":
+    production_limit_afy_per_acre: 2.00
+    basis: "the district's Summary of Rules and Management Strategies: maximum withdrawal allowed is 2 acre-feet per contiguous acre controlled per year"
+    applies_to: "non-exempt wells under operating permits"
+    exempt_gpd: 25000
+    export: "transport permit and fee under the district's rules (not read here)"
+    source_title: "Post Oak Savannah GCD, Summary of Rules and Management Strategies (February 2024)"
+    source_url: "https://posgcd.org/wp-content/uploads/2024/02/Summary-of-Rules-and-Mgmt-Strategies.pdf"
+    as_of: "2024-02-01"
+    status: REPORTED
+  "Lost Pines GCD":
+    production_limit_afy_per_acre: null
+    by_aquifer_afy_per_acre: {"Simsboro": 1.6, "Carrizo": 0.8}
+    basis: "the district's Rules Guide: maximum withdrawal per contiguous acre controlled is set by aquifer — Simsboro 1.6 and Carrizo 0.8 acre-feet per surface acre per year; wells over 500 gpm need 1,500-5,000 ft spacing by capacity; applicants must control enough contiguous acreage to support the permitted production"
+    applies_to: "non-exempt wells; other aquifers in the district's table"
+    exempt_gpd: 25000
+    export: "export permit under the district's rules"
+    source_title: "Lost Pines GCD Rules Guide (6 August 2024)"
+    source_url: "https://lostpineswater.org/"
+    as_of: "2024-08-06"
+    status: REPORTED
+  "Brazos Valley GCD":
+    production_limit_afy_per_acre: null
+    basis: "no district-wide per-acre cap in the rules read; Rule (d): new Simsboro wells may not exceed 3,300 gpm; historic-use irrigation permits are not granted above 2 acre-feet per irrigated acre without production evidence; spacing of new non-exempt wells is one foot per gpm of average annual production rate from the property perimeter"
+    applies_to: "non-exempt wells; permits by need and historic use"
+    exempt_gpd: 25000
+    export: "transport permit required (Definitions 41-42)"
+    source_title: "Rules of the Brazos Valley GCD, adopted 14 August 2014 (as amended)"
+    source_url: "https://brazosvalleygcd.org/"
+    as_of: "2014-08-14"
+    status: NO_CAP
+  "Bluebonnet GCD":
+    production_limit_afy_per_acre: null
+    basis: "the rules give the Board authority to limit production by acreage, tract size, acre-feet per acre or gpm per well site per acre (Rule 8, methods 2-4) but set no numeric district-wide cap"
+    applies_to: "non-exempt wells; permit conditions set case by case"
+    exempt_gpd: 25000
+    export: "transport permit (Rule 9.4)"
+    source_title: "Rules of the Bluebonnet GCD, approved 13 April 2023"
+    source_url: "https://www.bluebonnetgroundwater.org/regulations/"
+    as_of: "2023-04-13"
+    status: NO_CAP
+  "Clearwater UWCD":
+    production_limit_afy_per_acre: null
+    basis: "no per-acre production cap; a Combined Drilling and Operating Permit covers a 2-10 acre tract producing up to 1 acre-foot a year; larger production is an individual operating permit before the Board; encumbrance agreements can assemble the minimum tract"
+    applies_to: "non-exempt wells"
+    exempt_gpd: 25000
+    min_tract_acres: 2
+    spacing: "150 ft from other wells and 75 ft from adjacent property lines for the common column sizes (Rule 9)"
+    export: "groundwater export fee (Rule 13.2); export volumes reported"
+    source_title: "Clearwater UWCD Rules, approved 26 August 2026"
+    source_url: "https://cuwcd.org/about/governing-documents/"
+    as_of: "2026-08-26"
+    status: NO_CAP
+  "Gonzales County UWCD":
+    production_limit_afy_per_acre: null
+    basis: "no per-acre cap; projects capable of more than 3,000 acre-feet a year must mitigate effects on existing permitted wells; export permits and per-acre-foot fees (Rule 15, Appendix D); water moved more than half a mile must go by pipeline"
+    applies_to: "non-exempt wells (over 25,000 gpd / 17.5 gpm)"
+    exempt_gpd: 25000
+    export: "exportation permit required; fee per acre-foot (Rule 15, Appendix D)"
+    source_title: "GCUWCD Rules, Revision 13.0, adopted 11 November 2025"
+    source_url: "https://gcuwcd.org/rules-regulation-and-contracts"
+    as_of: "2025-11-11"
+    status: NO_CAP
+  "Lone Star GCD":
+    production_limit_afy_per_acre: null
+    basis: "the 2020 rules (as amended through 2026) repealed the large-volume reduction plan after the City of Conroe judgment; permits are by aquifer with a maximum allowable pumping rate per well and spacing for new non-exempt wells; no per-acre cap"
+    applies_to: "non-exempt wells (over 25,000 gpd)"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Rules of the Lone Star GCD, adopted 8 September 2020, amended through 2026"
+    source_url: "https://lonestargcd.org/forms-documents/"
+    as_of: "2020-09-08"
+    status: REPORTED
+  "Hays Trinity GCD":
+    production_limit_afy_per_acre: null
+    basis: "the district's drought rules; county_rules.yaml carries the live feed"
+    applies_to: "non-exempt wells"
+    exempt_gpd: 25000
+    moratorium: true
+    moratorium_note: "district-wide EMERGENCY stage since September 2024; no new permits for production or non-exempt well construction accepted until conditions improve; curtailment 40% district-wide, 30% in the Jacob's Well zone"
+    moratorium_as_of: "2026-07-21"
+    moratorium_ttl_days: 30
+    export: "not read"
+    source_title: "Hays Trinity GCD drought management page"
+    source_url: "https://haysgroundwater.com/drought-management/"
+    as_of: "2026-07-21"
+    status: VERIFIED

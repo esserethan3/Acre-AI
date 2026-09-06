@@ -72,7 +72,7 @@ a working map of Texas before you build anything. Details in
 
 The full stack (PostGIS + map, 100k+ parcels a county) is in
 **[platform/RUN.md](platform/RUN.md)**. What the statewide intake stamps on every
-parcel — twenty-five passes, 129 fields from public sources, each pass streaming
+parcel — twenty-nine passes, 161 fields from public sources, each pass streaming
 its county file so the largest counties run in a gigabyte — is in
 **[platform/docs/data-intake-plan.md](platform/docs/data-intake-plan.md)** and the
 field-by-field **[platform/docs/site-fields.md](platform/docs/site-fields.md)**.
@@ -119,8 +119,8 @@ carries status, severity, source URL, and TTL.
 Honest state, because the confidence bands only mean something if the summary is
 honest too:
 
-- **12.1M parcels loaded** across 254 counties; twenty-five intake passes stamp
-  129 fields on every one, and 723 lead datasets (234,140 leads) are exported
+- **12.1M parcels loaded** across 254 counties; twenty-nine intake passes stamp
+  161 fields on every one, and 723 lead datasets (234,140 leads) are exported
   statewide; 18 scored datasets are checked in for the map.
 - **Terrain at 10 m in all 253 priority counties** (2026-09-05): the 30 m 3DEP
   read remains the statewide screen; where a lead's grade matters, the priority

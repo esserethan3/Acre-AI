@@ -160,6 +160,7 @@ def run(path: str, dry: bool = False) -> dict:
     with open(ROADS_META, encoding="utf-8") as fh:
         vintage = "osm " + (json.load(fh).get("retrieved") or "")
     lon, lat, csr, n = load_graph(fips)
+    was_gz = cadio.is_gzipped(path)
     data, st = cadio.read_lite(path, ("location.lon", "location.lat"))
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
@@ -190,6 +191,8 @@ def run(path: str, dry: bool = False) -> dict:
                 rec[field] = round(s / 60.0, 1); counts[k] += 1
     if not dry:
         cadio.stamp(path, data, st, drop=FIELDS)
+        if was_gz:                                              # the stamp writes plain; a giant left plain is 3 GB of disk
+            cadio.compress(path)
     return counts
 
 

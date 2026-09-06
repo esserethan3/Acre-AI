@@ -275,7 +275,10 @@ Environment: `ACRE_PORTAL_DB` (default `cad_local/portal.sqlite`),
 `ACRE_REPORTS` (default `cad_local/portal_reports`), `ACRE_INDEX` (default
 `cad_local/index`), `ACRE_DEMO_PASSWORD` (the demo workspace's password on
 first run; generated and printed otherwise), `ACRE_SEARCH_LIMIT` (how many
-matched parcels a search reads against the engine; 15,000). Everything the
+matched parcels a search reads against the engine; 15,000),
+`ACRE_COOKIE_SECURE=1` (the session cookie is `Secure` even when the proxy
+does not send `X-Forwarded-Proto`), `ACRE_CHROME_SANDBOX=1` (keep Chromium's
+sandbox for the memo PDF where the host allows user namespaces). Everything the
 portal stores lives under `cad_local/` and is gitignored with the roll.
 Owner names, mailing addresses, situs and legal descriptions are not in the
 index and are never served. The company plan, products and pricing:

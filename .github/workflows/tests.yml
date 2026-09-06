@@ -32,3 +32,7 @@ jobs:
         run: python platform/bulk/smoke_app.py
       - name: Engine regression suite
         run: python landbacktest.py
+      - name: Portal stack (the optional pins the portal and the statewide index need)
+        run: python -m pip install duckdb==1.5.5 pyarrow==25.0.1 fastapi==0.141.1
+      - name: Portal suite
+        run: python platform/portal/test_portal.py

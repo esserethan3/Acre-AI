@@ -43,6 +43,16 @@ because 18 scored datasets are checked in:
 python3 -m http.server -d platform/app 8080     # then open localhost:8080
 ```
 
+**Run the customer portal** — the Texas Site Readiness Engine behind a login:
+plain-language criteria screened against every parcel in Texas, the Site
+Intelligence page, the pipeline with its outcomes, the acquisition memo:
+
+```bash
+pip install -r requirements-optional.txt
+python3 platform/bulk/build_index.py --all       # the statewide index (needs the county files)
+python3 platform/portal/app.py                   # http://127.0.0.1:8300 — prints the demo sign-in
+```
+
 **Score one parcel end to end:**
 
 ```bash
@@ -193,7 +203,8 @@ honest too:
 |---|---|
 | [ENGINE.md](ENGINE.md) | How scoring works, and what a bid-grade engine still needs |
 | [ROADMAP.md](ROADMAP.md) | What gets built next, in priority order |
-| [platform/RUN.md](platform/RUN.md) | Running the full stack end to end |
+| [platform/RUN.md](platform/RUN.md) | Running the full stack end to end, the portal included |
+| [platform/docs/company-plan.md](platform/docs/company-plan.md) | The company: the Site Readiness Engine, who pays, the products and pricing, the $10M math, the 2028 metrics |
 | [docs/AUTONOMY.md](docs/AUTONOMY.md) | How the build proceeds without sign-off on every step |
 | [docs/gap-closure-protocol.md](docs/gap-closure-protocol.md) | Closing the county-spec gaps |
 | [docs/county-call-sheet.md](docs/county-call-sheet.md) | The phone call that verifies a county — script + contacts |

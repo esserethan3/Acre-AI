@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""
+db — the portal's own store: workspaces, users and roles, sessions,
+projects and their pipeline, sites, notes and activity, saved searches,
+alerts, reports and API keys. SQLite at cad_local/portal.sqlite (gitignored,
+beside the licensed data; nothing here is the roll, but a customer's
+pipeline is theirs).
+
+Roles, as an enterprise buyer expects them:
+    admin      manages the workspace, its people and its keys
+    analyst    searches, scores, builds projects, writes reports
+    viewer     reads everything in the workspace
+    external   a consultant: reads and annotates only the projects they are on
+
+The pipeline every recommended site moves through (the outcome dataset):
+    identified → viewed → contacted → interested → loi → diligence → rejected | closed
+A site that leaves the pipeline carries WHY (stage_reason); that reason is
+the field the success model will learn from.
+"""
+from __future__ import annotations
+import hashlib, hmac, json, os, secrets, sqlite3, time
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PATH = os.environ.get("ACRE_PORTAL_DB") or os.path.join(ROOT, "cad_local", "portal.sqlite")
+ROLES = ("admin", "analyst", "viewer", "external")
+STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence", "rejected", "closed")
+SCHEMA = """
+create table if not exists workspaces (id integer primary key, name text not null, slug text unique not null, plan text default 'pilot',
+    default_use text default 'data_center', default_load_mw real default 150, default_water_afy real default 1500, created real);
+create table if not exists users (id integer primary key, workspace_id integer not null, email text unique not null, name text, role text not null,
+    pw_hash text, salt text, created real, last_login real, must_change integer default 0);
+create table if not exists sessions (token text primary key, user_id integer not null, created real, expires real);
+create table if not exists api_keys (id integer primary key, workspace_id integer not null, name text, key_hash text unique, prefix text, created real, last_used real, revoked integer default 0);
+create table if not exists projects (id integer primary key, workspace_id integer not null, name text not null, description text, criteria_text text,
+    profile_json text, use text, target_json text, created_by integer, created real, updated real, archived integer default 0);
+create table if not exists project_members (project_id integer not null, user_id integer not null, primary key (project_id, user_id));
+create table if not exists sites (id integer primary key, workspace_id integer not null, project_id integer, county text not null, apn text not null,
+    lon real, lat real, acres real, readiness real, verdict text, tier integer, stage text default 'identified', stage_reason text, stage_at real,
+    added_by integer, added real, updated real, snapshot_json text, unique (workspace_id, project_id, county, apn));
+create table if not exists site_events (id integer primary key, site_id integer not null, user_id integer, at real, kind text, text text, data_json text);
+create table if not exists saved_searches (id integer primary key, workspace_id integer not null, project_id integer, name text not null, text text,
+    profile_json text, created_by integer, created real, last_run real, last_counts_json text, last_keys_json text, monitor integer default 1);
+create table if not exists alerts (id integer primary key, workspace_id integer not null, saved_search_id integer, site_id integer, at real, kind text,
+    text text, data_json text, read integer default 0);
+create table if not exists reports (id integer primary key, workspace_id integer not null, site_id integer, county text, apn text, token text unique,
+    created_by integer, created real, path text, title text);
+create table if not exists activity (id integer primary key, workspace_id integer not null, user_id integer, at real, text text);
+create index if not exists idx_sites_ws on sites (workspace_id, project_id);
+create index if not exists idx_events_site on site_events (site_id);
+create index if not exists idx_alerts_ws on alerts (workspace_id, read);
+"""
+
+
+def connect(path: str | None = None) -> sqlite3.Connection:
+    p = path or PATH
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    con = sqlite3.connect(p, check_same_thread=False)
+    con.row_factory = sqlite3.Row
+    con.execute("pragma journal_mode=wal")
+    con.executescript(SCHEMA)
+    return con
+
+
+def _hash(pw: str, salt: str) -> str:
+    return hashlib.scrypt(pw.encode("utf-8"), salt=salt.encode("utf-8"), n=2 ** 14, r=8, p=1, dklen=32).hex()
+
+
+def slugify(name: str) -> str:
+    return "".join(ch if ch.isalnum() else "-" for ch in name.lower()).strip("-")[:40] or "workspace"
+
+
+def create_workspace(con, name: str, admin_email: str, admin_name: str, password: str, plan: str = "pilot") -> dict:
+    slug = slugify(name); i = 1
+    while con.execute("select 1 from workspaces where slug=?", (slug,)).fetchone():
+        i += 1; slug = f"{slugify(name)}-{i}"
+    cur = con.execute("insert into workspaces (name, slug, plan, created) values (?,?,?,?)", (name, slug, plan, time.time()))
+    ws_id = cur.lastrowid
+    user = create_user(con, ws_id, admin_email, admin_name, "admin", password)
+    con.execute("insert into activity (workspace_id, user_id, at, text) values (?,?,?,?)", (ws_id, user["id"], time.time(), f"workspace created: {name}"))
+    con.commit()
+    return {"id": ws_id, "name": name, "slug": slug, "admin": user}
+
+
+def create_user(con, ws_id: int, email: str, name: str, role: str, password: str | None = None, must_change: bool = False) -> dict:
+    if role not in ROLES:
+        raise ValueError(f"role must be one of {ROLES}")
+    salt = secrets.token_hex(8); pw = password or secrets.token_urlsafe(10)
+    cur = con.execute("insert into users (workspace_id, email, name, role, pw_hash, salt, created, must_change) values (?,?,?,?,?,?,?,?)",
+                      (ws_id, email.lower().strip(), name, role, _hash(pw, salt), salt, time.time(), 1 if must_change or not password else 0))
+    con.commit()
+    return {"id": cur.lastrowid, "email": email.lower().strip(), "name": name, "role": role, "workspace_id": ws_id, "temporary_password": None if password else pw}
+
+
+def authenticate(con, email: str, password: str) -> dict | None:
+    u = con.execute("select * from users where email=?", (email.lower().strip(),)).fetchone()
+    if not u or not u["pw_hash"] or not hmac.compare_digest(u["pw_hash"], _hash(password, u["salt"])):
+        return None
+    token = secrets.token_urlsafe(32)
+    con.execute("insert into sessions (token, user_id, created, expires) values (?,?,?,?)", (token, u["id"], time.time(), time.time() + 14 * 86400))
+    con.execute("update users set last_login=? where id=?", (time.time(), u["id"]))
+    con.commit()
+    return {"token": token, "user": dict(u)}
+
+
+def user_for_token(con, token: str | None) -> dict | None:
+    if not token:
+        return None
+    row = con.execute("select u.*, s.expires from sessions s join users u on u.id = s.user_id where s.token=?", (token,)).fetchone()
+    if not row or row["expires"] < time.time():
+        return None
+    d = dict(row); d.pop("pw_hash", None); d.pop("salt", None)
+    return d
+
+
+def set_password(con, user_id: int, password: str) -> None:
+    salt = secrets.token_hex(8)
+    con.execute("update users set pw_hash=?, salt=?, must_change=0 where id=?", (_hash(password, salt), salt, user_id)); con.commit()
+
+
+def create_api_key(con, ws_id: int, name: str) -> str:
+    key = "acre_" + secrets.token_urlsafe(24)
+    con.execute("insert into api_keys (workspace_id, name, key_hash, prefix, created) values (?,?,?,?,?)",
+                (ws_id, name, hashlib.sha256(key.encode()).hexdigest(), key[:10], time.time())); con.commit()
+    return key
+
+
+def workspace_for_key(con, key: str | None) -> dict | None:
+    if not key:
+        return None
+    row = con.execute("select * from api_keys where key_hash=? and revoked=0", (hashlib.sha256(key.encode()).hexdigest(),)).fetchone()
+    if not row:
+        return None
+    con.execute("update api_keys set last_used=? where id=?", (time.time(), row["id"])); con.commit()
+    return dict(con.execute("select * from workspaces where id=?", (row["workspace_id"],)).fetchone())
+
+
+def log(con, ws_id: int, user_id: int | None, text: str) -> None:
+    con.execute("insert into activity (workspace_id, user_id, at, text) values (?,?,?,?)", (ws_id, user_id, time.time(), text)); con.commit()
+
+
+def rows(cur) -> list:
+    return [dict(r) for r in cur.fetchall()]
+
+
+def loads(s):
+    try:
+        return json.loads(s) if s else None
+    except (TypeError, json.JSONDecodeError):
+        return None

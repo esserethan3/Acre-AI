@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acre AI</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<script src="/vendor/maplibre-gl.js"></script>
+<style>
+:root{--ink:#16232e;--ink2:#4c5a66;--mute:#7a8791;--line:#d8dee3;--line2:#e9edf0;--paper:#f4f6f7;--panel:#ffffff;--tint:#eef2f4;
+  --acc:#1f5560;--acc2:#2b7a86;--acc-ink:#ffffff;--rail:#0f1b23;--rail-ink:#c9d4db;--rail-mute:#7f909b;--rail-hi:#1c2c37;
+  --go:#1f7a4d;--inv:#b7791f;--nogo:#b3261e;--fact:#1f5560;--est:#8a5a12;--conf:#6b3fa0;--shadow:0 1px 2px rgba(20,35,46,.08),0 6px 20px rgba(20,35,46,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e6ecef;--ink2:#b3c0c8;--mute:#7f909b;--line:#2a3843;--line2:#1f2b34;--paper:#0d161c;--panel:#142028;--tint:#1a2831;
+  --acc:#4fa3b0;--acc2:#6bb8c4;--acc-ink:#07151a;--rail:#0a1218;--rail-hi:#16242d;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 "IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:6px 12px}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}button.pri:hover{background:var(--acc2)}
+button.sm{padding:3px 8px;font-size:12px}button:disabled{opacity:.5;cursor:default}
+input,select,textarea{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:7px 10px}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
+.mono,.n{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.mute{color:var(--mute)}.small{font-size:12px}.up{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}h2{font-size:15px;margin:22px 0 8px}h3{font-size:13px;margin:14px 0 6px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+[hidden]{display:none!important}
+#shell{display:grid;grid-template-columns:216px 1fr;grid-template-rows:52px 1fr;height:100%}
+#rail{grid-row:1/3;background:var(--rail);color:var(--rail-ink);display:flex;flex-direction:column;padding:14px 0}
+#rail .brand{padding:6px 18px 18px;font-weight:700;letter-spacing:.16em;font-size:13px;color:#fff}#rail .brand span{color:#6fb3bf}
+#rail a{display:flex;align-items:center;gap:10px;color:var(--rail-ink);padding:8px 18px;font-size:13.5px;border-left:3px solid transparent}
+#rail a:hover{background:var(--rail-hi);text-decoration:none}#rail a.on{background:var(--rail-hi);border-left-color:#6fb3bf;color:#fff}
+#rail a .badge{margin-left:auto;background:#b7791f;color:#fff;border-radius:9px;padding:0 6px;font-size:11px}
+#rail .ws{margin-top:auto;padding:12px 18px;font-size:12px;color:var(--rail-mute);border-top:1px solid var(--rail-hi)}#rail .ws b{display:block;color:var(--rail-ink)}
+#top{display:flex;align-items:center;gap:12px;padding:0 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+#top form{flex:1;display:flex;gap:8px;max-width:820px}#top input{flex:1}
+#view{overflow:auto;padding:22px 26px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line2);vertical-align:top}th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}tr.click{cursor:pointer}tr.click:hover td{background:var(--tint)}
+.tbl{overflow-x:auto}
+.pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;white-space:nowrap}
+.go{background:var(--go)}.inv{background:var(--inv)}.nogo{background:var(--nogo)}.stage{background:var(--tint);color:var(--ink2);font-weight:600;letter-spacing:.03em}
+.tier{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:6px;padding:1px 5px;border-radius:2px;color:#fff;white-space:nowrap}
+.tier.fact{background:var(--fact)}.tier.est{background:var(--est)}.tier.conf{background:var(--conf)}.tier.pen{background:var(--nogo)}
+ul.t{list-style:none;margin:6px 0;padding:0}ul.t li{padding:4px 0;border-bottom:1px solid var(--line2)}
+.chip{display:inline-block;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12px;margin:2px 4px 2px 0;cursor:pointer}.chip:hover{border-color:var(--acc)}
+.chip.static{cursor:default}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.funnel .step{padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.funnel .step b{display:block;font-size:24px;font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace}.funnel .step.hi{border-color:var(--acc);background:var(--tint)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.tile b{display:block;font-size:26px;font-family:"IBM Plex Mono",monospace;line-height:1.1}.tile .bar{height:4px;background:var(--line2);border-radius:2px;margin-top:8px;overflow:hidden}.tile .bar i{display:block;height:100%;background:var(--acc)}
+.score{font-size:52px;font-weight:700;line-height:1;font-family:"IBM Plex Mono",monospace}
+.hero{display:flex;gap:26px;align-items:flex-start;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 22px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13px}.kv div:nth-child(odd){color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}.col{background:var(--tint);border-radius:6px;padding:8px;min-height:120px}
+.col h4{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.col h4 span{float:right}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin-bottom:8px;cursor:pointer;font-size:12.5px}.scard:hover{border-color:var(--acc)}.scard b{font-family:"IBM Plex Mono",monospace}
+.big{font-size:18px;padding:14px 16px;width:100%}
+#drawer{position:fixed;top:0;right:0;width:460px;max-width:100%;height:100%;background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);padding:20px 22px;overflow:auto;z-index:20}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:4px;font-size:13px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
+#login{display:flex;align-items:center;justify-content:center;height:100%;background:var(--rail)}
+#login .card{width:360px;padding:26px 28px}#login .brand{font-weight:700;letter-spacing:.16em;color:var(--acc);margin-bottom:14px}#login label{display:block;margin:10px 0 4px;font-size:12px;color:var(--mute)}#login input{width:100%}
+#map{height:calc(100vh - 52px - 44px);border:1px solid var(--line);border-radius:6px}
+.maplibregl-popup-content{font:12.5px "IBM Plex Sans",sans-serif;color:#16232e}
+.para p{max-width:72ch;margin:8px 0}
+.sticky{position:sticky;top:0}
+textarea{width:100%;min-height:70px}
+.ok{color:var(--go)}.warn{color:var(--inv)}.bad{color:var(--nogo)}
+@media (max-width:980px){#shell{grid-template-columns:1fr;grid-template-rows:52px auto 1fr}#rail{grid-row:2;flex-direction:row;flex-wrap:wrap;padding:4px 8px}#rail .brand,#rail .ws{display:none}#rail a{padding:6px 10px;border-left:0}
+  .tiles{grid-template-columns:repeat(3,1fr)}.funnel{grid-template-columns:repeat(2,1fr)}.g2,.g3,.g4{grid-template-columns:1fr}.hero{flex-direction:column}#drawer{width:100%}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <div class="card">
+    <div class="brand">ACRE AI</div>
+    <h1>Sign in</h1>
+    <p class="mute small">The Texas Site Readiness Engine. Your workspace, your pipeline.</p>
+    <form id="loginForm">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+      <div id="loginErr" class="bad small" style="margin-top:8px"></div>
+      <div style="margin-top:16px"><button class="pri" type="submit" style="width:100%">Sign in</button></div>
+    </form>
+  </div>
+</div>
+<div id="shell" hidden>
+  <nav id="rail">
+    <div class="brand">ACRE <span>AI</span></div>
+    <a href="#/home" data-nav="home">Home</a>
+    <a href="#/map" data-nav="map">Map</a>
+    <a href="#/search" data-nav="search">AI Search</a>
+    <a href="#/projects" data-nav="projects">Projects</a>
+    <a href="#/searches" data-nav="searches">Saved Searches</a>
+    <a href="#/sites" data-nav="sites">Sites</a>
+    <a href="#/reports" data-nav="reports">Reports</a>
+    <a href="#/alerts" data-nav="alerts">Alerts <span class="badge" id="alertBadge" hidden></span></a>
+    <a href="#/data" data-nav="data">Data / Exports</a>
+    <a href="#/team" data-nav="team">Team</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <div class="ws"><b id="wsName"></b><span id="whoami"></span> · <a href="#" id="logout" style="color:inherit">sign out</a></div>
+  </nav>
+  <header id="top">
+    <form id="topSearch"><input id="topQ" placeholder="What are you trying to find? e.g. 300 acres for a 150 MW data center in Central Texas, 345 kV within 3 miles" aria-label="Search"><button class="pri" type="submit">Search</button></form>
+    <span class="mute small right" id="indexLine"></span>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="drawer" hidden></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v, d = 0) => (v === null || v === undefined || isNaN(v)) ? '—' : Number(v).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
+const money = v => (v === null || v === undefined) ? '—' : '$' + fmt(v);
+const mi = m => (m === null || m === undefined) ? '—' : (m / 1609.344).toFixed(1) + ' mi';
+const when = t => t ? new Date(t * 1000).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '—';
+const day = t => t ? new Date(t * 1000).toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'}) : '—';
+const pct = v => (v === null || v === undefined) ? '—' : (v >= 1 ? v.toFixed(1) : Number(v.toPrecision(2)).toString()) + '%';
+const vcls = v => v === 'LIKELY GO' ? 'go' : v === 'LIKELY NO-GO' ? 'nogo' : 'inv';
+const pill = v => `<span class="pill ${vcls(v)}">${esc(v || '—')}</span>`;
+const sc = v => (v === null || v === undefined) ? '—' : Math.round(v);
+const STAGE_LABEL = {identified: 'Identified', viewed: 'Viewed', contacted: 'Contacted', interested: 'Owner interested', loi: 'LOI', diligence: 'Diligence', rejected: 'Rejected', closed: 'Closed'};
+const USE_LABEL = {data_center: 'Data center', industrial: 'Industrial', residential: 'Master-planned residential', land: 'Land investment'};
+let ME = null, LAST = null, MAP = null, PROJECTS = null;
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('acre.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('acre.' + k, JSON.stringify(v)); } catch (e) {} }};
+
+window.addEventListener('unhandledrejection', e => { if (e.reason && (e.reason.toasted || e.reason.message === 'sign in')) e.preventDefault(); });
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), ms); }
+async function api(path, opts = {}) {
+  const o = {method: opts.method || (opts.body ? 'POST' : 'GET'), headers: {}, credentials: 'same-origin'};
+  if (opts.body !== undefined) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
+  const r = await fetch(path, o);
+  if (r.status === 401 && !opts.quiet) { showLogin(); throw new Error('sign in'); }
+  if (opts.raw) return r;
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const m = j.detail || r.statusText; if (!opts.quiet) toast(m, 4000); const err = new Error(m); err.toasted = true; throw err; }
+  return j;
+}
+async function download(path, body, name) {
+  const r = await api(path, {body, raw: true});
+  if (!r.ok) { const j = await r.json().catch(() => ({})); toast(j.detail || 'export failed', 4000); return; }
+  const cd = r.headers.get('content-disposition') || ''; const m = cd.match(/filename="([^"]+)"/);
+  const blob = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (m && m[1]) || name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+/* ---------------------------------------------------------------- auth --- */
+function showLogin() { $('#shell').hidden = true; $('#login').hidden = false; $('#email').focus(); }
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('#loginErr').textContent = '';
+  try { await api('/api/login', {body: {email: $('#email').value, password: $('#pw').value}, quiet: true}); await boot(); }
+  catch (err) { $('#loginErr').textContent = err.message; }
+});
+$('#logout').addEventListener('click', async e => { e.preventDefault(); await api('/api/logout', {method: 'POST'}); ME = null; showLogin(); });
+async function boot() {
+  try { ME = await api('/api/me', {quiet: true}); } catch (e) { showLogin(); return; }
+  $('#login').hidden = true; $('#shell').hidden = false;
+  $('#wsName').textContent = ME.workspace.name; $('#whoami').textContent = `${ME.user.name || ME.user.email} · ${ME.user.role}`;
+  $('#indexLine').textContent = `${fmt(ME.index.parcels)} parcels · ${ME.index.counties} counties`;
+  badge(ME.unread_alerts);
+  if (ME.user.must_change) { location.hash = '#/settings'; toast('Set a password of your own before you go on', 5000); }
+  else if (!location.hash || location.hash === '#/') location.hash = '#/home';
+  route();
+}
+function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n || ''; }
+$('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); });
+
+/* -------------------------------------------------------------- router --- */
+const VIEWS = {home, map: mapView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare};
+window.addEventListener('hashchange', route);
+function route() {
+  if (!ME) return;
+  const parts = location.hash.replace(/^#\//, '').split('/'); const name = parts[0] || 'home';
+  document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
+  closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
+  const fn = VIEWS[name] || home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
+  Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent))).catch(e => { view.innerHTML = `<div class="card bad">${esc(e.message)}</div>`; });
+}
+function closeDrawer() { $('#drawer').hidden = true; $('#drawer').innerHTML = ''; }
+function openDrawer(html) { const d = $('#drawer'); d.innerHTML = `<div class="row" style="margin-bottom:10px"><button class="sm right" id="drawerClose">Close</button></div>` + html; d.hidden = false; $('#drawerClose').onclick = closeDrawer; }
+
+/* ---------------------------------------------------------------- home --- */
+async function home() {
+  const ex = (await api('/api/search/examples')).examples; const recent = store.get('recent', []);
+  const [pl, al] = await Promise.all([api('/api/projects'), api('/api/alerts')]);
+  const counts = {}; pl.projects.forEach(p => Object.entries(p.counts || {}).forEach(([k, v]) => counts[k] = (counts[k] || 0) + v));
+  const unread = al.alerts.filter(a => !a.read).slice(0, 5);
+  $('#view').innerHTML = `
+  <div style="max-width:900px;margin:30px auto 0">
+    <h1 style="font-size:28px">What are you trying to find?</h1>
+    <p class="mute">Say it the way you would to an analyst. Acre reads the use, the size, the power and water it needs, the distances that matter and where — then screens every parcel in Texas.</p>
+    <form id="homeForm" class="row" style="margin:14px 0"><input class="big" id="homeQ" placeholder="${esc(ex[0])}" aria-label="What are you trying to find"><button class="pri" style="padding:14px 22px">Search</button></form>
+    <div>${ex.map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>
+    ${recent.length ? `<h3>Recent</h3><div>${recent.map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>` : ''}
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><div class="up">Pipeline</div>${Object.keys(counts).length ? Object.entries(counts).map(([k, v]) => `<div class="row"><span>${STAGE_LABEL[k] || k}</span><b class="n right">${v}</b></div>`).join('') : '<p class="mute small">No sites in a project yet — run a search and add its Tier 1 list.</p>'}
+        <p><a href="#/projects">Projects →</a></p></div>
+      <div class="card"><div class="up">Alerts</div>${unread.length ? unread.map(a => `<p class="small">${esc(a.text)}</p>`).join('') : '<p class="mute small">Nothing new. Saved searches with monitoring on will alert you here.</p>'}<p><a href="#/alerts">Alerts →</a></p></div>
+      <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} parcels in ${ME.index.counties} counties, ${ME.index.fields} engine fields each, indexed ${esc(ME.index.latest || '')}.</p><p><a href="#/data">Data / Exports →</a></p></div>
+    </div>
+  </div>`;
+  $('#homeForm').onsubmit = e => { e.preventDefault(); const q = $('#homeQ').value.trim() || ex[0]; location.hash = '#/search/' + encodeURIComponent(q); };
+  document.querySelectorAll('.chip[data-q]').forEach(c => c.onclick = () => location.hash = '#/search/' + encodeURIComponent(c.dataset.q));
+}
+
+/* -------------------------------------------------------------- search --- */
+function rowsTable(rows, opts = {}) {
+  return `<div class="tbl"><table><thead><tr><th class="n">#</th><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
+  ${rows.map(r => `<tr class="click" data-c="${esc(r.county)}" data-a="${esc(r.apn)}"><td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres)}</td><td class="n"><b>${sc(r.readiness)}</b></td><td>${pill(r.verdict)}</td>
+    ${['power', 'water', 'development', 'transportation', 'commercial'].map(k => `<td class="n">${sc(r.components?.[k]?.score)}</td>`).join('')}<td class="small">${esc((r.highlights || [])[0] || (r.reasons || [])[0] || '')}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>` : ''}</td>` : ''}</tr>`).join('')}
+  </tbody></table></div>`;
+}
+function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = `#/site/${encodeURIComponent(tr.dataset.c)}/${encodeURIComponent(tr.dataset.a)}`); }
+async function searchView(q) {
+  if (!q) { location.hash = '#/home'; return; }
+  $('#topQ').value = q;
+  const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
+  const f = await api('/api/search', {body: {text: q}}); LAST = f;
+  const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
+  const p = f.profile; const top = f.tier1[0];
+  v.innerHTML = `
+  <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds}s</span>
+    <span class="right"></span><button id="saveSearch">Save search</button><button id="addAll" class="pri">Add Tier 1 to a project</button>
+    <select id="expFmt"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="exp">Export Tier 1</button><button id="expAll">Export all qualified</button><a href="#/map" class="chip">Show on map</a></div>
+  <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
+  <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
+  <div class="funnel"><div class="step"><span class="up">Texas parcels analysed</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the hard requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Qualified (readiness ≥ ${p.min_readiness || 55}, no NO-GO)</span><b>${fmt(f.qualified)}</b></div><div class="step hi"><span class="up">Tier 1</span><b>${f.tier1.length}</b></div></div>
+  ${f.note ? `<p class="small warn">${esc(f.note)}</p>` : ''}
+  ${top ? `<p class="small mute">Tier 1 is ${f.tier1.length} of ${fmt(f.analysed)} Texas parcels analysed (the top ${pct(100 * f.tier1.length / f.analysed)}) and ${f.tier1.length} of the ${fmt(f.qualified)} that qualified. Target: ${esc(USE_LABEL[f.target.use] || f.target.use)}, ${fmt(f.target.load_mw)} MW, ${fmt(f.target.water_afy)} acre-ft/yr, ${fmt(f.target.acres[0])}–${fmt(f.target.acres[1])} acres.</p>` : '<p class="warn">Nothing qualified. Loosen a distance or the acreage, or drop a requirement the chips show was read too strictly.</p>'}
+  <h2>Tier 1</h2>${rowsTable(f.tier1)}
+  ${f.qualified > f.tier1.length ? `<h2>Qualified, next ${Math.min(75, f.qualified_rows.length - f.tier1.length)}</h2>${rowsTable(f.qualified_rows.filter(r => !f.tier1.some(t => t.apn === r.apn && t.county === r.county)).slice(0, 75))}` : ''}`;
+  bindRows(v);
+  $('#saveSearch').onclick = () => saveSearchDialog(q, f);
+  $('#addAll').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: f.tier1.map(x => ({county: x.county, apn: x.apn, tier: 1, how: 'search'}))}}); toast(`${r.added} added, ${r.skipped} already there`); }, f);
+  $('#exp').onclick = () => download('/api/export', {format: $('#expFmt').value, rows: f.tier1}, 'acre-search');
+  $('#expAll').onclick = () => download('/api/export', {format: $('#expFmt').value, text: q, all: true}, 'acre-search');
+}
+function saveSearchDialog(q, f) {
+  openDrawer(`<h2 style="margin-top:0">Save this search</h2><label class="small mute">Name</label><input id="ssName" style="width:100%" value="${esc(q.slice(0, 60))}"><label class="small mute" style="display:block;margin-top:10px">Project (optional)</label><select id="ssProj" style="width:100%"><option value="">—</option></select>
+    <label class="row" style="margin-top:10px"><input type="checkbox" id="ssMon" checked> Monitor: re-run on a schedule and alert me when Tier 1 changes</label><div style="margin-top:14px"><button class="pri" id="ssGo">Save</button></div>`);
+  api('/api/projects').then(pl => { $('#ssProj').innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); });
+  $('#ssGo').onclick = async () => {
+    await api('/api/searches', {body: {text: q, name: $('#ssName').value, project_id: $('#ssProj').value || null, monitor: $('#ssMon').checked,
+      counts: {analysed: f.analysed, matched: f.matched, qualified: f.qualified, tier1: f.tier1.length}, keys: f.tier1.map(r => `${r.county}|${r.apn}`)}});
+    toast('Saved'); closeDrawer();
+  };
+}
+function pickProject(cb, f) {
+  openDrawer(`<h2 style="margin-top:0">Which project?</h2><div id="pp"><p class="mute">Loading…</p></div><h3>Or a new one</h3><input id="npName" placeholder="Project name" style="width:100%"><div style="margin-top:8px"><button class="pri" id="npGo">Create and add</button></div>`);
+  api('/api/projects').then(pl => { $('#pp').innerHTML = pl.projects.length ? pl.projects.map(p => `<button style="display:block;width:100%;text-align:left;margin-bottom:6px" data-id="${p.id}"><b>${esc(p.name)}</b> <span class="mute small">· ${p.sites} sites · ${esc(USE_LABEL[p.use] || p.use || '')}</span></button>`).join('') : '<p class="mute small">No projects yet.</p>';
+    $('#pp').querySelectorAll('button').forEach(b => b.onclick = async () => { await cb(+b.dataset.id); closeDrawer(); }); });
+  $('#npGo').onclick = async () => { const n = $('#npName').value.trim(); if (!n) return; const r = await api('/api/projects', {body: {name: n, criteria_text: f?.profile?.text || ''}}); await cb(r.id); closeDrawer(); };
+}
+
+/* ----------------------------------------------------------------- map --- */
+async function mapView() {
+  const v = $('#view');
+  v.innerHTML = `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Map</h1><span class="mute small">${LAST ? esc(LAST.profile.text) : 'Run a search to plot its Tier 1 and qualified sites; project sites plot from the pipeline.'}</span>
+    <select id="mapProj" class="right"><option value="">Project sites: none</option></select></div><div id="map"></div>`;
+  const BASEMAP = {version: 8, glyphs: new URL('/vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
+    sources: {carto: {type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', 'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}},
+    layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]};
+  MAP = new maplibregl.Map({container: 'map', style: BASEMAP, center: [-98.9, 31.2], zoom: 5.4});
+  MAP.addControl(new maplibregl.NavigationControl(), 'top-right'); MAP.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
+  const fc = rows => ({type: 'FeatureCollection', features: rows.filter(r => r.lon != null).map(r => ({type: 'Feature', geometry: {type: 'Point', coordinates: [r.lon, r.lat]},
+    properties: {county: r.county, apn: r.apn, acres: r.acres, readiness: r.readiness, verdict: r.verdict, tier1: !!r.rank, stage: r.stage || ''}}))});
+  const color = ['match', ['get', 'verdict'], 'LIKELY GO', '#1f7a4d', 'LIKELY NO-GO', '#b3261e', '#b7791f'];
+  // style.load fires once the style JSON and its sources exist, before any tile arrives: a basemap that cannot reach its tiles costs the backdrop, not the sites
+  let armed = false; const arm = () => { if (armed || !MAP) return; armed = true;
+    fetch('/tx/counties.geojson').then(r => r.json()).then(g => { MAP.addSource('counties', {type: 'geojson', data: g}); MAP.addLayer({id: 'county-line', type: 'line', source: 'counties', paint: {'line-color': '#7a8791', 'line-width': 0.6, 'line-opacity': 0.6}}, MAP.getLayer('sites') ? 'sites' : undefined); }).catch(() => {});
+    const rows = LAST ? [...LAST.qualified_rows.filter(r => !LAST.tier1.some(t => t.apn === r.apn && t.county === r.county)), ...LAST.tier1] : [];
+    MAP.addSource('sites', {type: 'geojson', data: fc(rows)});
+    MAP.addLayer({id: 'sites', type: 'circle', source: 'sites', paint: {'circle-radius': ['case', ['get', 'tier1'], 7, 4], 'circle-color': color, 'circle-opacity': ['case', ['get', 'tier1'], 0.95, 0.5], 'circle-stroke-width': ['case', ['get', 'tier1'], 1.5, 0], 'circle-stroke-color': '#fff'}});
+    MAP.addSource('psites', {type: 'geojson', data: fc([])});
+    MAP.addLayer({id: 'psites', type: 'circle', source: 'psites', paint: {'circle-radius': 8, 'circle-color': '#1f5560', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff'}});
+    if (rows.length) { const b = new maplibregl.LngLatBounds(); rows.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); }
+    for (const layer of ['sites', 'psites']) {
+      MAP.on('click', layer, e => { const p = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(p.county)} ${esc(p.apn)}</b><br>${fmt(p.acres)} ac · readiness ${sc(p.readiness)} · ${esc(p.verdict)}${p.stage ? ' · ' + esc(STAGE_LABEL[p.stage] || p.stage) : ''}<br><a href="#/site/${encodeURIComponent(p.county)}/${encodeURIComponent(p.apn)}">Open site →</a>`).addTo(MAP); });
+      MAP.on('mouseenter', layer, () => MAP.getCanvas().style.cursor = 'pointer'); MAP.on('mouseleave', layer, () => MAP.getCanvas().style.cursor = '');
+    }
+  };
+  MAP.once('style.load', arm); MAP.once('load', arm); setTimeout(arm, 4000);
+  const pl = await api('/api/projects'); $('#mapProj').innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)} (${p.sites})</option>`).join('');
+  $('#mapProj').onchange = async () => { const id = $('#mapProj').value; if (!MAP || !MAP.getSource('psites')) return; if (!id) { MAP.getSource('psites').setData(fc([])); return; }
+    const p = await api(`/api/projects/${id}`); MAP.getSource('psites').setData(fc(p.sites)); if (p.sites.length) { const b = new maplibregl.LngLatBounds(); p.sites.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); } };
+}
+
+/* ---------------------------------------------------------------- site --- */
+function tiered(sec) {
+  const items = [...(sec.facts || []).map(t => ['fact', 'Verified fact', t]), ...(sec.estimates || []).map(t => ['est', 'Acre estimate', t]), ...(sec.confirm || []).map(t => ['conf', 'Requires confirmation', t]), ...(sec.penalties || []).map(t => ['pen', 'Against it', t])];
+  return items.length ? `<ul class="t">${items.map(([k, l, t]) => `<li><span class="tier ${k}">${l}</span>${esc(t)}</li>`).join('')}</ul>` : '<p class="mute small">Not measured here yet.</p>';
+}
+function linesTable(lines) { const e = Object.entries(lines || {}); return e.length ? `<div class="kv" style="margin-top:8px">${e.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>` : ''; }
+function section(title, sec, n) { return `<div class="card" id="sec-${n}"><div class="row"><h2 style="margin:0">${title}</h2><b class="n right" style="font-size:22px">${sc(sec.score)}<span class="mute" style="font-size:12px">/100</span></b></div><div class="small mute">inputs measured ${sec.coverage != null ? Math.round(sec.coverage * 100) + '%' : '—'}</div>${tiered(sec)}${linesTable(sec.lines)}</div>`; }
+async function site(county, apn) {
+  const use = new URLSearchParams(location.search).get('use');
+  const s = await api(`/api/site/${encodeURIComponent(county)}/${encodeURIComponent(apn)}${use ? '?use=' + use : ''}`);
+  const o = s.overview, t = s.target, c = s.components; const cmp = store.get('compare', []);
+  const inCompare = cmp.some(x => x.county === s.county && x.apn === s.apn);
+  const sp = s.success_probability || {};
+  const v = $('#view');
+  v.innerHTML = `
+  <div class="hero"><div>
+    <div class="up">${esc(s.county)} County · Texas</div><h1>Parcel ${esc(s.apn)}</h1>
+    <div class="mute">${fmt(o.acres, 1)} acres · ${esc(o.site_class || '')} · <span class="mono">${(o.lat || 0).toFixed(5)}, ${(o.lon || 0).toFixed(5)}</span> · ${esc(o.in_city && o.in_city !== 'NONE' ? 'in ' + o.in_city : o.etj_of && o.etj_of !== 'NONE' ? o.etj_of + ' ETJ' : 'unincorporated')}</div>
+    <div class="small mute" style="margin-top:6px">Target: ${esc(t.label || USE_LABEL[t.use] || t.use)} · ${fmt(t.load_mw)} MW · ${fmt(t.water_afy)} acre-ft/yr · ${fmt(t.acres[0])}–${fmt(t.acres[1])} acres
+      <select id="useSel" class="sm" style="margin-left:8px">${Object.entries(USE_LABEL).map(([k, l]) => `<option value="${k}" ${k === t.use ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Generate Report</button><button id="btnSave">Save Site</button><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare Sites'}</button><button id="btnProject">Add to Project</button>
+      <select id="gisFmt"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export GIS</button><button id="btnShare">Share</button></div>
+    ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `<span class="pill stage">${esc(STAGE_LABEL[p.stage] || p.stage)}</span> in <a href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>${p.stage_reason ? ' — ' + esc(p.stage_reason) : ''} `).join('<br>')}</div>` : ''}
+  </div><div style="text-align:right;min-width:190px"><div class="score">${sc(s.readiness)}</div><div class="up">Acre score</div><div style="margin:8px 0">${pill(s.verdict)}</div>
+    <div class="small mute">${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'not yet calibrated'}</div></div></div>
+  <div class="tiles">${['power', 'water', 'development', 'transportation', 'commercial', 'land'].map(k => `<div class="tile"><span class="up">${k}</span><b>${sc(c[k].score)}</b><div class="small mute">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
+  <div class="grid" style="grid-template-columns:2fr 1fr">
+    <div class="grid">
+      <div class="card"><h2 style="margin:0 0 6px">Recommendation</h2><p><b>${esc(s.verdict)}</b> — ${esc((s.reasons || []).join('; '))}</p>
+        <h3>AI analysis</h3><div class="para">${(s.analysis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="small mute">${esc(s.engine_note)}</p></div>
+      <div class="card"><h2 style="margin:0 0 8px">Overview</h2><div class="kv">
+        <div>Assessed land value</div><div>${money(o.land_value)} · ${money(o.land_value_per_acre)}/acre</div>
+        <div>Owner of record</div><div>${o.owner_is_entity == null ? 'not read' : o.owner_is_entity ? 'an entity' : 'an individual or family'}${o.owner_out_of_state ? ', out-of-state address' : ''}${o.tenure_years != null ? ` · ${fmt(o.tenure_years, 1)} yr on the roll` : ''}${o.roll_new ? ' · new account' : o.roll_owner_changed ? ' · owner changed since the prior roll' : ''}</div>
+        <div>Zoning</div><div>${esc(o.zoning || 'none mapped')}${o.zoning_desc ? ' — ' + esc(o.zoning_desc) : ''}</div>
+        <div>Electric utility</div><div>${esc(o.electric_utility || '—')}</div>
+        <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV at ' + mi(o.grid_hv_m) : '—'} · substation ${mi(o.substation_m)}</div>
+        <div>Water / sewer CCN</div><div>${esc(o.water_ccn || 'none')} / ${esc(o.sewer_ccn || 'none')}</div>
+        <div>Aquifer / district</div><div>${esc(o.aquifer || '—')} / ${esc(o.gcd || 'no groundwater district')}</div>
+        <div>Flood</div><div>SFHA ${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '%' : '—'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : '—'}</div>
+        <div>Terrain</div><div>elev ${fmt(o.elev_m)} m · mean slope ${o.slope_pct != null ? o.slope_pct.toFixed(1) + '%' : '—'}</div>
+        <div>Access</div><div>interstate ${mi(o.interstate_m)} · highway ${mi(o.highway_m)} · exit ${o.exit_m != null ? mi(o.exit_m) : o.drive_exit_min != null ? fmt(o.drive_exit_min) + ' min drive' : '—'} · rail ${mi(o.rail_m)} · airport ${mi(o.airport_m)}</div>
+        <div>Fiber</div><div>${mi(o.fiber_m)}</div>
+        <div>Market</div><div>growth ${sc(o.growth_score)}/100 · 50k+ city ${mi(o.city_50k_m)} · town ${o.drive_town_min != null ? fmt(o.drive_town_min) + ' min' : mi(o.town_5k_m)} · hospital ${o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min' : '—'}</div>
+      </div></div>
+      ${section('Power readiness', s.sections.power, 'power')}
+      ${section('Water readiness', s.sections.water, 'water')}
+      ${section('Development readiness', s.sections.development, 'development')}
+      ${section('Transportation', s.sections.transportation, 'transportation')}
+      ${section('Commercial signals', s.sections.commercial, 'commercial')}
+      ${section('Land fit', s.sections.land, 'land')}
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h2 style="margin:0 0 6px">Potential problems</h2><ul class="t">${(s.penalties.length ? s.penalties : ['none measured']).slice(0, 10).map(p => `<li class="small">${esc(p)}</li>`).join('')}</ul></div>
+      <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+      <div class="card"><h2 style="margin:0 0 6px">Next actions</h2><ol class="small" style="padding-left:18px">${(s.next_actions || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+      <div class="card"><h2 style="margin:0 0 6px">Buyer fits</h2>${(s.fits || []).map(f => `<p class="small">${esc(f.line || f.persona + ': not a fit')}</p>`).join('')}</div>
+      <div class="card"><h2 style="margin:0 0 6px">Price</h2>${s.price?.tier ? `<div class="kv"><div>Evidence</div><div>${esc(s.price.tier)}</div><div>Acquisition</div><div>${money(s.price.estimated_acquisition?.value)} <span class="mute small">${esc(s.price.estimated_acquisition?.basis || '')}</span></div><div>Implied</div><div>${money(s.price.comparable_implied_value?.value)}</div>${s.price.spread != null ? `<div>Spread</div><div>${money(s.price.spread)} (${s.price.spread_pct > 0 ? '+' : ''}${fmt(s.price.spread_pct)}%)</div>` : ''}${s.price.acquisition_score != null ? `<div>Acquisition score</div><div>${sc(s.price.acquisition_score)}/100 — ${esc(s.price.label)}</div>` : ''}</div><p class="small mute">${esc(s.price.provenance || '')}</p>${s.price.usda_floor ? `<p class="small mute">${esc(s.price.usda_floor)}</p>` : ''}` : `<p class="mute small">${esc(s.price?.why_none || '')}</p>`}
+        ${s.development_score?.score != null ? `<p class="small">Industrial development score ${sc(s.development_score.score)}/100 (band ${sc(s.development_score.band[0])}–${sc(s.development_score.band[1])}, confidence ${Math.round(s.development_score.confidence * 100)}%)</p>` : ''}</div>
+      <div class="card"><h2 style="margin:0 0 6px">County gates</h2>${s.gates.n ? `<p class="small">${s.gates.n} cited rule nodes for ${esc(s.county)} County; ${s.gates.unverified} not yet verified.</p><ul class="t small">${s.gates.load_bearing.map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 50))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc(s.gates.note || '')}</p>`}</div>
+    </div>
+  </div>`;
+  $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
+  $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
+    try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
+      rank: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.rank, top_pct: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.top_pct, funnel: LAST ? {analysed: LAST.analysed} : null}});
+      toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.disabled = false; b.textContent = 'Generate Report'; } };
+  const add = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); route(); });
+  $('#btnSave').onclick = add; $('#btnProject').onclick = add;
+  $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
+  $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
+  $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* ------------------------------------------------------------- compare --- */
+async function compare() {
+  const l = store.get('compare', []); const v = $('#view');
+  if (!l.length) { v.innerHTML = '<h1>Compare sites</h1><p class="mute">Open a site and press Compare Sites to put it in the tray.</p>'; return; }
+  const ss = await Promise.all(l.map(x => api(`/api/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}`).catch(() => null)));
+  const rows = [['Acres', s => fmt(s.acres)], ['Acre score', s => sc(s.readiness)], ['Verdict', s => pill(s.verdict)], ['Power', s => sc(s.components.power.score)], ['Water', s => sc(s.components.water.score)], ['Development', s => sc(s.components.development.score)],
+    ['Transportation', s => sc(s.components.transportation.score)], ['Commercial', s => sc(s.components.commercial.score)], ['Transmission', s => s.overview.grid_hv_kv ? fmt(s.overview.grid_hv_kv) + ' kV · ' + mi(s.overview.grid_hv_m) : '—'], ['Substation', s => mi(s.overview.substation_m)],
+    ['Utility', s => esc(s.overview.electric_utility || '—')], ['Aquifer', s => esc(s.overview.aquifer || '—')], ['Water CCN', s => esc(s.overview.water_ccn || 'none')], ['SFHA', s => s.overview.sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : '—'], ['Slope', s => s.overview.slope_pct != null ? s.overview.slope_pct.toFixed(1) + '%' : '—'],
+    ['Interstate', s => mi(s.overview.interstate_m)], ['Rail', s => mi(s.overview.rail_m)], ['Fiber', s => mi(s.overview.fiber_m)], ['$/acre assessed', s => money(s.overview.land_value_per_acre)], ['Owner', s => s.overview.owner_is_entity == null ? '—' : s.overview.owner_is_entity ? 'entity' : 'individual'], ['Problems', s => esc((s.penalties || []).slice(0, 3).join('; ') || 'none measured')]];
+  v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1><button class="right sm" id="clearCmp">Clear tray</button></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
+    ${rows.map(([k, f]) => `<tr><th>${k}</th>${ss.map(s => `<td>${s ? f(s) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('#clearCmp').onclick = () => { store.set('compare', []); route(); };
+}
+
+/* ------------------------------------------------------------ projects --- */
+async function projects() {
+  const pl = await api('/api/projects'); PROJECTS = pl.projects; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Projects</h1>${canEdit ? '<button class="pri right" id="newProj">New project</button>' : ''}</div>
+  <div class="grid g2" style="margin-top:14px">${pl.projects.map(p => `<a class="card" href="#/project/${p.id}" style="color:inherit"><div class="row"><b>${esc(p.name)}</b><span class="mute small right">${esc(USE_LABEL[p.use] || p.use || '')}</span></div><p class="small mute">${esc(p.description || p.criteria_text || '')}</p>
+    <div class="row small">${Object.entries(p.counts || {}).map(([k, v]) => `<span class="pill stage">${esc(STAGE_LABEL[k] || k)} ${v}</span>`).join('') || '<span class="mute">no sites yet</span>'}</div><div class="small mute" style="margin-top:6px">${p.members.length} member${p.members.length === 1 ? '' : 's'} · updated ${day(p.updated)}</div></a>`).join('') || '<p class="mute">No projects yet.</p>'}</div>`;
+  if (canEdit) $('#newProj').onclick = () => { openDrawer(`<h2 style="margin-top:0">New project</h2><label class="small mute">Name</label><input id="pn" style="width:100%"><label class="small mute" style="display:block;margin-top:10px">Acquisition criteria, in plain language</label><textarea id="pc" placeholder="e.g. ${esc('Industrial site 50 to 300 acres within 10 miles of an interstate exit in the DFW region, rail within 2 miles')}"></textarea><label class="small mute" style="display:block;margin-top:10px">Description</label><input id="pd" style="width:100%"><div style="margin-top:12px"><button class="pri" id="pgo">Create</button></div>`);
+    $('#pgo').onclick = async () => { const r = await api('/api/projects', {body: {name: $('#pn').value, criteria_text: $('#pc').value, description: $('#pd').value}}); closeDrawer(); location.hash = '#/project/' + r.id; }; };
+}
+async function project(id) {
+  const p = await api(`/api/projects/${id}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role); const byStage = {}; p.sites.forEach(s => (byStage[s.stage] = byStage[s.stage] || []).push(s));
+  const v = $('#view');
+  v.innerHTML = `<div class="row"><div><div class="up"><a href="#/projects">Projects</a> / ${esc(USE_LABEL[p.use] || p.use || '')}</div><h1>${esc(p.name)}</h1><p class="mute" style="margin:0">${esc(p.description || '')}</p></div>
+    <span class="right"></span>${canEdit ? `<button id="runCrit" ${p.criteria_text ? '' : 'disabled'}>Run the criteria</button><button id="editProj">Edit</button>` : ''}<select id="pexp"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="pexpGo">Export pipeline</button></div>
+  ${p.criteria_text ? `<div class="card" style="margin:12px 0"><div class="up">Criteria</div><p style="margin:4px 0">${esc(p.criteria_text)}</p><div>${(p.profile?.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}</div></div>` : ''}
+  <h2>Pipeline · ${p.sites.length} sites</h2>
+  <div class="board">${ME.stages.map(st => `<div class="col"><h4>${esc(STAGE_LABEL[st])} <span>${(byStage[st] || []).length}</span></h4>${(byStage[st] || []).map(s => `<div class="scard" data-id="${s.id}"><b>${esc(s.county)} ${esc(s.apn)}</b><br>${fmt(s.acres)} ac · <b>${sc(s.readiness)}</b> ${pill(s.verdict)}${s.stage_reason ? `<div class="mute small">${esc(s.stage_reason)}</div>` : ''}</div>`).join('')}</div>`).join('')}</div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h2 style="margin:0 0 6px">Saved searches</h2>${p.searches.map(s => `<p class="small"><a href="#/searches">${esc(s.name)}</a> · ${s.last_counts ? `${fmt(s.last_counts.qualified)} qualified, ${s.last_counts.tier1} Tier 1` : 'not run yet'} · ${s.monitor ? 'monitored' : 'not monitored'}</p>`).join('') || '<p class="mute small">None. Save a search into this project from AI Search.</p>'}</div>
+    <div class="card"><h2 style="margin:0 0 6px">Reports</h2>${p.reports.map(r => `<p class="small"><a href="/r/${esc(r.token)}" target="_blank">${esc(r.title)}</a> <span class="mute">${day(r.created)}</span></p>`).join('') || '<p class="mute small">None yet.</p>'}
+      <h2 style="margin:12px 0 6px">People</h2>${p.members.map(m => `<p class="small">${esc(m.name || m.email)} · ${esc(m.role)}</p>`).join('') || '<p class="mute small">Everyone in the workspace (no external consultants assigned).</p>'}</div>
+    <div class="card"><h2 style="margin:0 0 6px">Activity</h2>${p.activity.slice(0, 20).map(a => `<p class="small"><span class="mute">${when(a.at)}</span> ${esc(a.user || '')} · ${esc(a.kind)}: ${esc(a.text)}</p>`).join('') || '<p class="mute small">Nothing yet.</p>'}</div>
+  </div>`;
+  v.querySelectorAll('.scard').forEach(c => c.onclick = () => siteDrawer(+c.dataset.id, p));
+  $('#pexpGo').onclick = () => download('/api/export', {format: $('#pexp').value, project_id: p.id}, 'acre-project');
+  if (canEdit) {
+    $('#runCrit').onclick = () => location.hash = '#/search/' + encodeURIComponent(p.criteria_text);
+    $('#editProj').onclick = () => { api('/api/team').then(tm => { openDrawer(`<h2 style="margin-top:0">Edit project</h2><label class="small mute">Name</label><input id="en" style="width:100%" value="${esc(p.name)}"><label class="small mute" style="display:block;margin-top:10px">Criteria</label><textarea id="ec">${esc(p.criteria_text || '')}</textarea><label class="small mute" style="display:block;margin-top:10px">Description</label><input id="ed" style="width:100%" value="${esc(p.description || '')}">
+      <h3>External consultants on this project</h3>${tm.users.filter(u => u.role === 'external').map(u => `<label class="row small"><input type="checkbox" class="mem" value="${u.id}" ${p.members.some(m => m.id === u.id) ? 'checked' : ''}> ${esc(u.name || u.email)}</label>`).join('') || '<p class="mute small">Invite an external consultant from Team first.</p>'}
+      <div class="row" style="margin-top:12px"><button class="pri" id="ego">Save</button><button id="earch" class="right">Archive project</button></div>`);
+      $('#ego').onclick = async () => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {name: $('#en').value, criteria_text: $('#ec').value, description: $('#ed').value, members: [...document.querySelectorAll('.mem:checked')].map(x => +x.value)}}); closeDrawer(); route(); };
+      $('#earch').onclick = async () => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {archived: true}}); location.hash = '#/projects'; }; }); };
+  }
+}
+async function siteDrawer(id, p) {
+  const s = await api(`/api/sites/${id}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  openDrawer(`<div class="up">${esc(p?.name || '')}</div><h2 style="margin:4px 0"><a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)} →</a></h2>
+    <p>${fmt(s.acres)} acres · readiness <b>${sc(s.readiness)}</b> ${pill(s.verdict)} · added ${day(s.added)}</p>
+    ${(s.snapshot?.highlights || []).slice(0, 4).map(h => `<p class="small">· ${esc(h)}</p>`).join('')}
+    <h3>Stage</h3><div class="row"><select id="stSel" ${canEdit ? '' : 'disabled'}>${ME.stages.map(st => `<option value="${st}" ${st === s.stage ? 'selected' : ''}>${STAGE_LABEL[st]}</option>`).join('')}</select></div>
+    <input id="stWhy" placeholder="Why? (required when rejecting or closing — this is what Acre learns from)" style="width:100%;margin-top:8px" ${canEdit ? '' : 'disabled'}>
+    ${canEdit ? '<div style="margin-top:8px"><button class="pri sm" id="stGo">Move</button></div>' : ''}
+    <h3>Note</h3><textarea id="note" placeholder="What you learned — a call, a document, a number"></textarea><div style="margin-top:6px"><button class="sm" id="noteGo">Add note</button> ${canEdit ? '<button class="sm" id="memoGo">Generate memo</button>' : ''}</div>
+    <h3>History</h3>${s.events.map(e => `<p class="small"><span class="mute">${when(e.at)}</span> ${esc(e.user || '')} · <b>${esc(e.kind)}</b> ${esc(e.text)}</p>`).join('')}
+    ${canEdit ? '<p style="margin-top:14px"><button class="sm" id="delSite">Remove from project</button></p>' : ''}`);
+  if (canEdit) {
+    $('#stGo').onclick = async () => { await api(`/api/sites/${id}`, {method: 'PATCH', body: {stage: $('#stSel').value, reason: $('#stWhy').value}}); toast('Moved'); route(); };
+    $('#memoGo').onclick = async () => { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, site_id: s.id, project_id: s.project_id}}); toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); };
+    $('#delSite').onclick = async () => { await api(`/api/sites/${id}`, {method: 'DELETE'}); closeDrawer(); route(); };
+  }
+  $('#noteGo').onclick = async () => { const n = $('#note').value.trim(); if (!n) return; await api(`/api/sites/${id}`, {method: 'PATCH', body: {note: n}}); siteDrawer(id, p); };
+}
+
+/* ------------------------------------------------------ saved searches --- */
+async function searches() {
+  const r = await api('/api/searches'); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  $('#view').innerHTML = `<h1>Saved searches</h1><p class="mute small">Each one re-runs on the monitor's schedule; a parcel entering or leaving Tier 1 becomes an alert.</p>
+  <div class="tbl"><table><thead><tr><th>Name</th><th>Criteria</th><th>Project</th><th class="n">Qualified</th><th class="n">Tier 1</th><th>Last run</th><th>Monitor</th><th></th></tr></thead><tbody>
+  ${r.searches.map(s => `<tr><td><b>${esc(s.name)}</b></td><td class="small">${esc(s.text)}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="n">${s.last_counts ? fmt(s.last_counts.qualified) : '—'}</td><td class="n">${s.last_counts ? s.last_counts.tier1 : '—'}</td><td class="small">${when(s.last_run)}</td>
+    <td>${canEdit ? `<input type="checkbox" class="mon" data-id="${s.id}" ${s.monitor ? 'checked' : ''}>` : (s.monitor ? 'on' : 'off')}</td><td class="row"><button class="sm run" data-id="${s.id}">Run</button><a class="chip" href="#/search/${encodeURIComponent(s.text)}">Open</a>${canEdit ? `<button class="sm del" data-id="${s.id}">Delete</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="mute">None yet — save one from AI Search.</td></tr>'}</tbody></table></div>`;
+  document.querySelectorAll('.run').forEach(b => b.onclick = async () => { b.disabled = true; const f = await api(`/api/searches/${b.dataset.id}/run`, {method: 'POST'}); LAST = f; toast(`${fmt(f.qualified)} qualified, ${f.tier1.length} Tier 1${f.new_alerts ? `, ${f.new_alerts} new alert(s)` : ''}`); route(); });
+  document.querySelectorAll('.mon').forEach(c => c.onchange = () => api(`/api/searches/${c.dataset.id}`, {method: 'PATCH', body: {monitor: c.checked ? 1 : 0}}));
+  document.querySelectorAll('.del').forEach(b => b.onclick = async () => { await api(`/api/searches/${b.dataset.id}`, {method: 'DELETE'}); route(); });
+}
+
+/* --------------------------------------------------------------- sites --- */
+async function sites(stage) {
+  const r = await api('/api/sites' + (stage ? '?stage=' + stage : ''));
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Sites</h1><span class="mute small">${r.sites.length} in the pipeline${stage ? ' at ' + STAGE_LABEL[stage] : ''}</span><select id="stF" class="right"><option value="">All stages</option>${ME.stages.map(s => `<option value="${s}" ${s === stage ? 'selected' : ''}>${STAGE_LABEL[s]}</option>`).join('')}</select></div>
+  <div class="tbl" style="margin-top:12px"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th>Stage</th><th>Why</th><th>Project</th><th>Updated</th></tr></thead><tbody>
+  ${r.sites.map(s => `<tr class="click" data-c="${esc(s.county)}" data-a="${esc(s.apn)}"><td>${esc(s.county)}</td><td class="mono">${esc(s.apn)}</td><td class="n">${fmt(s.acres)}</td><td class="n"><b>${sc(s.readiness)}</b></td><td>${pill(s.verdict)}</td><td><span class="pill stage">${esc(STAGE_LABEL[s.stage] || s.stage)}</span></td><td class="small">${esc(s.stage_reason || '')}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="small">${day(s.updated)}</td></tr>`).join('') || '<tr><td colspan="9" class="mute">No sites yet.</td></tr>'}</tbody></table></div>`;
+  bindRows($('#view')); $('#stF').onchange = () => location.hash = '#/sites' + ($('#stF').value ? '/' + $('#stF').value : '');
+}
+
+/* ------------------------------------------------------------- reports --- */
+async function reports() {
+  const r = await api('/api/reports');
+  $('#view').innerHTML = `<h1>Reports</h1><p class="mute small">Every memo keeps a share link anyone can open without a login${r.pdf ? ', a PDF' : ''} and a markdown twin.</p>
+  <div class="tbl"><table><thead><tr><th>Title</th><th>Author</th><th>Created</th><th></th></tr></thead><tbody>${r.reports.map(x => `<tr><td><a href="/r/${esc(x.token)}" target="_blank">${esc(x.title)}</a></td><td>${esc(x.author || '')}</td><td class="small">${when(x.created)}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a><a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a><button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button></td></tr>`).join('') || '<tr><td colspan="4" class="mute">None yet — open a site and press Generate Report.</td></tr>'}</tbody></table></div>`;
+  document.querySelectorAll('.cp').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.u); toast('Copied'); } catch (e) { toast(b.dataset.u); } });
+}
+
+/* -------------------------------------------------------------- alerts --- */
+async function alerts() {
+  const r = await api('/api/alerts');
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Alerts</h1><button class="right sm" id="readAll">Mark all read</button></div>
+  <div style="margin-top:12px">${r.alerts.map(a => `<div class="card" style="margin-bottom:8px;${a.read ? 'opacity:.7' : ''}"><div class="row"><span class="up">${esc(a.kind.replace('_', ' '))}</span><span class="mute small right">${when(a.at)}</span></div><p style="margin:4px 0">${esc(a.text)}</p>${a.data?.county ? `<a href="#/site/${encodeURIComponent(a.data.county)}/${encodeURIComponent(a.data.apn)}">Open site →</a>` : ''}</div>`).join('') || '<p class="mute">Nothing yet. Alerts come from monitored saved searches: a parcel entering or leaving Tier 1.</p>'}</div>`;
+  $('#readAll').onclick = async () => { await api('/api/alerts/read', {body: {}}); badge(0); route(); };
+  if (r.alerts.some(a => !a.read)) { await api('/api/alerts/read', {body: {}}); badge(0); }
+}
+
+/* ---------------------------------------------------------------- data --- */
+async function data() {
+  const d = await api('/api/data'); const passes = Object.entries(d.passes || {});
+  $('#view').innerHTML = `<h1>Data / Exports</h1>
+  <div class="funnel"><div class="step"><span class="up">Parcels indexed</span><b>${fmt(d.parcels)}</b></div><div class="step"><span class="up">Counties</span><b>${d.counties}</b></div><div class="step"><span class="up">Engine fields per parcel</span><b>${d.fields}</b></div><div class="step"><span class="up">Counties with encoded rules</span><b>${d.rule_counties ?? '—'}</b></div></div>
+  <div class="grid g2">
+    <div class="card"><h2 style="margin:0 0 6px">Exports</h2><p class="small">Any search result or project pipeline exports as CSV, GeoJSON, KML or Excel from its page; a site exports its own record from the Site page. Reports carry a share link, a PDF and markdown.</p>
+      ${LAST ? `<div class="row"><select id="dx"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="dxGo">Export the last search's qualified list</button></div>` : '<p class="mute small">Run a search to export from here.</p>'}</div>
+    <div class="card"><h2 style="margin:0 0 6px">API</h2><p class="small">Bearer key from Settings. <span class="mono">${esc(d.api.auth)}</span></p>${d.api.endpoints.map(e => `<p class="mono small">${esc(e)}</p>`).join('')}<p class="small mute">Sources, licences and attribution: ${esc(d.sources)} in the platform repository.</p></div>
+  </div>
+  <h2>Intake passes · counties complete</h2><div class="tbl"><table><thead><tr><th>Pass</th><th class="n">Counties</th><th>Coverage</th></tr></thead><tbody>${passes.map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td><div class="bar" style="height:6px;background:var(--line2);border-radius:3px;width:200px"><i style="display:block;height:100%;width:${Math.round(100 * n / (d.county_files || 254))}%;background:var(--acc)"></i></div></td></tr>`).join('')}</tbody></table></div>`;
+  if (LAST) $('#dxGo').onclick = () => download('/api/export', {format: $('#dx').value, text: LAST.profile.text, all: true}, 'acre-search');
+}
+
+/* ---------------------------------------------------------------- team --- */
+async function team() {
+  const t = await api('/api/team'); const admin = ME.user.role === 'admin';
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Team</h1>${admin ? '<button class="pri right" id="inv">Invite</button>' : ''}</div>
+  <p class="mute small">Admin manages the workspace; Analyst searches, scores, builds projects and writes reports; Viewer reads everything; External consultant reads and annotates only the projects they are on.</p>
+  <div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last sign-in</th>${admin ? '<th></th>' : ''}</tr></thead><tbody>${t.users.map(u => `<tr><td>${esc(u.name || '')}</td><td>${esc(u.email)}</td><td>${admin ? `<select class="role" data-id="${u.id}">${ME.roles.map(r => `<option ${r === u.role ? 'selected' : ''}>${r}</option>`).join('')}</select>` : esc(u.role)}${u.must_change ? ' <span class="small warn">temporary password</span>' : ''}</td><td class="small">${when(u.last_login)}</td>${admin ? `<td class="row"><button class="sm rp" data-id="${u.id}">Reset password</button>${u.id !== ME.user.id ? `<button class="sm rm" data-id="${u.id}">Remove</button>` : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+  <h2>Activity</h2>${t.activity.slice(0, 40).map(a => `<p class="small"><span class="mute">${when(a.at)}</span> ${esc(a.user || '')} · ${esc(a.text)}</p>`).join('')}`;
+  if (!admin) return;
+  $('#inv').onclick = () => { openDrawer(`<h2 style="margin-top:0">Invite someone</h2><label class="small mute">Email</label><input id="ie" type="email" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">Name</label><input id="in" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">Role</label><select id="ir" style="width:100%">${ME.roles.map(r => `<option value="${r}" ${r === 'analyst' ? 'selected' : ''}>${r}</option>`).join('')}</select><div style="margin-top:12px"><button class="pri" id="igo">Invite</button></div><div id="ires" style="margin-top:12px"></div>`);
+    $('#igo').onclick = async () => { const r = await api('/api/team', {body: {email: $('#ie').value, name: $('#in').value, role: $('#ir').value}}); $('#ires').innerHTML = `<p>Invited. Temporary password (shown once): <b class="mono">${esc(r.temporary_password)}</b></p>`; }; };
+  document.querySelectorAll('.role').forEach(s => s.onchange = () => api(`/api/team/${s.dataset.id}`, {method: 'PATCH', body: {role: s.value}}).then(() => toast('Role updated')).catch(route));
+  document.querySelectorAll('.rp').forEach(b => b.onclick = async () => { const r = await api(`/api/team/${b.dataset.id}`, {method: 'PATCH', body: {reset_password: true}}); openDrawer(`<h2 style="margin-top:0">Temporary password</h2><p class="mono">${esc(r.temporary_password)}</p><p class="small mute">Shown once. They will be asked to set their own.</p>`); });
+  document.querySelectorAll('.rm').forEach(b => b.onclick = async () => { await api(`/api/team/${b.dataset.id}`, {method: 'DELETE'}); route(); });
+}
+
+/* ------------------------------------------------------------ settings --- */
+async function settings() {
+  const w = await api('/api/workspace'); const admin = ME.user.role === 'admin'; const ws = w.workspace;
+  $('#view').innerHTML = `<h1>Settings</h1><div class="grid g2">
+    <div class="card"><h2 style="margin:0 0 8px">Workspace</h2><label class="small mute">Name</label><input id="wn" style="width:100%" value="${esc(ws.name)}" ${admin ? '' : 'disabled'}>
+      <label class="small mute" style="display:block;margin-top:8px">Default use</label><select id="wu" style="width:100%" ${admin ? '' : 'disabled'}>${Object.entries(USE_LABEL).map(([k, l]) => `<option value="${k}" ${k === ws.default_use ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <div class="grid g2" style="margin-top:8px"><div><label class="small mute">Default load (MW)</label><input id="wl" type="number" style="width:100%" value="${ws.default_load_mw ?? ''}" ${admin ? '' : 'disabled'}></div><div><label class="small mute">Default water (acre-ft/yr)</label><input id="ww" type="number" style="width:100%" value="${ws.default_water_afy ?? ''}" ${admin ? '' : 'disabled'}></div></div>
+      ${admin ? '<div style="margin-top:12px"><button class="pri" id="wgo">Save</button></div>' : ''}<p class="small mute" style="margin-top:10px">Plan: ${esc(ws.plan)}. A search that does not state a use is screened against the default; a site page scores against it unless you pick another use.</p></div>
+    <div class="card"><h2 style="margin:0 0 8px">Your password</h2><input id="pw1" type="password" placeholder="New password (10+ characters)" style="width:100%"><div style="margin-top:8px"><button id="pwgo">Change password</button></div>
+      <h2 style="margin:18px 0 8px">Readiness weights</h2><div class="tbl"><table><thead><tr><th>Use</th>${['power', 'water', 'development', 'transportation', 'land', 'commercial'].map(k => `<th class="n">${k.slice(0, 5)}</th>`).join('')}</tr></thead><tbody>${Object.entries(w.weights).map(([u, ww]) => `<tr><td>${esc(USE_LABEL[u] || u)}</td>${['power', 'water', 'development', 'transportation', 'land', 'commercial'].map(k => `<td class="n">${Math.round(ww[k] * 100)}%</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><h2 style="margin:0 0 8px">API keys</h2><p class="small mute">For Acre Data / API customers: the same search and site endpoints under a bearer key.</p>${w.keys.map(k => `<p class="small mono">${esc(k.prefix)}… · ${esc(k.name)} · ${k.revoked ? 'revoked' : 'active'} · last used ${when(k.last_used)} ${admin && !k.revoked ? `<button class="sm rk" data-id="${k.id}">Revoke</button>` : ''}</p>`).join('') || '<p class="mute small">None.</p>'}
+      ${admin ? '<div class="row" style="margin-top:8px"><input id="kn" placeholder="Key name"><button id="kgo">Create key</button></div><div id="kres"></div>' : ''}</div>
+  </div>`;
+  $('#pwgo').onclick = async () => { await api('/api/password', {body: {password: $('#pw1').value}}); toast('Password changed'); ME.user.must_change = 0; };
+  if (!admin) return;
+  $('#wgo').onclick = async () => { await api('/api/workspace', {method: 'PATCH', body: {name: $('#wn').value, default_use: $('#wu').value, default_load_mw: +$('#wl').value || null, default_water_afy: +$('#ww').value || null}}); toast('Saved'); ME = await api('/api/me'); $('#wsName').textContent = ME.workspace.name; };
+  $('#kgo').onclick = async () => { const r = await api('/api/keys', {body: {name: $('#kn').value}}); $('#kres').innerHTML = `<p class="small">Your key (shown once): <b class="mono">${esc(r.key)}</b></p>`; };
+  document.querySelectorAll('.rk').forEach(b => b.onclick = async () => { await api(`/api/keys/${b.dataset.id}`, {method: 'DELETE'}); route(); });
+}
+
+boot();
+</script>
+</body>
+</html>

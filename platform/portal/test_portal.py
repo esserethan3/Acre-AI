@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""
+test_portal — the portal end to end on a throwaway database and a two-parcel
+index: login and roles, the natural-language funnel, the Site Intelligence
+payload, the pipeline with its reasons, saved searches and their alerts, the
+memo and its exports, the bearer-key API, the monitor and the outcome model.
+
+    python3 platform/portal/test_portal.py
+
+Skips (exit 0, one line) when the optional stack — fastapi, duckdb, pyarrow —
+is not installed, so the pinned CI suite is not held to it.
+"""
+from __future__ import annotations
+import json, os, sys, tempfile, time
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+try:
+    import duckdb, pyarrow, pyarrow.parquet as pq, fastapi                     # noqa: F401
+    from fastapi.testclient import TestClient
+except ImportError as e:
+    print(f"portal test skipped: {e}")
+    sys.exit(0)
+
+TMP = tempfile.mkdtemp(prefix="acre-portal-")
+os.environ["ACRE_PORTAL_DB"] = os.path.join(TMP, "portal.sqlite")
+os.environ["ACRE_REPORTS"] = os.path.join(TMP, "reports")
+os.environ["ACRE_INDEX"] = os.path.join(TMP, "index")
+os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
+sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
+import readiness as rd                                                        # noqa: E402
+import build_index as bi                                                      # noqa: E402
+
+_fails = 0
+
+
+def check(cond, msg):
+    global _fails
+    print(("  [PASS] " if cond else "  [FAIL] ") + msg)
+    if not cond:
+        _fails += 1
+
+
+def make_index():
+    """Two parcels in a Bell-like county: the DEMO record (a likely GO for a
+    data center) and a floodway-dominated one (a NO-GO)."""
+    fields = bi.field_set()
+    schema = bi.schema_for(fields)
+    conv = {f: (bi._num if bi.kind(f) == "double" else bi._bool if bi.kind(f) == "bool" else bi._str) for f in fields}
+    demo = dict(rd.DEMO, **{"location.lon": -97.45, "location.lat": 31.05, "parcel.county": "Bell"})
+    bad = dict(demo, **{"parcel.floodway_fraction": 0.7, "parcel.sfha_fraction": 0.9, "parcel.gross_acres": 380.0})
+    recs = [("DEMO-1", demo), ("FLOOD-1", bad)]
+    os.makedirs(os.environ["ACRE_INDEX"], exist_ok=True)
+    table = pyarrow.table({"county": pyarrow.array(["Bell"] * 2, pyarrow.string()), "apn": pyarrow.array([a for a, _ in recs], pyarrow.string()),
+                           **{f: pyarrow.array([conv[f](r.get(f)) for _, r in recs], schema.field(f).type) for f in fields}}, schema=schema)
+    pq.write_table(table, os.path.join(os.environ["ACRE_INDEX"], "Bell.parquet"))
+    with open(os.path.join(os.environ["ACRE_INDEX"], ".meta.json"), "w", encoding="utf-8") as fh:
+        json.dump({"counties": {"Bell": {"rows": 2, "bytes": 1, "indexed": "test"}}, "fields": fields}, fh)
+
+
+def main() -> None:
+    make_index()
+    import app as A
+    note = A.bootstrap()
+    check(note and note["admin"] == A.DEMO_EMAIL, "first run bootstraps a demo workspace with an admin and an analyst")
+    c = TestClient(A.app)
+    check(c.get("/api/me").status_code == 401, "no session: /api/me is 401")
+    check(c.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "wrong"}).status_code == 401, "a wrong password is refused")
+    r = c.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "portal-test-pw"})
+    check(r.status_code == 200 and r.json()["user"]["role"] == "admin", "the admin signs in")
+    me = c.get("/api/me").json()
+    check(me["index"]["parcels"] == 2 and me["stages"][0] == "identified" and me["stages"][-1] == "closed", "/api/me carries the index status and the pipeline stages")
+    # the funnel
+    f = c.post("/api/search", json={"text": "Data center 200 to 600 acres, 345 kV within 3 miles, under 5% floodplain, no floodway, 150 MW"}).json()
+    check(f["analysed"] == 2 and f["matched"] == 1 and f["qualified"] == 1 and len(f["tier1"]) == 1, f"funnel: 2 analysed → 1 meets the hard requirements (the floodway parcel is out) → 1 Tier 1 ({f['analysed']}/{f['matched']}/{f['qualified']})")
+    top = f["tier1"][0]
+    check(top["apn"] == "DEMO-1" and top["verdict"] == "LIKELY GO" and top["rank"] == 1, f"the DEMO parcel is Tier 1 rank 1 and LIKELY GO (readiness {top['readiness']})")
+    f2 = c.post("/api/search", json={"text": "200 to 600 acres with 345 kV within 3 miles"}).json()
+    check(f2["profile"]["use"] == "data_center" and f2["profile"]["understood"][0].startswith("use: data center (the workspace default"), "a search without a use takes the workspace default and says so")
+    check(c.post("/api/search", json={"text": ""}).status_code == 400, "an empty search is refused")
+    # the site page
+    s = c.get("/api/site/bell/DEMO-1").json()
+    check(s["readiness"] == top["readiness"] and s["verdict"] == "LIKELY GO", "the Site Intelligence page scores the same as the funnel")
+    check(set(s["sections"]) == {"power", "water", "development", "transportation", "commercial", "land"} and s["sections"]["power"]["facts"], "six sections with fact / estimate / confirm tiers")
+    check(s["analysis"] and "pursue" in s["analysis"][0].lower() and s["diligence"] and s["next_actions"], "AI analysis, outstanding diligence and next actions are written")
+    check(all(k not in json.dumps(s).lower() for k in ("owner_name", "mailing", "legal_desc", "situs")), "no licensed field on the site page")
+    check(s["overview"]["owner_is_entity"] in (True, False, None) and "county" in s, "ownership flags only")
+    s_ind = c.get("/api/site/Bell/DEMO-1?use=industrial").json()
+    check(s_ind["target"]["use"] == "industrial" and s_ind["target"]["load_mw"] == 30, "a site page scored against another use takes that use's target")
+    check(c.get("/api/site/Bell/NOPE").status_code == 404, "an unknown parcel is a 404")
+    s_bad = c.get("/api/site/Bell/FLOOD-1").json()
+    check(s_bad["verdict"] == "LIKELY NO-GO" and s_bad["next_actions"][0].startswith("Do not spend"), "a floodway parcel is a NO-GO and the next action says not to spend")
+    # projects and the pipeline
+    pl = c.get("/api/projects").json()["projects"]
+    check(len(pl) == 1 and pl[0]["criteria_text"], "the demo project exists with its criteria")
+    pid = pl[0]["id"]
+    r = c.post(f"/api/projects/{pid}/sites", json={"sites": [{"county": "Bell", "apn": "DEMO-1", "tier": 1, "how": "search"}, {"county": "Bell", "apn": "FLOOD-1"}, {"county": "Bell", "apn": "NOPE"}]}).json()
+    check(r["added"] == 2 and r["skipped"] == 1, "sites are added at 'identified' and an unknown parcel is skipped")
+    sid = r["ids"][0]
+    check(c.get("/api/site/Bell/DEMO-1").json()["pipeline"][0]["stage"] == "viewed", "opening the site page moves it from identified to viewed")
+    check(c.patch(f"/api/sites/{sid}", json={"stage": "rejected"}).status_code == 400, "rejecting without a reason is refused")
+    r = c.patch(f"/api/sites/{sid}", json={"stage": "loi", "reason": "owner signed at $18,500/ac"}).json()
+    check(r["stage"] == "loi" and r["events"][0]["text"].startswith("viewed → loi"), "a stage change records where it came from, where it went and why")
+    r = c.patch(f"/api/sites/{sid}", json={"note": "TSP meeting 9/12"}).json()
+    check(any(e["kind"] == "note" for e in r["events"]), "a note lands in the site's history")
+    p = c.get(f"/api/projects/{pid}").json()
+    check(len(p["sites"]) == 2 and p["sites"][0]["stage"] == "loi" and p["activity"], "the project page lists the pipeline in stage order with its activity")
+    # saved searches and alerts
+    text = "Data center 200 to 600 acres, 345 kV within 3 miles, no floodway, 150 MW"
+    ss = c.post("/api/searches", json={"text": text, "name": "Bell DC", "project_id": pid, "counts": {"tier1": 0}, "keys": []}).json()
+    run = c.post(f"/api/searches/{ss['id']}/run").json()
+    check(run["new_alerts"] == 1 and len(c.get("/api/alerts").json()["alerts"]) == 1, "a parcel entering Tier 1 becomes an alert")
+    run2 = c.post(f"/api/searches/{ss['id']}/run").json()
+    check(run2["new_alerts"] == 0, "the same Tier 1 again raises nothing")
+    c.post("/api/alerts/read", json={})
+    check(c.get("/api/me").json()["unread_alerts"] == 0, "alerts can be marked read")
+    # the memo and its exports
+    rep = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid, "rank": 1, "top_pct": 50.0, "funnel": {"analysed": 2}}).json()
+    check(rep["url"].startswith("/r/") and rep["seconds"] < 60, f"the memo is generated in {rep['seconds']}s with a share link")
+    html = c.get(rep["url"]).text
+    check("ACQUISITION MEMO" in html and "PURSUE" in html and "16 · Next actions" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
+    check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
+    md = c.get(rep["url"] + ".md").text
+    check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")
+    for fmt, sig in (("csv", b"county,apn"), ("geojson", b"FeatureCollection"), ("kml", b"<kml"), ("xlsx", b"PK")):
+        r = c.post("/api/export", json={"format": fmt, "project_id": pid})
+        check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
+    check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
+    # team, roles, keys
+    ext = c.post("/api/team", json={"email": "eng@example.com", "name": "Outside Engineer", "role": "external"}).json()
+    check(ext.get("temporary_password"), "an invite returns a temporary password once")
+    check(c.post("/api/team", json={"email": "eng@example.com", "role": "viewer"}).status_code == 409, "a second invite to the same address is refused")
+    c2 = TestClient(A.app)
+    check(c2.post("/api/login", json={"email": "eng@example.com", "password": ext["temporary_password"]}).status_code == 200, "the consultant signs in")
+    check(c2.get("/api/projects").json()["projects"] == [] and c2.get(f"/api/projects/{pid}").status_code == 403, "a consultant not on the project sees nothing of it")
+    c.patch(f"/api/projects/{pid}", json={"members": [ext["id"]]})
+    check(c2.get(f"/api/projects/{pid}").status_code == 200 and c2.post("/api/projects", json={"name": "x"}).status_code == 403, "on the project the consultant reads it but cannot create projects")
+    check(c2.patch(f"/api/sites/{sid}", json={"stage": "diligence", "reason": "x"}).status_code == 403 and c2.patch(f"/api/sites/{sid}", json={"note": "read the geotech"}).status_code == 200, "a consultant annotates but does not move the pipeline")
+    key = c.post("/api/keys", json={"name": "ci"}).json()["key"]
+    c3 = TestClient(A.app)
+    v1 = c3.post("/api/v1/search", json={"text": text}, headers={"Authorization": "Bearer " + key}).json()
+    check(v1["qualified"] == 1, "the bearer key runs the funnel")
+    v1r = c3.post("/api/v1/readiness", json={"record": rd.DEMO, "use": "data_center"}, headers={"Authorization": "Bearer " + key}).json()
+    check(v1r["verdict"] == "LIKELY GO", "the bearer key scores a caller's own record")
+    check(c3.get("/api/v1/site/Bell/DEMO-1", headers={"Authorization": "Bearer acre_nope"}).status_code == 401, "a bad key is refused")
+    check(c.patch("/api/workspace", json={"default_use": "industrial", "default_load_mw": 40}).status_code == 200 and c.get("/api/workspace").json()["workspace"]["default_use"] == "industrial", "workspace defaults are editable")
+    check(c.post("/api/password", json={"password": "short"}).status_code == 400, "a short password is refused")
+    # the monitor and the outcome model
+    import monitor as M
+    out = M.once()
+    check(out["search_searches"] >= 1 and out["site_sites"] >= 1, f"the monitor re-runs the saved search and re-scores the live sites ({out})")
+    import outcomes as O
+    rs = O.rows(A._dbcon)
+    check(len(rs) == 1 and rs[0]["outcome"] == 1 and rs[0]["power"] is not None, "the outcome dataset carries the LOI site with its components")
+    m = O.fit(rs)
+    check(not m["uses"] and "not fitted" in m["report"][0], "one outcome fits nothing and says so")
+    print("all portal tests passed" if not _fails else f"{_fails} portal test(s) failed")
+    sys.exit(1 if _fails else 0)
+
+
+if __name__ == "__main__":
+    main()

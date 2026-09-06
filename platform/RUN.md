@@ -221,3 +221,55 @@ underwriting path — provisional scores are triage, never bid-grade.
 
 Connection defaults match `docker-compose` (localhost / postgres / texas_land_gis);
 override with `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD` env vars.
+
+## The customer portal (app.acreai.com)
+
+The private web app a customer signs into, on the statewide index and the
+readiness engine. One process serves the single-page front end, the JSON API
+it calls, the report share links and the bearer-key API:
+
+```bash
+pip install -r requirements-optional.txt        # duckdb, pyarrow, fastapi, uvicorn (osmium is optional)
+python3 platform/bulk/build_index.py --all       # cad_local/index: 12.1M parcels, 222 fields, ~1.8 GB
+python3 platform/portal/app.py --port 8300       # first run prints the demo workspace's sign-in
+python3 platform/portal/app.py --create-workspace "Acme Data Centers" --admin cto@acme.com --admin-name "A. Chen"
+```
+
+What is where:
+
+| Page | What it does |
+|---|---|
+| Home | "What are you trying to find?" — the plain-language criteria, examples, the pipeline and alerts at a glance |
+| AI Search | the funnel: 12.1M parcels analysed → meet the hard requirements → qualified → Tier 1, in about a second (`criteria.py`) |
+| Map | the last search's sites by verdict and any project's pipeline, county outlines, popups into the site page |
+| Site Intelligence | ACRE SCORE, the verdict and reasons, six readiness sections with fact / estimate / confirm tiers, AI analysis, buyer fits, price, the county's gates; Generate Report, Save Site, Compare, Add to Project, Export GIS, Share |
+| Projects | the pipeline board — identified → viewed → contacted → interested → LOI → diligence → rejected / closed — with the reason on the way out, notes, contacts, memos, the project's criteria and activity |
+| Saved Searches | criteria kept with their last counts; Run; Monitor on/off |
+| Sites, Reports, Alerts | every site in the pipeline; every memo with its share link, PDF and markdown; what the monitor found |
+| Data / Exports | index and pass coverage, CSV / GeoJSON / KML / Excel, the API |
+| Team, Settings | invites and roles (admin, analyst, viewer, external consultant), workspace defaults, API keys, password |
+
+The memo (`platform/portal/memo.py`) is generated in under a second from
+the site payload: sixteen sections, the tiers kept visible, `/r/<token>`
+to share, `/r/<token>.pdf` (headless Chromium) and `/r/<token>.md`.
+
+Monitoring and outcomes run beside the app on the same SQLite file:
+
+```bash
+python3 platform/portal/monitor.py --once        # re-run monitored searches, re-score live sites, write alerts
+python3 platform/portal/monitor.py --every 6h    # or a cron line:  0 */6 * * *  cd /path/to/Acre-AI && python3 platform/portal/monitor.py --once >> cad_local/monitor.log 2>&1
+python3 platform/portal/outcomes.py --status     # recorded outcomes by use and result, and why sites died
+python3 platform/portal/outcomes.py --csv outcomes.csv
+python3 platform/portal/outcomes.py --fit        # → cad_local/.outcomes_model.json once 200 outcomes exist
+python3 platform/portal/test_portal.py           # the portal end to end on a throwaway database
+```
+
+Environment: `ACRE_PORTAL_DB` (default `cad_local/portal.sqlite`),
+`ACRE_REPORTS` (default `cad_local/portal_reports`), `ACRE_INDEX` (default
+`cad_local/index`), `ACRE_DEMO_PASSWORD` (the demo workspace's password on
+first run; generated and printed otherwise), `ACRE_SEARCH_LIMIT` (how many
+matched parcels a search reads against the engine; 15,000). Everything the
+portal stores lives under `cad_local/` and is gitignored with the roll.
+Owner names, mailing addresses, situs and legal descriptions are not in the
+index and are never served. The company plan, products and pricing:
+**docs/company-plan.md**; the public page: `platform/site/index.html`.

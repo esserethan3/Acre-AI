@@ -23,6 +23,8 @@ What was checked and left as it is:
 - **Licensed data.** Owner names, mailing addresses, situs and legal descriptions are not in the index the portal reads and are not served; the portal's store, reports and the index live under `cad_local/`, which is gitignored.
 - **PDF.** Headless Chromium prints a file the server wrote; no user path reaches it. `--no-sandbox` is the container trade-off and should be dropped where the host allows the sandbox.
 
-Still to do before a public deployment: HTTPS termination and HSTS at the reverse proxy, a Content-Security-Policy once the inline script moves to a file, an audit log export, and session revocation on password change.
+Done since, on the same day: the page's script and styles moved to files (`static/app.js`, `static/app.css`) and every HTML response carries a Content-Security-Policy — scripts from this origin only, styles inline (the page and the memo set them in markup), MapLibre's basemap and glyph hosts named, `frame-ancestors 'self'`, `object-src 'none'` — verified in headless Chromium with zero violations across sign-in, search, the site page and the map; a password change ends the user's other sessions and an admin reset ends all of them; `ACRE_CHROME_SANDBOX=1` keeps Chromium's sandbox for the PDF where the host allows user namespaces; HTTPS termination and HSTS are in `deploy/Caddyfile`.
+
+Still to do before a public deployment: an audit-log export, and the `claude-security` plugin's own scan once a session with dynamic workflows is available (its pipeline could not run here).
 
 Tooling: `pyrightconfig.json` makes the Python language server resolve the `platform/bulk`, `platform/etl` and `platform/portal` imports; CI runs Pyright over the portal and the engines. The `claude-security` and `security-guidance` plugins from the official marketplace are installed for the next session's review passes.

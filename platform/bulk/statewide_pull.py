@@ -68,11 +68,22 @@ def fetch(url: str, dest: str, tries: int = 3, expect: int | None = None) -> boo
     """
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, context=_ctx(), timeout=900) as r, \
-                    open(dest, "wb") as fh:
-                while chunk := r.read(1 << 20):
-                    fh.write(chunk)
+            # RESUME A TRUNCATED FILE rather than starting over. TxGIO cuts
+            # Harris's 354 MB 2023 file at 345 MB three times in a row; a
+            # Range request for the tail is what finishes it. A server that
+            # answers 200 instead of 206 is starting over anyway, so the file
+            # is rewritten from the top in that case.
+            have = os.path.getsize(dest) if attempt and expect and os.path.exists(dest) else 0
+            headers = {"User-Agent": UA}
+            if 0 < have < (expect or 0):
+                headers["Range"] = f"bytes={have}-"
+                print(f"    resuming from {have:,} bytes")
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, context=_ctx(), timeout=900) as r:
+                mode = "ab" if (have and r.status == 206) else "wb"
+                with open(dest, mode) as fh:
+                    while chunk := r.read(1 << 20):
+                        fh.write(chunk)
             got = os.path.getsize(dest)
             with open(dest, "rb") as fh:
                 magic_ok = fh.read(4)[:2] == b"PK"

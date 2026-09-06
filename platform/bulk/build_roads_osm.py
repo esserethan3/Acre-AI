@@ -5,6 +5,7 @@ layer drivetime_bulk.py routes on:
 
     python3 platform/bulk/build_roads_osm.py --county Llano
     python3 platform/bulk/build_roads_osm.py --all [--workers 2]
+    python3 platform/bulk/build_roads_osm.py --all --pbf data/osm/texas-latest.osm.pbf   # one pass over a state extract
 
     data/osm/roads/<fips>.json.gz     nodes (id -> lon, lat) and edges
                                       (u, v, metres, seconds, one-way) for every
@@ -157,12 +158,96 @@ def build_county(name: str, fips: str, bbox: tuple, out_dir: str = OUT_DIR) -> d
     return {"ways": len(ways), "nodes": len(g["nodes"]), "edges": len(g["edges"])}
 
 
+def build_from_pbf(pbf: str, boxes: dict, out_dir: str = OUT_DIR, only: set | None = None) -> dict:
+    """Every county's graph from one pass over a state extract (geo2day.com's
+    texas.pbf, 800 MB), for when the Overpass mirrors will not answer: each
+    drivable way is spooled to every county whose padded box it touches, then
+    each spool becomes a graph. Needs the osmium wheel (pip install osmium)."""
+    import osmium
+    pad = PAD_KM / 100.0
+    spool_dir = os.path.join(out_dir, "_spool"); os.makedirs(spool_dir, exist_ok=True)
+    todo = {name: (fips, (b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad)) for name, (fips, b) in boxes.items()
+            if (only is None or name in only) and not os.path.exists(os.path.join(out_dir, f"{fips}.json.gz"))}
+    if not todo:
+        return {}
+    spools = {name: gzip.open(os.path.join(spool_dir, f"{fips}.jsonl.gz"), "wt", encoding="utf-8") for name, (fips, _) in todo.items()}
+    # a coarse grid over the county boxes so a way is tested against a few counties, not 254
+    cell = 0.5
+    grid: dict = {}
+    for name, (_, bb) in todo.items():
+        for i in range(int(bb[0] // cell), int(bb[2] // cell) + 1):
+            for j in range(int(bb[1] // cell), int(bb[3] // cell) + 1):
+                grid.setdefault((i, j), []).append(name)
+    counts = {"ways": 0, "drivable": 0}
+
+    class H(osmium.SimpleHandler):
+        def way(self, w):
+            counts["ways"] += 1
+            hw = w.tags.get("highway")
+            if hw not in DRIVABLE or w.tags.get("access") in ("private", "no") or w.tags.get("motor_vehicle") == "no":
+                return
+            pts = []
+            for n in w.nodes:
+                if n.location.valid():
+                    pts.append((n.ref, n.location.lon, n.location.lat))
+            if len(pts) < 2:
+                return
+            counts["drivable"] += 1
+            tags = {k: w.tags.get(k) for k in ("highway", "maxspeed", "oneway", "junction") if k in w.tags}
+            hit = set()
+            for _, lon, lat in pts:
+                for name in grid.get((int(lon // cell), int(lat // cell)), ()):
+                    if name not in hit:
+                        bb = todo[name][1]
+                        if bb[0] <= lon <= bb[2] and bb[1] <= lat <= bb[3]:
+                            hit.add(name)
+            if not hit:
+                return
+            line = json.dumps({"id": w.id, "tags": tags, "nodes": [p[0] for p in pts], "geometry": [{"lon": p[1], "lat": p[2]} for p in pts]}, separators=(",", ":")) + "\n"
+            for name in hit:
+                spools[name].write(line)
+
+    t0 = time.time()
+    H().apply_file(pbf, locations=True, idx="flex_mem")
+    for fh in spools.values():
+        fh.close()
+    print(f"  {counts['ways']:,} ways read, {counts['drivable']:,} drivable, spooled to {len(todo)} counties in {time.time() - t0:.0f}s", flush=True)
+    done = {}
+    for name, (fips, _) in sorted(todo.items()):
+        t1 = time.time(); ways = []
+        sp = os.path.join(spool_dir, f"{fips}.jsonl.gz")
+        with gzip.open(sp, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                ways.append(json.loads(line))
+        g = build_graph(ways)
+        with gzip.open(os.path.join(out_dir, f"{fips}.json.gz"), "wt", encoding="utf-8") as fh:
+            json.dump(g, fh, separators=(",", ":"))
+        os.remove(sp)
+        done[name] = {"ways": len(ways), "nodes": len(g["nodes"]), "edges": len(g["edges"])}
+        print(f"{name:<14} {len(ways):>8,} ways  {len(g['nodes']):>9,} nodes  {len(g['edges']):>9,} edges  {time.time() - t1:.0f}s", flush=True)
+    return done
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--pbf", help="build from a state extract on disk instead of the Overpass mirrors")
     a = ap.parse_args()
     boxes = county_boxes()
+    if a.pbf:
+        if not a.county and not a.all:
+            ap.error("--county NAME or --all")
+        done = build_from_pbf(a.pbf, boxes, only={a.county} if a.county else None)
+        meta = {"source": f"OpenStreetMap state extract {os.path.basename(a.pbf)} (geo2day.com), drivable highway tags, county box padded 15 km",
+                "licence": "ODbL 1.0 — © OpenStreetMap contributors; the sentence carries the attribution",
+                "retrieved": datetime.date.fromtimestamp(os.path.getmtime(a.pbf)).isoformat(), "speeds_mph": MPH, "drivable": list(DRIVABLE),
+                "counties_on_disk": len(glob.glob(os.path.join(OUT_DIR, "48*.json.gz")))}
+        os.makedirs(os.path.dirname(META), exist_ok=True)
+        with open(META, "w", encoding="utf-8") as fh:
+            json.dump(meta, fh, indent=1)
+        print(f"{len(done)} counties built")
+        return
     names = [a.county] if a.county else sorted(boxes)
     if not a.county and not a.all:
         ap.error("--county NAME or --all")

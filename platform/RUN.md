@@ -230,7 +230,8 @@ it calls, the report share links and the bearer-key API:
 
 ```bash
 pip install -r requirements-optional.txt        # duckdb, pyarrow, fastapi, uvicorn (osmium is optional)
-python3 platform/bulk/build_index.py --all       # cad_local/index: 12.1M parcels, 222 fields, ~1.8 GB
+python3 platform/bulk/build_index.py --all       # cad_local/index: 12.1M parcels, 222 fields, ~1.8 GB (35 min on two cores)
+python3 platform/bulk/build_index.py --stale     # after any pass: only the counties whose file is newer than its index entry (post_chain runs it)
 python3 platform/portal/app.py --port 8300       # first run prints the demo workspace's sign-in
 python3 platform/portal/app.py --create-workspace "Acme Data Centers" --admin cto@acme.com --admin-name "A. Chen"
 ```

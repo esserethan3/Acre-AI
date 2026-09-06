@@ -108,6 +108,7 @@ def compress(path: str, level: int = 6) -> tuple[int, int]:
         n = os.path.getsize(path)
         return n, n
     before = os.path.getsize(path)
+    st = os.stat(path)                      # the mtime survives: compression is not a stamp, and the index's --stale reads mtimes
     d = os.path.dirname(os.path.abspath(path))
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".gz.tmp")
     try:
@@ -123,6 +124,10 @@ def compress(path: str, level: int = 6) -> tuple[int, int]:
             os.fsync(raw.fileno())
         os.replace(tmp, path)
         tmp = None
+        try:
+            os.utime(path, (st.st_atime, st.st_mtime))
+        except OSError:
+            pass
     finally:
         if tmp is not None:
             try:

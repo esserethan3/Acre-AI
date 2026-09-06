@@ -8,3 +8,4 @@ pyarrow==25.0.1
 fastapi==0.141.1
 uvicorn==0.52.4
 python-multipart==0.0.32
+httpx2==2.12.0          # starlette's TestClient (platform/portal/test_portal.py)

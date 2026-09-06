@@ -150,10 +150,10 @@ Generated 2026-09-06 from `county_rules.yaml` (spec 0.3.0-alpha, 145 counties) b
 | Henderson County (48213) | 10 | 7 | 3 | 3 |
 | Winkler County (48495) | 6 | 4 | 2 | 2 |
 | Reeves County (48389) | 7 | 5 | 2 | 2 |
-| Irion County (48235) | 6 | 6 | 0 | 0 |
+| Irion County (48235) | 7 | 6 | 1 | 1 |
 | Limestone County (48293) | 6 | 5 | 1 | 1 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 13, VERIFIED 464.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 14, VERIFIED 464.
 
 ## State rules
 
@@ -1635,10 +1635,11 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 13, VERIFIED 464.
 
 ## Irion County (48235)
 
-6 cited nodes — VERIFIED 6
+7 cited nodes — UNVERIFIED 1, VERIFIED 6
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Irion County Water Conservation District | UNVERIFIED | MATERIAL | primary_agency | Named by the TWDB district overlay under nearly every parcel; the district's rul | 2026-09-06 |
 | `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |
 | `platting.last_amended` | 2025-06-24 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |

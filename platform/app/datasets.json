@@ -14,15 +14,15 @@
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 12772
+    "count": 9781
+   },
+   {
+    "reason": "gate:GCD_PERMIT_MORATORIUM",
+    "count": 5745
    },
    {
     "reason": "gate:FLOODPLAIN_DOMINANT",
     "count": 2191
-   },
-   {
-    "reason": "gate:NO_ATTRIBUTE_DATA",
-    "count": 1070
    }
   ],
   "attribution": [],
@@ -101,15 +101,15 @@
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 24166
+    "count": 19413
+   },
+   {
+    "reason": "gate:GCD_PERMIT_MORATORIUM",
+    "count": 17889
    },
    {
     "reason": "gate:FLOODPLAIN_DOMINANT",
     "count": 3243
-   },
-   {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 710
    }
   ],
   "attribution": [],
@@ -130,15 +130,15 @@
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 66491
+    "count": 61221
+   },
+   {
+    "reason": "gate:GCD_PERMIT_MORATORIUM",
+    "count": 8347
    },
    {
     "reason": "gate:FLOODPLAIN_DOMINANT",
     "count": 2576
-   },
-   {
-    "reason": "gate:NO_ATTRIBUTE_DATA",
-    "count": 1143
    }
   ],
   "attribution": [],
@@ -150,24 +150,24 @@
   "strategy": "develop_and_sell_lots",
   "kind": "bulk",
   "label": "Gillespie County \u2014 Subdivide",
-  "count": 500,
-  "score_min": 49.6,
+  "count": 198,
+  "score_min": 49.4,
   "score_max": 71.1,
   "geometry": "Point",
   "provisional": false,
   "note": "Bulk baseline: scored against the verified county ordinance spec.",
   "excluded": [
    {
+    "reason": "gate:GCD_PERMIT_MORATORIUM",
+    "count": 7663
+   },
+   {
     "reason": "yields no conforming lot",
-    "count": 9957
+    "count": 3997
    },
    {
     "reason": "gate:NO_ATTRIBUTE_DATA",
     "count": 274
-   },
-   {
-    "reason": "gate:PUBLICLY_OWNED",
-    "count": 125
    }
   ],
   "attribution": [],
@@ -188,7 +188,7 @@
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 65537
+    "count": 64793
    },
    {
     "reason": "gate:FLOODPLAIN_DOMINANT",
@@ -221,7 +221,7 @@
    },
    {
     "reason": "gate:GCD_PERMIT_MORATORIUM",
-    "count": 21508
+    "count": 64524
    },
    {
     "reason": "gate:FLOODPLAIN_DOMINANT",
@@ -374,15 +374,15 @@
   "excluded": [
    {
     "reason": "yields no conforming lot",
-    "count": 16878
+    "count": 13960
+   },
+   {
+    "reason": "gate:GCD_PERMIT_MORATORIUM",
+    "count": 9050
    },
    {
     "reason": "gate:FLOODPLAIN_DOMINANT",
     "count": 3284
-   },
-   {
-    "reason": "gate:NO_ATTRIBUTE_DATA",
-    "count": 830
    }
   ],
   "attribution": [],
@@ -435,12 +435,12 @@
     "count": 359649
    },
    {
-    "reason": "gate:FLOODPLAIN_DOMINANT",
-    "count": 10737
+    "reason": "gate:GCD_PERMIT_MORATORIUM",
+    "count": 236088
    },
    {
-    "reason": "gate:NO_ATTRIBUTE_DATA",
-    "count": 6067
+    "reason": "gate:FLOODPLAIN_DOMINANT",
+    "count": 10737
    }
   ],
   "attribution": [],

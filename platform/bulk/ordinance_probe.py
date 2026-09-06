@@ -188,7 +188,8 @@ def _deskew(png: str) -> str:
     """
     try:
         r = subprocess.run(["tesseract", png, "stdout", "--psm", "0"],
-                           capture_output=True, timeout=60)   # 0 = detect only
+                           capture_output=True, timeout=60,   # 0 = detect only
+                           env={**os.environ, "OMP_THREAD_LIMIT": "1"})
         m = re.search(r"Rotate: (\d+)", r.stdout.decode("utf-8", "replace"))
         deg = int(m.group(1)) if m else 0
         if deg % 360 == 0:
@@ -273,8 +274,15 @@ def ocr(path: str, dpi: int = 150, max_pages: int = 120) -> str | None:
                 # on the body pages where both finish. Eight of the first ten
                 # pages were being recorded as "OCR timed out" because of a
                 # flag, not because of the scan.
+                # OMP_THREAD_LIMIT=1: tesseract's OpenMP threads fight each
+                # other on a loaded box — Shackelford's 65 stencil pages ran
+                # past 600 SECONDS a page with the default threading and read
+                # in under two seconds each with one thread. Not a tuning
+                # nicety: it is the difference between a scan being readable
+                # here and not.
                 r = subprocess.run(["tesseract", png, "stdout", "--psm", "3"],
-                                   capture_output=True, timeout=60)
+                                   capture_output=True, timeout=60,
+                                   env={**os.environ, "OMP_THREAD_LIMIT": "1"})
                 out.append(r.stdout.decode("utf-8", "replace"))
             except subprocess.TimeoutExpired:
                 # In practice the pages that blow up are the ones whose

@@ -25365,6 +25365,259 @@ counties:
   - Reeves is a state-floor county by TCEQ's own evaluation of its program — one acre on a well, half an acre on
     public water, tracts of ten acres and above exempt from OSSF permitting — and its groundwater district exempts
     the domestic well outright. Only unpublished subdivision regulations could still move the figures.
+- fips: '48235'
+  name: Irion
+  trerc_region: 11
+  primary_aquifers:
+  - Edwards-Trinity (Plateau)
+  etj_cities:
+  - Mertzon
+  groundwater_districts:
+  - Irion County WCD
+  special_district_overlays: []
+  platting:
+    regulations_url: https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF
+    document_title: Subdivision and Manufactured Home Rental Community Regulations for Irion County, Texas (Order R25-001,
+      effective 2025-06-24)
+    authority_statute: Tex. Loc. Gov't Code ch. 232, 232.0032, 232.101-232.107; Tex. Health & Safety Code ch. 366; 30 TAC
+      ch. 285, 285.4; 30 TAC 230; Tex. Water Code 16.350
+    last_amended:
+      value: '2025-06-24'
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF
+        as_of: '2026-09-06'
+        note: '"ORDERED, APPROVED, AND ADOPTED on the 24th day of June, 2025" (Order No. R25-001), approving the Regulations
+          "dated and effective June 24, 2025" as Exhibit 1, with a fee schedule and civil and criminal enforcement. Served
+          by the county''s CivicPlus DocumentCenter (View/308) as ''Subdivision Regulations 2025'' — a 39 MB, 104-page landscape
+          scan with no text layer, rasterised and OCR''d page by page. Archived: sources/irion/subdivision-and-mhrc-regulations-2025-06-24-scan.pdf,
+          sha256 fd0a16763622c64ee847da43cbf84baa111bc04878f982343552360964da6f25, with the OCR text beside it.'
+    groundwater_cert_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF
+        as_of: '2026-09-06'
+        note: Section (M) Certification of Groundwater Availability restates LGC 232.0032 with the pre- and post-2024-01-01
+          forms, requiring an engineer's or geoscientist's certification under 30 TAC 230.1-230.11 where groundwater is the
+          supply; Exhibit G carries TCEQ form 20982 (1/23/2025).
+    additional_requirements:
+    - Minimum lot frontage of 100 feet on county or other public roads (frontage on curves by chord), adopted under LGC 232.101,
+      232.103 and 232.107 — a width rule, not an area rule.
+    - 'OSSF: the plat''s means-and-methods description must meet "Chapter 285.4 of the OSSF rules ... and if applicable, the
+      Irion County local OSSF order", with approval by the State OSSF permitting officer or the County OSSF permitting officer
+      attached — the county holds no TCEQ authorized-agent designation (OARS: Region 8 - San Angelo), so the State officer
+      is the one that applies.'
+    - Firearms may not be discharged, and bows may not be used to hunt, on subdivision lots of 10 acres or smaller in the
+      unincorporated county (LGC 235); a Class B misdemeanor.
+    - Manufactured home rental communities are regulated in the same order (LGC 232.007); the application form asks the developer
+      to state the minimum and maximum lot size in acres, which is disclosure, not a floor.
+    - Standard ten-acre platting exemption and the LGC 232.0015 exemptions restated.
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF
+      as_of: '2026-09-06'
+      note: 'Retrieved 2026-09-06 (the site search returned nothing for ''subdivision'' on 2026-09-02; the DocumentCenter
+        listing links it) and read in full from OCR (104 pages, 218,633 characters, no page timed out). The OCR text was swept
+        for ''minimum lot'', ''lot size'', ''lot area'', ''square feet'', ''net'', ''usable'', every ''acre'' and every ''285'':
+        the lot-size question is answered by omission. Every acreage figure in the text is the firearms rule (10 acres), the
+        application form''s blanks, or acre-feet of water demand.'
+  lot_size_rules:
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF
+        as_of: '2026-09-06'
+        note: 'The 2025 regulations set no lot-area minimum of their own; OSSF lots are sent to 30 TAC 285.4 by name, and
+          Irion County holds no OSSF authorized-agent designation (TCEQ OARS register: REGION 08 - SAN ANGELO, no agent),
+          so TCEQ regional staff permit directly and 285.4(a)(1)(B)''s one acre on a private well is the binding figure with
+          no county order that could raise it — the Tyler and Shackelford shape. Gross: the regulations ask for lot sizes
+          in acres on the plat and net nothing against them. OPEN ON THE DISTRICT SIDE: Irion County Water Conservation District
+          covers 2,943 of the county''s 2,954 parcels and its rules are unread; a district tract-size condition on an exempt
+          well (the Headwaters GCD shape in Kerr) would raise this row for new subdivisions, and the district''s rules are
+          the one document that could.'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 0.5
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: primary_ordinance
+        source_url: https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF
+        as_of: '2026-09-06'
+        note: 'Same reading: 285.4(a)(1)(A)''s half acre on a public water supply, applied by TCEQ Region 8. The regulations''
+          public-water clauses are about service and certification (30 TAC 230 availability where groundwater supplies a system,
+          a utility''s commitment letter), not area.'
+  ossf_order:
+    passed: false
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: https://www.tceq.texas.gov/permitting/ossf
+      as_of: '2026-09-06'
+      note: 'Irion County is not a TCEQ OSSF authorized agent (OARS register: Region 8, no agent; the research queue prints
+        ''30 TAC only''). The 2025 regulations say ''if applicable, the Irion County local OSSF order'' — boilerplate the
+        county has no order to fill; if the county applies for agent status, this entry changes.'
+  gates: []
+  completeness:
+    pct_verified: 80
+    blocking_unverified: []
+    material_unverified:
+    - Irion County WCD district rules (tract-size condition on exempt wells) — unread
+    - Whether the Commissioners Court has amended the 2025-06-24 text since
+    overlays_resolved:
+    - Edwards-Trinity (Plateau) aquifer under 2,384 of 2,954 parcels; Irion County WCD under nearly all of them; no PGMA
+    ready_to_score: true
+    verified_on: '2026-09-06'
+  underwriting_flags:
+  - Irion is a state-floor county by its own 2025 document — one acre on a well, half an acre on public water — with a 100-foot
+    frontage rule and a firearms restriction on lots of ten acres or less as the county's additions; the district's rules
+    are the open question.
+  - 'No lot-area figure moves with the roll: the county had no value leads in the ledger (0), so the encoding closes a blocked
+    entry rather than a scored one.'
+- fips: '48293'
+  name: Limestone
+  trerc_region: 7
+  primary_aquifers:
+  - Carrizo-Wilcox
+  - Trinity
+  etj_cities:
+  - Mexia
+  - Groesbeck
+  - Kosse
+  groundwater_districts: []
+  special_district_overlays: []
+  platting:
+    regulations_url: https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf
+    document_title: Order of the Limestone County Commissioners Court Establishing Subdivision Regulations and Plat Requirements
+      (adopted 2010, revised 12/27/10)
+    authority_statute: Tex. Loc. Gov't Code ch. 232; Tex. Water Code 16.350; Tex. Health & Safety Code ch. 366; 30 TAC ch.
+      285, 285.4(c), 285.30; 30 TAC 230
+    last_amended:
+      value: '2010-12-27'
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_ordinance
+        source_url: https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf
+        as_of: '2026-09-06'
+        note: 'Cover: ''REVISED 12/27/10''; the adoption clause reads ''On this __ day of ____, 2010, the Commissioners Court
+          of Limestone County, Texas, after a public hearing thereon, adopted this Order'' with the day and month handwritten
+          and illegible in the scan, and 1.3''s effective date likewise; the repealer names an earlier order. Served by the
+          county site (ezTask, /upload/page/5608/, linked from the home page beside ''Septic Permits and Instructions'' —
+          neither link existed when the site was walked 2026-09-02). 70-page scan of stencil masks, each page upside down;
+          OCR''d with orientation detection. Archived: sources/limestone/subdivision-regulations-and-plat-requirements-2010-rev-2010-12-27-scan.pdf,
+          sha256 c832abeeb93c90a2d0c9c55245e0795deca74b99f0aa88b9df68e82656bc25a1, with the OCR text beside it.'
+    groundwater_cert_required:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: null
+        as_of: '2026-09-06'
+        note: SB 2440 / LGC 232.0032 applies statewide; the 2010 order predates it and requires a 30 TAC 230 groundwater availability
+          study where groundwater supplies the subdivision.
+    additional_requirements:
+    - 'Scope (1.1): the order ''applies only to a subdivision which creates two or more parts of five acres or less intended
+      for residential purposes'' — the Model Subdivision Rules trigger under Water Code 16.350; lots of five acres or less
+      are presumed residential unless the plat and every deed restrict them.'
+    - Standard ten-acre platting exemption (no plat where every lot is more than 10 acres and no road or public part is laid
+      out).
+    - 'OSSF: the final engineering report carries ''planning materials required by 30 TAC § 285.4(c), including the site evaluation
+      described by 30 TAC § 285.30 and all other information required by the county''s OSSF order''; the commission or its
+      authorized agent reviews and inspects.'
+    - Roads not built as part of a subdivision, or serving one where every lot is five acres or larger, may be gravel to county
+      requirements (4.3-4.4); cul-de-sac radius 60 feet.
+    - Utility service agreements with a retail public utility for water and for wastewater are exhibits to the order.
+    provenance:
+      status: VERIFIED
+      severity: BLOCKING
+      source_type: primary_ordinance
+      source_url: https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf
+      as_of: '2026-09-06'
+      note: 'Retrieved 2026-09-06 and read in full from OCR (138 images, 134,568 characters). Swept for ''minimum lot'', ''lot
+        size'', ''lot area'', ''square feet'', ''net'', every ''acre'': the only acreage figures are the five-acre scope,
+        the ten-acre exemption and the five-acre gravel-road allowance. The lot-size question is answered by omission — and,
+        because Limestone holds its own TCEQ-approved OSSF order that the regulations defer to, it is answered as the statute
+        with the order open.'
+  lot_size_rules:
+  - water_source: individual_well
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 1.0
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y
+        as_of: '2026-09-06'
+        note: 'The 2010 order sets no lot-area minimum and sends OSSF lots to 30 TAC 285.4(c) planning materials ''and all
+          other information required by the county''s OSSF order'', so 30 TAC 285.4(a)(1)(B)''s one acre on a private well
+          is the countywide figure. Limestone County is a TCEQ authorized agent under its own order (the register''s ''own
+          order''), and that order is unread — the Colorado and Henderson shape: verified as the statute, open as to whether
+          the county raises it. No groundwater district covers the county''s interior (Mid-East Texas, Southern Trinity and
+          Brazos Valley GCDs touch 26 parcels at the edges).'
+  - water_source: public_water_ccn
+    sewer_source: ossf_septic
+    measured_on: gross
+    min_lot_acres:
+      value: 0.5
+      unit: acres
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y
+        as_of: '2026-09-06'
+        note: 'Same reading: 285.4(a)(1)(A)''s half acre on public water unless the unread county OSSF order raises it.'
+  ossf_order:
+    passed: null
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: null
+      as_of: '2026-09-06'
+      note: Limestone County's TCEQ-approved OSSF order (the register's 'own order') is not on the county site; the new 'Septic
+        Permits and Instructions' link beside the regulations is a permit sheet, not the order. Requested through the ordinance
+        records letter; the Floodplain Administrator named on the site is the likeliest office to hold it.
+  gates: []
+  completeness:
+    pct_verified: 70
+    blocking_unverified: []
+    material_unverified:
+    - Limestone County OSSF order (authorized agent; could raise both countywide rows)
+    - The handwritten adoption day and month on the 2010 order and whether the Commissioners Court has amended it since
+    overlays_resolved:
+    - Carrizo-Wilcox under 6,822 and Trinity under 1,062 of 20,186 parcels; Central Texas Trinity PGMA touches 6 parcels;
+      no district over the interior
+    ready_to_score: true
+    verified_on: '2026-09-06'
+  underwriting_flags:
+  - Limestone reads as a state-floor county from its own 2010 order — one acre on a well, half an acre on public water — with
+    the county's OSSF order the one document that could raise it; 347 value leads sat behind this ledger entry.
+  - The order reaches only subdivisions creating lots of five acres or less for residential use, so a ranchette plat of six-acre
+    lots is outside it altogether (the state ten-acre exemption still needs no road laid out).
 
 research_backlog:
   # 2026-08-26 document pass: former priorities 1-3 CLOSED (Williamson GCD — none,

@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-09-05 from `county_rules.yaml` (spec 0.3.0-alpha, 143 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-09-06 from `county_rules.yaml` (spec 0.3.0-alpha, 145 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -150,8 +150,10 @@ Generated 2026-09-05 from `county_rules.yaml` (spec 0.3.0-alpha, 143 counties) b
 | Henderson County (48213) | 10 | 7 | 3 | 3 |
 | Winkler County (48495) | 6 | 4 | 2 | 2 |
 | Reeves County (48389) | 7 | 5 | 2 | 2 |
+| Irion County (48235) | 6 | 6 | 0 | 0 |
+| Limestone County (48293) | 6 | 5 | 1 | 1 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 12, VERIFIED 453.
+Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 13, VERIFIED 464.
 
 ## State rules
 
@@ -1630,3 +1632,29 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 12, VERIFIED 453.
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External) | 2026-09-04 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External) | 2026-09-04 |
 | `ossf_order` |  | VERIFIED | MATERIAL | primary_agency | [https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXT…](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External) | 2026-09-04 |
+
+## Irion County (48235)
+
+6 cited nodes — VERIFIED 6
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |
+| `platting.last_amended` | 2025-06-24 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivisi…](https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF) | 2026-09-06 |
+| `ossf_order` |  | VERIFIED | MATERIAL | primary_agency | [https://www.tceq.texas.gov/permitting/ossf](https://www.tceq.texas.gov/permitting/ossf) | 2026-09-06 |
+
+## Limestone County (48293)
+
+6 cited nodes — UNVERIFIED 1, VERIFIED 5
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.limestone.tx.us/upload/page/5608/Subdivision%…](https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf) | 2026-09-06 |
+| `platting.last_amended` | 2010-12-27 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.limestone.tx.us/upload/page/5608/Subdivision%…](https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf) | 2026-09-06 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 / LGC 232.0032 applies statewide; the 2010 order predates it and require | 2026-09-06 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | statute | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-06 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | statute | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-06 |
+| `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | Limestone County's TCEQ-approved OSSF order (the register's 'own order') is not | 2026-09-06 |

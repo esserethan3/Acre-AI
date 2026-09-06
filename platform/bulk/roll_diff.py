@@ -143,6 +143,19 @@ def older_roll(county: str, vintage: int, keep: bool = False) -> tuple[dict, str
             raise SystemExit(f"{county}: the {vintage} file would not download")
         try:
             convert(county, zp, dest)
+        except Exception as e:                                  # noqa: BLE001 — a corrupt shapefile at the source
+            # Harris's 2024 file is truncated inside the zip (a record the
+            # reader cannot unpack); the vintage before it reads, and a diff
+            # against it is worth more than no diff, so one step back is
+            # tried before giving up. The row says which vintage it compared.
+            if os.path.exists(dest):
+                os.remove(dest)
+            if vintage - 1 >= 2019:
+                print(f"  {county}: the {vintage} file will not convert ({type(e).__name__}: {str(e)[:80]}) — comparing with {vintage - 1}", flush=True)
+                if os.path.exists(zp):
+                    os.remove(zp)
+                return older_roll(county, vintage - 1, keep)
+            raise SystemExit(f"{county}: the {vintage} file will not convert ({type(e).__name__})")
         finally:
             if os.path.exists(zp):
                 os.remove(zp)

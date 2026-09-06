@@ -32,7 +32,11 @@ LABEL = {"highway": "state highway / interstate / freeway exit distance", "roads
          "landcover": "NLCD 2021 class mix", "flood": "FEMA SFHA share",
          "floodzones": "NFHL floodway and 0.2% shares, NFIP claims, disasters",
          "slope": "3DEP elevation, slope, relief", "fuels": "LANDFIRE fuel model, burnable share",
-         "activity": "platted lots within a mile, tenure-guarded sales", "growth": "county growth, tract jobs, permits per 1k"}
+         "activity": "platted lots within a mile, tenure-guarded sales", "growth": "county growth, tract jobs, permits per 1k",
+         "fiber": "FCC 477 fiber block: provider, speeds, distance to the nearest served block",
+         "energy": "ERCOT queue for the county; nearest EIA-860 plant, operating and proposed",
+         "drivetime": "minutes by road to the freeway exit, hospital and town (OSM graph)",
+         "roll": "new on the roll, changed hands, new accounts and turnover within a mile since the earlier StratMap vintage"}
 
 
 def block() -> str:

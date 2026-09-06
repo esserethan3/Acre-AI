@@ -1,0 +1,7 @@
+{
+  "extraPaths": ["platform/bulk", "platform/etl", "platform/portal", "."],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "warning",
+  "exclude": ["cad_local", "data", "sources", "contacts", "**/__pycache__", "node_modules"]
+}

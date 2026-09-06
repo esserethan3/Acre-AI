@@ -434,7 +434,8 @@ def development_readiness(rec: dict, target: dict) -> dict:
         s -= 4.0
         c["facts"].append(f"EPA nonattainment area: {na} — air permitting is stricter (offsets for major sources)")
     fg = rec.get("parcel.fuel_group")
-    if fg and fg not in ("non-burnable",) and _num(rec.get("parcel.fuel_high_pct")) and _num(rec.get("parcel.fuel_high_pct")) >= 25:
+    fhp = _num(rec.get("parcel.fuel_high_pct"))
+    if fg and fg not in ("non-burnable",) and fhp is not None and fhp >= 25:
         c["facts"].append(f"{fg} fuels on a quarter or more of the window (LANDFIRE) — wildfire exposure")
     c["confirm"].append("a survey for easements, a title commitment, a Phase I ESA and a wetland delineation — none is a public layer")
     c["score"] = clamp(s) if measured else None
@@ -645,9 +646,8 @@ def readiness(rec: dict, target: dict | str | None = None) -> dict:
     wsum = sum(w[k] for k in live)
     overall = round(sum(comps[k]["score"] * w[k] for k in live) / wsum, 1) if wsum else None
     coverage = round(sum(w[k] * comps[k]["coverage"] for k in comps), 2)
-    comps["_overall"] = overall; comps["_coverage"] = coverage
-    v, reasons = verdict(comps, use)
-    del comps["_overall"]; del comps["_coverage"]
+    scored: dict = dict(comps); scored["_overall"] = overall; scored["_coverage"] = coverage
+    v, reasons = verdict(scored, use)
     facts = [f for c in comps.values() for f in c["facts"]]
     estimates = [f for c in comps.values() for f in c["estimates"]]
     confirm = [f for c in comps.values() for f in c["confirm"]]
@@ -707,9 +707,9 @@ def main() -> None:
     if a.county and a.apn:
         import cadio
         rec = next((r for k, r in cadio.iter_records(os.path.join(ROOT, "cad_local", f"{a.county}.json")) if k == a.apn), None)
-        if rec is None:
+        if not isinstance(rec, dict):
             raise SystemExit(f"{a.county} {a.apn}: not on the roll")
-    r = readiness(rec, target)
+    r = readiness(dict(rec), target)
     print(json.dumps(r, indent=1) if a.json else readiness_text(r))
 
 

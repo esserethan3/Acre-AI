@@ -68,7 +68,10 @@ def write_csv(rs: list[dict], path: str) -> None:
 
 def _design(rs: list[dict]):
     import numpy as np
-    X = np.array([[1.0] + [((r.get(k) if r.get(k) is not None else 50.0) / 100.0) for k in FEATURES] for r in rs])
+    def feat(r: dict, k: str) -> float:
+        v = r.get(k)
+        return (50.0 if v is None else float(v)) / 100.0
+    X = np.array([[1.0] + [feat(r, k) for k in FEATURES] for r in rs])
     y = np.array([r["outcome"] for r in rs], dtype=float)
     return X, y
 

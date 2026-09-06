@@ -164,10 +164,13 @@ async function boot() {
   try { ME = await api('/api/me', {quiet: true}); } catch (e) { showLogin(); return; }
   $('#login').hidden = true; $('#shell').hidden = false;
   $('#wsName').textContent = ME.workspace.name; $('#whoami').textContent = `${ME.user.name || ME.user.email} · ${ME.user.role}`;
+  const ext = ME.user.role === 'external';                       // a consultant sees their projects, not the workspace's search, team or keys
+  document.querySelectorAll('#rail a[data-nav]').forEach(a => { if (['search', 'team', 'map', 'data'].includes(a.dataset.nav)) a.hidden = ext; });
+  $('#topSearch').hidden = ext;
   $('#indexLine').textContent = `${fmt(ME.index.parcels)} parcels · ${ME.index.counties} counties`;
   badge(ME.unread_alerts);
   if (ME.user.must_change) { location.hash = '#/settings'; toast('Set a password of your own before you go on', 5000); }
-  else if (!location.hash || location.hash === '#/') location.hash = '#/home';
+  else if (!location.hash || location.hash === '#/' || (ext && location.hash === '#/home')) location.hash = ext ? '#/projects' : '#/home';
   route();
 }
 function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n || ''; }

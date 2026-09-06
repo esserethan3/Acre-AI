@@ -87,7 +87,7 @@ def main() -> None:
             print(f"{s['ws']:<20} {s['name'][:44]:<44} last {time.strftime('%Y-%m-%d %H:%M', time.localtime(s['last_run'])) if s['last_run'] else 'never':<17} {c.get('qualified', '—'):>6} qualified {c.get('tier1', '—'):>3} Tier 1")
         live = A.q1("select count(*) as n from sites where stage in (%s)" % ",".join("'%s'" % x for x in LIVE))
         last = A.q1("select at, text from activity where workspace_id=0 and text like 'monitor:%' order by at desc limit 1")
-        print(f"{live['n']} live sites watched; last pass: {last['text'][9:] if last else 'never'}")
+        print(f"{live['n'] if live else 0} live sites watched; last pass: {last['text'][9:] if last else 'never'}")
         return
     if not a.once and not a.every:
         ap.error("--once, --every INTERVAL or --status")

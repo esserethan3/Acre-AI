@@ -52,11 +52,11 @@ Intake ledger, 2026-09-06 — counties of 253 on disk (`python3 platform/bulk/pl
 | pass | stamps | ok | failed | to run | |
 |---|---|---:|---:|---:|---|
 | `highway` | state highway / interstate / freeway exit distance | 253 | 0 | 0 |  |
-| `roads` | nearest mapped public road | 252 | 1 | 0 | failed: Dallas |
+| `roads` | nearest mapped public road | 253 | 0 | 0 |  |
 | `traffic` | TxDOT count station | 253 | 0 | 0 |  |
 | `city` | city limits / ETJ, nearest 50k+ city | 253 | 0 | 0 |  |
-| `fiber` | fiber | 253 | 0 | 0 |  |
-| `designations` | Opportunity Zone, nonattainment, electric utility | 249 | 1 | 3 | failed: Bexar |
+| `fiber` | FCC 477 fiber block: provider, speeds, distance to the nearest served block | 253 | 0 | 0 |  |
+| `designations` | Opportunity Zone, nonattainment, electric utility | 253 | 0 | 0 |  |
 | `wetlands` | NWI nearest vegetated wetland | 253 | 0 | 0 |  |
 | `landcover` | NLCD 2021 class mix | 253 | 0 | 0 |  |
 | `slope` | 3DEP elevation, slope, relief | 253 | 0 | 0 |  |
@@ -68,18 +68,18 @@ Intake ledger, 2026-09-06 — counties of 253 on disk (`python3 platform/bulk/pl
 | `activity` | platted lots within a mile, tenure-guarded sales | 253 | 0 | 0 |  |
 | `facilities` | rail, airport, military | 253 | 0 | 0 |  |
 | `services` | hospital, fire station, school, cemetery, dam, wind, solar, quakes, freight terminals | 253 | 0 | 0 |  |
-| `drivetime` | drivetime | 251 | 0 | 2 |  |
+| `drivetime` | minutes by road to the freeway exit, hospital and town (OSM graph) | 253 | 0 | 0 |  |
 | `environment` | TCEQ registries | 253 | 0 | 0 |  |
 | `wells` | TWDB drillers' reports | 253 | 0 | 0 |  |
 | `grid` | transmission and substations | 253 | 0 | 0 |  |
-| `energy` | energy | 253 | 0 | 0 |  |
-| `soil` | SSURGO map unit, septic, slope, dwellings | 251 | 2 | 0 | failed: Bexar, Dallas |
-| `geology` | Geologic Atlas formation, lithology, faults | 250 | 0 | 3 |  |
-| `pipelines` | RRC pipelines, gas line, disposal wells | 250 | 0 | 3 |  |
+| `energy` | ERCOT queue for the county; nearest EIA-860 plant, operating and proposed | 253 | 0 | 0 |  |
+| `soil` | SSURGO map unit, septic, slope, dwellings | 253 | 0 | 0 |  |
+| `geology` | Geologic Atlas formation, lithology, faults | 253 | 0 | 0 |  |
+| `pipelines` | RRC pipelines, gas line, disposal wells | 253 | 0 | 0 |  |
 | `streams` | NHD nearest reach, perennial water, pond or lake | 253 | 0 | 0 |  |
 | `flood` | FEMA SFHA share | 253 | 0 | 0 |  |
 | `floodzones` | NFHL floodway and 0.2% shares, NFIP claims, disasters | 253 | 0 | 0 |  |
-| `roll` | roll | 253 | 0 | 0 |  |
+| `roll` | new on the roll, changed hands, new accounts and turnover within a mile since the earlier StratMap vintage | 253 | 0 | 0 |  |
 <!-- coverage:end -->
 
 ## 2. The eighteen categories
@@ -144,6 +144,8 @@ All twenty-two passes (the six above plus the nearest public road, the nearest s
 **Priority counties (2026-09-03).** `platform/bulk/priority_counties.py` ranks the counties by people added 2020 → 2024 (Census PEP) and writes `docs/priority-counties.md`: for the top twenty with a parcel file, every intake pass's ledger status. Harris, Collin, Denton, Fort Bend, Montgomery, Tarrant, Bexar, Williamson, Travis and Kaufman lead; ground-truth verification — a parcel walked, a gate read against the county order, a comp pulled — starts there, not alphabetically.
 
 **Product evidence on the statewide exports (2026-09-03).** The two tests the audit added were run over every export on disk once the chain finished, and `platform/etl/product_evidence.py` writes the result to `docs/product-evidence.md` (rerun it after every `post_chain`). Industrial ranking: 252 counties, 75,591 ranked sites; with each of the six weights moved ±20% the median county's worst Spearman against its baseline ranking is 0.966, the worst anywhere 0.863 (Leon), and in the median county 93% of sites never change class — re-run on 2026-09-05 after all 253 priority counties were re-exported at 10 m terrain, the ranking's stability moved by a point and the fragile list by two counties, which is the resolution changing the tails of the slope distribution without reordering the sites. Ten counties fall under 0.90 — Leon, Collin, San Jacinto, Waller, Hidalgo, Dallas, Wharton, Zavala, Delta, Fayette; in those the order near the top of the list is partly a weight choice, and the page names them so a reader weighs the top ten there by hand. Value-lead discounts: 170 counties have ten or more targets (84 have fewer and get no inference), 82,236 targets; median Moran's I of the value ratio 0.133, 76% of counties clustered under both k-nearest weightings at p < 0.05 and only 2% under one weighting alone, 3,507 targets in deep-discount clusters statewide. A quarter of counties show no structure under either weighting (Anderson, Bailey, Blanco, Burleson, Fayette, Goliad, Hamilton…); there a deep discount is a parcel fact rather than an assessment neighbourhood, and the digest's cluster column is blank for them by design.
+
+**Product evidence after the recovery run (2026-09-06).** The two tests re-run on the exports the post-chain wrote after the recovery chain, the drive-time pass and the roll retries. Weight sensitivity (`industrial_sensitivity.py`, every one of the 252 industrial exports, each weight ±20%): the median county keeps 92.7% of its 300 sites in the same class across all twelve perturbations (tenth percentile 71.0%, worst 41.7%), the worst rank correlation is 0.965 at the median and 0.847 at the minimum, and the largest class change is 3.7% at the median and 32.0% at the worst; 144 exports read "a result" and 108 "fragile", where fragile is the test's own strict rule on the top set and not a low correlation — a county whose worst Spearman is 0.96 can carry it. Cluster statistics on the value-lead discounts (`lead_clusters.py`, k-nearest-neighbour weights, 999 permutations, FDR at q=0.05): Moran's I is 0.10 (Travis) to 0.36 (Montgomery), every one significant (p 0.001), and Gi* names 197 targets in deep-discount clusters in Montgomery, 53 in Fort Bend, 42 in Denton, 8 in Williamson, 3 in Hays and none in Travis — a deep-discount cluster is an assessment practice, not that many separate bargains, and the digest says so.
 
 **Ten-metre terrain in the priority counties (2026-09-03).** The slope pass reads 3DEP at 30 m statewide; all 253 counties of the priority table were re-read at 10 m (2026-09-03 to 2026-09-05, thirteen batches, paired two at a time from the seventh onward) — with tiled requests and an adaptive fallback when the gateway refuses a size, and `docs/terrain-resolution.md` sets the two runs side by side over 12.1 million parcels. The medians barely move (Harris 0.4% → 1.1%, Travis 3.3% → 3.8%) but the tails nearly double: parcels over an 8% grade go from 391,144 to 689,866 across them and parcels over 15% from 77,952 to 147,049 because a 30 m cell averages a small lot's bank or cut with its neighbours' flat ground. Every parcel there carries `parcel.dem_res_m = 10` and the terrain row, the buildable ladder's confidence note and the vet name the resolution they read. The 30 m figure remains the statewide screen; where a lead's grade matters, the 10 m counties are the ones whose number can be quoted without the "coarse" caveat.
 

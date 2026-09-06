@@ -25373,7 +25373,20 @@ counties:
   etj_cities:
   - Mertzon
   groundwater_districts:
-  - Irion County WCD
+  - district_name: Irion County Water Conservation District
+    district_type: gcd_ch36
+    coverage: countywide (2,943 of 2,954 parcels by the district overlay; Lipan-Kickapoo WCD touches 4)
+    live_feed:
+      url: null
+      parser_id: null
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: primary_agency
+      source_url: null
+      as_of: '2026-09-06'
+      note: Named by the TWDB district overlay under nearly every parcel; the district's rules are unread, and a tract-size
+        condition on an exempt well (the Headwaters GCD shape in Kerr) is the one thing that would raise the well row.
   special_district_overlays: []
   platting:
     regulations_url: https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF

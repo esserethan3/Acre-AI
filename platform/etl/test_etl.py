@@ -4094,6 +4094,31 @@ import importlib as _il, sys as _sys2
 _bgu = _il.import_module("build_grid_upgrades")
 check(_bgu.norm("W A Parish Switching Station") == "WAPARISH" and _bgu.norm("Rio Medina_x000D_") == "RIOMEDINA" and _bgu.norm("5380") == "5380", "terminal names normalise to the substation key")
 
+# ---- highway: the inventory pull pages by OBJECTID, never by resultOffset
+_hb = __import__("highway_bulk")
+_calls = []
+def _fake_get(params, timeout=90):
+    _calls.append(dict(params))
+    last = int(params["where"].rsplit(">", 1)[1])
+    ids = [i for i in range(1, 4501) if i > last][:params["resultRecordCount"]]
+    return {"features": [{"attributes": {"OBJECTID": i, "HSYS": "IH", "HWY": "IH0045"}, "geometry": {"paths": [[[0, 0], [1, 1]]]}} for i in ids]}
+_orig_get, _hb._get = _hb._get, _fake_get
+try:
+    _segs = _hb.pull((-96.0, 30.0, -95.0, 31.0))
+finally:
+    _hb._get = _orig_get
+check(len(_segs) == 4500 and len(_calls) == 3 and all("resultOffset" not in c for c in _calls) and _calls[1]["where"].endswith("OBJECTID > 2000") and _calls[2]["where"].endswith("OBJECTID > 4000"),
+      "the roadway pull walks 4,500 segments in three keyset pages by OBJECTID and never asks for a resultOffset")
+_hb._get = lambda params, timeout=90: {"error": {"code": 400, "message": "Cannot perform query. Invalid query parameters."}}
+try:
+    _hb.pull((-96.0, 30.0, -95.0, 31.0)); _aborted = False
+except SystemExit as e:
+    _aborted = "Invalid query parameters" in str(e)
+finally:
+    _hb._get = _orig_get
+check(_aborted, "a service error aborts the county with the service's own message rather than measuring against half a network")
+
+
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

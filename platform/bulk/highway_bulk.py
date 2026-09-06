@@ -65,30 +65,40 @@ def _get(params: dict, timeout: int = 90) -> dict | None:
 
 
 def pull(bbox: tuple, classes: tuple = HIGHWAY) -> list:
-    """[(HSYS, HWY, path), ...] for every segment of `classes` touching the box."""
+    """[(HSYS, HWY, path), ...] for every segment of `classes` touching the box.
+
+    Pages by OBJECTID (WHERE OBJECTID > last, ordered, one page at a time)
+    rather than by resultOffset: the inventory service answers the second
+    offset page of a large box with "Cannot perform query. Invalid query
+    parameters" (Liberty and Grayson lost their highway pass to it twice),
+    while a keyset page is a fresh first page every time."""
     xmin, ymin, xmax, ymax = bbox
-    out, offset = [], 0
-    where = "HSYS IN (" + ",".join(f"'{h}'" for h in classes) + ")"
+    out, last = [], -1
+    base = "HSYS IN (" + ",".join(f"'{h}'" for h in classes) + ")"
     while True:
         d = _get({"geometry": f"{xmin},{ymin},{xmax},{ymax}",
                   "geometryType": "esriGeometryEnvelope", "inSR": "4326",
-                  "spatialRel": "esriSpatialRelIntersects", "where": where,
+                  "spatialRel": "esriSpatialRelIntersects", "where": f"{base} AND OBJECTID > {last}",
                   "outFields": "OBJECTID,HSYS,HWY", "orderByFields": "OBJECTID",
                   "returnGeometry": "true", "outSR": "4326",
                   "maxAllowableOffset": "0.0002", "geometryPrecision": "6",
-                  "resultOffset": offset, "resultRecordCount": PAGE, "f": "json"})
+                  "resultRecordCount": PAGE, "f": "json"})
         feats = (d or {}).get("features")
         if feats is None:
-            raise SystemExit(f"TxDOT roadway inventory unreachable at offset {offset} — "
-                             f"aborting rather than measuring against half a network")
+            raise SystemExit(f"TxDOT roadway inventory unreachable after OBJECTID {last} — "
+                             f"aborting rather than measuring against half a network"
+                             + (f" ({(d or {}).get('error', {}).get('message')})" if isinstance(d, dict) and d.get("error") else ""))
         for f in feats:
             a = f.get("attributes") or {}
+            try:
+                last = max(last, int(a.get("OBJECTID")))
+            except (TypeError, ValueError):
+                pass
             for path in (f.get("geometry") or {}).get("paths", []):
                 if len(path) >= 2:
                     out.append((str(a.get("HSYS") or ""), str(a.get("HWY") or ""), path))
         if len(feats) < PAGE:
             return out
-        offset += PAGE
 
 
 def pretty(hwy: str, hsys: str) -> str:

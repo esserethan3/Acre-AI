@@ -132,6 +132,13 @@ python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per c
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
 python3 platform/bulk/build_permits.py              # Census Building Permits Survey, units per county 2022-24
+python3 platform/bulk/build_fiber.py                # FCC Form 477 fiber-to-the-premises by 2010 census block (fiber_bulk stamps it)
+python3 platform/bulk/roll_diff.py --county Llano [--vintage 2023]   # the roll against the earlier StratMap vintage: new, changed hands, turnover within a mile
+python3 platform/bulk/build_power_queue.py --fetch  # ERCOT interconnection queue by county (energy_bulk stamps it with the plants)
+python3 platform/bulk/build_generators.py --fetch 2024   # EIA-860 plants, operable and proposed
+python3 platform/bulk/build_roads_osm.py --all --pbf data/osm/texas-latest.osm.pbf   # every county's road graph from a state extract (geo2day.com), six minutes
+python3 platform/bulk/drivetime_bulk.py --county Llano   # minutes by road to the exit, hospital and town (the chain's drivetime pass)
+python3 platform/bulk/roll_map.py && python3 platform/bulk/roll_page.py out.html   # "Where the Roll Is Moving": counts per two-kilometre cell, then the page
 python3 platform/bulk/priority_counties.py --md platform/docs/priority-counties.md   # people added 2020-24 x pass status
 bash platform/bulk/statewide.sh                     # the chain and then post_chain, as one resumable command
 REDO=services,growth WORKERS=4 bash platform/bulk/post_chain.sh   # re-stamp named passes everywhere, then the products
@@ -140,7 +147,8 @@ python3 platform/bulk/intake_chain.py --workers 4   # highway, roads, traffic, c
                                                     # 3DEP slope, LANDFIRE fuels, zoning, schools, TxDOT projects, growth
                                                     # (+ permits), subdivision density, rail/airport, services,
                                                     # TCEQ environment, TWDB wells, grid, SSURGO soil, geology,
-                                                    # RRC pipelines, NHD streams and ponds, FEMA flood, floodway / 0.2% zones
+                                                    # RRC pipelines, NHD streams and ponds, FEMA flood, floodway / 0.2% zones,
+                                                    # fiber blocks, ERCOT queue and EIA plants (energy), drive time, the roll diff (last)
                                                     # (--redo services: forget a pass ran and stamp it again everywhere)
 python3 platform/bulk/slope_bulk.py --county Collin --res 10   # ten-metre terrain, tiled, for a priority county
 platform/bulk/terrain10.sh --priority 20 --from 81      # ten-metre terrain over a run of the priority table, one county at a time,

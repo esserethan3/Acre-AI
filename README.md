@@ -205,6 +205,9 @@ honest too:
 | [ROADMAP.md](ROADMAP.md) | What gets built next, in priority order |
 | [platform/RUN.md](platform/RUN.md) | Running the full stack end to end, the portal included |
 | [platform/docs/company-plan.md](platform/docs/company-plan.md) | The company: the Site Readiness Engine, who pays, the products and pricing, the $10M math, the 2028 metrics |
+| [platform/docs/deploy.md](platform/docs/deploy.md) | Deploying the portal: one VM, Docker, Caddy for HTTPS, nightly backups (`deploy/`) |
+| [platform/docs/pilot-packet.md](platform/docs/pilot-packet.md) | The design-partner packet: the twenty-minute demo, pilot terms, the quarterly money-saved number, the outcome sheet |
+| [platform/docs/portal-security.md](platform/docs/portal-security.md) | The portal's security review: findings, fixes, what was checked, what a public deployment still needs |
 | [docs/AUTONOMY.md](docs/AUTONOMY.md) | How the build proceeds without sign-off on every step |
 | [docs/gap-closure-protocol.md](docs/gap-closure-protocol.md) | Closing the county-spec gaps |
 | [docs/county-call-sheet.md](docs/county-call-sheet.md) | The phone call that verifies a county — script + contacts |

@@ -1,0 +1,72 @@
+# Deploying the portal
+
+One VM, Docker, Caddy for HTTPS, a nightly backup. About an hour the first
+time; `docker compose up -d --build` after that.
+
+## The machine
+
+- 4 vCPU, 16 GB RAM, 200 GB disk. The county files and the index are about
+  32 GB; the portal itself is small. Memory matters more than cores: a
+  search reads the 1.85 GB index through DuckDB, and the intake passes (if
+  they run on the same box) hold a county at a time.
+- DNS: `app.acreai.com` → the VM. Ports 80 and 443 open.
+
+## The data
+
+The county files and the index never enter the image. Copy them to the host:
+
+```bash
+sudo mkdir -p /srv/acre && sudo chown $USER /srv/acre
+rsync -a --info=progress2 build-box:/home/user/Acre-AI/cad_local/ /srv/acre/cad_local/    # *.json(.gz), index/, .grid_*.json, .intake_done.json
+```
+
+Only `index/` is needed for search and the site page; the county files are
+needed for the memo's price card and for future passes. Owner names stay in
+the county files; the portal serves none of them.
+
+## Up
+
+```bash
+git clone https://github.com/esserethan3/Acre-AI.git /srv/acre/Acre-AI && cd /srv/acre/Acre-AI
+cp deploy/.env.example deploy/.env && $EDITOR deploy/.env          # ACRE_DOMAIN, ACRE_DATA=/srv/acre
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+docker compose -f deploy/docker-compose.yml logs portal | grep "demo workspace"   # the first-run sign-in
+```
+
+Then create the customer's workspace (the demo one can stay for your own use):
+
+```bash
+docker compose -f deploy/docker-compose.yml exec portal python3 platform/portal/app.py --create-workspace "Acme Data Centers" --admin cto@acme.com --admin-name "A. Chen"
+```
+
+What runs: `portal` (uvicorn on 8300, behind Caddy), `monitor` (every six
+hours: saved searches re-run, live sites re-scored, alerts written), `caddy`
+(HTTPS, HSTS, the security headers). Caddy sets `X-Forwarded-Proto`, so the
+session cookie is `Secure`.
+
+## Backups
+
+```bash
+bash deploy/backup.sh /srv/acre/backups          # a consistent SQLite copy + the reports; keeps thirty
+```
+
+Put it in cron at 03:00. Restore: stop the stack, copy the `.sqlite` over
+`/state/portal.sqlite` in the `acre-state` volume, untar the reports, start.
+
+## Upgrade
+
+```bash
+cd /srv/acre/Acre-AI && git pull && docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+```
+
+The SQLite schema is created with `create table if not exists`; new tables
+appear on start. Refresh the data with `rsync` of `cad_local/` from the
+build box after a pass; the portal picks up a rebuilt index on the next
+search (the DuckDB view re-reads the Parquet files).
+
+## Security notes
+
+`platform/docs/portal-security.md` has the review. Still to do here: a
+Content-Security-Policy once the inline script moves to a file; drop
+`--no-sandbox` from the PDF print if the host allows Chromium's sandbox;
+session revocation on password change.

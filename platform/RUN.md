@@ -268,6 +268,9 @@ python3 platform/portal/outcomes.py --fit        # → cad_local/.outcomes_model
 python3 platform/portal/test_portal.py           # the portal end to end on a throwaway database
 ```
 
+Deploying it on a VM with HTTPS and backups: **docs/deploy.md** and `deploy/`
+(Dockerfile, compose, Caddyfile, backup script).
+
 Environment: `ACRE_PORTAL_DB` (default `cad_local/portal.sqlite`),
 `ACRE_REPORTS` (default `cad_local/portal_reports`), `ACRE_INDEX` (default
 `cad_local/index`), `ACRE_DEMO_PASSWORD` (the demo workspace's password on

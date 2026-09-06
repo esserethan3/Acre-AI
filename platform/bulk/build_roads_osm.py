@@ -17,8 +17,8 @@ Why OpenStreetMap and not the TxDOT inventory already on disk: the inventory
 is a set of route segments cut at mile points, not at intersections — Llano's
 3,685 cached segments make 1,840 disconnected pieces — while OSM ways share
 node ids where roads meet, which is what a graph needs. Geofabrik's Texas
-extract refuses this network; the Overpass mirror at kumi.systems answers a
-county in seconds. Drivable means the highway tags a car may use; service
+extract refuses this network; the public Overpass mirrors answer a county in
+seconds to minutes, and the build rotates through three of them. Drivable means the highway tags a car may use; service
 roads and tracks are left out, so a ranch road to the gate is not routed and
 the drive time is to the public road nearest the parcel. Speeds are the way's
 maxspeed where tagged and the class default where not — a planning speed,
@@ -31,7 +31,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "data", "osm", "roads")
 META = os.path.join(ROOT, "data", "osm", "roads.meta.json")
 COUNTIES = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
-OVERPASS = ["https://overpass.kumi.systems/api/interpreter", "https://overpass-api.de/api/interpreter"]
+OVERPASS = ["https://overpass.openstreetmap.fr/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter"]      # in the order they answered from here; overpass-api.de is blocked
 UA = {"User-Agent": "Mozilla/5.0 (acre-routing; drive times for a land-scoring tool)"}
 PAD_KM = 15.0
 DRIVABLE = ("motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link",
@@ -67,19 +68,24 @@ def speed_mps(tags: dict) -> float:
     return mph * 0.44704
 
 
-def _query(bbox: tuple, tries: int = 4) -> dict:
+def _query(bbox: tuple, tries: int = 2) -> dict:
+    """One tile from the first mirror that answers; two rounds over the three
+    mirrors at 120 s each, then the caller quarters the tile. A round that
+    fails is printed, so a stalled county says where it is stalling."""
     s, w, n, e = bbox[1], bbox[0], bbox[3], bbox[2]
-    q = (f'[out:json][timeout:240];(way["highway"~"^({"|".join(DRIVABLE)})$"]({s:.5f},{w:.5f},{n:.5f},{e:.5f}););out geom;')
+    q = (f'[out:json][timeout:110];(way["highway"~"^({"|".join(DRIVABLE)})$"]({s:.5f},{w:.5f},{n:.5f},{e:.5f}););out geom;')
     last = None
     for attempt in range(tries):
         for url in OVERPASS:
+            t0 = time.time()
             try:
                 req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
-                with urllib.request.urlopen(req, timeout=300) as r:
+                with urllib.request.urlopen(req, timeout=120) as r:
                     return json.loads(r.read())
             except Exception as e:                                  # 429 / 504 / reset: the mirror is busy
                 last = e
-        time.sleep(15 * (attempt + 1))
+                print(f"    tile {w:.2f},{s:.2f} {url.split('/')[2]}: {type(e).__name__} {str(e)[:60]} after {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
+        time.sleep(10 * (attempt + 1))
     raise SystemExit(f"Overpass would not answer: {type(last).__name__} {last}")
 
 
@@ -175,7 +181,7 @@ def main() -> None:
             print(f"{name}: {e}", flush=True); continue
         done[name] = r
         print(f"{name:<14} {r['ways']:>8,} ways  {r['nodes']:>9,} nodes  {r['edges']:>9,} edges  {time.time() - t0:.0f}s", flush=True)
-    meta = {"source": "OpenStreetMap via the Overpass API (kumi.systems mirror), drivable highway tags, county box padded 15 km",
+    meta = {"source": "OpenStreetMap via the Overpass API (openstreetmap.fr, private.coffee and kumi.systems mirrors), drivable highway tags, county box padded 15 km",
             "licence": "ODbL 1.0 — © OpenStreetMap contributors; the sentence carries the attribution",
             "retrieved": datetime.date.today().isoformat(), "speeds_mph": MPH, "drivable": list(DRIVABLE),
             "counties_on_disk": len(glob.glob(os.path.join(OUT_DIR, "48*.json.gz")))}

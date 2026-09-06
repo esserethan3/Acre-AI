@@ -59,149 +59,169 @@ def convert(county: str, zip_path: str, dest: str | None = None) -> str:
     r = shapefile.Reader(shp=io.BytesIO(z.read(shp)),
                          dbf=io.BytesIO(z.read(stem + ".dbf")),
                          shx=io.BytesIO(z.read(stem + ".shx")))
-    names = [f[0] for f in r.fields[1:]]
-    ix = {n: i for i, n in enumerate(names)}
-
-    # Read the projection rather than inferring it per record: the coordinate
-    # range test that normalise_lonlat uses is right for coordinates, but the
-    # ACREAGE field has to be chosen once for the whole file, before any
-    # geometry is read.
     try:
-        prj = next((n for n in z.namelist() if n.endswith(".prj")), None)
-        mercator_src = bool(prj) and "Mercator" in z.read(prj).decode("utf-8", "replace")
-    except Exception:
-        mercator_src = False
-    if mercator_src:
-        print(f"  {county}: source is Web Mercator — using LEGAL_AREA, "
-              f"since GIS_AREA is planar and overstates ground acreage")
+        names = [f[0] for f in r.fields[1:]]
+        ix = {n: i for i, n in enumerate(names)}
 
-    def g(rec, field):
-        i = ix.get(field)
-        v = rec[i] if i is not None else None
-        return v.strip() if isinstance(v, str) else v
-
-    out, n, bad_geom = {}, 0, 0
-    for i, rec in enumerate(r.iterRecords()):
-        apn = (str(g(rec, "GEO_ID") or "").strip()
-               or str(g(rec, "Prop_ID") or "").strip())
-        if not apn:
-            continue
-        row = {"_owner": g(rec, "OWNER_NAME"), "_situs": g(rec, "SITUS_ADDR"),
-               "_legal": g(rec, "LEGAL_DESC")}
-        # GIS_AREA IS PLANAR, AND IN 51 COUNTIES THE PLANE IS WEB MERCATOR.
-        # Mercator's area scale factor is exactly 1/cos²(latitude), so a field
-        # measured in it overstates ground acreage by 30% at the Rio Grande and
-        # 53% in the Panhandle. Measured on Karnes: GIS_AREA equals the
-        # Mercator planar shoelace to within 0.02%, and exceeds LEGAL_AREA by
-        # 1.3047 where 1/cos²(28.671°) is 1.2990.
-        #
-        # The fix is to REMOVE the scale factor, not to substitute a different
-        # quantity. Measured against 4,622 Karnes parcels whose true ground area
-        # was computed from their own reprojected boundaries:
-        #
-        #     GIS_AREA as published        median 1.3047x truth, 0.9% within 10%
-        #     GIS_AREA * cos^2(latitude)   median 1.0001x truth, 92.2% within 2%
-        #     LEGAL_AREA parsed            median 0.9958x truth, 92.2% within 2%
-        #
-        # LEGAL_AREA is nearly as good and is a different measurement — the
-        # district's stated acreage rather than the geometry's — so correcting
-        # GIS_AREA keeps one source of truth instead of mixing two.
-        acres = g(rec, "GIS_AREA") or legal_acres(g(rec, "LEGAL_AREA"))
-        from_geometry = False
-        if not (isinstance(acres, (int, float)) and acres > 0.001):
-            from_geometry = True
-            # Williamson publishes GIS_AREA as ~1e-11 on every row (unit-
-            # conversion wreckage upstream). The geometry is the authority the
-            # field was derived from -- shoelace the rings (holes subtracted)
-            # instead of declaring 282k parcels sizeless.
-            acres = None
-            try:
-                geo = r.shape(i).__geo_interface__
-                polys = ([geo["coordinates"]] if geo["type"] == "Polygon"
-                         else geo["coordinates"])
-                m2 = 0.0
-                for rings in polys:
-                    for j, ring in enumerate(rings):
-                        m2 += ring_area_m2([list(pt) for pt in ring],
-                                           ring[0][1]) * (1 if j == 0 else -1)
-                if m2 > 40:                    # under ~40 m2 is noise, not a parcel
-                    acres = m2 / SQM_PER_ACRE
-            except Exception:
-                acres = None
-        # Through the per-county correction: Travis's source field is in the
-        # wrong unit by exactly ft2/m2. The shoelace fallback above is already
-        # metric and correct, so it is NOT re-corrected — only a value taken
-        # from the published area field is.
-        if acres and acres > 0.001:
-            acres = (stratmap_acres(county, float(acres))
-                     if not from_geometry else round(float(acres), 3))
-            row["parcel.gross_acres"] = acres
-        # Deferred until the centroid is known, below — the correction needs
-        # the parcel's own latitude, and in a Mercator file the record's
-        # coordinates are not degrees until normalise_lonlat has run.
-        lv = g(rec, "LAND_VALUE")
-        if isinstance(lv, (int, float)) and lv > 0:
-            row["parcel.land_value"] = float(lv)
-        # Travis (and some others) publish ONLY total market value to StratMap —
-        # LAND_VALUE and IMP_VALUE are all zero. Carry market value and the
-        # improvement evidence as raw fields; consumers that want a land basis
-        # must decide for themselves whether the parcel is vacant enough for
-        # market to stand in for land. value_screen does exactly that.
-        mv = g(rec, "MKT_VALUE")
-        if isinstance(mv, (int, float)) and mv > 0:
-            row["_mkt_value"] = float(mv)
-        yb = g(rec, "YEAR_BUILT")
-        if isinstance(yb, (int, float)) and yb > 1500:
-            row["_year_built"] = int(yb)
-        owner = g(rec, "OWNER_NAME")
-        if owner:
-            row["ownership.owner_is_entity"] = _looks_entity(str(owner))
-        st = str(g(rec, "MAIL_STAT") or "").strip().upper()
-        if len(st) == 2:
-            row["ownership.owner_out_of_state"] = st != "TX"
-            if st != "TX":
-                row["ownership.owner_occupied"] = False
-        ty = tenure_years(g(rec, "DATE_ACQ"))
-        if ty is not None:
-            row["ownership.tenure_years"] = ty
-        # Four of the fourteen county files carry records whose polygon is
-        # written with no points at all; pyshp raises mid-iteration and one
-        # bad shape used to cost the whole county. The RECORD is still good —
-        # keep the attributes, skip only the centroid.
+        # Read the projection rather than inferring it per record: the coordinate
+        # range test that normalise_lonlat uses is right for coordinates, but the
+        # ACREAGE field has to be chosen once for the whole file, before any
+        # geometry is read.
         try:
-            shp_i = r.shape(i)
-            bb = shp_i.bbox if shp_i.shapeTypeName != "NULL" else None
+            prj = next((n for n in z.namelist() if n.endswith(".prj")), None)
+            mercator_src = bool(prj) and "Mercator" in z.read(prj).decode("utf-8", "replace")
         except Exception:
-            bb, bad_geom = None, bad_geom + 1
-        if bb:
-            # StratMap publishes 51 of 253 counties in Web Mercator rather
-            # than degrees, and a Mercator "latitude" of 3,334,134 is rejected
-            # by nothing downstream — it just makes every spatial pass find
-            # nothing. Normalised at the boundary, once.
-            _lon, _lat = normalise_lonlat((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)
-            if _lon is not None:
-                row["location.lon"] = round(_lon, 6)
-                row["location.lat"] = round(_lat, 6)
-                if mercator_src and not from_geometry and row.get("parcel.gross_acres"):
-                    row["parcel.gross_acres"] = round(
-                        row["parcel.gross_acres"]
-                        * math.cos(math.radians(_lat)) ** 2, 3)
-        out[apn] = row
-        n += 1
+            mercator_src = False
+        if mercator_src:
+            print(f"  {county}: source is Web Mercator — using LEGAL_AREA, "
+                  f"since GIS_AREA is planar and overstates ground acreage")
 
-    dest = dest or os.path.join(ROOT, "cad_local", f"{county}.json")
-    with open(dest, "w", encoding="utf-8") as fh:
-        json.dump(out, fh)
-    geom_note = f", {bad_geom} empty-geometry record(s) kept without centroid" if bad_geom else ""
-    if n != len(out):
-        # condo regimes and stacked accounts share a GEO_ID; last write wins.
-        # Travis carries ~450k of these. Say so instead of reporting row count
-        # as parcel count.
-        geom_note += f", {n - len(out):,} duplicate-APN rows collapsed"
-    n = len(out)
-    print(f"{county}: {n:,} parcels -> {dest} "
-          f"({os.path.getsize(dest)/1e6:.0f} MB, converted {date.today().isoformat()}{geom_note})")
-    return dest
+        def g(rec, field):
+            i = ix.get(field)
+            v = rec[i] if i is not None else None
+            return v.strip() if isinstance(v, str) else v
+
+        out, n, bad_geom = {}, 0, 0
+        for i, rec in enumerate(r.iterRecords()):
+            apn = (str(g(rec, "GEO_ID") or "").strip()
+                   or str(g(rec, "Prop_ID") or "").strip())
+            if not apn:
+                continue
+            row = {"_owner": g(rec, "OWNER_NAME"), "_situs": g(rec, "SITUS_ADDR"),
+                   "_legal": g(rec, "LEGAL_DESC")}
+            # GIS_AREA IS PLANAR, AND IN 51 COUNTIES THE PLANE IS WEB MERCATOR.
+            # Mercator's area scale factor is exactly 1/cos²(latitude), so a field
+            # measured in it overstates ground acreage by 30% at the Rio Grande and
+            # 53% in the Panhandle. Measured on Karnes: GIS_AREA equals the
+            # Mercator planar shoelace to within 0.02%, and exceeds LEGAL_AREA by
+            # 1.3047 where 1/cos²(28.671°) is 1.2990.
+            #
+            # The fix is to REMOVE the scale factor, not to substitute a different
+            # quantity. Measured against 4,622 Karnes parcels whose true ground area
+            # was computed from their own reprojected boundaries:
+            #
+            #     GIS_AREA as published        median 1.3047x truth, 0.9% within 10%
+            #     GIS_AREA * cos^2(latitude)   median 1.0001x truth, 92.2% within 2%
+            #     LEGAL_AREA parsed            median 0.9958x truth, 92.2% within 2%
+            #
+            # LEGAL_AREA is nearly as good and is a different measurement — the
+            # district's stated acreage rather than the geometry's — so correcting
+            # GIS_AREA keeps one source of truth instead of mixing two.
+            acres = g(rec, "GIS_AREA") or legal_acres(g(rec, "LEGAL_AREA"))
+            from_geometry = False
+            if not (isinstance(acres, (int, float)) and acres > 0.001):
+                from_geometry = True
+                # Williamson publishes GIS_AREA as ~1e-11 on every row (unit-
+                # conversion wreckage upstream). The geometry is the authority the
+                # field was derived from -- shoelace the rings (holes subtracted)
+                # instead of declaring 282k parcels sizeless.
+                acres = None
+                try:
+                    geo = r.shape(i).__geo_interface__
+                    polys = ([geo["coordinates"]] if geo["type"] == "Polygon"
+                             else geo["coordinates"])
+                    m2 = 0.0
+                    for rings in polys:
+                        for j, ring in enumerate(rings):
+                            m2 += ring_area_m2([list(pt) for pt in ring],
+                                               ring[0][1]) * (1 if j == 0 else -1)
+                    if m2 > 40:                    # under ~40 m2 is noise, not a parcel
+                        acres = m2 / SQM_PER_ACRE
+                except Exception:
+                    acres = None
+            # Through the per-county correction: Travis's source field is in the
+            # wrong unit by exactly ft2/m2. The shoelace fallback above is already
+            # metric and correct, so it is NOT re-corrected — only a value taken
+            # from the published area field is.
+            if acres and acres > 0.001:
+                acres = (stratmap_acres(county, float(acres))
+                         if not from_geometry else round(float(acres), 3))
+                row["parcel.gross_acres"] = acres
+            # Deferred until the centroid is known, below — the correction needs
+            # the parcel's own latitude, and in a Mercator file the record's
+            # coordinates are not degrees until normalise_lonlat has run.
+            lv = g(rec, "LAND_VALUE")
+            if isinstance(lv, (int, float)) and lv > 0:
+                row["parcel.land_value"] = float(lv)
+            # Travis (and some others) publish ONLY total market value to StratMap —
+            # LAND_VALUE and IMP_VALUE are all zero. Carry market value and the
+            # improvement evidence as raw fields; consumers that want a land basis
+            # must decide for themselves whether the parcel is vacant enough for
+            # market to stand in for land. value_screen does exactly that.
+            mv = g(rec, "MKT_VALUE")
+            if isinstance(mv, (int, float)) and mv > 0:
+                row["_mkt_value"] = float(mv)
+            yb = g(rec, "YEAR_BUILT")
+            if isinstance(yb, (int, float)) and yb > 1500:
+                row["_year_built"] = int(yb)
+            owner = g(rec, "OWNER_NAME")
+            if owner:
+                row["ownership.owner_is_entity"] = _looks_entity(str(owner))
+            st = str(g(rec, "MAIL_STAT") or "").strip().upper()
+            if len(st) == 2:
+                row["ownership.owner_out_of_state"] = st != "TX"
+                if st != "TX":
+                    row["ownership.owner_occupied"] = False
+            ty = tenure_years(g(rec, "DATE_ACQ"))
+            if ty is not None:
+                row["ownership.tenure_years"] = ty
+            # Four of the fourteen county files carry records whose polygon is
+            # written with no points at all; pyshp raises mid-iteration and one
+            # bad shape used to cost the whole county. The RECORD is still good —
+            # keep the attributes, skip only the centroid.
+            try:
+                shp_i = r.shape(i)
+                bb = shp_i.bbox if shp_i.shapeTypeName != "NULL" else None
+            except Exception:
+                bb, bad_geom = None, bad_geom + 1
+            if bb:
+                # StratMap publishes 51 of 253 counties in Web Mercator rather
+                # than degrees, and a Mercator "latitude" of 3,334,134 is rejected
+                # by nothing downstream — it just makes every spatial pass find
+                # nothing. Normalised at the boundary, once.
+                _lon, _lat = normalise_lonlat((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)
+                if _lon is not None:
+                    row["location.lon"] = round(_lon, 6)
+                    row["location.lat"] = round(_lat, 6)
+                    if mercator_src and not from_geometry and row.get("parcel.gross_acres"):
+                        row["parcel.gross_acres"] = round(
+                            row["parcel.gross_acres"]
+                            * math.cos(math.radians(_lat)) ** 2, 3)
+            out[apn] = row
+            n += 1
+
+        dest = dest or os.path.join(ROOT, "cad_local", f"{county}.json")
+        with open(dest, "w", encoding="utf-8") as fh:
+            json.dump(out, fh)
+        geom_note = f", {bad_geom} empty-geometry record(s) kept without centroid" if bad_geom else ""
+        if n != len(out):
+            # condo regimes and stacked accounts share a GEO_ID; last write wins.
+            # Travis carries ~450k of these. Say so instead of reporting row count
+            # as parcel count.
+            geom_note += f", {n - len(out):,} duplicate-APN rows collapsed"
+        n = len(out)
+        print(f"{county}: {n:,} parcels -> {dest} "
+              f"({os.path.getsize(dest)/1e6:.0f} MB, converted {date.today().isoformat()}{geom_note})")
+        return dest
+    finally:
+        try:
+            r.close()
+        except Exception:
+            pass
+        z.close()
+        _forget_readers(shapefile)
+
+
+def _forget_readers(shapefile) -> None:
+    """pyshp 3.1 decorates Reader methods with functools.cache, a class-level
+    cache keyed by the instance: every Reader ever opened stays alive with
+    its shapefile bytes — about 20 MB a county, 12 GB after ninety, the
+    growth that restarted the box twice. Cleared after every conversion."""
+    for cls_name, meth in (("Reader", "_get_shp_reader"), ("Reader", "_get_shx_reader"), ("Reader", "_get_dbf_reader"),
+                           ("Reader", "_set_encoding"), ("ShxReader", "_read_shxRecords")):
+        fn = getattr(getattr(shapefile, cls_name, None), meth, None)
+        if fn is not None and hasattr(fn, "cache_clear"):
+            fn.cache_clear()
 
 
 if __name__ == "__main__":

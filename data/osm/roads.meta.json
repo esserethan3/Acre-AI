@@ -1,7 +1,7 @@
 {
- "source": "OpenStreetMap via the Overpass API (kumi.systems mirror), drivable highway tags, county box padded 15 km",
+ "source": "OpenStreetMap state extract texas-latest.osm.pbf (geo2day.com), drivable highway tags, county box padded 15 km",
  "licence": "ODbL 1.0 \u2014 \u00a9 OpenStreetMap contributors; the sentence carries the attribution",
- "retrieved": "2026-09-05",
+ "retrieved": "2026-09-06",
  "speeds_mph": {
   "motorway": 70,
   "motorway_link": 45,
@@ -32,5 +32,5 @@
   "residential",
   "living_street"
  ],
- "counties_on_disk": 1
+ "counties_on_disk": 254
 }

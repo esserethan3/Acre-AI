@@ -4027,6 +4027,41 @@ check("drivetime" in _ic5.PASSES and _ic5.ORDER.index("drivetime") == _ic5.ORDER
       "the drive-time pass is in the chain after services, and its fields travel with the site document")
 
 print()
+# The Site Readiness Engine: five readiness components against a target,
+# the verdict and its reasons, the fact / estimate / confirm tiers, and the
+# success probability that says it is not calibrated until it is.
+print("readiness: components, target scaling, verdict, tiers, calibration placeholder")
+import readiness as _rd
+_r = _rd.readiness(_rd.DEMO, "data_center")
+check(_r["verdict"] == "LIKELY GO" and _r["readiness"] is not None and 60 <= _r["readiness"] <= 90
+      and all(_r["components"][k]["score"] is not None for k in ("power", "water", "development", "transportation", "commercial", "land")),
+      "the demo record reads LIKELY GO with every component measured")
+_big = _rd.readiness(_rd.DEMO, dict(_rd.TARGETS["data_center"], use="data_center", load_mw=150.0))
+_small = _rd.readiness(dict(_rd.DEMO, **{"parcel.grid_hv_kv": 138.0}), dict(_rd.TARGETS["data_center"], use="data_center", load_mw=150.0))
+_small_ok = _rd.readiness(dict(_rd.DEMO, **{"parcel.grid_hv_kv": 138.0}), dict(_rd.TARGETS["data_center"], use="data_center", load_mw=30.0))
+check(_small["components"]["power"]["score"] < _big["components"]["power"]["score"]
+      and _small_ok["components"]["power"]["score"] > _small["components"]["power"]["score"]
+      and any("complexity high" in e for e in _small["detail"]["power"]["estimates"]),
+      "a 150 MW load on a 138 kV line scores lower than on 345 kV, and lower than a 30 MW load on the same line, and the estimate says why")
+_fw = _rd.readiness(dict(_rd.DEMO, **{"parcel.floodway_fraction": 0.4, "parcel.sfha_fraction": 0.6}), "data_center")
+check(_fw["verdict"] == "LIKELY NO-GO" and any("floodway" in r for r in _fw["reasons"]), "a parcel that is mostly floodway is LIKELY NO-GO, and the floodway is the reason")
+_un = _rd.readiness({"parcel.gross_acres": 300.0}, "data_center")
+check(_un["components"]["power"]["score"] is None and _un["components"]["water"]["score"] is None and _un["verdict"] == "INVESTIGATE"
+      and _un["coverage"] < 0.3, "unmeasured components stay None, the verdict is INVESTIGATE and the coverage says how little was read")
+check(all(any(src in f for src in ("(HIFLD", "(TWDB", "(PUC", "(FEMA", "(NWI", "(3DEP", "(Geologic", "(RRC", "(TCEQ", "(TxDOT", "(FRA", "(EIA", "(ERCOT", "(roll", "(StratMap", "(Census", "(NHD", "(NHS", "(OSM", "(SSURGO", "(HIFLD lines", "(HIFLD territories", "PAD-US", "NFHL", "roll", "OSM", "LGC", "airport", "on the roll", "Regional", "USFWS", "EPA", "LANDFIRE", "Opportunity", "Draughon"))
+          for f in _r["facts"]) and _r["confirm"] and _r["estimates"],
+      "every fact names its source; the estimate and confirm lists are populated")
+_sp = _rd.success_probability(_r["detail"], "data_center", model_path="/nonexistent/.outcomes_model.json")
+check(_sp["value"] is None and "not yet calibrated" in _sp["note"], "with no outcome model the success probability is None and says so")
+import tempfile as _tf2
+_mp = os.path.join(_tf2.mkdtemp(), "m.json")
+json.dump({"n": 250, "min_n": 200, "fitted": "2026-09-06", "uses": {"data_center": {"intercept": -1.0, "coef": {"power": 2.0, "water": 1.0}}}}, open(_mp, "w"))
+_sp2 = _rd.success_probability(_r["detail"], "data_center", model_path=_mp)
+check(_sp2["value"] is not None and 0.5 < _sp2["value"] < 1.0 and "250 recorded outcomes" in _sp2["note"], "a fitted outcome model gives a probability and names its sample")
+check(all(abs(sum(w.values()) - 1.0) < 1e-9 for w in _rd.WEIGHTS.values()), "readiness weights sum to one for every use")
+_land = _rd.readiness(dict(_rd.DEMO, **{"parcel.gross_acres": 60.0}), "data_center")
+check(_land["verdict"] == "LIKELY NO-GO" and any("assemblage" in r for r in _land["reasons"]), "sixty acres against a 200-acre floor is a no-go for an assemblage reason")
+
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

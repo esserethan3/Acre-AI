@@ -1,0 +1,612 @@
+#!/usr/bin/env python3
+"""
+readiness — the Site Readiness Engine: "tell Acre what you want to build,
+and it says which Texas sites are most likely to actually work" — before
+the months and the diligence budget go in.
+
+    python3 readiness.py                          # the demo record against the data-center target
+    python3 readiness.py --county Llano --apn X   # one parcel from cad_local
+
+A record (the parcel.* fields the intake passes stamp) is read against a
+TARGET — what the buyer means to build: the use, the electric load in MW,
+the water in acre-feet a year, the acreage range — and comes back as five
+readiness scores (Power, Water, Development, Transportation, Commercial)
+plus the land fit, an overall ACRE SITE READINESS 0-100, and a verdict:
+
+    LIKELY GO   /   INVESTIGATE   /   LIKELY NO-GO
+
+with the reasons. Every figure in the answer is filed under one of three
+labels, because a buyer will act on them differently:
+
+    fact        a measured public record: "345 kV transmission 0.7 mi (HIFLD)"
+    estimate    Acre's reading of the facts against the target: "a 150 MW
+                load on a 138 kV line means a new 345 kV tap — complexity high"
+    confirm     what no public layer answers and an engineer or the utility
+                must: hosting capacity, a spare bay, a district permit, well yield
+
+The engine never promises power or water. It narrows the search and says
+what to ask, of whom. The success probability is a placeholder until the
+outcome dataset (the portal's project pipeline) has enough recorded
+diligence outcomes to fit one; until then it says so rather than inventing
+a number.
+
+Weights are stated, not learned — the outcome dataset is what will learn
+them. Distances are straight-line unless a drive-time field is present,
+and the answer says which.
+"""
+from __future__ import annotations
+import argparse, json, math, os, sys
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+from industrialscore import _num, clamp, _named                    # noqa: E402
+
+MI = 1609.344
+TARGETS = {
+    "data_center": {"label": "data center", "load_mw": 150.0, "water_afy": 1500.0, "acres": (200.0, 600.0)},
+    "industrial": {"label": "industrial / manufacturing", "load_mw": 30.0, "water_afy": 300.0, "acres": (50.0, 500.0)},
+    "residential": {"label": "master-planned residential", "load_mw": 10.0, "water_afy": 800.0, "acres": (300.0, 3000.0)},
+    "land": {"label": "land investment", "load_mw": 0.0, "water_afy": 0.0, "acres": (100.0, 5000.0)},
+}
+WEIGHTS = {
+    "data_center": {"power": 0.30, "water": 0.20, "development": 0.15, "transportation": 0.10, "land": 0.10, "commercial": 0.15},
+    "industrial": {"power": 0.20, "water": 0.15, "development": 0.15, "transportation": 0.25, "land": 0.10, "commercial": 0.15},
+    "residential": {"power": 0.08, "water": 0.22, "development": 0.25, "transportation": 0.15, "land": 0.05, "commercial": 0.25},
+    "land": {"power": 0.10, "water": 0.10, "development": 0.20, "transportation": 0.15, "land": 0.10, "commercial": 0.35},
+}
+# What a load needs at the fence, as a planning rule (an estimate, never the utility's answer):
+# the lowest voltage class that ordinarily serves it without a rebuild.
+def voltage_for(load_mw: float) -> float:
+    return 345.0 if load_mw >= 100 else 138.0 if load_mw >= 20 else 69.0 if load_mw >= 5 else 12.0
+
+# Large-yield potential of the major aquifers for a new production well field — Acre's
+# reading of TWDB's aquifer descriptions, used as an ESTIMATE against the target volume.
+# 1.0 = a thick, productive sand aquifer where large wells are ordinary; 0.2 = thin,
+# regulated or depleting. The district's permit and a test well decide, not this table.
+AQUIFER_YIELD = {
+    "gulf coast": 0.95, "carrizo": 0.95, "carrizo-wilcox": 0.95, "wilcox": 0.90, "ogallala": 0.70,
+    "pecos valley": 0.65, "edwards-trinity": 0.55, "edwards trinity": 0.55, "trinity": 0.45, "hueco": 0.55, "hueco-mesilla": 0.55,
+    "seymour": 0.40, "edwards": 0.30, "edwards (bfz)": 0.30, "none": 0.15,
+}
+AQUIFER_NOTE = {
+    "gulf coast": "thick coastal sands; large municipal and industrial wells are ordinary; subsidence districts near Houston cap pumping",
+    "carrizo": "the state's most productive sand aquifer for new large wells", "carrizo-wilcox": "the state's most productive sand aquifer for new large wells",
+    "wilcox": "productive sands; depth and quality vary by county", "ogallala": "high-yield sands but a depleting aquifer under district production rules",
+    "pecos valley": "productive alluvium; quality varies", "edwards-trinity": "plateau limestone; yields vary by location, large wells possible",
+    "trinity": "Hill Country limestone and sand; yields modest and declining where development is dense",
+    "hueco": "El Paso's bolson aquifer; brackish at depth", "seymour": "shallow alluvium; modest yields",
+    "edwards": "the Edwards (Balcones Fault Zone): the EAA's permit cap means new large permits are bought, not issued",
+    "none": "outside every major aquifer; a minor aquifer or surface water would have to serve",
+}
+
+
+def _component(name: str) -> dict:
+    return {"name": name, "score": None, "facts": [], "estimates": [], "confirm": [], "penalties": [], "coverage": 0.0}
+
+
+def _miles(m) -> str:
+    return f"{m / MI:,.1f} mi"
+
+
+def power_readiness(rec: dict, target: dict) -> dict:
+    """Transmission, substation, grid activity, generation next door, the
+    utility to call — read against the target load."""
+    c = _component("power")
+    load = float(target.get("load_mw") or 0.0)
+    need_kv = voltage_for(load)
+    hv_m, hv_kv = _num(rec.get("parcel.grid_hv_m")), _num(rec.get("parcel.grid_hv_kv"))
+    any_m, any_kv = _num(rec.get("parcel.grid_line_m")), _num(rec.get("parcel.grid_line_kv"))
+    sub_m = _num(rec.get("parcel.substation_m"))
+    measured = 0; s = 0.0
+    if hv_m is None and any_m is None and sub_m is None:
+        c["confirm"].append("no transmission layer read here — the grid pass has not run; the utility's map is the only answer")
+        return c
+    # transmission against the class the load needs
+    if hv_m is not None:
+        measured += 1
+        kv = hv_kv or 0.0
+        prox = 1.0 / (1.0 + (hv_m / MI) / 1.5)                 # 1.0 at the fence, 0.5 at 1.5 mi, 0.14 at 10 mi
+        cls = 1.0 if kv >= need_kv else 0.55 if kv >= need_kv / 2 else 0.3
+        s += 45.0 * prox * cls
+        c["facts"].append(f"{kv:,.0f} kV transmission {_miles(hv_m)} away (HIFLD lines)" if kv else f"transmission line {_miles(hv_m)} away (HIFLD)")
+        if load > 0:
+            if kv >= need_kv:
+                c["estimates"].append(f"a {load:,.0f} MW load ordinarily interconnects at {need_kv:,.0f} kV or above; the nearest line qualifies — complexity: " + ("low" if hv_m <= 1.5 * MI else "moderate (a line extension of " + _miles(hv_m) + ")"))
+            else:
+                c["estimates"].append(f"a {load:,.0f} MW load wants {need_kv:,.0f} kV; the nearest line is {kv:,.0f} kV — a new tap or substation at transmission voltage is likely: complexity high")
+                c["penalties"].append(f"nearest transmission is {kv:,.0f} kV against a {need_kv:,.0f} kV need")
+    elif any_m is not None:
+        measured += 1
+        s += 10.0 / (1.0 + any_m / 1000.0)
+        c["facts"].append(f"nearest line is {any_kv:,.0f} kV {_miles(any_m)} away — a distribution feeder" if any_kv else f"nearest line {_miles(any_m)} away, voltage unknown")
+        c["penalties"].append("no transmission-class line within reach — a large load would be a new build")
+    if sub_m is not None:
+        measured += 1
+        s += 20.0 / (1.0 + (sub_m / MI) / 2.0)
+        name = rec.get("parcel.substation_name")
+        c["facts"].append(f"substation {_miles(sub_m)} away" + (f" ({name})" if name else "") + " (HIFLD)")
+    else:
+        c["penalties"].append("no substation within 25 mi")
+    # the grid that is coming and the grid that is here
+    ia = _num(rec.get("parcel.ercot_queue_ia_mw")); q = _num(rec.get("parcel.ercot_queue_mw"))
+    if ia is not None:
+        measured += 1
+        s += 10.0 * min(1.0, ia / 2000.0)
+        c["facts"].append(f"{ia:,.0f} MW in the county with a signed ERCOT interconnection agreement, {q or 0:,.0f} MW asking (ERCOT GIS report {rec.get('parcel.ercot_queue_asof') or ''})")
+        c["estimates"].append("generation with an agreement means transmission upgrades are being planned in this county — a market signal, not capacity for this site")
+    pm, pmw, pname = _num(rec.get("parcel.plant_m")), _num(rec.get("parcel.plant_mw")), rec.get("parcel.plant_name")
+    if _num(rec.get("parcel.plant_checked_m")) is not None:
+        measured += 1
+        if pm is not None:
+            s += 8.0 / (1.0 + (pm / MI) / 3.0)
+            c["facts"].append(f"{pname} ({rec.get('parcel.plant_tech')}, {pmw or 0:,.0f} MW) {_miles(pm)} away (EIA-860) — a transmission connection exists there")
+        else:
+            c["facts"].append("no operating power plant within 15 mi (EIA-860)")
+    pp, ppm = rec.get("parcel.plant_proposed"), _num(rec.get("parcel.plant_proposed_m"))
+    if pp and ppm is not None:
+        s += 3.0
+        c["facts"].append(f"{pp} ({_num(rec.get('parcel.plant_proposed_mw')) or 0:,.0f} MW proposed) {_miles(ppm)} away (EIA-860)")
+    util = rec.get("parcel.electric_utility")
+    if util and str(util).upper() != "NONE":
+        c["facts"].append(f"served by {util} ({rec.get('parcel.electric_utility_type') or 'utility'}) — the interconnection request goes there (HIFLD territories)")
+    # what nothing public answers
+    c["confirm"].append("hosting capacity and a spare bay at the nearest substation — the transmission service provider's study")
+    if load >= 75:
+        c["confirm"].append("ERCOT's large-load interconnection process (75 MW and above, the 2026 batch study): the queue position and the in-service year are the TSP's to give")
+    c["confirm"].append("grid congestion and planned upgrades on this line — ERCOT's regional transmission plan, checked by name")
+    c["score"] = clamp(s + 17.0) if measured else None
+    c["coverage"] = round(measured / 5.0, 2)
+    return c
+
+
+def water_readiness(rec: dict, target: dict) -> dict:
+    """Aquifer, district regime, wells around, surface water, the utility —
+    read against the water the target needs."""
+    c = _component("water")
+    need = float(target.get("water_afy") or 0.0)
+    aq = rec.get("parcel.major_aquifer"); gcd = rec.get("parcel.gcd")
+    measured = 0; s = 0.0
+    if aq is None and gcd is None and rec.get("parcel.water_ccn") is None:
+        c["confirm"].append("no groundwater or CCN layer read here")
+        return c
+    if aq is not None:
+        measured += 1
+        key = str(aq).lower().strip()
+        y = next((v for k, v in AQUIFER_YIELD.items() if k in key), 0.5)
+        note = next((v for k, v in AQUIFER_NOTE.items() if k in key), "")
+        s += 35.0 * y
+        c["facts"].append((f"{aq} aquifer under the parcel" if str(aq).upper() != "NONE" else "outside every major aquifer") + " (TWDB)")
+        if note:
+            c["estimates"].append(f"{aq if str(aq).upper() != 'NONE' else 'no major aquifer'}: {note} — Acre's reading of TWDB's aquifer descriptions, not a yield")
+        if need > 0:
+            big = need >= 1000
+            if y >= 0.9:
+                c["estimates"].append(f"{need:,.0f} acre-ft/yr from groundwater is within what this aquifer ordinarily supports from a well field" + (" of several large wells" if big else ""))
+            elif y >= 0.5:
+                c["estimates"].append(f"{need:,.0f} acre-ft/yr from groundwater alone is uncertain here; a test well and the district's permit decide")
+            else:
+                c["estimates"].append(f"{need:,.0f} acre-ft/yr will not come from this aquifer alone — plan on a utility supply or surface water")
+                c["penalties"].append("aquifer cannot be relied on for the target volume")
+    if gcd is not None:
+        measured += 1
+        if _named(gcd):
+            s += 10.0
+            c["facts"].append(f"{gcd} permits wells here (TWDB district boundaries)")
+            c["confirm"].append(f"{gcd}: production permit, spacing and any tract-size rule for a well of this size — the district's rules and its board")
+        else:
+            s += 18.0
+            c["facts"].append("no groundwater district — a well needs no permit (the rule of capture)")
+            c["estimates"].append("no permit does not mean no limit: a neighbour's pumping and the well's own yield still bound it")
+    if rec.get("parcel.pgma"):
+        s -= 8.0
+        c["facts"].append(f"{rec['parcel.pgma']} — a TCEQ priority groundwater management area (expected critical groundwater problems)")
+        c["penalties"].append("inside a priority groundwater management area")
+    if rec.get("parcel.edwards_zone"):
+        s -= 5.0
+        c["facts"].append(f"{rec['parcel.edwards_zone']} (30 TAC ch. 213) — Edwards Aquifer protection rules on site development")
+    depth, n = _num(rec.get("parcel.area_well_median_depth_ft")), _num(rec.get("parcel.area_supply_well_count"))
+    if n is not None:
+        measured += 1
+        s += 6.0 * min(1.0, n / 10.0)
+        c["facts"].append(f"{n:,.0f} supply wells on record within the search radius" + (f", median depth {depth:,.0f} ft" if depth else "") + " (TWDB drillers' reports)")
+        if depth and depth > 800:
+            c["estimates"].append(f"wells here run {depth:,.0f} ft deep — a production well is a real capital item")
+    water = rec.get("parcel.water_ccn")
+    if water is not None:
+        measured += 1
+        if _named(water):
+            s += 22.0
+            c["facts"].append(f"inside {water}'s water CCN — certificated and obliged to serve (PUC)")
+            c["confirm"].append(f"{water}: capacity for {need:,.0f} acre-ft/yr and the connection cost — a will-serve letter" if need else f"{water}: a will-serve letter")
+        else:
+            c["facts"].append("no certificated water provider here (PUC CCN)")
+            c["penalties"].append("no utility water — a well field or an extension agreement")
+    wr = _num(rec.get("parcel.water_right_m"))
+    if wr is not None:
+        measured += 1
+        if wr <= 3 * MI:
+            s += 5.0
+            c["facts"].append(f"a surface-water right diverts {_miles(wr)} away (TCEQ water rights)")
+            c["confirm"].append("whether any surface-water right is for sale or lease in this basin — TCEQ's water rights database and the river authority")
+    wb, wbk, wba = _num(rec.get("parcel.waterbody_m")), rec.get("parcel.waterbody_kind"), _num(rec.get("parcel.waterbody_acres"))
+    if wb is not None and wbk and "lake" in str(wbk).lower() and wba and wba >= 500:
+        s += 4.0
+        c["facts"].append(f"{rec.get('parcel.waterbody_name') or 'a reservoir'} ({wba:,.0f} ac) {_miles(wb)} away (NHD)")
+    sk, sm = rec.get("parcel.stream_kind"), _num(rec.get("parcel.stream_m"))
+    if sk == "perennial" and sm is not None and sm <= 800:
+        c["facts"].append(f"a perennial stream {sm:,.0f} m away (NHD) — a floodplain question as much as a supply")
+    c["confirm"].append("a hydrogeologist's yield estimate and a test well before any volume is relied on")
+    c["confirm"].append("projected regional shortage and the planned strategies for this county in the 2027 State Water Plan — a check by name")
+    c["score"] = clamp(s + 20.0) if measured else None
+    c["coverage"] = round(measured / 5.0, 2)
+    return c
+
+
+def development_readiness(rec: dict, target: dict) -> dict:
+    """Flood, wetlands, terrain, soils, entitlement, protected land, pipelines,
+    environmental listings — what stands between the plat and the pad."""
+    c = _component("development")
+    measured = 0; s = 70.0
+    sfha, fw = _num(rec.get("parcel.sfha_fraction")), _num(rec.get("parcel.floodway_fraction"))
+    if sfha is not None:
+        measured += 1
+        s -= 45.0 * min(1.0, sfha / 0.5)
+        c["facts"].append(f"{sfha:.0%} of the parcel in the 1% floodplain (FEMA NFHL)")
+        if fw:
+            s -= 30.0 * min(1.0, fw / 0.3)
+            c["facts"].append(f"{fw:.0%} in a regulatory floodway — no fill, no structures")
+            if fw >= 0.25:
+                c["penalties"].append("a quarter or more of the parcel is floodway")
+        elif rec.get("parcel.flood_zones_checked"):
+            c["facts"].append("no regulatory floodway on the parcel (NFHL)")
+        if sfha >= 0.5:
+            c["penalties"].append("half or more of the parcel floods")
+    wm, wn = _num(rec.get("parcel.wetland_m")), _num(rec.get("parcel.wetlands_500m"))
+    if _num(rec.get("parcel.wetland_checked_m")) is not None:
+        measured += 1
+        if wm is not None and wm == 0:
+            s -= 15.0
+            c["facts"].append(f"centroid inside a mapped {rec.get('parcel.wetland_type') or 'wetland'} ({_num(rec.get('parcel.wetland_acres')) or 0:,.0f} ac, NWI)")
+            c["penalties"].append("wetland at the centroid — a Section 404 delineation before design")
+        elif wn:
+            s -= min(8.0, 2.0 * wn)
+            c["facts"].append(f"{wn:,.0f} mapped wetland polygon(s) within 500 m (NWI)")
+        else:
+            c["facts"].append("no mapped wetland within 500 m (NWI)")
+    slope = _num(rec.get("parcel.dem_slope_pct"))
+    if slope is not None:
+        measured += 1
+        s -= 30.0 * min(1.0, max(0.0, slope - 2.0) / 13.0)
+        c["facts"].append(f"mean grade {slope:.1f}% over the parcel window, relief {_num(rec.get('parcel.relief_m')) or 0:,.0f} m (3DEP at {_num(rec.get('parcel.dem_res_m')) or 30:,.0f} m)")
+        if slope > 8:
+            c["penalties"].append(f"grade {slope:.0f}% — pads mean cut and fill")
+    lith = rec.get("parcel.lithology_class")
+    if lith:
+        measured += 1
+        if lith in ("shale or clay",):
+            s -= 6.0
+            c["facts"].append(f"{lith} at the surface (Geologic Atlas) — expansive soils; stiffened slabs")
+        elif lith in ("evaporite", "water"):
+            s -= 10.0
+            c["facts"].append(f"{lith} mapped at the surface (Geologic Atlas)")
+        else:
+            c["facts"].append(f"{lith} at the surface (Geologic Atlas)")
+    dw = rec.get("parcel.dwelling_suitability")
+    if dw:
+        c["facts"].append(f"SSURGO rates dwellings on slab '{dw}'" + (f" — {rec.get('parcel.dwelling_limitation')}" if rec.get("parcel.dwelling_limitation") else ""))
+    city, etj, zc = rec.get("parcel.in_city"), rec.get("parcel.etj_of"), rec.get("parcel.zoning_class")
+    if city is not None:
+        measured += 1
+        if _named(city):
+            c["facts"].append(f"inside the city limits of {city}" + (f", zoned {rec.get('parcel.zoning_code')} ({zc})" if zc else ""))
+            if zc and zc not in ("industrial", "planned", "agricultural", "other"):
+                s -= 15.0
+                c["penalties"].append(f"zoned {zc} — a rezoning case before a plant")
+            elif zc == "industrial":
+                s += 8.0
+            elif not zc:
+                c["confirm"].append(f"{city}'s zoning for this parcel — the city's map (not on file here)")
+        elif _named(etj):
+            s += 4.0
+            c["facts"].append(f"unincorporated, inside {etj}'s ETJ — the city plats, the county permits septic; no zoning (TxDOT city limits, LGC 212.001)")
+        else:
+            s += 8.0
+            c["facts"].append("unincorporated and outside every ETJ — county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)")
+    pa, pk = rec.get("parcel.protected_area"), rec.get("parcel.protected_area_kind")
+    if pa and pk in ("fee", "easement"):
+        s -= 40.0
+        c["facts"].append(f"{'inside' if pk == 'fee' else 'under'} {pa} ({pk}) — PAD-US")
+        c["penalties"].append("public land or a conservation easement — not developable as private ground" if pk == "fee" else "conservation easement — the development right was sold")
+    pm = _num(rec.get("parcel.pipeline_m"))
+    if _num(rec.get("parcel.pipeline_checked_m")) is not None:
+        measured += 1
+        if pm is not None and pm <= 60:
+            s -= 6.0
+            c["facts"].append(f"a {rec.get('parcel.pipeline_commodity') or ''} pipeline ({rec.get('parcel.pipeline_operator') or 'operator unknown'}) crosses within 60 m — an easement on the plat (RRC)")
+        elif pm is not None:
+            c["facts"].append(f"nearest pipeline {_miles(pm)} (RRC)")
+    em = _num(rec.get("parcel.env_site_m"))
+    if _num(rec.get("parcel.env_checked_m")) is not None:
+        measured += 1
+        if em is not None and em <= 1000:
+            s -= 8.0
+            c["facts"].append(f"{rec.get('parcel.env_site_kind')} site {rec.get('parcel.env_site_name') or ''} {em:,.0f} m away (TCEQ) — a Phase I question")
+        else:
+            c["facts"].append("no listed remediation, waste or contamination site within 1 km (TCEQ)")
+    if rec.get("parcel.critical_habitat"):
+        s -= 10.0
+        c["facts"].append(f"USFWS critical habitat: {rec['parcel.critical_habitat']} — ESA consultation")
+    na = rec.get("parcel.nonattainment")
+    if na and str(na).upper() != "NONE":
+        s -= 4.0
+        c["facts"].append(f"EPA nonattainment area: {na} — air permitting is stricter (offsets for major sources)")
+    fg = rec.get("parcel.fuel_group")
+    if fg and fg not in ("non-burnable",) and _num(rec.get("parcel.fuel_high_pct")) and _num(rec.get("parcel.fuel_high_pct")) >= 25:
+        c["facts"].append(f"{fg} fuels on a quarter or more of the window (LANDFIRE) — wildfire exposure")
+    c["confirm"].append("a survey for easements, a title commitment, a Phase I ESA and a wetland delineation — none is a public layer")
+    c["score"] = clamp(s) if measured else None
+    c["coverage"] = round(measured / 7.0, 2)
+    return c
+
+
+def transportation_readiness(rec: dict, target: dict) -> dict:
+    """Interstate, highway, the exit, rail, airport, intermodal — miles and,
+    where the drive-time pass ran, minutes."""
+    c = _component("transportation")
+    measured = 0; s = 0.0
+    im, hm, xm = _num(rec.get("parcel.interstate_m")), _num(rec.get("parcel.highway_m")), _num(rec.get("parcel.interchange_m"))
+    dmin = _num(rec.get("parcel.drive_exit_min"))
+    if hm is None and im is None and xm is None:
+        c["confirm"].append("no highway layer read here")
+        return c
+    measured += 1
+    if xm is not None:
+        s += 40.0 / (1.0 + (xm / MI) / 4.0)
+        c["facts"].append(f"freeway exit {_miles(xm)}" + (f", {dmin:,.0f} min by road" if dmin is not None else "") + f" ({rec.get('parcel.interchange') or 'junction'}, OSM)")
+    if im is not None:
+        s += 15.0 / (1.0 + (im / MI) / 5.0)
+        c["facts"].append(f"interstate {_miles(im)} (TxDOT)")
+    elif hm is not None:
+        s += 10.0 / (1.0 + (hm / MI) / 5.0)
+        c["facts"].append(f"{rec.get('parcel.highway_name') or 'state highway'} {_miles(hm)} (TxDOT)")
+    rm = _num(rec.get("parcel.rail_m"))
+    if rm is not None:
+        measured += 1
+        s += 20.0 / (1.0 + (rm / MI) / 2.0)
+        c["facts"].append(f"{rec.get('parcel.rail_class') or 'rail'} ({rec.get('parcel.rail_owner') or ''}) {_miles(rm)} (FRA)")
+    else:
+        c["facts"].append("no active rail within reach")
+    am = _num(rec.get("parcel.airport_m"))
+    if am is not None:
+        measured += 1
+        s += 8.0 / (1.0 + (am / MI) / 15.0)
+        c["facts"].append(f"{rec.get('parcel.airport_name') or 'public-use airport'} {_miles(am)}")
+    tm = _num(rec.get("parcel.intermodal_m")); ptm = _num(rec.get("parcel.port_m"))
+    if tm is not None or ptm is not None:
+        measured += 1
+        if tm is not None:
+            s += 10.0 / (1.0 + (tm / MI) / 20.0)
+            c["facts"].append(f"intermodal rail terminal {rec.get('parcel.intermodal') or ''} {_miles(tm)} (NHS connectors)")
+        if ptm is not None:
+            s += 7.0 / (1.0 + (ptm / MI) / 30.0)
+            c["facts"].append(f"port terminal {_miles(ptm)} (NHS connectors)")
+    else:
+        c["confirm"].append("intermodal and port distance — the freight-terminal layer has not run here")
+    road_m = _num(rec.get("parcel.nearest_road_m"))
+    if road_m is not None and road_m > 800:
+        s -= 8.0
+        c["penalties"].append(f"nearest mapped public road is {road_m:,.0f} m from the centroid — legal access is a title question")
+    if dmin is None:
+        c["estimates"].append("miles are straight-line; the drive-time pass has not routed this county")
+    c["confirm"].append("truck route restrictions, turning radii at the exit and any TxDOT access permit — the district engineer")
+    c["score"] = clamp(s + 10.0) if measured else None
+    c["coverage"] = round(measured / 4.0, 2)
+    return c
+
+
+def commercial_readiness(rec: dict, target: dict) -> dict:
+    """Ownership, tenure, the roll's own signals, price against the band,
+    growth and incentives — will this trade, and at what."""
+    c = _component("commercial")
+    measured = 0; s = 40.0
+    ten = _num(rec.get("ownership.tenure_years"))
+    if ten is not None:
+        measured += 1
+        if ten >= 15:
+            s += 12.0
+            c["facts"].append(f"held {ten:,.0f} years (roll)")
+            c["estimates"].append("a long-held tract is more often for sale at a price than a recent purchase")
+        else:
+            c["facts"].append(f"held {ten:,.0f} years (roll)")
+    if rec.get("parcel.roll_owner_changed") or rec.get("parcel.roll_new"):
+        s -= 15.0
+        c["facts"].append(f"changed hands or new on the roll since the {rec.get('parcel.roll_prev')} vintage (StratMap)")
+        c["penalties"].append("a recent buyer — an owner of months is rarely a seller")
+    if rec.get("ownership.owner_is_entity"):
+        s += 5.0
+        c["facts"].append("owned by an entity (roll)")
+    if rec.get("ownership.owner_out_of_state"):
+        s += 3.0
+        c["facts"].append("owner's mailing address is out of state (roll)")
+    lv, ac = _num(rec.get("parcel.land_value")), _num(rec.get("parcel.gross_acres"))
+    if lv and ac:
+        measured += 1
+        pa = lv / ac
+        c["facts"].append(f"assessed land value ${lv:,.0f} — ${pa:,.0f}/acre (appraisal roll; not a price)")
+        c["estimates"].append("Texas discloses no sale price: the assessed figure is the floor a seller will not go under, not a comparable")
+    gs, pk = _num(rec.get("parcel.growth_score")), _num(rec.get("parcel.county_permits_per_1k"))
+    if gs is not None:
+        measured += 1
+        s += 20.0 * gs / 100.0
+        c["facts"].append(f"growth score {gs:,.0f}/100 (county growth, tract jobs)" + (f", {pk:,.1f} permitted units per 1,000 people (Census BPS)" if pk is not None else ""))
+    n1, turn = _num(rec.get("parcel.roll_new_1mi")), _num(rec.get("parcel.roll_turnover_1mi_pct"))
+    if n1 is not None:
+        measured += 1
+        s += 10.0 * min(1.0, n1 / 100.0)
+        c["facts"].append(f"{n1:,.0f} accounts new within a mile since the earlier roll" + (f", {turn:g}% of neighbours changed hands" if turn is not None else "") + " (StratMap vintages, not sales)")
+    oz = rec.get("parcel.opportunity_zone")
+    if oz and str(oz).upper() != "NONE":
+        s += 6.0
+        c["facts"].append(f"Opportunity Zone ({oz}) — capital-gains deferral for a qualified fund")
+    c["confirm"].append("the owner's intent and a price — a call; comparable transactions from a licensed feed or the title company (the price card lifts with them)")
+    c["confirm"].append("mortgage and lien position — the county clerk's records")
+    c["score"] = clamp(s) if measured else None
+    c["coverage"] = round(measured / 5.0, 2)
+    return c
+
+
+def land_fit(rec: dict, target: dict) -> dict:
+    c = _component("land")
+    ac = _num(rec.get("parcel.gross_acres"))
+    lo, hi = target.get("acres") or (0.0, 1e9)
+    if ac is None:
+        return c
+    c["coverage"] = 1.0
+    c["facts"].append(f"{ac:,.0f} acres on the roll")
+    if lo <= ac <= hi:
+        c["score"] = 100.0
+        c["estimates"].append(f"within the {lo:,.0f}–{hi:,.0f} acre target")
+    elif ac < lo:
+        c["score"] = clamp(100.0 * ac / lo)
+        c["penalties"].append(f"{ac:,.0f} acres is under the {lo:,.0f}-acre floor — an assemblage")
+        c["confirm"].append("adjoining owners and whether an assemblage is realistic — the roll's neighbours and a call")
+    else:
+        c["score"] = clamp(100.0 - 20.0 * math.log10(ac / hi + 1.0))
+        c["estimates"].append(f"{ac:,.0f} acres is over the {hi:,.0f}-acre ceiling — a partial take or a larger plan")
+    c["confirm"].append("shape efficiency and contiguous ownership — the parcel outline and the roll's neighbours (the engine reads centroids)")
+    return c
+
+
+def verdict(comps: dict, use: str) -> tuple[str, list[str]]:
+    reasons: list[str] = []
+    fails = []
+    dev = comps["development"]; power = comps["power"]; water = comps["water"]; land = comps["land"]
+    for p in dev["penalties"]:
+        if "floodway" in p or "floods" in p or "public land" in p or "conservation easement" in p:
+            fails.append(p)
+    if use in ("data_center", "industrial") and power["score"] is not None and power["score"] < 30:
+        fails.append("power readiness under 30 for a load that needs transmission")
+    if use in ("data_center",) and water["score"] is not None and water["score"] < 25:
+        fails.append("water readiness under 25 against the target volume")
+    if land["score"] is not None and land["score"] < 40:
+        fails.append(land["penalties"][0] if land["penalties"] else "acreage far outside the target")
+    if fails:
+        return "LIKELY NO-GO", fails
+    measured = [k for k, v in comps.items() if not k.startswith("_") and v["score"] is not None]
+    overall = comps["_overall"]
+    weak = [k for k in measured if comps[k]["score"] < 45 and k != "land"]
+    if overall is not None and overall >= 70 and not weak and comps["_coverage"] >= 0.7:
+        reasons.append(f"readiness {overall:,.0f} with every measured component at 45 or better")
+        return "LIKELY GO", reasons
+    if overall is None:
+        return "INVESTIGATE", ["too few components measured to say"]
+    reasons.append(f"readiness {overall:,.0f}" + (f"; weak: {', '.join(weak)}" if weak else "") + (f"; only {comps['_coverage']:.0%} of the inputs measured" if comps["_coverage"] < 0.7 else ""))
+    return "INVESTIGATE", reasons
+
+
+def success_probability(comps: dict, use: str, model_path: str | None = None) -> dict:
+    """The historical probability that a site with these readiness components
+    advances to serious diligence — from the outcome model when one has been
+    fitted on enough recorded outcomes, else an honest placeholder."""
+    path = model_path or os.path.join(ROOT, "cad_local", ".outcomes_model.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            m = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        m = None
+    if not m or m.get("n", 0) < m.get("min_n", 200) or use not in (m.get("uses") or {}):
+        n = (m or {}).get("n", 0)
+        return {"value": None, "note": f"not yet calibrated: {n} diligence outcome(s) recorded" + (" (200 needed)" if n < 200 else " for this use")}
+    w = m["uses"][use]
+    z = w.get("intercept", 0.0)
+    for k, coef in (w.get("coef") or {}).items():
+        v = comps.get(k, {}).get("score")
+        if v is not None:
+            z += coef * (v / 100.0)
+    p = 1.0 / (1.0 + math.exp(-z))
+    return {"value": round(p, 3), "note": f"fitted on {m['n']} recorded outcomes ({m.get('fitted')})"}
+
+
+def readiness(rec: dict, target: dict | str | None = None) -> dict:
+    """The whole answer for one parcel against one target."""
+    if isinstance(target, str) or target is None:
+        use = target or "data_center"
+        target = dict(TARGETS[use], use=use)
+    use = target.get("use") or "data_center"
+    comps = {"power": power_readiness(rec, target), "water": water_readiness(rec, target),
+             "development": development_readiness(rec, target), "transportation": transportation_readiness(rec, target),
+             "commercial": commercial_readiness(rec, target), "land": land_fit(rec, target)}
+    w = WEIGHTS.get(use, WEIGHTS["industrial"])
+    live = {k: v for k, v in comps.items() if v["score"] is not None}
+    wsum = sum(w[k] for k in live)
+    overall = round(sum(comps[k]["score"] * w[k] for k in live) / wsum, 1) if wsum else None
+    coverage = round(sum(w[k] * comps[k]["coverage"] for k in comps), 2)
+    comps["_overall"] = overall; comps["_coverage"] = coverage
+    v, reasons = verdict(comps, use)
+    del comps["_overall"]; del comps["_coverage"]
+    facts = [f for c in comps.values() for f in c["facts"]]
+    estimates = [f for c in comps.values() for f in c["estimates"]]
+    confirm = [f for c in comps.values() for f in c["confirm"]]
+    penalties = [f for c in comps.values() for f in c["penalties"]]
+    return {"target": target, "readiness": overall, "verdict": v, "reasons": reasons, "coverage": coverage,
+            "components": {k: {"score": c["score"], "coverage": c["coverage"]} for k, c in comps.items()},
+            "detail": comps, "facts": facts, "estimates": estimates, "confirm": confirm, "penalties": penalties,
+            "success_probability": success_probability(comps, use), "weights": w,
+            "note": "facts are public records with their source; estimates are Acre's reading against the target; confirm is what an engineer or the utility must answer — the engine promises neither power nor water"}
+
+
+def readiness_text(r: dict) -> str:
+    t = r["target"]
+    out = [f"ACRE SITE READINESS: {r['readiness'] if r['readiness'] is not None else '—'}/100 — {r['verdict']}",
+           f"target: {t.get('label') or t.get('use')} · {t.get('load_mw', 0):,.0f} MW · {t.get('water_afy', 0):,.0f} acre-ft/yr · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres",
+           "why: " + "; ".join(r["reasons"])]
+    for k, c in r["detail"].items():
+        sc = c["score"]
+        out.append(f"\n{k.upper()}: {sc if sc is None else round(sc)}/100" + (f"  (inputs measured {c['coverage']:.0%})" if c["coverage"] else "  (unmeasured)"))
+        for f in c["facts"]:
+            out.append(f"  fact      {f}")
+        for f in c["estimates"]:
+            out.append(f"  estimate  {f}")
+        for f in c["confirm"]:
+            out.append(f"  confirm   {f}")
+    sp = r["success_probability"]
+    out.append(f"\nsuccess probability: {sp['value'] if sp['value'] is not None else '—'} ({sp['note']})")
+    return "\n".join(out)
+
+
+DEMO = {"parcel.gross_acres": 423.0, "parcel.grid_hv_m": 1100.0, "parcel.grid_hv_kv": 345.0, "parcel.substation_m": 2900.0,
+        "parcel.substation_name": "Salado", "parcel.ercot_queue_ia_mw": 2450.0, "parcel.ercot_queue_mw": 6100.0, "parcel.ercot_queue_asof": "2026-08",
+        "parcel.plant_checked_m": 25000.0, "parcel.plant_m": 9000.0, "parcel.plant_name": "Temple", "parcel.plant_tech": "gas", "parcel.plant_mw": 1020.0,
+        "parcel.electric_utility": "Oncor Electric Delivery", "parcel.electric_utility_type": "investor-owned",
+        "parcel.major_aquifer": "Trinity", "parcel.gcd": "Clearwater UWCD", "parcel.area_supply_well_count": 14.0, "parcel.area_well_median_depth_ft": 620.0,
+        "parcel.water_ccn": "Bell County WCID 1", "parcel.water_right_m": 4200.0, "parcel.stream_kind": "intermittent", "parcel.stream_m": 1400.0,
+        "parcel.sfha_fraction": 0.04, "parcel.floodway_fraction": 0.0, "parcel.flood_zones_checked": True, "parcel.wetland_checked_m": 1000.0, "parcel.wetlands_500m": 0,
+        "parcel.dem_slope_pct": 1.6, "parcel.relief_m": 14.0, "parcel.dem_res_m": 10.0, "parcel.lithology_class": "limestone", "parcel.in_city": "NONE", "parcel.etj_of": "Temple",
+        "parcel.pipeline_checked_m": 25000.0, "parcel.pipeline_m": 3200.0, "parcel.env_checked_m": 10000.0, "parcel.interstate_m": 2100.0, "parcel.highway_m": 900.0,
+        "parcel.highway_name": "IH 35", "parcel.interchange_m": 2600.0, "parcel.interchange": "exit 299", "parcel.drive_exit_min": 5.0, "parcel.rail_m": 1800.0,
+        "parcel.rail_class": "main line", "parcel.rail_owner": "BNSF", "parcel.airport_m": 21000.0, "parcel.airport_name": "Draughon-Miller Central Texas Regional",
+        "parcel.nearest_road_m": 40.0, "ownership.tenure_years": 22.0, "ownership.owner_is_entity": False, "parcel.land_value": 1650000.0,
+        "parcel.growth_score": 61.0, "parcel.county_permits_per_1k": 9.4, "parcel.roll_new_1mi": 38.0, "parcel.roll_turnover_1mi_pct": 6.1, "parcel.roll_prev": "2024-02"}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county"); ap.add_argument("--apn"); ap.add_argument("--use", default="data_center", choices=list(TARGETS))
+    ap.add_argument("--load-mw", type=float); ap.add_argument("--water-afy", type=float); ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    target = dict(TARGETS[a.use], use=a.use)
+    if a.load_mw is not None:
+        target["load_mw"] = a.load_mw
+    if a.water_afy is not None:
+        target["water_afy"] = a.water_afy
+    rec = DEMO
+    if a.county and a.apn:
+        import cadio
+        rec = next((r for k, r in cadio.iter_records(os.path.join(ROOT, "cad_local", f"{a.county}.json")) if k == a.apn), None)
+        if rec is None:
+            raise SystemExit(f"{a.county} {a.apn}: not on the roll")
+    r = readiness(rec, target)
+    print(json.dumps(r, indent=1) if a.json else readiness_text(r))
+
+
+if __name__ == "__main__":
+    main()

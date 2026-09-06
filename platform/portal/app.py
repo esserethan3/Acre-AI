@@ -72,7 +72,17 @@ class Headers(BaseHTTPMiddleware):
         resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         if request.url.path.startswith("/api/"):
             resp.headers.setdefault("Cache-Control", "no-store")
+        elif (resp.headers.get("content-type") or "").startswith("text/html"):
+            resp.headers.setdefault("Content-Security-Policy", CSP)
         return resp
+
+
+# Scripts only from this origin (the page's script is a file, not inline);
+# styles inline too, because the page and the memo set them in markup and
+# MapLibre's basemap and glyphs need their hosts named.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; "
+       "connect-src 'self' https://*.basemaps.cartocdn.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'")
 
 
 app.add_middleware(Headers)
@@ -410,6 +420,8 @@ async def password(request: Request):
         raise HTTPException(400, "use at least ten characters")
     with _dblock:
         db.set_password(_dbcon, u["id"], pw)
+    # every other session of this user ends with the old password
+    x("delete from sessions where user_id=? and token<>?", (u["id"], request.cookies.get(COOKIE) or ""))
     return {"ok": True}
 
 
@@ -829,8 +841,9 @@ def report_pdf(token: str):
         raise HTTPException(501, "no headless browser on this host — the share link prints from the browser")
     pdf = r["path"][:-5] + ".pdf"
     if not os.path.exists(pdf) or os.path.getmtime(pdf) < os.path.getmtime(r["path"]):
-        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", "file://" + r["path"]],
-                       check=False, timeout=120, capture_output=True)
+        # the container trade-off: Chromium's own sandbox needs user namespaces; ACRE_CHROME_SANDBOX=1 keeps it where the host allows
+        flags = ["--headless=new", "--disable-gpu", "--no-pdf-header-footer"] + ([] if os.environ.get("ACRE_CHROME_SANDBOX") == "1" else ["--no-sandbox"])
+        subprocess.run([CHROME, *flags, f"--print-to-pdf={pdf}", "file://" + r["path"]], check=False, timeout=120, capture_output=True)
         if not os.path.exists(pdf):
             raise HTTPException(500, "the browser did not produce a PDF")
     with open(pdf, "rb") as fh:
@@ -966,6 +979,7 @@ async def team_patch(request: Request, uid: int):
         with _dblock:
             pw = secrets.token_urlsafe(10); db.set_password(_dbcon, uid, pw)
             _dbcon.execute("update users set must_change=1 where id=?", (uid,)); _dbcon.commit()
+        x("delete from sessions where user_id=?", (uid,))                        # a reset signs the person out everywhere
         return {"ok": True, "temporary_password": pw}
     return {"ok": True}
 
@@ -1064,7 +1078,8 @@ def health():
     return {"ok": True, "index": index_status(), "reports": bool(CHROME)}
 
 
-for _mount, _dir in (("/vendor", os.path.join(ROOT, "platform", "app", "vendor")), ("/tx", os.path.join(ROOT, "platform", "app", "tx"))):
+for _mount, _dir in (("/vendor", os.path.join(ROOT, "platform", "app", "vendor")), ("/tx", os.path.join(ROOT, "platform", "app", "tx")),
+                     ("/static", os.path.join(HERE, "static"))):
     if os.path.isdir(_dir):
         app.mount(_mount, StaticFiles(directory=_dir), name=_mount.strip("/"))
 

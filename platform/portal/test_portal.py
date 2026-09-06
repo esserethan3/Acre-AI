@@ -147,6 +147,14 @@ def main() -> None:
     check(c3.get("/api/v1/site/Bell/DEMO-1", headers={"Authorization": "Bearer acre_nope"}).status_code == 401, "a bad key is refused")
     check(c.patch("/api/workspace", json={"default_use": "industrial", "default_load_mw": 40}).status_code == 200 and c.get("/api/workspace").json()["workspace"]["default_use"] == "industrial", "workspace defaults are editable")
     check(c.post("/api/password", json={"password": "short"}).status_code == 400, "a short password is refused")
+    home = c.get("/")
+    check(home.status_code == 200 and "script-src 'self'" in home.headers.get("content-security-policy", "") and "<script src=\"/static/app.js\">" in home.text
+          and c.get("/static/app.js").status_code == 200 and c.get("/static/app.css").status_code == 200,
+          "the page ships its script and styles as files under a Content-Security-Policy that allows scripts from this origin only")
+    c5 = TestClient(A.app); c5.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "portal-test-pw"})
+    check(c5.get("/api/me").status_code == 200, "a second session for the admin is open")
+    c.post("/api/password", json={"password": "portal-test-pw-2"})
+    check(c5.get("/api/me").status_code == 401 and c.get("/api/me").status_code == 200, "changing the password ends every other session and keeps this one")
     # the review's guards: roles, forms, throttling, temporary passwords, spreadsheets
     check(c2.post("/api/search", json={"text": text}).status_code == 403 and c2.get("/api/team").status_code == 403, "an external consultant cannot run the statewide search or read the team")
     check(c2.get("/api/reports").json()["reports"] and all(r["site_id"] == sid for r in c2.get("/api/reports").json()["reports"]), "an external consultant sees only reports on their projects")

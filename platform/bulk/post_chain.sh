@@ -134,6 +134,8 @@ echo "== 7. compress every finished county in place (a retried pass rewrites pla
 python3 $BULK/intake_chain.py --compress | tail -3
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
 python3 $BULK/intake_chain.py --status | head -20
+echo "== 7b. the statewide index: every county stamped since its index entry (the portal's funnel reads it)"
+python3 $BULK/build_index.py --stale --workers 2 | tail -3
 echo "== 8. three random parcels, read end to end"
 python3 $BULK/spotcheck.py --n 3 --seed 7 2>&1 | tail -80
 echo "done"

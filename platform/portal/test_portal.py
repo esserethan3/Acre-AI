@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 try:
     import duckdb, pyarrow, pyarrow.parquet as pq, fastapi                     # noqa: F401
     from fastapi.testclient import TestClient
-except ImportError as e:
+except (ImportError, RuntimeError) as e:          # starlette's client needs httpx2; without it the suite skips, not crashes
     print(f"portal test skipped: {e}")
     sys.exit(0)
 

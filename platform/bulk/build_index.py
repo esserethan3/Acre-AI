@@ -6,6 +6,7 @@ walking 253 county files.
 
     python3 platform/bulk/build_index.py --county Llano
     python3 platform/bulk/build_index.py --all [--workers 2]
+    python3 platform/bulk/build_index.py --stale        # only the counties whose file is newer than its index (after any pass)
     python3 platform/bulk/build_index.py --status
 
     cad_local/index/<County>.parquet    one file per county: apn, county, lon,
@@ -31,8 +32,9 @@ file has the same schema and DuckDB unions them: a field named *_m, *_pct,
 *_fraction, *_mw, *_kv, *_acres, *_ft, *_min, *_n, *_score, *_1mi, *_500m,
 *_1km, *_per_1k, *_years, *_since, *_retire or a few named ones is a double
 (a value that will not parse is NULL); a few named flags are booleans;
-everything else is a string (lists and dicts as JSON). The index is rebuilt
-per county after any pass, by the chain's post step.
+everything else is a string (lists and dicts as JSON). After any pass,
+--stale rebuilds the counties whose file is newer than its index entry; the
+chain's post step runs it.
 """
 from __future__ import annotations
 import argparse, glob, json, os, re, sys, time
@@ -158,6 +160,19 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
     return {"county": county, "rows": n, "skipped": bad, "bytes": os.path.getsize(dest), "indexed": time.strftime("%Y-%m-%d %H:%M")}
 
 
+def is_stale(path: str, meta: dict) -> bool:
+    """True when the county has no index entry or its file was written after
+    the entry's 'indexed' minute (a pass stamped it since)."""
+    entry = meta.get("counties", {}).get(os.path.basename(path)[:-5])
+    if not entry or not entry.get("indexed"):
+        return True
+    try:
+        indexed = time.mktime(time.strptime(entry["indexed"], "%Y-%m-%d %H:%M")) + 60
+    except ValueError:
+        return True
+    return os.path.getmtime(path) > indexed
+
+
 def load_meta() -> dict:
     try:
         with open(META, encoding="utf-8") as fh:
@@ -176,6 +191,7 @@ def save_meta(meta: dict) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true"); ap.add_argument("--status", action="store_true")
+    ap.add_argument("--stale", action="store_true", help="rebuild the counties whose file is newer than its index entry (and any not indexed)")
     ap.add_argument("--workers", type=int, default=2); ap.add_argument("--redo", action="store_true", help="rebuild counties already indexed")
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
@@ -184,14 +200,19 @@ def main() -> None:
         done = meta.get("counties", {})
         print(f"{len(done)} counties indexed, {sum(v['rows'] for v in done.values()):,} rows, {sum(v['bytes'] for v in done.values()) / 1e9:.2f} GB")
         return
-    if not a.county and not a.all:
-        ap.error("--county NAME or --all")
+    if not a.county and not a.all and not a.stale:
+        ap.error("--county NAME, --all or --stale")
     fields = field_set()
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
              sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
                     if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".") and os.path.basename(p)[:-5] != "lead_history"))
     if a.all and not a.redo:
         paths = [p for p in paths if os.path.basename(p)[:-5] not in meta.get("counties", {})]
+    if a.stale:
+        paths = [p for p in paths if is_stale(p, meta)]
+        if not paths:
+            print("index up to date: no county file is newer than its index entry")
+            return
     print(f"{len(paths)} counties, {len(fields)} fields", flush=True)
     from concurrent.futures import ProcessPoolExecutor
     t0 = time.time()

@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""
+criteria — an acquisition profile in plain words, screened over the whole
+state, funnelled to the sites worth a memo:
+
+    python3 criteria.py "Find 200-600 acre Texas properties within 3 miles of 345 kV, under 5% floodplain, an interstate within 15 miles, flat, outside city limits, for a 150 MW data center"
+    python3 criteria.py --json profile.json
+
+    12,147,932 parcels analysed  →  183 meet the hard requirements  →  42 qualified  →  11 Tier 1
+
+Two halves. PARSE turns the sentence into a structured profile (acreage
+range, voltage and distance, floodplain cap, interstate and rail distance,
+grade, city limits, water and sewer, the target load and water, a region:
+counties, "between San Antonio and Austin", "within 40 miles of Dallas",
+"DFW"). It is a rule-based reader of the vocabulary acquisition teams
+actually use; an API-backed reader can be plugged in by setting
+ACRE_PARSER=api and ANTHROPIC_API_KEY, and the rule reader is always the
+fallback so the product works with no key. The parsed profile is shown back
+to the user — what the engine understood is never hidden.
+
+FUNNEL runs the hard requirements as one DuckDB query over the Parquet
+index (cad_local/index), then reads the matching parcels against the
+readiness engine: QUALIFIED is every match that is not LIKELY NO-GO with a
+readiness of 55 or more, TIER 1 is LIKELY GO or readiness 68 and above
+(the best ten when fewer than five make it). The
+answer carries the counts at each step and the Tier 1 sites with their
+readiness, so a line like "this property ranks in the top 0.08% of Texas
+parcels meeting Acme's criteria" is arithmetic, not marketing.
+"""
+from __future__ import annotations
+import argparse, json, math, os, re, sys
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+import readiness as rd                                              # noqa: E402
+
+INDEX = os.path.join(ROOT, "cad_local", "index")
+CITIES = os.path.join(ROOT, "data", "overlays", "cities.geojson")
+COUNTIES = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
+MI = 1609.344
+REGIONS = {
+    "dfw": ["Dallas", "Tarrant", "Collin", "Denton", "Rockwall", "Kaufman", "Ellis", "Johnson", "Parker", "Wise", "Hunt"],
+    "dallas-fort worth": ["Dallas", "Tarrant", "Collin", "Denton", "Rockwall", "Kaufman", "Ellis", "Johnson", "Parker", "Wise", "Hunt"],
+    "houston": ["Harris", "Fort Bend", "Montgomery", "Brazoria", "Galveston", "Liberty", "Waller", "Chambers", "Austin"],
+    "central texas": ["Travis", "Williamson", "Hays", "Bell", "Bastrop", "Caldwell", "Burnet", "Comal", "Guadalupe", "McLennan", "Milam", "Lee"],
+    "austin": ["Travis", "Williamson", "Hays", "Bastrop", "Caldwell", "Burnet"],
+    "san antonio": ["Bexar", "Comal", "Guadalupe", "Kendall", "Medina", "Wilson", "Atascosa"],
+    "permian": ["Midland", "Ector", "Martin", "Howard", "Andrews", "Reeves", "Ward", "Pecos", "Loving", "Winkler", "Glasscock", "Upton"],
+    "panhandle": ["Potter", "Randall", "Carson", "Moore", "Hutchinson", "Gray", "Deaf Smith", "Hale", "Lubbock"],
+    "rio grande valley": ["Hidalgo", "Cameron", "Willacy", "Starr"],
+    "east texas": ["Smith", "Gregg", "Harrison", "Rusk", "Cherokee", "Anderson", "Henderson", "Nacogdoches", "Angelina", "Wood", "Upshur"],
+    "gulf coast": ["Harris", "Brazoria", "Galveston", "Chambers", "Jefferson", "Matagorda", "Calhoun", "Nueces", "San Patricio", "Victoria"],
+    "i-35 corridor": ["Bexar", "Comal", "Hays", "Travis", "Williamson", "Bell", "McLennan", "Hill", "Ellis", "Dallas", "Denton", "Cooke"],
+}
+_NUM = r"(\d[\d,]*(?:\.\d+)?)"
+
+
+def _n(s) -> float:
+    return float(str(s).replace(",", ""))
+
+
+def _cities() -> dict:
+    out = {}
+    try:
+        with open(CITIES, encoding="utf-8") as fh:
+            for f in json.load(fh)["features"]:
+                p = f.get("properties") or {}
+                try:
+                    pop = float(p.get("POP2022") or p.get("POP2020") or 0)
+                except (TypeError, ValueError):
+                    pop = 0
+                if pop < 5000:
+                    continue
+                g = f["geometry"]; rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+                pts = [q for poly in rings for q in poly[0]]
+                name = str(p.get("NAME") or "").strip().lower()
+                if name and (name not in out or pop > out[name][2]):
+                    out[name] = (sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), pop)
+    except OSError:
+        pass
+    return out
+
+
+def _county_names() -> list:
+    try:
+        with open(COUNTIES, encoding="utf-8") as fh:
+            return [f["properties"]["name"] for f in json.load(fh)["features"]]
+    except OSError:
+        return []
+
+
+def parse(text: str) -> dict:
+    """The sentence → a profile. Every key the funnel reads, with None where
+    the sentence said nothing; `understood` lists what was read, `ignored`
+    what looked like a requirement but was not understood."""
+    t = " " + re.sub(r"\s+", " ", text.lower()).replace("–", "-").replace("—", "-") + " "
+    p = {"text": text, "use": None, "load_mw": None, "water_afy": None, "acres_min": None, "acres_max": None,
+         "transmission_max_mi": None, "transmission_min_kv": None, "substation_max_mi": None, "flood_max_pct": None, "exclude_floodway": True,
+         "interstate_max_mi": None, "highway_max_mi": None, "exit_max_mi": None, "rail_max_mi": None, "airport_max_mi": None,
+         "slope_max_pct": None, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
+         "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
+         "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None, "understood": [], "ignored": []}
+    # the use
+    for key, words in (("data_center", ("data center", "datacenter", "data-center", "hyperscale")), ("industrial", ("industrial", "manufacturing", "plant", "warehouse", "distribution", "logistics", "factory")),
+                       ("residential", ("residential", "master-planned", "master planned", "subdivision", "homes", "housing", "community")), ("land", ("investment", "land bank", "hold", "appreciation"))):
+        if any(w in t for w in words):
+            p["use"] = key; p["understood"].append(f"use: {rd.TARGETS[key]['label']}"); break
+    m = re.search(_NUM + r"\s*\+?\s*mw\b", t)
+    if m:
+        p["load_mw"] = _n(m.group(1)); p["understood"].append(f"load {p['load_mw']:,.0f} MW")
+    m = re.search(_NUM + r"\s*(?:acre-?\s?f(?:ee)?t|af)\s*(?:/|per|a)?\s*(?:yr|year)?", t)
+    if m and "acre-f" in m.group(0) or (m and re.search(r"\baf\b", m.group(0))):
+        p["water_afy"] = _n(m.group(1)); p["understood"].append(f"water {p['water_afy']:,.0f} acre-ft/yr")
+    m = re.search(_NUM + r"\s*(?:mgd|million gallons)", t)
+    if m:
+        p["water_afy"] = round(_n(m.group(1)) * 1120.0); p["understood"].append(f"water {m.group(1)} MGD ≈ {p['water_afy']:,.0f} acre-ft/yr")
+    # acreage
+    m = re.search(_NUM + r"\s*(?:-|to)\s*" + _NUM + r"\s*(?:acre|ac\b)", t)
+    if m:
+        p["acres_min"], p["acres_max"] = _n(m.group(1)), _n(m.group(2)); p["understood"].append(f"{p['acres_min']:,.0f}-{p['acres_max']:,.0f} acres")
+    else:
+        m = re.search(r"(?:over|at least|minimum|min\.?|more than|\bof)?\s*" + _NUM + r"\s*\+?\s*(?:acre|ac\b)", t)
+        if m:
+            p["acres_min"] = _n(m.group(1)); p["understood"].append(f"{p['acres_min']:,.0f}+ acres")
+        m2 = re.search(r"(?:under|less than|up to|max(?:imum)?)\s*" + _NUM + r"\s*(?:acre|ac\b)", t)
+        if m2:
+            p["acres_max"] = _n(m2.group(1)); p["understood"].append(f"up to {p['acres_max']:,.0f} acres")
+    # power
+    m = re.search(_NUM + r"\s*-?\s*kv", t)
+    if m:
+        p["transmission_min_kv"] = _n(m.group(1)); p["understood"].append(f"{p['transmission_min_kv']:,.0f} kV transmission")
+    m = re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |the )?(?:\d+\s*-?\s*kv|transmission|high-voltage|hv line|power line|the grid)", t)
+    if m:
+        p["transmission_max_mi"] = _n(m.group(1)); p["understood"].append(f"transmission within {p['transmission_max_mi']:g} mi")
+    m = re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |the )?substation", t)
+    if m:
+        p["substation_max_mi"] = _n(m.group(1)); p["understood"].append(f"substation within {p['substation_max_mi']:g} mi")
+    if re.search(r"three-?phase|3-?phase", t):
+        p["understood"].append("three-phase power (any parcel with a line within reach; not a screen)")
+    # flood and terrain
+    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:flood|sfha|floodplain)", t)
+    if m:
+        p["flood_max_pct"] = _n(m.group(1)); p["understood"].append(f"under {p['flood_max_pct']:g}% floodplain")
+    elif re.search(r"(?:no|zero|outside(?: the)?|out of the)\s*flood", t):
+        p["flood_max_pct"] = 1.0; p["understood"].append("no floodplain (under 1%)")
+    if re.search(r"\bflat\b|level ground|level terrain", t):
+        p["slope_max_pct"] = 3.0; p["understood"].append("flat (mean grade under 3%)")
+    m = re.search(r"(?:<|under|less than|max(?:imum)?)\s*" + _NUM + r"\s*%\s*(?:slope|grade)", t)
+    if m:
+        p["slope_max_pct"] = _n(m.group(1)); p["understood"].append(f"grade under {p['slope_max_pct']:g}%")
+    # roads and rail
+    for key, pat, label in (("interstate_max_mi", r"interstate|freeway|ih-?\d*", "interstate"), ("exit_max_mi", r"(?:freeway |interstate )?exit|interchange", "freeway exit"),
+                            ("highway_max_mi", r"(?:state |us |u\.s\. )?highway", "highway"), ("rail_max_mi", r"rail(?:road| line| spur)?", "rail"),
+                            ("airport_max_mi", r"airport", "airport"), ("fiber_max_mi", r"fiber", "fiber")):
+        m = re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |an |the )?(?:" + pat + r")", t)
+        if m:
+            p[key] = _n(m.group(1)); p["understood"].append(f"{label} within {p[key]:g} mi")
+    if p["interstate_max_mi"] is None and re.search(r"interstate access|on the interstate|interstate frontage", t):
+        p["interstate_max_mi"] = 5.0; p["understood"].append("interstate access (within 5 mi)")
+    if p["rail_max_mi"] is None and re.search(r"rail (?:access|served|service)|rail-served", t):
+        p["rail_max_mi"] = 2.0; p["understood"].append("rail access (within 2 mi)")
+    # entitlement, utilities, water
+    if re.search(r"(?:exclude|outside|not (?:in|inside)|no)\s*(?:the )?(?:municipal|city)\s*limits|unincorporated", t):
+        p["exclude_city_limits"] = True; p["understood"].append("outside city limits")
+    if re.search(r"(?:inside|within|in)\s*(?:the )?(?:city limits|an? etj|etj)", t):
+        p["require_city_or_etj"] = True; p["understood"].append("inside a city or an ETJ")
+    if re.search(r"sewer|wastewater", t):
+        p["sewer_ccn_required"] = True; p["understood"].append("sewer service area (CCN)")
+    if re.search(r"(?:public|municipal|utility|city)\s*water|water (?:ccn|service)", t):
+        p["water_ccn_required"] = True; p["understood"].append("water service area (CCN)")
+    if re.search(r"strong (?:ground)?water|good (?:ground)?water|water potential|productive aquifer", t):
+        p["strong_water"] = True; p["understood"].append("strong water (water readiness 60+)")
+    if re.search(r"single owner|one owner", t):
+        p["single_owner"] = True; p["understood"].append("single owner preferred (every index row is one account; assemblage is not screened)")
+    m = re.search(r"held (?:for )?(?:at least |over |more than )?" + _NUM + r"\s*(?:\+\s*)?years|" + _NUM + r"\s*\+\s*years? (?:of )?(?:ownership|tenure)", t)
+    if m:
+        p["min_tenure_years"] = _n(m.group(1) or m.group(2)); p["understood"].append(f"held {p['min_tenure_years']:g}+ years")
+    if re.search(r"no recent (?:buyers|sales|purchases)|not recently sold|exclude recent", t):
+        p["exclude_recent_buyers"] = True; p["understood"].append("no recent buyers (the roll's fact)")
+    m = re.search(r"(?:under|<|less than|max(?:imum)?)\s*\$?" + _NUM + r"\s*(?:k|,000)?\s*(?:/|per)\s*(?:acre|ac\b)", t)
+    if m:
+        v = _n(m.group(1)); v = v * 1000 if "k" in m.group(0) else v
+        p["max_price_per_acre"] = v; p["understood"].append(f"assessed land under ${v:,.0f}/acre")
+    # where — a "between A and B" or "within N miles of X" phrase is consumed before
+    # the region words are read, so "between San Antonio and Austin" is a band, not
+    # also the Austin counties
+    cities = _cities(); counties = _county_names(); rest = t
+    m = re.search(r"between\s+([a-z .'-]+?)\s+and\s+([a-z .'-]+?)(?:[,.]| for| with| that| within| under| in\b|$)", t)
+    if m and m.group(1).strip() in cities and m.group(2).strip() in cities:
+        a, b = cities[m.group(1).strip()], cities[m.group(2).strip()]
+        pad = 25 * MI / 111320.0
+        p["bbox"] = [min(a[0], b[0]) - pad, min(a[1], b[1]) - pad, max(a[0], b[0]) + pad, max(a[1], b[1]) + pad]
+        p["region_label"] = f"between {m.group(1).strip().title()} and {m.group(2).strip().title()} (a 25-mile band)"; p["understood"].append(p["region_label"])
+        rest = rest.replace(m.group(0), " ")
+    m = re.search(r"within\s*" + _NUM + r"\s*(?:mi(?:les?)?)\s*of\s+([a-z .'-]+?)(?:[,.]| for| with| that| within| under|$)", t)
+    if m and m.group(2).strip() in cities and not p["bbox"]:
+        c = cities[m.group(2).strip()]
+        p["circle"] = [c[0], c[1], _n(m.group(1))]; p["region_label"] = f"within {_n(m.group(1)):g} miles of {m.group(2).strip().title()}"; p["understood"].append(p["region_label"])
+        rest = rest.replace(m.group(0), " ")
+    t = rest
+    for key, cs in REGIONS.items():
+        if re.search(r"\b" + re.escape(key) + r"\b", t) and not p["counties"] and not p["bbox"] and not p["circle"]:
+            p["counties"] = list(cs); p["region_label"] = key.upper() if key == "dfw" else key.title(); p["understood"].append(f"region: {p['region_label']} ({len(cs)} counties)")
+    for c in counties:
+        if re.search(r"\b" + re.escape(c.lower()) + r" county\b", t) and c not in p["counties"]:
+            p["counties"].append(c); p["understood"].append(f"{c} County")
+    # what looked like a requirement and was not read
+    for word in ("shape", "contiguous", "easement", "mortgage", "zoned", "zoning", "for sale", "listed", "asking"):
+        if word in t and not any(word in u for u in p["understood"]):
+            p["ignored"].append(word)
+    if not p["use"]:
+        p["use"] = "industrial"; p["understood"].append("use not stated — screened as industrial")
+    return p
+
+
+def target_of(p: dict) -> dict:
+    t = dict(rd.TARGETS[p["use"]], use=p["use"])
+    if p.get("load_mw"):
+        t["load_mw"] = p["load_mw"]
+    if p.get("water_afy"):
+        t["water_afy"] = p["water_afy"]
+    lo = p.get("acres_min") or t["acres"][0]; hi = p.get("acres_max") or max(t["acres"][1], lo * 3)
+    t["acres"] = (lo, hi)
+    return t
+
+
+def where_sql(p: dict) -> str:
+    """The hard requirements as SQL over the index; NULL is 'unmeasured' and
+    is excluded by a distance cap (a cap must be met, not unknown) but kept by
+    a flood cap (no flood layer reads as 0)."""
+    w = ['"location.lon" is not null']
+    if p.get("acres_min"):
+        w.append(f'"parcel.gross_acres" >= {p["acres_min"]}')
+    if p.get("acres_max"):
+        w.append(f'"parcel.gross_acres" <= {p["acres_max"]}')
+    if p.get("transmission_max_mi"):
+        w.append(f'"parcel.grid_hv_m" <= {p["transmission_max_mi"] * MI}')
+    if p.get("transmission_min_kv"):
+        w.append(f'"parcel.grid_hv_kv" >= {p["transmission_min_kv"]}')
+    if p.get("substation_max_mi"):
+        w.append(f'"parcel.substation_m" <= {p["substation_max_mi"] * MI}')
+    if p.get("flood_max_pct") is not None:
+        w.append(f'coalesce("parcel.sfha_fraction", 0) <= {p["flood_max_pct"] / 100.0}')
+    if p.get("exclude_floodway"):
+        w.append('coalesce("parcel.floodway_fraction", 0) < 0.25')
+    for key, col in (("interstate_max_mi", "parcel.interstate_m"), ("highway_max_mi", "parcel.highway_m"), ("exit_max_mi", "parcel.interchange_m"),
+                     ("rail_max_mi", "parcel.rail_m"), ("airport_max_mi", "parcel.airport_m"), ("fiber_max_mi", "parcel.fiber_m")):
+        if p.get(key):
+            w.append(f'"{col}" <= {p[key] * MI}')
+    if p.get("slope_max_pct") is not None:
+        w.append(f'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0) <= {p["slope_max_pct"]}')
+    if p.get("exclude_city_limits"):
+        w.append('(upper("parcel.in_city") = \'NONE\' or "parcel.in_city" is null)')
+    if p.get("require_city_or_etj"):
+        w.append('(upper(coalesce("parcel.in_city", \'NONE\')) <> \'NONE\' or upper(coalesce("parcel.etj_of", \'NONE\')) <> \'NONE\')')
+    if p.get("water_ccn_required"):
+        w.append('upper(coalesce("parcel.water_ccn", \'NONE\')) <> \'NONE\'')
+    if p.get("sewer_ccn_required"):
+        w.append('upper(coalesce("parcel.sewer_ccn", \'NONE\')) <> \'NONE\'')
+    if p.get("min_tenure_years"):
+        w.append(f'"ownership.tenure_years" >= {p["min_tenure_years"]}')
+    if p.get("exclude_recent_buyers"):
+        w.append('coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false')
+    if p.get("max_price_per_acre"):
+        w.append(f'("parcel.land_value" is null or "parcel.land_value" / nullif("parcel.gross_acres", 0) <= {p["max_price_per_acre"]})')
+    if p.get("counties"):
+        w.append("county in (" + ",".join("'" + c.replace("'", "''") + "'" for c in p["counties"]) + ")")
+    if p.get("bbox"):
+        x0, y0, x1, y1 = p["bbox"]
+        w.append(f'"location.lon" between {x0} and {x1} and "location.lat" between {y0} and {y1}')
+    if p.get("circle"):
+        cx, cy, r = p["circle"]; ky = 110540.0; kx = 111320.0 * math.cos(math.radians(cy))
+        w.append(f'(("location.lon" - {cx}) * {kx}) * (("location.lon" - {cx}) * {kx}) + (("location.lat" - {cy}) * {ky}) * (("location.lat" - {cy}) * {ky}) <= {(r * MI) ** 2}')
+    # a value screen never rescues a parcel the roll says is public or protected land
+    w.append('coalesce("parcel.protected_area_kind", \'\') not in (\'fee\')')
+    return " and ".join(w)
+
+
+def connect(index_dir: str = INDEX):
+    import duckdb
+    con = duckdb.connect()
+    con.execute(f"create view parcels as select * from read_parquet('{index_dir}/*.parquet', union_by_name=true)")
+    return con
+
+
+def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_n: int = 25) -> dict:
+    """Hard requirements → qualified → Tier 1, with counts at every step."""
+    con = con or connect(index_dir)
+    total = con.execute("select count(*) from parcels").fetchone()[0]
+    where = where_sql(p)
+    matched = con.execute(f"select count(*) from parcels where {where}").fetchone()[0]
+    target = target_of(p)
+    order = ('"parcel.grid_hv_m" asc nulls last, "parcel.gross_acres" desc' if target["use"] in ("data_center", "industrial")
+             else '"parcel.growth_score" desc nulls last, "parcel.gross_acres" desc')
+    cur = con.execute(f"select * from parcels where {where} order by {order} limit {limit}")
+    cols = [d[0] for d in cur.description]
+    rows = []
+    for row in cur.fetchall():
+        rec = {c: v for c, v in zip(cols, row) if v is not None}
+        r = rd.readiness(rec, target)
+        if r["readiness"] is None:
+            continue
+        if p.get("strong_water") and (r["components"]["water"]["score"] or 0) < 60:
+            continue
+        rows.append({"county": rec["county"], "apn": rec["apn"], "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
+                     "acres": rec.get("parcel.gross_acres"), "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"],
+                     "components": r["components"], "coverage": r["coverage"], "highlights": r["facts"][:6], "penalties": r["penalties"][:4]})
+    qualified = [x for x in rows if x["verdict"] != "LIKELY NO-GO" and x["readiness"] >= (p.get("min_readiness") or 55)]
+    qualified.sort(key=lambda x: (-x["readiness"], -(x["coverage"] or 0)))
+    # Tier 1: LIKELY GO or readiness 68 and above; a thin result still names its
+    # best ten so an empty tier never hides the best of a hard profile
+    tier1 = [x for x in qualified if x["verdict"] == "LIKELY GO" or x["readiness"] >= 68]
+    if len(tier1) < 5:
+        tier1 = qualified[:10]
+    tier1 = tier1[:tier1_n]
+    for i, x in enumerate(tier1):
+        x["rank"] = i + 1
+        x["top_pct"] = round(100.0 * (i + 1) / max(total, 1), 4)
+    return {"profile": p, "target": target, "analysed": total, "matched": matched, "read": len(rows), "qualified": len(qualified),
+            "tier1": tier1, "qualified_rows": qualified[:300], "truncated": matched > limit,
+            "where": where, "note": (f"the hard requirements matched {matched:,} parcels and {limit:,} were read against the readiness engine "
+                                    + ("(the closest to transmission first)" if target["use"] in ("data_center", "industrial") else "(the highest growth first)")
+                                    + "; tighten the profile to read them all" if matched > limit else None)}
+
+
+def funnel_text(f: dict) -> str:
+    p = f["profile"]
+    out = [f"understood: {'; '.join(p['understood'])}" + (f"   (not read: {', '.join(p['ignored'])})" if p["ignored"] else ""),
+           f"{f['analysed']:,} parcels analysed  →  {f['matched']:,} meet the hard requirements  →  {f['qualified']:,} qualified  →  {len(f['tier1'])} Tier 1"]
+    if f.get("note"):
+        out.append("note: " + f["note"])
+    for x in f["tier1"]:
+        out.append(f"  {x['rank']:>2}. {x['county']} {x['apn']}  {x['acres'] or 0:,.0f} ac  readiness {x['readiness']:,.0f}  {x['verdict']}  top {x['top_pct']:.3f}%  — {x['highlights'][0] if x['highlights'] else ''}")
+    return "\n".join(out)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("text", nargs="?"); ap.add_argument("--json"); ap.add_argument("--index", default=INDEX); ap.add_argument("--limit", type=int, default=15000)
+    ap.add_argument("--parse-only", action="store_true"); ap.add_argument("--out")
+    a = ap.parse_args()
+    if a.json:
+        with open(a.json, encoding="utf-8") as fh:
+            p = json.load(fh)
+    elif a.text:
+        p = parse(a.text)
+    else:
+        ap.error("a sentence or --json profile.json")
+    if a.parse_only:
+        print(json.dumps({k: v for k, v in p.items() if v not in (None, [], False)}, indent=1)); return
+    f = funnel(p, index_dir=a.index, limit=a.limit)
+    print(funnel_text(f))
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as fh:
+            json.dump(f, fh, indent=1)
+
+
+if __name__ == "__main__":
+    main()

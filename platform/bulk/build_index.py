@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""
+build_index — every parcel's engine fields in a Parquet index, so an
+acquisition profile screens 12.1 million parcels in seconds instead of
+walking 253 county files.
+
+    python3 platform/bulk/build_index.py --county Llano
+    python3 platform/bulk/build_index.py --all [--workers 2]
+    python3 platform/bulk/build_index.py --status
+
+    cad_local/index/<County>.parquet    one file per county: apn, county, lon,
+                                        lat, the ownership flags and every
+                                        parcel.* field the passes stamped
+    cad_local/index/.meta.json          the column set, the type rule, the
+                                        counts, when each county was indexed
+
+Why a second copy of the fields: the county files are the system of record
+and stream in a gigabyte, but a screen over the state ("200-600 acres,
+345 kV within 3 mi, under 5% floodplain, an interstate within 15 mi") would
+walk 12 million records through Python every time. The index is columnar
+and compressed, DuckDB reads only the columns a screen names, and the same
+screen answers in a few seconds on one core.
+
+Nothing licensed leaves the county file: owner names, mailing addresses,
+situs and legal descriptions are not indexed. The index carries the
+ownership FLAGS (entity, out-of-state, tenure years) and the public-source
+site fields.
+
+Types are decided by a rule, not by the first value seen, so every county's
+file has the same schema and DuckDB unions them: a field named *_m, *_pct,
+*_fraction, *_mw, *_kv, *_acres, *_ft, *_min, *_n, *_score, *_1mi, *_500m,
+*_1km, *_per_1k, *_years, *_since, *_retire or a few named ones is a double
+(a value that will not parse is NULL); a few named flags are booleans;
+everything else is a string (lists and dicts as JSON). The index is rebuilt
+per county after any pass, by the chain's post step.
+"""
+from __future__ import annotations
+import argparse, glob, json, os, re, sys, time
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                       # noqa: E402
+
+INDEX = os.path.join(ROOT, "cad_local", "index")
+META = os.path.join(INDEX, ".meta.json")
+CHUNK = 100_000
+NUMERIC_SUFFIX = re.compile(r"_(m|pct|fraction|mw|kv|acres|ft|min|n|score|1mi|500m|1km|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr)$")
+NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.lots_1mi", "parcel.roll_new_1mi", "parcel.relief_m", "parcel.dem_res_m",
+                 "parcel.plant_since", "parcel.plant_retire", "parcel.county_growth_pct", "parcel.tract_jobs_sqmi", "parcel.tract_income",
+                 "parcel.tax_rate", "parcel.traffic_aadt", "parcel.traffic_year", "parcel.school_score", "parcel.growth_score",
+                 "parcel.flood_500yr_fraction", "parcel.flood_ve_fraction", "parcel.floodway_fraction", "parcel.sfha_fraction",
+                 "parcel.developed_pct", "parcel.tree_pct", "parcel.fuel_burnable_pct", "parcel.fuel_high_pct", "parcel.wetland_acres",
+                 "parcel.waterbody_acres", "parcel.roll_acres_prev", "parcel.roll_turnover_1mi_pct", "parcel.quake_n", "parcel.quake_max_mag",
+                 "parcel.env_sites_1km", "parcel.wetlands_500m", "parcel.area_supply_well_count", "parcel.area_well_median_depth_ft",
+                 "parcel.nfip_claims", "parcel.nfip_paid", "parcel.disasters_since_2015", "parcel.wind_turbines_5km", "parcel.fiber_providers",
+                 "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.city_pop", "parcel.town_pop", "ownership.tenure_years",
+                 "location.lon", "location.lat"}
+BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parcel.roll_new", "parcel.roll_owner_changed",
+              "parcel.flood_zones_checked", "parcel.existing_well", "parcel.airport_customs", "parcel.orphan_well_near",
+              "parcel.wells_on_site", "parcel.fiber_business", "parcel.lcra_wqz", "parcel.built_cover", "parcel.recent_buyer"}
+KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years")
+
+
+def kind(field: str) -> str:
+    if field in BOOL_NAMES:
+        return "bool"
+    if field in NUMERIC_NAMES or NUMERIC_SUFFIX.search(field):
+        return "double"
+    return "string"
+
+
+def _num(v):
+    if v is None or isinstance(v, bool):
+        return None
+    try:
+        f = float(v)
+        return f if f == f else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _bool(v):
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, (int, float)):
+        return bool(v)
+    s = str(v).strip().lower()
+    return True if s in ("true", "yes", "1") else False if s in ("false", "no", "0", "none", "") else None
+
+
+def _str(v):
+    if v is None:
+        return None
+    if isinstance(v, (dict, list)):
+        return json.dumps(v, separators=(",", ":"))
+    return str(v)
+
+
+def field_set() -> list:
+    """Every parcel.* field the dictionary knows, plus the kept top-level ones —
+    the schema is the union so every county's file has the same columns."""
+    fields = set(KEEP_TOP)
+    try:
+        with open(os.path.join(ROOT, "platform", "docs", "site-fields.md"), encoding="utf-8") as fh:
+            fields |= set(re.findall(r"`(parcel\.[a-z0-9_]+)`", fh.read()))
+    except OSError:
+        pass
+    # fields the engines read that the dictionary may not carry
+    for f in ("readiness.py", "industrialscore.py", "personas.py", "platform/etl/sitelines.py", "platform/etl/pricecard.py"):
+        try:
+            with open(os.path.join(ROOT, f), encoding="utf-8") as fh:
+                fields |= set(re.findall(r'"(parcel\.[a-z0-9_]+)"', fh.read()))
+        except OSError:
+            pass
+    return sorted(fields)
+
+
+def schema_for(fields: list):
+    import pyarrow as pa
+    cols = [("county", pa.string()), ("apn", pa.string())]
+    for f in fields:
+        k = kind(f)
+        cols.append((f, pa.float64() if k == "double" else pa.bool_() if k == "bool" else pa.string()))
+    return pa.schema(cols)
+
+
+def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
+    import pyarrow as pa, pyarrow.parquet as pq
+    county = os.path.basename(path).split(".")[0]
+    os.makedirs(out_dir, exist_ok=True)
+    schema = schema_for(fields)
+    conv = {f: (_num if kind(f) == "double" else _bool if kind(f) == "bool" else _str) for f in fields}
+    dest = os.path.join(out_dir, f"{county}.parquet"); tmp = dest + ".tmp"
+    writer = pq.ParquetWriter(tmp, schema, compression="zstd")
+    cols: dict = {f: [] for f in fields}; apns: list = []; n = 0; bad = 0
+    def flush():
+        table = pa.table({"county": pa.array([county] * len(apns), pa.string()), "apn": pa.array(apns, pa.string()),
+                          **{f: pa.array(cols[f], schema.field(f).type) for f in fields}}, schema=schema)
+        writer.write_table(table)
+        for f in fields:
+            cols[f].clear()
+        apns.clear()
+    for apn, rec in cadio.iter_records(path):
+        if not isinstance(rec, dict):
+            bad += 1
+            continue
+        apns.append(str(apn))
+        for f in fields:
+            cols[f].append(conv[f](rec.get(f)))
+        n += 1
+        if len(apns) >= CHUNK:
+            flush()
+    if apns:
+        flush()
+    writer.close()
+    os.replace(tmp, dest)
+    return {"county": county, "rows": n, "skipped": bad, "bytes": os.path.getsize(dest), "indexed": time.strftime("%Y-%m-%d %H:%M")}
+
+
+def load_meta() -> dict:
+    try:
+        with open(META, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return {"counties": {}}
+
+
+def save_meta(meta: dict) -> None:
+    os.makedirs(INDEX, exist_ok=True)
+    with open(META + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(meta, fh, indent=1, sort_keys=True)
+    os.replace(META + ".tmp", META)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county"); ap.add_argument("--all", action="store_true"); ap.add_argument("--status", action="store_true")
+    ap.add_argument("--workers", type=int, default=2); ap.add_argument("--redo", action="store_true", help="rebuild counties already indexed")
+    ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    a = ap.parse_args()
+    meta = load_meta()
+    if a.status:
+        done = meta.get("counties", {})
+        print(f"{len(done)} counties indexed, {sum(v['rows'] for v in done.values()):,} rows, {sum(v['bytes'] for v in done.values()) / 1e9:.2f} GB")
+        return
+    if not a.county and not a.all:
+        ap.error("--county NAME or --all")
+    fields = field_set()
+    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
+             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
+                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".") and os.path.basename(p)[:-5] != "lead_history"))
+    if a.all and not a.redo:
+        paths = [p for p in paths if os.path.basename(p)[:-5] not in meta.get("counties", {})]
+    print(f"{len(paths)} counties, {len(fields)} fields", flush=True)
+    from concurrent.futures import ProcessPoolExecutor
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=max(1, a.workers)) as ex:
+        for r in ex.map(build_county, paths, [fields] * len(paths)):
+            meta.setdefault("counties", {})[r["county"]] = r
+            meta["fields"] = fields; meta["type_rule"] = "suffix rule in build_index.kind"
+            save_meta(meta)
+            print(f"{r['county']:<14} {r['rows']:>9,} rows  {r['bytes'] / 1e6:>7.1f} MB  {time.strftime('%H:%M')}", flush=True)
+    done = meta["counties"]
+    print(f"{len(done)} counties indexed, {sum(v['rows'] for v in done.values()):,} rows, {sum(v['bytes'] for v in done.values()) / 1e9:.2f} GB  {time.time() - t0:.0f}s")
+
+
+if __name__ == "__main__":
+    main()

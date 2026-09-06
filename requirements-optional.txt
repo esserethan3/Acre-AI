@@ -2,3 +2,9 @@ fiona
 pyshp
 # the state-extract road build (build_roads_osm.py --pbf); the Overpass path needs nothing beyond the standard library
 osmium==4.3.1
+# the customer portal and the statewide criteria index (platform/portal, platform/bulk/build_index.py)
+duckdb==1.5.5
+pyarrow==25.0.1
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.32

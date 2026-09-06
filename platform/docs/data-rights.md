@@ -35,6 +35,8 @@ exception and has its own page (`docs/data-licensing.md`).
 | Form 477 fixed broadband deployment (June 2021, fiber by census block); TIGER/Line 2010 blocks | FCC / Census Bureau | public domain | "FCC Form 477, June 2021" |
 | Generator Interconnection Status (GIS) report, monthly | ERCOT | public market information; ERCOT's disclaimer applies (a queue is not a commitment) | "ERCOT GIS Report, <month>" |
 | EIA-860 annual generator survey (plant coordinates, nameplate, dates) | U.S. Energy Information Administration | public domain | "EIA-860 2024" |
+| Transmission Project and Information Tracking (TPIT) report, quarterly | ERCOT | public planning information posted on ercot.com; a project is the TSP's plan, not a commitment, and the layer places it by substation name | "ERCOT TPIT, <date>" |
+| Groundwater district rules (production caps, exemptions, export) | each district's adopted rules, `data/water/district_rules.yaml` | public rules; every entry carries its rule number, date and verification status; a cap is the ceiling the rules state, never a permit | the district's rules, by name and date |
 | OpenStreetMap drivable roads from a state extract (geo2day.com's texas.pbf; the Overpass mirrors as the fallback), the drive-time graph | OpenStreetMap contributors | ODbL 1.0 — attribution required, share-alike on derived databases; the graph is not redistributed | "© OpenStreetMap contributors" |
 | NHS intermodal connectors, rail network, airports | BTS / FRA / FAA | public domain | "BTS NTAD" |
 | Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES, Building Permits Survey county files | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |

@@ -229,6 +229,13 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | `parcel.plant_proposed_m` | ✓ | metres to the nearest plant a utility has told |
 | `parcel.plant_proposed` | ✓ | EIA it is building (name), and |
 | `parcel.plant_proposed_mw` | ✓ | its megawatts |
+| `parcel.grid_upgrade_m` | ✓ | metres to the nearest planned or future ERCOT transmission project terminal (TPIT, placed at HIFLD substations and EIA-860 plants by name) |
+| `parcel.grid_upgrade` | ✓ | that project: "Oasis 345kV Substation Expansion — CNP, 345 kV, Planned, in service 2027" |
+| `parcel.grid_upgrade_kv` | ✓ | its voltage |
+| `parcel.grid_upgrade_year` | ✓ | its projected in-service year |
+| `parcel.grid_upgrade_status` | ✓ | Planned, Under Construction, Conceptual or In-Service, as the TSP reported it |
+| `parcel.grid_upgrades_10mi` | ✓ | project terminals within 10 mi |
+| `parcel.grid_upgrade_asof` | ✓ | the TPIT report date, "2026-07-13" |
 
 ## soil — `soil_bulk.py`
 
@@ -294,3 +301,15 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | `parcel.water_ccn` | ✓ | utility name, or "NONE" once checked and outside every bounded water service area |
 | `parcel.water_ccn_no` | ✓ | the PUC certificate number (joins to the docket) |
 | `parcel.sewer_ccn` | ✓ | same for sewer |
+
+## Ownership flags (the roll's facts, never its names)
+
+| field | | meaning |
+|---|---|---|
+| `ownership.owner_is_entity` | ✓ | the owner of record is a company, trust or public body rather than a person |
+| `ownership.owner_out_of_state` | ✓ | the mailing address is outside Texas |
+| `ownership.tenure_years` | ✓ | years the account has carried this owner on the rolls on hand (from the 2024 vintage) |
+| `ownership.tenure_min_years` | ✓ | the owner of record is unchanged since this many years ago — the oldest StratMap vintage (2019) that still shows the same owner (roll_diff --tenure) |
+| `ownership.tenure_max_years` | ✓ | the owner changed between vintages, so the hold is shorter than this |
+| `ownership.tenure_basis` | ✓ | "owner unchanged since the 2019-03 roll" / "owner changed between the 2019-03 and 2022-07 rolls" / "new account since the 2022-07 roll" |
+| `ownership.tenure_checked` | ✓ | the vintages compared, "2019,2022" |

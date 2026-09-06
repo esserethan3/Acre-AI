@@ -697,7 +697,22 @@ def power_line(r: dict) -> str | None:
         smw = _num(r.get("parcel.solar_project_mw"))
         bits.append(f"{r.get('parcel.solar_project') or 'a solar project'}" + (f" ({smw:,.0f} MW ac)" if smw else "")
                     + f" {sm / MI:,.1f} mi — USPVDB; an interconnection that exists, not this site's resource")
+    up = upgrade_clause(r)
+    if up:
+        bits.append(up)
     return " · ".join(bits) + tail
+
+
+def upgrade_clause(r: dict) -> str | None:
+    """The planned transmission project nearest the parcel (ERCOT TPIT)."""
+    asof = r.get("parcel.grid_upgrade_asof")
+    if not asof:
+        return None
+    m = _num(r.get("parcel.grid_upgrade_m"))
+    if m is None:
+        return f"no planned ERCOT transmission project within 15 mi (TPIT {asof})"
+    n = _num(r.get("parcel.grid_upgrades_10mi"))
+    return f"planned: {r.get('parcel.grid_upgrade')} {_dist(m)} away" + (f"; {n:,.0f} project terminals within 10 mi" if n and n >= 2 else "") + f" (ERCOT TPIT {asof})"
 
 
 def fiber_line(r: dict) -> str | None:
@@ -897,7 +912,8 @@ SITE_FIELDS = (
     "parcel.roll_new_1mi", "parcel.roll_turnover_1mi_pct",
     "parcel.ercot_queue_mw", "parcel.ercot_queue_ia_mw", "parcel.ercot_queue_n", "parcel.ercot_queue_top", "parcel.ercot_queue_asof",
     "parcel.plant_checked_m", "parcel.plant_m", "parcel.plant_name", "parcel.plant_tech", "parcel.plant_mw", "parcel.plant_since",
-    "parcel.plant_retire", "parcel.plant_proposed_m", "parcel.plant_proposed", "parcel.plant_proposed_mw",
+    "parcel.plant_retire", "parcel.plant_proposed_m", "parcel.plant_proposed", "parcel.plant_proposed_mw", "parcel.grid_upgrade_m", "parcel.grid_upgrade", "parcel.grid_upgrade_kv", "parcel.grid_upgrade_year",
+    "parcel.grid_upgrade_status", "parcel.grid_upgrades_10mi", "parcel.grid_upgrade_asof",
     "parcel.drive_checked", "parcel.drive_exit_min", "parcel.drive_hospital_min", "parcel.drive_town_min", "parcel.drive_snap_m",
 )
 

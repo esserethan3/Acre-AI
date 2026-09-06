@@ -79,6 +79,36 @@ AQUIFER_NOTE = {
 }
 
 
+DISTRICT_RULES = os.path.join(ROOT, "data", "water", "district_rules.yaml")
+_district_cache: dict = {}
+
+
+def district_rules() -> dict:
+    """data/water/district_rules.yaml: the districts' own production caps,
+    with their rule numbers, dates and verification status; {} without it."""
+    if "d" not in _district_cache:
+        try:
+            import yaml
+            with open(DISTRICT_RULES, encoding="utf-8") as fh:
+                _district_cache["d"] = (yaml.safe_load(fh) or {}).get("districts") or {}
+        except Exception:                                       # noqa: BLE001 — no yaml, no file: the read says so
+            _district_cache["d"] = {}
+    return _district_cache["d"]
+
+
+def district_rule(gcd) -> tuple[str, dict] | None:
+    """The first district on the parcel ("A / B" where boundaries overlap)
+    with an entry in the rules file."""
+    if not gcd or str(gcd).upper() in ("NONE", "NULL"):
+        return None
+    rules = district_rules()
+    for name in str(gcd).split(" / "):
+        name = name.strip()
+        if name in rules:
+            return name, rules[name]
+    return None
+
+
 def _component(name: str) -> dict:
     return {"name": name, "score": None, "facts": [], "estimates": [], "confirm": [], "penalties": [], "coverage": 0.0}
 
@@ -148,11 +178,29 @@ def power_readiness(rec: dict, target: dict) -> dict:
     util = rec.get("parcel.electric_utility")
     if util and str(util).upper() != "NONE":
         c["facts"].append(f"served by {util} ({rec.get('parcel.electric_utility_type') or 'utility'}) — the interconnection request goes there (HIFLD territories)")
+    # the grid that is being built: ERCOT's planned and future projects
+    um, ukv, ust, un = _num(rec.get("parcel.grid_upgrade_m")), _num(rec.get("parcel.grid_upgrade_kv")), rec.get("parcel.grid_upgrade_status"), _num(rec.get("parcel.grid_upgrades_10mi"))
+    upgrade_named = None
+    if rec.get("parcel.grid_upgrade_asof"):
+        if um is not None:
+            firm = 1.0 if str(ust or "").lower() in ("planned", "under construction", "in-service") else 0.5
+            cls = 1.0 if (ukv or 0) >= need_kv else 0.6
+            s += 6.0 * firm * cls / (1.0 + (um / MI) / 3.0)
+            upgrade_named = rec.get("parcel.grid_upgrade")
+            c["facts"].append(f"planned transmission: {upgrade_named}, {_miles(um)} away (ERCOT TPIT {rec['parcel.grid_upgrade_asof']})"
+                              + (f"; {un:,.0f} project terminals within 10 mi" if un and un >= 2 else ""))
+            c["estimates"].append("a planned project at the nearest substation is where the transmission service provider is already investing — a place to ask, not capacity for this site"
+                                  if firm == 1.0 else "a conceptual project is a study, not a commitment; the in-service year moves")
+        else:
+            c["facts"].append(f"no planned or future ERCOT transmission project within 15 mi (TPIT {rec['parcel.grid_upgrade_asof']})")
     # what nothing public answers
     c["confirm"].append("hosting capacity and a spare bay at the nearest substation — the transmission service provider's study")
     if load >= 75:
         c["confirm"].append("ERCOT's large-load interconnection process (75 MW and above, the 2026 batch study): the queue position and the in-service year are the TSP's to give")
-    c["confirm"].append("grid congestion and planned upgrades on this line — ERCOT's regional transmission plan, checked by name")
+    if upgrade_named:
+        c["confirm"].append(f"whether {upgrade_named.split(' — ')[0]} adds a bay or capacity for a new load at that substation — the TSP, by project number")
+    else:
+        c["confirm"].append("grid congestion and planned upgrades on this line — ERCOT's regional transmission plan, checked by name")
     c["score"] = clamp(s + 17.0) if measured else None
     c["coverage"] = round(measured / 5.0, 2)
     return c
@@ -191,7 +239,53 @@ def water_readiness(rec: dict, target: dict) -> dict:
         if _named(gcd):
             s += 10.0
             c["facts"].append(f"{gcd} permits wells here (TWDB district boundaries)")
-            c["confirm"].append(f"{gcd}: production permit, spacing and any tract-size rule for a well of this size — the district's rules and its board")
+            dr = district_rule(gcd)
+            acres = _num(rec.get("parcel.gross_acres")) or 0.0
+            if dr:
+                name, rule = dr
+                cap = _num(rule.get("production_limit_afy_per_acre"))
+                cite = f"{rule.get('source_title')}, as of {rule.get('as_of')}; {rule.get('status')}"
+                if cap and acres > 0:
+                    permitted = cap * acres
+                    c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year — {permitted:,.0f} acre-ft/yr on this tract's {acres:,.0f} acres ({cite})")
+                    if need > 0:
+                        if permitted >= need:
+                            s += 8.0
+                            c["estimates"].append(f"the district's per-acre rule supports {need:,.0f} acre-ft/yr on this acreage alone; the permit is still the board's decision")
+                        else:
+                            s -= 10.0
+                            more = (need - permitted) / cap
+                            c["penalties"].append(f"district cap short of the target: {permitted:,.0f} acre-ft/yr allowed on {acres:,.0f} acres against {need:,.0f} needed — about {more:,.0f} more contiguous acres of groundwater rights, or a utility supply")
+                            c["estimates"].append(f"{name}'s {cap:g} af/ac rule means the target needs roughly {need / cap:,.0f} contiguous acres of rights")
+                elif rule.get("by_aquifer_afy_per_acre") and acres > 0:
+                    by = rule["by_aquifer_afy_per_acre"]
+                    c["facts"].append(f"{name} caps production by aquifer: " + ", ".join(f"{k} {v:g} af/ac" for k, v in by.items()) + f" ({cite})")
+                    if need > 0:
+                        best = max(by.values())
+                        if best * acres < need:
+                            s -= 8.0
+                            c["penalties"].append(f"district cap short of the target: at most {best * acres:,.0f} acre-ft/yr on {acres:,.0f} acres from the best aquifer against {need:,.0f} needed")
+                elif rule.get("status") == "NO_CAP":
+                    c["facts"].append(f"{name}'s rules set no per-acre production cap — permits are by need, spacing and historic use ({cite})")
+                elif rule.get("status") == "PARTIAL":
+                    c["confirm"].append(f"{name} caps production per contiguous controlled acre ({rule.get('basis')}) — the figure for this aquifer, from the district")
+                if rule.get("moratorium"):
+                    stale = False
+                    try:
+                        import datetime as _dt
+                        stale = (_dt.date.today() - _dt.date.fromisoformat(rule.get("moratorium_as_of") or "1970-01-01")).days > int(rule.get("moratorium_ttl_days") or 30)
+                    except ValueError:
+                        stale = True
+                    if stale:
+                        c["confirm"].append(f"{name} reported a halt on new production permits on {rule.get('moratorium_as_of')} ({rule.get('moratorium_note')}); past its {rule.get('moratorium_ttl_days')}-day check window — confirm with the district before anything else")
+                    else:
+                        s -= 25.0
+                        c["penalties"].append(f"{name}: no new production permits ({rule.get('moratorium_note')}; as of {rule.get('moratorium_as_of')})")
+                if rule.get("export") and "permit" in str(rule["export"]).lower():
+                    c["confirm"].append(f"{name}: {rule['export']} — only if water leaves the district")
+                c["confirm"].append(f"{name}: the operating permit itself — spacing, tract size and the volume the board grants")
+            else:
+                c["confirm"].append(f"{gcd}: production permit, spacing and any tract-size rule for a well of this size — the district's rules and its board (not yet encoded in data/water/district_rules.yaml)")
         else:
             s += 18.0
             c["facts"].append("no groundwater district — a well needs no permit (the rule of capture)")
@@ -408,8 +502,19 @@ def commercial_readiness(rec: dict, target: dict) -> dict:
     growth and incentives — will this trade, and at what."""
     c = _component("commercial")
     measured = 0; s = 40.0
+    tmin, tmax = _num(rec.get("ownership.tenure_min_years")), _num(rec.get("ownership.tenure_max_years"))
     ten = _num(rec.get("ownership.tenure_years"))
-    if ten is not None:
+    if tmin is not None or tmax is not None:
+        measured += 1
+        basis = rec.get("ownership.tenure_basis") or "StratMap vintages"
+        if tmin is not None:
+            s += 12.0 if tmin >= 7 else 6.0
+            c["facts"].append(f"held at least {tmin:,.0f} years — {basis} (StratMap rolls {rec.get('ownership.tenure_checked') or ''})")
+            if tmin >= 7:
+                c["estimates"].append("a long-held tract is more often for sale at a price than a recent purchase")
+        else:
+            c["facts"].append(f"held under {tmax:,.0f} years — {basis} (StratMap rolls)")
+    elif ten is not None:
         measured += 1
         if ten >= 15:
             s += 12.0

@@ -325,10 +325,10 @@ async function site(county, apn) {
         <h3>AI analysis</h3><div class="para">${(s.analysis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="small mute">${esc(s.engine_note)}</p></div>
       <div class="card"><h2 style="margin:0 0 8px">Overview</h2><div class="kv">
         <div>Assessed land value</div><div>${money(o.land_value)} · ${money(o.land_value_per_acre)}/acre</div>
-        <div>Owner of record</div><div>${o.owner_is_entity == null ? 'not read' : o.owner_is_entity ? 'an entity' : 'an individual or family'}${o.owner_out_of_state ? ', out-of-state address' : ''}${o.tenure_years != null ? ` · ${fmt(o.tenure_years, 1)} yr on the roll` : ''}${o.roll_new ? ' · new account' : o.roll_owner_changed ? ' · owner changed since the prior roll' : ''}</div>
+        <div>Owner of record</div><div>${o.owner_is_entity == null ? 'not read' : o.owner_is_entity ? 'an entity' : 'an individual or family'}${o.owner_out_of_state ? ', out-of-state address' : ''}${o.tenure_min_years != null ? ` · held at least ${fmt(o.tenure_min_years)} yr (${esc(o.tenure_basis || '')})` : o.tenure_max_years != null ? ` · held under ${fmt(o.tenure_max_years)} yr (${esc(o.tenure_basis || '')})` : o.tenure_years != null ? ` · ${fmt(o.tenure_years, 1)} yr on the roll` : ''}${o.roll_new ? ' · new account' : o.roll_owner_changed ? ' · owner changed since the prior roll' : ''}</div>
         <div>Zoning</div><div>${esc(o.zoning || 'none mapped')}${o.zoning_desc ? ' — ' + esc(o.zoning_desc) : ''}</div>
         <div>Electric utility</div><div>${esc(o.electric_utility || '—')}</div>
-        <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV at ' + mi(o.grid_hv_m) : '—'} · substation ${mi(o.substation_m)}</div>
+        <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV at ' + mi(o.grid_hv_m) : '—'} · substation ${mi(o.substation_m)}${o.grid_upgrade ? ` · planned: ${esc(o.grid_upgrade)} (${mi(o.grid_upgrade_m)})` : ''}</div>
         <div>Water / sewer CCN</div><div>${esc(o.water_ccn || 'none')} / ${esc(o.sewer_ccn || 'none')}</div>
         <div>Aquifer / district</div><div>${esc(o.aquifer || '—')} / ${esc(o.gcd || 'no groundwater district')}</div>
         <div>Flood</div><div>SFHA ${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '%' : '—'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : '—'}</div>

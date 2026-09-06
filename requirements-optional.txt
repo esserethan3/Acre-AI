@@ -1,2 +1,4 @@
 fiona
 pyshp
+# the state-extract road build (build_roads_osm.py --pbf); the Overpass path needs nothing beyond the standard library
+osmium==4.3.1

@@ -1,0 +1,1033 @@
+#!/usr/bin/env python3
+"""
+app — the Acre customer portal (app.acreai.com): the private web app an
+enterprise customer logs into. One process serves the single-page front end
+(static/index.html), the JSON API it calls, the share links for reports and
+the bearer-key API (/api/v1) an integrator calls.
+
+    python3 platform/portal/app.py                      # http://127.0.0.1:8300, bootstraps a demo workspace on first run
+    python3 platform/portal/app.py --port 8300 --host 0.0.0.0
+    python3 platform/portal/app.py --create-workspace "Acme Data Centers" --admin cto@acme.com --admin-name "A. Chen"
+    uvicorn platform.portal.app:app --port 8300         # the same app under any ASGI server
+
+What it is built on: the statewide index (cad_local/index, DuckDB over the
+Parquet files), the readiness engine (readiness.py), the natural-language
+criteria parser and funnel (criteria.py), the site sentences (sitelines),
+the buyer personas, the industrial engine's card, the price card, the
+county gates (county_rules.yaml) and the memo builder (memo.py). The
+portal's own state — workspaces, people, projects, the site pipeline,
+saved searches, alerts, reports, keys — is SQLite (db.py).
+
+What never leaves: owner names, mailing addresses, situs and legal
+descriptions are not in the index and are not served. A site page carries
+the ownership FLAGS (entity, out-of-state, tenure), which is what a buyer
+needs to decide whether to pick up the phone; the roll itself stays in the
+county file behind the licence.
+"""
+from __future__ import annotations
+import argparse, io, json, os, re, secrets, subprocess, sys, threading, time
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.join(ROOT, "platform", "etl"), HERE):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+from fastapi import FastAPI, Request, HTTPException                      # noqa: E402
+from fastapi.responses import HTMLResponse, JSONResponse, Response, PlainTextResponse   # noqa: E402
+from fastapi.staticfiles import StaticFiles                              # noqa: E402
+import db                                                                 # noqa: E402
+import memo as memo_mod                                                   # noqa: E402
+import readiness as rd                                                    # noqa: E402
+import criteria as cr                                                     # noqa: E402
+from sitelines import LINES                                               # noqa: E402
+from personas import fits, fit_line                                       # noqa: E402
+import industrialscore as isc                                             # noqa: E402
+from pricecard import price_card, load_market                             # noqa: E402
+from site_memo import gates_for                                           # noqa: E402
+from export_industrial_leads import screen_bands                          # noqa: E402
+
+INDEX = os.environ.get("ACRE_INDEX") or cr.INDEX
+REPORTS_DIR = os.environ.get("ACRE_REPORTS") or os.path.join(ROOT, "cad_local", "portal_reports")
+CHROME = next((p for p in ("/opt/pw-browsers/chromium-1194/chrome-linux/chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome")
+               if os.path.exists(p)), None)
+COOKIE = "acre_session"
+SEARCH_LIMIT = int(os.environ.get("ACRE_SEARCH_LIMIT") or 15000)
+DEMO_EMAIL = "demo@acreai.com"
+DEMO_CRITERIA = ("Data center site 200 to 600 acres in Central Texas, 345 kV within 3 miles, under 5% floodplain, "
+                 "no floodway, an interstate within 15 miles, 150 MW, strong groundwater")
+
+app = FastAPI(title="Acre AI portal", docs_url=None, redoc_url=None)
+_dbcon = db.connect()
+_dblock = threading.Lock()
+_index_con = None
+_index_lock = threading.Lock()
+_gates_cache: dict = {}
+_market_cache: dict = {}
+_search_cache: dict = {}
+
+
+# ------------------------------------------------------------------ helpers --
+
+def index_con():
+    global _index_con
+    if _index_con is None:
+        _index_con = cr.connect(INDEX)
+    return _index_con
+
+
+def index_status() -> dict:
+    try:
+        with open(os.path.join(INDEX, ".meta.json"), encoding="utf-8") as fh:
+            meta = json.load(fh)
+    except (OSError, ValueError):
+        meta = {"counties": {}}
+    done = meta.get("counties", {})
+    return {"counties": len(done), "parcels": sum(v.get("rows", 0) for v in done.values()),
+            "bytes": sum(v.get("bytes", 0) for v in done.values()), "fields": len(meta.get("fields") or []),
+            "latest": max((v.get("indexed", "") for v in done.values()), default=None)}
+
+
+def q(sql: str, args: tuple = ()) -> list:
+    with _dblock:
+        return db.rows(_dbcon.execute(sql, args))
+
+
+def q1(sql: str, args: tuple = ()):
+    with _dblock:
+        r = _dbcon.execute(sql, args).fetchone()
+    return dict(r) if r else None
+
+
+def x(sql: str, args: tuple = ()) -> int:
+    with _dblock:
+        cur = _dbcon.execute(sql, args); _dbcon.commit()
+        return cur.lastrowid
+
+
+def now() -> float:
+    return time.time()
+
+
+def _decode(rec: dict) -> dict:
+    """An index row back into the record the engines read: JSON strings to
+    lists and dicts, NULLs dropped."""
+    out = {}
+    for k, v in rec.items():
+        if v is None:
+            continue
+        if isinstance(v, str) and v[:1] in "[{":
+            try:
+                v = json.loads(v)
+            except ValueError:
+                pass
+        out[k] = v
+    return out
+
+
+def index_row(county: str, apn: str) -> dict | None:
+    with _index_lock:
+        cur = index_con().execute('select * from parcels where lower(county)=lower(?) and apn=?', (county, apn))
+        cols = [d[0] for d in cur.description]
+        row = cur.fetchone()
+    if not row:
+        return None
+    rec = _decode({c: v for c, v in zip(cols, row)})
+    rec["parcel.county"] = rec.get("county") or county
+    return rec
+
+
+def _gates(county: str) -> list:
+    if county not in _gates_cache:
+        _gates_cache[county] = gates_for(county)
+    return _gates_cache[county]
+
+
+def _market(county: str) -> tuple[dict, dict]:
+    if county not in _market_cache:
+        _market_cache[county] = (load_market(county), screen_bands(county))
+    return _market_cache[county]
+
+
+def target_from(ws: dict, params: dict) -> dict:
+    use = params.get("use") or ws.get("default_use") or "data_center"
+    if use not in rd.TARGETS:
+        use = "data_center"
+    t = dict(rd.TARGETS[use], use=use)
+    lm = params.get("load_mw") or (ws.get("default_load_mw") if use == ws.get("default_use") else None)
+    wa = params.get("water_afy") or (ws.get("default_water_afy") if use == ws.get("default_use") else None)
+    if lm:
+        t["load_mw"] = float(lm)
+    if wa:
+        t["water_afy"] = float(wa)
+    if params.get("acres_min") or params.get("acres_max"):
+        lo = float(params.get("acres_min") or t["acres"][0]); hi = float(params.get("acres_max") or max(t["acres"][1], lo * 3))
+        t["acres"] = (lo, hi)
+    return t
+
+
+SECTION_LINES = {
+    "power": ("power", "fiber", "utilities"),
+    "water": ("groundwater", "streams", "wetlands"),
+    "development": ("floodzones", "terrain", "soil", "geology", "landcover", "wildfire", "protected", "habitat", "environment", "air", "zoning"),
+    "transportation": ("road", "highway", "traffic", "rail", "airport"),
+    "commercial": ("growth", "project", "incentives", "tax", "city", "schools", "services"),
+}
+
+
+def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) -> dict:
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, f"no parcel {apn} in {county} County in the index")
+    county = rec["parcel.county"]
+    r = rd.readiness(rec, target)
+    lines = {k: fn(rec) for k, fn in LINES.items()}
+    lines = {k: v for k, v in lines.items() if v}
+    ft = fits(rec)
+    sc = isc.score(rec)
+    cd = isc.card(rec, sc)
+    market, bands = _market(county)
+    ac = rec.get("parcel.gross_acres")
+    pc = price_card({"acres": ac, "land_value": rec.get("parcel.land_value"), **(bands.get(apn) or {})}, market.get(apn), dev_score=sc.get("score"))
+    gates = _gates(county)
+    unverified = [g for g in gates if (g.get("status") or "") != "VERIFIED"]
+    load_bearing = [g for g in gates if str(g.get("severity") or "").upper() in ("MATERIAL", "BLOCKING")]
+    subs = {k: {"value": getattr(v, "value", None), "confidence": getattr(v, "confidence", None),
+                "drivers": list(getattr(v, "drivers", []) or [])[:4], "penalties": list(getattr(v, "penalties", []) or [])[:4]}
+            for k, v in (sc.get("subscores") or {}).items()}
+    lv = rd._num(rec.get("parcel.land_value")) if hasattr(rd, "_num") else rec.get("parcel.land_value")
+    overview = {
+        "acres": ac, "site_class": isc.site_class(ac or 0) if ac else None, "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
+        "county": county, "in_city": rec.get("parcel.in_city"), "etj_of": rec.get("parcel.etj_of"), "zoning": rec.get("parcel.zoning_code"),
+        "zoning_desc": rec.get("parcel.zoning_desc"), "land_value": lv, "land_value_per_acre": (lv / ac if lv and ac else None),
+        "owner_is_entity": rec.get("ownership.owner_is_entity"), "owner_out_of_state": rec.get("ownership.owner_out_of_state"),
+        "tenure_years": rec.get("ownership.tenure_years"), "recent_buyer": rec.get("parcel.recent_buyer"),
+        "roll_new": rec.get("parcel.roll_new"), "roll_owner_changed": rec.get("parcel.roll_owner_changed"),
+        "electric_utility": rec.get("parcel.electric_utility"), "water_ccn": rec.get("parcel.water_ccn"), "sewer_ccn": rec.get("parcel.sewer_ccn"),
+        "aquifer": rec.get("parcel.aquifer"), "gcd": rec.get("parcel.gcd"), "elev_m": rec.get("parcel.elev_m"), "slope_pct": rec.get("parcel.dem_slope_pct"),
+        "sfha_fraction": rec.get("parcel.sfha_fraction"), "floodway_fraction": rec.get("parcel.floodway_fraction"),
+        "grid_hv_kv": rec.get("parcel.grid_hv_kv"), "grid_hv_m": rec.get("parcel.grid_hv_m"), "substation_m": rec.get("parcel.substation_m"),
+        "interstate_m": rec.get("parcel.interstate_m"), "highway_m": rec.get("parcel.highway_m"), "exit_m": rec.get("parcel.exit_m") or rec.get("parcel.interchange_m"),
+        "rail_m": rec.get("parcel.rail_m"), "airport_m": rec.get("parcel.airport_m"), "fiber_m": rec.get("parcel.fiber_m"),
+        "growth_score": rec.get("parcel.growth_score"), "city_50k_m": rec.get("parcel.city_50k_m"), "town_5k_m": rec.get("parcel.town_5k_m"),
+        "drive_exit_min": rec.get("parcel.drive_exit_min"), "drive_town_min": rec.get("parcel.drive_town_min"), "drive_hospital_min": rec.get("parcel.drive_hospital_min"),
+    }
+    sections = {}
+    for k in ("power", "water", "development", "transportation", "commercial", "land"):
+        c = r["detail"][k]
+        sections[k] = {"score": c["score"], "coverage": c["coverage"], "facts": c["facts"], "estimates": c["estimates"], "confirm": c["confirm"],
+                       "penalties": c["penalties"], "lines": {n: lines[n] for n in SECTION_LINES.get(k, ()) if n in lines}}
+    out = {"county": county, "apn": apn, "lon": rec.get("location.lon"), "lat": rec.get("location.lat"), "acres": ac,
+           "target": r["target"], "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "coverage": r["coverage"],
+           "components": r["components"], "weights": r["weights"], "success_probability": r["success_probability"],
+           "facts": r["facts"], "estimates": r["estimates"], "confirm": r["confirm"], "penalties": r["penalties"], "engine_note": r["note"],
+           "overview": overview, "sections": sections, "lines": lines,
+           "fits": [{"key": k, **v, "line": fit_line(v)} for k, v in ft.items()],
+           "development_score": {"score": sc.get("score"), "band": sc.get("band"), "confidence": sc.get("confidence"), "why_none": sc.get("why_none"), "subscores": subs},
+           "card": {k: v for k, v in cd.items() if k in ("flood_risk", "terrain", "road_access", "highway_access", "power", "water", "rail", "wetlands",
+                                                            "land_cover", "environment", "zoning", "not_measured", "potential_entitled_value")},
+           "price": pc, "gates": {"n": len(gates), "unverified": len(unverified), "load_bearing": load_bearing[:12],
+                                  "note": None if gates else f"no encoded county rules for {county} County yet — the lot-yield engine does not score here"},
+           "generated": time.strftime("%Y-%m-%d %H:%M")}
+    out["analysis"] = memo_mod.analysis(out)
+    out["diligence"] = memo_mod.diligence(out)
+    out["next_actions"] = memo_mod.next_actions(out)
+    if ws_id:
+        out["pipeline"] = q("select s.id, s.project_id, p.name as project, s.stage, s.stage_reason, s.stage_at from sites s left join projects p on p.id=s.project_id "
+                            "where s.workspace_id=? and lower(s.county)=lower(?) and s.apn=? order by s.updated desc", (ws_id, county, apn))
+    return out
+
+
+def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int | None = None) -> dict:
+    p = cr.parse(text)
+    if not p.get("use_stated"):
+        p["use"] = ws.get("default_use") or "data_center"
+        p["understood"] = [u for u in p["understood"] if not u.startswith("use not stated")]
+        p["understood"].insert(0, f"use: {rd.TARGETS[p['use']]['label']} (the workspace default — say 'data center', 'industrial', 'residential' or 'land' to change it)")
+    if p["use"] == ws.get("default_use"):
+        p["load_mw"] = p["load_mw"] or ws.get("default_load_mw"); p["water_afy"] = p["water_afy"] or ws.get("default_water_afy")
+    key = (json.dumps({k: v for k, v in p.items() if k not in ("understood", "ignored", "text")}, sort_keys=True), limit)
+    hit = _search_cache.get(key)
+    if hit and now() - hit["at"] < 900:
+        f = json.loads(json.dumps(hit["f"]))
+    else:
+        with _index_lock:
+            f = cr.funnel(p, index_con(), limit=limit, index_dir=INDEX)
+        _search_cache[key] = {"at": now(), "f": json.loads(json.dumps(f))}
+        if len(_search_cache) > 40:
+            _search_cache.pop(next(iter(_search_cache)))
+    f["where"] = None
+    if project_id:
+        have = {(s["county"].lower(), s["apn"]): s["stage"] for s in q("select county, apn, stage from sites where project_id=?", (project_id,))}
+        for row in f["tier1"] + f["qualified_rows"]:
+            row["stage"] = have.get((row["county"].lower(), row["apn"]))
+    return f
+
+
+# --------------------------------------------------------------------- auth --
+
+def current(request: Request) -> dict:
+    auth = request.headers.get("authorization") or ""
+    if auth.lower().startswith("bearer acre_"):
+        with _dblock:
+            ws = db.workspace_for_key(_dbcon, auth.split(None, 1)[1].strip())
+        if not ws:
+            raise HTTPException(401, "invalid API key")
+        return {"id": None, "email": "api-key", "name": ws["name"] + " API", "role": "analyst", "workspace_id": ws["id"], "api": True, "workspace": ws}
+    with _dblock:
+        u = db.user_for_token(_dbcon, request.cookies.get(COOKIE))
+    if not u:
+        raise HTTPException(401, "sign in")
+    u["workspace"] = q1("select * from workspaces where id=?", (u["workspace_id"],))
+    return u
+
+
+def require(u: dict, *roles: str) -> None:
+    if u["role"] not in roles:
+        raise HTTPException(403, f"this needs one of: {', '.join(roles)} (you are {u['role']})")
+
+
+def project_for(u: dict, project_id: int) -> dict:
+    p = q1("select * from projects where id=? and workspace_id=?", (project_id, u["workspace_id"]))
+    if not p:
+        raise HTTPException(404, "no such project")
+    if u["role"] == "external" and not q1("select 1 as ok from project_members where project_id=? and user_id=?", (project_id, u["id"])):
+        raise HTTPException(403, "you are not on this project")
+    return p
+
+
+def visible_projects_sql(u: dict) -> tuple[str, tuple]:
+    if u["role"] == "external":
+        return ("select p.* from projects p join project_members m on m.project_id=p.id where p.workspace_id=? and m.user_id=? and p.archived=0 order by p.updated desc",
+                (u["workspace_id"], u["id"]))
+    return ("select * from projects where workspace_id=? and archived=0 order by updated desc", (u["workspace_id"],))
+
+
+async def body(request: Request) -> dict:
+    try:
+        d = await request.json()
+    except ValueError:
+        d = {}
+    return d if isinstance(d, dict) else {}
+
+
+@app.post("/api/login")
+async def login(request: Request):
+    d = await body(request)
+    with _dblock:
+        res = db.authenticate(_dbcon, d.get("email") or "", d.get("password") or "")
+    if not res:
+        raise HTTPException(401, "that email and password do not match")
+    u = res["user"]; u.pop("pw_hash", None); u.pop("salt", None)
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} signed in")
+    resp = JSONResponse({"user": u, "workspace": q1("select * from workspaces where id=?", (u["workspace_id"],))})
+    resp.set_cookie(COOKIE, res["token"], httponly=True, samesite="lax", max_age=14 * 86400, path="/")
+    return resp
+
+
+@app.post("/api/logout")
+def logout(request: Request):
+    tok = request.cookies.get(COOKIE)
+    if tok:
+        x("delete from sessions where token=?", (tok,))
+    resp = JSONResponse({"ok": True}); resp.delete_cookie(COOKIE, path="/")
+    return resp
+
+
+@app.get("/api/me")
+def me(request: Request):
+    u = current(request)
+    return {"user": {k: v for k, v in u.items() if k != "workspace"}, "workspace": u["workspace"], "index": index_status(),
+            "stages": db.STAGES, "roles": db.ROLES, "targets": rd.TARGETS, "unread_alerts": (q1("select count(*) as n from alerts where workspace_id=? and read=0", (u["workspace_id"],)) or {}).get("n", 0)}
+
+
+@app.post("/api/password")
+async def password(request: Request):
+    u = current(request); d = await body(request)
+    if u.get("api"):
+        raise HTTPException(403, "keys have no password")
+    pw = d.get("password") or ""
+    if len(pw) < 10:
+        raise HTTPException(400, "use at least ten characters")
+    with _dblock:
+        db.set_password(_dbcon, u["id"], pw)
+    return {"ok": True}
+
+
+# ------------------------------------------------------------------- search --
+
+@app.post("/api/search")
+async def search(request: Request):
+    u = current(request); d = await body(request)
+    text = (d.get("text") or "").strip()
+    if not text:
+        raise HTTPException(400, "say what you are trying to find")
+    t0 = now()
+    f = run_search(text, u["workspace"], limit=min(int(d.get("limit") or SEARCH_LIMIT), 60000), project_id=d.get("project_id"))
+    f["seconds"] = round(now() - t0, 1)
+    if not u.get("api"):
+        db.log(_dbcon, u["workspace_id"], u["id"], f"searched: {text[:120]} → {f['qualified']:,} qualified, {len(f['tier1'])} Tier 1")
+    return f
+
+
+@app.post("/api/search/parse")
+async def search_parse(request: Request):
+    current(request); d = await body(request)
+    p = cr.parse(d.get("text") or "")
+    return {"profile": p, "target": cr.target_of(p) if p.get("use") else None}
+
+
+@app.get("/api/search/examples")
+def search_examples(request: Request):
+    current(request)
+    return {"examples": [
+        DEMO_CRITERIA,
+        "Industrial site 50 to 300 acres within 10 miles of an interstate exit in the DFW region, rail within 2 miles, 138 kV within 5 miles",
+        "Master-planned community land 500 to 2,000 acres between San Antonio and Austin, water CCN, under 10% floodplain, not inside city limits",
+        "Land investment 100 to 1,000 acres within 40 miles of Houston, single owner held more than 15 years, under $8,000 per acre",
+        "Data center 300+ acres in the Panhandle, 345 kV within 5 miles, 300 MW, strong groundwater, no floodway"]}
+
+
+# --------------------------------------------------------------------- site --
+
+@app.get("/api/site/{county}/{apn}")
+def site(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None, water_afy: float | None = None,
+         acres_min: float | None = None, acres_max: float | None = None):
+    u = current(request)
+    target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy, "acres_min": acres_min, "acres_max": acres_max})
+    out = site_payload(county, apn, target, u["workspace_id"])
+    if not u.get("api"):
+        for s in out.get("pipeline") or []:
+            if s["stage"] == "identified":
+                x("update sites set stage='viewed', stage_at=?, updated=? where id=? and stage='identified'", (now(), now(), s["id"]))
+                x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (s["id"], u["id"], now(), "stage", "identified → viewed"))
+                s["stage"] = "viewed"
+    return out
+
+
+@app.get("/api/site/{county}/{apn}/text")
+def site_text(request: Request, county: str, apn: str, use: str | None = None):
+    u = current(request)
+    out = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    return PlainTextResponse(memo_mod.markdown(out, u["workspace"]))
+
+
+# ----------------------------------------------------------------- projects --
+
+@app.get("/api/projects")
+def projects(request: Request):
+    u = current(request)
+    sql, args = visible_projects_sql(u)
+    ps = q(sql, args)
+    for p in ps:
+        p["profile"] = db.loads(p.pop("profile_json", None)); p["target"] = db.loads(p.pop("target_json", None))
+        p["counts"] = {r["stage"]: r["n"] for r in q("select stage, count(*) as n from sites where project_id=? group by stage", (p["id"],))}
+        p["sites"] = sum(p["counts"].values())
+        p["members"] = q("select u.id, u.name, u.email, u.role from project_members m join users u on u.id=m.user_id where m.project_id=?", (p["id"],))
+    return {"projects": ps}
+
+
+@app.post("/api/projects")
+async def project_create(request: Request):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    name = (d.get("name") or "").strip()
+    if not name:
+        raise HTTPException(400, "a project needs a name")
+    text = (d.get("criteria_text") or "").strip()
+    p = cr.parse(text) if text else None
+    if p and not p.get("use_stated"):
+        p["use"] = u["workspace"].get("default_use") or "data_center"
+    target = cr.target_of(p) if p else target_from(u["workspace"], {"use": d.get("use")})
+    pid = x("insert into projects (workspace_id, name, description, criteria_text, profile_json, use, target_json, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], name, d.get("description"), text or None, json.dumps(p) if p else None, target["use"], json.dumps(target), u["id"], now(), now()))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"project created: {name}")
+    return {"id": pid}
+
+
+@app.get("/api/projects/{pid}")
+def project_get(request: Request, pid: int):
+    u = current(request); p = project_for(u, pid)
+    p["profile"] = db.loads(p.pop("profile_json", None)); p["target"] = db.loads(p.pop("target_json", None))
+    sites = q("select * from sites where project_id=? order by case stage when 'closed' then 0 when 'diligence' then 1 when 'loi' then 2 when 'interested' then 3 "
+              "when 'contacted' then 4 when 'viewed' then 5 when 'identified' then 6 else 7 end, readiness desc", (pid,))
+    for s in sites:
+        s["snapshot"] = db.loads(s.pop("snapshot_json", None))
+    p["sites"] = sites
+    p["members"] = q("select u.id, u.name, u.email, u.role from project_members m join users u on u.id=m.user_id where m.project_id=?", (pid,))
+    p["searches"] = q("select id, name, text, last_run, last_counts_json, monitor from saved_searches where project_id=? order by created desc", (pid,))
+    for s in p["searches"]:
+        s["last_counts"] = db.loads(s.pop("last_counts_json", None))
+    p["reports"] = q("select id, county, apn, title, token, created from reports where workspace_id=? and site_id in (select id from sites where project_id=?) order by created desc",
+                     (u["workspace_id"], pid))
+    p["activity"] = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id where e.site_id in (select id from sites where project_id=?) "
+                      "order by e.at desc limit 60", (pid,))
+    return p
+
+
+@app.patch("/api/projects/{pid}")
+async def project_patch(request: Request, pid: int):
+    u = current(request); require(u, "admin", "analyst"); project_for(u, pid); d = await body(request)
+    sets, args = [], []
+    for k in ("name", "description", "criteria_text"):
+        if k in d:
+            sets.append(f"{k}=?"); args.append(d[k])
+    if "criteria_text" in d and d["criteria_text"]:
+        p = cr.parse(d["criteria_text"])
+        if not p.get("use_stated"):
+            p["use"] = u["workspace"].get("default_use") or "data_center"
+        sets += ["profile_json=?", "use=?", "target_json=?"]; args += [json.dumps(p), p["use"], json.dumps(cr.target_of(p))]
+    if "archived" in d:
+        sets.append("archived=?"); args.append(1 if d["archived"] else 0)
+    if "members" in d and isinstance(d["members"], list):
+        x("delete from project_members where project_id=?", (pid,))
+        for uid in d["members"]:
+            if q1("select 1 as ok from users where id=? and workspace_id=?", (uid, u["workspace_id"])):
+                x("insert or ignore into project_members (project_id, user_id) values (?,?)", (pid, uid))
+    if sets:
+        sets.append("updated=?"); args.append(now()); args.append(pid)
+        x(f"update projects set {', '.join(sets)} where id=?", tuple(args))
+    return {"ok": True}
+
+
+@app.post("/api/projects/{pid}/sites")
+async def project_add_sites(request: Request, pid: int):
+    """Add one or many sites (county, apn) to a project's pipeline at 'identified'."""
+    u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid); d = await body(request)
+    items = d.get("sites") or ([{"county": d["county"], "apn": d["apn"]}] if d.get("county") and d.get("apn") else [])
+    target = db.loads(p.get("target_json")) or target_from(u["workspace"], {})
+    added, skipped = [], 0
+    for it in items[:200]:
+        county, apn = it.get("county"), str(it.get("apn") or "")
+        if not county or not apn:
+            continue
+        if q1("select id from sites where workspace_id=? and project_id=? and lower(county)=lower(?) and apn=?", (u["workspace_id"], pid, county, apn)):
+            skipped += 1; continue
+        rec = index_row(county, apn)
+        if rec is None:
+            skipped += 1; continue
+        r = rd.readiness(rec, target)
+        snap = {"readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"], "coverage": r["coverage"],
+                "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "target": r["target"], "as_of": time.strftime("%Y-%m-%d")}
+        sid = x("insert into sites (workspace_id, project_id, county, apn, lon, lat, acres, readiness, verdict, tier, stage, stage_at, added_by, added, updated, snapshot_json) "
+                "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (u["workspace_id"], pid, rec["parcel.county"], apn, rec.get("location.lon"), rec.get("location.lat"), rec.get("parcel.gross_acres"),
+                 r["readiness"], r["verdict"], it.get("tier"), "identified", now(), u["id"], now(), now(), json.dumps(snap)))
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "stage", f"identified ({it.get('how') or 'added'})"))
+        added.append(sid)
+    x("update projects set updated=? where id=?", (now(), pid))
+    if added:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{len(added)} site(s) added to {p['name']}")
+    return {"added": len(added), "skipped": skipped, "ids": added}
+
+
+@app.get("/api/sites")
+def sites(request: Request, stage: str | None = None):
+    u = current(request)
+    if u["role"] == "external":
+        rows = q("select s.*, p.name as project from sites s join projects p on p.id=s.project_id join project_members m on m.project_id=p.id "
+                 "where s.workspace_id=? and m.user_id=? order by s.updated desc", (u["workspace_id"], u["id"]))
+    else:
+        rows = q("select s.*, p.name as project from sites s left join projects p on p.id=s.project_id where s.workspace_id=? order by s.updated desc", (u["workspace_id"],))
+    if stage:
+        rows = [r for r in rows if r["stage"] == stage]
+    for s in rows:
+        s["snapshot"] = db.loads(s.pop("snapshot_json", None))
+    return {"sites": rows, "stages": db.STAGES}
+
+
+@app.get("/api/sites/{sid}")
+def site_get(request: Request, sid: int):
+    u = current(request)
+    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not s:
+        raise HTTPException(404, "no such site")
+    if s.get("project_id"):
+        project_for(u, s["project_id"])
+    s["snapshot"] = db.loads(s.pop("snapshot_json", None))
+    s["events"] = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id where e.site_id=? order by e.at desc", (sid,))
+    return s
+
+
+@app.patch("/api/sites/{sid}")
+async def site_patch(request: Request, sid: int):
+    """Move a site through the pipeline. A stage change carries its reason —
+    that reason is the outcome the success model learns from."""
+    u = current(request); d = await body(request)
+    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not s:
+        raise HTTPException(404, "no such site")
+    if s.get("project_id"):
+        project_for(u, s["project_id"])
+    if "stage" in d:
+        require(u, "admin", "analyst")
+        stage = d["stage"]
+        if stage not in db.STAGES:
+            raise HTTPException(400, f"stage must be one of {db.STAGES}")
+        reason = (d.get("reason") or "").strip()
+        if stage in ("rejected", "closed") and not reason:
+            raise HTTPException(400, f"say why the site was {stage} — the reason is what Acre learns from")
+        x("update sites set stage=?, stage_reason=?, stage_at=?, updated=? where id=?", (stage, reason or None, now(), now(), sid))
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "stage", f"{s['stage']} → {stage}" + (f": {reason}" if reason else "")))
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: {s['stage']} → {stage}")
+    if "note" in d and (d["note"] or "").strip():
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "note", d["note"].strip()))
+        x("update sites set updated=? where id=?", (now(), sid))
+    if "contact" in d and isinstance(d["contact"], dict):
+        require(u, "admin", "analyst")
+        x("insert into site_events (site_id, user_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
+          (sid, u["id"], now(), "contact", d["contact"].get("summary") or "contact logged", json.dumps(d["contact"])))
+    if "project_id" in d:
+        require(u, "admin", "analyst"); project_for(u, int(d["project_id"]))
+        x("update sites set project_id=?, updated=? where id=?", (int(d["project_id"]), now(), sid))
+    return site_get(request, sid)
+
+
+@app.delete("/api/sites/{sid}")
+def site_delete(request: Request, sid: int):
+    u = current(request); require(u, "admin", "analyst")
+    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not s:
+        raise HTTPException(404, "no such site")
+    x("delete from site_events where site_id=?", (sid,)); x("delete from sites where id=?", (sid,))
+    return {"ok": True}
+
+
+# ------------------------------------------------------------ saved searches --
+
+@app.get("/api/searches")
+def searches(request: Request):
+    u = current(request)
+    rows = q("select s.*, p.name as project from saved_searches s left join projects p on p.id=s.project_id where s.workspace_id=? order by s.created desc", (u["workspace_id"],))
+    for s in rows:
+        s["profile"] = db.loads(s.pop("profile_json", None)); s["last_counts"] = db.loads(s.pop("last_counts_json", None)); s.pop("last_keys_json", None)
+    return {"searches": rows}
+
+
+@app.post("/api/searches")
+async def search_save(request: Request):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    text = (d.get("text") or "").strip()
+    if not text:
+        raise HTTPException(400, "nothing to save")
+    p = cr.parse(text)
+    sid = x("insert into saved_searches (workspace_id, project_id, name, text, profile_json, created_by, created, monitor) values (?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], d.get("project_id"), (d.get("name") or text[:60]).strip(), text, json.dumps(p), u["id"], now(), 1 if d.get("monitor", True) else 0))
+    if isinstance(d.get("counts"), dict) and isinstance(d.get("keys"), list):
+        # saved from a result: that result is the baseline, so the next run's newcomers alert even when Tier 1 was empty
+        x("update saved_searches set last_run=?, last_counts_json=?, last_keys_json=? where id=?", (now(), json.dumps(d["counts"]), json.dumps(d["keys"]), sid))
+    return {"id": sid}
+
+
+@app.post("/api/searches/{sid}/run")
+def search_run(request: Request, sid: int):
+    u = current(request)
+    s = q1("select * from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not s:
+        raise HTTPException(404, "no such saved search")
+    f = run_search(s["text"], u["workspace"], project_id=s.get("project_id"))
+    new_alerts = record_run(s, f, u["id"])
+    f["new_alerts"] = new_alerts
+    return f
+
+
+def record_run(s: dict, f: dict, user_id: int | None) -> int:
+    """Store the run's counts and keys; a Tier 1 site that was not there last
+    time, or one that left, becomes an alert."""
+    keys = [f"{r['county']}|{r['apn']}" for r in f["tier1"]]
+    prev = set(db.loads(s.get("last_keys_json")) or [])
+    counts = {"analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "tier1": len(f["tier1"])}
+    n = 0
+    if s.get("last_run"):
+        by_key = {f"{r['county']}|{r['apn']}": r for r in f["tier1"]}
+        for k in keys:
+            if k not in prev:
+                r = by_key[k]
+                x("insert into alerts (workspace_id, saved_search_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
+                  (s["workspace_id"], s["id"], now(), "new_tier1", f"New Tier 1 site for “{s['name']}”: {r['county']} {r['apn']}, {r['acres'] or 0:,.0f} ac, readiness {r['readiness']:.0f} ({r['verdict']})",
+                   json.dumps({"county": r["county"], "apn": r["apn"], "readiness": r["readiness"], "verdict": r["verdict"]})))
+                n += 1
+        for k in prev - set(keys):
+            c, a = k.split("|", 1)
+            x("insert into alerts (workspace_id, saved_search_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
+              (s["workspace_id"], s["id"], now(), "left_tier1", f"{c} {a} left Tier 1 for “{s['name']}” (its readiness or the data under it changed)", json.dumps({"county": c, "apn": a})))
+            n += 1
+    x("update saved_searches set last_run=?, last_counts_json=?, last_keys_json=? where id=?", (now(), json.dumps(counts), json.dumps(keys), s["id"]))
+    return n
+
+
+@app.patch("/api/searches/{sid}")
+async def search_patch(request: Request, sid: int):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    if not q1("select id from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"])):
+        raise HTTPException(404, "no such saved search")
+    for k in ("name", "monitor", "project_id"):
+        if k in d:
+            x(f"update saved_searches set {k}=? where id=?", (d[k], sid))
+    return {"ok": True}
+
+
+@app.delete("/api/searches/{sid}")
+def search_delete(request: Request, sid: int):
+    u = current(request); require(u, "admin", "analyst")
+    x("delete from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    return {"ok": True}
+
+
+# ------------------------------------------------------------------- alerts --
+
+@app.get("/api/alerts")
+def alerts(request: Request):
+    u = current(request)
+    rows = q("select a.*, s.name as search from alerts a left join saved_searches s on s.id=a.saved_search_id where a.workspace_id=? order by a.at desc limit 200", (u["workspace_id"],))
+    for a in rows:
+        a["data"] = db.loads(a.pop("data_json", None))
+    return {"alerts": rows}
+
+
+@app.post("/api/alerts/read")
+async def alerts_read(request: Request):
+    u = current(request); d = await body(request)
+    if d.get("ids"):
+        for i in d["ids"]:
+            x("update alerts set read=1 where id=? and workspace_id=?", (int(i), u["workspace_id"]))
+    else:
+        x("update alerts set read=1 where workspace_id=?", (u["workspace_id"],))
+    return {"ok": True}
+
+
+# ------------------------------------------------------------------ reports --
+
+@app.get("/api/reports")
+def reports(request: Request):
+    u = current(request)
+    return {"reports": q("select r.*, u.name as author from reports r left join users u on u.id=r.created_by where r.workspace_id=? order by r.created desc limit 200", (u["workspace_id"],)),
+            "pdf": bool(CHROME)}
+
+
+@app.post("/api/reports")
+async def report_create(request: Request):
+    """The acquisition memo: every section, generated from the site page, kept
+    as HTML under a share token, printed to PDF on request."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    county, apn = d.get("county"), str(d.get("apn") or "")
+    if not county or not apn:
+        raise HTTPException(400, "county and apn")
+    t0 = now()
+    target = target_from(u["workspace"], d)
+    site_id = d.get("site_id")
+    project = q1("select * from projects where id=?", (d.get("project_id"),)) if d.get("project_id") else None
+    if site_id and not project:
+        s = q1("select project_id from sites where id=?", (site_id,))
+        project = q1("select * from projects where id=?", (s["project_id"],)) if s and s.get("project_id") else None
+    if project and project.get("target_json") and not d.get("use"):
+        target = db.loads(project["target_json"]) or target
+    out = site_payload(county, apn, target, u["workspace_id"])
+    rank = d.get("rank"); top_pct = d.get("top_pct"); funnel = d.get("funnel")
+    html = memo_mod.html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project, rank=rank, top_pct=top_pct, funnel=funnel)
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    title = f"{out['county']} County {apn} — {out['verdict']} {out['readiness'] or '—'}/100"
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title) values (?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title))
+    if site_id:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id, u["id"], now(), "report", f"memo generated ({token})"))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"memo: {title}")
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
+
+
+@app.get("/r/{token}.pdf")
+def report_pdf(token: str):
+    r = q1("select * from reports where token=?", (token,))
+    if not r or not os.path.exists(r["path"]):
+        raise HTTPException(404, "no such report")
+    if not CHROME:
+        raise HTTPException(501, "no headless browser on this host — the share link prints from the browser")
+    pdf = r["path"][:-5] + ".pdf"
+    if not os.path.exists(pdf) or os.path.getmtime(pdf) < os.path.getmtime(r["path"]):
+        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", "file://" + r["path"]],
+                       check=False, timeout=120, capture_output=True)
+        if not os.path.exists(pdf):
+            raise HTTPException(500, "the browser did not produce a PDF")
+    with open(pdf, "rb") as fh:
+        return Response(fh.read(), media_type="application/pdf", headers={"content-disposition": f'inline; filename="acre-memo-{r["county"]}-{r["apn"]}.pdf"'})
+
+
+@app.get("/r/{token}.md")
+def report_md(token: str):
+    r = q1("select * from reports where token=?", (token,))
+    if not r:
+        raise HTTPException(404, "no such report")
+    ws = q1("select * from workspaces where id=?", (r["workspace_id"],))
+    out = site_payload(r["county"], r["apn"], target_from(ws, {}), r["workspace_id"])
+    return PlainTextResponse(memo_mod.markdown(out, ws))
+
+
+@app.get("/r/{token}")
+def report_share(token: str):
+    r = q1("select * from reports where token=?", (token,))
+    if not r or not os.path.exists(r["path"]):
+        raise HTTPException(404, "no such report")
+    with open(r["path"], encoding="utf-8") as fh:
+        return HTMLResponse(fh.read())
+
+
+# ------------------------------------------------------------------ exports --
+
+@app.post("/api/export")
+async def export(request: Request):
+    """Rows (a search result, a project's pipeline or an explicit list) as
+    CSV, GeoJSON, KML or Excel."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
+    fmt = (d.get("format") or "csv").lower()
+    rows = d.get("rows") or []
+    if d.get("project_id"):
+        p = project_for(u, int(d["project_id"]))
+        for s in q("select * from sites where project_id=?", (p["id"],)):
+            snap = db.loads(s.get("snapshot_json")) or {}
+            rows.append({"county": s["county"], "apn": s["apn"], "lon": s["lon"], "lat": s["lat"], "acres": s["acres"], "readiness": s["readiness"],
+                         "verdict": s["verdict"], "stage": s["stage"], "stage_reason": s["stage_reason"], "components": snap.get("components"),
+                         "highlights": snap.get("highlights"), "reasons": snap.get("reasons")})
+        name = f"acre-{db.slugify(p['name'])}"
+    elif d.get("text"):
+        f = run_search(d["text"], u["workspace"])
+        rows = f["tier1"] + [r for r in f["qualified_rows"] if r not in f["tier1"]] if d.get("all") else f["tier1"]
+        name = "acre-search"
+    else:
+        name = "acre-sites"
+    if not rows:
+        raise HTTPException(400, "nothing to export")
+    try:
+        data, mime, ext = memo_mod.export_rows(rows, fmt)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"export: {len(rows)} rows as {fmt}")
+    return Response(data, media_type=mime, headers={"content-disposition": f'attachment; filename="{name}.{ext}"'})
+
+
+@app.get("/api/data")
+def data(request: Request):
+    u = current(request)
+    st = index_status()
+    try:
+        with open(os.path.join(ROOT, "cad_local", ".intake_done.json"), encoding="utf-8") as fh:
+            done = json.load(fh)
+        passes: dict = {}
+        for c, pv in done.items():
+            for k, v in (pv or {}).items():
+                passes.setdefault(k, 0)
+                passes[k] += 1 if v == "ok" else 0
+        st["passes"] = dict(sorted(passes.items()))
+        st["county_files"] = len(done)
+    except (OSError, ValueError):
+        st["passes"] = {}
+    try:
+        import yaml
+        with open(os.path.join(ROOT, "county_rules.yaml"), encoding="utf-8") as fh:
+            spec = yaml.safe_load(fh)
+        st["rule_counties"] = len(spec.get("counties") or [])
+    except Exception:
+        st["rule_counties"] = None
+    st["exports"] = ["csv", "geojson", "kml", "xlsx"]
+    st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text}", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}"]}
+    st["sources"] = "platform/docs/data-rights.md"
+    return st
+
+
+# --------------------------------------------------------------------- team --
+
+@app.get("/api/team")
+def team(request: Request):
+    u = current(request)
+    return {"users": q("select id, email, name, role, created, last_login, must_change from users where workspace_id=? order by created", (u["workspace_id"],)),
+            "activity": q("select a.*, u.name as user from activity a left join users u on u.id=a.user_id where a.workspace_id=? order by a.at desc limit 100", (u["workspace_id"],))}
+
+
+@app.post("/api/team")
+async def team_invite(request: Request):
+    u = current(request); require(u, "admin"); d = await body(request)
+    email = (d.get("email") or "").strip().lower(); role = d.get("role") or "analyst"
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+        raise HTTPException(400, "an email address")
+    if q1("select id from users where email=?", (email,)):
+        raise HTTPException(409, "that address already has a login")
+    with _dblock:
+        try:
+            nu = db.create_user(_dbcon, u["workspace_id"], email, d.get("name") or email.split("@")[0], role, None, must_change=True)
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+    if d.get("project_id") and role == "external":
+        x("insert or ignore into project_members (project_id, user_id) values (?,?)", (int(d["project_id"]), nu["id"]))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"invited {email} as {role}")
+    return nu
+
+
+@app.patch("/api/team/{uid}")
+async def team_patch(request: Request, uid: int):
+    u = current(request); require(u, "admin"); d = await body(request)
+    t = q1("select * from users where id=? and workspace_id=?", (uid, u["workspace_id"]))
+    if not t:
+        raise HTTPException(404, "no such user")
+    if "role" in d:
+        if d["role"] not in db.ROLES:
+            raise HTTPException(400, f"role must be one of {db.ROLES}")
+        if t["id"] == u["id"] and d["role"] != "admin":
+            raise HTTPException(400, "you cannot demote yourself")
+        x("update users set role=? where id=?", (d["role"], uid))
+    if "name" in d:
+        x("update users set name=? where id=?", (d["name"], uid))
+    if d.get("reset_password"):
+        with _dblock:
+            pw = secrets.token_urlsafe(10); db.set_password(_dbcon, uid, pw)
+            _dbcon.execute("update users set must_change=1 where id=?", (uid,)); _dbcon.commit()
+        return {"ok": True, "temporary_password": pw}
+    return {"ok": True}
+
+
+@app.delete("/api/team/{uid}")
+def team_remove(request: Request, uid: int):
+    u = current(request); require(u, "admin")
+    if uid == u["id"]:
+        raise HTTPException(400, "you cannot remove yourself")
+    x("delete from sessions where user_id=?", (uid,)); x("delete from project_members where user_id=?", (uid,))
+    x("delete from users where id=? and workspace_id=?", (uid, u["workspace_id"]))
+    return {"ok": True}
+
+
+# ----------------------------------------------------------------- settings --
+
+@app.get("/api/workspace")
+def workspace(request: Request):
+    u = current(request)
+    return {"workspace": u["workspace"], "keys": q("select id, name, prefix, created, last_used, revoked from api_keys where workspace_id=? order by created desc", (u["workspace_id"],)),
+            "targets": rd.TARGETS, "weights": rd.WEIGHTS}
+
+
+@app.patch("/api/workspace")
+async def workspace_patch(request: Request):
+    u = current(request); require(u, "admin"); d = await body(request)
+    for k in ("name", "default_use", "default_load_mw", "default_water_afy"):
+        if k in d:
+            if k == "default_use" and d[k] not in rd.TARGETS:
+                raise HTTPException(400, f"use must be one of {list(rd.TARGETS)}")
+            x(f"update workspaces set {k}=? where id=?", (d[k], u["workspace_id"]))
+    return {"ok": True}
+
+
+@app.post("/api/keys")
+async def key_create(request: Request):
+    u = current(request); require(u, "admin"); d = await body(request)
+    with _dblock:
+        key = db.create_api_key(_dbcon, u["workspace_id"], d.get("name") or "integration")
+    db.log(_dbcon, u["workspace_id"], u["id"], f"API key created: {key[:10]}…")
+    return {"key": key, "note": "shown once — store it now"}
+
+
+@app.delete("/api/keys/{kid}")
+def key_revoke(request: Request, kid: int):
+    u = current(request); require(u, "admin")
+    x("update api_keys set revoked=1 where id=? and workspace_id=?", (kid, u["workspace_id"]))
+    return {"ok": True}
+
+
+# ------------------------------------------------------------------- api v1 --
+
+@app.post("/api/v1/search")
+async def v1_search(request: Request):
+    return await search(request)
+
+
+@app.get("/api/v1/site/{county}/{apn}")
+def v1_site(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None, water_afy: float | None = None):
+    return site(request, county, apn, use, load_mw, water_afy)
+
+
+@app.post("/api/v1/readiness")
+async def v1_readiness(request: Request):
+    """Score a record the caller holds (the engine's field names) against a use."""
+    u = current(request); d = await body(request)
+    rec = d.get("record") or {}
+    if not isinstance(rec, dict):
+        raise HTTPException(400, "record: {field: value}")
+    return rd.readiness(rec, target_from(u["workspace"], d))
+
+
+# --------------------------------------------------------------------- pages --
+
+_page_cache: dict = {}
+
+
+def _static(name: str) -> str:
+    p = os.path.join(HERE, "static", name)
+    m = os.path.getmtime(p)
+    if _page_cache.get(name, (0, ""))[0] != m:
+        with open(p, encoding="utf-8") as fh:
+            _page_cache[name] = (m, fh.read())
+    return _page_cache[name][1]
+
+
+@app.get("/", response_class=HTMLResponse)
+def index():
+    return _static("index.html")
+
+
+@app.get("/health")
+def health():
+    return {"ok": True, "index": index_status(), "reports": bool(CHROME)}
+
+
+for _mount, _dir in (("/vendor", os.path.join(ROOT, "platform", "app", "vendor")), ("/tx", os.path.join(ROOT, "platform", "app", "tx"))):
+    if os.path.isdir(_dir):
+        app.mount(_mount, StaticFiles(directory=_dir), name=_mount.strip("/"))
+
+
+# ---------------------------------------------------------------- bootstrap --
+
+def bootstrap() -> dict | None:
+    """First run: a demo workspace with an admin, a project and a saved
+    search, so the portal opens on a working screen rather than an empty one."""
+    if q1("select id from workspaces limit 1"):
+        return None
+    pw = os.environ.get("ACRE_DEMO_PASSWORD") or secrets.token_urlsafe(10)
+    with _dblock:
+        ws = db.create_workspace(_dbcon, "Acre Demo", DEMO_EMAIL, "Demo Admin", pw, plan="pilot")
+        analyst = db.create_user(_dbcon, ws["id"], "analyst@acreai.com", "Demo Analyst", "analyst", pw)
+    p = cr.parse(DEMO_CRITERIA)
+    pid = x("insert into projects (workspace_id, name, description, criteria_text, profile_json, use, target_json, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?)",
+            (ws["id"], "Acme Hyperscale — Central Texas", "150 MW campus, first phase 2028; three sites to LOI by Q2.", DEMO_CRITERIA, json.dumps(p), p["use"],
+             json.dumps(cr.target_of(p)), ws["admin"]["id"], now(), now()))
+    x("insert into saved_searches (workspace_id, project_id, name, text, profile_json, created_by, created, monitor) values (?,?,?,?,?,?,?,?)",
+      (ws["id"], pid, "Acme — Central Texas 150 MW", DEMO_CRITERIA, json.dumps(p), ws["admin"]["id"], now(), 1))
+    note = {"workspace": ws["name"], "admin": DEMO_EMAIL, "analyst": analyst["email"], "password": pw}
+    try:
+        with open(os.path.join(os.path.dirname(db.PATH), ".portal_bootstrap.json"), "w", encoding="utf-8") as fh:
+            json.dump(note, fh, indent=1)
+    except OSError:
+        pass
+    return note
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--host", default="127.0.0.1"); ap.add_argument("--port", type=int, default=8300)
+    ap.add_argument("--create-workspace"); ap.add_argument("--admin"); ap.add_argument("--admin-name"); ap.add_argument("--password"); ap.add_argument("--plan", default="pilot")
+    ap.add_argument("--no-bootstrap", action="store_true")
+    a = ap.parse_args()
+    if a.create_workspace:
+        if not a.admin:
+            ap.error("--admin EMAIL")
+        pw = a.password or secrets.token_urlsafe(10)
+        with _dblock:
+            ws = db.create_workspace(_dbcon, a.create_workspace, a.admin, a.admin_name or a.admin.split("@")[0], pw, plan=a.plan)
+        print(f"workspace {ws['name']} ({ws['slug']}) — admin {a.admin}, password {pw}")
+        return
+    if not a.no_bootstrap:
+        note = bootstrap()
+        if note:
+            print(f"demo workspace created — sign in as {note['admin']} (or {note['analyst']}) with password {note['password']}", flush=True)
+    import uvicorn
+    uvicorn.run(app, host=a.host, port=a.port, log_level="warning")
+
+
+if __name__ == "__main__":
+    main()

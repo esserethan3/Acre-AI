@@ -37,6 +37,7 @@ INDEX = os.path.join(ROOT, "cad_local", "index")
 CITIES = os.path.join(ROOT, "data", "overlays", "cities.geojson")
 COUNTIES = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
 MI = 1609.344
+TENURE_MAX = 2.0      # ownership.tenure_years counts from the earliest roll on hand (2024): a longer hold is not measurable yet
 REGIONS = {
     "dfw": ["Dallas", "Tarrant", "Collin", "Denton", "Rockwall", "Kaufman", "Ellis", "Johnson", "Parker", "Wise", "Hunt"],
     "dallas-fort worth": ["Dallas", "Tarrant", "Collin", "Denton", "Rockwall", "Kaufman", "Ellis", "Johnson", "Parker", "Wise", "Hunt"],
@@ -128,7 +129,8 @@ def parse(text: str) -> dict:
     m = re.search(_NUM + r"\s*-?\s*kv", t)
     if m:
         p["transmission_min_kv"] = _n(m.group(1)); p["understood"].append(f"{p['transmission_min_kv']:,.0f} kV transmission")
-    m = re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |the )?(?:\d+\s*-?\s*kv|transmission|high-voltage|hv line|power line|the grid)", t)
+    m = (re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |the )?(?:\d+\s*-?\s*kv|transmission|high-voltage|hv line|power line|the grid)", t)
+         or re.search(r"(?:kv|transmission|high-voltage|hv line|power line)\s*(?:line |lines )?(?:is |are )?(?:within|<|under|less than|inside)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)", t))
     if m:
         p["transmission_max_mi"] = _n(m.group(1)); p["understood"].append(f"transmission within {p['transmission_max_mi']:g} mi")
     m = re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |the )?substation", t)
@@ -140,7 +142,7 @@ def parse(text: str) -> dict:
     m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:flood|sfha|floodplain)", t)
     if m:
         p["flood_max_pct"] = _n(m.group(1)); p["understood"].append(f"under {p['flood_max_pct']:g}% floodplain")
-    elif re.search(r"(?:no|zero|outside(?: the)?|out of the)\s*flood", t):
+    elif re.search(r"(?:no|zero|outside(?: the)?|out of the)\s*flood(?!way)", t):      # "no floodway" is the floodway rule below, not a floodplain cap
         p["flood_max_pct"] = 1.0; p["understood"].append("no floodplain (under 1%)")
     if re.search(r"\bflat\b|level ground|level terrain", t):
         p["slope_max_pct"] = 3.0; p["understood"].append("flat (mean grade under 3%)")
@@ -151,9 +153,11 @@ def parse(text: str) -> dict:
     for key, pat, label in (("interstate_max_mi", r"interstate|freeway|ih-?\d*", "interstate"), ("exit_max_mi", r"(?:freeway |interstate )?exit|interchange", "freeway exit"),
                             ("highway_max_mi", r"(?:state |us |u\.s\. )?highway", "highway"), ("rail_max_mi", r"rail(?:road| line| spur)?", "rail"),
                             ("airport_max_mi", r"airport", "airport"), ("fiber_max_mi", r"fiber", "fiber")):
-        m = re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |an |the )?(?:" + pat + r")", t)
+        m = (re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |an |the )?(?:" + pat + r")", t)
+             or re.search(r"(?:an? |the )?(?:" + pat + r")\s*(?:is |access )?(?:within|<|under|less than|inside)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)", t))
         if m:
-            p[key] = _n(m.group(1)); p["understood"].append(f"{label} within {p[key]:g} mi")
+            p[key] = _n(m.group(1)); p["understood"].append(f"{label} within {p[key]:g} mi"
+                                                             + (" (by drive time where the exit distance is not stamped)" if key == "exit_max_mi" else ""))
     if p["interstate_max_mi"] is None and re.search(r"interstate access|on the interstate|interstate frontage", t):
         p["interstate_max_mi"] = 5.0; p["understood"].append("interstate access (within 5 mi)")
     if p["rail_max_mi"] is None and re.search(r"rail (?:access|served|service)|rail-served", t):
@@ -161,7 +165,7 @@ def parse(text: str) -> dict:
     # entitlement, utilities, water
     if re.search(r"(?:exclude|outside|not (?:in|inside)|no)\s*(?:the )?(?:municipal|city)\s*limits|unincorporated", t):
         p["exclude_city_limits"] = True; p["understood"].append("outside city limits")
-    if re.search(r"(?:inside|within|in)\s*(?:the )?(?:city limits|an? etj|etj)", t):
+    if re.search(r"(?<!not )(?<!outside )(?<!exclude )(?<!no )(?:inside|within|in)\s*(?:the )?(?:city limits|an? etj|etj)", t):
         p["require_city_or_etj"] = True; p["understood"].append("inside a city or an ETJ")
     if re.search(r"sewer|wastewater", t):
         p["sewer_ccn_required"] = True; p["understood"].append("sewer service area (CCN)")
@@ -173,7 +177,9 @@ def parse(text: str) -> dict:
         p["single_owner"] = True; p["understood"].append("single owner preferred (every index row is one account; assemblage is not screened)")
     m = re.search(r"held (?:for )?(?:at least |over |more than )?" + _NUM + r"\s*(?:\+\s*)?years|" + _NUM + r"\s*\+\s*years? (?:of )?(?:ownership|tenure)", t)
     if m:
-        p["min_tenure_years"] = _n(m.group(1) or m.group(2)); p["understood"].append(f"held {p['min_tenure_years']:g}+ years")
+        p["min_tenure_years"] = _n(m.group(1) or m.group(2))
+        p["understood"].append(f"held {p['min_tenure_years']:g}+ years" + (f" (the roll history on hand is {TENURE_MAX:g} years: screened as no owner change since the earliest roll held)"
+                                                                          if p["min_tenure_years"] > TENURE_MAX else ""))
     if re.search(r"no recent (?:buyers|sales|purchases)|not recently sold|exclude recent", t):
         p["exclude_recent_buyers"] = True; p["understood"].append("no recent buyers (the roll's fact)")
     m = re.search(r"(?:under|<|less than|max(?:imum)?)\s*\$?" + _NUM + r"\s*(?:k|,000)?\s*(?:/|per)\s*(?:acre|ac\b)", t)
@@ -207,6 +213,7 @@ def parse(text: str) -> dict:
     for word in ("shape", "contiguous", "easement", "mortgage", "zoned", "zoning", "for sale", "listed", "asking"):
         if word in t and not any(word in u for u in p["understood"]):
             p["ignored"].append(word)
+    p["use_stated"] = bool(p["use"])
     if not p["use"]:
         p["use"] = "industrial"; p["understood"].append("use not stated — screened as industrial")
     return p
@@ -242,10 +249,15 @@ def where_sql(p: dict) -> str:
         w.append(f'coalesce("parcel.sfha_fraction", 0) <= {p["flood_max_pct"] / 100.0}')
     if p.get("exclude_floodway"):
         w.append('coalesce("parcel.floodway_fraction", 0) < 0.25')
-    for key, col in (("interstate_max_mi", "parcel.interstate_m"), ("highway_max_mi", "parcel.highway_m"), ("exit_max_mi", "parcel.interchange_m"),
+    for key, col in (("interstate_max_mi", "parcel.interstate_m"), ("highway_max_mi", "parcel.highway_m"),
                      ("rail_max_mi", "parcel.rail_m"), ("airport_max_mi", "parcel.airport_m"), ("fiber_max_mi", "parcel.fiber_m")):
         if p.get(key):
             w.append(f'"{col}" <= {p[key] * MI}')
+    if p.get("exit_max_mi"):
+        # the exit distance is stamped where the highway pass has run since the
+        # interchange layer; elsewhere the drive-time pass's minutes to the
+        # nearest exit stand in, at 40 mph (1.5 minutes a mile)
+        w.append(f'("parcel.interchange_m" <= {p["exit_max_mi"] * MI} or ("parcel.interchange_m" is null and "parcel.drive_exit_min" <= {p["exit_max_mi"] * 1.5}))')
     if p.get("slope_max_pct") is not None:
         w.append(f'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0) <= {p["slope_max_pct"]}')
     if p.get("exclude_city_limits"):
@@ -257,7 +269,10 @@ def where_sql(p: dict) -> str:
     if p.get("sewer_ccn_required"):
         w.append('upper(coalesce("parcel.sewer_ccn", \'NONE\')) <> \'NONE\'')
     if p.get("min_tenure_years"):
-        w.append(f'"ownership.tenure_years" >= {p["min_tenure_years"]}')
+        if p["min_tenure_years"] > TENURE_MAX:
+            w.append('coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false')
+        else:
+            w.append(f'"ownership.tenure_years" >= {p["min_tenure_years"]}')
     if p.get("exclude_recent_buyers"):
         w.append('coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false')
     if p.get("max_price_per_acre"):

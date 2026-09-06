@@ -341,8 +341,16 @@ def _flat(r: dict) -> dict:
     return d
 
 
+def _cell(v):
+    """A spreadsheet cell never starts a formula: = + - @ and the tab/CR
+    variants are quoted, so a county name or a note cannot execute in Excel."""
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + v
+    return v
+
+
 def export_rows(rows: list, fmt: str) -> tuple[bytes, str, str]:
-    flat = [_flat(r) for r in rows]
+    flat = [{k: _cell(v) for k, v in _flat(r).items()} for r in rows]
     cols = list(dict.fromkeys(k for d in flat for k in d))
     if fmt == "csv":
         buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=cols); w.writeheader(); w.writerows(flat)
@@ -363,12 +371,15 @@ def export_rows(rows: list, fmt: str) -> tuple[bytes, str, str]:
         return k.encode("utf-8"), "application/vnd.google-earth.kml+xml", "kml"
     if fmt == "xlsx":
         import openpyxl
-        wb = openpyxl.Workbook(); sh = wb.active; sh.title = "Sites"
+        from openpyxl.utils import get_column_letter
+        wb = openpyxl.Workbook(); sh = wb.active
+        assert sh is not None
+        sh.title = "Sites"
         sh.append(cols)
         for d in flat:
             sh.append([d.get(c) for c in cols])
         for i, c in enumerate(cols, 1):
-            sh.column_dimensions[openpyxl.utils.get_column_letter(i)].width = min(60, max(10, max(len(str(d.get(c) or "")) for d in flat[:200]) + 2 if flat else 12))
+            sh.column_dimensions[get_column_letter(i)].width = min(60, max(10, max(len(str(d.get(c) or "")) for d in flat[:200]) + 2 if flat else 12))
         sh.freeze_panes = "A2"
         buf = io.BytesIO(); wb.save(buf)
         return buf.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "xlsx"

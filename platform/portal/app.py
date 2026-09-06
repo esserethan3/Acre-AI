@@ -34,6 +34,7 @@ for p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.join(ROOT, "plat
 from fastapi import FastAPI, Request, HTTPException                      # noqa: E402
 from fastapi.responses import HTMLResponse, JSONResponse, Response, PlainTextResponse   # noqa: E402
 from fastapi.staticfiles import StaticFiles                              # noqa: E402
+from starlette.middleware.base import BaseHTTPMiddleware                  # noqa: E402
 import db                                                                 # noqa: E402
 import memo as memo_mod                                                   # noqa: E402
 import readiness as rd                                                    # noqa: E402
@@ -56,6 +57,25 @@ DEMO_CRITERIA = ("Data center site 200 to 600 acres in Central Texas, 345 kV wit
                  "no floodway, an interstate within 15 miles, 150 MW, strong groundwater")
 
 app = FastAPI(title="Acre AI portal", docs_url=None, redoc_url=None)
+COOKIE_SECURE = os.environ.get("ACRE_COOKIE_SECURE", "").lower() in ("1", "true", "yes")
+LOGIN_WINDOW, LOGIN_LOCK = 600, 600                              # bad passwords within ten minutes lock for ten: five on an email, twenty on an address (an office shares one)
+LOGIN_FAILS = {"e": 5, "a": 20}
+_login_fails: dict = {}
+
+
+class Headers(BaseHTTPMiddleware):
+    """The response headers a reviewer looks for first; the API is never cached."""
+    async def dispatch(self, request, call_next):
+        resp = await call_next(request)
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+        resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        if request.url.path.startswith("/api/"):
+            resp.headers.setdefault("Cache-Control", "no-store")
+        return resp
+
+
+app.add_middleware(Headers)
 _dbcon = db.connect()
 _dblock = threading.Lock()
 _index_con = None
@@ -100,7 +120,7 @@ def q1(sql: str, args: tuple = ()):
 def x(sql: str, args: tuple = ()) -> int:
     with _dblock:
         cur = _dbcon.execute(sql, args); _dbcon.commit()
-        return cur.lastrowid
+        return cur.lastrowid or 0
 
 
 def now() -> float:
@@ -278,6 +298,8 @@ def current(request: Request) -> dict:
         u = db.user_for_token(_dbcon, request.cookies.get(COOKIE))
     if not u:
         raise HTTPException(401, "sign in")
+    if u.get("must_change") and request.url.path not in ("/api/me", "/api/password", "/api/logout"):
+        raise HTTPException(403, "set a password of your own first (Settings)")
     u["workspace"] = q1("select * from workspaces where id=?", (u["workspace_id"],))
     return u
 
@@ -304,6 +326,10 @@ def visible_projects_sql(u: dict) -> tuple[str, tuple]:
 
 
 async def body(request: Request) -> dict:
+    """The JSON body, and only a JSON body: a cross-site form post (text/plain)
+    is read as empty, whatever it carries."""
+    if not (request.headers.get("content-type") or "").lower().startswith("application/json"):
+        return {}
     try:
         d = await request.json()
     except ValueError:
@@ -311,17 +337,50 @@ async def body(request: Request) -> dict:
     return d if isinstance(d, dict) else {}
 
 
+def _client(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for")
+    return (fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "?"))
+
+
+def _throttled(keys: tuple) -> bool:
+    t = now()
+    for k in keys:
+        n, until = _login_fails.get(k, (0, 0))
+        if n >= LOGIN_FAILS[k[0]] and t < until:
+            return True
+    return False
+
+
+def _failed(keys: tuple) -> None:
+    t = now()
+    for k in keys:
+        n, until = _login_fails.get(k, (0, 0))
+        n = n + 1 if t < until else 1
+        _login_fails[k] = (n, t + (LOGIN_LOCK if n >= LOGIN_FAILS[k[0]] else LOGIN_WINDOW))
+    if len(_login_fails) > 5000:
+        for k in [k for k, (n, until) in _login_fails.items() if t >= until][:2500]:
+            _login_fails.pop(k, None)
+
+
 @app.post("/api/login")
 async def login(request: Request):
     d = await body(request)
+    email = (d.get("email") or "").strip().lower()
+    keys = (f"e:{email}", f"a:{_client(request)}")
+    if _throttled(keys):
+        raise HTTPException(429, "too many attempts — wait ten minutes")
     with _dblock:
-        res = db.authenticate(_dbcon, d.get("email") or "", d.get("password") or "")
+        res = db.authenticate(_dbcon, email, d.get("password") or "")
     if not res:
+        _failed(keys)
         raise HTTPException(401, "that email and password do not match")
+    for k in keys:
+        _login_fails.pop(k, None)
     u = res["user"]; u.pop("pw_hash", None); u.pop("salt", None)
     db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} signed in")
     resp = JSONResponse({"user": u, "workspace": q1("select * from workspaces where id=?", (u["workspace_id"],))})
-    resp.set_cookie(COOKIE, res["token"], httponly=True, samesite="lax", max_age=14 * 86400, path="/")
+    secure = COOKIE_SECURE or request.url.scheme == "https" or (request.headers.get("x-forwarded-proto") or "").lower() == "https"
+    resp.set_cookie(COOKIE, res["token"], httponly=True, samesite="lax", secure=secure, max_age=14 * 86400, path="/")
     return resp
 
 
@@ -358,7 +417,7 @@ async def password(request: Request):
 
 @app.post("/api/search")
 async def search(request: Request):
-    u = current(request); d = await body(request)
+    u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
     text = (d.get("text") or "").strip()
     if not text:
         raise HTTPException(400, "say what you are trying to find")
@@ -372,14 +431,14 @@ async def search(request: Request):
 
 @app.post("/api/search/parse")
 async def search_parse(request: Request):
-    current(request); d = await body(request)
+    require(current(request), "admin", "analyst", "viewer"); d = await body(request)
     p = cr.parse(d.get("text") or "")
     return {"profile": p, "target": cr.target_of(p) if p.get("use") else None}
 
 
 @app.get("/api/search/examples")
 def search_examples(request: Request):
-    current(request)
+    require(current(request), "admin", "analyst", "viewer")
     return {"examples": [
         DEMO_CRITERIA,
         "Industrial site 50 to 300 acres within 10 miles of an interstate exit in the DFW region, rail within 2 miles, 138 kV within 5 miles",
@@ -595,9 +654,22 @@ def site_delete(request: Request, sid: int):
 # ------------------------------------------------------------ saved searches --
 
 @app.get("/api/searches")
+def _member_projects(u: dict) -> list:
+    return [r["project_id"] for r in q("select project_id from project_members where user_id=?", (u["id"],))] if u["role"] == "external" else []
+
+
+def _scope(u: dict, col: str) -> tuple[str, tuple]:
+    """An SQL clause restricting an external consultant to their projects."""
+    if u["role"] != "external":
+        return "", ()
+    ids = _member_projects(u) or [-1]
+    return f" and {col} in ({','.join('?' * len(ids))})", tuple(ids)
+
+
 def searches(request: Request):
     u = current(request)
-    rows = q("select s.*, p.name as project from saved_searches s left join projects p on p.id=s.project_id where s.workspace_id=? order by s.created desc", (u["workspace_id"],))
+    sc, sa = _scope(u, "s.project_id")
+    rows = q(f"select s.*, p.name as project from saved_searches s left join projects p on p.id=s.project_id where s.workspace_id=?{sc} order by s.created desc", (u["workspace_id"],) + sa)
     for s in rows:
         s["profile"] = db.loads(s.pop("profile_json", None)); s["last_counts"] = db.loads(s.pop("last_counts_json", None)); s.pop("last_keys_json", None)
     return {"searches": rows}
@@ -622,7 +694,7 @@ async def search_save(request: Request):
 def search_run(request: Request, sid: int):
     u = current(request)
     s = q1("select * from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
-    if not s:
+    if not s or (u["role"] == "external" and s.get("project_id") not in _member_projects(u)):
         raise HTTPException(404, "no such saved search")
     f = run_search(s["text"], u["workspace"], project_id=s.get("project_id"))
     new_alerts = record_run(s, f, u["id"])
@@ -678,7 +750,12 @@ def search_delete(request: Request, sid: int):
 @app.get("/api/alerts")
 def alerts(request: Request):
     u = current(request)
-    rows = q("select a.*, s.name as search from alerts a left join saved_searches s on s.id=a.saved_search_id where a.workspace_id=? order by a.at desc limit 200", (u["workspace_id"],))
+    if u["role"] == "external":
+        ids = _member_projects(u) or [-1]; ph = ",".join("?" * len(ids))
+        rows = q(f"select a.*, s.name as search from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id "
+                 f"where a.workspace_id=? and (s.project_id in ({ph}) or t.project_id in ({ph})) order by a.at desc limit 200", (u["workspace_id"], *ids, *ids))
+    else:
+        rows = q("select a.*, s.name as search from alerts a left join saved_searches s on s.id=a.saved_search_id where a.workspace_id=? order by a.at desc limit 200", (u["workspace_id"],))
     for a in rows:
         a["data"] = db.loads(a.pop("data_json", None))
     return {"alerts": rows}
@@ -700,8 +777,13 @@ async def alerts_read(request: Request):
 @app.get("/api/reports")
 def reports(request: Request):
     u = current(request)
-    return {"reports": q("select r.*, u.name as author from reports r left join users u on u.id=r.created_by where r.workspace_id=? order by r.created desc limit 200", (u["workspace_id"],)),
-            "pdf": bool(CHROME)}
+    if u["role"] == "external":
+        ids = _member_projects(u) or [-1]
+        rows = q(f"select r.*, u.name as author from reports r left join users u on u.id=r.created_by join sites t on t.id=r.site_id where r.workspace_id=? and t.project_id in ({','.join('?' * len(ids))}) order by r.created desc limit 200",
+                 (u["workspace_id"], *ids))
+    else:
+        rows = q("select r.*, u.name as author from reports r left join users u on u.id=r.created_by where r.workspace_id=? order by r.created desc limit 200", (u["workspace_id"],))
+    return {"reports": rows, "pdf": bool(CHROME)}
 
 
 @app.post("/api/reports")
@@ -761,6 +843,8 @@ def report_md(token: str):
     if not r:
         raise HTTPException(404, "no such report")
     ws = q1("select * from workspaces where id=?", (r["workspace_id"],))
+    if not ws:
+        raise HTTPException(404, "no such report")
     out = site_payload(r["county"], r["apn"], target_from(ws, {}), r["workspace_id"])
     return PlainTextResponse(memo_mod.markdown(out, ws))
 
@@ -840,7 +924,7 @@ def data(request: Request):
 
 @app.get("/api/team")
 def team(request: Request):
-    u = current(request)
+    u = current(request); require(u, "admin", "analyst", "viewer")
     return {"users": q("select id, email, name, role, created, last_login, must_change from users where workspace_id=? order by created", (u["workspace_id"],)),
             "activity": q("select a.*, u.name as user from activity a left join users u on u.id=a.user_id where a.workspace_id=? order by a.at desc limit 100", (u["workspace_id"],))}
 
@@ -901,6 +985,8 @@ def team_remove(request: Request, uid: int):
 @app.get("/api/workspace")
 def workspace(request: Request):
     u = current(request)
+    if u["role"] == "external":
+        return {"workspace": {"name": u["workspace"]["name"], "plan": u["workspace"]["plan"], "default_use": u["workspace"]["default_use"]}, "keys": [], "targets": rd.TARGETS, "weights": rd.WEIGHTS}
     return {"workspace": u["workspace"], "keys": q("select id, name, prefix, created, last_used, revoked from api_keys where workspace_id=? order by created desc", (u["workspace_id"],)),
             "targets": rd.TARGETS, "weights": rd.WEIGHTS}
 

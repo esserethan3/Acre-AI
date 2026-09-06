@@ -28,6 +28,7 @@ os.environ["ACRE_INDEX"] = os.path.join(TMP, "index")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
+import memo as memo_mod                                                       # noqa: E402
 import build_index as bi                                                      # noqa: E402
 
 _fails = 0
@@ -131,6 +132,8 @@ def main() -> None:
     check(c.post("/api/team", json={"email": "eng@example.com", "role": "viewer"}).status_code == 409, "a second invite to the same address is refused")
     c2 = TestClient(A.app)
     check(c2.post("/api/login", json={"email": "eng@example.com", "password": ext["temporary_password"]}).status_code == 200, "the consultant signs in")
+    check(c2.get("/api/projects").status_code == 403, "a temporary password reaches nothing but the password endpoint")
+    c2.post("/api/password", json={"password": "consultant-pw-1"})
     check(c2.get("/api/projects").json()["projects"] == [] and c2.get(f"/api/projects/{pid}").status_code == 403, "a consultant not on the project sees nothing of it")
     c.patch(f"/api/projects/{pid}", json={"members": [ext["id"]]})
     check(c2.get(f"/api/projects/{pid}").status_code == 200 and c2.post("/api/projects", json={"name": "x"}).status_code == 403, "on the project the consultant reads it but cannot create projects")
@@ -144,6 +147,25 @@ def main() -> None:
     check(c3.get("/api/v1/site/Bell/DEMO-1", headers={"Authorization": "Bearer acre_nope"}).status_code == 401, "a bad key is refused")
     check(c.patch("/api/workspace", json={"default_use": "industrial", "default_load_mw": 40}).status_code == 200 and c.get("/api/workspace").json()["workspace"]["default_use"] == "industrial", "workspace defaults are editable")
     check(c.post("/api/password", json={"password": "short"}).status_code == 400, "a short password is refused")
+    # the review's guards: roles, forms, throttling, temporary passwords, spreadsheets
+    check(c2.post("/api/search", json={"text": text}).status_code == 403 and c2.get("/api/team").status_code == 403, "an external consultant cannot run the statewide search or read the team")
+    check(c2.get("/api/reports").json()["reports"] and all(r["site_id"] == sid for r in c2.get("/api/reports").json()["reports"]), "an external consultant sees only reports on their projects")
+    check(c2.get("/api/workspace").json()["keys"] == [] and "default_load_mw" not in c2.get("/api/workspace").json()["workspace"], "an external consultant gets the workspace name, not its keys or defaults")
+    r = c.post("/api/search", content='{"text": "%s"}' % text, headers={"content-type": "text/plain"})
+    check(r.status_code == 400, "a body that is not application/json is ignored (a cross-site form post carries nothing)")
+    cx = TestClient(A.app)
+    codes = [cx.post("/api/login", json={"email": "throttle@example.com", "password": "x"}).status_code for _ in range(6)]
+    check(codes[:5] == [401] * 5 and codes[5] == 429, f"five bad passwords lock the email for ten minutes ({codes})")
+    check(cx.post("/api/login", json={"email": "other@example.com", "password": "x"}).status_code == 401, "another email from the same address is not locked by five (an office shares an address; twenty locks it)")
+    inv = c.post("/api/team", json={"email": "newhire@example.com", "role": "analyst"}).json()
+    c4 = TestClient(A.app); c4.post("/api/login", json={"email": "newhire@example.com", "password": inv["temporary_password"]})
+    check(c4.get("/api/projects").status_code == 403 and c4.get("/api/me").status_code == 200, "a temporary password reaches only /api/me and /api/password until it is changed")
+    c4.post("/api/password", json={"password": "a-real-password-1"})
+    check(c4.get("/api/projects").status_code == 200, "after setting a password the analyst is in")
+    data, mime, ext = memo_mod.export_rows([{"county": "=HYPERLINK(\"x\")", "apn": "+1", "acres": 3, "readiness": 50, "verdict": "INVESTIGATE"}], "csv")
+    check(b"'=HYPERLINK" in data and b"'+1" in data, "a cell that would start a formula is quoted in the export")
+    check(all(h in c.get("/api/me").headers for h in ("x-content-type-options", "x-frame-options", "referrer-policy")) and c.get("/api/me").headers.get("cache-control") == "no-store",
+          "the API answers with nosniff, frame and referrer headers and is never cached")
     # the monitor and the outcome model
     import monitor as M
     out = M.once()

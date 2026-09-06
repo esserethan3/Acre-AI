@@ -300,9 +300,9 @@ def connect(index_dir: str = INDEX):
 def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_n: int = 25) -> dict:
     """Hard requirements → qualified → Tier 1, with counts at every step."""
     con = con or connect(index_dir)
-    total = con.execute("select count(*) from parcels").fetchone()[0]
+    total = (con.execute("select count(*) from parcels").fetchone() or (0,))[0]
     where = where_sql(p)
-    matched = con.execute(f"select count(*) from parcels where {where}").fetchone()[0]
+    matched = (con.execute(f"select count(*) from parcels where {where}").fetchone() or (0,))[0]
     target = target_of(p)
     order = ('"parcel.grid_hv_m" asc nulls last, "parcel.gross_acres" desc' if target["use"] in ("data_center", "industrial")
              else '"parcel.growth_score" desc nulls last, "parcel.gross_acres" desc')

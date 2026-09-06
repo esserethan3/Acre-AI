@@ -4119,6 +4119,25 @@ finally:
 check(_aborted, "a service error aborts the county with the service's own message rather than measuring against half a network")
 
 
+# ---- stratmap_convert: a conversion leaves no Reader alive (pyshp's instance-keyed caches are cleared)
+import gc as _gc, io as _io, zipfile as _zf, tempfile as _tf, shapefile as _shp
+_sc = __import__("stratmap_convert")
+_tmp = _tf.mkdtemp(); _zp = os.path.join(_tmp, "Fake.zip")
+_wshp, _wshx, _wdbf = _io.BytesIO(), _io.BytesIO(), _io.BytesIO()
+with _shp.Writer(shp=_wshp, shx=_wshx, dbf=_wdbf, shapeType=_shp.POLYGON) as _w:
+    _w.field("GEO_ID", "C", 20); _w.field("OWNER_NAME", "C", 40); _w.field("SITUS_ADDR", "C", 40); _w.field("LEGAL_DESC", "C", 40); _w.field("GIS_AREA", "N", 12, 3)
+    for _i in range(3):
+        _w.poly([[[-98.0 + _i * 0.01, 30.0], [-98.0 + _i * 0.01, 30.01], [-97.99 + _i * 0.01, 30.01], [-97.99 + _i * 0.01, 30.0], [-98.0 + _i * 0.01, 30.0]]])
+        _w.record(f"F{_i}", "SOMEBODY", "1 MAIN", "ABST 1", 2.5)
+with _zf.ZipFile(_zp, "w") as _z:
+    _z.writestr("fake.shp", _wshp.getvalue()); _z.writestr("fake.shx", _wshx.getvalue()); _z.writestr("fake.dbf", _wdbf.getvalue())
+for _i in range(3):
+    _sc.convert("Fake", _zp, os.path.join(_tmp, f"Fake{_i}.json"))
+_gc.collect()
+check(sum(1 for _o in _gc.get_objects() if isinstance(_o, _shp.Reader)) == 0 and os.path.getsize(os.path.join(_tmp, "Fake2.json")) > 50,
+      "three conversions leave zero pyshp Readers alive — the instance-keyed caches that held every county's shapefile bytes are cleared")
+
+
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

@@ -46,3 +46,21 @@ Run with the `security-auditor` skill's ladder: bandit 1.8 over the portal, the 
 | bandit B603/B607/B404 (subprocess) | 32 | 0 | argument lists, no shell, to the platform's own scripts and to curl/tesseract/chromium |
 
 Nothing in the sweep reached the portal's request path. The one change it produced is the numeric coercion in the funnel, which closes the door for any future caller that hands `where_sql` a profile it did not parse itself.
+
+## Accessibility audit, 2026-09-07
+
+Run with the `accessibility-checker` skill: axe-core 4.13 (WCAG 2.0/2.1/2.2 A and AA rules plus best practice) injected into headless Chromium against a local portal, over thirteen views — sign-in, home, a search, the map, a site page, projects, a project's pipeline board, saved searches, sites, reports, alerts, data, team, settings — after each view had rendered; then keyboard checks by hand.
+
+| Finding | Criterion | What was done |
+|---|---|---|
+| The muted grey (`--mute`) read 3.5:1 on the page ground: labels, hints, the sign-in copy, twenty nodes | 1.4.3 | `--mute` is now #5f6d78 (5.2:1 on the ground, 5.6:1 on white); the dark-theme grey lifted to #96a6b0 |
+| The amber INVESTIGATE pill: white on #b7791f, 3.0:1 at 11 px | 1.4.3 | `--inv` is #8f5e14 (5.4:1); the map's circle colour follows |
+| Seven selects and three inputs with no accessible name: the map's project picker, export formats, target use, stage, stage filter, role, the invite role, the workspace settings | 4.1.2, 1.3.1 | `aria-label` on the selects that have no visible text; a `labelControls` pass after every view render ties each `<label>` to the control that follows it, so the views' existing labels name their inputs |
+| No landmark or skip link on the sign-in page; the shell had no way past the rail | 2.4.1, 1.3.1 | the sign-in card is a `<main>`; a "Skip to content" link is the first focusable thing in the shell and lands on the view |
+| Route changes left focus nowhere; every view had the same title | 2.4.3, 2.4.2 | after each route the view container takes focus (`tabindex="-1"`); the document title names the view |
+| Focus visible only on inputs | 2.4.7 | a 2 px ring on every focusable element under `:focus-visible` |
+| The pipeline board scrolled sideways with no keyboard reach; its columns were `h4` under an `h1`; the breadcrumb link was told apart by colour alone; blank "actions" table headers; the toast was outside every landmark | 2.1.1, 1.3.1, 1.4.1 | the board is focusable and named; the columns are `h2`; the link is underlined; the headers carry a visually hidden "Actions"; the toast is a polite live region; the basemap attribution link is underlined |
+
+**A functional bug the audit turned up.** The saved-searches page rendered "[object Object]": the `GET /api/searches` decorator had slipped onto a helper function when the external-consultant scoping was added, so the route answered 422. The decorator is back on the handler, a test covers the listing, and a view that throws now prints the message rather than the object.
+
+After the fixes axe reports **no violations on any of the thirteen views**. Automated rules catch about a third of what matters; not yet done by hand: a full screen-reader pass of the site page's six sections, the memo PDF's tagging, and the map, which is a canvas with no non-visual equivalent beyond the site table the search leaves behind.

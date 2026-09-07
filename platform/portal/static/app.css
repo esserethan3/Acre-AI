@@ -1,7 +1,7 @@
-:root{--ink:#16232e;--ink2:#4c5a66;--mute:#7a8791;--line:#d8dee3;--line2:#e9edf0;--paper:#f4f6f7;--panel:#ffffff;--tint:#eef2f4;
+:root{--ink:#16232e;--ink2:#4c5a66;--mute:#5f6d78;--line:#d8dee3;--line2:#e9edf0;--paper:#f4f6f7;--panel:#ffffff;--tint:#eef2f4;
   --acc:#1f5560;--acc2:#2b7a86;--acc-ink:#ffffff;--rail:#0f1b23;--rail-ink:#c9d4db;--rail-mute:#7f909b;--rail-hi:#1c2c37;
-  --go:#1f7a4d;--inv:#b7791f;--nogo:#b3261e;--fact:#1f5560;--est:#8a5a12;--conf:#6b3fa0;--shadow:0 1px 2px rgba(20,35,46,.08),0 6px 20px rgba(20,35,46,.06)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e6ecef;--ink2:#b3c0c8;--mute:#7f909b;--line:#2a3843;--line2:#1f2b34;--paper:#0d161c;--panel:#142028;--tint:#1a2831;
+  --go:#1f7a4d;--inv:#8f5e14;--nogo:#b3261e;--fact:#1f5560;--est:#8a5a12;--conf:#6b3fa0;--shadow:0 1px 2px rgba(20,35,46,.08),0 6px 20px rgba(20,35,46,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e6ecef;--ink2:#b3c0c8;--mute:#96a6b0;--line:#2a3843;--line2:#1f2b34;--paper:#0d161c;--panel:#142028;--tint:#1a2831;
   --acc:#4fa3b0;--acc2:#6bb8c4;--acc-ink:#07151a;--rail:#0a1218;--rail-hi:#16242d;--shadow:0 1px 2px rgba(0,0,0,.4)}}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 "IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
@@ -46,7 +46,7 @@ ul.t{list-style:none;margin:6px 0;padding:0}ul.t li{padding:4px 0;border-bottom:
 .hero{display:flex;gap:26px;align-items:flex-start;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 22px}
 .kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13px}.kv div:nth-child(odd){color:var(--mute)}
 .board{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}.col{background:var(--tint);border-radius:6px;padding:8px;min-height:120px}
-.col h4{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.col h4 span{float:right}
+.col h4,.col .colh{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.col h4 span,.col .colh span{float:right}
 .scard{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin-bottom:8px;cursor:pointer;font-size:12.5px}.scard:hover{border-color:var(--acc)}.scard b{font-family:"IBM Plex Mono",monospace}
 .big{font-size:18px;padding:14px 16px;width:100%}
 #drawer{position:fixed;top:0;right:0;width:460px;max-width:100%;height:100%;background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);padding:20px 22px;overflow:auto;z-index:20}
@@ -62,3 +62,11 @@ textarea{width:100%;min-height:70px}
 @media (max-width:980px){#shell{grid-template-columns:1fr;grid-template-rows:52px auto 1fr}#rail{grid-row:2;flex-direction:row;flex-wrap:wrap;padding:4px 8px}#rail .brand,#rail .ws{display:none}#rail a{padding:6px 10px;border-left:0}
   .tiles{grid-template-columns:repeat(3,1fr)}.funnel{grid-template-columns:repeat(2,1fr)}.g2,.g3,.g4{grid-template-columns:1fr}.hero{flex-direction:column}#drawer{width:100%}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* accessibility: a visible focus ring on everything focusable (2.4.7), the skip link (2.4.1), the basemap attribution link told apart from its text (1.4.1) */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+main:focus{outline:none}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--acc);color:var(--acc-ink);padding:8px 12px;border-radius:4px}.skip:focus{left:8px}
+.maplibregl-ctrl-attrib a{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.up a{text-decoration:underline}

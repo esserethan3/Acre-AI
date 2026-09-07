@@ -128,6 +128,9 @@ def main() -> None:
     # saved searches and alerts
     text = "Data center 200 to 600 acres, 345 kV within 3 miles, no floodway, 150 MW"
     ss = c.post("/api/searches", json={"text": text, "name": "Bell DC", "project_id": pid, "counts": {"tier1": 0}, "keys": []}).json()
+    _ls = c.get("/api/searches")
+    check(_ls.status_code == 200 and any(x["id"] == ss["id"] and x["name"] == "Bell DC" for x in _ls.json()["searches"]),
+          "GET /api/searches lists the saved searches (the route decorator had slipped onto a helper and the page showed '[object Object]')")
     run = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run["new_alerts"] == 1 and len(c.get("/api/alerts").json()["alerts"]) == 1, "a parcel entering Tier 1 becomes an alert")
     run2 = c.post(f"/api/searches/{ss['id']}/run").json()

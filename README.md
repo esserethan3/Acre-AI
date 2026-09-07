@@ -215,6 +215,7 @@ honest too:
 | [docs/data-licensing.md](docs/data-licensing.md) | What each source permits, and what the engine enforces |
 | [platform/docs/data-rights.md](platform/docs/data-rights.md) | Every dataset with its terms, attribution and cost — public-domain data with no recurring vendor licence fee, and the exceptions |
 | [platform/docs/gates.md](platform/docs/gates.md) | Every gate the engine scores on, with its citation and verification status (generated) |
+| [platform/docs/taxroll-sweep.md](platform/docs/taxroll-sweep.md) | The tax-roll sweep, county by county: which districts publish a roll export, what the sweep stamped from it, and why the rest did not (generated) |
 | [docs/regrid-call-playbook.md](docs/regrid-call-playbook.md) | Buying or licensing Regrid data — terms to get in writing |
 | [docs/inherited-research.md](docs/inherited-research.md) | Claims carried in from earlier AI chats: verified, known, or wrong |
 

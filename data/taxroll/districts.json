@@ -1,0 +1,1526 @@
+{
+ "Anderson": {
+  "code": "001",
+  "files_found": 0,
+  "site": "http://www.andersoncad.net",
+  "vendor": "trueprodigy"
+ },
+ "Andrews": {
+  "code": "002",
+  "files_found": 0,
+  "site": "http://www.andrewscad.org/",
+  "vendor": "bis"
+ },
+ "Angelina": {
+  "code": "003",
+  "files_found": 23,
+  "site": "https://www.angelinacad.org/",
+  "vendor": null
+ },
+ "Aransas": {
+  "code": "004",
+  "files_found": 0,
+  "site": "https://aransascad.org/",
+  "vendor": "bis"
+ },
+ "Archer": {
+  "code": "005",
+  "files_found": 0,
+  "site": "https://archercad.org/",
+  "vendor": null
+ },
+ "Armstrong": {
+  "code": "006",
+  "files_found": 0,
+  "site": "https://armstrongcad.org/",
+  "vendor": null
+ },
+ "Atascosa": {
+  "code": "007",
+  "files_found": 1,
+  "site": "http://www.atascosacad.com/",
+  "vendor": "bis"
+ },
+ "Austin": {
+  "code": "008",
+  "files_found": 1,
+  "site": "https://austincad.org/",
+  "vendor": "bis"
+ },
+ "Bailey": {
+  "code": "009",
+  "files_found": 0,
+  "site": "http://www.bailey-cad.org",
+  "vendor": "bis"
+ },
+ "Bandera": {
+  "code": "010",
+  "files_found": 11,
+  "site": "http://www.bancad.org/",
+  "vendor": "bis"
+ },
+ "Bastrop": {
+  "code": "011",
+  "files_found": 7,
+  "site": "https://bastropcad.org/",
+  "vendor": "bis"
+ },
+ "Baylor": {
+  "code": "012",
+  "files_found": 0,
+  "site": "http://www.baylorcad.org",
+  "vendor": null
+ },
+ "Bee": {
+  "code": "013",
+  "files_found": 9,
+  "site": "https://beecad.org/",
+  "vendor": "bis"
+ },
+ "Bell": {
+  "code": "014",
+  "files_found": 15,
+  "site": "https://bellcad.org/",
+  "vendor": "bis"
+ },
+ "Bexar": {
+  "code": "015",
+  "files_found": 0,
+  "site": "http://www.bcad.org/",
+  "vendor": null
+ },
+ "Blanco": {
+  "code": "016",
+  "files_found": 5,
+  "site": "https://blancocad.com/",
+  "vendor": "bis"
+ },
+ "Borden": {
+  "code": "017",
+  "files_found": 6,
+  "site": "https://bordencad.org/",
+  "vendor": "bis"
+ },
+ "Bosque": {
+  "code": "018",
+  "files_found": 0,
+  "site": "http://www.bosquecad.com/",
+  "vendor": "bis"
+ },
+ "Bowie": {
+  "code": "019",
+  "files_found": 0,
+  "site": "http://www.bowieappraisal.com/",
+  "vendor": "trueprodigy"
+ },
+ "Brazoria": {
+  "code": "020",
+  "files_found": 3,
+  "site": "https://brazoriacad.org/",
+  "vendor": "bis"
+ },
+ "Brazos": {
+  "code": "021",
+  "files_found": 19,
+  "site": "https://brazoscad.org/",
+  "vendor": "bis"
+ },
+ "Brewster": {
+  "code": "022",
+  "files_found": 0,
+  "site": "http://www.brewstercotad.org/",
+  "vendor": "bis"
+ },
+ "Briscoe": {
+  "code": "023",
+  "files_found": 0,
+  "site": "http://www.briscoecad.org",
+  "vendor": null
+ },
+ "Brooks": {
+  "code": "024",
+  "files_found": 0,
+  "site": "https://brookscad.org/",
+  "vendor": "bis"
+ },
+ "Brown": {
+  "code": "025",
+  "files_found": 5,
+  "site": "http://www.brown-cad.org/",
+  "vendor": "bis"
+ },
+ "Burleson": {
+  "code": "026",
+  "files_found": 0,
+  "site": "http://www.burlesonappraisal.com/",
+  "vendor": "bis"
+ },
+ "Burnet": {
+  "code": "027",
+  "files_found": 0,
+  "site": "http://www.burnet-cad.org/",
+  "vendor": "bis"
+ },
+ "Caldwell": {
+  "code": "028",
+  "files_found": 25,
+  "site": "http://www.caldwellcad.org/",
+  "vendor": "bis"
+ },
+ "Calhoun": {
+  "code": "029",
+  "files_found": 0,
+  "site": "http://www.calhouncad.org/",
+  "vendor": "bis"
+ },
+ "Callahan": {
+  "code": "030",
+  "files_found": 6,
+  "site": "http://www.callahancad.org/",
+  "vendor": "bis"
+ },
+ "Cameron": {
+  "code": "031",
+  "files_found": 0,
+  "site": "http://www.cameroncad.org/",
+  "vendor": "unreachable"
+ },
+ "Camp": {
+  "code": "032",
+  "files_found": 5,
+  "site": "http://www.campcad.org/",
+  "vendor": "bis"
+ },
+ "Carson": {
+  "code": "033",
+  "files_found": 0,
+  "site": "https://www.carsoncad.org/",
+  "vendor": null
+ },
+ "Cass": {
+  "code": "034",
+  "files_found": 0,
+  "site": "https://casscad.org/",
+  "vendor": "bis"
+ },
+ "Castro": {
+  "code": "035",
+  "files_found": 0,
+  "site": "https://castrocad.org/",
+  "vendor": "bis"
+ },
+ "Chambers": {
+  "code": "036",
+  "files_found": 0,
+  "site": "http://www.chamberscad.org/",
+  "vendor": null
+ },
+ "Cherokee": {
+  "code": "037",
+  "files_found": 0,
+  "site": "https://cherokeecad.com/",
+  "vendor": "bis"
+ },
+ "Childress": {
+  "code": "038",
+  "files_found": 0,
+  "site": "http://www.childresscad.org",
+  "vendor": null
+ },
+ "Clay": {
+  "code": "039",
+  "files_found": 0,
+  "site": "http://www.claycad.org/",
+  "vendor": null
+ },
+ "Cochran": {
+  "code": "040",
+  "files_found": 0,
+  "site": "http://www.cochrancad.com",
+  "vendor": "unreachable"
+ },
+ "Coke": {
+  "code": "041",
+  "files_found": 0,
+  "site": "https://cokecad.org/",
+  "vendor": null
+ },
+ "Coleman": {
+  "code": "042",
+  "files_found": 0,
+  "site": "http://www.colemancad.net",
+  "vendor": null
+ },
+ "Collin": {
+  "code": "043",
+  "files_found": 4,
+  "site": "http://www.collincad.org/",
+  "vendor": "bis"
+ },
+ "Collingsworth": {
+  "code": "044",
+  "files_found": 0,
+  "site": "http://www.collingsworthcad.org",
+  "vendor": null
+ },
+ "Colorado": {
+  "code": "045",
+  "files_found": 0,
+  "site": "http://www.coloradocad.org/",
+  "vendor": "bis"
+ },
+ "Comal": {
+  "code": "046",
+  "files_found": 0,
+  "site": "https://comalad.org/",
+  "vendor": "bis"
+ },
+ "Comanche": {
+  "code": "047",
+  "files_found": 31,
+  "site": "http://www.comanchecad.org",
+  "vendor": "bis"
+ },
+ "Concho": {
+  "code": "048",
+  "files_found": 0,
+  "site": "https://conchocad.org/",
+  "vendor": "bis"
+ },
+ "Cooke": {
+  "code": "049",
+  "files_found": 0,
+  "site": "http://www.cookecad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Coryell": {
+  "code": "050",
+  "files_found": 3,
+  "site": "http://www.coryellcad.org/",
+  "vendor": "bis"
+ },
+ "Cottle": {
+  "code": "051",
+  "files_found": 0,
+  "site": "http://www.cottlecad.org/",
+  "vendor": null
+ },
+ "Crane": {
+  "code": "052",
+  "files_found": 0,
+  "site": "http://www.cranecad.org",
+  "vendor": null
+ },
+ "Crockett": {
+  "code": "053",
+  "files_found": 0,
+  "site": "http://www.co.crockett.tx.us/",
+  "vendor": null
+ },
+ "Crosby": {
+  "code": "054",
+  "files_found": 0,
+  "site": "http://www.crosbycentral.org",
+  "vendor": null
+ },
+ "Culberson": {
+  "code": "055",
+  "files_found": 0,
+  "site": "http://www.culbersoncad.org",
+  "vendor": null
+ },
+ "Dallam": {
+  "code": "056",
+  "files_found": 0,
+  "site": "https://dallamcad.org/",
+  "vendor": "bis"
+ },
+ "Dallas": {
+  "code": "057",
+  "files_found": 60,
+  "site": "http://www.dallascad.org/",
+  "vendor": null
+ },
+ "Dawson": {
+  "code": "058",
+  "files_found": 0,
+  "site": "http://www.dawsoncad.org/",
+  "vendor": null
+ },
+ "DeWitt": {
+  "code": "062",
+  "files_found": 0,
+  "site": "http://www.dewittcad.org/",
+  "vendor": null
+ },
+ "Deaf Smith": {
+  "code": "059",
+  "files_found": 0,
+  "site": "https://deafsmithcad.org/",
+  "vendor": "bis"
+ },
+ "Delta": {
+  "code": "060",
+  "files_found": 9,
+  "site": "http://www.delta-cad.org/",
+  "vendor": "bis"
+ },
+ "Denton": {
+  "code": "061",
+  "files_found": 0,
+  "site": "http://www.dentoncad.com/",
+  "vendor": "trueprodigy"
+ },
+ "Dickens": {
+  "code": "063",
+  "files_found": 0,
+  "site": "http://www.co.dickens.tx.us/",
+  "vendor": null
+ },
+ "Dimmit": {
+  "code": "064",
+  "files_found": 21,
+  "site": "http://www.dimmit-cad.org/",
+  "vendor": "bis"
+ },
+ "Donley": {
+  "code": "065",
+  "files_found": 0,
+  "site": "http://www.donleycad.org/",
+  "vendor": null
+ },
+ "Duval": {
+  "code": "066",
+  "files_found": 0,
+  "site": "http://www.duvalcad.org",
+  "vendor": "bis"
+ },
+ "Eastland": {
+  "code": "067",
+  "files_found": 0,
+  "site": "http://www.eastlandcad.org",
+  "vendor": null
+ },
+ "Ector": {
+  "code": "068",
+  "files_found": 7,
+  "site": "http://www.ectorcad.org/",
+  "vendor": null
+ },
+ "Edwards": {
+  "code": "069",
+  "files_found": 0,
+  "site": "https://www.co.edwards.tx.us",
+  "vendor": null
+ },
+ "El Paso": {
+  "code": "071",
+  "files_found": 0,
+  "site": "http://www.epcad.org/",
+  "vendor": "unreachable"
+ },
+ "Ellis": {
+  "code": "070",
+  "files_found": 0,
+  "site": "http://www.elliscad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Erath": {
+  "code": "072",
+  "files_found": 0,
+  "site": "http://www.erath-cad.com",
+  "vendor": "bis"
+ },
+ "Falls": {
+  "code": "073",
+  "files_found": 0,
+  "site": "http://www.fallscad.net",
+  "vendor": "bis"
+ },
+ "Fannin": {
+  "code": "074",
+  "files_found": 0,
+  "site": "http://www.fannincad.org/",
+  "vendor": null
+ },
+ "Fayette": {
+  "code": "075",
+  "files_found": 1,
+  "site": "http://www.fayettecad.org/",
+  "vendor": "bis"
+ },
+ "Fisher": {
+  "code": "076",
+  "files_found": 0,
+  "site": "https://fishercad.org/",
+  "vendor": null
+ },
+ "Floyd": {
+  "code": "077",
+  "files_found": 0,
+  "site": "http://www.floydcad.org",
+  "vendor": "unreachable"
+ },
+ "Foard": {
+  "code": "078",
+  "files_found": 0,
+  "site": "http://www.foardcad.org/",
+  "vendor": null
+ },
+ "Fort Bend": {
+  "code": "079",
+  "files_found": 60,
+  "site": "https://www.fbcad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Franklin": {
+  "code": "080",
+  "files_found": 0,
+  "site": "http://www.franklin-cad.org",
+  "vendor": "bis"
+ },
+ "Freestone": {
+  "code": "081",
+  "files_found": 0,
+  "site": "http://www.freestonecad.org/",
+  "vendor": null
+ },
+ "Frio": {
+  "code": "082",
+  "files_found": 0,
+  "site": "http://www.friocad.org",
+  "vendor": null
+ },
+ "Gaines": {
+  "code": "083",
+  "files_found": 14,
+  "site": "http://www.gainescad.org/",
+  "vendor": "bis"
+ },
+ "Galveston": {
+  "code": "084",
+  "files_found": 33,
+  "site": "https://galvestoncad.org/",
+  "vendor": null
+ },
+ "Garza": {
+  "code": "085",
+  "files_found": 11,
+  "site": "http://www.garzacad.org/",
+  "vendor": "bis"
+ },
+ "Gillespie": {
+  "code": "086",
+  "files_found": 4,
+  "site": "https://gillespiecad.org/",
+  "vendor": "bis"
+ },
+ "Glasscock": {
+  "code": "087",
+  "files_found": 0,
+  "site": "https://glasscockcad.org/",
+  "vendor": null
+ },
+ "Goliad": {
+  "code": "088",
+  "files_found": 0,
+  "site": "http://goliadcad.org/",
+  "vendor": null
+ },
+ "Gonzales": {
+  "code": "089",
+  "files_found": 0,
+  "site": "http://www.gonzalescad.org/",
+  "vendor": null
+ },
+ "Gray": {
+  "code": "090",
+  "files_found": 10,
+  "site": "http://www.graycad.org/",
+  "vendor": "bis"
+ },
+ "Grayson": {
+  "code": "091",
+  "files_found": 4,
+  "site": "http://www.graysonappraisal.org/",
+  "vendor": "bis"
+ },
+ "Gregg": {
+  "code": "092",
+  "files_found": 32,
+  "site": "http://www.gcad.org/",
+  "vendor": "bis"
+ },
+ "Grimes": {
+  "code": "093",
+  "files_found": 20,
+  "site": "https://grimescad.org/",
+  "vendor": "bis"
+ },
+ "Guadalupe": {
+  "code": "094",
+  "files_found": 5,
+  "site": "https://guadalupead.org/",
+  "vendor": "bis"
+ },
+ "Hale": {
+  "code": "095",
+  "files_found": 0,
+  "site": "http://www.halecad.org",
+  "vendor": "bis"
+ },
+ "Hall": {
+  "code": "096",
+  "files_found": 0,
+  "site": "http://www.hallcad.org",
+  "vendor": null
+ },
+ "Hamilton": {
+  "code": "097",
+  "files_found": 0,
+  "site": "http://www.hamiltoncad.org/",
+  "vendor": null
+ },
+ "Hansford": {
+  "code": "098",
+  "files_found": 0,
+  "site": "http://www.hansfordcad.org/",
+  "vendor": null
+ },
+ "Hardeman": {
+  "code": "099",
+  "files_found": 0,
+  "site": "https://hardemancad.org/",
+  "vendor": null
+ },
+ "Hardin": {
+  "code": "100",
+  "files_found": 9,
+  "site": "http://hardin-cad.org/",
+  "vendor": "bis"
+ },
+ "Harris": {
+  "code": "101",
+  "files_found": 0,
+  "site": "http://www.hcad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Harrison": {
+  "code": "102",
+  "files_found": 0,
+  "site": "https://harrisoncad.net/",
+  "vendor": "trueprodigy"
+ },
+ "Hartley": {
+  "code": "103",
+  "files_found": 0,
+  "site": "http://www.hartleycad.org",
+  "vendor": "bis"
+ },
+ "Haskell": {
+  "code": "104",
+  "files_found": 0,
+  "site": "http://www.haskellcad.com/",
+  "vendor": "unreachable"
+ },
+ "Hays": {
+  "code": "105",
+  "files_found": 0,
+  "site": "https://hayscad.com/",
+  "vendor": "unreachable"
+ },
+ "Hemphill": {
+  "code": "106",
+  "files_found": 0,
+  "site": "https://www.hemphillcad.org",
+  "vendor": null
+ },
+ "Henderson": {
+  "code": "107",
+  "files_found": 3,
+  "site": "http://www.henderson-cad.org",
+  "vendor": "bis"
+ },
+ "Hidalgo": {
+  "code": "108",
+  "files_found": 0,
+  "site": "http://www.hidalgoad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Hill": {
+  "code": "109",
+  "files_found": 4,
+  "site": "https://hillcad.org/",
+  "vendor": "bis"
+ },
+ "Hockley": {
+  "code": "110",
+  "files_found": 1,
+  "site": "http://www.hockleycad.org/",
+  "vendor": "bis"
+ },
+ "Hood": {
+  "code": "111",
+  "files_found": 2,
+  "site": "http://www.hoodcad.net",
+  "vendor": "bis"
+ },
+ "Hopkins": {
+  "code": "112",
+  "files_found": 0,
+  "site": "http://www.hopkinscad.com/",
+  "vendor": null
+ },
+ "Houston": {
+  "code": "113",
+  "files_found": 0,
+  "site": "http://www.houstoncad.org/",
+  "vendor": null
+ },
+ "Howard": {
+  "code": "114",
+  "files_found": 12,
+  "site": "http://www.howardcad.org",
+  "vendor": "bis"
+ },
+ "Hudspeth": {
+  "code": "115",
+  "files_found": 2,
+  "site": "http://www.hudspethcad.org/",
+  "vendor": "bis"
+ },
+ "Hunt": {
+  "code": "116",
+  "files_found": 0,
+  "site": "http://www.hunt-cad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Hutchinson": {
+  "code": "117",
+  "files_found": 0,
+  "site": "http://www.hutchinsoncad.org",
+  "vendor": null
+ },
+ "Irion": {
+  "code": "118",
+  "files_found": 0,
+  "site": "http://www.irioncad.org",
+  "vendor": null
+ },
+ "Jack": {
+  "code": "119",
+  "files_found": 0,
+  "site": "http://www.jackcad.org/",
+  "vendor": null
+ },
+ "Jackson": {
+  "code": "120",
+  "files_found": 1,
+  "site": "https://jacksoncad.org/",
+  "vendor": "bis"
+ },
+ "Jasper": {
+  "code": "121",
+  "files_found": 0,
+  "site": "http://www.co.jasper.tx.us/",
+  "vendor": null
+ },
+ "Jeff Davis": {
+  "code": "122",
+  "files_found": 0,
+  "site": "https://jeffdaviscad.org/",
+  "vendor": null
+ },
+ "Jefferson": {
+  "code": "123",
+  "files_found": 9,
+  "site": "https://jcad.org/",
+  "vendor": null
+ },
+ "Jim Hogg": {
+  "code": "124",
+  "files_found": 0,
+  "site": "https://jimhogg-cad.org/",
+  "vendor": null
+ },
+ "Jim Wells": {
+  "code": "125",
+  "files_found": 0,
+  "site": "http://www.jimwellscad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Johnson": {
+  "code": "126",
+  "files_found": 16,
+  "site": "http://www.johnsoncad.com/",
+  "vendor": null
+ },
+ "Jones": {
+  "code": "127",
+  "files_found": 0,
+  "site": "http://www.jonescad.org/",
+  "vendor": null
+ },
+ "Karnes": {
+  "code": "128",
+  "files_found": 0,
+  "site": "http://www.karnescad.org",
+  "vendor": null
+ },
+ "Kaufman": {
+  "code": "129",
+  "files_found": 5,
+  "site": "https://kaufman-cad.org/",
+  "vendor": "bis"
+ },
+ "Kendall": {
+  "code": "130",
+  "files_found": 1,
+  "site": "http://www.kendallad.org/",
+  "vendor": "bis"
+ },
+ "Kenedy": {
+  "code": "131",
+  "files_found": 4,
+  "site": "https://kenedycad.org/",
+  "vendor": "bis"
+ },
+ "Kent": {
+  "code": "132",
+  "files_found": 0,
+  "site": "http://www.kentcad.org/",
+  "vendor": null
+ },
+ "Kerr": {
+  "code": "133",
+  "files_found": 0,
+  "site": "http://www.kerrcad.org/",
+  "vendor": "bis"
+ },
+ "Kimble": {
+  "code": "134",
+  "files_found": 22,
+  "site": "http://www.kimblecad.org/",
+  "vendor": "bis"
+ },
+ "King": {
+  "code": "135",
+  "files_found": 0,
+  "site": "https://www.kingcad.org/",
+  "vendor": null
+ },
+ "Kinney": {
+  "code": "136",
+  "files_found": 0,
+  "site": "http://www.kinneycad.org/",
+  "vendor": "bis"
+ },
+ "Kleberg": {
+  "code": "137",
+  "files_found": 0,
+  "site": "https://www.co.kleberg.tx.us/",
+  "vendor": null
+ },
+ "Knox": {
+  "code": "138",
+  "files_found": 0,
+  "site": "https://knoxcad.com/",
+  "vendor": "bis"
+ },
+ "La Salle": {
+  "code": "142",
+  "files_found": 0,
+  "site": "http://www.lasallecad.com",
+  "vendor": "trueprodigy"
+ },
+ "Lamar": {
+  "code": "139",
+  "files_found": 1,
+  "site": "http://www.lamarcad.org/",
+  "vendor": "bis"
+ },
+ "Lamb": {
+  "code": "140",
+  "files_found": 0,
+  "site": "http://www.lambcad.org/",
+  "vendor": "bis"
+ },
+ "Lampasas": {
+  "code": "141",
+  "files_found": 9,
+  "site": "http://www.lampasascad.com/",
+  "vendor": "bis"
+ },
+ "Lavaca": {
+  "code": "143",
+  "files_found": 17,
+  "site": "http://www.lavacacad.com/",
+  "vendor": "bis"
+ },
+ "Lee": {
+  "code": "144",
+  "files_found": 0,
+  "site": "http://www.lee-cad.org/",
+  "vendor": "bis"
+ },
+ "Leon": {
+  "code": "145",
+  "files_found": 0,
+  "site": "https://leoncad.org/",
+  "vendor": null
+ },
+ "Liberty": {
+  "code": "146",
+  "files_found": 0,
+  "site": "https://libertycad.com/",
+  "vendor": "bis"
+ },
+ "Limestone": {
+  "code": "147",
+  "files_found": 0,
+  "site": "http://www.limestonecad.com/",
+  "vendor": "trueprodigy"
+ },
+ "Lipscomb": {
+  "code": "148",
+  "files_found": 0,
+  "site": "http://www.lipscombcad.com",
+  "vendor": "unreachable"
+ },
+ "Live Oak": {
+  "code": "149",
+  "files_found": 1,
+  "site": "http://www.liveoakappraisal.com/",
+  "vendor": null
+ },
+ "Llano": {
+  "code": "150",
+  "files_found": 0,
+  "site": "https://llanocad.net/",
+  "vendor": "bis"
+ },
+ "Loving": {
+  "code": "151",
+  "files_found": 0,
+  "site": "https://lovingcad.org/",
+  "vendor": null
+ },
+ "Lubbock": {
+  "code": "152",
+  "files_found": 2,
+  "site": "http://www.lubbockcad.org/",
+  "vendor": "bis"
+ },
+ "Lynn": {
+  "code": "153",
+  "files_found": 0,
+  "site": "http://www.lynncad.org/",
+  "vendor": null
+ },
+ "Madison": {
+  "code": "154",
+  "files_found": 0,
+  "site": "https://madisoncad.org/",
+  "vendor": "bis"
+ },
+ "Marion": {
+  "code": "155",
+  "files_found": 0,
+  "site": "http://www.marioncad.org/",
+  "vendor": "bis"
+ },
+ "Martin": {
+  "code": "156",
+  "files_found": 0,
+  "site": "http://www.martincad.org/",
+  "vendor": null
+ },
+ "Mason": {
+  "code": "157",
+  "files_found": 0,
+  "site": "https://masoncad.org/",
+  "vendor": "bis"
+ },
+ "Matagorda": {
+  "code": "158",
+  "files_found": 0,
+  "site": "http://www.matagorda-cad.org/",
+  "vendor": "bis"
+ },
+ "Maverick": {
+  "code": "159",
+  "files_found": 0,
+  "site": "http://www.maverickcad.org/",
+  "vendor": "trueprodigy"
+ },
+ "McCulloch": {
+  "code": "160",
+  "files_found": 0,
+  "site": "http://www.mccullochcad.org",
+  "vendor": null
+ },
+ "McLennan": {
+  "code": "161",
+  "files_found": 0,
+  "site": "http://www.mclennancad.org/",
+  "vendor": "trueprodigy"
+ },
+ "McMullen": {
+  "code": "162",
+  "files_found": 0,
+  "site": "http://www.mcmullencad.org",
+  "vendor": "bis"
+ },
+ "Medina": {
+  "code": "163",
+  "files_found": 0,
+  "site": "http://www.medinacad.org",
+  "vendor": "bis"
+ },
+ "Menard": {
+  "code": "164",
+  "files_found": 0,
+  "site": "http://www.menardcad.org",
+  "vendor": null
+ },
+ "Midland": {
+  "code": "165",
+  "files_found": 25,
+  "site": "https://midcad.org/",
+  "vendor": "bis"
+ },
+ "Milam": {
+  "code": "166",
+  "files_found": 7,
+  "site": "https://milamad.org/",
+  "vendor": null
+ },
+ "Mills": {
+  "code": "167",
+  "files_found": 2,
+  "site": "https://millscad.org/",
+  "vendor": "bis"
+ },
+ "Mitchell": {
+  "code": "168",
+  "files_found": 0,
+  "site": "http://www.mitchellcad.org/",
+  "vendor": null
+ },
+ "Montague": {
+  "code": "169",
+  "files_found": 0,
+  "site": "https://iswdataclient.azurewebsites.net/webindex.aspx?dbkey=montaguecad&time=202105131421006",
+  "vendor": null
+ },
+ "Montgomery": {
+  "code": "170",
+  "files_found": 0,
+  "site": "https://www.mcad-tx.org/",
+  "vendor": "trueprodigy"
+ },
+ "Moore": {
+  "code": "171",
+  "files_found": 0,
+  "site": "http://www.moorecad.org/",
+  "vendor": "bis"
+ },
+ "Morris": {
+  "code": "172",
+  "files_found": 0,
+  "site": "http://www.morriscad.com/",
+  "vendor": null
+ },
+ "Motley": {
+  "code": "173",
+  "files_found": 0,
+  "site": null,
+  "vendor": null
+ },
+ "Nacogdoches": {
+  "code": "174",
+  "files_found": 0,
+  "site": "http://www.co.nacogdoches.tx.us/",
+  "vendor": null
+ },
+ "Navarro": {
+  "code": "175",
+  "files_found": 0,
+  "site": "https://navarrocad.com/",
+  "vendor": null
+ },
+ "Newton": {
+  "code": "176",
+  "files_found": 10,
+  "site": "https://newtoncad.org/",
+  "vendor": "bis"
+ },
+ "Nolan": {
+  "code": "177",
+  "files_found": 0,
+  "site": "http://www.nolan-cad.org/",
+  "vendor": null
+ },
+ "Nueces": {
+  "code": "178",
+  "files_found": 25,
+  "site": "https://nuecescad.net/",
+  "vendor": "bis"
+ },
+ "Ochiltree": {
+  "code": "179",
+  "files_found": 0,
+  "site": "http://www.ochiltreecad.org",
+  "vendor": "bis"
+ },
+ "Oldham": {
+  "code": "180",
+  "files_found": 0,
+  "site": "https://oldhamcad.org/",
+  "vendor": "bis"
+ },
+ "Orange": {
+  "code": "181",
+  "files_found": 24,
+  "site": "https://orangecad.net/",
+  "vendor": "bis"
+ },
+ "Palo Pinto": {
+  "code": "182",
+  "files_found": 0,
+  "site": "https://azurefrontdoor-gwbqhvc2fyhaghgf.z01.azurefd.net/webindex.aspx?dbkey=PALOPINTOCAD",
+  "vendor": "unreachable"
+ },
+ "Panola": {
+  "code": "183",
+  "files_found": 0,
+  "site": "http://www.panolacad.org/",
+  "vendor": null
+ },
+ "Parker": {
+  "code": "184",
+  "files_found": 0,
+  "site": "https://www.southwestdatasolution.com/webindex.aspx?dbkey=PARKERCAD&time=202609062254006",
+  "vendor": "bis"
+ },
+ "Parmer": {
+  "code": "185",
+  "files_found": 0,
+  "site": "http://www.parmercad.org/",
+  "vendor": "bis"
+ },
+ "Pecos": {
+  "code": "186",
+  "files_found": 0,
+  "site": "http://www.pecoscad.org/",
+  "vendor": null
+ },
+ "Polk": {
+  "code": "187",
+  "files_found": 0,
+  "site": "http://www.polkcad.org/",
+  "vendor": "unreachable"
+ },
+ "Potter": {
+  "code": "188",
+  "files_found": 0,
+  "site": "http://www.prad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Presidio": {
+  "code": "189",
+  "files_found": 0,
+  "site": "http://www.presidiocad.org/",
+  "vendor": "bis"
+ },
+ "Rains": {
+  "code": "190",
+  "files_found": 1,
+  "site": "http://www.rainscad.org/",
+  "vendor": "bis"
+ },
+ "Randall": {
+  "code": "191",
+  "files_found": 0,
+  "site": "http://www.prad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Reagan": {
+  "code": "192",
+  "files_found": 0,
+  "site": "http://www.reagancad.org",
+  "vendor": null
+ },
+ "Real": {
+  "code": "193",
+  "files_found": 0,
+  "site": "https://realcad.org/",
+  "vendor": "bis"
+ },
+ "Red River": {
+  "code": "194",
+  "files_found": 0,
+  "site": "http://www.rrcad.org/",
+  "vendor": null
+ },
+ "Reeves": {
+  "code": "195",
+  "files_found": 0,
+  "site": "http://www.reeves-cad.org",
+  "vendor": "trueprodigy"
+ },
+ "Refugio": {
+  "code": "196",
+  "files_found": 0,
+  "site": "http://www.refugiocad.org/",
+  "vendor": null
+ },
+ "Roberts": {
+  "code": "197",
+  "files_found": 0,
+  "site": "https://robertscad.southwestdatasolutions.com/",
+  "vendor": null
+ },
+ "Robertson": {
+  "code": "198",
+  "files_found": 1,
+  "site": "https://robertsoncad.com/",
+  "vendor": "bis"
+ },
+ "Rockwall": {
+  "code": "199",
+  "files_found": 0,
+  "site": "https://www.rockwallcad.com/",
+  "vendor": "trueprodigy"
+ },
+ "Runnels": {
+  "code": "200",
+  "files_found": 0,
+  "site": "http://www.runnelscad.org",
+  "vendor": null
+ },
+ "Rusk": {
+  "code": "201",
+  "files_found": 0,
+  "site": "http://www.ruskcad.org/",
+  "vendor": null
+ },
+ "Sabine": {
+  "code": "202",
+  "files_found": 0,
+  "site": "https://www.southwestdatasolution.com/webindex.aspx?dbkey=SABINECAD",
+  "vendor": null
+ },
+ "San Augustine": {
+  "code": "203",
+  "files_found": 0,
+  "site": "https://sanaugustinecad.org/",
+  "vendor": null
+ },
+ "San Jacinto": {
+  "code": "204",
+  "files_found": 4,
+  "site": "http://www.sjcad.org/",
+  "vendor": "bis"
+ },
+ "San Patricio": {
+  "code": "205",
+  "files_found": 4,
+  "site": "http://www.sanpatcad.org",
+  "vendor": "bis"
+ },
+ "San Saba": {
+  "code": "206",
+  "files_found": 0,
+  "site": "http://www.sansabacad.org",
+  "vendor": null
+ },
+ "Schleicher": {
+  "code": "207",
+  "files_found": 1,
+  "site": "http://www.schleichercad.org/",
+  "vendor": "bis"
+ },
+ "Scurry": {
+  "code": "208",
+  "files_found": 9,
+  "site": "http://www.scurrytex.com/",
+  "vendor": "bis"
+ },
+ "Shackelford": {
+  "code": "209",
+  "files_found": 3,
+  "site": "http://www.shackelfordcad.com/",
+  "vendor": "bis"
+ },
+ "Shelby": {
+  "code": "210",
+  "files_found": 20,
+  "site": "http://www.shelbycad.com/",
+  "vendor": null
+ },
+ "Sherman": {
+  "code": "211",
+  "files_found": 0,
+  "site": "http://www.shermancad.org/",
+  "vendor": null
+ },
+ "Smith": {
+  "code": "212",
+  "files_found": 4,
+  "site": "http://www.smithcad.org/",
+  "vendor": null
+ },
+ "Somervell": {
+  "code": "213",
+  "files_found": 0,
+  "site": "https://somervellcad.org/",
+  "vendor": null
+ },
+ "Starr": {
+  "code": "214",
+  "files_found": 1,
+  "site": "https://starrcad.org/",
+  "vendor": "bis"
+ },
+ "Stephens": {
+  "code": "215",
+  "files_found": 0,
+  "site": "https://stephenscad.com/",
+  "vendor": null
+ },
+ "Sterling": {
+  "code": "216",
+  "files_found": 0,
+  "site": "http://www.sterlingcad.org",
+  "vendor": null
+ },
+ "Stonewall": {
+  "code": "217",
+  "files_found": 0,
+  "site": "https://www.stonewallcad.org/",
+  "vendor": null
+ },
+ "Sutton": {
+  "code": "218",
+  "files_found": 0,
+  "site": "https://suttoncad.com/",
+  "vendor": "bis"
+ },
+ "Swisher": {
+  "code": "219",
+  "files_found": 0,
+  "site": "http://www.swisher-cad.org/",
+  "vendor": "bis"
+ },
+ "Tarrant": {
+  "code": "220",
+  "files_found": 60,
+  "site": "http://www.tad.org/",
+  "vendor": null
+ },
+ "Taylor": {
+  "code": "221",
+  "files_found": 17,
+  "site": "http://www.taylor-cad.org/",
+  "vendor": "bis"
+ },
+ "Terrell": {
+  "code": "222",
+  "files_found": 0,
+  "site": "https://terrellcad.org/",
+  "vendor": "bis"
+ },
+ "Terry": {
+  "code": "223",
+  "files_found": 0,
+  "site": "http://terrycoad.org/",
+  "vendor": "bis"
+ },
+ "Throckmorton": {
+  "code": "224",
+  "files_found": 0,
+  "site": "http://www.throckmortoncad.org",
+  "vendor": null
+ },
+ "Titus": {
+  "code": "225",
+  "files_found": 4,
+  "site": "https://titus-cad.org/",
+  "vendor": "bis"
+ },
+ "Tom Green": {
+  "code": "226",
+  "files_found": 0,
+  "site": "http://www.tomgreencad.com/",
+  "vendor": "bis"
+ },
+ "Travis": {
+  "code": "227",
+  "files_found": 5,
+  "site": "http://www.traviscad.org/",
+  "vendor": null
+ },
+ "Trinity": {
+  "code": "228",
+  "files_found": 13,
+  "site": "http://trinitycad.net/",
+  "vendor": "bis"
+ },
+ "Tyler": {
+  "code": "229",
+  "files_found": 4,
+  "site": "http://www.tylercad.net/",
+  "vendor": null
+ },
+ "Upshur": {
+  "code": "230",
+  "files_found": 0,
+  "site": "https://upshur-cad.org/",
+  "vendor": "bis"
+ },
+ "Upton": {
+  "code": "231",
+  "files_found": 0,
+  "site": "http://www.uptoncad.org/",
+  "vendor": null
+ },
+ "Uvalde": {
+  "code": "232",
+  "files_found": 0,
+  "site": "https://uvaldecad.org/",
+  "vendor": "bis"
+ },
+ "Val Verde": {
+  "code": "233",
+  "files_found": 0,
+  "site": "http://www.valverdecad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Van Zandt": {
+  "code": "234",
+  "files_found": 0,
+  "site": "http://www.vzcad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Victoria": {
+  "code": "235",
+  "files_found": 24,
+  "site": "http://www.victoriacad.org/",
+  "vendor": "bis"
+ },
+ "Walker": {
+  "code": "236",
+  "files_found": 9,
+  "site": "http://www.walkercad.org",
+  "vendor": "bis"
+ },
+ "Waller": {
+  "code": "237",
+  "files_found": 0,
+  "site": "http://www.waller-cad.org",
+  "vendor": "bis"
+ },
+ "Ward": {
+  "code": "238",
+  "files_found": 0,
+  "site": "http://www.wardcad.org",
+  "vendor": null
+ },
+ "Washington": {
+  "code": "239",
+  "files_found": 5,
+  "site": "http://www.washingtoncad.org/",
+  "vendor": "bis"
+ },
+ "Webb": {
+  "code": "240",
+  "files_found": 0,
+  "site": "http://www.webbcad.org/",
+  "vendor": "trueprodigy"
+ },
+ "Wharton": {
+  "code": "241",
+  "files_found": 0,
+  "site": "http://www.whartoncad.net/",
+  "vendor": "trueprodigy"
+ },
+ "Wheeler": {
+  "code": "242",
+  "files_found": 0,
+  "site": "http://www.wheelercad.org/",
+  "vendor": null
+ },
+ "Wichita": {
+  "code": "243",
+  "files_found": 4,
+  "site": "http://www.wadtx.com/",
+  "vendor": "bis"
+ },
+ "Wilbarger": {
+  "code": "244",
+  "files_found": 0,
+  "site": "http://www.wilbargerappraisal.org/",
+  "vendor": "bis"
+ },
+ "Willacy": {
+  "code": "245",
+  "files_found": 0,
+  "site": "http://www.willacycad.org/",
+  "vendor": null
+ },
+ "Williamson": {
+  "code": "246",
+  "files_found": 0,
+  "site": "https://www.wcad.org/",
+  "vendor": "+socrata"
+ },
+ "Wilson": {
+  "code": "247",
+  "files_found": 5,
+  "site": "https://wilson-cad.org/",
+  "vendor": "bis"
+ },
+ "Winkler": {
+  "code": "248",
+  "files_found": 0,
+  "site": "http://www.winklercad.org",
+  "vendor": null
+ },
+ "Wise": {
+  "code": "249",
+  "files_found": 0,
+  "site": "https://www.wisecad.org/",
+  "vendor": null
+ },
+ "Wood": {
+  "code": "250",
+  "files_found": 0,
+  "site": "http://www.woodcad.net/",
+  "vendor": "bis"
+ },
+ "Yoakum": {
+  "code": "251",
+  "files_found": 10,
+  "site": "https://www.yoakumcad.org/",
+  "vendor": "bis"
+ },
+ "Young": {
+  "code": "252",
+  "files_found": 0,
+  "site": "http://www.co.young.tx.us/",
+  "vendor": null
+ },
+ "Zapata": {
+  "code": "253",
+  "files_found": 0,
+  "site": "http://zapatacad.com/",
+  "vendor": "bis"
+ },
+ "Zavala": {
+  "code": "254",
+  "files_found": 0,
+  "site": "http://www.zavalacad.com",
+  "vendor": "bis"
+ }
+}

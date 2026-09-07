@@ -62,9 +62,10 @@ def rate_for(county: str, in_city, school_district) -> float | None:
 
 def stamps_for(rec: dict, tr: dict, rate: float | None, asof: str) -> dict:
     """The parcel's stamps from its tax-roll record."""
-    ex = list(tr.get("ex") or [])
-    out = {"parcel.exemptions": ",".join(ex), "parcel.homestead": "HS" in ex, "parcel.tax_exempt": bool(tr.get("tot")),
-           "parcel.special_appraisal": tr.get("sa") or "none", "parcel.taxroll_asof": asof}
+    ex = tr.get("ex")
+    out = {"parcel.tax_exempt": bool(tr.get("tot")), "parcel.special_appraisal": tr.get("sa") or "none", "parcel.taxroll_asof": asof}
+    if ex is not None:                                           # None: the export names no exemptions at all — say nothing, not "none"
+        out["parcel.exemptions"] = ",".join(ex); out["parcel.homestead"] = "HS" in ex
     if out["parcel.special_appraisal"] == "open-space":
         agu, agm = tr.get("agu"), tr.get("agm")
         if agu is not None:
@@ -101,7 +102,7 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
             rates[key] = rate_for(county, key[0], key[1])
         u = stamps_for(r, tr, rates[key], asof)
         updates[apn] = u
-        n_sa += u["parcel.special_appraisal"] == "open-space"; n_tot += u["parcel.tax_exempt"]; n_hs += u["parcel.homestead"]
+        n_sa += u["parcel.special_appraisal"] == "open-space"; n_tot += u["parcel.tax_exempt"]; n_hs += bool(u.get("parcel.homestead"))
         n_roll += "parcel.rollback_est" in u
     summary = {"status": "ok", "parcels": len(data), "stamped": len(updates), "unmatched": unmatched, "open_space": n_sa,
                "rollback_estimated": n_roll, "total_exempt": n_tot, "homestead": n_hs, "asof": asof}

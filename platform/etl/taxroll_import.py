@@ -6,6 +6,7 @@ appraisal and its two values, per account.
     python3 platform/etl/taxroll_import.py --district hcad --county Harris     <dir with Real_acct_owner.zip and Real_jur_exempt.zip>
     python3 platform/etl/taxroll_import.py --district dcad --county Dallas     <DCAD2025_CURRENT.ZIP>
     python3 platform/etl/taxroll_import.py --district wcad --county Williamson <dir with wcad_property.csv, wcad_land.csv, wcad_exemptions.csv>
+    python3 platform/etl/taxroll_import.py --district pacs --county Johnson   <the district's certified export zip: externalnal.tab + externalexemptions.tab>
     python3 platform/etl/taxroll_import.py --district hcad --county Harris --fetch   # download the district's files first
 Writes cad_local/<County>.taxroll.json (gitignored with the rest of cad_local):
     {"_meta": {district, source, as_of, accounts, ...}, "<parcel key>": {...}}
@@ -90,15 +91,20 @@ def _rec(cls: str, mkt: float, land: float, assessed: float | None, agu: float, 
     appraisal took off the assessment — market less assessed plus the
     productivity value — bounded by the land value, since only land is
     appraised at productivity."""
-    codes = sorted(set(c for c in ex if c))
+    unknown_ex = ex is None
+    codes = sorted(set(c for c in (ex or []) if c))
     sa = "open-space" if (agu > 0 or ag_flag or "AG" in codes) else "none"
     if sa == "open-space" and "AG" not in codes:
         codes.append("AG"); codes.sort()
     if agm is None and sa == "open-space" and assessed is not None and mkt > 0:
         agm = max(0.0, min(land, mkt - assessed + agu)) if land > 0 else max(0.0, mkt - assessed + agu)
-    out = {"ex": codes, "sa": sa, "mkt": round(mkt), "tot": any(c in TOTAL for c in codes), "cls": cls or None}
+    tot = any(c in TOTAL for c in codes) or (cls or "").upper().startswith("X")
+    if tot and "TOT" not in codes:
+        codes.append("TOT"); codes.sort()
+    out = {"ex": (None if unknown_ex else codes), "sa": sa, "mkt": round(mkt), "tot": tot, "cls": cls or None}
     if sa == "open-space":
-        out["agu"] = round(agu)
+        if agu > 0:
+            out["agu"] = round(agu)                              # absent where the export carries no productivity value
         if agm is not None:
             out["agm"] = round(agm)
     return out
@@ -233,7 +239,712 @@ def read_wcad(src_dir: str) -> tuple[dict, dict]:
     return out, meta
 
 
-READERS = {"hcad": read_hcad, "dcad": read_dcad, "wcad": read_wcad}
+# ---------------------------------------------------------------- the PACS "external" export (most districts)
+PACS_CODES = {"HS": "HS", "HSLOC": "HS", "LOC": "HS", "HSCB": "HS", "OV65": "OV65", "O65": "OV65", "O65LOC": "OV65", "OV65S": "OV65", "O65S": "OV65",
+              "DP": "DP", "DIS": "DP", "DISLOC": "DP", "DPS": "DP", "DVHS": "DVT", "DVHSS": "DVT", "DVCH": "DVT", "TOT": "TOT", "EX": "TOT", "EX366": "TOT",
+              "PWR": "OTH", "POL": "PC", "PC": "PC", "FR": "FP", "FRSS": "SS", "SS": "SS", "MASSS": "SS", "SO": "SOL", "EN": "SOL", "HT": "HIS",
+              "CH": "CHAR", "CHODO": "CHAR", "LIH": "CHAR", "CBL": "CBL", "BI": "BI", "AG": "AG", "TIF": "TIF"}
+
+
+def pacs_code(c: str) -> str:
+    """A PACS exemption code into the vocabulary: the common codes by name,
+    the rest by their prefix (EX-XV, EX-XG … are total exemptions; DV1–DV4
+    and their survivor codes partial veteran; ABT-CITY an abatement)."""
+    c = (c or "").strip().upper()
+    if c in PACS_CODES:
+        return PACS_CODES[c]
+    for pre, code in (("EX", "TOT"), ("DVHS", "DVT"), ("DV", "DV"), ("OV65", "OV65"), ("O65", "OV65"), ("HS", "HS"), ("DP", "DP"), ("DIS", "DP"),
+                      ("AB", "ABT"), ("FR", "FP"), ("PC", "PC"), ("PO", "PC"), ("SO", "SOL"), ("HT", "HIS"), ("CH", "CHAR"), ("LIH", "CHAR"), ("CB", "CBL")):
+        if c.startswith(pre):
+            return code
+    return "OTH" if c else ""
+
+
+def _tab_rows(z: zipfile.ZipFile, name: str):
+    with io.TextIOWrapper(z.open(name), encoding="latin-1", newline="") as fh:
+        head = fh.readline(); fh.seek(0) if fh.seekable() else None
+    delim = "\t" if "\t" in head else ","
+    with io.TextIOWrapper(z.open(name), encoding="latin-1", newline="") as fh:
+        yield from csv.DictReader(fh, delimiter=delim)
+
+
+def _head(z: zipfile.ZipFile, name: str) -> str:
+    with z.open(name) as raw:
+        return raw.read(4000).decode("latin-1", "replace").split("\n")[0].upper()
+
+
+def _find(z: zipfile.ZipFile, stem: str) -> str | None:
+    """The member named `stem`, or — for the two PACS tables — any text member
+    whose header says what it is (Smith posts them as Extract1.csv and Extract2.csv)."""
+    for n in z.namelist():
+        if os.path.basename(n).lower() == stem:
+            return n
+    want = {"externalnal.tab": ("MKT VAL", "GEO ACCOUNT"), "externalexemptions.tab": ("EXEMPT CD",)}.get(stem)
+    if want:
+        for n in z.namelist():
+            if re.search(r"\.(tab|csv|txt)$", n, re.I) and z.getinfo(n).file_size > 200:
+                h = _head(z, n)
+                if all(w in h for w in want) and (stem != "externalnal.tab" or "EXEMPT CD" not in h):
+                    return n
+    return None
+
+
+def county_legals(county: str, cad_dir: str = CAD) -> dict:
+    """{normalised legal description: parcel key} for the legals that name
+    exactly one parcel in the county file — the join for an export that
+    carries no geo id (Bell's), whose legal text comes from the same system."""
+    import cadio
+    p = os.path.join(cad_dir, f"{county}.json")
+    if not os.path.exists(p):
+        return {}
+    data, _ = cadio.read_lite(p, ("_legal",))
+    seen, out = {}, {}
+    for apn, r in data.items():
+        lg = norm_legal(r.get("_legal"))
+        if lg:
+            seen[lg] = seen.get(lg, 0) + 1; out[lg] = str(apn)
+    return {lg: apn for lg, apn in out.items() if seen[lg] == 1}
+
+
+def norm_legal(s) -> str:
+    return re.sub(r"\s+", " ", str(s or "").upper()).strip()
+
+
+def read_pacs(zip_path: str, keys: set | None = None, legals: dict | None = None) -> tuple[dict, dict]:
+    """The PACS appraisal export as districts post it: externalnal.tab (one
+    row per account — the geo account, the land market and productivity
+    values, the state code, the assessed and market values) and
+    externalexemptions.tab (one row per exemption per taxing unit). The
+    account column that matches the county file's keys is chosen by trial:
+    Johnson keys its parcels by the geo account (126.0001.00010), Bell's
+    file carries a bare parcel id and a zero-padded strap."""
+    z = zipfile.ZipFile(zip_path)
+    nal, exf = _find(z, "externalnal.tab"), _find(z, "externalexemptions.tab")
+    if not nal:
+        z.close()
+        raise SystemExit(f"{os.path.basename(zip_path)}: no externalnal.tab inside — not a PACS export")
+    rows = list(_tab_rows(z, nal))
+    hdr = list(rows[0].keys()) if rows else []
+    idcols = [h for h in hdr if h and re.search(r"geo|account|parcel|strap|prop", h, re.I)]
+    # which id column, in which form, matches the county's keys
+    keycol, form = None, "raw"
+    if keys:
+        col, form, hits = choose_key([{h: (r.get(h) or "").strip() for h in idcols} for r in rows], keys)
+        if enough(hits, len(rows)):
+            keycol = col
+    by_legal = None
+    if keycol is None and legals:
+        # no id in common: the export's legal lines (externallegal.tab) against the county's, one to one
+        lgl, acc = _find(z, "externallegal.tab"), _find(z, "externalacreage.tab")
+        if lgl:
+            lines = {}
+            for r in _tab_rows(z, lgl):
+                pid = (r.get("parcel_id") or r.get("PARCEL ID") or "").strip()
+                lines.setdefault(pid, []).append((r.get("lgl_dscr") or "").strip())
+            count = {}
+            for pid, ls in lines.items():
+                count[norm_legal(" ".join(ls))] = count.get(norm_legal(" ".join(ls)), 0) + 1
+            by_legal = {pid: legals[norm_legal(" ".join(ls))] for pid, ls in lines.items()
+                        if count[norm_legal(" ".join(ls))] == 1 and norm_legal(" ".join(ls)) in legals}
+            keycol = next((h for h in hdr if h.strip().upper() in ("PARCEL ID", "PARCEL_ID", "ACCOUNT")), None); form = "legal"
+    if keycol is None:
+        keycol = next((h for h in idcols if "GEO" in h.upper()), idcols[0] if idcols else None); form = "raw"
+    keyfn = (lambda v: by_legal.get(v, "")) if by_legal is not None else KEY_FORMS[form]
+    acctcol = next((h for h in hdr if h.strip().upper() in ("ACCOUNT", "PARCEL ID", "PARCEL_ID")), None)
+    ex, by_acct = {}, {}
+    if exf:
+        for r in _tab_rows(z, exf):
+            a = (r.get("ACCOUNT") or r.get("parcel_id") or r.get("PARCEL ID") or "").strip()
+            g = (r.get("GEO ACCOUNT") or r.get("strap") or r.get("STRAP") or "").strip()
+            code = pacs_code(r.get("EXEMPT CD") or r.get("exempt_cd") or "")
+            if code:
+                ex.setdefault(a, set()).add(code); ex.setdefault(g, set()).add(code)
+    def col(r, *names):
+        for n in names:
+            for h in hdr:
+                if h.strip().upper() == n:
+                    return r.get(h)
+        return None
+    out, n = {}, 0
+    for r in rows:
+        raw = (r.get(keycol) or "").strip() if keycol else ""
+        if not raw:
+            continue
+        key = keyfn(raw)
+        if not key:
+            continue                                             # no legal of its own in the county file
+        n += 1
+        acct = (r.get(acctcol) or "").strip() if acctcol else ""
+        codes = set(ex.get(acct, ())) | set(ex.get(raw, ()))
+        land, prod, land_ass = _f(col(r, "LAND MKT VALUE")), _f(col(r, "PROD LAND VAL", "LAND SPECIAL USE VALUE")), _f(col(r, "LAND ASSESSED VALUE"))
+        mkt, ass = _f(col(r, "MKT VAL", "MARKET VALUE")), _f(col(r, "ASSESSED VALUE", "ASSESSED VAL"))
+        cls = (col(r, "LAND PTD", "STATE CD", "STATE CODE", "USE CODE") or "").strip()
+        agm = max(0.0, land - (land_ass - prod)) if prod > 0 else None
+        out[key] = _rec(cls, mkt, land, ass, prod, sorted(codes), ag_flag=prod > 0, agm=agm)
+    asof = date(*z.getinfo(nal).date_time[:3]).isoformat()
+    z.close()
+    m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
+    meta = {"district": "the appraisal district's PACS export", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})" + (" — joined by legal description, one to one" if by_legal is not None else "")}
+    return out, meta
+
+
+KEY_FORMS = {"raw": lambda v: v, "nozero": lambda v: v.lstrip("0") or v, "R": lambda v: "R" + v, "Rnozero": lambda v: "R" + (v.lstrip("0") or v),
+             "nodots": lambda v: re.sub(r"[.\- ]", "", v), "R6": lambda v: "R" + (v.lstrip("0") or v).zfill(6),
+             "last": lambda v: (v.split() or [v])[-1]}                           # Grayson: "002 1069001" → 1069001
+
+
+def enough(hits: int, n: int) -> bool:
+    """A key column is trusted when it hits at least 50 keys, or half the rows of a small file."""
+    return hits >= max(2, min(50, n // 2))
+
+
+def choose_key(rows_ids: list, keys: set) -> tuple[str, str, int]:
+    """(column, form, hits): over rows_ids = [{column: id, ...}, …], the id
+    column and transform whose values the county's keys hold most often —
+    Grayson's file keys its parcels by prop id where the county file does,
+    Bastrop's county file says R25392 for parcel 25392."""
+    best = (None, "raw", 0)
+    cols = set(k for r in rows_ids for k in r)
+    for col in cols:
+        for form, fn in KEY_FORMS.items():
+            hits = sum(1 for r in rows_ids if r.get(col) and fn(r[col]) in keys)
+            if hits > best[2]:
+                best = (col, form, hits)
+    return best
+
+
+def county_keys(county: str, cad_dir: str = CAD, limit: int = 20000) -> set:
+    """The first `limit` parcel keys of the county file, for choosing the export's id column."""
+    import cadio
+    keys = set()
+    p = os.path.join(cad_dir, f"{county}.json")
+    if not os.path.exists(p):
+        return keys
+    for apn, _ in cadio.iter_records(p):
+        keys.add(str(apn))
+        if len(keys) >= limit:
+            break
+    return keys
+
+
+# ---------------------------------------------------------------- the PACS legacy fixed-width export (APPRAISAL_INFO.TXT, layout 8.0.x)
+LAYOUT_PATH = os.path.join(ROOT, "data", "taxroll", "pacs_appraisal_info_8.0.33.json")
+FIXED_FLAGS = {"hs_exempt": "HS", "ov65_exempt": "OV65", "ov65s_exempt": "OV65", "dp_exempt": "DP", "dps_exempt": "DP",
+               "dv1_exempt": "DV", "dv2_exempt": "DV", "dv3_exempt": "DV", "dv4_exempt": "DV", "dv1s_exempt": "SS", "dv2s_exempt": "SS",
+               "dv3s_exempt": "SS", "dv4s_exempt": "SS", "dvhs_exempt": "DVT", "dvhss_exempt": "DVT", "dvch_exempt": "DVT", "dvchs_exempt": "DVT",
+               "ex_exempt": "TOT", "ex366_exempt": "TOT", "ab_exempt": "ABT", "abmno_exempt": "ABT", "en_exempt": "SOL", "so_exempt": "SOL",
+               "fr_exempt": "FP", "git_exempt": "FP", "ht_exempt": "HIS", "pc_exempt": "PC", "ch_exempt": "CHAR", "chodo_exempt": "CHAR",
+               "lih_exempt": "CHAR", "clt_exempt": "CHAR", "masss_exempt": "SS", "frss_exempt": "SS", "qvss_exempt": "SS", "eco_exempt": "OTH"}
+
+
+def load_layout(path: str = LAYOUT_PATH) -> dict:
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _fixed_slices(layout: dict) -> dict:
+    return {f["name"]: (f["start"] - 1, f["start"] - 1 + f["len"]) for f in layout["fields"]}
+
+
+def read_pacs_fixed(zip_path: str, keys: set | None = None, layout: dict | None = None) -> tuple[dict, dict]:
+    """The legacy PACS export: APPRAISAL_INFO.TXT (or PROP.TXT), one
+    fixed-width record per property and owner, in the 8.0.33 layout the
+    districts post beside it. Every field this needs — geo id, the ag and
+    timber use and market values, the assessed and appraised values, the
+    T/F exemption flags, the land state code — sits in that one file. A
+    record is checked before it is trusted: the year field must be a year
+    and the flags T, F or blank, or the file is not this layout."""
+    layout = layout or load_layout()
+    sl = _fixed_slices(layout)
+    z = zipfile.ZipFile(zip_path)
+    name = next((n for n in z.namelist() if re.search(r"APPRAISAL_INFO\.TXT$|(^|/)PROP\.TXT$", n, re.I)), None)
+    if not name:
+        z.close()
+        raise SystemExit(f"{os.path.basename(zip_path)}: no APPRAISAL_INFO.TXT inside — not a PACS fixed-width export")
+    def g(line, f):
+        a, b = sl[f]
+        return line[a:b].strip()
+    out, n, bad, year = {}, 0, 0, None
+    keycol = "geo_id"
+    with z.open(name) as raw:
+        sample = [next(io.TextIOWrapper(raw, encoding="latin-1", newline=""), "") for _ in range(1)]
+        sample += [next(io.TextIOWrapper(raw, encoding="latin-1", newline=""), "") for _ in range(0)]
+    with z.open(name) as raw:
+        fh = io.TextIOWrapper(raw, encoding="latin-1", newline="")
+        sample = [line for _, line in zip(range(50), fh)]
+    form = "raw"
+    if keys:
+        ids = []
+        with z.open(name) as raw:
+            for line in io.TextIOWrapper(raw, encoding="latin-1", newline=""):
+                if len(line) > 2800 and g(line, "prop_type_cd") in ("R", "MH", "M"):
+                    ids.append({"geo_id": g(line, "geo_id"), "prop_id": g(line, "prop_id")})
+                if len(ids) >= 200000:
+                    break
+        col, form, hits = choose_key(ids, keys)
+        keycol = col if enough(hits, len(ids)) else "geo_id"
+    keyfn = KEY_FORMS[form]
+    ok_year = sum(1 for l in sample if re.fullmatch(r"0*20\d\d", g(l, "prop_val_yr")))
+    ok_flag = sum(1 for l in sample if g(l, "hs_exempt") in ("T", "F", ""))
+    if sample and (ok_year < len(sample) * 0.8 or ok_flag < len(sample) * 0.8):
+        z.close()
+        raise SystemExit(f"{os.path.basename(zip_path)}: APPRAISAL_INFO.TXT does not read as layout {layout['version']} (year ok {ok_year}/{len(sample)}, flags ok {ok_flag}/{len(sample)})")
+    with io.TextIOWrapper(z.open(name), encoding="latin-1", newline="") as fh:
+        for line in fh:
+            if len(line) < 2800:
+                bad += 1; continue
+            if g(line, "prop_type_cd") not in ("R", "MH", "M"):
+                continue                                         # personal, mineral and auto accounts are not parcels
+            key = keyfn(g(line, keycol))
+            if not key or key in out:
+                continue                                         # one record per owner: the first stands
+            n += 1; year = year or g(line, "prop_val_yr").lstrip("0")
+            codes = [code for f, code in FIXED_FLAGS.items() if f in sl and g(line, f) == "T"]
+            if any(f in sl and g(line, f) == "T" for f in sl if f.startswith("ex_x")):
+                codes.append("TOT")
+            agu, agm = _f(g(line, "ag_use_val")), _f(g(line, "ag_market"))
+            tu, tm = _f(g(line, "timber_use")), _f(g(line, "timber_market"))
+            if tu > 0:
+                codes.append("TIM")
+            land = _f(g(line, "land_hstd_val")) + _f(g(line, "land_non_hstd_val")) + agm + tm
+            mkt = _f(g(line, "market_value")) if "market_value" in sl else 0.0
+            if mkt <= 0:
+                mkt = _f(g(line, "appraised_val"))
+            out[key] = _rec(g(line, "land_state_cd"), mkt, land, _f(g(line, "assessed_val")), agu + tu, sorted(set(codes)),
+                            ag_flag=(agu + tu) > 0, agm=(agm + tm) if (agm + tm) > 0 else None)
+    asof = date(*z.getinfo(name).date_time[:3]).isoformat()
+    z.close()
+    meta = {"district": "the appraisal district's PACS export (fixed width)", "source": os.path.basename(zip_path), "roll_year": year,
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "layout": layout["version"], "short_lines": bad}
+    return out, meta
+
+
+# ---------------------------------------------------------------- Tarrant (TAD)
+TAD_WORDS = (("HOMESTEAD GENERAL", "HS"), ("HOMESTEAD OVER65", "OV65"), ("HOMESTEAD DISABLED PERSON", "DP"), ("DISABLED VET 100", "DVT"),
+             ("Surviving Spouse of Disabled Vet", "SS"), ("DISABLED VET", "DV"), ("PUBLIC PROPERTY", "TOT"), ("RELIGIOUS", "TOT"), ("PRIVATE SCHOOLS", "TOT"),
+             ("CHARITABLE", "CHAR"), ("Income Producing Less than", "TOT"), ("AGRICULTURAL 1D1", "AG"), ("SCENIC LAND", "AG"), ("SOLAR", "SOL"),
+             ("Freeport", "FP"), ("Pollution", "PC"), ("HISTORIC", "HIS"), ("Improving Property for Sale Low Income", "CHAR"), ("Abatement", "ABT"),
+             ("Childcare", "OTH"))
+
+
+def tad_code(name: str) -> str | None:
+    n = (name or "").strip()
+    if not n or re.search(r"Application|Adjustments|Penalty|Extension|Waive|REFERENCE|Notice|DEFERRED|Interstate|Modifier", n, re.I):
+        return None                                              # bookkeeping rows, not exemptions
+    for word, code in TAD_WORDS:
+        if word.lower() in n.lower():
+            return code
+    return "OTH"
+
+
+def read_tad(src_dir: str) -> tuple[dict, dict]:
+    """Tarrant's pipe-delimited PropertyData_<year>.txt (real and commercial
+    accounts, keyed by the GIS link the county file uses; the ag value and
+    acres ride on the row) and PropertyData_Exemptions_<year>.txt (one row
+    per exemption, named as TAD names them)."""
+    main = sorted(p for p in os.listdir(src_dir) if re.match(r"PropertyData_\d{4}.*\.(zip|txt)$", p, re.I) and "Exempt" not in p)[-1]
+    exz = sorted([p for p in os.listdir(src_dir) if re.match(r"PropertyData_Exemptions_\d{4}.*\.(zip|txt)$", p, re.I)] or [None])[-1]
+    def opener(p):
+        if p.lower().endswith(".zip"):
+            z = zipfile.ZipFile(os.path.join(src_dir, p)); inner = z.namelist()[0]
+            return io.TextIOWrapper(z.open(inner), encoding="latin-1", newline=""), z.getinfo(inner).date_time[:3]
+        return open(os.path.join(src_dir, p), encoding="latin-1", newline=""), None
+    ex = {}
+    if exz:
+        fh, _ = opener(exz)
+        with fh:
+            hdr = fh.readline().rstrip("\n").split("|"); ix = {h: i for i, h in enumerate(hdr)}
+            for line in fh:
+                f = line.rstrip("\n").split("|")
+                if len(f) < len(hdr):
+                    continue
+                code = tad_code(f[ix["Exemption"]])
+                if code:
+                    ex.setdefault(f[ix["GIS_Link"]].strip(), set()).add(code)
+    out, n, year = {}, 0, None
+    fh, dt = opener(main)
+    with fh:
+        hdr = fh.readline().rstrip("\n").split("|"); ix = {h: i for i, h in enumerate(hdr)}
+        for line in fh:
+            f = line.rstrip("\n").split("|")
+            if len(f) < len(hdr) or f[ix["RP"]] not in ("R", "C"):
+                continue
+            key = f[ix["GIS_Link"]].strip()
+            if not key or key in out:
+                continue
+            n += 1; year = year or f[ix["Appraisal_Year"]].strip()
+            agv, land, tot = _f(f[ix["Ag_Value"]]), _f(f[ix["Land_Value"]]), _f(f[ix["Total_Value"]])
+            codes = set(ex.get(key, ()))
+            cls = f[ix["State_Use_Code"]].strip()
+            if cls.startswith("X"):
+                codes.add("TOT")
+            # TAD's Ag_Value is the productivity value; the market value of the ag land is the land value
+            out[key] = _rec(cls, tot, land, None, agv, sorted(codes), ag_flag=agv > 0, agm=land if agv > 0 and land > 0 else None)
+    asof = date(*dt).isoformat() if dt else time.strftime("%Y-%m-%d")
+    meta = {"district": "Tarrant Appraisal District (TAD)", "source": f"tad.org data downloads {main}" + (f" + {exz}" if exz else ""),
+            "roll_year": year, "as_of": asof, "accounts": n}
+    return out, meta
+
+
+WEB_HS = {"S": ["HS"], "H": ["HS"], "D": ["HS", "DP"], "DVH": ["HS", "DVT"], "DVS": ["HS", "SS"], "O": ["HS", "OV65"]}
+
+
+def read_webprop(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """The "web export" some districts post (export_webprop.txt beside
+    webtax, webent …): one CSV row per account with the geo id, the market
+    and productivity values (webprop_prd, webprop_prdmkt), the land state
+    code, a homestead code, a veteran band and a total-exemption letter
+    (the EX-X? category of Tax Code 11)."""
+    z = zipfile.ZipFile(zip_path)
+    name = _find(z, "export_webprop.txt")
+    if not name:
+        z.close()
+        raise SystemExit(f"{os.path.basename(zip_path)}: no export_webprop.txt inside")
+    rows = list(_tab_rows(z, name))
+    keycol, form = "webprop_geoid", "raw"
+    if keys:
+        col, form, hits = choose_key([{"webprop_geoid": (r.get("webprop_geoid") or "").strip(), "webprop_id": (r.get("webprop_id") or "").strip()} for r in rows], keys)
+        if enough(hits, len(rows)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    out, n = {}, 0
+    for r in rows:
+        raw = (r.get(keycol) or "").strip()
+        if not raw or not (r.get("webprop_id") or "").startswith(("R", "M")):
+            continue
+        key = keyfn(raw)
+        if key in out:
+            continue
+        n += 1
+        codes = list(WEB_HS.get((r.get("webprop_hscode") or "").strip().upper(), []))
+        dv = (r.get("webprop_dvcode") or "0").strip()
+        if dv in ("1", "2", "3", "4"):
+            codes.append("DV")
+        elif dv not in ("", "0"):
+            codes.append("DVT")
+        if (r.get("webprop_exempt") or "").strip():
+            codes.append("TOT")
+        prd, prdmkt = _f(r.get("webprop_prd")), _f(r.get("webprop_prdmkt"))
+        land = _f(r.get("webprop_lndmkt")) + prdmkt
+        out[key] = _rec((r.get("webprop_ptdlnd") or "").strip(), _f(r.get("webprop_mkt")), land, None, prd, sorted(set(codes)),
+                        ag_flag=prd > 0, agm=prdmkt if prd > 0 and prdmkt > 0 else None)
+    asof = date(*z.getinfo(name).date_time[:3]).isoformat()
+    z.close()
+    m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
+    meta = {"district": "the appraisal district's web export", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})"}
+    return out, meta
+
+
+# ---------------------------------------------------------------- the Property Data Export bundle (Fort Bend, Orange, Williamson's portal)
+def read_pde(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """The vendor "Property Data Export": a Property table (values, keyed by
+    QuickRefID / PropertyID), a Land table (AgFlag, StateCode) and, where the
+    district includes it, an Exemptions table. Without the exemptions table
+    the record says the exemptions are unknown rather than none."""
+    z = zipfile.ZipFile(zip_path)
+    members = [n for n in z.namelist() if re.search(r"\.(csv|txt|tab)$", n, re.I) and z.getinfo(n).file_size > 200]
+    heads = {n: _head(z, n) for n in members}
+    def table(*words):
+        for n in members:
+            if all(w.upper() in heads[n] for w in words):
+                return n
+        return None
+    prop = table("QUICKREFID", "MARKETVALUE") or table("PROPERTYID", "MARKETVALUE")
+    land = table("AGFLAG"); exm = table("EXEMPTIONTYPE")
+    if not prop:
+        z.close()
+        raise SystemExit(f"{os.path.basename(zip_path)}: no Property table inside")
+    ex = {}
+    if exm:
+        for r in _tab_rows(z, exm):
+            st = (r.get("ExemptionStatusCode") or "A").strip()
+            if st not in ("A", "AR"):
+                continue
+            code = WCAD_CODES.get((r.get("ExemptionTypeDescription") or r.get("ExemptionType") or "").strip(), "OTH")
+            ex.setdefault((r.get("PropertyID") or r.get("QuickRefID") or "").strip(), []).append(code)
+    ag_pid, cls_pid = set(), {}
+    if land:
+        for r in _tab_rows(z, land):
+            pid = (r.get("PropertyID") or r.get("QuickRefID") or "").strip()
+            if (r.get("AgFlag") or "").strip().upper() in ("Y", "L"):
+                ag_pid.add(pid)
+            sc = (r.get("StateCode") or "").strip()
+            if sc and pid not in cls_pid:
+                cls_pid[pid] = sc
+    rows = list(_tab_rows(z, prop))
+    keycol, form = "QuickRefID", "raw"
+    if keys:
+        col, form, hits = choose_key([{"QuickRefID": (r.get("QuickRefID") or "").strip(), "PropertyID": (r.get("PropertyID") or "").strip(),
+                                       "PropertyNumber": (r.get("PropertyNumber") or "").strip()} for r in rows], keys)
+        if enough(hits, len(rows)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    out, n = {}, 0
+    for r in rows:
+        raw = (r.get(keycol) or "").strip()
+        if not raw:
+            continue
+        key = keyfn(raw); pid = (r.get("PropertyID") or "").strip()
+        if key in out:
+            continue
+        n += 1
+        codes = ex.get(pid) if exm else None
+        out[key] = _rec(cls_pid.get(pid, ""), _f(r.get("CurrMarketValue") or r.get("MarketValue")), _f(r.get("CurrLandValue") or r.get("LandValue")),
+                        _f(r.get("CurrAssessedValue") or r.get("AssessedValue")), _f(r.get("CurrAgValue") or r.get("AgValue")), codes, ag_flag=pid in ag_pid)
+    asof = date(*z.getinfo(prop).date_time[:3]).isoformat()
+    z.close()
+    m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
+    meta = {"district": "the appraisal district's Property Data Export", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "exemptions_table": bool(exm)}
+    return out, meta
+
+
+def read_orion(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """TrueProdigy's Orion appraisal export: PropertyExport (the property
+    number and state code), OwnerExport (the values by owner, with the ag and
+    timber use and market), ExemptionExport (codes by owner) and EntityExport
+    (market and assessed by taxing unit)."""
+    z = zipfile.ZipFile(zip_path)
+    members = [n for n in z.namelist() if re.search(r"\.(csv|txt)$", n, re.I)]
+    heads = {n: _head(z, n) for n in members}
+    def table(*words):
+        return next((n for n in members if all(w in heads[n] for w in words)), None)
+    prop, owner, exm, ent = table("PROPERTYQUICKREFID", "PROPERTYNUMBER", "STATECODELAND"), table("OWNERQUICKREFID", "AGUSEVALUE", "OWNERNAME"), table("OWNERQUICKREFID", "EXEMPTIONCODE"), table("ENTITYCODE", "MARKETVALUE")
+    if not prop or not owner:
+        z.close()
+        raise SystemExit(f"{os.path.basename(zip_path)}: not an Orion export (no PropertyExport / OwnerExport)")
+    def up(rows):
+        for r in rows:
+            yield {(k or "").strip().upper(): v for k, v in r.items()}
+    ex = {}
+    if exm:
+        for r in up(_tab_rows(z, exm)):
+            if (r.get("TERMINATIONDATE") or "").strip():
+                continue
+            ex.setdefault((r.get("OWNERQUICKREFID") or "").strip(), set()).add(pacs_code(r.get("EXEMPTIONCODE") or ""))
+    vals = {}
+    if ent:
+        for r in up(_tab_rows(z, ent)):
+            o = (r.get("OWNERQUICKREFID") or "").strip()
+            if o not in vals:
+                vals[o] = (_f(r.get("MARKETVALUE")), _f(r.get("ASSESSEDVALUE")))
+    owners = {}
+    for r in up(_tab_rows(z, owner)):
+        pq = (r.get("PROPERTYQUICKREFID") or "").strip(); o = (r.get("OWNERQUICKREFID") or "").strip()
+        agu, agm = _f(r.get("AGUSEVALUE")) + _f(r.get("TIMUSEVALUE")), _f(r.get("AGMKTVALUE")) + _f(r.get("TIMMKTVALUE"))
+        land = _f(r.get("LANDHSVALUE")) + _f(r.get("LANDNHSVALUE")) + agm
+        cur = owners.setdefault(pq, {"agu": 0.0, "agm": 0.0, "land": 0.0, "ex": set(), "mkt": 0.0, "ass": 0.0})
+        cur["agu"] += agu; cur["agm"] += agm; cur["land"] += land; cur["ex"] |= ex.get(o, set())
+        m, a = vals.get(o, (0.0, 0.0)); cur["mkt"] += m; cur["ass"] += a
+    rows = list(up(_tab_rows(z, prop)))
+    keycol, form = "PROPERTYNUMBER", "raw"
+    if keys:
+        col, form, hits = choose_key([{"PROPERTYNUMBER": (r.get("PROPERTYNUMBER") or "").strip(), "PROPERTYQUICKREFID": (r.get("PROPERTYQUICKREFID") or "").strip()} for r in rows], keys)
+        if enough(hits, len(rows)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    out, n, year = {}, 0, None
+    for r in rows:
+        if (r.get("PROPERTYTYPECODE") or "R").strip() not in ("R", "M", "MH"):
+            continue
+        raw = (r.get(keycol) or "").strip()
+        if not raw:
+            continue
+        key = keyfn(raw)
+        if key in out:
+            continue
+        n += 1; year = year or (r.get("TAXYEAR") or "").strip() or None
+        v = owners.get((r.get("PROPERTYQUICKREFID") or "").strip(), {"agu": 0.0, "agm": 0.0, "land": 0.0, "ex": set(), "mkt": 0.0, "ass": 0.0})
+        codes = sorted(c for c in v["ex"] if c)
+        out[key] = _rec((r.get("STATECODELAND") or "").strip(), v["mkt"], v["land"], v["ass"] if ent else None, v["agu"], codes if exm else None,
+                        ag_flag=v["agu"] > 0, agm=v["agm"] if v["agm"] > 0 else None)
+    asof = date(*z.getinfo(prop).date_time[:3]).isoformat()
+    z.close()
+    meta = {"district": "the appraisal district's Orion export", "source": os.path.basename(zip_path), "roll_year": year, "as_of": asof, "accounts": n,
+            "key_column": f"{keycol} ({form})", "exemptions_table": bool(exm)}
+    return out, meta
+
+
+def _dbf_records(z: zipfile.ZipFile, name: str, want: set):
+    """Stream a DBF's records from a zip: {field: text} for the wanted fields."""
+    import struct
+    with z.open(name) as fh:
+        head = fh.read(32); nrec, hlen, rlen = struct.unpack("<xxxxIHH", head[:12])
+        buf = fh.read(hlen - 32); fields = []; p = 0
+        while p < len(buf) and buf[p] != 0x0D:
+            d = buf[p:p + 32]; fields.append((d[:11].split(b"\0")[0].decode("latin-1"), d[16])); p += 32
+        for _ in range(nrec):
+            r = fh.read(rlen)
+            if len(r) < rlen:
+                break
+            off, out = 1, {}
+            for fn, ln in fields:
+                if fn in want:
+                    out[fn] = r[off:off + ln].decode("latin-1", "replace").strip()
+                off += ln
+            yield out
+
+
+def read_dbf(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """A district's parcel layer with the roll's appraisal columns on it
+    (Collin's parcels_with_appraisal_data: GEO_ID, exemptions as a PACS code
+    list, state_cd, the certified ag use and market, market and assessed)."""
+    z = zipfile.ZipFile(zip_path)
+    name = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
+    want = {"GEO_ID", "PROP_ID", "exemptions", "state_cd", "prop_type_", "cert_ag_us", "cert_ag_ma", "cert_marke", "cert_asses", "cert_land_", "cert_land1",
+            "curr_ag_us", "curr_ag_ma", "curr_marke", "curr_asses", "curr_land_", "curr_land1"}
+    rows = list(_dbf_records(z, name, want))
+    keycol, form = "GEO_ID", "raw"
+    if keys:
+        col, form, hits = choose_key([{"GEO_ID": r.get("GEO_ID", ""), "PROP_ID": r.get("PROP_ID", "")} for r in rows], keys)
+        if enough(hits, len(rows)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    out, n = {}, 0
+    for r in rows:
+        if r.get("prop_type_", "R") not in ("R", "MH", "M", ""):
+            continue
+        raw = r.get(keycol, "")
+        if not raw:
+            continue
+        key = keyfn(raw)
+        if key in out:
+            continue
+        n += 1
+        pre = "cert_" if _f(r.get("cert_marke")) > 0 else "curr_"
+        codes = [pacs_code(c) for c in re.split(r"[,; ]+", r.get("exemptions", "")) if c.strip()]
+        agu, agm = _f(r.get(pre + "ag_us")), _f(r.get(pre + "ag_ma"))
+        land = _f(r.get(pre + "land_")) + _f(r.get(pre + "land1")) + agm
+        out[key] = _rec(r.get("state_cd", ""), _f(r.get(pre + "marke")), land, _f(r.get(pre + "asses")), agu, sorted(set(codes)), ag_flag=agu > 0, agm=agm if agm > 0 else None)
+    asof = date(*z.getinfo(name).date_time[:3]).isoformat()
+    z.close()
+    meta = {"district": "the appraisal district's parcel layer with appraisal data", "source": os.path.basename(zip_path), "roll_year": None,
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})"}
+    return out, meta
+
+
+def read_xlsx(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """A roll posted as a spreadsheet (Ector): account and GIS ids, the
+    state class, land and total values, an exemption text — no productivity
+    value, so open-space land is flagged from its class without a saving."""
+    import openpyxl
+    z = zipfile.ZipFile(zip_path)
+    name = next(n for n in z.namelist() if n.lower().endswith(".xlsx"))
+    tmp = zip_path + ".xlsx"
+    with z.open(name) as src, open(tmp, "wb") as out:
+        while True:
+            chunk = src.read(1 << 20)
+            if not chunk:
+                break
+            out.write(chunk)
+    asof = date(*z.getinfo(name).date_time[:3]).isoformat()
+    z.close()
+    wb = openpyxl.load_workbook(tmp, read_only=True)
+    ws = wb[wb.sheetnames[0]]
+    it = ws.iter_rows(values_only=True)
+    hdr = [str(h or "").strip().upper() for h in next(it)]
+    def ci(*prefixes):
+        for pre in prefixes:
+            for i, h in enumerate(hdr):
+                if h.startswith(pre):
+                    return i
+        return None
+    c_acct, c_gis, c_cls = ci("ACCOUNT_NUMBER", "ACCOUNT"), ci("GIS_IDENT", "GIS"), ci("PROPERTY_CLASS", "STATE_C", "CLASS")
+    c_ex, c_land, c_tot, c_tax = ci("EXEMPTION"), ci("LAND_VALUE", "LAND VALUE"), ci("TOTAL_VALUE", "TOTAL VALUE", "MARKET"), ci("COUNTY_TAX_VAL", "TAXABLE")
+    rows = []
+    for r in it:
+        rows.append({"acct": str(r[c_acct] or "").strip() if c_acct is not None else "", "gis": str(r[c_gis] or "").strip() if c_gis is not None else "",
+                     "cls": str(r[c_cls] or "").strip() if c_cls is not None else "", "ex": str(r[c_ex] or "").strip() if c_ex is not None else "",
+                     "land": _f(r[c_land]) if c_land is not None else 0.0, "tot": _f(r[c_tot]) if c_tot is not None else 0.0, "tax": _f(r[c_tax]) if c_tax is not None else None})
+    wb.close(); os.remove(tmp)
+    keycol, form = "gis", "raw"
+    if keys:
+        col, form, hits = choose_key([{"gis": r["gis"], "acct": r["acct"]} for r in rows], keys)
+        if enough(hits, len(rows)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    out, n = {}, 0
+    for r in rows:
+        raw = r[keycol]
+        if not raw:
+            continue
+        key = keyfn(raw)
+        if key in out or r["cls"][:1] in ("L", "J", "G", "M") and not r["cls"].startswith("M1"):
+            continue
+        n += 1
+        codes = [pacs_code(c) for c in re.split(r"[,; /]+", r["ex"]) if c.strip() and c.strip().upper() != "NONE"]
+        ag = r["cls"].upper().startswith("D1")
+        out[key] = _rec(r["cls"], r["tot"], r["land"], r["tax"], 0.0, sorted(set(codes)), ag_flag=ag, agm=r["land"] if ag and r["land"] > 0 else None)
+    m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
+    meta = {"district": "the appraisal district's spreadsheet roll", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "productivity_value": False}
+    return out, meta
+
+
+def unnest(zip_path: str, workdir: str) -> str:
+    """A zip of zips: the largest inner zip that itself holds a known export, extracted beside it."""
+    with zipfile.ZipFile(zip_path) as z:
+        inner = sorted((n for n in z.namelist() if n.lower().endswith(".zip")), key=lambda n: -z.getinfo(n).file_size)
+        for n in inner:
+            dest = os.path.join(workdir, "inner_" + os.path.basename(n).replace(" ", "_"))
+            with z.open(n) as src, open(dest, "wb") as out:
+                while True:
+                    chunk = src.read(1 << 20)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+            if sniff(dest) not in ("unknown", "nested"):
+                return dest
+        # a bundle split one table per zip (Orange): every inner zip's members into one
+        if inner:
+            combined = os.path.join(workdir, "combined_inner.zip")
+            with zipfile.ZipFile(combined, "w", zipfile.ZIP_DEFLATED) as out:
+                for n in inner:
+                    with z.open(n) as src:
+                        with zipfile.ZipFile(io.BytesIO(src.read())) as zi:
+                            for m in zi.namelist():
+                                if not m.endswith("/"):
+                                    out.writestr(os.path.basename(n)[:-4] + "/" + os.path.basename(m), zi.read(m))
+            if sniff(combined) not in ("unknown", "nested"):
+                return combined
+    return zip_path
+
+
+def sniff(zip_path: str) -> str:
+    """Which PACS flavour a zip holds."""
+    with zipfile.ZipFile(zip_path) as z:
+        names = [n.lower() for n in z.namelist()]
+    if any(n.endswith("externalnal.tab") for n in names):
+        return "pacs"
+    if any(re.search(r"appraisal_info\.txt$|(^|/)prop\.txt$", n) for n in names):
+        return "pacs_fixed"
+    if any(n.endswith("export_webprop.txt") for n in names):
+        return "webprop"
+    with zipfile.ZipFile(zip_path) as z:
+        if _find(z, "externalnal.tab"):
+            return "pacs"
+    with zipfile.ZipFile(zip_path) as z:
+        for n in z.namelist():
+            if re.search(r"\.(csv|txt|tab)$", n, re.I) and z.getinfo(n).file_size > 200:
+                h = _head(z, n)
+                if "PROPERTYQUICKREFID" in h and "PROPERTYNUMBER" in h and "STATECODELAND" in h:
+                    return "orion"
+                if ("QUICKREFID" in h or "PROPERTYID" in h) and "MARKETVALUE" in h and "ENTITYCODE" not in h:
+                    return "pde"
+        if any(n.lower().endswith(".dbf") for n in z.namelist()):
+            return "dbf"
+        if any(n.lower().endswith(".xlsx") for n in z.namelist()):
+            return "xlsx"
+    if any(n.endswith(".zip") for n in names):
+        return "nested"
+    return "unknown"
+
+
+READERS = {"hcad": read_hcad, "dcad": read_dcad, "wcad": read_wcad, "pacs": read_pacs, "pacs_fixed": read_pacs_fixed, "tad": read_tad,
+           "webprop": read_webprop, "pde": read_pde, "dbf": read_dbf, "xlsx": read_xlsx, "orion": read_orion}
+KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion")   # readers that take the county's keys
 
 
 def fetch_district(district: str, dest_dir: str, year: int) -> str:
@@ -265,7 +976,8 @@ def write(county: str, recs: dict, meta: dict, cad_dir: str = CAD) -> str:
                          licence="public record: the appraisal district's own roll export (Tax Code 25.02, 25.025); owner names and addresses not kept",
                          open_space=sum(1 for r in recs.values() if r.get("sa") == "open-space"),
                          total_exempt=sum(1 for r in recs.values() if r.get("tot")),
-                         homestead=sum(1 for r in recs.values() if "HS" in r.get("ex", [])))
+                         homestead=sum(1 for r in recs.values() if "HS" in (r.get("ex") or [])),
+                         exemptions_known=sum(1 for r in recs.values() if r.get("ex") is not None))
     os.makedirs(cad_dir, exist_ok=True)
     tmp = dest + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -277,7 +989,7 @@ def write(county: str, recs: dict, meta: dict, cad_dir: str = CAD) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("source", nargs="?", help="the district's directory or zip (see the module docstring)")
-    ap.add_argument("--district", required=True, choices=sorted(READERS))
+    ap.add_argument("--district", required=True, choices=sorted(READERS) + ["auto"], help="auto: sniff the PACS flavour inside a zip")
     ap.add_argument("--county", required=True)
     ap.add_argument("--fetch", action="store_true", help="download the district's files into the source directory first")
     ap.add_argument("--year", type=int, default=date.today().year - 1, help="roll year for the download URLs")
@@ -287,7 +999,16 @@ def main() -> None:
     if a.fetch:
         src = fetch_district(a.district, src if os.path.isdir(src) or not a.source else os.path.dirname(src), a.year)
     t0 = time.time()
-    recs, meta = READERS[a.district](src)
+    district = a.district
+    if district == "auto":
+        district = sniff(src)
+        if district == "unknown":
+            raise SystemExit(f"{src}: no PACS export inside (neither externalnal.tab nor APPRAISAL_INFO.TXT)")
+    if district in KEYED:
+        recs, meta = READERS[district](src, county_keys(a.county, a.cad_dir))
+        meta["district"] = f"{a.county} County Appraisal District ({meta['district'].split(chr(39))[-1].strip()})"
+    else:
+        recs, meta = READERS[district](src)
     dest = write(a.county, recs, meta, a.cad_dir)
     m = json.load(open(dest, encoding="utf-8"))["_meta"]
     print(f"{a.county}: {m['accounts']:,} accounts from {m['district']} (roll {m.get('roll_year') or '—'}, as of {m['as_of']}) -> {dest}  "

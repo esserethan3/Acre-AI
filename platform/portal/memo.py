@@ -181,7 +181,7 @@ def next_actions(site: dict) -> list[str]:
         return acts
     util = o.get("electric_utility")
     acts.append(f"Open the load-interconnection conversation with {util or 'the transmission service provider'}: {t.get('load_mw', 0):,.0f} MW, target energisation year, the nearest {o.get('grid_hv_kv') or '—'} kV line")
-    if o.get("gcd"):
+    if o.get("gcd") and str(o["gcd"]).upper() not in ("NONE", "NULL"):       # the pass writes "NONE" where there is no district
         acts.append(f"Ask {o['gcd']} about permitted production for {t.get('water_afy', 0):,.0f} acre-feet a year and the spacing and export rules that apply")
     else:
         acts.append("No groundwater district: confirm the county's rule-of-capture position and the aquifer's yield with a test well before relying on it")

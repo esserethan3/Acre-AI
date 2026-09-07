@@ -153,7 +153,7 @@ def power_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         s += 20.0 / (1.0 + (sub_m / MI) / 2.0)
         name = rec.get("parcel.substation_name")
-        c["facts"].append(f"substation {_miles(sub_m)} away" + (f" ({name})" if name else "") + " (HIFLD)")
+        c["facts"].append(f"substation {_miles(sub_m)} away" + (f" ({name})" if name and not str(name).upper().startswith("UNKNOWN") else "") + " (HIFLD)")   # HIFLD's UNKNOWN304320 is not a name
     else:
         c["penalties"].append("no substation within 25 mi")
     # the grid that is coming and the grid that is here
@@ -484,6 +484,8 @@ def transportation_readiness(rec: dict, target: dict) -> dict:
         if ptm is not None:
             s += 7.0 / (1.0 + (ptm / MI) / 30.0)
             c["facts"].append(f"port terminal {_miles(ptm)} (NHS connectors)")
+    elif _num(rec.get("parcel.hospital_m")) is not None:      # the services pass ran and found no terminal in reach: a fact, not a gap
+        c["facts"].append("no intermodal rail terminal or port terminal within 100 mi (NHS connectors)")
     else:
         c["confirm"].append("intermodal and port distance — the freight-terminal layer has not run here")
     road_m = _num(rec.get("parcel.nearest_road_m"))

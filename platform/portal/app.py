@@ -237,7 +237,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         "grid_upgrade": rec.get("parcel.grid_upgrade"), "grid_upgrade_m": rec.get("parcel.grid_upgrade_m"),
         "roll_new": rec.get("parcel.roll_new"), "roll_owner_changed": rec.get("parcel.roll_owner_changed"),
         "electric_utility": rec.get("parcel.electric_utility"), "water_ccn": rec.get("parcel.water_ccn"), "sewer_ccn": rec.get("parcel.sewer_ccn"),
-        "aquifer": rec.get("parcel.aquifer"), "gcd": rec.get("parcel.gcd"), "elev_m": rec.get("parcel.elev_m"), "slope_pct": rec.get("parcel.dem_slope_pct"),
+        "aquifer": rec.get("parcel.major_aquifer"), "gcd": rec.get("parcel.gcd"), "elev_m": rec.get("parcel.elev_m"), "slope_pct": rec.get("parcel.dem_slope_pct"),
         "sfha_fraction": rec.get("parcel.sfha_fraction"), "floodway_fraction": rec.get("parcel.floodway_fraction"),
         "grid_hv_kv": rec.get("parcel.grid_hv_kv"), "grid_hv_m": rec.get("parcel.grid_hv_m"), "substation_m": rec.get("parcel.substation_m"),
         "interstate_m": rec.get("parcel.interstate_m"), "highway_m": rec.get("parcel.highway_m"), "exit_m": rec.get("parcel.exit_m") or rec.get("parcel.interchange_m"),

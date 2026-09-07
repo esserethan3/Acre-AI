@@ -3254,6 +3254,33 @@ check("landcover" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _lc.FIELDS)
       and _ic.ORDER.index("landcover") == _ic.ORDER.index("wetlands") + 1, "the land cover line, its fields and the chain pass are registered")
 
 print()
+print("buildings")
+_bb = _mod("buildings_bulk")
+check(round(_bb.radius_m(10)) == 113 and _bb.radius_m(None) == 15 and _bb.radius_m(0.01) == 15 and round(_bb.radius_m(640)) == 908,
+      "the circle is the parcel's own area — 113 m for ten acres, 908 m for a section, 15 m at least")
+_bs = _bb.summarise([0.0, 0.01], [30.0, 30.0], [10, 1], _np.array([0.0, 0.0002, 0.05]), _np.array([30.0, 30.0005, 30.0]),
+                    _np.array([120.0, 40.0, 900.0]), ["Microsoft ML Buildings"] * 3, 30.0)
+check(_bs[0] == {"parcel.bldg_checked_m": 113, "parcel.bldg_count": 2, "parcel.bldg_footprint_m2": 160, "parcel.bldg_largest_m2": 120,
+                 "parcel.bldg_source": "Microsoft ML Buildings", "parcel.bldg_nearest_m": 0}
+      and _bs[1] == {"parcel.bldg_checked_m": 36, "parcel.bldg_count": 0, "parcel.bldg_nearest_m": 946},
+      f"two footprints in the ten-acre circle, summed and the largest named; the acre lot has none and the nearest 946 m off: {_bs}")
+check(_bb.summarise([0.0], [30.0], [10], _np.array([]), _np.array([]), _np.array([]), [], 30.0) == [{"parcel.bldg_checked_m": 113, "parcel.bldg_count": 0}],
+      "a box with no footprint at all stamps a measured zero and no nearest")
+check(_sl.structures_line({}) is None and _sl.structures_line({"parcel.bldg_checked_m": 113, "parcel.bldg_count": 0, "parcel.bldg_nearest_m": 946}).startswith(
+      "no mapped building footprint within 113 m of the centroid · nearest mapped building 946 m — Overture")
+      and "2 mapped building footprints within 113 m of the centroid, 1,722 sq ft in all, the largest 1,292 sq ft (OpenStreetMap)" in
+      _sl.structures_line({"parcel.bldg_checked_m": 113, "parcel.bldg_count": 2, "parcel.bldg_footprint_m2": 160, "parcel.bldg_largest_m2": 120, "parcel.bldg_source": "OpenStreetMap"}),
+      "the structures row counts, sums in square feet, names the source and calls it a detection")
+import readiness as _rdn
+_bd1 = _rdn.development_readiness({"parcel.bldg_checked_m": 113, "parcel.bldg_count": 2, "parcel.bldg_footprint_m2": 1500, "parcel.bldg_largest_m2": 1200, "parcel.bldg_source": "Microsoft ML Buildings"}, _rdn.TARGETS["data_center"])
+_bd0 = _rdn.development_readiness({"parcel.bldg_checked_m": 113, "parcel.bldg_count": 0}, _rdn.TARGETS["data_center"])
+check(_bd1["score"] == _bd0["score"] - 6 and any("not raw land" in x for x in _bd1["penalties"]) and any("16,146 sq ft in all" in x for x in _bd1["facts"])
+      and any("no mapped building footprint" in x for x in _bd0["facts"]) and not _bd0["penalties"],
+      "the development read: a built tract costs six and asks what the structures are; a measured zero is a fact")
+check("structures" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _bb.FIELDS) and "buildings" in _ic.PASSES
+      and _ic.ORDER.index("buildings") == _ic.ORDER.index("fuels") + 1, "the structures line, its six fields and the chain pass are registered")
+
+print()
 print("services")
 _svb = _mod("services_bulk")
 _svl = _sl.services_line

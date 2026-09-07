@@ -23,6 +23,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | OpenFEMA NFIP claims, disaster declarations | FEMA | public domain (OpenFEMA terms of use) | "OpenFEMA" |
 | SSURGO soils, interpretations, farmland class | USDA NRCS Soil Data Access | public domain | "USDA NRCS SSURGO" |
 | NLCD 2021 land cover | USGS / MRLC | public domain | "MRLC NLCD 2021" |
+| Overture Maps building footprints (the buildings theme: Microsoft ML Buildings, Google Open Buildings, Esri Community Maps and OpenStreetMap, conflated) | Overture Maps Foundation and its sources | ODbL 1.0 — attribution required, share-alike on a derived database; the per-cell parquet is a derivative database kept with its licence in its meta and not redistributed; the per-parcel counts and areas are facts stated with attribution | "© Overture Maps Foundation, © OpenStreetMap contributors" on the structures row |
 | National Hydrography Dataset flowlines, waterbodies | USGS | public domain | "USGS NHD" |
 | National Structures Dataset (hospitals, fire, schools, cemeteries) | USGS | public domain | "USGS NSD" |
 | 3DEP elevation samples and the 3DEP DEM (image service, 30 m per county) | USGS | public domain | "USGS 3DEP" |

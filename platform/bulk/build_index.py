@@ -45,7 +45,7 @@ import cadio                                                       # noqa: E402
 INDEX = os.path.join(ROOT, "cad_local", "index")
 META = os.path.join(INDEX, ".meta.json")
 CHUNK = 100_000
-NUMERIC_SUFFIX = re.compile(r"_(m|pct|fraction|mw|kv|acres|ft|min|n|score|1mi|500m|1km|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr)$")
+NUMERIC_SUFFIX = re.compile(r"_(m|pct|fraction|mw|kv|acres|ft|min|n|score|1mi|500m|1km|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr|m2|sqft)$")
 NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_per_acre", "parcel.lots_1mi", "parcel.roll_new_1mi", "parcel.relief_m", "parcel.dem_res_m",
                  "parcel.plant_since", "parcel.plant_retire", "parcel.county_growth_pct", "parcel.tract_jobs_sqmi", "parcel.tract_income",
                  "parcel.tax_rate", "parcel.traffic_aadt", "parcel.traffic_year", "parcel.school_score", "parcel.growth_score",

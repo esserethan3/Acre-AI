@@ -41,6 +41,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, o
 from industrialscore import _num, clamp, _named                    # noqa: E402
 
 MI = 1609.344
+SQFT_PER_M2 = 10.7639
 TARGETS = {
     "data_center": {"label": "data center", "load_mw": 150.0, "water_afy": 1500.0, "acres": (200.0, 600.0)},
     "industrial": {"label": "industrial / manufacturing", "load_mw": 30.0, "water_afy": 300.0, "acres": (50.0, 500.0)},
@@ -384,6 +385,19 @@ def development_readiness(rec: dict, target: dict) -> dict:
             c["facts"].append(f"{lith} mapped at the surface (Geologic Atlas)")
         else:
             c["facts"].append(f"{lith} at the surface (Geologic Atlas)")
+    bn, bchk = _num(rec.get("parcel.bldg_count")), _num(rec.get("parcel.bldg_checked_m"))
+    if bchk is not None:
+        measured += 1
+        if bn:
+            fp, big = _num(rec.get("parcel.bldg_footprint_m2")) or 0.0, _num(rec.get("parcel.bldg_largest_m2")) or 0.0
+            c["facts"].append(f"{bn:,.0f} mapped building footprint{'s' if bn != 1 else ''} within a parcel-sized circle of the centroid, "
+                              f"{fp * SQFT_PER_M2:,.0f} sq ft in all, the largest {big * SQFT_PER_M2:,.0f} sq ft (Overture, {rec.get('parcel.bldg_source') or 'ML footprints'} — a detection on imagery, not a survey)")
+            if fp >= 1000.0:
+                s -= 6.0
+                c["penalties"].append("built structures on the tract — not raw land; demolition or a plan around them")
+            c["confirm"].append("what the mapped structures are and whether they stay — the aerial and the roll's improvement value")
+        else:
+            c["facts"].append("no mapped building footprint within a parcel-sized circle of the centroid (Overture)")
     dw = rec.get("parcel.dwelling_suitability")
     if dw:
         c["facts"].append(f"SSURGO rates dwellings on slab '{dw}'" + (f" — {rec.get('parcel.dwelling_limitation')}" if rec.get("parcel.dwelling_limitation") else ""))

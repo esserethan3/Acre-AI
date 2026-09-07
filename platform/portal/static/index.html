@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="login" hidden>
-  <div class="card">
+  <main class="card">
     <div class="brand">ACRE AI</div>
     <h1>Sign in</h1>
     <p class="mute small">The Texas Site Readiness Engine. Your workspace, your pipeline.</p>
@@ -24,9 +24,10 @@
       <div id="loginErr" class="bad small" style="margin-top:8px"></div>
       <div style="margin-top:16px"><button class="pri" type="submit" style="width:100%">Sign in</button></div>
     </form>
-  </div>
+  </main>
 </div>
 <div id="shell" hidden>
+  <a class="skip" href="#view">Skip to content</a>
   <nav id="rail">
     <div class="brand">ACRE <span>AI</span></div>
     <a href="#/home" data-nav="home">Home</a>
@@ -46,10 +47,10 @@
     <form id="topSearch"><input id="topQ" placeholder="What are you trying to find? e.g. 300 acres for a 150 MW data center in Central Texas, 345 kV within 3 miles" aria-label="Search"><button class="pri" type="submit">Search</button></form>
     <span class="mute small right" id="indexLine"></span>
   </header>
-  <main id="view"></main>
+  <main id="view" tabindex="-1"></main>
 </div>
 <div id="drawer" hidden></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="/static/app.js"></script>
 </body>
 </html>

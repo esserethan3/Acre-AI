@@ -668,7 +668,6 @@ def site_delete(request: Request, sid: int):
 
 # ------------------------------------------------------------ saved searches --
 
-@app.get("/api/searches")
 def _member_projects(u: dict) -> list:
     return [r["project_id"] for r in q("select project_id from project_members where user_id=?", (u["id"],))] if u["role"] == "external" else []
 
@@ -681,6 +680,7 @@ def _scope(u: dict, col: str) -> tuple[str, tuple]:
     return f" and {col} in ({','.join('?' * len(ids))})", tuple(ids)
 
 
+@app.get("/api/searches")
 def searches(request: Request):
     u = current(request)
     sc, sa = _scope(u, "s.project_id")

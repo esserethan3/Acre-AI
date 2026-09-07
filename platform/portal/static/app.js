@@ -150,7 +150,10 @@ function pickProject(cb, f) {
 async function mapView() {
   const v = $('#view');
   v.innerHTML = `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Map</h1><span class="mute small">${LAST ? esc(LAST.profile.text) : 'Run a search to plot its Tier 1 and qualified sites; project sites plot from the pipeline.'}</span>
-    <select id="mapProj" class="right"><option value="">Project sites: none</option></select></div><div id="map"></div>`;
+    ${ME.index.tiles && ME.index.tiles.parcels ? `<label class="small" style="margin-left:auto"><input type="checkbox" id="mapParcels" checked> Every parcel of an acre or more (zoom in)</label>` : ''}
+    <select id="mapProj" ${ME.index.tiles && ME.index.tiles.parcels ? '' : 'class="right"'}><option value="">Project sites: none</option></select></div><div id="map"></div>`;
+  // PMTiles: one file of every 1+ acre parcel (build_tiles.py), fetched by byte range from /tiles — no tile server
+  if (window.pmtiles && !window.__pmtilesArmed) { maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile); window.__pmtilesArmed = true; }
   const BASEMAP = {version: 8, glyphs: new URL('/vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
     sources: {carto: {type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', 'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}},
     layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]};
@@ -162,6 +165,20 @@ async function mapView() {
   // style.load fires once the style JSON and its sources exist, before any tile arrives: a basemap that cannot reach its tiles costs the backdrop, not the sites
   let armed = false; const arm = () => { if (armed || !MAP) return; armed = true;
     fetch('/tx/counties.geojson').then(r => r.json()).then(g => { MAP.addSource('counties', {type: 'geojson', data: g}); MAP.addLayer({id: 'county-line', type: 'line', source: 'counties', paint: {'line-color': '#7a8791', 'line-width': 0.6, 'line-opacity': 0.6}}, MAP.getLayer('sites') ? 'sites' : undefined); }).catch(() => {});
+    if (window.pmtiles && ME.index.tiles && ME.index.tiles.parcels) {
+      MAP.addSource('parcels', {type: 'vector', url: 'pmtiles://' + new URL('/tiles/parcels.pmtiles', location.href).href});
+      // acreage bands: the same four the submarket study uses
+      MAP.addLayer({id: 'parcels', type: 'circle', source: 'parcels', 'source-layer': 'parcels', minzoom: 7,
+        paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 1.2, 11, 3, 14, 6],
+                'circle-color': ['step', ['coalesce', ['get', 'ac'], 0], '#c9d4cf', 10, '#8fb3a3', 50, '#4d8c72', 200, '#1f5560'],
+                'circle-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0.35, 12, 0.8], 'circle-stroke-width': 0}});
+      MAP.on('click', 'parcels', e => { const p = e.features[0].properties; const site = `#/site/${encodeURIComponent(p.co)}/${encodeURIComponent(p.apn)}`;
+        const bits = [`${fmt(p.ac)} ac`, p.city ? 'in ' + esc(p.city) : p.etj ? esc(p.etj) + ' ETJ' : 'unincorporated', p.hv != null ? `${p.kv || '?'} kV line ${fmt(p.hv)} mi` : null,
+          p.ex != null ? `exit ${fmt(p.ex)} mi` : null, p.fl ? `${Math.round(p.fl)}% floodplain` : null, p.ten != null ? `held ${Math.floor(p.ten)}+ yr` : null, p.sa === 'open-space' ? 'open-space appraisal' : null].filter(Boolean);
+        new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(p.co)} ${esc(p.apn)}</b><br>${bits.join(' · ')}<br><a href="${site}">Site Intelligence →</a>`).addTo(MAP); });
+      MAP.on('mouseenter', 'parcels', () => MAP.getCanvas().style.cursor = 'pointer'); MAP.on('mouseleave', 'parcels', () => MAP.getCanvas().style.cursor = '');
+      const cb = $('#mapParcels'); if (cb) cb.onchange = () => MAP.setLayoutProperty('parcels', 'visibility', cb.checked ? 'visible' : 'none');
+    }
     const rows = LAST ? [...LAST.qualified_rows.filter(r => !LAST.tier1.some(t => t.apn === r.apn && t.county === r.county)), ...LAST.tier1] : [];
     MAP.addSource('sites', {type: 'geojson', data: fc(rows)});
     MAP.addLayer({id: 'sites', type: 'circle', source: 'sites', paint: {'circle-radius': ['case', ['get', 'tier1'], 7, 4], 'circle-color': color, 'circle-opacity': ['case', ['get', 'tier1'], 0.95, 0.5], 'circle-stroke-width': ['case', ['get', 'tier1'], 1.5, 0], 'circle-stroke-color': '#fff'}});

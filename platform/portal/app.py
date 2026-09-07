@@ -47,6 +47,7 @@ from site_memo import gates_for                                           # noqa
 from export_industrial_leads import screen_bands                          # noqa: E402
 
 INDEX = os.environ.get("ACRE_INDEX") or cr.INDEX
+TILES = os.environ.get("ACRE_TILES") or os.path.join(ROOT, "cad_local", "tiles")   # PMTiles built from the index (build_tiles.py); never in git
 REPORTS_DIR = os.environ.get("ACRE_REPORTS") or os.path.join(ROOT, "cad_local", "portal_reports")
 CHROME = next((p for p in ("/opt/pw-browsers/chromium-1194/chrome-linux/chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome")
                if os.path.exists(p)), None)
@@ -111,8 +112,10 @@ def index_status() -> dict:
     except (OSError, ValueError):
         meta = {"counties": {}}
     done = meta.get("counties", {})
+    tiles = os.path.join(TILES, "parcels.pmtiles")
     return {"counties": len(done), "parcels": sum(v.get("rows", 0) for v in done.values()),
             "bytes": sum(v.get("bytes", 0) for v in done.values()), "fields": len(meta.get("fields") or []),
+            "tiles": {"parcels": os.path.exists(tiles), "bytes": os.path.getsize(tiles) if os.path.exists(tiles) else 0},
             "latest": max((v.get("indexed", "") for v in done.values()), default=None)}
 
 
@@ -1079,7 +1082,9 @@ def health():
 
 
 for _mount, _dir in (("/vendor", os.path.join(ROOT, "platform", "app", "vendor")), ("/tx", os.path.join(ROOT, "platform", "app", "tx")),
-                     ("/static", os.path.join(HERE, "static"))):
+                     ("/static", os.path.join(HERE, "static")), ("/tiles", TILES)):   # /tiles: PMTiles by byte range (Starlette serves Range)
+    if _mount == "/tiles":
+        os.makedirs(_dir, exist_ok=True)              # the archive can arrive after start-up; the mount must exist for it
     if os.path.isdir(_dir):
         app.mount(_mount, StaticFiles(directory=_dir), name=_mount.strip("/"))
 

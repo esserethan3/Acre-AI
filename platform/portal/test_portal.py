@@ -25,6 +25,7 @@ TMP = tempfile.mkdtemp(prefix="acre-portal-")
 os.environ["ACRE_PORTAL_DB"] = os.path.join(TMP, "portal.sqlite")
 os.environ["ACRE_REPORTS"] = os.path.join(TMP, "reports")
 os.environ["ACRE_INDEX"] = os.path.join(TMP, "index")
+os.environ["ACRE_TILES"] = os.path.join(TMP, "tiles")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
@@ -78,6 +79,17 @@ def main() -> None:
     check(r.status_code == 200 and r.json()["user"]["role"] == "admin", "the admin signs in")
     me = c.get("/api/me").json()
     check(me["index"]["parcels"] == 2 and me["stages"][0] == "identified" and me["stages"][-1] == "closed", "/api/me carries the index status and the pipeline stages")
+    check(me["index"]["tiles"] == {"parcels": False, "bytes": 0}, "/api/me says whether the statewide parcel tiles exist (they do not on a two-parcel index)")
+    os.makedirs(os.environ["ACRE_TILES"], exist_ok=True)
+    with open(os.path.join(os.environ["ACRE_TILES"], "parcels.pmtiles"), "wb") as fh:
+        fh.write(bytes(range(256)) * 8)
+    _t = c.get("/tiles/parcels.pmtiles", headers={"Range": "bytes=256-259"})
+    check(_t.status_code == 206 and _t.content == bytes([0, 1, 2, 3]) and c.get("/api/me").json()["index"]["tiles"]["parcels"],
+          "/tiles serves the PMTiles archive by byte range (206) — the map reads one tile at a time, no tile server")
+    _html = open(os.path.join(os.path.dirname(A.__file__), "static", "index.html"), encoding="utf-8").read()
+    _js = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
+    check('/vendor/pmtiles.js' in _html and "addProtocol('pmtiles'" in _js and "'source-layer': 'parcels'" in _js and os.path.exists(os.path.join(A.ROOT, "platform", "app", "vendor", "pmtiles.js")),
+          "the page vendors pmtiles.js beside maplibre and the map registers the protocol and the parcels source-layer")
     # the funnel
     f = c.post("/api/search", json={"text": "Data center 200 to 600 acres, 345 kV within 3 miles, under 5% floodplain, no floodway, 150 MW"}).json()
     check(f["analysed"] == 2 and f["matched"] == 1 and f["qualified"] == 1 and len(f["tier1"]) == 1, f"funnel: 2 analysed → 1 meets the hard requirements (the floodway parcel is out) → 1 Tier 1 ({f['analysed']}/{f['matched']}/{f['qualified']})")

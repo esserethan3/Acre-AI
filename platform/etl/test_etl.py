@@ -4090,9 +4090,9 @@ check(any("halt on new production permits" in c_ for c_ in _w4["confirm"]) or an
 _w5 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Some New GCD"}), "data_center")["detail"]["water"]
 check(any("not yet encoded" in c_ for c_ in _w5["confirm"]), "a district without an entry is a confirmation that names the gap")
 _t = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_min_years": 7.5, "ownership.tenure_basis": "owner unchanged since the 2019-03 roll", "ownership.tenure_checked": "2019,2022"}), "data_center")["detail"]["commercial"]
-check(any(f.startswith("held at least 8 years") for f in _t["facts"]), "the tenure bracket reads as 'held at least N years' with its basis")
+check(any(f.startswith("held at least 7 years") for f in _t["facts"]), "the tenure bracket reads as 'held at least N years' with its basis — a floor of 7.5 is at least 7, not 8")
 _t2 = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_max_years": 4.2, "ownership.tenure_basis": "owner changed after the 2022-07 roll"}), "data_center")["detail"]["commercial"]
-check(any(f.startswith("held under 4 years") for f in _t2["facts"]), "a changed owner reads as 'held under N years'")
+check(any(f.startswith("held under 5 years") for f in _t2["facts"]), "a changed owner reads as 'held under N years' — a ceiling of 4.2 is under 5")
 _pq = _cr.parse("100 to 1,000 acres within 40 miles of Houston held more than 15 years")
 check("ownership.tenure_min_years" in _cr.where_sql(_pq) and "reaches 7.5 years" in " ".join(_pq["understood"]), "the screen reads the tenure bracket and says how far back the rolls reach")
 _up = dict(_rd.DEMO, **{"parcel.grid_upgrade_m": 2400.0, "parcel.grid_upgrade": "Oasis 345kV Substation Expansion — CNP, 345 kV, Planned, in service 2027", "parcel.grid_upgrade_kv": 345.0,

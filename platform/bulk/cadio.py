@@ -52,12 +52,30 @@ Stamp = tuple[int, int]
 # heading past 30 on a machine with 4 GB left. gzip takes a county file to
 # roughly an eighth of its size, so a county that no pass will write again is
 # compressed in place under the SAME name, and read() and load() look at the
-# first two bytes rather than the extension. A writer always writes plain
-# JSON (a pass about to run on a county is a pass that reads it back within
-# the hour); compress() is the deliberate step the intake driver takes when a
-# county's last pass is done. Nothing outside this module needs to know which
-# state a file is in, provided it opens county files through load().
+# first two bytes rather than the extension. A writer keeps the state it
+# found: a plain county is written plain, a gzipped county is written gzipped
+# — a pass run by hand on a finished county must not leave a 4.8 GB Tarrant
+# on a disk with 11 GB free, which is how the box ran to 4 GB on 2026-09-07.
+# The intake driver, which runs several passes on a county in one turn and
+# compresses it itself when the turn is over, sets CADIO_PLAIN=1 so each pass
+# writes plain and only the last step pays for the gzip. Nothing outside this
+# module needs to know which state a file is in, provided it opens county
+# files through load().
 GZIP_MAGIC = b"\x1f\x8b"
+PLAIN_ENV = "CADIO_PLAIN"
+
+
+def _keep_gz(path: str) -> bool:
+    """Write gzipped where the file read was gzipped, unless the driver asked for plain."""
+    return is_gzipped(path) and not os.environ.get(PLAIN_ENV)
+
+
+def _writer(fd: int, gz: bool):
+    """A text handle on the temp file, through gzip when the county stays compressed."""
+    if gz:
+        raw = os.fdopen(fd, "wb")
+        return gzip.open(raw, "wt", encoding="utf-8", compresslevel=6), raw
+    return os.fdopen(fd, "w", encoding="utf-8"), None
 
 
 class Clobbered(RuntimeError):
@@ -151,9 +169,11 @@ def write(path: str, data: dict, stamp: Stamp | None = None) -> None:
                 f"(size {stamp[1]:,} -> {now[1]:,}) — another tool is writing it. "
                 f"Nothing was overwritten; re-run this county when it is free.")
     d = os.path.dirname(os.path.abspath(path))
+    gz = _keep_gz(path)
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".tmp")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh, raw = _writer(fd, gz)
+        with fh:
             # Compact separators: the default ', ' and ': ' cost 6% of a county
             # file, and at 30 GB statewide that is the difference between the
             # intake passes fitting on the disk and not.
@@ -162,7 +182,9 @@ def write(path: str, data: dict, stamp: Stamp | None = None) -> None:
             # The rename is atomic, but it can still publish a file whose
             # CONTENTS the kernel has not committed. fsync before replace, or a
             # crash can leave an intact directory entry pointing at a hole.
-            os.fsync(fh.fileno())
+            os.fsync((raw or fh).fileno())
+        if raw is not None:
+            raw.close()
         os.replace(tmp, path)
         tmp = None
     finally:
@@ -259,10 +281,12 @@ def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()
                 f"(size {stamp[1]:,} -> {now[1]:,}) — another tool is writing it. "
                 f"Nothing was overwritten; re-run this county when it is free.")
     d = os.path.dirname(os.path.abspath(path))
+    gz = _keep_gz(path)
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".tmp")
     n = 0
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh, raw = _writer(fd, gz)
+        with fh:
             fh.write("{")
             first = True
             for apn, rec in iter_records(path):
@@ -281,7 +305,9 @@ def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()
                 n += 1
             fh.write("}")
             fh.flush()
-            os.fsync(fh.fileno())
+            os.fsync((raw or fh).fileno())
+        if raw is not None:
+            raw.close()
         os.replace(tmp, path)
         tmp = None
     finally:

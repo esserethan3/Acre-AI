@@ -3650,8 +3650,20 @@ check(_n == 301 and _back["A7"]["parcel.new"] == 42 and "old" not in _back["A8"]
 check(open(_cp).read().startswith('{"A0":{"_owner":"X Y","location.lon":-98.0') and ", " not in open(_cp).read()[:300], "the streamed file has json.dump's compact bytes")
 _cadio.compress(_cp)
 _l2, _st2 = _cadio.read_lite(_cp, ("parcel.new",))
-check(_l2["A7"] == {"parcel.new": 42} and _l2["A8"] == {} and _cadio.stamp(_cp, {}, _st2) == 301 and not _cadio.is_gzipped(_cp),
-      "a gzipped county streams the same way and stamps back out plain")
+check(_l2["A7"] == {"parcel.new": 42} and _l2["A8"] == {} and _cadio.stamp(_cp, {}, _st2) == 301 and _cadio.is_gzipped(_cp)
+      and _cadio.load(_cp)["A7"]["parcel.new"] == 42,
+      "a gzipped county streams the same way and stamps back out gzipped: a pass run by hand leaves the disk as it found it")
+_os3.environ[_cadio.PLAIN_ENV] = "1"
+try:
+    _l2, _st2 = _cadio.read_lite(_cp, ("parcel.new",))
+    check(_cadio.stamp(_cp, {"A8": {"parcel.new": 1}}, _st2) == 301 and not _cadio.is_gzipped(_cp) and _cadio.load(_cp)["A8"]["parcel.new"] == 1,
+          "under the intake driver (CADIO_PLAIN) a pass writes plain and the driver compresses once at the end of the county's turn")
+    _cadio.compress(_cp); _rd_gz, _st_gz = _cadio.read(_cp)
+finally:
+    del _os3.environ[_cadio.PLAIN_ENV]
+_cadio.write(_cp, _rd_gz, _st_gz)
+check(_cadio.is_gzipped(_cp) and _cadio.load(_cp)["A8"]["parcel.new"] == 1, "write() keeps a gzipped county gzipped too")
+_l2, _st2 = _cadio.read_lite(_cp, ("parcel.new",))
 try:
     _cadio.stamp(_cp, {}, (0, 0)); check(False, "a stale stamp is refused")
 except _cadio.Clobbered:

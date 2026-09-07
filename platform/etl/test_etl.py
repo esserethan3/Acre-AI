@@ -4093,6 +4093,12 @@ _t = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_min_years": 7.5, "ownersh
 check(any(f.startswith("held at least 7 years") for f in _t["facts"]), "the tenure bracket reads as 'held at least N years' with its basis — a floor of 7.5 is at least 7, not 8")
 _t2 = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_max_years": 4.2, "ownership.tenure_basis": "owner changed after the 2022-07 roll"}), "data_center")["detail"]["commercial"]
 check(any(f.startswith("held under 5 years") for f in _t2["facts"]), "a changed owner reads as 'held under N years' — a ceiling of 4.2 is under 5")
+try:
+    _cr.where_sql({"acres_min": "1) or 1=1 --"}); check(False, "a profile term that is not a number is refused before it reaches SQL")
+except ValueError as _e:
+    check("acres_min" in str(_e), "a profile term that is not a number is refused before it reaches SQL")
+check('"parcel.gross_acres" >= 12.0' in _cr.where_sql({"acres_min": "12"}) and "county in ('O''Brien')" in _cr.where_sql({"counties": ["O'Brien"]}),
+      "numeric strings are coerced and county names quoted — where_sql trusts no caller")
 _pq = _cr.parse("100 to 1,000 acres within 40 miles of Houston held more than 15 years")
 check("ownership.tenure_min_years" in _cr.where_sql(_pq) and "reaches 7.5 years" in " ".join(_pq["understood"]), "the screen reads the tenure bracket and says how far back the rolls reach")
 _up = dict(_rd.DEMO, **{"parcel.grid_upgrade_m": 2400.0, "parcel.grid_upgrade": "Oasis 345kV Substation Expansion — CNP, 345 kV, Planned, in service 2027", "parcel.grid_upgrade_kv": 345.0,

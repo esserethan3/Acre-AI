@@ -28,3 +28,21 @@ Done since, on the same day: the page's script and styles moved to files (`stati
 Still to do before a public deployment: an audit-log export, and the `claude-security` plugin's own scan once a session with dynamic workflows is available (its pipeline could not run here).
 
 Tooling: `pyrightconfig.json` makes the Python language server resolve the `platform/bulk`, `platform/etl` and `platform/portal` imports; CI runs Pyright over the portal and the engines. The `claude-security` and `security-guidance` plugins from the official marketplace are installed for the next session's review passes.
+
+## SAST sweep, 2026-09-07
+
+Run with the `security-auditor` skill's ladder: bandit 1.8 over the portal, the engines and every intake pass; semgrep 1.176 with the `p/python`, `p/owasp-top-ten` and `p/secrets` packs over the portal and engines (11 files scanned); pip-audit over both pin sets (`requirements.txt`, 17 packages; `requirements-optional.txt`, 29). gitleaks and trivy are not on the box; the secret scan is semgrep's pack plus a grep for key-shaped literals across the tree.
+
+| Tool | Raw | Real | Disposition |
+|---|---|---|---|
+| pip-audit | 0 | 0 | no known vulnerability in either pin set |
+| semgrep | 0 | 0 | — |
+| bandit B608 (string-built SQL) | 16 | 0, one hardened | the portal's twelve build column names from constant tuples with every value bound; the funnel's `where_sql` writes numbers parsed from the search sentence into DuckDB — parse() only ever yields numbers, but `where_sql` now coerces every numeric term to a float and rejects anything else (`criteria._numeric_profile`), with a test that a term like `"1) or 1=1 --"` is refused before it reaches SQL |
+| bandit B310 (urlopen scheme) | 50 | 0 | every URL is a constant in the layer builders and passes; none takes a URL from a request |
+| bandit B105 (hardcoded password) | 2 | 0 | a `"pass"` calibration bucket and a `token_value` counter |
+| bandit B311 (random) | 5 | 0 | seeded sampling in the spot-check, the calibration packet and the sensitivity run; nothing security-relevant (sessions and API keys use `secrets`) |
+| bandit B101 (assert) | 2 | 1 fixed | the roster assert is a build-time check; the memo's worksheet assert (stripped under `-O`) is now an explicit branch |
+| bandit B110/B112 (swallowed exceptions) | 16 | 0 | per-feature loops in the intake passes that count and continue; the driver reports the counts |
+| bandit B603/B607/B404 (subprocess) | 32 | 0 | argument lists, no shell, to the platform's own scripts and to curl/tesseract/chromium |
+
+Nothing in the sweep reached the portal's request path. The one change it produced is the numeric coercion in the funnel, which closes the door for any future caller that hands `where_sql` a profile it did not parse itself.

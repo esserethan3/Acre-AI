@@ -43,3 +43,7 @@ data/eia/*
 # OpenStreetMap road graphs, ~1 GB statewide, rebuilt by build_roads_osm.py; the meta file is kept
 data/osm/roads/
 data/osm/*.pbf
+
+# Overture building footprints (ODbL) — pulled by build_buildings.py; the meta file and pull ledger stay
+data/buildings/parts/
+data/buildings/pull.*

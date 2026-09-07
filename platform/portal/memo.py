@@ -302,7 +302,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     parts.append(f"<h2>8 · Flood</h2><p>Special flood hazard area: {_pct(o.get('sfha_fraction'))} of the parcel · regulatory floodway: {_pct(o.get('floodway_fraction'))} · {_esc(card.get('flood_risk') or '')}</p>{_lines({'lines': fld})}")
     parts.append(f"<h2>9 · Topography and ground</h2><p>Elevation {o.get('elev_m') or 0:,.0f} m · mean slope {o.get('slope_pct') or 0:.1f}% · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}")
     parts.append(f"<h2>10 · Development readiness — {'—' if d['score'] is None else round(d['score'])}/100</h2>{_tiered(d)}"
-                 + _lines({"lines": {k: dl[k] for k in ("zoning",) if k in dl}}))
+                 + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}}))
     parts.append("<h2>11 · Restrictions and the county's gates</h2>"
                  + (f"<p>{gates['n']} cited rule nodes for {_esc(site['county'])} County; {gates['unverified']} not yet verified. Load-bearing:</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
                     if gates.get("n") else f"<p class=mute>{_esc(gates.get('note') or '')}</p>"))

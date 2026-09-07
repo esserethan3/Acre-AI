@@ -37,6 +37,7 @@ value lands early, network-heavy last:
     designations Opportunity Zone and EPA nonattainment area (local overlays)
     wetlands  USFWS National Wetlands Inventory — nearest vegetated wetland (local geodatabase)
     landcover NLCD 2021 class mix over a parcel-sized window (one WCS request per county)
+    buildings Overture building footprints inside a parcel-sized circle (local parquet from build_buildings)
     zoning    city zoning district, where the city publishes one (local overlay)
     schools   school district and its TEA A-F rating (local overlay + table)
     projects  nearest funded TxDOT project (statewide cache)
@@ -102,6 +103,7 @@ PASSES = {
     "streams": ["streams_bulk.py", "--county"],
     "wetlands": ["wetlands_bulk.py", "--county"],
     "landcover": ["landcover_bulk.py", "--county"],
+    "buildings": ["buildings_bulk.py", "--county"],
     "slope": ["slope_bulk.py", "--county"],
     "fuels": ["fuels_bulk.py", "--county"],
     "services": ["services_bulk.py", "--county"],
@@ -109,7 +111,7 @@ PASSES = {
     "roll": ["roll_diff.py", "--county"],
     "taxroll": ["taxroll_bulk.py", "--county"],
 }
-ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "zoning", "schools", "projects", "growth", "activity", "facilities", "services", "drivetime",
+ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "buildings", "zoning", "schools", "projects", "growth", "activity", "facilities", "services", "drivetime",
          "environment", "wells", "grid", "energy", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "roll", "taxroll"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a

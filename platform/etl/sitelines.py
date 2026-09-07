@@ -183,6 +183,27 @@ def landcover_line(r: dict) -> str | None:
     return f"{mix or dom} — NLCD 2021, 30 m pixels over a parcel-sized window at the centroid, not a survey"
 
 
+def structures_line(r: dict) -> str | None:
+    """What is built (buildings_bulk, Overture footprints): footprints inside
+    a circle of the parcel's own area on its centroid — ML detections on
+    imagery, which the sentence never calls a survey or a visit."""
+    n, chk = _num(r.get("parcel.bldg_count")), _num(r.get("parcel.bldg_checked_m"))
+    if chk is None:
+        return None
+    tail = (" — Overture Maps building footprints (ODbL): detections on imagery of various dates inside a circle of the "
+            "parcel's own area on its centroid, not a survey or a visit; a small parcel's circle reaches its neighbours")
+    near = _num(r.get("parcel.bldg_nearest_m"))
+    if not n:
+        head = f"no mapped building footprint within {chk:,.0f} m of the centroid"
+        if near is not None:
+            head += f" · nearest mapped building {near:,.0f} m"
+        return head + tail
+    fp, big = _num(r.get("parcel.bldg_footprint_m2")) or 0.0, _num(r.get("parcel.bldg_largest_m2")) or 0.0
+    src = r.get("parcel.bldg_source")
+    return (f"{n:,.0f} mapped building footprint{'s' if n != 1 else ''} within {chk:,.0f} m of the centroid, "
+            f"{fp * 10.7639:,.0f} sq ft in all, the largest {big * 10.7639:,.0f} sq ft" + (f" ({src})" if src else "") + tail)
+
+
 def wetlands_line(r: dict) -> str | None:
     """The nearest mapped vegetated wetland (wetlands_bulk, USFWS NWI): an
     inventory drawn from imagery, which the sentence never calls a
@@ -908,6 +929,8 @@ SITE_FIELDS = (
     "parcel.wetland_checked_m", "parcel.wetland_m", "parcel.wetland_type", "parcel.wetland_code",
     "parcel.wetland_acres", "parcel.wetlands_500m",
     "parcel.landcover", "parcel.landcover_mix", "parcel.developed_pct", "parcel.tree_pct",
+    "parcel.bldg_checked_m", "parcel.bldg_count", "parcel.bldg_footprint_m2", "parcel.bldg_largest_m2",
+    "parcel.bldg_nearest_m", "parcel.bldg_source",
     "parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.dem_res_m", "parcel.avg_slope_pct",
     "parcel.fuel_model", "parcel.fuel_group", "parcel.burnable_pct", "parcel.high_fuel_pct",
     "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
@@ -976,6 +999,7 @@ LINES = {
     "tax": tax_line,
     "soil": soil_line,
     "landcover": landcover_line,
+    "structures": structures_line,
     "terrain": terrain_line,
     "wildfire": wildfire_line,
     "geology": geology_line,

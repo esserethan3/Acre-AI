@@ -100,7 +100,7 @@ def parse(text: str) -> dict:
          "slope_max_pct": None, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
          "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
          "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None,
-         "special_appraisal": None, "homestead": None, "understood": [], "ignored": []}
+         "special_appraisal": None, "homestead": None, "structures": None, "understood": [], "ignored": []}
     # the use
     for key, words in (("data_center", ("data center", "datacenter", "data-center", "hyperscale")), ("industrial", ("industrial", "manufacturing", "plant", "warehouse", "distribution", "logistics", "factory")),
                        ("residential", ("residential", "master-planned", "master planned", "subdivision", "homes", "housing", "community")), ("land", ("investment", "land bank", "hold", "appreciation"))):
@@ -192,6 +192,10 @@ def parse(text: str) -> dict:
         p["homestead"] = False; p["understood"].append("no residence homestead on the account (the district's roll where its export is on hand; unstamped parcels pass)")
     elif re.search(r"homestead", t):
         p["homestead"] = True; p["understood"].append("a residence homestead on the account (the district's roll where its export is on hand)")
+    if re.search(r"\bvacant\b|unimproved|\bno (?:existing )?(?:buildings?|structures?|improvements?)\b|without (?:a )?(?:building|structure)|nothing built", t):
+        p["structures"] = False; p["understood"].append("no mapped building footprint within a parcel-sized circle of the centroid (Overture footprints where the pass has run; unstamped parcels pass)")
+    elif re.search(r"\bimproved\b|existing (?:buildings?|structures?|improvements?)|with (?:a |an )?(?:building|structure|warehouse|plant|house)|built on", t):
+        p["structures"] = True; p["understood"].append("a mapped building footprint within a parcel-sized circle of the centroid (Overture footprints where the pass has run)")
     m = re.search(r"(?:under|<|less than|max(?:imum)?)\s*\$?" + _NUM + r"\s*(?:k|,000)?\s*(?:/|per)\s*(?:acre|ac\b)", t)
     if m:
         v = _n(m.group(1)); v = v * 1000 if "k" in m.group(0) else v
@@ -320,6 +324,10 @@ def where_sql(p: dict) -> str:
         w.append('coalesce("parcel.homestead", false) = true')
     elif p.get("homestead") is False:
         w.append('coalesce("parcel.homestead", false) = false')
+    if p.get("structures") is True:
+        w.append('coalesce("parcel.bldg_count", 0) > 0')
+    elif p.get("structures") is False:
+        w.append('coalesce("parcel.bldg_count", 0) = 0')
     if p.get("max_price_per_acre"):
         w.append(f'("parcel.land_value" is null or "parcel.land_value" / nullif("parcel.gross_acres", 0) <= {p["max_price_per_acre"]})')
     if p.get("counties"):

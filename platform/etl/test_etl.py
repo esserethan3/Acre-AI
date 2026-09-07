@@ -3367,6 +3367,10 @@ check("64% developed cover" in _nf.get("notes", "") and "one image year cannot s
 check(lead_feature(_nt, 1, {**_nvet, "site": {"parcel.developed_pct": 12, "parcel.wetland_m": 300.0, "parcel.road_checked_m": 5000.0,
                                                "parcel.nearest_road_m": 40.0}})["properties"].get("notes") is None,
       "a lightly developed parcel beside a road with a wetland 300 m off has nothing to note")
+_nb = lead_feature(_nt, 1, {**_nvet, "site": {"parcel.bldg_checked_m": 113, "parcel.bldg_count": 2, "parcel.bldg_largest_m2": 240, "parcel.bldg_footprint_m2": 300}})["properties"]
+check("a mapped 2,583 sq ft building footprint" in _nb.get("notes", "") and "(2 in all, Overture)" in _nb["notes"] and "reaches its neighbours" in _nb["notes"]
+      and lead_feature(_nt, 1, {**_nvet, "site": {"parcel.bldg_checked_m": 113, "parcel.bldg_count": 1, "parcel.bldg_largest_m2": 30}})["properties"].get("notes") is None,
+      "a footprint of 100 m² or more on a parcel listed as land is a note with its caveat; a shed is not: " + _nb.get("notes", ""))
 
 print()
 print("NFIP claims")
@@ -4292,6 +4296,11 @@ check(_asked == [2019, 2020, 2021, 2022, 2023] and _stf["status"] == "ok" and _s
 _wsql = _cr.where_sql(_cr.parse("land held 15+ years"))
 check(_cr.tenure_sql(7.5) in _wsql and "oldest comparable roll" in " ".join(_cr.parse("land held 15+ years")["understood"]),
       "held N+ years screens on the tenure clause and says the floor is the county's oldest comparable roll")
+_pv, _pi = _cr.parse("vacant land 50 to 200 acres"), _cr.parse("industrial site with an existing building, rail within 2 miles")
+check(_pv["structures"] is False and 'coalesce("parcel.bldg_count", 0) = 0' in _cr.where_sql(_pv) and "unstamped parcels pass" in " ".join(_pv["understood"])
+      and _pi["structures"] is True and 'coalesce("parcel.bldg_count", 0) > 0' in _cr.where_sql(_pi)
+      and _cr.parse("data center 200 acres, no structures on it")["structures"] is False and _cr.parse("200 acres near Austin")["structures"] is None,
+      "\"vacant\" screens on a measured zero footprint count and says unstamped parcels pass; \"an existing building\" on one or more; neither word, no clause")
 import duckdb as _ddb
 _con = _ddb.connect()
 _con.execute("""create table parcels as select * from (values

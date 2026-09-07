@@ -491,6 +491,11 @@ def feature(t: dict, rank: int, vet: dict | None = None,
             notes.append(f"NLCD 2021 shows {dev:.0f}% developed cover over a parcel-sized window — built by 2021 on "
                          "a parcel the roll lists as land; one image year cannot say whether the roll or the "
                          "cover is the stale one, a permit date or a second image can")
+        big = site.get("parcel.bldg_largest_m2")
+        if isinstance(big, (int, float)) and big >= 100:
+            notes.append(f"a mapped {big * 10.7639:,.0f} sq ft building footprint within a parcel-sized circle of the centroid "
+                         f"({site.get('parcel.bldg_count') or 1} in all, Overture) on a parcel the roll lists as land — a detection on "
+                         "imagery, and a small parcel's circle reaches its neighbours; the aerial or the roll's improvement value settles it")
         if site.get("parcel.wetland_m") == 0:
             notes.append(f"centroid in a mapped {site.get('parcel.wetland_type') or 'wetland'} — Section 404 before "
                          "fill (NWI, not a delineation)")

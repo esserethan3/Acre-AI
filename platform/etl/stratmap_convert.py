@@ -48,20 +48,31 @@ def legal_acres(v) -> float | None:
     return float(m.group(1)) if m else None
 
 
-def convert(county: str, zip_path: str, dest: str | None = None) -> str:
+def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: bool = False) -> str:
     """The county's parcels in the dotted cad_local shape, written to `dest`
     (default cad_local/<County>.json — a roll diff passes a scratch path so an
-    older vintage never lands on the enriched file)."""
+    older vintage never lands on the enriched file).
+
+    Field names are matched without regard to case: Hood's 2019 file says
+    PROP_ID where Denton's says Prop_ID, and a lookup that missed the first
+    converted 47,758 records to nothing. A row with neither GEO_ID nor Prop_ID
+    is dropped from a county file — nothing downstream can address it — but
+    kept as `_row:N` when `keep_unkeyed` is set, for the roll diff: Denton's
+    2022 vintage carries no id on any of its 327,632 rows and still matches
+    today's roll parcel by parcel on centroid and acreage."""
     import shapefile
     z = zipfile.ZipFile(zip_path)
-    shp = next(n for n in z.namelist() if n.endswith(".shp"))
+    shp = next((n for n in z.namelist() if n.endswith(".shp")), None)
+    if shp is None:
+        z.close()
+        raise ValueError(f"{county}: no shapefile inside {os.path.basename(zip_path)}")
     stem = shp[:-4]
     r = shapefile.Reader(shp=io.BytesIO(z.read(shp)),
                          dbf=io.BytesIO(z.read(stem + ".dbf")),
                          shx=io.BytesIO(z.read(stem + ".shx")))
     try:
         names = [f[0] for f in r.fields[1:]]
-        ix = {n: i for i, n in enumerate(names)}
+        ix = {n.upper(): i for i, n in enumerate(names)}
 
         # Read the projection rather than inferring it per record: the coordinate
         # range test that normalise_lonlat uses is right for coordinates, but the
@@ -77,16 +88,19 @@ def convert(county: str, zip_path: str, dest: str | None = None) -> str:
                   f"since GIS_AREA is planar and overstates ground acreage")
 
         def g(rec, field):
-            i = ix.get(field)
+            i = ix.get(field.upper())
             v = rec[i] if i is not None else None
             return v.strip() if isinstance(v, str) else v
 
-        out, n, bad_geom = {}, 0, 0
+        out, n, bad_geom, unkeyed = {}, 0, 0, 0
         for i, rec in enumerate(r.iterRecords()):
             apn = (str(g(rec, "GEO_ID") or "").strip()
                    or str(g(rec, "Prop_ID") or "").strip())
             if not apn:
-                continue
+                unkeyed += 1
+                if not keep_unkeyed:
+                    continue
+                apn = f"_row:{i}"
             row = {"_owner": g(rec, "OWNER_NAME"), "_situs": g(rec, "SITUS_ADDR"),
                    "_legal": g(rec, "LEGAL_DESC")}
             # GIS_AREA IS PLANAR, AND IN 51 COUNTIES THE PLANE IS WEB MERCATOR.
@@ -194,6 +208,9 @@ def convert(county: str, zip_path: str, dest: str | None = None) -> str:
         with open(dest, "w", encoding="utf-8") as fh:
             json.dump(out, fh)
         geom_note = f", {bad_geom} empty-geometry record(s) kept without centroid" if bad_geom else ""
+        if unkeyed:
+            geom_note += (f", {unkeyed:,} row(s) without a GEO_ID or Prop_ID kept as _row:N" if keep_unkeyed
+                          else f", {unkeyed:,} row(s) without a GEO_ID or Prop_ID dropped")
         if n != len(out):
             # condo regimes and stacked accounts share a GEO_ID; last write wins.
             # Travis carries ~450k of these. Say so instead of reporting row count

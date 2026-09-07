@@ -178,7 +178,8 @@ def parse(text: str) -> dict:
     m = re.search(r"held (?:for )?(?:at least |over |more than )?" + _NUM + r"\s*(?:\+\s*)?years|" + _NUM + r"\s*\+\s*years? (?:of )?(?:ownership|tenure)", t)
     if m:
         p["min_tenure_years"] = _n(m.group(1) or m.group(2))
-        p["understood"].append(f"held {p['min_tenure_years']:g}+ years" + (f" (the roll history on hand reaches {TENURE_MAX:g} years: screened as the same owner on every roll since 2019)"
+        p["understood"].append(f"held {p['min_tenure_years']:g}+ years" + (f" (the roll history on hand reaches {TENURE_MAX:g} years: screened as the same owner on every StratMap roll on hand, "
+                                                                          "back to 2019 in most counties and the county's oldest comparable roll elsewhere)"
                                                                           if p["min_tenure_years"] > TENURE_MAX else " (the same owner on the StratMap rolls that far back)"))
     if re.search(r"no recent (?:buyers|sales|purchases)|not recently sold|exclude recent", t):
         p["exclude_recent_buyers"] = True; p["understood"].append("no recent buyers (the roll's fact)")
@@ -269,10 +270,7 @@ def where_sql(p: dict) -> str:
     if p.get("sewer_ccn_required"):
         w.append('upper(coalesce("parcel.sewer_ccn", \'NONE\')) <> \'NONE\'')
     if p.get("min_tenure_years"):
-        n = min(p["min_tenure_years"], TENURE_MAX)
-        # the bracket where the tenure pass has run; the 2024 roll's flags where it has not
-        w.append(f'(("ownership.tenure_min_years" >= {n}) or ("ownership.tenure_min_years" is null and "ownership.tenure_max_years" is null and '
-                 f'coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false and coalesce("ownership.tenure_years", 0) >= {min(n, 2.0)}))')
+        w.append(tenure_sql(min(p["min_tenure_years"], TENURE_MAX)))
     if p.get("exclude_recent_buyers"):
         w.append('coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false')
     if p.get("max_price_per_acre"):
@@ -288,6 +286,18 @@ def where_sql(p: dict) -> str:
     # a value screen never rescues a parcel the roll says is public or protected land
     w.append('coalesce("parcel.protected_area_kind", \'\') not in (\'fee\')')
     return " and ".join(w)
+
+
+def tenure_sql(n: float) -> str:
+    """Held n+ years: the bracket where the tenure pass has run — a floor
+    that reaches n, or the same owner on every older roll the county has (a
+    floor with no ceiling: the rolls on hand reach less than n and the parcel
+    passed every one of them, as an unbracketed parcel passes on the 2024
+    flags) — and the 2024 roll's flags where the pass has not run. A parcel
+    that changed hands inside the window has a ceiling and fails."""
+    return (f'(("ownership.tenure_min_years" >= {n}) or ("ownership.tenure_min_years" is not null and "ownership.tenure_max_years" is null) '
+            f'or ("ownership.tenure_min_years" is null and "ownership.tenure_max_years" is null and '
+            f'coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false and coalesce("ownership.tenure_years", 0) >= {min(n, 2.0)}))')
 
 
 def connect(index_dir: str = INDEX):

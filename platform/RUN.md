@@ -135,6 +135,8 @@ python3 platform/bulk/build_permits.py              # Census Building Permits Su
 python3 platform/bulk/build_fiber.py                # FCC Form 477 fiber-to-the-premises by 2010 census block (fiber_bulk stamps it)
 python3 platform/bulk/roll_diff.py --county Llano [--vintage 2023]   # the roll against the earlier StratMap vintage: new, changed hands, turnover within a mile
 python3 platform/bulk/roll_diff.py --tenure --counties Llano,Burnet --skip-done   # the tenure bracket against the 2019 and 2022 vintages (ownership.tenure_min/max_years)
+#   a vintage that names no owners or holds under a fifth of today's parcels is skipped and the county says "incomparable";
+#   one that matches by place rather than id leaves unmatched parcels without a bracket ("no bracket" in the summary line)
 python3 platform/bulk/build_grid_upgrades.py [--refresh]   # ERCOT TPIT planned transmission projects placed at substations (energy_bulk stamps the nearest)
 bash platform/bulk/resume_passes.sh --all             # after an interruption: tenure → highway → energy → index, one process at a time; run terrain10.sh after it, not beside it
 python3 platform/bulk/build_power_queue.py --fetch  # ERCOT interconnection queue by county (energy_bulk stamps it with the plants)

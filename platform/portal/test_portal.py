@@ -92,6 +92,8 @@ def main() -> None:
     _js = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
     check('/vendor/pmtiles.js' in _html and "addProtocol('pmtiles'" in _js and "'source-layer': 'parcels'" in _js and os.path.exists(os.path.join(A.ROOT, "platform", "app", "vendor", "pmtiles.js")),
           "the page vendors pmtiles.js beside maplibre and the map registers the protocol and the parcels source-layer")
+    check('id="mapWhere" class="small mute" aria-live="polite"' in _js and "queryRenderedFeatures({layers: ['parcels']})" in _js and 'for="mapGoto"' in _js and "function listSites" in _js,
+          "the map has a non-visual equivalent: a live description of the view, the plotted sites and the parcels in view as tables, and a county picker that moves the map from the keyboard")
     # the funnel
     f = c.post("/api/search", json={"text": "Data center 200 to 600 acres, 345 kV within 3 miles, under 5% floodplain, no floodway, 150 MW"}).json()
     check(f["analysed"] == 2 and f["matched"] == 1 and f["qualified"] == 1 and len(f["tier1"]) == 1, f"funnel: 2 analysed → 1 meets the hard requirements (the floodway parcel is out) → 1 Tier 1 ({f['analysed']}/{f['matched']}/{f['qualified']})")

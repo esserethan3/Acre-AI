@@ -164,7 +164,10 @@ async function mapView() {
   const v = $('#view');
   v.innerHTML = `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Map</h1><span class="mute small">${LAST ? esc(LAST.profile.text) : 'Run a search to plot its Tier 1 and qualified sites; project sites plot from the pipeline.'}</span>
     ${ME.index.tiles && ME.index.tiles.parcels ? `<label class="small" style="margin-left:auto"><input type="checkbox" id="mapParcels" checked> Every parcel of an acre or more (zoom in)</label>` : ''}
-    <select id="mapProj" aria-label="Project sites to plot" ${ME.index.tiles && ME.index.tiles.parcels ? '' : 'class="right"'}><option value="">Project sites: none</option></select></div><div id="map"></div>`;
+    <select id="mapProj" aria-label="Project sites to plot" ${ME.index.tiles && ME.index.tiles.parcels ? '' : 'class="right"'}><option value="">Project sites: none</option></select></div><div id="map"></div>
+    <section id="mapText" aria-labelledby="mapTextH"><div class="row" style="margin-top:12px"><h2 id="mapTextH" style="margin:0">What the map shows</h2>
+      <label class="small" for="mapGoto" style="margin-left:auto">Go to county</label><select id="mapGoto"><option value="">—</option></select></div>
+      <p id="mapWhere" class="small mute" aria-live="polite">The map is loading.</p><div id="mapSites"></div><div id="mapInView"></div></section>`;
   // PMTiles: one file of every 1+ acre parcel (build_tiles.py), fetched by byte range from /tiles — no tile server
   if (window.pmtiles && !window.__pmtilesArmed) { maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile); window.__pmtilesArmed = true; }
   const BASEMAP = {version: 8, glyphs: new URL('/vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
@@ -177,7 +180,12 @@ async function mapView() {
   const color = ['match', ['get', 'verdict'], 'LIKELY GO', '#1f7a4d', 'LIKELY NO-GO', '#b3261e', '#b7791f'];
   // style.load fires once the style JSON and its sources exist, before any tile arrives: a basemap that cannot reach its tiles costs the backdrop, not the sites
   let armed = false; const arm = () => { if (armed || !MAP) return; armed = true;
-    fetch('/tx/counties.geojson').then(r => r.json()).then(g => { MAP.addSource('counties', {type: 'geojson', data: g}); MAP.addLayer({id: 'county-line', type: 'line', source: 'counties', paint: {'line-color': '#7a8791', 'line-width': 0.6, 'line-opacity': 0.6}}, MAP.getLayer('sites') ? 'sites' : undefined); }).catch(() => {});
+    fetch('/tx/counties.geojson').then(r => r.json()).then(g => { MAP.addSource('counties', {type: 'geojson', data: g}); MAP.addLayer({id: 'county-line', type: 'line', source: 'counties', paint: {'line-color': '#7a8791', 'line-width': 0.6, 'line-opacity': 0.6}}, MAP.getLayer('sites') ? 'sites' : undefined);
+      // the county picker: the keyboard's way of moving the map
+      const names = g.features.map(f => f.properties.name).sort(); const sel = $('#mapGoto'); if (!sel) return;
+      sel.innerHTML += names.map(n => `<option>${esc(n)}</option>`).join('');
+      sel.onchange = () => { const f = g.features.find(x => x.properties.name === sel.value); if (!f || !MAP) return; const b = new maplibregl.LngLatBounds();
+        const rings = f.geometry.type === 'Polygon' ? [f.geometry.coordinates[0]] : f.geometry.coordinates.map(p => p[0]); rings.forEach(r => r.forEach(c => b.extend(c))); MAP.fitBounds(b, {padding: 20}); }; }).catch(() => {});
     if (window.pmtiles && ME.index.tiles && ME.index.tiles.parcels) {
       MAP.addSource('parcels', {type: 'vector', url: 'pmtiles://' + new URL('/tiles/parcels.pmtiles', location.href).href});
       // acreage bands: the same four the submarket study uses
@@ -193,7 +201,7 @@ async function mapView() {
       const cb = $('#mapParcels'); if (cb) cb.onchange = () => MAP.setLayoutProperty('parcels', 'visibility', cb.checked ? 'visible' : 'none');
     }
     const rows = LAST ? [...LAST.qualified_rows.filter(r => !LAST.tier1.some(t => t.apn === r.apn && t.county === r.county)), ...LAST.tier1] : [];
-    MAP.addSource('sites', {type: 'geojson', data: fc(rows)});
+    MAP.addSource('sites', {type: 'geojson', data: fc(rows)}); listSites(rows, []);
     MAP.addLayer({id: 'sites', type: 'circle', source: 'sites', paint: {'circle-radius': ['case', ['get', 'tier1'], 7, 4], 'circle-color': color, 'circle-opacity': ['case', ['get', 'tier1'], 0.95, 0.5], 'circle-stroke-width': ['case', ['get', 'tier1'], 1.5, 0], 'circle-stroke-color': '#fff'}});
     MAP.addSource('psites', {type: 'geojson', data: fc([])});
     MAP.addLayer({id: 'psites', type: 'circle', source: 'psites', paint: {'circle-radius': 8, 'circle-color': '#1f5560', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff'}});
@@ -204,9 +212,37 @@ async function mapView() {
     }
   };
   MAP.once('style.load', arm); MAP.once('load', arm); setTimeout(arm, 4000);
+  MAP.on('idle', describeView); MAP.on('moveend', describeView);
   const pl = await api('/api/projects'); $('#mapProj').innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)} (${p.sites})</option>`).join('');
   $('#mapProj').onchange = async () => { const id = $('#mapProj').value; if (!MAP || !MAP.getSource('psites')) return; if (!id) { MAP.getSource('psites').setData(fc([])); return; }
-    const p = await api(`/api/projects/${id}`); MAP.getSource('psites').setData(fc(p.sites)); if (p.sites.length) { const b = new maplibregl.LngLatBounds(); p.sites.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); } };
+    const p = await api(`/api/projects/${id}`); MAP.getSource('psites').setData(fc(p.sites)); listSites(LAST ? [...LAST.qualified_rows, ...LAST.tier1] : [], p.sites); if (p.sites.length) { const b = new maplibregl.LngLatBounds(); p.sites.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); } };
+}
+/* The map's non-visual equivalent: what is plotted, and what the parcel tiles are drawing in the current view, as tables a screen reader can walk. */
+function listSites(rows, psites) {
+  const el = $('#mapSites'); if (!el) return;
+  const seen = new Set(); const all = [];
+  for (const r of [...psites.map(r => ({...r, from: 'project'})), ...rows.map(r => ({...r, from: r.rank ? 'Tier 1' : 'qualified'}))]) { const k = r.county + '|' + r.apn; if (seen.has(k) || r.lon == null) continue; seen.add(k); all.push(r); }
+  if (!all.length) { el.innerHTML = `<p class="small mute">No sites are plotted. Run a search to plot its Tier 1 and qualified sites, or choose a project above.</p>`; return; }
+  el.innerHTML = `<h3 style="margin:10px 0 4px">Plotted sites <span class="mute small">(${all.length})</span></h3><div class="tbl"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th>Plotted as</th></tr></thead><tbody>${all.map(r =>
+    `<tr><td>${esc(r.county)}</td><td><a href="#/site/${encodeURIComponent(r.county)}/${encodeURIComponent(r.apn)}">${esc(r.apn)}</a></td><td class="n">${fmt(r.acres)}</td><td class="n">${sc(r.readiness)}</td><td>${pill(r.verdict)}</td><td class="small">${esc(r.from)}${r.stage ? ' · ' + esc(STAGE_LABEL[r.stage] || r.stage) : ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+let VIEW_KEY = '';
+function describeView() {
+  const where = $('#mapWhere'), inv = $('#mapInView'); if (!MAP || !where || !inv) return;
+  const c = MAP.getCenter(), z = MAP.getZoom(), b = MAP.getBounds();
+  const across = (b.getEast() - b.getWest()) * Math.cos(c.lat * Math.PI / 180) * 69.17;
+  const layer = MAP.getLayer('parcels'), on = layer && MAP.getLayoutProperty('parcels', 'visibility') !== 'none';
+  const feats = on && z >= 7 ? MAP.queryRenderedFeatures({layers: ['parcels']}) : [];
+  const key = [c.lng.toFixed(4), c.lat.toFixed(4), z.toFixed(2), on ? 1 : 0, feats.length].join('|'); if (key === VIEW_KEY) return; VIEW_KEY = key;
+  const seen = new Set(); const parcels = [];
+  for (const f of feats) { const p = f.properties; const k = p.co + '|' + p.apn; if (seen.has(k)) continue; seen.add(k); parcels.push(p); }
+  parcels.sort((a, b) => (b.ac || 0) - (a.ac || 0)); const top = parcels.slice(0, 50);
+  const place = `Centred on ${c.lat.toFixed(3)}, ${c.lng.toFixed(3)} at zoom ${z.toFixed(1)}: about ${fmt(across)} miles across.`;
+  const what = !layer ? '' : !on ? ' The parcel layer is switched off.' : z < 7 ? ' Zoom in past level 7 (a county or so across) and the parcels of an acre or more in view are listed here.'
+    : parcels.length ? ` ${fmt(parcels.length)} parcel${parcels.length === 1 ? '' : 's'} of an acre or more in view${z < 11 ? ' (at this zoom the tiles keep the largest ones)' : ''}; ${parcels.length > 50 ? 'the 50 largest are' : parcels.length === 1 ? 'it is' : 'they are'} listed below.` : ' No parcels of an acre or more are drawn in this view.';
+  where.textContent = place + what;
+  inv.innerHTML = top.length ? `<h3 style="margin:10px 0 4px">Parcels in view</h3><div class="tbl"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th>Where</th><th>Nearest line</th><th class="n">Exit mi</th><th class="n">Floodplain</th><th>Tenure</th><th>Appraisal</th></tr></thead><tbody>${top.map(p =>
+    `<tr><td>${esc(p.co)}</td><td><a href="#/site/${encodeURIComponent(p.co)}/${encodeURIComponent(p.apn)}">${esc(p.apn)}</a></td><td class="n">${fmt(p.ac)}</td><td>${p.city ? 'in ' + esc(p.city) : p.etj ? esc(p.etj) + ' ETJ' : 'unincorporated'}</td><td>${p.hv != null ? `${esc(p.kv || '?')} kV, ${fmt(p.hv)} mi` : 'not measured'}</td><td class="n">${p.ex != null ? fmt(p.ex) : '—'}</td><td class="n">${p.fl ? Math.round(p.fl) + '%' : 'none'}</td><td>${p.ten != null ? 'held ' + Math.floor(p.ten) + '+ yr' : 'unknown'}</td><td>${p.sa === 'open-space' ? 'open-space' : p.sa ? esc(p.sa) : '—'}</td></tr>`).join('')}</tbody></table></div>` : '';
 }
 
 /* ---------------------------------------------------------------- site --- */

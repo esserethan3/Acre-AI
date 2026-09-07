@@ -631,7 +631,9 @@ with tempfile.TemporaryDirectory() as _td:
 
     # COMPRESSED AT REST. A done county is gzipped in place under the same
     # name; read() and load() sniff the magic bytes, so no caller can tell —
-    # and a pass that rewrites it writes plain JSON again.
+    # and a pass that rewrites it keeps it gzipped, unless the intake driver
+    # (CADIO_PLAIN=1, several passes a turn, one compress at the end) asks
+    # for plain.
     _cty = {"apn%d" % i: {"parcel.gross_acres": 12.5, "parcel.water_ccn": "NONE", "_situs": "700 CR 117"}
             for i in range(300)}
     cadio.write(_p, _cty)
@@ -643,8 +645,16 @@ with tempfile.TemporaryDirectory() as _td:
     _d5, _s5 = cadio.read(_p)
     _d5["apn0"]["parcel.gross_acres"] = 5
     cadio.write(_p, _d5, _s5)
-    check(not cadio.is_gzipped(_p) and cadio.load(_p)["apn0"]["parcel.gross_acres"] == 5,
-          "a write over a gzipped county lands as plain JSON, stamped and unclobbered")
+    check(cadio.is_gzipped(_p) and cadio.load(_p)["apn0"]["parcel.gross_acres"] == 5,
+          "a write over a gzipped county lands gzipped, stamped and unclobbered — a pass run by hand leaves the disk as it found it")
+    os.environ[cadio.PLAIN_ENV] = "1"
+    try:
+        _d6, _s6 = cadio.read(_p); _d6["apn0"]["parcel.gross_acres"] = 6
+        cadio.write(_p, _d6, _s6)
+    finally:
+        del os.environ[cadio.PLAIN_ENV]
+    check(not cadio.is_gzipped(_p) and cadio.load(_p)["apn0"]["parcel.gross_acres"] == 6,
+          "under the intake driver (CADIO_PLAIN) the same write lands plain, for the driver to compress once at the end of the county's turn")
     check(cadio.compress(_p)[1] == cadio.compress(_p)[1],
           "compressing twice is a no-op the second time")
 

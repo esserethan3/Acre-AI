@@ -912,6 +912,135 @@ def unnest(zip_path: str, workdir: str) -> str:
     return zip_path
 
 
+# ---------------------------------------------------------------- the PACS certified-roll REPORT (Grimes): a printed page per account
+REPORT_EX_COL, REPORT_VAL_COL = 67, 83          # the EXEMPTIONS and VALUES columns of the public certified roll report
+REPORT_NOT_EX = {"TOT", "CBL", "HB36", "HSCAP", "CBLCAP"}   # totals and cap lines printed in the exemptions column, not exemptions
+REPORT_CODES = {"OA": "OV65", "OV": "OV65", "O65": "OV65"}
+_REPORT_EX = re.compile(r"\s*([A-Z][A-Z0-9]{0,7})\s*\$\s*([\d,]+)")
+_REPORT_VAL = re.compile(r"\s*(LANDHS|LANDNHS|IMPHS|IMPNHS|AGUSE|AGMKT|TIMUSE|TIMMKT|ASSESSED|TAXABLE|HSCAPADJ|CBLCAPADJ)\s*\$\s*([\d,]+)")
+
+
+def _report_blocks(path: str):
+    """Yield the lines of each account block of the printed roll: from a
+    'PID:' line to the next dashed rule."""
+    block: list = []
+    with open(path, encoding="latin-1", errors="replace") as fh:
+        for line in fh:
+            line = line.rstrip("\n")
+            if line.startswith("PID:"):
+                if block:
+                    yield block
+                block = [line]
+            elif line.startswith("------") and block:
+                yield block
+                block = []
+            elif block:
+                block.append(line)
+    if block:
+        yield block
+
+
+def read_pacs_report(path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """The public certified appraisal roll as some districts post it — a
+    printed report, one page block per account (PID line, the geo id on the
+    line below, an EXEMPTIONS column of code and amount per taxing unit, a
+    VALUES column of LANDHS/LANDNHS/IMPHS/IMPNHS/AGUSE/AGMKT/TIMUSE/TIMMKT
+    and ASSESSED/TAXABLE per unit). Owner name and address occupy the first
+    column and are never read. An exemption counts where a unit applied an
+    amount to it; the TOT total line and the cap lines are not exemptions."""
+    raw = []
+    for block in _report_blocks(path):
+        m = re.match(r"PID:\s*(\S+)", block[0])
+        if not m:
+            continue
+        pid = m.group(1); geo = block[1][:REPORT_EX_COL].strip() if len(block) > 1 else ""
+        geo = geo.split()[0] if geo else ""
+        vals: dict = {}; ex: dict = {}; cls = ""
+        for line in block:
+            mc = re.search(r"LAND SPTB:\s*([A-Z0-9]+)", line)
+            if mc:
+                cls = mc.group(1)
+            me = _REPORT_EX.match(line[REPORT_EX_COL:REPORT_VAL_COL])
+            if me:
+                ex[me.group(1)] = max(ex.get(me.group(1), 0.0), _f(me.group(2).replace(",", "")))
+            mv = _REPORT_VAL.match(line[REPORT_VAL_COL:])
+            if mv and mv.group(1) not in vals:
+                vals[mv.group(1)] = _f(mv.group(2).replace(",", ""))
+        raw.append((pid, geo, cls, vals, ex))
+    keycol, form = "geo_id", "raw"
+    if keys:
+        col, form, hits = choose_key([{"geo_id": g, "prop_id": p} for p, g, *_ in raw], keys)
+        if enough(hits, len(raw)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    out, n = {}, 0
+    for pid, geo, cls, vals, ex in raw:
+        k = geo if keycol == "geo_id" else pid
+        if not k:
+            continue
+        key = keyfn(k)
+        if key in out:
+            continue
+        n += 1
+        g = lambda name: vals.get(name, 0.0)
+        agu, agm = g("AGUSE") + g("TIMUSE"), g("AGMKT") + g("TIMMKT")
+        land = g("LANDHS") + g("LANDNHS") + agm
+        mkt = land + g("IMPHS") + g("IMPNHS")
+        codes = sorted({pacs_code(REPORT_CODES.get(c, c)) for c, amt in ex.items() if c not in REPORT_NOT_EX and amt > 0})
+        out[key] = _rec(cls, mkt, land, vals.get("ASSESSED"), agu, codes, ag_flag=agu > 0 or cls.startswith("D1"), agm=agm if agu > 0 and agm > 0 else None)
+    m = re.search(r"(20[12]\d)", os.path.basename(path))
+    asof = date.fromtimestamp(os.path.getmtime(path)).isoformat()
+    meta = {"district": "the district's certified roll report", "source": os.path.basename(path), "roll_year": m.group(1) if m else None,
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})"}
+    return out, meta
+
+
+# ---------------------------------------------------------------- the 262-field PACS property CSV (Garza): no header row
+CSV262 = 262
+CSV262_GEO, CSV262_TYPE, CSV262_CLASS, CSV262_AGMKT, CSV262_AGUSE, CSV262_LAND, CSV262_MKT, CSV262_ASSESSED = 9, 12, 18, 183, 184, 202, 205, 211
+
+
+def read_pacs_csv(path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """A headerless 262-field CSV some PACS districts post: the geo id (9),
+    the property type (12: REAL/MINR/PERS/INDS), the state code (18), the
+    productivity market and use values (183, 184), land (202), market (205)
+    and assessed (211) — positions read off the file against the fixed
+    layout's values, not a published spec. The export names no exemption
+    codes this reader can vouch for, so exemptions are left unknown (None)
+    and only a totally exempt state class (X…) is stated; the open-space
+    appraisal comes from the D1 class and the productivity values. Owner
+    name and address (67–80) are never read."""
+    raw = []
+    with open(path, encoding="latin-1", newline="") as fh:
+        for r in csv.reader(fh):
+            if len(r) != CSV262 or r[CSV262_TYPE].strip() != "REAL":
+                continue
+            raw.append(r)
+    keycol, form = "geo_id", "raw"
+    if keys:
+        col, form, hits = choose_key([{"geo_id": r[CSV262_GEO].strip()} for r in raw], keys)
+        if enough(hits, len(raw)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    out, n = {}, 0
+    for r in raw:
+        geo = r[CSV262_GEO].strip()
+        if not geo:
+            continue
+        key = keyfn(geo)
+        if key in out:
+            continue
+        n += 1
+        cls = r[CSV262_CLASS].strip(); agu, agm = _f(r[CSV262_AGUSE]), _f(r[CSV262_AGMKT])
+        out[key] = _rec(cls, _f(r[CSV262_MKT]), _f(r[CSV262_LAND]), _f(r[CSV262_ASSESSED]), agu, None,
+                        ag_flag=agu > 0 and cls.startswith("D1"), agm=agm if agu > 0 and agm > 0 else None)
+    m = re.search(r"(20[12]\d)", os.path.basename(path)) or (re.search(r"^(20[12]\d)", raw[0][2]) if raw else None)
+    asof = date.fromtimestamp(os.path.getmtime(path)).isoformat()
+    meta = {"district": "the district's property CSV (262 fields)", "source": os.path.basename(path), "roll_year": (m.group(1) if m else None),
+            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "exemptions_table": False}
+    return out, meta
+
+
 def sniff(zip_path: str) -> str:
     """Which PACS flavour a zip holds."""
     with zipfile.ZipFile(zip_path) as z:
@@ -943,8 +1072,9 @@ def sniff(zip_path: str) -> str:
 
 
 READERS = {"hcad": read_hcad, "dcad": read_dcad, "wcad": read_wcad, "pacs": read_pacs, "pacs_fixed": read_pacs_fixed, "tad": read_tad,
-           "webprop": read_webprop, "pde": read_pde, "dbf": read_dbf, "xlsx": read_xlsx, "orion": read_orion}
-KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion")   # readers that take the county's keys
+           "webprop": read_webprop, "pde": read_pde, "dbf": read_dbf, "xlsx": read_xlsx, "orion": read_orion,
+           "pacs_report": read_pacs_report, "pacs_csv": read_pacs_csv}
+KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion", "pacs_report", "pacs_csv")   # readers that take the county's keys
 
 
 def fetch_district(district: str, dest_dir: str, year: int) -> str:

@@ -3892,7 +3892,7 @@ check("new account on the roll" in _sl.roll_clause({"parcel.roll_prev": "2024-02
       and _sl.roll_clause({}) is None,
       "a new account, a quiet neighbourhood and an unstamped parcel each read right")
 _ic3 = __import__("intake_chain")
-check("roll" in _ic3.PASSES and _ic3.ORDER[-1] == "roll", "the roll pass is in the chain, last — it downloads a county per run")
+check("roll" in _ic3.PASSES and _ic3.ORDER[-2:] == ["roll", "taxroll"], "the roll pass is in the chain, second to last — it downloads a county per run; the tax roll reads after it")
 # Panola's 2024 file pairs a different owner with almost every co-located
 # parcel: its attributes do not sit on its geometries. A county matched
 # mostly by place whose owners disagree more often than not is incomparable
@@ -4254,6 +4254,110 @@ _con.execute("""create table parcels as select * from (values
     t(id, "ownership.tenure_min_years", "ownership.tenure_max_years", "parcel.roll_owner_changed", "parcel.roll_new", "ownership.tenure_years")""")
 _ids = sorted(r[0] for r in _con.execute(f"select id from parcels where {_cr.tenure_sql(7.5)}").fetchall())
 check(_ids == [1, 3, 4], "passes: unchanged on the only roll compared (2024), unchanged since 2019, unbracketed and quiet on the 2024 roll; fails: changed inside the window, new since 2019, changed between 2019 and 2022")
+
+
+# ---- taxroll: the districts' roll exports into one vocabulary; the pass, the row, the funnel, the readiness read
+_ti = __import__("taxroll_import"); _tb = __import__("taxroll_bulk")
+_td = _tf.mkdtemp()
+# Harris: tab files inside two zips, codes space-separated on one row per account, X-class accounts totally exempt
+with _zf.ZipFile(os.path.join(_td, "Real_acct_owner.zip"), "w") as _z:
+    _z.writestr("real_acct.txt", "acct\tyr\tstate_class\tland_val\tag_val\tassessed_val\ttot_mkt_val\n"
+                "0010010000013            \t2025\tX1\t1000000\t0\t1000000\t1000000\n"
+                "0010020000001            \t2025\tA1\t200000\t0\t300000\t300000\n"
+                "0010030000009            \t2025\tD1\t900000\t12000\t112000\t1000000\n")
+with _zf.ZipFile(os.path.join(_td, "Real_jur_exempt.zip"), "w") as _z:
+    _z.writestr("jur_exempt_cd.txt", "acct\texempt_cat\n0010010000013\tTOT\n0010020000001\tRES V14 VTX\n0010030000009\t \n")
+_h, _hm = _ti.read_hcad(_td)
+check(_h["0010010000013"]["tot"] and _h["0010010000013"]["ex"] == ["TOT"] and _h["0010020000001"]["ex"] == ["DV", "DVT", "HS"]
+      and _h["0010030000009"]["sa"] == "open-space" and _h["0010030000009"]["agu"] == 12000 and _h["0010030000009"]["agm"] == 900000
+      and _h["0010020000001"]["sa"] == "none" and _hm["accounts"] == 3 and _hm["roll_year"] == "2025",
+      "Harris: codes read into the vocabulary, an X-class account is totally exempt, ag value makes open-space with the market value bounded by the land value")
+# Dallas: CSVs in one zip; the child-care placeholder with nothing applied is not an exemption; ag market from the flagged land segments
+with _zf.ZipFile(os.path.join(_td, "dcad.zip"), "w") as _z:
+    _z.writestr("ACCOUNT_APPRL_YEAR.CSV", '"ACCOUNT_NUM","APPRAISAL_YR","IMPR_VAL","LAND_VAL","LAND_AG_EXEMPT","AG_USE_VAL","TOT_VAL","DIVISION_CD","SPTD_CODE"\n'
+                '"26422000020080000","2025","0","500000","0","4000","500000","RES","D1"\n"26264200050100000","2025","300000","100000","0","0","400000","RES","A11"\n'
+                '"99000000000000000","2025","0","0","0","0","5000","BPP","L1"\n')
+    _z.writestr("ACCT_EXEMPT_VALUE.CSV", '"ACCOUNT_NUM","APPRAISAL_YR","SORTORDER","EXEMPTION_CD","EXEMPTION","CITY_APPLD_VAL","CNTY_APPLD_VAL","ISD_APPLD_VAL","HOSPITAL_APPLD_VAL","COLLEGE_APPLD_VAL","SPCL_APPLIED_VAL"\n'
+                '"26264200050100000","2025","0","18","CHILD CARE FACILITY","0","0","0","0","0","0"\n"26264200050100000","2025","0","1","HOMESTEAD EXEMPTION","0","0","100000","0","0","0"\n'
+                '"26264200050100000","2025","0","2","OVER 65 EXEMPTION","0","0","10000","0","0","0"\n"26422000020080000","2025","0","7","AG EXEMPTION","0","0","0","0","0","0"\n')
+    _z.writestr("TOTAL_EXEMPTION.CSV", '"ACCOUNT_NUM","APPRAISAL_YR","TE_REASON"\n')
+    _z.writestr("LAND.CSV", '"ACCOUNT_NUM","APPRAISAL_YR","SECTION_NUM","SPTD_CD","VAL_AMT","AG_USE_IND","ACCT_AG_VAL_AMT"\n'
+                '"26422000020080000","2025","1","D1","450000","Y","4000"\n"26422000020080000","2025","2","A11","50000","N","0"\n')
+_d, _dm = _ti.read_dcad(os.path.join(_td, "dcad.zip"))
+check(set(_d) == {"26422000020080000", "26264200050100000"} and _d["26264200050100000"]["ex"] == ["HS", "OV65"] and _d["26264200050100000"]["sa"] == "none"
+      and _d["26422000020080000"]["sa"] == "open-space" and _d["26422000020080000"]["agm"] == 450000 and _d["26422000020080000"]["agu"] == 4000 and "AG" in _d["26422000020080000"]["ex"],
+      "Dallas: personal property left out, the placeholder code with nothing applied ignored, the ag market value summed from the flagged land segments")
+# Williamson: three CSVs keyed by PropertyID, the parcel key is the QuickRefID; only active exemptions count
+with open(os.path.join(_td, "wcad_property.csv"), "w", encoding="utf-8") as _fh:
+    _fh.write("RecordType,PropertyID,QuickRefID,CurrMarketValue,CurrAssessedValue,CurrLandValue,CurrImprovmentValue,CurrAgValue\n"
+              "1,64176,R005453,2163602,680224,1542859,620743,43813\n1,64180,R005457,300000,300000,100000,200000,0\n1,64181,R005458,500000,500000,500000,0,0\n")
+with open(os.path.join(_td, "wcad_land.csv"), "w", encoding="utf-8") as _fh:
+    _fh.write("RecordType,PropertyID,QuickRefID,StateCode,Acres,AgFlag\n3,64176,R005453,D3,98.47,Y\n3,64180,R005457,A1,,\n3,64181,R005458,X,10,\n")
+with open(os.path.join(_td, "wcad_exemptions.csv"), "w", encoding="utf-8") as _fh:
+    _fh.write("PropertyID,AdHocTaxYear,ExemptionStatusCode,ExemptionTypeDescription,DataDate\n64176,2026,A,Agriculture Use,07/30/2026 05:23:16 PM\n"
+              "64180,2026,A,Homestead,07/30/2026 05:23:16 PM\n64180,2026,R,Disabled Veteran,07/30/2026 05:23:16 PM\n64181,2026,A,Exempt Property,07/30/2026 05:23:16 PM\n")
+_w, _wm = _ti.read_wcad(_td)
+check(_w["R005453"]["sa"] == "open-space" and _w["R005453"]["agu"] == 43813 and _w["R005453"]["agm"] == 1527191 and _w["R005453"]["cls"] == "D3"
+      and _w["R005457"]["ex"] == ["HS"] and _w["R005458"]["tot"] and _wm["as_of"] == "2026-07-30",
+      "Williamson: keyed by QuickRefID, the ag market value is market less assessed plus productivity, a removed exemption does not count, an exempt property is total")
+_out = _ti.write("Fakeco", _w, _wm, _td)
+_body = json.load(open(_out, encoding="utf-8"))
+check(_body["_meta"]["open_space"] == 1 and _body["_meta"]["total_exempt"] == 1 and _body["_meta"]["homestead"] == 1 and "owner names" in _body["_meta"]["licence"]
+      and not any(k for k in _body if k != "_meta" and any(w in json.dumps(_body[k]) for w in ("WADDEL", "OWNER"))),
+      "the tax-roll file counts what it holds and names its licence; no owner name travels")
+# the pass: stamps from the record at the parcel's rate; no export → left alone and said
+_stamps = _tb.stamps_for({}, _w["R005453"], 2.0, "WCAD roll, file of 2026-07-30")
+check(_stamps["parcel.special_appraisal"] == "open-space" and _stamps["parcel.exemptions"] == "AG" and _stamps["parcel.homestead"] is False
+      and _stamps["parcel.tax_savings_est"] == round((1527191 - 43813) * 0.02) and _stamps["parcel.rollback_est"] == round((1527191 - 43813) * 0.02 * 3.3)
+      and abs(_tb.ROLLBACK_FACTOR - 3.3) < 1e-9,
+      "the saving is the value difference at the rate, the rollback three years of it with 5%, 10% and 15% interest (Tax Code 23.55)")
+_s2 = _tb.stamps_for({}, _w["R005457"], None, "x")
+check(_s2["parcel.exemptions"] == "HS" and _s2["parcel.homestead"] is True and _s2["parcel.special_appraisal"] == "none" and "parcel.rollback_est" not in _s2,
+      "a homestead with no special appraisal: no rollback field, the homestead flag set")
+check(_tb.run("Nowhere", cad_dir=_td)["status"] == "no_export", "a county without a district export is left as it is and the pass says so")
+with open(os.path.join(_td, "Fakeco.json"), "w", encoding="utf-8") as _fh:
+    json.dump({"R005453": {"parcel.in_city": "NONE", "parcel.school_district": "X ISD"}, "R005457": {}, "R999999": {}}, _fh)
+_orig_rate = _tb.rate_for; _tb.rate_for = lambda county, city, isd: 2.5
+try:
+    _sum = _tb.run("Fakeco", cad_dir=_td)
+finally:
+    _tb.rate_for = _orig_rate
+_after = json.load(open(os.path.join(_td, "Fakeco.json"), encoding="utf-8"))
+check(_sum["status"] == "ok" and _sum["stamped"] == 2 and _sum["unmatched"] == 1 and _sum["open_space"] == 1 and _sum["homestead"] == 1
+      and _after["R005453"]["parcel.rollback_est"] == round((1527191 - 43813) * 0.025 * 3.3) and "parcel.exemptions" not in _after["R999999"]
+      and _after["R005457"]["parcel.taxroll_asof"].startswith("WCAD roll"),
+      "the pass stamps every parcel the export holds at the parcel's own rate and leaves the one it does not hold alone")
+# the tax row
+_row = _sl.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "AG", "parcel.special_appraisal": "open-space", "parcel.ag_use_value": 43813.0, "parcel.ag_market_value": 1527191.0,
+                     "parcel.tax_savings_est": 29668, "parcel.rollback_est": 97904, "parcel.taxroll_asof": "WCAD roll, file of 2026-07-30"})
+check("no exemptions on the account" in _row and "taxed on $43,813 productivity value against $1,527,191 market" in _row and "≈ $29,668/yr saved" in _row
+      and "about $97,904 in rollback taxes" in _row and "Tax Code 23.55" in _row and "(WCAD roll, file of 2026-07-30)" in _row,
+      "the tax row says the open-space appraisal, what it saves and what a change of use owes, and names the roll")
+check("totally exempt" in _sl.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "TOT", "parcel.tax_exempt": True, "parcel.special_appraisal": "none"})
+      and "residence homestead, over-65" in _sl.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "HS,OV65", "parcel.special_appraisal": "none"})
+      and "no rollback" in _sl.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "", "parcel.special_appraisal": "none"})
+      and _sl.tax_line({"parcel.county": "Nowhere"}) is None and all(f in _sl.SITE_FIELDS for f in _tb.FIELDS),
+      "a total exemption, named exemptions and a measured none each read right; an unstamped parcel says nothing; the fields travel with the site document")
+# the funnel
+_pa = _cr.parse("land 50+ acres ag exempt"); _pn = _cr.parse("industrial site no ag exemption not a homestead"); _pr = _cr.parse("no rollback 20 acres")
+check(_pa["special_appraisal"] == "open-space" and _pn["special_appraisal"] == "none" and _pn["homestead"] is False and _pr["special_appraisal"] == "none"
+      and _cr.parse("homestead")["homestead"] is True and _cr.parse("40 acres")["special_appraisal"] is None
+      and '"parcel.special_appraisal" = \'open-space\'' in _cr.where_sql(_pa) and 'coalesce("parcel.special_appraisal", \'none\') = \'none\'' in _cr.where_sql(_pn)
+      and 'coalesce("parcel.homestead", false) = false' in _cr.where_sql(_pn) and any("unstamped parcels pass" in u for u in _pn["understood"]),
+      "ag exempt, no ag exemption / no rollback and (not a) homestead are read, screened, and say where the roll is on hand")
+# the readiness read
+_rc = _rd.readiness(dict(_rd.DEMO, **{"parcel.exemptions": "AG", "parcel.special_appraisal": "open-space", "parcel.ag_use_value": 43813.0, "parcel.ag_market_value": 1527191.0,
+                                        "parcel.rollback_est": 97904, "parcel.taxroll_asof": "WCAD roll"}), "industrial")["detail"]["commercial"]
+check(any("under open-space (1-d-1) appraisal" in f for f in _rc["facts"]) and any("about $97,904 in rollback taxes" in e for e in _rc["estimates"]),
+      "the commercial read states the open-space appraisal as a fact and the rollback as an estimate")
+_rh = _rd.readiness(dict(_rd.DEMO, **{"parcel.exemptions": "HS", "parcel.homestead": True, "parcel.special_appraisal": "none", "parcel.taxroll_asof": "DCAD roll 2025"}), "industrial")["detail"]["commercial"]
+_rx = _rd.readiness(dict(_rd.DEMO, **{"parcel.exemptions": "TOT", "parcel.tax_exempt": True, "parcel.special_appraisal": "none"}), "industrial")["detail"]["commercial"]
+_r0 = _rd.readiness(dict(_rd.DEMO), "industrial")["detail"]["commercial"]
+check(any("homestead exemption is on the account" in f for f in _rh["facts"]) and any("occupied home" in p for p in _rh["penalties"]) and _rh["score"] < _r0["score"]
+      and any("totally exempt" in f for f in _rx["facts"]) and any("exempt entity" in c for c in _rx["confirm"]),
+      "a homestead is a fact and a small penalty; a total exemption is a fact and a confirmation about the owner's power to sell")
+_ic4 = __import__("intake_chain")
+check("taxroll" in _ic4.PASSES and _ic4.ORDER[-1] == "taxroll" and _ic4.ORDER[-2] == "roll", "the taxroll pass is in the chain, after the roll")
 
 
 if _fails:

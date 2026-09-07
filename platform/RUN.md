@@ -160,6 +160,8 @@ platform/bulk/terrain10.sh --priority 20 --from 81      # ten-metre terrain over
 #   gzipping each county behind it and exiting non-zero if any county was not stamped; a file of county names works too.
 #   Sixty counties were read at 10 m on 2026-09-03; docs/terrain-resolution.md compares the two runs.
 python3 platform/etl/market_import.py listings.csv --county Llano --source "Broker export" --licence "licensed:x"  # the price card's feed
+python3 platform/etl/taxroll_import.py --district hcad --county Harris --fetch      # the district's own roll export → cad_local/Harris.taxroll.json (hcad, dcad, wcad adapters)
+python3 platform/bulk/taxroll_bulk.py --county Harris                               # exemptions, the open-space (1-d-1) appraisal, its saving and the rollback estimate on every parcel
 python3 platform/etl/site_memo.py --county Llano --from-leads industrial --top 10   # one buy memo per lead, contacts/memos/
 python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.json --answers answers.csv   # the broker's buckets vs the key
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures

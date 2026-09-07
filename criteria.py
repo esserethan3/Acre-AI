@@ -99,7 +99,8 @@ def parse(text: str) -> dict:
          "interstate_max_mi": None, "highway_max_mi": None, "exit_max_mi": None, "rail_max_mi": None, "airport_max_mi": None,
          "slope_max_pct": None, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
          "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
-         "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None, "understood": [], "ignored": []}
+         "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None,
+         "special_appraisal": None, "homestead": None, "understood": [], "ignored": []}
     # the use
     for key, words in (("data_center", ("data center", "datacenter", "data-center", "hyperscale")), ("industrial", ("industrial", "manufacturing", "plant", "warehouse", "distribution", "logistics", "factory")),
                        ("residential", ("residential", "master-planned", "master planned", "subdivision", "homes", "housing", "community")), ("land", ("investment", "land bank", "hold", "appreciation"))):
@@ -183,6 +184,14 @@ def parse(text: str) -> dict:
                                                                           if p["min_tenure_years"] > TENURE_MAX else " (the same owner on the StratMap rolls that far back)"))
     if re.search(r"no recent (?:buyers|sales|purchases)|not recently sold|exclude recent", t):
         p["exclude_recent_buyers"] = True; p["understood"].append("no recent buyers (the roll's fact)")
+    if re.search(r"(?:no|not|without|non-?)\s*(?:an? )?(?:ag(?:ricultural)?[ -](?:exempt(?:ion)?|valuation|appraisal|use)|open[ -]space|1-d-1|rollback)", t):
+        p["special_appraisal"] = "none"; p["understood"].append("no open-space (1-d-1) appraisal, so no rollback tax on a change of use (the district's roll where its export is on hand; unstamped parcels pass)")
+    elif re.search(r"ag(?:ricultural)?[ -](?:exempt(?:ion)?|valuation|appraisal|use)|open[ -]space appraisal|1-d-1|productivity (?:value|appraisal)", t):
+        p["special_appraisal"] = "open-space"; p["understood"].append("under open-space (1-d-1) appraisal — the \"ag exemption\" (the district's roll where its export is on hand)")
+    if re.search(r"(?:no|not|without|non-?)\s*(?:an? )?homestead", t):
+        p["homestead"] = False; p["understood"].append("no residence homestead on the account (the district's roll where its export is on hand; unstamped parcels pass)")
+    elif re.search(r"homestead", t):
+        p["homestead"] = True; p["understood"].append("a residence homestead on the account (the district's roll where its export is on hand)")
     m = re.search(r"(?:under|<|less than|max(?:imum)?)\s*\$?" + _NUM + r"\s*(?:k|,000)?\s*(?:/|per)\s*(?:acre|ac\b)", t)
     if m:
         v = _n(m.group(1)); v = v * 1000 if "k" in m.group(0) else v
@@ -273,6 +282,14 @@ def where_sql(p: dict) -> str:
         w.append(tenure_sql(min(p["min_tenure_years"], TENURE_MAX)))
     if p.get("exclude_recent_buyers"):
         w.append('coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false')
+    if p.get("special_appraisal") == "open-space":
+        w.append('"parcel.special_appraisal" = \'open-space\'')
+    elif p.get("special_appraisal") == "none":
+        w.append('coalesce("parcel.special_appraisal", \'none\') = \'none\'')
+    if p.get("homestead") is True:
+        w.append('coalesce("parcel.homestead", false) = true')
+    elif p.get("homestead") is False:
+        w.append('coalesce("parcel.homestead", false) = false')
     if p.get("max_price_per_acre"):
         w.append(f'("parcel.land_value" is null or "parcel.land_value" / nullif("parcel.gross_acres", 0) <= {p["max_price_per_acre"]})')
     if p.get("counties"):

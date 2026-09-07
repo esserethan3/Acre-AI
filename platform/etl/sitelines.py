@@ -278,8 +278,9 @@ def tax_line(r: dict) -> str | None:
     districts are not counted and the sentence says so; the dollar figure is
     on the assessed land value, which is not the taxable value of a project."""
     t = landtax.rates_for(r.get("parcel.county"), r.get("parcel.in_city"), r.get("parcel.school_district"))
+    roll = exemption_clause(r)
     if not t:
-        return None
+        return roll or None
     bits = [f"{t['total']:.2f}% — " + " + ".join(t["units"]) + f" ({t['year']}, per $100)"]
     lv = _num(r.get("parcel.land_value"))
     if lv:
@@ -287,7 +288,49 @@ def tax_line(r: dict) -> str | None:
     tail = f" — {t['not_counted']} not counted"
     if t["missing"]:
         tail += f"; {', '.join(t['missing'])} rate not matched"
-    return " · ".join(bits) + tail
+    return " · ".join(bits) + tail + (f" · {roll}" if roll else "")
+
+
+EXEMPTION_WORDS = {"HS": "residence homestead", "OV65": "over-65", "DP": "disabled person", "DV": "disabled veteran (partial)",
+                   "DVT": "disabled veteran (total)", "SS": "surviving spouse", "TOT": "total exemption", "ABT": "tax abatement",
+                   "FP": "freeport", "PC": "pollution control", "SOL": "solar", "HIS": "historic site", "CHAR": "charitable / low-income housing",
+                   "CBL": "circuit-breaker limitation", "BI": "builders' inventory", "AG": "open-space appraisal", "WSA": "waiver of special appraisal",
+                   "TIF": "tax increment financing", "OTH": "other"}
+
+
+def exemption_clause(r: dict) -> str | None:
+    """taxroll_bulk's stamps: the exemptions on the account and the open-space
+    (1-d-1) appraisal with what it saves and what a change of use owes —
+    from the appraisal district's own roll, so the sentence names it."""
+    ex = r.get("parcel.exemptions")
+    if ex is None:
+        return None
+    codes = [c for c in str(ex).split(",") if c]
+    named = [EXEMPTION_WORDS.get(c, c) for c in codes if c != "AG"]
+    bits = []
+    if r.get("parcel.tax_exempt"):
+        bits.append("totally exempt from property tax on the roll — a public, charitable or religious owner, or under the minimum taxable value; a sale ends the exemption")
+    elif named:
+        bits.append("exemptions on the account: " + ", ".join(named))
+    else:
+        bits.append("no exemptions on the account")
+    if r.get("parcel.special_appraisal") == "open-space":
+        agu, agm = _num(r.get("parcel.ag_use_value")), _num(r.get("parcel.ag_market_value"))
+        s = "open-space (1-d-1) appraisal"
+        if agu is not None and agm is not None:
+            s += f": taxed on ${agu:,.0f} productivity value against ${agm:,.0f} market"
+        sav, rb = _num(r.get("parcel.tax_savings_est")), _num(r.get("parcel.rollback_est"))
+        if sav is not None:
+            s += f" — ≈ ${sav:,.0f}/yr saved"
+        if rb is not None:
+            s += f"; a change of use owes about ${rb:,.0f} in rollback taxes (three years' difference plus 5% a year, Tax Code 23.55 — an estimate at today's rate)"
+        else:
+            s += " — a change of use owes three years' rollback taxes plus interest (Tax Code 23.55)"
+        bits.append(s)
+    elif r.get("parcel.special_appraisal") == "none" and not r.get("parcel.tax_exempt"):
+        bits.append("no special appraisal — no rollback on a change of use")
+    asof = r.get("parcel.taxroll_asof")
+    return " · ".join(bits) + (f" ({asof})" if asof else "")
 
 
 def city_line(r: dict) -> str | None:
@@ -853,6 +896,8 @@ TEA_YEAR = "2024-25"
 # render the same lines from the vet file without re-reading cad_local.
 SITE_FIELDS = (
     "parcel.county",                      # injected by the callers that know it; the tax line keys on it
+    "parcel.exemptions", "parcel.homestead", "parcel.tax_exempt", "parcel.special_appraisal", "parcel.ag_use_value",
+    "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof",
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.interchange_m", "parcel.interchange",

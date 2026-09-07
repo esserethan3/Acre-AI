@@ -18,6 +18,7 @@ list, the next actions, the markdown twin of the memo, and the exports
 (CSV, GeoJSON, KML, Excel) of any row set.
 """
 from __future__ import annotations
+import math
 import csv, io, json, time
 import html as _html
 
@@ -86,7 +87,7 @@ def analysis(site: dict) -> list[str]:
     paras.append(f"{lead} Site readiness is {r:.0f}/100 on {site['coverage']:.0%} measured inputs. " + " ".join(why) if r is not None else lead)
     p = s["power"]
     if p["score"] is not None:
-        line = f"Power scores {p['score']:.0f}/100. " + " ".join(p["facts"][:3])
+        line = f"Power scores {p['score']:.0f}/100. " + _clauses(p["facts"][:3])
         if p["estimates"]:
             line += " Acre's reading: " + "; ".join(p["estimates"][:2]) + "."
         if p["confirm"]:
@@ -94,7 +95,7 @@ def analysis(site: dict) -> list[str]:
         paras.append(line)
     w = s["water"]
     if w["score"] is not None:
-        line = f"Water scores {w['score']:.0f}/100 against {t.get('water_afy', 0):,.0f} acre-feet a year. " + " ".join(w["facts"][:3])
+        line = f"Water scores {w['score']:.0f}/100 against {t.get('water_afy', 0):,.0f} acre-feet a year. " + _clauses(w["facts"][:3])
         if w["estimates"]:
             line += " Acre's reading: " + "; ".join(w["estimates"][:2]) + "."
         if w["confirm"]:
@@ -102,26 +103,48 @@ def analysis(site: dict) -> list[str]:
         paras.append(line)
     d = s["development"]
     if d["score"] is not None:
-        line = f"Development scores {d['score']:.0f}/100. " + " ".join(d["facts"][:3])
+        line = f"Development scores {d['score']:.0f}/100. " + _clauses(d["facts"][:3])
         if d["penalties"]:
             line += " Against it: " + "; ".join(d["penalties"][:3]) + "."
         paras.append(line)
     tr = s["transportation"]
     if tr["score"] is not None:
-        paras.append(f"Transportation scores {tr['score']:.0f}/100. " + " ".join(tr["facts"][:3]))
+        paras.append(f"Transportation scores {tr['score']:.0f}/100. " + _clauses(tr["facts"][:3]))
     c = s["commercial"]
     if c["score"] is not None:
-        line = f"Commercially, " + " ".join(c["facts"][:3])
+        line = f"Commercially, " + _clauses(c["facts"][:3])
         if o.get("owner_is_entity") is not None:
             line += (" The owner of record is an entity" if o.get("owner_is_entity") else " The owner of record is an individual or family")
-            if o.get("tenure_years") is not None:
-                line += f" holding for {o['tenure_years']:.0f} years"
+            line += _tenure_clause(o)
             line += (", with an out-of-state mailing address." if o.get("owner_out_of_state") else ".")
         paras.append(line)
     sp = site.get("success_probability") or {}
     if sp.get("value") is not None:
         paras.append(f"Acre's success probability for sites like this is {sp['value']:.0%}, from {sp.get('note')}.")
     return paras
+
+
+def _clauses(facts: list) -> str:
+    """The engine's facts are clauses without a full stop; joined with
+    semicolons and closed with one they read as a sentence, not a run-on."""
+    facts = [str(f).strip().rstrip(".;") for f in facts if f]
+    return ("; ".join(facts) + ".") if facts else ""
+
+
+def _tenure_clause(o: dict) -> str:
+    """Tenure as the roll history measured it (the bracket from the StratMap
+    vintages) before the 2024 roll's own years, which can say 1 where the
+    bracket says 8 or more."""
+    def yrs(n: float) -> str:
+        return f"{n:.0f} year" + ("" if round(n) == 1 else "s")
+    tmin, tmax, ten = o.get("tenure_min_years"), o.get("tenure_max_years"), o.get("tenure_years")
+    if tmin is not None:
+        return f" holding for at least {yrs(math.floor(tmin))}"       # a floor of 7.5 is "at least 7", never 8
+    if tmax is not None:
+        return f" holding for under {yrs(math.ceil(tmax))}"           # a ceiling of 2.5 is "under 3"
+    if ten is not None:
+        return f" holding for {yrs(ten)} (the roll's own flag)"
+    return ""
 
 
 def problems(site: dict) -> list[str]:

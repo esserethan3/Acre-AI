@@ -63,6 +63,14 @@ def main() -> None:
     import app as A
     note = A.bootstrap()
     check(note and note["admin"] == A.DEMO_EMAIL, "first run bootstraps a demo workspace with an admin and an analyst")
+    _m = A.memo_mod
+    check(_m._clauses(["held at least 8 years — owner unchanged (StratMap rolls 2019,2023)", "owner's mailing address is out of state (roll)", ""]) ==
+          "held at least 8 years — owner unchanged (StratMap rolls 2019,2023); owner's mailing address is out of state (roll).",
+          "the memo joins the engine's facts as clauses with a full stop, not run together")
+    check(_m._tenure_clause({"tenure_min_years": 7.5, "tenure_years": 1.0}) == " holding for at least 7 years"
+          and _m._tenure_clause({"tenure_max_years": 2.5}) == " holding for under 3 years"
+          and _m._tenure_clause({"tenure_years": 1.0}) == " holding for 1 year (the roll's own flag)" and _m._tenure_clause({}) == "",
+          "the memo's tenure sentence reads the measured bracket before the roll's own years — no 'held at least 8' beside 'holding for 1 years'")
     c = TestClient(A.app)
     check(c.get("/api/me").status_code == 401, "no session: /api/me is 401")
     check(c.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "wrong"}).status_code == 401, "a wrong password is refused")

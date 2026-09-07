@@ -396,7 +396,8 @@ def export_rows(rows: list, fmt: str) -> tuple[bytes, str, str]:
         import openpyxl
         from openpyxl.utils import get_column_letter
         wb = openpyxl.Workbook(); sh = wb.active
-        assert sh is not None
+        if sh is None:                                   # openpyxl always makes one; an assert would vanish under -O
+            sh = wb.create_sheet()
         sh.title = "Sites"
         sh.append(cols)
         for d in flat:

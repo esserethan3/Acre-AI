@@ -240,10 +240,40 @@ def target_of(p: dict) -> dict:
     return t
 
 
+NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_min_kv", "substation_max_mi", "flood_max_pct",
+                 "interstate_max_mi", "highway_max_mi", "rail_max_mi", "airport_max_mi", "fiber_max_mi", "exit_max_mi",
+                 "slope_max_pct", "min_tenure_years", "max_price_per_acre")
+
+
+def _numeric_profile(p: dict) -> dict:
+    """The profile's numbers as floats, and nothing else, before they are
+    written into SQL. parse() only ever produces numbers, but where_sql is
+    the one place the index is queried with text from outside, so a profile
+    handed in by any other caller is checked here rather than trusted."""
+    out = dict(p)
+    for k in NUMERIC_TERMS:
+        if out.get(k) is not None:
+            try:
+                out[k] = float(out[k])
+            except (TypeError, ValueError):
+                raise ValueError(f"profile term {k} must be a number, not {out[k]!r}") from None
+    for k, n in (("bbox", 4), ("circle", 3)):
+        if out.get(k):
+            vals = list(out[k])
+            if len(vals) != n:
+                raise ValueError(f"profile term {k} needs {n} numbers")
+            out[k] = tuple(float(v) for v in vals)
+    for k in ("counties",):
+        if out.get(k):
+            out[k] = [str(c) for c in out[k]]
+    return out
+
+
 def where_sql(p: dict) -> str:
     """The hard requirements as SQL over the index; NULL is 'unmeasured' and
     is excluded by a distance cap (a cap must be met, not unknown) but kept by
     a flood cap (no flood layer reads as 0)."""
+    p = _numeric_profile(p)
     w = ['"location.lon" is not null']
     if p.get("acres_min"):
         w.append(f'"parcel.gross_acres" >= {p["acres_min"]}')

@@ -539,6 +539,22 @@ def commercial_readiness(rec: dict, target: dict) -> dict:
         pa = lv / ac
         c["facts"].append(f"assessed land value ${lv:,.0f} — ${pa:,.0f}/acre (appraisal roll; not a price)")
         c["estimates"].append("Texas discloses no sale price: the assessed figure is the floor a seller will not go under, not a comparable")
+    if rec.get("parcel.exemptions") is not None:
+        asof = rec.get("parcel.taxroll_asof") or "the district's roll"
+        if rec.get("parcel.tax_exempt"):
+            c["facts"].append(f"totally exempt from property tax — a public, charitable or religious owner, or under the minimum taxable value ({asof})")
+            c["confirm"].append("the owner is an exempt entity: whether it can sell, and by what process (a governing-body vote, a surplus-property procedure) — the owner")
+        if rec.get("parcel.special_appraisal") == "open-space":
+            agu, agm, rb = _num(rec.get("parcel.ag_use_value")), _num(rec.get("parcel.ag_market_value")), _num(rec.get("parcel.rollback_est"))
+            c["facts"].append("under open-space (1-d-1) appraisal" + (f": taxed on ${agu:,.0f} productivity value against ${agm:,.0f} market" if agu is not None and agm is not None else "") + f" ({asof})")
+            if rb is not None:
+                c["estimates"].append(f"a change of use owes about ${rb:,.0f} in rollback taxes — three years' difference plus 5% a year interest (Tax Code 23.55), at today's values and rate; the district bills the actual three years")
+            else:
+                c["estimates"].append("a change of use owes three years' rollback taxes plus interest (Tax Code 23.55) — the district's figure once the values are known")
+        if rec.get("parcel.homestead"):
+            s -= 5.0
+            c["facts"].append(f"a residence homestead exemption is on the account — the owner lives here ({asof})")
+            c["penalties"].append("an occupied home sells as a home more often than as land")
     gs, pk = _num(rec.get("parcel.growth_score")), _num(rec.get("parcel.county_permits_per_1k"))
     if gs is not None:
         measured += 1

@@ -107,9 +107,10 @@ PASSES = {
     "services": ["services_bulk.py", "--county"],
     "drivetime": ["drivetime_bulk.py", "--county"],
     "roll": ["roll_diff.py", "--county"],
+    "taxroll": ["taxroll_bulk.py", "--county"],
 }
 ORDER = ["highway", "roads", "traffic", "city", "fiber", "designations", "wetlands", "landcover", "slope", "fuels", "zoning", "schools", "projects", "growth", "activity", "facilities", "services", "drivetime",
-         "environment", "wells", "grid", "energy", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "roll"]
+         "environment", "wells", "grid", "energy", "soil", "geology", "pipelines", "streams", "flood", "floodzones", "roll", "taxroll"]
 # A pass that gives up prints "<County>: <reason>" from its SystemExit handler
 # and exits 0, so the reasons are matched as well as the FAILED tag — a
 # county with no SSURGO survey named for it was being recorded as ok.

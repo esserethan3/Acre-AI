@@ -55,10 +55,12 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.lots_1mi", "
                  "parcel.env_sites_1km", "parcel.wetlands_500m", "parcel.area_supply_well_count", "parcel.area_well_median_depth_ft",
                  "parcel.nfip_claims", "parcel.nfip_paid", "parcel.disasters_since_2015", "parcel.wind_turbines_5km", "parcel.fiber_providers",
                  "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.city_pop", "parcel.town_pop", "ownership.tenure_years",
+                 "parcel.tax_savings_est", "parcel.rollback_est",
                  "location.lon", "location.lat"}
 BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parcel.roll_new", "parcel.roll_owner_changed",
               "parcel.flood_zones_checked", "parcel.existing_well", "parcel.airport_customs", "parcel.orphan_well_near",
-              "parcel.wells_on_site", "parcel.fiber_business", "parcel.lcra_wqz", "parcel.built_cover", "parcel.recent_buyer"}
+              "parcel.wells_on_site", "parcel.fiber_business", "parcel.lcra_wqz", "parcel.built_cover", "parcel.recent_buyer",
+              "parcel.homestead", "parcel.tax_exempt"}
 KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years",
             "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
 

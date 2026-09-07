@@ -38,7 +38,14 @@ years" is a measured floor:
     ownership.tenure_basis       "unchanged since 2019-03" / "changed between
                                  2019-03 and 2022-07" / "new account since 2022-07"
     ownership.tenure_checked     the vintages compared, "2019,2022"
-The roll_* stamps from the 2024 comparison are not touched.
+A vintage is compared only when it holds at least a fifth of today's
+parcels, by id or by centroid and acreage, and names an owner on at least
+half of its own (Hood's and Roberts's files name none; Denton's 2022 file
+carries no id on any row and matches by place alone). Where a vintage
+matched by place and not by id, a parcel it does not hold gets no bracket
+rather than "new account" — a redrawn boundary looks the same. A county no
+vintage compares with has any earlier bracket taken off and the ledger says
+why. The roll_* stamps from the 2024 comparison are not touched.
 
 A county summary (parcels in each roll, new, gone, owner changes) goes to
 cad_local/.roll_diff.json. The owner names themselves are compared and
@@ -158,7 +165,7 @@ def older_roll(county: str, vintage: int, keep: bool = False) -> tuple[dict, str
         if not fetch(res["resource"], zp, expect=res.get("filesize")):
             raise SystemExit(f"{county}: the {vintage} file would not download")
         try:
-            convert(county, zp, dest)
+            convert(county, zp, dest, keep_unkeyed=True)
         except Exception as e:                                  # noqa: BLE001 — a corrupt shapefile at the source
             # Harris's 2024 file is truncated inside the zip (a record the
             # reader cannot unpack); the vintage before it reads, and a diff
@@ -183,6 +190,14 @@ def older_roll(county: str, vintage: int, keep: bool = False) -> tuple[dict, str
     finally:
         if not keep and os.path.exists(dest):
             os.remove(dest)
+    if not old:
+        # A vintage that converts to nothing is no vintage: compared as one it
+        # reads as every parcel being new, which is what nine counties carried
+        # for a day (Denton, Harris, Williamson, Castro, Crosby, Hood, Motley,
+        # Roberts, Tyler) before the converter learned their id fields.
+        if os.path.exists(dest):
+            os.remove(dest)
+        raise SystemExit(f"{county}: the {vintage} file converted to no parcels")
     return old, str(col.get("acquisition_date", ""))[:7]
 
 
@@ -190,6 +205,18 @@ MATCH_M = 15.0            # a parcel's centroid moves less than this between vin
 MATCH_ACRES = 0.05        # ... and its acreage by less than this share
 PLACE_SHARE_MIN = 0.20    # a county matched by place for more than this share of its parcels was renumbered ...
 AGREE_MIN = 0.50          # ... and its owners must then agree at least this often, or the vintages are not comparable
+COMPARABLE_MIN = 0.20     # an older roll must hold at least this share of today's parcels, by id or by place, to be compared at all
+OWNERS_MIN = 0.50         # ... and name an owner on at least this share of its own parcels: Hood's 2019 file names none
+
+
+def overlap(cur: dict, old: dict, by_place: dict) -> float:
+    """The share of today's parcels the older roll holds, by key or by place.
+    A roll that holds almost none of them is a different county, a different
+    numbering with its geometries elsewhere, or a file that converted to
+    nothing — and comparing it would stamp every parcel as a new account."""
+    if not cur:
+        return 0.0
+    return sum(1 for apn in cur if apn in old or apn in by_place) / len(cur)
 
 
 def match_by_place(cur: dict, old: dict, unmatched: list) -> dict:
@@ -249,6 +276,11 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
     """Per-APN stamps for the current roll against the older one, and the
     county summary. `cur` is APN -> record with _owner, acres, lon, lat."""
     lons, lats, new_mask, both_mask, chg_mask, keys = [], [], [], [], [], []
+    named = sum(1 for o in old.values() if o[0]) / max(len(old), 1)
+    if named < OWNERS_MIN:
+        return cur, {"prev": prev_label, "parcels_prev": len(old), "parcels": len(cur), "new": 0, "gone": 0, "renumbered": 0,
+                     "owner_changed": 0, "status": "incomparable",
+                     "why": f"the older roll names an owner on {named:.0%} of its parcels; nothing to compare"}
     by_place = match_by_place(cur, old, [apn for apn in cur if apn not in old])
     scale = by_place.pop("__scale__", 1.0)
     if abs(scale - 1.0) > MATCH_ACRES:
@@ -266,6 +298,12 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
                    "renumbered": len(by_place), "owner_changed": 0, "status": "incomparable",
                    "why": f"{agree:,} of {len(by_place):,} parcels matched by place agree on the owner ({agree_share:.0%}); "
                           "the older file's attributes do not sit on its geometries"}
+        return cur, summary
+    held = overlap(cur, old, by_place)
+    if held < COMPARABLE_MIN:
+        summary = {"prev": prev_label, "parcels_prev": len(old), "parcels": len(cur), "new": 0, "gone": 0,
+                   "renumbered": len(by_place), "owner_changed": 0, "status": "incomparable",
+                   "why": f"the older roll holds {held:.0%} of today's parcels by id or place; nothing to compare"}
         return cur, summary
     for apn, r in cur.items():
         lon, lat = r.get("location.lon"), r.get("location.lat")
@@ -341,51 +379,32 @@ def _years_ago(label: str) -> float:
     return round((now.tm_year + (now.tm_mon - 0.5) / 12.0) - (y + (m - 0.5) / 12.0), 1)
 
 
-def tenure(path: str, vintages: tuple = TENURE_VINTAGES, dry: bool = False, keep: bool = False) -> dict:
-    """Bracket every parcel's hold between the vintages: unchanged since the
-    oldest → tenure_min_years; changed between two → both bounds; absent from
-    every older roll → a new account, tenure_max from the newest older roll."""
-    county = os.path.basename(path).split(".")[0]
-    olds = []                                                    # oldest first: (label, {apn: owner tokens}, by_place)
-    for v in sorted(vintages):
-        try:
-            old, label = older_roll(county, v, keep)
-        except SystemExit as e:
-            print(f"  {county}: {e}", flush=True); continue
-        olds.append((v, label, old))
-    if not olds:
-        return {"status": "no_vintage", "why": "no older vintage would download or convert"}
-    was_gz = cadio.is_gzipped(path)
-    data, st = cadio.read_lite(path, ("_owner", "parcel.gross_acres", "location.lon", "location.lat"))
-    cur = {k: r for k, r in data.items() if isinstance(r, dict)}
-    for r in cur.values():
-        for k in TENURE_FIELDS:
-            r.pop(k, None)
-    # match each older roll by APN, then by place for the renumbered
-    matched = []
-    for v, label, old in olds:
-        by_place = match_by_place(cur, old, [apn for apn in cur if apn not in old]); by_place.pop("__scale__", None)
-        agree = sum(1 for apn, okey in by_place.items() if not tokens_differ(old[okey][0], norm_owner(cur[apn].get("_owner"))))
-        if len(by_place) / max(len(cur), 1) > PLACE_SHARE_MIN and agree / max(len(by_place), 1) < AGREE_MIN:
-            print(f"  {county}: the {label} roll is renumbered and its owners do not sit on its geometries; skipped", flush=True); continue
-        matched.append((label, old, by_place))
-    if not matched:
-        return {"status": "incomparable", "why": "no older roll is comparable"}
-    n_min = n_max = n_new = 0
+def bracket(cur: dict, matched: list) -> dict:
+    """Stamp every parcel's bracket from the matched older rolls — oldest
+    first, each (label, old, by_place, by_id) — and count the outcomes.
+    A parcel that no older roll holds is a new account only where the rolls
+    share ids; where a roll matched by place alone, an unmatched parcel is as
+    likely a redrawn boundary as a new account and gets no bracket. An older
+    roll that holds the parcel but names no owner says nothing about it."""
+    n_min = n_max = n_new = n_none = 0
+    keyed = any(m[3] for m in matched)
+    checked = ",".join(m[0][:4] for m in matched)
+    newest = matched[-1][0]
     for apn, r in cur.items():
         mine = norm_owner(r.get("_owner"))
         unchanged_since = None; changed_after = None; newest_seen = None
-        for label, old, by_place in matched:                   # oldest first
+        for label, old, by_place, _ in matched:                # oldest first
             o = old.get(apn) or (old.get(by_place[apn]) if apn in by_place else None)
             if o is None:
                 continue
             newest_seen = label
+            if not o[0]:
+                continue                                         # held then, by nobody the roll names
             if tokens_differ(o[0], mine):
                 changed_after = label                            # the owner then was someone else
             elif unchanged_since is None:
                 unchanged_since = label                          # the same owner already held it then
                 break
-        checked = ",".join(l[:4] for l, _, _ in matched)
         if unchanged_since:
             r["ownership.tenure_min_years"] = _years_ago(unchanged_since); r["ownership.tenure_basis"] = f"owner unchanged since the {unchanged_since} roll"
             if changed_after:
@@ -393,11 +412,88 @@ def tenure(path: str, vintages: tuple = TENURE_VINTAGES, dry: bool = False, keep
             n_min += 1
         elif changed_after:
             r["ownership.tenure_max_years"] = _years_ago(changed_after); r["ownership.tenure_basis"] = f"owner changed after the {changed_after} roll"; n_max += 1
-        elif newest_seen is None:
-            r["ownership.tenure_max_years"] = _years_ago(matched[-1][0]); r["ownership.tenure_basis"] = f"new account since the {matched[-1][0]} roll"; n_new += 1
+        elif newest_seen is None and keyed:
+            r["ownership.tenure_max_years"] = _years_ago(newest); r["ownership.tenure_basis"] = f"new account since the {newest} roll"; n_new += 1
+        else:
+            n_none += 1
         r["ownership.tenure_checked"] = checked
         r.pop("_owner", None)
-    summary = {"status": "ok", "vintages": [l for l, _, _ in matched], "parcels": len(cur), "unchanged": n_min, "changed": n_max, "new": n_new}
+    return {"unchanged": n_min, "changed": n_max, "new": n_new, "unbracketed": n_none}
+
+
+FALLBACK_YEARS = 2        # a vintage that will not compare is stood in for by the next year's, up to this many years on
+
+
+def candidate_years(vintage: int, vintages: tuple) -> list:
+    """The requested vintage, then the years after it that stay short of the
+    next requested one and within FALLBACK_YEARS: Harris's 2019 file will
+    not convert and its 2022 file names no owner, so 2021 and 2023 stand in."""
+    later = [v for v in sorted(vintages) if v > vintage]
+    stop = min(later[0] if later else vintage + FALLBACK_YEARS + 1, vintage + FALLBACK_YEARS + 1)
+    return list(range(vintage, stop))
+
+
+def comparable(county: str, cur: dict, old: dict, label: str):
+    """The (by_place, by_id) match of an older roll against today's, or None
+    with the reason printed when the roll cannot be compared."""
+    named = sum(1 for o in old.values() if o[0]) / max(len(old), 1)
+    if named < OWNERS_MIN:
+        print(f"  {county}: the {label} roll names an owner on {named:.0%} of its parcels; skipped", flush=True); return None
+    by_place = match_by_place(cur, old, [apn for apn in cur if apn not in old]); by_place.pop("__scale__", None)
+    agree = sum(1 for apn, okey in by_place.items() if not tokens_differ(old[okey][0], norm_owner(cur[apn].get("_owner"))))
+    if len(by_place) / max(len(cur), 1) > PLACE_SHARE_MIN and agree / max(len(by_place), 1) < AGREE_MIN:
+        print(f"  {county}: the {label} roll is renumbered and its owners do not sit on its geometries; skipped", flush=True); return None
+    held = overlap(cur, old, by_place)
+    if held < COMPARABLE_MIN:
+        print(f"  {county}: the {label} roll holds {held:.0%} of today's parcels by id or place; skipped", flush=True); return None
+    by_id = sum(1 for apn in cur if apn in old) / max(len(cur), 1) >= COMPARABLE_MIN
+    if not by_id:
+        print(f"  {county}: {len(by_place):,} of {len(cur):,} parcels matched the {label} roll by place, not by id — "
+              "a parcel in neither is left without a bracket, not called new", flush=True)
+    return by_place, by_id
+
+
+def tenure(path: str, vintages: tuple = TENURE_VINTAGES, dry: bool = False, keep: bool = False) -> dict:
+    """Bracket every parcel's hold between the vintages: unchanged since the
+    oldest → tenure_min_years; changed between two → both bounds; absent from
+    every older roll where the rolls share ids → a new account, tenure_max
+    from the newest older roll. Each requested vintage is the first year from
+    candidate_years() that downloads, converts and compares."""
+    county = os.path.basename(path).split(".")[0]
+    was_gz = cadio.is_gzipped(path)
+    data, st = cadio.read_lite(path, ("_owner", "parcel.gross_acres", "location.lon", "location.lat"))
+    cur = {k: r for k, r in data.items() if isinstance(r, dict)}
+    for r in cur.values():
+        for k in TENURE_FIELDS:
+            r.pop(k, None)
+    matched, loaded = [], 0                                      # oldest first: (label, old, by_place, by_id)
+    for v in sorted(vintages):
+        for year in candidate_years(v, vintages):
+            try:
+                old, label = older_roll(county, year, keep)
+            except SystemExit as e:
+                print(f"  {county}: {e}", flush=True); continue
+            loaded += 1
+            if any(label == m[0] for m in matched):
+                break                                            # older_roll stepped back onto a vintage already compared
+            found = comparable(county, cur, old, label)
+            if found is None:
+                continue
+            matched.append((label, old) + found)
+            break
+    if not loaded:
+        return {"status": "no_vintage", "why": "no older vintage would download or convert"}
+    if matched:
+        counts = bracket(cur, matched)
+        summary = dict({"status": "ok", "vintages": [m[0] for m in matched], "parcels": len(cur)}, **counts)
+    else:
+        # Nothing compares: whatever an earlier comparison stamped comes off
+        # (Hood carried "new account since the 2019-03 roll" on 27,526 parcels
+        # from a vintage that names no owner) and the ledger says why, so
+        # --skip-done does not ask again.
+        for r in cur.values():
+            r.pop("_owner", None)
+        summary = {"status": "incomparable", "why": "no older roll is comparable", "parcels": len(cur)}
     if not dry:
         cadio.stamp(path, data, st, drop=TENURE_FIELDS)
         if was_gz:
@@ -440,7 +536,7 @@ def main() -> None:
                 continue
             t0 = time.time()
             s = tenure(p, dry=a.dry_run, keep=a.keep)
-            print(f"{c:<14} tenure {s.get('status')}  " + (f"{s['parcels']:>8,} parcels  unchanged {s['unchanged']:>7,}  changed {s['changed']:>7,}  new {s['new']:>7,}  vintages {','.join(s['vintages'])}"
+            print(f"{c:<14} tenure {s.get('status')}  " + (f"{s['parcels']:>8,} parcels  unchanged {s['unchanged']:>7,}  changed {s['changed']:>7,}  new {s['new']:>7,}  no bracket {s.get('unbracketed', 0):>7,}  vintages {','.join(s['vintages'])}"
                                                           if s.get("status") == "ok" else s.get("why", "")) + f"  ({time.time() - t0:.0f}s)", flush=True)
         return
     for p in paths:

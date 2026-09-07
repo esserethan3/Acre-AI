@@ -4138,6 +4138,124 @@ check(sum(1 for _o in _gc.get_objects() if isinstance(_o, _shp.Reader)) == 0 and
       "three conversions leave zero pyshp Readers alive — the instance-keyed caches that held every county's shapefile bytes are cleared")
 
 
+# ---- stratmap_convert: id fields regardless of case; rows without an id kept only for the roll diff
+def _fake_roll_zip(path, id_field, ids):
+    ws, wx, wd = _io.BytesIO(), _io.BytesIO(), _io.BytesIO()
+    with _shp.Writer(shp=ws, shx=wx, dbf=wd, shapeType=_shp.POLYGON) as w:
+        w.field(id_field, "C", 20); w.field("GEO_ID", "C", 20); w.field("OWNER_NAME", "C", 40); w.field("GIS_AREA", "N", 12, 3)
+        for i, pid in enumerate(ids):
+            w.poly([[[-98.0 + i * 0.01, 30.0], [-98.0 + i * 0.01, 30.01], [-97.99 + i * 0.01, 30.01], [-97.99 + i * 0.01, 30.0], [-98.0 + i * 0.01, 30.0]]])
+            w.record(pid, "", f"OWNER N{i}", 2.5)
+    with _zf.ZipFile(path, "w") as z:
+        z.writestr("shp/fake.shp", ws.getvalue()); z.writestr("shp/fake.shx", wx.getvalue()); z.writestr("shp/fake.dbf", wd.getvalue())
+_zp1 = os.path.join(_tmp, "Upper.zip"); _fake_roll_zip(_zp1, "PROP_ID", ["R1", "R2", "R3"])
+_sc.convert("Upper", _zp1, os.path.join(_tmp, "Upper.json"))
+_up = json.load(open(os.path.join(_tmp, "Upper.json"), encoding="utf-8"))
+check(set(_up) == {"R1", "R2", "R3"} and _up["R1"]["_owner"] == "OWNER N0" and _up["R1"].get("location.lon") is not None,
+      "a vintage that names its id field PROP_ID converts every record — Hood's 2019 file, 47,758 rows, converted to none before")
+_zp2 = os.path.join(_tmp, "Blank.zip"); _fake_roll_zip(_zp2, "Prop_ID", ["", "", ""])
+_sc.convert("Blank", _zp2, os.path.join(_tmp, "Blank.json"))
+_sc.convert("Blank", _zp2, os.path.join(_tmp, "BlankKept.json"), keep_unkeyed=True)
+_bk = json.load(open(os.path.join(_tmp, "BlankKept.json"), encoding="utf-8"))
+check(json.load(open(os.path.join(_tmp, "Blank.json"), encoding="utf-8")) == {} and set(_bk) == {"_row:0", "_row:1", "_row:2"}
+      and _bk["_row:2"].get("location.lat") is not None and _bk["_row:2"]["parcel.gross_acres"] == 2.5,
+      "rows without a GEO_ID or Prop_ID are dropped from a county file and kept as _row:N for the roll diff — Denton's 2022 vintage has no id on any row")
+_zp3 = os.path.join(_tmp, "NoShp.zip")
+with _zf.ZipFile(_zp3, "w") as _z:
+    _z.writestr("fgdb/x.gdb/a00000001.gdbtable", b"\0")
+try:
+    _sc.convert("NoShp", _zp3, os.path.join(_tmp, "NoShp.json")); _noshp = False
+except ValueError as e:
+    _noshp = "no shapefile" in str(e)
+check(_noshp, "a zip without a shapefile says so instead of failing on the first name")
+# an older roll that holds almost none of today's parcels, by id or by place, is not compared:
+# compared, it read as every parcel being a new account
+_rd2 = __import__("roll_diff")
+_oldz = {f"_row:{i}": (frozenset({"OWNER", f"N{i}"}), 10.0, -97.0 + i * 0.01, 31.0) for i in range(10)}
+_sz, _sumz = _rd2.diff(_curx, _oldz, "2022-07")
+check(_rd2.overlap(_curx, _oldz, {}) == 0.0 and _sumz["status"] == "incomparable" and "holds 0%" in _sumz["why"] and _sumz["new"] == 0,
+      "an older roll whose parcels are elsewhere is incomparable, not 100% new accounts")
+_oldp = {f"_row:{i}": (frozenset({"OWNER", f"N{i}"}), 10.0, -98.5 + i * 0.01, 30.5) for i in range(10)}
+_sp, _sump = _rd2.diff(_cury, _oldp, "2022-07")
+check(_sump["status"] == "ok" and _sump["renumbered"] == 10 and _sump["new"] == 0 and _sump["owner_changed"] == 2
+      and _rd2.overlap(_cury, _oldp, {k: f"_row:{i}" for i, k in enumerate(_cury)}) == 1.0,
+      "an older roll with no ids at all still compares parcel by parcel on centroid and acreage")
+
+# an older roll that names no owners (Hood's 2019 file) is not compared; one that holds a parcel
+# under nobody's name says nothing about it
+_oldn = {f"C{i}": (frozenset(), 10.0, -98.5 + i * 0.01, 30.5) for i in range(10)}
+_sn, _sumn = _rd2.diff(_cury, _oldn, "2019-03")
+check(_sumn["status"] == "incomparable" and "names an owner on 0%" in _sumn["why"], "an older roll with no owner names is incomparable, not 100% unchanged")
+_curb = {f"C{i}": {"_owner": f"OWNER N{i}" if i != 2 else "NEW BUYER", "parcel.gross_acres": 10.0, "location.lon": -98.5 + i * 0.01, "location.lat": 30.5} for i in range(5)}
+_oldb = {f"_row:{i}": (frozenset({"OWNER", f"N{i}"}) if i != 3 else frozenset(), 10.0, -98.5 + i * 0.01, 30.5) for i in range(4)}
+_bp = {f"C{i}": f"_row:{i}" for i in range(4)}
+_cb = {k: dict(v) for k, v in _curb.items()}; _nb = _rd2.bracket(_cb, [("2019-03", _oldb, _bp, False)])
+check(_nb == {"unchanged": 2, "changed": 1, "new": 0, "unbracketed": 2}
+      and _cb["C0"]["ownership.tenure_min_years"] > 7 and _cb["C2"]["ownership.tenure_max_years"] > 7
+      and "ownership.tenure_min_years" not in _cb["C3"] and "ownership.tenure_max_years" not in _cb["C3"]
+      and "ownership.tenure_max_years" not in _cb["C4"] and _cb["C4"]["ownership.tenure_checked"] == "2019" and "_owner" not in _cb["C4"],
+      "matched by place alone: two unchanged, one changed, the parcel the roll holds under no name and the parcel it does not hold get no bracket")
+_cb2 = {k: dict(v) for k, v in _curb.items()}; _nb2 = _rd2.bracket(_cb2, [("2019-03", {f"C{i}": v for i, v in enumerate(_oldb.values())}, {}, True)])
+check(_nb2 == {"unchanged": 2, "changed": 1, "new": 1, "unbracketed": 1} and "new account since the 2019-03 roll" in _cb2["C4"]["ownership.tenure_basis"],
+      "matched by id: the parcel absent from the older roll is a new account since that roll")
+
+# when no older roll compares, the bracket an earlier comparison stamped comes off and the ledger says why
+_tmpc = os.path.join(_tmp, "Fakeco.json")
+with open(_tmpc, "w", encoding="utf-8") as _fh:
+    json.dump({"A1": {"_owner": "OWNER N1", "parcel.gross_acres": 10.0, "location.lon": -98.5, "location.lat": 30.5,
+                      "ownership.tenure_max_years": 7.4, "ownership.tenure_basis": "new account since the 2019-03 roll", "ownership.tenure_checked": "2019"}}, _fh)
+_orig_older, _orig_ledger = _rd2.older_roll, _rd2.TENURE_LEDGER
+_rd2.older_roll = lambda county, v, keep=False: ({"X": (frozenset(), 10.0, -98.5, 30.5)}, "2019-03")
+_rd2.TENURE_LEDGER = os.path.join(_tmp, "tenure.json")
+try:
+    _stc = _rd2.tenure(_tmpc, vintages=(2019,))
+finally:
+    _rd2.older_roll, _rd2.TENURE_LEDGER = _orig_older, _orig_ledger
+_after = json.load(open(_tmpc, encoding="utf-8"))["A1"]
+_ledc = json.load(open(os.path.join(_tmp, "tenure.json"), encoding="utf-8"))
+check(_stc["status"] == "incomparable" and "ownership.tenure_max_years" not in _after and "ownership.tenure_basis" not in _after
+      and "ownership.tenure_checked" not in _after and _after["_owner"] == "OWNER N1" and _ledc["Fakeco"]["status"] == "incomparable",
+      "no comparable roll: the stale bracket comes off the county file, the owner stays, and the ledger records why")
+
+# a vintage that will not compare is stood in for by the next year's, up to two years on and short of the next requested one
+check(_rd2.candidate_years(2019, (2019, 2022)) == [2019, 2020, 2021] and _rd2.candidate_years(2022, (2019, 2022)) == [2022, 2023, 2024]
+      and _rd2.candidate_years(2019, (2019, 2020)) == [2019], "candidate years run from the requested vintage up to two years on, short of the next requested one")
+_asked = []
+def _fake_older(county, v, keep=False):
+    _asked.append(v)
+    if v == 2019:
+        raise SystemExit(f"{county}: the 2019 file will not convert")
+    if v == 2020:
+        raise SystemExit(f"{county}: not in the 2020 collection")
+    if v == 2022:
+        return ({"A1": (frozenset(), 10.0, -98.5, 30.5)}, "2022-07")          # names nobody
+    return ({"A1": (frozenset({"OWNER", "N1"}), 10.0, -98.5, 30.5)}, f"{v}-07")
+with open(_tmpc, "w", encoding="utf-8") as _fh:
+    json.dump({"A1": {"_owner": "OWNER N1", "parcel.gross_acres": 10.0, "location.lon": -98.5, "location.lat": 30.5}}, _fh)
+_rd2.older_roll, _rd2.TENURE_LEDGER = _fake_older, os.path.join(_tmp, "tenure.json")
+try:
+    _stf = _rd2.tenure(_tmpc)
+finally:
+    _rd2.older_roll, _rd2.TENURE_LEDGER = _orig_older, _orig_ledger
+_aft = json.load(open(_tmpc, encoding="utf-8"))["A1"]
+check(_asked == [2019, 2020, 2021, 2022, 2023] and _stf["status"] == "ok" and _stf["vintages"] == ["2021-07", "2023-07"]
+      and _stf["unchanged"] == 1 and _aft["ownership.tenure_min_years"] > 5 and _aft["ownership.tenure_checked"] == "2021,2023",
+      "Harris: 2019 will not convert, 2020 does not exist, 2022 names nobody — 2021 and 2023 stand in and the bracket says which rolls it checked")
+
+# a county bracketed only against a recent roll: a parcel the same owner held on every roll on hand passes a longer
+# screen (as an unbracketed parcel does on the 2024 flags); one that changed hands inside the window does not
+_wsql = _cr.where_sql(_cr.parse("land held 15+ years"))
+check(_cr.tenure_sql(7.5) in _wsql and "oldest comparable roll" in " ".join(_cr.parse("land held 15+ years")["understood"]),
+      "held N+ years screens on the tenure clause and says the floor is the county's oldest comparable roll")
+import duckdb as _ddb
+_con = _ddb.connect()
+_con.execute("""create table parcels as select * from (values
+    (1, 2.5, null, false, false, 3.0), (2, 2.5, 2.5, false, false, 3.0), (3, 7.5, null, true, false, 3.0), (4, null, null, false, false, 3.0), (5, null, 7.4, false, false, 3.0), (6, 4.2, 7.5, false, false, 3.0))
+    t(id, "ownership.tenure_min_years", "ownership.tenure_max_years", "parcel.roll_owner_changed", "parcel.roll_new", "ownership.tenure_years")""")
+_ids = sorted(r[0] for r in _con.execute(f"select id from parcels where {_cr.tenure_sql(7.5)}").fetchall())
+check(_ids == [1, 3, 4], "passes: unchanged on the only roll compared (2024), unchanged since 2019, unbracketed and quiet on the 2024 roll; fails: changed inside the window, new since 2019, changed between 2019 and 2022")
+
+
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

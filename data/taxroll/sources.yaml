@@ -62,7 +62,8 @@ counties:
     district: auto
     url: https://galvestoncad.org/wp-content/uploads/2025/08/2025_Cert_Web_Export.zip
   Garza:
-    district: auto
+    district: pacs_csv
+    note: headerless 262-field property CSV; exemptions not named in it
     url: https://garzacad.org/wp-content/uploads/2026/08/A085dwacc-1.csv
   Gillespie:
     district: auto
@@ -74,7 +75,8 @@ counties:
     district: auto
     url: https://gcad.org/wp-content/uploads/2025/07/2025_gcad_certified_real_appraisal_data.zip
   Grimes:
-    district: auto
+    district: pacs_report
+    note: the certified roll as a printed report, one block per account
     url: https://grimescad.org/Portals/0/Documents/Appraisal Roll/2025 Certified Roll.txt?ver=WDypJTrB30e6PsrNxYMkAA%3d%3d
   Guadalupe:
     district: auto

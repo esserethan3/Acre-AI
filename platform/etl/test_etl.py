@@ -4461,4 +4461,49 @@ check(_m["accounts"] == 3 and _r["14437-2-1"]["ex"] == ["HS"] and _r["14437-2-2"
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)
+
+# --- the printed certified-roll report (Grimes) and the headerless 262-field CSV (Garza)
+import csv as _csv
+_gd = _tf.mkdtemp()
+_rep = _os3.path.join(_gd, "2025 Certified Roll.txt")
+def _blk(pid, geo, sptb, exl, vl):
+    """A report block laid out at the real report's columns: the exemptions column at 67, the values column at 83."""
+    left = [f"PID: {pid}  (O0000001)        SOME SUBDIVISION, LOT 1,", f"{geo:<31}ACRES 3.00", "LOCAL ID:", "OWNER NAME NEVER READ          SITUS: 1 SOME RD", f"                               LAND SPTB: {sptb}", "", "", ""]
+    ex = list(exl) + [""] * (8 - len(exl))
+    return "\n".join(l[:67].ljust(67) + e[:16].ljust(16) + v for l, e, v in zip(left, ex, vl)) + "\n" + "-" * 132
+_hs = _blk("R1", "4580-007-0840", "A1", ["HS  $         0", "TOT $         0", "", "HS  $   140,000", "TOT $   140,000"],
+           ["LANDHS   $    62,460", "LANDNHS  $         0", "IMPHS    $   112,060", "IMPNHS   $         0", "AGUSE    $         0", "AGMKT    $         0", "ASSESSED $   174,520 GGR - GRIMES COUNTY", "TAXABLE  $   174,520"])
+_ag = _blk("R2", "407-000-0202", "D1", ["", "", "", "", ""],
+           ["LANDHS   $         0", "LANDNHS  $         0", "IMPHS    $         0", "IMPNHS   $         0", "AGUSE    $    27,300", "AGMKT    $ 2,492,670", "ASSESSED $    27,300 GGR - GRIMES COUNTY", "TAXABLE  $    27,300"])
+_dv = _blk("R3", "4540-000-0073", "C1", ["DV4 $    12,000", "TOT $    12,000", "", "OA  $    60,000", "CBL $         0"],
+           ["LANDNHS  $    34,500", "ASSESSED $    34,500 FDI - GRIMES ESD #1", "TAXABLE  $    22,500", "", "", "", "", ""])
+with open(_rep, "w", encoding="latin-1") as _fh:
+    _fh.write("-" * 132 + "\nGRIMESCAD\n2025 CERTIFIED APPRAISAL ROLL PUBLIC VERSION\n" + "-" * 132 + "\n\n    OWNER NAME AND ADDRESS            PROPERTY DESCRIPTION         EXEMPTIONS                    VALUES\n\n" + "\n".join([_hs, _ag, _dv]) + "\n")
+_rr, _rm = _ti.read_pacs_report(_rep, {"4580-007-0840", "407-000-0202", "4540-000-0073", "1-000-0010"})
+check(_rm["accounts"] == 3 and _rm["roll_year"] == "2025" and _rm["key_column"].startswith("geo_id"), "the certified-roll report reads one block per PID and keys on the geo id below it")
+check(_rr["4580-007-0840"]["ex"] == ["HS"] and _rr["4580-007-0840"]["mkt"] == 174520 and _rr["4580-007-0840"]["sa"] == "none",
+      "a homestead counts where a unit applied an amount (the ISD's $140,000), the county's $0 line and the TOT total are not exemptions")
+check(_rr["407-000-0202"]["sa"] == "open-space" and _rr["407-000-0202"]["agu"] == 27300 and _rr["407-000-0202"]["agm"] == 2492670 and _rr["407-000-0202"]["mkt"] == 2492670,
+      "D1 land with AGUSE and AGMKT reads as open-space with the productivity and market values")
+check(_rr["4540-000-0073"]["ex"] == ["DV", "OV65"] and not _rr["4540-000-0073"]["tot"], "DV4 reads as a veteran exemption, OA as over-65; the cap line is ignored")
+check("OWNER NAME NEVER READ" not in json.dumps(_rr), "the report's owner column never reaches the record")
+_csvp = _os3.path.join(_gd, "A085.csv")
+def _row262(geo, ptype, cls, agmkt, aguse, land, mkt, assessed):
+    r = [" "] * 262; r[0] = "20260720135004"; r[1] = "A085"; r[2] = "2026"; r[9] = geo; r[12] = ptype; r[18] = cls
+    r[67] = "OWNER NEVER READ"; r[183] = agmkt; r[184] = aguse; r[202] = land; r[205] = mkt; r[211] = assessed
+    return r
+with open(_csvp, "w", encoding="latin-1", newline="") as _fh:
+    _w = _csv.writer(_fh, quoting=_csv.QUOTE_ALL)
+    _w.writerow(_row262("001-0279-1269-001-00-00", "REAL", "D1", "38730", "6638", "38730", "38730", "6638"))
+    _w.writerow(_row262("001-0308-1267-015-00-00", "REAL", "A1", "0", "0", "825", "45479", "41529"))
+    _w.writerow(_row262("001-0279-1269-000-00-00", "REAL", "XV", "0", "0", "23650", "23650", "0"))
+    _w.writerow(_row262("001-9999-0000-000-00-00", "MINR", "G1", "0", "0", "0", "5000", "5000"))
+    _w.writerow(["short", "row"])
+_cr_, _cm = _ti.read_pacs_csv(_csvp, {"001-0279-1269-001-00-00", "001-0308-1267-015-00-00", "001-0279-1269-000-00-00", "002-0000-0000-000-00-00"})
+check(_cm["accounts"] == 3 and _cm["exemptions_table"] is False and _cm["roll_year"] == "2026", "the 262-field CSV reads the real accounts, skips minerals and short rows, and says it names no exemptions")
+check(_cr_["001-0279-1269-001-00-00"]["sa"] == "open-space" and _cr_["001-0279-1269-001-00-00"]["agu"] == 6638 and _cr_["001-0279-1269-001-00-00"]["agm"] == 38730 and _cr_["001-0279-1269-001-00-00"]["ex"] is None,
+      "a D1 row reads as open-space from its productivity values with exemptions unknown, not none")
+check(_cr_["001-0279-1269-000-00-00"]["tot"] and _cr_["001-0308-1267-015-00-00"]["mkt"] == 45479 and "OWNER NEVER READ" not in json.dumps(_cr_), "an XV class is totally exempt; market reads from field 205; the owner column is never read")
+check("pacs_report" in _ti.KEYED and "pacs_csv" in _ti.KEYED, "both readers take the county's keys in the sweep")
+
 print("all ETL transform tests passed")

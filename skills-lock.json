@@ -1,11 +1,29 @@
 {
   "version": 1,
   "skills": {
+    "anti-bot-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/anti-bot-scraping/SKILL.md",
+      "computedHash": "3ed1f572972d9b59fe89b4b286f01eeb875b2b969a97e6ac27f9ed3439c5e419"
+    },
+    "apify-actor-builder": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/apify-actor-builder/SKILL.md",
+      "computedHash": "87aac9e8e20087b4e2a32fd777e501215cb74245fc7458a8be4654658166a141"
+    },
     "arcgis-pro-automation": {
       "source": "muend/geoai-skills",
       "sourceType": "github",
       "skillPath": "skills/arcgis-pro-automation/SKILL.md",
       "computedHash": "6276891521296a4b659096cb61383ce9b6f0c2cbddbfff2bec026b4ab9c720df"
+    },
+    "business-lead-data-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/business-lead-data-scraping/SKILL.md",
+      "computedHash": "c07ccf9b739ac33740ec94b1e969b9f223cf0164ef5904e5aa5de02741fed2ec"
     },
     "cartography-geoviz": {
       "source": "muend/geoai-skills",
@@ -18,6 +36,36 @@
       "sourceType": "github",
       "skillPath": "skills/change-detection/SKILL.md",
       "computedHash": "9bff94d4024b6c9128413892c834c03faa867c07cecff4431e263dcfbf4deb7e"
+    },
+    "detect-objects": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/detect-objects/SKILL.md",
+      "computedHash": "39849089cf040b86bde2cb805399dcd85fe30d8889b5d713a9cb0a916c79b43f"
+    },
+    "download-data": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/download-data/SKILL.md",
+      "computedHash": "ef84671d830460a12ddbfeb4b85a03e2672423dabe9e64ff69c82033ab6ba9c2"
+    },
+    "ecommerce-product-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ecommerce-product-scraping/SKILL.md",
+      "computedHash": "5e51fcb425caff6f3d17c0350753ae0e20edbb996a87997e5a0da5896be3045b"
+    },
+    "food-delivery-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/food-delivery-scraping/SKILL.md",
+      "computedHash": "0a2909ef506b86088115708d9123a99e97967adf5a796366c6d0bbab96a46ee6"
+    },
+    "gdal": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gdal/SKILL.md",
+      "computedHash": "d31395567c2102467fbed908b827710ba635a2428d4a2c328a15bbfdf285f246"
     },
     "geo-data-engineering": {
       "source": "muend/geoai-skills",
@@ -37,6 +85,24 @@
       "skillPath": "skills/geoai-orchestrator/SKILL.md",
       "computedHash": "4598a8b3aa4bfc618ebae9491818b502d668ba9bcd9882d1c85747dfe04a8926"
     },
+    "geoparquet-validation": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/geoparquet-validation/SKILL.md",
+      "computedHash": "7a087a4100746df27d550d1bdb2cfc190b7627f53089560bbaae5a0c75084fe0"
+    },
+    "geospatial-frontend": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/geospatial-frontend/SKILL.md",
+      "computedHash": "133d8772b37be625f014f9d70460202142b1536722bfa7ab6a758d2c974b71e6"
+    },
+    "geospatial-viewers": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/geospatial-viewers/SKILL.md",
+      "computedHash": "24d61c23a1baa7b9251fc0439953f07ca39ee9f46b30991401080f2e6c4d450c"
+    },
     "geostatistics-interpolation": {
       "source": "muend/geoai-skills",
       "sourceType": "github",
@@ -48,6 +114,78 @@
       "sourceType": "github",
       "skillPath": "skills/google-earth-engine/SKILL.md",
       "computedHash": "767b5b78442c19b112052a38b824c835084045b3af3649f72e56ebdfe9311e7a"
+    },
+    "inspect-geo": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/inspect-geo/SKILL.md",
+      "computedHash": "5131776b9e88fd4c2440b50e983ef5fc90b3fe76e3881584adb2cd714a578fb3"
+    },
+    "install-geoai": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/install-geoai/SKILL.md",
+      "computedHash": "5cebed1d1c7511bbc64f2f8f404db7416f28ae36498da85229b9b59fda15f12e"
+    },
+    "job-market-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/job-market-scraping/SKILL.md",
+      "computedHash": "8408fb98b3b73ce77edb81193c21b1b450516e85e066e989340bf7f80cd1f41b"
+    },
+    "maplibre-cartography": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-cartography/SKILL.md",
+      "computedHash": "9fc484e170614b80200d39d5f2029d1888c77e3ca084e412a40616e7d6d37e23"
+    },
+    "maplibre-fonts-glyphs": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-fonts-glyphs/SKILL.md",
+      "computedHash": "461c9d558292c9433890a3728541863a771ec7849052124278cf3e1144c54820"
+    },
+    "maplibre-mapbox-migration": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-mapbox-migration/SKILL.md",
+      "computedHash": "86790dc37422cb9b566eee64cc44ac46e4ce849554707f401d2cb1ea4eb4bd55"
+    },
+    "maplibre-pmtiles-patterns": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-pmtiles-patterns/SKILL.md",
+      "computedHash": "3d37ec38a6c358b36832b6c145c5443f4f5473575c88b32680b3f5535a5300c6"
+    },
+    "maplibre-skill-authoring": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-skill-authoring/SKILL.md",
+      "computedHash": "e81669bfe854b5cb369c6515e56b8833577a84e9ff51a659c70e48f8f517ff93"
+    },
+    "maplibre-source-wiring": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-source-wiring/SKILL.md",
+      "computedHash": "1d6287fe0f6fd41a64d95eb488a44290bf41b588fe6f8faae85dc3f053f1d374"
+    },
+    "maplibre-terrain-rendering": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-terrain-rendering/SKILL.md",
+      "computedHash": "ab520b4f51536746ac2f2098f840d9444cdfd28210ff0640eeadb8d3d6fcdc42"
+    },
+    "maplibre-tile-sources": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-tile-sources/SKILL.md",
+      "computedHash": "f3bdeeccad44178664b3c2081989ee26f33a20b93aada8407fca1ea3945e02f4"
+    },
+    "maplibre-v6-migration": {
+      "source": "maplibre/maplibre-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/maplibre-v6-migration/SKILL.md",
+      "computedHash": "46a399a4223910259c64053585c4f700127af9d8fe5f878218cf29fcdffd91f7"
     },
     "mcda-suitability-analysis": {
       "source": "muend/geoai-skills",
@@ -73,11 +211,53 @@
       "skillPath": "skills/network-accessibility-analysis/SKILL.md",
       "computedHash": "aa3a416484e637d7900aea48984bb248ee6d999f9ac4ea09224ea1a2fb942af8"
     },
+    "overture-data": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/overture-data/SKILL.md",
+      "computedHash": "307e62411036f3ec53f0385bf9d79be12fc9b60b09c4fb7340f939f4b42bd6c2"
+    },
+    "parallel-geospatial": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/parallel-geospatial/SKILL.md",
+      "computedHash": "54b9cef88fba5d46d00587c944d295a1c4109d0227f81aafbfa2cc2c37b9963c"
+    },
+    "planet-bulk-download": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/planet-bulk-download/SKILL.md",
+      "computedHash": "8f7f3e2311c48602d803ac04e14f55e5b62b6204cf5513059fd1693a38682231"
+    },
+    "pmtiles-pipeline": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/pmtiles-pipeline/SKILL.md",
+      "computedHash": "6814af52e4ff969bb2595a4a7ba11a869c82fcf73e888ebffce6b14b2228ddfe"
+    },
     "point-cloud-lidar": {
       "source": "muend/geoai-skills",
       "sourceType": "github",
       "skillPath": "skills/point-cloud-lidar/SKILL.md",
       "computedHash": "7447ff5ea2c5fda996cf3336c763887f4a7192ebc401cfb7a338a8c9efcbe718"
+    },
+    "portolan-bootstrap": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/portolan-bootstrap/SKILL.md",
+      "computedHash": "b68934083ccfb9348a7b721ee828cde9a498f5203b51099a9cd7d5143d44ed64"
+    },
+    "portolan-cli": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/portolan-cli/SKILL.md",
+      "computedHash": "d271d5616fe1af29f588612a7972e7887b91e4ebb06e8f718960f651ac7c9f85"
+    },
+    "portolan-thumbnails": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/portolan-thumbnails/SKILL.md",
+      "computedHash": "28efe41d4b7037eb02b32a60d611ff9166317e6a8052bbc3527232c8d281192e"
     },
     "postgis-spatial-sql": {
       "source": "muend/geoai-skills",
@@ -85,11 +265,71 @@
       "skillPath": "skills/postgis-spatial-sql/SKILL.md",
       "computedHash": "f85dcea7a90608a81639ba0cefbf0cacafe3496742e0175cbff9102a08662bff"
     },
+    "process-raster": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/process-raster/SKILL.md",
+      "computedHash": "4bb48769954803df8621c100ca162264e3e9bc53407ceb1020a37c8fe3cdd323"
+    },
+    "read-memories": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/read-memories/SKILL.md",
+      "computedHash": "bb972ecb32fc1a5c21b505ded910b650d6a279bf2d76afd47dcd9c1ba98d90fb"
+    },
+    "reading-portolan": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/reading-portolan/SKILL.md",
+      "computedHash": "78fe893bbcd25a2b1859739f0f7fe8abb96fa0c5439a086108a565b62ba3d9cb"
+    },
+    "real-estate-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/real-estate-scraping/SKILL.md",
+      "computedHash": "829bf492514793f7727053a02fbf77bd3e60d6a3f7c00fe3dd899f3bf8ff0ee7"
+    },
+    "register-catalog": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/register-catalog/SKILL.md",
+      "computedHash": "a1f0c0d7be7ab24ba2966f44a71ea358469cf09406270b63bab18ba5d41fb0fd"
+    },
     "remote-sensing-analysis": {
       "source": "muend/geoai-skills",
       "sourceType": "github",
       "skillPath": "skills/remote-sensing-analysis/SKILL.md",
       "computedHash": "f430a1ab152c403ad03d28cdb01becc333e212e5aa9422104be4bb291ce9266b"
+    },
+    "review-reputation-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/review-reputation-scraping/SKILL.md",
+      "computedHash": "ec62046b398c2885d4abfd35764a2f4c5ce38d79c50bbdcbec73e570187fb1b4"
+    },
+    "search-stac": {
+      "source": "opengeos/geoai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/search-stac/SKILL.md",
+      "computedHash": "e3085b2b6ce7c3aaa41775c00c43a93de7a07a350698534a9e0a4e10a07f046b"
+    },
+    "seo-serp-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/seo-serp-scraping/SKILL.md",
+      "computedHash": "1972dd4df76be160259d069a1df7f9b173f1f36172de5fd7fb1ee9a5b0830443"
+    },
+    "social-media-content-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/social-media-content-scraping/SKILL.md",
+      "computedHash": "cfe11f89de93b2283c0c751465b2ecaefb6aad782eacf200d3d247e10ced760f"
+    },
+    "sourcecoop": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/sourcecoop/SKILL.md",
+      "computedHash": "7837e42467225f9c420da27cdc2bb638b5cd65ca5e6b34c59c15e33793ccec6f"
     },
     "spatial-statistics": {
       "source": "muend/geoai-skills",
@@ -108,6 +348,30 @@
       "sourceType": "github",
       "skillPath": "skills/terrain-hydrology/SKILL.md",
       "computedHash": "0dd4d425fd96ca49e4dce6d64a6def10f99e94d243ee1c437dd15f14a5ef1fd7"
+    },
+    "tessera": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tessera/SKILL.md",
+      "computedHash": "73bab87c04081c39d5e59d7500a35118c50421d3c92604b5c53ece8ac5c30b78"
+    },
+    "travel-hotel-scraping": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/travel-hotel-scraping/SKILL.md",
+      "computedHash": "85d07520409deb1b47fd3aa065b77bd9b612edfb3d9fe584e8db2579b2578eee"
+    },
+    "web-scraping-playbook": {
+      "source": "thirdwatch-dev/scraping-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-scraping-playbook/SKILL.md",
+      "computedHash": "2aa6a05329b01992298dad317208fb3b3b6a014d82a59a7d2e17be750da2d206"
+    },
+    "zarr-multiscales": {
+      "source": "isaaccorley/geospatial-skills",
+      "sourceType": "github",
+      "skillPath": "skills/zarr-multiscales/SKILL.md",
+      "computedHash": "cdb487aa84119c18005bca7a58c7e255529d5344ba22d908e27565c39a185359"
     }
   }
 }

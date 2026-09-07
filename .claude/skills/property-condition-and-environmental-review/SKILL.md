@@ -15,15 +15,15 @@ parcel clean — no public layer can.
 Run `python3 platform/etl/site_memo.py --county <C> --apn <apn>` (or open the
 Site Intelligence page) and read these rows against the intended use:
 
-1. **Water on the land** — `parcel.flood_fraction`, `parcel.floodway_fraction`,
-   `parcel.flood_500_fraction`, `parcel.flood_ve_fraction`; the NFIP claims
+1. **Water on the land** — `parcel.sfha_fraction`, `parcel.floodway_fraction`,
+   `parcel.flood_500yr_fraction`, `parcel.flood_ve_fraction`; the NFIP claims
    and disaster declarations on the flood zones row; the nearest NHD reach and
    perennial water (streams row). A floodway share is a hard constraint, not a
    penalty. Note the NFHL panel date.
 2. **Wetlands** — `parcel.wetland_m`, `parcel.wetland_type`,
    `parcel.wetland_acres`, centroid-inside flag. NWI is a map, not a
    delineation; a mapped wetland inside the tract is a Section 404 question.
-3. **Ground** — slope and relief (`parcel.slope_*`, `parcel.relief_m`; say
+3. **Ground** — slope and relief (`parcel.dem_slope_pct`, `parcel.dem_slope_p90_pct`, `parcel.relief_m`; say
    whether the read was 10 m or 30 m), SSURGO map unit, hydrologic group,
    `parcel.septic_suitability`, dwellings-on-slab rating, Geologic Atlas unit,
    lithology, faults and collapse structures, earthquakes within 25 km.

@@ -513,7 +513,7 @@ def commercial_readiness(rec: dict, target: dict) -> dict:
             c["facts"].append(f"held at least {math.floor(tmin):,d} years — {basis} (StratMap rolls {rec.get('ownership.tenure_checked') or ''})")   # a floor of 7.5 is "at least 7"
             if tmin >= 7:
                 c["estimates"].append("a long-held tract is more often for sale at a price than a recent purchase")
-        else:
+        elif tmax is not None:
             c["facts"].append(f"held under {math.ceil(tmax):,d} years — {basis} (StratMap rolls)")
     elif ten is not None:
         measured += 1

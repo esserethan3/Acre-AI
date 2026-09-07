@@ -47,7 +47,7 @@
 Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
 
 <!-- coverage:start -->
-Intake ledger, 2026-09-06 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
+Intake ledger, 2026-09-07 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
 
 | pass | stamps | ok | failed | to run | |
 |---|---|---:|---:|---:|---|
@@ -72,7 +72,7 @@ Intake ledger, 2026-09-06 — counties of 253 on disk (`python3 platform/bulk/pl
 | `environment` | TCEQ registries | 253 | 0 | 0 |  |
 | `wells` | TWDB drillers' reports | 253 | 0 | 0 |  |
 | `grid` | transmission and substations | 253 | 0 | 0 |  |
-| `energy` | ERCOT queue for the county; nearest EIA-860 plant, operating and proposed | 253 | 0 | 0 |  |
+| `energy` | ERCOT queue for the county; nearest EIA-860 plant, operating and proposed; nearest planned transmission project (ERCOT TPIT) | 253 | 0 | 0 |  |
 | `soil` | SSURGO map unit, septic, slope, dwellings | 253 | 0 | 0 |  |
 | `geology` | Geologic Atlas formation, lithology, faults | 253 | 0 | 0 |  |
 | `pipelines` | RRC pipelines, gas line, disposal wells | 253 | 0 | 0 |  |
@@ -80,6 +80,7 @@ Intake ledger, 2026-09-06 — counties of 253 on disk (`python3 platform/bulk/pl
 | `flood` | FEMA SFHA share | 253 | 0 | 0 |  |
 | `floodzones` | NFHL floodway and 0.2% shares, NFIP claims, disasters | 253 | 0 | 0 |  |
 | `roll` | new on the roll, changed hands, new accounts and turnover within a mile since the earlier StratMap vintage | 253 | 0 | 0 |  |
+| `taxroll` | the district's exemptions, homestead, total exemption, open-space appraisal and rollback estimate (its own roll export) | 57 | 3 | 193 | no reachable export: 193 districts (manual downloads; see taxroll-sweep.md); unread: Garza, Grimes, Robertson |
 <!-- coverage:end -->
 
 ## 2. The eighteen categories

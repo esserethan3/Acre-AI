@@ -36,7 +36,21 @@ LABEL = {"highway": "state highway / interstate / freeway exit distance", "roads
          "fiber": "FCC 477 fiber block: provider, speeds, distance to the nearest served block",
          "energy": "ERCOT queue for the county; nearest EIA-860 plant, operating and proposed; nearest planned transmission project (ERCOT TPIT)",
          "drivetime": "minutes by road to the freeway exit, hospital and town (OSM graph)",
-         "roll": "new on the roll, changed hands, new accounts and turnover within a mile since the earlier StratMap vintage"}
+         "roll": "new on the roll, changed hands, new accounts and turnover within a mile since the earlier StratMap vintage",
+         "taxroll": "the district's exemptions, homestead, total exemption, open-space appraisal and rollback estimate (its own roll export)"}
+TAXROLL_LEDGER = os.path.join(ic.CAD, ".taxroll.json")
+
+
+def taxroll_row(all_c: list) -> str:
+    """The tax-roll pass keeps its own ledger (taxroll_sweep): ok where the
+    district's export stamped the county, and the rest are not failures but
+    districts whose export this network cannot reach — said as such."""
+    led = ic._load(TAXROLL_LEDGER) if os.path.exists(TAXROLL_LEDGER) else {}
+    ok = [c for c in all_c if led.get(c, {}).get("status") == "ok"]
+    tried = [c for c in all_c if c in led and c not in ok]
+    rest = len(all_c) - len(ok) - len(tried)
+    note = f"no reachable export: {rest} districts (manual downloads; see taxroll-sweep.md)" + (f"; unread: {', '.join(sorted(tried)[:4])}" if tried else "")
+    return f"| `taxroll` | {LABEL['taxroll']} | {len(ok)} | {len(tried)} | {rest} | {note} |"
 
 
 def block() -> str:
@@ -44,6 +58,8 @@ def block() -> str:
     all_c = ic.counties_on_disk()
     rows = []
     for p in ic.ORDER:
+        if p == "taxroll":
+            rows.append(taxroll_row(all_c)); continue
         ok = [c for c in all_c if ledger.get(c, {}).get(p) == "ok" or (p == "grid" and grid_led.get(c) == "ok")]
         failed = [c for c in all_c if c not in ok and str(ledger.get(c, {}).get(p, "")).startswith("FAILED")]
         todo = len(all_c) - len(ok) - len(failed)

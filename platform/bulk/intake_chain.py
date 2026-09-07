@@ -194,7 +194,8 @@ def run_pass(county: str, p: str, log) -> tuple[bool, str]:
     cmd = [sys.executable, os.path.join(BULK, PASSES[p][0]), *PASSES[p][1:], county]
     t0 = time.time()
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=6 * 3600)
+        # CADIO_PLAIN: the passes of one turn write plain and compress_county pays for the gzip once
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=6 * 3600, env={**os.environ, cadio.PLAIN_ENV: "1"})
         text = (r.stdout or "") + (r.stderr or "")
         ok = r.returncode == 0 and not FAIL_RE.search(text)
     except subprocess.TimeoutExpired:

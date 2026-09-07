@@ -1,0 +1,186 @@
+_about: 'Where each appraisal district publishes its roll export and how it is read (taxroll_import.py). Public records; the district''s own file. Counties absent here: no export reachable on 2026-09-07
+  — see platform/docs/taxroll-sweep.md.'
+counties:
+  Angelina:
+    district: auto
+    url: https://www.angelinacad.org/media-records/2026_Certified_Roll_Export.zip
+  Atascosa:
+    district: auto
+    url: https://atascosacad.com/wp-content/uploads/2026/07/2026-ATASCOSA-CERTIFIED-EXPORT.zip
+  Bandera:
+    district: auto
+    url: https://bancad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-ALL-ENTITIES_1.zip
+  Bastrop:
+    district: auto
+    url: https://bastropcad.org/wp-content/uploads/2026/07/2026-RE-PUBLIC-DOWNLOAD-AS-OF-CERTIFICATION.zip
+  Bee:
+    district: auto
+    url: https://beecad.org/wp-content/uploads/2025/09/BEE-CAD-2025-CERTIFIED-APPRAISAL-ROLL-CSV.zip
+  Bell:
+    district: auto
+    url: https://bellcad.org/wp-content/uploads/2019/06/2026-Bell-County-Certified-Export-2.zip
+    note: export carries no geo id; the county file is keyed by geo id — joins by legal description are the open question
+  Brazos:
+    district: auto
+    url: https://brazoscad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-TOTALS-ALL-ENTITIES.zip
+  Brown:
+    district: auto
+    url: https://brown-cad.org/wp-content/uploads/2026/07/Brown-CAD-2026-Certified-Export-All-properties.zip
+  Caldwell:
+    district: auto
+    url: https://caldwellcad.org/wp-content/uploads/2025/07/2025-Caldwell-CAD-Certified-Export-FILES.zip
+  Camp:
+    district: auto
+    url: https://campcad.org/wp-content/uploads/2026/07/2026-CAMP-CAD-AS-OF-CERTIFICATION.zip
+  Collin:
+    district: auto
+    url: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip
+    note: the parcel layer with the certified appraisal columns (open-data portal); the Access database beside it holds the same
+  Comanche:
+    district: auto
+    url: https://comanchecad.org/wp-content/uploads/2026/07/REAL-CERT-ROLL.zip
+  Dallas:
+    district: dcad
+    url: https://www.dallascad.org/DataProducts.aspx
+    note: DCAD<year>_CURRENT.ZIP; --fetch takes it
+  Delta:
+    district: auto
+    url: https://delta-cad.org/wp-content/uploads/2025/12/1733946367_2024-10-02_000533_APPRAISAL_ABSTRACT_SUBDV-2024-Certified-Tax-Roll.zip
+  Dimmit:
+    district: auto
+    url: https://dimmit-cad.org/wp-content/uploads/2026/08/2026-REAL-MH-CERTIFIED-ROLL.zip
+  Ector:
+    district: auto
+    url: https://www.ectorcad.org/downloads/car/2026_CERTIFIED_RE_APPRAISAL_ROLL-7222026.ZIP
+  Fort Bend:
+    district: auto
+    url: https://www.fbcad.org/wp-content/uploads/2026/07/PropertyData-Post2026Cert-Redacted.zip
+  Gaines:
+    district: auto
+    url: https://gainescad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Real-Property-Data.zip
+  Galveston:
+    district: auto
+    url: https://galvestoncad.org/wp-content/uploads/2025/08/2025_Cert_Web_Export.zip
+  Garza:
+    district: auto
+    url: https://garzacad.org/wp-content/uploads/2026/08/A085dwacc-1.csv
+  Gillespie:
+    district: auto
+    url: https://gillespiecad.org/wp-content/uploads/2026/08/2026-Gillespie-Certified-Roll-Export.zip
+  Grayson:
+    district: auto
+    url: https://maps.graysonappraisal.org/ORR_Export/GCAD_Export.zip
+  Gregg:
+    district: auto
+    url: https://gcad.org/wp-content/uploads/2025/07/2025_gcad_certified_real_appraisal_data.zip
+  Grimes:
+    district: auto
+    url: https://grimescad.org/Portals/0/Documents/Appraisal Roll/2025 Certified Roll.txt?ver=WDypJTrB30e6PsrNxYMkAA%3d%3d
+  Guadalupe:
+    district: auto
+    url: https://guadalupead.org/wp-content/uploads/2026/07/2026-GCO-Certified-Appraisal-Roll-Supp-0.zip
+  Hardin:
+    district: auto
+    url: https://hardin-cad.org/wp-content/uploads/2026/08/2026-Certified-Roll.zip
+  Harris:
+    district: hcad
+    url: https://download.hcad.org/data/CAMA/{year}/
+    note: Real_acct_owner.zip and Real_jur_exempt.zip; --fetch takes them
+  Hill:
+    district: auto
+    url: https://hillcad.org/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-082726.zip
+  Hood:
+    district: auto
+    url: https://hoodcad.net/wp-content/uploads/2026/08/2026-CERTIFIED-WEB-FILE-TAXPAYER-COPY.zip
+  Howard:
+    district: auto
+    url: https://howardcad.org/wp-content/uploads/2026/07/2026-REAL-MH-CERTIFIED-ROLL-1.zip
+  Hudspeth:
+    district: auto
+    url: https://hudspethcad.org/wp-content/uploads/2023/08/2020-HUDSPETH-APPRAISAL-ROLL-EXPORT.zip
+  Jefferson:
+    district: auto
+    url: https://jcad.org/wp-content/uploads/2026/07/CERTIFIED-2026_0_PUBLIC.zip
+  Johnson:
+    district: auto
+    url: https://johnsoncad.com/wp-content/uploads/2026/08/BATCH_896.all_.zip
+  Kaufman:
+    district: auto
+    url: https://kaufman-cad.org/wp-content/uploads/2026/07/2026-Certified-Export-Files.zip
+  Kenedy:
+    district: auto
+    url: https://kenedycad.org/wp-content/uploads/2026/07/Certified-Appraisal-Roll-Export-all-Properties.zip
+  Kimble:
+    district: auto
+    url: https://kimblecad.org/wp-content/uploads/2025/09/2025-CERTIFIED-APPRAISAL-ROLL.zip
+  Lavaca:
+    district: auto
+    url: https://lavacacad.com/wp-content/uploads/2026/07/2026-certified-roll-1-1.zip
+  Midland:
+    district: auto
+    url: https://midcad.org/wp-content/uploads/2026/08/2026-MIDLAND-CERTIFIED-WEB-3.zip
+  Milam:
+    district: auto
+    url: https://milamad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-All-Property-Types.zip
+  Newton:
+    district: auto
+    url: https://newtoncad.org/wp-content/uploads/2026/09/2026-APP-ROLL-NEWTON-CAD.zip
+  Nueces:
+    district: auto
+    url: https://nuecescad.net/wp-content/uploads/2026/08/Certified-Public-Export-2026.zip
+  Orange:
+    district: auto
+    url: https://orangecad.net/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Export-Files.zip
+  San Jacinto:
+    district: auto
+    url: https://sjcad.org/wp-content/uploads/2026/07/County.zip
+  San Patricio:
+    district: auto
+    url: https://sanpatcad.org/wp-content/uploads/2026/08/ALL-ENTITIES.zip
+  Scurry:
+    district: auto
+    url: https://scurrytex.com/wp-content/uploads/2026/08/2026-08-12-CERTIFIED-COMPLETE-ROLL.zip
+  Shackelford:
+    district: auto
+    url: https://shackelfordcad.com/wp-content/uploads/2025/08/2025-08-25_000412_APPRAISAL_IMPROVEMENT_INFO.zip
+  Shelby:
+    district: auto
+    url: https://www.shelbycad.com/_files/archives/071ca3_fd398e437ecf447db391718121a6a721.zip?dn=2026-08-20_001098_2026%20CERTIFIED%20SUPP%201.zip
+  Smith:
+    district: auto
+    url: https://www.smithcad.org/data/2026/2026_Real_Property_Certifled_AppraisalRoll_cd.zip
+  Tarrant:
+    district: tad
+    url: https://www.tad.org/content/data-download/PropertyData_2025(Certified).ZIP
+    exemptions_url: https://www.tad.org/content/data-download/PropertyData_Exemptions_2025(Certified).ZIP
+  Taylor:
+    district: auto
+    url: https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_2026_Certified_Adjusted_Appraisal_Roll_17Aug26.zip
+  Titus:
+    district: auto
+    url: https://titus-cad.org/wp-content/uploads/2025/11/2025-CERTIFIED-ROLL.zip
+  Travis:
+    district: auto
+    url: https://traviscad.org/wp-content/largefiles/2026%20Certified%20Appraisal%20Export%20Supp%200_07182026.zip
+  Trinity:
+    district: auto
+    url: https://trinitycad.net/wp-content/uploads/2026/07/2026-CERTIFIED-APPRAISAL-ROLL.zip
+  Victoria:
+    district: auto
+    url: https://victoriacad.org/wp-content/uploads/2024/07/2024-CERTIFIED-ROLL.zip
+  Washington:
+    district: auto
+    url: https://washingtoncad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll.zip
+  Wichita:
+    district: auto
+    url: https://wadtx.com/wp-content/uploads/2026/07/2026-CERTIFIED-REAL-ROLL.zip
+  Williamson:
+    district: wcad
+    url: https://data.wcad.org/
+    note: Property, Land and Exemptions exports; --fetch takes them
+  Wilson:
+    district: auto
+    url: https://wilson-cad.org/wp-content/uploads/2024/09/2024-WCAD-APPR-ROLL.zip
+  Yoakum:
+    district: auto
+    url: https://yoakumcad.org/wp-content/uploads/2024/08/CERTIFIED-ROLL-2024.zip

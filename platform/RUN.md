@@ -162,6 +162,8 @@ platform/bulk/terrain10.sh --priority 20 --from 81      # ten-metre terrain over
 python3 platform/etl/market_import.py listings.csv --county Llano --source "Broker export" --licence "licensed:x"  # the price card's feed
 python3 platform/etl/taxroll_import.py --district hcad --county Harris --fetch      # the district's own roll export → cad_local/Harris.taxroll.json (hcad, dcad, wcad adapters)
 python3 platform/bulk/taxroll_bulk.py --county Harris                               # exemptions, the open-space (1-d-1) appraisal, its saving and the rollback estimate on every parcel
+python3 platform/etl/taxroll_sweep.py --all                                        # every county in data/taxroll/sources.yaml: fetch the district's export, read it, stamp, drop the download; ledger cad_local/.taxroll.json
+python3 platform/etl/taxroll_sweep.py --status; python3 platform/etl/taxroll_sweep.py --report   # what each county did; platform/docs/taxroll-sweep.md, county by county
 python3 platform/etl/site_memo.py --county Llano --from-leads industrial --top 10   # one buy memo per lead, contacts/memos/
 python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.json --answers answers.csv   # the broker's buckets vs the key
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures

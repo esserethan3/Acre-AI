@@ -4360,6 +4360,86 @@ _ic4 = __import__("intake_chain")
 check("taxroll" in _ic4.PASSES and _ic4.ORDER[-1] == "taxroll" and _ic4.ORDER[-2] == "roll", "the taxroll pass is in the chain, after the roll")
 
 
+# ---- taxroll: the statewide sweep's readers — PACS tab and fixed width, the web export, the Property Data Export bundle,
+# a parcel DBF, Tarrant's pipe file — each on a fixture, keyed by trial against the county's own keys
+check(_ti.pacs_code("HSLOC") == "HS" and _ti.pacs_code("DVHS") == "DVT" and _ti.pacs_code("DV3") == "DV" and _ti.pacs_code("EX-XV") == "TOT"
+      and _ti.pacs_code("EX366") == "TOT" and _ti.pacs_code("ABT-CITY") == "ABT" and _ti.pacs_code("O65LOC") == "OV65" and _ti.pacs_code("POL") == "PC" and _ti.pacs_code("") == "",
+      "PACS exemption codes read into the vocabulary by name and by prefix")
+_ck = _ti.choose_key([{"geo": "002 1069001", "prop": "000000100000"}, {"geo": "002 1069002", "prop": "000000100001"}], {"1069001", "1069002", "x"})
+check(_ck == ("geo", "last", 2) and _ti.choose_key([{"id": "25392"}], {"R25392"}) == ("id", "R", 1) and _ti.choose_key([{"id": "7"}], {"nothing"})[2] == 0,
+      "the key column and its form are chosen by hits: Grayson's last geo segment, Bastrop's R-prefixed parcel id")
+# the tab flavour
+with _zf.ZipFile(os.path.join(_tmp, "tab.zip"), "w") as _z:
+    _z.writestr("externalnal.tab", "ACCOUNT\tGEO ACCOUNT NUM\tLAND PTD\tLAND MKT VALUE\tPROD LAND VAL\tLAND ASSESSED VALUE\tMKT VAL\tASSESSED VALUE\n"
+                "R000000128\t126.0001.00010\tD1\t360120\t624\t624\t360120\t624\nR000000129\t126.0001.00060\tA1\t50000\t0\t50000\t250000\t250000\n")
+    _z.writestr("externalexemptions.tab", "ACCOUNT\tGEO ACCOUNT\tEXEMPT CD\tEXEMPT CD DESC\tJURISDICTION\tTAX DIST EXEMPT VAL\nR000000129\t126.0001.00060\tHSLOC\tHomestead Local Option\t126\t33000\nR000000129\t126.0001.00060\tDVHS\t100% DV\t126\t1\n")
+_r, _m = _ti.read_pacs(os.path.join(_tmp, "tab.zip"), {"126.0001.00010", "126.0001.00060"})
+check(_m["key_column"] == "GEO ACCOUNT NUM (raw)" and _r["126.0001.00010"]["sa"] == "open-space" and _r["126.0001.00010"]["agu"] == 624 and _r["126.0001.00010"]["agm"] == 360120
+      and _r["126.0001.00060"]["ex"] == ["DVT", "HS"] and _r["126.0001.00060"]["sa"] == "none" and _ti.sniff(os.path.join(_tmp, "tab.zip")) == "pacs",
+      "the PACS tab export: keyed by the geo account, the productivity value makes open-space, the exemption rows join by account")
+# the fixed-width flavour: a record built from the layout itself
+_lay = _ti.load_layout(); _sl = _ti._fixed_slices(_lay)
+def _fixed_line(vals):
+    line = [" "] * _lay["record_length"]
+    for f, v in vals.items():
+        a, b = _sl[f]; s = str(v).rjust(b - a, "0") if str(v).isdigit() else str(v).ljust(b - a)
+        line[a:b] = list(s[:b - a])
+    return "".join(line) + "\r\n"
+_rec1 = _fixed_line({"prop_id": 12, "prop_type_cd": "R", "prop_val_yr": 2026, "geo_id": "99.0001.0000.0005", "land_non_hstd_val": 0, "ag_use_val": 1674, "ag_market": 365096,
+                     "appraised_val": 626167, "assessed_val": 262745, "hs_exempt": "T", "ov65_exempt": "F", "ex_exempt": "F", "land_state_cd": "E1", "market_value": 626167})
+_rec2 = _fixed_line({"prop_id": 13, "prop_type_cd": "P", "prop_val_yr": 2026, "geo_id": "BPP-1", "appraised_val": 5000, "assessed_val": 5000, "hs_exempt": "F"})
+_rec3 = _fixed_line({"prop_id": 14, "prop_type_cd": "R", "prop_val_yr": 2026, "geo_id": "99.0001.0000.0006", "appraised_val": 100000, "assessed_val": 100000, "hs_exempt": "F", "ex_xv_exempt": "T", "land_state_cd": "X"})
+with _zf.ZipFile(os.path.join(_tmp, "fixed.zip"), "w") as _z:
+    _z.writestr("2026-07-17_000001_APPRAISAL_INFO.TXT", _rec1 + _rec2 + _rec3)
+_r, _m = _ti.read_pacs_fixed(os.path.join(_tmp, "fixed.zip"), {"99.0001.0000.0005", "99.0001.0000.0006"})
+check(_m["accounts"] == 2 and _m["roll_year"] == "2026" and _r["99.0001.0000.0005"]["ex"] == ["AG", "HS"] and _r["99.0001.0000.0005"]["agu"] == 1674 and _r["99.0001.0000.0005"]["agm"] == 365096
+      and _r["99.0001.0000.0005"]["mkt"] == 626167 and _r["99.0001.0000.0006"]["tot"] and "TOT" in _r["99.0001.0000.0006"]["ex"] and "BPP-1" not in _r
+      and _ti.sniff(os.path.join(_tmp, "fixed.zip")) == "pacs_fixed",
+      "the fixed-width export: fields cut at the layout's positions, personal property left out, the EX-X? flags a total exemption")
+with _zf.ZipFile(os.path.join(_tmp, "notfixed.zip"), "w") as _z:
+    _z.writestr("APPRAISAL_INFO.TXT", "x" * 3000 + "\n")
+try:
+    _ti.read_pacs_fixed(os.path.join(_tmp, "notfixed.zip"), set()); _refused = False
+except SystemExit as e:
+    _refused = "does not read as layout" in str(e)
+check(_refused, "a file that is not in the layout is refused, not cut into nonsense")
+# the web export
+with _zf.ZipFile(os.path.join(_tmp, "web.zip"), "w") as _z:
+    _z.writestr("export_webprop.txt", "webprop_id,webprop_geoid,webprop_exempt,webprop_hscode,webprop_dvcode,webprop_lndmkt,webprop_prd,webprop_prdmkt,webprop_mkt,webprop_ptdlnd\n"
+                "R000000026,10800.000.0013.0,,,0,0,1530,266090,297920,D1\nR000000027,10800.000.0014.0,J,S,4,50000,0,0,300000,A1\nP000000028,BPP,,,0,0,0,0,10,L1\n")
+_r, _m = _ti.read_webprop(os.path.join(_tmp, "web.zip"), {"10800.000.0013.0", "10800.000.0014.0"})
+check(_m["accounts"] == 2 and _r["10800.000.0013.0"]["sa"] == "open-space" and _r["10800.000.0013.0"]["agu"] == 1530 and _r["10800.000.0013.0"]["agm"] == 266090
+      and _r["10800.000.0014.0"]["ex"] == ["DV", "HS", "TOT"] and _r["10800.000.0014.0"]["tot"] and _ti.sniff(os.path.join(_tmp, "web.zip")) == "webprop",
+      "the web export: productivity and its market value, the homestead code, the veteran band and the total-exemption letter")
+# the Property Data Export bundle, split one table per zip, without an exemptions table
+_pz = os.path.join(_tmp, "pde_parts.zip")
+with _zf.ZipFile(_pz, "w") as _outer:
+    for name, body in (("Property Data Export - Property.zip", "RecordType,PropertyID,QuickRefID,PropertyNumber,CurrMarketValue,CurrAssessedValue,CurrLandValue,CurrAgValue\n1,1,R1,7800-02-003-0100-907,500000,120000,400000,20000\n1,2,R2,7800-02-005-0050-907,300000,300000,100000,0\n"),
+                       ("Property Data Export - Land.zip", "RecordType,PropertyID,StateCode,AgFlag\n3,1,D1,Y\n3,2,A1,\n")):
+        _b = _io.BytesIO()
+        with _zf.ZipFile(_b, "w") as _inner:
+            _inner.writestr("PropertyDataExport1.txt", body)
+        _outer.writestr(name, _b.getvalue())
+_p = _ti.unnest(_pz, _tmp)
+_r, _m = _ti.read_pde(_p, {"7800-02-003-0100-907", "7800-02-005-0050-907"})
+check(_p != _pz and _m["key_column"] == "PropertyNumber (raw)" and _m["exemptions_table"] is False and _r["7800-02-003-0100-907"]["ex"] is None
+      and _r["7800-02-003-0100-907"]["sa"] == "open-space" and _r["7800-02-003-0100-907"]["agm"] == 400000 and _r["7800-02-005-0050-907"]["ex"] is None and _r["7800-02-005-0050-907"]["sa"] == "none",
+      "a bundle split across zips is combined; without an exemptions table the exemptions are unknown, not none, and the ag value still makes open-space")
+_sx = _tb.stamps_for({}, _r["7800-02-003-0100-907"], 2.0, "x")
+check("parcel.exemptions" not in _sx and "parcel.homestead" not in _sx and _sx["parcel.special_appraisal"] == "open-space" and _sx["parcel.rollback_est"] == round((400000 - 20000) * 0.02 * 3.3),
+      "the pass leaves the exemption fields off a parcel whose export names none, and still estimates the rollback")
+# Tarrant's pipe files
+_td2 = _tf.mkdtemp()
+with _zf.ZipFile(os.path.join(_td2, "PropertyData_2025_Certified_.ZIP"), "w") as _z:
+    _z.writestr("PropertyData_2025.txt", "RP|Appraisal_Year|Account_Num|GIS_Link|State_Use_Code|Land_Value|Total_Value|Ag_Acres|Ag_Value\nR|2025|1|14437-2-1|A|100000|400000|0|0\nC|2025|2|14437-2-2|C1|450000|450000|0|0\nR|2025|3|14437-2-3|D1|900000|900000|80|4000\nM|2025|4|14437-2-4|G|0|10|0|0\n")
+with _zf.ZipFile(os.path.join(_td2, "PropertyData_Exemptions_2025_Certified_.ZIP"), "w") as _z:
+    _z.writestr("PropertyData_Exemptions_2025.txt", "TaxYear|Account_Num|GIS_Link|Exemption|ExemptionPct\n2025|1|14437-2-1|HOMESTEAD GENERAL 11.13(b)|100\n2025|1|14437-2-1|Homestead Application|\n2025|2|14437-2-2|PUBLIC PROPERTY 11.11|100\n2025|3|14437-2-3|AGRICULTURAL 1D1 23.51|100\n")
+_r, _m = _ti.read_tad(_td2)
+check(_m["accounts"] == 3 and _r["14437-2-1"]["ex"] == ["HS"] and _r["14437-2-2"]["tot"] and _r["14437-2-3"]["sa"] == "open-space" and _r["14437-2-3"]["agu"] == 4000 and _r["14437-2-3"]["agm"] == 900000
+      and "14437-2-4" not in _r and _ti.tad_code("Homestead Application") is None,
+      "Tarrant: real and commercial accounts keyed by the GIS link, exemptions named as the district names them, bookkeeping rows ignored, minerals left out")
+
+
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

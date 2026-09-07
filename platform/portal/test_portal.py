@@ -86,6 +86,8 @@ def main() -> None:
     _t = c.get("/tiles/parcels.pmtiles", headers={"Range": "bytes=256-259"})
     check(_t.status_code == 206 and _t.content == bytes([0, 1, 2, 3]) and c.get("/api/me").json()["index"]["tiles"]["parcels"],
           "/tiles serves the PMTiles archive by byte range (206) — the map reads one tile at a time, no tile server")
+    _msrc = open(A.memo_mod.__file__, encoding="utf-8").read()
+    check("<html lang=en>" in _msrc and "<title>Acre memo" in _msrc, "the memo's HTML declares its language and a title, so the printed PDF is tagged with /Lang and /Title (3.1.1, 2.4.2)")
     _html = open(os.path.join(os.path.dirname(A.__file__), "static", "index.html"), encoding="utf-8").read()
     _js = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
     check('/vendor/pmtiles.js' in _html and "addProtocol('pmtiles'" in _js and "'source-layer': 'parcels'" in _js and os.path.exists(os.path.join(A.ROOT, "platform", "app", "vendor", "pmtiles.js")),

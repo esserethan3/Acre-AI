@@ -263,7 +263,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     ds = f"{dev['score']:.0f}/100 (band {dev['band'][0]:.0f}–{dev['band'][1]:.0f}, confidence {dev['confidence']:.0%})" if dev.get("score") is not None else (dev.get("why_none") or "not scored")
     card = site.get("card") or {}
     tenure = "—" if o.get("tenure_years") is None else f"{o['tenure_years']:.0f} years on the roll"
-    parts = [f"<!doctype html><html><head><meta charset=utf-8><title>Acre memo — {_esc(site['county'])} County {_esc(site['apn'])}</title><style>{CSS}</style></head><body><div class=page>",
+    parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre memo — {_esc(site['county'])} County {_esc(site['apn'])}</title><style>{CSS}</style></head><body><div class=page>",
              f"<div class=head><div><div class=brand>ACRE AI · ACQUISITION MEMO</div><h1>{_esc(site['county'])} County, parcel {_esc(site['apn'])}</h1>"
              f"<div class=mute>{o.get('acres') or 0:,.1f} acres · {_esc(o.get('site_class') or '')} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · target: {_esc(use)}, "
              f"{t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr, {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres</div>"

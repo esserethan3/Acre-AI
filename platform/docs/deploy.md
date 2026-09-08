@@ -46,7 +46,7 @@ hours: saved searches re-run, live sites re-scored, alerts written), `caddy`
 compose ps` shows the portal healthy and the monitor simply up. Caddy sets `X-Forwarded-Proto`, so the
 session cookie is `Secure`, and allows a request body of 28 MB: the uploads
 travel base64 in JSON, so the data room's 20 MB document needs 27 MB on the
-wire. Raise both together if a cap changes.
+wire. Raise both together if a cap changes. `/health` also reports `monitor_last` (the epoch of the monitor's last pass) and `monitor_stale` (true when that pass is more than twelve hours old, or there has been none), so an external check can alert on a monitor that stopped; the Data page shows the same pass in words.
 
 ## Backups
 

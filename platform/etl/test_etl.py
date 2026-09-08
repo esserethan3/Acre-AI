@@ -4223,6 +4223,9 @@ check('"parcel.gross_acres" >= 12.0' in _cr.where_sql({"acres_min": "12"}) and "
       "numeric strings are coerced and county names quoted — where_sql trusts no caller")
 _pq = _cr.parse("100 to 1,000 acres within 40 miles of Houston held more than 15 years")
 check("ownership.tenure_min_years" in _cr.where_sql(_pq) and "reaches 7.5 years" in " ".join(_pq["understood"]), "the screen reads the tenure bracket and says how far back the rolls reach")
+_pie = _cr.parse("Industrial site within 10 miles of an interstate exit"); _pfi = _cr.parse("within 5 miles of a freeway interchange")
+check(_pie["exit_max_mi"] == 10 and _pie["interstate_max_mi"] is None and sum("within 10 mi" in u for u in _pie["understood"]) == 1 and _pfi["exit_max_mi"] == 5 and _pfi["interstate_max_mi"] is None,
+      "\"within 10 miles of an interstate exit\" is one screen on the exit, not two; \"a freeway interchange\" is an exit")
 _pfw = _cr.parse("300 acres, 345 kV within 5 miles, no floodway"); _pfd = _cr.parse("300 acres, 345 kV within 5 miles"); _pfn = _cr.parse("300 acres, under 5% floodway, under 10% floodplain")
 check(_pfw["floodway_max_pct"] == 1.0 and _pfw["flood_max_pct"] is None and any("no regulatory floodway" in u for u in _pfw["understood"]) and 'coalesce("parcel.floodway_fraction", 0) <= 0.01' in _cr.where_sql(_pfw)
       and _pfd["floodway_max_pct"] is None and 'coalesce("parcel.floodway_fraction", 0) < 0.25' in _cr.where_sql(_pfd) and "floodway" not in " ".join(_pfd["understood"])

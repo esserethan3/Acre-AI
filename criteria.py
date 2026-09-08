@@ -95,7 +95,7 @@ def parse(text: str) -> dict:
     what looked like a requirement but was not understood."""
     t = " " + re.sub(r"\s+", " ", text.lower()).replace("–", "-").replace("—", "-") + " "
     p = {"text": text, "use": None, "load_mw": None, "water_afy": None, "acres_min": None, "acres_max": None,
-         "transmission_max_mi": None, "transmission_min_kv": None, "substation_max_mi": None, "flood_max_pct": None, "exclude_floodway": True,
+         "transmission_max_mi": None, "transmission_min_kv": None, "substation_max_mi": None, "flood_max_pct": None, "floodway_max_pct": None, "exclude_floodway": True,
          "interstate_max_mi": None, "highway_max_mi": None, "exit_max_mi": None, "rail_max_mi": None, "airport_max_mi": None,
          "slope_max_pct": None, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
          "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
@@ -140,11 +140,18 @@ def parse(text: str) -> dict:
     if re.search(r"three-?phase|3-?phase", t):
         p["understood"].append("three-phase power (any parcel with a line within reach; not a screen)")
     # flood and terrain
-    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:flood|sfha|floodplain)", t)
+    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:flood(?!way)|sfha|floodplain)", t)
     if m:
         p["flood_max_pct"] = _n(m.group(1)); p["understood"].append(f"under {p['flood_max_pct']:g}% floodplain")
     elif re.search(r"(?:no|zero|outside(?: the)?|out of the)\s*flood(?!way)", t):      # "no floodway" is the floodway rule below, not a floodplain cap
         p["flood_max_pct"] = 1.0; p["understood"].append("no floodplain (under 1%)")
+    # the regulatory floodway: every search screens a tract more than a quarter in the floodway out (the
+    # default below); a sentence that says "no floodway" means none, and one that names a share takes it
+    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:regulatory )?floodway", t)
+    if m:
+        p["floodway_max_pct"] = _n(m.group(1)); p["understood"].append(f"under {p['floodway_max_pct']:g}% floodway")
+    elif re.search(r"(?:no|zero|without a|not in(?: a| the)?|outside(?: of)?(?: the)?|out of the|free of(?: the)?)\s*(?:regulatory )?floodway", t):
+        p["floodway_max_pct"] = 1.0; p["understood"].append("no regulatory floodway (under 1% of the tract)")
     if re.search(r"\bflat\b|level ground|level terrain", t):
         p["slope_max_pct"] = 3.0; p["understood"].append("flat (mean grade under 3%)")
     m = re.search(r"(?:<|under|less than|max(?:imum)?)\s*" + _NUM + r"\s*%\s*(?:slope|grade)", t)
@@ -244,7 +251,7 @@ def target_of(p: dict) -> dict:
     return t
 
 
-NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_min_kv", "substation_max_mi", "flood_max_pct",
+NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_min_kv", "substation_max_mi", "flood_max_pct", "floodway_max_pct",
                  "interstate_max_mi", "highway_max_mi", "rail_max_mi", "airport_max_mi", "fiber_max_mi", "exit_max_mi",
                  "slope_max_pct", "min_tenure_years", "max_price_per_acre")
 
@@ -291,7 +298,9 @@ def where_sql(p: dict) -> str:
         w.append(f'"parcel.substation_m" <= {p["substation_max_mi"] * MI}')
     if p.get("flood_max_pct") is not None:
         w.append(f'coalesce("parcel.sfha_fraction", 0) <= {p["flood_max_pct"] / 100.0}')
-    if p.get("exclude_floodway"):
+    if p.get("floodway_max_pct") is not None:
+        w.append(f'coalesce("parcel.floodway_fraction", 0) <= {p["floodway_max_pct"] / 100.0}')
+    elif p.get("exclude_floodway"):
         w.append('coalesce("parcel.floodway_fraction", 0) < 0.25')
     for key, col in (("interstate_max_mi", "parcel.interstate_m"), ("highway_max_mi", "parcel.highway_m"),
                      ("rail_max_mi", "parcel.rail_m"), ("airport_max_mi", "parcel.airport_m"), ("fiber_max_mi", "parcel.fiber_m")):

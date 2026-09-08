@@ -400,7 +400,7 @@ SCENARIO_KEYS = {                                   # what a scenario may change
     "load_mw": ("load", "MW", 0, 5000), "water_afy": ("water", "acre-ft/yr", 0, 100000), "acres_min": ("acres at least", "acres", 0, 100000), "acres_max": ("acres at most", "acres", 1, 200000),
     "transmission_max_mi": ("transmission within", "mi", 0.1, 100), "transmission_min_kv": ("transmission of at least", "kV", 12, 765), "substation_max_mi": ("substation within", "mi", 0.1, 100),
     "interstate_max_mi": ("interstate within", "mi", 0.1, 200), "exit_max_mi": ("freeway exit within", "mi", 0.1, 200), "rail_max_mi": ("rail within", "mi", 0.1, 100),
-    "flood_max_pct": ("floodplain at most", "%", 0, 100), "slope_max_pct": ("slope at most", "%", 0, 100), "min_readiness": ("readiness at least", "", 0, 100), "fiber_max_mi": ("fiber within", "mi", 0.1, 100)}
+    "flood_max_pct": ("floodplain at most", "%", 0, 100), "floodway_max_pct": ("floodway at most", "%", 0, 100), "slope_max_pct": ("slope at most", "%", 0, 100), "min_readiness": ("readiness at least", "", 0, 100), "fiber_max_mi": ("fiber within", "mi", 0.1, 100)}
 
 
 def scenario_overrides(d) -> dict:

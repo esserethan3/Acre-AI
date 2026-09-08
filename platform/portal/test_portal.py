@@ -566,6 +566,13 @@ def main() -> None:
           "a body that is not base64, or empty, is a 400")
     check(c5.post(f"/api/requests/{rq['id']}/files", json={"name": "x", "content_b64": "AA=="}).status_code == 403 and c5.get(f"/api/requests/{rq['id']}/files/{up['id']}").status_code == 200, "a viewer downloads attachments and cannot add one")
     check(os.path.exists(os.path.join(os.environ["ACRE_REQUEST_FILES"], "1", str(rq["id"]))), "attachments live under the request-files directory, outside git")
+    # the image mounts the county files read-only, so every directory the portal writes must be set to the state volume there
+    with open(os.path.join(ROOT, "deploy", "Dockerfile"), encoding="utf-8") as fh:
+        _dk = fh.read()
+    _writes = {"ACRE_PORTAL_DB": "portal.sqlite", "ACRE_REPORTS": "reports", "ACRE_REQUEST_FILES": "requests", "ACRE_DOCS": "docs", "ACRE_AERIALS": "aerials", "ACRE_OUTLINES": "outlines", "ACRE_GEOMETRY": "geometry", "ACRE_CHANGES": "changes"}
+    _bad = [k for k, v in _writes.items() if f"{k}=/state/{v}" not in _dk]
+    check(not _bad and "ACRE_INDEX=/data/cad_local/index" in _dk and "ACRE_TILES=/data/cad_local/tiles" in _dk and all(f"/state/{v}" in _dk.split("mkdir -p", 1)[1].split("\n\n", 1)[0] for v in _writes.values() if v != "portal.sqlite"),
+          f"the image keeps every directory the portal writes on the state volume and reads the index and the tiles from the mount ({_bad or 'all set'})")
     wr = c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "water"}).json()
     c.patch(f"/api/requests/{wr['id']}", json={"status": "requested"})
     c.patch(f"/api/requests/{wr['id']}", json={"status": "received", "response": "About 1,200 AF/yr looks permittable as a historic-use-plus operating permit with 1,500 ft spacing."})

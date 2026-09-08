@@ -61,6 +61,12 @@
       "skillPath": "skills/food-delivery-scraping/SKILL.md",
       "computedHash": "0a2909ef506b86088115708d9123a99e97967adf5a796366c6d0bbab96a46ee6"
     },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576"
+    },
     "gdal": {
       "source": "isaaccorley/geospatial-skills",
       "sourceType": "github",
@@ -229,6 +235,12 @@
       "skillPath": "skills/planet-bulk-download/SKILL.md",
       "computedHash": "8f7f3e2311c48602d803ac04e14f55e5b62b6204cf5513059fd1693a38682231"
     },
+    "playwright-skill": {
+      "source": "lackeyjb/playwright-skill",
+      "sourceType": "github",
+      "skillPath": "skills/playwright-skill/SKILL.md",
+      "computedHash": "813e921d157dccfeff1b2f60dd0cdb1fe7dd02c77c2762cb7dd320dae17fc562"
+    },
     "pmtiles-pipeline": {
       "source": "isaaccorley/geospatial-skills",
       "sourceType": "github",
@@ -360,6 +372,24 @@
       "sourceType": "github",
       "skillPath": "skills/travel-hotel-scraping/SKILL.md",
       "computedHash": "85d07520409deb1b47fd3aa065b77bd9b612edfb3d9fe584e8db2579b2578eee"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "3219a1944e404ffc14d1d9d6aef6dd2e3855b81387ee0a044ccbfe14d34c2357"
+    },
+    "web-design": {
+      "source": "xiaopu-ai/web-design",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "63595868c18c04209ae2ea84eee8d8f58a820d120bce9e039294400ac68313e3"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "a6a44d5498f7e8f68289902f3dedfc6f38ae0cee1e96527c80724cf27f727c2a"
     },
     "web-scraping-playbook": {
       "source": "thirdwatch-dev/scraping-skills",

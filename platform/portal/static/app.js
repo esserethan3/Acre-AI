@@ -117,7 +117,7 @@ async function home() {
 /* -------------------------------------------------------------- search --- */
 function rowsTable(rows, opts = {}) {
   return `<div class="tbl"><table><thead><tr><th class="n">#</th><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th class="n" title="mapped building footprints in a parcel-sized circle on the centroid (Overture), square feet">Built</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
-  ${rows.map(r => `<tr class="click${r.stage ? ' inpipe' : ''}" data-c="${esc(r.county)}" data-a="${esc(r.apn)}"><td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres)}</td><td class="n"><b>${sc(r.readiness)}</b></td><td>${pill(r.verdict)}</td>
+  ${rows.map(r => `<tr class="click${r.stage ? ' inpipe' : ''}${r.new ? ' isnew' : ''}" data-c="${esc(r.county)}" data-a="${esc(r.apn)}"><td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}${r.new ? ' <span class="pill new">new</span>' : ''}</td><td class="n">${fmt(r.acres)}</td><td class="n"><b>${sc(r.readiness)}</b></td><td>${pill(r.verdict)}</td>
     ${['power', 'water', 'development', 'transportation', 'commercial'].map(k => `<td class="n">${sc(r.components?.[k]?.score)}</td>`).join('')}<td class="n small">${builtCell(r)}</td><td class="small">${esc((r.highlights || [])[0] || (r.reasons || [])[0] || '')}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>${r.project ? `<div class="small mute">${esc(r.project)}</div>` : ''}` : ''}</td>` : ''}</tr>`).join('')}
   </tbody></table></div>`;
 }
@@ -131,8 +131,11 @@ async function searchView(q, overrides) {
   $('#topQ').value = q;
   if (overrides === undefined) SCENARIO = null; else SCENARIO = overrides;
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
-  const f = await api('/api/search', {body: SCENARIO ? {text: q, overrides: SCENARIO} : {text: q}}); LAST = f;
+  const reuse = !!(LAST && LAST.since && !SCENARIO && LAST.profile && LAST.profile.text === q);   // a saved search just run from its page: show that run, with what entered and left since the last one
+  const f = reuse ? LAST : await api('/api/search', {body: SCENARIO ? {text: q, overrides: SCENARIO} : {text: q}}); LAST = f;
+  const since = reuse ? f.since : null; delete f.since;
   const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
+  const siteLinks = xs => xs.map(x => `<a class="ul" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>`).join(', ');
   const p = f.profile; const top = f.tier1[0];
   v.innerHTML = `
   <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds}s</span>
@@ -142,6 +145,7 @@ async function searchView(q, overrides) {
   <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
   <div class="funnel"><div class="step"><span class="up">Texas parcels analysed</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the hard requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Qualified (readiness ≥ ${p.min_readiness || 55}, no NO-GO)</span><b>${fmt(f.qualified)}</b></div><div class="step hi"><span class="up">Tier 1</span><b>${f.tier1.length}</b></div></div>
   ${f.note ? `<p class="small warn">${esc(f.note)}</p>` : ''}
+  ${since ? `<p class="small" id="sinceLine"><b>${esc(since.name)}</b> run now${since.first ? ' — its first run, so nothing is new yet; the next run says what entered and left' : `. Since the last run (${when(since.last_run)}): <b>${since.entered.length}</b> entered Tier 1${since.entered.length ? ' — ' + siteLinks(since.entered) : ''}; <b>${since.left.length}</b> left${since.left.length ? ' — ' + siteLinks(since.left) : ''}. New rows are marked.`}</p>` : ''}
   <details id="scenarioBox" class="card" style="margin:10px 0"${SCENARIO ? ' open' : ''}><summary><b>Scenario</b> <span class="small mute">— change the ask and see what moves: the load, the water, the acres, the miles; the parcels do not change, the question does</span></summary>
     <form id="scForm" class="row" style="margin-top:8px" aria-label="Scenario">${[['load_mw', 'MW'], ['water_afy', 'AF/yr'], ['acres_min', 'Acres min'], ['acres_max', 'Acres max'], ['transmission_max_mi', 'Transmission mi'], ['transmission_min_kv', 'kV'], ['exit_max_mi', 'Exit mi'], ['interstate_max_mi', 'Interstate mi'], ['flood_max_pct', 'Flood %'], ['floodway_max_pct', 'Floodway %'], ['min_readiness', 'Readiness ≥']].map(([k, l]) => `<label class="small">${l} <input class="sc" data-k="${k}" type="number" step="any" value="${(SCENARIO && SCENARIO[k] != null) ? SCENARIO[k] : (p[k] ?? '')}" style="width:74px"></label>`).join('')}
       <button class="pri sm" type="submit">Compare</button><button class="sm" type="button" id="scApply">Apply</button>${SCENARIO ? '<button class="sm" type="button" id="scClear">Back to the ask</button>' : ''}</form><div id="scOut"></div></details>
@@ -997,11 +1001,11 @@ async function siteDrawer(id, p) {
 /* ------------------------------------------------------ saved searches --- */
 async function searches() {
   const r = await api('/api/searches'); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
-  $('#view').innerHTML = `<h1>Saved searches</h1><p class="mute small">Each one re-runs on the monitor's schedule; a parcel entering or leaving Tier 1 becomes an alert.</p>
+  $('#view').innerHTML = `<h1>Saved searches</h1><p class="mute small">Each one re-runs on the monitor's schedule; a parcel entering or leaving Tier 1 becomes an alert. Run opens the results with what entered and left since the last run, the new rows marked.</p>
   <div class="tbl"><table><thead><tr><th>Name</th><th>Criteria</th><th>Project</th><th class="n">Qualified</th><th class="n">Tier 1</th><th>Last run</th><th>Monitor</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
   ${r.searches.map(s => `<tr><td><b>${esc(s.name)}</b></td><td class="small">${esc(s.text)}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="n">${s.last_counts ? fmt(s.last_counts.qualified) : '—'}</td><td class="n">${s.last_counts ? s.last_counts.tier1 : '—'}</td><td class="small">${when(s.last_run)}</td>
     <td>${canEdit ? `<input type="checkbox" class="mon" aria-label="Monitor ${esc(s.name)}" data-id="${s.id}" ${s.monitor ? 'checked' : ''}>` : (s.monitor ? 'on' : 'off')}</td><td class="row"><button class="sm run" data-id="${s.id}">Run</button><a class="chip" href="#/search/${encodeURIComponent(s.text)}">Open</a>${canEdit ? `<button class="sm del" data-id="${s.id}">Delete</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="mute">None yet — save one from AI Search.</td></tr>'}</tbody></table></div>`;
-  document.querySelectorAll('.run').forEach(b => b.onclick = async () => { b.disabled = true; const f = await api(`/api/searches/${b.dataset.id}/run`, {method: 'POST'}); LAST = f; toast(`${fmt(f.qualified)} qualified, ${f.tier1.length} Tier 1${f.new_alerts ? `, ${f.new_alerts} new alert(s)` : ''}`); route(); });
+  document.querySelectorAll('.run').forEach(b => b.onclick = async () => { b.disabled = true; try { const f = await api(`/api/searches/${b.dataset.id}/run`, {method: 'POST'}); LAST = f; toast(`${fmt(f.qualified)} qualified, ${f.tier1.length} Tier 1${f.since && !f.since.first ? `, ${f.since.entered.length} entered and ${f.since.left.length} left since the last run` : ''}${f.new_alerts ? `, ${f.new_alerts} new alert(s)` : ''}`); location.hash = '#/search/' + encodeURIComponent(f.profile.text); } catch (e) { b.disabled = false; if (!e.toasted) toast(e.message, 5000); } });
   document.querySelectorAll('.mon').forEach(c => c.onchange = () => api(`/api/searches/${c.dataset.id}`, {method: 'PATCH', body: {monitor: c.checked ? 1 : 0}}));
   document.querySelectorAll('.del').forEach(b => b.onclick = async () => { await api(`/api/searches/${b.dataset.id}`, {method: 'DELETE'}); route(); });
 }

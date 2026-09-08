@@ -114,6 +114,7 @@ def main() -> None:
         api.call("PATCH", f"/api/sites/{sid}", {"stage": "loi", "reason": "smoke: owner signed"})
         api.call("POST", "/api/site/Bell/DEMO-1/tasks", {"title": "Order the survey", "due_at": "2020-01-01", "kind": "survey"})
         api.call("POST", "/api/reports", {"county": "Bell", "apn": "DEMO-1", "site_id": sid})
+        api.call("POST", "/api/searches", {"text": "Data center site 200 to 600 acres in Bell County, 150 MW", "name": "Smoke search", "counts": {"analysed": 2, "matched": 0, "qualified": 0, "tier1": 0}, "keys": []})
         check(imp["added"] == 2, "seeded: a project with two sites, one at LOI, a deadline and a memo")
 
         # the browser
@@ -158,6 +159,11 @@ def main() -> None:
               "the site already in a pipeline is marked with a Stage column and the hide toggle is offered")
         ev("document.querySelector('#hidePipe').click(); true")
         check(until("[...document.querySelectorAll('#view tr.inpipe')].every(t => t.hidden)", 5), "the toggle hides the marked rows")
+        # Saved searches: Run opens the results with what entered since the last run, the new row marked
+        check(go("#/searches", "!!document.querySelector('#view .run')", 60), "Saved searches lists the seeded search with Run")
+        ev("document.querySelector('#view .run').click(); true")
+        check(until("location.hash.startsWith('#/search/') && !!document.querySelector('#sinceLine')", 90) and ev("document.querySelector('#sinceLine').innerText.includes('entered Tier 1') && document.querySelectorAll('#view .pill.new').length >= 1") is True,
+              "Run opens the results, says what entered Tier 1 since the last run and marks the new row")
         # the Site Intelligence page
         check(go("#/site/Bell/DEMO-1", "document.querySelectorAll('#view .card').length > 3 && document.querySelector('#view').innerText.includes('ACRE SCORE')", 150), "the Site Intelligence page renders its cards and the score")
         check(ev("(t => t.includes('DEMO-1') && t.includes('Generate Report') && t.includes('Power') && t.includes('Water'))(document.querySelector('#view').innerText)") is True, "the page names the parcel, the memo button and the readiness reads")

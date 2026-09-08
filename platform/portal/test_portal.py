@@ -946,6 +946,12 @@ def main() -> None:
     _mp = [p_["id"] for p_ in cx2.get("/api/projects").json()["projects"]]; _de = cx2.get("/api/digest?days=7").json()
     check(_de["scoped"] and _de["sites"]["added"] <= _dg["sites"]["added"] and all(x["project_id"] in _mp for x in _de["sites"]["list"]) and all(m["project_id"] in _mp for m in _de["moves"]["list"]),
           f"a consultant's digest covers their projects alone ({_de['sites']['added']} of {_dg['sites']['added']} sites)")
+    _off = [p_["id"] for p_ in c.get("/api/projects").json()["projects"] if p_["id"] not in _mp]
+    _dp1 = c.get(f"/api/digest?days=7&project={pid}").json(); _dpx = c.get("/api/digest?days=7&project=999999"); _dpe = cx2.get(f"/api/digest?days=7&project={_off[0]}") if _off else None
+    _dpm = c.get(f"/api/digest.md?days=7&project={pid}")
+    check(_dp1["scoped"] and _dp1["project"]["id"] == pid and all(x_["project_id"] == pid for x_ in _dp1["sites"]["list"]) and all(m_["project_id"] == pid for m_ in _dp1["moves"]["list"])
+          and _dp1["sites"]["added"] <= _dg["sites"]["added"] and _dpx.status_code == 404 and (_dpe is None or _dpe.status_code == 403) and _dpm.status_code == 200 and _dp1["project"]["name"] in _dpm.text,
+          f"a digest scoped to one project carries that project's sites and moves alone, names the project in its markdown, and is refused off the workspace or off a consultant's projects ({_dp1['sites']['added']} of {_dg['sites']['added']} sites)")
     check(cv2.delete(f"/api/reports/{c.get('/api/reports').json()['reports'][0]['id']}").status_code == 403 and cx2.get("/api/projects?archived=1").status_code == 403, "a viewer cannot revoke a share link; a consultant is refused the archived list")
     check(cv2.get("/api/digest").status_code == 200 and TestClient(A.app).get("/api/digest").status_code == 401 and c.get("/api/digest?days=0").status_code == 400 and c.get("/api/digest?days=400").status_code == 400
           and c.get("/api/digest?days=1").json()["days"] == 1, "a viewer reads the digest, nobody signed out does, and the window is more than nothing and at most ninety days")

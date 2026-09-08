@@ -120,7 +120,8 @@ activity line; a rejection's reason is what the outcome model learns from.
 the per-site JSON reads above, the requests, market, acquisition and
 research reads, `GET /api/incentives/compare?sites=County:APN,…`, the
 knowledge network and its export, `GET /api/tasks?scope=&mine=`,
-`GET /api/digest?days=` and `GET /api/digest.md` — each answering to the
+`GET /api/digest?days=&project=` and `GET /api/digest.md` (the window's digest for
+the workspace or, with `project=`, one project) — each answering to the
 signed-in session. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row

@@ -22,6 +22,7 @@ import math
 import csv, io, json, time
 import html as _html
 import aerial
+import changes
 import outline
 
 MI = 1609.344
@@ -395,6 +396,30 @@ def _money_range(lo, hi) -> str:
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
 
 
+def _changes_html(site: dict) -> str:
+    """The cached year-to-year comparison — three panels, the facts, the
+    patches on the tract — embedded so the PDF carries it; nothing is
+    fetched here."""
+    import base64
+    county, apn = site.get("county") or "", site.get("apn") or ""
+    m = changes.cached(county, apn)
+    if not m:
+        return ""
+    with open(m["png"], "rb") as fh:
+        b64 = base64.b64encode(fh.read()).decode("ascii")
+    alt = changes.alt_text(m, county, apn)
+    fs = changes.facts(m)
+    ps = [p for p in m.get("patches") or [] if p.get("on_tract")][:10]
+    rows = "".join(f"<tr><th>{_esc(p['label'])}{' (linear)' if p.get('linear') else ''}</th><td>{p['acres']:,.1f}</td><td>{p.get('lat', 0):.5f}, {p.get('lon', 0):.5f}</td></tr>" for p in ps)
+    return (f"<h3>What changed, {_esc(m.get('date_from') or '')} to {_esc(m.get('date_to') or '')}</h3>"
+            f"<figure style='margin:10px 0'><img src='data:image/png;base64,{b64}' alt=\"{_esc(alt)}\" style='width:100%;max-width:900px;border:1px solid #ccc'>"
+            f"<figcaption class=mute>NAIP {_esc(m.get('date_from') or '')} and {_esc(m.get('date_to') or '')} on one grid, about {m.get('side_m') or 0:,.0f} m across; orange cleared, red new hard surface, blue new water, purple water gone, green greened; the cyan line is the parcel's outline. "
+            "What the camera saw on two days, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>"
+            + "<ul>" + "".join(f"<li><span class='tier est'>Acre estimate</span> {_esc(t)}</li>" for t in fs) + "</ul>"
+            + (f"<table><tr><th>Patch on the tract</th><th>Acres</th><th>Centre (lat, lon)</th></tr>{rows}</table>" if rows else "")
+            + "".join(f"<p class=mute>{_esc(n)}</p>" for n in m.get("notes") or []))
+
+
 def _outline_lines(site: dict) -> str:
     """What the cached outline says — nothing is fetched here."""
     o = outline.cached(site.get("county") or "", site.get("apn") or "")
@@ -440,7 +465,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Water / sewer CCN</th><td>{_esc(o.get('water_ccn') or 'none')} / {_esc(o.get('sewer_ccn') or 'none')}</td></tr>"
              f"<tr><th>Aquifer / district</th><td>{_esc(o.get('aquifer') or '—')} / {_esc(o.get('gcd') or 'no groundwater district')}</td></tr>"
              f"<tr><th>Development score</th><td>{_esc(ds)}</td></tr></table>",
-             _aerial_figure(site) + _outline_lines(site),
+             _aerial_figure(site) + _outline_lines(site) + _changes_html(site),
              "<h2>2 · Ownership</h2><table>"
              f"<tr><th>Owner of record</th><td>{'an entity' if o.get('owner_is_entity') else 'an individual or family' if o.get('owner_is_entity') is not None else 'not read'}"
              f"{' with an out-of-state mailing address' if o.get('owner_out_of_state') else ''}</td></tr>"

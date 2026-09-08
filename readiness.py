@@ -450,6 +450,18 @@ def development_readiness(rec: dict, target: dict) -> dict:
             c["confirm"].append(f"{u}: locate it on the survey or ask the title company — the map and the commitment disagree")
         if not rec.get("encumbrance.title_read"):
             c["confirm"].append("the title commitment's Schedule B against the mapped corridors — add the commitment to the data room and the layer reads it")
+    cfrom = rec.get("change.from")
+    if cfrom:
+        on_ch = _num(rec.get("change.on_tract_acres")) or 0.0
+        kinds = rec.get("change.kinds") or []
+        if on_ch:
+            c["facts"].append(f"change on the tract between NAIP {cfrom} and {rec.get('change.to')}: {on_ch:,.1f} acres — {', '.join(kinds)}" + (" — a fragile count; read the photographs" if rec.get("change.fragile") else "")
+                              + (" — the photographs are seasons apart, so a vegetation difference may be the season" if rec.get("change.season_mismatch") else ""))
+            hard = _num(rec.get("change.hard_acres"))
+            if hard:
+                c["confirm"].append(f"what the {hard:,.1f} acres of new hard surface since {cfrom} are — a roof, paving or bare earth: the roll's improvement value, the aerial, a visit")
+        else:
+            c["facts"].append(f"no change on the tract at a tenth of an acre or more between NAIP {cfrom} and {rec.get('change.to')} — no clearing, no new roof or paving, no new pond the photographs show")
     ndocs = _num(rec.get("diligence.docs"))
     if ndocs:
         blocking = list(rec.get("diligence.blocking") or []); material = list(rec.get("diligence.material") or []); good = list(rec.get("diligence.good") or []); minor = list(rec.get("diligence.minor") or [])

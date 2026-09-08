@@ -30,6 +30,7 @@ os.environ["ACRE_AERIALS"] = os.path.join(TMP, "aerials")
 os.environ["ACRE_OUTLINES"] = os.path.join(TMP, "outlines")
 os.environ["ACRE_REQUEST_FILES"] = os.path.join(TMP, "requests")
 os.environ["ACRE_GEOMETRY"] = os.path.join(TMP, "geometry")
+os.environ["ACRE_CHANGES"] = os.path.join(TMP, "changes")
 os.environ["ACRE_DOCS"] = os.path.join(TMP, "docs")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
@@ -138,6 +139,29 @@ def main() -> None:
     _b = A.costs.budget(dict(rd.DEMO, **{"geometry.net_developable_acres": 100.0}), rd.TARGETS["data_center"])
     check(_b["developed_acres"] == [100, 100] and any("capped at the 100 net developable acres" in n for n in _b["notes"]), f"a net below it caps the budget's developed acres and says so ({_b['developed_acres']})")
     check(c.get("/api/site/Bell/DEMO-1/geometry.json?fetch=0").json()["geometry"]["complete"], "fetch=0 reads the cache")
+    # the change comparison on that outline: two stubbed NAIP years — a bright patch at the centre (on the tract) and a new pond in the corner (around it)
+    import changes as _chg, numpy as _cnp
+    from rasterio.warp import transform as _rtf
+    _cpt = _rtf("EPSG:4326", "EPSG:32614", [-97.45], [31.05]); _ccx, _ccy = float(_cpt[0][0]), float(_cpt[1][0])
+    _cb = _cnp.zeros((4, 768, 768), "float32"); _cb[0] = 60; _cb[1] = 90; _cb[2] = 50; _cb[3] = 170
+    _cb = (_cb + _cnp.random.default_rng(2).normal(0, 2, _cb.shape)).astype("float32")
+    _ca = _cb.copy(); _ca[:, 354:414, 354:414] = _cnp.array([200, 195, 180, 150])[:, None, None]; _ca[:, 20:60, 20:60] = _cnp.array([40, 60, 30, 20])[:, None, None]
+    _chg.scenes_by_year = lambda lon, lat, side: {"2016": [{"id": "s16", "date": "2016-09-28", "gsd": 1.0, "href": "x", "under": True}], "2022": [{"id": "s22", "date": "2022-06-11", "gsd": 0.6, "href": "z", "under": True}]}
+    _chg.read4 = lambda scenes, lon, lat, side, px=768, crs=None, bounds=None: ((_cb if scenes[0]["id"] == "s16" else _ca), (_ccx - side / 2, _ccy - side / 2, _ccx + side / 2, _ccy + side / 2), "EPSG:32614")
+    _cj = c.get("/api/site/Bell/DEMO-1/changes.json").json(); _cm = _cj["changes"]
+    _con = [p for p in _cm["patches"] if p["on_tract"]]; _coff = [p for p in _cm["patches"] if not p["on_tract"]]
+    check(_cm["from"] == "2016" and _cm["to"] == "2022" and _cm["years"] == ["2016", "2022"] and _cm["outline"] and len(_con) == 1 and _con[0]["kind"] == "hard" and 10 < _con[0]["acres"] < 20 and len(_coff) == 1 and _coff[0]["kind"] == "water_new" and _cm["season_mismatch"],
+          f"changes.json compares the two stubbed years on the outline: a new hard surface on the tract, a new pond around it ({[(p['kind'], p['acres'], p['on_tract']) for p in _cm['patches']]})")
+    check(_cj["facts"][0].startswith("change on the tract since NAIP 2016-09-28 → 2022-06-11: new hard surface") and any("3 months apart" in f for f in _cj["facts"]) and any("bright patch" in f for f in _cj["facts"]) and "Three aerial panels" in _cj["alt"] and _cj["url"].startswith("/api/site/Bell/DEMO-1/changes.png") and _cj["kinds"]["hard"]["colour"].startswith("#") and "scenes" not in _cm,
+          "the facts lead with the tract, name the season gap and the bright patch; the alt text, the image URL and the legend ride along")
+    _cp = c.get("/api/site/Bell/DEMO-1/changes.png")
+    check(_cp.status_code == 200 and _cp.headers["content-type"] == "image/png" and _cp.headers["x-change-years"] == "2016-2022" and _cp.content[:4] == b"\x89PNG", "changes.png serves the cached panels with the years in a header")
+    check(c.get("/api/site/Bell/DEMO-1/changes.json?from_year=2022&to_year=2016").status_code == 400 and c.get("/api/site/Bell/DEMO-1/changes.json?from_year=20x6&to_year=2022").status_code == 400 and c.get("/api/site/Bell/DEMO-1/changes.json?from_year=2019&to_year=2022").json()["changes"]["from"] == "2016",
+          "the years are validated; a pair the archive does not hold falls back to the default")
+    _s2c = c.get("/api/site/Bell/DEMO-1").json()
+    check(_s2c["changes"] and _s2c["changes"]["from"] == "2016" and _s2c["change_facts"][0] == _cj["facts"][0] and any(f.startswith("change on the tract between NAIP 2016 and 2022") and "seasons apart" in f for f in _s2c["sections"]["development"]["facts"]) and any("new hard surface since 2016" in x for x in _s2c["sections"]["development"].get("confirm") or []),
+          "the site payload carries the comparison and the development read states it with what to ask")
+    check(TestClient(A.app).get("/api/site/Bell/DEMO-1/changes.json").status_code == 401, "signed out nobody compares")
     # the pads on that measured ground
     _pj = c.get("/api/site/Bell/DEMO-1/pads.json").json()
     _pp = (_pj.get("pads") or {}).get("pads") or []
@@ -215,6 +239,7 @@ def main() -> None:
     _site_flood = c.get("/api/site/Bell/FLOOD-1").json()
     check("No aerial cached for this parcel yet" in A.memo_mod.html(_site_flood, {"name": "Test", "id": 1}), "a memo written before the first look says the aerial is not cached")
     _ajs = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
+    check('id="changeCard"' in _ajs and "changes.json" in _ajs and "loadChanges(s)" in _ajs and "chFrom" in _ajs, "the site page loads the year-to-year comparison under the aerial with a year picker")
     check("aerial.json" in _ajs and 'id="aerialCard"' in _ajs and "img.alt = a.alt" in _ajs and "outline.json?fetch=0" in _ajs and "outlineFacts" in _ajs,
           "the site page asks for the aerial's meta, sets the image's alt text from it, and lists the cached outline's facts under the figure")
     _msrc = open(A.memo_mod.__file__, encoding="utf-8").read()
@@ -361,6 +386,7 @@ def main() -> None:
           "the site payload carries the layer and the development read states it as a fact with what the commitment did not cover")
     rep4 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html4 = c.get(rep4["url"]).text
     check("<h3>Encumbrances</h3>" in html4 and "Transmission-line easement" in html4 and "recorded, not mapped" in html4 and "Magellan" not in html4 and "1% annual chance floodplain" in html4, "the memo's section 11 carries the encumbrance table and the recorded side by label")
+    check("<h3>What changed, 2016-09-28 to 2022-06-11</h3>" in html4 and "data:image/png;base64" in html4 and "Three aerial panels" in html4 and "New hard surface" in html4, "the memo's section 1 carries the year-to-year panels, the facts and the patches on the tract")
     check(TestClient(A.app).get("/api/site/Bell/DEMO-1/encumbrances.json").status_code == 401, "signed out nobody reads the layer")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")

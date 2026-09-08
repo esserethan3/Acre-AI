@@ -4887,4 +4887,72 @@ _esum = _en.summary(_ee2); _eF = _en.features(_ee2)
 check("rings" not in json.dumps(_esum["items"]) and len(_esum["items"]) == 7 and len(_eF["features"]) == 7 and all(f["geometry"]["type"] == "MultiPolygon" and f["properties"]["colour"].startswith("#") and "rings" not in f["properties"] for f in _eF["features"]),
       "the summary strips the rings; the GeoJSON carries them with a colour per kind")
 
+print("change detection")
+import changes as _ch
+import numpy as _np
+_crng = _np.random.default_rng(1)
+_cpx, _cside = 256, 512.0                                                     # 2 m a pixel
+_cfield = _np.zeros((4, _cpx, _cpx), "float32"); _cfield[0] = 60; _cfield[1] = 90; _cfield[2] = 50; _cfield[3] = 170
+_cbefore = (_cfield + _crng.normal(0, 3, _cfield.shape)).astype("float32")
+_cbefore[:, 20:40, 200:240] = _np.array([40, 60, 30, 20])[:, None, None]      # an existing pond
+_cafter = _cbefore.copy()
+_cafter[:, 60:100, 60:120] = _np.array([120, 110, 90, 140])[:, None, None]    # cleared to bright bare soil, on the tract
+_cafter[:, 150:170, 150:190] = _np.array([230, 230, 230, 200])[:, None, None] # a white roof, off the tract
+_cafter[:, 180:210, 30:70] = _np.array([40, 60, 30, 20])[:, None, None]       # a new pond, on the tract
+_cafter[:, 120:126, 10:250] = _np.array([140, 130, 110, 120])[:, None, None]  # a road strip across both
+_cafter[:, 20:40, 200:240] = _np.array([60, 90, 50, 170])[:, None, None]      # the old pond gone
+_cafter[:, 200:240, 200:240] = _np.array([50, 80, 40, 90])[:, None, None]     # thinned brush: NDVI 0.48 → 0.29
+_cafter[:, 5:8, 100:103] = _np.array([230, 230, 230, 200])[:, None, None]     # a 3 × 3 px roof — under the minimum mapping unit
+_cafter = _np.clip(_cafter * 1.2 + 5, 0, 255).astype("float32")               # a camera's gain and offset
+_cafter = _np.roll(_cafter, (3, -2), axis=(1, 2))                              # the orthophotos disagree by three pixels and two
+_cb2, _cshift, _cpeak = _ch.coregister(_cbefore, _cafter)
+check(_cshift == (-3, 2) and _cpeak > 0 and float(_np.abs(_cb2[:, 40:58, 10:250] - _np.clip(_cbefore * 1.2 + 5, 0, 255)[:, 40:58, 10:250]).max()) < 1e-3, f"phase correlation finds the shift and lays the later window on the earlier ({_cshift})")
+_cb3, _cfits = _ch.normalise(_cbefore, _cb2)
+check(all(abs(g - 0.833) < 0.01 and abs(o + 4.17) < 0.2 for g, o in _cfits), f"the gain and offset are fitted back over the pixels whose vegetation index did not move ({_cfits})")
+_cmask = _np.zeros((_cpx, _cpx), bool); _cmask[:, :128] = True                 # the tract is the west half
+_cr = _ch.compare(_cbefore, _cafter, _cside, _cmask)
+_ck = {(p["kind"], p["on_tract"]): p for p in _cr["patches"]}
+check(("hard", True) in _ck and abs(_ck[("hard", True)]["acres"] - 2.2) < 0.15 and ("water_new", True) in _ck and abs(_ck[("water_new", True)]["acres"] - 1.19) < 0.1 and ("water_gone", False) in _ck and ("cleared", False) in _ck and abs(_ck[("cleared", False)]["acres"] - 1.58) < 0.1,
+      f"bright bare soil is a new hard surface, a pond is new water before it is clearing, a drained pond is water gone, thinned brush is cleared ({[(p['kind'], p['acres'], p['on_tract']) for p in _cr['patches']]})")
+_croad = [p for p in _cr["patches"] if p["linear"]]
+check(len(_croad) == 1 and _croad[0]["kind"] == "hard" and _croad[0]["elongation"] > 20 and _croad[0]["inside_share"] is not None and 0.4 < _croad[0]["inside_share"] < 0.6 and _croad[0]["on_tract"] is False,
+      f"the road strip is one linear patch, half on the tract and so placed around it ({_croad and (_croad[0]['elongation'], _croad[0]['inside_share'])})")
+check(not any(p["box"][1] <= 8 and p["box"][0] >= 98 and p["box"][2] <= 105 for p in _cr["patches"]), "a three-pixel roof is under the minimum mapping unit and dropped")
+check(_cr["totals"]["on_tract"] == {"hard": _ck[("hard", True)]["acres"], "water_new": _ck[("water_new", True)]["acres"]} and _cr["totals"]["around_acres"] > _cr["totals"]["on_tract_acres"] and _cr["thresholds"]["ndvi"] == 0.1 and _cr["thresholds"]["k"] == 2.0,
+      f"the totals split the tract from its surroundings; a noiseless pair sits on the threshold floor ({_cr['totals']})")
+check(set(_cr["sensitivity"]) == {"1.5", "2.5"} and not _cr["fragile"] and _cr["sensitivity"]["1.5"]["on_tract_acres"] == _cr["sensitivity"]["2.5"]["on_tract_acres"], f"the count is re-run at k ± 0.5 and a count that holds is firm ({_cr['sensitivity']})")
+_cr2 = _ch.compare(_cbefore, _cafter, _cside, None)
+check(all(p["on_tract"] is None for p in _cr2["patches"]) and _cr2["totals"]["on_tract_acres"] == 0, "without an outline nothing is placed on the tract")
+check(_ch.default_pair(["2012", "2014", "2016", "2018", "2020", "2022"]) == ("2012", "2022") and _ch.default_pair(["2008", "2010", "2022"]) == ("2010", "2022") and _ch.default_pair(["2022"]) is None,
+      "the default pair is the latest year and the earliest within a decade, else the year before the latest")
+check(_ch._months_apart("2012-06-25", "2022-06-10") == 0 and _ch._months_apart("2016-09-28", "2022-06-11") == 3 and _ch._months_apart("2020-01-05", "2018-12-01") == 1 and _ch._months_apart("x", "y") is None, "months apart in the calendar, round the year")
+_cpng = _ch.render(_cbefore, _cb3, _cr["code"], _cside, ("2016-09-28", "2022-06-11"), [[(10, 10), (120, 10), (120, 120), (10, 120)]])
+check(_cpng[:8] == b"\x89PNG\r\n\x1a\n" and len(_cpng) > 5000, "the three panels render as a PNG")
+_cdir = _tf.mkdtemp()
+_ch.scenes_by_year = lambda lon, lat, side: {"2016": [{"id": "s16", "date": "2016-09-28", "gsd": 1.0, "href": "x", "under": True}], "2020": [{"id": "s20", "date": "2020-10-28", "gsd": 0.6, "href": "y", "under": True}], "2022": [{"id": "s22", "date": "2022-06-11", "gsd": 0.6, "href": "z", "under": True}]}
+_cbounds = (600000.0, 3400000.0, 600000.0 + _cside, 3400000.0 + _cside)
+_ch.read4 = lambda scenes, lon, lat, side, px=768, crs=None, bounds=None: ((_cbefore if scenes[0]["id"] == "s16" else _cafter), _cbounds, "EPSG:32614")
+_cm = _ch.build("Bell", "T-1", -97.45, 31.05, 16.0, outline=None, root=_cdir)
+check(_cm and _cm["from"] == "2016" and _cm["to"] == "2022" and _cm["years"] == ["2016", "2020", "2022"] and _cm["season_months_apart"] == 3 and _cm["season_mismatch"] and _cm["shift_px"] == [-3, 2] and not _cm["outline"] and os.path.exists(_cm["png"]) and os.path.exists(_ch.paths("Bell", "T-1", _cdir)[1]),
+      f"build picks the default pair, reads both years on one grid, flags the season and caches the image and its meta ({_cm and (_cm['from'], _cm['to'], _cm['season_months_apart'])})")
+check(all("lon" in p and "lat" in p and abs(p["lat"] - 30.7) < 1.0 for p in _cm["patches"]), "each patch carries its centre in lon/lat")
+_cf = _ch.facts(_cm)
+check(_cf[0].startswith("change since NAIP 2016-09-28 → 2022-06-11") and "no outline held" in _cf[0] and any("3 months apart" in f for f in _cf) and any(f.startswith("sensitivity:") and ("a firm count" in f or "a fragile detection" in f) for f in _cf) and any(f"shifted {_cm['shift_m']:,.1f} m" in f for f in _cf) and abs(_cm["shift_m"] - 3.6056 * _cm["m_per_px"]) < 0.1,
+      f"the facts: the change by kind, the season, the sensitivity, the shift ({_cf[0]})")
+check(_ch.overlay(_cm) == {} and _ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, fetch=False)["from"] == "2016" and _ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, years=("2016", "2022"))["fetched"] == _cm["fetched"],
+      "no outline, no overlay; the cache answers without a fetch and the same pair is not rebuilt")
+_cm2 = _ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, years=("2020", "2022"))
+check(_cm2["from"] == "2020" and _cm2["to"] == "2022" and _cm2["season_months_apart"] == 4 and _ch.cached("Bell", "T-1", _cdir)["from"] == "2020", "another pair of years re-runs the comparison and replaces the cache")
+check(_ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, years=("2019", "2022"))["from"] == "2016", "a pair the archive does not hold falls back to the default")
+_cmeta = dict(_cm, outline=True, totals={"on_tract": {"hard": 2.2, "cleared": 3.1}, "around": {"water_new": 1.2}, "on_tract_acres": 5.3, "around_acres": 1.2}, fragile=True, patches=[{"kind": "hard", "label": "New hard surface", "acres": 2.2, "on_tract": True, "linear": True}])
+_cf2 = _ch.facts(_cmeta); _co = _ch.overlay(_cmeta)
+check(_cf2[0].startswith("change on the tract since NAIP") and "new hard surface 2.2, cleared or graded 3.1 — 5.3 acres in 1 patch" in _cf2[0] and any(f.startswith("around the tract") and "new water 1.2" in f for f in _cf2) and any("1 linear patch on the tract" in f for f in _cf2) and any("a fragile detection" in f for f in _cf2)
+      and _co["change.on_tract_acres"] == 5.3 and _co["change.kinds"] == ["new hard surface", "cleared or graded"] and _co["change.hard_acres"] == 2.2 and _co["change.fragile"] and _co["change.from"] == "2016",
+      f"with an outline the facts and the overlay split the tract from its surroundings and carry the caveats ({_cf2[0]})")
+check("scenes" not in _ch.summary(_cm) and "png" not in _ch.summary(_cm) and _ch.summary(None) is None and _ch.facts(None) == [] and "not a survey" in _ch.alt_text(_cmeta, "Bell", "T-1") and "5.3 acres of change on the tract" in _ch.alt_text(_cmeta, "Bell", "T-1"),
+      "the summary strips the scene ids and the path; the alt text says what the panels show")
+
+if _fails:                                                      # the blocks after the mid-file gate count too
+    print(f"{len(_fails)} FAILED")
+    sys.exit(1)
 print("all ETL transform tests passed")

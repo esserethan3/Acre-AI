@@ -49,6 +49,7 @@ import underwrite                                                         # noqa
 import timeline                                                           # noqa: E402
 import diligence                                                          # noqa: E402
 import encumbrances                                                       # noqa: E402
+import changes                                                            # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -296,6 +297,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     out["dataroom"] = {"n": len(docs), "summary": diligence.summary([f for d in docs for f in d.get("findings") or []])["line"] if docs else None, "lines": diligence.lines(docs)} if docs else None
     enc = found.get("encumbrances")
     out["encumbrances"] = encumbrances.summary(enc) if enc else None; out["encumbrance_facts"] = encumbrances.facts(enc) if enc else []
+    ch = found.get("changes")
+    out["changes"] = changes.summary(ch) if ch else None; out["change_facts"] = changes.facts(ch) if ch else []
     try:
         out["timeline"] = timeline.build(rec, target, _county_rules(county))
     except Exception as e:                                                # a timeline that will not build is a note, not a broken page
@@ -643,6 +646,10 @@ def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
         if enc:
             rec.update(encumbrances.overlay(enc)); found["encumbrances"] = enc
     found.setdefault("encumbrances", None)
+    ch = changes.cached(county, apn)
+    if ch:
+        rec.update(changes.overlay(ch)); found["changes"] = ch
+    found.setdefault("changes", None)
     return found
 
 
@@ -1223,6 +1230,51 @@ def site_aerial_png(request: Request, county: str, apn: str):
         raise HTTPException(404, "no aerial for this parcel")
     with open(m["png"], "rb") as fh:
         return Response(fh.read(), media_type="image/png", headers={"Cache-Control": "private, max-age=86400", "X-Aerial-Date": m.get("date") or ""})
+
+
+def _changes_of(county: str, apn: str, fetch: bool, years: tuple[str, str] | None = None):
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    lon, lat, ac = rec.get("location.lon"), rec.get("location.lat"), rec.get("parcel.gross_acres")
+    if lon is None or lat is None:
+        return rec, None
+    o = outline.cached(rec["parcel.county"], apn)
+    m = changes.build(rec["parcel.county"], apn, float(lon), float(lat), ac, outline=o, years=years, fetch=fetch)
+    return rec, m
+
+
+@app.get("/api/site/{county}/{apn}/changes.json")
+def site_changes(request: Request, county: str, apn: str, from_year: str | None = None, to_year: str | None = None, fetch: int = 1):
+    """Historical Change Detection: two NAIP years on the parcel's window
+    compared for what was cleared, built, paved, dug or planted, on the
+    tract and around it — the image, the patches, the facts and the
+    controls (the shift applied, the fits, the threshold, the sensitivity,
+    the season). The first look reads two windows (ten to twenty seconds);
+    cached after; a different pair of years re-runs it."""
+    current(request)
+    years = None
+    if from_year or to_year:
+        ok = bool(from_year and to_year and from_year.isdigit() and to_year.isdigit() and len(from_year) == 4 and len(to_year) == 4 and from_year < to_year)
+        if not ok:
+            raise HTTPException(400, "from_year and to_year are four-digit years, the first before the second")
+        years = (str(from_year), str(to_year))
+    rec, m = _changes_of(county, apn, bool(fetch), years)
+    if not m:
+        return {"changes": None, "why": "fewer than two NAIP years at the centroid, or the Planetary Computer is out of reach from this server"}
+    return {"changes": changes.summary(m), "facts": changes.facts(m), "alt": changes.alt_text(m, rec["parcel.county"], apn),
+            "url": f"/api/site/{rec['parcel.county']}/{apn}/changes.png?v={m.get('from')}-{m.get('to')}",
+            "kinds": {k: {"label": v["label"], "colour": v["hex"], "means": v["means"]} for k, v in changes.KINDS.items()}}
+
+
+@app.get("/api/site/{county}/{apn}/changes.png")
+def site_changes_png(request: Request, county: str, apn: str):
+    current(request)
+    _, m = _changes_of(county, apn, False)
+    if not m:
+        raise HTTPException(404, "no comparison for this parcel")
+    with open(m["png"], "rb") as fh:
+        return Response(fh.read(), media_type="image/png", headers={"Cache-Control": "private, max-age=86400", "X-Change-Years": f"{m.get('from')}-{m.get('to')}"})
 
 
 @app.get("/api/site/{county}/{apn}/text")

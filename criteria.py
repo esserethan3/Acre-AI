@@ -50,6 +50,7 @@ REGIONS = {
     "rio grande valley": ["Hidalgo", "Cameron", "Willacy", "Starr"],
     "east texas": ["Smith", "Gregg", "Harrison", "Rusk", "Cherokee", "Anderson", "Henderson", "Nacogdoches", "Angelina", "Wood", "Upshur"],
     "gulf coast": ["Harris", "Brazoria", "Galveston", "Chambers", "Jefferson", "Matagorda", "Calhoun", "Nueces", "San Patricio", "Victoria"],
+    "hill country": ["Bandera", "Blanco", "Burnet", "Comal", "Edwards", "Gillespie", "Hays", "Kendall", "Kerr", "Kimble", "Llano", "Mason", "Medina", "Real", "Travis", "Uvalde"],
     "i-35 corridor": ["Bexar", "Comal", "Hays", "Travis", "Williamson", "Bell", "McLennan", "Hill", "Ellis", "Dallas", "Denton", "Cooke"],
 }
 _NUM = r"(\d[\d,]*(?:\.\d+)?)"
@@ -97,7 +98,7 @@ def parse(text: str) -> dict:
     p = {"text": text, "use": None, "load_mw": None, "water_afy": None, "acres_min": None, "acres_max": None,
          "transmission_max_mi": None, "transmission_min_kv": None, "substation_max_mi": None, "flood_max_pct": None, "floodway_max_pct": None, "exclude_floodway": True,
          "interstate_max_mi": None, "highway_max_mi": None, "exit_max_mi": None, "rail_max_mi": None, "airport_max_mi": None,
-         "slope_max_pct": None, "pipeline_max_mi": None, "exclude_pipelines": False, "exclude_wetlands": False, "exclude_critical_habitat": False, "exclude_edwards": False, "exclude_protected": False, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
+         "slope_max_pct": None, "pipeline_max_mi": None, "hospital_max_mi": None, "max_land_value": None, "min_school_rating": None, "exclude_etj": False, "require_oz": False, "exclude_nonattainment": False, "exclude_line": False, "exclude_pipelines": False, "exclude_wetlands": False, "exclude_critical_habitat": False, "exclude_edwards": False, "exclude_protected": False, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
          "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
          "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None,
          "special_appraisal": None, "homestead": None, "structures": None, "understood": [], "ignored": []}
@@ -120,12 +121,13 @@ def parse(text: str) -> dict:
     if m:
         p["acres_min"], p["acres_max"] = _n(m.group(1)), _n(m.group(2)); p["understood"].append(f"{p['acres_min']:,.0f}-{p['acres_max']:,.0f} acres")
     else:
-        m = re.search(r"(?:over|at least|minimum|min\.?|more than|\bof)?\s*" + _NUM + r"\s*\+?\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t)
-        if m:
-            p["acres_min"] = _n(m.group(1)); p["understood"].append(f"{p['acres_min']:,.0f}+ acres")
-        m2 = re.search(r"(?:under|less than|up to|max(?:imum)?)\s*" + _NUM + r"\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t)
+        m2 = re.search(r"(?:under|less than|up to|max(?:imum)?(?: of)?|at most|no more than|below|not (?:over|more than))\s*" + _NUM + r"\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t)
         if m2:
             p["acres_max"] = _n(m2.group(1)); p["understood"].append(f"up to {p['acres_max']:,.0f} acres")
+        t_min = t[:m2.start()] + " " + t[m2.end():] if m2 else t          # a ceiling's number is not also a floor
+        m = re.search(r"(?:over|at least|minimum|min\.?|more than|\bof)?\s*" + _NUM + r"\s*\+?\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t_min)
+        if m:
+            p["acres_min"] = _n(m.group(1)); p["understood"].append(f"{p['acres_min']:,.0f}+ acres")
     # power
     m = re.search(_NUM + r"\s*-?\s*kv", t)
     if m:
@@ -140,7 +142,7 @@ def parse(text: str) -> dict:
     if re.search(r"three-?phase|3-?phase", t):
         p["understood"].append("three-phase power (any parcel with a line within reach; not a screen)")
     # flood and terrain
-    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:flood(?!way)|sfha|floodplain)", t)
+    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:in the |of the |of |inside the )?(?:flood(?!way)|sfha|floodplain)", t)
     if m:
         p["flood_max_pct"] = _n(m.group(1)); p["understood"].append(f"under {p['flood_max_pct']:g}% floodplain")
     elif re.search(r"(?:no|zero|not in(?: a| the)?|outside(?: of)?(?: the)?|out of the|free of(?: the)?)\s*(?:100-?\s?year |1% |fema |mapped |special )?flood(?!way)", t):      # "no floodway" is the floodway rule below, not a floodplain cap
@@ -160,16 +162,16 @@ def parse(text: str) -> dict:
         p["slope_max_pct"] = _n(m.group(1)); p["understood"].append(f"grade under {p['slope_max_pct']:g}%")
     # roads and rail
     # "an interstate exit" is the exit rule alone, not the interstate rule as well
-    for key, pat, label in (("interstate_max_mi", r"(?:interstate|freeway|ih-?\d*)(?!\s+(?:exit|interchange))", "interstate"), ("exit_max_mi", r"(?:freeway |interstate )?(?:exit|interchange)", "freeway exit"),
+    for key, pat, label in (("interstate_max_mi", r"(?:interstate|freeway|ih-?\d{1,3}|i-\d{1,3})(?!\s+(?:exit|interchange))", "interstate"), ("exit_max_mi", r"(?:freeway |interstate )?(?:exit|interchange)", "freeway exit"),
                             ("highway_max_mi", r"(?:state |us |u\.s\. )?highway", "highway"), ("rail_max_mi", r"rail(?:road| line| spur)?", "rail"),
-                            ("airport_max_mi", r"airport", "airport"), ("fiber_max_mi", r"fiber", "fiber"), ("pipeline_max_mi", r"(?:gas |natural[- ]gas |crude |product |oil )?pipeline", "pipeline")):
+                            ("airport_max_mi", r"airport", "airport"), ("fiber_max_mi", r"fiber", "fiber"), ("pipeline_max_mi", r"(?:gas |natural[- ]gas |crude |product |oil )?pipeline", "pipeline"), ("hospital_max_mi", r"hospital", "hospital")):
         m = (re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |an |the )?(?:" + pat + r")", t)
              or re.search(r"(?:an? |the )?(?:" + pat + r")\s*(?:is |access )?(?:within|<|under|less than|inside)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)", t))
         if m:
             p[key] = _n(m.group(1)); p["understood"].append(f"{label} within {p[key]:g} mi"
                                                              + (" (by drive time where the exit distance is not stamped)" if key == "exit_max_mi" else ""))
-    if p["interstate_max_mi"] is None and re.search(r"interstate access|on the interstate|interstate frontage", t):
-        p["interstate_max_mi"] = 5.0; p["understood"].append("interstate access (within 5 mi)")
+    if p["interstate_max_mi"] is None and re.search(r"interstate access|on the interstate|interstate frontage|(?:along|on|near|off|beside)\s+(?:the )?(?:i-\d{1,3}|ih-?\d{1,3}|interstate \d{1,3})\b", t):
+        p["interstate_max_mi"] = 5.0; p["understood"].append("interstate within 5 mi (the index measures the nearest interstate, not which one)")
     if p["rail_max_mi"] is None and re.search(r"rail (?:spur|siding)|spur track|on the railroad", t):
         p["rail_max_mi"] = 0.5; p["understood"].append("a rail spur (rail within 0.5 mi)")
     elif p["rail_max_mi"] is None and re.search(r"rail (?:access|served|service)|rail-served", t):
@@ -194,6 +196,17 @@ def parse(text: str) -> dict:
         p["exclude_city_limits"] = True; p["understood"].append("outside city limits")
     if re.search(r"(?<!not )(?<!outside )(?<!exclude )(?<!no )(?:inside|within|in)\s*(?:the )?(?:city limits|an? etj|etj)", t):
         p["require_city_or_etj"] = True; p["understood"].append("inside a city or an ETJ")
+    if re.search(r"(?:outside(?: of)?|not in(?: a| the| any)?|no|beyond|free of)\s*(?:a |the |any |a city's |the city's )?etj\b", t):
+        p["exclude_etj"] = True; p["understood"].append("outside every city's ETJ (the statutory ETJ; unstamped parcels pass)")
+    if re.search(r"(?<!not )(?<!outside )(?<!no )(?:in|inside|within)\s*(?:an? |the )?(?:qualified )?opportunity zone|\bqoz\b", t):
+        p["require_oz"] = True; p["understood"].append("inside a Qualified Opportunity Zone (the Treasury designation)")
+    if re.search(r"(?:no|not in(?: a| an| the)?|outside(?: of)?(?: a| an| the)?|in attainment|attainment area)\s*(?:epa )?non-?attainment|\bin attainment\b", t):
+        p["exclude_nonattainment"] = True; p["understood"].append("outside every EPA nonattainment area (ozone and PM10)")
+    m = re.search(r"(?:school(?:s| district)?\s*(?:rated|rating|grade[d]?)(?: of)?|(?:rated|grade[d]?)\s*(?:school(?: district)?)?)\s*(?:an? |the )?([abcd])\b", t)
+    if m:
+        p["min_school_rating"] = m.group(1).upper(); p["understood"].append(f"school district rated {p['min_school_rating']} or better (TEA 2024-25 accountability; unstamped parcels pass)")
+    if re.search(r"(?:no|without|free of|not crossed by|clear of)\s*(?:a |an |any )?(?:transmission|power|hv|high-voltage|overhead)\s*(?:transmission )?lines?(?: crossing)?", t):
+        p["exclude_line"] = True; p["understood"].append("no HV transmission line within 100 m of the centroid (HIFLD; a crossing is measured on the outline on the site page; unstamped parcels pass)")
     if re.search(r"sewer|wastewater", t):
         p["sewer_ccn_required"] = True; p["understood"].append("sewer service area (CCN)")
     if re.search(r"(?:public|municipal|utility|city)\s*water|water (?:ccn|service)", t):
@@ -226,6 +239,12 @@ def parse(text: str) -> dict:
     if m:
         v = _n(m.group(1)); v = v * 1000 if "k" in m.group(0) else v
         p["max_price_per_acre"] = v; p["understood"].append(f"assessed land under ${v:,.0f}/acre")
+    else:
+        m = (re.search(r"(?:under|below|less than|up to|at most|budget(?: of)?|for)\s*\$" + _NUM + r"\s*(m{1,2}\b|million|k\b)?(?!\s*(?:/|per)\s*ac)", t)
+             or re.search(r"\$" + _NUM + r"\s*(m{1,2}\b|million|k\b)?\s*budget", t))
+        if m:
+            v = _n(m.group(1)); unit = (m.group(2) or "").lower(); v = v * (1e6 if unit in ("m", "mm", "million") else 1e3 if unit == "k" else 1)
+            p["max_land_value"] = v; p["understood"].append(f"assessed land value under ${v:,.0f} (the roll's figure; the asking price is the owner's)")
     # where — a "between A and B" or "within N miles of X" phrase is consumed before
     # the region words are read, so "between San Antonio and Austin" is a band, not
     # also the Austin counties
@@ -247,7 +266,8 @@ def parse(text: str) -> dict:
         if re.search(r"\b" + re.escape(key) + r"\b", t) and not p["counties"] and not p["bbox"] and not p["circle"]:
             p["counties"] = list(cs); p["region_label"] = key.upper() if key == "dfw" else key.title(); p["understood"].append(f"region: {p['region_label']} ({len(cs)} counties)")
     for c in counties:
-        if re.search(r"\b" + re.escape(c.lower()) + r" county\b", t) and c not in p["counties"]:
+        # "Travis County", and "Travis, Hays or Williamson County" — a name a few words ahead of the word
+        if (re.search(r"\b" + re.escape(c.lower()) + r" count(?:y|ies)\b", t) or re.search(r"\b" + re.escape(c.lower()) + r"\b(?=(?:\s*,\s*|\s+(?:or|and)\s+)(?:[a-z.]+\s+){0,6}?count(?:y|ies)\b)", t)) and c not in p["counties"]:
             p["counties"].append(c); p["understood"].append(f"{c} County")
     # what looked like a requirement and was not read
     for word in ("shape", "contiguous", "easement", "mortgage", "zoned", "zoning", "for sale", "listed", "asking"):
@@ -272,7 +292,7 @@ def target_of(p: dict) -> dict:
 
 NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_min_kv", "substation_max_mi", "flood_max_pct", "floodway_max_pct",
                  "interstate_max_mi", "highway_max_mi", "rail_max_mi", "airport_max_mi", "fiber_max_mi", "exit_max_mi",
-                 "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi")
+                 "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi", "hospital_max_mi", "max_land_value")
 
 
 def _numeric_profile(p: dict) -> dict:
@@ -332,6 +352,21 @@ def where_sql(p: dict) -> str:
         w.append(f'("parcel.interchange_m" <= {p["exit_max_mi"] * MI} or ("parcel.interchange_m" is null and "parcel.drive_exit_min" <= {p["exit_max_mi"] * 1.5}))')
     if p.get("slope_max_pct") is not None:
         w.append(f'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0) <= {p["slope_max_pct"]}')
+    if p.get("hospital_max_mi"):
+        w.append(f'"parcel.hospital_m" <= {p["hospital_max_mi"] * MI}')
+    if p.get("exclude_etj"):
+        w.append('upper(coalesce("parcel.etj_of", \'NONE\')) = \'NONE\'')
+    if p.get("require_oz"):
+        w.append('upper(coalesce("parcel.opportunity_zone", \'NONE\')) <> \'NONE\'')
+    if p.get("exclude_nonattainment"):
+        w.append('upper(coalesce("parcel.nonattainment", \'NONE\')) = \'NONE\'')
+    if p.get("min_school_rating") in ("A", "B", "C", "D"):
+        _ok = "ABCD"[: "ABCD".index(p["min_school_rating"]) + 1]
+        w.append('("parcel.school_rating" is null or "parcel.school_rating" in (' + ",".join("'" + r + "'" for r in _ok) + '))')
+    if p.get("exclude_line"):
+        w.append('coalesce("parcel.grid_hv_m", 1e9) > 100')
+    if p.get("max_land_value"):
+        w.append(f'("parcel.land_value" is null or "parcel.land_value" <= {p["max_land_value"]})')
     if p.get("pipeline_max_mi"):
         w.append(f'"parcel.pipeline_m" <= {p["pipeline_max_mi"] * MI}')
     elif p.get("exclude_pipelines"):

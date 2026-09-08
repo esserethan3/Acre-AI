@@ -14,7 +14,7 @@ scenario changes any of those on the parsed profile and re-runs the funnel:
 - `POST /api/search` takes `overrides` — a dict of profile keys and
   numbers (`load_mw`, `water_afy`, `acres_min`, `acres_max`,
   `transmission_max_mi`, `transmission_min_kv`, `substation_max_mi`,
-  `interstate_max_mi`, `exit_max_mi`, `rail_max_mi`, `fiber_max_mi`,
+  `interstate_max_mi`, `exit_max_mi`, `rail_max_mi`, `fiber_max_mi`, `pipeline_max_mi`, `hospital_max_mi`,
   `flood_max_pct`, `floodway_max_pct`, `slope_max_pct`, `min_readiness`; a null drops the
   term), each range-checked; the profile's `understood` chips gain
   "scenario: load 300 MW; acres at most 900 acres" so the result says what

@@ -10,8 +10,11 @@ under a key on every push.
 
 - An admin creates a key under **Settings → API keys** (`POST /api/keys`);
   it is shown once and stored as a SHA-256 hash. Send it as
-  `Authorization: Bearer acre_…`. A key acts as an analyst of its workspace:
-  it reads and writes the pipeline, never manages people, keys or webhooks.
+  `Authorization: Bearer acre_…`. A key carries a scope chosen when it is
+  made: **write** acts as an analyst of its workspace — it reads and writes
+  the pipeline; **read** acts as a viewer — the search, the sites, the
+  projects list, the readiness route and the session reads answer, and every
+  write is `403` with the reason. Neither manages people, keys or webhooks.
 - **300 requests in five minutes per key** (a sliding window). Past that the
   answer is `429` with `Retry-After` in seconds and the limit in words.
 - Bodies are JSON (`Content-Type: application/json`); anything else is read

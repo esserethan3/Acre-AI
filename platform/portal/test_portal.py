@@ -142,6 +142,19 @@ def main() -> None:
           "the page vendors pmtiles.js beside maplibre and the map registers the protocol and the parcels source-layer")
     check('id="mapWhere" class="small mute" aria-live="polite"' in _js and "queryRenderedFeatures({layers: ['parcels']})" in _js and 'for="mapGoto"' in _js and "function listSites" in _js,
           "the map has a non-visual equivalent: a live description of the view, the plotted sites and the parcels in view as tables, and a county picker that moves the map from the keyboard")
+    # the Parcel Assembly Engine on the two-parcel index: the service stubbed to hold no polygons, so the tracts stand in as circles
+    import assembly as _asm
+    _asm.polygons_for = lambda *a, **k: []
+    _as = c.post("/api/assemble", json={"text": "a contiguous 300–500 acre site within 3 miles of nowhere", "county": "Bell", "apn": "DEMO-1"}).json()
+    check(_as["candidates"] >= 1 and _as["polygons"] == 0 and _as["assemblages"] and _as["assemblages"][0]["approximate"] >= 1 and 300 <= _as["assemblages"][0]["acres"] <= 500
+          and "300–500 acres" in _as["understood"] and _as["label"] == "Bell DEMO-1" and _as["assemblages"][0]["geometry"]["type"] in ("Polygon", "MultiPolygon"),
+          f"an assemblage centred on a parcel comes back with its outline, its parcels and the note that the service had no polygon: {[(a['acres'], a['tracts'], a['approximate']) for a in _as['assemblages']]}")
+    check(c.post("/api/assemble", json={"text": "500 acres", "substation": "NOWHERE-X"}).status_code == 404 and c.post("/api/assemble", json={"acres_min": 100, "acres_max": 200}).status_code == 400
+          and c.post("/api/assemble", json={"lat": 31.05, "lon": -97.45, "radius_mi": 40}).status_code == 400,
+          "an unknown substation is a 404, no centre a 400, a radius over 25 miles a 400")
+    _ajs2 = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read(); _ahtml2 = open(os.path.join(os.path.dirname(A.__file__), "static", "index.html"), encoding="utf-8").read()
+    check("assembleView" in _ajs2 and 'href="#/assemble"' in _ahtml2 and "renderAssemblages" in _ajs2 and "/api/assemble" in _ajs2 and "contiguous|assembl" in _ajs2,
+          "the Assemble page is in the nav, draws the assemblages, and the search box hands a contiguous-site ask to it")
     # the funnel
     f = c.post("/api/search", json={"text": "Data center 200 to 600 acres, 345 kV within 3 miles, under 5% floodplain, no floodway, 150 MW"}).json()
     check(all("bldg_count" in r and "bldg_footprint_m2" in r for r in f["tier1"]) and "builtCell" in _js and 'title="mapped building footprints' in _js,

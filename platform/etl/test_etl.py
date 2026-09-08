@@ -5157,6 +5157,53 @@ check(_of.validate("loi", "out", 0, None, None) and _of.validate("counter", "in"
       and _of.validate("loi", "out", -1, None, None) and _of.validate("loi", "out", 5, 0, None) and _of.validate("loi", "out", 5, None, None) is None and _of.validate("counter", "in", 5, 3.0, {"status": "sent"}) is None,
       "the validation refuses a zero price, a counter without a parent or to a draft, an unknown kind or direction, and passes a sound offer")
 
+
+# ---- the research agent (item 19) --------------------------------------------
+print("\nresearch agent")
+import research as _rs                                                   # noqa: E402
+_rsite = {"county": "Bell", "apn": "DEMO-1",
+          "overview": {"electric_utility": "Oncor", "gcd": "Clearwater UWCD", "water_ccn": "Bell County WCID 1", "sewer_ccn": "NONE", "in_city": "NONE", "etj_of": "Temple"},
+          "sections": {"power": {"confirm": ["hosting capacity and a spare bay at the nearest substation — the transmission service provider's study", "grid congestion and planned upgrades on this line — ERCOT's regional transmission plan, checked by name"]},
+                       "water": {"confirm": ["Clearwater UWCD: the operating permit itself — spacing, tract size and the volume the board grants", "Bell County WCID 1: capacity for 1,500 acre-ft/yr and the connection cost — a will-serve letter", "a hydrogeologist's yield estimate and a test well before any volume is relied on"]},
+                       "transportation": {"confirm": ["intermodal and port distance — the freight-terminal layer has not run here", "truck route restrictions, turning radii at the exit and any TxDOT access permit — the district engineer"]},
+                       "commercial": {"confirm": ["the owner's intent and a price — a call; comparable transactions from a licensed feed or the title company (the price card lifts with them)", "mortgage and lien position — the county clerk's records"]},
+                       "development": {"confirm": ["Temple's zoning for this parcel — the city's map (not on file here)"]}},
+          "card": {"not_measured": ["fiber"]}, "geometry": {"unmeasured": ["wetlands"]},
+          "incentives": {"programs": [{"name": "JETI", "status": "uncertain", "why": "a data center is not a named category", "decides": "the Comptroller", "ask": "the Comptroller's determination"}, {"name": "Ch. 312", "status": "eligible"}]},
+          "gates": {"load_bearing": [{"path": "roads.min_width_ft", "value": 60, "status": "unverified"}, {"path": "lots.min_acres", "value": 1, "status": "verified"}]},
+          "encumbrance_facts": ["a 345 kV line crosses the tract with no exception read in the commitment — a question for the title company"]}
+_qs = _rs.unknowns(_rsite)
+_q = lambda pre: next(q for q in _qs if q["question"].startswith(pre))          # noqa: E731
+check(_qs[0]["component"] == "power" and _qs[0]["method"] == "ask" and _qs[0]["request_kind"] == "power" and _qs[0]["authority"] == "Oncor", f"the plan opens with the utility's study, a letter to the stamped utility ({_qs[0]['question'][:40]})")
+check(_q("grid congestion and planned upgr")["method"] == "lookup" and "ERCOT" in _q("grid congestion and planned upgr")["authority"] and _q("Bell County WCID 1: capacity fo")["request_kind"] == "water_ccn" and _q("Bell County WCID 1: capacity fo")["authority"] == "Bell County WCID 1"
+      and _q("Clearwater UWCD: the operating ")["request_kind"] == "water" and _q("a hydrogeologist's yield estima")["method"] == "order", "the RTP is a lookup at ERCOT, the will-serve a letter to the CCN holder, the permit a letter to the district, the test well an order")
+check(_q("intermodal and port distance —")["method"] == "measure" and _q("truck route restrictions, turni")["request_kind"] == "access" and _q("the owner's intent and a price ")["method"] == "call" and _q("mortgage and lien position — th")["method"] == "lookup" and "clerk" in _q("mortgage and lien position — th")["authority"],
+      "an unrun layer is a pass to run, TxDOT a letter, the owner a call through the CRM, the clerk a lookup — the call rule wins over the title company's mention")
+check(_q("Temple's zoning for this parcel")["request_kind"] == "zoning" and _q("Temple's zoning for this parcel")["authority"] == "City of Temple (ETJ) and the county", "the zoning question is a letter to the ETJ city and the county")
+check(_q("fiber: not measured — the pass ")["method"] == "measure" and _q("wetlands: the layer did not ans")["component"] == "geometry" and _q("whether JETI reaches this progr")["authority"] == "the Comptroller" and _q("confirm the county's rule roads")["method"] == "lookup" and not any("lots.min_acres" in q["question"] for q in _qs)
+      and _q("a 345 kV line crosses the tract")["request_kind"] == "title", "the unmeasured input, the unanswered layer, the uncertain programme, the unverified gate and the map-versus-commitment question are all in; a verified gate is not")
+check(any(q["question"].startswith("a title commitment with Schedule B") for q in _qs) and any(q["question"].startswith("a Phase I") for q in _qs) and any("geotechnical" in q["question"] for q in _qs) and len({q["key"] for q in _qs}) == len(_qs)
+      and [q["priority"] for q in _qs] == sorted(q["priority"] for q in _qs), "the standard deliverables are in, every key is distinct, and the plan is in priority order")
+_reqs = [{"id": 1, "kind": "power", "status": "verified", "authority": "Oncor", "summary": "Utility capacity request — Oncor: verified — 150 MW at Navo by 2028-Q2", "updated": 2.0},
+         {"id": 2, "kind": "title", "status": "draft", "authority": "a title company", "updated": 1.0}, {"id": 3, "kind": "access", "status": "withdrawn", "updated": 3.0}]
+_ck = _q("mortgage and lien position — th")["key"]
+_rows = [{"id": 7, "key": _ck, "status": "received", "answer": "two deeds of trust of record", "source": None, "task_id": 3}]
+_pl = _rs.merge(_qs, _reqs, _rows, [{"kind": "phase1"}], {"confirmed.water": {"afy": 1200}})
+_pq = lambda pre: next(q for q in _pl if q["question"].startswith(pre))         # noqa: E731
+check(_pq("hosting capacity and a spare ba")["status"] == "verified" and _pq("hosting capacity and a spare ba")["answer"] == "150 MW at Navo by 2028-Q2" and _pq("hosting capacity and a spare ba")["request_id"] == 1, "a verified utility answer verifies the power question and carries its figure")
+check(_pq("a title commitment with Schedul")["status"] == "unknown" and _pq("a title commitment with Schedul")["basis"] == "letter drafted — a title company" and _pq("a 345 kV line crosses the tract")["request_id"] == 2, "a drafted letter is still unknown, said as drafted, and every title question shares it")
+check(_pq("truck route restrictions, turni")["status"] == "unknown" and _pq("truck route restrictions, turni").get("request_id") is None, "a withdrawn request counts for nothing")
+check(_pq("mortgage and lien position — th")["status"] == "received" and _pq("mortgage and lien position — th")["research_id"] == 7 and _pq("mortgage and lien position — th")["answer"].startswith("two deeds") and _pq("a Phase I environmental site as")["status"] == "received" and "data room" in _pq("a Phase I environmental site as")["basis"]
+      and _pq("Clearwater UWCD: the operating ")["status"] == "verified" and _pq("Bell County WCID 1: capacity fo")["status"] == "verified", "a recorded answer, a document in the room and a district's confirmation on the record each move their questions")
+_pg = _rs.progress(_pl)
+check(_pg["n"] == len(_pl) and _pg["verified"] == 3 and _pg["received"] == 2 and _pg["unknown"] == _pg["n"] - 5 and _pg["pct"] == round(3 / _pg["n"] * 100) and len(_pg["next"]) == 3 and _pg["next"][0]["method"] == "lookup" and _pg["by_component"]["power"]["verified"] == 1,
+      f"the progress counts the states, the share verified, the next three unknowns in priority order and each read's tally ({_pg['verified']}/{_pg['n']})")
+_ff = _rs.facts(_pg)
+check(_ff[0].startswith("Research plan:") and "3 verified, 2 answered" in _ff[0] and _ff[1].startswith("Next to ask:") and _rs.summary(_pg) == f"3 of {_pg['n']} verified, {_pg['unknown']} unknown" and _rs.facts(None) == [] and _rs.summary({"n": 0}) is None, "the memo lines and the summary")
+check(_rs.validate({"request_kind": "power", "status": "unknown"}, "received", "x", None) and _rs.validate({"status": "unknown"}, "verified", "x", "y") and _rs.validate({"status": "unknown"}, "received", None, None) and _rs.validate({"status": "received", "answer": "x"}, "verified", None, None)
+      and _rs.validate({"status": "unknown"}, "received", "an answer", None) is None and _rs.validate({"status": "received", "answer": "x"}, "verified", None, "the clerk") is None and _rs.validate({"status": "verified"}, "received", None, None) is None,
+      "a letter's state is refused here, a jump to verified is refused, an answer needs its text and verification its source, and a verified answer can be reopened")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

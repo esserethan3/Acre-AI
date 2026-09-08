@@ -375,6 +375,7 @@ async function site(county, apn) {
       <div class="card"><h2 style="margin:0 0 6px">Potential problems</h2><ul class="t">${(s.penalties.length ? s.penalties : ['none measured']).slice(0, 10).map(p => `<li class="small">${esc(p)}</li>`).join('')}</ul></div>
       <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
       <div class="card"><h2 style="margin:0 0 6px">Next actions</h2><ol class="small" style="padding-left:18px">${(s.next_actions || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+      <section class="card" id="researchCard" aria-labelledby="researchH"><h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">Reading every open question…</p></section>
       <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
       <section class="card" id="acqCard" aria-labelledby="acqH"><h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">Loading the offers on file…</p></section>
       <section class="card" id="roomCard" aria-labelledby="roomH"><h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">Loading the documents on file…</p></section>
@@ -409,6 +410,7 @@ async function site(county, apn) {
     api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
       ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
   loadVerify(s, t);
+  loadResearch(s, t);
   loadAcquisition(s, t);
   loadRoom(s);
   loadMarket(s);
@@ -425,6 +427,45 @@ async function site(county, apn) {
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* -------------------------------------------------------------- research --- */
+const RSTATE = {unknown: 'stage', requested: 'inv', received: 'inv', verified: 'go'};
+const rpill = st => `<span class="pill ${RSTATE[st] || 'stage'}">${esc(st)}</span>`;
+async function loadResearch(s, t) {
+  const card = $('#researchCard'); if (!card) return;
+  let r; try { r = await api(apath(s) + '/research' + (t?.use ? `?use=${encodeURIComponent(t.use)}` : '')); } catch (e) { card.innerHTML = `<h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  if (!document.contains(card)) return;
+  const canEdit = ['admin', 'analyst'].includes(ME.user.role); const p = r.progress; const showAll = !!card.dataset.all;
+  const rows = r.plan.filter(q => showAll || q.status !== 'verified');
+  const row = q => `<tr data-key="${esc(q.key)}"><td>${rpill(q.status)}${q.basis ? `<div class="mute">${esc(q.basis)}</div>` : ''}</td><td><span class="up mute">${esc(q.component)}</span><div>${esc(q.question)}</div>${q.answer ? `<div class="mute">Answer: ${esc(String(q.answer).slice(0, 200))}${q.source ? ` — ${esc(q.source)}` : ''}</div>` : ''}</td><td>${esc(q.authority)}</td><td><span class="chip static">${esc(r.methods[q.method] || q.method)}</span><div class="mute">${esc(q.how || '')}</div></td>
+    <td class="small">${q.request_kind ? `<button class="sm rverify">Verification card</button>` : q.research_id ? (canEdit ? `${q.status === 'unknown' ? `<button class="sm rgo" data-id="${q.research_id}" data-st="requested">Mark asked</button>` : ''}${q.status !== 'verified' ? `<button class="sm pri rans" data-id="${q.research_id}">Record the answer</button>` : `<button class="sm rgo" data-id="${q.research_id}" data-st="received">Reopen</button>`}` : '') : '<span class="mute">investigate to set it</span>'}</td></tr>`;
+  card.innerHTML = `<h2 id="researchH" style="margin:0 0 6px">Investigate</h2>
+    <p class="small mute">Every question the reads left open, with who answers it and how. A letter's state is the Verification card's; a lookup's or an order's is recorded here, verified when its source is named.</p>
+    <p class="small"><b>${p.verified} of ${p.n} verified</b> · ${p.received} answered · ${p.requested} requested · ${p.unknown} unknown${p.n ? ` · ${p.pct}%` : ''}</p>
+    <div class="row">${canEdit ? `<button class="sm pri" id="invGo">Investigate site</button>` : ''}<label class="small"><input type="checkbox" id="invAll" ${showAll ? 'checked' : ''}> show verified</label></div>
+    ${rows.length ? `<div class="tbl"><table class="small"><caption class="sr">Research plan for this parcel</caption><thead><tr><th>Status</th><th>Question</th><th>Who answers</th><th>How</th><th>Actions</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>` : '<p class="small mute">Nothing open — every question is verified.</p>'}`;
+  labelControls(card);
+  $('#invAll').onchange = () => { card.dataset.all = $('#invAll').checked ? '1' : ''; loadResearch(s, t); };
+  card.querySelectorAll('.rverify').forEach(b => b.onclick = () => { const v = $('#verifyCard'); if (v) { v.scrollIntoView({behavior: 'smooth', block: 'start'}); v.querySelector('h2')?.focus?.(); } });
+  if (!canEdit) return;
+  const reload = () => loadResearch(s, t);
+  $('#invGo').onclick = async () => { const b = $('#invGo'); b.disabled = true; b.textContent = 'Investigating…'; try { const x = await api(apath(s) + '/investigate', {body: {use: t.use}});
+    toast(`${x.questions} questions: ${x.letters_drafted.length} letter${x.letters_drafted.length === 1 ? '' : 's'} drafted, ${x.tasks_set} task${x.tasks_set === 1 ? '' : 's'} set${x.already ? `, ${x.already} already in hand` : ''}`, 6000); route(); } catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Investigate site'; } };
+  card.querySelectorAll('.rgo').forEach(b => b.onclick = async () => { try { await api(`/api/research/${b.dataset.id}`, {method: 'PATCH', body: {status: b.dataset.st}}); reload(); } catch (e) { toast(e.message, 5000); } });
+  card.querySelectorAll('.rans').forEach(b => b.onclick = () => {
+    const q = r.plan.find(x => x.research_id === +b.dataset.id);
+    openDrawer(`<h2 style="margin-top:0">Record the answer</h2><p class="small">${esc(q.question)}</p><p class="small mute">${esc(q.authority)} — ${esc(q.how || '')}</p>
+      <label class="small mute">The answer</label><textarea id="ra" style="width:100%;min-height:120px">${esc(q.answer || '')}</textarea>
+      <label class="small mute" style="display:block;margin-top:8px">The source (the document, the office, the person, the date) — needed to verify</label><input id="rsrc" value="${esc(q.source || '')}" style="width:100%">
+      <label class="small" style="display:block;margin-top:8px"><input type="checkbox" id="rver" ${q.status === 'received' && q.source ? 'checked' : ''}> Verified — the source is on file</label>
+      <div style="margin-top:10px"><button class="pri sm" id="rsave">Save</button></div>`);
+    $('#rsave').onclick = async () => { try {
+      const body = {answer: $('#ra').value, source: $('#rsrc').value};
+      if (q.status !== 'received' && q.status !== 'verified') { body.status = 'received'; }
+      await api(`/api/research/${q.research_id}`, {method: 'PATCH', body});
+      if ($('#rver').checked) await api(`/api/research/${q.research_id}`, {method: 'PATCH', body: {status: 'verified'}});
+      toast($('#rver').checked ? 'Verified' : 'Answer recorded'); closeDrawer(); route(); } catch (e) { toast(e.message, 5000); } }; });
 }
 
 /* ----------------------------------------------------------- acquisition --- */
@@ -701,6 +742,7 @@ async function loadPads(s) {
     ${P.length ? `<div id="conceptBox"><h3 style="margin:14px 0 4px">Site concept</h3><form id="conceptForm" class="row" aria-label="Lay out a program on the developable ground"><label class="small">Program <select id="cProg"><option value="data_center">Data center (MW)</option><option value="distribution">Distribution building (sq ft)</option><option value="manufacturing">Manufacturing plant (sq ft)</option><option value="solar">Solar array (MWac, blank for the ground's capacity)</option></select></label><label class="small">Size <input id="cVal" type="number" min="1" step="any" value="${s.target?.load_mw || 150}" style="width:110px"></label><button class="pri sm" type="submit">Lay it out</button><span class="small mute">conceptual — not a site plan</span></form><div id="conceptBody"></div></div>` : ''}`;
   if (!P.length || !window.maplibregl) return;
   const c = P[0].centroid || null;
+  if (!document.getElementById('padMap')) return;                       // the page moved on while the geometry loaded
   const m = new maplibregl.Map({container: 'padMap', style: {version: 8, sources: {carto: {type: 'raster', tileSize: 256, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: c || [s.lon, s.lat], zoom: 14, attributionControl: true});
   m.addControl(new maplibregl.NavigationControl(), 'top-right'); m.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
   const arm = () => { if (m.getSource('pads')) return;
@@ -809,6 +851,7 @@ async function compare() {
     ['Load zone', s => s.power_economics ? esc(s.power_economics.grid === 'ERCOT' ? (s.power_economics.zone || '—') : 'outside ERCOT (' + s.power_economics.grid + ')') : '—'],
     ['Power, latest year', s => { const b = s.power_economics; const y = b && b.latest_year; const v = y && b.prices_by_year[y]; return v ? `$${fmt(v.mean, 2)}/MWh (${esc(y)})` : '—'; }],
     ['Annual power cost', s => { const b = s.power_economics; const x = b && (b.scenarios || []).find(z => z.kind === 'market' && z.year === b.latest_year); return x ? `${money(x.total[0])}–${money(x.total[1])} ($${fmt(x.per_mwh[0])}–${fmt(x.per_mwh[1])}/MWh)` : '—'; }],
+    ['Research', s => s.research && s.research.n ? `${s.research.verified} of ${s.research.n} verified · ${s.research.unknown} unknown` : '—'],
     ['Offer on the table', s => s.acquisition && s.acquisition.our_last ? `${money(s.acquisition.our_last.price)} (${esc(s.acquisition.our_last.status)}, ${esc(s.acquisition.our_last.date)})` : '—'],
     ['Their last / gap', s => s.acquisition && s.acquisition.their_last ? `${money(s.acquisition.their_last.price)}${s.acquisition.gap != null ? ` · gap ${Math.round(s.acquisition.gap_pct * 100)}%` : ''}` : '—'],
     ['Deadlines', s => s.acquisition && s.acquisition.open_tasks ? `${s.acquisition.open_tasks} open${s.acquisition.overdue ? `, ${s.acquisition.overdue} overdue` : ''}${s.acquisition.next_due ? ` · next ${esc(s.acquisition.next_due.date)}` : ''}` : '—'],

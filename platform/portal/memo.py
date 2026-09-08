@@ -484,6 +484,18 @@ def _power_html(site: dict) -> str:
             + "".join(f"<p class=mute>{_esc(f)}</p>" for f in fs[3:]) + "".join(f"<p class=mute>{_esc(n)}</p>" for n in b.get("notes") or []))
 
 
+def _research_html(site: dict) -> str:
+    """The research plan: every open question, who answers it and where it stands."""
+    r = site.get("research")
+    if not r or not r.get("n"):
+        return ""
+    out = f"<h3>Research plan — {r['verified']} of {r['n']} verified</h3><table><tr><th>Read</th><th>Question</th><th>Who answers</th><th>Status</th></tr>"
+    for qn in r.get("questions") or []:
+        tier = "<span class='tier fact'>Verified fact</span> " if qn.get("status") == "verified" else ""
+        out += f"<tr><td>{_esc(qn.get('component') or '')}</td><td>{_esc(qn.get('question') or '')}</td><td>{_esc(qn.get('authority') or '')}</td><td>{tier}{_esc(qn.get('status') or '')}</td></tr>"
+    return out + "</table>" + "".join(f"<p>{_esc(x)}</p>" for x in site.get("research_facts") or [])
+
+
 def _acquisition_html(site: dict) -> str:
     """The negotiation as the memo carries it: the rounds, the figures, the
     dates and the gap. No name and no address — the contacts stay in the
@@ -587,7 +599,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                  + _values_html(site) + _acquisition_html(site))
     parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site) + _incentives_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
-    parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
+    parts.append("<h2>16 · Outstanding diligence</h2>" + _research_html(site) + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
     parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")
     sp = site.get("success_probability") or {}
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"

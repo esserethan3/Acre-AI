@@ -79,6 +79,11 @@ create index if not exists idx_comms_site on comms (workspace_id, county, apn);
 create table if not exists tasks (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
     offer_id integer, kind text, title text not null, due_at real, done_at real, assigned_to integer, alerted integer default 0, created_by integer, created real);
 create index if not exists idx_tasks_ws on tasks (workspace_id, done_at, due_at);
+create table if not exists research (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    key text not null, component text, question text not null, authority text, method text, request_kind text, status text not null default 'unknown',
+    answer text, source text, answered_at real, verified_at real, request_id integer, task_id integer, created_by integer, created real, updated real,
+    unique (workspace_id, county, apn, key));
+create index if not exists idx_research_site on research (workspace_id, county, apn);
 create index if not exists idx_sites_ws on sites (workspace_id, project_id);
 create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);

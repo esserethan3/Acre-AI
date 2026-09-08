@@ -4666,4 +4666,24 @@ check(_gg2["slope"]["over_15_acres"] > 20 and 0 < _gg2["net_developable_acres"] 
       f"steep cells are vectorised and taken out; no road on the boundary is said ({_gg2['slope']['over_15_acres']}, {_gg2['net_developable_acres']})")
 check(_geo._road_name("SH", "SH0130") == "SH 130" and _geo._road_name("IH", "IH0035") == "IH 35" and _geo._row_m(345) == 45.72 and _geo._row_m(69) == 24.38 and _geo._row_m(None) == 18.29, "road names and easement widths")
 
+print("buildable pads")
+import pads as _pads
+from shapely import affinity as _aff
+from shapely.geometry import Polygon as _gpoly
+_prings = lambda g: [[[list(c) for c in _gll(g).exterior.coords]]]
+_p1 = _pads.generate(_prings(_gbox(-500, -500, 500, 500)), _gl0, _gt0)
+check(len(_p1["pads"]) == 1 and abs(_p1["pads"][0]["acres"] - 237.3) < 0.5 and _p1["pads"][0]["long_ft"] == 3215 and _p1["pads"][0]["heading_deg"] == 0.0,
+      f"a 1 km square holds one pad: the square 10 m inside its edge, 237.3 acres, 3,215 ft a side ({[(x['acres'], x['long_ft'], x['short_ft'], x['heading_deg']) for x in _p1['pads']]})")
+_p2 = _pads.generate(_prings(_aff.rotate(_gbox(-600, -200, 600, 200), 30, origin=(0, 0))), _gl0, _gt0)
+check(len(_p2["pads"]) == 1 and abs(_p2["pads"][0]["acres"] - 110.8) < 0.5 and abs(_p2["pads"][0]["heading_deg"] - 30) < 2.6 and _p2["pads"][0]["long_ft"] > 3800,
+      f"a rectangle turned 30° is found at 30° and nearly filled ({[(x['acres'], x['long_ft'], x['short_ft'], x['heading_deg']) for x in _p2['pads']]})")
+_p3 = _pads.generate(_prings(_gpoly([(0, 0), (1000, 0), (1000, 300), (300, 300), (300, 1000), (0, 1000)])), _gl0, _gt0)
+check(len(_p3["pads"]) == 2 and abs(_p3["pads"][0]["acres"] - 67.8) < 0.5 and abs(_p3["pads"][1]["acres"] - 47.4) < 0.5 and _p3["pads"][0]["rank"] == 1 and _p3["pieces"] == [{"piece": 1, "acres": round(510000 / 4046.8564224, 2), "pads": 2}],
+      f"an L holds its two arms as two pads, the long arm first, 15 m apart ({[(x['acres'], x['long_ft'], x['short_ft'], x['heading_deg']) for x in _p3['pads']]})")
+check(_pads.facts(_p3)[0].startswith("largest buildable pad 67.8 acres, 3,215 × 919 ft; second 47.4 acres (2,247 × 919 ft) — 115.2 acres of pad on 126.0 developable (91%)"), "the pads fact reads largest, second, the share")
+_p4 = _pads.generate(_prings(_gbox(-40, -40, 40, 40)), _gl0, _gt0)
+check(_p4["pads"] == [] and "no buildable pad of 2 acres" in _pads.facts(_p4)[0], "an 80 m square (1.6 acres) holds no pad and says so")
+_p5 = _pads.generate([], _gl0, _gt0)
+check(_p5.get("why_none") == "no developable polygon" and _pads.facts(_p5) == [], "no polygon, no pads")
+
 print("all ETL transform tests passed")

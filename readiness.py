@@ -439,6 +439,9 @@ def development_readiness(rec: dict, target: dict) -> dict:
         if share is not None and share < 0.5:
             s -= 8.0
             c["penalties"].append(f"under half the outline is developable after the mapped constraints ({share:.0%})")
+        pad = _num(rec.get("geometry.largest_pad_acres"))
+        if pad is not None:
+            c["facts"].append(f"largest buildable pad {pad:,.1f} acres ({rec.get('geometry.largest_pad_ft') or '—'}) inside the developable ground, {int(rec.get('geometry.pads') or 1)} pad{'s' if (rec.get('geometry.pads') or 1) != 1 else ''} of two acres or more — rectangles at any heading, not a graded site")
     dw = rec.get("parcel.dwelling_suitability")
     if dw:
         c["facts"].append(f"SSURGO rates dwellings on slab '{dw}'" + (f" — {rec.get('parcel.dwelling_limitation')}" if rec.get("parcel.dwelling_limitation") else ""))

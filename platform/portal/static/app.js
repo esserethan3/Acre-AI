@@ -405,7 +405,34 @@ async function loadGeometry(s) {
     <tr><td><b>Net developable</b></td><td class="n"><b>${fmt(m.net_developable_acres, 1)}</b></td><td class="n">${fmt(m.excluded_acres, 1)} out</td><td class="small mute">${esc(m.basis || '')}</td></tr></tbody></table></div>
     <ul class="t">${(g.facts || []).filter(f => !f.startsWith('net developable')).map(f => `<li class="small">${esc(f)}</li>`).join('')}</ul>
     ${(m.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
-    <p class="small mute">Measured ${esc(m.measured || '')} · ${esc(g.source || '')}</p>`;
+    <p class="small mute">Measured ${esc(m.measured || '')} · ${esc(g.source || '')}</p>
+    <div id="padsBody"><p class="small mute">Placing the buildable pads…</p></div>`;
+  if (m.complete) loadPads(s); else $('#padsBody').innerHTML = '<p class="small mute">Pads are placed once every layer has answered.</p>';
+}
+async function loadPads(s) {
+  const body = $('#padsBody'); if (!body) return;
+  let p; try { p = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/pads.json`); } catch (e) { body.innerHTML = `<p class="small mute">${esc(e.message)}</p>`; return; }
+  if (!p || !p.pads) { body.innerHTML = `<p class="small mute">${esc(p?.why || 'No pads.')}</p>`; return; }
+  const P = p.pads.pads || [];
+  body.innerHTML = `<h3 style="margin:14px 0 4px">Buildable pads</h3>
+    ${P.length ? `<p class="small"><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc((p.facts || [])[0] || '')}</p>
+    <div id="padMap" style="height:360px;border:1px solid var(--line);border-radius:6px;margin:8px 0" role="region" aria-label="Map of the parcel outline, the ground taken out in red, the developable ground in green and the ${P.length} buildable pads in amber; the table below lists the same pads"></div>
+    <div class="tbl"><table><thead><tr><th class="n">Pad</th><th class="n">Acres</th><th>Long × short</th><th>Long axis</th><th class="n">Piece</th></tr></thead><tbody>${P.map(x => `<tr><td class="n">${x.rank}</td><td class="n"><b>${fmt(x.acres, 1)}</b></td><td>${fmt(x.long_ft)} × ${fmt(x.short_ft)} ft</td><td>${fmt(x.heading_deg)}° from east</td><td class="n">${x.piece}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small mute">${esc(p.pads.basis || '')}${p.pads.seconds ? ` · ${p.pads.seconds}s` : ''}</p>` : `<p class="small">${esc((p.facts || [])[0] || 'No pad of two acres or more fits.')}</p>`}
+    ${(p.pads.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}`;
+  if (!P.length || !window.maplibregl) return;
+  const c = P[0].centroid || null;
+  const m = new maplibregl.Map({container: 'padMap', style: {version: 8, sources: {carto: {type: 'raster', tileSize: 256, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: c || [s.lon, s.lat], zoom: 14, attributionControl: true});
+  m.addControl(new maplibregl.NavigationControl(), 'top-right'); m.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
+  const arm = () => { if (m.getSource('pads')) return;
+    m.addSource('excluded', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.excluded}}); m.addLayer({id: 'excluded-fill', type: 'fill', source: 'excluded', paint: {'fill-color': '#b3261e', 'fill-opacity': 0.22}});
+    m.addSource('net', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.net}}); m.addLayer({id: 'net-fill', type: 'fill', source: 'net', paint: {'fill-color': '#1f7a4d', 'fill-opacity': 0.12}});
+    m.addSource('outline', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.outline}}); m.addLayer({id: 'outline-line', type: 'line', source: 'outline', paint: {'line-color': '#0aa', 'line-width': 2}});
+    m.addSource('pads', {type: 'geojson', data: p.features}); m.addLayer({id: 'pads-fill', type: 'fill', source: 'pads', paint: {'fill-color': '#e0a020', 'fill-opacity': 0.4}}); m.addLayer({id: 'pads-line', type: 'line', source: 'pads', paint: {'line-color': '#8a5a12', 'line-width': 1.5}});
+    P.forEach(x => { if (!x.centroid) return; const el = document.createElement('div'); el.className = 'padLabel'; el.setAttribute('aria-hidden', 'true'); el.textContent = `${x.rank} · ${fmt(x.acres, 1)} ac`; new maplibregl.Marker({element: el}).setLngLat(x.centroid).addTo(m); });
+    const b = new maplibregl.LngLatBounds(); (p.outline.coordinates[0] || []).forEach(x => b.extend(x)); if (!b.isEmpty()) m.fitBounds(b, {padding: 30, maxZoom: 16});
+    m.on('click', 'pads-fill', e => { const q = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>Pad ${q.rank}</b> — ${fmt(q.acres, 1)} acres, ${fmt(q.long_ft)} × ${fmt(q.short_ft)} ft`).addTo(m); }); };
+  m.on('load', arm); m.on('style.load', arm);
 }
 
 /* -------------------------------------------------------- verification --- */

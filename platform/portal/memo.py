@@ -320,6 +320,14 @@ def _geometry_html(site: dict) -> str:
     if facts:
         out += "<ul>" + "".join(f"<li>{_esc(f)}</li>" for f in facts) + "</ul>"
     out += "".join(f"<p class=mute>{_esc(n)}</p>" for n in g.get("notes") or [])
+    p = site.get("pads") or {}
+    if p.get("pads"):
+        out += ("<h3>Buildable pads</h3><p><span class='tier fact'>Verified fact</span> " + _esc((site.get("pads_facts") or [""])[0]) + "</p>"
+                "<table><tr><th>Pad</th><th>Acres</th><th>Long × short</th><th>Long axis</th><th>Piece</th></tr>"
+                + "".join(f"<tr><th>{x['rank']}</th><td>{x['acres']:,.1f}</td><td>{x['long_ft']:,} × {x['short_ft']:,} ft</td><td>{x['heading_deg']:.0f}° from east</td><td>{x['piece']}</td></tr>" for x in p["pads"])
+                + "</table>" + "".join(f"<p class=mute>{_esc(n)}</p>" for n in p.get("notes") or []))
+    elif p and not p.get("why_none"):
+        out += "<h3>Buildable pads</h3><p>" + _esc((site.get("pads_facts") or ["no pad found"])[0]) + "</p>"
     return out
 
 

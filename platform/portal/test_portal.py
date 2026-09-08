@@ -306,6 +306,21 @@ def main() -> None:
     check(_il2["rows"] == 2 and _il2["already"] == 2 and _il2["added"] == 0, "a headerless sheet reads county then account, and a second import adds nothing twice")
     check(c.post(f"/api/projects/{_ip}/import", json={"text": ""}).status_code == 400 and c.post(f"/api/projects/{_ip}/import", json={"content_b64": "@@"}).status_code == 400, "an empty list and a body that is not base64 are refused")
     check(len(c.get(f"/api/projects/{_ip}").json()["sites"]) == 2, "the project's pipeline holds the two imported sites")
+    # several sites moved at once: the same rules as one, a reason on the way out, a site already there left alone, only this project's sites
+    _mv = c.post(f"/api/projects/{_ip}/move", json={"ids": _il["ids"], "stage": "contacted"}).json()
+    _mv2 = c.post(f"/api/projects/{_ip}/move", json={"ids": _il["ids"] + [_il["ids"][0]], "stage": "contacted"}).json()
+    check(_mv["moved"] == 2 and _mv["skipped"] == 0 and _mv2["moved"] == 0 and _mv2["skipped"] == 2 and all(s_["stage"] == "contacted" for s_ in c.get(f"/api/projects/{_ip}").json()["sites"])
+          and any(e["kind"] == "stage" and e["text"].startswith("identified → contacted") for e in c.get(f"/api/sites/{_il['ids'][0]}").json()["events"]),
+          "two sites move together with an event each; moving them again to the same stage moves nothing")
+    check(c.post(f"/api/projects/{_ip}/move", json={"ids": _il["ids"], "stage": "rejected"}).status_code == 400 and c.post(f"/api/projects/{_ip}/move", json={"ids": [sid], "stage": "viewed"}).status_code == 400
+          and c.post(f"/api/projects/{_ip}/move", json={"ids": [], "stage": "viewed"}).status_code == 400 and c.post(f"/api/projects/{_ip}/move", json={"ids": ["x"], "stage": "viewed"}).status_code == 400
+          and c.post(f"/api/projects/{_ip}/move", json={"ids": _il["ids"], "stage": "nowhere"}).status_code == 400,
+          "rejecting several without a reason, a site from another project, no ids, a non-integer id and an unknown stage are each refused")
+    _mv3 = c.post(f"/api/projects/{_ip}/move", json={"ids": _il["ids"][:1], "stage": "rejected", "reason": "owner will not sell"}).json()
+    check(_mv3["moved"] == 1 and A.q1("select stage, stage_reason from sites where id=?", (_il["ids"][0],))["stage_reason"] == "owner will not sell" and any("1 site → rejected: owner will not sell" in a["text"] for a in c.get("/api/team").json()["activity"]),
+          "a bulk rejection carries its reason onto each site and one activity line")
+    _mv4 = c.post(f"/api/projects/{_ip}/move", json={"ids": _il["ids"], "stage": "identified"}).json()   # back where they started: the checks below read DEMO-1's furthest stage across its pipelines
+    check(_mv4["moved"] == 2 and all(s_["stage"] == "identified" for s_ in c.get(f"/api/projects/{_ip}").json()["sites"]), "a bulk move back to identified is allowed and lands")
     # the pipeline memo: the project's sites on one page, a share link, markdown and the reports list
     _pm = c.post(f"/api/projects/{pid}/report", json={}).json()
     check(_pm["url"].startswith("/r/") and _pm["sites"] == 2 and _pm["live"] == 2 and _pm["likely_go"] == 1 and "pipeline memo" in _pm["title"], f"the pipeline memo is written for the project's sites with a share link ({_pm.get('title')})")
@@ -776,10 +791,10 @@ def main() -> None:
         check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
-    check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 8 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
+    check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 9 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
           and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
           and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401 and "X-Acre-Signature" in _dp["api"]["webhooks"] and cv2.get("/api/webhooks").status_code == 403,
-          f"the Data page names the eight bearer-key routes, the rate and the webhooks apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list and is refused the endpoints; signed out nobody reads it")
+          f"the Data page names the nine bearer-key routes, the rate and the webhooks apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list and is refused the endpoints; signed out nobody reads it")
     # the knowledge network (item 20)
     kn = c.get("/api/knowledge").json()
     check(kn["n"] >= 6 and "utility_response" in kn["own"]["kinds"] and any("Oncor" in a for a in kn["own"]["by_authority"]) and "Bell" in kn["own"]["by_county"] and kn["own"]["by_county"]["Bell"]["offers"]["accepted"] >= 1 and kn["own"]["by_county"]["Bell"]["outcomes"]["rejected"] + kn["own"]["by_county"]["Bell"]["outcomes"]["closed"] >= 0
@@ -832,6 +847,9 @@ def main() -> None:
     _vi = c3.post(f"/api/v1/projects/{pid}/import", json={"text": "Bell,DEMO-1\nBell,NOPE\n"}, headers=_hk).json()
     _vr = c3.post(f"/api/v1/projects/{pid}/report", json={}, headers=_hk).json()
     _vs = c3.post(f"/api/v1/projects/{pid}/rescore", json={}, headers=_hk).json()
+    _vm = c3.post(f"/api/v1/projects/{pid}/move", json={"ids": [sid], "stage": "diligence"}, headers=_hk)
+    check(_vm.status_code == 200 and _vm.json()["moved"] + _vm.json()["skipped"] == 1 and c3.post(f"/api/v1/projects/{pid}/move", json={"ids": [sid], "stage": "closed"}, headers=_hk).status_code == 400,
+          "the bearer API moves sites through the pipeline under the same rules")
     _vc = c3.post("/api/v1/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}]}, headers=_hk).json()
     check(any(p_["id"] == pid for p_ in _vp) and _vi["rows"] == 2 and _vi["already"] == 1 and _vi["not_found"] == 1 and _vr["url"].startswith("/r/") and _vs["sites"] >= 1 and _vc["sites"] == 2,
           "under a bearer key the projects list, the list import, the pipeline memo, the re-score and the comparison memo answer as they do in the portal")

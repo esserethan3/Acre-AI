@@ -1014,6 +1014,19 @@ def main() -> None:
     _l6 = TestClient(A.app).post("/api/login", json={"email": "tfa@example.com", "password": "tfa-pw-1234"})
     check(_d1.status_code == 401 and _d2.status_code == 200 and not _d2.json()["enabled"] and _l6.status_code == 200 and c3.post("/api/2fa/setup", json={}, headers={"Authorization": "Bearer " + key}).status_code == 403,
           "turning the factor off takes the password, the next sign-in needs none, and a bearer key has no second factor")
+    # the workspace can require the factor of everyone: not by an admin without one; then a person without it reaches their session and the Settings read, and nothing else, until they set it up
+    _rq0 = c.patch("/api/workspace", json={"require_2fa": True})
+    _sa = c.post("/api/2fa/setup", json={}).json(); c.post("/api/2fa/enable", json={"code": TP.code(_sa["secret"])})
+    _rq1 = c.patch("/api/workspace", json={"require_2fa": True})
+    _bd = ct3.get("/api/projects"); _blocked = [_bd.status_code, ct3.post("/api/projects", json={"name": "x"}).status_code, ct3.get("/api/alerts").status_code]
+    _open = [ct3.get("/api/me").status_code, ct3.get("/api/workspace").status_code, c3.get("/api/v1/projects", headers={"Authorization": "Bearer " + key}).status_code]
+    _st3 = ct3.post("/api/2fa/setup", json={}).json(); _en3 = ct3.post("/api/2fa/enable", json={"code": TP.code(_st3["secret"])}); _after = ct3.get("/api/projects").status_code
+    check(_rq0.status_code == 400 and _rq1.status_code == 200 and c.get("/api/me").json()["workspace"]["require_2fa"] == 1 and _blocked == [403, 403, 403] and "requires a second factor" in _bd.json()["detail"]
+          and _open == [200, 200, 200] and _en3.status_code == 200 and _after == 200 and any("second factor required" in a_["text"] for a_ in c.get("/api/team").json()["activity"]),
+          "an admin without the factor cannot require it; once required, a person without one keeps their session, the Settings read and the setup routes and nothing else until the factor is on; a bearer key is unaffected")
+    c.patch("/api/workspace", json={"require_2fa": False}); c.post("/api/2fa/disable", json={"password": "portal-test-pw-2"}); ct3.post("/api/2fa/disable", json={"password": "tfa-pw-1234"})
+    check(c.get("/api/me").json()["workspace"]["require_2fa"] == 0 and c.get("/api/me").json()["user"]["totp_enabled"] == 0 and cv2.get("/api/projects").status_code == 200,
+          "the requirement and the factors come off again and a viewer reads as before")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

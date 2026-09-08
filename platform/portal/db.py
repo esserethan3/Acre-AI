@@ -108,6 +108,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table workspaces add column share_knowledge integer default 0"); con.commit()
     if "digest_at" not in cols:                                          # when the monitor last posted the workspace's daily digest
         con.execute("alter table workspaces add column digest_at real"); con.commit()
+    if "require_2fa" not in cols:                                        # an admin can require the second factor of everyone in the workspace
+        con.execute("alter table workspaces add column require_2fa integer default 0"); con.commit()
     if "project_id" not in {r[1] for r in con.execute("pragma table_info(reports)")}:   # the pipeline memo: a report of a project, not a site
         con.execute("alter table reports add column project_id integer"); con.commit()
     if "scope" not in {r[1] for r in con.execute("pragma table_info(api_keys)")}:      # read-only keys: a key made before the column is a write key

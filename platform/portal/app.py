@@ -58,6 +58,7 @@ import industrialscore as isc                                             # noqa
 from pricecard import price_card, load_market, market_path                # noqa: E402
 import values                                                             # noqa: E402
 import incentives                                                         # noqa: E402
+import power_econ                                                         # noqa: E402
 import market_import as mkimp                                             # noqa: E402
 from site_memo import gates_for                                           # noqa: E402
 from export_industrial_leads import screen_bands                          # noqa: E402
@@ -362,6 +363,10 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         out["incentives"] = incentives.build(rec, target, out.get("budget"), out.get("residual")); out["incentive_facts"] = incentives.facts(out["incentives"])
     except Exception as e:                                          # a programmes file that will not load must not take the page down
         out["incentives"] = None; out["incentive_facts"] = [f"incentives not read: {e}"]
+    try:
+        out["power_economics"] = power_econ.build(rec, target); out["power_facts"] = power_econ.facts(out["power_economics"])
+    except Exception as e:
+        out["power_economics"] = None; out["power_facts"] = [f"power economics not read: {e}"]
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
@@ -1476,6 +1481,17 @@ def incentives_compare(request: Request, sites: str, use: str | None = None, loa
     best = min((r for r in rows if r.get("net_per_mw") or r.get("net_effective")), key=lambda r: (r.get("net_per_mw") or r.get("net_effective") or [0])[0], default=None)
     return {"use": target.get("use"), "load_mw": target.get("load_mw"), "rows": rows, "best": (best or {}).get("apn"),
             "note": "each site's figures are estimates at typical terms on its own jurisdiction's rates and programmes; the authorities decide, and the site with the lowest net is the one to ask first, not the one to buy"}
+
+
+@app.get("/api/site/{county}/{apn}/power.json")
+def site_power(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None):
+    """Industrial Power Economics for this parcel and this load: the ERCOT
+    zone and its prices year by year, the congestion, the mix and the plants
+    around the site, the county's queue, and the annual cost under each
+    scenario."""
+    u = current(request)
+    out = site_payload(county, apn, target_from(u["workspace"], {"use": use, "load_mw": load_mw}), u["workspace_id"])
+    return {"power": out.get("power_economics"), "facts": out.get("power_facts"), "summary": power_econ.summary(out.get("power_economics"))}
 
 
 @app.get("/api/site/{county}/{apn}/text")

@@ -457,6 +457,22 @@ def _incentives_html(site: dict) -> str:
             + "".join(f"<p class=mute>{_esc(f)}</p>" for f in fs[2:]) + "".join(f"<p class=mute>{_esc(n)}</p>" for n in b.get("notes") or []))
 
 
+def _power_html(site: dict) -> str:
+    """The power economics: the zone's prices by year, the scenarios, the mix, the queue, the congestion."""
+    b = site.get("power_economics") or {}
+    if not b:
+        return ""
+    fs = site.get("power_facts") or []
+    by = b.get("prices_by_year") or {}
+    prow = "".join(f"<tr><th>{_esc(y)}</th><td>${v['mean']:,.2f}</td><td>${v['p95']:,.0f}</td><td>{v['share_gt100'] * 100:.1f}%</td><td>{v['share_neg'] * 100:.1f}%</td>"
+                   f"<td>{('$' + format(v['north_mean'], ',.2f')) if v.get('north_mean') is not None else '—'}</td></tr>" for y, v in sorted(by.items()))
+    rows = "".join(f"<tr><th>{_esc(s['name'])}</th><td>{_esc(s['basis'])}</td><td>{_money(s['total'][0])}–{_money(s['total'][1])}</td><td>${s['per_mwh'][0]:,.0f}–{s['per_mwh'][1]:,.0f}</td></tr>" for s in b.get("scenarios") or [])
+    return ("<h3>Power economics</h3>" + "".join(f"<p><span class='tier est'>Acre estimate</span> {_esc(f)}</p>" for f in fs[:3])
+            + (f"<table><tr><th>Year</th><th>{_esc(b.get('zone') or '')} mean $/MWh</th><th>95th percentile</th><th>Intervals over $100</th><th>Under $0</th><th>North mean</th></tr>{prow}</table>" if prow else "")
+            + (f"<table><tr><th>Scenario</th><th>Basis</th><th>A year, all-in</th><th>$/MWh</th></tr>{rows}</table>" if rows else "")
+            + "".join(f"<p class=mute>{_esc(f)}</p>" for f in fs[3:]) + "".join(f"<p class=mute>{_esc(n)}</p>" for n in b.get("notes") or []))
+
+
 def _outline_lines(site: dict) -> str:
     """What the cached outline says — nothing is fetched here."""
     o = outline.cached(site.get("county") or "", site.get("apn") or "")
@@ -511,7 +527,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"{' · recent buyer' if o.get('recent_buyer') else ''}</td></tr></table>"
              "<p class=mute>Names, mailing addresses and legal descriptions are licensed appraisal-roll fields and are not printed; the workspace's contact sheet carries them under the licence.</p>"]
     for k in ("power", "water"):
-        parts.append(f"<h2>{3 if k == 'power' else 4} · {SECTION_TITLES[k]} — {'—' if s[k]['score'] is None else round(s[k]['score'])}/100</h2>{_tiered(s[k])}{_lines(s[k])}")
+        parts.append(f"<h2>{3 if k == 'power' else 4} · {SECTION_TITLES[k]} — {'—' if s[k]['score'] is None else round(s[k]['score'])}/100</h2>{_tiered(s[k])}{_lines(s[k])}" + (_power_html(site) if k == "power" else ""))
     sewer = o.get("sewer_ccn")
     parts.append("<h2>5 · Sewer</h2><p>" + (f"Sewer CCN: {_esc(sewer)}." if sewer and str(sewer).upper() not in ("NONE", "NULL") else
                                             "No sewer CCN at the parcel — wastewater is on-site treatment or a TPDES permit, and belongs in the pro forma.") + "</p>")

@@ -262,7 +262,7 @@ What is where:
 | Team, Settings | invites and roles (admin, analyst, viewer, external consultant), workspace defaults, API keys, password |
 
 The memo (`platform/portal/memo.py`) is generated in under a second from
-the site payload: sixteen sections, the tiers kept visible, `/r/<token>`
+the site payload: seventeen sections, the tiers kept visible, `/r/<token>`
 to share, `/r/<token>.pdf` (headless Chromium) and `/r/<token>.md`.
 
 Monitoring and outcomes run beside the app on the same SQLite file:

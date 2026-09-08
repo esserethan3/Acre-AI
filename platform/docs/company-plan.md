@@ -59,7 +59,7 @@ Pricing tiers inside those products:
 - **Acre Power Readiness**: the load's voltage class, the nearest qualifying line and substation, the utility, the county's queue and signed agreements, generation nearby, and what the transmission service provider must still answer. Acre promises neither power nor water; it narrows the search.
 - **The funnel**: 12.1M parcels → the hard requirements → qualified → Tier 1, from a plain-language sentence (`criteria.py`), in about a second over the statewide index.
 - **The portal** (`platform/portal`): login, workspaces with Admin / Analyst / Viewer / External-consultant roles, Home ("What are you trying to find?"), AI Search, Map, the Site Intelligence page, Projects with the pipeline board, Saved Searches, Sites, Reports, Alerts, Data / Exports, Team, Settings, and the bearer-key API.
-- **The acquisition memo in 60 seconds**: sixteen sections, the tiers kept visible, PDF / markdown / share link, and CSV / GeoJSON / KML / Excel exports of any list.
+- **The acquisition memo in 60 seconds**: seventeen sections, the tiers kept visible, PDF / markdown / share link, and CSV / GeoJSON / KML / Excel exports of any list.
 - **Outcome recording**: identified → viewed → contacted → owner interested → LOI → diligence → rejected | closed, with the reason on the way out (`outcomes.py`), and the success-probability model that fits once 200 outcomes exist and reports honestly until then.
 - **Continuous monitoring**: saved searches re-run on a schedule; a parcel entering or leaving Tier 1, or a watched site whose readiness or verdict moved, becomes an alert (`monitor.py`).
 

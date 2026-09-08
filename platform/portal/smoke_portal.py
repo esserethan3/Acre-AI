@@ -174,6 +174,10 @@ def main() -> None:
         ev("document.querySelector('.scard .sel').click(); true")
         check(until("document.querySelector('#bulkBar').hidden === false && document.querySelector('#bulkN').textContent.startsWith('1 selected')", 5), "ticking a card shows the bar with the count")
         # the other pages
+        # a card's drawer: who the site is assigned to, with the team listed
+        ev("document.querySelector('.scard b').click(); true")
+        check(until("!!document.querySelector('#asgSel') && document.querySelectorAll('#asgSel option').length >= 2", 20), "a card's drawer offers who the site is assigned to, with the team listed")
+        ev("const c = document.querySelector('#drawerClose'); if (c) c.click(); true")
         check(go("#/tasks", "!!document.querySelector('nav[aria-label=\"Task scopes\"]')", 60) and ev("document.querySelector('#view').innerText.includes('Order the survey')") is True, "Tasks lists the seeded deadline")
         check(go("#/digest", "!!document.querySelector('#dgCopy')", 60) and ev("document.querySelector('#view').innerText.includes('joined a pipeline')") is True, "the Digest reads the week")
         check(go(f"#/digest/7/{pid}", "!!document.querySelector('#dgCopy') && document.querySelector('#view').innerText.includes('Whole workspace')", 60) and ev("!!document.querySelector('#view a[href=\"#/project/" + str(pid) + "\"]')") is True, "the Digest page reads one project and offers the whole workspace")

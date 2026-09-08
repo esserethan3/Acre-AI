@@ -2336,6 +2336,7 @@ def project_get(request: Request, pid: int):
               "when 'contacted' then 4 when 'viewed' then 5 when 'identified' then 6 else 7 end, readiness desc", (pid,))
     for s in sites:
         s["snapshot"] = db.loads(s.pop("snapshot_json", None))
+    _assignees(sites)
     p["sites"] = sites
     p["members"] = q("select u.id, u.name, u.email, u.role from project_members m join users u on u.id=m.user_id where m.project_id=?", (pid,))
     p["searches"] = q("select id, name, text, last_run, last_counts_json, monitor from saved_searches where project_id=? order by created desc", (pid,))
@@ -2531,8 +2532,18 @@ async def project_import(request: Request, pid: int):
     return {"rows": len(results), **counts, "ids": ids, "results": results}
 
 
+def _assignees(rows: list) -> None:
+    """Name the person each site is assigned to (`assignee`), from the workspace's users; nobody is None."""
+    ids = {r.get("assigned_to") for r in rows if r.get("assigned_to")}
+    names = {}
+    if ids:
+        names = {u_["id"]: (u_["name"] or u_["email"]) for u_ in q(f"select id, name, email from users where id in ({','.join('?' * len(ids))})", tuple(ids))}
+    for r in rows:
+        r["assignee"] = names.get(r.get("assigned_to"))
+
+
 @app.get("/api/sites")
-def sites(request: Request, stage: str | None = None):
+def sites(request: Request, stage: str | None = None, mine: int = 0):
     u = current(request)
     if u["role"] == "external":
         rows = q("select s.*, p.name as project from sites s join projects p on p.id=s.project_id join project_members m on m.project_id=p.id "
@@ -2541,8 +2552,11 @@ def sites(request: Request, stage: str | None = None):
         rows = q("select s.*, p.name as project from sites s left join projects p on p.id=s.project_id where s.workspace_id=? order by s.updated desc", (u["workspace_id"],))
     if stage:
         rows = [r for r in rows if r["stage"] == stage]
+    if mine:
+        rows = [r for r in rows if r.get("assigned_to") == u["id"]]
     for s in rows:
         s["snapshot"] = db.loads(s.pop("snapshot_json", None))
+    _assignees(rows)
     return {"sites": rows, "stages": db.STAGES}
 
 
@@ -2556,6 +2570,7 @@ def site_get(request: Request, sid: int):
         project_for(u, s["project_id"])
     s["snapshot"] = db.loads(s.pop("snapshot_json", None))
     s["events"] = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id where e.site_id=? order by e.at desc", (sid,))
+    _assignees([s])
     return s
 
 
@@ -2590,6 +2605,23 @@ async def site_patch(request: Request, sid: int):
     if "project_id" in d:
         require(u, "admin", "analyst"); project_for(u, int(d["project_id"]))
         x("update sites set project_id=?, updated=? where id=?", (int(d["project_id"]), now(), sid))
+    if "assigned_to" in d:
+        # who is working the site: a person of the workspace, or nobody; the board and the Sites page say who, and the site's history records the hand-over
+        require(u, "admin", "analyst")
+        who = d["assigned_to"]
+        if who in (None, "", 0, "0"):
+            x("update sites set assigned_to=null, updated=? where id=?", (now(), sid))
+            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "assigned", "unassigned"))
+        else:
+            try:
+                t = q1("select id, name, email from users where id=? and workspace_id=?", (int(who), u["workspace_id"]))
+            except (TypeError, ValueError):
+                t = None
+            if not t:
+                raise HTTPException(400, "assign the site to someone in this workspace")
+            x("update sites set assigned_to=?, updated=? where id=?", (t["id"], now(), sid))
+            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "assigned", f"assigned to {t['name'] or t['email']}"))
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: " + ("unassigned" if who in (None, "", 0, "0") else "assigned"))
     return site_get(request, sid)
 
 

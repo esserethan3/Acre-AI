@@ -32,7 +32,7 @@ TABLES: list[tuple[str, str, str]] = [
      "every project, archived ones included, with its criteria and target"),
     ("project_members", "select m.project_id, m.user_id, u.email from project_members m join projects p on p.id=m.project_id left join users u on u.id=m.user_id where p.workspace_id=? order by m.project_id, m.user_id",
      "who is on which project"),
-    ("sites", "select id, project_id, county, apn, lon, lat, acres, readiness, verdict, tier, stage, stage_reason, stage_at, added_by, added, updated, snapshot_json from sites where workspace_id=? order by id",
+    ("sites", "select id, project_id, county, apn, lon, lat, acres, readiness, verdict, tier, stage, stage_reason, stage_at, assigned_to, added_by, added, updated, snapshot_json from sites where workspace_id=? order by id",
      "every site in every pipeline with its stage, its reason and the scoring snapshot it was saved with"),
     ("site_events", "select e.id, e.site_id, s.county, s.apn, e.user_id, e.at, e.kind, e.text, e.data_json from site_events e join sites s on s.id=e.site_id where s.workspace_id=? order by e.id",
      "each site's history — stage moves, notes, memos, re-scores, documents, models"),

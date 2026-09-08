@@ -2,7 +2,7 @@
 """
 db — the portal's own store: workspaces, users and roles, sessions,
 projects and their pipeline, sites, notes and activity, saved searches,
-alerts, reports, API keys — and the acquisition CRM: the contacts on the
+alerts, reports, API keys, webhooks and their deliveries — and the acquisition CRM: the contacts on the
 other side of a deal, the offers and counters, the communications and the
 tasks with their deadlines (offers.py). Contacts are the one place an
 owner's name or address is written, and they are read by the acquisition
@@ -87,6 +87,11 @@ create index if not exists idx_research_site on research (workspace_id, county, 
 create index if not exists idx_sites_ws on sites (workspace_id, project_id);
 create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);
+create table if not exists webhooks (id integer primary key, workspace_id integer not null, url text not null, secret text not null, kinds_json text,
+    active integer default 1, failures integer default 0, last_status text, last_at real, created_by integer, created real);
+create table if not exists webhook_deliveries (id integer primary key, webhook_id integer not null, workspace_id integer not null, event text not null, at real,
+    status text not null, attempts integer default 0, http integer, error text, ms integer, body_json text, delivered_at real);
+create index if not exists idx_deliveries_hook on webhook_deliveries (webhook_id, id);
 """
 
 

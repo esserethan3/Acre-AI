@@ -3,7 +3,7 @@
 test_portal — the portal end to end on a throwaway database and a two-parcel
 index: login and roles, the natural-language funnel, the Site Intelligence
 payload, the pipeline with its reasons, saved searches and their alerts, the
-memo and its exports, the bearer-key API, the monitor and the outcome model.
+memo and its exports, the bearer-key API, the webhooks, the monitor and the outcome model.
 
     python3 platform/portal/test_portal.py
 
@@ -364,6 +364,43 @@ def main() -> None:
     _ls = c.get("/api/searches")
     check(_ls.status_code == 200 and any(x["id"] == ss["id"] and x["name"] == "Bell DC" for x in _ls.json()["searches"]),
           "GET /api/searches lists the saved searches (the route decorator had slipped onto a helper and the page showed '[object Object]')")
+    # outbound webhooks: a local receiver, the reach rules, a signed ping — and the alerts raised below land on it
+    import hooks as H, http.server, threading as _th
+    _got: list = []
+
+    class _Rx(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            raw = self.rfile.read(int(self.headers.get("content-length") or 0))
+            _got.append({"path": self.path, "headers": {k.lower(): v for k, v in self.headers.items()}, "body": raw})
+            self.send_response(500 if self.path.startswith("/fail") else 200); self.send_header("content-length", "0"); self.end_headers()
+
+        def log_message(self, *a):
+            pass
+    _srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Rx); _th.Thread(target=_srv.serve_forever, daemon=True).start()
+    _rx = f"http://127.0.0.1:{_srv.server_address[1]}"
+    _why = {"http": H.check_url(_rx + "/hook"), "loop": H.check_url("https://127.0.0.1/hook"), "meta": H.check_url("https://169.254.169.254/latest/meta-data"), "ftp": H.check_url("ftp://example.com/x"),
+            "creds": H.check_url("https://user:pw@example.com/x"), "dns": H.check_url("https://nope.invalid/x"), "long": H.check_url("https://example.com/" + "a" * 600)}
+    check(_why["http"] == "the endpoint must use https" and "private or local" in (_why["loop"] or "") and "private or local" in (_why["meta"] or "") and "https URL" in (_why["ftp"] or "")
+          and "credentials" in (_why["creds"] or "") and "does not resolve" in (_why["dns"] or "") and "500 characters" in (_why["long"] or ""),
+          f"an endpoint must be https on the public internet: plain http, loopback, the metadata address, another scheme, credentials, a dead host and a long URL are each refused by name ({_why})")
+    os.environ["ACRE_HOOK_ALLOW_LOCAL"] = "1"; H.RETRY = (0.05, 0.1)
+    check(H.check_url(_rx + "/hook") is None and "private or local" in (H.check_url("https://169.254.169.254/latest/meta-data") or "") and "private or local" in (H.check_url("http://10.0.0.1/x") or ""),
+          "the development allowance admits a loopback receiver on plain http and nothing else: the metadata address and a private range are still refused")
+    check(c.post("/api/webhooks", json={"url": _rx + "/hook", "kinds": ["nope"]}).status_code == 400 and c.post("/api/webhooks", json={"url": "x"}).status_code == 400
+          and TestClient(A.app).get("/api/webhooks").status_code == 401, "an unknown event kind and a non-URL are refused; signed out nobody lists endpoints")
+    _wh = c.post("/api/webhooks", json={"url": _rx + "/hook", "kinds": ["new_tier1", "site_changed", "deadline"]}).json()
+    check(_wh["secret"].startswith("whsec_") and _wh["kinds"] == ["deadline", "new_tier1", "site_changed"] and "once" in _wh["note"], "an endpoint is registered under the session and its secret shown once")
+    _pg = c.post(f"/api/webhooks/{_wh['id']}/test", json={}).json()
+    check(_pg["status"] == "delivered" and _pg["http"] == 200 and _pg["attempts"] == 1 and len(_got) == 1 and _got[0]["headers"]["x-acre-event"] == "ping" and _got[0]["headers"]["x-acre-delivery"] == str(_pg["delivery"])
+          and _got[0]["headers"]["content-type"] == "application/json" and _got[0]["headers"]["user-agent"] == H.USER_AGENT, f"a test ping reaches the receiver with the event, the delivery id and the content type ({_pg})")
+    _sig = _got[0]["headers"]["x-acre-signature"]
+    check(_sig.startswith("t=") and ",v1=" in _sig and H.verify(_wh["secret"], _sig, _got[0]["body"]) and not H.verify(_wh["secret"], _sig, _got[0]["body"] + b" ") and not H.verify("whsec_other", _sig, _got[0]["body"])
+          and not H.verify(_wh["secret"], _sig, _got[0]["body"], now=time.time() + 600) and not H.verify(_wh["secret"], "garbage", _got[0]["body"]) and json.loads(_got[0]["body"])["event"] == "ping",
+          "the signature verifies the body with the secret and fails on a changed body, another secret, a stale timestamp or no header at all")
+    _wl = c.get("/api/webhooks").json()
+    check(len(_wl["webhooks"]) == 1 and _wl["webhooks"][0]["delivered"] == 1 and _wl["webhooks"][0]["failed"] == 0 and _wl["webhooks"][0]["last_status"] == "delivered" and _wl["webhooks"][0]["active"]
+          and set(_wl["events"]) == {"new_tier1", "left_tier1", "site_changed", "deadline", "diligence"} and _wl["pause_after"] == H.PAUSE_AFTER and "secret" not in _wl["webhooks"][0],
+          "the list carries the endpoint's counts and the five events, and never the secret")
     run = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run["new_alerts"] == 1 and len(c.get("/api/alerts").json()["alerts"]) == 1, "a parcel entering Tier 1 becomes an alert")
     # the re-score on demand: the monitor's pass for one project, now
@@ -376,6 +413,37 @@ def main() -> None:
           "a site whose stored score drifted from the record is put back by the re-score, with an alert and the verdict restored")
     run2 = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run2["new_alerts"] == 0, "the same Tier 1 again raises nothing")
+    H.flush(10)
+    _ev = [json.loads(g["body"]) for g in _got[1:]]
+    check([e["event"] for e in _ev] == ["new_tier1", "site_changed"] and _ev[0]["data"]["apn"] == "DEMO-1" and _ev[0]["search"]["name"] == "Bell DC" and _ev[0]["site"] is None
+          and _ev[1]["site"]["apn"] == "DEMO-1" and _ev[1]["site"]["verdict"] == "LIKELY GO" and _ev[1]["site"]["project"] == pl[0]["name"] and _ev[1]["data"]["was_verdict"] == "LIKELY NO-GO" and _ev[1]["alert_id"]
+          and all(_got[i]["headers"]["x-acre-event"] == _ev[i - 1]["event"] for i in (1, 2)) and all(H.verify(_wh["secret"], _got[i]["headers"]["x-acre-signature"], _got[i]["body"]) for i in (1, 2)),
+          f"the Tier 1 entry and the re-score's move were delivered, signed, with the search and the site named ({[e['event'] for e in _ev]})")
+    check(all(k not in g["body"].decode("utf-8").lower() for g in _got for k in ("owner", "mail_addr", "legal_desc", "situs")), "no delivery carries an owner field")
+    _wf = c.post("/api/webhooks", json={"url": _rx + "/fail"}).json()
+    _pf = c.post(f"/api/webhooks/{_wf['id']}/test", json={}).json()
+    check(_pf["status"] == "failed" and _pf["http"] == 500 and _pf["error"] == "HTTP 500" and not _pf["paused"] and _wf["kinds"] == [], f"a receiver answering 500 is a failed ping, said as such ({_pf})")
+    _n0 = len(_got)
+    A.x("update sites set readiness=readiness-20, verdict='LIKELY NO-GO' where id=?", (sid,)); c.post(f"/api/projects/{pid}/rescore", json={}); H.flush(10)
+    _dl = c.get(f"/api/webhooks/{_wf['id']}/deliveries").json()["deliveries"]
+    check(len(_got) - _n0 == 4 and [g["path"] for g in _got[_n0:]].count("/fail") == 3 and _dl[0]["event"] == "site_changed" and _dl[0]["status"] == "failed" and _dl[0]["attempts"] == 3 and _dl[0]["http"] == 500
+          and c.get("/api/webhooks").json()["webhooks"][1]["failures"] == 2,
+          f"an alert goes to both endpoints; the failing one is tried three times and the failure counted ({len(_got) - _n0} posts; {_dl[0]['status']} after {_dl[0]['attempts']})")
+    H.PAUSE_AFTER = 3
+    _pf2 = c.post(f"/api/webhooks/{_wf['id']}/test", json={}).json(); _wl2 = c.get("/api/webhooks").json()["webhooks"][1]
+    check(_pf2["paused"] and not _wl2["active"] and _wl2["failures"] == 3 and any("webhook paused after 3" in a["text"] for a in c.get("/api/team").json()["activity"]), "the third failure in a row pauses the endpoint and the activity says so")
+    _n1 = len(_got); A.alert(A.q1("select workspace_id from webhooks where id=?", (_wh["id"],))["workspace_id"], "left_tier1", "x", {}); H.flush(5)
+    check(len(_got) == _n1, "a paused endpoint and an endpoint not subscribed to the kind get nothing")
+    _wp = c.patch(f"/api/webhooks/{_wf['id']}", json={"active": True, "kinds": ["diligence"]}).json()["webhook"]
+    check(_wp["active"] and _wp["failures"] == 0 and _wp["kinds"] == ["diligence"], "resuming clears the failures; the kinds can be narrowed")
+    H.PAUSE_AFTER = 10
+    _ro = c.post(f"/api/webhooks/{_wh['id']}/rotate", json={}).json(); c.post(f"/api/webhooks/{_wh['id']}/test", json={})
+    check(_ro["secret"] != _wh["secret"] and H.verify(_ro["secret"], _got[-1]["headers"]["x-acre-signature"], _got[-1]["body"]) and not H.verify(_wh["secret"], _got[-1]["headers"]["x-acre-signature"], _got[-1]["body"]),
+          "a rotated secret signs the next delivery and the old one no longer verifies")
+    check(c.delete(f"/api/webhooks/{_wf['id']}").status_code == 200 and c.post(f"/api/webhooks/{_wf['id']}/test", json={}).status_code == 404 and len(c.get("/api/webhooks").json()["webhooks"]) == 1
+          and c.patch(f"/api/webhooks/{_wh['id']}", json={"url": "ftp://x/"}).status_code == 400 and c.patch(f"/api/webhooks/{_wh['id']}", json={"url": _rx + "/hook2"}).json()["webhook"]["url"].endswith("/hook2"),
+          "a removed endpoint is gone with its log; a URL change is checked by the same rules and applied")
+    _wh_secret = _ro["secret"]
     c.post("/api/alerts/read", json={})
     check(c.get("/api/me").json()["unread_alerts"] == 0, "alerts can be marked read")
     # the memo and its exports
@@ -553,6 +621,9 @@ def main() -> None:
     import monitor as M0
     out0 = M0.due_tasks(); al = c.get("/api/alerts").json()["alerts"]
     check(out0["alerts"] >= 1 and any(a["kind"] == "deadline" and "Order the survey" in a["text"] and a["data"]["overdue"] for a in al) and M0.due_tasks()["alerts"] == 0, "an overdue deadline becomes an alert, once")
+    H.flush(10); _dd = [json.loads(g["body"]) for g in _got if json.loads(g["body"]).get("event") == "deadline"]
+    check(len(_dd) == 1 and _dd[0]["data"]["overdue"] and "Order the survey" in _dd[0]["text"] and _dd[0]["site"]["apn"] == "DEMO-1" and H.verify(_wh_secret, _got[-1]["headers"]["x-acre-signature"], _got[-1]["body"]),
+          "the monitor's deadline alert is delivered to the endpoint, signed with the rotated secret")
     check(c.patch(f"/api/tasks/{tid}", json={"done": True}).json()["done_at"] and not any(k["id"] == tid for k in c.get("/api/tasks").json()["tasks"]) and cv2.patch(f"/api/tasks/{tid}", json={"done": False}).status_code == 403, "a done task leaves the open list; a viewer cannot tick it")
     check(c.delete(f"/api/contacts/{ctid}").json()["ok"] and c.get(A_ + "/acquisition").json()["contacts"] == [] and next(o for o in c.get(A_ + "/acquisition").json()["offers"] if o["id"] == oid)["contact_id"] is None, "a removed contact leaves the offers, unnamed")
     check('id="acqCard"' in _ajs and "loadAcquisition(s, t)" in _ajs and "Record their counter" in _ajs and "Offer on the table" in _ajs and "Deadlines" in _ajs, "the site page carries the acquisition card, the project page its deadlines and the comparison its rows")
@@ -693,8 +764,8 @@ def main() -> None:
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
     check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 8 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
           and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
-          and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401,
-          f"the Data page names the eight bearer-key routes and the rate apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list; signed out nobody does")
+          and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401 and "X-Acre-Signature" in _dp["api"]["webhooks"] and cv2.get("/api/webhooks").status_code == 403,
+          f"the Data page names the eight bearer-key routes, the rate and the webhooks apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list and is refused the endpoints; signed out nobody reads it")
     # the knowledge network (item 20)
     kn = c.get("/api/knowledge").json()
     check(kn["n"] >= 6 and "utility_response" in kn["own"]["kinds"] and any("Oncor" in a for a in kn["own"]["by_authority"]) and "Bell" in kn["own"]["by_county"] and kn["own"]["by_county"]["Bell"]["offers"]["accepted"] >= 1 and kn["own"]["by_county"]["Bell"]["outcomes"]["rejected"] + kn["own"]["by_county"]["Bell"]["outcomes"]["closed"] >= 0
@@ -800,7 +871,7 @@ def main() -> None:
     # the monitor and the outcome model
     import monitor as M
     out = M.once()
-    check(out["search_searches"] >= 1 and out["site_sites"] >= 1, f"the monitor re-runs the saved search and re-scores the live sites ({out})")
+    check(out["search_searches"] >= 1 and out["site_sites"] >= 1 and out["webhooks_pending"] == 0, f"the monitor re-runs the saved search, re-scores the live sites and leaves no webhook delivery queued ({out})")
     import outcomes as O
     rs = O.rows(A._dbcon)
     check(len(rs) == 1 and rs[0]["outcome"] == 1 and rs[0]["power"] is not None, "the outcome dataset carries the LOI site with its components")

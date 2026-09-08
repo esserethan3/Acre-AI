@@ -4,7 +4,8 @@ monitor — continuous monitoring: every saved search with monitoring on is
 re-run, and a parcel that enters or leaves its Tier 1 becomes an alert; every
 site still live in a pipeline is re-scored against its project's target, and
 a verdict change or a readiness move of five points or more becomes an alert
-(the queue, the roll, a funded project or a new pass under it moved).
+(the queue, the roll, a funded project or a new pass under it moved). Every alert
+is also delivered to the workspace's webhook endpoints (hooks.py) before the pass ends.
 
     python3 platform/portal/monitor.py --once            # one pass over every workspace
     python3 platform/portal/monitor.py --every 6h        # loop (6h, 90m, 1d)
@@ -20,6 +21,7 @@ sys.path.insert(0, HERE)
 os.environ.setdefault("ACRE_PORTAL_MONITOR", "1")
 import app as A                                                   # noqa: E402
 import db                                                         # noqa: E402
+import hooks                                                      # noqa: E402
 import readiness as rd                                            # noqa: E402
 
 MOVE = 5.0            # readiness points that count as a change
@@ -51,9 +53,8 @@ def due_tasks(within_days: float = 2.0) -> dict:
     n = 0
     for t in A.q("select t.*, s.project_id from tasks t left join sites s on s.id=t.site_id where t.done_at is null and t.alerted=0 and t.due_at is not null and t.due_at <= ?", (time.time() + within_days * 86400,)):
         late = t["due_at"] < time.time()
-        A.x("insert into alerts (workspace_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
-            (t["workspace_id"], t["site_id"], time.time(), "deadline", f"{'Overdue' if late else 'Due'} {time.strftime('%Y-%m-%d', time.gmtime(t['due_at']))}: {t['title']} — {t['county']} {t['apn']}",
-             json.dumps({"task_id": t["id"], "county": t["county"], "apn": t["apn"], "due_at": t["due_at"], "overdue": late})))
+        A.alert(t["workspace_id"], "deadline", f"{'Overdue' if late else 'Due'} {time.strftime('%Y-%m-%d', time.gmtime(t['due_at']))}: {t['title']} — {t['county']} {t['apn']}",
+                {"task_id": t["id"], "county": t["county"], "apn": t["apn"], "due_at": t["due_at"], "overdue": late}, site_id=t["site_id"])
         A.x("update tasks set alerted=1 where id=?", (t["id"],)); n += 1
     return {"alerts": n}
 
@@ -61,7 +62,9 @@ def due_tasks(within_days: float = 2.0) -> dict:
 def once() -> dict:
     t0 = time.time()
     a = run_searches(); b = rescore_sites(); c = due_tasks()
-    out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"]}
+    drained = hooks.flush(60)                                       # every alert's webhook deliveries are attempted before the pass is written up
+    out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"],
+           "webhooks_pending": 0 if drained else hooks.pending()}
     A.x("insert into activity (workspace_id, at, text) values (?,?,?)", (0, time.time(), "monitor: " + json.dumps(out)))
     return out
 

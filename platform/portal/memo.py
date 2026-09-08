@@ -351,6 +351,19 @@ def _feasibility_html(site: dict) -> str:
     return out
 
 
+def _timeline_html(site: dict) -> str:
+    """The entitlement and permitting sequence with its authorities and durations."""
+    t = site.get("timeline") or {}
+    if not t or t.get("why_none") or not t.get("steps"):
+        return ""
+    rows = "".join(f"<tr><th>{_esc(s['label'])}{' ★' if s.get('critical') else ''}</th><td>{_esc(s['authority'])}</td><td>{s['months'][0]:g} / {s['months'][1]:g} / {s['months'][2]:g}</td>"
+                   f"<td>{s['start']:g}–{s['finish']:g}</td><td class=mute>{_esc(s['basis'])}</td></tr>" for s in t["steps"])
+    out = (f"<h3>Entitlement and permitting timeline</h3><p><span class='tier est'>Acre estimate</span> {_esc(t['verdict'])}.</p>"
+           "<table><tr><th>Step</th><th>Authority</th><th>Best / expected / difficult (months)</th><th>Expected start–finish</th><th>Basis</th></tr>" + rows + "</table>"
+           "<p class=mute>★ on the critical path. " + " ".join(_esc(n) for n in t.get("notes") or []) + "</p>")
+    return out
+
+
 def _money_range(lo, hi) -> str:
     m = lambda v: (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}k" if v >= 1e3 else f"${v:,.0f}")
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
@@ -426,7 +439,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                  + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}}))
     parts.append("<h2>11 · Restrictions and the county's gates</h2>"
                  + (f"<p>{gates['n']} cited rule nodes for {_esc(site['county'])} County; {gates['unverified']} not yet verified. Load-bearing:</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
-                    if gates.get("n") else f"<p class=mute>{_esc(gates.get('note') or '')}</p>"))
+                    if gates.get("n") else f"<p class=mute>{_esc(gates.get('note') or '')}</p>") + _timeline_html(site))
     parts.append(f"<h2>12 · Market — {'—' if s['commercial']['score'] is None else round(s['commercial']['score'])}/100</h2>{_tiered(s['commercial'])}{_lines(s['commercial'])}<h3>Buyer fits</h3><table>{fits_rows}</table>")
     parts.append("<h2>13 · Comparable land and price</h2>"
                  + (f"<table><tr><th>Evidence tier</th><td>{_esc(price.get('tier'))} — {_esc(price.get('provenance') or '')}</td></tr>"

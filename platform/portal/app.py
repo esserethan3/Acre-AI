@@ -46,6 +46,7 @@ import geometry                                                           # noqa
 import pads                                                               # noqa: E402
 import concept                                                            # noqa: E402
 import underwrite                                                         # noqa: E402
+import timeline                                                           # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -183,6 +184,21 @@ def _gates(county: str) -> list:
     return _gates_cache[county]
 
 
+_rules_cache: dict = {}
+
+
+def _county_rules(county: str) -> dict | None:
+    """The county's encoded rule set (county_rules.yaml), read once."""
+    if "_all" not in _rules_cache:
+        try:
+            import yaml
+            with open(os.path.join(ROOT, "county_rules.yaml"), encoding="utf-8") as fh:
+                _rules_cache["_all"] = {str(c.get("name", "")).lower(): c for c in (yaml.safe_load(fh) or {}).get("counties", [])}
+        except Exception:
+            _rules_cache["_all"] = {}
+    return _rules_cache["_all"].get(str(county or "").lower())
+
+
 def _market(county: str) -> tuple[dict, dict]:
     if county not in _market_cache:
         _market_cache[county] = (load_market(county), screen_bands(county))
@@ -283,6 +299,10 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "generated": time.strftime("%Y-%m-%d %H:%M")}
     out["geometry"] = geometry.summary(geo) if geo else None; out["geometry_facts"] = geometry.facts(geo) if geo else []
     out["pads"] = pads.summary(pd) if pd else None; out["pads_facts"] = pads.facts(pd) if pd else []
+    try:
+        out["timeline"] = timeline.build(rec, target, _county_rules(county))
+    except Exception as e:                                                # a timeline that will not build is a note, not a broken page
+        out["timeline"] = {"why_none": f"timeline not built ({type(e).__name__})"}
     fm = q1("select id, name, deal, outputs_json, created from models where workspace_id=? and lower(county)=lower(?) and apn=? order by created desc", (ws_id, county, apn)) if ws_id else None
     if fm:
         fo = db.loads(fm.pop("outputs_json", None)) or {}
@@ -1021,6 +1041,24 @@ def site_scenarios(request: Request, county: str, apn: str, use: str | None = No
     base = next((x for x in rows if x["load_mw"] == base_t.get("load_mw") and x["water_afy"] == base_t.get("water_afy")), None)
     return {"county": rec["parcel.county"], "apn": apn, "use": base_t.get("use"), "base": {"load_mw": base_t.get("load_mw"), "water_afy": base_t.get("water_afy")}, "rows": rows, "base_row": base,
             "note": "each row is the readiness engine, the budget and the residual run again against that target; the parcel's facts do not change, the questions asked of them do"}
+
+
+@app.get("/api/site/{county}/{apn}/timeline.json")
+def site_timeline(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None, water_afy: float | None = None):
+    """The Entitlement and Permitting Timeline Engine: the steps this site
+    and program go through, each with its authority, what it waits on and a
+    best / expected / difficult duration; scheduled on the dependency graph
+    with the critical path and the totals in each case."""
+    u = current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy})
+    rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn)
+    rec2 = dict(rec); rec2.update(verify.confirmations(rows))
+    t = timeline.build(rec2, target, _county_rules(rec["parcel.county"]))
+    t["text"] = timeline.text(t)
+    return {"timeline": t}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

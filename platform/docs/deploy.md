@@ -70,3 +70,7 @@ search (the DuckDB view re-reads the Parquet files).
 Content-Security-Policy once the inline script moves to a file; drop
 `--no-sandbox` from the PDF print if the host allows Chromium's sandbox;
 session revocation on password change.
+
+## Outbound access the portal needs
+
+Basemap tiles are the browser's request, not the server's. The server itself reaches out for one thing: the aerial on the Site Intelligence page — `planetarycomputer.microsoft.com` (STAC search and the NAIP token) and `*.blob.core.windows.net` (the NAIP GeoTIFFs, read by byte range). Allow those two, or accept "no aerial" on every site. The cache lives under `ACRE_AERIALS` (default `cad_local/aerials`), a few hundred kilobytes per parcel looked at, and can be mounted with the county files.

@@ -70,3 +70,5 @@ main:focus{outline:none}
 .maplibregl-ctrl-attrib a{text-decoration:underline}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .up a{text-decoration:underline}
+
+.aerial{margin:0}.aerial img{display:block;width:100%;max-width:768px;border-radius:4px;border:1px solid var(--line)}.aerial figcaption{margin-top:6px}

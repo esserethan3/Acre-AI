@@ -273,6 +273,7 @@ async function site(county, apn) {
   <div class="tiles">${['power', 'water', 'development', 'transportation', 'commercial', 'land'].map(k => `<div class="tile" role="group" aria-label="${k} ${c[k].score == null ? 'not scored' : Math.round(c[k].score) + ' of 100'}, weight ${Math.round((s.weights[k] || 0) * 100)}%, ${Math.round((c[k].coverage || 0) * 100)}% of inputs measured"><span class="up" aria-hidden="true">${k}</span><b aria-hidden="true">${sc(c[k].score)}</b><div class="small mute" aria-hidden="true">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar" aria-hidden="true"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
   <div class="grid" style="grid-template-columns:2fr 1fr">
     <div class="grid">
+      <figure class="card aerial" id="aerialCard" hidden><img id="aerialImg" alt="" loading="lazy"><figcaption id="aerialCap" class="small mute"></figcaption></figure>
       <div class="card"><h2 style="margin:0 0 6px">Recommendation</h2><p><b>${esc(s.verdict)}</b> — ${esc((s.reasons || []).join('; '))}</p>
         <h3>AI analysis</h3><div class="para">${(s.analysis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="small mute">${esc(s.engine_note)}</p></div>
       <div class="card"><h2 style="margin:0 0 8px">Overview</h2><div class="kv">
@@ -306,6 +307,8 @@ async function site(county, apn) {
       <div class="card"><h2 style="margin:0 0 6px">County gates</h2>${s.gates.n ? `<p class="small">${s.gates.n} cited rule nodes for ${esc(s.county)} County; ${s.gates.unverified} not yet verified.</p><ul class="t small">${s.gates.load_bearing.map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 50))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc(s.gates.note || '')}</p>`}</div>
     </div>
   </div>`;
+  api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/aerial.json`).then(a => { const card = $('#aerialCard'); if (!card || !a || !a.aerial) return;
+    const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the circle is the parcel's own area on its centroid — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false; }).catch(() => {});
   $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
     try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,

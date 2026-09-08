@@ -37,6 +37,7 @@ from fastapi.staticfiles import StaticFiles                              # noqa:
 from starlette.middleware.base import BaseHTTPMiddleware                  # noqa: E402
 import db                                                                 # noqa: E402
 import memo as memo_mod                                                   # noqa: E402
+import aerial                                                             # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -477,6 +478,41 @@ def site(request: Request, county: str, apn: str, use: str | None = None, load_m
                 x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (s["id"], u["id"], now(), "stage", "identified → viewed"))
                 s["stage"] = "viewed"
     return out
+
+
+def _aerial_of(county: str, apn: str, fetch: bool):
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    lon, lat, ac = rec.get("location.lon"), rec.get("location.lat"), rec.get("parcel.gross_acres")
+    if lon is None or lat is None:
+        return rec, None
+    m = aerial.fetch(rec["parcel.county"], apn, float(lon), float(lat), ac) if fetch else aerial.cached(rec["parcel.county"], apn)
+    return rec, m
+
+
+@app.get("/api/site/{county}/{apn}/aerial.json")
+def site_aerial_meta(request: Request, county: str, apn: str, fetch: int = 1):
+    """The aerial's date, size and alt text — fetched from NAIP on the first
+    look (about ten seconds), cached after; {"aerial": null, "why": ...} when
+    NAIP has no scene there or the services are out of reach."""
+    current(request)
+    rec, m = _aerial_of(county, apn, bool(fetch))
+    if not m:
+        return {"aerial": None, "why": "no NAIP scene at the centroid, or the Planetary Computer is out of reach from this server"}
+    ac = rec.get("parcel.gross_acres")
+    return {"aerial": {k: m[k] for k in ("scene", "date", "gsd_m", "side_m", "radius_m", "source", "fetched")},
+            "alt": aerial.alt_text(m, rec["parcel.county"], apn, ac), "url": f"/api/site/{rec['parcel.county']}/{apn}/aerial.png"}
+
+
+@app.get("/api/site/{county}/{apn}/aerial.png")
+def site_aerial_png(request: Request, county: str, apn: str):
+    current(request)
+    _, m = _aerial_of(county, apn, True)
+    if not m:
+        raise HTTPException(404, "no aerial for this parcel")
+    with open(m["png"], "rb") as fh:
+        return Response(fh.read(), media_type="image/png", headers={"Cache-Control": "private, max-age=86400", "X-Aerial-Date": m.get("date") or ""})
 
 
 @app.get("/api/site/{county}/{apn}/text")

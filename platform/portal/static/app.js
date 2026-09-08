@@ -928,6 +928,7 @@ async function project(id) {
   v.innerHTML = `<div class="row"><div><div class="up"><a href="#/projects">Projects</a> / ${esc(USE_LABEL[p.use] || p.use || '')}${p.archived ? ' / <span class="warn">archived</span>' : ''}</div><h1>${esc(p.name)}${p.archived && canEdit ? ' <button class="sm" id="reopenProj">Reopen</button>' : ''}</h1><p class="mute" style="margin:0">${esc(p.description || '')}</p></div>
     <span class="right"></span>${canEdit ? `<button id="runCrit" ${p.criteria_text ? '' : 'disabled'}>Run the criteria</button><button id="impList">Import a list</button><button id="pipeMemo" ${p.sites.length ? '' : 'disabled'}>Pipeline memo</button><button id="rescoreNow" ${p.sites.length ? '' : 'disabled'} title="Re-score the live sites against the target now, with every verified answer and document read">Re-score now</button><button id="editProj">Edit</button>` : ''}<select id="pexp" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="pexpGo">Export pipeline</button></div>
   ${p.criteria_text ? `<div class="card" style="margin:12px 0"><div class="up">Criteria</div><p style="margin:4px 0">${esc(p.criteria_text)}</p><div>${(p.profile?.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}</div></div>` : ''}
+  <div id="pjWeek" class="card" style="margin:12px 0"><div class="up">This week</div><p class="mute small">Reading the week…</p></div>
   <h2>Pipeline · ${p.sites.length} sites</h2>
   <div class="board" tabindex="0" aria-label="Pipeline board, scrolls sideways">${ME.stages.map(st => `<div class="col"><h2 class="colh">${esc(STAGE_LABEL[st])} <span>${(byStage[st] || []).length}</span></h2>${(byStage[st] || []).map(s => `<div class="scard" data-id="${s.id}">${canEdit ? `<input type="checkbox" class="sel" data-id="${s.id}" aria-label="Select ${esc(s.county)} ${esc(s.apn)}" style="float:right;margin:0 0 0 6px">` : ''}<b>${esc(s.county)} ${esc(s.apn)}</b><br>${fmt(s.acres)} ac · <b>${sc(s.readiness)}</b> ${pill(s.verdict)}${s.stage_reason ? `<div class="mute small">${esc(s.stage_reason)}</div>` : ''}</div>`).join('')}</div>`).join('')}</div>
   <div class="grid g3" style="margin-top:18px">
@@ -937,6 +938,8 @@ async function project(id) {
       <h2 style="margin:12px 0 6px">People</h2>${p.members.map(m => `<p class="small">${esc(m.name || m.email)} · ${esc(m.role)}</p>`).join('') || '<p class="mute small">Everyone in the workspace (no external consultants assigned).</p>'}</div>
     <div class="card"><h2 style="margin:0 0 6px">Activity</h2>${p.activity.slice(0, 20).map(a => `<p class="small"><span class="mute">${when(a.at)}</span> ${esc(a.user || '')} · ${esc(a.kind)}: ${esc(a.text)}</p>`).join('') || '<p class="mute small">Nothing yet.</p>'}</div>
   </div>`;
+  api(`/api/digest?days=7&project=${id}`).then(d => { const el = $('#pjWeek'); if (!el) return;
+    el.innerHTML = `<div class="up">This week</div><p class="small">${esc(d.headline)}.</p><p class="small mute">${d.sites.added} joined · ${d.moves.n} stage move${d.moves.n === 1 ? '' : 's'} · ${d.offers.n} offer${d.offers.n === 1 ? '' : 's'} · ${d.documents.n} document${d.documents.n === 1 ? '' : 's'} read · ${d.answers.answered + d.answers.verified} question${d.answers.answered + d.answers.verified === 1 ? '' : 's'} answered · <span class="${d.tasks.overdue ? 'overdue' : ''}">${d.tasks.overdue} overdue</span> · ${d.reports.n} memo${d.reports.n === 1 ? '' : 's'}</p><p class="small"><a href="#/digest/7/${id}">Digest for this project →</a></p>`; }).catch(() => { const el = $('#pjWeek'); if (el) el.hidden = true; });
   v.querySelectorAll('.scard').forEach(c => c.onclick = e => { if (e.target.classList.contains('sel')) return; siteDrawer(+c.dataset.id, p); });
   if (p.archived && canEdit) $('#reopenProj').onclick = async () => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {archived: false}}); toast('Reopened'); route(); };
   if (canEdit) {
@@ -1068,16 +1071,17 @@ async function tasksView(scope = 'open', who = '') {
 }
 
 /* -------------------------------------------------------------- digest --- */
-async function digestView(days = '7') {
-  days = ['7', '14', '30'].includes(String(days)) ? String(days) : '7';
-  const d = await api(`/api/digest?days=${days}`);
+async function digestView(days = '7', pid = '') {
+  days = ['7', '14', '30'].includes(String(days)) ? String(days) : '7'; pid = /^\d+$/.test(String(pid || '')) ? String(pid) : '';
+  const qs = `days=${days}${pid ? '&project=' + pid : ''}`;
+  const d = await api(`/api/digest?${qs}`);
   const site = x => `<a class="ul" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>`;
   const sec = (title, n, body) => n ? `<div class="card"><h2 style="margin:0 0 8px">${title}</h2>${body}</div>` : '';
   const list = rows => `<ul class="small" style="margin:0;padding-left:18px">${rows.join('')}</ul>`;
-  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Digest</h1><span class="mute small">${esc(d.from)} to ${esc(d.to)}${d.scoped ? ' · your projects' : ''}</span>
-    <nav class="row right" aria-label="Window">${['7', '14', '30'].map(k => `<a class="chip${k === days ? ' on' : ''}" href="#/digest/${k}" ${k === days ? 'aria-current="page"' : ''}>${k} days</a>`).join('')}</nav></div>
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Digest</h1><span class="mute small">${esc(d.from)} to ${esc(d.to)}${d.project ? ` · <a class="ul" href="#/project/${d.project.id}">${esc(d.project.name)}</a>` : d.scoped ? ' · your projects' : ''}</span>
+    <nav class="row right" aria-label="Window">${['7', '14', '30'].map(k => `<a class="chip${k === days ? ' on' : ''}" href="#/digest/${k}${pid ? '/' + pid : ''}" ${k === days ? 'aria-current="page"' : ''}>${k} days</a>`).join('')}${pid ? `<a class="chip" href="#/digest/${days}">Whole workspace</a>` : ''}</nav></div>
   <p style="margin:10px 0">${esc(d.headline)}.</p>
-  <div class="row small" style="margin-bottom:12px"><a class="chip" href="/api/digest.md?days=${days}" download>Download as markdown</a><button class="sm" id="dgCopy">Copy as markdown</button><span class="mute">for the weekly email</span></div>
+  <div class="row small" style="margin-bottom:12px"><a class="chip" href="/api/digest.md?${qs}" download>Download as markdown</a><button class="sm" id="dgCopy">Copy as markdown</button><span class="mute">for the weekly email</span></div>
   <div class="grid g2">
     ${sec(`Sites that joined a pipeline (${d.sites.added})`, d.sites.added, `<div class="tbl"><table class="small"><caption class="sr">Sites added</caption><thead><tr><th>Day</th><th>Site</th><th>Project</th><th class="n">Score</th><th>Verdict</th></tr></thead><tbody>${d.sites.list.map(x => `<tr><td>${esc(x.day)}</td><td>${site(x)}</td><td>${x.project_id ? `<a class="ul" href="#/project/${x.project_id}">${esc(x.project || '')}</a>` : '—'}</td><td class="n">${sc(x.readiness)}</td><td>${pill(x.verdict)}</td></tr>`).join('')}</tbody></table></div>`)}
     ${sec(`Stage moves (${d.moves.n})`, d.moves.n, list(d.moves.list.map(x => `<li>${esc(x.day)} — ${site(x)}: ${esc(x.text)}${x.who ? ` <span class="mute">(${esc(x.who)})</span>` : ''}</li>`)))}
@@ -1089,7 +1093,7 @@ async function digestView(days = '7') {
     ${sec(`Alerts (${d.alerts.total})`, d.alerts.total, `<p class="small mute">${Object.entries(d.alerts.by_kind).map(([k, v]) => `${v} ${esc(k.replace('_', ' '))}`).join(' · ')}</p>` + list(d.alerts.latest.map(x => `<li>${esc(x.day)} — ${esc(x.text)}</li>`)))}
   </div>
   <p class="mute small" style="margin-top:12px">${d.searches.run} saved search${d.searches.run === 1 ? '' : 'es'} re-run in the window. Counties, accounts, scores and stages only — no owner and no licensed field. An admin can have the day's digest posted to a webhook under Settings.</p>`;
-  $('#dgCopy').onclick = async () => { try { const md = await (await fetch(`/api/digest.md?days=${days}`, {credentials: 'same-origin'})).text(); await navigator.clipboard.writeText(md); toast('Copied as markdown'); } catch (e) { toast('Could not copy — download it instead', 5000); } };
+  $('#dgCopy').onclick = async () => { try { const md = await (await fetch(`/api/digest.md?${qs}`, {credentials: 'same-origin'})).text(); await navigator.clipboard.writeText(md); toast('Copied as markdown'); } catch (e) { toast('Could not copy — download it instead', 5000); } };
 }
 
 /* ---------------------------------------------------------------- data --- */

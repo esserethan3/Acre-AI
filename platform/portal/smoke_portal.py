@@ -169,12 +169,14 @@ def main() -> None:
         check(ev("(t => t.includes('DEMO-1') && t.includes('Generate Report') && t.includes('Power') && t.includes('Water'))(document.querySelector('#view').innerText)") is True, "the page names the parcel, the memo button and the readiness reads")
         # the project board and the bulk-move bar
         check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the project page renders the board with both sites")
+        check(until("!!document.querySelector('#pjWeek') && document.querySelector('#pjWeek').innerText.includes('Digest for this project')", 30) and ev("document.querySelector('#pjWeek').innerText.includes('joined')") is True, "the project page reads its own week")
         check(ev("document.querySelector('#bulkBar') && document.querySelector('#bulkBar').hidden === true") is True, "the bulk bar is hidden until a card is ticked")
         ev("document.querySelector('.scard .sel').click(); true")
         check(until("document.querySelector('#bulkBar').hidden === false && document.querySelector('#bulkN').textContent.startsWith('1 selected')", 5), "ticking a card shows the bar with the count")
         # the other pages
         check(go("#/tasks", "!!document.querySelector('nav[aria-label=\"Task scopes\"]')", 60) and ev("document.querySelector('#view').innerText.includes('Order the survey')") is True, "Tasks lists the seeded deadline")
         check(go("#/digest", "!!document.querySelector('#dgCopy')", 60) and ev("document.querySelector('#view').innerText.includes('joined a pipeline')") is True, "the Digest reads the week")
+        check(go(f"#/digest/7/{pid}", "!!document.querySelector('#dgCopy') && document.querySelector('#view').innerText.includes('Whole workspace')", 60) and ev("!!document.querySelector('#view a[href=\"#/project/" + str(pid) + "\"]')") is True, "the Digest page reads one project and offers the whole workspace")
         check(go("#/reports", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("!!document.querySelector('#view .rv') && !!document.querySelector('#rpKind')") is True, "Reports lists the memo with Revoke and the kind filter")
         check(go("#/alerts", "!!document.querySelector('#readAll')", 60), "Alerts renders")
         check(go("#/knowledge", "!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('Knowledge')", 60), "Knowledge renders")

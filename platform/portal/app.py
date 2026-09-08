@@ -3251,19 +3251,28 @@ def _digest_scope(u: dict) -> list[int] | None:
     return (_member_projects(u) or []) if u["role"] == "external" else None
 
 
+def _digest_for(u: dict, days: float, project: int | None) -> dict:
+    """The window's digest for the workspace, a consultant's projects, or one project (checked against the caller)."""
+    p = project_for(u, int(project)) if project else None
+    d = digest.build(q, u["workspace_id"], _digest_days(days), [p["id"]] if p else _digest_scope(u))
+    if p:
+        d["project"] = {"id": p["id"], "name": p["name"]}
+    return d
+
+
 @app.get("/api/digest")
-def digest_get(request: Request, days: float = 7.0):
-    """What changed in the window — the workspace's, or a consultant's projects'."""
+def digest_get(request: Request, days: float = 7.0, project: int | None = None):
+    """What changed in the window — the workspace's, a consultant's projects', or one project's (`project=`)."""
     u = current(request)
-    return digest.build(q, u["workspace_id"], _digest_days(days), _digest_scope(u))
+    return _digest_for(u, days, project)
 
 
 @app.get("/api/digest.md")
-def digest_md(request: Request, days: float = 7.0):
+def digest_md(request: Request, days: float = 7.0, project: int | None = None):
     """The same as a markdown page, for an email."""
     u = current(request)
-    d = digest.build(q, u["workspace_id"], _digest_days(days), _digest_scope(u))
-    return PlainTextResponse(digest.markdown(d, u["workspace"]["name"]), media_type="text/markdown; charset=utf-8",
+    d = _digest_for(u, days, project)
+    return PlainTextResponse(digest.markdown(d, u["workspace"]["name"] + (f" — {d['project']['name']}" if d.get("project") else "")), media_type="text/markdown; charset=utf-8",
                              headers={"content-disposition": f'attachment; filename="acre-digest-{d["from"]}-{d["to"]}.md"'})
 
 

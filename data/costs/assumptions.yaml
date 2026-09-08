@@ -59,3 +59,27 @@ residual:                                       # what the finished program is w
     finished_lot_value: [70000, 110000]
     lot_dev_cost: [35000, 55000]                # streets, utilities, amenities per lot, beside the site work above
     margin_pct: [0.15, 0.25]
+underwriting:                                   # the investment model's planning assumptions — a range, never a quote
+  discount_rate: 0.12                           # the NPV rate: an opportunistic land investor's hurdle
+  closing_costs_pct: 0.03                       # title, survey, legal, recording on the way in
+  selling_costs_pct: 0.025                      # brokerage and closing on the way out
+  property_tax_rate_default: 0.020              # where the parcel's known taxing units are not stamped: 2.0% of value a year
+  land_play:                                    # buy, entitle, secure power and water, sell the entitled site
+    hold_months: 24
+    entitlement_soft: [250000, 600000]          # zoning or platting, studies, the interconnection request and its deposits, legal
+    ltc: 0.0                                    # land loans are scarce and dear; the base case is all equity
+    rate: 0.09
+    served_site_share: [0.35, 0.60]             # an entitled site with power and water asked for but no agreement signed sells at this share of the developer's residual — the buyer carries the interconnection risk
+    served_site_share_confirmed: [0.60, 0.85]   # with the utility's capacity answer and the district's permit answer verified on file, the share rises
+    land_hold_uplift_pct: [0.10, 0.30]          # a land hold with no program exits at the offer plus market appreciation over the hold; a program's land play exits at its residual land value
+  develop:                                      # build the program, lease it, sell it stabilised
+    ltc: 0.55                                   # construction loan at 55% of cost
+    rate: 0.085                                 # interest-only, paid from equity during the build
+    construction_months: 18
+    lease_up_months: 6
+    hold_years_after_stabilisation: 3
+    exit_cap_rate: {data_center: [0.060, 0.075], industrial: [0.055, 0.070]}
+    programs:
+      data_center: {lease_per_kw_month: [140, 190], opex_ratio: 0.10, vertical_per_mw: [9000000, 12000000]}   # a turnkey hall leases at $140–190/kW-month NNN and costs $9–12M an MW to build
+      industrial: {rent_psf: [7.5, 10.5], opex_ratio: 0.05, vertical_per_sf: [70, 100], coverage: 0.30}     # NNN rent per sq ft a year; shell at $70–100/sf; 30% coverage of the developed acres
+      residential: {absorption_months: 24}                                                                    # finished lots sold over two years at the residual's lot values and costs

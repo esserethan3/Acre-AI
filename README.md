@@ -223,6 +223,7 @@ honest too:
 | [platform/docs/geometry.md](platform/docs/geometry.md) | the tract measured on its own outline — floodway, floodplain, wetlands, steep ground, transmission and pipeline corridors, footprints and road frontage clipped to the polygon, and net developable acres as the headline |
 | [platform/docs/pads.md](platform/docs/pads.md) | the Buildable Pad Generator — the largest inscribed rectangles of the developable ground at any heading, "largest pad 89 acres, 2,133 × 1,821 ft; second 22", on the site page's map and in the memo |
 | [platform/docs/concept.md](platform/docs/concept.md) | the Site Concept Generator — a data center, a distribution building, a plant or a solar array laid out on the measured ground with its yards, parking, substation, detention, buffer and drive, labelled conceptual |
+| [platform/docs/underwriting.md](platform/docs/underwriting.md) | Full Deal Underwriting — a land play or a build-and-hold as monthly cash flows with IRR, equity multiple, NPV and a sensitivity table in three cases, saved to the site and carried in the memo |
 | [docs/regrid-call-playbook.md](docs/regrid-call-playbook.md) | Buying or licensing Regrid data — terms to get in writing |
 | [docs/inherited-research.md](docs/inherited-research.md) | Claims carried in from earlier AI chats: verified, known, or wrong |
 

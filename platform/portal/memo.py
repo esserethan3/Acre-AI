@@ -331,6 +331,26 @@ def _geometry_html(site: dict) -> str:
     return out
 
 
+def _feasibility_html(site: dict) -> str:
+    """The saved investment model, when the workspace has one for the parcel."""
+    f = site.get("feasibility") or {}
+    b = f.get("base") or {}; sm = b.get("summary") or {}
+    if not f or not sm:
+        return ""
+    pct = lambda v: "—" if v is None else f"{v * 100:,.1f}%"
+    out = (f"<h3>Financial feasibility — {_esc(f.get('name') or '')}</h3><p><span class='tier est'>Acre estimate</span> {_esc(f.get('verdict') or '')}</p>"
+           f"<p>{_esc(b.get('program') or '')}.</p><table><tr><th>All-in cost</th><td>{_money(b.get('total_cost'))}</td><th>Exit, net</th><td>{_money(b.get('exit_net'))}</td></tr>"
+           f"<tr><th>Profit</th><td>{_money(sm.get('profit'))}</td><th>Equity in</th><td>{_money(sm.get('equity_in'))}</td></tr>"
+           f"<tr><th>Unlevered IRR</th><td>{pct(sm.get('unlevered_irr'))}</td><th>Levered IRR</th><td>{pct(sm.get('levered_irr'))}</td></tr>"
+           f"<tr><th>Equity multiple</th><td>{sm.get('equity_multiple') or '—'}×</td><th>NPV at {(b.get('discount_rate') or 0) * 100:.0f}%</th><td>{_money(sm.get('npv'))}</td></tr></table>")
+    sens = f.get("sensitivity") or []
+    if sens:
+        out += "<table><tr><th>Change</th><th>Levered IRR</th><th>Multiple</th><th>NPV</th></tr>" + "".join(f"<tr><th>{_esc(x['case'])}</th><td>{pct(x.get('levered_irr'))}</td><td>{x.get('equity_multiple') or '—'}×</td><td>{_money(x.get('npv'))}</td></tr>" for x in sens) + "</table>"
+    out += "".join(f"<p class=mute>{_esc(t)}</p>" for t in (f.get("text") or [])[1:])
+    out += "<p class=mute>Planning ranges from the assumptions file, never a quote; the low case pairs the high costs with the low values.</p>"
+    return out
+
+
 def _money_range(lo, hi) -> str:
     m = lambda v: (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}k" if v >= 1e3 else f"${v:,.0f}")
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
@@ -417,7 +437,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                     + (f"<tr><th>Floor</th><td>{_esc(price['usda_floor'])}</td></tr>" if price.get("usda_floor") else "") + "</table>"
                     if price.get("tier") else f"<p class=mute>{_esc(price.get('why_none') or 'no price card')}</p>")
                  + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else ""))
-    parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site))
+    parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
     parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
     parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")

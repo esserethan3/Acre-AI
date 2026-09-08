@@ -159,6 +159,24 @@ def main() -> None:
     check(_cs["concept"]["totals"]["mwac"] > 50 and any(e["kind"] == "array" for e in _cs["elements"]), f"solar without a size reads the ground's capacity ({_cs['concept']['totals']['mwac']} MWac)")
     check(c.get("/api/site/Bell/DEMO-1/concept.json?program=office").status_code == 400 and c.get("/api/site/Bell/DEMO-1/concept.json?program=solar&value=-1").status_code == 400 and c.get("/api/site/Bell/FLOOD-1/concept.json").json()["concept"] is None,
           "an unknown program or a bad size is a 400; an unmeasured parcel has no concept and says why")
+
+    # underwriting: the site as an investment model
+    _uj = c.get("/api/site/Bell/DEMO-1/underwrite.json?deal=land&hold_months=24").json()
+    _uu = _uj.get("underwriting") or {}
+    check(_uu and set(_uu["cases"]) == {"low", "base", "high"} and len(_uu["sensitivity"]) == 7 and _uu["cases"]["base"]["hold_months"] == 24 and _uu["cases"]["base"]["summary"]["levered_irr"] is not None and _uu["inputs"]["deal"] == "land",
+          f"underwrite.json runs the land play in three cases with the sensitivity table ({_uu.get('verdict')})")
+    _ud = c.get("/api/site/Bell/DEMO-1/underwrite.json?deal=develop&hold_years=2&ltc=0.6&rate=0.08&offer=3000000").json()["underwriting"]
+    check(_ud["cases"]["base"]["offer"] == 3000000 and _ud["cases"]["base"]["ltc"] == 0.6 and _ud["cases"]["base"]["rate"] == 0.08 and _ud["cases"]["base"]["hold_months"] == 18 + 6 + 24 and _ud["cases"]["base"]["debt"] > 0,
+          "the develop deal takes the offer, the loan and the hold from the query")
+    check(c.get("/api/site/Bell/DEMO-1/underwrite.json?deal=flip").status_code == 400 and c.get("/api/site/Bell/DEMO-1/underwrite.json?ltc=1.5").status_code == 400, "an unknown deal or a loan past 90% of cost is a 400")
+    check(TestClient(A.app).post("/api/site/Bell/DEMO-1/models", json={"inputs": _uu["inputs"], "outputs": _uu}).status_code == 401, "signed out, nobody saves a model")
+    _sv = c.post("/api/site/Bell/DEMO-1/models", json={"name": "Base land play", "inputs": _uu["inputs"], "outputs": _uu}).json()
+    check(_sv["id"] and _sv["name"] == "Base land play" and _sv["verdict"] == _uu["verdict"], "an analyst saves the run as the site's model")
+    check(c.post("/api/site/Bell/DEMO-1/models", json={"inputs": {}, "outputs": {}}).status_code == 400, "a save without the run's cases is a 400")
+    _ml = c.get("/api/site/Bell/DEMO-1/models").json()["models"]
+    check(len(_ml) == 1 and _ml[0]["base"]["levered_irr"] == _uu["cases"]["base"]["summary"]["levered_irr"] and _ml[0]["deal"] == "land", "the site's models list with their base summary")
+    _s3 = c.get("/api/site/Bell/DEMO-1").json()
+    check(_s3["feasibility"]["name"] == "Base land play" and "flows" not in _s3["feasibility"]["base"] and _s3["feasibility"]["base"]["summary"]["profit"] == _uu["cases"]["base"]["summary"]["profit"], "the site payload carries the saved model without its flows")
     check(c.get("/api/site/Bell/FLOOD-1/outline.json").json()["outline"] is None or True, "a parcel outside the stub square is answered too")
     check(_ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.45, 31.05)["matched"] is False
           and _ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.0, 31.05) is None,
@@ -275,6 +293,7 @@ def main() -> None:
     check("ACQUISITION MEMO" in html and "PURSUE" in html and "17 · Next actions" in html and "14 · Development budget" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
     check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
     check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html and "Buildable pads" in html and "largest buildable pad" in html, "the memo's section 9 carries the tract measured on its outline and its pads")
+    check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     md = c.get(rep["url"] + ".md").text
     check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")
     for fmt, sig in (("csv", b"county,apn"), ("geojson", b"FeatureCollection"), ("kml", b"<kml"), ("xlsx", b"PK")):
@@ -295,6 +314,10 @@ def main() -> None:
     vw = c.post("/api/team", json={"email": "viewer@example.com", "role": "viewer"}).json()
     c5 = TestClient(A.app); c5.post("/api/login", json={"email": "viewer@example.com", "password": vw["temporary_password"]}); c5.post("/api/password", json={"password": "viewer-pw-1"})
     check(c5.get("/api/site/Bell/DEMO-1/requests").status_code == 200 and c5.post("/api/site/Bell/DEMO-1/requests", json={"kind": "power"}).status_code == 403, "a viewer reads the requests and cannot draft one")
+    check(c5.get("/api/site/Bell/DEMO-1/underwrite.json").json()["underwriting"] and c5.post("/api/site/Bell/DEMO-1/models", json={"inputs": {"deal": "land"}, "outputs": {"cases": {"base": {}}}}).status_code == 403, "a viewer runs the investment model and cannot save it")
+    c.post("/api/site/Bell/DEMO-1/models", json={"name": "After the pipeline", "inputs": _uu["inputs"], "outputs": _uu})
+    _ev = c.get(f"/api/sites/{sid}").json()
+    check(any(e.get("kind") == "model" for e in (_ev.get("events") or [])) and c.get("/api/site/Bell/DEMO-1").json()["feasibility"]["name"] == "After the pipeline", "a model saved once the parcel is in the pipeline writes the site's event, and the payload carries the latest")
     check(c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "fiber"}).status_code == 400, "an unknown request kind is a 400")
     rq = c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "power", "recipient": "J. Example, Oncor large-load desk"}).json()
     check(rq["status"] == "draft" and rq["authority"] == "Oncor Electric Delivery" and "150 MW" in rq["body"], "the admin drafts the utility request with the generated letter")

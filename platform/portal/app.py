@@ -54,6 +54,7 @@ import encumbrances                                                       # noqa
 import changes                                                            # noqa: E402
 import offers                                                             # noqa: E402
 import research                                                           # noqa: E402
+import knowledge                                                          # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -378,6 +379,14 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         out["research_facts"] = research.facts(out["research"])
     else:
         out["research"], out["research_facts"] = None, []
+    if ws_id:
+        try:
+            out["knowledge"] = knowledge.for_site(knowledge.aggregate(knowledge.entries(q, ws_id)), out["overview"], county, _pooled() if _ws_shares(ws_id) else None)
+            out["knowledge_facts"] = knowledge.facts(out["knowledge"])
+        except Exception as e:                                          # the network is a read-back, never a reason the page fails
+            out["knowledge"], out["knowledge_facts"] = None, [f"knowledge network not read: {type(e).__name__}"]
+    else:
+        out["knowledge"], out["knowledge_facts"] = None, []
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
@@ -860,6 +869,69 @@ def request_file_get(request: Request, rid: int, fid: int):
         raise HTTPException(404, "no such file")
     with open(f["path"], "rb") as fh:
         return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(f["name"])}"'})
+
+
+# ------------------------------------------------------------ knowledge --
+# The knowledge network (knowledge.py): what the workspace has learned,
+# read back by authority, by county and for one parcel; the pooled view is
+# built from, and open to, the workspaces that share, and carries
+# aggregates only.
+
+def _ws_shares(ws_id: int) -> bool:
+    w = q1("select share_knowledge from workspaces where id=?", (ws_id,))
+    return bool(w and w.get("share_knowledge"))
+
+
+def _pooled() -> dict:
+    ents: list = []; n_ws = 0
+    for w in q("select id from workspaces where share_knowledge=1", ()):
+        ents += knowledge.entries(q, w["id"]); n_ws += 1
+    agg = knowledge.aggregate(ents, pooled=True); agg["workspaces"] = n_ws
+    return agg
+
+
+@app.get("/api/knowledge")
+def knowledge_get(request: Request, county: str | None = None, pooled: int = 0):
+    """The workspace's own intelligence by authority and county, and the pooled network where the workspace shares."""
+    u = current(request); require(u, "admin", "analyst", "viewer")
+    ents = knowledge.entries(q, u["workspace_id"])
+    own = knowledge.aggregate(ents)
+    out = {"own": own, "n": len(ents), "kinds": knowledge.KINDS, "shares": _ws_shares(u["workspace_id"]), "pool_min": knowledge.POOL_MIN}
+    if pooled:
+        if not out["shares"]:
+            raise HTTPException(403, "the pooled network is open to the workspaces that share into it — turn sharing on in Settings")
+        out["pooled"] = _pooled()
+    if county:
+        for key in ("own", "pooled"):
+            if key in out:
+                out[key]["by_county"] = {k: v for k, v in out[key]["by_county"].items() if k.lower() == county.lower()}
+                out[key]["by_authority"] = {k: v for k, v in out[key]["by_authority"].items() if county.lower() in [c.lower() for c in v.get("counties") or []] or key == "pooled"}
+    return out
+
+
+@app.get("/api/knowledge/export")
+def knowledge_export(request: Request, format: str = "csv"):
+    """The workspace's own entries as flat rows — CSV or JSON."""
+    u = current(request); require(u, "admin", "analyst")
+    rows = knowledge.flat(knowledge.entries(q, u["workspace_id"]))
+    if format == "json":
+        return JSONResponse({"entries": rows, "n": len(rows)}, headers={"Content-Disposition": 'attachment; filename="acre-knowledge.json"'})
+    if format != "csv":
+        raise HTTPException(400, "format is csv or json")
+    import csv
+    cols = list(dict.fromkeys(k for r in rows for k in r))
+    buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=cols); w.writeheader(); w.writerows([{k: memo_mod._cell(v) for k, v in r.items()} for r in rows])   # the same formula-safe cells as every export
+    return Response(buf.getvalue().encode("utf-8"), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="acre-knowledge.csv"'})
+
+
+@app.get("/api/site/{county}/{apn}/knowledge.json")
+def site_knowledge(request: Request, county: str, apn: str):
+    u = current(request); require(u, "admin", "analyst", "viewer")
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    site = site_payload(county, apn, target_from(u["workspace"], {}), u["workspace_id"])
+    return {"knowledge": site.get("knowledge"), "facts": site.get("knowledge_facts"), "summary": knowledge.summary(site.get("knowledge"))}
 
 
 # ------------------------------------------------------------- research --
@@ -2575,6 +2647,9 @@ async def workspace_patch(request: Request):
             if k == "default_use" and d[k] not in rd.TARGETS:
                 raise HTTPException(400, f"use must be one of {list(rd.TARGETS)}")
             x(f"update workspaces set {k}=? where id=?", (d[k], u["workspace_id"]))
+    if "share_knowledge" in d:
+        x("update workspaces set share_knowledge=? where id=?", (1 if d["share_knowledge"] else 0, u["workspace_id"]))
+        db.log(_dbcon, u["workspace_id"], u["id"], "knowledge sharing " + ("on" if d["share_knowledge"] else "off"))
     return {"ok": True}
 
 

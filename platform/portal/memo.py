@@ -496,6 +496,23 @@ def _research_html(site: dict) -> str:
     return out + "</table>" + "".join(f"<p>{_esc(x)}</p>" for x in site.get("research_facts") or [])
 
 
+def _knowledge_html(site: dict) -> str:
+    """What the network knows that bears on this parcel — the authorities'
+    past answers and the county's record, as counts, medians and ranges."""
+    kn = site.get("knowledge")
+    if not kn or not kn.get("n"):
+        return ""
+    out = "<h3>What the network knows</h3>"
+    if kn.get("authorities"):
+        out += "<table><tr><th>Authority</th><th>Answered</th><th>Median days</th><th>Figures</th><th>From</th></tr>"
+        for a in kn["authorities"]:
+            figs = "; ".join(x for x in ((f"{a['mw'][0]:,.0f}–{a['mw'][1]:,.0f} MW" if a.get("mw") else ""), (f"{a['afy'][0]:,.0f}–{a['afy'][1]:,.0f} AF/yr" if a.get("afy") else ""),
+                                          (", ".join(a["in_service"][:3]) if a.get("in_service") else ""), ("; ".join(a["processes"][:3]) if a.get("processes") else "")) if x)
+            out += f"<tr><th>{_esc(a['authority'])}</th><td>{a['n']} {_esc(a['label'].lower())}(s)</td><td>{a['median_days'] if a.get('median_days') is not None else '—'}</td><td>{_esc(figs) or '—'}</td><td>{'the pooled network' if a.get('pooled') else 'this workspace'}</td></tr>"
+        out += "</table>"
+    return out + "".join(f"<p>{_esc(x)}</p>" for x in site.get("knowledge_facts") or [])
+
+
 def _acquisition_html(site: dict) -> str:
     """The negotiation as the memo carries it: the rounds, the figures, the
     dates and the gap. No name and no address — the contacts stay in the
@@ -599,7 +616,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                  + _values_html(site) + _acquisition_html(site))
     parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site) + _incentives_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
-    parts.append("<h2>16 · Outstanding diligence</h2>" + _research_html(site) + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
+    parts.append("<h2>16 · Outstanding diligence</h2>" + _research_html(site) + _knowledge_html(site) + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
     parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")
     sp = site.get("success_probability") or {}
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"

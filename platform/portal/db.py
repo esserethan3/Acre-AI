@@ -97,6 +97,9 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     con.row_factory = sqlite3.Row
     con.execute("pragma journal_mode=wal")
     con.executescript(SCHEMA)
+    cols = {r[1] for r in con.execute("pragma table_info(workspaces)")}
+    if "share_knowledge" not in cols:                                    # a column added after the first release: the pooled network is opt-in
+        con.execute("alter table workspaces add column share_knowledge integer default 0"); con.commit()
     return con
 
 

@@ -5204,6 +5204,83 @@ check(_rs.validate({"request_kind": "power", "status": "unknown"}, "received", "
       and _rs.validate({"status": "unknown"}, "received", "an answer", None) is None and _rs.validate({"status": "received", "answer": "x"}, "verified", None, "the clerk") is None and _rs.validate({"status": "verified"}, "received", None, None) is None,
       "a letter's state is refused here, a jump to verified is refused, an answer needs its text and verification its source, and a verified answer can be reopened")
 
+
+# ---- the knowledge network (item 20) -----------------------------------------
+print("\nknowledge network")
+import knowledge as _kn                                                  # noqa: E402
+_T0 = 1_800_000_000.0; _D = 86400.0
+_tables = {
+    "requests": [{"id": 1, "kind": "power", "status": "verified", "county": "Bell", "apn": "A1", "authority": "Oncor Electric Delivery", "sent_at": _T0, "response_at": _T0 + 30 * _D, "updated": _T0 + 30 * _D, "result_json": '{"mw": 150, "station": "Navo", "in_service": "2028-Q2"}'},
+                 {"id": 2, "kind": "power", "status": "verified", "county": "Bell", "apn": "A2", "authority": "Oncor Electric Delivery", "sent_at": _T0, "response_at": _T0 + 40 * _D, "updated": _T0 + 40 * _D, "result_json": '{"mw": 300, "station": "Navo", "in_service": "2029"}'},
+                 {"id": 3, "kind": "water", "status": "verified", "county": "Bell", "apn": "A1", "authority": "Clearwater UWCD", "sent_at": _T0, "response_at": _T0 + 20 * _D, "updated": _T0 + 20 * _D, "result_json": '{"afy": 1200, "kind": "operating permit"}'},
+                 {"id": 4, "kind": "power", "status": "requested", "county": "Bell", "apn": "A3", "authority": "Oncor Electric Delivery", "sent_at": _T0, "updated": _T0, "result_json": None}],
+    "research": [{"id": 1, "status": "verified", "county": "Bell", "apn": "A1", "authority": "the county clerk", "component": "commercial", "question": "liens", "answer": "none", "source": "OPR", "verified_at": _T0 + 5 * _D, "updated": _T0 + 5 * _D}],
+    "offers": [{"id": 1, "kind": "loi", "direction": "out", "status": "accepted", "county": "Bell", "apn": "A1", "price": 7_000_000, "acres": 400.0, "sent_at": _T0, "responded_at": _T0 + 12 * _D, "updated": _T0 + 12 * _D, "created": _T0},
+               {"id": 2, "kind": "loi", "direction": "out", "status": "rejected", "county": "Bell", "apn": "A2", "price": 5_000_000, "acres": 250.0, "sent_at": _T0, "responded_at": _T0 + 8 * _D, "updated": _T0 + 8 * _D, "created": _T0},
+               {"id": 3, "kind": "loi", "direction": "out", "status": "draft", "county": "Bell", "apn": "A3", "price": 1, "acres": 1.0, "created": _T0}],
+    "sites": [{"id": 1, "county": "Bell", "apn": "A1", "stage": "closed", "stage_reason": "closed at $17,500/ac", "stage_at": _T0 + 90 * _D, "added": _T0, "readiness": 70, "verdict": "LIKELY GO", "project_use": "data_center"},
+              {"id": 2, "county": "Bell", "apn": "A2", "stage": "rejected", "stage_reason": "owner would not sell", "stage_at": _T0 + 30 * _D, "added": _T0, "readiness": 60, "verdict": "INVESTIGATE", "project_use": "data_center"},
+              {"id": 3, "county": "Bell", "apn": "A3", "stage": "loi", "stage_reason": None, "stage_at": _T0 + 10 * _D, "added": _T0, "readiness": 65, "verdict": "INVESTIGATE", "project_use": "industrial"}],
+    "site_events": {1: [{"at": _T0 + 5 * _D, "text": "identified → contacted: a call"}, {"at": _T0 + 20 * _D, "text": "contacted → loi: LOI sent"}, {"at": _T0 + 40 * _D, "text": "loi → diligence: accepted"}, {"at": _T0 + 90 * _D, "text": "diligence → closed: closed"}],
+                    2: [{"at": _T0 + 30 * _D, "text": "viewed → rejected: owner would not sell"}], 3: [{"at": _T0 + 10 * _D, "text": "identified → loi: sent"}]},
+    "market_facts": [{"id": 1, "county": "Bell", "apn": "A1", "kind": "comp", "price": 6_000_000, "per_acre": 18_000, "acres": 333, "source": "MLS", "licence": "licensed", "date": "2026-03-01", "created": _T0},
+                     {"id": 2, "county": "Bell", "apn": "A2", "kind": "comp", "price": 3_000_000, "per_acre": 16_000, "acres": 187, "source": "MLS", "licence": "licensed", "date": "2026-04-01", "created": _T0}],
+    "documents": [{"id": 1, "county": "Bell", "apn": "A1", "kind": "title", "findings_json": '[{"label": "a pipeline easement", "severity": "material"}, {"label": "a lien", "severity": "blocking"}]', "uploaded": _T0 + 3 * _D}],
+    "tasks": [{"id": 1, "county": "Bell", "apn": "A1", "kind": "title", "created": _T0, "done_at": _T0 + 14 * _D}, {"id": 2, "county": "Bell", "apn": "A1", "kind": "custom", "created": _T0, "done_at": _T0 + 2 * _D}]}
+def _fq(sql, args=()):
+    for name in ("requests", "research", "offers", "market_facts", "documents", "tasks"):
+        if f"from {name} " in sql:
+            rows = _tables[name]
+            if "status='verified'" in sql:
+                rows = [r for r in rows if r["status"] == "verified"]
+            if "status in ('accepted','rejected','expired')" in sql:
+                rows = [r for r in rows if r["status"] in ("accepted", "rejected", "expired")]
+            if "done_at is not null" in sql:
+                rows = [r for r in rows if r.get("done_at") and r["kind"] in ("title", "survey", "feasibility", "closing", "earnest", "send")]
+            return [dict(r) for r in rows]
+    if "from sites s" in sql:
+        return [dict(r) for r in _tables["sites"]]
+    if "from site_events" in sql:
+        return [dict(r) for r in _tables["site_events"].get(args[0], [])]
+    raise AssertionError(sql)
+_ents = _kn.entries(_fq, 1)
+_kinds = {}
+for _e in _ents:
+    _kinds[_e["kind"]] = _kinds.get(_e["kind"], 0) + 1
+check(_kinds == {"utility_response": 2, "district_response": 1, "research": 1, "offer": 2, "outcome": 2, "duration": 7, "price": 2, "finding": 1},
+      f"every table yields its entries — verified requests only, decided offers only, rejected and closed sites, a duration per stage and per finished deliverable, market facts, document findings ({_kinds})")
+_u = [e for e in _ents if e["kind"] == "utility_response"]
+check(_u[0]["days"] == 30.0 and _u[0]["fields"]["mw"] == 150 and _u[0]["fields"]["station"] == "Navo" and _u[0]["when"] and _u[0]["source"] == "verification request", "a utility's answer carries its days, its megawatts, its station and its date")
+_d = {(e["fields"]["from"], e["fields"]["to"]): e["days"] for e in _ents if e["kind"] == "duration"}
+check(_d[("identified", "contacted")] == 5.0 and _d[("contacted", "loi")] == 15.0 and _d[("loi", "diligence")] == 20.0 and _d[("diligence", "closed")] == 50.0 and _d[("title", "done")] == 14.0 and _d[("identified", "rejected")] == 30.0 and ("viewed", "rejected") not in _d and ("custom", "done") not in _d,
+      f"the stage durations come from the site's own events — 5, 15, 20 and 50 days, and 30 to a rejection — and the title task's 14; a stage the events never entered is not timed, nor a custom task ({_d})")
+_agg = _kn.aggregate(_ents)
+_on = _agg["by_authority"]["Oncor Electric Delivery"]
+check(_on["n"] == 2 and _on["median_days"] == 35.0 and _on["mw"] == [150.0, 300.0] and _on["stations"] == ["Navo"] and _on["in_service"] == ["2028-Q2", "2029"] and _on["counties"] == ["Bell"] and _agg["by_authority"]["Clearwater UWCD"]["afy"] == [1200.0, 1200.0],
+      "by authority: Oncor answered twice in a median 35 days at 150–300 MW at Navo; the district at 1,200 AF/yr")
+_b = _agg["by_county"]["Bell"]
+check(_b["n"] == len(_ents) and _b["parcels"] == 3 and _b["responses"] == 3 and _b["research"] == 1 and _b["offers"]["accepted"] == 1 and _b["offers"]["median_accepted_per_acre"] == 17500.0 and _b["offers"]["refused"] == 1 and _b["offers"]["median_days"] == 10.0
+      and _b["prices"]["comp"]["median_per_acre"] == 17000.0 and _b["outcomes"]["closed"] == 1 and _b["outcomes"]["rejected"] == 1 and _b["outcomes"]["reasons"][0][0] in ("closed at $17,500/ac", "owner would not sell") and _b["durations"]["stage loi"]["median_days"] == 20.0 and _b["findings"][0] == ("a pipeline easement", 1),
+      "by county: the parcels, the answers, the lookups, the offers accepted and refused with the median price and days, the comps' median, the outcomes with their reasons, the stage durations and the findings")
+_pool = _kn.aggregate(_ents, pooled=True)
+check(_pool["pooled"] and "Oncor Electric Delivery" not in _pool["by_authority"] and "Bell" in _pool["by_county"] and _pool["by_county"]["Bell"]["parcels"] is None and _pool["by_county"]["Bell"]["outcomes"]["reasons"] == [] and _pool["by_county"]["Bell"]["offers"]["median_accepted_per_acre"] is None and _pool["by_county"]["Bell"]["prices"] == {} and _pool["by_county"]["Bell"]["findings"] == [],
+      "the pooled form drops an authority under three answers, the parcel count, every reason's text, one deal's price, a price kind under three and a finding under three")
+_pool3 = _kn.aggregate(_ents + [dict(_u[0], apn="A9")], pooled=True)
+check(_pool3["by_authority"]["Oncor Electric Delivery"]["n"] == 3 and _pool3["by_authority"]["Oncor Electric Delivery"]["stations"] == [] and _pool3["by_authority"]["Oncor Electric Delivery"]["mw"] == [150.0, 300.0], "at three answers the authority enters the pool with its range and days, without its stations")
+_kn1 = _kn.for_site(_agg, {"electric_utility": "Oncor / Bluebonnet", "gcd": "Clearwater UWCD", "water_ccn": "NONE", "in_city": "NONE", "etj_of": "NONE"}, "Bell", _pool3)
+check([a["authority"] for a in _kn1["authorities"]] == ["Oncor Electric Delivery", "Clearwater UWCD"] and _kn1["authorities"][0]["role"] == "utility" and not _kn1["authorities"][0]["pooled"] and _kn1["county"]["n"] == len(_ents) and _kn1["county_pooled"]["county"] == "Bell" and _kn1["n"] == 3 + len(_ents) and _kn1["shares"],
+      "for a parcel: the utility is matched on either name of the pair, the district by name, the workspace's own answers come first and the pooled county sits beside")
+_kn2 = _kn.for_site(_agg, {"electric_utility": "AEP Texas North", "gcd": "NONE"}, "Travis", None)
+check(_kn2["n"] == 0 and _kn2["authorities"] == [] and _kn2["county"] is None and not _kn2["shares"] and _kn.summary(_kn2) is None and _kn.facts(_kn2) == [], "a parcel the network knows nothing about says so — no authority, no county, no lines")
+_ff = _kn.facts(_kn1)
+check(_ff[0].startswith("Oncor Electric Delivery has answered 2 utility capacity responses in a median 35 days, 150–300 MW confirmed, in service 2028-Q2, 2029 — this workspace's own file.") and "Clearwater UWCD has answered 1 groundwater district response" in _ff[1] and "1,200 AF/yr" in _ff[1]
+      and _ff[2].startswith("Bell County on this workspace's file:") and "1 offer(s) accepted at a median 17,500 an acre" in _ff[2] and "1 refused" in _ff[2] and "2 comp fact(s) at a median $17,000 an acre" in _ff[2] and "1 site(s) closed and 1 rejected" in _ff[2] and "owner would not sell" in _ff[2] and "a pipeline easement ×1" in _ff[2]
+      and _ff[3].startswith("Bell County across the pooled network:") and "1 closed and 1 rejected" in _ff[3] and _kn.summary(_kn1).endswith("2 authorities on file"),
+      "the memo lines: the authority's record, the district's, the county's own file with its reasons and the pooled county without them")
+_fl = _kn.flat(_ents)
+check(len(_fl) == len(_ents) and _fl[0]["kind"] == "utility_response" and _fl[0]["f_mw"] == 150 and _fl[0]["f_station"] == "Navo" and all("apn" in r and "authority" in r and "source" in r for r in _fl) and any(r.get("f_findings") == "a pipeline easement; a lien" for r in _fl),
+      "the export flattens every entry's fields into columns, lists joined")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

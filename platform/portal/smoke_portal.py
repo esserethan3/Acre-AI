@@ -151,6 +151,7 @@ def main() -> None:
         ev("document.querySelector('#email').value = 'demo@acreai.com'; document.querySelector('#pw').value = 'portal-test-pw'; document.querySelector('#loginForm button[type=submit]').click(); true")
         check(until("!document.querySelector('#rail').hidden && location.hash === '#/home' && !!document.querySelector('#homeForm')", 60), "signing in lands on Home with the rail")
         check(ev("document.querySelector('#wsName').textContent.trim().length > 0 && document.querySelectorAll('#rail a[data-nav]').length >= 14") is True, "the rail lists every page and the workspace is named")
+        check(until("document.querySelector('#view').textContent.includes('Assigned to me')", 30), "Home carries the assigned-to-me card")
         # AI Search: the funnel, the table, the pipeline marks and their toggle
         q = "Data center site 200 to 600 acres in Bell County, 150 MW"
         check(go("#/search/" + urllib.parse.quote(q), "document.querySelectorAll('#view tbody tr').length > 0", 90), "a search renders its results")

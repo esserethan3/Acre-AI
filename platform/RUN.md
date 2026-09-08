@@ -256,7 +256,7 @@ What is where:
 
 | Page | What it does |
 |---|---|
-| Home | "What are you trying to find?" — the plain-language criteria, examples, the pipeline and alerts at a glance |
+| Home | "What are you trying to find?" — the plain-language criteria, examples, the pipeline and alerts at a glance; the sites assigned to you |
 | AI Search | the funnel: 12.1M parcels analysed → meet the hard requirements → qualified → Tier 1, in about a second (`criteria.py`) |
 | Map | the last search's sites by verdict and any project's pipeline, county outlines, popups into the site page |
 | Site Intelligence | ACRE SCORE, the verdict and reasons, six readiness sections with fact / estimate / confirm tiers, AI analysis, buyer fits, price, the county's gates; Generate Report, Save Site, Compare, Add to Project, Export GIS, Share |

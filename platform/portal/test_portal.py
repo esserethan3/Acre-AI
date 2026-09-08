@@ -1042,6 +1042,14 @@ def main() -> None:
           and c.patch(f"/api/sites/{sid}", json={"assigned_to": 999999}).status_code == 400 and c.patch(f"/api/sites/{sid}", json={"assigned_to": "x"}).status_code == 400
           and cv2.patch(f"/api/sites/{sid}", json={"assigned_to": _me}).status_code == 403 and cx2.patch(f"/api/sites/{sid}", json={"assigned_to": _me}).status_code in (403, 404),
           "a site assigned to a person names them on the site, the list, the project and the history; a stranger or a viewer cannot assign, and nobody outside the workspace can be assigned")
+    _rp = c.post(f"/api/projects/{pid}/report", json={}).json(); _rh = c.get(_rp["url"]).text
+    _cap = []; _disp = A.hooks.dispatch; A.hooks.dispatch = lambda ws_, kind_, payload_: _cap.append(payload_)
+    try:
+        A.alert(c.get("/api/me").json()["user"]["workspace_id"], "site_changed", "assignee check", {}, site_id=sid)
+    finally:
+        A.hooks.dispatch = _disp
+    check("<th>Who</th>" in _rh and _as1.json()["assignee"] in _rh and bool(_cap) and _cap[-1]["site"]["assignee"] == _as1.json()["assignee"],
+          "the pipeline memo's glance table and the alert payload's site block name the assignee")
     _as0 = c.patch(f"/api/sites/{sid}", json={"assigned_to": None})
     check(_as0.status_code == 200 and _as0.json()["assignee"] is None and not any(s_["id"] == sid for s_ in c.get("/api/sites?mine=1").json()["sites"]) and any(e_["text"] == "unassigned" for e_ in _as0.json()["events"]),
           "unassigning clears the name, the filter and records it")

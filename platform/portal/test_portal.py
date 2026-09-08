@@ -241,6 +241,7 @@ def main() -> None:
     _ajs = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
     check('id="changeCard"' in _ajs and "changes.json" in _ajs and "loadChanges(s)" in _ajs and "chFrom" in _ajs, "the site page loads the year-to-year comparison under the aerial with a year picker")
     check('id="incCard"' in _ajs and "incentivesHtml(s)" in _ajs and "Net effective cost" in _ajs and "Incentives (PV)" in _ajs, "the site page carries the incentives card and the comparison its four rows")
+    check('id="pecoCard"' in _ajs and "powerHtml(s)" in _ajs and "Load zone" in _ajs and "Annual power cost" in _ajs, "the site page carries the power economics card and the comparison its three rows")
     check("aerial.json" in _ajs and 'id="aerialCard"' in _ajs and "img.alt = a.alt" in _ajs and "outline.json?fetch=0" in _ajs and "outlineFacts" in _ajs,
           "the site page asks for the aerial's meta, sets the image's alt text from it, and lists the cached outline's facts under the figure")
     _msrc = open(A.memo_mod.__file__, encoding="utf-8").read()
@@ -433,6 +434,17 @@ def main() -> None:
     check(c.get("/api/incentives/compare?sites=").status_code == 400 and TestClient(A.app).get("/api/incentives/compare?sites=Bell:DEMO-1").status_code == 401 and TestClient(A.app).get("/api/site/Bell/DEMO-1/incentives.json").status_code == 401, "no sites is a 400; signed out nobody compares")
     rep6 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html6 = c.get(rep6["url"]).text
     check("<h3>Incentives</h3>" in html6 and "County tax abatement (Chapter 312)" in html6 and "Likely eligible" in html6 and "net effective development cost" in html6, "the memo's section 14 carries the programmes with their status, terms, value and whom to ask")
+    # the power economics on the payload, its route and the memo
+    _pj = c.get("/api/site/Bell/DEMO-1/power.json").json(); _pb = _pj["power"]
+    check(_pb and _pb["grid"] == "ERCOT" and str(_pb["zone"]).startswith("LZ_") and _pb["latest_year"] and _pb["prices_by_year"][_pb["latest_year"]]["mean"] > 0 and _pb["scenarios"] and _pb["scenarios"][0]["kind"] == "market" and any(s["kind"] == "ppa" for s in _pb["scenarios"])
+          and _pj["facts"][0].startswith((_pb["zone_label"] or "") + " (") and _pj["summary"]["zone"] == _pb["zone"] and _pb["mix_nearby"]["n"] > 0 and _pb["retail_tx_industrial"]["avg12_cents_per_kwh"] > 0,
+          f"power.json places the parcel in a zone, reads ERCOT's years and prices the load ({_pb and (_pb['zone'], _pb['latest_year'], _pb['scenarios'][0]['total'])})")
+    check(c.get("/api/site/Bell/DEMO-1/power.json?use=industrial&load_mw=60").json()["power"]["scenarios"][0]["mwh"][0] == round(60 * 8760 * 0.45), "the route takes the program and the load")
+    _sP = c.get("/api/site/Bell/DEMO-1").json()
+    check(_sP["power_economics"]["zone"] == _pb["zone"] and _sP["power_facts"] == _pj["facts"], "the site payload carries the block and its facts")
+    rep7 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html7 = c.get(rep7["url"]).text
+    check("<h3>Power economics</h3>" in html7 and "Renewable PPA against" in html7 and "95th percentile" in html7, "the memo's section 3 carries the zone's years and the scenarios")
+    check(TestClient(A.app).get("/api/site/Bell/DEMO-1/power.json").status_code == 401, "signed out nobody prices the load")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
     md = c.get(rep["url"] + ".md").text

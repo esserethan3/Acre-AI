@@ -5045,6 +5045,63 @@ _iln = _inc.lines(_I)
 check(len(_iln) == len([p for p in _I["programs"] if p["status"] not in ("not_eligible", "expired")]) and _iln[0].startswith("Data center sales and use tax exemption — Likely eligible:") and "Ask: the Comptroller" in _iln[0], "the memo's lines name each programme in reach with its basis and whom to ask")
 check(_inc.facts(None) == [] and _inc.lines(None) == [] and all(p.get("checked") for p in _inc.programs()["programs"]) and all(p.get("authority") for p in _inc.programs()["programs"]), "no block, no lines; every programme in the file carries its authority and the day it was checked")
 
+print("power economics")
+import power_econ as _pe
+_pz = lambda u, lon, lat=31.0: _pe.zone_for({"parcel.electric_utility": u, "location.lon": lon, "location.lat": lat})
+check(_pz("Centerpoint Energy", -95.4)["zone"] == "LZ_HOUSTON" and _pz("Magic Valley Electric Coop Inc", -98.0, 26.2)["zone"] == "LZ_SOUTH" and _pz("Austin Energy / Pedernales Electric Coop, Inc", -97.7)["zone"] == "LZ_AEN" and _pz("City Of San Antonio", -98.5)["zone"] == "LZ_CPS"
+      and _pz("Oncor Electric Delivery Company LLC / Pedernales Electric Coop, Inc", -97.45)["zone"] == "LZ_LCRA" and _pz("Oncor Electric Delivery Company LLC / United Electric Coop Service Inc", -97.45)["zone"] == "LZ_NORTH" and _pz("Oncor Electric Delivery Company LLC", -102.1, 31.9)["zone"] == "LZ_WEST" and _pz("Fayette Electric Coop, Inc / Bluebonnet Electric Coop, Inc", -97.3)["zone"] == "LZ_LCRA" and _pz("Trinity Valley Elec Coop Inc", -96.0, 32.6)["zone"] == "LZ_RAYBN",
+      "the zone follows the utility that serves the meter — the more specific of a pair first — and Oncor west of the 100th meridian is the West")
+check(_pz("Rio Grande Electric Coop, Inc / El Paso Electric Co", -106.3, 31.8)["grid"] == "WECC" and _pz("Southwestern Public Service Co / Rita Blanca Electric Coop, Inc", -102.0, 35.5)["grid"] == "SPP" and _pz("Entergy Texas Inc", -94.4, 30.3)["grid"] == "MISO" and _pz("Entergy Texas Inc", -94.4, 30.3)["zone"] is None and "MISO" in _pz("Entergy Texas Inc", -94.4, 30.3)["note"],
+      "El Paso, the Panhandle and Southeast Texas are named as outside ERCOT with no zone")
+_pseam = _pz("Centerpoint Energy / Entergy Texas Inc", -95.3, 30.1)
+check(_pseam["grid"] == "ERCOT" and _pseam["zone"] == "LZ_HOUSTON" and "near the seam" in _pseam["basis"] and _pz("Centerpoint Energy / Entergy Texas Inc", -94.6, 30.1)["grid"] == "MISO" and "side of the seam" in _pz("Centerpoint Energy / Entergy Texas Inc", -94.6, 30.1)["basis"],
+      "a pair across the seam is placed by the location — Houston's side keeps the zone, Beaumont's side is MISO — and both say the utility that answers the capacity request settles it")
+check(_pz("", -95.3, 29.8)["zone"] == "LZ_HOUSTON" and _pz("", -103.0, 31.5)["zone"] == "LZ_WEST" and _pz("", -98.2, 27.5)["zone"] == "LZ_SOUTH" and _pz("", -97.0, 32.8)["zone"] == "LZ_NORTH" and "no utility" in _pz("", -97.0, 32.8)["basis"] and _pe.zone_for({})["zone"] == "LZ_NORTH",
+      "without a utility the location places the zone, and nothing at all is the North, said so")
+_pA = _pe.assumptions()
+_hourly = [20.0] * 24; _hourly[14:19] = [60.0] * 5
+_pP = {"prices": {"2024": {"LZ_NORTH": {"mean": 30.0, "p50": 22.0, "p95": 80.0, "max": 5000.0, "min": -20.0, "share_neg": 0.05, "share_gt100": 0.02, "share_gt1000": 0.001, "monthly": [30.0] * 12, "summer_hourly": _hourly, "intervals": 35000},
+                           "HB_NORTH": {"mean": 31.0, "p50": 22.0, "p95": 81.0, "max": 5000.0, "min": -20.0, "share_neg": 0.05, "share_gt100": 0.02, "share_gt1000": 0.001, "monthly": [31.0] * 12, "summer_hourly": _hourly, "intervals": 35000}},
+                  "2025": {"LZ_NORTH": {"mean": 40.0, "p50": 30.0, "p95": 90.0, "max": 4000.0, "min": -10.0, "share_neg": 0.03, "share_gt100": 0.03, "share_gt1000": 0.002, "monthly": [40.0] * 12, "summer_hourly": _hourly, "intervals": 35000}}},
+       "mix": {"2025": {"share": {"gas": 0.4, "wind": 0.24, "solar": 0.14, "coal": 0.13, "nuclear": 0.08, "hydro": 0.001}, "renewable_share": 0.381}},
+       "retail_tx_industrial": [{"period": "2026-06", "cents_per_kwh": 6.5, "gwh": 14000.0}, {"period": "2026-05", "cents_per_kwh": 6.7, "gwh": 14000.0}], "meta": {"prices": "test", "retrieved": "2026-09-08"}}
+_prec = {"parcel.county": "Bell", "parcel.electric_utility": "Oncor Electric Delivery Company LLC", "location.lon": -97.45, "location.lat": 31.05, "parcel.gross_acres": 400.0, "parcel.grid_upgrade": "Temple 345kV — Oncor, 345 kV, Planned, in service 2027", "parcel.grid_upgrade_m": 4200.0, "parcel.grid_upgrades_10mi": 3, "parcel.grid_upgrade_asof": "2026-08"}
+_pt = {"use": "industrial", "load_mw": 30.0}
+_pb = _pe.build(_prec, _pt, A=_pA, P=_pP, q={"Bell": {"queue_mw": 3098, "ia_mw": 1278, "queue_n": 13, "ia_n": 8, "fuel_mw": {"battery": 1539, "solar": 922, "gas": 637}, "cod_first": "2026-06", "cod_median": "2028-07", "top": {"name": "Riviera Gas"}}})
+_ps = {s["kind"] + (s["year"] or ""): s for s in _pb["scenarios"]}
+_mwh_lo, _mwh_hi = 30 * 8760 * 0.45, 30 * 8760 * 0.65
+_m25 = _ps["market2025"]
+check(_pb["zone"] == "LZ_NORTH" and _pb["latest_year"] == "2025" and sorted(_pb["prices_by_year"]) == ["2024", "2025"] and _pb["prices_by_year"]["2024"]["hub_mean"] == 31.0 and _pb["prices_by_year"]["2024"]["summer_peak_mean"] == 60.0 and _pb["prices_by_year"]["2025"]["north_mean"] == 40.0,
+      f"the block carries each year's zone statistics, the hub and the North beside them, and the summer afternoon mean ({_pb['prices_by_year']['2024']})")
+check(_m25["mwh"] == [round(_mwh_lo), round(_mwh_hi)] and _m25["energy"] == [round(_mwh_lo * 40), round(_mwh_hi * 40)] and _m25["ancillary_and_retail"] == [round(_mwh_lo * 3), round(_mwh_hi * 8)] and _m25["transmission_4cp"] == [round(30000 * 55), round(30000 * 80)] and _m25["delivery"] == [round(30000 * 12), round(30000 * 36)]
+      and _m25["total"] == [_m25["energy"][0] + _m25["ancillary_and_retail"][0] + _m25["transmission_4cp"][0] + _m25["delivery"][0], _m25["energy"][1] + _m25["ancillary_and_retail"][1] + _m25["transmission_4cp"][1] + _m25["delivery"][1]] and _m25["per_mwh"] == [round(_m25["total"][0] / _mwh_hi, 2), round(_m25["total"][1] / _mwh_lo, 2)],
+      f"a market year prices the load's energy at the zone's mean, the ancillary and retail adders, the 4CP charge on the full load and the delivery, a low and a high ({_m25['total']}, {_m25['per_mwh']})")
+_pm = _ps["managed2025"]; _pp = _ps["ppa2025"]
+check(_pm["transmission_4cp"] == [round(30000 * 55 * 0.2), round(30000 * 80 * 0.7)] and _pm["total"][0] < _m25["total"][0] and _pm["energy"] == _m25["energy"] and _pp["energy_per_mwh"] == [round(0.7 * 28 + 0.3 * 40 + 5, 2), round(0.7 * 55 + 0.3 * 40 + 12, 2)] and "70%" in _pp["basis"],
+      f"the managed scenario avoids 30–80% of the transmission charge for a plant; the PPA prices 70% of the energy at the wind or solar range plus firming ({_pm['transmission_4cp']}, {_pp['energy_per_mwh']})")
+check(len(_pb["scenarios"]) == 4 and [s["kind"] for s in _pb["scenarios"]] == ["market", "market", "managed", "ppa"] and _pe.build(_prec, {"use": "land", "load_mw": 0.0}, A=_pA, P=_pP)["scenarios"] == [], "two market years, the managed and the PPA; no load, no scenarios")
+_pdc = _pe.build(_prec, {"use": "data_center", "load_mw": 150.0}, A=_pA, P=_pP)
+check(_pdc["scenarios"][0]["mwh"] == [round(150 * 8760 * 0.8), round(150 * 8760 * 0.9)] and next(s for s in _pdc["scenarios"] if s["kind"] == "managed")["transmission_4cp"][1] == round(150000 * 80), "a campus runs at 80–90% and avoids at most 30% of the 4CP charge")
+_pf = _pe.facts(_pb)
+check(_pf[0].startswith("North load zone (LZ_NORTH, Oncor Electric Delivery Company LLC serves the meter") and "2024 $30, 2025 $40 per MWh" in _pf[0] and "95th percentile $90" in _pf[0] and any("summer afternoons" in f and "$60/MWh against the year's $40" in f for f in _pf)
+      and any(f.startswith("30 MW at this site on the 2025 market") for f in _pf) and any("4CP-managed" in f and "renewable PPA" in f for f in _pf) and any("6.60 ¢/kWh" in f for f in _pf) and any("queued to connect in Bell County: 3,098 MW" in f for f in _pf) and any(f.startswith("congestion (LZ_NORTH") for f in _pf) and any("Temple 345kV" in f and "2.6 mi" in f for f in _pf),
+      f"the facts: the zone's years, the summer shape, the load's cost, the alternatives, the retail check, the queue, the congestion and the nearest project ({_pf[0][:80]})")
+check(not any("the zone settled" in f for f in _pf) and any("the zone settled" in f for f in _pe.facts(_pe.build(dict(_prec, **{"parcel.electric_utility": "Centerpoint Energy", "location.lon": -95.4, "location.lat": 29.8}), _pt, A=_pA, P=dict(_pP, prices={"2025": {"LZ_HOUSTON": dict(_pP["prices"]["2025"]["LZ_NORTH"], mean=43.5), "LZ_NORTH": _pP["prices"]["2025"]["LZ_NORTH"]}})))),
+      "the North says nothing about itself; another zone is placed against the North")
+_pnb = _pb["mix_nearby"]
+check(_pnb and _pnb["n"] > 20 and _pnb["total_mw"] > 3000 and all(p["mw"] >= 5 for p in _pnb["nearest"]) and _pnb["balancing_authorities"] == ["ERCO"] and 0 < _pnb["renewable_share"] < 1 and any("within 50 miles" in f and "plants" in f for f in _pf),
+      f"the plants within fifty miles are counted by technology from EIA-860, the nearest named at five megawatts or more ({_pnb['n']}, {_pnb['mw']})")
+_pout = _pe.build({"parcel.electric_utility": "Entergy Texas Inc", "location.lon": -94.4, "location.lat": 30.3, "parcel.county": "Jefferson"}, _pt, A=_pA, P=_pP)
+check(_pout["grid"] == "MISO" and _pout["zone"] is None and _pout["scenarios"] == [] and _pe.facts(_pout)[0].startswith("outside ERCOT") and _pe.summary(_pout)["zone"] is None, "outside ERCOT there is no zone, no scenario, and the facts say which grid")
+check(_pe.facts(_pe.build(_prec, _pt, A=_pA, P={"prices": {}}))[0].startswith("no zone prices on file"), "without the price file the facts say to build it")
+_psum = _pe.summary(_pb)
+check(_psum["zone"] == "LZ_NORTH" and _psum["latest_year"] == "2025" and _psum["mean"] == 40.0 and _psum["annual_total"] == _m25["total"] and _psum["queue_mw"] == 3098 and _pe.summary(None) is None, "the comparison row carries the zone, the latest mean, the base year's cost and the queue")
+_preal = _pe.prices()
+check(_preal is not None and set(_preal["prices"]) >= {"2022", "2023", "2024", "2025"} and _preal["prices"]["2024"]["LZ_NORTH"]["mean"] == 26.41 and _preal["prices"]["2024"]["LZ_WEST"]["mean"] > _preal["prices"]["2024"]["LZ_NORTH"]["mean"] and _preal["prices"]["2022"]["LZ_NORTH"]["intervals"] >= 35000 and len(_preal["prices"]["2024"]["LZ_NORTH"]["summer_hourly"]) == 24
+      and _preal["mix"]["2024"]["share"]["gas"] > 0.4 and _preal["retail_tx_industrial"][0]["cents_per_kwh"] > 5 and "ERCOT" in _preal["meta"]["prices"],
+      f"the committed price file holds ERCOT's own years: the North averaged $26.41 in 2024 and the West sat above it ({_preal and {y: _preal['prices'][y]['LZ_NORTH']['mean'] for y in sorted(_preal['prices'])}})")
+check(abs(_pe._mi(-97.0, 31.0, -98.0, 31.0) - 59.3) < 1.0 and _pe._mi(-97.0, 31.0, -97.0, 31.0) == 0.0, "the distance is great-circle miles")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

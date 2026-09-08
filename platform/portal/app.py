@@ -2590,7 +2590,16 @@ def record_run(s: dict, f: dict, user_id: int | None) -> int:
     prev = set(db.loads(s.get("last_keys_json")) or [])
     counts = {"analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "tier1": len(f["tier1"])}
     n = 0
-    if s.get("last_run"):
+    # what changed since the last run rides on the answer: each Tier 1 row says whether it is new, and `since` lists the entrants and the leavers
+    ran_before = bool(s.get("last_run"))
+    entered = [k for k in keys if k not in prev] if ran_before else []
+    left = [k for k in prev if k not in set(keys)] if ran_before else []
+    for r in f["tier1"]:
+        r["new"] = ran_before and f"{r['county']}|{r['apn']}" not in prev
+    f["since"] = {"search_id": s["id"], "name": s["name"], "last_run": s.get("last_run"), "first": not ran_before,
+                  "entered": [{"county": k.split("|", 1)[0], "apn": k.split("|", 1)[1]} for k in entered],
+                  "left": [{"county": k.split("|", 1)[0], "apn": k.split("|", 1)[1]} for k in left]}
+    if ran_before:
         by_key = {f"{r['county']}|{r['apn']}": r for r in f["tier1"]}
         for k in keys:
             if k not in prev:

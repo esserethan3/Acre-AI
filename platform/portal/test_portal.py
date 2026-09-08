@@ -435,6 +435,8 @@ def main() -> None:
           "the list carries the endpoint's counts and the six events, and never the secret")
     run = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run["new_alerts"] == 1 and len(c.get("/api/alerts").json()["alerts"]) == 1, "a parcel entering Tier 1 becomes an alert")
+    check(run["since"]["search_id"] == ss["id"] and not run["since"]["first"] and [x_["apn"] for x_ in run["since"]["entered"]] == ["DEMO-1"] and run["since"]["left"] == []
+          and all(r_["new"] for r_ in run["tier1"] if r_["apn"] == "DEMO-1"), "the run says DEMO-1 entered Tier 1 since the last run and marks its row new")
     # the re-score on demand: the monitor's pass for one project, now
     _rs = c.post(f"/api/projects/{pid}/rescore", json={}).json()
     check(_rs["sites"] == 2 and _rs["alerts"] == 0 and _rs["moved"] == [] and "seconds" in _rs, f"re-scoring the project's live sites now reads both and moves neither on an unchanged index ({_rs['sites']} sites, {_rs['alerts']} alerts)")
@@ -444,7 +446,7 @@ def main() -> None:
           and any(a["kind"] == "site_changed" and "DEMO-1" in a["text"] for a in c.get("/api/alerts").json()["alerts"]),
           "a site whose stored score drifted from the record is put back by the re-score, with an alert and the verdict restored")
     run2 = c.post(f"/api/searches/{ss['id']}/run").json()
-    check(run2["new_alerts"] == 0, "the same Tier 1 again raises nothing")
+    check(run2["new_alerts"] == 0 and run2["since"]["entered"] == [] and run2["since"]["left"] == [] and not any(r_["new"] for r_ in run2["tier1"]), "the same Tier 1 again raises nothing and marks nothing new")
     H.flush(10)
     _ev = [json.loads(g["body"]) for g in _got[1:]]
     check([e["event"] for e in _ev] == ["new_tier1", "site_changed"] and _ev[0]["data"]["apn"] == "DEMO-1" and _ev[0]["search"]["name"] == "Bell DC" and _ev[0]["site"] is None
@@ -966,6 +968,12 @@ def main() -> None:
     check(len(rs) == 1 and rs[0]["outcome"] == 1 and rs[0]["power"] is not None, "the outcome dataset carries the LOI site with its components")
     m = O.fit(rs)
     check(not m["uses"] and "not fitted" in m["report"][0], "one outcome fits nothing and says so")
+    # a run says which parcel left Tier 1 since the last run
+    A.x("update saved_searches set last_keys_json=? where id=?", (json.dumps(["Bell|DEMO-1", "Bell|GONE-1"]), ss["id"]))
+    _rn = c.post(f"/api/searches/{ss['id']}/run").json()
+    check(_rn["since"]["left"] == [{"county": "Bell", "apn": "GONE-1"}] and _rn["since"]["entered"] == [] and not any(r_.get("new") for r_ in _rn["tier1"]) and _rn["new_alerts"] == 1
+          and any(a_["kind"] == "left_tier1" and "GONE-1" in a_["text"] for a_ in c.get("/api/alerts").json()["alerts"]),
+          "a run says which parcel left Tier 1 since the last run, with its alert")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

@@ -121,7 +121,10 @@ the per-site JSON reads above, the requests, market, acquisition and
 research reads, `GET /api/incentives/compare?sites=County:APN,…`, the
 knowledge network and its export, `GET /api/tasks?scope=&mine=`,
 `GET /api/digest?days=` and `GET /api/digest.md` — each answering to the
-signed-in session.
+signed-in session. `POST /api/searches/{id}/run` runs a saved search again
+and answers with the funnel plus `since` — the parcels that entered and left
+Tier 1 since the search's last run — with `new: true` on each Tier 1 row
+that was not there before.
 
 ## Being told, instead of asking
 

@@ -627,6 +627,11 @@ def main() -> None:
         r = c.post("/api/export", json={"format": fmt, "project_id": pid})
         check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
+    _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
+    check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 3 and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
+          and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
+          and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401,
+          f"the Data page names the three bearer-key routes apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list; signed out nobody does")
     # the knowledge network (item 20)
     kn = c.get("/api/knowledge").json()
     check(kn["n"] >= 6 and "utility_response" in kn["own"]["kinds"] and any("Oncor" in a for a in kn["own"]["by_authority"]) and "Bell" in kn["own"]["by_county"] and kn["own"]["by_county"]["Bell"]["offers"]["accepted"] >= 1 and kn["own"]["by_county"]["Bell"]["outcomes"]["rejected"] + kn["own"]["by_county"]["Bell"]["outcomes"]["closed"] >= 0

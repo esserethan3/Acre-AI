@@ -203,7 +203,8 @@ def residual(rec: dict, target: dict, b: dict, A: dict | None = None) -> dict:
             return {"why_none": "no load in the target — a data center residual needs the megawatts"}
         v_lo, v_hi = load_mw * R["value_per_mw"][0], load_mw * R["value_per_mw"][1]
         c_lo, c_hi = load_mw * R["vertical_per_mw"][0], load_mw * R["vertical_per_mw"][1]
-        program = f"{load_mw:,.0f} MW at {_money(R['value_per_mw'][0])}–{_money(R['value_per_mw'][1])} per MW complete, {_money(R['vertical_per_mw'][0])}–{_money(R['vertical_per_mw'][1])} per MW to build"
+        program = f"{load_mw:,.0f} MW at {_money(R['value_per_mw'][0])}–{_money(R['value_per_mw'][1])} per MW complete" + (
+            f", {_money(R['vertical_per_mw'][0])}–{_money(R['vertical_per_mw'][1])} per MW to build" if R["vertical_per_mw"][1] else " as a served site — the land developer's program builds nothing vertical")
     elif use == "industrial":
         sf_lo, sf_hi = dev_lo * 43560 * R["coverage"], dev_hi * 43560 * R["coverage"]
         v_lo, v_hi = sf_lo * R["value_per_sf"][0], sf_hi * R["value_per_sf"][1]

@@ -5102,6 +5102,61 @@ check(_preal is not None and set(_preal["prices"]) >= {"2022", "2023", "2024", "
       f"the committed price file holds ERCOT's own years: the North averaged $26.41 in 2024 and the West sat above it ({_preal and {y: _preal['prices'][y]['LZ_NORTH']['mean'] for y in sorted(_preal['prices'])}})")
 check(abs(_pe._mi(-97.0, 31.0, -98.0, 31.0) - 59.3) < 1.0 and _pe._mi(-97.0, 31.0, -97.0, 31.0) == 0.0, "the distance is great-circle miles")
 
+
+# ---- the acquisition CRM and the offer generator (item 18) -------------------
+print("\nacquisition CRM and offer generator")
+import offers as _of                                                     # noqa: E402
+_osite = {"county": "Bell", "apn": "DEMO-1",
+          "overview": {"acres": 400.0, "land_value": 3_000_000.0, "electric_utility": "Oncor", "gcd": "Clearwater UWCD", "in_city": "NONE", "etj_of": "Temple", "highway_m": 120.0, "sfha_fraction": 0.12, "special_appraisal": "open-space"},
+          "target": {"use": "data_center", "load_mw": 150.0, "water_afy": 1500.0, "label": "Data center"},
+          "price": {"estimated_acquisition": {"value": 8_000_000.0, "basis": "roll × 2.0 (ASSESSED)"}, "comparable_implied_value": {"value": 9_500_000.0}},
+          "residual": {"residual": [10_000_000, 14_000_000, 18_000_000], "program": "150 MW campus"}, "verifications": [], "encumbrances": {"encumbered_acres": 11.3}}
+_sg = _of.suggest(_osite)
+check(_sg["price"] == 7_200_000 and _sg["per_acre"] == 18_000 and _sg["anchor"] == 8e6 and _sg["ceiling"] == 14e6 and not _sg["over_ceiling"] and _sg["walk_away"] == 9_200_000,
+      f"the opening sits a tenth under the price card's anchor, under the residual's ceiling, with the walk-away at the lowest of the ceiling, the implied value and 115% of the anchor ({_sg['price']:,.0f}, walk {_sg['walk_away']:,.0f})")
+check(_sg["earnest"] == 70_000 and _sg["option_fee"] == 18_000 and _sg["feasibility_days"] == 150 and _sg["closing_days"] == 30 and _sg["expires_days"] == 10 and _sg["extensions"]["count"] == 2,
+      f"earnest 1% to the nearest $5,000, the option fee a quarter of a percent, 150 days' feasibility for a campus, closing 30 days after ({_sg['earnest']:,.0f} / {_sg['option_fee']:,.0f})")
+_ck = [c["key"] for c in _sg["contingencies"]]
+check(_ck[:4] == ["title", "feasibility", "environmental", "minerals"] and {"power", "water", "plat", "access", "rollback", "flood", "easements"} <= set(_ck) and "zoning" not in _ck and "acreage" not in _ck,
+      f"the contingencies read the facts: the utility's study, the district's path, the ETJ plat, TxDOT, the rollback, the floodplain and the corridors ({_ck})")
+_ck2 = [c["key"] for c in _of.contingencies({**_osite, "verifications": [{"kind": "power", "status": "verified"}, {"kind": "water", "status": "verified"}], "overview": {**_osite["overview"], "in_city": "Temple", "etj_of": "NONE", "highway_m": 900.0}})]
+check("power" not in _ck2 and "water" not in _ck2 and "zoning" in _ck2 and "plat" not in _ck2 and "access" not in _ck2, f"a verified answer drops its contingency; inside the city it is zoning, not a plat; no highway, no TxDOT ({_ck2})")
+_sg2 = _of.suggest({**_osite, "residual": {"residual": [4_000_000, 5_000_000, 6_000_000], "program": "x"}})
+check(_sg2["over_ceiling"] and _sg2["price"] == 4_250_000 and _sg2["walk_away"] == 5_000_000 and "sits under the market's figure" in " ".join(_sg2["lines"]), f"a ceiling under the anchor pulls the opening 15% under the ceiling and says the deal needs the owner at the program's price ({_sg2['price']:,.0f})")
+_sg3 = _of.suggest({**_osite, "price": {}, "residual": {}})
+check(_sg3["price"] == 2_700_000 and "assessed land value" in _sg3["anchor_basis"] and _sg3["ceiling"] is None, "with no market evidence the roll's land value anchors the opening and says so")
+_sg4 = _of.suggest({"overview": {"acres": 10.0}, "target": {}, "price": {}})
+check(_sg4["price"] is None and _sg4["why_none"] and _sg4["contingencies"], "no value on the roll: no opening, and the reason")
+_L = _of.letter("loi", _osite, _sg, buyer="Acme Data Centers")
+check("not binding" in _L and "To: the owner of record" in _L and "$7,200,000 ($18,000 an acre)" in _L and "Earnest money: $70,000" in _L and "150 days" in _L and "Utility capacity" in _L and "Acme Data Centers" in _L and "open for 10 business days" in _L and "Program: Data center, 150 MW" in _L,
+      "the LOI carries the price and the per-acre figure, the earnest, the option, the feasibility period, the conditions, the buyer and the expiry, and says it is not binding")
+_L2 = _of.letter("offer", _osite, _sg, buyer="Acme", to="J. Seller")
+check(_L2.startswith("To: J. Seller") and "Offer to purchase" in _L2 and "TREC" in _L2 and "general warranty deed" in _L2 and "Conditions:" in _L2, "the offer names the TREC form, the deed and the conditions, addressed to the contact")
+_L3 = _of.letter("counter", _osite, {"price": 7_800_000, "expires_days": 5, "acres": 400.0}, buyer="Acme", counter_of={"price": 9_000_000, "kind": "loi", "parent_price": 7_200_000})
+check("Thank you for your counter of $9,000,000 ($22,500 an acre) against our letter of intent of $7,200,000" in _L3 and "responds at $7,800,000 ($19,500 an acre)" in _L3 and "open for 5 business days" in _L3, "the response to a counter carries their figure, our earlier one and our answer")
+_now = 1_800_000_000.0
+_offs = [{"id": 1, "kind": "loi", "direction": "out", "price": 7.2e6, "acres": 400.0, "status": "countered", "created": _now - 20 * 86400, "sent_at": _now - 19 * 86400},
+         {"id": 2, "kind": "counter", "direction": "in", "price": 9e6, "acres": 400.0, "status": "sent", "created": _now - 12 * 86400, "sent_at": _now - 12 * 86400, "parent_id": 1},
+         {"id": 3, "kind": "counter", "direction": "out", "price": 7.8e6, "acres": 400.0, "status": "draft", "created": _now - 2 * 86400},
+         {"id": 4, "kind": "loi", "direction": "out", "price": 1.0, "status": "withdrawn", "created": _now - 30 * 86400}]
+_tks = [{"id": 1, "title": "Answer the counter", "due_at": _now - 86400, "done_at": None, "kind": "respond"}, {"id": 2, "title": "Survey", "due_at": _now + 5 * 86400, "done_at": None}, {"id": 3, "title": "x", "due_at": _now - 9e5, "done_at": _now - 8e5}]
+_h = _of.history(_offs, _tks, [{"at": _now - 15 * 86400}], now=_now)
+check(_h["n"] == 3 and [r["round"] for r in _h["rounds"]] == [1, 2, 3] and _h["our_last"]["price"] == 7.2e6 and _h["their_last"]["price"] == 9e6 and _h["gap"] == 1.8e6 and abs(_h["gap_pct"] - 0.25) < 1e-9 and _h["days"] == 19 and _h["open"] == 2,
+      f"the history numbers the live rounds, reads our last sent figure and theirs, the gap and the days ({_h['n']} rounds, gap {_h['gap']:,.0f}, {_h['days']} days)")
+check(_h["open_tasks"] == 2 and _h["overdue"] == 1 and _h["next_due"]["title"] == "Answer the counter" and _h["stage"] == "loi" and _h["comms"] == 1 and _h["rounds"][0]["per_acre"] == 18_000, "the open and overdue tasks, the next deadline, the stage the deal implies and the per-acre figures")
+_f = _of.facts(_h)
+check("Letter of intent countered" in _f[0] and "$7,200,000 ($18,000 an acre)" in _f[0] and "$9,000,000" in _f[1] and "+25%" in _f[1] and "3 round(s) over 19 days; 1 communication(s) logged." in _f[-2] and "2 task(s) open, 1 overdue; next: Answer the counter by" in _f[-1],
+      "the memo lines carry the figures, the gap, the rounds and the deadlines — no name anywhere")
+check(all(k not in " ".join(_f) for k in ("owner@", "Seller")) and "rounds" in _of.summary(_h) and _of.summary(_of.history([], [], [])) is None and _of.history([], [], [{"at": _now}])["stage"] == "contacted", "the summary carries the rounds; an empty deal is None; a call alone implies 'contacted'")
+_h2 = _of.history([dict(_offs[0], status="sent"), dict(_offs[1], status="accepted")], [], [], now=_now)
+check(_h2["accepted"]["price"] == 9e6 and _h2["stage"] == "diligence" and "Accepted at $9,000,000" in " ".join(_of.facts(_h2)), "an accepted round names the price and moves the stage to diligence")
+_tf = _of.tasks_for("offer", {"expires_days": 10, "feasibility_days": 120, "closing_days": 30}, _now)
+check([t["kind"] for t in _tf] == ["respond", "earnest", "feasibility", "closing"] and round((_tf[2]["due_at"] - _now) / 86400) == 134 and round((_tf[3]["due_at"] - _now) / 86400) == 164 and len(_of.tasks_for("loi", {}, _now)) == 1,
+      "a sent offer sets the response, the earnest, the feasibility and the closing as they would fall; an LOI only the response")
+check(_of.validate("loi", "out", 0, None, None) and _of.validate("counter", "in", 5, None, None) and _of.validate("counter", "in", 5, None, {"status": "draft"}) and _of.validate("x", "out", 5, None, None) and _of.validate("loi", "sideways", 5, None, None)
+      and _of.validate("loi", "out", -1, None, None) and _of.validate("loi", "out", 5, 0, None) and _of.validate("loi", "out", 5, None, None) is None and _of.validate("counter", "in", 5, 3.0, {"status": "sent"}) is None,
+      "the validation refuses a zero price, a counter without a parent or to a draft, an unknown kind or direction, and passes a sound offer")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

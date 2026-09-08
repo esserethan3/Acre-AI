@@ -22,7 +22,9 @@ What never leaves: owner names, mailing addresses, situs and legal
 descriptions are not in the index and are not served. A site page carries
 the ownership FLAGS (entity, out-of-state, tenure), which is what a buyer
 needs to decide whether to pick up the phone; the roll itself stays in the
-county file behind the licence.
+county file behind the licence. The acquisition CRM (offers.py) is the one
+place a workspace writes a name — its own contacts on its own deal — and
+those rows are read by the acquisition routes alone, for that workspace.
 """
 from __future__ import annotations
 import argparse, io, json, os, re, secrets, subprocess, sys, threading, time
@@ -50,6 +52,7 @@ import timeline                                                           # noqa
 import diligence                                                          # noqa: E402
 import encumbrances                                                       # noqa: E402
 import changes                                                            # noqa: E402
+import offers                                                             # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -367,6 +370,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         out["power_economics"] = power_econ.build(rec, target); out["power_facts"] = power_econ.facts(out["power_economics"])
     except Exception as e:
         out["power_economics"] = None; out["power_facts"] = [f"power economics not read: {e}"]
+    out["acquisition"], out["acquisition_facts"] = _acq_summary(ws_id, county, apn) if ws_id else (None, [])
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
@@ -843,6 +847,424 @@ def request_file_get(request: Request, rid: int, fid: int):
         raise HTTPException(404, "no such file")
     with open(f["path"], "rb") as fh:
         return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(f["name"])}"'})
+
+
+# ---------------------------------------------------------- acquisition --
+# The CRM and the offer generator (offers.py). Contacts are the one table an
+# owner's name or address is written to; these routes are the only readers,
+# they answer the caller's own workspace only, and an external consultant is
+# refused the negotiation altogether. The engine, the index, the memo and the
+# exports never touch this block: the site payload carries offers.summary —
+# prices, dates and counts — and nothing with a name in it.
+
+def _acq_site(u: dict, county: str, apn: str) -> tuple[dict, dict | None]:
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    site_id = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], rec["parcel.county"], apn))
+    return rec, site_id
+
+
+def _acq_rows(ws_id: int, county: str, apn: str) -> dict:
+    offs = q("select * from offers where workspace_id=? and lower(county)=lower(?) and apn=? order by created", (ws_id, county, apn))
+    for o in offs:
+        o["contingencies"] = db.loads(o.pop("contingencies_json", None)) or []
+        o["per_acre"] = round(o["price"] / o["acres"]) if o.get("acres") and o.get("price") else None
+        o["has_letter"] = bool(o.pop("letter", None))
+    comms = q("select c.*, u.name as user from comms c left join users u on u.id=c.created_by where c.workspace_id=? and lower(c.county)=lower(?) and c.apn=? order by c.at desc", (ws_id, county, apn))
+    tasks = q("select t.*, u.name as assignee from tasks t left join users u on u.id=t.assigned_to where t.workspace_id=? and lower(t.county)=lower(?) and t.apn=? "
+              "order by t.done_at is not null, t.due_at is null, t.due_at", (ws_id, county, apn))
+    for t_ in tasks:
+        t_["overdue"] = bool(t_.get("due_at") and not t_.get("done_at") and t_["due_at"] < now())
+    contacts = q("select * from contacts where workspace_id=? and lower(county)=lower(?) and apn=? order by created", (ws_id, county, apn))
+    return {"offers": offs, "comms": comms, "tasks": tasks, "contacts": contacts}
+
+
+def _acq_summary(ws_id: int, county: str, apn: str) -> tuple[dict | None, list]:
+    """What the site payload and the memo carry: the figures, never a name."""
+    rows = _acq_rows(ws_id, county, apn)
+    h = offers.history(rows["offers"], rows["tasks"], rows["comms"])
+    return offers.summary(h), offers.facts(h)
+
+
+def _when(v) -> float | None:
+    """A due date: an epoch number, or a YYYY-MM-DD read as the end of that day (UTC)."""
+    if v in (None, ""):
+        return None
+    f = _fnum(v)
+    if f is not None and f > 1e9:
+        return f
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(v).strip())
+    if not m:
+        raise HTTPException(400, "a date is YYYY-MM-DD or an epoch time")
+    import calendar
+    try:
+        return calendar.timegm((int(m[1]), int(m[2]), int(m[3]), 23, 59, 0)) + 0.0
+    except (ValueError, OverflowError):
+        raise HTTPException(400, "a date is YYYY-MM-DD")
+
+
+def _move_stage(site_id: dict | None, u: dict, to: str, why: str) -> None:
+    """Advance the pipeline when the deal does — never backwards, never off a closed or rejected site."""
+    if not site_id:
+        return
+    s = q1("select * from sites where id=?", (site_id["id"],))
+    if not s or s["stage"] in ("rejected", "closed") or db.STAGES.index(to) <= db.STAGES.index(s["stage"]):
+        return
+    x("update sites set stage=?, stage_reason=?, stage_at=?, updated=? where id=?", (to, why, now(), now(), s["id"]))
+    x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (s["id"], u["id"], now(), "stage", f"{s['stage']} → {to}: {why}"))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: {s['stage']} → {to} ({why})")
+
+
+def _site_event(site_id: dict | None, u: dict, kind: str, text: str) -> None:
+    if site_id:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id["id"], u["id"], now(), kind, text))
+
+
+def _cut(v, n: int) -> str | None:
+    return (str(v).strip()[:n] or None) if v is not None else None
+
+
+@app.get("/api/site/{county}/{apn}/acquisition")
+def acquisition(request: Request, county: str, apn: str, use: str | None = None):
+    """The deal on this parcel: the contacts, the offers and counters, the
+    communications, the tasks, the history and the opening the evidence suggests."""
+    u = current(request); require(u, "admin", "analyst", "viewer")
+    rec, _ = _acq_site(u, county, apn)
+    site = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    rows = _acq_rows(u["workspace_id"], rec["parcel.county"], apn)
+    return {**rows, "history": offers.history(rows["offers"], rows["tasks"], rows["comms"]), "suggested": offers.suggest(site),
+            "kinds": offers.KINDS, "states": offers.STATES, "transitions": offers.TRANSITIONS, "roles": offers.ROLE_LABEL, "comm_kinds": offers.COMM_KINDS, "task_kinds": offers.TASK_KINDS,
+            "buyer": u["workspace"].get("name") or ""}
+
+
+@app.post("/api/site/{county}/{apn}/contacts")
+async def contact_create(request: Request, county: str, apn: str):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec, site_id = _acq_site(u, county, apn)
+    role = str(d.get("role") or "other")
+    if role not in offers.CONTACT_ROLES:
+        raise HTTPException(400, f"role must be one of {', '.join(offers.CONTACT_ROLES)}")
+    name = _cut(d.get("name"), 120)
+    if not name:
+        raise HTTPException(400, "a contact needs a name")
+    cid = x("insert into contacts (workspace_id, site_id, county, apn, role, name, org, email, phone, address, notes, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, role, name, _cut(d.get("org"), 160), _cut(d.get("email"), 160), _cut(d.get("phone"), 40),
+             _cut(d.get("address"), 300), _cut(d.get("notes"), 2000), u["id"], now(), now()))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"contact added on {rec['parcel.county']} {apn} ({offers.ROLE_LABEL.get(role, role).lower()})")
+    return {"id": cid}
+
+
+@app.patch("/api/contacts/{cid}")
+async def contact_patch(request: Request, cid: int):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    c = q1("select * from contacts where id=? and workspace_id=?", (cid, u["workspace_id"]))
+    if not c:
+        raise HTTPException(404, "no such contact")
+    sets, args = [], []
+    for k, n in (("name", 120), ("org", 160), ("email", 160), ("phone", 40), ("address", 300), ("notes", 2000)):
+        if k in d:
+            v = _cut(d[k], n)
+            if k == "name" and not v:
+                raise HTTPException(400, "a contact needs a name")
+            sets.append(f"{k}=?"); args.append(v)
+    if "role" in d:
+        if d["role"] not in offers.CONTACT_ROLES:
+            raise HTTPException(400, f"role must be one of {', '.join(offers.CONTACT_ROLES)}")
+        sets.append("role=?"); args.append(d["role"])
+    if not sets:
+        raise HTTPException(400, "nothing to change")
+    sets.append("updated=?"); args += [now(), cid]
+    x(f"update contacts set {', '.join(sets)} where id=?", tuple(args))
+    return {"ok": True}
+
+
+@app.delete("/api/contacts/{cid}")
+def contact_delete(request: Request, cid: int):
+    u = current(request); require(u, "admin", "analyst")
+    if not q1("select id from contacts where id=? and workspace_id=?", (cid, u["workspace_id"])):
+        raise HTTPException(404, "no such contact")
+    x("delete from contacts where id=?", (cid,)); x("update offers set contact_id=null where contact_id=?", (cid,)); x("update comms set contact_id=null where contact_id=?", (cid,))
+    return {"ok": True}
+
+
+def _offer(oid: int, u: dict) -> dict:
+    o = q1("select * from offers where id=? and workspace_id=?", (oid, u["workspace_id"]))
+    if not o:
+        raise HTTPException(404, "no such offer")
+    o["contingencies"] = db.loads(o.pop("contingencies_json", None)) or []
+    return o
+
+
+def _contingencies(d: dict, suggested: list) -> list:
+    """The contingencies asked for: full objects, or keys picked from the suggestion."""
+    raw = d.get("contingencies")
+    if raw is None:
+        return suggested
+    if not isinstance(raw, list):
+        raise HTTPException(400, "contingencies is a list")
+    by_key = {c["key"]: c for c in suggested}
+    out = []
+    for c in raw[:20]:
+        if isinstance(c, str) and c in by_key:
+            out.append(by_key[c])
+        elif isinstance(c, dict) and c.get("label"):
+            out.append({"key": _cut(c.get("key"), 40) or "custom", "label": _cut(c.get("label"), 120), "why": _cut(c.get("why"), 600) or ""})
+    return out
+
+
+@app.post("/api/site/{county}/{apn}/offers")
+async def offer_create(request: Request, county: str, apn: str):
+    """An LOI or an offer of ours (a draft with its letter), or a counter —
+    theirs, recorded against the offer it answers, or ours in reply."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec, site_id = _acq_site(u, county, apn)
+    kind = str(d.get("kind") or "loi"); direction = str(d.get("direction") or ("in" if kind == "counter" else "out"))
+    parent = None
+    if d.get("parent_id") is not None:
+        parent = q1("select * from offers where id=? and workspace_id=? and lower(county)=lower(?) and apn=?", (int(d["parent_id"]), u["workspace_id"], rec["parcel.county"], apn))
+        if not parent:
+            raise HTTPException(400, "parent_id names an offer on another parcel or none at all")
+    why = offers.validate(kind, direction, d.get("price"), d.get("acres"), parent)
+    if why:
+        raise HTTPException(400, why)
+    site = site_payload(county, apn, target_from(u["workspace"], {"use": d.get("use")}), u["workspace_id"])
+    sugg = offers.suggest(site)
+    acres = _fnum(d.get("acres")) or sugg.get("acres") or _fnum((site.get("overview") or {}).get("acres"))
+    contact_id = None
+    if d.get("contact_id") is not None:
+        c = q1("select id, name from contacts where id=? and workspace_id=?", (int(d["contact_id"]), u["workspace_id"]))
+        if not c:
+            raise HTTPException(400, "contact_id names no contact in this workspace")
+        contact_id = c["id"]
+    rowd = {"price": float(d["price"]), "acres": acres, "earnest": _fnum(d.get("earnest")) if d.get("earnest") is not None else sugg.get("earnest"),
+            "option_fee": _fnum(d.get("option_fee")) if d.get("option_fee") is not None else sugg.get("option_fee"),
+            "feasibility_days": int(_fnum(d.get("feasibility_days")) or sugg.get("feasibility_days") or 90), "closing_days": int(_fnum(d.get("closing_days")) or sugg.get("closing_days") or 30),
+            "expires_days": int(_fnum(d.get("expires_days")) or (offers.EXPIRES_DAYS_COUNTER if kind == "counter" else offers.EXPIRES_DAYS)),
+            "extensions": sugg.get("extensions"), "note": _cut(d.get("note"), 600)}
+    cons = _contingencies(d, sugg.get("contingencies") or []) if kind != "counter" else []
+    text = None
+    if direction == "out":
+        counter_of = None
+        if kind == "counter" and parent:
+            gp = q1("select price, kind from offers where id=?", (parent["parent_id"],)) if parent.get("parent_id") else None
+            counter_of = {"price": parent["price"], "kind": (gp or {}).get("kind") or "loi", "parent_price": (gp or {}).get("price")}
+        named = q1("select name from contacts where id=?", (contact_id,)) if contact_id else None
+        to = _cut(d.get("to"), 160) or (named["name"] if named else "")
+        text = _cut(d.get("letter"), 20000) or offers.letter(kind, site, rowd, buyer=_cut(d.get("buyer"), 160) or u["workspace"].get("name") or "", to=to or "", contingencies_=cons, counter_of=counter_of)
+    status = "draft" if direction == "out" else "sent"                         # a counter that came in is on the table, not a draft
+    oid = x("insert into offers (workspace_id, site_id, county, apn, kind, direction, price, acres, earnest, option_fee, feasibility_days, closing_days, expires_days, contingencies_json, letter, note, status, parent_id, contact_id, sent_at, expires_at, created_by, created, updated) "
+            "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, kind, direction, rowd["price"], acres, rowd["earnest"], rowd["option_fee"], rowd["feasibility_days"],
+             rowd["closing_days"], rowd["expires_days"], json.dumps(cons), text, rowd["note"], status, parent["id"] if parent else None, contact_id,
+             now() if direction == "in" else None, (now() + rowd["expires_days"] * 1.4 * 86400) if direction == "in" else None, u["id"], now(), now()))
+    if direction == "in" and parent:
+        x("update offers set status='countered', responded_at=?, updated=? where id=?", (now(), now(), parent["id"]))
+        x("insert into tasks (workspace_id, site_id, county, apn, offer_id, kind, title, due_at, created_by, created) values (?,?,?,?,?,?,?,?,?,?)",
+          (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, oid, "respond", f"Answer the counter at ${rowd['price']:,.0f}", now() + rowd["expires_days"] * 1.4 * 86400, u["id"], now()))
+        _site_event(site_id, u, "offer", f"counter received at ${rowd['price']:,.0f}")
+    else:
+        _site_event(site_id, u, "offer", f"{offers.KINDS[kind].lower()} drafted at ${rowd['price']:,.0f}")
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{offers.KINDS[kind].lower()} {'received' if direction == 'in' else 'drafted'} on {rec['parcel.county']} {apn} at ${rowd['price']:,.0f}")
+    return {"id": oid, "status": status, "kind": kind, "direction": direction, "price": rowd["price"], "per_acre": round(rowd["price"] / acres) if acres else None, "letter": text, "contingencies": cons}
+
+
+@app.patch("/api/offers/{oid}")
+async def offer_patch(request: Request, oid: int):
+    """Move an offer along — draft → sent → countered | accepted | rejected |
+    expired — and edit a draft's terms. A sent letter sets its deadlines and
+    moves the site to LOI; an accepted one moves it to diligence."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    o = _offer(oid, u)
+    site_id = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], o["county"], o["apn"]))
+    sets, args = [], []
+    if o["status"] == "draft":
+        for k in ("price", "acres", "earnest", "option_fee"):
+            if k in d:
+                v = _fnum(d[k])
+                if v is None or (k in ("price", "acres") and v <= 0):
+                    raise HTTPException(400, f"{k} is a number" + (" above zero" if k in ("price", "acres") else ""))
+                sets.append(f"{k}=?"); args.append(v)
+        for k in ("feasibility_days", "closing_days", "expires_days"):
+            if k in d:
+                v = _fnum(d[k])
+                if v is None or v < 0 or v > 3650:
+                    raise HTTPException(400, f"{k} is a number of days")
+                sets.append(f"{k}=?"); args.append(int(v))
+        if "letter" in d:
+            sets.append("letter=?"); args.append(_cut(d["letter"], 20000))
+        if "contingencies" in d:
+            sets.append("contingencies_json=?"); args.append(json.dumps(_contingencies(d, o["contingencies"])))
+    elif any(k in d for k in ("price", "acres", "earnest", "option_fee", "letter", "contingencies")):
+        raise HTTPException(400, f"a {o['status']} offer's terms are on the table; draft a new one")
+    if "note" in d:
+        sets.append("note=?"); args.append(_cut(d["note"], 600))
+    if "contact_id" in d:
+        cid = None
+        if d["contact_id"] is not None:
+            if not q1("select id from contacts where id=? and workspace_id=?", (int(d["contact_id"]), u["workspace_id"])):
+                raise HTTPException(400, "contact_id names no contact in this workspace")
+            cid = int(d["contact_id"])
+        sets.append("contact_id=?"); args.append(cid)
+    status = d.get("status")
+    if status:
+        if status not in offers.STATES or status not in offers.TRANSITIONS.get(o["status"], ()):
+            raise HTTPException(400, f"a {o['status']} offer cannot become {status}")
+        sets.append("status=?"); args.append(status)
+        if status == "sent":
+            sets += ["sent_at=?", "expires_at=?"]; args += [now(), now() + (o.get("expires_days") or offers.EXPIRES_DAYS) * 1.4 * 86400]
+        if status in ("accepted", "rejected", "expired", "countered"):
+            sets.append("responded_at=?"); args.append(now())
+    if not sets:
+        raise HTTPException(400, "nothing to change")
+    sets.append("updated=?"); args += [now(), oid]
+    x(f"update offers set {', '.join(sets)} where id=?", tuple(args))
+    if status:
+        label = str(offers.KINDS.get(o["kind"], o["kind"])).lower()
+        _site_event(site_id, u, "offer", f"{label} at ${o['price']:,.0f}: {o['status']} → {status}")
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{label} on {o['county']} {o['apn']}: {o['status']} → {status}")
+        if status == "sent" and o["direction"] == "out":
+            for t in offers.tasks_for(o["kind"], o, now()):
+                x("insert into tasks (workspace_id, site_id, county, apn, offer_id, kind, title, due_at, created_by, created) values (?,?,?,?,?,?,?,?,?,?)",
+                  (u["workspace_id"], site_id["id"] if site_id else None, o["county"], o["apn"], oid, t["kind"], t["title"], t["due_at"], u["id"], now()))
+            _move_stage(site_id, u, "loi", f"{label} sent at ${o['price']:,.0f}")
+        if status == "accepted":
+            x("update tasks set done_at=? where offer_id=? and kind='respond' and done_at is null", (now(), oid))
+            root = o; seen = 0
+            while root.get("parent_id") and seen < 20:                      # the letter the rounds answer: an LOI wants a contract next, an offer its earnest
+                nxt = q1("select id, kind, parent_id from offers where id=?", (root["parent_id"],)); seen += 1
+                if not nxt:
+                    break
+                root = nxt
+            title, kind_, days = (("Earnest money to the title company", "earnest", 3) if root.get("kind") == "offer" else ("Purchase and sale agreement to the seller", "send", 10))
+            if not q1("select id from tasks where offer_id=? and kind=? and done_at is null", (oid, kind_)):
+                x("insert into tasks (workspace_id, site_id, county, apn, offer_id, kind, title, due_at, created_by, created) values (?,?,?,?,?,?,?,?,?,?)",
+                  (u["workspace_id"], site_id["id"] if site_id else None, o["county"], o["apn"], oid, kind_, title, now() + days * 86400, u["id"], now()))
+            _move_stage(site_id, u, "diligence", f"accepted at ${o['price']:,.0f}")
+        if status in ("rejected", "expired", "withdrawn"):
+            x("update tasks set done_at=? where offer_id=? and done_at is null", (now(), oid))
+    out = _offer(oid, u); out["has_letter"] = bool(out.pop("letter", None))
+    out["per_acre"] = round(out["price"] / out["acres"]) if out.get("acres") else None
+    return out
+
+
+@app.get("/api/offers/{oid}/letter")
+def offer_letter(request: Request, oid: int):
+    u = current(request); require(u, "admin", "analyst", "viewer")
+    o = _offer(oid, u)
+    return PlainTextResponse(o.get("letter") or "", headers={"Content-Disposition": f'attachment; filename="{o["kind"]}-{oid}-{o["county"]}-{o["apn"]}.txt"'})
+
+
+@app.post("/api/site/{county}/{apn}/comms")
+async def comm_create(request: Request, county: str, apn: str):
+    """A call, an email, a letter, a meeting — logged with its summary; the
+    first outbound contact moves the site to 'contacted'."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec, site_id = _acq_site(u, county, apn)
+    kind = str(d.get("kind") or "note")
+    if kind not in offers.COMM_KINDS:
+        raise HTTPException(400, f"kind must be one of {', '.join(offers.COMM_KINDS)}")
+    direction = d.get("direction")
+    if direction not in (None, "", "in", "out"):
+        raise HTTPException(400, "direction is in, out or empty")
+    summary = _cut(d.get("summary"), 300)
+    if not summary:
+        raise HTTPException(400, "say what was said, in a line")
+    for key, table in (("contact_id", "contacts"), ("offer_id", "offers")):
+        if d.get(key) is not None and not q1(f"select id from {table} where id=? and workspace_id=?", (int(d[key]), u["workspace_id"])):
+            raise HTTPException(400, f"{key} names nothing in this workspace")
+    at = _when(d.get("at")) or now()
+    cid = x("insert into comms (workspace_id, site_id, county, apn, contact_id, offer_id, kind, direction, at, summary, body, created_by, created) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, d.get("contact_id"), d.get("offer_id"), kind, direction or None, at, summary, _cut(d.get("body"), 5000), u["id"], now()))
+    _site_event(site_id, u, "contact", f"{kind}{' out' if direction == 'out' else ' in' if direction == 'in' else ''}: {summary}")
+    if direction == "out" and kind in ("call", "email", "letter", "meeting", "text"):
+        _move_stage(site_id, u, "contacted", f"{kind} to the other side")
+    return {"id": cid, "at": at}
+
+
+@app.delete("/api/comms/{cid}")
+def comm_delete(request: Request, cid: int):
+    u = current(request); require(u, "admin", "analyst")
+    if not q1("select id from comms where id=? and workspace_id=?", (cid, u["workspace_id"])):
+        raise HTTPException(404, "no such entry")
+    x("delete from comms where id=?", (cid,))
+    return {"ok": True}
+
+
+@app.post("/api/site/{county}/{apn}/tasks")
+async def task_create(request: Request, county: str, apn: str):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec, site_id = _acq_site(u, county, apn)
+    title = _cut(d.get("title"), 200)
+    if not title:
+        raise HTTPException(400, "a task needs a title")
+    kind = str(d.get("kind") or "custom")
+    if kind not in offers.TASK_KINDS:
+        raise HTTPException(400, f"kind must be one of {', '.join(offers.TASK_KINDS)}")
+    assignee = None
+    if d.get("assigned_to") is not None:
+        if not q1("select id from users where id=? and workspace_id=?", (int(d["assigned_to"]), u["workspace_id"])):
+            raise HTTPException(400, "assigned_to names no one in this workspace")
+        assignee = int(d["assigned_to"])
+    if d.get("offer_id") is not None and not q1("select id from offers where id=? and workspace_id=?", (int(d["offer_id"]), u["workspace_id"])):
+        raise HTTPException(400, "offer_id names no offer in this workspace")
+    tid = x("insert into tasks (workspace_id, site_id, county, apn, offer_id, kind, title, due_at, assigned_to, created_by, created) values (?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, d.get("offer_id"), kind, title, _when(d.get("due_at")), assignee, u["id"], now()))
+    return {"id": tid}
+
+
+@app.patch("/api/tasks/{tid}")
+async def task_patch(request: Request, tid: int):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    t = q1("select * from tasks where id=? and workspace_id=?", (tid, u["workspace_id"]))
+    if not t:
+        raise HTTPException(404, "no such task")
+    sets, args = [], []
+    if "done" in d:
+        sets.append("done_at=?"); args.append(now() if d["done"] else None)
+    if "title" in d:
+        v = _cut(d["title"], 200)
+        if not v:
+            raise HTTPException(400, "a task needs a title")
+        sets.append("title=?"); args.append(v)
+    if "due_at" in d:
+        sets += ["due_at=?", "alerted=0"]; args.append(_when(d["due_at"]))
+    if "assigned_to" in d:
+        a = None
+        if d["assigned_to"] is not None:
+            if not q1("select id from users where id=? and workspace_id=?", (int(d["assigned_to"]), u["workspace_id"])):
+                raise HTTPException(400, "assigned_to names no one in this workspace")
+            a = int(d["assigned_to"])
+        sets.append("assigned_to=?"); args.append(a)
+    if not sets:
+        raise HTTPException(400, "nothing to change")
+    args.append(tid)
+    x(f"update tasks set {', '.join(sets)} where id=?", tuple(args))
+    return q1("select * from tasks where id=?", (tid,))
+
+
+@app.delete("/api/tasks/{tid}")
+def task_delete(request: Request, tid: int):
+    u = current(request); require(u, "admin", "analyst")
+    if not q1("select id from tasks where id=? and workspace_id=?", (tid, u["workspace_id"])):
+        raise HTTPException(404, "no such task")
+    x("delete from tasks where id=?", (tid,))
+    return {"ok": True}
+
+
+@app.get("/api/tasks")
+def tasks_list(request: Request, scope: str = "open"):
+    """The workspace's deadlines across every site: open (default), overdue, week, done."""
+    u = current(request); require(u, "admin", "analyst", "viewer")
+    if scope not in ("open", "overdue", "week", "done"):
+        raise HTTPException(400, "scope is open, overdue, week or done")
+    where = {"open": "t.done_at is null", "overdue": "t.done_at is null and t.due_at < ?", "week": "t.done_at is null and t.due_at <= ?", "done": "t.done_at is not null"}[scope]
+    args: tuple = (u["workspace_id"],) + ((now(),) if scope == "overdue" else (now() + 7 * 86400,) if scope == "week" else ())
+    rows = q(f"select t.*, u.name as assignee, p.name as project, s.project_id, s.stage from tasks t left join users u on u.id=t.assigned_to left join sites s on s.id=t.site_id left join projects p on p.id=s.project_id "
+             f"where t.workspace_id=? and {where} order by t.due_at is null, t.due_at limit 200", args)
+    for r in rows:
+        r["overdue"] = bool(r.get("due_at") and not r.get("done_at") and r["due_at"] < now())
+    return {"tasks": rows, "scope": scope}
 
 
 # ------------------------------------------------------------- assembly --
@@ -1550,6 +1972,10 @@ def project_get(request: Request, pid: int):
                      (u["workspace_id"], pid))
     p["activity"] = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id where e.site_id in (select id from sites where project_id=?) "
                       "order by e.at desc limit 60", (pid,))
+    p["tasks"] = q("select t.id, t.county, t.apn, t.kind, t.title, t.due_at, t.offer_id, u.name as assignee from tasks t left join users u on u.id=t.assigned_to "
+                   "where t.done_at is null and t.site_id in (select id from sites where project_id=?) order by t.due_at is null, t.due_at limit 40", (pid,))
+    for t_ in p["tasks"]:
+        t_["overdue"] = bool(t_.get("due_at") and t_["due_at"] < now())
     return p
 
 

@@ -2,7 +2,11 @@
 """
 db — the portal's own store: workspaces, users and roles, sessions,
 projects and their pipeline, sites, notes and activity, saved searches,
-alerts, reports and API keys. SQLite at cad_local/portal.sqlite (gitignored,
+alerts, reports, API keys — and the acquisition CRM: the contacts on the
+other side of a deal, the offers and counters, the communications and the
+tasks with their deadlines (offers.py). Contacts are the one place an
+owner's name or address is written, and they are read by the acquisition
+routes alone: never by the engine, the index, the memo or an export. SQLite at cad_local/portal.sqlite (gitignored,
 beside the licensed data; nothing here is the roll, but a customer's
 pipeline is theirs).
 
@@ -61,6 +65,20 @@ create index if not exists idx_documents_site on documents (workspace_id, county
 create table if not exists market_facts (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
     kind text not null, price real not null, per_acre real, date text, acres real, distance_mi real, source text not null, licence text, created_by integer, created real);
 create index if not exists idx_market_site on market_facts (workspace_id, county, apn);
+create table if not exists contacts (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    role text not null, name text not null, org text, email text, phone text, address text, notes text, created_by integer, created real, updated real);
+create index if not exists idx_contacts_site on contacts (workspace_id, county, apn);
+create table if not exists offers (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    kind text not null, direction text not null, price real not null, acres real, earnest real, option_fee real, feasibility_days integer, closing_days integer,
+    expires_days integer, contingencies_json text, letter text, note text, status text not null default 'draft', parent_id integer, contact_id integer,
+    sent_at real, expires_at real, responded_at real, created_by integer, created real, updated real);
+create index if not exists idx_offers_site on offers (workspace_id, county, apn);
+create table if not exists comms (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    contact_id integer, offer_id integer, kind text not null, direction text, at real, summary text not null, body text, created_by integer, created real);
+create index if not exists idx_comms_site on comms (workspace_id, county, apn);
+create table if not exists tasks (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    offer_id integer, kind text, title text not null, due_at real, done_at real, assigned_to integer, alerted integer default 0, created_by integer, created real);
+create index if not exists idx_tasks_ws on tasks (workspace_id, done_at, due_at);
 create index if not exists idx_sites_ws on sites (workspace_id, project_id);
 create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);

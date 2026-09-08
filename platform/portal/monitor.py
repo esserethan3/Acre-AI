@@ -65,10 +65,22 @@ def rescore_sites() -> dict:
     return {"sites": n, "alerts": n_alerts}
 
 
+def due_tasks(within_days: float = 2.0) -> dict:
+    """An acquisition deadline within two days, or past, becomes an alert once."""
+    n = 0
+    for t in A.q("select t.*, s.project_id from tasks t left join sites s on s.id=t.site_id where t.done_at is null and t.alerted=0 and t.due_at is not null and t.due_at <= ?", (time.time() + within_days * 86400,)):
+        late = t["due_at"] < time.time()
+        A.x("insert into alerts (workspace_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
+            (t["workspace_id"], t["site_id"], time.time(), "deadline", f"{'Overdue' if late else 'Due'} {time.strftime('%Y-%m-%d', time.gmtime(t['due_at']))}: {t['title']} — {t['county']} {t['apn']}",
+             json.dumps({"task_id": t["id"], "county": t["county"], "apn": t["apn"], "due_at": t["due_at"], "overdue": late})))
+        A.x("update tasks set alerted=1 where id=?", (t["id"],)); n += 1
+    return {"alerts": n}
+
+
 def once() -> dict:
     t0 = time.time()
-    a = run_searches(); b = rescore_sites()
-    out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}}
+    a = run_searches(); b = rescore_sites(); c = due_tasks()
+    out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"]}
     A.x("insert into activity (workspace_id, at, text) values (?,?,?)", (0, time.time(), "monitor: " + json.dumps(out)))
     return out
 

@@ -10,3 +10,4 @@ openpyxl==3.1.5
 PyYAML==6.0.1
 scipy==1.17.1
 pyshp==3.1.6            # StratMap shapefile converter (platform/etl/stratmap_convert.py); pure Python, no GDAL
+pillow==12.3.0            # the aerial: the parcel-sized circle, the outline and the caption drawn on the NAIP window

@@ -238,7 +238,9 @@ The private web app a customer signs into, on the statewide index and the
 readiness engine. One process serves the single-page front end, the JSON API
 it calls, the report share links and the bearer-key API (search, a site's payload,
 readiness on a record the caller holds, the projects, a list into a pipeline, the
-pipeline and comparison memos and the re-score — 300 requests in five minutes per key):
+pipeline and comparison memos and the re-score — 300 requests in five minutes per key).
+Alerts can be pushed as well as read: an admin registers webhook endpoints under
+Settings and every alert is posted there as signed JSON (`platform/docs/webhooks.md`):
 
 ```bash
 pip install -r requirements-optional.txt        # duckdb, pyarrow, fastapi, uvicorn (osmium is optional)
@@ -287,7 +289,8 @@ Environment: `ACRE_PORTAL_DB` (default `cad_local/portal.sqlite`),
 first run; generated and printed otherwise), `ACRE_SEARCH_LIMIT` (how many
 matched parcels a search reads against the engine; 15,000),
 `ACRE_COOKIE_SECURE=1` (the session cookie is `Secure` even when the proxy
-does not send `X-Forwarded-Proto`), `ACRE_CHROME_SANDBOX=1` (keep Chromium's
+does not send `X-Forwarded-Proto`), `ACRE_HOOK_ALLOW_LOCAL=1` (a webhook
+endpoint on localhost, over plain http, is accepted — development only), `ACRE_CHROME_SANDBOX=1` (keep Chromium's
 sandbox for the memo PDF where the host allows user namespaces). Everything the
 portal stores lives under `cad_local/` and is gitignored with the roll.
 Owner names, mailing addresses, situs and legal descriptions are not in the

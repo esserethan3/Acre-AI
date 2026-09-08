@@ -55,6 +55,7 @@ import changes                                                            # noqa
 import offers                                                             # noqa: E402
 import research                                                           # noqa: E402
 import knowledge                                                          # noqa: E402
+import hooks                                                              # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -160,6 +161,26 @@ def x(sql: str, args: tuple = ()) -> int:
 
 def now() -> float:
     return time.time()
+
+
+hooks.bind(q, q1, x, lambda ws, text: db.log(_dbcon, ws, None, text))
+
+
+def alert(ws_id: int, kind: str, text: str, data: dict | None, site_id: int | None = None, saved_search_id: int | None = None) -> int:
+    """An alert row — and its delivery to the workspace's webhook endpoints (hooks.py),
+    which never fails the action that raised it."""
+    aid = x("insert into alerts (workspace_id, saved_search_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?,?)",
+            (ws_id, saved_search_id, site_id, now(), kind, text, json.dumps(data or {})))
+    payload: dict = {"alert_id": aid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "text": text, "data": data or {}, "site": None, "search": None}
+    if site_id:
+        payload["site"] = q1("select s.id, s.county, s.apn, s.project_id, p.name as project, s.stage, s.acres, s.readiness, s.verdict from sites s left join projects p on p.id=s.project_id where s.id=?", (site_id,))
+    if saved_search_id:
+        payload["search"] = q1("select id, name, project_id from saved_searches where id=?", (saved_search_id,))
+    try:
+        hooks.dispatch(ws_id, kind, payload)
+    except Exception as e:
+        print(f"webhooks: {kind}: {e}", file=sys.stderr)
+    return aid
 
 
 def _decode(rec: dict) -> dict:
@@ -1875,9 +1896,8 @@ async def document_add(request: Request, county: str, apn: str):
     db.log(_dbcon, u["workspace_id"], u["id"], f"added a {diligence.KINDS[kind].lower()} to the data room for {co} {apn}: {sm['line']}")
     moved = None
     if sm["blocking"] or sm["material"]:
-        x("insert into alerts (workspace_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
-          (u["workspace_id"], site_row["id"] if site_row else None, now(), "diligence", f"{diligence.KINDS[kind]} on {co} {apn}: {sm['line']} — " + "; ".join(f["label"] for f in fs if f["severity"] in ("blocking", "material"))[:300],
-           json.dumps({"county": co, "apn": apn, "document_id": did, "blocking": sm["blocking"], "material": sm["material"]})))
+        alert(u["workspace_id"], "diligence", f"{diligence.KINDS[kind]} on {co} {apn}: {sm['line']} — " + "; ".join(f["label"] for f in fs if f["severity"] in ("blocking", "material"))[:300],
+              {"county": co, "apn": apn, "document_id": did, "blocking": sm["blocking"], "material": sm["material"]}, site_id=site_row["id"] if site_row else None)
     if site_row:
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_row["id"], u["id"], now(), "document", f"{diligence.KINDS[kind]} added to the data room: {sm['line']}"))
         try:
@@ -2502,14 +2522,12 @@ def record_run(s: dict, f: dict, user_id: int | None) -> int:
         for k in keys:
             if k not in prev:
                 r = by_key[k]
-                x("insert into alerts (workspace_id, saved_search_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
-                  (s["workspace_id"], s["id"], now(), "new_tier1", f"New Tier 1 site for “{s['name']}”: {r['county']} {r['apn']}, {r['acres'] or 0:,.0f} ac, readiness {r['readiness']:.0f} ({r['verdict']})",
-                   json.dumps({"county": r["county"], "apn": r["apn"], "readiness": r["readiness"], "verdict": r["verdict"]})))
+                alert(s["workspace_id"], "new_tier1", f"New Tier 1 site for “{s['name']}”: {r['county']} {r['apn']}, {r['acres'] or 0:,.0f} ac, readiness {r['readiness']:.0f} ({r['verdict']})",
+                      {"county": r["county"], "apn": r["apn"], "acres": r.get("acres"), "readiness": r["readiness"], "verdict": r["verdict"]}, saved_search_id=s["id"])
                 n += 1
         for k in prev - set(keys):
             c, a = k.split("|", 1)
-            x("insert into alerts (workspace_id, saved_search_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
-              (s["workspace_id"], s["id"], now(), "left_tier1", f"{c} {a} left Tier 1 for “{s['name']}” (its readiness or the data under it changed)", json.dumps({"county": c, "apn": a})))
+            alert(s["workspace_id"], "left_tier1", f"{c} {a} left Tier 1 for “{s['name']}” (its readiness or the data under it changed)", {"county": c, "apn": a}, saved_search_id=s["id"])
             n += 1
     x("update saved_searches set last_run=?, last_counts_json=?, last_keys_json=? where id=?", (now(), json.dumps(counts), json.dumps(keys), s["id"]))
     return n
@@ -2638,13 +2656,12 @@ def rescore_live(project_id: int | None = None, workspace_id: int | None = None)
             continue
         text = (f"{s_['county']} {s_['apn']} in “{s_['project'] or 'saved sites'}”: readiness {old_r if old_r is None else round(old_r)} → {round(r['readiness']) if r['readiness'] is not None else '—'}, {old_v} → {r['verdict']}"
                 + (" — " + "; ".join(r["reasons"][:2]) if r["reasons"] else ""))
-        x("insert into alerts (workspace_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
-          (s_["workspace_id"], s_["id"], now(), "site_changed", text, json.dumps({"county": s_["county"], "apn": s_["apn"], "readiness": r["readiness"], "verdict": r["verdict"]})))
         x("insert into site_events (site_id, at, kind, text) values (?,?,?,?)", (s_["id"], now(), "rescored", text))
         snap = db.loads(s_.get("snapshot_json")) or {}
         snap.update({"readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"], "coverage": r["coverage"],
                      "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "as_of": time.strftime("%Y-%m-%d")})
         x("update sites set readiness=?, verdict=?, updated=?, snapshot_json=? where id=?", (r["readiness"], r["verdict"], now(), json.dumps(snap), s_["id"]))
+        alert(s_["workspace_id"], "site_changed", text, {"county": s_["county"], "apn": s_["apn"], "readiness": r["readiness"], "verdict": r["verdict"], "was": old_r, "was_verdict": old_v}, site_id=s_["id"])
         n_alerts += 1; moved_sites.append({"id": s_["id"], "county": s_["county"], "apn": s_["apn"], "from": old_r, "to": r["readiness"], "verdict": r["verdict"], "was": old_v})
     return {"sites": n, "alerts": n_alerts, "moved": moved_sites}
 
@@ -2868,6 +2885,7 @@ def data(request: Request):
     st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text}", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}", "GET /api/v1/projects",
                                   "POST /api/v1/projects/{id}/import {text | content_b64}", "POST /api/v1/projects/{id}/report", "POST /api/v1/projects/{id}/rescore", "POST /api/v1/reports/compare {sites}"],
                      "rate": f"{API_RATE[0]} requests in {API_RATE[1] // 60} minutes per key; 429 with Retry-After past that",
+                     "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope="]}
@@ -2974,6 +2992,101 @@ async def key_create(request: Request):
 def key_revoke(request: Request, kid: int):
     u = current(request); require(u, "admin")
     x("update api_keys set revoked=1 where id=? and workspace_id=?", (kid, u["workspace_id"]))
+    return {"ok": True}
+
+
+# ----------------------------------------------------------------- webhooks --
+
+def _hook(u: dict, hid: int) -> dict:
+    h = q1("select * from webhooks where id=? and workspace_id=?", (hid, u["workspace_id"]))
+    if not h:
+        raise HTTPException(404, "no such endpoint")
+    return h
+
+
+def _hook_out(h: dict) -> dict:
+    counts = q1("select sum(case when status='delivered' then 1 else 0 end) as delivered, sum(case when status='failed' then 1 else 0 end) as failed from webhook_deliveries where webhook_id=?", (h["id"],)) or {}
+    return {"id": h["id"], "url": h["url"], "kinds": db.loads(h.get("kinds_json")) or [], "active": bool(h["active"]), "failures": h.get("failures") or 0, "last_status": h.get("last_status"),
+            "last_at": h.get("last_at"), "created": h.get("created"), "delivered": counts.get("delivered") or 0, "failed": counts.get("failed") or 0}
+
+
+def _hook_kinds(d: dict) -> list:
+    kinds = d.get("kinds")
+    if kinds is None:
+        return []
+    if not isinstance(kinds, list) or any(k not in hooks.EVENTS for k in kinds):
+        raise HTTPException(400, f"kinds is a list from {list(hooks.EVENTS)}, or empty for every event")
+    return sorted(set(kinds))
+
+
+@app.get("/api/webhooks")
+def webhooks_list(request: Request):
+    """The workspace's endpoints, the events they can subscribe to and the delivery rules (admins)."""
+    u = current(request); require(u, "admin")
+    return {"webhooks": [_hook_out(h) for h in q("select * from webhooks where workspace_id=? order by id", (u["workspace_id"],))], "events": hooks.EVENTS,
+            "retry": list(hooks.RETRY), "pause_after": hooks.PAUSE_AFTER, "max": hooks.MAX_PER_WORKSPACE}
+
+
+@app.post("/api/webhooks")
+async def webhooks_add(request: Request):
+    """Register an endpoint: {url, kinds?}. The secret is returned once."""
+    u = current(request); require(u, "admin"); d = await body(request)
+    url = str(d.get("url") or "").strip()
+    why = hooks.check_url(url)
+    if why:
+        raise HTTPException(400, why)
+    if int((q1("select count(*) as n from webhooks where workspace_id=?", (u["workspace_id"],)) or {}).get("n") or 0) >= hooks.MAX_PER_WORKSPACE:
+        raise HTTPException(400, f"{hooks.MAX_PER_WORKSPACE} endpoints at most — remove one first")
+    kinds = _hook_kinds(d); secret = hooks.new_secret()
+    hid = x("insert into webhooks (workspace_id, url, secret, kinds_json, active, failures, created_by, created) values (?,?,?,?,1,0,?,?)", (u["workspace_id"], url, secret, json.dumps(kinds), u["id"], now()))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"webhook added: {hooks.host(url)}")
+    return {"id": hid, "secret": secret, "kinds": kinds, "note": "shown once — store it now; every delivery is signed with it"}
+
+
+@app.patch("/api/webhooks/{hid}")
+async def webhooks_patch(request: Request, hid: int):
+    """{active?, kinds?, url?}; resuming a paused endpoint clears its failure count."""
+    u = current(request); require(u, "admin"); d = await body(request); h = _hook(u, hid)
+    if "url" in d:
+        url = str(d.get("url") or "").strip(); why = hooks.check_url(url)
+        if why:
+            raise HTTPException(400, why)
+        x("update webhooks set url=? where id=?", (url, hid))
+    if "kinds" in d:
+        x("update webhooks set kinds_json=? where id=?", (json.dumps(_hook_kinds(d)), hid))
+    if "active" in d:
+        on = 1 if d["active"] else 0
+        x("update webhooks set active=?, failures=case when ? then 0 else failures end where id=?", (on, on, hid))
+        db.log(_dbcon, u["workspace_id"], u["id"], f"webhook {'resumed' if on else 'paused'}: {hooks.host(h['url'])}")
+    return {"webhook": _hook_out(_hook(u, hid))}
+
+
+@app.post("/api/webhooks/{hid}/rotate")
+def webhooks_rotate(request: Request, hid: int):
+    u = current(request); require(u, "admin"); h = _hook(u, hid); secret = hooks.new_secret()
+    x("update webhooks set secret=? where id=?", (secret, hid))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"webhook secret rotated: {hooks.host(h['url'])}")
+    return {"id": hid, "secret": secret, "note": "shown once — the old secret signs nothing from now on"}
+
+
+@app.post("/api/webhooks/{hid}/test")
+def webhooks_test(request: Request, hid: int):
+    """One synchronous ping; the answer says what the endpoint did with it."""
+    u = current(request); require(u, "admin"); h = _hook(u, hid)
+    return hooks.ping(h)
+
+
+@app.get("/api/webhooks/{hid}/deliveries")
+def webhooks_deliveries(request: Request, hid: int):
+    u = current(request); require(u, "admin"); _hook(u, hid)
+    return {"deliveries": q("select id, event, at, status, attempts, http, error, ms, delivered_at from webhook_deliveries where webhook_id=? order by id desc limit 50", (hid,))}
+
+
+@app.delete("/api/webhooks/{hid}")
+def webhooks_delete(request: Request, hid: int):
+    u = current(request); require(u, "admin"); h = _hook(u, hid)
+    x("delete from webhook_deliveries where webhook_id=?", (hid,)); x("delete from webhooks where id=?", (hid,))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"webhook removed: {hooks.host(h['url'])}")
     return {"ok": True}
 
 

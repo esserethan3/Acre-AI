@@ -53,6 +53,7 @@ import diligence                                                          # noqa
 import encumbrances                                                       # noqa: E402
 import changes                                                            # noqa: E402
 import offers                                                             # noqa: E402
+import research                                                           # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -371,6 +372,12 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     except Exception as e:
         out["power_economics"] = None; out["power_facts"] = [f"power economics not read: {e}"]
     out["acquisition"], out["acquisition_facts"] = _acq_summary(ws_id, county, apn) if ws_id else (None, [])
+    if ws_id:
+        plan = research.merge(research.unknowns(out), verifications, _research_rows(ws_id, county, apn), docs, rec)
+        out["research"] = research.progress(plan); out["research"]["questions"] = [{k: qn.get(k) for k in ("component", "question", "authority", "method", "status")} for qn in plan]
+        out["research_facts"] = research.facts(out["research"])
+    else:
+        out["research"], out["research_facts"] = None, []
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
@@ -751,10 +758,16 @@ async def request_create(request: Request, county: str, apn: str):
     sugg = next((p for p in verify.plan(site) if p["kind"] == kind), None)
     authority = str(d.get("authority") or (sugg or {}).get("authority") or "")
     question = str(d.get("question") or (sugg or {}).get("question") or verify.KINDS[kind]["label"])
-    text = str(d.get("body") or verify.letter(kind, site, authority or "the authority", question, sender=u["workspace"].get("name") or ""))
+    return _draft_request(u, rec, site, kind, authority, question, d.get("recipient"), d.get("body"))
+
+
+def _draft_request(u: dict, rec: dict, site: dict, kind: str, authority: str, question: str, recipient=None, body_text=None) -> dict:
+    """A request drafted with its letter — by hand from the Verification card or by the research agent."""
+    apn = str(site.get("apn") or rec.get("parcel.apn") or "")
+    text = str(body_text or verify.letter(kind, site, authority or "the authority", question, sender=u["workspace"].get("name") or ""))
     site_id = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], rec["parcel.county"], apn))
     rid = x("insert into requests (workspace_id, site_id, county, apn, kind, question, authority, recipient, body, status, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, kind, question, authority, d.get("recipient"), text, "draft", u["id"], now(), now()))
+            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, kind, question, authority, recipient, text, "draft", u["id"], now(), now()))
     db.log(_dbcon, u["workspace_id"], u["id"], f"drafted a {verify.KINDS[kind]['label'].lower()} for {rec['parcel.county']} {apn}")
     return {"id": rid, "status": "draft", "body": text, "authority": authority, "question": question}
 
@@ -847,6 +860,111 @@ def request_file_get(request: Request, rid: int, fid: int):
         raise HTTPException(404, "no such file")
     with open(f["path"], "rb") as fh:
         return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(f["name"])}"'})
+
+
+# ------------------------------------------------------------- research --
+# The research agent (research.py): every open question on the site, who
+# answers it and how; "Investigate site" drafts the letters the verification
+# workflow writes and sets a task for each lookup, order and call. A letter's
+# state is the request's; the rest is recorded here with its source.
+
+def _research_rows(ws_id: int, county: str, apn: str) -> list:
+    return q("select * from research where workspace_id=? and lower(county)=lower(?) and apn=? order by created", (ws_id, county, apn))
+
+
+def _plan(u: dict, county: str, apn: str, use: str | None = None) -> tuple[dict, dict, list]:
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    site = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    plan = research.merge(research.unknowns(site), _request_rows(u["workspace_id"], rec["parcel.county"], apn), _research_rows(u["workspace_id"], rec["parcel.county"], apn),
+                          _doc_rows(u["workspace_id"], rec["parcel.county"], apn))
+    return rec, site, plan
+
+
+@app.get("/api/site/{county}/{apn}/research")
+def research_get(request: Request, county: str, apn: str, use: str | None = None):
+    u = current(request)
+    _, _, plan = _plan(u, county, apn, use)
+    return {"plan": plan, "progress": research.progress(plan), "states": research.STATES, "methods": research.METHODS, "transitions": research.TRANSITIONS}
+
+
+@app.post("/api/site/{county}/{apn}/investigate")
+async def investigate(request: Request, county: str, apn: str):
+    """Turn every unknown into work: a letter drafted for each kind the
+    verification workflow writes and not yet on file, a task and a plan row
+    for every lookup, order and call — idempotent, so a second run adds nothing."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec, site, plan = _plan(u, county, apn, d.get("use"))
+    site_id = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], rec["parcel.county"], apn))
+    sugg = {p["kind"]: p for p in verify.plan(site)}
+    drafted: list = []; tasks_set = 0; rows_set = 0; already = 0
+    due = now() + research.DUE_DAYS * 86400
+    for qn in plan:
+        kind = qn.get("request_kind")
+        if kind and kind in verify.KINDS:
+            if qn.get("request_id") or kind in drafted:
+                already += 1; continue
+            sg = sugg.get(kind) or {}
+            _draft_request(u, rec, site, kind, str(sg.get("authority") or qn["authority"]), str(sg.get("question") or qn["question"]))
+            drafted.append(kind); continue
+        if qn.get("research_id"):
+            already += 1; continue
+        task_id = None
+        if qn["method"] != "measure":
+            task_id = x("insert into tasks (workspace_id, site_id, county, apn, kind, title, due_at, created_by, created) values (?,?,?,?,?,?,?,?,?)",
+                        (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, "custom", f"Research: {qn['question'][:150]}", due, u["id"], now()))
+            tasks_set += 1
+        x("insert or ignore into research (workspace_id, site_id, county, apn, key, component, question, authority, method, request_kind, status, task_id, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+          (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, qn["key"], qn["component"], qn["question"], qn["authority"], qn["method"], None, "unknown", task_id, u["id"], now(), now()))
+        rows_set += 1
+    if drafted or rows_set:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"investigated {rec['parcel.county']} {apn}: {len(plan)} questions, {len(drafted)} letter(s) drafted, {tasks_set} task(s) set")
+        if site_id:
+            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id["id"], u["id"], now(), "research", f"investigated: {len(plan)} questions, {len(drafted)} letters drafted, {tasks_set} tasks set"))
+    _, _, plan = _plan(u, county, apn, d.get("use"))
+    return {"questions": len(plan), "letters_drafted": drafted, "tasks_set": tasks_set, "rows_set": rows_set, "already": already, "progress": research.progress(plan)}
+
+
+@app.patch("/api/research/{rid}")
+async def research_patch(request: Request, rid: int):
+    """Move a lookup, an order or a call along: unknown → requested → received → verified, with the answer and its source."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    row = q1("select * from research where id=? and workspace_id=?", (rid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such question")
+    status = d.get("status")
+    answer = _cut(d.get("answer"), 4000) if "answer" in d else None
+    source = _cut(d.get("source"), 300) if "source" in d else None
+    why = research.validate(row, status, answer, source)
+    if why:
+        raise HTTPException(400, why)
+    sets, args = [], []
+    if "answer" in d:
+        sets.append("answer=?"); args.append(answer)
+    if "source" in d:
+        sets.append("source=?"); args.append(source)
+    if "authority" in d:
+        sets.append("authority=?"); args.append(_cut(d["authority"], 200))
+    if status:
+        sets.append("status=?"); args.append(status)
+        if status == "received":
+            sets.append("answered_at=?"); args.append(now())
+        if status == "verified":
+            sets.append("verified_at=?"); args.append(now())
+            if row.get("task_id"):
+                x("update tasks set done_at=? where id=? and done_at is null", (now(), row["task_id"]))
+        if status in ("unknown", "requested") and row.get("task_id"):
+            x("update tasks set done_at=null where id=?", (row["task_id"],))
+    if not sets:
+        raise HTTPException(400, "nothing to change")
+    sets.append("updated=?"); args += [now(), rid]
+    x(f"update research set {', '.join(sets)} where id=?", tuple(args))
+    if status:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"research on {row['county']} {row['apn']}: {row['question'][:60]} — {row['status']} → {status}")
+        if row.get("site_id"):
+            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (row["site_id"], u["id"], now(), "research", f"{row['question'][:80]}: {status}"))
+    return q1("select * from research where id=?", (rid,))
 
 
 # ---------------------------------------------------------- acquisition --

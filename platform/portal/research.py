@@ -1,0 +1,235 @@
+"""
+research — the ACRE Research Agent: "Investigate site" turns every open
+question on a parcel into a research plan, each question with the
+authority that can answer it and the way to ask, and moves each one
+UNKNOWN → REQUESTED → RECEIVED → VERIFIED.
+
+Every read the platform makes ends with what it could not answer: the
+readiness engine's *requires confirmation* lines on each component, the
+industrial card's unmeasured inputs, the geometry layers that did not
+answer, the incentive programmes marked uncertain, the county gates not
+yet verified, the encumbrance layer's map-versus-commitment questions and
+the standard deliverables a buyer orders. This module reads them all off
+the site payload, classes each one — a letter to an authority (the
+verification workflow writes it), a record to look up, a report to order
+from a consultant, a call to make, a pass to run — names who answers and
+where, and keeps the plan's state in the workspace: a letter's state is
+the request's; a lookup's or an order's is recorded here with its answer
+and its source, verified only when the source is named.
+
+Nothing here reads a name: the questions are the engine's own words, the
+authorities are the ones the designations pass stamped, and the plan is
+the workspace's — the memo carries the questions and their status.
+"""
+from __future__ import annotations
+import hashlib, re, time
+
+STATES = ("unknown", "requested", "received", "verified")
+TRANSITIONS = {"unknown": ("requested", "received"), "requested": ("received", "unknown"), "received": ("verified", "requested"), "verified": ("received",)}
+METHODS = {"ask": "Ask in writing", "lookup": "Look it up", "order": "Order the work", "call": "Make the call", "measure": "Run the pass", "read": "Read the record"}
+METHOD_RANK = {"ask": 0, "order": 1, "call": 1, "read": 2, "lookup": 2, "measure": 3}
+COMPONENT_RANK = {"power": 1, "water": 2, "development": 3, "title": 3, "transportation": 4, "commercial": 5, "land": 6, "incentives": 5, "gates": 3, "geometry": 3, "diligence": 3}
+REQUEST_STATES = {"draft": "unknown", "requested": "requested", "received": "received", "verified": "verified"}
+DOC_FOR = {"title": ("title", "survey"), "phase1": ("phase1",), "geotech": ("geotech",), "wetland": ("survey",)}
+DUE_DAYS = 14
+
+# The classifier: the first rule whose pattern matches the question wins.
+# (pattern, method, request kind or None, authority key or literal, how)
+RULES = [
+    (r"large-load interconnection|queue position", "ask", "power", "@utility", "the TSP names the batch and the queue position; ERCOT's large-load status is posted monthly"),
+    (r"hosting capacity|spare bay|transmission service provider|interconnection agreement|adds a bay|\bTSP\b", "ask", "power", "@utility", "the utility capacity request on the Verification card"),
+    (r"regional transmission plan|planned upgrades|grid congestion", "lookup", None, "ERCOT (the Regional Transmission Plan and the TPIT report)", "search ERCOT's Regional Transmission Plan and the Transmission Project Information Tracking report by the line's and the substation's names"),
+    (r"will-serve", "ask", "water_ccn", "@water_ccn", "the will-serve request on the Verification card"),
+    (r"sewer|wastewater", "ask", "sewer", "@sewer_ccn", "the sewer will-serve request on the Verification card"),
+    (r"operating permit|production permit|spacing|tract-size|permittable|moratorium|halt on new production|export", "ask", "water", "@gcd", "the groundwater-district inquiry on the Verification card"),
+    (r"surface-water right|water rights database|river authority", "lookup", None, "TCEQ's Water Rights Database and the river authority", "search TCEQ's water rights database by the basin and ask the river authority about raw water for sale or lease"),
+    (r"hydrogeologist|test well|yield estimate", "order", None, "a hydrogeologist", "engage a hydrogeologist for a yield estimate on the aquifer and a test well during feasibility"),
+    (r"state water plan|regional shortage", "lookup", None, "the Texas Water Development Board (the State Water Plan)", "read the county's projected shortage and strategies in the current State Water Plan"),
+    (r"owner's intent|a price\b|a call\b", "call", None, "the owner of record (through the CRM)", "log the call on the Acquisition card; an offer follows from the evidence there"),
+    (r"title commitment|schedule b|title company|easements?\b.*survey|survey.*easement|mineral|liens?\b.*title", "ask", "title", "a title company", "the title commitment and survey request on the Verification card"),
+    (r"phase i|environmental site assessment|\bESA\b", "order", None, "an environmental consultant", "order a Phase I ESA (ASTM E1527-21); a Phase II on a recognised condition"),
+    (r"geotechnical|borings", "order", None, "a geotechnical engineer", "order borings on the building pads"),
+    (r"wetland delineation|delineation", "order", None, "a wetland consultant (and the Corps for a jurisdictional determination)", "order a delineation; a jurisdictional determination from the Corps where the map shows waters"),
+    (r"txdot|district engineer|access permit|driveway|turn lane", "ask", "access", "TxDOT district office", "the access and driveway request on the Verification card"),
+    (r"zoning|specific use permit|rezoning|platting|plat\b|development agreement|annexation", "ask", "zoning", "@city", "the zoning and entitlement request on the Verification card"),
+    (r"comparable transactions|licensed feed|closed comps?", "lookup", None, "a licensed listing or comps feed", "import the feed on the Data page or add a comp on the Price card"),
+    (r"mortgage|lien position|county clerk", "lookup", None, "the county clerk's real property records", "search the clerk's records by the account's legal description for deeds of trust and liens"),
+    (r"parcel outline|shape efficiency|contiguous ownership|neighbours", "read", None, "the appraisal district's parcel layer", "open the site page's outline and the assembly engine around it"),
+    (r"has not run|layer .* not run|not measured|no .* layer read|not stamped", "measure", None, "the intake chain", "run the named pass on this county and rebuild the index"),
+    (r"aerial|structures|what the mapped|roof, paving|improvement value|a visit", "read", None, "the aerial, the roll's improvement value, a site visit", "read the aerial and the change panels; a site visit settles it"),
+    (r"commitment's schedule b|map and the commitment disagree|locate it on the survey|add the commitment", "ask", "title", "the title company and the surveyor", "add the commitment to the data room; the encumbrance layer reads it against the map"),
+    (r"ocr|text layer", "measure", None, "the data room", "OCR the scan and upload it again"),
+    (r"city's map|city's zoning", "ask", "zoning", "@city", "the zoning request on the Verification card"),
+    (r"floodplain administrator|elevation certificate|\bLOMR\b|\bCLOMR\b", "ask", None, "the county's floodplain administrator", "ask the floodplain administrator for the effective map, any LOMR and the permit rule"),
+    (r"critical habitat|section 7|\bUSFWS\b|endangered", "lookup", None, "the U.S. Fish and Wildlife Service (IPaC)", "run IPaC on the tract for the species list and the consultation need"),
+    (r"railroad commission|pipeline operator|\bRRC\b", "lookup", None, "the Railroad Commission's pipeline layer and the operator", "read the operator from the RRC layer and ask for the easement's recorded width"),
+    (r"air permit|nonattainment|\bTCEQ\b", "lookup", None, "TCEQ (air permits)", "read the standard permit's terms for the generators; NSR applies in a nonattainment county"),
+]
+
+
+def _n(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _named(v) -> bool:
+    return bool(v) and str(v).strip().upper() not in ("NONE", "NULL", "")
+
+
+def _key(component: str, text: str) -> str:
+    return f"{component}:{hashlib.sha1(re.sub(r'[^a-z0-9]+', ' ', text.lower()).strip().encode()).hexdigest()[:10]}"
+
+
+def _authority(spec: str, o: dict) -> str:
+    """A rule's authority: a literal, or a key on the overview with a fallback."""
+    if not spec.startswith("@"):
+        return spec
+    k = spec[1:]
+    if k == "utility":
+        return str(o.get("electric_utility") or "the transmission service provider")
+    if k == "water_ccn":
+        return str(o.get("water_ccn")) if _named(o.get("water_ccn")) else "the water CCN holder or the district"
+    if k == "sewer_ccn":
+        return str(o.get("sewer_ccn")) if _named(o.get("sewer_ccn")) else "the sewer CCN holder or TCEQ (a TPDES permit)"
+    if k == "gcd":
+        return str(o.get("gcd")) if _named(o.get("gcd")) else "the county (no groundwater district) and a hydrogeologist"
+    if k == "city":
+        if _named(o.get("in_city")):
+            return f"City of {str(o['in_city']).title()}"
+        if _named(o.get("etj_of")):
+            return f"City of {str(o['etj_of']).title()} (ETJ) and the county"
+        return "the county (commissioners court)"
+    return spec
+
+
+def classify(text: str, o: dict, component: str) -> dict:
+    for pat, method, kind, auth, how in RULES:
+        if re.search(pat, text, re.I):
+            return {"method": method, "request_kind": kind, "authority": _authority(auth, o), "how": how}
+    if component == "power":
+        return {"method": "ask", "request_kind": "power", "authority": _authority("@utility", o), "how": "the utility capacity request on the Verification card"}
+    if component == "water":
+        return {"method": "ask", "request_kind": "water", "authority": _authority("@gcd", o), "how": "the groundwater-district inquiry on the Verification card"}
+    return {"method": "lookup", "request_kind": None, "authority": "the record's own source", "how": "read the source the line names"}
+
+
+def unknowns(site: dict) -> list[dict]:
+    """Every open question on the site, classed, with its authority and its way."""
+    o = site.get("overview") or {}
+    out: list[dict] = []; seen: set = set()
+
+    def add(component: str, text: str, **extra):
+        text = str(text).strip().rstrip(".")
+        if not text:
+            return
+        k = _key(component, text)
+        if k in seen:
+            return
+        seen.add(k)
+        c = classify(text, o, component)
+        c.update(extra)
+        out.append({"key": k, "component": component, "question": text, **c,
+                    "priority": COMPONENT_RANK.get(component, 5) * 10 + METHOD_RANK.get(c["method"], 2)})
+
+    for comp, sec in (site.get("sections") or {}).items():
+        for line in (sec or {}).get("confirm") or []:
+            add(comp, line)
+    card = site.get("card") or {}
+    for k in card.get("not_measured") or []:
+        add("development", f"{k}: not measured — the pass has not run here", method="measure", request_kind=None, authority="the intake chain", how="run the pass on this county and rebuild the index")
+    geo = site.get("geometry") or {}
+    for layer in (geo.get("unmeasured") or []) if isinstance(geo, dict) else []:
+        add("geometry", f"{layer}: the layer did not answer when the tract was measured", method="measure", request_kind=None, authority="the geometry measurement", how="open the site page again once the service answers; nothing is subtracted for it until then")
+    inc = site.get("incentives") or {}
+    for p in (inc.get("programs") or []) if isinstance(inc, dict) else []:
+        if p.get("status") == "uncertain":
+            add("incentives", f"whether {p.get('name')} reaches this program — {p.get('why') or 'the authority decides'}", method="ask", request_kind=None, authority=str(p.get("decides") or p.get("authority") or "the authority"), how=f"ask: {p.get('ask') or 'the authority named'}")
+    gates = site.get("gates") or {}
+    for g in (gates.get("load_bearing") or []):
+        if str(g.get("status") or "").lower() not in ("verified", "ok"):
+            add("gates", f"confirm the county's rule {g.get('path')} = {str(g.get('value'))[:40]} ({g.get('status') or 'unverified'})", method="lookup", request_kind=None, authority=f"{site.get('county')} County (the subdivision regulations and the commissioners court)", how="read the county's current order or ask the county's development office; the gate table cites the source on file")
+    for c in (site.get("encumbrance_facts") or []):
+        if "question for the title company" in c or "not located" in c or "disagree" in c:
+            add("title", c)
+    # the deliverables every buyer orders, so the plan is complete on a parcel with no other question
+    add("title", "a title commitment with Schedule B exceptions and a survey showing every easement, encroachment and access")
+    add("development", "a Phase I environmental site assessment")
+    add("development", "geotechnical borings for the building pads")
+    out.sort(key=lambda x: (x["priority"], x["component"], x["question"]))
+    return out
+
+
+def merge(questions: list[dict], requests: list[dict], rows: list[dict], docs: list[dict], rec: dict | None = None) -> list[dict]:
+    """The status of each question: a letter's from the verification request
+    of its kind, a document's from the data room, the rest from the plan's
+    own rows; a verified fact on the record settles its component."""
+    by_kind: dict[str, dict] = {}
+    for r in sorted(requests, key=lambda r: r.get("updated") or r.get("created") or 0):
+        if r.get("status") != "withdrawn":
+            by_kind[r["kind"]] = r
+    by_key = {r["key"]: r for r in rows}
+    doc_kinds = {d.get("kind") for d in docs or []}
+    rec = rec or {}
+    out = []
+    for q in questions:
+        q = dict(q)
+        row = by_key.get(q["key"])
+        q["research_id"] = row["id"] if row else None
+        q["status"] = "unknown"; q["basis"] = None
+        if row:
+            q.update({"status": row.get("status") or "unknown", "answer": row.get("answer"), "source": row.get("source"), "answered_at": row.get("answered_at"), "task_id": row.get("task_id"), "request_id": row.get("request_id")})
+        kind = q.get("request_kind")
+        if kind and kind in by_kind:
+            r = by_kind[kind]
+            q["request_id"] = r["id"]; q["request_status"] = r["status"]
+            q["status"] = REQUEST_STATES.get(r["status"], "unknown")
+            q["basis"] = f"{'letter drafted' if r['status'] == 'draft' else r['status']} — {r.get('authority') or ''}".strip(" —")
+            if r["status"] == "verified" and ": verified — " in str(r.get("summary") or ""):
+                q["answer"] = str(r["summary"]).split(": verified — ", 1)[1]
+        if kind == "power" and rec.get("confirmed.power"):
+            q["status"] = "verified"; q["basis"] = "utility confirmed on the record"
+        if kind in ("water", "water_ccn") and rec.get("confirmed.water"):
+            q["status"] = "verified"; q["basis"] = "district confirmed on the record"
+        for dk, words in DOC_FOR.items():
+            if dk in doc_kinds and any(w in q["question"].lower() for w in {"title": ("title commitment", "survey"), "phase1": ("phase i", "environmental site assessment"), "geotech": ("geotechnical", "borings"), "wetland": ("delineation",)}[dk]) and q["status"] in ("unknown", "requested"):
+                q["status"] = "received"; q["basis"] = f"in the data room ({dk})"
+        out.append(q)
+    return out
+
+
+def progress(plan: list[dict]) -> dict:
+    n = len(plan)
+    c = {s: sum(1 for q in plan if q["status"] == s) for s in STATES}
+    nxt = [q for q in plan if q["status"] == "unknown"][:3]
+    return {"n": n, **c, "pct": round(c["verified"] / n * 100) if n else 0, "open": n - c["verified"],
+            "next": [{"question": q["question"], "authority": q["authority"], "method": q["method"]} for q in nxt],
+            "by_component": {k: {"n": sum(1 for q in plan if q["component"] == k), "verified": sum(1 for q in plan if q["component"] == k and q["status"] == "verified")} for k in dict.fromkeys(q["component"] for q in plan)}}
+
+
+def facts(p: dict | None) -> list[str]:
+    if not p or not p.get("n"):
+        return []
+    out = [f"Research plan: {p['n']} question(s) — {p['verified']} verified, {p['received']} answered, {p['requested']} requested, {p['unknown']} still unknown ({p['pct']}% verified)."]
+    if p.get("next"):
+        out.append("Next to ask: " + "; ".join(f"{x['question'][:90]} ({x['authority']})" for x in p["next"]) + ".")
+    return out
+
+
+def summary(p: dict | None) -> str | None:
+    return None if not p or not p.get("n") else f"{p['verified']} of {p['n']} verified, {p['unknown']} unknown"
+
+
+def validate(row: dict, status: str | None, answer, source) -> str | None:
+    """Why a change to a plan row is refused, or None."""
+    if row.get("request_kind"):
+        return "a letter's state moves on the Verification card — draft, send, record and verify it there"
+    if status:
+        if status not in STATES or status not in TRANSITIONS.get(row.get("status") or "unknown", ()):
+            return f"a {row.get('status') or 'unknown'} question cannot become {status}"
+        if status == "received" and row.get("status") != "verified" and not (answer or row.get("answer")):
+            return "an answer received carries the answer's text"
+        if status == "verified" and not ((answer or row.get("answer")) and (source or row.get("source"))):
+            return "a verified answer names its source — the document, the office, the person and the date"
+    return None

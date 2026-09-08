@@ -513,14 +513,6 @@ def main() -> None:
     check(c.patch(f"/api/tasks/{tid}", json={"done": True}).json()["done_at"] and not any(k["id"] == tid for k in c.get("/api/tasks").json()["tasks"]) and cv2.patch(f"/api/tasks/{tid}", json={"done": False}).status_code == 403, "a done task leaves the open list; a viewer cannot tick it")
     check(c.delete(f"/api/contacts/{ctid}").json()["ok"] and c.get(A_ + "/acquisition").json()["contacts"] == [] and next(o for o in c.get(A_ + "/acquisition").json()["offers"] if o["id"] == oid)["contact_id"] is None, "a removed contact leaves the offers, unnamed")
     check('id="acqCard"' in _ajs and "loadAcquisition(s, t)" in _ajs and "Record their counter" in _ajs and "Offer on the table" in _ajs and "Deadlines" in _ajs, "the site page carries the acquisition card, the project page its deadlines and the comparison its rows")
-    check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
-    check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
-    md = c.get(rep["url"] + ".md").text
-    check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")
-    for fmt, sig in (("csv", b"county,apn"), ("geojson", b"FeatureCollection"), ("kml", b"<kml"), ("xlsx", b"PK")):
-        r = c.post("/api/export", json={"format": fmt, "project_id": pid})
-        check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
-    check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
     # the verification workflow: requests, letters, responses, verified facts
     import verify as V
     vr = c.get("/api/site/Bell/DEMO-1/requests").json()
@@ -593,6 +585,48 @@ def main() -> None:
           "a verified request can only go back to received, not be withdrawn outright")
     s3 = c.get("/api/site/Bell/DEMO-1").json()
     check("confirmed:" not in " | ".join(s3["sections"]["water"]["facts"]), "un-verifying the water answer takes the fact off the read")
+    # the research agent (item 19)
+    R_ = "/api/site/Bell/DEMO-1/research"
+    rs = c.get(R_).json()
+    check(rs["progress"]["n"] >= 8 and any(q["request_kind"] == "power" for q in rs["plan"]) and any(q["method"] == "order" for q in rs["plan"]) and all(q["status"] in rs["states"] for q in rs["plan"]) and all(q["authority"] for q in rs["plan"]),
+          f"the plan reads every open question with its method and its authority ({rs['progress']['n']} questions)")
+    before = c.get("/api/site/Bell/DEMO-1/requests").json()["requests"]
+    on_file = {r["kind"]: r["status"] for r in before if r["status"] != "withdrawn"}
+    pw = [q for q in rs["plan"] if q["request_kind"] == "power"]
+    check(pw and on_file.get("power") == "verified" and all(q["status"] == "verified" and q["request_id"] for q in pw), f"the utility's verified answer on file verifies every power question ({[(q['status'], q.get('basis')) for q in pw]}; on file {on_file})")
+    check(cv2.post("/api/site/Bell/DEMO-1/investigate", json={}).status_code == 403 and TestClient(A.app).get(R_).status_code == 401 and cv2.get(R_).status_code == 200, "a viewer reads the plan and cannot investigate; signed out nobody reads it")
+    inv = c.post("/api/site/Bell/DEMO-1/investigate", json={}).json()
+    after = c.get("/api/site/Bell/DEMO-1/requests").json()["requests"]
+    expected = [k for k in dict.fromkeys(q["request_kind"] for q in rs["plan"] if q["request_kind"]) if k not in on_file]
+    check(inv["questions"] == rs["progress"]["n"] and inv["rows_set"] >= 3 and inv["tasks_set"] >= 3 and len(after) == len(before) + len(inv["letters_drafted"]) and all(r["status"] == "draft" for r in after[len(before):]) and sorted(inv["letters_drafted"]) == sorted(expected),
+          f"investigating drafts a letter for each kind not on file ({inv['letters_drafted']} against {expected}), sets a task per lookup and order ({inv['tasks_set']}) and leaves the verified power alone")
+    inv2 = c.post("/api/site/Bell/DEMO-1/investigate", json={}).json()
+    check(inv2["rows_set"] == 0 and inv2["tasks_set"] == 0 and inv2["letters_drafted"] == [] and inv2["already"] == inv2["questions"], "a second investigation adds nothing")
+    rs = c.get(R_).json()
+    lk = next(q for q in rs["plan"] if q["method"] in ("lookup", "order", "call") and q.get("research_id") and q["status"] == "unknown")
+    rid = lk["research_id"]
+    check(any(q["request_kind"] and q.get("request_id") and str(q.get("basis") or "").startswith("letter drafted") for q in rs["plan"]) and any(k["title"].startswith("Research:") and not k["done_at"] for k in c.get("/api/tasks").json()["tasks"]),
+          "a drafted letter shows as drafted on its question, and the research tasks are on the workspace list")
+    check(c.patch(f"/api/research/{rid}", json={"status": "verified"}).status_code == 400 and c.patch(f"/api/research/{rid}", json={"status": "received"}).status_code == 400 and cv2.patch(f"/api/research/{rid}", json={"status": "requested"}).status_code == 403,
+          "a jump to verified is refused, an answer received needs its text, a viewer cannot move a question")
+    check(c.patch(f"/api/research/{rid}", json={"status": "received", "answer": "Two deeds of trust of record; no liens"}).json()["status"] == "received", "an answer is recorded")
+    r = c.patch(f"/api/research/{rid}", json={"status": "verified"})
+    r2 = c.patch(f"/api/research/{rid}", json={"status": "verified", "source": "the county clerk's real property records, searched 2026-09-08"}).json()
+    check(r.status_code == 400 and r2["status"] == "verified" and r2["verified_at"] and (not lk.get("task_id") or any(k["id"] == lk["task_id"] for k in c.get("/api/tasks?scope=done").json()["tasks"])), "verification needs the source, records it and closes the question's task")
+    s2 = c.get("/api/site/Bell/DEMO-1").json()
+    check(s2["research"]["n"] == rs["progress"]["n"] and s2["research"]["verified"] >= 1 and any(q["status"] == "verified" and q["method"] == lk["method"] for q in s2["research"]["questions"]) and s2["research_facts"][0].startswith("Research plan:"),
+          "the payload carries the plan's progress, the questions and the memo lines")
+    rep9 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html9 = c.get(rep9["url"]).text
+    check("Research plan —" in html9 and "Who answers" in html9 and "deeds of trust" not in html9, "the memo carries the plan's questions and statuses, not the answers' text")
+    check('id="researchCard"' in _ajs and "loadResearch(s, t)" in _ajs and "Investigate site" in _ajs and "'Research'," in _ajs, "the site page carries the research card and the comparison its row")
+    check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
+    check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
+    md = c.get(rep["url"] + ".md").text
+    check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")
+    for fmt, sig in (("csv", b"county,apn"), ("geojson", b"FeatureCollection"), ("kml", b"<kml"), ("xlsx", b"PK")):
+        r = c.post("/api/export", json={"format": fmt, "project_id": pid})
+        check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
+    check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
     # team, roles, keys
     ext = c.post("/api/team", json={"email": "eng@example.com", "name": "Outside Engineer", "role": "external"}).json()
     check(ext.get("temporary_password"), "an invite returns a temporary password once")

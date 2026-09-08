@@ -57,7 +57,9 @@ bash deploy/backup.sh /srv/acre/backups          # a consistent SQLite copy + th
 Put it in cron at 03:00. The archive holds `reports/`, `requests/` (the verification
 workflow's attachments) and `docs/` (the data room's documents) from the state volume;
 the per-parcel caches (`aerials/`, `outlines/`, `geometry/`, `changes/`) are left out,
-since the portal fetches them again on the next look. Restore: stop the stack, copy the
+since the portal fetches them again on the next look. Restore: stop the stack, delete
+`/state/portal.sqlite-wal` and `/state/portal.sqlite-shm` if they are there (the store runs
+in WAL mode, and SQLite would replay the old journal over the restored file), copy the
 `.sqlite` over `/state/portal.sqlite` in the `acre-state` volume, untar the archive into
 `/state`, start.
 

@@ -3277,6 +3277,17 @@ _bd0 = _rdn.development_readiness({"parcel.bldg_checked_m": 113, "parcel.bldg_co
 check(_bd1["score"] == _bd0["score"] - 6 and any("not raw land" in x for x in _bd1["penalties"]) and any("16,146 sq ft in all" in x for x in _bd1["facts"])
       and any("no mapped building footprint" in x for x in _bd0["facts"]) and not _bd0["penalties"],
       "the development read: a built tract costs six and asks what the structures are; a measured zero is a fact")
+import personas as _pbf
+check(all(abs(sum(w for *_, w in p["criteria"]) - 1.0) < 1e-9 for p in _pbf.PERSONAS.values())
+      and any(f == "parcel.bldg_count" for _, f, *_ in _pbf.PERSONAS["data_center"]["criteria"]) and any(f == "parcel.bldg_count" for _, f, *_ in _pbf.PERSONAS["residential"]["criteria"])
+      and not any(f == "parcel.bldg_count" for _, f, *_ in _pbf.PERSONAS["industrial"]["criteria"])
+      and _pbf.credit("low", 0, 0.0, 5.0, {}, "parcel.bldg_count") == 1.0 and _pbf.credit("low", 5, 0.0, 5.0, {}, "parcel.bldg_count") == 0.0 and _pbf.credit("low", None, 0.0, 5.0, {}, "parcel.bldg_count") is None,
+      "the data-center and residential personas prefer a tract with no mapped footprint (weights still one; an unstamped parcel is unmeasured, not penalised); the industrial one does not mind a building")
+_lbf = {"parcel.sfha_fraction": 0.0, "parcel.avg_slope_pct": 1.0}
+_lbf0 = _is.score_buildable(_lbf); _lbf1 = _is.score_buildable({**_lbf, "parcel.bldg_footprint_m2": 1500}); _lbf2 = _is.score_buildable({**_lbf, "parcel.bldg_footprint_m2": 1500, "parcel.developed_pct": 64})
+check(_lbf1.value == _lbf0.value - 10 and _lbf2.value == _lbf1.value and any("Overture" in x and "not raw land" in x for x in _lbf1.penalties) and not any("NLCD" in x for x in _lbf2.penalties)
+      and _is.score_buildable({**_lbf, "parcel.bldg_footprint_m2": 200, "parcel.developed_pct": 64}).value == _lbf0.value - 10,
+      "the buildable sub-score reads a built tract from the footprints first and never counts NLCD's developed share on top; a shed leaves NLCD's term to speak")
 check("structures" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _bb.FIELDS) and "buildings" in _ic.PASSES
       and _ic.ORDER.index("buildings") == _ic.ORDER.index("fuels") + 1, "the structures line, its six fields and the chain pass are registered")
 
@@ -3882,7 +3893,7 @@ check("no fiber-served census block within 10 km" in _sl.fiber_line({"parcel.fib
 _pz = _ps
 _base = {"parcel.gross_acres": 300, "parcel.grid_hv_m": 500, "parcel.substation_m": 2000, "parcel.water_ccn": "CITY", "parcel.highway_m": 800,
          "parcel.interchange_m": 3000, "parcel.dem_slope_pct": 1.0, "parcel.sfha_fraction": 0.0, "parcel.in_city": "NONE",
-         "parcel.land_value": 600000, "parcel.city_50k_m": 20000, "parcel.ercot_queue_ia_mw": 1000}
+         "parcel.land_value": 600000, "parcel.city_50k_m": 20000, "parcel.ercot_queue_ia_mw": 1000, "parcel.bldg_count": 0}
 _f0 = _pz.fit("data_center", _base)
 _f1 = _pz.fit("data_center", dict(_base, **{"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 0.0}))
 _f2 = _pz.fit("data_center", dict(_base, **{"parcel.fiber_checked_m": 10000.0, "parcel.fiber_m": 4000.0}))
@@ -3975,7 +3986,7 @@ check(_m1.value > _m2.value > _m0.value and any("plats are being filed" in d for
       "momentum rises with accounts new within a mile and with neighbours trading, and says the roll's fact")
 _prb = {"parcel.growth_score": 70, "parcel.school_score": 90, "parcel.water_ccn": "CITY", "parcel.sewer_ccn": "CITY",
         "parcel.nearest_road_m": 30, "parcel.dem_slope_pct": 2, "parcel.etj_of": "X", "parcel.town_5k_m": 5000,
-        "parcel.sfha_fraction": 0.0, "parcel.land_value": 400000, "parcel.gross_acres": 100, "parcel.lots_1mi": 250}
+        "parcel.sfha_fraction": 0.0, "parcel.land_value": 400000, "parcel.gross_acres": 100, "parcel.lots_1mi": 250, "parcel.bldg_count": 0}
 _pr = _ps.fit("residential", _prb)
 _pr2 = _ps.fit("residential", dict(_prb, **{"parcel.roll_turnover_1mi_pct": 9.0}))
 check(any("turnover" in u for u in _pr["unmeasured"]) and not _pr2["unmeasured"] and _pr2["fit"] >= _pr["fit"]

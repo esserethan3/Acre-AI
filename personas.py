@@ -55,13 +55,16 @@ PERSONAS = {
             ("fiber provider in the block or within reach (Form 477)", "parcel.fiber_m", "low", 0.0, 5000.0, 0.10),
             ("water certificated or a productive aquifer", "parcel.water_ccn", "in", None, None, 0.12),
             ("highway access", "parcel.highway_m", "low", 1500.0, 12000.0, 0.06),
-            ("freeway exit", "parcel.interchange_m", "low", 5000.0, 30000.0, 0.04),
+            ("freeway exit", "parcel.interchange_m", "low", 5000.0, 30000.0, 0.02),
             # slope_bulk: a hall pad wants a flat site; 3DEP's mean slope over a parcel-sized window
             ("grade under 2%", "parcel.dem_slope_pct", "low", 2.0, 8.0, 0.08),
             ("flood share", "parcel.sfha_fraction", "low", 0.02, 0.30, 0.10),
             ("entitlement: unzoned or industrial-zoned", "parcel.in_city", "unincorporated", None, None, 0.08),
             ("land price per acre", "parcel.land_value_per_acre", "low", 8000.0, 60000.0, 0.06),
-            ("labour shed: 50,000+ city", "parcel.city_50k_m", "low", 30 * MI, 90 * MI, 0.08),
+            ("labour shed: 50,000+ city", "parcel.city_50k_m", "low", 30 * MI, 90 * MI, 0.06),
+            # buildings_bulk (Overture footprints): a hall wants raw land — no mapped
+            # footprint in the parcel-sized circle is full credit, five or more none
+            ("no mapped building footprint on the tract", "parcel.bldg_count", "low", 0.0, 5.0, 0.04),
         ],
         "unmeasured": [],
     },
@@ -70,7 +73,7 @@ PERSONAS = {
         "must": [],
         "criteria": [
             ("growth corridor", "parcel.growth_score", "high", 70.0, 20.0, 0.10),
-            ("school district rating", "parcel.school_score", "high", 90.0, 60.0, 0.06),
+            ("school district rating", "parcel.school_score", "high", 90.0, 60.0, 0.04),
             ("water CCN", "parcel.water_ccn", "in", None, None, 0.10),
             ("sewer CCN", "parcel.sewer_ccn", "in", None, None, 0.10),
             ("public road at the line", "parcel.nearest_road_m", "low", 60.0, 800.0, 0.10),
@@ -78,7 +81,9 @@ PERSONAS = {
             ("entitlement: city or ETJ known", "parcel.etj_of", "known", None, None, 0.08),
             ("town of 5,000+ within reach", "parcel.town_5k_m", "low", 8 * MI, 30 * MI, 0.08),
             ("flood share", "parcel.sfha_fraction", "low", 0.02, 0.30, 0.10),
-            ("land price per acre", "parcel.land_value_per_acre", "low", 6000.0, 80000.0, 0.06),
+            ("land price per acre", "parcel.land_value_per_acre", "low", 6000.0, 80000.0, 0.04),
+            # buildings_bulk: a subdivision starts on land with nothing to clear or buy out
+            ("no mapped building footprint on the tract", "parcel.bldg_count", "low", 0.0, 5.0, 0.04),
             # activity_bulk: a cloud of lots under two acres is what a platted
             # subdivision looks like in the roll — the residential market next door
             ("platted lots within a mile", "parcel.lots_1mi", "high", 200.0, 10.0, 0.10),

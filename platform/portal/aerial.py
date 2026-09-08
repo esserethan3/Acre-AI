@@ -97,7 +97,7 @@ def read_window(scenes, lon: float, lat: float, side_m: float, px: int = PX):
     if isinstance(scenes, str):
         scenes = [{"href": scenes}]
     out = np.zeros((3, px, px), dtype="uint8")
-    crs = None; bounds = None
+    crs = None; bounds = (0.0, 0.0, 0.0, 0.0)
     with rasterio.Env(CURL_CA_BUNDLE=CA if os.path.exists(CA) else None, GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_TIMEOUT=60):
         for sc in scenes:
             with rasterio.open(sc["href"] + "?" + token()) as ds:
@@ -108,7 +108,7 @@ def read_window(scenes, lon: float, lat: float, side_m: float, px: int = PX):
                     bounds = (cx - h, cy - h, cx + h, cy + h)
                 elif ds.crs != crs:
                     continue                                    # a neighbour in the next UTM zone: rare, and a band is better than a misregistered fill
-                w = from_bounds(*bounds, ds.transform)
+                w = from_bounds(bounds[0], bounds[1], bounds[2], bounds[3], ds.transform)
                 a = np.asarray(ds.read([1, 2, 3], window=w, out_shape=(3, px, px), boundless=True, fill_value=0))
             gap = out.max(axis=0) == 0
             out[:, gap] = a[:, gap]

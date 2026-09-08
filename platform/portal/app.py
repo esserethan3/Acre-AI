@@ -2581,6 +2581,60 @@ async def report_create(request: Request):
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
+RESCORE_MOVE = 5.0
+
+
+def rescore_live(project_id: int | None = None, workspace_id: int | None = None) -> dict:
+    """Every live pipeline site re-scored against its project's target with the
+    verified answers, the measurement and the room's findings laid over the
+    record; a verdict change or a move of five points or more becomes an alert
+    and a site event. The monitor runs it every six hours over every workspace;
+    the project page runs it for one project on demand."""
+    where = ["s.stage in (%s)" % ",".join("'%s'" % st for st in ("identified", "viewed", "contacted", "interested", "loi", "diligence"))]
+    args: list = []
+    if project_id is not None:
+        where.append("s.project_id=?"); args.append(project_id)
+    if workspace_id is not None:
+        where.append("s.workspace_id=?"); args.append(workspace_id)
+    n = n_alerts = 0; moved_sites = []
+    for s_ in q("select s.*, p.target_json, p.name as project from sites s left join projects p on p.id=s.project_id where " + " and ".join(where), tuple(args)):
+        target = db.loads(s_.get("target_json")) or dict(rd.TARGETS["data_center"], use="data_center")
+        rec = index_row(s_["county"], s_["apn"])
+        if rec is None:
+            continue
+        overlay(rec, s_["workspace_id"], rec["parcel.county"], s_["apn"])
+        r = rd.readiness(rec, target); n += 1
+        old_r, old_v = s_.get("readiness"), s_.get("verdict")
+        moved = (r["readiness"] is not None and old_r is not None and abs(r["readiness"] - old_r) >= RESCORE_MOVE) or (r["verdict"] != old_v)
+        if not moved:
+            continue
+        text = (f"{s_['county']} {s_['apn']} in “{s_['project'] or 'saved sites'}”: readiness {old_r if old_r is None else round(old_r)} → {round(r['readiness']) if r['readiness'] is not None else '—'}, {old_v} → {r['verdict']}"
+                + (" — " + "; ".join(r["reasons"][:2]) if r["reasons"] else ""))
+        x("insert into alerts (workspace_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
+          (s_["workspace_id"], s_["id"], now(), "site_changed", text, json.dumps({"county": s_["county"], "apn": s_["apn"], "readiness": r["readiness"], "verdict": r["verdict"]})))
+        x("insert into site_events (site_id, at, kind, text) values (?,?,?,?)", (s_["id"], now(), "rescored", text))
+        snap = db.loads(s_.get("snapshot_json")) or {}
+        snap.update({"readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"], "coverage": r["coverage"],
+                     "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "as_of": time.strftime("%Y-%m-%d")})
+        x("update sites set readiness=?, verdict=?, updated=?, snapshot_json=? where id=?", (r["readiness"], r["verdict"], now(), json.dumps(snap), s_["id"]))
+        n_alerts += 1; moved_sites.append({"id": s_["id"], "county": s_["county"], "apn": s_["apn"], "from": old_r, "to": r["readiness"], "verdict": r["verdict"], "was": old_v})
+    return {"sites": n, "alerts": n_alerts, "moved": moved_sites}
+
+
+@app.post("/api/projects/{pid}/rescore")
+def project_rescore(request: Request, pid: int):
+    """Re-score the project's live sites now — after a utility's or a district's answer
+    lands, a document is read or a pass re-runs — rather than at the monitor's next
+    six-hour pass. Answers with the sites read, the alerts raised and who moved."""
+    u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid)
+    t0 = now()
+    out = rescore_live(pid, u["workspace_id"])
+    x("update projects set updated=? where id=?", (now(), pid))
+    if out["alerts"]:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{p['name']}: {out['sites']} site(s) re-scored, {out['alerts']} moved")
+    return {**out, "seconds": round(now() - t0, 1)}
+
+
 PROJECT_MEMO_PAYLOADS = 40
 
 
@@ -2631,6 +2685,55 @@ async def project_report(request: Request, pid: int):
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "live": live, "likely_go": go, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
+COMPARE_MEMO_SITES = 8
+
+
+@app.post("/api/reports/compare")
+async def compare_report(request: Request):
+    """The comparison memo: the compare tray's sites — two to eight, from any project or
+    none — on one page in the pipeline memo's form, scored against the workspace's
+    target (or the use asked), with each site's stage where it is in a pipeline."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    items = [(str(x.get("county") or "").strip(), str(x.get("apn") or "").strip()) for x in (d.get("sites") or []) if isinstance(x, dict)]
+    items = [(c, a) for c, a in items if c and a][:COMPARE_MEMO_SITES]
+    if len(items) < 2:
+        raise HTTPException(400, "two to eight sites (county and apn each) to compare")
+    t0 = now()
+    target = target_from(u["workspace"], d)
+    entries = []
+    for county, apn in items:
+        try:
+            pay = site_payload(county, apn, target, u["workspace_id"])
+        except HTTPException:
+            continue
+        pipes = [x_ for x_ in (pay.get("pipeline") or []) if x_.get("stage")]
+        pipe = max(pipes, key=lambda x_: db.STAGES.index(x_["stage"]) if x_["stage"] in db.STAGES else -1) if pipes else {}   # a site in two pipelines: its furthest stage
+        row = {"county": pay["county"], "apn": apn, "stage": pipe.get("stage") or "compared", "stage_reason": pipe.get("stage_reason"),
+               "acres": (pay.get("overview") or {}).get("acres"), "readiness": pay.get("readiness"), "verdict": pay.get("verdict"), "snapshot": {}}
+        entries.append({"site": row, "payload": pay})
+    if len(entries) < 2:
+        raise HTTPException(400, "fewer than two of those sites are in the index")
+    named = ", ".join(e["site"]["county"] + " " + e["site"]["apn"] for e in entries)
+    project = {"name": "Comparison — " + named, "criteria_text": d.get("text") or "", "target": target}
+    author = u.get("name") or u.get("email")
+    html = memo_mod.project_html(project, entries, u["workspace"], author=author, tasks=None, kind="comparison")
+    md = memo_mod.project_markdown(project, entries, u["workspace"], tasks=None, kind="comparison")
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
+        fh.write(md)
+    go = sum(1 for e in entries if e["payload"].get("verdict") == "LIKELY GO")
+    title = f"Comparison memo: {len(entries)} sites, {go} likely go — " + named
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id) values (?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"comparison memo: {len(entries)} sites")
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "likely_go": go, "stages": [e["site"]["stage"] for e in entries],
+            "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
+
+
 @app.get("/r/{token}.pdf")
 def report_pdf(token: str):
     r = q1("select * from reports where token=?", (token,))
@@ -2646,7 +2749,7 @@ def report_pdf(token: str):
         if not os.path.exists(pdf):
             raise HTTPException(500, "the browser did not produce a PDF")
     with open(pdf, "rb") as fh:
-        name = f"acre-pipeline-memo-{r['project_id']}" if r.get("project_id") and not r.get("apn") else f"acre-memo-{r['county']}-{r['apn']}"
+        name = (f"acre-pipeline-memo-{r['project_id']}" if r.get("project_id") else "acre-comparison-memo") if not r.get("apn") else f"acre-memo-{r['county']}-{r['apn']}"
         return Response(fh.read(), media_type="application/pdf", headers={"content-disposition": f'inline; filename="{name}.pdf"'})
 
 
@@ -2655,7 +2758,7 @@ def report_md(token: str):
     r = q1("select * from reports where token=?", (token,))
     if not r:
         raise HTTPException(404, "no such report")
-    if r.get("project_id") and not r.get("apn"):
+    if not r.get("apn"):                                                # a pipeline or comparison memo: its markdown was written beside it
         mdp = (r.get("path") or "")[:-5] + ".md"
         if not os.path.exists(mdp):
             raise HTTPException(404, "no such report")

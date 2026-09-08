@@ -41,28 +41,9 @@ def run_searches() -> dict:
 
 
 def rescore_sites() -> dict:
-    n = n_alerts = 0
-    for s in A.q("select s.*, p.target_json, p.name as project from sites s left join projects p on p.id=s.project_id where s.stage in (%s)" % ",".join("'%s'" % x for x in LIVE)):
-        target = db.loads(s.get("target_json")) or dict(rd.TARGETS["data_center"], use="data_center")
-        rec = A.index_row(s["county"], s["apn"])
-        if rec is None:
-            continue
-        A.overlay(rec, s["workspace_id"], rec["parcel.county"], s["apn"])          # the verified answers, the measurement, the room's findings
-        r = rd.readiness(rec, target); n += 1
-        old_r, old_v = s.get("readiness"), s.get("verdict")
-        moved = (r["readiness"] is not None and old_r is not None and abs(r["readiness"] - old_r) >= MOVE) or (r["verdict"] != old_v)
-        if moved:
-            text = (f"{s['county']} {s['apn']} in “{s['project'] or 'saved sites'}”: readiness {old_r:.0f} → {r['readiness']:.0f}, {old_v} → {r['verdict']}"
-                    + (" — " + "; ".join(r["reasons"][:2]) if r["reasons"] else ""))
-            A.x("insert into alerts (workspace_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
-                (s["workspace_id"], s["id"], time.time(), "site_changed", text, json.dumps({"county": s["county"], "apn": s["apn"], "readiness": r["readiness"], "verdict": r["verdict"]})))
-            A.x("insert into site_events (site_id, at, kind, text) values (?,?,?,?)", (s["id"], time.time(), "rescored", text))
-            snap = db.loads(s.get("snapshot_json")) or {}
-            snap.update({"readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"], "coverage": r["coverage"],
-                         "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "as_of": time.strftime("%Y-%m-%d")})
-            A.x("update sites set readiness=?, verdict=?, updated=?, snapshot_json=? where id=?", (r["readiness"], r["verdict"], time.time(), json.dumps(snap), s["id"]))
-            n_alerts += 1
-    return {"sites": n, "alerts": n_alerts}
+    """Every workspace's live sites, through the same re-score the project page runs on demand."""
+    out = A.rescore_live()
+    return {"sites": out["sites"], "alerts": out["alerts"]}
 
 
 def due_tasks(within_days: float = 2.0) -> dict:

@@ -556,6 +556,9 @@ def current(request: Request) -> dict:
         # until the temporary password is replaced, only the Settings page's own reads answer — the workspace read it draws the password card from, and nothing that writes
         raise HTTPException(403, "set a password of your own first (Settings)")
     u["workspace"] = q1("select * from workspaces where id=?", (u["workspace_id"],))
+    if (u["workspace"] or {}).get("require_2fa") and not u.get("totp_enabled") and request.url.path not in TFA_OPEN and not (request.method == "GET" and request.url.path == "/api/workspace"):
+        # the workspace requires the second factor: until this person sets one up, only their session, the password change and the Settings reads answer
+        raise HTTPException(403, REQUIRE_2FA_MSG)
     return u
 
 
@@ -684,6 +687,8 @@ def me(request: Request):
 # reset a locked-out colleague from the Team page.
 
 SECOND_FACTOR_MSG = "second factor: enter the six-digit code from your authenticator app"
+REQUIRE_2FA_MSG = "your workspace requires a second factor — set it up under Settings before you go on"
+TFA_OPEN = ("/api/me", "/api/logout", "/api/password", "/api/2fa/setup", "/api/2fa/enable")   # what answers a person the workspace's requirement still holds back
 
 
 def _person(u: dict) -> None:
@@ -3204,6 +3209,11 @@ async def workspace_patch(request: Request):
     if "share_knowledge" in d:
         x("update workspaces set share_knowledge=? where id=?", (1 if d["share_knowledge"] else 0, u["workspace_id"]))
         db.log(_dbcon, u["workspace_id"], u["id"], "knowledge sharing " + ("on" if d["share_knowledge"] else "off"))
+    if "require_2fa" in d and bool(d["require_2fa"]) != bool(u["workspace"].get("require_2fa")):
+        if d["require_2fa"] and not u.get("totp_enabled"):
+            raise HTTPException(400, "turn your own second factor on first — requiring it now would lock you out")
+        x("update workspaces set require_2fa=? where id=?", (1 if d["require_2fa"] else 0, u["workspace_id"]))
+        db.log(_dbcon, u["workspace_id"], u["id"], "second factor required for the workspace" if d["require_2fa"] else "second factor no longer required for the workspace")
     return {"ok": True}
 
 

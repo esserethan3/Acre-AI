@@ -397,7 +397,7 @@ async function site(county, apn) {
           <button class="pri sm" type="submit">Run</button></form>
         <div id="feasBody">${s.feasibility ? `<p class="small"><span class="tier est">Saved model<span class="sr">: </span></span>${esc(s.feasibility.name)} — ${esc(s.feasibility.verdict || '')}</p>` : '<p class="small mute">Run the model: a low, base and high case with a sensitivity table, from the budget, the price card and the assumptions file — planning ranges, never a quote.</p>'}</div></section>
       <div class="card"><h2 style="margin:0 0 6px">Price</h2>${s.price?.tier ? `<div class="kv"><div>Evidence</div><div>${esc(s.price.tier)}</div><div>Acquisition</div><div>${money(s.price.estimated_acquisition?.value)} <span class="mute small">${esc(s.price.estimated_acquisition?.basis || '')}</span></div><div>Implied</div><div>${money(s.price.comparable_implied_value?.value)}</div>${s.price.spread != null ? `<div>Spread</div><div>${money(s.price.spread)} (${s.price.spread_pct > 0 ? '+' : ''}${fmt(s.price.spread_pct)}%)</div>` : ''}${s.price.acquisition_score != null ? `<div>Acquisition score</div><div>${sc(s.price.acquisition_score)}/100 — ${esc(s.price.label)}</div>` : ''}</div>${s.price.provenance ? `<p class="small mute">${esc(s.price.provenance)}</p>` : ''}${s.price.usda_floor ? `<p class="small mute">${esc(s.price.usda_floor)}</p>` : ''}` : `<p class="mute small">${esc(s.price?.why_none || 'No price evidence on file: assessed value is absent from this roll and no licensed listing or comps feed has been imported.')}</p>`}
-        ${s.development_score?.score != null ? `<p class="small">Industrial development score ${sc(s.development_score.score)}/100 (band ${sc(s.development_score.band[0])}–${sc(s.development_score.band[1])}, confidence ${Math.round(s.development_score.confidence * 100)}%)</p>` : ''}</div>
+        ${s.development_score?.score != null ? `<p class="small">Industrial development score ${sc(s.development_score.score)}/100 (band ${sc(s.development_score.band[0])}–${sc(s.development_score.band[1])}, confidence ${Math.round(s.development_score.confidence * 100)}%)</p>` : ''}${valuesHtml(s)}<div id="marketBox"></div></div>
       <div class="card"><h2 style="margin:0 0 6px">County gates</h2>${s.gates.n ? `<p class="small">${s.gates.n} cited rule nodes for ${esc(s.county)} County; ${s.gates.unverified} not yet verified.</p><ul class="t small">${s.gates.load_bearing.map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 50))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc(s.gates.note || '')}</p>`}</div>
     </div>
   </div>`;
@@ -407,6 +407,7 @@ async function site(county, apn) {
       ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
   loadVerify(s, t);
   loadRoom(s);
+  loadMarket(s);
   $('#fDeal').onchange = () => { const dev = $('#fDeal').value === 'develop'; $('#fHold').value = dev ? 3 : 24; $('#fHold').previousSibling.textContent = dev ? 'Hold after stabilisation (years) ' : 'Hold (months) '; $('#fLtc').value = dev ? 0.55 : 0; $('#fRate').value = dev ? 0.085 : 0.09; };
   $('#feasForm').onsubmit = e => { e.preventDefault(); runFeasibility(s, t); };
   $('#scenForm').onsubmit = e => { e.preventDefault(); loadSiteScenarios(s, t); };
@@ -507,12 +508,34 @@ async function loadGeometry(s) {
     <div id="encBody"></div>`;
   if (m.complete) { loadPads(s).then(() => loadEncumbrances(s)); } else $('#padsBody').innerHTML = '<p class="small mute">Pads are placed once every layer has answered.</p>';
 }
+function valuesHtml(s) {
+  const v = s.values; if (!v || !(v.entries || []).length) return '';
+  const KL = {assessed: 'Assessed', asking: 'Asking', transaction: 'Transaction', modeled: 'Modeled'};
+  return `<h3 style="margin:12px 0 4px">Value ledger</h3><p class="small mute">${esc(v.summary.headline || '')}</p><div class="tbl"><table class="small"><caption class="sr">Values by kind of evidence</caption><thead><tr><th>Kind</th><th>Figure</th><th class="n">Value</th><th class="n">Per acre</th><th>Date</th><th>Source</th></tr></thead><tbody>${v.entries.map(e => `<tr><td><span class="pill stage">${esc(KL[e.kind] || e.kind)}</span></td><td>${esc(e.label)}<div class="mute">${esc(e.basis || '')}</div></td><td class="n">${e.value != null ? money(e.value) : '—'}</td><td class="n">${e.per_acre ? money(e.per_acre) + '/ac' : '—'}</td><td>${esc(e.date || '')}</td><td>${esc(e.source || '')}${e.licence ? `<div class="mute">${esc(e.licence)}</div>` : ''}${e.kind === 'transaction' ? `<div class="mute">${e.verified ? 'verified' : 'not verified'}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>${v.summary.against_residual ? `<p class="small">${esc(v.summary.against_residual)}</p>` : ''}<p class="small mute">${esc(v.note || '')}</p>`;
+}
+
+async function loadMarket(s) {
+  const box = $('#marketBox'); if (!box) return;
+  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/market`); } catch (e) { return; }
+  if (!document.contains(box)) return;
+  const canEdit = ['admin', 'analyst'].includes(ME.user.role); const K = r.kinds || {};
+  const feedBits = [r.feed && r.feed.asking ? 'an asking price' : '', r.feed && r.feed.last_sale ? 'a last sale' : '', r.feed && (r.feed.comps || []).length ? `${r.feed.comps.length} comps` : ''].filter(Boolean);
+  box.innerHTML = `${(r.facts || []).length ? `<h3 style="margin:12px 0 4px">Market facts on file</h3><ul class="t small" id="marketList">${r.facts.map(f => `<li>${esc(K[f.kind] || f.kind)}: ${money(f.price)}${f.per_acre ? ` (${money(f.per_acre)}/ac)` : ''}${f.date ? ` · ${esc(f.date)}` : ''} · ${esc(f.source)}${f.licence ? ` · ${esc(f.licence)}` : ''}${canEdit ? ` <button type="button" class="small" data-del="${f.id}" aria-label="Remove this market fact">remove</button>` : ''}</li>`).join('')}</ul>` : ''}
+    ${feedBits.length ? `<p class="small mute">The operator's feed file also carries ${feedBits.join(', ')} for this parcel.</p>` : ''}
+    ${canEdit ? `<form id="marketForm" class="small" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px" aria-label="Add a market fact"><label>Kind <select id="mkKind">${Object.entries(K).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label>Price $ <input id="mkPrice" type="number" min="1" step="1" style="width:120px"></label><label>$ an acre <input id="mkPpa" type="number" min="1" step="1" style="width:100px"></label><label>Acres <input id="mkAcres" type="number" min="0.1" step="0.1" style="width:90px"></label><label>Date <input id="mkDate" type="date"></label><label>Miles away <input id="mkDist" type="number" min="0" step="0.1" style="width:80px"></label><label>Source <input id="mkSource" placeholder="e.g. title company closing statement" style="width:220px" required></label><label>Licence <input id="mkLicence" placeholder="e.g. licensed:brokerage-2026" style="width:180px"></label><button type="submit">Add the fact</button></form><p class="small mute">A fact needs its source; a sale needs its date. Facts stay in this workspace and reach the price card, the ledger, the budget's land line and the residual.</p>` : ''}`;
+  labelControls(box);
+  if (!canEdit) return;
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { try { const res = await fetch(`/api/market/${b.dataset.del}`, {method: 'DELETE', credentials: 'same-origin'}); if (!res.ok) throw new Error((await res.json()).detail || res.statusText); toast('Removed'); route(); } catch (e) { toast(e.message, 5000); } });
+  box.querySelector('#marketForm').onsubmit = async e => { e.preventDefault(); try { const out = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/market`, {body: {kind: $('#mkKind').value, price: $('#mkPrice').value, price_per_acre: $('#mkPpa').value, acres: $('#mkAcres').value, date: $('#mkDate').value, distance_mi: $('#mkDist').value, source: $('#mkSource').value, licence: $('#mkLicence').value}}); toast(`Added — the card's evidence is now ${out.tier || 'unchanged'}`); route(); } catch (err) { toast(err.message, 5000); } };
+}
+
 async function loadChanges(s, years) {
   const card = $('#changeCard'), body = $('#changeBody'), st = $('#changeStatus'); if (!card || !body || !st) return;
   card.hidden = false;
   const q = years ? `?from_year=${encodeURIComponent(years[0])}&to_year=${encodeURIComponent(years[1])}` : '';
   let r;
   try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/changes.json${q}`); } catch (e) { st.hidden = false; st.textContent = 'The comparison could not be made from this server.'; return; }
+  if (!document.contains(body)) return;                       // the page moved on while the comparison ran
   if (!r || !r.changes) { st.hidden = false; st.textContent = r && r.why ? r.why : 'No comparison for this parcel.'; return; }
   const m = r.changes; st.hidden = true;
   const yrs = m.years || [];
@@ -524,7 +547,7 @@ async function loadChanges(s, years) {
     ${on.length ? `<table class="small"><caption class="sr">Patches of change on the tract</caption><tr><th>Patch on the tract</th><th>Acres</th><th>Centre (lat, lon)</th></tr>${on.slice(0, 12).map(p => `<tr><td><span class="swatch" style="background:${esc((r.kinds[p.kind] || {}).colour || '#888')}" aria-hidden="true"></span>${esc(p.label)}${p.linear ? ' (linear)' : ''}</td><td>${fmt(p.acres, 1)}</td><td class="mono">${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}</td></tr>`).join('')}</table>${on.length > 12 ? `<p class="small mute">${on.length - 12} more patches on the tract.</p>` : ''}` : ''}
     <ul class="small mute">${Object.entries(r.kinds || {}).map(([k, v]) => `<li><span class="swatch" style="background:${esc(v.colour)}" aria-hidden="true"></span><b>${esc(v.label)}</b> — ${esc(v.means)}</li>`).join('')}</ul>
     ${(m.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}`;
-  $('#changeForm').onsubmit = e => { e.preventDefault(); const a = $('#chFrom').value, b = $('#chTo').value; if (!(a < b)) { toast('Pick an earlier year first.'); return; } st.hidden = false; st.textContent = 'Comparing ' + a + ' with ' + b + '…'; loadChanges(s, [a, b]); };
+  body.querySelector('#changeForm').onsubmit = e => { e.preventDefault(); const a = $('#chFrom').value, b = $('#chTo').value; if (!(a < b)) { toast('Pick an earlier year first.'); return; } st.hidden = false; st.textContent = 'Comparing ' + a + ' with ' + b + '…'; loadChanges(s, [a, b]); };
 }
 
 async function loadEncumbrances(s) {
@@ -764,10 +787,16 @@ async function data() {
   <div class="grid g2">
     <div class="card"><h2 style="margin:0 0 6px">Exports</h2><p class="small">Any search result or project pipeline exports as CSV, GeoJSON, KML or Excel from its page; a site exports its own record from the Site page. Reports carry a share link, a PDF and markdown.</p>
       ${LAST ? `<div class="row"><select id="dx" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="dxGo">Export the last search's qualified list</button></div>` : '<p class="mute small">Run a search to export from here.</p>'}</div>
+    <div class="card"><h2 style="margin:0 0 6px">Licensed feed</h2><p class="small">Asking prices, closed sales and comparable sales come in through this door with their source and licence — a broker's export, a title company's closing statements — and reach the price card, the value ledger, the budget's land line and the residual. Columns: <span class="mono">apn, asking[, date, acres]</span> · <span class="mono">apn, price, date[, acres]</span> · <span class="mono">apn, price_per_acre, date, acres[, distance_mi]</span>.</p>
+      ${['admin', 'analyst'].includes(ME.user.role) ? `<form id="mkImport" class="small" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end" aria-label="Import a licensed feed"><label>County <input id="miCounty" required style="width:120px"></label><label>Kind <select id="miKind"><option value="asking">Asking prices</option><option value="sales">Closed sales</option><option value="comps">Comparable sales</option></select></label><label>Source <input id="miSource" required style="width:200px"></label><label>Licence <input id="miLicence" required style="width:180px"></label><label><span class="sr">CSV file</span><input type="file" id="miFile" accept=".csv,text/csv"></label><button type="submit">Import</button></form><p class="small mute" id="miOut" aria-live="polite"></p>` : '<p class="small mute">An admin or analyst imports a feed.</p>'}</div>
     <div class="card"><h2 style="margin:0 0 6px">API</h2><p class="small">Bearer key from Settings. <span class="mono">${esc(d.api.auth)}</span></p>${d.api.endpoints.map(e => `<p class="mono small">${esc(e)}</p>`).join('')}<p class="small mute">Sources, licences and attribution: ${esc(d.sources)} in the platform repository.</p></div>
   </div>
   <h2>Intake passes · counties complete</h2><div class="tbl"><table><thead><tr><th>Pass</th><th class="n">Counties</th><th>Coverage</th></tr></thead><tbody>${passes.map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td><div class="bar" style="height:6px;background:var(--line2);border-radius:3px;width:200px"><i style="display:block;height:100%;width:${Math.round(100 * n / (d.county_files || 254))}%;background:var(--acc)"></i></div></td></tr>`).join('')}</tbody></table></div>`;
   if (LAST) $('#dxGo').onclick = () => download('/api/export', {format: $('#dx').value, text: LAST.profile.text, all: true}, 'acre-search');
+  if ($('#mkImport')) $('#mkImport').onsubmit = e => { e.preventDefault(); const f = $('#miFile').files[0]; if (!f) { toast('Pick a CSV'); return; } const rd = new FileReader();
+    rd.onload = async () => { try { const out = await api('/api/market/import', {body: {county: $('#miCounty').value, kind: $('#miKind').value, source: $('#miSource').value, licence: $('#miLicence').value, content_b64: String(rd.result).split(',')[1] || ''}});
+      $('#miOut').textContent = `${out.parcels} parcels, ${out.facts} facts imported for ${out.county}; ${out.rejected.length} rows rejected${out.rejected.length ? ' (' + out.rejected.map(r => 'row ' + r[0] + ': ' + r[1]).join('; ') + ')' : ''}.`; } catch (err) { toast(err.message, 5000); } };
+    rd.readAsDataURL(f); };
 }
 
 /* ---------------------------------------------------------------- team --- */

@@ -388,6 +388,37 @@ def main() -> None:
     check("<h3>Encumbrances</h3>" in html4 and "Transmission-line easement" in html4 and "recorded, not mapped" in html4 and "Magellan" not in html4 and "1% annual chance floodplain" in html4, "the memo's section 11 carries the encumbrance table and the recorded side by label")
     check("<h3>What changed, 2016-09-28 to 2022-06-11</h3>" in html4 and "data:image/png;base64" in html4 and "Three aerial panels" in html4 and "New hard surface" in html4, "the memo's section 1 carries the year-to-year panels, the facts and the patches on the tract")
     check(TestClient(A.app).get("/api/site/Bell/DEMO-1/encumbrances.json").status_code == 401, "signed out nobody reads the layer")
+    # the value ledger and the market feed: a hand entry and a CSV import become the price card's evidence, the ledger's rows and the residual's comparison
+    _v0 = c.get("/api/site/Bell/DEMO-1/values.json").json()
+    check(_v0["values"] and _v0["values"]["summary"]["tier"] in ("ASSESSED", None) and not any(e["kind"] in ("asking", "transaction") for e in _v0["values"]["entries"]) and any(e["kind"] == "modeled" and e["label"].startswith("Residual land value") for e in _v0["values"]["entries"]) and any(f.startswith("no listing, no sale") for f in _v0["facts"]),
+          f"values.json on the roll alone: no asking, no transaction, the residual among the modeled figures ({[(e['kind'], e['label'][:24]) for e in _v0['values']['entries']]})")
+    _vac = _v0["values"]["acres"]
+    _ma = c.post("/api/site/Bell/DEMO-1/market", json={"kind": "asking", "price": "4,000,000", "date": "2026-08-01", "source": "LandWatch listing", "licence": "licensed:landwatch-2026"}).json()
+    check(_ma["id"] and _ma["tier"] == "ASKING" and _ma["price"] == 4_000_000, f"an asking price by hand lifts the card's evidence to ASKING ({_ma.get('tier')})")
+    _sv = c.get("/api/site/Bell/DEMO-1").json()
+    check(_sv["price"]["tier"] == "ASKING" and _sv["price"]["estimated_acquisition"]["value"] == 4_000_000 and _sv["price"]["estimated_acquisition"]["source"] == "LandWatch listing" and any(e["kind"] == "asking" and e["licence"] == "licensed:landwatch-2026" for e in _sv["values"]["entries"])
+          and any(l["key"] == "land" and "asking" in l["basis"] for l in _sv["budget"]["lines"]) and _sv["values"]["summary"]["against_residual"].startswith("the asking price ($4.00M)"),
+          "the asking price is the card's acquisition, the ledger's asking row, the budget's land line and the residual's comparison")
+    for _ppa, _dt in ((9_000, "2025-01-15"), (10_000, "2025-04-02"), (11_000, "2024-11-30")):
+        check(c.post("/api/site/Bell/DEMO-1/market", json={"kind": "comp", "price_per_acre": _ppa, "acres": 300, "date": _dt, "distance_mi": 3.2, "source": "Title company closing statements", "licence": "licensed:title-2026"}).json()["tier"] == "CLOSED_SALES", "a comparable closed sale lifts the evidence to CLOSED_SALES")
+    _sv2 = c.get("/api/site/Bell/DEMO-1").json(); _ve = {e["label"]: e for e in _sv2["values"]["entries"]}
+    check(_sv2["price"]["tier"] == "CLOSED_SALES" and _sv2["price"]["comparable_implied_value"]["value"] == round(10_000 * _vac) and _ve["Comparable closed sales (3)"]["verified"] and _ve["Comparable closed sales (3)"]["date"] == "2024-11 to 2025-04" and any(f.startswith("transaction: comparable closed sales (3)") for f in _sv2["value_facts"]),
+          f"three verified comps set the implied value at their median and fill the ledger's transaction row ({_sv2['price']['comparable_implied_value']})")
+    check(c.post("/api/site/Bell/DEMO-1/market", json={"kind": "sale", "price": 3_500_000, "source": "hearsay"}).status_code == 400 and c.post("/api/site/Bell/DEMO-1/market", json={"kind": "asking", "price": -1, "source": "x"}).status_code == 400
+          and c.post("/api/site/Bell/DEMO-1/market", json={"kind": "asking", "price": 100, "source": ""}).status_code == 400 and c.post("/api/site/Bell/DEMO-1/market", json={"kind": "gift", "price": 100, "source": "x"}).status_code == 400
+          and c.post("/api/site/Bell/DEMO-1/market", json={"kind": "comp", "price": 100, "date": "2025-01-01", "source": "x"}).status_code == 400 and TestClient(A.app).post("/api/site/Bell/DEMO-1/market", json={"kind": "asking", "price": 1, "source": "x"}).status_code == 401,
+          "a sale without its date, a bad price, no source, an unknown kind, a comp without its acres and a signed-out caller are refused")
+    _ml = c.get("/api/site/Bell/DEMO-1/market").json()
+    check(len(_ml["facts"]) == 4 and _ml["merged"]["asking"] == 4_000_000 and len(_ml["merged"]["comps"]) == 3 and _ml["kinds"]["comp"] == "Comparable closed sale" and _ml["feed"] == {}, "the workspace's facts list with the merged view the card reads; the operator's file holds nothing here")
+    _imp = c.post("/api/market/import", json={"county": "Bell", "kind": "sales", "source": "Title company", "licence": "licensed:title-2026", "content_b64": _b64.b64encode(b"apn,price,date,acres\nDEMO-1,3500000,2021-05-04,348.3\nNOPE,,2020-01-01,\n").decode()}).json()
+    check(_imp["parcels"] == 1 and _imp["facts"] == 1 and len(_imp["rejected"]) == 1 and _imp["rejected"][0][1] == "sale price is not a number", f"a CSV of closed sales imports through the command-line importer's parser, rejecting what it cannot read ({_imp})")
+    _sv3 = c.get("/api/site/Bell/DEMO-1").json(); _ve3 = {e["label"]: e for e in _sv3["values"]["entries"]}
+    check(_ve3["Last sale of this parcel"]["value"] == 3_500_000 and _ve3["Last sale of this parcel"]["verified"] and _ve3["Last sale of this parcel"]["date"] == "2021-05-04" and _sv3["values"]["summary"]["verified_transaction"] and _sv3["price"]["last_sale"]["value"] == 3_500_000,
+          "the imported sale is the ledger's verified transaction and the card's last sale")
+    check(c.post("/api/market/import", json={"county": "Bell", "kind": "sales", "source": "x", "licence": "", "content_b64": "AA=="}).status_code == 400 and c.post("/api/market/import", json={"county": "Bell", "kind": "sales", "source": "x", "licence": "y", "content_b64": "!!"}).status_code == 400, "an import without a licence or without base64 is refused")
+    rep5 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html5 = c.get(rep5["url"]).text
+    check("<h3>Value ledger</h3>" in html5 and "Comparable closed sales (3)" in html5 and "licensed:title-2026" in html5 and "LandWatch listing" in html5 and "sits under the central residual" in html5, "the memo's section 13 carries the ledger with every figure's source")
+    check(c.delete(f"/api/market/{_ma['id']}").json()["ok"] and c.get("/api/site/Bell/DEMO-1").json()["price"]["tier"] == "CLOSED_SALES" and c.delete("/api/market/999999").status_code == 404, "a fact removed leaves the card on the evidence that remains")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
     md = c.get(rep["url"] + ".md").text

@@ -4952,6 +4952,44 @@ check(_cf2[0].startswith("change on the tract since NAIP") and "new hard surface
 check("scenes" not in _ch.summary(_cm) and "png" not in _ch.summary(_cm) and _ch.summary(None) is None and _ch.facts(None) == [] and "not a survey" in _ch.alt_text(_cmeta, "Bell", "T-1") and "5.3 acres of change on the tract" in _ch.alt_text(_cmeta, "Bell", "T-1"),
       "the summary strips the scene ids and the path; the alt text says what the panels show")
 
+print("value ledger")
+import values as _vl
+_vrec = {"parcel.gross_acres": 630.0, "parcel.land_value": 7_182_000.0, "parcel.ag_market_value": 9_450_000.0, "parcel.taxroll_asof": "2025"}
+_vres = {"residual": [9_000_000, 12_000_000, 18_000_000], "label": "Maximum land basis about $12.0M"}          # costs.residual's own shape: low, central, high
+_L0 = _vl.ledger(_vrec, None, _c0, _vres)
+_k0 = [e["kind"] for e in _L0["entries"]]
+check(_k0[:2] == ["assessed", "assessed"] and "asking" not in _k0 and "transaction" not in _k0 and _k0.count("modeled") >= 3 and _L0["entries"][0]["value"] == 7_182_000 and _L0["entries"][0]["per_acre"] == 11400 and _L0["entries"][0]["verified"]
+      and _L0["entries"][1]["label"].startswith("District market value") and any(e["label"].startswith("Estimated acquisition (assessed") for e in _L0["entries"]) and any(e["label"].startswith("Comparable implied value (roll") for e in _L0["entries"])
+      and any(e["label"].startswith("Residual land value") and e["value"] == 12_000_000 and e["low"] == 9_000_000 for e in _L0["entries"]),
+      f"on the roll alone the ledger holds the two assessed figures and Acre's modeled ones, each labelled ({[(e['kind'], e['label'][:28]) for e in _L0['entries']]})")
+check(_L0["summary"]["tier"] == "ASSESSED" and _L0["summary"]["headline"].startswith("no price on file beyond the roll") and _L0["summary"]["against_residual"].startswith("the comparable implied value ($14.18M) exceeds the central residual ($12.00M)") and "fits inside the high case ($18.00M)" in _L0["summary"]["against_residual"],
+      f"the summary names the tier and places the modeled figure against the residual ({_L0['summary']['against_residual']})")
+_vf0 = _vl.facts(_L0)
+check(_vf0[0].startswith("assessed: assessed land value $7.18M ($11,400/ac)") and "a value for taxation, not a price" in _vf0[0] and any(f.startswith("modeled:") and "residual land value" in f for f in _vf0) and any(f.startswith("no listing, no sale") for f in _vf0),
+      f"the facts: one line per kind, and the missing evidence named ({_vf0[0][:80]})")
+_vmk = {"asking": 8_820_000.0, "asking_source": "LandWatch listing", "asking_licence": "licensed:landwatch-2026", "asking_date": "2026-08-01", "last_sale": 5_000_000.0, "last_sale_date": "2019-03-01", "last_sale_source": "Bastrop County deed records",
+        "comps": [{"price_per_acre": 22_500.0, "date": "2025-02-01", "acres": 400.0, "distance_mi": 4.1, "source": "Title company", "licence": "licensed:title-2026"}, {"price_per_acre": 21_000.0, "date": "2024-11-15", "acres": 250.0, "distance_mi": 2.0, "source": "Title company", "licence": "licensed:title-2026"},
+                  {"price_per_acre": 24_000.0, "date": "2025-06-30", "acres": 610.0, "distance_mi": 6.5, "source": "Title company", "licence": "licensed:title-2026"}]}
+_L1 = _vl.ledger(_vrec, _vmk, _pc.price_card(_tgt, _vmk, dev_score=91.0), _vres)
+_e1 = {e["label"]: e for e in _L1["entries"]}
+check(_e1["Asking price"]["value"] == 8_820_000 and _e1["Asking price"]["per_acre"] == 14000 and _e1["Asking price"]["licence"] == "licensed:landwatch-2026" and not _e1["Asking price"]["verified"] and _e1["Asking price"]["date"] == "2026-08-01",
+      "the asking price carries its source, licence and date and is never called verified")
+check(_e1["Last sale of this parcel"]["verified"] and "recorded instrument" in _e1["Last sale of this parcel"]["basis"] and _e1["Comparable closed sales (3)"]["per_acre"] == 22500 and _e1["Comparable closed sales (3)"]["value"] == round(22_500 * 630) and _e1["Comparable closed sales (3)"]["verified"]
+      and _e1["Comparable closed sales (3)"]["date"] == "2024-11 to 2025-06" and "within 6.5 mi" in _e1["Comparable closed sales (3)"]["basis"] and _e1["Comparable closed sales (3)"]["n"] == 3 and _e1["Comparable closed sales (3)"]["low_per_acre"] == 21000,
+      "a deed-record sale is verified; the comps carry their median, their span of dates, their reach and their count")
+check("Comparable implied value (roll neighbours)" not in _e1 and "Estimated acquisition (assessed × an assumed factor)" not in _e1 and _L1["summary"]["tier"] == "CLOSED_SALES" and _L1["summary"]["headline"].startswith("asking $8.82M · last sale $5.00M (2019-03) · 3 closed comps — evidence tier CLOSED_SALES")
+      and _L1["summary"]["against_residual"].startswith("the asking price ($8.82M) sits under the central residual ($12.00M)") and _L1["summary"]["verified_transaction"],
+      f"with real evidence the modeled stand-ins drop out, the tier rises and the asking is placed against the residual ({_L1['summary']['headline']})")
+_L2 = _vl.ledger(_vrec, dict(_vmk, asking=20_000_000.0, last_sale_source="a broker's recollection", last_sale_licence=None), _pc.price_card(_tgt, dict(_vmk, asking=20_000_000.0), dev_score=91.0), _vres)
+check(_L2["summary"]["against_residual"].startswith("the asking price ($20.00M) exceeds the central residual") and "does not carry it" in _L2["summary"]["against_residual"] and not {e["label"]: e for e in _L2["entries"]}["Last sale of this parcel"]["verified"] and not _L2["summary"]["verified_transaction"],
+      "an asking above the residual is said to be above it; a sale on a recollection is reported, not verified")
+_vf1 = _vl.facts(_L1)
+check(any(f.startswith("asking: asking price $8.82M ($14,000/ac) — LandWatch listing, 2026-08-01 (licensed:landwatch-2026)") for f in _vf1) and any(f.startswith("transaction: last sale of this parcel $5.00M") and "; verified" in f and "comparable closed sales (3)" in f for f in _vf1) and not any(f.startswith("no listing") for f in _vf1),
+      f"the facts name each figure's source, date and licence ({[f[:60] for f in _vf1]})")
+check(_vl.ledger({}, None, {"tier": None, "why_none": "no acreage on record"}, None)["entries"] == [] and _vl.facts(_vl.ledger({}, None, None)) == [] and _vl.verified("County clerk instrument 2024-1234", None) and not _vl.verified("a neighbour said", None) and _vl.verified("MLS", "licensed:mls-2026"),
+      "nothing on file, nothing in the ledger; verification is a licence or a recorded instrument")
+check(_vl._residual_mid({"residual": {"low": 1.0, "mid": 2.0, "high": 3.0}}) == (2.0, 1.0, 3.0) and _vl._residual_mid({"residual": [1, 2, 3]}) == (2.0, 1.0, 3.0) and _vl._residual_mid({"why_none": "no budget"}) == (None, None, None), "the residual's central figure is read from either shape, and a missing residual is none")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

@@ -166,13 +166,17 @@ def price_line(card: dict) -> str | None:
     return " · ".join(bits) + f" — evidence: {tier}; {card['provenance']}"
 
 
+def market_path(county: str, root: str | None = None) -> str:
+    root = root or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    return os.path.join(root, "cad_local", f"{county}.market.json")
+
+
 def load_market(county: str, root: str | None = None) -> dict:
     """{apn: market facts} from cad_local/<County>.market.json, or {}: a licensed
     feed or a hand entry lands here, never a guess. Each entry may carry
     asking, asking_source, last_sale, last_sale_date, last_sale_source and
     comps: [{price_per_acre, date, acres, distance_mi, source, licence}]."""
-    root = root or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-    p = os.path.join(root, "cad_local", f"{county}.market.json")
+    p = market_path(county, root)
     try:
         with open(p, encoding="utf-8") as fh:
             d = json.load(fh)

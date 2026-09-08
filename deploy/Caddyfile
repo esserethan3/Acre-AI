@@ -7,8 +7,10 @@
         X-Frame-Options SAMEORIGIN
         Referrer-Policy strict-origin-when-cross-origin
     }
+    # the largest upload is the data room's 20 MB document, sent base64 in a JSON body (4/3 the size);
+    # a body over this limit is refused here with 413 before the portal's own message can say why
     request_body {
-        max_size 2MB
+        max_size 28MB
     }
     reverse_proxy portal:8300 {
         header_up X-Forwarded-Proto https

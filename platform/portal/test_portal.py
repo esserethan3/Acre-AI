@@ -575,6 +575,10 @@ def main() -> None:
           f"the image keeps every directory the portal writes on the state volume and reads the index and the tiles from the mount ({_bad or 'all set'})")
     with open(os.path.join(ROOT, ".dockerignore"), encoding="utf-8") as fh:
         _di = {ln.strip() for ln in fh if ln.strip() and not ln.startswith("#")}
+    with open(os.path.join(ROOT, "deploy", "Caddyfile"), encoding="utf-8") as fh:
+        _cm = __import__("re").search(r"max_size\s+(\d+)MB", fh.read())
+    _biggest = max(A.DOC_CAP, A.FILE_CAP) * 4 / 3 / (1024 * 1024)
+    check(_cm is not None and int(_cm.group(1)) >= _biggest, f"Caddy lets the largest upload through — the data room's document as base64 in a JSON body ({_cm and _cm.group(1)} MB against {_biggest:.1f} MB)")
     check({"cad_local", "contacts", "sources", ".git"} <= _di, f"the build context leaves the licensed county files, the contact sheets, the source archives and the git history out of the image ({sorted(_di & {'cad_local', 'contacts', 'sources', '.git'})})")
     wr = c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "water"}).json()
     c.patch(f"/api/requests/{wr['id']}", json={"status": "requested"})

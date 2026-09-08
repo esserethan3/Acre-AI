@@ -2197,9 +2197,14 @@ def site_text(request: Request, county: str, apn: str, use: str | None = None):
 # ----------------------------------------------------------------- projects --
 
 @app.get("/api/projects")
-def projects(request: Request):
+def projects(request: Request, archived: int = 0):
+    """The workspace's live projects; archived=1 lists the archived ones instead (a consultant sees neither of those)."""
     u = current(request)
     sql, args = visible_projects_sql(u)
+    if archived:
+        if u["role"] == "external":
+            raise HTTPException(403, "archived projects are the workspace's own")
+        sql = sql.replace("archived=0", "archived=1")
     ps = q(sql, args)
     for p in ps:
         p["profile"] = db.loads(p.pop("profile_json", None)); p["target"] = db.loads(p.pop("target_json", None))
@@ -2636,6 +2641,27 @@ async def alerts_read(request: Request):
 
 
 # ------------------------------------------------------------------ reports --
+
+@app.delete("/api/reports/{rid}")
+def report_revoke(request: Request, rid: int):
+    """Revoke a share link: the memo's row and its HTML, markdown and PDF go, and /r/{token} answers 404 from then on."""
+    u = current(request); require(u, "admin", "analyst")
+    r = q1("select * from reports where id=? and workspace_id=?", (rid, u["workspace_id"]))
+    if not r:
+        raise HTTPException(404, "no such report")
+    if r.get("project_id"):
+        project_for(u, int(r["project_id"]))
+    base = (r.get("path") or "")
+    for f in ([base, base[:-5] + ".md", base[:-5] + ".pdf"] if base.endswith(".html") else [base]):
+        try:
+            if f and os.path.exists(f):
+                os.remove(f)
+        except OSError:
+            pass
+    x("delete from reports where id=?", (rid,))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"share link revoked: {r.get('title') or r.get('token')}")
+    return {"ok": True, "revoked": rid}
+
 
 @app.get("/api/reports")
 def reports(request: Request):

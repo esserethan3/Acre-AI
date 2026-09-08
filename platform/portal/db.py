@@ -110,6 +110,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table workspaces add column digest_at real"); con.commit()
     if "project_id" not in {r[1] for r in con.execute("pragma table_info(reports)")}:   # the pipeline memo: a report of a project, not a site
         con.execute("alter table reports add column project_id integer"); con.commit()
+    if "scope" not in {r[1] for r in con.execute("pragma table_info(api_keys)")}:      # read-only keys: a key made before the column is a write key
+        con.execute("alter table api_keys add column scope text default 'write'"); con.commit()
     plain = [r[0] for r in con.execute("select token from sessions") if not re.fullmatch(r"[0-9a-f]{64}", r[0] or "")]
     if plain:                                                            # sessions written before the store kept hashes: keep them, hashed
         con.executemany("update sessions set token=? where token=?", [(session_key(t), t) for t in plain]); con.commit()
@@ -178,10 +180,12 @@ def set_password(con, user_id: int, password: str) -> None:
     con.execute("update users set pw_hash=?, salt=?, must_change=0 where id=?", (_hash(password, salt), salt, user_id)); con.commit()
 
 
-def create_api_key(con, ws_id: int, name: str) -> str:
+def create_api_key(con, ws_id: int, name: str, scope: str = "write") -> str:
+    """A bearer key, shown once and stored as its hash. Its scope: write (an
+    analyst of the workspace) or read (a viewer — every write refused)."""
     key = "acre_" + secrets.token_urlsafe(24)
-    con.execute("insert into api_keys (workspace_id, name, key_hash, prefix, created) values (?,?,?,?,?)",
-                (ws_id, name, hashlib.sha256(key.encode()).hexdigest(), key[:10], time.time())); con.commit()
+    con.execute("insert into api_keys (workspace_id, name, key_hash, prefix, created, scope) values (?,?,?,?,?,?)",
+                (ws_id, name, hashlib.sha256(key.encode()).hexdigest(), key[:10], time.time(), scope)); con.commit()
     return key
 
 
@@ -192,7 +196,9 @@ def workspace_for_key(con, key: str | None) -> dict | None:
     if not row:
         return None
     con.execute("update api_keys set last_used=? where id=?", (time.time(), row["id"])); con.commit()
-    return dict(con.execute("select * from workspaces where id=?", (row["workspace_id"],)).fetchone())
+    ws = dict(con.execute("select * from workspaces where id=?", (row["workspace_id"],)).fetchone())
+    ws["key_scope"] = row["scope"] or "write"; ws["key_name"] = row["name"]      # read by current(), which lifts them off the workspace
+    return ws
 
 
 def log(con, ws_id: int, user_id: int | None, text: str) -> None:

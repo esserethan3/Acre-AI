@@ -544,7 +544,9 @@ def current(request: Request) -> dict:
         wait = _api_limited(key)
         if wait:
             raise HTTPException(429, f"API rate limit: {API_RATE[0]} requests in {API_RATE[1] // 60} minutes — retry in {wait} s", headers={"Retry-After": str(wait)})
-        return {"id": None, "email": "api-key", "name": ws["name"] + " API", "role": "analyst", "workspace_id": ws["id"], "api": True, "workspace": ws}
+        scope = ws.pop("key_scope", None) or "write"; kname = ws.pop("key_name", None)
+        return {"id": None, "email": "api-key", "name": ws["name"] + " API", "role": "viewer" if scope == "read" else "analyst",
+                "workspace_id": ws["id"], "api": True, "scope": scope, "key_name": kname, "workspace": ws}
     with _dblock:
         u = db.user_for_token(_dbcon, request.cookies.get(COOKIE))
     if not u:
@@ -3013,6 +3015,7 @@ def data(request: Request):
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
+    st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
     st["sources"] = "platform/docs/data-rights.md"
     return st
@@ -3107,7 +3110,7 @@ def workspace(request: Request):
     u = current(request)
     if u["role"] == "external":
         return {"workspace": {"name": u["workspace"]["name"], "plan": u["workspace"]["plan"], "default_use": u["workspace"]["default_use"]}, "keys": [], "targets": rd.TARGETS, "weights": rd.WEIGHTS}
-    return {"workspace": u["workspace"], "keys": q("select id, name, prefix, created, last_used, revoked from api_keys where workspace_id=? order by created desc", (u["workspace_id"],)),
+    return {"workspace": u["workspace"], "keys": q("select id, name, prefix, created, last_used, revoked, scope from api_keys where workspace_id=? order by created desc", (u["workspace_id"],)),
             "targets": rd.TARGETS, "weights": rd.WEIGHTS}
 
 
@@ -3125,13 +3128,19 @@ async def workspace_patch(request: Request):
     return {"ok": True}
 
 
+KEY_SCOPES = ("write", "read")   # write: the key acts as an analyst of the workspace; read: as a viewer — the search, the sites, the lists, every write refused
+
+
 @app.post("/api/keys")
 async def key_create(request: Request):
     u = current(request); require(u, "admin"); d = await body(request)
+    scope = str(d.get("scope") or "write").lower()
+    if scope not in KEY_SCOPES:
+        raise HTTPException(400, "scope is write (an analyst of the workspace) or read (a viewer: the search, the sites and the lists — no writes)")
     with _dblock:
-        key = db.create_api_key(_dbcon, u["workspace_id"], d.get("name") or "integration")
-    db.log(_dbcon, u["workspace_id"], u["id"], f"API key created: {key[:10]}…")
-    return {"key": key, "note": "shown once — store it now"}
+        key = db.create_api_key(_dbcon, u["workspace_id"], d.get("name") or "integration", scope)
+    db.log(_dbcon, u["workspace_id"], u["id"], f"API key created: {key[:10]}… ({scope})")
+    return {"key": key, "scope": scope, "note": "shown once — store it now"}
 
 
 @app.delete("/api/keys/{kid}")

@@ -877,6 +877,18 @@ def main() -> None:
     A.API_RATE = _rate; A._api_hits.clear()
     check(_codes == [200, 200, 200, 429] and _r429.status_code == 429 and _r429.headers.get("retry-after", "").isdigit() and "rate limit" in _r429.json()["detail"],
           f"a key past its window is answered 429 with Retry-After and the limit in words ({_codes}, retry-after {_r429.headers.get('retry-after')})")
+    # read-only keys: a viewer under a bearer — the reads answer, every write is refused, the scope is on the listing
+    _rk = c.post("/api/keys", json={"name": "dashboard", "scope": "read"}).json(); _rh = {"Authorization": "Bearer " + _rk["key"]}
+    _rr = [c3.post("/api/v1/search", json={"text": text}, headers=_rh).status_code, c3.get("/api/v1/site/Bell/DEMO-1", headers=_rh).status_code, c3.get("/api/v1/projects", headers=_rh).status_code,
+           c3.post("/api/v1/readiness", json={"record": rd.DEMO, "use": "data_center"}, headers=_rh).status_code, c3.get("/api/alerts", headers=_rh).status_code, c3.get("/api/tasks", headers=_rh).status_code]
+    _rw = [c3.post(f"/api/v1/projects/{pid}/import", json={"text": "Bell,DEMO-1\n"}, headers=_rh).status_code, c3.post(f"/api/v1/projects/{pid}/move", json={"ids": [sid], "stage": "viewed"}, headers=_rh).status_code,
+           c3.post(f"/api/v1/projects/{pid}/report", json={}, headers=_rh).status_code, c3.post(f"/api/v1/projects/{pid}/rescore", json={}, headers=_rh).status_code,
+           c3.post("/api/v1/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}]}, headers=_rh).status_code]
+    _kl = c.get("/api/workspace").json()["keys"]
+    check(_rk["scope"] == "read" and all(x_ == 200 for x_ in _rr) and all(x_ == 403 for x_ in _rw) and c.post("/api/keys", json={"name": "x", "scope": "admin"}).status_code == 400
+          and next(k_ for k_ in _kl if k_["prefix"] == _rk["key"][:10])["scope"] == "read" and next(k_ for k_ in _kl if k_["prefix"] == key[:10])["scope"] == "write"
+          and any("(read)" in a_["text"] for a_ in c.get("/api/team").json()["activity"]),
+          f"a read-only key reads the search, a site, the projects, the readiness route, the alerts and the tasks ({_rr}) and is refused the import, the move, the memo, the re-score and the comparison ({_rw}); an unknown scope is a 400; the listing and the log show each key's scope")
     check(c.patch("/api/workspace", json={"default_use": "industrial", "default_load_mw": 40}).status_code == 200 and c.get("/api/workspace").json()["workspace"]["default_use"] == "industrial", "workspace defaults are editable")
     check(c.post("/api/password", json={"password": "short"}).status_code == 400, "a short password is refused")
     home = c.get("/")

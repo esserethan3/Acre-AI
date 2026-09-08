@@ -264,7 +264,7 @@ What is where:
 | Saved Searches | criteria kept with their last counts; Run; Monitor on/off |
 | Sites, Tasks, Digest, Reports, Alerts | every site in the pipeline; every deadline across the sites — open, overdue, this week, done, assigned to me — ticked off from the list; what changed in the last 7, 14 or 30 days (sites that joined, stage moves, offers, documents, answers, deadlines, memos, alerts) with a markdown copy for the weekly email; every memo with its share link, PDF and markdown, and Revoke to take a link back; what the monitor found (read marks are each person's own), and the same alerts posted to any webhook an admin registered |
 | Data / Exports | index and pass coverage, CSV / GeoJSON / KML / Excel, the monitor's last pass (and whether it is stale), the API and its reference, and the workspace export — every table the workspace owns as CSV in a zip or one JSON document, for admins |
-| Team, Settings | invites and roles (admin, analyst, viewer, external consultant), workspace defaults, API keys, password |
+| Team, Settings | invites and roles (admin, analyst, viewer, external consultant), workspace defaults, API keys (read-and-write or read-only), password |
 
 The memo (`platform/portal/memo.py`) is generated in under a second from
 the site payload: seventeen sections, the tiers kept visible, `/r/<token>`

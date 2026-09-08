@@ -206,6 +206,10 @@ def main() -> None:
               "Settings lists where this person is signed in, with this device marked and named")
         check(go("#/team", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("[...document.querySelectorAll('#view th')].some(t => t.textContent.trim() === 'Signed in') && [...document.querySelectorAll('#view tbody tr td')].some(t => /\\d+ devices?/.test(t.textContent))") is True,
               "Team counts each person's devices")
+        check(until("!!document.querySelector('#acList p') && document.querySelector('#acSum').textContent.includes('line')", 20) and ev("!!document.querySelector('#acQ') && !!document.querySelector('#acCsv') && document.querySelector('#acList').textContent.includes('signed in')") is True,
+              "Team lists the audit log with its filters and the CSV download")
+        ev("document.querySelector('#acQ').value = 'zzz-no-such-line'; document.querySelector('#acQ').dispatchEvent(new Event('input')); true")
+        check(until("document.querySelector('#acList').textContent.includes('Nothing matches') && document.querySelector('#acSum').textContent.startsWith('0 ')", 20), "a word no line carries empties the log and the count says nought")
         errs = ev("__errs")
         check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")
     finally:

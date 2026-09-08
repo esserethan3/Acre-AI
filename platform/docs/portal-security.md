@@ -25,7 +25,9 @@ What was checked and left as it is:
 
 Done since, on the same day: the page's script and styles moved to files (`static/app.js`, `static/app.css`) and every HTML response carries a Content-Security-Policy — scripts from this origin only, styles inline (the page and the memo set them in markup), MapLibre's basemap and glyph hosts named, `frame-ancestors 'self'`, `object-src 'none'` — verified in headless Chromium with zero violations across sign-in, search, the site page and the map; a password change ends the user's other sessions and an admin reset ends all of them; `ACRE_CHROME_SANDBOX=1` keeps Chromium's sandbox for the PDF where the host allows user namespaces; HTTPS termination and HSTS are in `deploy/Caddyfile`; the sessions table holds each cookie's SHA-256 rather than the cookie (sessions written before that are hashed in place on the next start), so a copy of the store — a backup, a stray file — signs nobody in.
 
-Still to do before a public deployment: an audit-log export, and the `claude-security` plugin's own scan once a session with dynamic workflows is available (its pipeline could not run here).
+The audit log — every activity line the portal writes: sign-ins, invitations, role changes, stage moves, exports, share links revoked, sessions ended — is read on the Team page by any signed-in member of the workspace, filtered by a window of days, a person and a word (`GET /api/activity?from=&to=&user=&q=&limit=&offset=`), and exported as CSV by an admin (`format=csv`, the same formula-safe cells as every export; the export is itself a line in the log); an external consultant and a bearer key are refused it.
+
+Still to do before a public deployment: the `claude-security` plugin's own scan once a session with dynamic workflows is available (its pipeline could not run here).
 
 Tooling: `pyrightconfig.json` makes the Python language server resolve the `platform/bulk`, `platform/etl` and `platform/portal` imports; CI runs Pyright over the portal and the engines. The `claude-security` and `security-guidance` plugins from the official marketplace are installed for the next session's review passes.
 

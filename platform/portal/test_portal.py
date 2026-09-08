@@ -1123,6 +1123,33 @@ def main() -> None:
           "an admin ends their own sessions from Settings, and a viewer signs nobody out")
     c.delete(f"/api/team/{_tu['id']}")
 
+    # the audit log: every activity line filtered by a window of days, a person and a word, a page at a time; CSV for an admin with
+    # formula-safe cells and its own activity line; a viewer reads and cannot export; a consultant and a key are refused
+    _me_id = c.get("/api/me").json()["user"]["id"]
+    A.db.log(A._dbcon, A.q1("select workspace_id from users where id=?", (_me_id,))["workspace_id"], _me_id, "=HYPERLINK(\"x\") audit probe line")
+    _ac = c.get("/api/activity?q=audit%20probe").json()
+    check(_ac["total"] == 1 and len(_ac["activity"]) == 1 and _ac["activity"][0]["user_id"] == _me_id and _ac["activity"][0]["user"] and _ac["q"] == "audit probe"
+          and any(p_["id"] == _me_id for p_ in _ac["users"]), "the audit log finds a line by its words and names who wrote it")
+    _ac_all = c.get("/api/activity?limit=5").json()
+    check(_ac_all["total"] >= 20 and len(_ac_all["activity"]) == 5 and _ac_all["activity"][0]["id"] >= _ac_all["activity"][4]["id"]
+          and c.get("/api/activity?limit=2&offset=2").json()["activity"][0]["id"] == c.get("/api/activity?limit=4").json()["activity"][2]["id"], "the log pages newest first")
+    _today = time.strftime("%Y-%m-%d", time.gmtime())
+    check(c.get(f"/api/activity?from={_today}").json()["total"] == _ac_all["total"] and c.get("/api/activity?to=2000-01-01").json()["total"] == 0
+          and c.get("/api/activity?from=2000-01-01&to=2000-01-02").json()["total"] == 0 and c.get("/api/activity?from=yesterday").status_code == 400,
+          "a window of days bounds the log and a bad date is refused")
+    _acu = c.get(f"/api/activity?user={_me_id}").json()
+    check(_acu["total"] >= 1 and all(a_["user_id"] == _me_id for a_ in _acu["activity"]) and _acu["user"] == _me_id
+          and c.get("/api/activity?user=999999").json()["total"] == 0, "user= keeps one person's lines")
+    _csv = c.get("/api/activity?format=csv&q=audit%20probe")
+    check(_csv.status_code == 200 and _csv.headers["content-type"].startswith("text/csv") and "acre-audit-" in _csv.headers["content-disposition"]
+          and _csv.text.splitlines()[0] == "id,at,user,email,text" and len(_csv.text.splitlines()) == 2 and "=HYPERLINK" in _csv.text and not _csv.text.splitlines()[1].split(",")[-1].startswith("=")
+          and "T" in _csv.text.splitlines()[1].split(",")[1] and _csv.text.splitlines()[1].split(",")[1].endswith("Z"),
+          "the CSV carries the filtered lines with ISO times and a formula-safe text cell")
+    check(any("audit log exported (1 line)" in a_["text"] for a_ in c.get("/api/activity?limit=3").json()["activity"]), "an export is itself a line in the log")
+    check(cv2.get("/api/activity?limit=1").status_code == 200 and cv2.get("/api/activity?format=csv").status_code == 403 and cx2.get("/api/activity").status_code == 403
+          and c3.get("/api/activity", headers=_hk).status_code == 403 and c.get("/api/activity?format=xml").status_code == 400,
+          "a viewer reads and cannot export, a consultant and a key are refused, and a format that is neither is a 400")
+
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

@@ -131,7 +131,9 @@ the project each names, `total` under the filter, `unread` for the caller and
 `kinds` as counts), and `GET /api/sessions` (the caller's own live sessions —
 the device, the address, when opened and last used, this one marked — with
 `DELETE /api/sessions/{id}` and `POST /api/sessions/end_others`; a key has
-none) — each answering to the
+none), and `GET /api/activity?from=&to=&user=&q=&limit=&offset=` (the
+workspace's audit log, newest first, with `total` and the people to filter
+by; `format=csv` for an admin; a key is refused) — each answering to the
 signed-in session. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row

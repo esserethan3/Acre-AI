@@ -27,7 +27,7 @@ place a workspace writes a name — its own contacts on its own deal — and
 those rows are read by the acquisition routes alone, for that workspace.
 """
 from __future__ import annotations
-import argparse, io, json, os, re, secrets, subprocess, sys, threading, time
+import argparse, calendar, io, json, os, re, secrets, subprocess, sys, threading, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.join(ROOT, "platform", "etl"), HERE):
@@ -3201,7 +3201,7 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
@@ -3217,6 +3217,64 @@ def team(request: Request):
     return {"users": q("select u.id, u.email, u.name, u.role, u.created, u.last_login, u.must_change, u.totp_enabled, "
                        "(select count(*) from sessions s where s.user_id=u.id and s.expires>?) as sessions from users u where u.workspace_id=? order by u.created", (now(), u["workspace_id"])),
             "activity": q("select a.*, u.name as user from activity a left join users u on u.id=a.user_id where a.workspace_id=? order by a.at desc limit 100", (u["workspace_id"],))}
+
+
+ACTIVITY_MAX = 1000
+
+
+def _day_bound(s: str, end: bool = False) -> float | None:
+    """A YYYY-MM-DD bound as an epoch (UTC): the start of that day, or the end of it."""
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:
+        t = time.strptime(s, "%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(400, "a date is YYYY-MM-DD")
+    return calendar.timegm(t) + (86400 if end else 0)
+
+
+@app.get("/api/activity")
+def activity(request: Request, q_: str = Query("", alias="q"), user: int = 0, from_: str = Query("", alias="from"), to: str = "",
+             limit: int = 100, offset: int = 0, format: str = "json"):
+    """The audit log: every line the portal wrote about the workspace — who did what and when — filtered by a window of days,
+    a person and a word, a page at a time; as CSV for an admin (the same formula-safe cells as every export). A key
+    reads none of it."""
+    u = current(request); require(u, "admin", "analyst", "viewer")
+    if u.get("api"):
+        raise HTTPException(403, "the audit log answers to a signed-in person")
+    fmt = (format or "json").lower()
+    if fmt not in ("json", "csv"):
+        raise HTTPException(400, "format is json or csv")
+    if fmt == "csv":
+        require(u, "admin")
+    where = ["a.workspace_id=?"]; args: list = [u["workspace_id"]]
+    lo = _day_bound(from_); hi = _day_bound(to, end=True)
+    if lo is not None:
+        where.append("a.at>=?"); args.append(lo)
+    if hi is not None:
+        where.append("a.at<?"); args.append(hi)
+    if user:
+        where.append("a.user_id=?"); args.append(int(user))
+    word = (q_ or "").strip()[:80]
+    if word:
+        where.append("(a.text like ? or u.name like ? or u.email like ?)"); args += [f"%{word}%"] * 3
+    frm = "from activity a left join users u on u.id=a.user_id where " + " and ".join(where)
+    total = int((q1(f"select count(*) as n {frm}", tuple(args)) or {}).get("n") or 0)
+    limit = max(1, min(int(limit if limit is not None else 100), ACTIVITY_MAX)); offset = max(0, int(offset or 0))
+    sel = "select a.id, a.at, a.user_id, coalesce(u.name, u.email) as user, u.email, a.text"
+    if fmt == "csv":
+        rows = q(f"{sel} {frm} order by a.at desc, a.id desc", tuple(args))
+        for r in rows:
+            r["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(r["at"] or 0))
+        db.log(_dbcon, u["workspace_id"], u["id"], f"audit log exported ({len(rows)} line{'s' if len(rows) != 1 else ''})")
+        name = f"acre-audit-{time.strftime('%Y%m%d', time.gmtime())}"
+        return Response(wsexport._csv(rows, ["id", "at", "user", "email", "text"]), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{name}.csv"'})
+    rows = q(f"{sel} {frm} order by a.at desc, a.id desc limit ? offset ?", (*args, limit, offset))
+    people = q("select id, coalesce(name, email) as name from users where workspace_id=? order by name", (u["workspace_id"],))
+    return {"activity": rows, "total": total, "limit": limit, "offset": offset, "from": from_ or None, "to": to or None, "q": word or None,
+            "user": int(user) or None, "users": people}
 
 
 @app.post("/api/team")

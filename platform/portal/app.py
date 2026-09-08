@@ -42,6 +42,7 @@ import outline                                                            # noqa
 import assembly                                                           # noqa: E402
 import costs                                                              # noqa: E402
 import verify                                                             # noqa: E402
+import geometry                                                           # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -218,6 +219,11 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     county = rec["parcel.county"]
     verifications = _request_rows(ws_id, county, apn) if ws_id else []
     rec.update(verify.confirmations(verifications))
+    geo = geometry.cached(county, apn)
+    if geo and geo.get("complete") and geo.get("net_developable_acres") is not None:
+        rec["geometry.gross_acres"] = geo.get("gross_acres"); rec["geometry.net_developable_acres"] = geo["net_developable_acres"]
+        rec["geometry.net_share"] = geo.get("net_share"); rec["geometry.net_pieces"] = geo.get("net_pieces")
+        rec["geometry.taken"] = ", ".join(c["label"].lower() for c in geo.get("constraints") or [] if c.get("excluded") and c.get("acres"))
     r = rd.readiness(rec, target)
     lines = {k: fn(rec) for k, fn in LINES.items()}
     lines = {k: v for k, v in lines.items() if v}
@@ -269,6 +275,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "price": pc, "gates": {"n": len(gates), "unverified": len(unverified), "load_bearing": load_bearing[:12],
                                   "note": None if gates else f"no encoded county rules for {county} County yet — the lot-yield engine does not score here"},
            "generated": time.strftime("%Y-%m-%d %H:%M")}
+    out["geometry"] = geometry.summary(geo) if geo else None; out["geometry_facts"] = geometry.facts(geo) if geo else []
     out["verifications"] = [{k: v.get(k) for k in ("id", "kind", "authority", "status", "question", "sent_at", "response_at", "summary", "result")} for v in verifications]
     try:
         out["budget"] = costs.budget(rec, r["target"], pc)
@@ -727,6 +734,28 @@ def site_outline(request: Request, county: str, apn: str, fetch: int = 1):
     return {"outline": {"type": "Feature", "properties": {k: o.get(k) for k in ("prop_id", "matched", "gis_acres", "drawn_acres", "legal_acres", "tax_year", "source", "vertices", "footprints", "fetched")},
                         "geometry": {"type": "Polygon", "coordinates": o["rings"]}},
             "facts": outline.facts(o, rec.get("parcel.gross_acres")), "source": "TxGIO StratMap land parcels (most recent), identify at the centroid"}
+
+
+@app.get("/api/site/{county}/{apn}/geometry.json")
+def site_geometry(request: Request, county: str, apn: str, fetch: int = 1):
+    """The parcel measured on its own outline: flood, wetlands, slope, the
+    corridors that cross it, the footprints inside it, the road frontage, and
+    net developable acres — measured on the first look (five to fifteen
+    seconds; FEMA, 3DEP and the RRC are asked), cached when every layer
+    answered. {"geometry": null, "why": ...} without an outline."""
+    current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    o = outline.cached(rec["parcel.county"], apn)
+    if not o:
+        return {"geometry": None, "why": "no outline held for this parcel yet — the aerial's first look fetches it"}
+    g = geometry.measure(rec["parcel.county"], apn, rec, o=o) if fetch else geometry.cached(rec["parcel.county"], apn)
+    if not g or g.get("why_none"):
+        return {"geometry": None, "why": (g or {}).get("why_none") or "not measured yet"}
+    return {"geometry": geometry.summary(g), "facts": geometry.facts(g),
+            "net": {"type": "MultiPolygon", "coordinates": g.get("net_rings") or []}, "excluded": {"type": "MultiPolygon", "coordinates": g.get("excluded_rings") or []},
+            "source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints"}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

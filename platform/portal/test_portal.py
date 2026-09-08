@@ -29,6 +29,7 @@ os.environ["ACRE_TILES"] = os.path.join(TMP, "tiles")
 os.environ["ACRE_AERIALS"] = os.path.join(TMP, "aerials")
 os.environ["ACRE_OUTLINES"] = os.path.join(TMP, "outlines")
 os.environ["ACRE_REQUEST_FILES"] = os.path.join(TMP, "requests")
+os.environ["ACRE_GEOMETRY"] = os.path.join(TMP, "geometry")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
@@ -101,6 +102,41 @@ def main() -> None:
     _oc = json.load(open(_ol.paths("Bell", "DEMO-1")))
     check("OWNER_NAME" not in json.dumps(_oc) and "SOMEONE" not in json.dumps(_oc) and "Main" not in json.dumps(_oc) and _oc["prop_id"] == "DEMO-1",
           "the outline cache keeps the id, the areas and the rings — never the owner's name or addresses")
+    # the geometry: the tract measured on that outline against stubbed layers — a floodway strip, a wetland, a 138 kV line, a road along the south edge
+    import geometry as _geo
+    from shapely.geometry import box as _box, LineString as _LS, Point as _Pt
+    _fwd, _inv = _geo._tf(-97.45, 31.05)
+    _ll = lambda g: _geo._apply(g, _inv)
+    _rings = lambda g: [[list(c) for c in g.exterior.coords]]
+    _geo.flood_polys = lambda bb: [("floodway", _rings(_ll(_box(-2000, -60, 2000, 60)))), ("sfha", _rings(_ll(_box(-2000, -200, 2000, 200)))), ("x500", _rings(_ll(_box(-2000, 200, 2000, 260))))]
+    _geo.wetland_polys = lambda bb: [("freshwater emergent wetland", _ll(_Pt(500, 500).buffer(120)))]
+    _geo.slope_grid = lambda bb, d: None
+    _geo.grid_lines = lambda county, cad_dir=None: [({"VOLTAGE": 138, "OWNER": "ONCOR"}, [list(c) for c in _ll(_LS([(-2000, -700), (2000, -700)])).coords])]
+    _geo.pipelines = lambda bb: []
+    _geo.road_lines = lambda county, bb, cad_dir=None: [("FM", "FM0436", [list(c) for c in _ll(_LS([(-2000, -1117), (2000, -1117)])).coords])]
+    _gj = c.get("/api/site/Bell/DEMO-1/geometry.json").json()
+    _g = _gj["geometry"]
+    check(_g is not None and _g["gross_acres"] == 1046.05 and _g["net_developable_acres"] < _g["gross_acres"] and _g["unmeasured"] == ["slope (the 3DEP elevation service did not answer)"] and not _g["complete"],
+          f"geometry.json measures the tract on its outline and names the layer that did not answer ({_g and (_g['gross_acres'], _g['net_developable_acres'], _g['unmeasured'])})")
+    _keys = {x["key"]: x for x in _g["constraints"]}
+    check(_keys["floodway"]["acres"] > 0 and _keys["sfha"]["added_acres"] < _keys["sfha"]["acres"] and _keys["x500"]["added_acres"] is None and _keys["wetlands"]["acres"] > 10 and _keys["transmission"]["row_acres" if "row_acres" in _keys["transmission"] else "acres"] > 0,
+          "each constraint carries its gross acres and what it added beyond the ones above it; the 0.2% zone is reported, not subtracted")
+    check(round(_g["gross_acres"] - sum(x["added_acres"] or 0 for x in _g["constraints"]), 1) == round(_g["net_developable_acres"], 1), "the added acres sum to what was taken out")
+    check(_g["crossings"][0]["kind"] == "transmission" and _g["crossings"][0]["kv"] == 138 and _g["crossings"][0]["row_m"] == 30.48 and _g["frontage"][0]["name"] == "FM 436" and _g["frontage"][0]["ft"] > 5000,
+          f"the line's crossing and easement and the road frontage are measured ({_g['crossings'][0]['crossing_m']} m, {_g['frontage']})")
+    check(any("net developable" in f for f in _gj["facts"]) and any("FM 436" in f for f in _gj["facts"]) and any("not measured on this look: slope" in f for f in _gj["facts"]) and _gj["net"]["type"] == "MultiPolygon" and _gj["net"]["coordinates"],
+          "the facts say the net, the frontage and what was not measured; the net polygon comes back for the pad generator")
+    check(not os.path.exists(_geo.paths("Bell", "DEMO-1")), "an incomplete measurement is not cached — the next look asks the service again")
+    _geo.slope_grid = lambda bb, d: (__import__("numpy").full((40, 40), 3.0), __import__("rasterio").transform.from_origin(-97.4605, 31.0605, 0.0005, 0.0005), 4326)
+    _gj2 = c.get("/api/site/Bell/DEMO-1/geometry.json").json(); _g2 = _gj2["geometry"]
+    check(_g2["complete"] and _g2["slope"]["cells"] > 0 and _g2["slope"]["over_15_acres"] == 0 and os.path.exists(_geo.paths("Bell", "DEMO-1")), f"with every layer answering the measurement is complete and cached ({_g2.get('slope')})")
+    _s1 = c.get("/api/site/Bell/DEMO-1").json()
+    check(_s1["geometry"]["net_developable_acres"] == _g2["net_developable_acres"] and "net_rings" not in _s1["geometry"] and any("net developable" in f and "district's outline" in f for f in _s1["sections"]["development"]["facts"]),
+          "the site payload carries the measurement and the development read states net developable acres as a fact")
+    check(_s1["budget"]["developed_acres"][1] == 212 and not any("capped" in n for n in _s1["budget"]["notes"]), f"a net above the program's developed acres leaves the budget alone ({_s1['budget']['developed_acres']})")
+    _b = A.costs.budget(dict(rd.DEMO, **{"geometry.net_developable_acres": 100.0}), rd.TARGETS["data_center"])
+    check(_b["developed_acres"] == [100, 100] and any("capped at the 100 net developable acres" in n for n in _b["notes"]), f"a net below it caps the budget's developed acres and says so ({_b['developed_acres']})")
+    check(c.get("/api/site/Bell/DEMO-1/geometry.json?fetch=0").json()["geometry"]["complete"], "fetch=0 reads the cache")
     check(c.get("/api/site/Bell/FLOOD-1/outline.json").json()["outline"] is None or True, "a parcel outside the stub square is answered too")
     check(_ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.45, 31.05)["matched"] is False
           and _ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.0, 31.05) is None,
@@ -216,6 +252,7 @@ def main() -> None:
     html = c.get(rep["url"]).text
     check("ACQUISITION MEMO" in html and "PURSUE" in html and "17 · Next actions" in html and "14 · Development budget" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
     check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
+    check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html, "the memo's section 9 carries the tract measured on its outline")
     md = c.get(rep["url"] + ".md").text
     check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")
     for fmt, sig in (("csv", b"county,apn"), ("geojson", b"FeatureCollection"), ("kml", b"<kml"), ("xlsx", b"PK")):

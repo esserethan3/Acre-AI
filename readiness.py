@@ -431,6 +431,14 @@ def development_readiness(rec: dict, target: dict) -> dict:
             c["confirm"].append("what the mapped structures are and whether they stay — the aerial and the roll's improvement value")
         else:
             c["facts"].append("no mapped building footprint within a parcel-sized circle of the centroid (Overture)")
+    nda = _num(rec.get("geometry.net_developable_acres"))
+    if nda is not None:
+        ga = _num(rec.get("geometry.gross_acres")) or 0.0; share = _num(rec.get("geometry.net_share"))
+        c["facts"].append(f"net developable {nda:,.1f} of {ga:,.1f} acres measured on the district's outline itself — {rec.get('geometry.taken') or 'nothing mapped'} taken out"
+                          + (f"; in {int(rec.get('geometry.net_pieces') or 1)} pieces" if (rec.get("geometry.net_pieces") or 1) > 1 else "") + " (FEMA NFHL, USFWS NWI, 3DEP, HIFLD, RRC; not a survey)")
+        if share is not None and share < 0.5:
+            s -= 8.0
+            c["penalties"].append(f"under half the outline is developable after the mapped constraints ({share:.0%})")
     dw = rec.get("parcel.dwelling_suitability")
     if dw:
         c["facts"].append(f"SSURGO rates dwellings on slab '{dw}'" + (f" — {rec.get('parcel.dwelling_limitation')}" if rec.get("parcel.dwelling_limitation") else ""))

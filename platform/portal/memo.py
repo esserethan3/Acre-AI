@@ -302,6 +302,27 @@ def _verifications_html(site: dict) -> str:
     return out + "</table>"
 
 
+def _geometry_html(site: dict) -> str:
+    """The tract measured on its own outline — net developable acres and where
+    the acres went — when the site page has measured it."""
+    g = site.get("geometry") or {}
+    if not g or g.get("net_developable_acres") is None:
+        return ""
+    def _added(c):
+        return "" if c.get("added_acres") is None else f"{c['added_acres']:,.1f}"
+    rows = "".join(f"<tr><th>{_esc(c['label'])}</th><td>{c['acres']:,.1f}</td><td>{_added(c)}</td><td class=mute>{_esc(c['basis'])}</td></tr>"
+                   for c in g.get("constraints") or [])
+    out = (f"<h3>Parcel geometry — net developable acres</h3><p><span class='tier fact'>Verified fact</span> <b>{g['net_developable_acres']:,.1f} net developable of {g['gross_acres']:,.1f} acres</b> "
+           f"({(g.get('net_share') or 0) * 100:.0f}%) on the district's outline; {g.get('excluded_acres', 0):,.1f} acres taken out"
+           + (f", the developable ground in {g['net_pieces']} pieces (largest {g.get('net_largest_piece_acres', 0):,.1f})" if (g.get("net_pieces") or 1) > 1 else "") + ".</p>"
+           f"<table><tr><th>Constraint</th><th>Acres inside</th><th>Added to the exclusion</th><th>Basis</th></tr>{rows}</table>")
+    facts = [f for f in site.get("geometry_facts") or [] if not f.startswith("net developable")]
+    if facts:
+        out += "<ul>" + "".join(f"<li>{_esc(f)}</li>" for f in facts) + "</ul>"
+    out += "".join(f"<p class=mute>{_esc(n)}</p>" for n in g.get("notes") or [])
+    return out
+
+
 def _money_range(lo, hi) -> str:
     m = lambda v: (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}k" if v >= 1e3 else f"${v:,.0f}")
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
@@ -372,7 +393,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
     parts.append(f"<h2>7 · Environmental</h2>{_lines({'lines': env}) or '<p class=mute>No environmental rows stamped here yet.</p>'}")
     parts.append(f"<h2>8 · Flood</h2><p>Special flood hazard area: {_pct(o.get('sfha_fraction'))} of the parcel · regulatory floodway: {_pct(o.get('floodway_fraction'))} · {_esc(card.get('flood_risk') or '')}</p>{_lines({'lines': fld})}")
-    parts.append(f"<h2>9 · Topography and ground</h2><p>Elevation {o.get('elev_m') or 0:,.0f} m · mean slope {o.get('slope_pct') or 0:.1f}% · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}")
+    parts.append(f"<h2>9 · Topography and ground</h2><p>Elevation {o.get('elev_m') or 0:,.0f} m · mean slope {o.get('slope_pct') or 0:.1f}% · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}" + _geometry_html(site))
     parts.append(f"<h2>10 · Development readiness — {'—' if d['score'] is None else round(d['score'])}/100</h2>{_tiered(d)}"
                  + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}}))
     parts.append("<h2>11 · Restrictions and the county's gates</h2>"

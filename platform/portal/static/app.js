@@ -335,6 +335,7 @@ async function site(county, apn) {
   <div class="grid" style="grid-template-columns:2fr 1fr">
     <div class="grid">
       <figure class="card aerial" id="aerialCard" hidden><img id="aerialImg" alt="" loading="lazy"><figcaption id="aerialCap" class="small mute"></figcaption></figure>
+      <section class="card" id="geomCard" aria-labelledby="geomH" hidden><h2 id="geomH" style="margin:0 0 6px">Parcel geometry</h2><p class="small mute" id="geomStatus">Measuring the tract on its outline — flood, wetlands, grade, corridors, frontage…</p><div id="geomBody"></div></section>
       <div class="card"><h2 style="margin:0 0 6px">Recommendation</h2><p><b>${esc(s.verdict)}</b> — ${esc((s.reasons || []).join('; '))}</p>
         <h3>AI analysis</h3><div class="para">${(s.analysis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="small mute">${esc(s.engine_note)}</p></div>
       <div class="card"><h2 style="margin:0 0 8px">Overview</h2><div class="kv">
@@ -378,7 +379,7 @@ async function site(county, apn) {
   api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/aerial.json`).then(a => { const card = $('#aerialCard'); if (!card || !a || !a.aerial) return;
     const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the yellow circle is the parcel's own area on its centroid${a.aerial.outline ? ', the cyan line the parcel\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false;
     api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
-      ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); }).catch(() => {}); }).catch(() => {});
+      ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
   loadVerify(s, t);
   $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
@@ -390,6 +391,21 @@ async function site(county, apn) {
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* ------------------------------------------------------------ geometry --- */
+async function loadGeometry(s) {
+  const card = $('#geomCard'); if (!card) return; card.hidden = false;
+  let g; try { g = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/geometry.json`); } catch (e) { $('#geomStatus').textContent = e.message; return; }
+  if (!g || !g.geometry) { $('#geomStatus').textContent = g?.why || 'Not measured.'; return; }
+  const m = g.geometry; const st = $('#geomStatus'); st.hidden = true;
+  const cons = (m.constraints || []);
+  $('#geomBody').innerHTML = `<p><span class="tier fact">Verified fact<span class="sr">: </span></span><b>${fmt(m.net_developable_acres, 1)} net developable of ${fmt(m.gross_acres, 1)} acres</b> <span class="small mute">(${Math.round((m.net_share || 0) * 100)}%) on the district's outline${m.net_pieces > 1 ? `, in ${m.net_pieces} pieces — the largest ${fmt(m.net_largest_piece_acres, 1)} acres` : ''}</span></p>
+    <div class="tbl"><table><thead><tr><th>Constraint</th><th class="n">Acres inside</th><th class="n">Added</th><th>Basis</th></tr></thead><tbody>${cons.map(c => `<tr><td>${esc(c.label)}</td><td class="n">${fmt(c.acres, 1)}</td><td class="n">${c.added_acres == null ? '<span class="mute">—</span>' : fmt(c.added_acres, 1)}</td><td class="small mute">${esc(c.basis)}</td></tr>`).join('')}
+    <tr><td><b>Net developable</b></td><td class="n"><b>${fmt(m.net_developable_acres, 1)}</b></td><td class="n">${fmt(m.excluded_acres, 1)} out</td><td class="small mute">${esc(m.basis || '')}</td></tr></tbody></table></div>
+    <ul class="t">${(g.facts || []).filter(f => !f.startsWith('net developable')).map(f => `<li class="small">${esc(f)}</li>`).join('')}</ul>
+    ${(m.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
+    <p class="small mute">Measured ${esc(m.measured || '')} · ${esc(g.source || '')}</p>`;
 }
 
 /* -------------------------------------------------------- verification --- */

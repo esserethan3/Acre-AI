@@ -71,6 +71,10 @@ def budget(rec: dict, target: dict, price: dict | None = None, A: dict | None = 
     lines: list[dict] = []; notes: list[str] = []
     ds_lo, ds_hi = A["developed_share"][use]
     dev_lo, dev_hi = acres * ds_lo, acres * ds_hi
+    nda = _num(rec.get("geometry.net_developable_acres"))
+    if nda is not None and nda < dev_hi:                       # the outline's net developable acres cap the program where they are measured
+        dev_hi = nda; dev_lo = min(dev_lo, nda)
+        notes.append(f"developed acres capped at the {nda:,.0f} net developable acres measured on the district's outline (floodway, floodplain, wetlands, steep ground and corridors out)")
     # land
     ea = (price or {}).get("estimated_acquisition")
     est = _num(ea.get("value") if isinstance(ea, dict) else ea)

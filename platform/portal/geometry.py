@@ -96,6 +96,15 @@ def _rings_of(geom) -> list:
     return out
 
 
+def _lines_of(geom) -> list:
+    """The line(s) as coordinate lists (a MultiLineString → several)."""
+    if geom is None or geom.is_empty:
+        return []
+    if geom.geom_type == "LineString":
+        return [[list(c) for c in geom.coords]]
+    return [[list(c) for c in g.coords] for g in getattr(geom, "geoms", []) if g.geom_type == "LineString"]
+
+
 def _acres(geom) -> float:
     return round(geom.area / SQM_PER_ACRE, 2) if geom is not None and not geom.is_empty else 0.0
 
@@ -377,7 +386,7 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
             b = ln.buffer(w / 2.0)
             buf.append(b)
             rows.append({"kind": "transmission", "kv": a.get("VOLTAGE"), "owner": a.get("OWNER"), "crossing_m": round(x.length),
-                         "row_m": w, "row_acres": _acres(b.intersection(parcel))})
+                         "row_m": w, "row_acres": _acres(b.intersection(parcel)), "path": _lines_of(_apply(x, inv))})
         out["crossings"] += rows
         take("transmission", "Transmission easements", unary_union(buf) if buf else None,
              "HIFLD lines that cross the tract, at a typical easement width by voltage (150 ft at 345 kV, 100 ft at 138 kV, 80 ft at 69 kV) — the recorded grant governs")
@@ -394,7 +403,7 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
             b = ln.buffer(PIPE_ROW_M / 2.0)
             buf.append(b)
             rows.append({"kind": "pipeline", "commodity": a.get("COMMODITY_DESCRIPTION"), "operator": a.get("OPERATOR"), "diameter_in": a.get("DIAMETER"),
-                         "crossing_m": round(x.length), "row_m": PIPE_ROW_M, "row_acres": _acres(b.intersection(parcel))})
+                         "crossing_m": round(x.length), "row_m": PIPE_ROW_M, "row_acres": _acres(b.intersection(parcel)), "path": _lines_of(_apply(x, inv))})
         out["crossings"] += rows
         take("pipelines", "Pipeline easements", unary_union(buf) if buf else None,
              "RRC pipelines in service that cross the tract, at a 50 ft easement — the recorded grant governs")
@@ -414,20 +423,22 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
             (osm if sysname == "OSM" else named).append((sysname, name, ln))
         by_name: dict = {}
         named_union = unary_union([ln for _, _, ln in named]) if named else None
+        segs: dict = {}
         for sysname, name, ln in named:
             seg = boundary.intersection(ln.buffer(ROAD_NEAR_M))
             if seg.length > 1:
                 k = (sysname, name)
                 by_name[k] = by_name.get(k, 0.0) + seg.length
-        local = 0.0
+                segs[k] = segs.get(k, []) + _lines_of(_apply(seg, inv))
+        local = 0.0; local_segs: list = []
         if osm:
             keep = [ln for _, _, ln in osm if named_union is None or ln.distance(named_union) > ROAD_MERGE_M]
             if keep:
                 seg = boundary.intersection(unary_union(keep).buffer(ROAD_NEAR_M))
-                local = seg.length
-        fr = [{"system": s, "name": _road_name(s, n), "m": round(m), "ft": round(m * FT_PER_M)} for (s, n), m in sorted(by_name.items(), key=lambda kv: -kv[1])]
+                local = seg.length; local_segs = _lines_of(_apply(seg, inv))
+        fr = [{"system": s, "name": _road_name(s, n), "m": round(m), "ft": round(m * FT_PER_M), "lines": segs.get((s, n), [])} for (s, n), m in sorted(by_name.items(), key=lambda kv: -kv[1])]
         if local > 1:
-            fr.append({"system": "local", "name": "county road or local street (OpenStreetMap)", "m": round(local), "ft": round(local * FT_PER_M)})
+            fr.append({"system": "local", "name": "county road or local street (OpenStreetMap)", "m": round(local), "ft": round(local * FT_PER_M), "lines": local_segs})
         out["frontage"] = fr
         out["frontage_m"] = round(sum(f["m"] for f in fr))
         out["frontage_share"] = round(sum(f["m"] for f in fr) / boundary.length, 3) if boundary.length else None
@@ -512,7 +523,10 @@ def measure(county: str, apn: str, rec: dict | None = None, root: str | None = N
 
 def summary(g: dict) -> dict:
     """The site payload's block: everything but the rings."""
-    return {k: v for k, v in g.items() if k not in ("net_rings", "excluded_rings")}
+    out = {k: v for k, v in g.items() if k not in ("net_rings", "excluded_rings")}
+    out["crossings"] = [{k: v for k, v in c.items() if k != "path"} for c in g.get("crossings") or []]
+    out["frontage"] = [{k: v for k, v in f.items() if k != "lines"} for f in g.get("frontage") or []]
+    return out
 
 
 def facts(g: dict) -> list[str]:

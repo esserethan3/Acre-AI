@@ -150,6 +150,15 @@ def main() -> None:
     check(_s2["pads"]["pads"][0]["acres"] == _pp[0]["acres"] and any("largest buildable pad" in f for f in _s2["sections"]["development"]["facts"]) and any("largest buildable pad" in f for f in _s2["pads_facts"]),
           "the site payload carries the pads and the development read states the largest one")
     check(c.get("/api/site/Bell/FLOOD-1/pads.json").json()["pads"] is None, "a parcel without measured geometry has no pads and says why")
+    # the site concept on that ground
+    _cj = c.get("/api/site/Bell/DEMO-1/concept.json?program=data_center&value=100").json()
+    check(_cj["concept"] and _cj["concept"]["fits"] and _cj["concept"]["totals"]["buildings"] == 3 and any(e["kind"] == "substation" for e in _cj["elements"]) and any(e["kind"] == "drive" for e in _cj["elements"]) and "rings" not in _cj["elements"][0] and len(_cj["features"]["features"]) == len(_cj["elements"]),
+          f"concept.json lays a 100 MW data center on the measured ground with its substation and a drive from FM 436 ({_cj['concept']['verdict']})")
+    check(any(n.startswith("CONCEPTUAL") for n in _cj["concept"]["notes"]) and _cj["programs"]["solar"]["unit"] == "MWac", "the answer is labelled conceptual and lists the programs")
+    _cs = c.get("/api/site/Bell/DEMO-1/concept.json?program=solar").json()
+    check(_cs["concept"]["totals"]["mwac"] > 50 and any(e["kind"] == "array" for e in _cs["elements"]), f"solar without a size reads the ground's capacity ({_cs['concept']['totals']['mwac']} MWac)")
+    check(c.get("/api/site/Bell/DEMO-1/concept.json?program=office").status_code == 400 and c.get("/api/site/Bell/DEMO-1/concept.json?program=solar&value=-1").status_code == 400 and c.get("/api/site/Bell/FLOOD-1/concept.json").json()["concept"] is None,
+          "an unknown program or a bad size is a 400; an unmeasured parcel has no concept and says why")
     check(c.get("/api/site/Bell/FLOOD-1/outline.json").json()["outline"] is None or True, "a parcel outside the stub square is answered too")
     check(_ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.45, 31.05)["matched"] is False
           and _ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.0, 31.05) is None,

@@ -44,6 +44,7 @@ import costs                                                              # noqa
 import verify                                                             # noqa: E402
 import geometry                                                           # noqa: E402
 import pads                                                               # noqa: E402
+import concept                                                            # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -786,6 +787,33 @@ def site_pads(request: Request, county: str, apn: str):
     return {"pads": pads.summary(p), "facts": pads.facts(p), "features": {"type": "FeatureCollection", "features": feats},
             "outline": {"type": "Polygon", "coordinates": o.get("rings") or []}, "net": {"type": "MultiPolygon", "coordinates": g.get("net_rings") or []},
             "excluded": {"type": "MultiPolygon", "coordinates": g.get("excluded_rings") or []}}
+
+
+@app.get("/api/site/{county}/{apn}/concept.json")
+def site_concept(request: Request, county: str, apn: str, program: str = "data_center", value: float | None = None):
+    """The Site Concept Generator: a program laid out on the measured ground —
+    buildings on the pads with their courts, yards and parking, the
+    substation by the transmission corridor, detention by the flood ground,
+    the buffer, the drive, the acres left — labelled conceptual. `program`
+    is data_center (value: MW), distribution or manufacturing (value: sq ft)
+    or solar (value: MWac, or the ground's capacity when absent)."""
+    current(request)
+    if program not in concept.PROGRAMS:
+        raise HTTPException(400, f"program must be one of {', '.join(concept.PROGRAMS)}")
+    if value is not None and not (0 < value < 1e9):
+        raise HTTPException(400, "value must be a positive number")
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    co = rec["parcel.county"]
+    g = geometry.cached(co, apn)
+    if not g or not g.get("complete"):
+        return {"concept": None, "why": "the parcel is not measured yet — the geometry card measures it once the outline is held"}
+    c = concept.build(co, apn, program, value, g=g)
+    if not c or c.get("why_none"):
+        return {"concept": None, "why": (c or {}).get("why_none") or "no developable polygon"}
+    return {"concept": {k: v for k, v in c.items() if k != "elements"}, "elements": [{k: v for k, v in e.items() if k != "rings"} for e in c["elements"]],
+            "features": concept.features(c), "programs": {k: {"label": v["label"], "param": v["param"], "default": v["default"], "unit": v["unit"]} for k, v in concept.PROGRAMS.items()}}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

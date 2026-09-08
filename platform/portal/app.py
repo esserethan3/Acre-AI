@@ -486,13 +486,41 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
 
 # --------------------------------------------------------------------- auth --
 
+API_RATE = (300, 300)                       # a bearer key: this many requests in this many seconds, then 429 with Retry-After
+_api_hits: dict[str, list] = {}
+_api_lock = threading.Lock()
+
+
+def _api_limited(key: str) -> int:
+    """Seconds until a key may call again, or 0 if it may now. A sliding window per
+    key hash — the key itself is never held — so one runaway integration cannot
+    take the funnel from every workspace."""
+    import hashlib
+    kh = hashlib.sha256(key.encode()).hexdigest()
+    limit, window = API_RATE
+    t = now()
+    with _api_lock:
+        hits = [h for h in _api_hits.get(kh, []) if t - h < window]
+        if len(hits) >= limit:
+            _api_hits[kh] = hits
+            return int(hits[0] + window - t) + 1
+        hits.append(t); _api_hits[kh] = hits
+        if len(_api_hits) > 500:
+            _api_hits.pop(next(iter(_api_hits)))
+    return 0
+
+
 def current(request: Request) -> dict:
     auth = request.headers.get("authorization") or ""
     if auth.lower().startswith("bearer acre_"):
+        key = auth.split(None, 1)[1].strip()
         with _dblock:
-            ws = db.workspace_for_key(_dbcon, auth.split(None, 1)[1].strip())
+            ws = db.workspace_for_key(_dbcon, key)
         if not ws:
             raise HTTPException(401, "invalid API key")
+        wait = _api_limited(key)
+        if wait:
+            raise HTTPException(429, f"API rate limit: {API_RATE[0]} requests in {API_RATE[1] // 60} minutes — retry in {wait} s", headers={"Retry-After": str(wait)})
         return {"id": None, "email": "api-key", "name": ws["name"] + " API", "role": "analyst", "workspace_id": ws["id"], "api": True, "workspace": ws}
     with _dblock:
         u = db.user_for_token(_dbcon, request.cookies.get(COOKIE))
@@ -2837,7 +2865,9 @@ def data(request: Request):
     except Exception:
         st["rule_counties"] = None
     st["exports"] = ["csv", "geojson", "kml", "xlsx"]
-    st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text}", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}"],
+    st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text}", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}", "GET /api/v1/projects",
+                                  "POST /api/v1/projects/{id}/import {text | content_b64}", "POST /api/v1/projects/{id}/report", "POST /api/v1/projects/{id}/rescore", "POST /api/v1/reports/compare {sites}"],
+                     "rate": f"{API_RATE[0]} requests in {API_RATE[1] // 60} minutes per key; 429 with Retry-After past that",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope="]}
@@ -2957,6 +2987,34 @@ async def v1_search(request: Request):
 @app.get("/api/v1/site/{county}/{apn}")
 def v1_site(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None, water_afy: float | None = None):
     return site(request, county, apn, use, load_mw, water_afy)
+
+
+@app.get("/api/v1/projects")
+def v1_projects(request: Request):
+    return projects(request)
+
+
+@app.post("/api/v1/projects/{pid}/import")
+async def v1_project_import(request: Request, pid: int):
+    """A parcel list (CSV as `text` or `content_b64`) into a project's pipeline, every line answered."""
+    return await project_import(request, pid)
+
+
+@app.post("/api/v1/projects/{pid}/report")
+async def v1_project_report(request: Request, pid: int):
+    """The pipeline memo, with its share link."""
+    return await project_report(request, pid)
+
+
+@app.post("/api/v1/projects/{pid}/rescore")
+def v1_project_rescore(request: Request, pid: int):
+    return project_rescore(request, pid)
+
+
+@app.post("/api/v1/reports/compare")
+async def v1_compare_report(request: Request):
+    """The comparison memo for two to eight sites, with its share link."""
+    return await compare_report(request)
 
 
 @app.post("/api/v1/readiness")

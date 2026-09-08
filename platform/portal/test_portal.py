@@ -691,10 +691,10 @@ def main() -> None:
         check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
-    check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 3 and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
+    check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 8 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
           and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
           and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401,
-          f"the Data page names the three bearer-key routes apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list; signed out nobody does")
+          f"the Data page names the eight bearer-key routes and the rate apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list; signed out nobody does")
     # the knowledge network (item 20)
     kn = c.get("/api/knowledge").json()
     check(kn["n"] >= 6 and "utility_response" in kn["own"]["kinds"] and any("Oncor" in a for a in kn["own"]["by_authority"]) and "Bell" in kn["own"]["by_county"] and kn["own"]["by_county"]["Bell"]["offers"]["accepted"] >= 1 and kn["own"]["by_county"]["Bell"]["outcomes"]["rejected"] + kn["own"]["by_county"]["Bell"]["outcomes"]["closed"] >= 0
@@ -741,6 +741,20 @@ def main() -> None:
     v1r = c3.post("/api/v1/readiness", json={"record": rd.DEMO, "use": "data_center"}, headers={"Authorization": "Bearer " + key}).json()
     check(v1r["verdict"] == "LIKELY GO", "the bearer key scores a caller's own record")
     check(c3.get("/api/v1/site/Bell/DEMO-1", headers={"Authorization": "Bearer acre_nope"}).status_code == 401, "a bad key is refused")
+    _hk = {"Authorization": "Bearer " + key}
+    _vp = c3.get("/api/v1/projects", headers=_hk).json()["projects"]
+    _vi = c3.post(f"/api/v1/projects/{pid}/import", json={"text": "Bell,DEMO-1\nBell,NOPE\n"}, headers=_hk).json()
+    _vr = c3.post(f"/api/v1/projects/{pid}/report", json={}, headers=_hk).json()
+    _vs = c3.post(f"/api/v1/projects/{pid}/rescore", json={}, headers=_hk).json()
+    _vc = c3.post("/api/v1/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}]}, headers=_hk).json()
+    check(any(p_["id"] == pid for p_ in _vp) and _vi["rows"] == 2 and _vi["already"] == 1 and _vi["not_found"] == 1 and _vr["url"].startswith("/r/") and _vs["sites"] >= 1 and _vc["sites"] == 2,
+          "under a bearer key the projects list, the list import, the pipeline memo, the re-score and the comparison memo answer as they do in the portal")
+    _rate = A.API_RATE; A.API_RATE = (3, 60); A._api_hits.clear()
+    _codes = [c3.get("/api/v1/site/Bell/DEMO-1", headers=_hk).status_code for _ in range(4)]
+    _r429 = c3.get("/api/v1/site/Bell/DEMO-1", headers=_hk)
+    A.API_RATE = _rate; A._api_hits.clear()
+    check(_codes == [200, 200, 200, 429] and _r429.status_code == 429 and _r429.headers.get("retry-after", "").isdigit() and "rate limit" in _r429.json()["detail"],
+          f"a key past its window is answered 429 with Retry-After and the limit in words ({_codes}, retry-after {_r429.headers.get('retry-after')})")
     check(c.patch("/api/workspace", json={"default_use": "industrial", "default_load_mw": 40}).status_code == 200 and c.get("/api/workspace").json()["workspace"]["default_use"] == "industrial", "workspace defaults are editable")
     check(c.post("/api/password", json={"password": "short"}).status_code == 400, "a short password is refused")
     home = c.get("/")

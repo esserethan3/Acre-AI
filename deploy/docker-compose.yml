@@ -24,6 +24,8 @@ services:
       dockerfile: deploy/Dockerfile
     restart: unless-stopped
     command: ["python3", "platform/portal/monitor.py", "--every", "6h"]
+    healthcheck:
+      disable: true            # the image's check asks :8300, which only the portal answers
     environment:
       ACRE_SEARCH_LIMIT: ${ACRE_SEARCH_LIMIT:-15000}     # the same cap as the portal, or a re-run's Tier 1 differs from the saved search's
     volumes:

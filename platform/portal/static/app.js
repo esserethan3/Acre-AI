@@ -48,7 +48,7 @@ async function boot() {
   $('#login').hidden = true; $('#shell').hidden = false;
   $('#wsName').textContent = ME.workspace.name; $('#whoami').textContent = `${ME.user.name || ME.user.email} · ${ME.user.role}`;
   const ext = ME.user.role === 'external';                       // a consultant sees their projects, not the workspace's search, team or keys
-  document.querySelectorAll('#rail a[data-nav]').forEach(a => { if (['search', 'team', 'map', 'data', 'knowledge'].includes(a.dataset.nav)) a.hidden = ext; });
+  document.querySelectorAll('#rail a[data-nav]').forEach(a => { if (['search', 'team', 'map', 'data', 'knowledge', 'tasks'].includes(a.dataset.nav)) a.hidden = ext; });
   $('#topSearch').hidden = ext;
   $('#indexLine').textContent = `${fmt(ME.index.parcels)} parcels · ${ME.index.counties} counties`;
   badge(ME.unread_alerts);
@@ -60,7 +60,7 @@ function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n
 $('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); });
 
 /* -------------------------------------------------------------- router --- */
-const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView};
+const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView, tasks: tasksView};
 window.addEventListener('hashchange', route);
 function route() {
   if (!ME) return;
@@ -68,7 +68,7 @@ function route() {
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
   const fn = VIEWS[name] || home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
-  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
+  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
   document.title = `${TITLES[name] || 'Home'} · Acre AI`;                         // 2.4.2: the tab names the view
   Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent)))
     .then(() => { labelControls(view); if (!location.hash.includes('#view')) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
@@ -104,7 +104,7 @@ async function home() {
       <div class="card"><div class="up">Pipeline</div>${Object.keys(counts).length ? Object.entries(counts).map(([k, v]) => `<div class="row"><span>${STAGE_LABEL[k] || k}</span><b class="n right">${v}</b></div>`).join('') : '<p class="mute small">No sites in a project yet — run a search and add its Tier 1 list.</p>'}
         <p><a href="#/projects">Projects →</a></p></div>
       <div class="card"><div class="up">Alerts</div>${unread.length ? unread.map(a => `<p class="small">${esc(a.text)}</p>`).join('') : '<p class="mute small">Nothing new. Saved searches with monitoring on will alert you here.</p>'}<p><a href="#/alerts">Alerts →</a></p></div>
-      ${ext ? '' : `<div class="card"><div class="up">Deadlines this week</div>${tk.tasks.length ? tk.tasks.slice(0, 5).map(k => `<p class="small${k.overdue ? ' overdue' : ''}"><span class="mute">${k.due_at ? day(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a></p>`).join('') : '<p class="mute small">Nothing due this week. A sent letter, a counter and an investigation set their own.</p>'}<p><a href="#/sites">Sites →</a></p></div>
+      ${ext ? '' : `<div class="card"><div class="up">Deadlines this week</div>${tk.tasks.length ? tk.tasks.slice(0, 5).map(k => `<p class="small${k.overdue ? ' overdue' : ''}"><span class="mute">${k.due_at ? day(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a></p>`).join('') : '<p class="mute small">Nothing due this week. A sent letter, a counter and an investigation set their own.</p>'}<p><a href="#/tasks">Tasks →</a></p></div>
       <div class="card"><div class="up">What the network knows</div>${kn && kn.n ? `<p class="small">${kn.n} entr${kn.n === 1 ? 'y' : 'ies'}: ${Object.entries(kn.own.kinds).slice(0, 4).map(([k, n]) => `${esc(kn.kinds[k] || k)} ${n}`).join(' · ')}${Object.keys(kn.own.by_authority).length ? ` · ${Object.keys(kn.own.by_authority).length} authorit${Object.keys(kn.own.by_authority).length === 1 ? 'y' : 'ies'} answered` : ''}</p>` : '<p class="mute small">Nothing yet. A verified answer, a decided offer, a closed or rejected site, a market fact or a document read becomes an entry.</p>'}<p><a href="#/knowledge">Knowledge network →</a></p></div>`}
       <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} parcels in ${ME.index.counties} counties, ${ME.index.fields} engine fields each, indexed ${esc(ME.index.latest || '')}.</p><p><a href="#/data">Data / Exports →</a></p></div>
     </div>
@@ -1010,9 +1010,23 @@ async function reports() {
 async function alerts() {
   const r = await api('/api/alerts');
   $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Alerts</h1><button class="right sm" id="readAll">Mark all read</button></div>
-  <div style="margin-top:12px">${r.alerts.map(a => `<div class="card" style="margin-bottom:8px;${a.read ? 'opacity:.7' : ''}"><div class="row"><span class="up">${esc(a.kind.replace('_', ' '))}</span><span class="mute small right">${when(a.at)}</span></div><p style="margin:4px 0">${esc(a.text)}</p>${a.data?.county ? `<a href="#/site/${encodeURIComponent(a.data.county)}/${encodeURIComponent(a.data.apn)}">Open site →</a>` : ''}</div>`).join('') || '<p class="mute">Nothing yet. Alerts come from monitored saved searches: a parcel entering or leaving Tier 1.</p>'}</div>`;
+  <div style="margin-top:12px">${r.alerts.map(a => `<div class="card" style="margin-bottom:8px;${a.read ? 'opacity:.7' : ''}"><div class="row"><span class="up">${esc(a.kind.replace('_', ' '))}</span><span class="mute small right">${when(a.at)}</span></div><p style="margin:4px 0">${esc(a.text)}</p>${a.data?.county ? `<a href="#/site/${encodeURIComponent(a.data.county)}/${encodeURIComponent(a.data.apn)}">Open site →</a>` : ''}</div>`).join('') || '<p class="mute">Nothing yet. An alert is a parcel entering or leaving a monitored search\'s Tier 1, a live site whose score moved on a re-score, a deadline within two days, or a blocking or material finding in a data room. An admin can have every alert posted to a webhook under Settings.</p>'}</div>`;
   $('#readAll').onclick = async () => { await api('/api/alerts/read', {body: {}}); badge(0); route(); };
   if (r.alerts.some(a => !a.read)) { await api('/api/alerts/read', {body: {}}); badge(0); }
+}
+
+/* --------------------------------------------------------------- tasks --- */
+async function tasksView(scope = 'open') {
+  if (!['open', 'overdue', 'week', 'done'].includes(scope)) scope = 'open';
+  const r = await api(`/api/tasks?scope=${scope}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  const tabs = [['open', 'Open'], ['overdue', 'Overdue'], ['week', 'This week'], ['done', 'Done']];
+  const word = {open: 'open', overdue: 'overdue', week: 'due within a week', done: 'done'}[scope];
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Tasks</h1><span class="mute small">${r.tasks.length} ${word}</span></div>
+  <p class="mute small">Every deadline across the workspace's sites. A sent letter, a counter, an investigation and the data room set their own; a deadline within two days becomes an alert. Tick one off here or on its site's Acquisition card.</p>
+  <nav class="row" aria-label="Task scopes" style="margin:10px 0">${tabs.map(([k, l]) => `<a class="chip${k === scope ? ' on' : ''}" href="#/tasks/${k}" ${k === scope ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  ${r.tasks.length ? `<div class="tbl"><table><caption class="sr">Tasks — ${word}</caption><thead><tr>${canEdit ? '<th><span class="sr">Done</span></th>' : ''}<th>Due</th><th>Task</th><th>Site</th><th>Project</th><th>Stage</th><th>Assignee</th><th>Kind</th></tr></thead><tbody>${r.tasks.map(t => `<tr class="${t.overdue ? 'overdue' : ''}">${canEdit ? `<td><input type="checkbox" class="tdone" data-id="${t.id}" aria-label="Done: ${esc(t.title)}" ${t.done_at ? 'checked' : ''}></td>` : ''}<td class="small">${t.done_at ? `done ${day(t.done_at)}` : t.due_at ? day(t.due_at) : '<span class="mute">no date</span>'}</td><td>${esc(t.title)}</td><td><a href="#/site/${encodeURIComponent(t.county)}/${encodeURIComponent(t.apn)}">${esc(t.county)} ${esc(t.apn)}</a></td><td class="small">${t.project_id ? `<a href="#/project/${t.project_id}">${esc(t.project || '')}</a>` : '<span class="mute">—</span>'}</td><td class="small">${t.stage ? esc(STAGE_LABEL[t.stage] || t.stage) : '<span class="mute">—</span>'}</td><td class="small">${t.assignee ? esc(t.assignee) : '<span class="mute">unassigned</span>'}</td><td class="small">${esc(t.kind || '')}</td></tr>`).join('')}</tbody></table></div>`
+    : `<p class="mute">${scope === 'done' ? 'Nothing finished yet.' : scope === 'overdue' ? 'Nothing overdue.' : 'Nothing due. A sent letter, a counter and an investigation set their own deadlines.'}</p>`}`;
+  document.querySelectorAll('.tdone').forEach(b => b.onchange = async () => { try { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); toast(b.checked ? 'Done' : 'Reopened'); tasksView(scope); } catch (e) { if (!e.toasted) toast(e.message, 5000); } });
 }
 
 /* ---------------------------------------------------------------- data --- */

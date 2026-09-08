@@ -3292,6 +3292,37 @@ check("structures" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _bb.FIELDS
       and _ic.ORDER.index("buildings") == _ic.ORDER.index("fuels") + 1, "the structures line, its six fields and the chain pass are registered")
 
 print()
+print("development costs and the residual")
+import costs as _cst
+_crec = {"parcel.gross_acres": 400.0, "parcel.land_value": 2_000_000, "parcel.tree_pct": 60, "parcel.dem_slope_pct": 3.0, "parcel.nearest_road_m": 400.0, "parcel.nearest_road": "CR 100",
+         "parcel.highway_m": 5000.0, "parcel.grid_hv_m": 3218.0, "parcel.grid_hv_kv": 345.0, "parcel.water_ccn": "NONE", "parcel.sewer_ccn": "NONE", "parcel.wetland_m": 0.0, "parcel.wetland_acres": 3.0,
+         "parcel.critical_habitat": "Golden-cheeked warbler", "parcel.rollback_est": 40000, "parcel.special_appraisal": "open-space"}
+_ctg = {"use": "data_center", "load_mw": 150.0, "water_afy": 1500.0}
+_cb = _cst.budget(_crec, _ctg)
+_ck = {x["key"]: x for x in _cb["lines"]}
+check(_ck["land"]["low"] == 2_600_000 and _ck["land"]["high"] == 5_000_000 and _ck["rollback"]["low"] == 40000 and "wooded" in _ck["clearing"]["basis"] and "gentle" in _ck["grading"]["basis"]
+      and _ck["access"]["low"] == round(400 * 3.28084 * 300) and "345 kV class" in _ck["transmission"]["label"] and _ck["interconnection"]["low"] == 150 * 60000
+      and _ck["water"]["label"].startswith("Well field") and _ck["water"]["low"] == 5 * 600000 and _ck["sewer"]["label"].startswith("On-site") and _ck["wetlands"]["low"] == 3 * 60000 and "habitat" in _ck
+      and _cb["total"][0] == _cb["land"][0] + _cb["hard"][0] + _cb["soft"][0] and _cb["label"].startswith("Estimated site basis $") and not _cb["notes"],
+      f"every line prices from its stamped field with its basis in words: {_cb['label']}")
+_cb2 = _cst.budget({"parcel.gross_acres": 400.0, "parcel.water_ccn": "CITY OF X", "parcel.sewer_ccn": "CITY OF X"}, _ctg, {"estimated_acquisition": {"value": 8_000_000}, "provenance": "assessed comparison"})
+_ck2 = {x["key"]: x for x in _cb2["lines"]}
+check(_ck2["land"]["low"] == 7_200_000 and _ck2["land"]["high"] == 9_600_000 and _ck2["water"]["label"] == "Water main extension" and _ck2["sewer"]["label"] == "Sewer extension"
+      and "transmission" not in _ck2 and any("tree cover unmeasured" in n for n in _cb2["notes"]) and any("grade unmeasured" in n for n in _cb2["notes"]) and _ck2["clearing"]["low"] < _ck["clearing"]["low"] and _ck2["clearing"]["high"] >= _ck["clearing"]["high"] * 0.9,
+      "the price card's estimate stands first; CCNs price as extensions; an unmeasured input widens its line and is noted; no HV distance means no tap line")
+_cb3 = _cst.budget({"parcel.gross_acres": 100.0}, _ctg)
+check("site work only" in _cb3["label"] and not any(x["kind"] == "land" for x in _cb3["lines"]) and _cst.budget({}, _ctg).get("why_none") == "no acreage on the roll",
+      "no land value prices the site work only and says so; no acreage, no budget")
+_cr = _cst.residual(_crec, _ctg, _cb)
+check(len(_cr["residual"]) == 3 and _cr["residual"][0] <= _cr["residual"][1] <= _cr["residual"][2] and _cr["label"].startswith("Maximum land basis") and "on cost" in _cr["basis"]
+      and abs(_cr["residual"][1] - (150e6 * 1.75 / 1.2 - (_cr["site"][0] + _cr["site"][1]) / 2)) < 2 and _cr["headroom"] is not None and _cr["verdict"],
+      f"the residual is value ÷ (1 + return on cost) − site work at the midpoints, with a low and a high case and a verdict against the land estimate: {_cr['label']}")
+check(_cst.residual(_crec, {"use": "land"}, _cst.budget(_crec, {"use": "land"})).get("why_none", "").startswith("a land hold") and "sq ft" in _cst.residual(_crec, {"use": "industrial", "load_mw": 30}, _cst.budget(_crec, {"use": "industrial", "load_mw": 30, "water_afy": 300}))["program"]
+      and "finished lots" in _cst.residual(_crec, {"use": "residential"}, _cst.budget(_crec, {"use": "residential", "water_afy": 800}))["program"],
+      "a land hold has no residual; the industrial and residential programs are stated in square feet and lots")
+check(_cst.budget_text(_cb)[0].startswith("Estimated site basis") and any("Interconnection allowance" in t for t in _cst.budget_text(_cb)), "the budget reads as sentences for the memo")
+
+print()
 print("parcel assembly")
 import assembly as _asm
 _pr = _asm.parse_request("Build me a contiguous 400–700 acre site within 5 miles of the Navo substation")

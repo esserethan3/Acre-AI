@@ -651,8 +651,9 @@ def markdown(site: dict, ws: dict) -> str:
 # ------------------------------------------------------------- project memo --
 
 STAGE_LABEL = {"identified": "identified", "viewed": "viewed", "contacted": "contacted", "interested": "owner interested", "loi": "LOI", "diligence": "diligence",
-               "rejected": "rejected", "closed": "closed"}
-LIVE_STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence")
+               "rejected": "rejected", "closed": "closed", "compared": "compared"}
+LIVE_STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence", "compared")
+MEMO_KINDS = {"pipeline": ("PIPELINE MEMO", "in the pipeline", "The pipeline at a glance"), "comparison": ("COMPARISON MEMO", "compared", "The sites at a glance")}
 PROJECT_MEMO_DETAIL = 40
 
 
@@ -690,7 +691,7 @@ def _site_row(entry: dict) -> dict:
     return row
 
 
-def _project_summary(project: dict, rows: list[dict], tasks: list[dict] | None) -> dict:
+def _project_summary(project: dict, rows: list[dict], tasks: list[dict] | None, kind: str = "pipeline") -> dict:
     live = [r for r in rows if r["stage"] in LIVE_STAGES]
     aside = [r for r in rows if r["stage"] not in LIVE_STAGES]
     vc = {"LIKELY GO": 0, "INVESTIGATE": 0, "LIKELY NO-GO": 0}
@@ -702,8 +703,9 @@ def _project_summary(project: dict, rows: list[dict], tasks: list[dict] | None) 
     budgets = [r["budget"] for r in live if r.get("budget")]
     tasks = tasks or []
     lines = []
-    lines.append(f"{len(rows)} site{'s' if len(rows) != 1 else ''} in the pipeline, {len(live)} live: {vc['LIKELY GO']} likely go, {vc['INVESTIGATE']} to investigate, {vc['LIKELY NO-GO']} likely no-go"
-                 + (f"; {len(aside)} set aside" if aside else "") + ".")
+    where = MEMO_KINDS.get(kind, MEMO_KINDS["pipeline"])[1]
+    lines.append(f"{len(rows)} site{'s' if len(rows) != 1 else ''} {where}" + (f", {len(live)} live" if kind == "pipeline" else "")
+                 + f": {vc['LIKELY GO']} likely go, {vc['INVESTIGATE']} to investigate, {vc['LIKELY NO-GO']} likely no-go" + (f"; {len(aside)} set aside" if aside else "") + ".")
     if leader:
         lines.append(f"The leader is {leader['county']} County {leader['apn']} at {round(leader['readiness'])}/100 ({leader['verdict']}), {STAGE_LABEL.get(leader['stage'], leader['stage'])}"
                      + (f": {leader['analysis'][0]}" if leader.get("analysis") else "."))
@@ -730,24 +732,25 @@ def _target_line(project: dict) -> str:
             f"{ac[0]:,.0f}–{ac[1]:,.0f} acres")
 
 
-def project_html(project: dict, sites: list[dict], ws: dict, author: str | None = None, tasks: list[dict] | None = None) -> str:
+def project_html(project: dict, sites: list[dict], ws: dict, author: str | None = None, tasks: list[dict] | None = None, kind: str = "pipeline") -> str:
     """The pipeline memo: every site in a project on one page for the committee —
     the pipeline at a glance, each live site's verdict, reasons, offer, research
     and next action, the sites set aside with their reasons, and the deadlines.
     No owner name, no address: the same rule as the site memo."""
     rows = [_site_row(e) for e in sites]
-    sm = _project_summary(project, rows, tasks)
+    sm = _project_summary(project, rows, tasks, kind)
+    brand, _, glance = MEMO_KINDS.get(kind, MEMO_KINDS["pipeline"])
     name = project.get("name") or "Project"
-    parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre pipeline memo — {_esc(name)}</title><style>{CSS}</style></head><body><div class=page>",
-             f"<div class=head><div><div class=brand>ACRE AI · PIPELINE MEMO</div><h1>{_esc(name)}</h1>"
+    parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre {brand.lower()} — {_esc(name)}</title><style>{CSS}</style></head><body><div class=page>",
+             f"<div class=head><div><div class=brand>ACRE AI · {brand}</div><h1>{_esc(name)}</h1>"
              f"<div class=mute>{_esc(project.get('criteria_text') or project.get('description') or '')}</div><div class=mute>{_esc(_target_line(project))}</div></div>"
-             f"<div style='text-align:right'><div class=score>{len(sm['live'])}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>LIVE SITES</div>"
+             f"<div style='text-align:right'><div class=score>{len(sm['live'])}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>{'LIVE SITES' if kind == 'pipeline' else 'SITES'}</div>"
              f"<div style='margin-top:6px'><span class='verdict {_cls('LIKELY GO')}'>{sm['verdicts']['LIKELY GO']} GO</span> <span class='verdict {_cls('INVESTIGATE')}'>{sm['verdicts']['INVESTIGATE']} INVESTIGATE</span> "
              f"<span class='verdict {_cls('LIKELY NO-GO')}'>{sm['verdicts']['LIKELY NO-GO']} NO-GO</span></div></div></div>",
              "<div class=rec><b>SUMMARY</b><br>" + " ".join(f"<p>{_esc(x)}</p>" for x in sm["lines"]) + "</div>"]
     def cell(v):
         return "—" if v is None else _esc(str(v))
-    parts.append("<h2>1 · The pipeline at a glance</h2><table><tr><th>Site</th><th>Stage</th><th>Acres</th><th>ACRE score</th><th>Verdict</th><th>Site basis</th><th>Offer</th><th>Research</th><th>Next deadline</th></tr>"
+    parts.append(f"<h2>1 · {glance}</h2><table><tr><th>Site</th><th>Stage</th><th>Acres</th><th>ACRE score</th><th>Verdict</th><th>Site basis</th><th>Offer</th><th>Research</th><th>Next deadline</th></tr>"
                  + "".join(f"<tr><td>{_esc(r['county'])} {_esc(r['apn'])}{'' if r['in_index'] else ' <span class=mute>(not in the index now)</span>'}</td><td>{_esc(STAGE_LABEL.get(r['stage'], r['stage']))}</td>"
                            f"<td>{_acres(r['acres'])}</td><td>{'—' if r['readiness'] is None else round(r['readiness'])}</td>"
                            f"<td><span class='verdict {_cls(r['verdict'] or '')}'>{_esc(r['verdict'] or '—')}</span></td><td>{_esc(_money_range(*r['budget'])) if r['budget'] else '—'}</td>"
@@ -781,11 +784,12 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
     return "".join(parts)
 
 
-def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dict] | None = None) -> str:
+def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dict] | None = None, kind: str = "pipeline") -> str:
     rows = [_site_row(e) for e in sites]
-    sm = _project_summary(project, rows, tasks)
-    L = [f"# Acre pipeline memo — {project.get('name') or 'Project'}", "", _target_line(project), ""] + [f"- {x}" for x in sm["lines"]]
-    L += ["", "## The pipeline at a glance", "", "| Site | Stage | Acres | ACRE score | Verdict | Site basis | Offer | Research | Next deadline |", "|---|---|---|---|---|---|---|---|---|"]
+    sm = _project_summary(project, rows, tasks, kind)
+    brand, _, glance = MEMO_KINDS.get(kind, MEMO_KINDS["pipeline"])
+    L = [f"# Acre {brand.lower()} — {project.get('name') or 'Project'}", "", _target_line(project), ""] + [f"- {x}" for x in sm["lines"]]
+    L += ["", f"## {glance}", "", "| Site | Stage | Acres | ACRE score | Verdict | Site basis | Offer | Research | Next deadline |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         L.append(f"| {r['county']} {r['apn']} | {STAGE_LABEL.get(r['stage'], r['stage'])} | {_acres(r['acres'])} | "
                  f"{'—' if r['readiness'] is None else round(r['readiness'])} | {r['verdict'] or '—'} | {_money_range(*r['budget']) if r['budget'] else '—'} | {r['offer'] or '—'} | {r['research'] or '—'} | {r['deadline'] or '—'} |")

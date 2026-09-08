@@ -319,6 +319,14 @@ def main() -> None:
     check(any(r["token"] == _pm["token"] and r["project_id"] == pid and r["apn"] is None for r in _prs), "the reports list carries the pipeline memo against its project, not a site")
     check(any(r["token"] == _pm["token"] for r in c.get(f"/api/projects/{pid}").json()["reports"]), "the project page lists its own memo")
     check(c.post(f"/api/projects/{_ip}/report", json={}).status_code == 200 and c.post("/api/projects/999/report", json={}).status_code == 404, "the imported project has a memo too; an unknown project is a 404")
+    # the comparison memo: the tray's sites in the same form; the re-score on demand
+    _cm = c.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}, {"county": "Bell", "apn": "NOPE"}]}).json()
+    _ch = c.get(_cm["url"]).text
+    _cc = {"sites": _cm["sites"] == 2, "go": _cm["likely_go"] == 1, "brand": "COMPARISON MEMO" in _ch, "glance": "The sites at a glance" in _ch, "demo": "DEMO-1" in _ch, "flood": "FLOOD-1" in _ch, "stage": ("<td>identified</td>" in _ch or "<td>viewed</td>" in _ch) and "<td>compared</td>" not in _ch,
+           "md": c.get(_cm["url"] + ".md").text.startswith("# Acre comparison memo"), "listed": any(r["token"] == _cm["token"] and r["apn"] is None and r["project_id"] is None for r in c.get("/api/reports").json()["reports"])}
+    check(all(_cc.values()), f"the comparison memo takes the tray's sites — the unknown one dropped — with each site's stage where it is in a pipeline, and lists under neither a site nor a project ({[k for k, v in _cc.items() if not v]}; stages {_cm.get('stages')})")
+    check(c.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}]}).status_code == 400 and TestClient(A.app).post("/api/reports/compare", json={"sites": []}).status_code == 401,
+          "one site is not a comparison, and nobody signed out writes one")
     check(c.get("/api/site/Bell/DEMO-1").json()["pipeline"][0]["stage"] == "viewed", "opening the site page moves it from identified to viewed")
     check(c.patch(f"/api/sites/{sid}", json={"stage": "rejected"}).status_code == 400, "rejecting without a reason is refused")
     r = c.patch(f"/api/sites/{sid}", json={"stage": "loi", "reason": "owner signed at $18,500/ac"}).json()
@@ -358,6 +366,14 @@ def main() -> None:
           "GET /api/searches lists the saved searches (the route decorator had slipped onto a helper and the page showed '[object Object]')")
     run = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run["new_alerts"] == 1 and len(c.get("/api/alerts").json()["alerts"]) == 1, "a parcel entering Tier 1 becomes an alert")
+    # the re-score on demand: the monitor's pass for one project, now
+    _rs = c.post(f"/api/projects/{pid}/rescore", json={}).json()
+    check(_rs["sites"] == 2 and _rs["alerts"] == 0 and _rs["moved"] == [] and "seconds" in _rs, f"re-scoring the project's live sites now reads both and moves neither on an unchanged index ({_rs['sites']} sites, {_rs['alerts']} alerts)")
+    A.x("update sites set readiness=readiness-20, verdict='LIKELY NO-GO' where id=?", (sid,))
+    _rs2 = c.post(f"/api/projects/{pid}/rescore", json={}).json()
+    check(_rs2["alerts"] == 1 and _rs2["moved"][0]["apn"] == "DEMO-1" and _rs2["moved"][0]["verdict"] == "LIKELY GO" and A.q1("select verdict from sites where id=?", (sid,))["verdict"] == "LIKELY GO"
+          and any(a["kind"] == "site_changed" and "DEMO-1" in a["text"] for a in c.get("/api/alerts").json()["alerts"]),
+          "a site whose stored score drifted from the record is put back by the re-score, with an alert and the verdict restored")
     run2 = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run2["new_alerts"] == 0, "the same Tier 1 again raises nothing")
     c.post("/api/alerts/read", json={})
@@ -479,6 +495,8 @@ def main() -> None:
     cx2 = TestClient(A.app); cx2.post("/api/login", json={"email": "ext2@example.com", "password": ext2["temporary_password"]}); cx2.post("/api/password", json={"password": "ext2-pw-1"})
     vw2 = c.post("/api/team", json={"email": "viewer2@example.com", "role": "viewer"}).json()
     cv2 = TestClient(A.app); cv2.post("/api/login", json={"email": "viewer2@example.com", "password": vw2["temporary_password"]}); cv2.post("/api/password", json={"password": "viewer2-pw-1"})
+    check(cv2.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}]}).status_code == 403 and cv2.post(f"/api/projects/{pid}/rescore", json={}).status_code == 403,
+          "a viewer writes no comparison memo and runs no re-score")
     check(cx2.get(A_ + "/acquisition").status_code == 403 and TestClient(A.app).get(A_ + "/acquisition").status_code == 401, "an external consultant is refused the negotiation; signed out nobody reads it")
     check(c.post(A_ + "/contacts", json={"role": "owner", "name": "Test Owner Person", "email": "owner-test@example.com", "phone": "555-0100", "address": "1 Test Lane"}).json()["id"]
           and c.post(A_ + "/contacts", json={"role": "landlord", "name": "x"}).status_code == 400 and c.post(A_ + "/contacts", json={"role": "owner"}).status_code == 400

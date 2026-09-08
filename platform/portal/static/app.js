@@ -895,9 +895,13 @@ async function compare() {
     ['Their last / gap', s => s.acquisition && s.acquisition.their_last ? `${money(s.acquisition.their_last.price)}${s.acquisition.gap != null ? ` · gap ${Math.round(s.acquisition.gap_pct * 100)}%` : ''}` : '—'],
     ['Deadlines', s => s.acquisition && s.acquisition.open_tasks ? `${s.acquisition.open_tasks} open${s.acquisition.overdue ? `, ${s.acquisition.overdue} overdue` : ''}${s.acquisition.next_due ? ` · next ${esc(s.acquisition.next_due.date)}` : ''}` : '—'],
     ['Interstate', s => mi(s.overview.interstate_m)], ['Rail', s => mi(s.overview.rail_m)], ['Fiber', s => mi(s.overview.fiber_m)], ['$/acre assessed', s => money(s.overview.land_value_per_acre)], ['Owner', s => s.overview.owner_is_entity == null ? '—' : s.overview.owner_is_entity ? 'entity' : 'individual'], ['Problems', s => esc((s.penalties || []).slice(0, 3).join('; ') || 'none measured')]];
-  v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1><button class="right sm" id="clearCmp">Clear tray</button></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th><span class="sr">Actions</span></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
+  const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1>${canEdit && ss.filter(Boolean).length >= 2 ? `<button class="right sm pri" id="cmpMemo">Comparison memo</button>` : '<span class="right"></span>'}<button class="sm" id="clearCmp">Clear tray</button></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th><span class="sr">Actions</span></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
     ${rows.map(([k, f]) => `<tr><th>${k}</th>${ss.map(s => `<td>${s ? f(s) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#clearCmp').onclick = () => { store.set('compare', []); route(); };
+  if ($('#cmpMemo')) $('#cmpMemo').onclick = async () => { const b = $('#cmpMemo'); b.disabled = true; b.textContent = 'Writing…';
+    try { const r = await api('/api/reports/compare', {body: {sites: l.map(x => ({county: x.county, apn: x.apn}))}}); toast(`Comparison memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); }
+    catch (e) { toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'Comparison memo'; } };
 }
 
 /* ------------------------------------------------------------ projects --- */
@@ -913,7 +917,7 @@ async function project(id) {
   const p = await api(`/api/projects/${id}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role); const byStage = {}; p.sites.forEach(s => (byStage[s.stage] = byStage[s.stage] || []).push(s));
   const v = $('#view');
   v.innerHTML = `<div class="row"><div><div class="up"><a href="#/projects">Projects</a> / ${esc(USE_LABEL[p.use] || p.use || '')}</div><h1>${esc(p.name)}</h1><p class="mute" style="margin:0">${esc(p.description || '')}</p></div>
-    <span class="right"></span>${canEdit ? `<button id="runCrit" ${p.criteria_text ? '' : 'disabled'}>Run the criteria</button><button id="impList">Import a list</button><button id="pipeMemo" ${p.sites.length ? '' : 'disabled'}>Pipeline memo</button><button id="editProj">Edit</button>` : ''}<select id="pexp" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="pexpGo">Export pipeline</button></div>
+    <span class="right"></span>${canEdit ? `<button id="runCrit" ${p.criteria_text ? '' : 'disabled'}>Run the criteria</button><button id="impList">Import a list</button><button id="pipeMemo" ${p.sites.length ? '' : 'disabled'}>Pipeline memo</button><button id="rescoreNow" ${p.sites.length ? '' : 'disabled'} title="Re-score the live sites against the target now, with every verified answer and document read">Re-score now</button><button id="editProj">Edit</button>` : ''}<select id="pexp" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="pexpGo">Export pipeline</button></div>
   ${p.criteria_text ? `<div class="card" style="margin:12px 0"><div class="up">Criteria</div><p style="margin:4px 0">${esc(p.criteria_text)}</p><div>${(p.profile?.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}</div></div>` : ''}
   <h2>Pipeline · ${p.sites.length} sites</h2>
   <div class="board" tabindex="0" aria-label="Pipeline board, scrolls sideways">${ME.stages.map(st => `<div class="col"><h2 class="colh">${esc(STAGE_LABEL[st])} <span>${(byStage[st] || []).length}</span></h2>${(byStage[st] || []).map(s => `<div class="scard" data-id="${s.id}"><b>${esc(s.county)} ${esc(s.apn)}</b><br>${fmt(s.acres)} ac · <b>${sc(s.readiness)}</b> ${pill(s.verdict)}${s.stage_reason ? `<div class="mute small">${esc(s.stage_reason)}</div>` : ''}</div>`).join('')}</div>`).join('')}</div>
@@ -928,6 +932,9 @@ async function project(id) {
   $('#pexpGo').onclick = () => download('/api/export', {format: $('#pexp').value, project_id: p.id}, 'acre-project');
   if (canEdit) {
     $('#runCrit').onclick = () => location.hash = '#/search/' + encodeURIComponent(p.criteria_text);
+    $('#rescoreNow').onclick = async () => { const b = $('#rescoreNow'); b.disabled = true; b.textContent = 'Scoring…';
+      try { const r = await api(`/api/projects/${p.id}/rescore`, {body: {}}); toast(r.alerts ? `${r.sites} sites re-scored in ${r.seconds}s — ${r.alerts} moved: ${r.moved.map(m => `${m.county} ${m.apn} ${m.from == null ? '—' : Math.round(m.from)} → ${m.to == null ? '—' : Math.round(m.to)}`).join('; ')}` : `${r.sites} sites re-scored in ${r.seconds}s — nothing moved`, 6000); route(); }
+      catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Re-score now'; } };
     $('#pipeMemo').onclick = async () => { const b = $('#pipeMemo'); b.disabled = true; b.textContent = 'Writing…';
       try { const r = await api(`/api/projects/${p.id}/report`, {body: {}}); toast(`Pipeline memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); route(); }
       catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Pipeline memo'; } };

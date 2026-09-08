@@ -119,6 +119,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     if "totp_secret" not in {r[1] for r in con.execute("pragma table_info(users)")}:    # the second factor: its secret, whether it is on, the last counter accepted
         con.execute("alter table users add column totp_secret text"); con.execute("alter table users add column totp_enabled integer default 0")
         con.execute("alter table users add column totp_last integer"); con.commit()
+    if "user_id" not in {r[1] for r in con.execute("pragma table_info(alerts)")}:      # an alert addressed to one person (an assignment, a mention); null is the workspace's
+        con.execute("alter table alerts add column user_id integer"); con.commit()
     if "last_seen" not in {r[1] for r in con.execute("pragma table_info(sessions)")}:  # where a person is signed in: the device, the address, the last request
         con.execute("alter table sessions add column last_seen real"); con.execute("alter table sessions add column agent text")
         con.execute("alter table sessions add column ip text"); con.commit()

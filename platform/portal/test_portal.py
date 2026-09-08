@@ -431,8 +431,8 @@ def main() -> None:
           "the signature verifies the body with the secret and fails on a changed body, another secret, a stale timestamp or no header at all")
     _wl = c.get("/api/webhooks").json()
     check(len(_wl["webhooks"]) == 1 and _wl["webhooks"][0]["delivered"] == 1 and _wl["webhooks"][0]["failed"] == 0 and _wl["webhooks"][0]["last_status"] == "delivered" and _wl["webhooks"][0]["active"]
-          and set(_wl["events"]) == {"new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "digest"} and _wl["pause_after"] == H.PAUSE_AFTER and "secret" not in _wl["webhooks"][0],
-          "the list carries the endpoint's counts and the six events, and never the secret")
+          and set(_wl["events"]) == {"new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "assigned", "mention", "digest"} and _wl["pause_after"] == H.PAUSE_AFTER and "secret" not in _wl["webhooks"][0],
+          "the list carries the endpoint's counts and the eight events, and never the secret")
     run = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run["new_alerts"] == 1 and len(c.get("/api/alerts").json()["alerts"]) == 1, "a parcel entering Tier 1 becomes an alert")
     check(run["since"]["search_id"] == ss["id"] and not run["since"]["first"] and [x_["apn"] for x_ in run["since"]["entered"]] == ["DEMO-1"] and run["since"]["left"] == []
@@ -1149,6 +1149,46 @@ def main() -> None:
     check(cv2.get("/api/activity?limit=1").status_code == 200 and cv2.get("/api/activity?format=csv").status_code == 403 and cx2.get("/api/activity").status_code == 403
           and c3.get("/api/activity", headers=_hk).status_code == 403 and c.get("/api/activity?format=xml").status_code == 400,
           "a viewer reads and cannot export, a consultant and a key are refused, and a format that is neither is a 400")
+
+    # an alert addressed to one person: an assignment tells the assignee, an @ in a note tells the person named — theirs alone to see,
+    # count and read; the payload names them under `for`; the digest carries a person's own; a key and everyone else see none of it
+    _v2 = cv2.get("/api/me").json()["user"]; _adm = c.get("/api/me").json()["user"]
+    _cap2 = []; _disp2 = A.hooks.dispatch; A.hooks.dispatch = lambda ws_, kind_, payload_: _cap2.append((kind_, payload_))
+    try:
+        _un0 = cv2.get("/api/me").json()["unread_alerts"]; _au0 = c.get("/api/me").json()["unread_alerts"]
+        c.patch(f"/api/sites/{sid}", json={"assigned_to": _v2["id"]})
+        _pa = [p_ for k_, p_ in _cap2 if k_ == "assigned"]
+        _va = [a_ for a_ in cv2.get("/api/alerts?kind=assigned").json()["alerts"] if a_["site_id"] == sid]
+        check(len(_pa) == 1 and _pa[0]["for"]["id"] == _v2["id"] and _pa[0]["for"]["email"] == "viewer2@example.com" and _pa[0]["data"]["by"] == (_adm["name"] or _adm["email"])
+              and _pa[0]["site"]["assignee"] and len(_va) == 1 and "assigned you" in _va[0]["text"] and _va[0]["read"] == 0
+              and cv2.get("/api/me").json()["unread_alerts"] == _un0 + 1, "an assignment raises an alert for the assignee — theirs, unread, named in the payload")
+        check(c.get("/api/alerts?kind=assigned").json()["total"] == 0 and c.get("/api/me").json()["unread_alerts"] == _au0
+              and c3.get("/api/alerts?kind=assigned", headers=_hk).json()["total"] == 0 and c.get("/api/alerts?q=assigned%20you").json()["total"] == 0,
+              "nobody else sees a personal alert — not the admin, not a key, not by a word")
+        _n1 = len(_cap2); c.patch(f"/api/sites/{sid}", json={"assigned_to": _v2["id"]}); c.patch(f"/api/sites/{sid}", json={"assigned_to": _adm["id"]}); c.patch(f"/api/sites/{sid}", json={"assigned_to": None})
+        check(len(_cap2) == _n1 and cv2.get("/api/alerts?kind=assigned").json()["total"] == 1, "the same hand-over again, a hand-over to oneself and an unassignment raise nothing")
+        _n2 = len(_cap2)
+        c.patch(f"/api/sites/{sid}", json={"note": f"@{_v2['email']} please pull the plat; @nobody-here and @{_adm['email']} (me) get nothing.\nSecond line stays out of the headline"})
+        _pm = [p_ for k_, p_ in _cap2 if k_ == "mention"]
+        _vm = cv2.get("/api/alerts?kind=mention").json()["alerts"]
+        check(len(_cap2) == _n2 + 1 and len(_pm) == 1 and _pm[0]["for"]["id"] == _v2["id"] and _pm[0]["data"]["note"].startswith("@viewer2") and len(_vm) == 1
+              and "mentioned you on" in _vm[0]["text"] and "Second line" not in _vm[0]["text"] and _vm[0]["site_id"] == sid and c.get("/api/alerts?kind=mention").json()["total"] == 0,
+              "an @email in a note tells that person once, with the note's first line, and nobody else — not the writer, not an unknown name")
+        c.patch(f"/api/team/{_v2['id']}", json={"name": "Vera Viewer"})
+        c.patch(f"/api/sites/{sid}", json={"note": "@Vera, @vera. and @VERA are one person; @Vera again"})
+        check(len(_cap2) == _n2 + 2 and cv2.get("/api/alerts?kind=mention").json()["total"] == 2, "the first word of a name, in any case and with a trailing stop, names the person — once per note")
+        c.patch(f"/api/team/{_adm['id']}", json={"name": "Vera Admin"})
+        c.patch(f"/api/sites/{sid}", json={"note": "@Vera — from the other Vera, so it can only mean you"})
+        check(len(_cap2) == _n2 + 3 and cv2.get("/api/alerts?kind=mention").json()["total"] == 3, "a first name the writer shares names the other person: the writer is never a candidate")
+        c.patch(f"/api/team/{_adm['id']}", json={"name": _adm.get("name") or ""})
+        check(cv2.get("/api/digest?days=1").json()["alerts"]["by_kind"].get("mention") == 3 and cv2.get("/api/digest?days=1").json()["alerts"]["by_kind"].get("assigned") == 1
+              and not c.get("/api/digest?days=1").json()["alerts"]["by_kind"].get("mention") and not c.get("/api/digest?days=1").json()["alerts"]["by_kind"].get("assigned"),
+              "a person's digest counts their own alerts and nobody else's")
+        _rd2 = cv2.post("/api/alerts/read", json={"ids": [_vm[0]["id"]]}).json()
+        check(cv2.get(f"/api/alerts?kind=mention&unread=1").json()["total"] == 2 and _rd2["unread"] == cv2.get("/api/me").json()["unread_alerts"], "a personal alert is marked read by its person like any other")
+    finally:
+        A.hooks.dispatch = _disp2
+        c.patch(f"/api/team/{_v2['id']}", json={"name": ""})
 
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm

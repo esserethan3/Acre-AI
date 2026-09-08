@@ -38,7 +38,7 @@ TABLES: list[tuple[str, str, str]] = [
      "each site's history — stage moves, notes, memos, re-scores, documents, models"),
     ("saved_searches", "select id, project_id, name, text, profile_json, created_by, created, last_run, last_counts_json, monitor from saved_searches where workspace_id=? order by id",
      "the saved searches, their parsed profile, the last run's counts and whether the monitor re-runs them"),
-    ("alerts", "select id, saved_search_id, site_id, at, kind, text, data_json from alerts where workspace_id=? order by id",
+    ("alerts", "select id, saved_search_id, site_id, user_id, at, kind, text, data_json from alerts where workspace_id=? order by id",
      "every alert raised"),
     ("reports", "select id, site_id, county, apn, project_id, title, token, created_by, created from reports where workspace_id=? order by id",
      "the memos by title with their share tokens (/r/<token>, .md, .pdf); the files themselves stay with the portal"),

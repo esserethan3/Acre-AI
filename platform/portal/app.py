@@ -169,12 +169,15 @@ def now() -> float:
 hooks.bind(q, q1, x, lambda ws, text: db.log(_dbcon, ws, None, text))
 
 
-def alert(ws_id: int, kind: str, text: str, data: dict | None, site_id: int | None = None, saved_search_id: int | None = None) -> int:
+def alert(ws_id: int, kind: str, text: str, data: dict | None, site_id: int | None = None, saved_search_id: int | None = None, user_id: int | None = None) -> int:
     """An alert row — and its delivery to the workspace's webhook endpoints (hooks.py),
-    which never fails the action that raised it."""
-    aid = x("insert into alerts (workspace_id, saved_search_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?,?)",
-            (ws_id, saved_search_id, site_id, now(), kind, text, json.dumps(data or {})))
-    payload: dict = {"alert_id": aid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "text": text, "data": data or {}, "site": None, "search": None}
+    which never fails the action that raised it. With user_id the alert is one person's
+    (an assignment, a mention): they alone see it, count it and read it, and the payload
+    names them under `for` so a relay can route it."""
+    aid = x("insert into alerts (workspace_id, saved_search_id, site_id, at, kind, text, data_json, user_id) values (?,?,?,?,?,?,?,?)",
+            (ws_id, saved_search_id, site_id, now(), kind, text, json.dumps(data or {}), user_id))
+    payload: dict = {"alert_id": aid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "text": text, "data": data or {}, "site": None, "search": None,
+                     "for": q1("select id, coalesce(name, email) as name, email from users where id=?", (user_id,)) if user_id else None}
     if site_id:
         payload["site"] = q1("select s.id, s.county, s.apn, s.project_id, p.name as project, s.stage, s.acres, s.readiness, s.verdict, coalesce(a.name, a.email) as assignee "
                           "from sites s left join projects p on p.id=s.project_id left join users a on a.id=s.assigned_to where s.id=?", (site_id,))
@@ -2645,8 +2648,13 @@ async def site_patch(request: Request, sid: int):
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "stage", f"{s['stage']} → {stage}" + (f": {reason}" if reason else "")))
         db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: {s['stage']} → {stage}")
     if "note" in d and (d["note"] or "").strip():
-        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "note", d["note"].strip()))
+        note = d["note"].strip()
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "note", note))
         x("update sites set updated=? where id=?", (now(), sid))
+        for who in _mentions(u["workspace_id"], note, u.get("id")):
+            # an @ in a note tells that person: an alert of their own, on the site, with the note's first line
+            alert(u["workspace_id"], "mention", f"{u.get('name') or u.get('email')} mentioned you on {s['county']} {s['apn']}: {note.splitlines()[0][:140]}",
+                  {"county": s["county"], "apn": s["apn"], "by": u.get("name") or u.get("email"), "note": note[:300]}, site_id=sid, user_id=who["id"])
     if "contact" in d and isinstance(d["contact"], dict):
         require(u, "admin", "analyst")
         x("insert into site_events (site_id, user_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
@@ -2670,6 +2678,10 @@ async def site_patch(request: Request, sid: int):
                 raise HTTPException(400, "assign the site to someone in this workspace")
             x("update sites set assigned_to=?, updated=? where id=?", (t["id"], now(), sid))
             x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "assigned", f"assigned to {t['name'] or t['email']}"))
+            if t["id"] != u.get("id") and (s.get("assigned_to") != t["id"]):
+                # the person it went to hears about it — an alert of their own; nobody is told about their own hand-over to themselves
+                alert(u["workspace_id"], "assigned", f"{u.get('name') or u.get('email')} assigned you {s['county']} {s['apn']}" + (f" ({memo_mod.STAGE_LABEL.get(s['stage'], s['stage'])})" if s.get("stage") else ""),
+                      {"county": s["county"], "apn": s["apn"], "by": u.get("name") or u.get("email"), "stage": s.get("stage")}, site_id=sid, user_id=t["id"])
         db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: " + ("unassigned" if who in (None, "", 0, "0") else "assigned"))
     return site_get(request, sid)
 
@@ -2792,13 +2804,29 @@ def _alerts_sql(u: dict) -> tuple[str, tuple]:
     per person (alert_reads); the alerts table's own read flag is the mark every earlier reader left, kept as read for all."""
     frm = ("from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id "
            "left join projects p on p.id=coalesce(t.project_id, s.project_id) left join alert_reads r on r.alert_id=a.id and r.user_id=?")
+    mine = "and (a.user_id is null or a.user_id=?)"          # a personal alert is its person's alone; a key sees the workspace's only
     if u["role"] == "external":
         ids = _member_projects(u) or [-1]; ph = ",".join("?" * len(ids))
-        return (f"{frm} where a.workspace_id=? and (s.project_id in ({ph}) or t.project_id in ({ph}))", (u.get("id"), u["workspace_id"], *ids, *ids))
-    return (f"{frm} where a.workspace_id=?", (u.get("id"), u["workspace_id"]))
+        return (f"{frm} where a.workspace_id=? {mine} and (s.project_id in ({ph}) or t.project_id in ({ph}))", (u.get("id"), u["workspace_id"], u.get("id") or -1, *ids, *ids))
+    return (f"{frm} where a.workspace_id=? {mine}", (u.get("id"), u["workspace_id"], u.get("id") or -1))
 
 
-ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence")   # the kinds an alert row carries (the digest is a webhook event alone)
+ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "assigned", "mention")   # the kinds an alert row carries (the digest is a webhook event alone)
+MENTION = re.compile(r"(?<![\w.])@([\w.+-]+@[\w-]+(?:\.[\w-]+)+|[A-Za-z][\w.'-]*)")
+
+
+def _mentions(ws_id: int, text: str, actor_id: int | None) -> list[dict]:
+    """The people of the workspace an @ in a note names — by email, or by the first word of their name when it names one other person
+    alone (the writer is never a candidate, so "@Demo" from Demo Admin can only mean Demo Analyst)."""
+    words = {m.group(1).rstrip(".").lower() for m in MENTION.finditer(text or "")}
+    if not words:
+        return []
+    people = [p for p in q("select id, name, email from users where workspace_id=?", (ws_id,)) if p["id"] != actor_id]; out: dict = {}
+    for w in words:
+        hits = [p for p in people if (p.get("email") or "").lower() == w] or [p for p in people if ((p.get("name") or "").split() or [""])[0].lower() == w]
+        if len(hits) == 1:
+            out[hits[0]["id"]] = hits[0]
+    return list(out.values())
 ALERTS_MAX = 500
 
 
@@ -3429,7 +3457,7 @@ def _digest_scope(u: dict) -> list[int] | None:
 def _digest_for(u: dict, days: float, project: int | None) -> dict:
     """The window's digest for the workspace, a consultant's projects, or one project (checked against the caller)."""
     p = project_for(u, int(project)) if project else None
-    d = digest.build(q, u["workspace_id"], _digest_days(days), [p["id"]] if p else _digest_scope(u))
+    d = digest.build(q, u["workspace_id"], _digest_days(days), [p["id"]] if p else _digest_scope(u), user_id=u.get("id"))
     if p:
         d["project"] = {"id": p["id"], "name": p["name"]}
     return d

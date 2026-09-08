@@ -46,6 +46,8 @@ EVENTS = {
     "site_changed": "a live site's readiness moved five points or more, or its verdict changed",
     "deadline": "an acquisition deadline is within two days, or past",
     "diligence": "a document in the data room carries a blocking or material finding",
+    "assigned": "a site was assigned to a person (the payload names them under `for`)",
+    "mention": "a person was named with @ in a site note (the payload names them under `for`)",
     "digest": "the day's changes as one summary — posted by the monitor once a day, skipped on a quiet day",
 }
 PING = "ping"

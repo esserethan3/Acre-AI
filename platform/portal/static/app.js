@@ -995,7 +995,7 @@ async function siteDrawer(id, p) {
     <input id="stWhy" placeholder="Why? (required when rejecting or closing — this is what Acre learns from)" style="width:100%;margin-top:8px" ${canEdit ? '' : 'disabled'}>
     ${canEdit ? '<div style="margin-top:8px"><button class="pri sm" id="stGo">Move</button></div>' : ''}
     <h3>Assigned to</h3><div class="row"><select id="asgSel" aria-label="Assigned to" ${canEdit ? '' : 'disabled'}><option value="">${esc(s.assignee || 'Nobody')}</option></select><span class="small mute">who is working this site</span></div>
-    <h3>Note</h3><textarea id="note" placeholder="What you learned — a call, a document, a number"></textarea><div style="margin-top:6px"><button class="sm" id="noteGo">Add note</button> ${canEdit ? '<button class="sm" id="memoGo">Generate memo</button>' : ''}</div>
+    <h3>Note</h3><textarea id="note" placeholder="What you learned — a call, a document, a number. @name or @email tells a colleague" aria-describedby="noteHint"></textarea><p class="mute small" id="noteHint" style="margin:4px 0 0">@ a colleague's first name or email to send them an alert.</p><div style="margin-top:6px"><button class="sm" id="noteGo">Add note</button> ${canEdit ? '<button class="sm" id="memoGo">Generate memo</button>' : ''}</div>
     <h3>History</h3>${s.events.map(e => `<p class="small"><span class="mute">${when(e.at)}</span> ${esc(e.user || '')} · <b>${esc(e.kind)}</b> ${esc(e.text)}</p>`).join('')}
     ${canEdit ? '<p style="margin-top:14px"><button class="sm" id="delSite">Remove from project</button></p>' : ''}`);
   api('/api/team').then(t => { const sel = $('#asgSel'); if (!sel) return; sel.innerHTML = '<option value="">Nobody</option>' + t.users.map(u => `<option value="${u.id}" ${u.id === s.assigned_to ? 'selected' : ''}>${esc(u.name || u.email)}</option>`).join(''); }).catch(() => {});
@@ -1054,7 +1054,7 @@ async function reports() {
 
 /* -------------------------------------------------------------- alerts --- */
 async function alerts(kind = 'all', flag = '') {
-  const KINDS = {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved', deadline: 'deadline', diligence: 'data room'};
+  const KINDS = {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved', deadline: 'deadline', diligence: 'data room', assigned: 'assigned to you', mention: 'mentioned you'};
   if (!KINDS[kind]) kind = 'all';
   const unreadOnly = flag === 'unread'; const canMark = !!ME.user.id;
   const st = {q: '', offset: 0, rows: [], total: 0, kinds: {}, unread: 0};
@@ -1080,7 +1080,7 @@ async function alerts(kind = 'all', flag = '') {
     if (!more && !unreadOnly && canMark) { const ids = r.alerts.filter(a => !a.read).map(a => a.id); if (ids.length) { const r3 = await api('/api/alerts/read', {body: {ids}}); badge(r3.unread); } }
   };
   $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Alerts</h1><span class="mute small" id="alSum"></span>${canMark ? '<button class="right sm" id="readAll">Mark all read</button>' : ''}</div>
-  <p class="mute small">What the monitor found: a parcel entering or leaving a saved search's Tier 1, a live site whose score moved, a deadline within two days, a finding in a data room. Read marks are your own.</p>
+  <p class="mute small">What the monitor found — a parcel entering or leaving a saved search's Tier 1, a live site whose score moved, a deadline within two days, a finding in a data room — and what was addressed to you: a site assigned to you, a note that named you with @. Read marks are your own; an alert addressed to you is yours alone.</p>
   <nav class="row" aria-label="Alert kinds" id="alChips" style="margin:10px 0"></nav>
   <div class="row small" style="margin-bottom:10px"><label><input type="checkbox" id="alUnread" ${unreadOnly ? 'checked' : ''}> Unread only</label><label for="alQ" class="sr">Filter alerts</label><input id="alQ" type="search" placeholder="Filter by site, search or words" style="max-width:280px" value="${esc(st.q)}"></div>
   <div id="alList"><p class="mute">Loading…</p></div>`;

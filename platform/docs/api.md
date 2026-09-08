@@ -124,7 +124,8 @@ knowledge network and its export, `GET /api/tasks?scope=&mine=`,
 the workspace or, with `project=`, one project), and
 `GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can
 see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
-`deadline`, `diligence`; `unread=1` for the caller's own unread; `q` a word
+`deadline`, `diligence`, `assigned`, `mention` — the last two are addressed to
+one person and answer to that person alone; `unread=1` for the caller's own unread; `q` a word
 on the text, the site's county or account or the search's name; `limit` up
 to 500 and `offset` for the next page — answering `alerts` with the site and
 the project each names, `total` under the filter, `unread` for the caller and

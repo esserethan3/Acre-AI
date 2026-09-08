@@ -676,6 +676,28 @@ async def password(request: Request):
 
 # ------------------------------------------------------------------- search --
 
+def mark_pipeline(u: dict, f: dict) -> None:
+    """Every result row says where the parcel already sits in the workspace's pipelines — its furthest stage, and the project —
+    so a list does not re-find a site the team rejected last week without saying so."""
+    rows = list(f.get("tier1") or []) + list(f.get("qualified_rows") or [])
+    if not rows:
+        f["in_pipeline"] = 0; return
+    rank = {st: i for i, st in enumerate(db.STAGES)}
+    held: dict = {}
+    for s_ in q("select s.county, s.apn, s.stage, p.name as project from sites s left join projects p on p.id=s.project_id where s.workspace_id=?", (u["workspace_id"],)):
+        k = (str(s_["county"]).lower(), s_["apn"]); cur = held.get(k)
+        if cur is None or rank.get(s_["stage"], -1) > rank.get(cur["stage"], -1):
+            held[k] = {"stage": s_["stage"], "project": s_["project"]}
+    seen: set = set(); n = 0
+    for r in rows:
+        h = held.get((str(r.get("county") or "").lower(), r.get("apn")))
+        if h:
+            r["stage"] = h["stage"]; r["project"] = h["project"]
+            if id(r) not in seen:
+                seen.add(id(r)); n += 1
+    f["in_pipeline"] = n
+
+
 @app.post("/api/search")
 async def search(request: Request):
     u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
@@ -686,6 +708,7 @@ async def search(request: Request):
     ov = scenario_overrides(d.get("overrides"))
     f = run_search(text, u["workspace"], limit=min(int(d.get("limit") or SEARCH_LIMIT), 60000), project_id=d.get("project_id"), overrides=ov or None)
     f["seconds"] = round(now() - t0, 1)
+    mark_pipeline(u, f)
     if not u.get("api"):
         db.log(_dbcon, u["workspace_id"], u["id"], f"searched: {text[:120]} → {f['qualified']:,} qualified, {len(f['tier1'])} Tier 1")
     return f
@@ -2926,7 +2949,7 @@ async def export(request: Request):
                          "highlights": snap.get("highlights"), "reasons": snap.get("reasons")})
         name = f"acre-{db.slugify(p['name'])}"
     elif d.get("text"):
-        f = run_search(d["text"], u["workspace"])
+        f = run_search(d["text"], u["workspace"]); mark_pipeline(u, f)
         rows = f["tier1"] + [r for r in f["qualified_rows"] if r not in f["tier1"]] if d.get("all") else f["tier1"]
         name = "acre-search"
     else:

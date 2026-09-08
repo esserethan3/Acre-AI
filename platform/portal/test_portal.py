@@ -362,6 +362,9 @@ def main() -> None:
     check(r["stage"] == "loi" and r["events"][0]["text"].startswith("viewed → loi"), "a stage change records where it came from, where it went and why")
     r = c.patch(f"/api/sites/{sid}", json={"note": "TSP meeting 9/12"}).json()
     check(any(e["kind"] == "note" for e in r["events"]), "a note lands in the site's history")
+    _sp = c.post("/api/search", json={"text": "Data center 200 to 600 acres in Bell County, 150 MW"}).json(); _spr = next((x for x in _sp["tier1"] + _sp["qualified_rows"] if x["apn"] == "DEMO-1"), None)
+    check(_sp["in_pipeline"] >= 1 and _spr is not None and _spr["stage"] == "loi" and _spr["project"] == pl[0]["name"],
+          f"a search says where a result already sits in a pipeline — DEMO-1 at LOI in its project — and counts them ({_sp['in_pipeline']} in a pipeline)")
     p = c.get(f"/api/projects/{pid}").json()
     check(len(p["sites"]) == 2 and p["sites"][0]["stage"] == "loi" and p["activity"], "the project page lists the pipeline in stage order with its activity")
     # the scenario engine on a search: overrides on the parsed profile, and variants against the base

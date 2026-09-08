@@ -279,6 +279,7 @@ python3 platform/portal/outcomes.py --status     # recorded outcomes by use and 
 python3 platform/portal/outcomes.py --csv outcomes.csv
 python3 platform/portal/outcomes.py --fit        # → cad_local/.outcomes_model.json once 200 outcomes exist
 python3 platform/portal/test_portal.py           # the portal end to end on a throwaway database
+python3 platform/portal/smoke_portal.py          # the portal's pages in headless Chromium, on the same two-parcel index
 ```
 
 Deploying it on a VM with HTTPS and backups: **docs/deploy.md** and `deploy/`

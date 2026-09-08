@@ -610,6 +610,14 @@ def _client(request: Request) -> str:
     return request.client.host if request.client else "?"
 
 
+def _agent(request: Request) -> str:
+    """The device a session was opened from, as a short label read off the user agent — the browser and the system, never the string itself."""
+    ua = request.headers.get("user-agent") or ""
+    browser = next((n for k, n in (("Edg/", "Edge"), ("OPR/", "Opera"), ("Firefox/", "Firefox"), ("Chrome/", "Chrome"), ("Safari/", "Safari"), ("curl/", "curl"), ("python-requests", "Python"), ("httpx", "Python")) if k in ua), "")
+    system = next((n for k, n in (("Windows", "Windows"), ("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android"), ("Mac OS", "macOS"), ("CrOS", "ChromeOS"), ("Linux", "Linux")) if k in ua), "")
+    return f"{browser} on {system}" if browser and system else browser or system or "unknown device"
+
+
 def _throttled(keys: tuple) -> bool:
     t = now()
     for k in keys:
@@ -653,7 +661,7 @@ async def login(request: Request):
             raise HTTPException(401, "that code is not right, or has already been used — wait for the next one")
         x("update users set totp_last=? where id=?", (counter, u["id"]))
     with _dblock:
-        token = db.open_session(_dbcon, u["id"])
+        token = db.open_session(_dbcon, u["id"], agent=_agent(request), ip=_client(request))
     for k in keys:
         _login_fails.pop(k, None)
     for k in ("pw_hash", "salt", "totp_secret"):
@@ -747,6 +755,46 @@ async def password(request: Request):
     # every other session of this user ends with the old password
     x("delete from sessions where user_id=? and token<>?", (u["id"], db.session_key(request.cookies.get(COOKIE) or "")))
     return {"ok": True}
+
+
+@app.get("/api/sessions")
+def sessions(request: Request):
+    """Where this person is signed in: every live session of theirs — the device, the address, when it was opened and last used — with this one marked."""
+    u = current(request)
+    if u.get("api"):
+        raise HTTPException(403, "a key has no session")
+    rows = q("select rowid as id, created, last_seen, expires, agent, ip from sessions where user_id=? and expires>? order by coalesce(last_seen, created) desc", (u["id"], now()))
+    for r in rows:
+        r["this"] = r["id"] == u.get("session_id")
+    return {"sessions": rows, "this": u.get("session_id")}
+
+
+@app.delete("/api/sessions/{sid}")
+def session_end(request: Request, sid: int):
+    """End one of this person's other sessions — the current one ends by signing out."""
+    u = current(request)
+    if u.get("api"):
+        raise HTTPException(403, "a key has no session")
+    if sid == u.get("session_id"):
+        raise HTTPException(400, "sign out to end this session")
+    if not q1("select 1 as ok from sessions where rowid=? and user_id=?", (sid, u["id"])):
+        raise HTTPException(404, "no such session of yours")
+    x("delete from sessions where rowid=? and user_id=?", (sid, u["id"]))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} ended one of their sessions")
+    return {"ok": True}
+
+
+@app.post("/api/sessions/end_others")
+def sessions_end_others(request: Request):
+    """Sign out everywhere else: every session of this person but the one asking."""
+    u = current(request)
+    if u.get("api"):
+        raise HTTPException(403, "a key has no session")
+    n = int((q1("select count(*) as n from sessions where user_id=? and rowid<>?", (u["id"], u.get("session_id") or -1)) or {}).get("n") or 0)
+    x("delete from sessions where user_id=? and rowid<>?", (u["id"], u.get("session_id") or -1))
+    if n:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} signed out everywhere else ({n} session{'s' if n != 1 else ''})")
+    return {"ok": True, "ended": n}
 
 
 # ------------------------------------------------------------------- search --
@@ -3153,7 +3201,7 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
@@ -3166,7 +3214,8 @@ def data(request: Request):
 @app.get("/api/team")
 def team(request: Request):
     u = current(request); require(u, "admin", "analyst", "viewer")
-    return {"users": q("select id, email, name, role, created, last_login, must_change, totp_enabled from users where workspace_id=? order by created", (u["workspace_id"],)),
+    return {"users": q("select u.id, u.email, u.name, u.role, u.created, u.last_login, u.must_change, u.totp_enabled, "
+                       "(select count(*) from sessions s where s.user_id=u.id and s.expires>?) as sessions from users u where u.workspace_id=? order by u.created", (now(), u["workspace_id"])),
             "activity": q("select a.*, u.name as user from activity a left join users u on u.id=a.user_id where a.workspace_id=? order by a.at desc limit 100", (u["workspace_id"],))}
 
 
@@ -3207,6 +3256,14 @@ async def team_patch(request: Request, uid: int):
         # a locked-out colleague: the factor comes off, the password stands, and they set it up again on their next visit
         x("update users set totp_secret=null, totp_enabled=0, totp_last=null where id=?", (uid,))
         db.log(_dbcon, u["workspace_id"], u["id"], f"second factor reset for {t['email']}")
+    if d.get("sign_out"):
+        # a lost laptop, a leaver: every session of this person ends now; their own sessions are theirs to end from Settings
+        if uid == u["id"]:
+            raise HTTPException(400, "end your own sessions from Settings")
+        n = int((q1("select count(*) as n from sessions where user_id=?", (uid,)) or {}).get("n") or 0)
+        x("delete from sessions where user_id=?", (uid,))
+        db.log(_dbcon, u["workspace_id"], u["id"], f"signed {t['email']} out everywhere ({n} session{'s' if n != 1 else ''})")
+        return {"ok": True, "signed_out": n}
     if d.get("reset_password"):
         with _dblock:
             pw = secrets.token_urlsafe(10); db.set_password(_dbcon, uid, pw)

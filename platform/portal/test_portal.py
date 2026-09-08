@@ -1085,6 +1085,44 @@ def main() -> None:
     check(_ax.status_code == 200 and all(a["project_id"] in _mp for a in _ax.json()["alerts"]), "a consultant's filtered read stays inside their projects")
     check(c3.get("/api/alerts?kind=deadline&limit=1", headers=_hk).status_code == 200 and c3.get("/api/alerts?kind=deadline&limit=1", headers=_hk).json()["unread"] == 0, "a key reads the filtered alerts with nothing unread of its own")
 
+    # where a person is signed in: every live session with its device and address, this one marked; one ended, the others ended,
+    # a key refused, the last request kept; an admin signs a person out everywhere from the Team page and the listing counts devices
+    A.x("insert into sessions (token, user_id, created, expires) values ('deadbeef-expired', 1, 1.0, 2.0)")
+    _sv = c.post("/api/team", json={"email": "sess@example.com", "name": "Sess Person", "role": "viewer"}).json()
+    _UA = {"win": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+           "mac": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+           "phone": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"}
+    s1 = TestClient(A.app); s1.post("/api/login", json={"email": "sess@example.com", "password": _sv["temporary_password"]}, headers={"User-Agent": _UA["win"], "X-Forwarded-For": "203.0.113.42"})
+    s1.post("/api/password", json={"password": "sess-pw-long-1"})
+    s2 = TestClient(A.app); s2.post("/api/login", json={"email": "sess@example.com", "password": "sess-pw-long-1"}, headers={"User-Agent": _UA["mac"], "X-Forwarded-For": "198.51.100.7"})
+    s3 = TestClient(A.app); s3.post("/api/login", json={"email": "sess@example.com", "password": "sess-pw-long-1"}, headers={"User-Agent": _UA["phone"]})
+    _ss = s1.get("/api/sessions").json()
+    _mine = [s_ for s_ in _ss["sessions"] if s_["this"]]
+    check(A.q1("select 1 as ok from sessions where token='deadbeef-expired'") is None, "a sign-in sweeps the expired sessions out of the store")
+    check(len(_ss["sessions"]) == 3 and len(_mine) == 1 and _mine[0]["id"] == _ss["this"] and _mine[0]["agent"] == "Chrome on Windows" and _mine[0]["ip"] == "203.0.113.42"
+          and {s_["agent"] for s_ in _ss["sessions"]} == {"Chrome on Windows", "Safari on macOS", "Safari on iPhone"} and all(s_["last_seen"] >= s_["created"] for s_ in _ss["sessions"]),
+          "a person's sessions list every device with its address and last request, this one marked")
+    _s3id = next(s_["id"] for s_ in _ss["sessions"] if s_["agent"] == "Safari on iPhone")
+    check(s1.delete(f"/api/sessions/{_ss['this']}").status_code == 400 and s1.delete("/api/sessions/999999").status_code == 404 and c.delete(f"/api/sessions/{_s3id}").status_code == 404,
+          "the current session is not ended here, an unknown one is not found, and another person's is not theirs to end")
+    check(s1.delete(f"/api/sessions/{_s3id}").json()["ok"] and s3.get("/api/me").status_code == 401 and s2.get("/api/me").status_code == 200, "one session ended signs that device out and no other")
+    _eo = s1.post("/api/sessions/end_others", json={}).json()
+    check(_eo["ended"] == 1 and s2.get("/api/me").status_code == 401 and s1.get("/api/me").status_code == 200 and len(s1.get("/api/sessions").json()["sessions"]) == 1
+          and any("signed out everywhere else" in a_["text"] for a_ in c.get("/api/team").json()["activity"]), "sign out everywhere else ends the others and keeps this one, with the activity line")
+    check(c3.get("/api/sessions", headers=_hk).status_code == 403 and c3.post("/api/sessions/end_others", json={}, headers=_hk).status_code == 403, "a key has no session to list or end")
+    _seen0 = A.q1("select last_seen from sessions where rowid=?", (_ss["this"],))["last_seen"]
+    A.x("update sessions set last_seen=? where rowid=?", (_seen0 - 3600, _ss["this"])); s1.get("/api/me")
+    check(A.q1("select last_seen from sessions where rowid=?", (_ss["this"],))["last_seen"] >= _seen0, "a request an hour after the last write moves last_seen forward")
+    s2.post("/api/login", json={"email": "sess@example.com", "password": "sess-pw-long-1"}, headers={"User-Agent": _UA["mac"]})
+    _tu = next(u_ for u_ in c.get("/api/team").json()["users"] if u_["email"] == "sess@example.com")
+    check(_tu["sessions"] == 2 and c.patch(f"/api/team/{_tu['id']}", json={"sign_out": True}).json()["signed_out"] == 2 and s1.get("/api/me").status_code == 401 and s2.get("/api/me").status_code == 401
+          and next(u_ for u_ in c.get("/api/team").json()["users"] if u_["email"] == "sess@example.com")["sessions"] == 0
+          and any("signed sess@example.com out everywhere" in a_["text"] for a_ in c.get("/api/team").json()["activity"]),
+          "the Team listing counts a person's devices and an admin signs them out of all of them, with the activity line")
+    check(c.patch(f"/api/team/{c.get('/api/me').json()['user']['id']}", json={"sign_out": True}).status_code == 400 and cv2.patch(f"/api/team/{_tu['id']}", json={"sign_out": True}).status_code == 403,
+          "an admin ends their own sessions from Settings, and a viewer signs nobody out")
+    c.delete(f"/api/team/{_tu['id']}")
+
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

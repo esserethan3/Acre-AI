@@ -128,7 +128,10 @@ see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
 on the text, the site's county or account or the search's name; `limit` up
 to 500 and `offset` for the next page — answering `alerts` with the site and
 the project each names, `total` under the filter, `unread` for the caller and
-`kinds` as counts) — each answering to the
+`kinds` as counts), and `GET /api/sessions` (the caller's own live sessions —
+the device, the address, when opened and last used, this one marked — with
+`DELETE /api/sessions/{id}` and `POST /api/sessions/end_others`; a key has
+none) — each answering to the
 signed-in session. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row

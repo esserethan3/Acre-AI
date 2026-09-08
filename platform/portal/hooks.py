@@ -46,6 +46,7 @@ EVENTS = {
     "site_changed": "a live site's readiness moved five points or more, or its verdict changed",
     "deadline": "an acquisition deadline is within two days, or past",
     "diligence": "a document in the data room carries a blocking or material finding",
+    "digest": "the day's changes as one summary — posted by the monitor once a day, skipped on a quiet day",
 }
 PING = "ping"
 RETRY: tuple[float, ...] = (30.0, 300.0)      # seconds before the second and the third attempt

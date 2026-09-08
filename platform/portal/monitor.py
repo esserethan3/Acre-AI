@@ -5,7 +5,8 @@ re-run, and a parcel that enters or leaves its Tier 1 becomes an alert; every
 site still live in a pipeline is re-scored against its project's target, and
 a verdict change or a readiness move of five points or more becomes an alert
 (the queue, the roll, a funded project or a new pass under it moved). Every alert
-is also delivered to the workspace's webhook endpoints (hooks.py) before the pass ends.
+is also delivered to the workspace's webhook endpoints (hooks.py) before the pass ends,
+and once a day the day's changes go out as one digest event (digest.py).
 
     python3 platform/portal/monitor.py --once            # one pass over every workspace
     python3 platform/portal/monitor.py --every 6h        # loop (6h, 90m, 1d)
@@ -22,6 +23,7 @@ os.environ.setdefault("ACRE_PORTAL_MONITOR", "1")
 import app as A                                                   # noqa: E402
 import db                                                         # noqa: E402
 import hooks                                                      # noqa: E402
+import digest                                                     # noqa: E402
 import readiness as rd                                            # noqa: E402
 
 MOVE = 5.0            # readiness points that count as a change
@@ -59,12 +61,33 @@ def due_tasks(within_days: float = 2.0) -> dict:
     return {"alerts": n}
 
 
+DIGEST_EVERY = 23 * 3600   # a workspace's daily digest goes out once a day, whichever pass crosses the line
+
+
+def daily_digest() -> dict:
+    """Once a day per workspace with an endpoint that takes digest events: the day's changes as one event (a quiet day posts nothing)."""
+    n = 0
+    for w in A.q("select id, name, digest_at from workspaces"):
+        if w.get("digest_at") and time.time() - w["digest_at"] < DIGEST_EVERY:
+            continue
+        kinds = [json.loads(h["kinds_json"] or "[]") for h in A.q("select kinds_json from webhooks where workspace_id=? and active=1", (w["id"],))]
+        A.x("update workspaces set digest_at=? where id=?", (time.time(), w["id"]))
+        if not any(not k or "digest" in k for k in kinds):
+            continue
+        d = digest.build(A.q, w["id"], days=1.0)
+        if d["quiet"]:
+            continue
+        hooks.dispatch(w["id"], "digest", {"alert_id": None, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "text": f"Acre digest for {w['name']}: {d['headline']}", "data": d, "site": None, "search": None})
+        n += 1
+    return {"posted": n}
+
+
 def once() -> dict:
     t0 = time.time()
-    a = run_searches(); b = rescore_sites(); c = due_tasks()
+    a = run_searches(); b = rescore_sites(); c = due_tasks(); g = daily_digest()
     drained = hooks.flush(60)                                       # every alert's webhook deliveries are attempted before the pass is written up
     out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"],
-           "webhooks_pending": 0 if drained else hooks.pending()}
+           "digests": g["posted"], "webhooks_pending": 0 if drained else hooks.pending()}
     A.x("insert into activity (workspace_id, at, text) values (?,?,?)", (0, time.time(), "monitor: " + json.dumps(out)))
     return out
 

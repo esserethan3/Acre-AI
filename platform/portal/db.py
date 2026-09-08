@@ -106,6 +106,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     cols = {r[1] for r in con.execute("pragma table_info(workspaces)")}
     if "share_knowledge" not in cols:                                    # a column added after the first release: the pooled network is opt-in
         con.execute("alter table workspaces add column share_knowledge integer default 0"); con.commit()
+    if "digest_at" not in cols:                                          # when the monitor last posted the workspace's daily digest
+        con.execute("alter table workspaces add column digest_at real"); con.commit()
     if "project_id" not in {r[1] for r in con.execute("pragma table_info(reports)")}:   # the pipeline memo: a report of a project, not a site
         con.execute("alter table reports add column project_id integer"); con.commit()
     plain = [r[0] for r in con.execute("select token from sessions") if not re.fullmatch(r"[0-9a-f]{64}", r[0] or "")]

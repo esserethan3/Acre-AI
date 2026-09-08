@@ -51,6 +51,9 @@ create table if not exists requests (id integer primary key, workspace_id intege
 create table if not exists request_files (id integer primary key, request_id integer not null, name text not null, path text not null, size integer,
     uploaded real, user_id integer);
 create index if not exists idx_requests_site on requests (workspace_id, county, apn);
+create table if not exists models (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    name text not null, deal text not null, inputs_json text, outputs_json text, created_by integer, created real);
+create index if not exists idx_models_site on models (workspace_id, county, apn);
 create index if not exists idx_sites_ws on sites (workspace_id, project_id);
 create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);

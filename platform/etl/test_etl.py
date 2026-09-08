@@ -4724,4 +4724,41 @@ check(_con.layout("solar", 60, [_gsq], _gl0, _gt0)["fits"] is False and "does no
 check(_con.layout("office", 1, [_gsq], _gl0, _gt0).get("why_none", "").startswith("program must be one of") and _con.layout("solar", None, [], _gl0, _gt0)["why_none"] == "no developable polygon", "an unknown program or an empty net is refused")
 check(all(n.startswith("CONCEPTUAL") for n in (_c1["notes"][-2],)) and _con.features(_c1)["features"][0]["geometry"]["type"] == "MultiPolygon", "every concept says it is conceptual and comes as GeoJSON")
 
+print("underwriting")
+import underwrite as _uw, copy as _copy
+_cm = __import__("costs")
+_A = _cm.assumptions()
+_urec = dict(_rd.DEMO, **{"parcel.gross_acres": 100.0}); _ut = dict(_rd.TARGETS["industrial"], use="industrial")
+_ub = _cm.budget(_urec, _ut, A=_A)
+_A2 = _copy.deepcopy(_A); _A2["underwriting"]["land_play"]["entitlement_soft"] = [0, 0]
+# a land hold with no program: buy 1,000,000 + 3% closing, hold 24 months, taxes on the offer, sell at the offer +20% less 2.5% — the IRR's NPV is zero on the model's own flows
+_um = _uw.model(_urec, {"use": "land_hold"}, dict(_ub, use="land_hold"), {"estimated_acquisition": {"value": 1000000}}, "land", {}, "base", _A2)
+_ir = _um["summary"]["unlevered_irr"]
+check(_um["offer"] == 1000000 and _um["closing"] == 30000 and _um["exit_value"] == 1200000 and _um["exit_net"] == 1170000 and _um["hold_months"] == 24 and _um["build_cost"] == 0,
+      f"a land hold: the offer, 3% closing, the exit at the offer plus 20%, net of 2.5% selling costs ({_um['offer']}, {_um['closing']}, {_um['exit_value']}, {_um['exit_net']})")
+check(_ir is not None and 0.03 < _ir < 0.09 and abs(_uw.npv((1 + _ir) ** (1 / 12) - 1, _um["flows"]["unlevered"])) < 100, f"the IRR zeroes the NPV of the model's own (rounded) monthly flows ({_ir})")
+check(_um["summary"]["levered_irr"] == _ir and _um["debt"] == 0 and _um["summary"]["equity_multiple"] > 1.0, "all equity: the levered and unlevered IRRs agree")
+_ul = _uw.model(_urec, {"use": "land_hold"}, dict(_ub, use="land_hold"), {"estimated_acquisition": {"value": 1000000}}, "land", {"ltc": 0.5, "rate": 0.02}, "base", _A2)
+check(_ul["debt"] > 0 and _ul["summary"]["levered_irr"] > _ir and _ul["summary"]["equity_in"] < _um["summary"]["equity_in"], f"debt at 2% under a {_ir * 100:.1f}% unlevered return raises the levered IRR ({_ul['summary']['levered_irr']}) on less equity")
+_un = _uw.model(_urec, {"use": "land_hold"}, dict(_ub, use="land_hold"), {"estimated_acquisition": {"value": 1000000}}, "land", {"ltc": 0.5, "rate": 0.08}, "base", _A2)
+check(_un["summary"]["levered_irr"] < _ir, f"debt at 8% over a {_ir * 100:.1f}% unlevered return lowers it ({_un['summary']['levered_irr']}) — negative leverage is shown, not hidden")
+_uc = _uw.cases(_urec, _ut, _ub, {"estimated_acquisition": {"value": 1000000}}, "land", None, _A)
+check(set(_uc["cases"]) == {"low", "base", "high"} and _uc["cases"]["low"]["exit_value"] <= _uc["cases"]["base"]["exit_value"] <= _uc["cases"]["high"]["exit_value"] and "residual land value" in _uc["cases"]["base"]["program"] and "interconnection risk" in _uc["cases"]["base"]["program"]
+      and [x["case"] for x in _uc["sensitivity"]] == ["Offer −20%", "Offer +20%", "Exit −20%", "Exit +20%", "Costs +20%", "Hold +12 months", "Rate +200 bps"] and "land play" in _uc["verdict"],
+      f"an industrial land play exits at the residual by case, with the seven sensitivities ({_uc['verdict']})")
+_ud = _uw.cases(_urec, _ut, _ub, {"estimated_acquisition": {"value": 1000000}}, "develop", None, _A)
+_db = _ud["cases"]["base"]
+check(_db["hold_months"] == 18 + 6 + 36 and _db["debt"] > 0 and _db["income"] > 0 and _db["exit_value"] > 0 and "sq ft" in _db["program"] and "cap" in _db["program"] and _db["build_cost"] > _db["offer"],
+      f"an industrial build-and-hold: construction, lease-up and a three-year hold, a 55% construction loan, NNN income and a cap-rate exit ({_db['program']})")
+_ux = _uw.cases(_urec, dict(_rd.TARGETS["data_center"], use="data_center"), _cm.budget(_urec, dict(_rd.TARGETS["data_center"], use="data_center"), A=_A), {"estimated_acquisition": {"value": 1000000}}, "develop", None, _A)
+check(_ux["cases"]["base"]["income"] > 0 and "kW-month" in _ux["cases"]["base"]["program"] and _ux["cases"]["base"]["summary"]["levered_irr"] is not None, "a data-center build leases per kW-month and exits at a cap")
+check(_uw.model(_urec, _ut, {}, None, "land").get("why_none") and _uw.model(_urec, _ut, _ub, None, "flip").get("why_none", "").startswith("deal must be")
+      and _uw.model(_urec, _ut, dict(_ub, lines=[l for l in _ub["lines"] if l["key"] != "land"]), None, "land").get("why_none", "").startswith("no price evidence")
+      and "budget's land line" in " ".join(_uw.model(_urec, _ut, _ub, None, "land")["notes"]),
+      "no budget, an unknown deal or no price evidence is refused with a reason")
+check(_uw.irr([-100.0] + [0.0] * 11 + [110.0]) is not None and abs(_uw.irr([-100.0] + [0.0] * 11 + [110.0]) - 0.10) < 1e-6 and _uw.irr([-1.0, -1.0]) is None, "the IRR: 10% on a year, none without a sign change")
+_tr, _tb = _uw.tax_rate(_urec, _A)
+check(0.005 < _tr < 0.04 and ("units" in _tb or "default" in _tb), f"the tax rate reads the parcel's known units or says it defaulted ({_tr}, {_tb[:60]})")
+check(len(_uw.text(_uc)) == 2 and _uw.text(_uc)[0] == _uc["verdict"] and "all-in cost" in _uw.text(_uc)[1], "the model's words: the verdict and the base case")
+
 print("all ETL transform tests passed")

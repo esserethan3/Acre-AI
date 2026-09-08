@@ -371,6 +371,14 @@ async function site(county, apn) {
         ${(s.budget.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
         ${s.residual && s.residual.residual ? `<h3 style="margin:12px 0 4px">Residual land value</h3><p><b>${esc(s.residual.label)}</b></p><p class="small">${esc(s.residual.program)} · site work ${money(s.residual.site[0])}–${money(s.residual.site[1])} · required return ${Math.round(s.residual.margin_pct[0] * 100)}–${Math.round(s.residual.margin_pct[1] * 100)}% on cost</p><p class="small"><span class="tier est">Acre estimate<span class="sr">: </span></span>${esc(s.residual.verdict)}</p>` : s.residual && s.residual.why_none ? `<p class="small mute">Residual land value: ${esc(s.residual.why_none)}.</p>` : ''}
         <p class="small mute">Planning allowances (assumptions ${esc(s.budget.version || '')}, data/costs/assumptions.yaml), a range never a bid; ${esc(s.budget.basis || '')}</p>` : `<p class="mute small">${esc(s.budget?.why_none || 'No budget: no acreage on the roll.')}</p>`}</div>
+      <section class="card" id="feasCard" aria-labelledby="feasH"><h2 id="feasH" style="margin:0 0 6px">Financial feasibility</h2>
+        <form id="feasForm" class="row" aria-label="Underwrite this site"><label class="small">Deal <select id="fDeal"><option value="land">Land play — buy, entitle, sell the served site</option><option value="develop">Develop and hold — build, lease, sell stabilised</option></select></label>
+          <label class="small">Offer $ <input id="fOffer" type="number" min="1" step="1000" placeholder="${esc(String(s.price?.estimated_acquisition?.value || ''))}" style="width:130px"></label>
+          <label class="small">Hold (months) <input id="fHold" type="number" min="1" max="240" value="24" style="width:80px"></label>
+          <label class="small">Loan-to-cost <input id="fLtc" type="number" min="0" max="0.9" step="0.05" value="0" style="width:70px"></label>
+          <label class="small">Rate <input id="fRate" type="number" min="0" max="0.3" step="0.005" value="0.09" style="width:70px"></label>
+          <button class="pri sm" type="submit">Run</button></form>
+        <div id="feasBody">${s.feasibility ? `<p class="small"><span class="tier est">Saved model<span class="sr">: </span></span>${esc(s.feasibility.name)} — ${esc(s.feasibility.verdict || '')}</p>` : '<p class="small mute">Run the model: a low, base and high case with a sensitivity table, from the budget, the price card and the assumptions file — planning ranges, never a quote.</p>'}</div></section>
       <div class="card"><h2 style="margin:0 0 6px">Price</h2>${s.price?.tier ? `<div class="kv"><div>Evidence</div><div>${esc(s.price.tier)}</div><div>Acquisition</div><div>${money(s.price.estimated_acquisition?.value)} <span class="mute small">${esc(s.price.estimated_acquisition?.basis || '')}</span></div><div>Implied</div><div>${money(s.price.comparable_implied_value?.value)}</div>${s.price.spread != null ? `<div>Spread</div><div>${money(s.price.spread)} (${s.price.spread_pct > 0 ? '+' : ''}${fmt(s.price.spread_pct)}%)</div>` : ''}${s.price.acquisition_score != null ? `<div>Acquisition score</div><div>${sc(s.price.acquisition_score)}/100 — ${esc(s.price.label)}</div>` : ''}</div>${s.price.provenance ? `<p class="small mute">${esc(s.price.provenance)}</p>` : ''}${s.price.usda_floor ? `<p class="small mute">${esc(s.price.usda_floor)}</p>` : ''}` : `<p class="mute small">${esc(s.price?.why_none || 'No price evidence on file: assessed value is absent from this roll and no licensed listing or comps feed has been imported.')}</p>`}
         ${s.development_score?.score != null ? `<p class="small">Industrial development score ${sc(s.development_score.score)}/100 (band ${sc(s.development_score.band[0])}–${sc(s.development_score.band[1])}, confidence ${Math.round(s.development_score.confidence * 100)}%)</p>` : ''}</div>
       <div class="card"><h2 style="margin:0 0 6px">County gates</h2>${s.gates.n ? `<p class="small">${s.gates.n} cited rule nodes for ${esc(s.county)} County; ${s.gates.unverified} not yet verified.</p><ul class="t small">${s.gates.load_bearing.map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 50))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc(s.gates.note || '')}</p>`}</div>
@@ -381,6 +389,8 @@ async function site(county, apn) {
     api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
       ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
   loadVerify(s, t);
+  $('#fDeal').onchange = () => { const dev = $('#fDeal').value === 'develop'; $('#fHold').value = dev ? 3 : 24; $('#fHold').previousSibling.textContent = dev ? 'Hold after stabilisation (years) ' : 'Hold (months) '; $('#fLtc').value = dev ? 0.55 : 0; $('#fRate').value = dev ? 0.085 : 0.09; };
+  $('#feasForm').onsubmit = e => { e.preventDefault(); runFeasibility(s, t); };
   $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
     try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
@@ -391,6 +401,30 @@ async function site(county, apn) {
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* --------------------------------------------------------- feasibility --- */
+const pctf = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
+async function runFeasibility(s, t) {
+  const body = $('#feasBody'); body.innerHTML = '<p class="small mute">Running the cases…</p>';
+  const deal = $('#fDeal').value; const q = new URLSearchParams({deal, use: t.use || ''}); if (t.load_mw) q.set('load_mw', t.load_mw); if (t.water_afy) q.set('water_afy', t.water_afy);
+  if ($('#fOffer').value) q.set('offer', $('#fOffer').value); if (deal === 'land') q.set('hold_months', $('#fHold').value); else q.set('hold_years', $('#fHold').value);
+  q.set('ltc', $('#fLtc').value || 0); q.set('rate', $('#fRate').value || 0.09);
+  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/underwrite.json?${q}`); } catch (e) { body.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
+  if (!r || !r.underwriting) { body.innerHTML = `<p class="small mute">${esc(r?.why || 'No model.')}</p>`; return; }
+  const u = r.underwriting; const C = u.cases; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  const row = (label, f) => `<tr><td>${label}</td>${['low', 'base', 'high'].map(k => `<td class="n">${f(C[k])}</td>`).join('')}</tr>`;
+  body.innerHTML = `<p class="small"><span class="tier est">Acre estimate<span class="sr">: </span></span><b>${esc(u.verdict)}</b></p><p class="small mute">${esc(C.base.program)}</p>
+    <div class="tbl"><table><thead><tr><th>Case</th><th class="n">Low</th><th class="n">Base</th><th class="n">High</th></tr></thead><tbody>
+      ${row('Offer', c => money(c.offer))}${row('Closing and rollback', c => money(c.closing + c.rollback))}${row(deal === 'land' ? 'Entitlement soft costs' : 'Site work and build', c => money(c.build_cost))}
+      ${row('Taxes over the hold', c => money(c.taxes))}${row('All-in cost', c => money(c.total_cost))}${row('Debt (' + Math.round(C.base.ltc * 100) + '% of cost)', c => money(c.debt))}${row('Exit value', c => money(c.exit_value))}${row('Net of selling costs', c => money(c.exit_net))}
+      ${row('Profit', c => money(c.summary.profit))}${row('Unlevered IRR', c => pctf(c.summary.unlevered_irr))}${row('Levered IRR', c => pctf(c.summary.levered_irr))}${row('Equity multiple', c => c.summary.equity_multiple != null ? c.summary.equity_multiple + '×' : '—')}
+      ${row('NPV at ' + Math.round(C.base.discount_rate * 100) + '%', c => money(c.summary.npv))}${row('Peak equity', c => money(c.summary.peak_equity))}${row('Months', c => c.summary.months)}</tbody></table></div>
+    <h3 style="margin:12px 0 4px">Sensitivity (base case)</h3><div class="tbl"><table><thead><tr><th>Change</th><th class="n">Levered IRR</th><th class="n">Multiple</th><th class="n">NPV</th><th class="n">Profit</th></tr></thead><tbody>${(u.sensitivity || []).map(x => `<tr><td>${esc(x.case)}</td><td class="n">${pctf(x.levered_irr)}</td><td class="n">${x.equity_multiple != null ? x.equity_multiple + '×' : '—'}</td><td class="n">${money(x.npv)}</td><td class="n">${money(x.profit)}</td></tr>`).join('')}</tbody></table></div>
+    ${(u.text || []).slice(1).map(x => `<p class="small">${esc(x)}</p>`).join('')}${(u.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
+    ${canEdit ? `<div class="row"><input id="fName" placeholder="Name this model" style="width:220px"><button class="sm" id="fSave">Save to the site</button><span class="small mute">the memo and the pipeline carry the saved model</span></div>` : ''}`;
+  labelControls(body);
+  if (canEdit) $('#fSave').onclick = async () => { try { const sv = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/models`, {body: {name: $('#fName').value, inputs: u.inputs, outputs: u}}); toast(`Saved: ${sv.name}`); } catch (e) { toast(e.message, 5000); } };
 }
 
 /* ------------------------------------------------------------ geometry --- */

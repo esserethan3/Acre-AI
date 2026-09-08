@@ -45,6 +45,7 @@ import verify                                                             # noqa
 import geometry                                                           # noqa: E402
 import pads                                                               # noqa: E402
 import concept                                                            # noqa: E402
+import underwrite                                                         # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -282,6 +283,13 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "generated": time.strftime("%Y-%m-%d %H:%M")}
     out["geometry"] = geometry.summary(geo) if geo else None; out["geometry_facts"] = geometry.facts(geo) if geo else []
     out["pads"] = pads.summary(pd) if pd else None; out["pads_facts"] = pads.facts(pd) if pd else []
+    fm = q1("select id, name, deal, outputs_json, created from models where workspace_id=? and lower(county)=lower(?) and apn=? order by created desc", (ws_id, county, apn)) if ws_id else None
+    if fm:
+        fo = db.loads(fm.pop("outputs_json", None)) or {}
+        out["feasibility"] = {"id": fm["id"], "name": fm["name"], "deal": fm["deal"], "created": fm["created"], "verdict": fo.get("verdict"), "text": fo.get("text") or [],
+                              "base": {k: v for k, v in (fo.get("cases") or {}).get("base", {}).items() if k != "flows"}, "sensitivity": fo.get("sensitivity") or []}
+    else:
+        out["feasibility"] = None
     out["verifications"] = [{k: v.get(k) for k in ("id", "kind", "authority", "status", "question", "sent_at", "response_at", "summary", "result")} for v in verifications]
     try:
         out["budget"] = costs.budget(rec, r["target"], pc)
@@ -814,6 +822,75 @@ def site_concept(request: Request, county: str, apn: str, program: str = "data_c
         return {"concept": None, "why": (c or {}).get("why_none") or "no developable polygon"}
     return {"concept": {k: v for k, v in c.items() if k != "elements"}, "elements": [{k: v for k, v in e.items() if k != "rings"} for e in c["elements"]],
             "features": concept.features(c), "programs": {k: {"label": v["label"], "param": v["param"], "default": v["default"], "unit": v["unit"]} for k, v in concept.PROGRAMS.items()}}
+
+
+@app.get("/api/site/{county}/{apn}/underwrite.json")
+def site_underwrite(request: Request, county: str, apn: str, deal: str = "land", use: str | None = None, load_mw: float | None = None, water_afy: float | None = None,
+                    offer: float | None = None, hold_months: int | None = None, hold_years: int | None = None, ltc: float | None = None, rate: float | None = None,
+                    construction_months: int | None = None, discount_rate: float | None = None):
+    """Full Deal Underwriting: the site as an investment model — a land play
+    or a build-and-hold — in a low, base and high case with a sensitivity
+    table, from the budget, the price card and the assumptions file. Every
+    input can be overridden on the query; the answer says what was assumed."""
+    u = current(request)
+    if deal not in underwrite.DEALS:
+        raise HTTPException(400, f"deal must be one of {', '.join(underwrite.DEALS)}")
+    for k, v, lo, hi in (("offer", offer, 1, 1e11), ("hold_months", hold_months, 1, 240), ("hold_years", hold_years, 1, 30), ("ltc", ltc, 0, 0.9), ("rate", rate, 0, 0.3),
+                         ("construction_months", construction_months, 1, 72), ("discount_rate", discount_rate, 0, 0.5)):
+        if v is not None and not (lo <= v <= hi):
+            raise HTTPException(400, f"{k} must be between {lo} and {hi}")
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy})
+    site = site_payload(county, apn, target, u["workspace_id"])
+    ov = {k: v for k, v in (("offer", offer), ("hold_months", hold_months), ("hold_years", hold_years), ("ltc", ltc), ("rate", rate), ("construction_months", construction_months), ("discount_rate", discount_rate)) if v is not None}
+    geo = geometry.cached(rec["parcel.county"], apn)
+    rec2 = dict(rec)
+    if geo and geo.get("complete") and geo.get("net_developable_acres") is not None:
+        rec2["geometry.net_developable_acres"] = geo["net_developable_acres"]
+    c = underwrite.cases(rec2, target, site.get("budget") or {}, site.get("price"), deal, ov)
+    if c.get("why_none"):
+        return {"underwriting": None, "why": c["why_none"], "deal": deal}
+    c["text"] = underwrite.text(c); c["inputs"] = {"deal": deal, "use": target.get("use"), "load_mw": target.get("load_mw"), "water_afy": target.get("water_afy"), **ov}
+    return {"underwriting": c, "deals": list(underwrite.DEALS)}
+
+
+@app.post("/api/site/{county}/{apn}/models")
+async def model_save(request: Request, county: str, apn: str):
+    """Save a run as the site's investment model — the inputs and the
+    outputs — so the memo and the pipeline carry it."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    outputs = d.get("outputs"); inputs = d.get("inputs") or {}
+    if not isinstance(outputs, dict) or not outputs.get("cases") or not isinstance(inputs, dict):
+        raise HTTPException(400, "a saved model carries the run's inputs and outputs")
+    deal = str(inputs.get("deal") or outputs.get("deal") or "land")
+    if deal not in underwrite.DEALS:
+        raise HTTPException(400, "unknown deal")
+    keep = {k: outputs.get(k) for k in ("deal", "verdict", "text", "sensitivity", "notes", "version", "inputs")}
+    keep["cases"] = {k: {kk: vv for kk, vv in v.items() if kk != "flows"} for k, v in outputs["cases"].items() if isinstance(v, dict)}
+    site_id = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], rec["parcel.county"], apn))
+    name = str(d.get("name") or f"{'Land play' if deal == 'land' else 'Develop and hold'} — {time.strftime('%Y-%m-%d')}")[:120]
+    mid = x("insert into models (workspace_id, site_id, county, apn, name, deal, inputs_json, outputs_json, created_by, created) values (?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, name, deal, json.dumps(inputs), json.dumps(keep), u["id"], now()))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"saved an investment model for {rec['parcel.county']} {apn}: {keep.get('verdict') or name}")
+    if site_id:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id["id"], u["id"], now(), "model", f"Investment model saved: {keep.get('verdict') or name}"))
+    return {"id": mid, "name": name, "verdict": keep.get("verdict")}
+
+
+@app.get("/api/site/{county}/{apn}/models")
+def models_list(request: Request, county: str, apn: str):
+    u = current(request)
+    rows = q("select id, name, deal, inputs_json, outputs_json, created_by, created from models where workspace_id=? and lower(county)=lower(?) and apn=? order by created desc", (u["workspace_id"], county, apn))
+    for r in rows:
+        r["inputs"] = db.loads(r.pop("inputs_json", None)) or {}
+        o = db.loads(r.pop("outputs_json", None)) or {}
+        r["verdict"] = o.get("verdict"); r["base"] = (o.get("cases") or {}).get("base", {}).get("summary")
+    return {"models": rows}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

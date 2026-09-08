@@ -218,7 +218,7 @@ def next_actions(site: dict) -> list[str]:
 # --------------------------------------------------------------------- HTML --
 
 CSS = """
-:root{--ink:#14202b;--mute:#5d6b78;--line:#d9dee3;--paper:#ffffff;--tint:#f3f6f8;--go:#1f7a4d;--inv:#b7791f;--nogo:#b3261e;--acc:#1f5560;--fact:#1f5560;--est:#8a5a12;--conf:#6b3fa0}
+:root{--ink:#14202b;--mute:#5d6b78;--line:#d9dee3;--paper:#ffffff;--tint:#f3f6f8;--go:#1f7a4d;--inv:#96600d;--nogo:#b3261e;--acc:#1f5560;--fact:#1f5560;--est:#8a5a12;--conf:#6b3fa0}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 .page{max-width:900px;margin:0 auto;padding:40px 44px}
 h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
@@ -644,6 +644,161 @@ def markdown(site: dict, ws: dict) -> str:
     L += ["", "## Potential problems", ""] + [f"- {p}" for p in problems(site)]
     L += ["", "## Outstanding diligence", ""] + [f"{i + 1}. {p}" for i, p in enumerate(site.get("diligence") or diligence(site))]
     L += ["", "## Next actions", ""] + [f"{i + 1}. {p}" for i, p in enumerate(site.get("next_actions") or next_actions(site))]
+    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Owner names and legal descriptions are not printed._"]
+    return "\n".join(L) + "\n"
+
+
+# ------------------------------------------------------------- project memo --
+
+STAGE_LABEL = {"identified": "identified", "viewed": "viewed", "contacted": "contacted", "interested": "owner interested", "loi": "LOI", "diligence": "diligence",
+               "rejected": "rejected", "closed": "closed"}
+LIVE_STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence")
+PROJECT_MEMO_DETAIL = 40
+
+
+def _acres(v) -> str:
+    return "—" if v is None else f"{v:,.1f}"
+
+
+def _site_row(entry: dict) -> dict:
+    """One pipeline site reduced to the figures the project memo tables: from the
+    live payload where the parcel is still in the index, from the saved snapshot
+    where it is not."""
+    s = entry["site"]; pay = entry.get("payload") or {}; snap = s.get("snapshot") or {}
+    o = pay.get("overview") or {}
+    b = pay.get("budget") or {}; a = pay.get("acquisition") or {}; r = pay.get("research") or {}
+    row = {"county": s["county"], "apn": s["apn"], "stage": s.get("stage") or "identified", "stage_reason": s.get("stage_reason"),
+           "acres": o.get("acres") if o.get("acres") is not None else s.get("acres"),
+           "readiness": pay.get("readiness") if pay else s.get("readiness"), "verdict": pay.get("verdict") if pay else (s.get("verdict") or snap.get("verdict")),
+           "analysis": (pay.get("analysis") or [])[:2], "reasons": (pay.get("reasons") or snap.get("reasons") or [])[:3],
+           "next_action": ((pay.get("next_actions") or [None])[0]) if pay else None,
+           "budget": tuple(b["total"]) if b.get("lines") and b.get("total") else None,
+           "offer": None, "research": f"{r['verified']} of {r['n']} verified" if r.get("n") else None,
+           "deadline": None, "in_index": bool(pay)}
+    if a and (a.get("n") or a.get("open_tasks")):
+        bits = []
+        if a.get("our_last") is not None:
+            bits.append(f"ours {_money(a['our_last'])}")
+        if a.get("their_last") is not None:
+            bits.append(f"theirs {_money(a['their_last'])}" + (f" ({a['gap_pct']:+.0f}%)" if a.get("gap_pct") is not None else ""))
+        if a.get("accepted"):
+            bits.append("accepted")
+        row["offer"] = ", ".join(bits) or (f"{a.get('open_tasks')} task(s) open" if a.get("open_tasks") else None)
+        nd = a.get("next_due")
+        if nd:
+            row["deadline"] = f"{nd.get('title')} by {nd.get('date')}" + (" — overdue" if a.get("overdue") else "")
+    return row
+
+
+def _project_summary(project: dict, rows: list[dict], tasks: list[dict] | None) -> dict:
+    live = [r for r in rows if r["stage"] in LIVE_STAGES]
+    aside = [r for r in rows if r["stage"] not in LIVE_STAGES]
+    vc = {"LIKELY GO": 0, "INVESTIGATE": 0, "LIKELY NO-GO": 0}
+    for r in live:
+        if r.get("verdict") in vc:
+            vc[r["verdict"]] += 1
+    scored = [r for r in live if r.get("readiness") is not None]
+    leader = max(scored, key=lambda r: r["readiness"]) if scored else None
+    budgets = [r["budget"] for r in live if r.get("budget")]
+    tasks = tasks or []
+    lines = []
+    lines.append(f"{len(rows)} site{'s' if len(rows) != 1 else ''} in the pipeline, {len(live)} live: {vc['LIKELY GO']} likely go, {vc['INVESTIGATE']} to investigate, {vc['LIKELY NO-GO']} likely no-go"
+                 + (f"; {len(aside)} set aside" if aside else "") + ".")
+    if leader:
+        lines.append(f"The leader is {leader['county']} County {leader['apn']} at {round(leader['readiness'])}/100 ({leader['verdict']}), {STAGE_LABEL.get(leader['stage'], leader['stage'])}"
+                     + (f": {leader['analysis'][0]}" if leader.get("analysis") else "."))
+    acres = sum(r["acres"] or 0 for r in live)
+    if acres:
+        lines.append(f"{acres:,.0f} acres across the live sites.")
+    if budgets:
+        lines.append(f"Estimated site basis runs {_money_range(min(b[0] for b in budgets), max(b[1] for b in budgets))} per site across the {len(budgets)} with a budget — planning ranges, never bids.")
+    offers = [r for r in live if r.get("offer")]
+    if offers:
+        lines.append(f"{len(offers)} site{'s' if len(offers) != 1 else ''} with an offer or a counter on the table.")
+    if tasks:
+        od = sum(1 for t in tasks if t.get("overdue"))
+        lines.append(f"{len(tasks)} open deadline{'s' if len(tasks) != 1 else ''}" + (f", {od} overdue" if od else "") + ".")
+    return {"live": live, "aside": aside, "verdicts": vc, "leader": leader, "lines": lines}
+
+
+def _target_line(project: dict) -> str:
+    t = project.get("target") or {}
+    if not t:
+        return ""
+    ac = t.get("acres") or [0, 0]
+    return (f"target: {t.get('label') or t.get('use') or ''}, {t.get('load_mw', 0) or 0:,.0f} MW, {t.get('water_afy', 0) or 0:,.0f} acre-ft/yr, "
+            f"{ac[0]:,.0f}–{ac[1]:,.0f} acres")
+
+
+def project_html(project: dict, sites: list[dict], ws: dict, author: str | None = None, tasks: list[dict] | None = None) -> str:
+    """The pipeline memo: every site in a project on one page for the committee —
+    the pipeline at a glance, each live site's verdict, reasons, offer, research
+    and next action, the sites set aside with their reasons, and the deadlines.
+    No owner name, no address: the same rule as the site memo."""
+    rows = [_site_row(e) for e in sites]
+    sm = _project_summary(project, rows, tasks)
+    name = project.get("name") or "Project"
+    parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre pipeline memo — {_esc(name)}</title><style>{CSS}</style></head><body><div class=page>",
+             f"<div class=head><div><div class=brand>ACRE AI · PIPELINE MEMO</div><h1>{_esc(name)}</h1>"
+             f"<div class=mute>{_esc(project.get('criteria_text') or project.get('description') or '')}</div><div class=mute>{_esc(_target_line(project))}</div></div>"
+             f"<div style='text-align:right'><div class=score>{len(sm['live'])}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>LIVE SITES</div>"
+             f"<div style='margin-top:6px'><span class='verdict {_cls('LIKELY GO')}'>{sm['verdicts']['LIKELY GO']} GO</span> <span class='verdict {_cls('INVESTIGATE')}'>{sm['verdicts']['INVESTIGATE']} INVESTIGATE</span> "
+             f"<span class='verdict {_cls('LIKELY NO-GO')}'>{sm['verdicts']['LIKELY NO-GO']} NO-GO</span></div></div></div>",
+             "<div class=rec><b>SUMMARY</b><br>" + " ".join(f"<p>{_esc(x)}</p>" for x in sm["lines"]) + "</div>"]
+    def cell(v):
+        return "—" if v is None else _esc(str(v))
+    parts.append("<h2>1 · The pipeline at a glance</h2><table><tr><th>Site</th><th>Stage</th><th>Acres</th><th>ACRE score</th><th>Verdict</th><th>Site basis</th><th>Offer</th><th>Research</th><th>Next deadline</th></tr>"
+                 + "".join(f"<tr><td>{_esc(r['county'])} {_esc(r['apn'])}{'' if r['in_index'] else ' <span class=mute>(not in the index now)</span>'}</td><td>{_esc(STAGE_LABEL.get(r['stage'], r['stage']))}</td>"
+                           f"<td>{_acres(r['acres'])}</td><td>{'—' if r['readiness'] is None else round(r['readiness'])}</td>"
+                           f"<td><span class='verdict {_cls(r['verdict'] or '')}'>{_esc(r['verdict'] or '—')}</span></td><td>{_esc(_money_range(*r['budget'])) if r['budget'] else '—'}</td>"
+                           f"<td>{cell(r['offer'])}</td><td>{cell(r['research'])}</td><td>{cell(r['deadline'])}</td></tr>" for r in rows) + "</table>")
+    parts.append("<h2>2 · Site by site</h2>")
+    for r in sm["live"][:PROJECT_MEMO_DETAIL]:
+        parts.append(f"<h3>{_esc(r['county'])} County {_esc(r['apn'])} — <span class='verdict {_cls(r['verdict'] or '')}'>{_esc(r['verdict'] or '—')}</span> "
+                     f"{'—' if r['readiness'] is None else round(r['readiness'])}/100 · {_esc(STAGE_LABEL.get(r['stage'], r['stage']))}"
+                     + (f" <span class=mute>({_esc(r['stage_reason'])})</span>" if r.get("stage_reason") else "") + "</h3>")
+        body = "".join(f"<p>{_esc(x)}</p>" for x in r["analysis"])
+        if r["reasons"]:
+            body += "<ul>" + "".join(f"<li>{_esc(x)}</li>" for x in r["reasons"]) + "</ul>"
+        facts = [x for x in (f"Offer: {r['offer']}" if r.get("offer") else None, f"Research: {r['research']}" if r.get("research") else None,
+                             f"Deadline: {r['deadline']}" if r.get("deadline") else None, f"Next: {r['next_action']}" if r.get("next_action") else None) if x]
+        body += "".join(f"<p class=mute>{_esc(x)}</p>" for x in facts)
+        parts.append(body or "<p class=mute>Scored from the saved snapshot; the parcel is not in the index now.</p>")
+    if len(sm["live"]) > PROJECT_MEMO_DETAIL:
+        parts.append(f"<p class=mute>{len(sm['live']) - PROJECT_MEMO_DETAIL} more live sites are in the table above.</p>")
+    if sm["aside"]:
+        parts.append("<h2>3 · Set aside</h2><table><tr><th>Site</th><th>Outcome</th><th>Reason</th><th>Score</th></tr>"
+                     + "".join(f"<tr><td>{_esc(r['county'])} {_esc(r['apn'])}</td><td>{_esc(STAGE_LABEL.get(r['stage'], r['stage']))}</td><td>{_esc(r.get('stage_reason') or '—')}</td>"
+                               f"<td>{'—' if r['readiness'] is None else round(r['readiness'])}</td></tr>" for r in sm["aside"]) + "</table>")
+    if tasks:
+        parts.append("<h2>4 · Deadlines</h2><table><tr><th>Due</th><th>Site</th><th>Task</th><th>Assignee</th></tr>"
+                     + "".join(f"<tr><td>{_esc(time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date')}{' — overdue' if t.get('overdue') else ''}</td>"
+                               f"<td>{_esc(t.get('county') or '')} {_esc(t.get('apn') or '')}</td><td>{_esc(t.get('title') or '')}</td><td>{_esc(t.get('assignee') or '—')}</td></tr>" for t in tasks) + "</table>")
+    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+                 + "<br>Each site's figures are its own memo's: facts from public records, estimates against the project's target, questions still open where an authority has not answered. "
+                 "Site basis figures are planning ranges, never bids; an offer figure is a letter on file, not a contract. Owner names, mailing addresses and legal descriptions are not printed.</div>")
+    parts.append("</div></body></html>")
+    return "".join(parts)
+
+
+def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dict] | None = None) -> str:
+    rows = [_site_row(e) for e in sites]
+    sm = _project_summary(project, rows, tasks)
+    L = [f"# Acre pipeline memo — {project.get('name') or 'Project'}", "", _target_line(project), ""] + [f"- {x}" for x in sm["lines"]]
+    L += ["", "## The pipeline at a glance", "", "| Site | Stage | Acres | ACRE score | Verdict | Site basis | Offer | Research | Next deadline |", "|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        L.append(f"| {r['county']} {r['apn']} | {STAGE_LABEL.get(r['stage'], r['stage'])} | {_acres(r['acres'])} | "
+                 f"{'—' if r['readiness'] is None else round(r['readiness'])} | {r['verdict'] or '—'} | {_money_range(*r['budget']) if r['budget'] else '—'} | {r['offer'] or '—'} | {r['research'] or '—'} | {r['deadline'] or '—'} |")
+    L += ["", "## Site by site", ""]
+    for r in sm["live"][:PROJECT_MEMO_DETAIL]:
+        L += [f"### {r['county']} County {r['apn']} — {r['verdict'] or '—'} {'—' if r['readiness'] is None else round(r['readiness'])}/100 · {STAGE_LABEL.get(r['stage'], r['stage'])}" + (f" ({r['stage_reason']})" if r.get("stage_reason") else ""), ""]
+        L += [x for x in r["analysis"]] + [f"- {x}" for x in r["reasons"]]
+        L += [f"- {k}: {v}" for k, v in (("Offer", r.get("offer")), ("Research", r.get("research")), ("Deadline", r.get("deadline")), ("Next", r.get("next_action"))) if v]
+        L.append("")
+    if sm["aside"]:
+        L += ["## Set aside", ""] + [f"- {r['county']} {r['apn']}: {STAGE_LABEL.get(r['stage'], r['stage'])}" + (f" — {r['stage_reason']}" if r.get("stage_reason") else "") for r in sm["aside"]]
+    if tasks:
+        L += ["", "## Deadlines", ""] + [f"- {time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date'}{' (overdue)' if t.get('overdue') else ''}: {t.get('county') or ''} {t.get('apn') or ''} — {t.get('title') or ''}" for t in tasks]
     L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 

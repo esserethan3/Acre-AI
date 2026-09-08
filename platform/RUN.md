@@ -255,7 +255,7 @@ What is where:
 | AI Search | the funnel: 12.1M parcels analysed → meet the hard requirements → qualified → Tier 1, in about a second (`criteria.py`) |
 | Map | the last search's sites by verdict and any project's pipeline, county outlines, popups into the site page |
 | Site Intelligence | ACRE SCORE, the verdict and reasons, six readiness sections with fact / estimate / confirm tiers, AI analysis, buyer fits, price, the county's gates; Generate Report, Save Site, Compare, Add to Project, Export GIS, Share |
-| Projects | the pipeline board — identified → viewed → contacted → interested → LOI → diligence → rejected / closed — with the reason on the way out, notes, contacts, memos, the project's criteria and activity |
+| Projects | the pipeline board — identified → viewed → contacted → interested → LOI → diligence → rejected / closed — with the reason on the way out, notes, contacts, memos, the project's criteria and activity; *Import a list* takes a broker's CSV (county, account, note) into the pipeline, each account scored against the project's target and every line answered |
 | Saved Searches | criteria kept with their last counts; Run; Monitor on/off |
 | Sites, Reports, Alerts | every site in the pipeline; every memo with its share link, PDF and markdown; what the monitor found |
 | Data / Exports | index and pass coverage, CSV / GeoJSON / KML / Excel, the API |

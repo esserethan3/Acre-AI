@@ -333,6 +333,20 @@ def main() -> None:
     _prs = c.get("/api/reports").json()["reports"]
     check(any(r["token"] == _pm["token"] and r["project_id"] == pid and r["apn"] is None for r in _prs), "the reports list carries the pipeline memo against its project, not a site")
     check(any(r["token"] == _pm["token"] for r in c.get(f"/api/projects/{pid}").json()["reports"]), "the project page lists its own memo")
+    # a share link revoked: the page, the markdown and the row go; a viewer cannot; an unknown id is a 404
+    _rv = next(r for r in _prs if r["token"] == _pm["token"]); _rv_md = c.get(_pm["url"] + ".md").status_code
+    check(_rv_md == 200 and c.delete(f"/api/reports/{_rv['id']}").json()["revoked"] == _rv["id"] and c.get(_pm["url"]).status_code == 404 and c.get(_pm["url"] + ".md").status_code == 404
+          and not any(r["token"] == _pm["token"] for r in c.get("/api/reports").json()["reports"]) and c.delete(f"/api/reports/{_rv['id']}").status_code == 404
+          and any("share link revoked" in a["text"] for a in c.get("/api/team").json()["activity"]),
+          "revoking a memo's share link takes the page, the markdown and the listing away and records it; a second revoke is a 404")
+    _pm = c.post(f"/api/projects/{pid}/report", json={}).json()          # written again for the checks below
+    # an archived project leaves the live list, is listed under archived=1, still opens, and comes back
+    _arc = c.post("/api/projects", json={"name": "Set aside", "criteria_text": "Industrial site 50 acres in Bell County"}).json()["id"]
+    c.patch(f"/api/projects/{_arc}", json={"archived": True})
+    check(not any(p_["id"] == _arc for p_ in c.get("/api/projects").json()["projects"]) and any(p_["id"] == _arc for p_ in c.get("/api/projects?archived=1").json()["projects"])
+          and c.get(f"/api/projects/{_arc}").json()["archived"] == 1 and c.patch(f"/api/projects/{_arc}", json={"archived": False}).status_code == 200
+          and any(p_["id"] == _arc for p_ in c.get("/api/projects").json()["projects"]) and not c.get("/api/projects?archived=1").json()["projects"],
+          "an archived project is listed under archived=1, still opens, and reopens into the live list")
     check(c.post(f"/api/projects/{_ip}/report", json={}).status_code == 200 and c.post("/api/projects/999/report", json={}).status_code == 404, "the imported project has a memo too; an unknown project is a 404")
     # the comparison memo: the tray's sites in the same form; the re-score on demand
     _cm = c.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}, {"county": "Bell", "apn": "NOPE"}]}).json()
@@ -914,6 +928,7 @@ def main() -> None:
     _mp = [p_["id"] for p_ in cx2.get("/api/projects").json()["projects"]]; _de = cx2.get("/api/digest?days=7").json()
     check(_de["scoped"] and _de["sites"]["added"] <= _dg["sites"]["added"] and all(x["project_id"] in _mp for x in _de["sites"]["list"]) and all(m["project_id"] in _mp for m in _de["moves"]["list"]),
           f"a consultant's digest covers their projects alone ({_de['sites']['added']} of {_dg['sites']['added']} sites)")
+    check(cv2.delete(f"/api/reports/{c.get('/api/reports').json()['reports'][0]['id']}").status_code == 403 and cx2.get("/api/projects?archived=1").status_code == 403, "a viewer cannot revoke a share link; a consultant is refused the archived list")
     check(cv2.get("/api/digest").status_code == 200 and TestClient(A.app).get("/api/digest").status_code == 401 and c.get("/api/digest?days=0").status_code == 400 and c.get("/api/digest?days=400").status_code == 400
           and c.get("/api/digest?days=1").json()["days"] == 1, "a viewer reads the digest, nobody signed out does, and the window is more than nothing and at most ninety days")
     _q0 = A.q1("select count(*) as n from webhooks where workspace_id=(select workspace_id from webhooks where id=?)", (_wh["id"],))

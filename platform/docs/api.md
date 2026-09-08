@@ -135,6 +135,18 @@ the events, the request, the signature and its verification are in
 or `{"text": "…", "all": true}` or `{"rows": [...]}`) answers with the file as
 an attachment; a cell that would start a spreadsheet formula is quoted.
 
+`GET /api/workspace/export` (`?format=zip`, the default, or `json`) is the
+whole workspace for an admin signed in to the portal — a bearer key is
+refused: one CSV per table the workspace owns (the team, keys by name,
+projects and members, sites with their snapshots, site events, saved
+searches, alerts, reports with their share tokens, activity, verification
+requests and their attachments by name, models, data-room documents with
+their findings by label, market facts, offers and counters, communications,
+tasks, research plans, webhook endpoints) with a README and
+`workspace.json`, or the same tables in one JSON document. Contacts,
+letters, hashes, secrets, files and excerpts stay in the portal; the README
+lists what was left out.
+
 ## An example, end to end
 
 ```bash

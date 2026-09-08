@@ -954,6 +954,35 @@ def main() -> None:
     check(len(rs) == 1 and rs[0]["outcome"] == 1 and rs[0]["power"] is not None, "the outcome dataset carries the LOI site with its components")
     m = O.fit(rs)
     check(not m["uses"] and "not fitted" in m["report"][0], "one outcome fits nothing and says so")
+    # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
+    import io as _io, zipfile as _zf, csv as _csvm
+    _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]
+    _xr = c.get("/api/workspace/export")
+    _xz = _zf.ZipFile(_io.BytesIO(_xr.content)); _xn = set(_xz.namelist()); _xall = "\n".join(_xz.read(n_).decode("utf-8") for n_ in _xn)
+    _xcols = lambda n_: _csvm.DictReader(_io.StringIO(_xz.read(n_).decode("utf-8"))).fieldnames or []
+    _xs = list(_csvm.DictReader(_io.StringIO(_xz.read("sites.csv").decode("utf-8"))))
+    check(_xr.status_code == 200 and _xr.headers["content-type"].startswith("application/zip") and ".zip" in _xr.headers["content-disposition"]
+          and {"README.md", "workspace.json", "users.csv", "api_keys.csv", "projects.csv", "sites.csv", "offers.csv", "requests.csv", "documents.csv", "tasks.csv", "research.csv", "webhooks.csv", "market_facts.csv"} <= _xn
+          and "contacts.csv" not in _xn and "Left out" in _xz.read("README.md").decode("utf-8"),
+          f"an admin's workspace export is a zip of {len(_xn)} files with a README that says what was left out, and no contacts file")
+    check(any(s_["apn"] == "DEMO-1" for s_ in _xs) and "email" in _xcols("users.csv") and "pw_hash" not in _xcols("users.csv") and "salt" not in _xcols("users.csv")
+          and "secret" not in _xcols("webhooks.csv") and "letter" not in _xcols("offers.csv") and "path" not in _xcols("documents.csv") and "path" not in _xcols("reports.csv")
+          and "key_hash" not in _xcols("api_keys.csv") and "prefix" in _xcols("api_keys.csv") and len(_xcols("comms.csv")) > 5,
+          "the export carries the sites, the team and the keys by name, and no hash, salt, secret, letter or server path column — an empty table still writes its header")
+    _xhash = [r_["pw_hash"] for r_ in A.q("select pw_hash from users") if r_["pw_hash"]]
+    check("Export Owner Person" not in _xall and "export-owner@example.com" not in _xall and "555-0199" not in _xall and "9 Export Lane" not in _xall
+          and _wd["secret"] not in _xall and key not in _xall and not any(h_ in _xall for h_ in _xhash) and "excerpt" not in _xz.read("documents.csv").decode("utf-8"),
+          "no contact's name, email, phone or address, no webhook secret, no bearer key, no password hash and no document excerpt is in the export")
+    _xj = c.get("/api/workspace/export?format=json").json()
+    check(set(_xj["tables"]) == {n_[:-4] for n_ in _xn if n_.endswith(".csv")} and len(_xj["tables"]["sites"]) == len(_xs) and _xj["workspace"]["name"] and "pw_hash" not in _xj["workspace"]
+          and _xj["rows"] == sum(len(v_) for v_ in _xj["tables"].values()) and "contacts" not in _xj["tables"] and _xj["tables"]["documents"]
+          and all("excerpt" not in (d_["findings_json"] or "") for d_ in _xj["tables"]["documents"]) and all("letter" not in o_ for o_ in _xj["tables"]["offers"]),
+          "the JSON form carries the same tables with the same rows, without the excerpts or the letters")
+    check(cv2.get("/api/workspace/export").status_code == 403 and cx2.get("/api/workspace/export").status_code == 403 and c3.get("/api/workspace/export", headers={"Authorization": "Bearer " + key}).status_code == 403
+          and TestClient(A.app).get("/api/workspace/export").status_code == 401 and c.get("/api/workspace/export?format=xml").status_code == 400
+          and any("workspace export" in a_["text"] for a_ in c.get("/api/team").json()["activity"]),
+          "a viewer, a consultant and a bearer key are refused the export, nobody signed out gets it, an unknown format is a 400, and the export is logged")
+    c.delete(f"/api/contacts/{_xc}")
     print("all portal tests passed" if not _fails else f"{_fails} portal test(s) failed")
     sys.exit(1 if _fails else 0)
 

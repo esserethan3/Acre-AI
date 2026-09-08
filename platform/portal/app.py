@@ -57,6 +57,7 @@ import research                                                           # noqa
 import knowledge                                                          # noqa: E402
 import hooks                                                              # noqa: E402
 import digest                                                             # noqa: E402
+import wsexport                                                           # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -3010,7 +3011,7 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["monitor"] = monitor_status()
     st["sources"] = "platform/docs/data-rights.md"
@@ -3079,6 +3080,27 @@ def team_remove(request: Request, uid: int):
 
 
 # ----------------------------------------------------------------- settings --
+
+# ---------------------------------------------------------- workspace export --
+# wsexport.py: every table the workspace owns as CSV files in a zip or one JSON
+# document, from explicit column lists — no hash, secret, session, path,
+# excerpt, letter or contact. An admin under a session; a bearer key is refused.
+
+@app.get("/api/workspace/export")
+def workspace_export(request: Request, format: str = "zip"):
+    u = current(request)
+    if u.get("api"):
+        raise HTTPException(403, "the workspace export is for an admin signed in to the portal, not a bearer key")
+    require(u, "admin")
+    if format not in ("zip", "json"):
+        raise HTTPException(400, "format is zip or json")
+    out = wsexport.build(q, u["workspace"], u)
+    db.log(_dbcon, u["workspace_id"], u["id"], f"workspace export: {out['rows']} rows in {len(out['tables'])} tables as {format}")
+    name = f"acre-{u['workspace'].get('slug') or u['workspace_id']}-{time.strftime('%Y-%m-%d', time.gmtime(out['exported']))}"
+    if format == "json":
+        return JSONResponse(out, headers={"Content-Disposition": f'attachment; filename="{name}.json"'})
+    return Response(wsexport.zip_bytes(out), media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}.zip"'})
+
 
 @app.get("/api/workspace")
 def workspace(request: Request):

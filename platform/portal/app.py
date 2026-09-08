@@ -305,7 +305,43 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     return out
 
 
-def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int | None = None) -> dict:
+SCENARIO_KEYS = {                                   # what a scenario may change on a parsed profile: key → (label, unit, low, high)
+    "load_mw": ("load", "MW", 0, 5000), "water_afy": ("water", "acre-ft/yr", 0, 100000), "acres_min": ("acres at least", "acres", 0, 100000), "acres_max": ("acres at most", "acres", 1, 200000),
+    "transmission_max_mi": ("transmission within", "mi", 0.1, 100), "transmission_min_kv": ("transmission of at least", "kV", 12, 765), "substation_max_mi": ("substation within", "mi", 0.1, 100),
+    "interstate_max_mi": ("interstate within", "mi", 0.1, 200), "exit_max_mi": ("freeway exit within", "mi", 0.1, 200), "rail_max_mi": ("rail within", "mi", 0.1, 100),
+    "flood_max_pct": ("floodplain at most", "%", 0, 100), "slope_max_pct": ("slope at most", "%", 0, 100), "min_readiness": ("readiness at least", "", 0, 100), "fiber_max_mi": ("fiber within", "mi", 0.1, 100)}
+
+
+def scenario_overrides(d) -> dict:
+    """The overrides a scenario body may carry, each checked; anything else is refused."""
+    out = {}
+    if not isinstance(d, dict):
+        return out
+    for k, v in d.items():
+        if k not in SCENARIO_KEYS:
+            raise HTTPException(400, f"a scenario may change {', '.join(SCENARIO_KEYS)} — not {k}")
+        if v is None or v == "":
+            out[k] = None; continue
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            raise HTTPException(400, f"{k} must be a number")
+        lo, hi = SCENARIO_KEYS[k][2], SCENARIO_KEYS[k][3]
+        if not (lo <= f <= hi):
+            raise HTTPException(400, f"{k} must be between {lo} and {hi}")
+        out[k] = f
+    return out
+
+
+def scenario_label(ov: dict) -> str:
+    bits = []
+    for k, v in ov.items():
+        label, unit = SCENARIO_KEYS[k][0], SCENARIO_KEYS[k][1]
+        bits.append(f"{label} dropped" if v is None else f"{label} {v:g}{(' ' + unit) if unit and unit != '%' else unit}")
+    return "; ".join(bits) or "as asked"
+
+
+def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int | None = None, overrides: dict | None = None) -> dict:
     p = cr.parse(text)
     if not p.get("use_stated"):
         p["use"] = ws.get("default_use") or "data_center"
@@ -313,6 +349,11 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
         p["understood"].insert(0, f"use: {rd.TARGETS[p['use']]['label']} (the workspace default — say 'data center', 'industrial', 'residential' or 'land' to change it)")
     if p["use"] == ws.get("default_use"):
         p["load_mw"] = p["load_mw"] or ws.get("default_load_mw"); p["water_afy"] = p["water_afy"] or ws.get("default_water_afy")
+    if overrides:
+        for k, v in overrides.items():
+            p[k] = v
+        p["scenario"] = overrides
+        p["understood"].append("scenario: " + scenario_label(overrides))
     key = (json.dumps({k: v for k, v in p.items() if k not in ("understood", "ignored", "text")}, sort_keys=True), limit)
     hit = _search_cache.get(key)
     if hit and now() - hit["at"] < 900:
@@ -471,11 +512,54 @@ async def search(request: Request):
     if not text:
         raise HTTPException(400, "say what you are trying to find")
     t0 = now()
-    f = run_search(text, u["workspace"], limit=min(int(d.get("limit") or SEARCH_LIMIT), 60000), project_id=d.get("project_id"))
+    ov = scenario_overrides(d.get("overrides"))
+    f = run_search(text, u["workspace"], limit=min(int(d.get("limit") or SEARCH_LIMIT), 60000), project_id=d.get("project_id"), overrides=ov or None)
     f["seconds"] = round(now() - t0, 1)
     if not u.get("api"):
         db.log(_dbcon, u["workspace_id"], u["id"], f"searched: {text[:120]} → {f['qualified']:,} qualified, {len(f['tier1'])} Tier 1")
     return f
+
+
+@app.post("/api/search/scenarios")
+async def search_scenarios(request: Request):
+    """The Scenario Engine on a search: the ask as parsed against up to six
+    variants — 150 → 300 MW, 400 → 600 acres, 3 → 7 miles — each re-run
+    through the funnel, with what enters and leaves Tier 1 against the base."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
+    text = (d.get("text") or "").strip()
+    if not text:
+        raise HTTPException(400, "say what you are trying to find")
+    variants = d.get("variants") or []
+    if not isinstance(variants, list) or not variants or len(variants) > 6:
+        raise HTTPException(400, "one to six variants")
+    limit = min(int(d.get("limit") or SEARCH_LIMIT), 60000)
+    base_ov = scenario_overrides(d.get("base")) or None
+    t0 = now()
+    base = run_search(text, u["workspace"], limit=limit, overrides=base_ov)
+    key = lambda r: (r["county"], r["apn"])
+    base_keys = {key(r): r for r in base["tier1"]}
+
+    def counts(f):
+        return {"analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "tier1": len(f["tier1"])}
+    out = {"text": text, "base": {"label": scenario_label(base_ov) if base_ov else "as asked", "overrides": base_ov or {}, "counts": counts(base), "target": base["target"],
+                                  "understood": base["profile"]["understood"], "top": base["tier1"][:5]}, "variants": []}
+    for v in variants:
+        ov = scenario_overrides((v or {}).get("overrides"))
+        merged = {**(base_ov or {}), **ov}
+        f = run_search(text, u["workspace"], limit=limit, overrides=merged or None)
+        keys = {key(r): r for r in f["tier1"]}
+        moved = []
+        for k2, r in keys.items():
+            b = base_keys.get(k2)
+            if b and abs((r.get("readiness") or 0) - (b.get("readiness") or 0)) >= 0.5:
+                moved.append({"county": r["county"], "apn": r["apn"], "before": b.get("readiness"), "after": r.get("readiness"), "verdict": r.get("verdict")})
+        out["variants"].append({"label": str((v or {}).get("label") or scenario_label(ov)), "overrides": merged, "counts": counts(f), "target": f["target"],
+                                "entrants": [r for k2, r in keys.items() if k2 not in base_keys][:25], "leavers": [r for k2, r in base_keys.items() if k2 not in keys][:25],
+                                "shared": len(set(keys) & set(base_keys)), "moved": sorted(moved, key=lambda m: -abs(m["after"] - m["before"]))[:10], "top": f["tier1"][:5], "note": f.get("note")})
+    out["seconds"] = round(now() - t0, 1)
+    if not u.get("api"):
+        db.log(_dbcon, u["workspace_id"], u["id"], f"scenarios on: {text[:80]} — {len(variants)} variant(s)")
+    return out
 
 
 @app.post("/api/search/parse")
@@ -891,6 +975,52 @@ def models_list(request: Request, county: str, apn: str):
         o = db.loads(r.pop("outputs_json", None)) or {}
         r["verdict"] = o.get("verdict"); r["base"] = (o.get("cases") or {}).get("base", {}).get("summary")
     return {"models": rows}
+
+
+@app.get("/api/site/{county}/{apn}/scenarios.json")
+def site_scenarios(request: Request, county: str, apn: str, use: str | None = None, load_mw: str | None = None, water_afy: str | None = None,
+                   acres_min: float | None = None, acres_max: float | None = None):
+    """The Scenario Engine on one site: the readiness, the components, the
+    budget and the residual recomputed for every combination of the loads and
+    the waters asked (comma lists, up to twelve combinations), beside the base."""
+    u = current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+
+    def _list(v, lo, hi, what):
+        if not v:
+            return [None]
+        out = []
+        for tok in str(v).split(","):
+            tok = tok.strip()
+            if not tok:
+                continue
+            try:
+                f = float(tok)
+            except ValueError:
+                raise HTTPException(400, f"{what} must be numbers")
+            if not (lo <= f <= hi):
+                raise HTTPException(400, f"{what} must be between {lo} and {hi}")
+            out.append(f)
+        return out or [None]
+    loads = _list(load_mw, 0, 5000, "load_mw"); waters = _list(water_afy, 0, 100000, "water_afy")
+    if len(loads) * len(waters) > 12:
+        raise HTTPException(400, "up to twelve combinations")
+    base_t = target_from(u["workspace"], {"use": use, "acres_min": acres_min, "acres_max": acres_max})
+    rows = []
+    for lm in loads:
+        for wa in waters:
+            t = target_from(u["workspace"], {"use": use, "load_mw": lm, "water_afy": wa, "acres_min": acres_min, "acres_max": acres_max})
+            sp = site_payload(county, apn, t, u["workspace_id"])
+            b = sp.get("budget") or {}; r = sp.get("residual") or {}
+            rows.append({"load_mw": t.get("load_mw"), "water_afy": t.get("water_afy"), "readiness": sp["readiness"], "verdict": sp["verdict"],
+                         "components": {k: v.get("score") for k, v in (sp.get("components") or {}).items()}, "penalties": len(sp.get("penalties") or []), "confirm": len(sp.get("confirm") or []),
+                         "reasons": (sp.get("reasons") or [])[:3], "budget_total": b.get("total"), "budget_per_acre": b.get("per_acre"), "residual": r.get("residual"),
+                         "power_facts": (sp.get("sections") or {}).get("power", {}).get("estimates", [])[:2], "water_penalty": next((p for p in sp.get("penalties") or [] if "acre-feet" in p or "AF/yr" in p), None)})
+    base = next((x for x in rows if x["load_mw"] == base_t.get("load_mw") and x["water_afy"] == base_t.get("water_afy")), None)
+    return {"county": rec["parcel.county"], "apn": apn, "use": base_t.get("use"), "base": {"load_mw": base_t.get("load_mw"), "water_afy": base_t.get("water_afy")}, "rows": rows, "base_row": base,
+            "note": "each row is the readiness engine, the budget and the residual run again against that target; the parcel's facts do not change, the questions asked of them do"}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

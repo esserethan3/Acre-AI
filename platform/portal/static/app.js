@@ -120,12 +120,14 @@ function rowsTable(rows, opts = {}) {
 // what stands on the tract, for the results table: sq ft of mapped footprint in the parcel-sized circle, "none" when the pass measured zero, a dash when unstamped
 function builtCell(r) { if (r.bldg_count === null || r.bldg_count === undefined) return '<span class="mute">—</span>'; if (!r.bldg_count) return 'none'; return `${fmt((r.bldg_footprint_m2 || 0) * 10.7639)} sq ft`; }
 function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = `#/site/${encodeURIComponent(tr.dataset.c)}/${encodeURIComponent(tr.dataset.a)}`); }
-async function searchView(q) {
+let SCENARIO = null;                                   // the search-page scenario in force (profile overrides), or null
+async function searchView(q, overrides) {
   if (!q) { location.hash = '#/home'; return; }
   if (/\b(contiguous|assembl\w*|adjoining|combine)\b/i.test(q)) { location.hash = '#/assemble/' + encodeURIComponent(q); return; }
   $('#topQ').value = q;
+  if (overrides === undefined) SCENARIO = null; else SCENARIO = overrides;
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
-  const f = await api('/api/search', {body: {text: q}}); LAST = f;
+  const f = await api('/api/search', {body: SCENARIO ? {text: q, overrides: SCENARIO} : {text: q}}); LAST = f;
   const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
   const p = f.profile; const top = f.tier1[0];
   v.innerHTML = `
@@ -136,10 +138,19 @@ async function searchView(q) {
   <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
   <div class="funnel"><div class="step"><span class="up">Texas parcels analysed</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the hard requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Qualified (readiness ≥ ${p.min_readiness || 55}, no NO-GO)</span><b>${fmt(f.qualified)}</b></div><div class="step hi"><span class="up">Tier 1</span><b>${f.tier1.length}</b></div></div>
   ${f.note ? `<p class="small warn">${esc(f.note)}</p>` : ''}
+  <details id="scenarioBox" class="card" style="margin:10px 0"${SCENARIO ? ' open' : ''}><summary><b>Scenario</b> <span class="small mute">— change the ask and see what moves: the load, the water, the acres, the miles; the parcels do not change, the question does</span></summary>
+    <form id="scForm" class="row" style="margin-top:8px" aria-label="Scenario">${[['load_mw', 'MW'], ['water_afy', 'AF/yr'], ['acres_min', 'Acres min'], ['acres_max', 'Acres max'], ['transmission_max_mi', 'Transmission mi'], ['transmission_min_kv', 'kV'], ['exit_max_mi', 'Exit mi'], ['interstate_max_mi', 'Interstate mi'], ['flood_max_pct', 'Flood %'], ['min_readiness', 'Readiness ≥']].map(([k, l]) => `<label class="small">${l} <input class="sc" data-k="${k}" type="number" step="any" value="${(SCENARIO && SCENARIO[k] != null) ? SCENARIO[k] : (p[k] ?? '')}" style="width:74px"></label>`).join('')}
+      <button class="pri sm" type="submit">Compare</button><button class="sm" type="button" id="scApply">Apply</button>${SCENARIO ? '<button class="sm" type="button" id="scClear">Back to the ask</button>' : ''}</form><div id="scOut"></div></details>
   ${top ? `<p class="small mute">Tier 1 is ${f.tier1.length} of ${fmt(f.analysed)} Texas parcels analysed (the top ${pct(100 * f.tier1.length / f.analysed)}) and ${f.tier1.length} of the ${fmt(f.qualified)} that qualified. Target: ${esc(USE_LABEL[f.target.use] || f.target.use)}, ${fmt(f.target.load_mw)} MW, ${fmt(f.target.water_afy)} acre-ft/yr, ${fmt(f.target.acres[0])}–${fmt(f.target.acres[1])} acres.</p>` : '<p class="warn">Nothing qualified. Loosen a distance or the acreage, or drop a requirement the chips show was read too strictly.</p>'}
   <h2>Tier 1</h2>${rowsTable(f.tier1)}
   ${f.qualified > f.tier1.length ? `<h2>Qualified, next ${Math.min(75, f.qualified_rows.length - f.tier1.length)}</h2>${rowsTable(f.qualified_rows.filter(r => !f.tier1.some(t => t.apn === r.apn && t.county === r.county)).slice(0, 75))}` : ''}`;
   bindRows(v);
+  const scRead = () => { const o = {}; document.querySelectorAll('#scForm .sc').forEach(i => { const base = p[i.dataset.k]; const val = i.value === '' ? null : +i.value; if (val !== (base ?? null)) o[i.dataset.k] = val; }); return o; };
+  $('#scForm').onsubmit = async e => { e.preventDefault(); const ov = scRead(); const out = $('#scOut'); if (!Object.keys(ov).length) { out.innerHTML = '<p class="small mute">Nothing changed yet — move a number.</p>'; return; }
+    out.innerHTML = '<p class="small mute">Re-running the funnel…</p>';
+    try { const r = await api('/api/search/scenarios', {body: {text: q, base: SCENARIO || undefined, variants: [{overrides: ov}]}}); renderScenario(out, r); } catch (err) { out.innerHTML = `<p class="small warn">${esc(err.message)}</p>`; } };
+  $('#scApply').onclick = () => { const ov = {...(SCENARIO || {}), ...scRead()}; searchView(q, Object.keys(ov).length ? ov : null); };
+  if ($('#scClear')) $('#scClear').onclick = () => searchView(q, null);
   $('#saveSearch').onclick = () => saveSearchDialog(q, f);
   $('#addAll').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: f.tier1.map(x => ({county: x.county, apn: x.apn, tier: 1, how: 'search'}))}}); toast(`${r.added} added, ${r.skipped} already there`); }, f);
   $('#exp').onclick = () => download('/api/export', {format: $('#expFmt').value, rows: f.tier1}, 'acre-search');
@@ -371,6 +382,7 @@ async function site(county, apn) {
         ${(s.budget.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
         ${s.residual && s.residual.residual ? `<h3 style="margin:12px 0 4px">Residual land value</h3><p><b>${esc(s.residual.label)}</b></p><p class="small">${esc(s.residual.program)} · site work ${money(s.residual.site[0])}–${money(s.residual.site[1])} · required return ${Math.round(s.residual.margin_pct[0] * 100)}–${Math.round(s.residual.margin_pct[1] * 100)}% on cost</p><p class="small"><span class="tier est">Acre estimate<span class="sr">: </span></span>${esc(s.residual.verdict)}</p>` : s.residual && s.residual.why_none ? `<p class="small mute">Residual land value: ${esc(s.residual.why_none)}.</p>` : ''}
         <p class="small mute">Planning allowances (assumptions ${esc(s.budget.version || '')}, data/costs/assumptions.yaml), a range never a bid; ${esc(s.budget.basis || '')}</p>` : `<p class="mute small">${esc(s.budget?.why_none || 'No budget: no acreage on the roll.')}</p>`}</div>
+      <section class="card" id="scenCard" aria-labelledby="scenH"><h2 id="scenH" style="margin:0 0 6px">Scenario</h2><form id="scenForm" class="row" aria-label="Scenarios for this site"><label class="small">MW (comma list) <input id="scMw" value="${t.load_mw ? [t.load_mw, Math.round(t.load_mw * 2)].join(', ') : ''}" style="width:130px"></label><label class="small">AF/yr (comma list) <input id="scAf" value="${t.water_afy ? [t.water_afy, Math.round(t.water_afy / 3)].join(', ') : ''}" style="width:130px"></label><button class="pri sm" type="submit">Compare</button><span class="small mute">the engine, the budget and the residual re-run against each target</span></form><div id="scenOut"></div></section>
       <section class="card" id="feasCard" aria-labelledby="feasH"><h2 id="feasH" style="margin:0 0 6px">Financial feasibility</h2>
         <form id="feasForm" class="row" aria-label="Underwrite this site"><label class="small">Deal <select id="fDeal"><option value="land">Land play — buy, entitle, sell the served site</option><option value="develop">Develop and hold — build, lease, sell stabilised</option></select></label>
           <label class="small">Offer $ <input id="fOffer" type="number" min="1" step="1000" placeholder="${esc(String(s.price?.estimated_acquisition?.value || ''))}" style="width:130px"></label>
@@ -391,6 +403,7 @@ async function site(county, apn) {
   loadVerify(s, t);
   $('#fDeal').onchange = () => { const dev = $('#fDeal').value === 'develop'; $('#fHold').value = dev ? 3 : 24; $('#fHold').previousSibling.textContent = dev ? 'Hold after stabilisation (years) ' : 'Hold (months) '; $('#fLtc').value = dev ? 0.55 : 0; $('#fRate').value = dev ? 0.085 : 0.09; };
   $('#feasForm').onsubmit = e => { e.preventDefault(); runFeasibility(s, t); };
+  $('#scenForm').onsubmit = e => { e.preventDefault(); loadSiteScenarios(s, t); };
   $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
     try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
@@ -401,6 +414,29 @@ async function site(county, apn) {
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* ------------------------------------------------------------ scenarios --- */
+function renderScenario(out, r) {
+  const b = r.base, v = r.variants[0]; const d = (a, c) => { const x = (c || 0) - (a || 0); return x === 0 ? '<span class="mute">±0</span>' : `<span class="${x > 0 ? 'ok' : 'warn'}">${x > 0 ? '+' : ''}${fmt(x)}</span>`; };
+  const site = x => `<a href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a> <span class="small mute">${sc(x.readiness)} · ${esc(x.verdict || '')}</span>`;
+  out.innerHTML = `<p class="small"><b>${esc(v.label)}</b> against <b>${esc(b.label)}</b> · ${r.seconds}s</p>
+    <div class="tbl"><table><thead><tr><th>Step</th><th class="n">As asked</th><th class="n">Scenario</th><th class="n">Change</th></tr></thead><tbody>
+      ${[['Texas parcels analysed', 'analysed'], ['Meet the hard requirements', 'matched'], ['Qualified', 'qualified'], ['Tier 1', 'tier1']].map(([l, k]) => `<tr><td>${l}</td><td class="n">${fmt(b.counts[k])}</td><td class="n">${fmt(v.counts[k])}</td><td class="n">${d(b.counts[k], v.counts[k])}</td></tr>`).join('')}
+      <tr><td>Target</td><td class="n small">${fmt(b.target.load_mw)} MW · ${fmt(b.target.water_afy)} AF/yr · ${fmt(b.target.acres[0])}–${fmt(b.target.acres[1])} ac</td><td class="n small">${fmt(v.target.load_mw)} MW · ${fmt(v.target.water_afy)} AF/yr · ${fmt(v.target.acres[0])}–${fmt(v.target.acres[1])} ac</td><td></td></tr></tbody></table></div>
+    <div class="grid2" style="margin-top:8px"><div><h4 class="up">Enter Tier 1 (${v.entrants.length})</h4>${v.entrants.length ? `<ul class="t small">${v.entrants.slice(0, 10).map(x => `<li>${site(x)}</li>`).join('')}</ul>` : '<p class="small mute">none</p>'}</div>
+      <div><h4 class="up">Leave Tier 1 (${v.leavers.length})</h4>${v.leavers.length ? `<ul class="t small">${v.leavers.slice(0, 10).map(x => `<li>${site(x)}</li>`).join('')}</ul>` : '<p class="small mute">none</p>'}</div></div>
+    ${v.moved.length ? `<h4 class="up" style="margin-top:8px">Scores that moved (still Tier 1)</h4><ul class="t small">${v.moved.map(m => `<li><a href="#/site/${encodeURIComponent(m.county)}/${encodeURIComponent(m.apn)}">${esc(m.county)} ${esc(m.apn)}</a> ${sc(m.before)} → ${sc(m.after)} · ${esc(m.verdict || '')}</li>`).join('')}</ul>` : ''}
+    <p class="small mute">${v.shared} of the base Tier 1 stay. ${v.note ? esc(v.note) : ''} Press Apply to work in this scenario — the tables, the exports and the saved search then carry it.</p>`;
+}
+async function loadSiteScenarios(s, t) {
+  const box = $('#scenOut'); box.innerHTML = '<p class="small mute">Running the engine against each target…</p>';
+  const q = new URLSearchParams({use: t.use || ''}); if ($('#scMw').value.trim()) q.set('load_mw', $('#scMw').value); if ($('#scAf').value.trim()) q.set('water_afy', $('#scAf').value);
+  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/scenarios.json?${q}`); } catch (e) { box.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
+  const b = r.base_row || r.rows[0];
+  box.innerHTML = `<div class="tbl"><table><thead><tr><th class="n">MW</th><th class="n">AF/yr</th><th class="n">Acre score</th><th>Verdict</th><th class="n">Power</th><th class="n">Water</th><th class="n">Dev.</th><th class="n">Budget</th><th class="n">Residual</th><th class="n">Open questions</th></tr></thead><tbody>
+    ${r.rows.map(x => `<tr${x === b ? ' style="font-weight:600"' : ''}><td class="n">${fmt(x.load_mw)}</td><td class="n">${fmt(x.water_afy)}</td><td class="n">${sc(x.readiness)}${b && x !== b && x.readiness != null && b.readiness != null ? ` <span class="small ${x.readiness >= b.readiness ? 'ok' : 'warn'}">(${x.readiness - b.readiness >= 0 ? '+' : ''}${fmt(x.readiness - b.readiness, 1)})</span>` : ''}</td><td>${pill(x.verdict)}</td><td class="n">${sc(x.components.power)}</td><td class="n">${sc(x.components.water)}</td><td class="n">${sc(x.components.development)}</td><td class="n">${x.budget_total ? money(x.budget_total[0]) + '–' + money(x.budget_total[1]) : '—'}</td><td class="n">${x.residual ? money(x.residual[1]) : '—'}</td><td class="n">${x.confirm}${x.water_penalty ? ' <span class="small warn" title="' + esc(x.water_penalty) + '">water short</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small mute">${esc(r.note)}</p>`;
 }
 
 /* --------------------------------------------------------- feasibility --- */

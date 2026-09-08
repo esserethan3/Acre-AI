@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""
+smoke_portal — the portal's pages in a real browser: the app served by uvicorn
+on the suite's two-parcel index, a demo workspace seeded through the API, and
+headless Chromium driven over CDP through every page the rail lists — sign-in,
+Home, AI Search (with the pipeline marks and their toggle), the Site
+Intelligence page, the project board (with the bulk-move bar), Tasks, Digest,
+Reports, Alerts, Knowledge, Data and Settings — with every uncaught script
+error collected. The API suite cannot see a handler bound to the wrong page
+or a route set during boot; this can.
+
+    python3 platform/portal/smoke_portal.py
+
+Skips (exit 0, one line) without the optional stack (duckdb, pyarrow, fastapi,
+uvicorn), a Chromium or a node runtime — the pinned CI suite is not held to it;
+the CI step installs the stack and the runner carries both browsers.
+"""
+from __future__ import annotations
+import glob, http.cookiejar, json, os, shutil, socket, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
+
+
+def skip(why: str) -> None:
+    print(f"portal smoke skipped: {why}"); sys.exit(0)
+
+
+try:
+    import duckdb, pyarrow, fastapi, uvicorn                            # noqa: F401
+except ImportError as e:
+    skip(str(e))
+try:
+    import test_portal as T                                             # sets the ACRE_* environment to a throwaway directory and builds the index on request
+except SystemExit:
+    skip("the portal suite's stack is not installed")
+import smoke_app as SA                                                  # noqa: E402  — the app smoke's Chromium finder, CDP script and target wait
+
+NODE = shutil.which("node") or shutil.which("nodejs")
+CHROME = SA._chromium() or next((p for p in ["/opt/pw-browsers/chromium", *glob.glob("/opt/pw-browsers/chromium-*/chrome-linux/chrome")] if os.path.exists(p)), None)
+if not NODE:
+    skip("no node runtime for the CDP driver")
+if not CHROME:
+    skip("no Chromium on this host")
+
+_fails = 0
+
+
+def check(cond, msg: str) -> None:
+    global _fails
+    print(("  [PASS] " if cond else "  [FAIL] ") + msg)
+    if not cond:
+        _fails += 1
+
+
+def wait_for_target(port: int, seconds: float = 60) -> str | None:
+    """The page's CDP socket, polled without any proxy the environment names (the app smoke's poll honours one)."""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({})); end = time.time() + seconds
+    while time.time() < end:
+        try:
+            with opener.open(f"http://127.0.0.1:{port}/json", timeout=3) as r:
+                for t in json.loads(r.read() or b"[]"):
+                    if t.get("type") == "page" and t.get("webSocketDebuggerUrl"):
+                        return t["webSocketDebuggerUrl"]
+        except Exception:
+            pass
+        time.sleep(0.5)
+    return None
+
+
+def free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0)); return s.getsockname()[1]
+
+
+class Api:
+    """The seeded workspace, through the same HTTP API the pages call."""
+    def __init__(self, base: str):
+        self.base = base; self.jar = http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar), urllib.request.ProxyHandler({}))
+
+    def call(self, method: str, path: str, body: dict | None = None):
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(self.base + path, data=data, method=method, headers={"content-type": "application/json"} if data is not None else {})
+        with self.opener.open(req, timeout=120) as r:
+            return json.loads(r.read() or b"null")
+
+
+def main() -> None:
+    T.make_index()
+    port = free_port(); base = f"http://127.0.0.1:{port}"
+    env = dict(os.environ, ACRE_HOOK_ALLOW_LOCAL="1")
+    log = open(os.path.join(os.environ["ACRE_REPORTS"] + "-smoke.log"), "w+")
+    server = subprocess.Popen([sys.executable, os.path.join(HERE, "app.py"), "--port", str(port)], cwd=HERE, env=env, stdout=log, stderr=subprocess.STDOUT)
+    chrome = None; js_path = None
+    try:
+        api = Api(base); up = False
+        for _ in range(120):
+            try:
+                api.call("GET", "/health"); up = True; break
+            except Exception:
+                if server.poll() is not None:
+                    break
+                time.sleep(0.5)
+        if not up:
+            log.flush(); log.seek(0); tail = log.read()[-1200:]
+            check(False, f"the portal did not come up on :{port} ({tail.strip().splitlines()[-1] if tail.strip() else 'no output'})"); sys.exit(1)
+        print(f"portal up on :{port}")
+        # the demo workspace, seeded the way an analyst would: a project, a list, a stage, a deadline, a memo
+        api.call("POST", "/api/login", {"email": "demo@acreai.com", "password": "portal-test-pw"})
+        pid = api.call("POST", "/api/projects", {"name": "Smoke — Bell data center", "criteria_text": "Data center site 200 to 600 acres in Bell County, 150 MW"})["id"]
+        imp = api.call("POST", f"/api/projects/{pid}/import", {"text": "Bell,DEMO-1\nBell,FLOOD-1\n"})
+        sid = imp["ids"][0]
+        api.call("PATCH", f"/api/sites/{sid}", {"stage": "loi", "reason": "smoke: owner signed"})
+        api.call("POST", "/api/site/Bell/DEMO-1/tasks", {"title": "Order the survey", "due_at": "2020-01-01", "kind": "survey"})
+        api.call("POST", "/api/reports", {"county": "Bell", "apn": "DEMO-1", "site_id": sid})
+        check(imp["added"] == 2, "seeded: a project with two sites, one at LOI, a deadline and a memo")
+
+        # the browser
+        cdp = free_port(); prof = tempfile.mkdtemp(prefix="acre-smoke-")
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as jsf:
+            jsf.write(SA._CDP_JS); js_path = jsf.name
+        chrome = subprocess.Popen([CHROME, "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--enable-unsafe-swiftshader", f"--user-data-dir={prof}",
+                                   *SA.OFFLINE, "--proxy-server=direct://", "--proxy-bypass-list=*", "--window-size=1280,900", f"--remote-debugging-port={cdp}", base + "/"],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ws = wait_for_target(cdp, 90)
+        if not ws:
+            check(False, "Chromium exposed no debug target within a minute"); sys.exit(1)
+
+        def ev(expr: str):
+            r = subprocess.run([NODE, js_path, ws, expr], capture_output=True, text=True, timeout=60)
+            if r.returncode != 0:
+                return {"__error": (r.stderr or "").strip()[:300]}
+            return json.loads(r.stdout or "null")
+
+        def until(expr: str, seconds: float = 60) -> bool:
+            end = time.time() + seconds
+            while time.time() < end:
+                if ev(expr) is True:
+                    return True
+                time.sleep(0.5)
+            return False
+
+        def go(hash_: str, ready: str, seconds: float = 60) -> bool:
+            ev(f"location.hash = {json.dumps(hash_)}; true")
+            return until(ready, seconds)
+
+        check(until("!!document.querySelector('#email') && !!document.querySelector('#loginForm')", 60), "the sign-in page renders")
+        ev("window.__errs = []; addEventListener('error', e => __errs.push('error: ' + e.message)); addEventListener('unhandledrejection', e => __errs.push('rejection: ' + (e.reason && e.reason.message || e.reason))); true")
+        ev("document.querySelector('#email').value = 'demo@acreai.com'; document.querySelector('#pw').value = 'portal-test-pw'; document.querySelector('#loginForm button[type=submit]').click(); true")
+        check(until("!document.querySelector('#rail').hidden && location.hash === '#/home' && !!document.querySelector('#homeForm')", 60), "signing in lands on Home with the rail")
+        check(ev("document.querySelector('#wsName').textContent.trim().length > 0 && document.querySelectorAll('#rail a[data-nav]').length >= 14") is True, "the rail lists every page and the workspace is named")
+        # AI Search: the funnel, the table, the pipeline marks and their toggle
+        q = "Data center site 200 to 600 acres in Bell County, 150 MW"
+        check(go("#/search/" + urllib.parse.quote(q), "document.querySelectorAll('#view tbody tr').length > 0", 90), "a search renders its results")
+        check(ev("document.querySelectorAll('#view .funnel .step').length >= 4 && document.querySelectorAll('#view .chip.static').length >= 2") is True, "the funnel's four counts and the chips are on the page")
+        check(ev("!!document.querySelector('#hidePipe') && document.querySelectorAll('#view tr.inpipe').length >= 1 && [...document.querySelectorAll('#view thead th')].some(t => t.textContent === 'Stage')") is True,
+              "the site already in a pipeline is marked with a Stage column and the hide toggle is offered")
+        ev("document.querySelector('#hidePipe').click(); true")
+        check(until("[...document.querySelectorAll('#view tr.inpipe')].every(t => t.hidden)", 5), "the toggle hides the marked rows")
+        # the Site Intelligence page
+        check(go("#/site/Bell/DEMO-1", "document.querySelectorAll('#view .card').length > 3 && document.querySelector('#view').innerText.includes('ACRE SCORE')", 150), "the Site Intelligence page renders its cards and the score")
+        check(ev("(t => t.includes('DEMO-1') && t.includes('Generate Report') && t.includes('Power') && t.includes('Water'))(document.querySelector('#view').innerText)") is True, "the page names the parcel, the memo button and the readiness reads")
+        # the project board and the bulk-move bar
+        check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the project page renders the board with both sites")
+        check(ev("document.querySelector('#bulkBar') && document.querySelector('#bulkBar').hidden === true") is True, "the bulk bar is hidden until a card is ticked")
+        ev("document.querySelector('.scard .sel').click(); true")
+        check(until("document.querySelector('#bulkBar').hidden === false && document.querySelector('#bulkN').textContent.startsWith('1 selected')", 5), "ticking a card shows the bar with the count")
+        # the other pages
+        check(go("#/tasks", "!!document.querySelector('nav[aria-label=\"Task scopes\"]')", 60) and ev("document.querySelector('#view').innerText.includes('Order the survey')") is True, "Tasks lists the seeded deadline")
+        check(go("#/digest", "!!document.querySelector('#dgCopy')", 60) and ev("document.querySelector('#view').innerText.includes('joined a pipeline')") is True, "the Digest reads the week")
+        check(go("#/reports", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("!!document.querySelector('#view .rv')") is True, "Reports lists the memo with Revoke")
+        check(go("#/alerts", "!!document.querySelector('#readAll')", 60), "Alerts renders")
+        check(go("#/knowledge", "!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('Knowledge')", 60), "Knowledge renders")
+        check(go("#/data", "document.querySelector('#view').innerText.includes('Monitoring')", 60) and ev("document.querySelector('#view').innerText.includes('has not run')") is True, "Data says the monitor has not run yet")
+        check(go("#/settings", "!!document.querySelector('#whList') && !!document.querySelector('#whGo')", 60) and ev("document.querySelector('#view').innerText.includes('API keys')") is True, "Settings shows the keys and the webhooks card")
+        errs = ev("__errs")
+        check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")
+    finally:
+        for p in (chrome, server):
+            if p and p.poll() is None:
+                p.terminate()
+                try:
+                    p.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+        if js_path:
+            try:
+                os.unlink(js_path)
+            except OSError:
+                pass
+        log.close()
+    print("portal smoke passed" if not _fails else f"{_fails} portal smoke check(s) failed")
+    sys.exit(1 if _fails else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -22,7 +22,7 @@ A site that leaves the pipeline carries WHY (stage_reason); that reason is
 the field the success model will learn from.
 """
 from __future__ import annotations
-import hashlib, hmac, json, os, secrets, sqlite3, time
+import hashlib, hmac, json, os, re, secrets, sqlite3, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PATH = os.environ.get("ACRE_PORTAL_DB") or os.path.join(ROOT, "cad_local", "portal.sqlite")
 ROLES = ("admin", "analyst", "viewer", "external")
@@ -102,6 +102,9 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table workspaces add column share_knowledge integer default 0"); con.commit()
     if "project_id" not in {r[1] for r in con.execute("pragma table_info(reports)")}:   # the pipeline memo: a report of a project, not a site
         con.execute("alter table reports add column project_id integer"); con.commit()
+    plain = [r[0] for r in con.execute("select token from sessions") if not re.fullmatch(r"[0-9a-f]{64}", r[0] or "")]
+    if plain:                                                            # sessions written before the store kept hashes: keep them, hashed
+        con.executemany("update sessions set token=? where token=?", [(session_key(t), t) for t in plain]); con.commit()
     return con
 
 
@@ -135,12 +138,18 @@ def create_user(con, ws_id: int, email: str, name: str, role: str, password: str
     return {"id": cur.lastrowid, "email": email.lower().strip(), "name": name, "role": role, "workspace_id": ws_id, "temporary_password": None if password else pw}
 
 
+def session_key(token: str) -> str:
+    """What the sessions table holds for a cookie: its SHA-256, so a copy of the store
+    (a backup, a stray file) signs nobody in — the cookie alone is the credential."""
+    return hashlib.sha256((token or "").encode("utf-8")).hexdigest()
+
+
 def authenticate(con, email: str, password: str) -> dict | None:
     u = con.execute("select * from users where email=?", (email.lower().strip(),)).fetchone()
     if not u or not u["pw_hash"] or not hmac.compare_digest(u["pw_hash"], _hash(password, u["salt"])):
         return None
     token = secrets.token_urlsafe(32)
-    con.execute("insert into sessions (token, user_id, created, expires) values (?,?,?,?)", (token, u["id"], time.time(), time.time() + 14 * 86400))
+    con.execute("insert into sessions (token, user_id, created, expires) values (?,?,?,?)", (session_key(token), u["id"], time.time(), time.time() + 14 * 86400))
     con.execute("update users set last_login=? where id=?", (time.time(), u["id"]))
     con.commit()
     return {"token": token, "user": dict(u)}
@@ -149,7 +158,7 @@ def authenticate(con, email: str, password: str) -> dict | None:
 def user_for_token(con, token: str | None) -> dict | None:
     if not token:
         return None
-    row = con.execute("select u.*, s.expires from sessions s join users u on u.id = s.user_id where s.token=?", (token,)).fetchone()
+    row = con.execute("select u.*, s.expires from sessions s join users u on u.id = s.user_id where s.token=?", (session_key(token),)).fetchone()
     if not row or row["expires"] < time.time():
         return None
     d = dict(row); d.pop("pw_hash", None); d.pop("salt", None)

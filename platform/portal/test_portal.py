@@ -731,6 +731,13 @@ def main() -> None:
           "the page ships its script and styles as files under a Content-Security-Policy that allows scripts from this origin only")
     c5 = TestClient(A.app); c5.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "portal-test-pw"})
     check(c5.get("/api/me").status_code == 200, "a second session for the admin is open")
+    _ck = c5.cookies.get(A.COOKIE)
+    check(_ck and A.q1("select 1 as ok from sessions where token=?", (_ck,)) is None and A.q1("select 1 as ok from sessions where token=?", (A.db.session_key(_ck),)) is not None,
+          "the store holds the session's hash, not the cookie: a copy of the store signs nobody in")
+    A.x("insert into sessions (token, user_id, created, expires) values (?,?,?,?)", ("plain-token-from-an-older-store", 1, time.time(), time.time() + 3600))
+    A.db.connect(A.db.PATH).close()                                       # opening the store runs its migrations
+    check(A.q1("select 1 as ok from sessions where token=?", ("plain-token-from-an-older-store",)) is None and A.q1("select user_id from sessions where token=?", (A.db.session_key("plain-token-from-an-older-store"),)) is not None,
+          "a session written before the store kept hashes is hashed in place on the next start, and stays signed in")
     c.post("/api/password", json={"password": "portal-test-pw-2"})
     check(c5.get("/api/me").status_code == 401 and c.get("/api/me").status_code == 200, "changing the password ends every other session and keeps this one")
     # the review's guards: roles, forms, throttling, temporary passwords, spreadsheets

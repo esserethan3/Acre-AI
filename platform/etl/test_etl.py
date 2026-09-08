@@ -4633,4 +4633,37 @@ check(_cr_["001-0279-1269-001-00-00"]["sa"] == "open-space" and _cr_["001-0279-1
 check(_cr_["001-0279-1269-000-00-00"]["tot"] and _cr_["001-0308-1267-015-00-00"]["mkt"] == 45479 and "OWNER NEVER READ" not in json.dumps(_cr_), "an XV class is totally exempt; market reads from field 205; the owner column is never read")
 check("pacs_report" in _ti.KEYED and "pacs_csv" in _ti.KEYED, "both readers take the county's keys in the sweep")
 
+print("parcel geometry")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))
+import geometry as _geo
+from shapely.geometry import box as _gbox, Point as _gpt, LineString as _gls
+_gl0, _gt0 = -97.45, 31.05
+_gfwd, _ginv = _geo._tf(_gl0, _gt0)
+_gll = lambda g: _geo._apply(g, _ginv)
+_gr = lambda g: [[list(c) for c in g.exterior.coords]]
+_gsq = _gr(_gll(_gbox(-500, -500, 500, 500)))                      # a 1 km square: 247.1 acres
+_gflood = [("floodway", _gr(_gll(_gbox(-600, -50, 600, 50)))), ("sfha", _gr(_gll(_gbox(-600, -150, 600, 150)))), ("x500", _gr(_gll(_gbox(-600, 150, 600, 200))))]
+_gline = [({"VOLTAGE": 138, "OWNER": "ONCOR"}, [list(c) for c in _gll(_gls([(-700, -400), (700, -400)])).coords])]
+_groads = [("FM", "FM0969", [list(c) for c in _gll(_gls([(-700, -510), (700, -510)])).coords]), ("OSM", "local road", [list(c) for c in _gll(_gls([(510, -700), (510, 700)])).coords])]
+_gg = _geo.analyse(_gsq, _gl0, _gt0, flood=_gflood, wetlands=[("freshwater emergent wetland", _gll(_gpt(300, 300).buffer(100)))], slope=None, lines=_gline, pipes=[], roads=_groads,
+                   footprints={"count": 2, "footprint_m2": 1200, "largest_m2": 900}, roll_acres=247.0)
+_gk = {x["key"]: x for x in _gg["constraints"]}
+check(abs(_gg["gross_acres"] - 247.1) < 0.2, f"a 1 km square measures 247.1 acres in the local projection ({_gg['gross_acres']})")
+check(abs(_gk["floodway"]["acres"] - 24.71) < 0.05 and abs(_gk["sfha"]["acres"] - 74.13) < 0.05 and abs(_gk["sfha"]["added_acres"] - 49.42) < 0.05,
+      f"the floodway strip is 24.7 acres and the 300 m floodplain 74.1, of which 49.4 beyond the floodway ({_gk['floodway']['acres']}, {_gk['sfha']['acres']}, {_gk['sfha']['added_acres']})")
+check(abs(_gk["wetlands"]["acres"] - 7.76) < 0.05 and abs(_gk["transmission"]["acres"] - 7.53) < 0.05 and _gk["x500"]["added_acres"] is None and _gk["pipelines"]["acres"] == 0,
+      f"a 100 m wetland circle is 7.8 acres, a 138 kV line at 100 ft across 1 km is 7.5, the 0.2% zone is reported and not subtracted ({_gk['wetlands']['acres']}, {_gk['transmission']['acres']})")
+check(abs(_gg["net_developable_acres"] - 157.7) < 0.2 and abs(_gg["excluded_acres"] - 89.4) < 0.2 and _gg["net_pieces"] == 3,
+      f"net developable = 247.1 − 74.1 − 7.8 − 7.5 = 157.7, in three pieces (the floodplain and the line cut it) ({_gg['net_developable_acres']}, {_gg['net_pieces']})")
+check(_gg["crossings"][0]["crossing_m"] == 1000 and _gg["crossings"][0]["row_m"] == 30.48 and _gg["frontage"] == [{"system": "FM", "name": "FM 969", "m": 1020, "ft": 3346}] and abs(_gg["frontage_share"] - 0.255) < 0.01,
+      f"the line crosses for 1,000 m; the FM road 10 m off the south edge is frontage on that edge only, the OSM way 10 m past the east edge is inside the 20 m band too ({_gg['crossings'][0]['crossing_m']}, {_gg['frontage']})")
+check(_gg["unmeasured"] == ["slope (the 3DEP elevation service did not answer)"] and any("not measured on this look: slope" in f for f in _geo.facts(_gg)) and any("157.7 of 247.1" in f for f in _geo.facts(_gg)),
+      "an unmeasured layer is named on the answer and nothing is subtracted for it")
+_gsteep = __import__("numpy").full((160, 160), 2.0); _gsteep[:, 25:45] = 30.0                                # a 20-column band at 30% grade, x ≈ −460 to −270 m: inside the west of the square
+_gtr = __import__("rasterio").transform.from_origin(_gll(_gpt(-700, 700)).x, _gll(_gpt(-700, 700)).y, 0.0001, 0.0001)
+_gg2 = _geo.analyse(_gsq, _gl0, _gt0, flood=[], wetlands=[], slope=(_gsteep, _gtr, 4326), lines=[], pipes=[], roads=[], footprints=None)
+check(_gg2["slope"]["over_15_acres"] > 20 and 0 < _gg2["net_developable_acres"] < _gg2["gross_acres"] - 20 and _gg2["frontage"] == [] and any("no mapped road" in f for f in _geo.facts(_gg2)),
+      f"steep cells are vectorised and taken out; no road on the boundary is said ({_gg2['slope']['over_15_acres']}, {_gg2['net_developable_acres']})")
+check(_geo._road_name("SH", "SH0130") == "SH 130" and _geo._road_name("IH", "IH0035") == "IH 35" and _geo._row_m(345) == 45.72 and _geo._row_m(69) == 24.38 and _geo._row_m(None) == 18.29, "road names and easement widths")
+
 print("all ETL transform tests passed")

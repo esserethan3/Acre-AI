@@ -28,6 +28,7 @@ os.environ["ACRE_INDEX"] = os.path.join(TMP, "index")
 os.environ["ACRE_TILES"] = os.path.join(TMP, "tiles")
 os.environ["ACRE_AERIALS"] = os.path.join(TMP, "aerials")
 os.environ["ACRE_OUTLINES"] = os.path.join(TMP, "outlines")
+os.environ["ACRE_REQUEST_FILES"] = os.path.join(TMP, "requests")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
@@ -221,6 +222,73 @@ def main() -> None:
         r = c.post("/api/export", json={"format": fmt, "project_id": pid})
         check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
+    # the verification workflow: requests, letters, responses, verified facts
+    import verify as V
+    vr = c.get("/api/site/Bell/DEMO-1/requests").json()
+    kinds = [p["kind"] for p in vr["suggested"]]
+    check(vr["requests"] == [] and kinds[:1] == ["power"] and "water" in kinds and "water_ccn" in kinds and "zoning" in kinds and kinds[-1] == "title" and "access" not in kinds,
+          f"the site's facts suggest the requests: power first, the district and the CCN holder, the ETJ city, title — no TxDOT ask at 900 m from the highway ({kinds})")
+    pw = next(p for p in vr["suggested"] if p["kind"] == "power")
+    check(pw["authority"] == "Oncor Electric Delivery" and "150 MW" in pw["question"] and pw["body"].startswith("To: Oncor Electric Delivery") and "hosting capacity" in pw["body"] and "large-load" in pw["body"],
+          "the utility capacity request names the utility the designations pass stamped and asks for the load, the bay, the study and the in-service year")
+    wq = next(p for p in vr["suggested"] if p["kind"] == "water")
+    check(wq["authority"] == "Clearwater UWCD" and "1,500 acre-feet" in wq["question"] and "spacing" in wq["body"], "the groundwater district inquiry asks the district about the acre-feet, the permit class and the spacing rule")
+    vw = c.post("/api/team", json={"email": "viewer@example.com", "role": "viewer"}).json()
+    c5 = TestClient(A.app); c5.post("/api/login", json={"email": "viewer@example.com", "password": vw["temporary_password"]}); c5.post("/api/password", json={"password": "viewer-pw-1"})
+    check(c5.get("/api/site/Bell/DEMO-1/requests").status_code == 200 and c5.post("/api/site/Bell/DEMO-1/requests", json={"kind": "power"}).status_code == 403, "a viewer reads the requests and cannot draft one")
+    check(c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "fiber"}).status_code == 400, "an unknown request kind is a 400")
+    rq = c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "power", "recipient": "J. Example, Oncor large-load desk"}).json()
+    check(rq["status"] == "draft" and rq["authority"] == "Oncor Electric Delivery" and "150 MW" in rq["body"], "the admin drafts the utility request with the generated letter")
+    lt = c.get(f"/api/requests/{rq['id']}/letter")
+    check(lt.status_code == 200 and lt.headers["content-type"].startswith("text/plain") and "attachment" in lt.headers.get("content-disposition", "") and "Re: Utility capacity request" in lt.text, "the letter downloads as text")
+    check(c.patch(f"/api/requests/{rq['id']}", json={"status": "received", "response": "x"}).status_code == 400, "a draft cannot jump to received")
+    st = c.patch(f"/api/requests/{rq['id']}", json={"status": "requested"}).json()
+    check(st["status"] == "requested" and st["sent_at"], "marking it requested stamps the sent date")
+    check(c.patch(f"/api/requests/{rq['id']}", json={"status": "received"}).status_code == 400, "received needs the response text")
+    check(c.patch(f"/api/requests/{rq['id']}", json={"status": "verified", "result": {"mw": 150}}).status_code == 400, "a requested request cannot be verified before its response is on file")
+    st = c.patch(f"/api/requests/{rq['id']}", json={"status": "received", "response": "Oncor can serve 150 MW at Navo with a new bay; in service 2028-Q2. Study fee applies.", "responded_by": "J. Example"}).json()
+    check(st["status"] == "received" and st["response_at"] and "Oncor can serve" in st["summary"], "the response is recorded with its date")
+    bad = c.patch(f"/api/requests/{rq['id']}", json={"status": "verified"})
+    check(bad.status_code == 400 and "structured result" in bad.json()["detail"], "verification needs the structured answer (the megawatts)")
+    st = c.patch(f"/api/requests/{rq['id']}", json={"status": "verified", "result": {"mw": 150, "station": "Navo", "in_service": "2028-Q2", "cost": "study fee"}}).json()
+    check(st["status"] == "verified" and "150 MW at Navo by 2028-Q2" in st["summary"], f"verified: {st['summary']}")
+    s1 = c.get("/api/site/Bell/DEMO-1").json()
+    pfacts = " | ".join(s1["sections"]["power"]["facts"]); pconf = " | ".join(s1["sections"]["power"]["confirm"])
+    check("utility confirmed: 150 MW available at Navo by 2028-Q2 (Oncor Electric Delivery" in pfacts and "a written response on file" in pfacts, f"the power read now carries the utility's answer as a fact with its provenance: {pfacts[:160]}")
+    check("hosting capacity" not in pconf and "interconnection agreement" in pconf and s1["components"]["power"]["score"] >= _site_demo["components"]["power"]["score"],
+          "the confirm list no longer asks for hosting capacity; it asks for the agreement itself; the score did not fall")
+    check(any(v["kind"] == "power" and v["status"] == "verified" for v in s1["verifications"]) and all("recipient" not in v and "response" not in v for v in s1["verifications"]),
+          "the site payload lists the verification without the recipient or the response text")
+    vr2 = c.get("/api/site/Bell/DEMO-1/requests").json()
+    check("power" not in [p["kind"] for p in vr2["suggested"]] and vr2["requests"][0]["files"] == [], "a request on file is no longer suggested")
+    import base64
+    up = c.post(f"/api/requests/{rq['id']}/files", json={"name": "../oncor letter.pdf", "content_b64": base64.b64encode(b"%PDF-1.4 stub").decode()}).json()
+    check(up["name"] == "oncor letter.pdf" and up["size"] == 13, f"an attachment is stored under a safe name ({up})")
+    got = c.get(f"/api/requests/{rq['id']}/files/{up['id']}")
+    check(got.status_code == 200 and got.content == b"%PDF-1.4 stub" and "attachment" in got.headers.get("content-disposition", ""), "the attachment downloads as it was uploaded")
+    check(c.post(f"/api/requests/{rq['id']}/files", json={"name": "x", "content_b64": "not base64!"}).status_code == 400 and c.post(f"/api/requests/{rq['id']}/files", json={"name": "x", "content_b64": ""}).status_code == 400,
+          "a body that is not base64, or empty, is a 400")
+    check(c5.post(f"/api/requests/{rq['id']}/files", json={"name": "x", "content_b64": "AA=="}).status_code == 403 and c5.get(f"/api/requests/{rq['id']}/files/{up['id']}").status_code == 200, "a viewer downloads attachments and cannot add one")
+    check(os.path.exists(os.path.join(os.environ["ACRE_REQUEST_FILES"], "1", str(rq["id"]))), "attachments live under the request-files directory, outside git")
+    wr = c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "water"}).json()
+    c.patch(f"/api/requests/{wr['id']}", json={"status": "requested"})
+    c.patch(f"/api/requests/{wr['id']}", json={"status": "received", "response": "About 1,200 AF/yr looks permittable as a historic-use-plus operating permit with 1,500 ft spacing."})
+    st = c.patch(f"/api/requests/{wr['id']}", json={"status": "verified", "result": {"afy": 1200, "kind": "operating permit, 1,500 ft spacing"}}).json()
+    check(st["status"] == "verified" and "1,200 AF/yr operating permit" in st["summary"], f"the district's answer is verified: {st['summary']}")
+    s2 = c.get("/api/site/Bell/DEMO-1").json()
+    wfacts = " | ".join(s2["sections"]["water"]["facts"]); wpen = " | ".join(s2["penalties"])
+    check("Clearwater UWCD confirmed: about 1,200 AF/yr operating permit" in wfacts and "a written response on file" in wfacts, f"the water read carries the district's answer as a fact: {wfacts[:160]}")
+    check("1,200" in wpen and "1,500" in wpen, f"a confirmation under the target is an honest shortfall, not a pass ({wpen[:160]})")
+    rep2 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json()
+    html2 = c.get(rep2["url"]).text
+    check("Requests and confirmations on file" in html2 and "150 MW at Navo by 2028-Q2" in html2 and "J. Example" not in html2 and "Oncor can serve" not in html2,
+          "the memo lists the confirmations with the authority and the answer — never the person who answered or the response text")
+    check(V.confirmations([{"kind": "power", "status": "received", "result": {"mw": 9}}]) == {} and V.structured("power", {"mw": "abc"}) is None and V.structured("zoning", {"zoning": "AG", "note": ""}) == {"zoning": "AG"},
+          "only a verified request with a readable result overlays the record")
+    check(c.patch(f"/api/requests/{rq['id']}", json={"status": "withdrawn"}).status_code == 400 and c.patch(f"/api/requests/{wr['id']}", json={"status": "received"}).json()["status"] == "received",
+          "a verified request can only go back to received, not be withdrawn outright")
+    s3 = c.get("/api/site/Bell/DEMO-1").json()
+    check("confirmed:" not in " | ".join(s3["sections"]["water"]["facts"]), "un-verifying the water answer takes the fact off the read")
     # team, roles, keys
     ext = c.post("/api/team", json={"email": "eng@example.com", "name": "Outside Engineer", "role": "external"}).json()
     check(ext.get("temporary_password"), "an invite returns a temporary password once")

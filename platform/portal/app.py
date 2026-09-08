@@ -41,6 +41,7 @@ import aerial                                                             # noqa
 import outline                                                            # noqa: E402
 import assembly                                                           # noqa: E402
 import costs                                                              # noqa: E402
+import verify                                                             # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -215,6 +216,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     if rec is None:
         raise HTTPException(404, f"no parcel {apn} in {county} County in the index")
     county = rec["parcel.county"]
+    verifications = _request_rows(ws_id, county, apn) if ws_id else []
+    rec.update(verify.confirmations(verifications))
     r = rd.readiness(rec, target)
     lines = {k: fn(rec) for k, fn in LINES.items()}
     lines = {k: v for k, v in lines.items() if v}
@@ -266,6 +269,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "price": pc, "gates": {"n": len(gates), "unverified": len(unverified), "load_bearing": load_bearing[:12],
                                   "note": None if gates else f"no encoded county rules for {county} County yet — the lot-yield engine does not score here"},
            "generated": time.strftime("%Y-%m-%d %H:%M")}
+    out["verifications"] = [{k: v.get(k) for k in ("id", "kind", "authority", "status", "question", "sent_at", "response_at", "summary", "result")} for v in verifications]
     try:
         out["budget"] = costs.budget(rec, r["target"], pc)
         out["residual"] = costs.residual(rec, r["target"], out["budget"])
@@ -472,6 +476,153 @@ def search_examples(request: Request):
 
 
 # --------------------------------------------------------------------- site --
+
+# --------------------------------------------------------- verification --
+
+REQUEST_FILES = os.environ.get("ACRE_REQUEST_FILES") or os.path.join(ROOT, "cad_local", "portal_requests")   # responses and attachments; never in git
+FILE_CAP = 8 * 1024 * 1024
+
+
+def _request_rows(ws_id: int, county: str, apn: str) -> list:
+    rows = q("select * from requests where workspace_id=? and lower(county)=lower(?) and apn=? order by created", (ws_id, county, apn))
+    for r in rows:
+        r["result"] = db.loads(r.pop("result_json", None)) or {}
+        r["files"] = q("select id, name, size, uploaded from request_files where request_id=? order by uploaded", (r["id"],))
+        r["summary"] = verify.summary(r)
+    return rows
+
+
+def _request(rid: int, u: dict) -> dict:
+    r = q1("select * from requests where id=? and workspace_id=?", (rid, u["workspace_id"]))
+    if not r:
+        raise HTTPException(404, "no such request")
+    r["result"] = db.loads(r.pop("result_json", None)) or {}
+    return r
+
+
+@app.get("/api/site/{county}/{apn}/requests")
+def site_requests(request: Request, county: str, apn: str, use: str | None = None):
+    """The requests this site has made and the ones its facts suggest."""
+    u = current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    site = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn)
+    have = {r["kind"] for r in rows if r["status"] != "withdrawn"}
+    return {"requests": rows, "suggested": [p for p in verify.plan(site) if p["kind"] not in have], "kinds": verify.KINDS, "states": verify.STATES}
+
+
+@app.post("/api/site/{county}/{apn}/requests")
+async def request_create(request: Request, county: str, apn: str):
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    kind = str(d.get("kind") or "")
+    if kind not in verify.KINDS:
+        raise HTTPException(400, f"kind must be one of {', '.join(verify.KINDS)}")
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    site = site_payload(county, apn, target_from(u["workspace"], {"use": d.get("use")}), u["workspace_id"])
+    sugg = next((p for p in verify.plan(site) if p["kind"] == kind), None)
+    authority = str(d.get("authority") or (sugg or {}).get("authority") or "")
+    question = str(d.get("question") or (sugg or {}).get("question") or verify.KINDS[kind]["label"])
+    text = str(d.get("body") or verify.letter(kind, site, authority or "the authority", question, sender=u["workspace"].get("name") or ""))
+    site_id = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], rec["parcel.county"], apn))
+    rid = x("insert into requests (workspace_id, site_id, county, apn, kind, question, authority, recipient, body, status, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, kind, question, authority, d.get("recipient"), text, "draft", u["id"], now(), now()))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"drafted a {verify.KINDS[kind]['label'].lower()} for {rec['parcel.county']} {apn}")
+    return {"id": rid, "status": "draft", "body": text, "authority": authority, "question": question}
+
+
+@app.patch("/api/requests/{rid}")
+async def request_update(request: Request, rid: int):
+    """Move a request along: draft → requested → received → verified; a
+    response and, for verification, a structured result."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    r = _request(rid, u)
+    sets, args = [], []
+    for k in ("recipient", "authority", "question", "body", "response", "responded_by"):
+        if k in d:
+            sets.append(f"{k}=?"); args.append(str(d[k]) if d[k] is not None else None)
+    if "result" in d:
+        if not isinstance(d["result"], dict):
+            raise HTTPException(400, "result must be an object")
+        sets.append("result_json=?"); args.append(json.dumps(d["result"]))
+    status = d.get("status")
+    if status:
+        if status not in verify.STATES or status not in verify.TRANSITIONS.get(r["status"], ()):
+            raise HTTPException(400, f"a {r['status']} request cannot become {status}")
+        if status == "requested":
+            sets.append("sent_at=?"); args.append(now())
+        if status == "received":
+            if not (d.get("response") or r.get("response")):
+                raise HTTPException(400, "a received request carries the response text")
+            sets.append("response_at=?"); args.append(now())
+        if status == "verified":
+            res = d.get("result") if "result" in d else r.get("result")
+            if not verify.structured(r["kind"], res):
+                raise HTTPException(400, f"a verified {r['kind']} request needs its structured result ({', '.join(f[0] for f in verify.KINDS[r['kind']]['result_fields'])})")
+        sets.append("status=?"); args.append(status)
+    if not sets:
+        raise HTTPException(400, "nothing to change")
+    sets.append("updated=?"); args.append(now()); args.append(rid)
+    x(f"update requests set {', '.join(sets)} where id=?", tuple(args))
+    if status:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{verify.KINDS[r['kind']]['label'].lower()} for {r['county']} {r['apn']}: {r['status']} → {status}")
+        if r.get("site_id"):
+            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (r["site_id"], u["id"], now(), "request", f"{verify.KINDS[r['kind']]['label']}: {status}"))
+    out = _request(rid, u); out["summary"] = verify.summary(out)
+    return out
+
+
+@app.get("/api/requests/{rid}/letter")
+def request_letter(request: Request, rid: int):
+    u = current(request)
+    r = _request(rid, u)
+    return PlainTextResponse(r.get("body") or "", headers={"Content-Disposition": f'attachment; filename="request-{rid}-{r["kind"]}.txt"'})
+
+
+def _safe_name(name: str) -> str:
+    """The last path segment, letters, digits, dash, dot, underscore and space only, no leading dots."""
+    base = str(name or "file").replace("\\", "/").rsplit("/", 1)[-1]
+    keep = "".join(ch if ch.isalnum() or ch in "-_. " else "_" for ch in base).strip(" .") or "file"
+    return keep[:120]
+
+
+@app.post("/api/requests/{rid}/files")
+async def request_file_add(request: Request, rid: int):
+    """An attachment — the utility's letter, the district's email, an
+    engineering study — as JSON with the content base64-encoded (the portal
+    takes JSON bodies only), capped at 8 MB, kept outside git."""
+    import base64
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    r = _request(rid, u)
+    name = _safe_name(str(d.get("name") or "file"))
+    try:
+        blob = base64.b64decode(str(d.get("content_b64") or ""), validate=True)
+    except Exception:
+        raise HTTPException(400, "content_b64 must be base64")
+    if not blob or len(blob) > FILE_CAP:
+        raise HTTPException(400, "a file between one byte and 8 MB")
+    folder = os.path.join(REQUEST_FILES, str(u["workspace_id"]), str(rid))
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, f"{int(now())}-{name}")
+    with open(path, "wb") as fh:
+        fh.write(blob)
+    fid = x("insert into request_files (request_id, name, path, size, uploaded, user_id) values (?,?,?,?,?,?)", (rid, name, path, len(blob), now(), u["id"]))
+    return {"id": fid, "name": name, "size": len(blob), "request": r["id"]}
+
+
+@app.get("/api/requests/{rid}/files/{fid}")
+def request_file_get(request: Request, rid: int, fid: int):
+    u = current(request)
+    _request(rid, u)
+    f = q1("select * from request_files where id=? and request_id=?", (fid, rid))
+    if not f or not os.path.exists(f["path"]):
+        raise HTTPException(404, "no such file")
+    with open(f["path"], "rb") as fh:
+        return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(f["name"])}"'})
+
 
 # ------------------------------------------------------------- assembly --
 

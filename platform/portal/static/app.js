@@ -362,6 +362,7 @@ async function site(county, apn) {
       <div class="card"><h2 style="margin:0 0 6px">Potential problems</h2><ul class="t">${(s.penalties.length ? s.penalties : ['none measured']).slice(0, 10).map(p => `<li class="small">${esc(p)}</li>`).join('')}</ul></div>
       <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
       <div class="card"><h2 style="margin:0 0 6px">Next actions</h2><ol class="small" style="padding-left:18px">${(s.next_actions || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+      <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
       <div class="card"><h2 style="margin:0 0 6px">Buyer fits</h2>${(s.fits || []).map(f => `<p class="small">${esc(f.line || f.persona + ': not a fit')}</p>`).join('')}</div>
       <div class="card" id="budgetCard"><h2 style="margin:0 0 6px">Development budget</h2>${s.budget && s.budget.lines && s.budget.lines.length ? `<p><b>${esc(s.budget.label)}</b> <span class="small mute">— ${fmt(s.budget.developed_acres[0])}–${fmt(s.budget.developed_acres[1])} developed acres of ${fmt(s.budget.acres)}; ${money(s.budget.per_acre[0])}–${money(s.budget.per_acre[1])} an acre</span></p>
         <div class="tbl"><table><thead><tr><th>Line</th><th class="n">Low</th><th class="n">High</th><th>Basis</th></tr></thead><tbody>${s.budget.lines.map(x => `<tr><td>${esc(x.label)}</td><td class="n">${money(x.low)}</td><td class="n">${money(x.high)}</td><td class="small mute">${esc(x.basis)}</td></tr>`).join('')}
@@ -378,6 +379,7 @@ async function site(county, apn) {
     const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the yellow circle is the parcel's own area on its centroid${a.aerial.outline ? ', the cyan line the parcel\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false;
     api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
       ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); }).catch(() => {}); }).catch(() => {});
+  loadVerify(s, t);
   $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
     try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
@@ -388,6 +390,62 @@ async function site(county, apn) {
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* -------------------------------------------------------- verification --- */
+const VSTATE = {draft: 'stage', requested: 'inv', received: 'inv', verified: 'go', withdrawn: 'stage'};
+const vpill = st => `<span class="pill ${VSTATE[st] || 'stage'}">${esc(st)}</span>`;
+const vpath = s => `/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/requests` + (s.target?.use ? `?use=${encodeURIComponent(s.target.use)}` : '');
+function verifyFields(kind, kinds, r) {
+  return (kinds[kind]?.result_fields || []).map(([k, label, type]) => `<label class="small mute" style="display:block;margin-top:8px">${esc(label)}<input class="vres" data-k="${esc(k)}" type="${type === 'number' ? 'number' : 'text'}" ${type === 'number' ? 'step="any"' : ''} value="${esc(r?.result?.[k] ?? '')}" style="width:100%"></label>`).join('');
+}
+async function loadVerify(s, t) {
+  const card = $('#verifyCard'); if (!card) return;
+  let v; try { v = await api(vpath(s)); } catch (e) { card.innerHTML = `<h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  const kinds = v.kinds; const open = v.requests.filter(r => r.status !== 'withdrawn'); const gone = v.requests.filter(r => r.status === 'withdrawn');
+  const row = r => `<li data-id="${r.id}"><div class="row">${vpill(r.status)}<b>${esc(kinds[r.kind]?.label || r.kind)}</b><span class="small mute">${esc(r.authority || 'authority not named')}${r.sent_at ? ' · sent ' + when(r.sent_at) : ''}${r.response_at ? ' · answered ' + when(r.response_at) : ''}</span></div>
+    <p class="small" style="margin:4px 0">${esc(r.question)}</p>
+    ${r.status === 'verified' && r.summary ? `<p class="small" style="margin:4px 0"><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(r.summary.split(': verified — ').slice(1).join('') || r.summary)}</p>` : r.response ? `<p class="small mute" style="margin:4px 0">Response: ${esc(String(r.response).slice(0, 240))}</p>` : ''}
+    ${r.files?.length ? `<p class="small" style="margin:4px 0">Files: ${r.files.map(f => `<a href="/api/requests/${r.id}/files/${f.id}">${esc(f.name)}</a> <span class="mute">(${f.size < 1024 ? '<1' : fmt(f.size / 1024)} KB)</span>`).join(' · ')}</p>` : ''}
+    <div class="row"><a class="small" href="/api/requests/${r.id}/letter">Letter</a>${canEdit ? {
+      draft: `<button class="sm vedit" data-id="${r.id}">Edit the letter</button><button class="sm pri vgo" data-id="${r.id}" data-st="requested">Mark requested</button><button class="sm vgo" data-id="${r.id}" data-st="withdrawn">Withdraw</button>`,
+      requested: `<button class="sm pri vresp" data-id="${r.id}">Record the response</button><button class="sm vgo" data-id="${r.id}" data-st="draft">Back to draft</button><button class="sm vgo" data-id="${r.id}" data-st="withdrawn">Withdraw</button>`,
+      received: `<button class="sm pri vresp" data-id="${r.id}">Verify the response</button><button class="sm vgo" data-id="${r.id}" data-st="requested">Ask again</button><button class="sm vgo" data-id="${r.id}" data-st="withdrawn">Withdraw</button>`,
+      verified: `<button class="sm vresp" data-id="${r.id}">Amend</button>`,
+      withdrawn: `<button class="sm vgo" data-id="${r.id}" data-st="draft">Reopen</button>`}[r.status] || '' : ''}${canEdit && r.status !== 'draft' ? `<label class="small"><span class="sr">Attach a file to request ${r.id}</span><input type="file" class="vfile" data-id="${r.id}" style="max-width:220px"></label>` : ''}</div></li>`;
+  card.innerHTML = `<h2 id="verifyH" style="margin:0 0 6px">Verification</h2>
+    <p class="small mute">Requests to the people who can answer: the utility, the district, the CCN holder, the city, TxDOT. A verified answer becomes a fact on this page and in the memo, with who said it and when.</p>
+    ${open.length ? `<ul class="t" id="vList">${open.map(row).join('')}</ul>` : '<p class="small mute">No request on file for this parcel yet.</p>'}
+    ${v.suggested.length ? `<h3 style="margin:10px 0 4px">Suggested by the facts</h3><ul class="t" id="vSugg">${v.suggested.map((p, i) => `<li><div class="row"><b>${esc(p.label)}</b><span class="small mute">${esc(p.authority)}</span>${canEdit ? `<button class="sm right vdraft" data-i="${i}">Draft the letter</button>` : ''}</div><p class="small mute" style="margin:4px 0">${esc(p.question)}</p></li>`).join('')}</ul>` : ''}
+    ${gone.length ? `<p class="small mute">${gone.length} withdrawn${canEdit ? ' — ' + gone.map(r => `<button class="sm vgo" data-id="${r.id}" data-st="draft">reopen ${esc(kinds[r.kind]?.label.toLowerCase() || r.kind)}</button>`).join(' ') : ''}</p>` : ''}`;
+  labelControls(card);
+  if (!canEdit) return;
+  const reload = () => loadVerify(s, t);
+  const move = async (id, st, extra = {}) => { try { await api(`/api/requests/${id}`, {method: 'PATCH', body: {status: st, ...extra}}); toast(`Now ${st}`); closeDrawer(); if (st === 'verified' || st === 'received') route(); else reload(); } catch (e) { toast(e.message, 5000); } };
+  card.querySelectorAll('.vgo').forEach(b => b.onclick = () => move(b.dataset.id, b.dataset.st));
+  card.querySelectorAll('.vdraft').forEach(b => b.onclick = () => {
+    const p = v.suggested[+b.dataset.i];
+    openDrawer(`<h2 style="margin-top:0">${esc(p.label)}</h2><label class="small mute">To (the authority)</label><input id="va" value="${esc(p.authority)}" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">Recipient (name, email or address — never in the memo)</label><input id="vr" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">The question</label><input id="vq" value="${esc(p.question)}" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">The letter</label><textarea id="vb" style="width:100%;min-height:260px;font-family:ui-monospace,monospace;font-size:12px">${esc(p.body)}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="vsave">Save the draft</button><span class="small mute">A draft; mark it requested once it has gone out.</span></div>`);
+    $('#vsave').onclick = async () => { try { await api(vpath(s), {body: {kind: p.kind, authority: $('#va').value, recipient: $('#vr').value, question: $('#vq').value, body: $('#vb').value, use: t.use}}); toast('Draft saved'); closeDrawer(); reload(); } catch (e) { toast(e.message, 5000); } }; });
+  card.querySelectorAll('.vedit').forEach(b => b.onclick = () => {
+    const r = v.requests.find(x => x.id === +b.dataset.id);
+    openDrawer(`<h2 style="margin-top:0">${esc(kinds[r.kind]?.label || r.kind)}</h2><label class="small mute">To (the authority)</label><input id="va" value="${esc(r.authority || '')}" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">Recipient</label><input id="vr" value="${esc(r.recipient || '')}" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">The question</label><input id="vq" value="${esc(r.question)}" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">The letter</label><textarea id="vb" style="width:100%;min-height:260px;font-family:ui-monospace,monospace;font-size:12px">${esc(r.body || '')}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="vsave">Save</button><button id="vsend">Save and mark requested</button></div>`);
+    const save = async st => { try { await api(`/api/requests/${r.id}`, {method: 'PATCH', body: {authority: $('#va').value, recipient: $('#vr').value, question: $('#vq').value, body: $('#vb').value, ...(st ? {status: st} : {})}}); toast('Saved'); closeDrawer(); reload(); } catch (e) { toast(e.message, 5000); } };
+    $('#vsave').onclick = () => save(null); $('#vsend').onclick = () => save('requested'); });
+  card.querySelectorAll('.vresp').forEach(b => b.onclick = () => {
+    const r = v.requests.find(x => x.id === +b.dataset.id);
+    openDrawer(`<h2 style="margin-top:0">${esc(kinds[r.kind]?.label || r.kind)} — the response</h2><p class="small mute">${esc(r.authority || '')}</p><label class="small mute">What they said (paste the letter or the email)</label><textarea id="vt" style="width:100%;min-height:140px">${esc(r.response || '')}</textarea><label class="small mute" style="display:block;margin-top:8px">Who answered (name and title; kept in the workspace, not in the memo)</label><input id="vw" value="${esc(r.responded_by || '')}" style="width:100%"><h3 style="margin:14px 0 2px">The answer, structured</h3><p class="small mute">The engine reads these as a confirmed fact with provenance.</p>${verifyFields(r.kind, kinds, r)}<div class="row" style="margin-top:12px"><button id="vrec">Save as received</button><button class="pri" id="vver">Save and verify</button></div>`);
+    const result = () => { const o = {}; document.querySelectorAll('#drawer .vres').forEach(i => { if (i.value !== '') o[i.dataset.k] = i.type === 'number' ? +i.value : i.value; }); return o; };
+    const base = () => ({response: $('#vt').value, responded_by: $('#vw').value, result: result()});
+    $('#vrec').onclick = () => move(r.id, 'received', base());
+    $('#vver').onclick = async () => { try { if (r.status === 'requested') await api(`/api/requests/${r.id}`, {method: 'PATCH', body: {status: 'received', ...base()}}); await api(`/api/requests/${r.id}`, {method: 'PATCH', body: {...base(), ...(r.status === 'verified' ? {} : {status: 'verified'})}}); toast('Verified — the site page and the memo now carry it as a fact'); closeDrawer(); route(); } catch (e) { toast(e.message, 5000); } }; });
+  card.querySelectorAll('.vfile').forEach(inp => inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    if (f.size > 8 * 1024 * 1024) { toast('Files up to 8 MB', 4000); inp.value = ''; return; }
+    const rd = new FileReader();
+    rd.onload = async () => { try { await api(`/api/requests/${inp.dataset.id}/files`, {body: {name: f.name, content_b64: String(rd.result).split(',')[1] || ''}}); toast(`Attached ${f.name}`); reload(); } catch (e) { toast(e.message, 5000); } };
+    rd.readAsDataURL(f); });
 }
 
 /* ------------------------------------------------------------- compare --- */

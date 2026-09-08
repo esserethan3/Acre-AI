@@ -194,16 +194,33 @@ def power_readiness(rec: dict, target: dict) -> dict:
                                   if firm == 1.0 else "a conceptual project is a study, not a commitment; the in-service year moves")
         else:
             c["facts"].append(f"no planned or future ERCOT transmission project within 15 mi (TPIT {rec['parcel.grid_upgrade_asof']})")
-    # what nothing public answers
-    c["confirm"].append("hosting capacity and a spare bay at the nearest substation — the transmission service provider's study")
-    if load >= 75:
-        c["confirm"].append("ERCOT's large-load interconnection process (75 MW and above, the 2026 batch study): the queue position and the in-service year are the TSP's to give")
-    if upgrade_named:
-        c["confirm"].append(f"whether {upgrade_named.split(' — ')[0]} adds a bay or capacity for a new load at that substation — the TSP, by project number")
+    # the utility's own answer, when the workspace holds one (the verification workflow): it outranks every estimate above
+    conf = rec.get("confirmed.power") or {}
+    mw = _num(conf.get("mw")) if isinstance(conf, dict) else None
+    if mw is not None:
+        measured += 1
+        when = f" by {conf.get('in_service')}" if conf.get("in_service") else ""
+        c["facts"].append(f"utility confirmed: {mw:,.0f} MW available at {conf.get('station') or 'the substation named in the response'}{when} "
+                          f"({conf.get('authority') or 'the transmission service provider'}, {conf.get('date') or 'undated'}) — a written response on file")
+        if load <= 0 or mw >= load:
+            s += 40.0
+        else:
+            s += 40.0 * mw / load
+            c["penalties"].append(f"the utility's confirmed {mw:,.0f} MW is under the {load:,.0f} MW asked — the balance is a second request or a later phase")
+        if conf.get("note"):
+            c["facts"].append(f"the response says: {conf['note']}")
+        c["confirm"].append("the interconnection agreement itself and its cost allocation — the confirmation is capacity, not a contract")
     else:
-        c["confirm"].append("grid congestion and planned upgrades on this line — ERCOT's regional transmission plan, checked by name")
+        # what nothing public answers
+        c["confirm"].append("hosting capacity and a spare bay at the nearest substation — the transmission service provider's study")
+        if load >= 75:
+            c["confirm"].append("ERCOT's large-load interconnection process (75 MW and above, the 2026 batch study): the queue position and the in-service year are the TSP's to give")
+        if upgrade_named:
+            c["confirm"].append(f"whether {upgrade_named.split(' — ')[0]} adds a bay or capacity for a new load at that substation — the TSP, by project number")
+        else:
+            c["confirm"].append("grid congestion and planned upgrades on this line — ERCOT's regional transmission plan, checked by name")
     c["score"] = clamp(s + 17.0) if measured else None
-    c["coverage"] = round(measured / 5.0, 2)
+    c["coverage"] = round(measured / (6.0 if mw is not None else 5.0), 2)
     return c
 
 
@@ -329,10 +346,26 @@ def water_readiness(rec: dict, target: dict) -> dict:
     sk, sm = rec.get("parcel.stream_kind"), _num(rec.get("parcel.stream_m"))
     if sk == "perennial" and sm is not None and sm <= 800:
         c["facts"].append(f"a perennial stream {sm:,.0f} m away (NHD) — a floodplain question as much as a supply")
+    # the district's or the provider's own answer, when the workspace holds one (the verification workflow)
+    wconf = rec.get("confirmed.water") or {}
+    afy = _num(wconf.get("afy")) if isinstance(wconf, dict) else None
+    if afy is not None:
+        measured += 1
+        need_afy = float(target.get("water_afy") or 0.0)
+        kind = wconf.get("kind") or "permittable"
+        c["facts"].append(f"{wconf.get('authority') or 'the district'} confirmed: about {afy:,.0f} AF/yr {kind}"
+                          f"{' — ' + str(wconf['note']) if wconf.get('note') else ''} ({wconf.get('date') or 'undated'}) — a written response on file")
+        if need_afy <= 0 or afy >= need_afy:
+            s += 30.0
+        else:
+            s += 30.0 * afy / need_afy
+            c["penalties"].append(f"the confirmed {afy:,.0f} AF/yr is under the {need_afy:,.0f} AF/yr asked")
+        c["confirm"] = [x for x in c["confirm"] if "permit" not in x.lower() and "district" not in x.lower() and "will-serve" not in x.lower()]
+        c["confirm"].append("the operating permit or the service agreement itself — the confirmation is the authority's read, not its board's act")
     c["confirm"].append("a hydrogeologist's yield estimate and a test well before any volume is relied on")
     c["confirm"].append("projected regional shortage and the planned strategies for this county in the 2027 State Water Plan — a check by name")
     c["score"] = clamp(s + 20.0) if measured else None
-    c["coverage"] = round(measured / 5.0, 2)
+    c["coverage"] = round(measured / (6.0 if afy is not None else 5.0), 2)
     return c
 
 

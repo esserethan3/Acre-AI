@@ -1,0 +1,27 @@
+# What the image build must not carry. The Dockerfile copies the checkout and then
+# removes cad_local, contacts and sources — but a removed file is still in the COPY
+# layer, and the build context is sent to the daemon whole. Licensed parcel data,
+# owner contact sheets and the source archives never enter the image; the county
+# files and the index are mounted read-only at run time (deploy/docker-compose.yml).
+cad_local
+contacts
+sources
+.git
+# large public inputs the intake passes read offline; the portal does not
+data/nwi
+data/osm/roads
+data/osm/*.pbf
+data/buildings/parts
+data/buildings/pull.*
+data/census
+data/broadband/*
+!data/broadband/*.meta.json
+# the static map's lead exports (1 GB, derived; the portal serves /vendor and /tx from platform/app only)
+platform/app/leads_*.geojson
+platform/app/*.lock
+# housekeeping
+__pycache__
+*.pyc
+.DS_Store
+.claude
+node_modules

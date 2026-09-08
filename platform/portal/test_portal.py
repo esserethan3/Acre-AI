@@ -573,6 +573,9 @@ def main() -> None:
     _bad = [k for k, v in _writes.items() if f"{k}=/state/{v}" not in _dk]
     check(not _bad and "ACRE_INDEX=/data/cad_local/index" in _dk and "ACRE_TILES=/data/cad_local/tiles" in _dk and all(f"/state/{v}" in _dk.split("mkdir -p", 1)[1].split("\n\n", 1)[0] for v in _writes.values() if v != "portal.sqlite"),
           f"the image keeps every directory the portal writes on the state volume and reads the index and the tiles from the mount ({_bad or 'all set'})")
+    with open(os.path.join(ROOT, ".dockerignore"), encoding="utf-8") as fh:
+        _di = {ln.strip() for ln in fh if ln.strip() and not ln.startswith("#")}
+    check({"cad_local", "contacts", "sources", ".git"} <= _di, f"the build context leaves the licensed county files, the contact sheets, the source archives and the git history out of the image ({sorted(_di & {'cad_local', 'contacts', 'sources', '.git'})})")
     wr = c.post("/api/site/Bell/DEMO-1/requests", json={"kind": "water"}).json()
     c.patch(f"/api/requests/{wr['id']}", json={"status": "requested"})
     c.patch(f"/api/requests/{wr['id']}", json={"status": "received", "response": "About 1,200 AF/yr looks permittable as a historic-use-plus operating permit with 1,500 ft spacing."})

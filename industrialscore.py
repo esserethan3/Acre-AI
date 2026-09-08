@@ -427,7 +427,14 @@ def score_buildable(rec: dict) -> SubScore:
     # land, and a wooded one is cleared before it is graded.
     dev = _num(rec.get("parcel.developed_pct"))
     trees = _num(rec.get("parcel.tree_pct"))
-    if dev is not None and dev >= 50:
+    # buildings_bulk (Overture footprints) reads the same thing at the scale of
+    # a roof rather than a 30 m pixel, so it speaks first and NLCD's developed
+    # share is not counted twice on a tract the footprints already call built.
+    bfp = _num(rec.get("parcel.bldg_footprint_m2"))
+    if bfp is not None and bfp >= 1000.0:
+        s -= 10.0
+        pens.append(f"{bfp * 10.7639:,.0f} sq ft of mapped building footprint in a parcel-sized circle — a built site, not raw land (Overture; the aerial settles it)")
+    elif dev is not None and dev >= 50:
         s -= 10.0
         pens.append(f"{dev:.0f}% developed cover — an occupied or built site, not raw land (NLCD 2021)")
     if trees is not None and trees >= 70:

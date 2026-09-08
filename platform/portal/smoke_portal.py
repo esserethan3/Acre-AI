@@ -202,6 +202,10 @@ def main() -> None:
         check(go("#/knowledge", "!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('Knowledge')", 60), "Knowledge renders")
         check(go("#/data", "document.querySelector('#view').innerText.includes('Monitoring')", 60) and ev("document.querySelector('#view').innerText.includes('has not run') && !!document.querySelector('#wsExport')") is True, "Data says the monitor has not run yet and offers the workspace export")
         check(go("#/settings", "!!document.querySelector('#whList') && !!document.querySelector('#whGo')", 60) and ev("document.querySelector('#view').innerText.includes('API keys') && !!document.querySelector('#ks') && !!document.querySelector('#tfa') && !!document.querySelector('#wreq')") is True, "Settings shows the keys with their scope, the two-factor card with the workspace requirement, and the webhooks card")
+        check(ev("!!document.querySelector('#sess') && document.querySelectorAll('#sess tbody tr').length >= 1 && document.querySelector('#sess').textContent.includes('this device') && document.querySelector('#sess').textContent.includes('Chrome')") is True,
+              "Settings lists where this person is signed in, with this device marked and named")
+        check(go("#/team", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("[...document.querySelectorAll('#view th')].some(t => t.textContent.trim() === 'Signed in') && [...document.querySelectorAll('#view tbody tr td')].some(t => /\\d+ devices?/.test(t.textContent))") is True,
+              "Team counts each person's devices")
         errs = ev("__errs")
         check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")
     finally:

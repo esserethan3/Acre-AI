@@ -119,6 +119,9 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     if "totp_secret" not in {r[1] for r in con.execute("pragma table_info(users)")}:    # the second factor: its secret, whether it is on, the last counter accepted
         con.execute("alter table users add column totp_secret text"); con.execute("alter table users add column totp_enabled integer default 0")
         con.execute("alter table users add column totp_last integer"); con.commit()
+    if "last_seen" not in {r[1] for r in con.execute("pragma table_info(sessions)")}:  # where a person is signed in: the device, the address, the last request
+        con.execute("alter table sessions add column last_seen real"); con.execute("alter table sessions add column agent text")
+        con.execute("alter table sessions add column ip text"); con.commit()
     plain = [r[0] for r in con.execute("select token from sessions") if not re.fullmatch(r"[0-9a-f]{64}", r[0] or "")]
     if plain:                                                            # sessions written before the store kept hashes: keep them, hashed
         con.executemany("update sessions set token=? where token=?", [(session_key(t), t) for t in plain]); con.commit()
@@ -169,10 +172,15 @@ def check_password(con, email: str, password: str) -> dict | None:
     return dict(u)
 
 
-def open_session(con, user_id: int) -> str:
-    """A signed-in session: the cookie's value, stored as its hash."""
-    token = secrets.token_urlsafe(32)
-    con.execute("insert into sessions (token, user_id, created, expires) values (?,?,?,?)", (session_key(token), user_id, time.time(), time.time() + 14 * 86400))
+SEEN_EVERY = 300.0   # seconds between two writes of a session's last_seen — a read a request, a write every five minutes
+
+
+def open_session(con, user_id: int, agent: str | None = None, ip: str | None = None) -> str:
+    """A signed-in session: the cookie's value, stored as its hash, with the device and the address it was opened from."""
+    token = secrets.token_urlsafe(32); t = time.time()
+    con.execute("delete from sessions where expires < ?", (t,))         # a sign-in sweeps the expired rows out, so the table holds live sessions alone
+    con.execute("insert into sessions (token, user_id, created, expires, last_seen, agent, ip) values (?,?,?,?,?,?,?)",
+                (session_key(token), user_id, t, t + 14 * 86400, t, (agent or "")[:80] or None, (ip or "")[:64] or None))
     con.execute("update users set last_login=? where id=?", (time.time(), user_id))
     con.commit()
     return token
@@ -189,10 +197,12 @@ def authenticate(con, email: str, password: str) -> dict | None:
 def user_for_token(con, token: str | None) -> dict | None:
     if not token:
         return None
-    row = con.execute("select u.*, s.expires from sessions s join users u on u.id = s.user_id where s.token=?", (session_key(token),)).fetchone()
+    row = con.execute("select u.*, s.expires, s.last_seen, s.rowid as session_id from sessions s join users u on u.id = s.user_id where s.token=?", (session_key(token),)).fetchone()
     if not row or row["expires"] < time.time():
         return None
     d = dict(row); d.pop("pw_hash", None); d.pop("salt", None); d.pop("totp_secret", None)   # the second factor's secret never leaves the store
+    if (d.pop("last_seen", None) or 0) < time.time() - SEEN_EVERY:
+        con.execute("update sessions set last_seen=? where rowid=?", (time.time(), d["session_id"])); con.commit()
     return d
 
 

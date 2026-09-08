@@ -20,14 +20,15 @@ DAYS_MAX = 90
 LIST = 12                       # rows kept per section
 
 STAGE_LABEL = {"identified": "Identified", "viewed": "Viewed", "contacted": "Contacted", "interested": "Interested", "loi": "LOI", "diligence": "Diligence", "rejected": "Rejected", "closed": "Closed"}
-ALERT_LABEL = {"new_tier1": "entered Tier 1", "left_tier1": "left Tier 1", "site_changed": "score moved", "deadline": "deadline", "diligence": "document finding"}
+ALERT_LABEL = {"new_tier1": "entered Tier 1", "left_tier1": "left Tier 1", "site_changed": "score moved", "deadline": "deadline", "diligence": "document finding",
+               "assigned": "assigned", "mention": "mentioned"}
 
 
 def _day(t: float | None) -> str:
     return time.strftime("%Y-%m-%d", time.gmtime(t)) if t else ""
 
 
-def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: list[int] | None = None, now: float | None = None) -> dict:
+def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: list[int] | None = None, now: float | None = None, user_id: int | None = None) -> dict:
     """The window's changes. project_ids limits the sites, moves, offers, documents, answers, tasks and alerts to those
     projects (a consultant's view); None is the whole workspace."""
     now = now or time.time(); since = now - days * 86400
@@ -38,11 +39,13 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
     sargs: tuple = tuple(ids) if scoped else ()
 
     # alerts, by kind, newest first
+    # an alert addressed to one person (an assignment, a mention) is in that person's digest alone; the workspace's are in everyone's
+    mine = "and (a.user_id is null or a.user_id=?)"
     if scoped:
         arows = q(f"select a.kind, a.text, a.at, a.data_json from alerts a left join saved_searches ss on ss.id=a.saved_search_id left join sites t on t.id=a.site_id "
-                  f"where a.workspace_id=? and a.at>=? and (ss.project_id in ({ph}) or t.project_id in ({ph})) order by a.at desc", (ws_id, since, *ids, *ids))
+                  f"where a.workspace_id=? and a.at>=? {mine} and (ss.project_id in ({ph}) or t.project_id in ({ph})) order by a.at desc", (ws_id, since, user_id or -1, *ids, *ids))
     else:
-        arows = q("select kind, text, at, data_json from alerts where workspace_id=? and at>=? order by at desc", (ws_id, since))
+        arows = q(f"select a.kind, a.text, a.at, a.data_json from alerts a where a.workspace_id=? and a.at>=? {mine} order by a.at desc", (ws_id, since, user_id or -1))
     by_kind: dict = {}
     for a in arows:
         by_kind[a["kind"]] = by_kind.get(a["kind"], 0) + 1

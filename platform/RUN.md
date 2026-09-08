@@ -236,11 +236,13 @@ override with `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD` env vars.
 
 The private web app a customer signs into, on the statewide index and the
 readiness engine. One process serves the single-page front end, the JSON API
-it calls, the report share links and the bearer-key API:
+it calls, the report share links and the bearer-key API (search, a site's payload,
+readiness on a record the caller holds, the projects, a list into a pipeline, the
+pipeline and comparison memos and the re-score — 300 requests in five minutes per key):
 
 ```bash
 pip install -r requirements-optional.txt        # duckdb, pyarrow, fastapi, uvicorn (osmium is optional)
-python3 platform/bulk/build_index.py --all       # cad_local/index: 12.1M parcels, 222 fields, ~1.8 GB (35 min on two cores)
+python3 platform/bulk/build_index.py --all       # cad_local/index: 12.1M parcels, 248 fields, ~2.0 GB (35 min on two cores)
 python3 platform/bulk/build_index.py --stale     # after any pass: only the counties whose file is newer than its index entry (post_chain runs it)
 python3 platform/bulk/build_tiles.py --tippecanoe ~/tippecanoe/tippecanoe   # every 1+ acre parcel from the index → cad_local/tiles/parcels.pmtiles; the portal serves it at /tiles by byte range (pmtiles.js, BSD-3, vendored beside maplibre-gl.js)
 python3 platform/portal/app.py --port 8300       # first run prints the demo workspace's sign-in

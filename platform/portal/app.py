@@ -57,6 +57,7 @@ from personas import fits, fit_line                                       # noqa
 import industrialscore as isc                                             # noqa: E402
 from pricecard import price_card, load_market, market_path                # noqa: E402
 import values                                                             # noqa: E402
+import incentives                                                         # noqa: E402
 import market_import as mkimp                                             # noqa: E402
 from site_memo import gates_for                                           # noqa: E402
 from export_industrial_leads import screen_bands                          # noqa: E402
@@ -357,6 +358,10 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     except Exception as e:                                                  # noqa: BLE001 — a budget that cannot be priced says so, never breaks the page
         out["budget"], out["residual"] = {"lines": [], "why_none": f"not priced: {e}"}, {"why_none": "no budget"}
     out["values"] = values.ledger(rec, mk, pc, out.get("residual")); out["value_facts"] = values.facts(out["values"])
+    try:
+        out["incentives"] = incentives.build(rec, target, out.get("budget"), out.get("residual")); out["incentive_facts"] = incentives.facts(out["incentives"])
+    except Exception as e:                                          # a programmes file that will not load must not take the page down
+        out["incentives"] = None; out["incentive_facts"] = [f"incentives not read: {e}"]
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
@@ -1434,6 +1439,43 @@ async def market_import_csv(request: Request):
                   (u["workspace_id"], sid, county, apn, "comp", c["price_per_acre"] * ac if ac else c["price_per_acre"], c["price_per_acre"], c.get("date"), ac, c.get("distance_mi"), source, licence, u["id"], now())); n += 1
     db.log(_dbcon, u["workspace_id"], u["id"], f"imported a market feed for {county}: {n} {kind} facts on {len(new)} parcels from {source} ({licence}); {len(rejected)} rows rejected")
     return {"county": county, "kind": kind, "parcels": len(new), "facts": n, "rejected": rejected[:20]}
+
+
+@app.get("/api/site/{county}/{apn}/incentives.json")
+def site_incentives(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None):
+    """The Developer Incentives Engine for this parcel and this program: the
+    programmes in reach with what each needs and is worth at typical terms,
+    the discretionary ones with who to ask, and the net effective development
+    cost after the valued ones."""
+    u = current(request)
+    out = site_payload(county, apn, target_from(u["workspace"], {"use": use, "load_mw": load_mw}), u["workspace_id"])
+    return {"incentives": out.get("incentives"), "facts": out.get("incentive_facts"), "lines": incentives.lines(out.get("incentives")), "statuses": incentives.STATUS_LABEL}
+
+
+@app.get("/api/incentives/compare")
+def incentives_compare(request: Request, sites: str, use: str | None = None, load_mw: float | None = None):
+    """Up to eight sites as County:APN, comma-separated, compared on what they
+    cost after the incentives each jurisdiction usually grants."""
+    u = current(request)
+    keys = [k for k in str(sites or "").split(",") if ":" in k][:8]
+    if not keys:
+        raise HTTPException(400, "sites is a comma-separated list of County:APN")
+    target = target_from(u["workspace"], {"use": use, "load_mw": load_mw})
+    blocks, rows = [], []
+    for k in keys:
+        co, apn = k.split(":", 1)
+        try:
+            sp = site_payload(co, apn, target, u["workspace_id"])
+        except HTTPException:
+            rows.append({"county": co, "apn": apn, "why": "no such parcel"}); continue
+        b = sp.get("incentives")
+        if b:
+            blocks.append(b); rows.append({"apn": apn, **incentives.compare([b])[0], "readiness": sp.get("readiness"), "verdict": sp.get("verdict")})
+        else:
+            rows.append({"county": co, "apn": apn, "why": "no incentives read"})
+    best = min((r for r in rows if r.get("net_per_mw") or r.get("net_effective")), key=lambda r: (r.get("net_per_mw") or r.get("net_effective") or [0])[0], default=None)
+    return {"use": target.get("use"), "load_mw": target.get("load_mw"), "rows": rows, "best": (best or {}).get("apn"),
+            "note": "each site's figures are estimates at typical terms on its own jurisdiction's rates and programmes; the authorities decide, and the site with the lowest net is the one to ask first, not the one to buy"}
 
 
 @app.get("/api/site/{county}/{apn}/text")

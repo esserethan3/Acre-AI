@@ -4990,6 +4990,61 @@ check(_vl.ledger({}, None, {"tier": None, "why_none": "no acreage on record"}, N
       "nothing on file, nothing in the ledger; verification is a licence or a recorded instrument")
 check(_vl._residual_mid({"residual": {"low": 1.0, "mid": 2.0, "high": 3.0}}) == (2.0, 1.0, 3.0) and _vl._residual_mid({"residual": [1, 2, 3]}) == (2.0, 1.0, 3.0) and _vl._residual_mid({"why_none": "no budget"}) == (None, None, None), "the residual's central figure is read from either shape, and a missing residual is none")
 
+print("incentives engine")
+_iroot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if _iroot not in sys.path:
+    sys.path.insert(0, _iroot)
+import readiness as _rdi, costs as _ci, incentives as _inc
+_irec = dict(_rdi.DEMO, **{"parcel.county": "Bell", "parcel.school_district": "Temple ISD", "parcel.county_pop_2024": 400000, "parcel.land_value": 4_000_000.0})
+_irates = {"county": 0.3317, "isd": 1.1372, "city": None, "year": 2025}
+_it = dict(_rdi.TARGETS["data_center"], use="data_center", load_mw=150.0); _ib = _ci.budget(_irec, _it); _ir = _ci.residual(_irec, _it, _ib)
+_I = _inc.build(_irec, _it, _ib, _ir, rates=_irates)
+_ik = {p["key"]: p for p in _I["programs"]}
+_f10 = _inc.pv_factor(0.08, 10)
+check(abs(_f10 - 6.7101) < 0.001 and _inc.pv_factor(0.0, 5) == 5.0, "the present value of a ten-year stream at 8% is 6.71 years' worth; at no discount it is the years")
+check(_I["improvements"] == [1_200_000_000, 1_800_000_000] and "a MW" in _I["improvements_basis"] and _I["jobs"] == [45, 75] and _I["investment"][0] == _I["budget_total"][0] + 1_200_000_000,
+      f"a data center's improvements come from the rule per MW, its jobs from the load, and the investment adds the site basis ({_I['improvements']}, {_I['jobs']})")
+check(_ik["dc_sales_tax"]["status"] == "likely" and _ik["dc_sales_tax"]["value"] == [round(1.2e9 * 0.5 * 0.0625), round(1.8e9 * 0.65 * 0.0625)] and _ik["ch312_county"]["status"] == "likely"
+      and _ik["ch312_county"]["value"] == [round(1.2e9 * 0.3317 / 100 * 0.5 * _f10), round(1.8e9 * 0.3317 / 100 * 1.0 * _f10)] and "Bell County's 0.3317 per $100" in _ik["ch312_county"]["valued_how"],
+      f"the sales-tax exemption is the state rate on the equipment share; the county abatement is the county's rate on the improvements at 50–100% for ten years, discounted ({_ik['dc_sales_tax']['value']}, {_ik['ch312_county']['value']})")
+check(_ik["jeti"]["status"] == "uncertain" and _ik["jeti"]["value"] is None and "not one of the Act's named categories" in _ik["jeti"]["why"] and _ik["ch312_city"]["status"] == "not_eligible" and "Temple's ETJ" in _ik["ch312_city"]["why"]
+      and _ik["type_ab_edc"]["status"] == "not_eligible" and _ik["texas_capital_fund"]["status"] == "not_eligible" and _ik["opportunity_zone"]["status"] == "not_eligible" and _ik["ch313"]["status"] == "expired",
+      "JETI is uncertain for a data center and not valued; a city's programmes stop at its limits; a big county is not rural; no zone stamped, no zone; Chapter 313 is expired")
+check(_ik["ez_refund"]["value"] == [45 * 7500, 75 * 7500] and "triple jumbo" in _ik["ez_refund"]["valued_how"] and _ik["skills_fund"]["value"] == [45_000, 150_000] and _ik["tef"]["status"] == "discretionary" and _ik["tef"]["value"] == [45 * 2000, 75 * 8000] and "tef" not in _I["valued"] and "tef" in _I["discretionary_valued"],
+      "the Enterprise Zone refund reads the investment tier and the jobs; the training grant the jobs; the Enterprise Fund is valued but left out of the total as discretionary")
+check(_I["pv"] == [round(sum(_ik[k]["value"][0] for k in ("dc_sales_tax", "ch312_county", "ez_refund", "skills_fund"))), round(sum(_ik[k]["value"][1] for k in ("dc_sales_tax", "ch312_county", "ez_refund", "skills_fund")))]
+      and _I["net_effective"] == [_I["investment"][0] - _I["pv"][1], _I["investment"][1] - _I["pv"][0]] and _I["net_per_mw"][0] == round(_I["net_effective"][0] / 150) and 0.02 < _I["share_of_investment"][0] < _I["share_of_investment"][1] < 0.12,
+      f"the total is the likely programmes' present value; the net is the whole investment less it, the low net pairing the high incentives ({_I['pv']}, {_I['share_of_investment']})")
+_if = _inc.facts(_I)
+check(_if[0].startswith("incentives in reach (Bell County, Temple's ETJ, Temple ISD): Data center sales and use tax exemption $37.5M–$73.1M") and _if[1].startswith("net effective development cost") and "site basis" in _if[1] and any(f.startswith("uncertain: JETI") for f in _if) and any(f.startswith("to ask for:") and "Chapter 380" in f for f in _if),
+      f"the facts: the programmes in reach with their values, the net against the investment, the uncertain, the ones to ask for ({_if[0][:90]})")
+_it2 = dict(_rdi.TARGETS["industrial"], use="industrial"); _ib2 = _ci.budget(_irec, _it2); _ir2 = _ci.residual(_irec, _it2, _ib2)
+_I2 = _inc.build(_irec, _it2, _ib2, _ir2, rates=_irates); _ik2 = {p["key"]: p for p in _I2["programs"]}
+_v = _ir2["vertical"]
+check(_I2["improvements"] == [round(_v[0]), round(_v[1])] and _I2["improvements_basis"] == "the residual's vertical cost" and _ik2["jeti"]["status"] == "likely"
+      and _ik2["jeti"]["value"] == [round(_v[0] * 1.1372 / 100 * 0.75 * 0.5 * _f10), round(_v[1] * 1.1372 / 100 * 0.75 * 0.5 * _f10)] and _ik2["ez_refund"]["value"] == [2_500_000, 2_500_000] and _ik2["skills_fund"]["value"] == [1_000_000, 1_000_000] and _ik2["dc_sales_tax"]["status"] == "not_eligible" and _ik2["freeport"]["status"] == "discretionary",
+      f"an industrial program's improvements are the residual's build; JETI values the district's M&O tax on half the value for ten years; the refund caps at 500 jobs and the training grant at $1M ({_ik2['jeti']['value']})")
+_it3 = dict(_rdi.TARGETS["residential"], use="residential"); _ib3 = _ci.budget(_irec, _it3); _ir3 = _ci.residual(_irec, _it3, _ib3)
+_I3 = _inc.build(_irec, _it3, _ib3, _ir3, rates=_irates)
+check(_I3["pv"] == [0, 0] and _I3["valued"] == [] and _inc.facts(_I3)[0].startswith("no incentive the platform can value in reach") and all(p["status"] in ("not_eligible", "expired", "discretionary") for p in _I3["programs"]),
+      "a residential program reaches none of the valued programmes and the facts say so")
+_irec2 = dict(_irec, **{"parcel.in_city": "Temple", "parcel.opportunity_zone": "urban", "parcel.county_pop_2024": 60000})
+_I4 = _inc.build(_irec2, _it2, _ib2, _ir2, rates=dict(_irates, city=0.6999)); _ik4 = {p["key"]: p for p in _I4["programs"]}
+check(_ik4["ch312_city"]["status"] == "likely" and _ik4["ch312_city"]["value"][1] == round(_v[1] * 0.6999 / 100 * 1.0 * _f10) and _ik4["jeti"]["value"][0] == round(_v[0] * 1.1372 / 100 * 0.75 * 0.75 * _f10) and "halved in the opportunity zone" in _ik4["jeti"]["terms"]
+      and _ik4["opportunity_zone"]["status"] == "eligible" and _ik4["opportunity_zone"]["value"] is None and _ik4["texas_capital_fund"]["status"] == "likely" and _ik4["texas_capital_fund"]["value"] == [250000.0, 1500000.0] and _ik4["type_ab_edc"]["status"] == "discretionary" and _I4["jurisdiction"]["tier"]["investment"] == 20_000_000,
+      "inside a city in an opportunity zone in a small county: the city abates too, JETI limits three quarters at halved thresholds, the zone is eligible and unvalued, the rural infrastructure grant and the EDC open up, the tier is the lowest")
+_I5 = _inc.build({"parcel.county": "Nowhere", "parcel.gross_acres": 100.0}, _it2, _ib2, _ir2, rates={})
+_ik5 = {p["key"]: p for p in _I5["programs"]}
+check(_ik5["ch312_county"]["status"] == "likely" and _ik5["ch312_county"]["value"] is None and "not matched" in _ik5["ch312_county"]["why"] and _ik5["jeti"]["value"] is None and "ch312_county" not in _I5["valued"],
+      "a county or district whose rate is not matched leaves its programme likely and unvalued, never guessed")
+check(_inc.jobs_for("data_center", {"jobs": 100}, None, _inc.programs()) == ([100.0, 100.0], "the ask's own figure") and _inc.jobs_for("data_center", {"load_mw": 10}, None, _inc.programs())[0] == [20.0, 20.0], "the ask's own jobs win; a small campus keeps the floor")
+_cmp = _inc.compare([_I, _I4])
+check(len(_cmp) == 2 and _cmp[0]["county"] == "Bell" and _cmp[0]["net_per_mw"] == _I["net_per_mw"] and "Data center sales and use tax exemption" in _cmp[0]["in_reach"] and _cmp[1]["city"] == "Temple" and _cmp[1]["opportunity_zone"] == "urban" and "Texas Enterprise Fund (deal-closing grant)" in _cmp[1]["ask"],
+      "the comparison rows carry the jurisdiction, the programmes in reach and to ask for, and the net")
+_iln = _inc.lines(_I)
+check(len(_iln) == len([p for p in _I["programs"] if p["status"] not in ("not_eligible", "expired")]) and _iln[0].startswith("Data center sales and use tax exemption — Likely eligible:") and "Ask: the Comptroller" in _iln[0], "the memo's lines name each programme in reach with its basis and whom to ask")
+check(_inc.facts(None) == [] and _inc.lines(None) == [] and all(p.get("checked") for p in _inc.programs()["programs"]) and all(p.get("authority") for p in _inc.programs()["programs"]), "no block, no lines; every programme in the file carries its authority and the day it was checked")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

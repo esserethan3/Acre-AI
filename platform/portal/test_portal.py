@@ -240,6 +240,7 @@ def main() -> None:
     check("No aerial cached for this parcel yet" in A.memo_mod.html(_site_flood, {"name": "Test", "id": 1}), "a memo written before the first look says the aerial is not cached")
     _ajs = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
     check('id="changeCard"' in _ajs and "changes.json" in _ajs and "loadChanges(s)" in _ajs and "chFrom" in _ajs, "the site page loads the year-to-year comparison under the aerial with a year picker")
+    check('id="incCard"' in _ajs and "incentivesHtml(s)" in _ajs and "Net effective cost" in _ajs and "Incentives (PV)" in _ajs, "the site page carries the incentives card and the comparison its four rows")
     check("aerial.json" in _ajs and 'id="aerialCard"' in _ajs and "img.alt = a.alt" in _ajs and "outline.json?fetch=0" in _ajs and "outlineFacts" in _ajs,
           "the site page asks for the aerial's meta, sets the image's alt text from it, and lists the cached outline's facts under the figure")
     _msrc = open(A.memo_mod.__file__, encoding="utf-8").read()
@@ -419,6 +420,19 @@ def main() -> None:
     rep5 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html5 = c.get(rep5["url"]).text
     check("<h3>Value ledger</h3>" in html5 and "Comparable closed sales (3)" in html5 and "licensed:title-2026" in html5 and "LandWatch listing" in html5 and "sits under the central residual" in html5, "the memo's section 13 carries the ledger with every figure's source")
     check(c.delete(f"/api/market/{_ma['id']}").json()["ok"] and c.get("/api/site/Bell/DEMO-1").json()["price"]["tier"] == "CLOSED_SALES" and c.delete("/api/market/999999").status_code == 404, "a fact removed leaves the card on the evidence that remains")
+    # the incentives engine on the payload, its route, the comparison and the memo
+    _ij = c.get("/api/site/Bell/DEMO-1/incentives.json").json(); _ib = _ij["incentives"]
+    check(_ib and _ib["jurisdiction"]["county"] == "Bell" and _ib["jurisdiction"]["rates"]["county"] == 0.3317 and any(p["key"] == "ch312_county" and p["status"] == "likely" for p in _ib["programs"]) and any(p["key"] == "skills_fund" and p["status"] == "likely" and p["value"][1] > 0 for p in _ib["programs"])
+          and _ib["pv"][1] > 0 and _ib["net_effective"] and _ib["net_effective"][0] < _ib["investment"][0] and _ij["facts"][0].startswith("incentives in reach (Bell County") and _ij["lines"] and _ij["statuses"]["discretionary"] == "Ask" and _ib["version"],
+          f"incentives.json reads the parcel's jurisdiction and rates, values the county abatement and the training grant, and nets them off the investment ({_ib['pv']}, {_ib['net_effective']})")
+    _sI = c.get("/api/site/Bell/DEMO-1").json()
+    check(_sI["incentives"]["pv"] == _ib["pv"] and _sI["incentive_facts"] == _ij["facts"] and c.get("/api/site/Bell/DEMO-1/incentives.json?use=industrial").json()["incentives"]["use"] == "industrial", "the site payload carries the block and the route takes the program")
+    _ic = c.get("/api/incentives/compare?sites=Bell:DEMO-1,Bell:FLOOD-1,Nope:X").json()
+    check(len(_ic["rows"]) == 3 and _ic["rows"][0]["apn"] == "DEMO-1" and _ic["rows"][0]["net_effective"] and _ic["rows"][1]["apn"] == "FLOOD-1" and _ic["rows"][2].get("why") == "no such parcel" and _ic["best"] in ("DEMO-1", "FLOOD-1") and "estimates at typical terms" in _ic["note"],
+          f"the comparison runs each site's engine and names the one to ask first ({_ic['best']})")
+    check(c.get("/api/incentives/compare?sites=").status_code == 400 and TestClient(A.app).get("/api/incentives/compare?sites=Bell:DEMO-1").status_code == 401 and TestClient(A.app).get("/api/site/Bell/DEMO-1/incentives.json").status_code == 401, "no sites is a 400; signed out nobody compares")
+    rep6 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html6 = c.get(rep6["url"]).text
+    check("<h3>Incentives</h3>" in html6 and "County tax abatement (Chapter 312)" in html6 and "Likely eligible" in html6 and "net effective development cost" in html6, "the memo's section 14 carries the programmes with their status, terms, value and whom to ask")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
     md = c.get(rep["url"] + ".md").text

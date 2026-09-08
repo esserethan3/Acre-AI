@@ -1,0 +1,202 @@
+# Developer incentive programs the Incentives Engine (platform/etl/incentives.py)
+# reads — Texas and federal, 2026. Every entry names the statute it rests on,
+# who decides, what a project must bring, and how the platform values it when it
+# can. A value here is an estimate at typical terms; the authority's own policy,
+# resolution, agreement or determination governs, and every answer says so.
+# "checked" is the day the entry was last read against the statute or the
+# programme's page; "status" is the platform's confidence in its reading:
+#   encoded    the terms are in the statute or the programme's published rules
+#   typical    the statute sets a ceiling and the value is a typical local policy
+#   discretionary  the authority decides case by case; no value is put on it
+#   expired    the programme no longer takes applications
+version: "2026-09-08"
+discount_rate: 0.08                 # the rate the platform discounts a stream of abated taxes at
+isd_mo_share: 0.75                  # the share of a school district's rate that is maintenance and operations (the rest is debt service, which a limitation does not touch)
+equipment_share:                    # the share of the vertical cost that is taxable equipment a sales-tax exemption reaches
+  data_center: [0.50, 0.65]
+  industrial: [0.15, 0.30]
+  residential: [0.0, 0.0]
+  land: [0.0, 0.0]
+improvements_by_use:                # the taxable improvements an abatement runs on, where the residual prices the land and not the build
+  data_center: {per_mw: [8000000, 12000000]}     # a hyperscale campus's shell, mechanical and electrical, per MW of critical load (the IT equipment is personal property, abated separately or not at all)
+  industrial: {from: residual}                   # the residual's vertical cost — the building at 30% coverage
+  residential: {from: residual}
+  land: {fixed: [0, 0]}
+jobs_by_use:                        # jobs a program brings, where the ask does not say — per MW for a campus, per 1,000 sq ft for a building
+  data_center: {per_mw: [0.3, 0.5], floor: 20}
+  industrial: {per_ksf: [0.6, 1.2], floor: 25}
+  residential: {fixed: [0, 0]}
+  land: {fixed: [0, 0]}
+county_pop_tiers:                   # Government Code § 403.612 (JETI) investment and jobs minimums by county population
+  - {min_pop: 750000, investment: 200000000, jobs: 75}
+  - {min_pop: 250000, investment: 100000000, jobs: 50}
+  - {min_pop: 100000, investment: 50000000, jobs: 35}
+  - {min_pop: 0, investment: 20000000, jobs: 10}
+programs:
+  - key: ch312_county
+    name: County tax abatement (Chapter 312)
+    level: local
+    authority: "Tax Code ch. 312 (§ 312.204, § 312.402): a county may abate up to 100% of the increase in value of real property improvements for up to ten years, inside a reinvestment zone it designates, under guidelines it adopts"
+    decides: the county commissioners court, by agreement
+    kind: abatement
+    uses: [data_center, industrial]
+    terms: {share: [0.5, 1.0], years: 10}
+    status: typical
+    requirements: ["a reinvestment zone and the county's adopted guidelines (Tax Code § 312.002)", "improvements, not land — the abatement runs on the value the project adds", "a written agreement before construction begins"]
+    ask: "the county judge's office or the county's economic development corporation for its abatement guidelines and a term sheet"
+    checked: "2026-09-08"
+  - key: ch312_city
+    name: City tax abatement (Chapter 312)
+    level: local
+    authority: "Tax Code ch. 312 (§ 312.204): a city may abate up to 100% of the increase in value of real property improvements for up to ten years inside a reinvestment zone"
+    decides: the city council, by agreement
+    kind: abatement
+    uses: [data_center, industrial]
+    terms: {share: [0.5, 1.0], years: 10}
+    status: typical
+    requirements: ["the tract inside the city limits (a city may not abate in its ETJ)", "a reinvestment zone and the city's adopted guidelines", "a written agreement before construction begins"]
+    ask: "the city's economic development office for its guidelines and a term sheet"
+    checked: "2026-09-08"
+    needs: in_city
+  - key: jeti
+    name: JETI school-tax value limitation (HB 5, 2023)
+    level: state
+    authority: "Government Code ch. 403, subch. T (§ 403.601 ff.): a 50% limitation on the taxable value of a project's eligible property for school district maintenance-and-operations taxes for ten years — 75% for a project in an opportunity zone — for manufacturing, the provision of utility services, the development of natural resources, research and development of high-technology equipment, and critical infrastructure; renewable generation and battery storage excluded; the investment and jobs minimums by county population (§ 403.612)"
+    decides: the Comptroller, on the school district's consent and the Governor's approval
+    kind: value_limitation
+    uses: [industrial]
+    uncertain_uses: [data_center]
+    terms: {share: [0.5, 0.5], oz_share: [0.75, 0.75], years: 10}
+    status: encoded
+    requirements: ["an eligible project category — a data center is not a named category; the Comptroller's determination governs", "the minimum investment and jobs for the county's population tier (halved in an opportunity zone)", "wages at 110% of the county's average manufacturing wage", "an application before construction starts; the school district's consent"]
+    ask: "the Comptroller's Economic Development division (JETI) and the school district's superintendent"
+    checked: "2026-09-08"
+  - key: dc_sales_tax
+    name: Data center sales and use tax exemption
+    level: state
+    authority: "Tax Code § 151.359: a qualifying data center — at least 100,000 sq ft, $200M of capital investment over five years, 20 qualifying jobs at 120% of the county average wage — is exempt from state sales and use tax on its servers, electrical and cooling equipment and software for ten years (fifteen at $250M or more); § 151.3595 extends a large data center project ($500M, 40 jobs) to twenty years; local sales taxes are not exempted"
+    decides: the Comptroller, by certification
+    kind: sales_tax_exemption
+    uses: [data_center]
+    terms: {rate: 0.0625, years: 10}
+    status: encoded
+    requirements: ["100,000 sq ft of data-center space, $200M invested within five years, 20 qualifying jobs (§ 151.359(d))", "the operator's, owner's and occupant's certification with the Comptroller before purchases"]
+    ask: "the Comptroller's certification (Form AP-233) — before the first equipment order"
+    checked: "2026-09-08"
+  - key: ez_refund
+    name: Texas Enterprise Zone Program (state sales-tax refund)
+    level: state
+    authority: "Government Code ch. 2303 (§ 2303.407): a designated enterprise project earns a refund of state sales and use tax on qualified purchases of $2,500 per job (up to 500 jobs) at $5M–$150M of investment, $5,000 per job as a double jumbo project at $150M–$250M, $7,500 per job as a triple jumbo project at $250M or more; the local government nominates, the Governor's office designates"
+    decides: the Governor's Economic Development and Tourism office, on the city's or county's nomination
+    kind: refund
+    uses: [data_center, industrial]
+    terms: {per_job: [2500, 2500], double: 5000, triple: 7500, max_jobs: 500, min_investment: 5000000}
+    status: encoded
+    requirements: ["a nomination by the city or the county (an ordinance and a local incentive)", "at least 25% of the new jobs to residents of an enterprise zone, economically disadvantaged persons or veterans", "$5M of capital investment"]
+    ask: "the city or county economic development office to nominate, then the Governor's office"
+    checked: "2026-09-08"
+  - key: tef
+    name: Texas Enterprise Fund (deal-closing grant)
+    level: state
+    authority: "Government Code § 481.078: a discretionary cash grant where a single Texas site competes with a site in another state, with 75 new jobs (25 in a county under 50,000) at above the county average wage and a local incentive on the table"
+    decides: the Governor, the Lieutenant Governor and the Speaker
+    kind: grant
+    uses: [data_center, industrial]
+    terms: {per_job: [2000, 8000], min_jobs: 75, min_jobs_rural: 25}
+    status: discretionary
+    requirements: ["a competing out-of-state site", "75 new full-time jobs (25 in a county under 50,000) at above the county average wage", "a local incentive from the city or county"]
+    ask: "the Governor's Economic Development and Tourism office, through the local EDC"
+    checked: "2026-09-08"
+  - key: skills_fund
+    name: Skills Development Fund (training grant)
+    level: state
+    authority: "Labor Code ch. 303: the Texas Workforce Commission funds customised training through a public community or technical college for a business creating or upgrading jobs — historically up to about $2,000 a trainee"
+    decides: the Texas Workforce Commission, with the college
+    kind: grant
+    uses: [data_center, industrial]
+    terms: {per_job: [1000, 2000], max: 1000000}
+    status: typical
+    requirements: ["a training plan with a community or technical college", "jobs created or upgraded in Texas"]
+    ask: "the nearest community college's workforce office"
+    checked: "2026-09-08"
+  - key: ch380_381
+    name: City (Chapter 380) or county (Chapter 381) economic development agreement
+    level: local
+    authority: "Local Government Code § 380.001 (a city) and § 381.004 (a county): grants, loans, sales-tax rebates, fee waivers and public infrastructure participation under an economic development agreement"
+    decides: the city council or the commissioners court, case by case
+    kind: agreement
+    uses: [data_center, industrial, residential]
+    status: discretionary
+    requirements: ["a written agreement with performance terms (jobs, investment, a clawback)"]
+    ask: "the city manager's or the county judge's office; a Chapter 380 agreement usually pairs with a Chapter 312 abatement"
+    checked: "2026-09-08"
+  - key: type_ab_edc
+    name: Type A / Type B economic development corporation (sales-tax funded)
+    level: local
+    authority: "Local Government Code chs. 501–505: a city that has adopted a Type A or Type B economic development sales tax funds land, buildings, infrastructure and improvements for a qualifying project through its corporation"
+    decides: the city's economic development corporation board and the city council
+    kind: infrastructure
+    uses: [data_center, industrial]
+    status: discretionary
+    requirements: ["the city has adopted the Type A or Type B sales tax (the Comptroller's list says which)", "a project the corporation's statute allows — manufacturing, distribution, research, and for Type B a broader list"]
+    ask: "the city's EDC — whether it holds the Type A or B tax and what infrastructure it has funded before"
+    checked: "2026-09-08"
+    needs: in_city
+  - key: texas_capital_fund
+    name: Texas Capital Fund infrastructure grant (rural)
+    level: state
+    authority: "Texas Department of Agriculture, Texas Capital Fund (federal CDBG): a grant to a non-entitlement city or county — generally a city under 50,000 outside a metropolitan entitlement — for public infrastructure that lets a business create or retain jobs, historically up to about $1.5M with a job requirement"
+    decides: the Texas Department of Agriculture, on the city's or county's application
+    kind: grant
+    uses: [data_center, industrial]
+    terms: {value: [250000, 1500000]}
+    status: typical
+    requirements: ["a non-entitlement city or county applies for the business", "public infrastructure — water, sewer, roads, drainage — that serves the project", "jobs, with a share for low-to-moderate-income persons"]
+    ask: "the city or county and the regional council of governments' CDBG contact"
+    checked: "2026-09-08"
+    needs: rural
+  - key: freeport
+    name: Freeport exemption (goods in transit)
+    level: local
+    authority: "Tax Code § 11.251: inventory brought into Texas and shipped out within 175 days is exempt from property tax in every taxing unit that has not acted to tax it; the roll's FP code shows a unit granting it"
+    decides: each taxing unit (the county, the city, the school district) by its own election
+    kind: exemption
+    uses: [industrial]
+    status: discretionary
+    requirements: ["a distribution or manufacturing inventory that turns over within 175 days", "each taxing unit's freeport status (the appraisal district lists them)"]
+    ask: "the appraisal district — which of the parcel's units grant freeport; and the tax office for the goods-in-transit exemption (§ 11.253) beside it"
+    checked: "2026-09-08"
+  - key: pollution_control
+    name: Pollution control property exemption
+    level: state
+    authority: "Tax Code § 11.31: property used wholly or partly for pollution control is exempt on TCEQ's use determination — emission controls on generators, water treatment, certain cooling equipment"
+    decides: TCEQ (the use determination) and the appraisal district
+    kind: exemption
+    uses: [data_center, industrial]
+    status: discretionary
+    requirements: ["a TCEQ positive use determination for the specific equipment", "the appraisal district's exemption application each year"]
+    ask: "TCEQ's Tax Relief for Pollution Control Property program"
+    checked: "2026-09-08"
+  - key: opportunity_zone
+    name: Opportunity Zone (federal capital-gains deferral)
+    level: federal
+    authority: "Internal Revenue Code § 1400Z-2: an investor's capital gains reinvested through a qualified opportunity fund into property in a designated zone are deferred, with a basis step-up on a ten-year hold; a benefit to the equity's cost, not a cost of the project"
+    decides: the investor's fund structure; the zone is designated (2018)
+    kind: capital_gains
+    uses: [data_center, industrial, residential]
+    status: encoded
+    requirements: ["the tract inside a designated zone tract", "a qualified opportunity fund and substantial improvement of the property"]
+    ask: "the fund's tax counsel"
+    checked: "2026-09-08"
+    needs: opportunity_zone
+  - key: ch313
+    name: Chapter 313 value limitation
+    level: state
+    authority: "Tax Code ch. 313 expired on 31 December 2022; no new applications. JETI (above) is its replacement, without renewable generation"
+    decides: —
+    kind: value_limitation
+    uses: [data_center, industrial]
+    status: expired
+    requirements: []
+    ask: "—"
+    checked: "2026-09-08"

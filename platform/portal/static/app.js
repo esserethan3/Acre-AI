@@ -48,7 +48,7 @@ async function boot() {
   $('#login').hidden = true; $('#shell').hidden = false;
   $('#wsName').textContent = ME.workspace.name; $('#whoami').textContent = `${ME.user.name || ME.user.email} · ${ME.user.role}`;
   const ext = ME.user.role === 'external';                       // a consultant sees their projects, not the workspace's search, team or keys
-  document.querySelectorAll('#rail a[data-nav]').forEach(a => { if (['search', 'team', 'map', 'data'].includes(a.dataset.nav)) a.hidden = ext; });
+  document.querySelectorAll('#rail a[data-nav]').forEach(a => { if (['search', 'team', 'map', 'data', 'knowledge'].includes(a.dataset.nav)) a.hidden = ext; });
   $('#topSearch').hidden = ext;
   $('#indexLine').textContent = `${fmt(ME.index.parcels)} parcels · ${ME.index.counties} counties`;
   badge(ME.unread_alerts);
@@ -60,7 +60,7 @@ function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n
 $('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); });
 
 /* -------------------------------------------------------------- router --- */
-const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare};
+const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView};
 window.addEventListener('hashchange', route);
 function route() {
   if (!ME) return;
@@ -68,7 +68,7 @@ function route() {
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
   const fn = VIEWS[name] || home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
-  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
+  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
   document.title = `${TITLES[name] || 'Home'} · Acre AI`;                         // 2.4.2: the tab names the view
   Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent)))
     .then(() => { labelControls(view); if (!location.hash.includes('#view')) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
@@ -376,6 +376,7 @@ async function site(county, apn) {
       <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
       <div class="card"><h2 style="margin:0 0 6px">Next actions</h2><ol class="small" style="padding-left:18px">${(s.next_actions || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
       <section class="card" id="researchCard" aria-labelledby="researchH"><h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">Reading every open question…</p></section>
+      <section class="card" id="kbCard" aria-labelledby="kbH"><h2 id="kbH" style="margin:0 0 6px">What the network knows</h2>${s.knowledge && s.knowledge.n ? `${(s.knowledge.authorities || []).length ? `<div class="tbl"><table class="small"><caption class="sr">Authorities on file for this parcel</caption><thead><tr><th>Authority</th><th class="n">Answers</th><th class="n">Median days</th><th>What they said</th><th>Last</th></tr></thead><tbody>${knAuthRows(s.knowledge.authorities)}</tbody></table></div>` : ''}${(s.knowledge_facts || []).map(f => `<p class="small">${esc(f)}</p>`).join('')}<p class="small"><a href="#/knowledge">The whole network →</a></p>` : `<p class="small mute">Nothing on file yet for this parcel's utility, district or county. Verified answers, decided offers, outcomes and market facts become the network. <a href="#/knowledge">See the network →</a></p>`}</section>
       <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
       <section class="card" id="acqCard" aria-labelledby="acqH"><h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">Loading the offers on file…</p></section>
       <section class="card" id="roomCard" aria-labelledby="roomH"><h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">Loading the documents on file…</p></section>
@@ -427,6 +428,40 @@ async function site(county, apn) {
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* -------------------------------------------------------------- knowledge --- */
+const knRng = (r, unit) => r ? (r[0] === r[1] ? `${fmt(r[0])} ${unit}` : `${fmt(r[0])}–${fmt(r[1])} ${unit}`) : '';
+function knAuthRows(list) {
+  return list.map(a => `<tr><td><b>${esc(a.authority)}</b><div class="mute">${esc(a.label)}${a.counties && a.counties.length ? ' · ' + esc(a.counties.join(', ')) : ''}${a.pooled ? ' · pooled' : ''}</div></td><td class="n">${a.n}</td><td class="n">${a.median_days != null ? fmt(a.median_days) : '—'}${a.days_range && a.days_range[0] !== a.days_range[1] ? `<div class="mute">${fmt(a.days_range[0])}–${fmt(a.days_range[1])}</div>` : ''}</td>
+    <td>${[knRng(a.mw, 'MW'), knRng(a.afy, 'AF/yr'), knRng(a.gpd, 'gpd'), a.stations && a.stations.length ? 'at ' + esc(a.stations.join(', ')) : '', a.in_service && a.in_service.length ? 'in service ' + esc(a.in_service.join(', ')) : '', a.processes && a.processes.length ? esc(a.processes.join('; ')) : '', a.permits && a.permits.length ? esc(a.permits.join('; ')) : ''].filter(Boolean).join(' · ') || '—'}</td><td class="small">${esc(a.last || '')}</td></tr>`).join('');
+}
+function knCountyCard(c, pooled) {
+  const pr = Object.entries(c.prices || {}); const du = Object.entries(c.durations || {});
+  return `<div class="card"><h3 style="margin:0 0 4px">${esc(c.county)} County ${pooled ? '<span class="pill stage">pooled</span>' : ''}</h3><p class="small mute">${c.n} entr${c.n === 1 ? 'y' : 'ies'}${c.parcels != null ? ` on ${c.parcels} parcel${c.parcels === 1 ? '' : 's'}` : ''} · ${c.responses} answer${c.responses === 1 ? '' : 's'} from authorities · ${c.research} verified lookup${c.research === 1 ? '' : 's'}</p>
+    <div class="kv small">
+      <div>Offers</div><div>${c.offers.accepted} accepted${c.offers.median_accepted_per_acre ? ` at a median ${money(c.offers.median_accepted_per_acre)}/ac (${money(c.offers.accepted_range[0])}–${money(c.offers.accepted_range[1])})` : ''} · ${c.offers.refused} refused${c.offers.median_days != null ? ` · median ${fmt(c.offers.median_days)} days to an answer` : ''}</div>
+      <div>Prices</div><div>${pr.length ? pr.map(([k, p]) => `${esc(k)}: ${p.n} at a median ${money(p.median_per_acre)}/ac`).join(' · ') : '<span class="mute">no market fact on file</span>'}</div>
+      <div>Outcomes</div><div>${c.outcomes.closed} closed · ${c.outcomes.rejected} rejected${c.outcomes.median_days_to_decision != null ? ` · median ${fmt(c.outcomes.median_days_to_decision)} days to the decision` : ''}${c.outcomes.reasons && c.outcomes.reasons.length ? `<div class="mute">why: ${c.outcomes.reasons.map(([r, n]) => `${esc(r)} ×${n}`).join('; ')}</div>` : ''}</div>
+      <div>Durations</div><div>${du.length ? du.map(([w, d]) => `${esc(w)}: median ${fmt(d.median_days)} d (n=${d.n})`).join(' · ') : '<span class="mute">nothing timed yet</span>'}</div>
+      <div>Documents</div><div>${c.findings && c.findings.length ? c.findings.map(([l, n]) => `${esc(l)} ×${n}`).join(' · ') : '<span class="mute">no finding on file</span>'}</div>
+    </div></div>`;
+}
+async function knowledgeView() {
+  const k = await api('/api/knowledge' + (ME.workspace.share_knowledge ? '?pooled=1' : ''));
+  const own = k.own; const auths = Object.values(own.by_authority); const ctys = Object.values(own.by_county); const P = k.pooled;
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Knowledge network</h1><span class="mute small">${k.n} entr${k.n === 1 ? 'y' : 'ies'} this workspace has learned by working its sites</span>
+    ${['admin', 'analyst'].includes(ME.user.role) ? `<span class="right"></span><a class="sm" href="/api/knowledge/export?format=csv">Export CSV</a> <a class="sm" href="/api/knowledge/export?format=json">JSON</a>` : ''}</div>
+    <p class="small">${Object.entries(own.kinds).map(([kind, n]) => `<span class="chip static">${esc(k.kinds[kind] || kind)} ${n}</span>`).join(' ') || '<span class="mute">Nothing yet — a verified answer, a decided offer, a rejected or closed site, a market fact, a document read or a task done becomes an entry.</span>'}</p>
+    <h2 style="margin:14px 0 6px">By authority</h2>
+    ${auths.length ? `<div class="tbl"><table class="small"><caption class="sr">Answers by authority</caption><thead><tr><th>Authority</th><th class="n">Answers</th><th class="n">Median days</th><th>What they said</th><th>Last</th></tr></thead><tbody>${knAuthRows(auths)}</tbody></table></div>` : '<p class="small mute">No verified answer from an authority yet. The Verification card records them.</p>'}
+    <h2 style="margin:14px 0 6px">By county</h2>
+    <div class="grid g2">${ctys.map(c => knCountyCard(c, false)).join('') || '<p class="small mute">Nothing by county yet.</p>'}</div>
+    <h2 style="margin:18px 0 6px">The pooled network</h2>
+    ${P ? `<p class="small mute">${P.workspaces} workspace${P.workspaces === 1 ? '' : 's'} share into the pool. Aggregates only, at ${k.pool_min} entries or more — never a parcel, a workspace, a name, a reason's text or one deal's price.</p>
+      ${Object.keys(P.by_authority).length ? `<div class="tbl"><table class="small"><caption class="sr">Pooled answers by authority</caption><thead><tr><th>Authority</th><th class="n">Answers</th><th class="n">Median days</th><th>What they said</th><th>Last</th></tr></thead><tbody>${knAuthRows(Object.values(P.by_authority).map(a => ({...a, pooled: true})))}</tbody></table></div>` : '<p class="small mute">No authority reaches the pool\'s threshold yet.</p>'}
+      <div class="grid g2" style="margin-top:8px">${Object.values(P.by_county).map(c => knCountyCard(c, true)).join('') || '<p class="small mute">No county reaches the pool\'s threshold yet.</p>'}</div>`
+       : `<p class="small mute">This workspace does not share into the pooled network. Sharing sends county and authority aggregates only — counts, medians and ranges at ${k.pool_min} entries or more, never a parcel, a name, a reason's text or one deal's price — and opens the pool's aggregates to this workspace in return. <a href="#/settings">Turn it on in Settings</a>.</p>`}`;
 }
 
 /* -------------------------------------------------------------- research --- */
@@ -851,6 +886,7 @@ async function compare() {
     ['Load zone', s => s.power_economics ? esc(s.power_economics.grid === 'ERCOT' ? (s.power_economics.zone || '—') : 'outside ERCOT (' + s.power_economics.grid + ')') : '—'],
     ['Power, latest year', s => { const b = s.power_economics; const y = b && b.latest_year; const v = y && b.prices_by_year[y]; return v ? `$${fmt(v.mean, 2)}/MWh (${esc(y)})` : '—'; }],
     ['Annual power cost', s => { const b = s.power_economics; const x = b && (b.scenarios || []).find(z => z.kind === 'market' && z.year === b.latest_year); return x ? `${money(x.total[0])}–${money(x.total[1])} ($${fmt(x.per_mwh[0])}–${fmt(x.per_mwh[1])}/MWh)` : '—'; }],
+    ['Network knows', s => s.knowledge && s.knowledge.n ? `${s.knowledge.n} entr${s.knowledge.n === 1 ? 'y' : 'ies'} · ${(s.knowledge.authorities || []).length} authorit${(s.knowledge.authorities || []).length === 1 ? 'y' : 'ies'}` : '—'],
     ['Research', s => s.research && s.research.n ? `${s.research.verified} of ${s.research.n} verified · ${s.research.unknown} unknown` : '—'],
     ['Offer on the table', s => s.acquisition && s.acquisition.our_last ? `${money(s.acquisition.our_last.price)} (${esc(s.acquisition.our_last.status)}, ${esc(s.acquisition.our_last.date)})` : '—'],
     ['Their last / gap', s => s.acquisition && s.acquisition.their_last ? `${money(s.acquisition.their_last.price)}${s.acquisition.gap != null ? ` · gap ${Math.round(s.acquisition.gap_pct * 100)}%` : ''}` : '—'],
@@ -995,6 +1031,7 @@ async function settings() {
     <div class="card"><h2 style="margin:0 0 8px">Workspace</h2><label class="small mute">Name</label><input id="wn" style="width:100%" value="${esc(ws.name)}" ${admin ? '' : 'disabled'}>
       <label class="small mute" style="display:block;margin-top:8px">Default use</label><select id="wu" style="width:100%" ${admin ? '' : 'disabled'}>${Object.entries(USE_LABEL).map(([k, l]) => `<option value="${k}" ${k === ws.default_use ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <div class="grid g2" style="margin-top:8px"><div><label class="small mute">Default load (MW)</label><input id="wl" type="number" style="width:100%" value="${ws.default_load_mw ?? ''}" ${admin ? '' : 'disabled'}></div><div><label class="small mute">Default water (acre-ft/yr)</label><input id="ww" type="number" style="width:100%" value="${ws.default_water_afy ?? ''}" ${admin ? '' : 'disabled'}></div></div>
+      <label class="small" style="display:block;margin-top:10px"><input type="checkbox" id="wshare" ${ws.share_knowledge ? 'checked' : ''} ${admin ? '' : 'disabled'}> Share into the pooled knowledge network — county and authority aggregates only (counts, medians and ranges at three entries or more), never a parcel, a name, a reason's text or one deal's price; opens the pool to this workspace in return</label>
       ${admin ? '<div style="margin-top:12px"><button class="pri" id="wgo">Save</button></div>' : ''}<p class="small mute" style="margin-top:10px">Plan: ${esc(ws.plan)}. A search that does not state a use is screened against the default; a site page scores against it unless you pick another use.</p></div>
     <div class="card"><h2 style="margin:0 0 8px">Your password</h2><input id="pw1" type="password" placeholder="New password (10+ characters)" style="width:100%"><div style="margin-top:8px"><button id="pwgo">Change password</button></div>
       <h2 style="margin:18px 0 8px">Readiness weights</h2><div class="tbl"><table><thead><tr><th>Use</th>${['power', 'water', 'development', 'transportation', 'land', 'commercial'].map(k => `<th class="n">${k.slice(0, 5)}</th>`).join('')}</tr></thead><tbody>${Object.entries(w.weights).map(([u, ww]) => `<tr><td>${esc(USE_LABEL[u] || u)}</td>${['power', 'water', 'development', 'transportation', 'land', 'commercial'].map(k => `<td class="n">${Math.round(ww[k] * 100)}%</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
@@ -1003,7 +1040,7 @@ async function settings() {
   </div>`;
   $('#pwgo').onclick = async () => { await api('/api/password', {body: {password: $('#pw1').value}}); toast('Password changed'); ME.user.must_change = 0; };
   if (!admin) return;
-  $('#wgo').onclick = async () => { await api('/api/workspace', {method: 'PATCH', body: {name: $('#wn').value, default_use: $('#wu').value, default_load_mw: +$('#wl').value || null, default_water_afy: +$('#ww').value || null}}); toast('Saved'); ME = await api('/api/me'); $('#wsName').textContent = ME.workspace.name; };
+  $('#wgo').onclick = async () => { await api('/api/workspace', {method: 'PATCH', body: {name: $('#wn').value, default_use: $('#wu').value, default_load_mw: +$('#wl').value || null, default_water_afy: +$('#ww').value || null, share_knowledge: $('#wshare').checked}}); toast('Saved'); ME = await api('/api/me'); $('#wsName').textContent = ME.workspace.name; };
   $('#kgo').onclick = async () => { const r = await api('/api/keys', {body: {name: $('#kn').value}}); $('#kres').innerHTML = `<p class="small">Your key (shown once): <b class="mono">${esc(r.key)}</b></p>`; };
   document.querySelectorAll('.rk').forEach(b => b.onclick = async () => { await api(`/api/keys/${b.dataset.id}`, {method: 'DELETE'}); route(); });
 }

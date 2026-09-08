@@ -627,6 +627,33 @@ def main() -> None:
         r = c.post("/api/export", json={"format": fmt, "project_id": pid})
         check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
+    # the knowledge network (item 20)
+    kn = c.get("/api/knowledge").json()
+    check(kn["n"] >= 6 and "utility_response" in kn["own"]["kinds"] and any("Oncor" in a for a in kn["own"]["by_authority"]) and "Bell" in kn["own"]["by_county"] and kn["own"]["by_county"]["Bell"]["offers"]["accepted"] >= 1 and kn["own"]["by_county"]["Bell"]["outcomes"]["rejected"] + kn["own"]["by_county"]["Bell"]["outcomes"]["closed"] >= 0
+          and not kn["shares"] and kn["pool_min"] == 3, f"the workspace's own network reads its verified answers, its offers and its county ({kn['n']} entries, {list(kn['own']['kinds'])})")
+    on = next(v for k, v in kn["own"]["by_authority"].items() if "Oncor" in k)
+    check(on["kind"] == "utility_response" and on["n"] >= 1 and on["mw"] and on["mw"][0] == 150 and on["counties"] == ["Bell"], "Oncor's verified answer is on file with its megawatts")
+    check(c.get("/api/knowledge?pooled=1").status_code == 403 and cv2.get("/api/knowledge").status_code == 200 and cx2.get("/api/knowledge").status_code == 403 and cv2.get("/api/knowledge/export").status_code == 403,
+          "the pool is closed to a workspace that does not share; a viewer reads the network, a consultant does not, and only analysts export")
+    check(c.patch("/api/workspace", json={"share_knowledge": True}).json()["ok"] and c.get("/api/me").json()["workspace"]["share_knowledge"] == 1, "an admin turns sharing on and the session carries it")
+    kp = c.get("/api/knowledge?pooled=1").json()
+    check(kp["shares"] and kp["pooled"]["workspaces"] == 1 and kp["pooled"]["pooled"] and all(v["n"] >= 3 for v in kp["pooled"]["by_authority"].values()) and all(v["parcels"] is None and v["outcomes"]["reasons"] == [] for v in kp["pooled"]["by_county"].values()),
+          f"the pooled network opens to the sharing workspace with aggregates only ({len(kp['pooled']['by_authority'])} authorities, {list(kp['pooled']['by_county'])} counties)")
+    kc = c.get("/api/knowledge?county=Bell").json(); kx = c.get("/api/knowledge?county=Travis").json()
+    check(list(kc["own"]["by_county"]) == ["Bell"] and kx["own"]["by_county"] == {}, "the county filter keeps one county's block")
+    ex = c.get("/api/knowledge/export?format=csv"); ej = c.get("/api/knowledge/export?format=json")
+    check(ex.status_code == 200 and ex.content.startswith(b"kind,label,county,apn,authority") and b"utility_response" in ex.content and ej.json()["n"] == kn["n"] and ej.headers["content-disposition"].endswith('.json"') and c.get("/api/knowledge/export?format=xml").status_code == 400,
+          "the entries export as CSV and JSON; an unknown format is a 400")
+    s3 = c.get("/api/site/Bell/DEMO-1").json()
+    check(s3["knowledge"] and s3["knowledge"]["n"] >= 1 and any(a["role"] == "utility" and "Oncor" in a["authority"] for a in s3["knowledge"]["authorities"]) and s3["knowledge"]["county"]["county"] == "Bell" and s3["knowledge"]["shares"] and s3["knowledge_facts"] and s3["knowledge_facts"][0].startswith("Oncor"),
+          "the site payload carries what the network knows about this parcel's utility and county, with the memo lines")
+    kj = c.get("/api/site/Bell/DEMO-1/knowledge.json").json()
+    check(kj["knowledge"]["n"] == s3["knowledge"]["n"] and kj["summary"] and "authorit" in kj["summary"] and c.get("/api/site/Bell/NOPE/knowledge.json").status_code == 404, "the route answers the same read with its summary; an unknown parcel is a 404")
+    rep10 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html10 = c.get(rep10["url"]).text
+    check("What the network knows" in html10 and "Oncor" in html10 and "this workspace" in html10, "the memo's section 16 carries the network's read")
+    c.patch("/api/workspace", json={"share_knowledge": False})
+    check(c.get("/api/knowledge?pooled=1").status_code == 403 and c.get("/api/site/Bell/DEMO-1").json()["knowledge"]["shares"] is False, "sharing turned off closes the pool again and the payload says so")
+    check('id="kbCard"' in _ajs and "knowledgeView" in _ajs and "wshare" in _ajs and "'Network knows'" in _ajs and 'data-nav="knowledge"' in open(os.path.join(HERE, "static", "index.html"), encoding="utf-8").read(), "the site page carries the network card, the settings the toggle, the rail the page and the comparison its row")
     # team, roles, keys
     ext = c.post("/api/team", json={"email": "eng@example.com", "name": "Outside Engineer", "role": "external"}).json()
     check(ext.get("temporary_password"), "an invite returns a temporary password once")

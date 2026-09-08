@@ -7,7 +7,7 @@ Findings and what was done about each; the portal suite pins every fix.
 | # | Finding | Fix |
 |---|---|---|
 | 1 | The session cookie was HttpOnly and SameSite=Lax but never `Secure` | `Secure` when the request is HTTPS (or `X-Forwarded-Proto: https` behind a proxy), or `ACRE_COOKIE_SECURE=1` |
-| 2 | No sign-in throttling | five bad passwords in ten minutes lock the email for ten; twenty lock the client address (an office shares one) |
+| 2 | No sign-in throttling | five bad passwords in ten minutes lock the email for ten; twenty lock the client address (an office shares one) — behind a proxy the address is the *last* entry of `X-Forwarded-For`, the one the proxy appended, so a forged first entry cannot pick a fresh address per twenty attempts |
 | 3 | A temporary password was enforced only by the front end | the server refuses everything but `/api/me`, `/api/password` and `/api/logout` until it is changed |
 | 4 | Any content type was parsed as JSON, so a cross-site `text/plain` form post reached the handlers (Lax cookies already withheld the session; defence in depth) | only `application/json` bodies are read |
 | 5 | An external consultant could run the statewide search, list every saved search, alert and report in the workspace, and read the team | search, team and the API keys are closed to the role; saved searches, alerts and reports are scoped to the consultant's projects; the workspace endpoint returns the name only |

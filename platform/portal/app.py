@@ -517,8 +517,17 @@ async def body(request: Request) -> dict:
 
 
 def _client(request: Request) -> str:
+    """The client address the sign-in throttle keys on. Behind a proxy it is the LAST
+    entry of X-Forwarded-For — the one the proxy in front of the portal appended —
+    never the first, which is whatever the client chose to send (Caddy and nginx both
+    append, so the first entry of a forged header would let a caller pick a fresh
+    address for every twenty attempts)."""
     fwd = request.headers.get("x-forwarded-for")
-    return (fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "?"))
+    if fwd:
+        parts = [x.strip() for x in fwd.split(",") if x.strip()]
+        if parts:
+            return parts[-1]
+    return request.client.host if request.client else "?"
 
 
 def _throttled(keys: tuple) -> bool:

@@ -41,7 +41,7 @@ platform/
 │   │                         #  docs/texas-map.md)
 │   ├── smoke_app.py          # headless Chromium: does the map actually render?
 │   ├── explain_parcel.py     # why this parcel is a lead — or why it is not
-│   ├── intake_chain.py       # runs the twelve intake passes county by county,
+│   ├── intake_chain.py       # runs the thirty-one intake passes county by county,
 │   │                         #  three at a time, with a restartable ledger
 │   ├── ccn_bulk.py           # water + sewer CCN membership (build_ccn.py)
 │   ├── highway_bulk.py       # nearest state highway / interstate (TxDOT)
@@ -71,6 +71,11 @@ platform/
 │   ├── terrain_bulk.py       # FEMA flood share, 3DEP slope
 │   ├── tx_geom.py            # stdlib GeoJSON simplify/thin — no GDAL, no shapely
 │   └── test_tx_map.py        # offline tests for the above
+├── portal/                   # app.acreai.com: the customer portal (FastAPI + SQLite,
+│   ├── app.py                #  static/app.js) — search, site pages, memos, the
+│   ├── research.py           #  verification workflow, the data room, the CRM, the
+│   └── test_portal.py        #  research agent, the knowledge network; docs/deploy.md
+├── site/                     # acreai.com: the public marketing page (static)
 ├── scaffold/                 # Designed, not wired — deliberately NOT auto-run
 │   └── registry_schema.sql   # Source Registry control plane
 ├── notebooks/                # Colab notebook for the GLO pull
@@ -84,6 +89,10 @@ platform/
     ├── data-intake-plan.md   # Every statewide intake source, its pass, its coverage
     ├── site-fields.md        # Every parcel.* field the passes stamp (generated)
     ├── ordinance-queue.md    # County ordinance research, ordered by the leads
+    ├── deploy.md             # app.acreai.com on one VM: Docker, Caddy, backups
+    ├── ...                   # every doc is linked from the docs table in the
+    │                         #  repo-root README (company plan, product evidence,
+    │                         #  data rights, verification, research, knowledge)
     └── architecture/         # Design standards + Texas data source catalog
 ```
 
@@ -157,7 +166,7 @@ Test the ETL transforms without a database or network: `python3 etl/test_etl.py`
 > an empty volume). If you change it, re-run with a clean database:
 > `docker compose down -v && docker compose up -d`.
 
-## Data sources (planned)
+## Data sources
 
 | Source                     | Provides             |
 |----------------------------|----------------------|
@@ -175,12 +184,12 @@ rest, the free per-county StratMap download that `txgio_pull.py` handles.
 
 ## Status
 
-- [x] Real parcel data in the `parcels` table — 1.2M parcels, 14 counties
+- [x] Real parcel data: 12,122,481 parcels in 253 counties, 248 engine fields each, in the statewide index (`bulk/build_index.py`); the PostGIS path above loads a county at a time
 - [x] The map reads engine-scored parcels (no demo data anywhere)
 - [x] ETL: load → score → export, with offline tests (`etl/test_etl.py`)
-- [x] Value-leads pipeline: 17.9k mispriced-parcel leads, gate-vetted, on the map
-- [ ] Schedule a periodic scoring refresh
-- [ ] Address → scorecard search in the map
+- [x] Leads pipeline: 234,440 leads in 724 datasets (value, industrial, energy, solar), gate-vetted, on the map
+- [x] The portal (`portal/`): a sentence screens the index in about two seconds; a site page, a memo and a research plan per parcel; the monitor re-runs saved searches every six hours
+- [ ] Address → scorecard search in the map (the portal finds a parcel by county and account)
 
 ## Notes
 

@@ -4223,6 +4223,11 @@ check('"parcel.gross_acres" >= 12.0' in _cr.where_sql({"acres_min": "12"}) and "
       "numeric strings are coerced and county names quoted — where_sql trusts no caller")
 _pq = _cr.parse("100 to 1,000 acres within 40 miles of Houston held more than 15 years")
 check("ownership.tenure_min_years" in _cr.where_sql(_pq) and "reaches 7.5 years" in " ".join(_pq["understood"]), "the screen reads the tenure bracket and says how far back the rolls reach")
+_pfw = _cr.parse("300 acres, 345 kV within 5 miles, no floodway"); _pfd = _cr.parse("300 acres, 345 kV within 5 miles"); _pfn = _cr.parse("300 acres, under 5% floodway, under 10% floodplain")
+check(_pfw["floodway_max_pct"] == 1.0 and _pfw["flood_max_pct"] is None and any("no regulatory floodway" in u for u in _pfw["understood"]) and 'coalesce("parcel.floodway_fraction", 0) <= 0.01' in _cr.where_sql(_pfw)
+      and _pfd["floodway_max_pct"] is None and 'coalesce("parcel.floodway_fraction", 0) < 0.25' in _cr.where_sql(_pfd) and "floodway" not in " ".join(_pfd["understood"])
+      and _pfn["floodway_max_pct"] == 5.0 and _pfn["flood_max_pct"] == 10.0 and "under 5% floodway" in _pfn["understood"] and "under 10% floodplain" in _pfn["understood"],
+      "\"no floodway\" screens the floodway out under 1% and says so; a sentence that says nothing keeps the quarter default unspoken; \"under 5% floodway\" is the floodway, not the floodplain")
 _up = dict(_rd.DEMO, **{"parcel.grid_upgrade_m": 2400.0, "parcel.grid_upgrade": "Oasis 345kV Substation Expansion — CNP, 345 kV, Planned, in service 2027", "parcel.grid_upgrade_kv": 345.0,
                         "parcel.grid_upgrade_status": "Planned", "parcel.grid_upgrades_10mi": 3, "parcel.grid_upgrade_asof": "2026-07-13"})
 _p0 = _rd.readiness(_rd.DEMO, "data_center")["detail"]["power"]; _p1 = _rd.readiness(_up, "data_center")["detail"]["power"]

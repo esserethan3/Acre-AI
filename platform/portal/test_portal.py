@@ -26,6 +26,7 @@ os.environ["ACRE_PORTAL_DB"] = os.path.join(TMP, "portal.sqlite")
 os.environ["ACRE_REPORTS"] = os.path.join(TMP, "reports")
 os.environ["ACRE_INDEX"] = os.path.join(TMP, "index")
 os.environ["ACRE_TILES"] = os.path.join(TMP, "tiles")
+os.environ["ACRE_AERIALS"] = os.path.join(TMP, "aerials")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
@@ -86,6 +87,35 @@ def main() -> None:
     _t = c.get("/tiles/parcels.pmtiles", headers={"Range": "bytes=256-259"})
     check(_t.status_code == 206 and _t.content == bytes([0, 1, 2, 3]) and c.get("/api/me").json()["index"]["tiles"]["parcels"],
           "/tiles serves the PMTiles archive by byte range (206) — the map reads one tile at a time, no tile server")
+    # the aerial: a cached window is served with its alt text and embedded in the memo; a parcel with none says so and nothing else changes
+    import aerial as _ae
+    _rgb = __import__("numpy").full((3, 64, 64), 120, dtype="uint8")
+    _png = _ae.render(_rgb, 300.0, 15.0, "2022-06-11", "Bell", "DEMO-1")
+    check(_png[:8] == b"\x89PNG\r\n\x1a\n" and abs(_ae.window_side_m(348.3) - 3215) < 2 and _ae.window_side_m(None) == 300.0 and _ae.window_side_m(1e6) == 4000.0,
+          "the renderer draws a PNG; the window is 2.4 circle diameters, 300 m at least, 4 km at most")
+    _pp, _pm = _ae.paths("Bell", "DEMO-1"); os.makedirs(os.path.dirname(_pp), exist_ok=True)
+    open(_pp, "wb").write(_png); json.dump({"scene": "tx_test", "date": "2022-06-11", "gsd_m": 0.6, "side_m": 545, "radius_m": 113, "source": "test", "fetched": "2026-09-08"}, open(_pm, "w"))
+    _aj = c.get("/api/site/Bell/DEMO-1/aerial.json").json()
+    check(_aj["aerial"]["date"] == "2022-06-11" and "Aerial photograph, NAIP 2022-06-11" in _aj["alt"] and "not a survey" in _aj["alt"] and _aj["url"] == "/api/site/Bell/DEMO-1/aerial.png",
+          "aerial.json carries the date, the alt text and the image's URL")
+    _ap = c.get("/api/site/Bell/DEMO-1/aerial.png")
+    check(_ap.status_code == 200 and _ap.headers["content-type"] == "image/png" and _ap.headers["x-aerial-date"] == "2022-06-11" and _ap.content[:4] == b"\x89PNG",
+          "aerial.png serves the cached window as an image with its date in a header")
+    _fetch = _ae.fetch; _ae.fetch = lambda *a, **k: None
+    try:
+        _an = c.get("/api/site/Bell/FLOOD-1/aerial.json").json()
+        check(_an["aerial"] is None and "Planetary Computer" in _an["why"] and c.get("/api/site/Bell/FLOOD-1/aerial.png").status_code == 404,
+              "a parcel with no aerial says why and the image route is a 404, not a blank")
+    finally:
+        _ae.fetch = _fetch
+    _site_demo = c.get("/api/site/Bell/DEMO-1").json()
+    _mh = A.memo_mod.html(_site_demo, {"name": "Test", "id": 1})
+    check("<img src='data:image/png;base64," in _mh and "NAIP 2022-06-11" in _mh and "alt=\"Aerial photograph" in _mh,
+          "the memo embeds the cached aerial with its alt text so the PDF carries it")
+    _site_flood = c.get("/api/site/Bell/FLOOD-1").json()
+    check("No aerial cached for this parcel yet" in A.memo_mod.html(_site_flood, {"name": "Test", "id": 1}), "a memo written before the first look says the aerial is not cached")
+    _ajs = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
+    check("aerial.json" in _ajs and 'id="aerialCard"' in _ajs and "img.alt = a.alt" in _ajs, "the site page asks for the aerial's meta and sets the image's alt text from it")
     _msrc = open(A.memo_mod.__file__, encoding="utf-8").read()
     check("<html lang=en>" in _msrc and "<title>Acre memo" in _msrc, "the memo's HTML declares its language and a title, so the printed PDF is tagged with /Lang and /Title (3.1.1, 2.4.2)")
     _html = open(os.path.join(os.path.dirname(A.__file__), "static", "index.html"), encoding="utf-8").read()

@@ -21,6 +21,7 @@ from __future__ import annotations
 import math
 import csv, io, json, time
 import html as _html
+import aerial
 
 MI = 1609.344
 SECTION_TITLES = {"power": "Power readiness", "water": "Water readiness", "development": "Development readiness",
@@ -245,6 +246,23 @@ def _lines(sec: dict) -> str:
     return ("<table>" + "".join(f"<tr><th>{_esc(k)}</th><td>{_esc(v)}</td></tr>" for k, v in ls.items()) + "</table>") if ls else ""
 
 
+def _aerial_figure(site: dict) -> str:
+    """The cached NAIP window with the parcel-sized circle, embedded so the
+    PDF carries it; nothing is fetched here — the site page's first look
+    fetches, and a memo written before that says so in one line."""
+    import base64
+    o = site.get("overview") or {}
+    m = aerial.cached(site.get("county") or "", site.get("apn") or "")
+    if not m:
+        return "<p class=mute>No aerial cached for this parcel yet — the Site Intelligence page fetches the newest NAIP window on its first look.</p>"
+    with open(m["png"], "rb") as fh:
+        b64 = base64.b64encode(fh.read()).decode("ascii")
+    alt = aerial.alt_text(m, site.get("county") or "", site.get("apn") or "", o.get("acres"))
+    return (f"<figure style='margin:10px 0'><img src='data:image/png;base64,{b64}' alt=\"{_esc(alt)}\" style='width:100%;max-width:640px;border:1px solid #ccc'>"
+            f"<figcaption class=mute>NAIP {_esc(m.get('date') or '')} at {m.get('gsd_m') or 0.6} m, about {m.get('side_m') or 0:,.0f} m across; the circle is the parcel's own area on its centroid — "
+            "what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>")
+
+
 def html(site: dict, ws: dict, author: str | None = None, project: dict | None = None, rank=None, top_pct=None, funnel: dict | None = None) -> str:
     o = site["overview"]; s = site["sections"]; t = site["target"]; v = site["verdict"]; r = site["readiness"]
     use = t.get("label") or t.get("use")
@@ -281,6 +299,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Water / sewer CCN</th><td>{_esc(o.get('water_ccn') or 'none')} / {_esc(o.get('sewer_ccn') or 'none')}</td></tr>"
              f"<tr><th>Aquifer / district</th><td>{_esc(o.get('aquifer') or '—')} / {_esc(o.get('gcd') or 'no groundwater district')}</td></tr>"
              f"<tr><th>Development score</th><td>{_esc(ds)}</td></tr></table>",
+             _aerial_figure(site),
              "<h2>2 · Ownership</h2><table>"
              f"<tr><th>Owner of record</th><td>{'an entity' if o.get('owner_is_entity') else 'an individual or family' if o.get('owner_is_entity') is not None else 'not read'}"
              f"{' with an out-of-state mailing address' if o.get('owner_out_of_state') else ''}</td></tr>"

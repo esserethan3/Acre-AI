@@ -43,6 +43,47 @@ def identify(lon: float, lat: float) -> list[dict]:
         return json.load(r).get("results") or []
 
 
+def identify_envelope(x0: float, y0: float, x1: float, y1: float) -> list[dict]:
+    """Every parcel the service holds inside the envelope — attributes and
+    rings — capped by the service at 2,000; the caller tiles finer when the
+    cap is hit."""
+    q = {"f": "json", "geometry": f"{x0},{y0},{x1},{y1}", "geometryType": "esriGeometryEnvelope", "sr": 4326, "layers": "all:0", "tolerance": 0,
+         "mapExtent": f"{x0},{y0},{x1},{y1}", "imageDisplay": "400,400,96", "returnGeometry": "true"}
+    ctx = ssl.create_default_context(cafile=CA if os.path.exists(CA) else None)
+    req = urllib.request.Request(IDENTIFY + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "acre-outline"})
+    last: Exception | None = None
+    for attempt in range(4):                                 # the service resets a burst of envelopes now and then; back off and ask again
+        try:
+            with urllib.request.urlopen(req, timeout=120, context=ctx) as r:
+                return json.load(r).get("results") or []
+        except Exception as e:                               # noqa: BLE001 — any transport or JSON fault is one more try
+            last = e
+            time.sleep(0.6 * 2 ** attempt)
+    raise RuntimeError(f"identify failed after four tries: {last}")
+
+
+IDENTIFY_CAP = 2000
+
+
+def polygons_in(x0: float, y0: float, x1: float, y1: float, depth: int = 0) -> list[dict]:
+    """The parcels in the box, tiled finer wherever the service's cap of
+    2,000 answers is hit, so a five-mile search comes back whole."""
+    res = identify_envelope(x0, y0, x1, y1)
+    if len(res) < IDENTIFY_CAP or depth >= 6:
+        return res
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    out = []
+    for bx0, by0, bx1, by1 in ((x0, y0, mx, my), (mx, y0, x1, my), (x0, my, mx, y1), (mx, my, x1, y1)):
+        out.extend(polygons_in(bx0, by0, bx1, by1, depth + 1))
+    seen, uniq = set(), []
+    for r in out:
+        k = (r.get("attributes") or {}).get("objectid")
+        if k in seen:
+            continue
+        seen.add(k); uniq.append(r)
+    return uniq
+
+
 def pick(results: list[dict], apn: str, lon: float, lat: float) -> dict | None:
     """The result whose id matches the account by its digits; else the one
     whose rings hold the centroid; the owner fields never leave here."""

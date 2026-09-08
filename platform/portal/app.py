@@ -39,6 +39,7 @@ import db                                                                 # noqa
 import memo as memo_mod                                                   # noqa: E402
 import aerial                                                             # noqa: E402
 import outline                                                            # noqa: E402
+import assembly                                                           # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -465,6 +466,64 @@ def search_examples(request: Request):
 
 
 # --------------------------------------------------------------------- site --
+
+# ------------------------------------------------------------- assembly --
+
+_subs_table: dict | None = None
+
+
+def substation_table() -> dict:
+    global _subs_table
+    if _subs_table is None:
+        _subs_table = assembly.substations(os.path.join(ROOT, "cad_local"))
+    return _subs_table
+
+
+@app.post("/api/assemble")
+async def assemble(request: Request):
+    """The Parcel Assembly Engine: a contiguous site of the asked acreage
+    inside a radius of a substation, a parcel or a point — the polygons
+    read live from TxGIO's StratMap layer, the touching graph grown into
+    assemblages and ranked. About a minute the first time for a five-mile
+    radius; the polygon cells are cached after."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
+    req = assembly.parse_request(d.get("text") or "")
+    lo = _f(d.get("acres_min")) or req["acres_min"] or 400.0
+    hi = _f(d.get("acres_max")) or req["acres_max"] or max(700.0, lo * 1.5)
+    radius = _f(d.get("radius_mi")) or req["radius_mi"] or 5.0
+    if not (0 < radius <= 25) or not (0 < lo <= hi <= 50000):
+        raise HTTPException(400, "radius up to 25 miles; acreage window between 1 and 50,000 acres")
+    lon, lat, label = _f(d.get("lon")), _f(d.get("lat")), ""
+    name = (d.get("substation") or req["substation"] or "").strip()
+    if (lon is None or lat is None) and d.get("county") and d.get("apn"):
+        rec = index_row(str(d["county"]), str(d["apn"]))
+        if rec is None or rec.get("location.lon") is None:
+            raise HTTPException(404, "no such parcel")
+        lon, lat, label = float(rec["location.lon"]), float(rec["location.lat"]), f"{rec['parcel.county']} {d['apn']}"
+    if (lon is None or lat is None) and name:
+        hit = assembly.find_substation(name, substation_table(), d.get("county"))
+        if not hit:
+            raise HTTPException(404, f"no substation named {name!r} on the HIFLD layer the grid pass cached")
+        lon, lat, label = hit[0], hit[1], f"{name.title()} substation"
+    if lon is None or lat is None:
+        raise HTTPException(400, "centre the search on a substation, a parcel, or a point")
+    con = assembly.connect(INDEX)
+    try:
+        r = assembly.assemble(con, lon, lat, radius, lo, hi, top=int(d.get("top") or 10), label=label)
+    finally:
+        con.close()
+    r["understood"] = req["understood"]
+    if not u.get("api"):
+        db.log(_dbcon, u["workspace_id"], u["id"], f"assembled: {lo:,.0f}–{hi:,.0f} ac within {radius:g} mi of {label or f'{lat:.4f},{lon:.4f}'} → {len(r['assemblages'])} assemblages")
+    return r
+
+
+def _f(v):
+    try:
+        return float(v) if v not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
 
 @app.get("/api/site/{county}/{apn}")
 def site(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None, water_afy: float | None = None,

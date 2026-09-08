@@ -60,7 +60,7 @@ function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n
 $('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); });
 
 /* -------------------------------------------------------------- router --- */
-const VIEWS = {home, map: mapView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare};
+const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare};
 window.addEventListener('hashchange', route);
 function route() {
   if (!ME) return;
@@ -68,7 +68,7 @@ function route() {
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
   const fn = VIEWS[name] || home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
-  const TITLES = {home: 'Home', map: 'Map', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
+  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
   document.title = `${TITLES[name] || 'Home'} · Acre AI`;                         // 2.4.2: the tab names the view
   Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent)))
     .then(() => { labelControls(view); if (!location.hash.includes('#view')) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
@@ -122,6 +122,7 @@ function builtCell(r) { if (r.bldg_count === null || r.bldg_count === undefined)
 function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = `#/site/${encodeURIComponent(tr.dataset.c)}/${encodeURIComponent(tr.dataset.a)}`); }
 async function searchView(q) {
   if (!q) { location.hash = '#/home'; return; }
+  if (/\b(contiguous|assembl\w*|adjoining|combine)\b/i.test(q)) { location.hash = '#/assemble/' + encodeURIComponent(q); return; }
   $('#topQ').value = q;
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
   const f = await api('/api/search', {body: {text: q}}); LAST = f;
@@ -245,6 +246,64 @@ function describeView() {
   where.textContent = place + what;
   inv.innerHTML = top.length ? `<h3 style="margin:10px 0 4px">Parcels in view</h3><div class="tbl"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th>Where</th><th>Nearest line</th><th class="n">Exit mi</th><th class="n">Floodplain</th><th>Tenure</th><th>Appraisal</th></tr></thead><tbody>${top.map(p =>
     `<tr><td>${esc(p.co)}</td><td><a href="#/site/${encodeURIComponent(p.co)}/${encodeURIComponent(p.apn)}">${esc(p.apn)}</a></td><td class="n">${fmt(p.ac)}</td><td>${p.city ? 'in ' + esc(p.city) : p.etj ? esc(p.etj) + ' ETJ' : 'unincorporated'}</td><td>${p.hv != null ? `${esc(p.kv || '?')} kV, ${fmt(p.hv)} mi` : 'not measured'}</td><td class="n">${p.ex != null ? fmt(p.ex) : '—'}</td><td class="n">${p.fl ? Math.round(p.fl) + '%' : 'none'}</td><td>${p.ten != null ? 'held ' + Math.floor(p.ten) + '+ yr' : 'unknown'}</td><td>${p.sa === 'open-space' ? 'open-space' : p.sa ? esc(p.sa) : '—'}</td></tr>`).join('')}</tbody></table></div>` : '';
+}
+
+/* ------------------------------------------------------------ assemble --- */
+// The Parcel Assembly Engine: a contiguous site of the asked acreage inside a radius of a substation, a parcel or a point.
+async function assembleView(ask) {
+  const v = $('#view');
+  const qs = new URLSearchParams(ask ? {q: ask} : {});
+  v.innerHTML = `<h1>Parcel Assembly</h1>
+  <p class="mute">Ask for a contiguous site and the engine reads the parcel outlines around the centre from TxGIO's StratMap layer, joins the tracts that touch, grows assemblages into your acreage window and ranks them on fit, tracts and owners, road frontage, flood, slope, what is built and power distance. The first search of an area takes about a minute; the outlines are kept after.</p>
+  <form id="asmForm" class="card" style="margin-bottom:12px">
+    <label class="small mute" for="asmText">The ask</label>
+    <input id="asmText" style="width:100%" placeholder="Build me a contiguous 400–700 acre site within 5 miles of the Navo substation" value="${esc(qs.get('q') || '')}">
+    <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:10px">
+      <label class="small mute">Substation <input id="asmSub" placeholder="name on the HIFLD layer" value="${esc(qs.get('substation') || '')}"></label>
+      <label class="small mute">or parcel <input id="asmCounty" placeholder="County" style="width:110px" value="${esc(qs.get('county') || '')}"> <input id="asmApn" placeholder="Account" style="width:130px" value="${esc(qs.get('apn') || '')}"></label>
+      <label class="small mute">or point <input id="asmLat" placeholder="lat" style="width:90px" value="${esc(qs.get('lat') || '')}"> <input id="asmLon" placeholder="lon" style="width:90px" value="${esc(qs.get('lon') || '')}"></label>
+      <label class="small mute">Radius mi <input id="asmR" type="number" step="0.5" min="0.5" max="25" style="width:70px" value="${esc(qs.get('radius') || '')}"></label>
+      <label class="small mute">Acres <input id="asmLo" type="number" min="1" style="width:80px" placeholder="min" value="${esc(qs.get('acres_min') || '')}"> – <input id="asmHi" type="number" min="1" style="width:80px" placeholder="max" value="${esc(qs.get('acres_max') || '')}"></label>
+      <button class="pri" type="submit" id="asmGo">Assemble</button>
+    </div></form>
+  <div id="asmOut" aria-live="polite"></div>`;
+  labelControls(v);
+  const run = async () => {
+    const out = $('#asmOut'); out.innerHTML = '<p class="mute">Reading the parcel outlines around the centre and growing assemblages — about a minute the first time…</p>';
+    const bodyReq = {text: $('#asmText').value, substation: $('#asmSub').value, county: $('#asmCounty').value, apn: $('#asmApn').value,
+      lat: $('#asmLat').value, lon: $('#asmLon').value, radius_mi: $('#asmR').value, acres_min: $('#asmLo').value, acres_max: $('#asmHi').value};
+    let r;
+    try { r = await api('/api/assemble', {body: bodyReq}); } catch (e) { out.innerHTML = `<p class="warn">${esc(e && e.message || e && e.detail || String(e))}</p>`; return; }
+    renderAssemblages(out, r);
+  };
+  $('#asmForm').onsubmit = e => { e.preventDefault(); run(); };
+  if (qs.get('q') || qs.get('substation') || qs.get('apn') || qs.get('lat')) run();
+}
+function renderAssemblages(out, r) {
+  const A = r.assemblages || [];
+  const head = `<p class="small mute">${r.label ? esc(r.label) + ' · ' : ''}${fmt(r.radius_mi, 1)} mi radius · ${fmt(r.acres[0])}–${fmt(r.acres[1])} acres · ${fmt(r.candidates)} candidate parcels, ${fmt(r.polygons)} with the district's outline · ${fmt(r.grown || 0)} assemblages grown, ${A.length} kept · ${esc(r.note || '')}${r.understood && r.understood.length ? ' · read as: ' + esc(r.understood.join(', ')) : ''}</p>`;
+  if (!A.length) { out.innerHTML = head + '<p class="warn">No assemblage lands in that window inside that radius. Widen the radius, loosen the acreage, or move the centre.</p>'; return; }
+  out.innerHTML = head + `<div id="asmMap" style="height:420px;border:1px solid var(--line);border-radius:6px;margin-bottom:12px" role="img" aria-label="Map of the ${A.length} assemblages, drawn as outlines"></div>
+  <div class="tbl"><table><thead><tr><th class="n">#</th><th class="n">Score</th><th class="n">Acres</th><th class="n">Tracts</th><th class="n">Owners</th><th>Complexity</th><th class="n">Frontage</th><th class="n">Flood</th><th class="n">Grade</th><th class="n">Built</th><th class="n">Substation</th><th>Issues</th></tr></thead><tbody>
+  ${A.map(a => `<tr class="click asm" data-i="${a.rank}"><td class="n">${a.rank}</td><td class="n"><b>${fmt(a.score)}</b></td><td class="n">${fmt(a.acres)}</td><td class="n">${a.tracts}</td><td class="n">${a.owners}</td><td><span class="pill ${a.complexity === 'low' ? 'go' : a.complexity === 'medium' ? 'inv' : 'nogo'}">${esc(a.complexity)}</span>${a.road_gaps ? ` <span class="small mute">${a.road_gaps} road gap${a.road_gaps > 1 ? 's' : ''}</span>` : ''}${a.approximate ? ' <span class="small mute">approx.</span>' : ''}</td><td class="n">${a.frontage_tracts}</td><td class="n">${fmt(a.flood_pct)}%</td><td class="n">${fmt(a.slope_pct, 1)}%</td><td class="n">${a.built_sqft ? fmt(a.built_sqft) + ' sq ft' : 'none'}</td><td class="n">${a.substation_mi != null ? fmt(a.substation_mi, 1) + ' mi' : '—'}</td><td class="small">${esc((a.issues || [])[0] || (a.facts || [])[0] || '')}</td></tr>
+  <tr class="asmDetail" data-i="${a.rank}" hidden><td colspan="12"><ul class="t">${(a.facts || []).map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join('')}${(a.issues || []).map(t => `<li><span class="tier conf">Requires confirmation<span class="sr">: </span></span>${esc(t)}</li>`).join('')}</ul>
+    <div class="tbl"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Flood</th><th class="n">Road m</th><th class="n">Built</th><th>Outline</th></tr></thead><tbody>${a.parcels.map(p => `<tr><td>${esc(p.county)}</td><td><a href="#/site/${encodeURIComponent(p.county)}/${encodeURIComponent(p.apn)}">${esc(p.apn)}</a></td><td class="n">${fmt(p.acres, 1)}</td><td class="n">${p.flood_pct}%</td><td class="n">${p.road_m != null ? fmt(p.road_m) : '—'}</td><td class="n">${p.built_sqft ? fmt(p.built_sqft) + ' sq ft' : 'none'}</td><td class="small">${p.approximate ? 'circle of its acreage (no service polygon)' : "district's outline"}</td></tr>`).join('')}</tbody></table></div></td></tr>`).join('')}
+  </tbody></table></div>`;
+  out.querySelectorAll('tr.asm').forEach(tr => tr.onclick = () => { const d = out.querySelector(`tr.asmDetail[data-i="${tr.dataset.i}"]`); d.hidden = !d.hidden; if (window.__asmMap) { const a = A[+tr.dataset.i - 1]; window.__asmMap.flyTo({center: a.centroid, zoom: 13}); } });
+  // the map: every assemblage's union outline, ranked colours, a popup with its line
+  if (!window.maplibregl) return;
+  const fc = {type: 'FeatureCollection', features: A.map(a => ({type: 'Feature', geometry: a.geometry, properties: {rank: a.rank, line: `#${a.rank} · ${fmt(a.acres)} ac · ${a.tracts} tracts · ${a.owners} owners · ${a.complexity}`}}))};
+  const m = new maplibregl.Map({container: 'asmMap', style: {version: 8, sources: {carto: {type: 'raster', tileSize: 256, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: r.centre, zoom: 11});
+  window.__asmMap = m;
+  m.addControl(new maplibregl.NavigationControl(), 'top-right');
+  const arm = () => { if (m.getSource('asm')) return; m.addSource('asm', {type: 'geojson', data: fc});
+    m.addLayer({id: 'asm-fill', type: 'fill', source: 'asm', paint: {'fill-color': ['step', ['get', 'rank'], '#1f7a4d', 2, '#4d8c72', 4, '#b7791f', 7, '#8f5e14'], 'fill-opacity': 0.35}});
+    m.addLayer({id: 'asm-line', type: 'line', source: 'asm', paint: {'line-color': '#1f5560', 'line-width': 2}});
+    m.addSource('ctr', {type: 'geojson', data: {type: 'Feature', geometry: {type: 'Point', coordinates: r.centre}, properties: {}}});
+    m.addLayer({id: 'ctr', type: 'circle', source: 'ctr', paint: {'circle-radius': 7, 'circle-color': '#b3261e', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff'}});
+    m.on('click', 'asm-fill', e => new maplibregl.Popup().setLngLat(e.lngLat).setHTML(esc(e.features[0].properties.line)).addTo(m));
+    const b = new maplibregl.LngLatBounds(); A.forEach(a => { const g = a.geometry; const walk = c => Array.isArray(c[0]) ? c.forEach(walk) : b.extend(c); walk(g.coordinates); }); b.extend(r.centre); m.fitBounds(b, {padding: 30}); };
+  m.once('style.load', arm); m.once('load', arm); setTimeout(arm, 3000);
 }
 
 /* ---------------------------------------------------------------- site --- */

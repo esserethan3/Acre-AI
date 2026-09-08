@@ -3292,6 +3292,55 @@ check("structures" in _sl.LINES and all(k in _sl.SITE_FIELDS for k in _bb.FIELDS
       and _ic.ORDER.index("buildings") == _ic.ORDER.index("fuels") + 1, "the structures line, its six fields and the chain pass are registered")
 
 print()
+print("parcel assembly")
+import assembly as _asm
+_pr = _asm.parse_request("Build me a contiguous 400–700 acre site within 5 miles of the Navo substation")
+check(_pr["acres_min"] == 400 and _pr["acres_max"] == 700 and _pr["radius_mi"] == 5 and _pr["substation"] == "navo" and "400–700 acres" in _pr["understood"],
+      "the ask parses: the acreage window, the radius and the substation's name without the word")
+check(_asm.parse_request("300 acres near the line")["acres_max"] == 450 and _asm.parse_request("nothing here")["acres_min"] is None, "a single acreage is the ask plus half; no number, no window")
+check(_asm.find_substation("navo substation", {"NAVO": [(-96.9, 33.2, "Denton")]}) == (-96.9, 33.2, "Denton") and _asm.find_substation("nowhere", {}) is None,
+      "a substation is found by name with or without the word, and a miss is None")
+# six 100-acre squares in two rows; a 30 m road between the rows; owner A holds the top row, B and C split the bottom
+import duckdb as _dk
+import math as _mth
+_side = (100 * 4046.8564224) ** 0.5; _kx = 111320.0 * _mth.cos(_mth.radians(30.0)); _ky = 110540.0
+def _sq(i, j):
+    x0 = -97.0 + i * (_side + 1.0) / _kx; y0 = 30.0 + j * (_side + 30.0) / _ky
+    return [[[x0, y0], [x0 + _side / _kx, y0], [x0 + _side / _kx, y0 + _side / _ky], [x0, y0 + _side / _ky], [x0, y0]]]
+_polys = []; _rows = []
+for j in range(2):
+    for i in range(3):
+        sq = _sq(i, j); cx = sum(c[0] for c in sq[0][:4]) / 4; cy = sum(c[1] for c in sq[0][:4]) / 4
+        apn = f"R{j}{i}"; owner = "A" if j == 1 else ("B" if i < 2 else "C")
+        _polys.append({"county": "TEST", "prop_id": _asm._digits(apn) or str(j * 3 + i), "owner": _asm.owner_key(owner), "gis_acres": 100.0, "rings": sq})
+        _rows.append(("Test", apn, cx, cy, 100.0, 0.3 if (i, j) == (2, 0) else 0.0, 20.0 if i == 0 else 500.0, 2000.0 if j == 0 else 200.0, 1.0))
+for k, r in enumerate(_rows):
+    _polys[k]["prop_id"] = str(k)                      # the service's account for square k
+    _rows[k] = (r[0], f"R{k}", *r[2:])
+_con = _dk.connect()
+_con.execute("create table parcels (county varchar, apn varchar, \"location.lon\" double, \"location.lat\" double, \"parcel.gross_acres\" double, \"parcel.sfha_fraction\" double, \"parcel.nearest_road_m\" double, \"parcel.substation_m\" double, \"parcel.dem_slope_pct\" double)")
+_con.executemany("insert into parcels values (?,?,?,?,?,?,?,?,?)", _rows)
+_ctr = (-97.0 + 1.5 * _side / _kx, 30.0 + _side / _ky)
+_res = _asm.assemble(_con, _ctr[0], _ctr[1], 2.0, 280.0, 420.0, top=5, polygons=_polys)
+_a0 = _res["assemblages"][0] if _res["assemblages"] else {}
+check(_res["candidates"] == 6 and _res["polygons"] == 6 and _res["assemblages"] and 280 <= _a0["acres"] <= 420 and _a0["tracts"] in (3, 4),
+      f"six squares, six outlines; the best assemblage lands in the window with three or four tracts: {_a0.get('acres')} ac, {_a0.get('tracts')} tracts, {_a0.get('owners')} owners, {_a0.get('complexity')}")
+check(all(a["road_gaps"] == 0 for a in _res["assemblages"] if a["owners"] == 1) and any(a["owners"] == 1 and a["complexity"] == "low" for a in _res["assemblages"]),
+      "the single-owner top row is a low-complexity assemblage with no road gap: " + str([(a["acres"], a["owners"], a["road_gaps"], a["complexity"]) for a in _res["assemblages"]]))
+_cc = _asm.candidates(_con, _ctr[0], _ctr[1], 2.0 * 1609.344); _cc, _adj = _asm.build(_cc, _polys, _ctr[0], _ctr[1])
+_ix = {c["apn"]: i for i, c in enumerate(_cc)}
+_x = _asm.assess(frozenset([_ix["R0"], _ix["R3"]]), _cc, _adj, 150.0, 250.0, _ctr[0], _ctr[1])
+check(_adj[_ix["R0"]].get(_ix["R1"]) == "touch" and _adj[_ix["R0"]].get(_ix["R3"]) == "road" and _x["road_gaps"] == 1 and any("road gap" in t for t in _x["issues"]) and _x["owners"] == 2,
+      "squares in a row touch, the rows are across a road, and an assemblage that crosses it says so with its two owners: " + str(_x["issues"][:1]))
+check(all(a["frontage_tracts"] >= 1 for a in _res["assemblages"] if any(p["apn"] in ("R0", "R3") for p in a["parcels"])) and _a0["geometry"]["type"] in ("Polygon", "MultiPolygon") and len(_a0["parcels"]) == _a0["tracts"],
+      "frontage counts the tracts with a road at the line; the answer carries a union outline and its parcels")
+_res2 = _asm.assemble(_con, _ctr[0], _ctr[1], 2.0, 280.0, 420.0, top=5, polygons=_polys[:5])
+check(_res2["polygons"] == 5 and any(a["approximate"] for a in _res2["assemblages"]) and "stand in as circles" in _res2["note"],
+      "a candidate the service has no polygon for stands in as a circle and the answer says which are approximate")
+check(_asm.owner_key("SMITH JOHN ET UX") == _asm.owner_key("Smith, John") and _asm.owner_key("") == "" and _asm.owner_key("SMITH JOHN") != _asm.owner_key("JONES MARY"),
+      "owner keys normalise spouse and entity suffixes and never carry the name")
+
+print()
 print("services")
 _svb = _mod("services_bulk")
 _svl = _sl.services_line

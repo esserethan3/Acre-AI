@@ -98,7 +98,7 @@ def parse(text: str) -> dict:
     p = {"text": text, "use": None, "load_mw": None, "water_afy": None, "acres_min": None, "acres_max": None,
          "transmission_max_mi": None, "transmission_min_kv": None, "substation_max_mi": None, "flood_max_pct": None, "floodway_max_pct": None, "exclude_floodway": True,
          "interstate_max_mi": None, "highway_max_mi": None, "exit_max_mi": None, "rail_max_mi": None, "airport_max_mi": None,
-         "slope_max_pct": None, "pipeline_max_mi": None, "hospital_max_mi": None, "max_land_value": None, "min_school_rating": None, "exclude_etj": False, "require_oz": False, "exclude_nonattainment": False, "exclude_line": False, "exclude_pipelines": False, "exclude_wetlands": False, "exclude_critical_habitat": False, "exclude_edwards": False, "exclude_protected": False, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
+         "slope_max_pct": None, "min_tree_pct": None, "max_tree_pct": None, "pipeline_max_mi": None, "hospital_max_mi": None, "max_land_value": None, "min_school_rating": None, "exclude_etj": False, "require_oz": False, "exclude_nonattainment": False, "exclude_line": False, "exclude_pipelines": False, "exclude_wetlands": False, "exclude_critical_habitat": False, "exclude_edwards": False, "exclude_protected": False, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
          "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
          "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None,
          "special_appraisal": None, "homestead": None, "structures": None, "understood": [], "ignored": []}
@@ -269,9 +269,15 @@ def parse(text: str) -> dict:
         # "Travis County", and "Travis, Hays or Williamson County" — a name a few words ahead of the word
         if (re.search(r"\b" + re.escape(c.lower()) + r" count(?:y|ies)\b", t) or re.search(r"\b" + re.escape(c.lower()) + r"\b(?=(?:\s*,\s*|\s+(?:or|and)\s+)(?:[a-z.]+\s+){0,6}?count(?:y|ies)\b)", t)) and c not in p["counties"]:
             p["counties"].append(c); p["understood"].append(f"{c} County")
-    # what looked like a requirement and was not read
-    for word in ("shape", "contiguous", "easement", "mortgage", "zoned", "zoning", "for sale", "listed", "asking"):
-        if word in t and not any(word in u for u in p["understood"]):
+    # tree cover: "wooded" and "cleared" on NLCD's tree share in a parcel-sized window
+    if re.search(r"\bwooded\b|\btimbered\b|\bforested\b|heavily treed|tree cover(?:ed)?\b|\btimberland\b", t):
+        p["min_tree_pct"] = 50.0; p["understood"].append("wooded (tree cover 50%+ in a parcel-sized window, NLCD 2021; unstamped parcels pass)")
+    elif re.search(r"\bcleared\b|\bopen (?:land|ground|pasture|fields?|prairie)\b|\bpasture(?:land)?\b|\bcropland\b|\bfarmland\b|\btreeless\b|\bno trees\b|\bfew trees\b", t):
+        p["max_tree_pct"] = 20.0; p["understood"].append("open ground (tree cover under 20% in a parcel-sized window, NLCD 2021; unstamped parcels pass)")
+    # what looked like a requirement and was not read: no stamped layer answers it, and the chip says so
+    for word in ("shape", "contiguous", "easement", "mortgage", "zoned", "zoning", "for sale", "listed", "asking", "mineral", "hoa", "helipad", "airstrip", "elevation",
+                 "paved", "gravel", "deed restriction", "covenant", "survey", "title", "view", "fence", "barn", "irrigat", "crop", "hunting", "lease", "rent", "cap rate", "owner financ", "seller financ"):
+        if re.search(r"\b" + re.escape(word), t) and not any(word in u for u in p["understood"]):
             p["ignored"].append(word)
     p["use_stated"] = bool(p["use"])
     if not p["use"]:
@@ -292,7 +298,7 @@ def target_of(p: dict) -> dict:
 
 NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_min_kv", "substation_max_mi", "flood_max_pct", "floodway_max_pct",
                  "interstate_max_mi", "highway_max_mi", "rail_max_mi", "airport_max_mi", "fiber_max_mi", "exit_max_mi",
-                 "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi", "hospital_max_mi", "max_land_value")
+                 "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi", "hospital_max_mi", "max_land_value", "min_tree_pct", "max_tree_pct")
 
 
 def _numeric_profile(p: dict) -> dict:
@@ -354,6 +360,10 @@ def where_sql(p: dict) -> str:
         w.append(f'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0) <= {p["slope_max_pct"]}')
     if p.get("hospital_max_mi"):
         w.append(f'"parcel.hospital_m" <= {p["hospital_max_mi"] * MI}')
+    if p.get("min_tree_pct") is not None:
+        w.append(f'("parcel.tree_pct" is null or "parcel.tree_pct" >= {p["min_tree_pct"]})')
+    if p.get("max_tree_pct") is not None:
+        w.append(f'("parcel.tree_pct" is null or "parcel.tree_pct" <= {p["max_tree_pct"]})')
     if p.get("exclude_etj"):
         w.append('upper(coalesce("parcel.etj_of", \'NONE\')) = \'NONE\'')
     if p.get("require_oz"):

@@ -58,6 +58,7 @@ import knowledge                                                          # noqa
 import hooks                                                              # noqa: E402
 import digest                                                             # noqa: E402
 import wsexport                                                           # noqa: E402
+import totp                                                               # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -551,7 +552,8 @@ def current(request: Request) -> dict:
         u = db.user_for_token(_dbcon, request.cookies.get(COOKIE))
     if not u:
         raise HTTPException(401, "sign in")
-    if u.get("must_change") and request.url.path not in ("/api/me", "/api/password", "/api/logout"):
+    if u.get("must_change") and request.url.path not in ("/api/me", "/api/password", "/api/logout") and not (request.method == "GET" and request.url.path == "/api/workspace"):
+        # until the temporary password is replaced, only the Settings page's own reads answer — the workspace read it draws the password card from, and nothing that writes
         raise HTTPException(403, "set a password of your own first (Settings)")
     u["workspace"] = q1("select * from workspaces where id=?", (u["workspace_id"],))
     return u
@@ -632,17 +634,30 @@ async def login(request: Request):
     if _throttled(keys):
         raise HTTPException(429, "too many attempts — wait ten minutes")
     with _dblock:
-        res = db.authenticate(_dbcon, email, d.get("password") or "")
-    if not res:
+        u = db.check_password(_dbcon, email, d.get("password") or "")
+    if not u:
         _failed(keys)
         raise HTTPException(401, "that email and password do not match")
+    if u.get("totp_enabled"):
+        # the second factor: the password is right, and the sign-in still waits for the current code from the person's authenticator
+        code = str(d.get("code") or "").strip()
+        if not code:
+            raise HTTPException(401, SECOND_FACTOR_MSG)
+        counter = totp.verify(u.get("totp_secret") or "", code, last=u.get("totp_last"))
+        if counter is None:
+            _failed(keys)
+            raise HTTPException(401, "that code is not right, or has already been used — wait for the next one")
+        x("update users set totp_last=? where id=?", (counter, u["id"]))
+    with _dblock:
+        token = db.open_session(_dbcon, u["id"])
     for k in keys:
         _login_fails.pop(k, None)
-    u = res["user"]; u.pop("pw_hash", None); u.pop("salt", None)
+    for k in ("pw_hash", "salt", "totp_secret"):
+        u.pop(k, None)
     db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} signed in")
     resp = JSONResponse({"user": u, "workspace": q1("select * from workspaces where id=?", (u["workspace_id"],))})
     secure = COOKIE_SECURE or request.url.scheme == "https" or (request.headers.get("x-forwarded-proto") or "").lower() == "https"
-    resp.set_cookie(COOKIE, res["token"], httponly=True, samesite="lax", secure=secure, max_age=14 * 86400, path="/")
+    resp.set_cookie(COOKIE, token, httponly=True, samesite="lax", secure=secure, max_age=14 * 86400, path="/")
     return resp
 
 
@@ -660,6 +675,57 @@ def me(request: Request):
     u = current(request)
     return {"user": {k: v for k, v in u.items() if k != "workspace"}, "workspace": u["workspace"], "index": index_status(),
             "stages": db.STAGES, "roles": db.ROLES, "targets": rd.TARGETS, "unread_alerts": unread_alerts(u)}
+
+
+# ------------------------------------------------------------ second factor --
+# totp.py: a six-digit time-based code (RFC 6238) after the password, turned
+# on by each person under Settings. The secret never leaves the store after
+# setup, a code is accepted once, the password turns it off, and an admin can
+# reset a locked-out colleague from the Team page.
+
+SECOND_FACTOR_MSG = "second factor: enter the six-digit code from your authenticator app"
+
+
+def _person(u: dict) -> None:
+    if u.get("api"):
+        raise HTTPException(403, "a bearer key has no second factor")
+
+
+@app.post("/api/2fa/setup")
+def tfa_setup(request: Request):
+    u = current(request); _person(u)
+    secret = totp.new_secret()
+    x("update users set totp_secret=?, totp_enabled=0, totp_last=null where id=?", (secret, u["id"]))
+    return {"secret": secret, "uri": totp.uri(secret, u["email"]), "digits": totp.DIGITS, "period": totp.STEP,
+            "note": "add the key to your authenticator app, then enter the code it shows to turn the second factor on"}
+
+
+@app.post("/api/2fa/enable")
+async def tfa_enable(request: Request):
+    u = current(request); _person(u); d = await body(request)
+    row = q1("select totp_secret, totp_enabled from users where id=?", (u["id"],))
+    if not row or not row["totp_secret"]:
+        raise HTTPException(400, "set the second factor up first")
+    if row["totp_enabled"]:
+        return {"enabled": True}
+    counter = totp.verify(row["totp_secret"], d.get("code"))
+    if counter is None:
+        raise HTTPException(400, "that code is not right — check the phone's clock and try the next one")
+    x("update users set totp_enabled=1, totp_last=? where id=?", (counter, u["id"]))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} turned the second factor on")
+    return {"enabled": True}
+
+
+@app.post("/api/2fa/disable")
+async def tfa_disable(request: Request):
+    u = current(request); _person(u); d = await body(request)
+    with _dblock:
+        ok = db.check_password(_dbcon, u["email"], d.get("password") or "")
+    if not ok:
+        raise HTTPException(401, "your password is needed to turn the second factor off")
+    x("update users set totp_secret=null, totp_enabled=0, totp_last=null where id=?", (u["id"],))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} turned the second factor off")
+    return {"enabled": False}
 
 
 @app.post("/api/password")
@@ -3035,7 +3101,7 @@ def data(request: Request):
 @app.get("/api/team")
 def team(request: Request):
     u = current(request); require(u, "admin", "analyst", "viewer")
-    return {"users": q("select id, email, name, role, created, last_login, must_change from users where workspace_id=? order by created", (u["workspace_id"],)),
+    return {"users": q("select id, email, name, role, created, last_login, must_change, totp_enabled from users where workspace_id=? order by created", (u["workspace_id"],)),
             "activity": q("select a.*, u.name as user from activity a left join users u on u.id=a.user_id where a.workspace_id=? order by a.at desc limit 100", (u["workspace_id"],))}
 
 
@@ -3072,6 +3138,10 @@ async def team_patch(request: Request, uid: int):
         x("update users set role=? where id=?", (d["role"], uid))
     if "name" in d:
         x("update users set name=? where id=?", (d["name"], uid))
+    if d.get("reset_2fa"):
+        # a locked-out colleague: the factor comes off, the password stands, and they set it up again on their next visit
+        x("update users set totp_secret=null, totp_enabled=0, totp_last=null where id=?", (uid,))
+        db.log(_dbcon, u["workspace_id"], u["id"], f"second factor reset for {t['email']}")
     if d.get("reset_password"):
         with _dblock:
             pw = secrets.token_urlsafe(10); db.set_password(_dbcon, uid, pw)

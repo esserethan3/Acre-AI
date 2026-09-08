@@ -52,18 +52,32 @@ def window_side_m(acres) -> float:
     return max(MIN_SIDE_M, min(MAX_SIDE_M, 2.4 * 2.0 * circle_radius_m(acres)))
 
 
-def newest_scene(lon: float, lat: float) -> dict | None:
-    body = json.dumps({"collections": ["naip"], "intersects": {"type": "Point", "coordinates": [lon, lat]}, "limit": 1,
+def newest_scenes(lon: float, lat: float, side_m: float) -> list[dict]:
+    """The NAIP scenes of the newest year that touch the window — a window
+    of a few kilometres crosses quarter-quad edges, so one scene leaves a
+    black band. The scene under the centroid comes first."""
+    dx, dy = side_m / 2.0 / (111320.0 * max(0.2, math.cos(math.radians(lat)))), side_m / 2.0 / 110540.0
+    body = json.dumps({"collections": ["naip"], "bbox": [lon - dx, lat - dy, lon + dx, lat + dy], "limit": 12,
                        "sortby": [{"field": "datetime", "direction": "desc"}]}).encode()
-    feats = _get(STAC, body).get("features") or []
-    if not feats:
-        return None
-    f = feats[0]
-    href = f["assets"]["image"]["href"]
-    host = href.split("/")[2]
-    if not host.endswith(BLOB_SUFFIX):
-        return None
-    return {"id": f["id"], "date": (f["properties"].get("datetime") or "")[:10], "gsd": f["properties"].get("gsd"), "href": href}
+    out = []
+    for f in _get(STAC, body).get("features") or []:
+        href = f["assets"]["image"]["href"]
+        if not href.split("/")[2].endswith(BLOB_SUFFIX):
+            continue
+        b = f.get("bbox") or [0, 0, 0, 0]
+        out.append({"id": f["id"], "date": (f["properties"].get("datetime") or "")[:10], "gsd": f["properties"].get("gsd"), "href": href,
+                    "under": b[0] <= lon <= b[2] and b[1] <= lat <= b[3]})
+    if not out:
+        return []
+    year = max(s["date"][:4] for s in out)
+    keep = [s for s in out if s["date"][:4] == year]
+    keep.sort(key=lambda s: (not s["under"], s["date"]), reverse=False)
+    return keep
+
+
+def newest_scene(lon: float, lat: float) -> dict | None:
+    scenes = newest_scenes(lon, lat, 1.0)
+    return scenes[0] if scenes else None
 
 
 def token() -> str:
@@ -73,19 +87,34 @@ def token() -> str:
     return _token["token"]
 
 
-def read_window(href: str, lon: float, lat: float, side_m: float, px: int = PX):
+def read_window(scenes, lon: float, lat: float, side_m: float, px: int = PX):
     """RGB uint8 array (3, px, px) of the square window centred on the point,
-    and the window's bounds in the scene's CRS."""
+    composited from the scenes in order — the first scene's pixels stand,
+    the others fill what it left black — in the first scene's CRS."""
     import numpy as np, rasterio
     from rasterio.warp import transform
     from rasterio.windows import from_bounds
+    if isinstance(scenes, str):
+        scenes = [{"href": scenes}]
+    out = np.zeros((3, px, px), dtype="uint8")
+    crs = None; bounds = None
     with rasterio.Env(CURL_CA_BUNDLE=CA if os.path.exists(CA) else None, GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_TIMEOUT=60):
-        with rasterio.open(href + "?" + token()) as ds:
-            pt = transform("EPSG:4326", ds.crs, [lon], [lat])
-            cx, cy, h = float(pt[0][0]), float(pt[1][0]), side_m / 2.0
-            w = from_bounds(cx - h, cy - h, cx + h, cy + h, ds.transform)
-            a = ds.read([1, 2, 3], window=w, out_shape=(3, px, px), boundless=True, fill_value=0)
-    return np.asarray(a), (cx - h, cy - h, cx + h, cy + h)
+        for sc in scenes:
+            with rasterio.open(sc["href"] + "?" + token()) as ds:
+                if crs is None:
+                    crs = ds.crs
+                    pt = transform("EPSG:4326", ds.crs, [lon], [lat])
+                    cx, cy, h = float(pt[0][0]), float(pt[1][0]), side_m / 2.0
+                    bounds = (cx - h, cy - h, cx + h, cy + h)
+                elif ds.crs != crs:
+                    continue                                    # a neighbour in the next UTM zone: rare, and a band is better than a misregistered fill
+                w = from_bounds(*bounds, ds.transform)
+                a = np.asarray(ds.read([1, 2, 3], window=w, out_shape=(3, px, px), boundless=True, fill_value=0))
+            gap = out.max(axis=0) == 0
+            out[:, gap] = a[:, gap]
+            if not gap.any() or not (out.max(axis=0) == 0).any():
+                break
+    return out, bounds
 
 
 def render(rgb, side_m: float, radius_m: float, date: str, county: str, apn: str) -> bytes:
@@ -139,17 +168,18 @@ def fetch(county: str, apn: str, lon: float, lat: float, acres, root: str | None
     if hit:
         return hit
     try:
-        scene = newest_scene(lon, lat)
-        if not scene:
-            return None
         side, radius = window_side_m(acres), circle_radius_m(acres)
-        rgb, _ = read_window(scene["href"], lon, lat, side)
+        scenes = newest_scenes(lon, lat, side)
+        if not scenes:
+            return None
+        scene = scenes[0]
+        rgb, _ = read_window(scenes, lon, lat, side)
         png = render(rgb, side, radius, scene["date"], county, apn)
     except Exception:
         return None
     png_path, meta_path = paths(county, apn, root)
     os.makedirs(os.path.dirname(png_path), exist_ok=True)
-    meta = {"scene": scene["id"], "date": scene["date"], "gsd_m": scene["gsd"], "side_m": round(side), "radius_m": round(radius),
+    meta = {"scene": scene["id"], "scenes": [sc["id"] for sc in scenes], "date": scene["date"], "gsd_m": scene["gsd"], "side_m": round(side), "radius_m": round(radius),
             "source": "USDA NAIP via the Microsoft Planetary Computer (public domain)", "fetched": time.strftime("%Y-%m-%d")}
     tmp = png_path + ".tmp"
     with open(tmp, "wb") as fh:

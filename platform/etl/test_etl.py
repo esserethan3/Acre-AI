@@ -4761,4 +4761,35 @@ _tr, _tb = _uw.tax_rate(_urec, _A)
 check(0.005 < _tr < 0.04 and ("units" in _tb or "default" in _tb), f"the tax rate reads the parcel's known units or says it defaulted ({_tr}, {_tb[:60]})")
 check(len(_uw.text(_uc)) == 2 and _uw.text(_uc)[0] == _uc["verdict"] and "all-in cost" in _uw.text(_uc)[1], "the model's words: the verdict and the base case")
 
+print("entitlement timeline")
+import timeline as _tl
+_trec = dict(_rd.DEMO); _tt = dict(_rd.TARGETS["data_center"], use="data_center")
+_t1 = _tl.build(_trec, _tt)
+_tk = [x["key"] for x in _t1["steps"]]
+check("large_load" in _tk and "substation" in _tk and "plat" in _tk and "floodplain" in _tk and "water_serve" in _tk and "tpdes" in _tk and "air" in _tk and "access" not in _tk and "line" not in _tk,
+      f"a 150 MW data center on the demo tract: the large-load process and a substation, the ETJ plat, a floodplain permit, the CCN's will-serve, a TPDES plant, the generators' air authorisation — no TxDOT permit at 900 m from the highway ({_tk})")
+check(_t1["totals"]["best"] <= _t1["totals"]["expected"] <= _t1["totals"]["difficult"] and _t1["ends_with"] == "energise" and _t1["critical_path"][0] == "large_load" and _t1["critical_path"][-1] == "energise" and "long pole" in _t1["verdict"],
+      f"the cases order, the path ends energised and the long pole is named ({_t1['verdict']})")
+_plat = next(x for x in _t1["steps"] if x["key"] == "plat")
+check("Temple ETJ" in _plat["label"] and "212.007" in _plat["authority"] and any(x["key"] == "dev_agreement" for x in _t1["steps"]), "in an ETJ the plat goes through the city's agreement with the county, with a development agreement beside it")
+_civil = next(x for x in _t1["steps"] if x["key"] == "civil")
+check(set(_civil["depends_on"]) >= {"plat", "floodplain", "close"} and _civil["start"] >= max(x["finish"] for x in _t1["steps"] if x["key"] in _civil["depends_on"]), "civil design waits on the plat, the floodplain permit and the closing")
+_t2 = _tl.build(_trec, dict(_tt, load_mw=50.0))
+check("large_load" not in [x["key"] for x in _t2["steps"]] and "service" in [x["key"] for x in _t2["steps"]] and _t2["totals"]["expected"] < _t1["totals"]["expected"], f"50 MW is a service request, not the large-load process, and finishes sooner ({_t2['totals']})")
+_t3 = _tl.build(dict(_trec, **{"parcel.highway_m": 300.0, "parcel.in_city": "Temple", "parcel.zoning_code": "AG", "parcel.floodway_fraction": 0.1, "parcel.wetland_m": 0.0, "parcel.critical_habitat": "Golden-cheeked warbler", "parcel.grid_hv_m": 8000.0}), _tt)
+_k3 = [x["key"] for x in _t3["steps"]]
+check("access" in _k3 and "zoning" in _k3 and "clomr" in _k3 and "s404" in _k3 and "s7" in _k3 and "line" in _k3 and next(x for x in _t3["steps"] if x["key"] == "zoning")["label"].startswith("Rezoning") and next(x for x in _t3["steps"] if x["key"] == "clomr")["depends_on"] == ["floodplain"],
+      f"a highway frontage, a zoned city tract, a floodway, a wetland, critical habitat and a far line each add their step ({_k3})")
+_t4 = _tl.build(_trec, {"use": "land_hold"})
+check(_t4["ends_with"] == "close" and len(_t4["steps"]) == 4 and _t4["totals"]["expected"] == 5.0, f"a land hold is diligence and a closing ({_t4['totals']})")
+_t5 = _tl.build(dict(_trec, **{"parcel.in_city": "NONE", "parcel.etj_of": "NONE"}), _tt, county_rules={"name": "Bell", "platting": {"authority": "commissioners court"}})
+check(next(x for x in _t5["steps"] if x["key"] == "plat")["label"] == "County subdivision plat" and not next(x for x in _t5["steps"] if x["key"] == "plat")["default_basis"] and not _t5["defaults"], "unincorporated and outside every ETJ: the county plat on the county's own encoded rules, no default")
+_t6 = _tl.build(dict(_trec, **{"parcel.in_city": "NONE", "parcel.etj_of": "NONE"}), _tt)
+check(_t6["defaults"] == ["County subdivision plat"] and any("default basis" in n for n in _t6["notes"]), "without encoded rules the county plat says it rests on a default")
+_t7 = _tl.build(dict(_trec, **{"confirmed.power": {"mw": 150, "in_service": "2028-Q2"}}), _tt)
+check("2028-Q2" in next(x for x in _t7["steps"] if x["key"] == "large_load")["basis"], "a verified utility answer's in-service date is read into the power step")
+check(_tl.text(_t1)[0] == _t1["verdict"] and all("months" in x for x in _tl.text(_t1)[1:]) and len(_tl.text(_t1)) == 1 + len(_t1["critical_path"]), "the timeline's words: the verdict and the critical path")
+_sched = _tl.schedule([_tl._step("a", "A", "x", 1, 2, 3, ""), _tl._step("b", "B", "x", 1, 2, 3, "", deps=("a",)), _tl._step("c", "C", "x", 5, 5, 5, "")], 1)
+check(_sched["total_months"] == 5.0 and _sched["critical_path"] == ["c"] and _sched["steps"]["b"]["start"] == 2.0, "the scheduler: earliest start on the dependency graph, the longest chain is the path")
+
 print("all ETL transform tests passed")

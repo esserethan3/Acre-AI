@@ -33,6 +33,7 @@ td.n,th.n{text-align:right;white-space:nowrap}tr.click{cursor:pointer}tr.click:h
 .tbl{overflow-x:auto}
 .pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;white-space:nowrap}
 .go{background:var(--go)}.inv{background:var(--inv)}.nogo{background:var(--nogo)}.stage{background:var(--tint);color:var(--ink2);font-weight:600;letter-spacing:.03em}
+.gantt{position:relative;height:18px;background:var(--tint);border-radius:3px;min-width:160px}.gantt .bar{position:absolute;top:3px;height:12px;background:var(--est);border-radius:2px;opacity:.75}.gantt .bar.crit{background:var(--nogo);opacity:.85}.gantt span{position:absolute;right:4px;top:0;line-height:18px}tr.crit td{background:color-mix(in srgb, var(--nogo) 6%, transparent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.grid2{grid-template-columns:1fr}}
 .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.2)}
 .padLabel{background:#fff;color:#16232e;border:1px solid #8a5a12;border-radius:3px;padding:1px 6px;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none}

@@ -292,6 +292,11 @@ def main() -> None:
     check(_r300["budget_total"][1] > _r150["budget_total"][1] and _r300["residual"][1] > _r150["residual"][1] and _r300["components"]["power"] <= _r150["components"]["power"],
           f"300 MW costs more to connect, is worth more entitled, and reads the power no better ({_r150['budget_total']} vs {_r300['budget_total']}; power {_r150['components']['power']} vs {_r300['components']['power']})")
     check(c.get("/api/site/Bell/DEMO-1/scenarios.json?load_mw=1,2,3,4&water_afy=1,2,3,4").status_code == 400 and c.get("/api/site/Bell/DEMO-1/scenarios.json?load_mw=abc").status_code == 400, "more than twelve combinations or a non-number is a 400")
+    # the entitlement and permitting timeline
+    _tj = c.get("/api/site/Bell/DEMO-1/timeline.json?use=data_center&load_mw=150").json()["timeline"]
+    check(_tj["ends_with"] == "energise" and _tj["totals"]["expected"] > _tj["totals"]["best"] and any(x["key"] == "large_load" for x in _tj["steps"]) and _tj["text"][0] == _tj["verdict"], f"timeline.json schedules the site's steps ({_tj['verdict'][:100]})")
+    _s4 = c.get("/api/site/Bell/DEMO-1").json()
+    check(_s4["timeline"]["verdict"] == _tj["verdict"] and _s4["timeline"]["steps"][0]["start"] == 0, "the site payload carries the timeline for the page and the memo")
     # saved searches and alerts
     text = "Data center 200 to 600 acres, 345 kV within 3 miles, no floodway, 150 MW"
     ss = c.post("/api/searches", json={"text": text, "name": "Bell DC", "project_id": pid, "counts": {"tier1": 0}, "keys": []}).json()
@@ -312,6 +317,7 @@ def main() -> None:
     check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
     check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html and "Buildable pads" in html and "largest buildable pad" in html, "the memo's section 9 carries the tract measured on its outline and its pads")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
+    check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
     md = c.get(rep["url"] + ".md").text
     check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")
     for fmt, sig in (("csv", b"county,apn"), ("geojson", b"FeatureCollection"), ("kml", b"<kml"), ("xlsx", b"PK")):

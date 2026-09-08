@@ -502,8 +502,26 @@ async function loadGeometry(s) {
     <ul class="t">${(g.facts || []).filter(f => !f.startsWith('net developable')).map(f => `<li class="small">${esc(f)}</li>`).join('')}</ul>
     ${(m.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
     <p class="small mute">Measured ${esc(m.measured || '')} · ${esc(g.source || '')}</p>
-    <div id="padsBody"><p class="small mute">Placing the buildable pads…</p></div>`;
-  if (m.complete) loadPads(s); else $('#padsBody').innerHTML = '<p class="small mute">Pads are placed once every layer has answered.</p>';
+    <div id="padsBody"><p class="small mute">Placing the buildable pads…</p></div>
+    <div id="encBody"></div>`;
+  if (m.complete) { loadPads(s).then(() => loadEncumbrances(s)); } else $('#padsBody').innerHTML = '<p class="small mute">Pads are placed once every layer has answered.</p>';
+}
+async function loadEncumbrances(s) {
+  const body = $('#encBody'); if (!body) return; body.innerHTML = '<h3 style="margin:14px 0 4px">Title and easements</h3><p class="small mute">Drawing the encumbrance layer…</p>';
+  let e; try { e = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/encumbrances.json`); } catch (err) { body.innerHTML = `<h3 style="margin:14px 0 4px">Title and easements</h3><p class="small mute">${esc(err.message)}</p>`; return; }
+  if (!e || !e.encumbrances) { body.innerHTML = `<h3 style="margin:14px 0 4px">Title and easements</h3><p class="small mute">${esc(e?.why || 'No layer.')}</p>`; return; }
+  const E = e.encumbrances; const K = e.kinds;
+  body.innerHTML = `<h3 style="margin:14px 0 4px">Title and easements</h3><p class="small"><span class="tier fact">Verified fact<span class="sr">: </span></span><b>${esc((e.facts || [])[0] || '')}</b></p>
+    ${E.items.length ? `<div class="tbl"><table><thead><tr><th>Encumbrance</th><th class="n">Acres</th><th>Detail</th><th>Source</th></tr></thead><tbody>${E.items.map(i => `<tr><td><span class="swatch" style="background:${K[i.kind]?.colour || '#999'}" aria-hidden="true"></span>${esc(i.label)}${i.excludes ? '' : ' <span class="small mute">(a rule, not a bar)</span>'}</td><td class="n">${fmt(i.acres, 1)}</td><td class="small">${esc(i.detail)}</td><td class="small mute">${esc(i.source)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small mute">No mapped corridor, floodway, wetland or drainage strip on the outline.</p>'}
+    ${E.recorded.length ? `<h4 class="up" style="margin:10px 0 4px">Of record — the commitment in the data room</h4><ul class="t small">${E.recorded.map(r => `<li><span class="pill ${SEV[r.severity] || 'stage'}">${esc(r.severity)}</span> ${esc(r.label)} — <span class="mute">${esc(r.status)}</span></li>`).join('')}</ul>` : `<p class="small mute">${E.title_read ? 'The commitment in the room names no exception the reader maps.' : 'Add the title commitment to the data room and its Schedule B is matched against the mapped corridors.'}</p>`}
+    ${(e.facts || []).slice(1).filter(f => !f.startsWith('title:')).map(f => `<p class="small">${esc(f)}</p>`).join('')}${(E.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}`;
+  const m = window.__padMap; if (!m || !e.features.features.length) return;
+  const draw = () => { if (m.getSource('enc')) { m.getSource('enc').setData(e.features); return; }
+    m.addSource('enc', {type: 'geojson', data: e.features});
+    m.addLayer({id: 'enc-fill', type: 'fill', source: 'enc', paint: {'fill-color': ['get', 'colour'], 'fill-opacity': 0.35}}, m.getLayer('pads-fill') ? 'pads-fill' : undefined);
+    m.addLayer({id: 'enc-line', type: 'line', source: 'enc', paint: {'line-color': ['get', 'colour'], 'line-width': 1.2, 'line-dasharray': [2, 1]}}, m.getLayer('pads-fill') ? 'pads-fill' : undefined);
+    m.on('click', 'enc-fill', ev => { const q = ev.features[0].properties; new maplibregl.Popup().setLngLat(ev.lngLat).setHTML(`<b>${esc(q.label)}</b> — ${fmt(q.acres, 1)} acres<br><span class="small">${esc(q.detail)}</span>`).addTo(m); }); };
+  if (m.isStyleLoaded()) draw(); else m.once('load', draw);
 }
 async function loadPads(s) {
   const body = $('#padsBody'); if (!body) return;

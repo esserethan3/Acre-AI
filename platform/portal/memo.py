@@ -374,6 +374,22 @@ def _dataroom_html(site: dict) -> str:
             + "".join(f"<li>{_esc(x)}</li>" for x in ls) + "</ul>")
 
 
+def _encumbrances_html(site: dict) -> str:
+    """The encumbrance layer — mapped corridors and recorded exceptions — when the site holds one."""
+    e = site.get("encumbrances") or {}
+    if not e or not e.get("items") and not e.get("recorded"):
+        return ""
+    rows = "".join(f"<tr><th>{_esc(i['label'])}</th><td>{i['acres']:,.1f}</td><td>{_esc(i['detail'])}</td><td class=mute>{_esc(i['source'])}</td></tr>" for i in e.get("items") or [])
+    out = f"<h3>Encumbrances</h3><p><span class='tier fact'>Verified fact</span> {_esc((site.get('encumbrance_facts') or [''])[0])}.</p>"
+    if rows:
+        out += "<table><tr><th>Encumbrance</th><th>Acres</th><th>Detail</th><th>Source</th></tr>" + rows + "</table>"
+    rec = e.get("recorded") or []
+    if rec:
+        out += "<table><tr><th>Of record (the commitment)</th><th>Status</th></tr>" + "".join(f"<tr><th>{_esc(r['label'])}</th><td>{_esc(r['status'])}</td></tr>" for r in rec) + "</table>"
+    out += "".join(f"<p class=mute>{_esc(n)}</p>" for n in e.get("notes") or [])
+    return out
+
+
 def _money_range(lo, hi) -> str:
     m = lambda v: (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}k" if v >= 1e3 else f"${v:,.0f}")
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
@@ -449,7 +465,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                  + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}}))
     parts.append("<h2>11 · Restrictions and the county's gates</h2>"
                  + (f"<p>{gates['n']} cited rule nodes for {_esc(site['county'])} County; {gates['unverified']} not yet verified. Load-bearing:</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
-                    if gates.get("n") else f"<p class=mute>{_esc(gates.get('note') or '')}</p>") + _timeline_html(site))
+                    if gates.get("n") else f"<p class=mute>{_esc(gates.get('note') or '')}</p>") + _encumbrances_html(site) + _timeline_html(site))
     parts.append(f"<h2>12 · Market — {'—' if s['commercial']['score'] is None else round(s['commercial']['score'])}/100</h2>{_tiered(s['commercial'])}{_lines(s['commercial'])}<h3>Buyer fits</h3><table>{fits_rows}</table>")
     parts.append("<h2>13 · Comparable land and price</h2>"
                  + (f"<table><tr><th>Evidence tier</th><td>{_esc(price.get('tier'))} — {_esc(price.get('provenance') or '')}</td></tr>"

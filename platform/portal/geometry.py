@@ -315,7 +315,8 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
             add = _acres(new)
             excluded = inside if excluded is None else unary_union([excluded, inside])
         out["constraints"].append({"key": key, "label": label, "acres": gross_a, "added_acres": add if exclude else None,
-                                   "share": round(gross_a / gross, 4) if gross else None, "basis": basis, "excluded": exclude})
+                                   "share": round(gross_a / gross, 4) if gross else None, "basis": basis, "excluded": exclude,
+                                   "rings": _rings_of(_apply(inside.simplify(SIMPLIFY_M), inv)) if inside is not None and not inside.is_empty else []})
         order.append(key)
         return inside
 
@@ -524,6 +525,7 @@ def measure(county: str, apn: str, rec: dict | None = None, root: str | None = N
 def summary(g: dict) -> dict:
     """The site payload's block: everything but the rings."""
     out = {k: v for k, v in g.items() if k not in ("net_rings", "excluded_rings")}
+    out["constraints"] = [{k: v for k, v in c.items() if k != "rings"} for c in g.get("constraints") or []]
     out["crossings"] = [{k: v for k, v in c.items() if k != "path"} for c in g.get("crossings") or []]
     out["frontage"] = [{k: v for k, v in f.items() if k != "lines"} for f in g.get("frontage") or []]
     return out

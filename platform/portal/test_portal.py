@@ -1053,6 +1053,38 @@ def main() -> None:
     _as0 = c.patch(f"/api/sites/{sid}", json={"assigned_to": None})
     check(_as0.status_code == 200 and _as0.json()["assignee"] is None and not any(s_["id"] == sid for s_ in c.get("/api/sites?mine=1").json()["sites"]) and any(e_["text"] == "unassigned" for e_ in _as0.json()["events"]),
           "unassigning clears the name, the filter and records it")
+    # the Alerts read filtered: by kind, by the person's own unread mark, by a word on the text, the site or the search; a page at a time
+    # with the count under the filter, the count by kind and the person's unread count; the site and the project named on each row
+    _ws_id = A.q1("select workspace_id from sites where id=?", (sid,))["workspace_id"]
+    _fa = A.alert(_ws_id, "deadline", "Due 2026-09-10: Filter check — Bastrop DEMO-1", {"county": "Bastrop", "apn": "DEMO-1"}, site_id=sid)
+    _al0 = c.get("/api/alerts?limit=2").json()
+    check(len(_al0["alerts"]) == 2 and _al0["total"] >= 5 and _al0["limit"] == 2 and _al0["offset"] == 0 and sum(_al0["kinds"].values()) == _al0["total"]
+          and _al0["kinds"].get("deadline", 0) >= 1 and _al0["kinds"].get("new_tier1", 0) >= 1 and _al0["unread"] == c.get("/api/me").json()["unread_alerts"],
+          "the alerts read pages, counts the whole and counts by kind, and says the caller's own unread")
+    _ad = c.get("/api/alerts?kind=deadline").json()
+    check(_ad["kind"] == "deadline" and _ad["alerts"] and all(a["kind"] == "deadline" for a in _ad["alerts"]) and _ad["total"] == _al0["kinds"]["deadline"] == len(_ad["alerts"]),
+          "kind= keeps one kind and its total is the chip's count")
+    check(c.get("/api/alerts?kind=bogus").status_code == 400 and "kind is one of" in c.get("/api/alerts?kind=bogus").json()["detail"], "an unknown kind is refused by name")
+    _ar = next(a for a in _ad["alerts"] if a["id"] == _fa)
+    _srow = A.q1("select county, apn, project_id from sites where id=?", (sid,))
+    check(_ar["site_county"] == _srow["county"] and _ar["site_apn"] == _srow["apn"] == "DEMO-1" and _ar["project_id"] == _srow["project_id"] and _ar["project"] and _ar["read"] == 0, "an alert on a site names the site and its project")
+    _aq = c.get("/api/alerts?q=Filter%20check").json()
+    check(_aq["q"] == "Filter check" and [a["id"] for a in _aq["alerts"]] == [_fa] and _aq["total"] == 1 and _aq["kinds"] == {"deadline": 1}, "q= finds the words in the text and the kind counts follow the filter")
+    _aq2 = c.get("/api/alerts?q=DEMO-1&kind=deadline").json()
+    check(_aq2["total"] >= 1 and all(a["kind"] == "deadline" and ("DEMO-1" in (a["text"] or "") or a["site_apn"] == "DEMO-1") for a in _aq2["alerts"]), "q= reads the site's account and combines with kind=")
+    _au1 = c.get("/api/alerts?unread=1").json()
+    check(_fa in [a["id"] for a in _au1["alerts"]] and all(a["read"] == 0 for a in _au1["alerts"]) and _au1["total"] == _au1["unread"], "unread=1 lists the caller's own unread alone and its total is the badge")
+    _mr = c.post("/api/alerts/read", json={"ids": [_fa]}).json()
+    _au2 = c.get("/api/alerts?unread=1").json()
+    check(_mr["unread"] == _au1["unread"] - 1 and _fa not in [a["id"] for a in _au2["alerts"]] and _au2["total"] == _au1["total"] - 1
+          and _au2["kinds"].get("deadline", 0) == _au1["kinds"].get("deadline", 0) - 1, "one alert marked read leaves the unread list, its total and its kind's count")
+    _p1 = c.get("/api/alerts?limit=1&offset=0").json()["alerts"]; _p2 = c.get("/api/alerts?limit=1&offset=1").json()["alerts"]; _pall = c.get("/api/alerts?limit=3").json()["alerts"]
+    check([_p1[0]["id"], _p2[0]["id"]] == [_pall[0]["id"], _pall[1]["id"]] and _p1[0]["id"] != _p2[0]["id"], "offset= walks the same order a page at a time")
+    check(c.get("/api/alerts?limit=9999").json()["limit"] == 500 and c.get("/api/alerts?limit=0").json()["limit"] == 1 and c.get("/api/alerts?offset=-4").json()["offset"] == 0, "limit and offset are clamped")
+    _ax = cx2.get("/api/alerts?kind=deadline&unread=1")
+    check(_ax.status_code == 200 and all(a["project_id"] in _mp for a in _ax.json()["alerts"]), "a consultant's filtered read stays inside their projects")
+    check(c3.get("/api/alerts?kind=deadline&limit=1", headers=_hk).status_code == 200 and c3.get("/api/alerts?kind=deadline&limit=1", headers=_hk).json()["unread"] == 0, "a key reads the filtered alerts with nothing unread of its own")
+
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

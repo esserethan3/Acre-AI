@@ -92,10 +92,10 @@ function openDrawer(html) { const d = $('#drawer'); d.innerHTML = `<div class="r
 async function home() {
   const ex = (await api('/api/search/examples')).examples; const recent = store.get('recent', []);
   const ext = ME.user.role === 'external';
-  const [pl, al, tk, kn, dg] = await Promise.all([api('/api/projects'), api('/api/alerts'), ext ? Promise.resolve({tasks: []}) : api('/api/tasks?scope=week').catch(() => ({tasks: []})), ext ? Promise.resolve(null) : api('/api/knowledge').catch(() => null), api('/api/digest?days=7').catch(() => null)]);
+  const [pl, al, tk, kn, dg] = await Promise.all([api('/api/projects'), api('/api/alerts?unread=1&limit=5'), ext ? Promise.resolve({tasks: []}) : api('/api/tasks?scope=week').catch(() => ({tasks: []})), ext ? Promise.resolve(null) : api('/api/knowledge').catch(() => null), api('/api/digest?days=7').catch(() => null)]);
   const ms = ext ? {sites: []} : await api('/api/sites?mine=1').catch(() => ({sites: []}));
   const counts = {}; pl.projects.forEach(p => Object.entries(p.counts || {}).forEach(([k, v]) => counts[k] = (counts[k] || 0) + v));
-  const unread = al.alerts.filter(a => !a.read).slice(0, 5);
+  const unread = al.alerts;
   $('#view').innerHTML = `
   <div style="max-width:900px;margin:30px auto 0">
     <h1 style="font-size:28px">What are you trying to find?</h1>
@@ -1053,12 +1053,41 @@ async function reports() {
 }
 
 /* -------------------------------------------------------------- alerts --- */
-async function alerts() {
-  const r = await api('/api/alerts');
-  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Alerts</h1><button class="right sm" id="readAll">Mark all read</button></div>
-  <div style="margin-top:12px">${r.alerts.map(a => `<div class="card" style="margin-bottom:8px;${a.read ? 'opacity:.7' : ''}"><div class="row"><span class="up">${esc(a.kind.replace('_', ' '))}</span><span class="mute small right">${when(a.at)}</span></div><p style="margin:4px 0">${esc(a.text)}</p>${a.data?.county ? `<a href="#/site/${encodeURIComponent(a.data.county)}/${encodeURIComponent(a.data.apn)}">Open site →</a>` : ''}</div>`).join('') || '<p class="mute">Nothing yet. An alert is a parcel entering or leaving a monitored search\'s Tier 1, a live site whose score moved on a re-score, a deadline within two days, or a blocking or material finding in a data room. An admin can have every alert posted to a webhook under Settings.</p>'}</div>`;
-  $('#readAll').onclick = async () => { await api('/api/alerts/read', {body: {}}); badge(0); route(); };
-  if (r.alerts.some(a => !a.read)) { await api('/api/alerts/read', {body: {}}); badge(0); }
+async function alerts(kind = 'all', flag = '') {
+  const KINDS = {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved', deadline: 'deadline', diligence: 'data room'};
+  if (!KINDS[kind]) kind = 'all';
+  const unreadOnly = flag === 'unread'; const canMark = !!ME.user.id;
+  const st = {q: '', offset: 0, rows: [], total: 0, kinds: {}, unread: 0};
+  const PAGE = 50;
+  const qs = () => `/api/alerts?limit=${PAGE}&offset=${st.offset}${kind !== 'all' ? '&kind=' + kind : ''}${unreadOnly ? '&unread=1' : ''}${st.q ? '&q=' + encodeURIComponent(st.q) : ''}`;
+  const hash = (k, u) => `#/alerts/${k}${u ? '/unread' : ''}`;
+  const siteOf = a => a.site_county ? {county: a.site_county, apn: a.site_apn} : a.data && a.data.county ? {county: a.data.county, apn: a.data.apn} : null;
+  const card = a => { const s = siteOf(a); return `<div class="card al ${a.read ? 'rd' : 'un'}" data-id="${a.id}" style="margin-bottom:8px"><div class="row"><span class="up">${esc(KINDS[a.kind] || a.kind.replace('_', ' '))}</span>${a.read ? '' : '<span class="pill new" aria-label="unread">new</span>'}<span class="mute small right">${when(a.at)}</span></div><p style="margin:4px 0">${esc(a.text)}</p><div class="row small">${s ? `<a class="ul" href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">Open site →</a>` : ''}${a.project_id ? `<a class="ul" href="#/project/${a.project_id}">${esc(a.project || 'Project')}</a>` : ''}${a.search ? `<span class="mute">search “${esc(a.search)}”</span>` : ''}${!a.read && canMark ? `<button class="sm alRead right" data-id="${a.id}">Mark read</button>` : ''}</div></div>`; };
+  const summary = () => `${st.total} alert${st.total === 1 ? '' : 's'}${kind !== 'all' ? ` · ${KINDS[kind]}` : ''}${unreadOnly ? ' · unread' : ''}${st.q ? ` · matching “${st.q}”` : ''}`;
+  const empty = () => st.q ? `Nothing matches “${esc(st.q)}”.` : unreadOnly ? 'Nothing unread.' : kind !== 'all' ? `No “${KINDS[kind]}” alerts yet.` : 'Nothing yet. An alert is a parcel entering or leaving a monitored search\'s Tier 1, a live site whose score moved on a re-score, a deadline within two days, or a blocking or material finding in a data room. An admin can have every alert posted to a webhook under Settings.';
+  const chips = () => { const all = Object.values(st.kinds).reduce((a, b) => a + b, 0);
+    return [['all', 'All', all], ...Object.entries(KINDS).map(([k, l]) => [k, l, st.kinds[k] || 0])].map(([k, l, n]) => `<a class="chip${k === kind ? ' on' : ''}" href="${hash(k, unreadOnly)}" ${k === kind ? 'aria-current="page"' : ''}>${l} <span class="mute">${n}</span></a>`).join(''); };
+  const load = async (more = false) => {
+    const r = await api(qs()); st.rows = more ? st.rows.concat(r.alerts) : r.alerts; st.total = r.total; st.kinds = r.kinds || {}; st.unread = r.unread;
+    $('#alChips').innerHTML = chips(); $('#alSum').textContent = summary();
+    $('#alList').innerHTML = st.rows.length ? st.rows.map(card).join('') + (st.rows.length < st.total ? `<p><button class="sm" id="alMore">Show ${Math.min(PAGE, st.total - st.rows.length)} more</button> <span class="mute small">${st.rows.length} of ${st.total}</span></p>` : '') : `<p class="mute">${empty()}</p>`;
+    const m = $('#alMore'); if (m) m.onclick = () => { st.offset += PAGE; load(true); };
+    document.querySelectorAll('.alRead').forEach(b => b.onclick = async () => { const r2 = await api('/api/alerts/read', {body: {ids: [Number(b.dataset.id)]}}); badge(r2.unread); st.unread = r2.unread;
+      const id = Number(b.dataset.id); const c = b.closest('.al');
+      if (unreadOnly) { const a0 = st.rows.find(a => a.id === id); c.remove(); st.total -= 1; st.rows = st.rows.filter(a => a.id !== id); if (a0 && st.kinds[a0.kind]) st.kinds[a0.kind] -= 1; $('#alChips').innerHTML = chips(); $('#alSum').textContent = summary(); if (!st.rows.length) $('#alList').innerHTML = `<p class="mute">${empty()}</p>`; }
+      else { c.classList.remove('un'); c.classList.add('rd'); b.remove(); const p = c.querySelector('.pill.new'); if (p) p.remove(); } });
+    // opening the page reads what it shows — for the person, not the workspace; with "unread only" on, nothing is marked until asked, so the list stays what it says it is
+    if (!more && !unreadOnly && canMark) { const ids = r.alerts.filter(a => !a.read).map(a => a.id); if (ids.length) { const r3 = await api('/api/alerts/read', {body: {ids}}); badge(r3.unread); } }
+  };
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Alerts</h1><span class="mute small" id="alSum"></span>${canMark ? '<button class="right sm" id="readAll">Mark all read</button>' : ''}</div>
+  <p class="mute small">What the monitor found: a parcel entering or leaving a saved search's Tier 1, a live site whose score moved, a deadline within two days, a finding in a data room. Read marks are your own.</p>
+  <nav class="row" aria-label="Alert kinds" id="alChips" style="margin:10px 0"></nav>
+  <div class="row small" style="margin-bottom:10px"><label><input type="checkbox" id="alUnread" ${unreadOnly ? 'checked' : ''}> Unread only</label><label for="alQ" class="sr">Filter alerts</label><input id="alQ" type="search" placeholder="Filter by site, search or words" style="max-width:280px" value="${esc(st.q)}"></div>
+  <div id="alList"><p class="mute">Loading…</p></div>`;
+  $('#alUnread').onchange = () => location.hash = hash(kind, $('#alUnread').checked);
+  let tm = 0; $('#alQ').oninput = () => { clearTimeout(tm); tm = setTimeout(() => { st.q = $('#alQ').value.trim(); st.offset = 0; load(); }, 250); };
+  const ra = $('#readAll'); if (ra) ra.onclick = async () => { const r = await api('/api/alerts/read', {body: {}}); badge(r.unread); toast('All read'); st.offset = 0; load(); };
+  await load();
 }
 
 /* --------------------------------------------------------------- tasks --- */

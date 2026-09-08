@@ -121,7 +121,14 @@ the per-site JSON reads above, the requests, market, acquisition and
 research reads, `GET /api/incentives/compare?sites=County:APN,…`, the
 knowledge network and its export, `GET /api/tasks?scope=&mine=`,
 `GET /api/digest?days=&project=` and `GET /api/digest.md` (the window's digest for
-the workspace or, with `project=`, one project) — each answering to the
+the workspace or, with `project=`, one project), and
+`GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can
+see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
+`deadline`, `diligence`; `unread=1` for the caller's own unread; `q` a word
+on the text, the site's county or account or the search's name; `limit` up
+to 500 and `offset` for the next page — answering `alerts` with the site and
+the project each names, `total` under the filter, `unread` for the caller and
+`kinds` as counts) — each answering to the
 signed-in session. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row

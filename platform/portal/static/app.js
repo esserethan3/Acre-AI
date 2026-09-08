@@ -308,7 +308,9 @@ async function site(county, apn) {
     </div>
   </div>`;
   api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/aerial.json`).then(a => { const card = $('#aerialCard'); if (!card || !a || !a.aerial) return;
-    const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the circle is the parcel's own area on its centroid — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false; }).catch(() => {});
+    const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the yellow circle is the parcel's own area on its centroid${a.aerial.outline ? ', the cyan line the parcel\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false;
+    api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
+      ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); }).catch(() => {}); }).catch(() => {});
   $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
     try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,

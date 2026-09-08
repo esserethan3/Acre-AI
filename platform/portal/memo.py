@@ -22,6 +22,7 @@ import math
 import csv, io, json, time
 import html as _html
 import aerial
+import outline
 
 MI = 1609.344
 SECTION_TITLES = {"power": "Power readiness", "water": "Water readiness", "development": "Development readiness",
@@ -263,6 +264,15 @@ def _aerial_figure(site: dict) -> str:
             "what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>")
 
 
+def _outline_lines(site: dict) -> str:
+    """What the cached outline says — nothing is fetched here."""
+    o = outline.cached(site.get("county") or "", site.get("apn") or "")
+    if not o:
+        return ""
+    fs = outline.facts(o, (site.get("overview") or {}).get("acres"))
+    return "<ul>" + "".join(f"<li><span class='tier fact'>Verified fact</span> {_esc(t)}</li>" for t in fs) + "</ul>" if fs else ""
+
+
 def html(site: dict, ws: dict, author: str | None = None, project: dict | None = None, rank=None, top_pct=None, funnel: dict | None = None) -> str:
     o = site["overview"]; s = site["sections"]; t = site["target"]; v = site["verdict"]; r = site["readiness"]
     use = t.get("label") or t.get("use")
@@ -299,7 +309,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Water / sewer CCN</th><td>{_esc(o.get('water_ccn') or 'none')} / {_esc(o.get('sewer_ccn') or 'none')}</td></tr>"
              f"<tr><th>Aquifer / district</th><td>{_esc(o.get('aquifer') or '—')} / {_esc(o.get('gcd') or 'no groundwater district')}</td></tr>"
              f"<tr><th>Development score</th><td>{_esc(ds)}</td></tr></table>",
-             _aerial_figure(site),
+             _aerial_figure(site) + _outline_lines(site),
              "<h2>2 · Ownership</h2><table>"
              f"<tr><th>Owner of record</th><td>{'an entity' if o.get('owner_is_entity') else 'an individual or family' if o.get('owner_is_entity') is not None else 'not read'}"
              f"{' with an out-of-state mailing address' if o.get('owner_out_of_state') else ''}</td></tr>"

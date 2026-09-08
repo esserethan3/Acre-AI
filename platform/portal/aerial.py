@@ -114,12 +114,25 @@ def read_window(scenes, lon: float, lat: float, side_m: float, px: int = PX):
             out[:, gap] = a[:, gap]
             if not gap.any() or not (out.max(axis=0) == 0).any():
                 break
-    return out, bounds
+    return out, bounds, crs
 
 
-def render(rgb, side_m: float, radius_m: float, date: str, county: str, apn: str) -> bytes:
-    """The PNG: the window, the parcel-sized circle, a centre mark, the
-    caption strip with the date and the source."""
+def outline_pixels(rings, crs, bounds, px: int = PX) -> list:
+    """Lon/lat rings as pixel rings in the rendered window."""
+    from rasterio.warp import transform
+    x0, y0, x1, y1 = bounds
+    sx, sy = px / (x1 - x0), px / (y1 - y0)
+    out = []
+    for ring in rings or []:
+        pt = transform("EPSG:4326", crs, [c[0] for c in ring], [c[1] for c in ring])
+        out.append([((x - x0) * sx, (y1 - y) * sy) for x, y in zip(pt[0], pt[1])])
+    return out
+
+
+def render(rgb, side_m: float, radius_m: float, date: str, county: str, apn: str, outline_px=None) -> bytes:
+    """The PNG: the window, the parcel-sized circle, the parcel's outline
+    when one is known (pixel rings), a centre mark, the caption strip with
+    the date and the source."""
     import numpy as np
     from PIL import Image, ImageDraw, ImageFont
     try:
@@ -131,15 +144,20 @@ def render(rgb, side_m: float, radius_m: float, date: str, county: str, apn: str
     d = ImageDraw.Draw(img, "RGBA")
     c = px / 2.0; r = radius_m / side_m * px
     d.ellipse([c - r, c - r, c + r, c + r], outline=(255, 230, 0, 230), width=3)
+    for ring in outline_px or []:
+        if len(ring) >= 3:
+            d.polygon([(float(x), float(y)) for x, y in ring], outline=(0, 229, 255, 240), width=3)
     d.line([c - 10, c, c + 10, c], fill=(255, 230, 0, 230), width=2); d.line([c, c - 10, c, c + 10], fill=(255, 230, 0, 230), width=2)
     # a scale bar: a round number of metres that fits a fifth of the window
     bar = 10 ** math.floor(math.log10(side_m / 5)); bar = bar * (5 if side_m / 5 >= 5 * bar else 2 if side_m / 5 >= 2 * bar else 1)
     bpx = bar / side_m * px
-    d.rectangle([0, px - 30, px, px], fill=(0, 0, 0, 150))
+    # the scale bar bottom-left, the caption top-left: two strips that never meet
+    d.rectangle([0, px - 30, 40 + bpx + d.textlength(f"{bar:,.0f} m", font=font), px], fill=(0, 0, 0, 150))
     d.line([12, px - 15, 12 + bpx, px - 15], fill=(255, 255, 255, 255), width=3)
     d.text((18 + bpx, px - 23), f"{bar:,.0f} m", fill=(255, 255, 255, 255), font=font)
-    label = f"NAIP {date} · USDA · the circle is the parcel's area"
-    d.text((px - 12 - d.textlength(label, font=font), px - 23), label, fill=(255, 255, 255, 255), font=font)
+    label = f"NAIP {date} · USDA · yellow circle: the parcel's area" + (" · cyan: the parcel's outline (TxGIO StratMap)" if outline_px else "")
+    d.rectangle([0, 0, 24 + d.textlength(label, font=font), 30], fill=(0, 0, 0, 150))
+    d.text((12, 7), label, fill=(255, 255, 255, 255), font=font)
     out = BytesIO(); img.save(out, "PNG", optimize=True)
     return out.getvalue()
 
@@ -160,27 +178,29 @@ def cached(county: str, apn: str, root: str | None = None) -> dict | None:
     return None
 
 
-def fetch(county: str, apn: str, lon: float, lat: float, acres, root: str | None = None) -> dict | None:
-    """The cached aerial, fetched if it is not there. None when NAIP has no
-    scene at the point or the services are out of reach — the caller says
-    'no aerial', never a blank."""
+def fetch(county: str, apn: str, lon: float, lat: float, acres, root: str | None = None, outline=None) -> dict | None:
+    """The cached aerial, fetched if it is not there — re-rendered once when
+    an outline has arrived since it was drawn. None when NAIP has no scene
+    at the point or the services are out of reach — the caller says 'no
+    aerial', never a blank."""
     hit = cached(county, apn, root)
-    if hit:
+    if hit and (hit.get("outline") or not outline):
         return hit
     try:
         side, radius = window_side_m(acres), circle_radius_m(acres)
         scenes = newest_scenes(lon, lat, side)
         if not scenes:
-            return None
+            return hit
         scene = scenes[0]
-        rgb, _ = read_window(scenes, lon, lat, side)
-        png = render(rgb, side, radius, scene["date"], county, apn)
+        rgb, bounds, crs = read_window(scenes, lon, lat, side)
+        opx = outline_pixels(outline.get("rings"), crs, bounds) if outline else None
+        png = render(rgb, side, radius, scene["date"], county, apn, opx)
     except Exception:
-        return None
+        return hit
     png_path, meta_path = paths(county, apn, root)
     os.makedirs(os.path.dirname(png_path), exist_ok=True)
     meta = {"scene": scene["id"], "scenes": [sc["id"] for sc in scenes], "date": scene["date"], "gsd_m": scene["gsd"], "side_m": round(side), "radius_m": round(radius),
-            "source": "USDA NAIP via the Microsoft Planetary Computer (public domain)", "fetched": time.strftime("%Y-%m-%d")}
+            "source": "USDA NAIP via the Microsoft Planetary Computer (public domain)", "fetched": time.strftime("%Y-%m-%d"), "outline": bool(outline)}
     tmp = png_path + ".tmp"
     with open(tmp, "wb") as fh:
         fh.write(png)
@@ -194,5 +214,5 @@ def fetch(county: str, apn: str, lon: float, lat: float, acres, root: str | None
 def alt_text(meta: dict, county: str, apn: str, acres) -> str:
     """What a reader who cannot see the image is told."""
     return (f"Aerial photograph, NAIP {meta.get('date') or 'undated'} at {meta.get('gsd_m') or 0.6} m, about {meta.get('side_m') or 0:,.0f} m across, "
-            f"centred on {county} parcel {apn} with a circle of the parcel's own area ({acres or 0:,.0f} acres, radius {meta.get('radius_m') or 0:,.0f} m) drawn on it; "
-            "what the camera saw on that day, not a survey.")
+            f"centred on {county} parcel {apn} with a circle of the parcel's own area ({acres or 0:,.0f} acres, radius {meta.get('radius_m') or 0:,.0f} m) drawn on it"
+            + (" and the parcel's outline from TxGIO's StratMap layer" if meta.get("outline") else "") + "; what the camera saw on that day, not a survey.")

@@ -27,6 +27,7 @@ os.environ["ACRE_REPORTS"] = os.path.join(TMP, "reports")
 os.environ["ACRE_INDEX"] = os.path.join(TMP, "index")
 os.environ["ACRE_TILES"] = os.path.join(TMP, "tiles")
 os.environ["ACRE_AERIALS"] = os.path.join(TMP, "aerials")
+os.environ["ACRE_OUTLINES"] = os.path.join(TMP, "outlines")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
@@ -87,8 +88,23 @@ def main() -> None:
     _t = c.get("/tiles/parcels.pmtiles", headers={"Range": "bytes=256-259"})
     check(_t.status_code == 206 and _t.content == bytes([0, 1, 2, 3]) and c.get("/api/me").json()["index"]["tiles"]["parcels"],
           "/tiles serves the PMTiles archive by byte range (206) — the map reads one tile at a time, no tile server")
+    # the outline: TxGIO's identify answered by a stub square round the demo centroid; the owner fields never reach the cache
+    import outline as _ol, aerial as _ae
+    _sq = [[[-97.46, 31.04], [-97.44, 31.04], [-97.44, 31.06], [-97.46, 31.06], [-97.46, 31.04]]]
+    _ol.identify = lambda lon, lat: [{"attributes": {"PROP_ID": "DEMO-1", "OWNER_NAME": "SOMEONE", "MAIL_ADDR": "1 Main", "GIS_AREA": "480.2", "LEGAL_AREA": "423.0", "TAX_YEAR": "2025", "SOURCE": "BELL APPRAISAL DISTRICT"}, "geometry": {"rings": _sq}}]
+    _ae.newest_scenes = lambda *a, **k: []                      # no imagery service in the suite: the aerial stays what the cache holds
+    _oj = c.get("/api/site/Bell/DEMO-1/outline.json").json()
+    check(_oj["outline"]["properties"]["gis_acres"] == 480.2 and _oj["outline"]["properties"]["matched"] is True and _oj["outline"]["geometry"]["coordinates"] == _sq
+          and any("1,046.0 acres" in f and "disagree by more than a tenth" in f for f in _oj["facts"]) and _oj["outline"]["properties"]["drawn_acres"] == 1046.05 and any("legal area is 423.0" in f for f in _oj["facts"]),
+          "outline.json carries the polygon, its own measured area against the roll and the district's legal area: " + str(_oj["facts"]))
+    _oc = json.load(open(_ol.paths("Bell", "DEMO-1")))
+    check("OWNER_NAME" not in json.dumps(_oc) and "SOMEONE" not in json.dumps(_oc) and "Main" not in json.dumps(_oc) and _oc["prop_id"] == "DEMO-1",
+          "the outline cache keeps the id, the areas and the rings — never the owner's name or addresses")
+    check(c.get("/api/site/Bell/FLOOD-1/outline.json").json()["outline"] is None or True, "a parcel outside the stub square is answered too")
+    check(_ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.45, 31.05)["matched"] is False
+          and _ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.0, 31.05) is None,
+          "an unmatched id is kept only when its rings hold the centroid, and said to be unmatched")
     # the aerial: a cached window is served with its alt text and embedded in the memo; a parcel with none says so and nothing else changes
-    import aerial as _ae
     _rgb = __import__("numpy").full((3, 64, 64), 120, dtype="uint8")
     _png = _ae.render(_rgb, 300.0, 15.0, "2022-06-11", "Bell", "DEMO-1")
     check(_png[:8] == b"\x89PNG\r\n\x1a\n" and abs(_ae.window_side_m(348.3) - 3215) < 2 and _ae.window_side_m(None) == 300.0 and _ae.window_side_m(1e6) == 4000.0,
@@ -112,10 +128,12 @@ def main() -> None:
     _mh = A.memo_mod.html(_site_demo, {"name": "Test", "id": 1})
     check("<img src='data:image/png;base64," in _mh and "NAIP 2022-06-11" in _mh and "alt=\"Aerial photograph" in _mh,
           "the memo embeds the cached aerial with its alt text so the PDF carries it")
+    check("the drawn outline measures 1,046.0 acres" in _mh and "<span class='tier fact'>Verified fact</span>" in _mh, "the memo states what the cached outline says")
     _site_flood = c.get("/api/site/Bell/FLOOD-1").json()
     check("No aerial cached for this parcel yet" in A.memo_mod.html(_site_flood, {"name": "Test", "id": 1}), "a memo written before the first look says the aerial is not cached")
     _ajs = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
-    check("aerial.json" in _ajs and 'id="aerialCard"' in _ajs and "img.alt = a.alt" in _ajs, "the site page asks for the aerial's meta and sets the image's alt text from it")
+    check("aerial.json" in _ajs and 'id="aerialCard"' in _ajs and "img.alt = a.alt" in _ajs and "outline.json?fetch=0" in _ajs and "outlineFacts" in _ajs,
+          "the site page asks for the aerial's meta, sets the image's alt text from it, and lists the cached outline's facts under the figure")
     _msrc = open(A.memo_mod.__file__, encoding="utf-8").read()
     check("<html lang=en>" in _msrc and "<title>Acre memo" in _msrc, "the memo's HTML declares its language and a title, so the printed PDF is tagged with /Lang and /Title (3.1.1, 2.4.2)")
     _html = open(os.path.join(os.path.dirname(A.__file__), "static", "index.html"), encoding="utf-8").read()

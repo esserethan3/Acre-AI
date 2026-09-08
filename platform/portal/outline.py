@@ -1,0 +1,183 @@
+"""
+outline — one parcel's polygon, on demand, from TxGIO's statewide layer.
+
+The engine reads centroids and acreage; the outline is the one thing the
+site page could not draw. TxGIO serves the most recent StratMap land
+parcels (the 2025 rolls) as a map service whose identify operation answers
+a point with the polygon under it, so a site's outline is one request at
+its centroid. The record that comes back carries the owner's name and
+addresses; only the id, the areas, the tax year, the source district and
+the rings are kept, cached per parcel under ACRE_OUTLINES
+(cad_local/outlines; never in git).
+
+With an outline the page can say two things the circle could not: the GIS
+area of the drawn polygon against the roll's acreage (and the district's
+own legal area, which disagrees more often than one would think), and how
+many mapped building footprints fall inside the outline itself.
+"""
+from __future__ import annotations
+import json, math, os, re, ssl, time, urllib.parse, urllib.request
+
+HOST = "feature.geographic.texas.gov"
+IDENTIFY = f"https://{HOST}/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/identify"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUTLINES = os.environ.get("ACRE_OUTLINES") or os.path.join(ROOT, "cad_local", "outlines")
+PARTS = os.path.join(ROOT, "data", "buildings", "parts")
+CA = "/root/.ccr/ca-bundle.crt"
+KEEP = ("PROP_ID", "GIS_AREA", "LEGAL_AREA", "TAX_YEAR", "SOURCE", "COUNTY")
+SQM_PER_ACRE = 4046.8564224
+
+
+def _digits(s) -> str:
+    return re.sub(r"[^0-9]", "", str(s or ""))
+
+
+def identify(lon: float, lat: float) -> list[dict]:
+    """The parcels under the point, attributes and rings, straight from the service."""
+    d = 0.002
+    q = {"f": "json", "geometry": f"{lon},{lat}", "geometryType": "esriGeometryPoint", "sr": 4326, "layers": "all:0", "tolerance": 1,
+         "mapExtent": f"{lon - d},{lat - d},{lon + d},{lat + d}", "imageDisplay": "400,400,96", "returnGeometry": "true"}
+    ctx = ssl.create_default_context(cafile=CA if os.path.exists(CA) else None)
+    req = urllib.request.Request(IDENTIFY + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "acre-outline"})
+    with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
+        return json.load(r).get("results") or []
+
+
+def pick(results: list[dict], apn: str, lon: float, lat: float) -> dict | None:
+    """The result whose id matches the account by its digits; else the one
+    whose rings hold the centroid; the owner fields never leave here."""
+    want = _digits(apn)
+    ranked = sorted(results, key=lambda x: 0 if want and _digits((x.get("attributes") or {}).get("PROP_ID")) == want else 1)
+    for x in ranked:
+        rings = (x.get("geometry") or {}).get("rings") or []
+        if not rings:
+            continue
+        a = x.get("attributes") or {}
+        matched = bool(want) and _digits(a.get("PROP_ID")) == want
+        if not matched and not inside(rings, lon, lat):
+            continue
+        gis = _num(a.get("GIS_AREA")); legal = _num(a.get("LEGAL_AREA"))
+        return {"prop_id": str(a.get("PROP_ID") or "").strip(), "matched": matched, "gis_acres": gis, "legal_acres": legal, "drawn_acres": drawn_acres(rings),
+                "tax_year": str(a.get("TAX_YEAR") or "").strip(), "source": str(a.get("SOURCE") or "").strip().title(),
+                "rings": [[[float(c[0]), float(c[1])] for c in ring] for ring in rings], "vertices": sum(len(r) for r in rings)}
+    return None
+
+
+def drawn_acres(rings) -> float | None:
+    """The polygon's own geodesic area in acres (outer ring less holes) —
+    measured here, because the service truncates its GIS_AREA field to
+    sixteen characters and a large tract's comes back as '1.76375995002e'."""
+    try:
+        from pyproj import Geod
+    except ImportError:
+        return None
+    g = Geod(ellps="WGS84"); total = 0.0
+    for i, ring in enumerate(rings):
+        if len(ring) < 4:
+            continue
+        area, _ = g.polygon_area_perimeter([c[0] for c in ring], [c[1] for c in ring])
+        total += abs(area) * (-1 if i else 1)
+    return round(total / SQM_PER_ACRE, 2) if total > 0 else None
+
+
+def _num(v):
+    try:
+        f = float(str(v).strip())
+        return f if math.isfinite(f) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def inside(rings, lon: float, lat: float) -> bool:
+    """Point in the outer ring (even-odd), holes ignored — enough to choose a result."""
+    ring = rings[0]; n = len(ring); hit = False
+    for i in range(n):
+        x1, y1 = ring[i][0], ring[i][1]; x2, y2 = ring[(i + 1) % n][0], ring[(i + 1) % n][1]
+        if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / ((y2 - y1) or 1e-12) + x1:
+            hit = not hit
+    return hit
+
+
+def bbox(rings) -> tuple[float, float, float, float]:
+    xs = [c[0] for r in rings for c in r]; ys = [c[1] for r in rings for c in r]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def paths(county: str, apn: str, root: str | None = None) -> str:
+    safe = lambda s: "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in str(s))[:80]
+    return os.path.join(root or OUTLINES, safe(county), safe(apn) + ".json")
+
+
+def cached(county: str, apn: str, root: str | None = None) -> dict | None:
+    p = paths(county, apn, root)
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    return None
+
+
+def fetch(county: str, apn: str, lon: float, lat: float, root: str | None = None) -> dict | None:
+    """The cached outline, fetched if it is not there; None when the service
+    has no polygon there or is out of reach — 'no outline', never an error."""
+    hit = cached(county, apn, root)
+    if hit:
+        return hit
+    try:
+        o = pick(identify(lon, lat), apn, lon, lat)
+    except Exception:
+        return None
+    if not o:
+        return None
+    o["fetched"] = time.strftime("%Y-%m-%d")
+    o["footprints"] = footprints_inside(o["rings"])
+    p = paths(county, apn, root)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(o, fh)
+    os.replace(tmp, p)
+    return o
+
+
+def footprints_inside(rings, parts: str | None = None) -> dict | None:
+    """Overture footprints (build_buildings' parts) whose centroid lies inside
+    the outline: count, area summed, the largest. None when the parts are
+    not on this host."""
+    parts = parts or PARTS
+    if not os.path.isdir(parts) or not any(f.endswith(".parquet") for f in os.listdir(parts)):
+        return None
+    try:
+        import duckdb
+        from shapely.geometry import Point, Polygon
+    except ImportError:
+        return None
+    x0, y0, x1, y1 = bbox(rings)
+    rows = duckdb.sql(f"SELECT lon, lat, area_m2 FROM read_parquet('{parts}/*.parquet') WHERE lon BETWEEN {x0} AND {x1} AND lat BETWEEN {y0} AND {y1} AND area_m2 >= 10 AND isfinite(area_m2)").fetchall()
+    poly = Polygon(rings[0], holes=[r for r in rings[1:]] or None)
+    if not poly.is_valid:
+        poly = poly.buffer(0)
+    areas = [a for lon, lat, a in rows if poly.contains(Point(lon, lat))]
+    return {"count": len(areas), "footprint_m2": round(sum(areas)), "largest_m2": round(max(areas)) if areas else 0}
+
+
+def facts(o: dict, roll_acres) -> list[str]:
+    """What the outline says, in the engine's voice."""
+    out = []
+    ga = o.get("drawn_acres") if o.get("drawn_acres") is not None else o.get("gis_acres"); la = o.get("legal_acres")
+    src = f"TxGIO StratMap {o.get('tax_year') or ''} from {o.get('source') or 'the district'}".strip()
+    if ga is not None:
+        line = f"the drawn outline measures {ga:,.1f} acres ({src}, {o.get('vertices', 0)} vertices)"
+        if isinstance(roll_acres, (int, float)) and roll_acres > 0 and abs(ga - roll_acres) / roll_acres > 0.1:
+            line += f" against {roll_acres:,.1f} on the roll — the outline and the roll disagree by more than a tenth; the survey settles it"
+        if la is not None and ga and abs(la - ga) / ga > 0.1:
+            line += f"; the district's legal area is {la:,.1f}"
+        out.append(line)
+    fp = o.get("footprints")
+    if fp:
+        if fp["count"]:
+            out.append(f"{fp['count']:,} mapped building footprint{'s' if fp['count'] != 1 else ''} inside the outline itself, {fp['footprint_m2'] * 10.7639:,.0f} sq ft in all, the largest {fp['largest_m2'] * 10.7639:,.0f} sq ft (Overture)")
+        else:
+            out.append("no mapped building footprint inside the outline itself (Overture)")
+    if not o.get("matched"):
+        out.append("the outline is the polygon under the centroid; its id did not match the account's, so it may be a neighbour's or a re-platted tract")
+    return out

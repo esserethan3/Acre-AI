@@ -4655,7 +4655,7 @@ check(abs(_gk["wetlands"]["acres"] - 7.76) < 0.05 and abs(_gk["transmission"]["a
       f"a 100 m wetland circle is 7.8 acres, a 138 kV line at 100 ft across 1 km is 7.5, the 0.2% zone is reported and not subtracted ({_gk['wetlands']['acres']}, {_gk['transmission']['acres']})")
 check(abs(_gg["net_developable_acres"] - 157.7) < 0.2 and abs(_gg["excluded_acres"] - 89.4) < 0.2 and _gg["net_pieces"] == 3,
       f"net developable = 247.1 − 74.1 − 7.8 − 7.5 = 157.7, in three pieces (the floodplain and the line cut it) ({_gg['net_developable_acres']}, {_gg['net_pieces']})")
-check(_gg["crossings"][0]["crossing_m"] == 1000 and _gg["crossings"][0]["row_m"] == 30.48 and _gg["frontage"] == [{"system": "FM", "name": "FM 969", "m": 1020, "ft": 3346}] and abs(_gg["frontage_share"] - 0.255) < 0.01,
+check(_gg["crossings"][0]["crossing_m"] == 1000 and _gg["crossings"][0]["row_m"] == 30.48 and [{k: v for k, v in f.items() if k != "lines"} for f in _gg["frontage"]] == [{"system": "FM", "name": "FM 969", "m": 1020, "ft": 3346}] and len(_gg["frontage"][0]["lines"]) >= 1 and abs(_gg["frontage_share"] - 0.255) < 0.01,
       f"the line crosses for 1,000 m; the FM road 10 m off the south edge is frontage on that edge only, the OSM way 10 m past the east edge is inside the 20 m band too ({_gg['crossings'][0]['crossing_m']}, {_gg['frontage']})")
 check(_gg["unmeasured"] == ["slope (the 3DEP elevation service did not answer)"] and any("not measured on this look: slope" in f for f in _geo.facts(_gg)) and any("157.7 of 247.1" in f for f in _geo.facts(_gg)),
       "an unmeasured layer is named on the answer and nothing is subtracted for it")
@@ -4685,5 +4685,43 @@ _p4 = _pads.generate(_prings(_gbox(-40, -40, 40, 40)), _gl0, _gt0)
 check(_p4["pads"] == [] and "no buildable pad of 2 acres" in _pads.facts(_p4)[0], "an 80 m square (1.6 acres) holds no pad and says so")
 _p5 = _pads.generate([], _gl0, _gt0)
 check(_p5.get("why_none") == "no developable polygon" and _pads.facts(_p5) == [], "no polygon, no pads")
+
+print("site concept")
+import concept as _con
+from shapely.geometry import LineString as _cls
+from shapely.ops import unary_union as _cun
+_cfront = [[list(c) for c in _gll(_cls([(-500, -500), (500, -500)])).coords]]
+_ccorr = [[list(c) for c in _gll(_cls([(-500, 400), (500, 400)])).coords]]
+_cexcl = [[[list(c) for c in _gll(_gbox(-600, 450, 600, 600)).exterior.coords]]]
+_c1 = _con.layout("data_center", 150, [_gsq], _gl0, _gt0, frontage_lines=_cfront, corridor_paths=_ccorr, excluded_rings=_cexcl)
+_kinds = [e["kind"] for e in _c1["elements"]]
+check(_c1["fits"] and _c1["totals"]["buildings"] == 5 and _c1["totals"]["building_sqft_placed"] == 1350000 and _c1["totals"]["building_dims_ft"] == [900, 300] and _kinds.count("building") == 5 and "substation" in _kinds and "detention" in _kinds and "drive" in _kinds and "buffer" in _kinds,
+      f"150 MW on a 1 km square: 1.35M sq ft in five 270,000 sq ft halls (900 × 300 ft) with yards, parking, a substation by the corridor, detention by the flood ground, a drive from the frontage, a 100 ft buffer ({_c1['verdict']})")
+_sub = next(e for e in _c1["elements"] if e["kind"] == "substation")
+check(abs(_sub["acres"] - 4.5) < 0.3 and "transmission corridor" in _sub["label"] and _sub["rings"][0][0][0][1] > _gt0 + 0.002, f"the substation is 3 + 0.03 an MW = 4.5 acres, on the corridor's side of the tract ({_sub['acres']}, {_sub['rings'][0][0][0]})")
+_dr = next(e for e in _c1["elements"] if e["kind"] == "drive")
+check(_dr["length_ft"] > 50 and _dr["rings"][0][0][0][1] < _gt0, f"the drive comes in from the south frontage ({_dr['length_ft']} ft)")
+def _overlap(c):
+    els = [_geo._apply(_geo.polygon(r), _gfwd) for e in c["elements"] for r in e["rings"] if e["kind"] != "buffer"]
+    return (sum(a.area for a in els) - _cun(els).area) / 4046.8564224
+check(_overlap(_c1) < 0.5, f"the elements do not overlap ({_overlap(_c1):.2f} acres of overlap)")
+_c2 = _con.layout("distribution", 1200000, [_gsq], _gl0, _gt0, frontage_lines=_cfront)
+_yards = [e for e in _c2["elements"] if e["kind"] == "yard"]
+check(_c2["fits"] and _c2["totals"]["buildings"] == 1 and _c2["totals"]["building_dims_ft"] == [1732, 693] and len(_yards) == 2 and all("Truck court" in y["label"] for y in _yards) and abs(_yards[0]["acres"] - 1732 * 185 / 43560) < 0.3
+      and next(e for e in _c2["elements"] if e["kind"] == "parking")["spaces"] == 1200 and _c2["totals"]["substation_acres"] == 0,
+      f"1.2M sq ft cross-dock: one 1,732 × 693 ft building with 185 ft truck courts on both long sides, 1,200 spaces, no substation ({_c2['verdict']}; courts {[y['acres'] for y in _yards]})")
+_c3 = _con.layout("distribution", 6000000, [_gsq], _gl0, _gt0, frontage_lines=_cfront)
+check(not _c3["fits"] and "does not fit" in _c3["verdict"] and any("the largest pad holds a distribution building of about" in n for n in _c3["notes"]) and _overlap(_c3) < 0.5,
+      f"6M sq ft does not fit a 247-acre square, and the note says what the pads hold ({[n for n in _c3['notes'] if 'does not fit' in n]})")
+_c4 = _con.layout("manufacturing", 500000, [_gsq], _gl0, _gt0, frontage_lines=_cfront)
+check(_c4["fits"] and any(e["kind"] == "expansion" for e in _c4["elements"]) and abs(next(e for e in _c4["elements"] if e["kind"] == "expansion")["acres"] - 0.5 * next(e for e in _c4["elements"] if e["kind"] == "building")["acres"]) < 0.3,
+      "a plant keeps an expansion pad half its footprint beside it")
+_c5 = _con.layout("solar", None, [_gsq], _gl0, _gt0, corridor_paths=_ccorr)
+check(_c5["fits"] and abs(_c5["totals"]["mwac"] - 32.5) < 1.5 and abs(_c5["totals"]["array_acres"] - 211) < 8 and _c5["totals"]["substation_acres"] == 3.0, f"solar on the square: about 32 MWac at 6.5 acres an MWac after the substation, the O&M yard, the roads and a 50 ft buffer ({_c5['totals']})")
+_c6 = _con.layout("solar", 10, [_gsq], _gl0, _gt0, corridor_paths=_ccorr)
+check(_c6["fits"] and _c6["totals"]["mwac"] == 10.0 and abs(_c6["totals"]["array_acres"] - 65) < 2 and _c6["totals"]["remaining_acres"] > 100, f"a 10 MWac ask keeps 65 acres of arrays nearest the substation and leaves the rest ({_c6['totals']})")
+check(_con.layout("solar", 60, [_gsq], _gl0, _gt0)["fits"] is False and "does not fit" in _con.layout("solar", 60, [_gsq], _gl0, _gt0)["verdict"], "a 60 MWac ask on 247 acres does not fit and says the capacity")
+check(_con.layout("office", 1, [_gsq], _gl0, _gt0).get("why_none", "").startswith("program must be one of") and _con.layout("solar", None, [], _gl0, _gt0)["why_none"] == "no developable polygon", "an unknown program or an empty net is refused")
+check(all(n.startswith("CONCEPTUAL") for n in (_c1["notes"][-2],)) and _con.features(_c1)["features"][0]["geometry"]["type"] == "MultiPolygon", "every concept says it is conceptual and comes as GeoJSON")
 
 print("all ETL transform tests passed")

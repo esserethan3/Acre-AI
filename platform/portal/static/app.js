@@ -419,7 +419,8 @@ async function loadPads(s) {
     <div id="padMap" style="height:360px;border:1px solid var(--line);border-radius:6px;margin:8px 0" role="region" aria-label="Map of the parcel outline, the ground taken out in red, the developable ground in green and the ${P.length} buildable pads in amber; the table below lists the same pads"></div>
     <div class="tbl"><table><thead><tr><th class="n">Pad</th><th class="n">Acres</th><th>Long × short</th><th>Long axis</th><th class="n">Piece</th></tr></thead><tbody>${P.map(x => `<tr><td class="n">${x.rank}</td><td class="n"><b>${fmt(x.acres, 1)}</b></td><td>${fmt(x.long_ft)} × ${fmt(x.short_ft)} ft</td><td>${fmt(x.heading_deg)}° from east</td><td class="n">${x.piece}</td></tr>`).join('')}</tbody></table></div>
     <p class="small mute">${esc(p.pads.basis || '')}${p.pads.seconds ? ` · ${p.pads.seconds}s` : ''}</p>` : `<p class="small">${esc((p.facts || [])[0] || 'No pad of two acres or more fits.')}</p>`}
-    ${(p.pads.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}`;
+    ${(p.pads.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
+    ${P.length ? `<div id="conceptBox"><h3 style="margin:14px 0 4px">Site concept</h3><form id="conceptForm" class="row" aria-label="Lay out a program on the developable ground"><label class="small">Program <select id="cProg"><option value="data_center">Data center (MW)</option><option value="distribution">Distribution building (sq ft)</option><option value="manufacturing">Manufacturing plant (sq ft)</option><option value="solar">Solar array (MWac, blank for the ground's capacity)</option></select></label><label class="small">Size <input id="cVal" type="number" min="1" step="any" value="${s.target?.load_mw || 150}" style="width:110px"></label><button class="pri sm" type="submit">Lay it out</button><span class="small mute">conceptual — not a site plan</span></form><div id="conceptBody"></div></div>` : ''}`;
   if (!P.length || !window.maplibregl) return;
   const c = P[0].centroid || null;
   const m = new maplibregl.Map({container: 'padMap', style: {version: 8, sources: {carto: {type: 'raster', tileSize: 256, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: c || [s.lon, s.lat], zoom: 14, attributionControl: true});
@@ -433,6 +434,30 @@ async function loadPads(s) {
     const b = new maplibregl.LngLatBounds(); (p.outline.coordinates[0] || []).forEach(x => b.extend(x)); if (!b.isEmpty()) m.fitBounds(b, {padding: 30, maxZoom: 16});
     m.on('click', 'pads-fill', e => { const q = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>Pad ${q.rank}</b> — ${fmt(q.acres, 1)} acres, ${fmt(q.long_ft)} × ${fmt(q.short_ft)} ft`).addTo(m); }); };
   m.on('load', arm); m.on('style.load', arm);
+  window.__padMap = m;
+  const form = $('#conceptForm');
+  if (form) { const defaults = {data_center: s.target?.load_mw || 150, distribution: 1200000, manufacturing: 500000, solar: ''};
+    $('#cProg').onchange = () => { $('#cVal').value = defaults[$('#cProg').value]; };
+    form.onsubmit = e => { e.preventDefault(); loadConcept(s, $('#cProg').value, $('#cVal').value); }; }
+}
+const CONCEPT_COLOURS = {building: '#3b5bdb', yard: '#8a8f98', parking: '#b8bec7', substation: '#b3261e', detention: '#1f8fd6', drive: '#4c5a66', buffer: '#9ccc9c', array: '#e0a020', expansion: '#c9b5e8'};
+async function loadConcept(s, program, value) {
+  const body = $('#conceptBody'); if (!body) return; body.innerHTML = '<p class="small mute">Laying it out…</p>';
+  let c; try { c = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/concept.json?program=${encodeURIComponent(program)}${value ? '&value=' + encodeURIComponent(value) : ''}`); } catch (e) { body.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
+  if (!c || !c.concept) { body.innerHTML = `<p class="small mute">${esc(c?.why || 'No concept.')}</p>`; return; }
+  const k = c.concept, t = k.totals || {};
+  body.innerHTML = `<p class="small"><span class="tier ${k.fits ? 'est' : 'pen'}">${k.fits ? 'Acre concept' : 'Does not fit'}<span class="sr">: </span></span><b>${esc(k.verdict)}</b></p>
+    <div class="tbl"><table><thead><tr><th>Element</th><th class="n">Acres</th><th>Detail</th></tr></thead><tbody>${(c.elements || []).map(e => `<tr><td><span class="swatch" style="background:${CONCEPT_COLOURS[e.kind] || '#999'}" aria-hidden="true"></span>${esc(e.label)}</td><td class="n">${fmt(e.acres, 2)}</td><td class="small mute">${e.dims_ft ? `${fmt(e.dims_ft[0])} × ${fmt(e.dims_ft[1])} ft` : ''}${e.spaces ? `${fmt(e.spaces)} spaces` : ''}${e.mwac ? `about ${fmt(e.mwac, 1)} MWac` : ''}${e.length_ft ? `${fmt(e.length_ft)} ft` : ''}</td></tr>`).join('')}
+    <tr><td><b>Left over</b></td><td class="n"><b>${fmt(t.remaining_acres, 1)}</b></td><td class="small mute">of ${fmt(t.net_acres, 1)} developable${t.impervious_acres != null ? ` · impervious ${fmt(t.impervious_acres, 1)} · internal roads ${fmt(t.internal_roads_acres, 1)}` : ''}${t.coverage != null ? ` · building coverage ${Math.round(t.coverage * 100)}%` : ''}</td></tr></tbody></table></div>
+    ${(k.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}<p class="small mute">${k.seconds != null ? k.seconds + 's' : ''}</p>`;
+  const m = window.__padMap; if (!m) return;
+  const draw = () => { if (m.getSource('concept')) { m.getSource('concept').setData(c.features); return; }
+    m.addSource('concept', {type: 'geojson', data: c.features});
+    m.addLayer({id: 'concept-fill', type: 'fill', source: 'concept', paint: {'fill-color': ['match', ['get', 'kind'], ...Object.entries(CONCEPT_COLOURS).flat(), '#999'], 'fill-opacity': ['match', ['get', 'kind'], 'buffer', 0.18, 'array', 0.45, 0.6]}});
+    m.addLayer({id: 'concept-line', type: 'line', source: 'concept', paint: {'line-color': '#16232e', 'line-width': 0.8}});
+    m.on('click', 'concept-fill', e => { const q = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(q.label)}</b> — ${fmt(q.acres, 2)} acres${q.dims_ft ? ' · ' + esc(String(q.dims_ft)) : ''}<br><span class="small">conceptual</span>`).addTo(m); }); };
+  if (m.isStyleLoaded()) draw(); else m.once('load', draw);
+  toast(k.fits ? 'Concept drawn — conceptual, not a site plan' : 'The program does not fit at this layout');
 }
 
 /* -------------------------------------------------------- verification --- */

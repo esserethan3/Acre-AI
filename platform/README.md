@@ -74,7 +74,8 @@ platform/
 ├── portal/                   # app.acreai.com: the customer portal (FastAPI + SQLite,
 │   ├── app.py                #  static/app.js) — search, site pages, memos, the
 │   ├── research.py           #  verification workflow, the data room, the CRM, the
-│   ├── test_portal.py        #  research agent, the knowledge network, webhooks, digest
+│   ├── wsexport.py           #  research agent, the knowledge network, webhooks, the
+│   ├── test_portal.py        #  digest, the workspace export as CSV or JSON
 │   └── smoke_portal.py       #  every page in headless Chromium (CI runs both)
 ├── site/                     # acreai.com: the public marketing page (static)
 ├── scaffold/                 # Designed, not wired — deliberately NOT auto-run

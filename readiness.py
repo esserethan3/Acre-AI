@@ -453,7 +453,7 @@ def development_readiness(rec: dict, target: dict) -> dict:
         c["facts"].append(f"{fg} fuels on a quarter or more of the window (LANDFIRE) — wildfire exposure")
     c["confirm"].append("a survey for easements, a title commitment, a Phase I ESA and a wetland delineation — none is a public layer")
     c["score"] = clamp(s) if measured else None
-    c["coverage"] = round(measured / 7.0, 2)
+    c["coverage"] = round(measured / 8.0, 2)          # flood, wetlands, slope, lithology, structures, jurisdiction, pipelines, environment
     return c
 
 

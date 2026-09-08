@@ -399,8 +399,8 @@ def main() -> None:
           "the signature verifies the body with the secret and fails on a changed body, another secret, a stale timestamp or no header at all")
     _wl = c.get("/api/webhooks").json()
     check(len(_wl["webhooks"]) == 1 and _wl["webhooks"][0]["delivered"] == 1 and _wl["webhooks"][0]["failed"] == 0 and _wl["webhooks"][0]["last_status"] == "delivered" and _wl["webhooks"][0]["active"]
-          and set(_wl["events"]) == {"new_tier1", "left_tier1", "site_changed", "deadline", "diligence"} and _wl["pause_after"] == H.PAUSE_AFTER and "secret" not in _wl["webhooks"][0],
-          "the list carries the endpoint's counts and the five events, and never the secret")
+          and set(_wl["events"]) == {"new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "digest"} and _wl["pause_after"] == H.PAUSE_AFTER and "secret" not in _wl["webhooks"][0],
+          "the list carries the endpoint's counts and the six events, and never the secret")
     run = c.post(f"/api/searches/{ss['id']}/run").json()
     check(run["new_alerts"] == 1 and len(c.get("/api/alerts").json()["alerts"]) == 1, "a parcel entering Tier 1 becomes an alert")
     # the re-score on demand: the monitor's pass for one project, now
@@ -563,7 +563,8 @@ def main() -> None:
     check(acq["offers"] == [] and acq["contacts"] == [] and acq["suggested"]["price"] and len(acq["suggested"]["contingencies"]) >= 4 and acq["history"]["n"] == 0 and "loi" in acq["kinds"] and acq["buyer"],
           f"an empty deal: the opening the evidence suggests (${acq['suggested']['price']:,.0f}), the contingencies from the facts, no round yet")
     ext2 = c.post("/api/team", json={"email": "ext2@example.com", "role": "external"}).json()
-    cx2 = TestClient(A.app); cx2.post("/api/login", json={"email": "ext2@example.com", "password": ext2["temporary_password"]}); cx2.post("/api/password", json={"password": "ext2-pw-1"})
+    cx2 = TestClient(A.app); cx2.post("/api/login", json={"email": "ext2@example.com", "password": ext2["temporary_password"]}); _cp = cx2.post("/api/password", json={"password": "ext2-pw-1"}); _cp2 = cx2.post("/api/password", json={"password": "ext2-pw-10"})
+    check(_cp.status_code == 400 and _cp2.status_code == 200 and not cx2.get("/api/me").json()["user"]["must_change"], "a nine-character password is refused and a ten-character one lifts the must-change flag (the consultant's refusals below are the role's, not the flag's)")
     vw2 = c.post("/api/team", json={"email": "viewer2@example.com", "role": "viewer"}).json()
     cv2 = TestClient(A.app); cv2.post("/api/login", json={"email": "viewer2@example.com", "password": vw2["temporary_password"]}); cv2.post("/api/password", json={"password": "viewer2-pw-1"})
     # read marks are each person's own: the admin marked everything read above; the viewer has read nothing
@@ -882,6 +883,28 @@ def main() -> None:
     check(b"'=HYPERLINK" in data and b"'+1" in data, "a cell that would start a formula is quoted in the export")
     check(all(h in c.get("/api/me").headers for h in ("x-content-type-options", "x-frame-options", "referrer-policy")) and c.get("/api/me").headers.get("cache-control") == "no-store",
           "the API answers with nosniff, frame and referrer headers and is never cached")
+    # the digest: what changed in the window, for the workspace, for a consultant, as markdown; the monitor's daily event
+    _dg = c.get("/api/digest?days=7").json()
+    _dk = {"alerts": _dg["alerts"]["total"] >= 3 and "site_changed" in _dg["alerts"]["by_kind"] and _dg["alerts"]["latest"][0]["label"], "sites": _dg["sites"]["added"] >= 2 and any(x["apn"] == "DEMO-1" for x in _dg["sites"]["list"]),
+           "moves": _dg["moves"]["n"] >= 1 and any("loi" in (m["text"] or "") for m in _dg["moves"]["list"]) and _dg["moves"]["to_stage"], "offers": _dg["offers"]["n"] >= 1 and _dg["offers"]["accepted"] >= 1,
+           "docs": _dg["documents"]["n"] >= 1, "tasks": _dg["tasks"]["done"] >= 1, "reports": _dg["reports"]["n"] >= 1 and _dg["reports"]["list"][0]["token"], "head": "joined a pipeline" in _dg["headline"] and not _dg["quiet"],
+           "answers": "answered" in _dg["answers"] and "requests_sent" in _dg["answers"], "window": _dg["days"] == 7 and _dg["from"] < _dg["to"] and not _dg["scoped"]}
+    check(all(_dk.values()), f"the digest counts the week's sites, moves, offers, documents, deadlines, memos and alerts under a headline ({[k for k, v in _dk.items() if not v]})")
+    _dm = c.get("/api/digest.md?days=7")
+    check(_dm.status_code == 200 and _dm.text.startswith("# Acre digest") and "DEMO-1" in _dm.text and "## Stage moves" in _dm.text and "## Deadlines" in _dm.text and "attachment" in _dm.headers.get("content-disposition", "")
+          and all(k not in _dm.text.lower() for k in ("owner_name", "legal_desc", "situs", "mail_addr")), "the digest as markdown carries the same sections, downloads as a file and names no licensed field")
+    _mp = [p_["id"] for p_ in cx2.get("/api/projects").json()["projects"]]; _de = cx2.get("/api/digest?days=7").json()
+    check(_de["scoped"] and _de["sites"]["added"] <= _dg["sites"]["added"] and all(x["project_id"] in _mp for x in _de["sites"]["list"]) and all(m["project_id"] in _mp for m in _de["moves"]["list"]),
+          f"a consultant's digest covers their projects alone ({_de['sites']['added']} of {_dg['sites']['added']} sites)")
+    check(cv2.get("/api/digest").status_code == 200 and TestClient(A.app).get("/api/digest").status_code == 401 and c.get("/api/digest?days=0").status_code == 400 and c.get("/api/digest?days=400").status_code == 400
+          and c.get("/api/digest?days=1").json()["days"] == 1, "a viewer reads the digest, nobody signed out does, and the window is more than nothing and at most ninety days")
+    _q0 = A.q1("select count(*) as n from webhooks where workspace_id=(select workspace_id from webhooks where id=?)", (_wh["id"],))
+    _wd = c.post("/api/webhooks", json={"url": _rx + "/digest", "kinds": ["digest"]}).json(); A.x("update workspaces set digest_at=null")
+    _n3 = len(_got); _dd1 = M0.daily_digest(); H.flush(10); _last = json.loads(_got[-1]["body"])
+    check(_dd1["posted"] == 1 and len(_got) == _n3 + 1 and _got[-1]["path"] == "/digest" and _last["event"] == "digest" and _last["data"]["sites"]["added"] >= 1 and "Acre digest for" in _last["text"]
+          and _got[-1]["headers"]["x-acre-event"] == "digest" and H.verify(_wd["secret"], _got[-1]["headers"]["x-acre-signature"], _got[-1]["body"]),
+          "the monitor posts the day's digest to the endpoint that takes it, signed, and to no other")
+    check(M0.daily_digest()["posted"] == 0 and len(_got) == _n3 + 1, "the daily digest goes out once a day")
     # the monitor and the outcome model
     import monitor as M
     out = M.once()

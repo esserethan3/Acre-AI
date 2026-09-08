@@ -16,6 +16,7 @@ The module is `platform/portal/hooks.py`; the routes are in `app.py`.
 | `site_changed` | a live site's readiness moved five points or more, or its verdict changed, on a re-score |
 | `deadline` | an acquisition deadline is within two days, or past (the monitor raises it once) |
 | `diligence` | a document added to the data room carries a blocking or material finding |
+| `digest` | the day's changes as one summary — sites that joined a pipeline, stage moves, offers, documents, answers, deadlines, memos, alerts (`data` is the object `GET /api/digest?days=1` returns); the monitor posts it once a day to the endpoints that take it and skips a quiet day |
 | `ping` | the Settings page's Test button — one synchronous attempt, always delivered whatever the endpoint subscribes to |
 
 An endpoint with no kinds subscribes to every event.

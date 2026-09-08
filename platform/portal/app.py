@@ -56,6 +56,7 @@ import offers                                                             # noqa
 import research                                                           # noqa: E402
 import knowledge                                                          # noqa: E402
 import hooks                                                              # noqa: E402
+import digest                                                             # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -2905,7 +2906,7 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope="]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/digest?days= and /api/digest.md"]}
     st["sources"] = "platform/docs/data-rights.md"
     return st
 
@@ -3010,6 +3011,34 @@ def key_revoke(request: Request, kid: int):
     u = current(request); require(u, "admin")
     x("update api_keys set revoked=1 where id=? and workspace_id=?", (kid, u["workspace_id"]))
     return {"ok": True}
+
+
+# ------------------------------------------------------------------- digest --
+
+def _digest_days(days: float) -> float:
+    if not (0 < days <= digest.DAYS_MAX):
+        raise HTTPException(400, f"days is more than 0 and at most {digest.DAYS_MAX}")
+    return days
+
+
+def _digest_scope(u: dict) -> list[int] | None:
+    return (_member_projects(u) or []) if u["role"] == "external" else None
+
+
+@app.get("/api/digest")
+def digest_get(request: Request, days: float = 7.0):
+    """What changed in the window — the workspace's, or a consultant's projects'."""
+    u = current(request)
+    return digest.build(q, u["workspace_id"], _digest_days(days), _digest_scope(u))
+
+
+@app.get("/api/digest.md")
+def digest_md(request: Request, days: float = 7.0):
+    """The same as a markdown page, for an email."""
+    u = current(request)
+    d = digest.build(q, u["workspace_id"], _digest_days(days), _digest_scope(u))
+    return PlainTextResponse(digest.markdown(d, u["workspace"]["name"]), media_type="text/markdown; charset=utf-8",
+                             headers={"content-disposition": f'attachment; filename="acre-digest-{d["from"]}-{d["to"]}.md"'})
 
 
 # ----------------------------------------------------------------- webhooks --

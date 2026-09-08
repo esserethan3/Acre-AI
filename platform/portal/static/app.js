@@ -60,7 +60,7 @@ function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n
 $('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); });
 
 /* -------------------------------------------------------------- router --- */
-const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView, tasks: tasksView};
+const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView, tasks: tasksView, digest: digestView};
 window.addEventListener('hashchange', route);
 function route() {
   if (!ME) return;
@@ -68,7 +68,7 @@ function route() {
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
   const fn = VIEWS[name] || home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
-  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
+  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', digest: 'Digest', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
   document.title = `${TITLES[name] || 'Home'} · Acre AI`;                         // 2.4.2: the tab names the view
   Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent)))
     .then(() => { labelControls(view); if (!location.hash.includes('#view')) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
@@ -90,7 +90,7 @@ function openDrawer(html) { const d = $('#drawer'); d.innerHTML = `<div class="r
 async function home() {
   const ex = (await api('/api/search/examples')).examples; const recent = store.get('recent', []);
   const ext = ME.user.role === 'external';
-  const [pl, al, tk, kn] = await Promise.all([api('/api/projects'), api('/api/alerts'), ext ? Promise.resolve({tasks: []}) : api('/api/tasks?scope=week').catch(() => ({tasks: []})), ext ? Promise.resolve(null) : api('/api/knowledge').catch(() => null)]);
+  const [pl, al, tk, kn, dg] = await Promise.all([api('/api/projects'), api('/api/alerts'), ext ? Promise.resolve({tasks: []}) : api('/api/tasks?scope=week').catch(() => ({tasks: []})), ext ? Promise.resolve(null) : api('/api/knowledge').catch(() => null), api('/api/digest?days=7').catch(() => null)]);
   const counts = {}; pl.projects.forEach(p => Object.entries(p.counts || {}).forEach(([k, v]) => counts[k] = (counts[k] || 0) + v));
   const unread = al.alerts.filter(a => !a.read).slice(0, 5);
   $('#view').innerHTML = `
@@ -106,6 +106,7 @@ async function home() {
       <div class="card"><div class="up">Alerts</div>${unread.length ? unread.map(a => `<p class="small">${esc(a.text)}</p>`).join('') : '<p class="mute small">Nothing new. Saved searches with monitoring on will alert you here.</p>'}<p><a href="#/alerts">Alerts →</a></p></div>
       ${ext ? '' : `<div class="card"><div class="up">Deadlines this week</div>${tk.tasks.length ? tk.tasks.slice(0, 5).map(k => `<p class="small${k.overdue ? ' overdue' : ''}"><span class="mute">${k.due_at ? day(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a></p>`).join('') : '<p class="mute small">Nothing due this week. A sent letter, a counter and an investigation set their own.</p>'}<p><a href="#/tasks">Tasks →</a></p></div>
       <div class="card"><div class="up">What the network knows</div>${kn && kn.n ? `<p class="small">${kn.n} entr${kn.n === 1 ? 'y' : 'ies'}: ${Object.entries(kn.own.kinds).slice(0, 4).map(([k, n]) => `${esc(kn.kinds[k] || k)} ${n}`).join(' · ')}${Object.keys(kn.own.by_authority).length ? ` · ${Object.keys(kn.own.by_authority).length} authorit${Object.keys(kn.own.by_authority).length === 1 ? 'y' : 'ies'} answered` : ''}</p>` : '<p class="mute small">Nothing yet. A verified answer, a decided offer, a closed or rejected site, a market fact or a document read becomes an entry.</p>'}<p><a href="#/knowledge">Knowledge network →</a></p></div>`}
+      <div class="card"><div class="up">This week</div>${dg ? `<p class="small">${esc(dg.headline)}.</p>` : '<p class="mute small">The week\'s changes appear here.</p>'}<p><a href="#/digest">Digest →</a></p></div>
       <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} parcels in ${ME.index.counties} counties, ${ME.index.fields} engine fields each, indexed ${esc(ME.index.latest || '')}.</p><p><a href="#/data">Data / Exports →</a></p></div>
     </div>
   </div>`;
@@ -1029,6 +1030,31 @@ async function tasksView(scope = 'open', who = '') {
     : `<p class="mute">${scope === 'done' ? 'Nothing finished yet.' : scope === 'overdue' ? 'Nothing overdue.' : 'Nothing due. A sent letter, a counter and an investigation set their own deadlines.'}</p>`}`;
   $('#tkMine').onchange = () => location.hash = `#/tasks/${scope}${$('#tkMine').checked ? '/mine' : ''}`;
   document.querySelectorAll('.tdone').forEach(b => b.onchange = async () => { try { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); toast(b.checked ? 'Done' : 'Reopened'); tasksView(scope, who); } catch (e) { if (!e.toasted) toast(e.message, 5000); } });
+}
+
+/* -------------------------------------------------------------- digest --- */
+async function digestView(days = '7') {
+  days = ['7', '14', '30'].includes(String(days)) ? String(days) : '7';
+  const d = await api(`/api/digest?days=${days}`);
+  const site = x => `<a class="ul" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>`;
+  const sec = (title, n, body) => n ? `<div class="card"><h2 style="margin:0 0 8px">${title}</h2>${body}</div>` : '';
+  const list = rows => `<ul class="small" style="margin:0;padding-left:18px">${rows.join('')}</ul>`;
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Digest</h1><span class="mute small">${esc(d.from)} to ${esc(d.to)}${d.scoped ? ' · your projects' : ''}</span>
+    <nav class="row right" aria-label="Window">${['7', '14', '30'].map(k => `<a class="chip${k === days ? ' on' : ''}" href="#/digest/${k}" ${k === days ? 'aria-current="page"' : ''}>${k} days</a>`).join('')}</nav></div>
+  <p style="margin:10px 0">${esc(d.headline)}.</p>
+  <div class="row small" style="margin-bottom:12px"><a class="chip" href="/api/digest.md?days=${days}" download>Download as markdown</a><button class="sm" id="dgCopy">Copy as markdown</button><span class="mute">for the weekly email</span></div>
+  <div class="grid g2">
+    ${sec(`Sites that joined a pipeline (${d.sites.added})`, d.sites.added, `<div class="tbl"><table class="small"><caption class="sr">Sites added</caption><thead><tr><th>Day</th><th>Site</th><th>Project</th><th class="n">Score</th><th>Verdict</th></tr></thead><tbody>${d.sites.list.map(x => `<tr><td>${esc(x.day)}</td><td>${site(x)}</td><td>${x.project_id ? `<a class="ul" href="#/project/${x.project_id}">${esc(x.project || '')}</a>` : '—'}</td><td class="n">${sc(x.readiness)}</td><td>${pill(x.verdict)}</td></tr>`).join('')}</tbody></table></div>`)}
+    ${sec(`Stage moves (${d.moves.n})`, d.moves.n, list(d.moves.list.map(x => `<li>${esc(x.day)} — ${site(x)}: ${esc(x.text)}${x.who ? ` <span class="mute">(${esc(x.who)})</span>` : ''}</li>`)))}
+    ${sec(`Offers (${d.offers.n})`, d.offers.n, `<p class="small mute">${Object.entries(d.offers.by_status).map(([k, v]) => `${v} ${esc(k)}`).join(' · ')}</p>` + list(d.offers.list.map(x => `<li>${esc(x.day)} — ${site(x)}: ${esc(x.kind)} ${x.direction === 'in' ? 'from the other side' : 'sent'}, ${money(x.price)}, ${esc(x.status)}</li>`)))}
+    ${sec(`Documents read (${d.documents.n})`, d.documents.n, `<p class="small mute">${d.documents.blocking} blocking, ${d.documents.material} material findings</p>` + list(d.documents.list.map(x => `<li>${esc(x.day)} — ${site(x)}: ${esc(x.kind)} “${esc(x.name)}”, ${x.findings} finding${x.findings === 1 ? '' : 's'}</li>`)))}
+    ${sec('Questions and requests', d.answers.answered + d.answers.verified + d.answers.requests_sent + d.answers.requests_answered, `<p class="small">${d.answers.answered} question${d.answers.answered === 1 ? '' : 's'} answered, ${d.answers.verified} verified; ${d.answers.requests_sent} request${d.answers.requests_sent === 1 ? '' : 's'} sent, ${d.answers.requests_answered} answered</p>` + list(d.answers.list.map(x => `<li>${esc(x.day)} — ${site(x)}: ${esc(x.kind)} to ${esc(x.authority || 'the authority')}, ${esc(x.status)}</li>`)))}
+    <div class="card"><h2 style="margin:0 0 8px">Deadlines</h2><p class="small">${d.tasks.done} done in the window, <span class="${d.tasks.overdue ? 'overdue' : ''}">${d.tasks.overdue} overdue</span>, ${d.tasks.due_week} due in the next seven days</p>${list(d.tasks.list.map(x => `<li class="${x.state === 'overdue' ? 'overdue' : ''}">${esc(x.day)} — ${site(x)}: ${esc(x.title)} (${x.state})</li>`))}<p class="small"><a href="#/tasks">Tasks →</a></p></div>
+    ${sec(`Memos written (${d.reports.n})`, d.reports.n, list(d.reports.list.map(x => `<li>${esc(x.day)} — <a class="ul" href="/r/${encodeURIComponent(x.token)}" target="_blank" rel="noopener">${esc(x.title || '')}</a></li>`)))}
+    ${sec(`Alerts (${d.alerts.total})`, d.alerts.total, `<p class="small mute">${Object.entries(d.alerts.by_kind).map(([k, v]) => `${v} ${esc(k.replace('_', ' '))}`).join(' · ')}</p>` + list(d.alerts.latest.map(x => `<li>${esc(x.day)} — ${esc(x.text)}</li>`)))}
+  </div>
+  <p class="mute small" style="margin-top:12px">${d.searches.run} saved search${d.searches.run === 1 ? '' : 'es'} re-run in the window. Counties, accounts, scores and stages only — no owner and no licensed field. An admin can have the day's digest posted to a webhook under Settings.</p>`;
+  $('#dgCopy').onclick = async () => { try { const md = await (await fetch(`/api/digest.md?days=${days}`, {credentials: 'same-origin'})).text(); await navigator.clipboard.writeText(md); toast('Copied as markdown'); } catch (e) { toast('Could not copy — download it instead', 5000); } };
 }
 
 /* ---------------------------------------------------------------- data --- */

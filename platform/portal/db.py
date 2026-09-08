@@ -44,6 +44,13 @@ create table if not exists alerts (id integer primary key, workspace_id integer 
 create table if not exists reports (id integer primary key, workspace_id integer not null, site_id integer, county text, apn text, token text unique,
     created_by integer, created real, path text, title text);
 create table if not exists activity (id integer primary key, workspace_id integer not null, user_id integer, at real, text text);
+create table if not exists requests (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    kind text not null, question text not null, authority text, recipient text, body text, status text not null default 'draft',
+    sent_at real, due_at real, response text, response_at real, responded_by text, result_json text,
+    created_by integer, created real, updated real);
+create table if not exists request_files (id integer primary key, request_id integer not null, name text not null, path text not null, size integer,
+    uploaded real, user_id integer);
+create index if not exists idx_requests_site on requests (workspace_id, county, apn);
 create index if not exists idx_sites_ws on sites (workspace_id, project_id);
 create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);

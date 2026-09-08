@@ -283,6 +283,25 @@ def _budget_html(site: dict) -> str:
     return out
 
 
+def _verifications_html(site: dict) -> str:
+    """The requests on file and their answers — a verified answer is a fact
+    with its provenance; a request out is diligence in motion. The recipient's
+    name and the response text stay in the workspace; the memo carries the
+    authority, the status, the date and the structured answer."""
+    rows = [v for v in site.get("verifications") or [] if v.get("status") != "withdrawn"]
+    if not rows:
+        return ""
+    out = "<h3>Requests and confirmations on file</h3><table><tr><th>Request</th><th>Status</th><th>Answer</th></tr>"
+    for v in rows:
+        head = v.get("summary") or ""
+        label, _, rest = head.partition(": ")
+        answer = rest.split(" — ", 1)[1] if " — " in rest else ""
+        when = time.strftime("%Y-%m-%d", time.gmtime(v["response_at"])) if v.get("response_at") else (time.strftime("%Y-%m-%d", time.gmtime(v["sent_at"])) + " (sent)" if v.get("sent_at") else "")
+        tier = "<span class='tier fact'>Verified fact</span> " if v.get("status") == "verified" else ""
+        out += f"<tr><th>{_esc(label)}</th><td>{_esc(v.get('status') or '')}{(' · ' + _esc(when)) if when else ''}</td><td>{tier}{_esc(answer) if answer else '<span class=mute>' + _esc(v.get('question') or '') + '</span>'}</td></tr>"
+    return out + "</table>"
+
+
 def _money_range(lo, hi) -> str:
     m = lambda v: (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}k" if v >= 1e3 else f"${v:,.0f}")
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
@@ -371,7 +390,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                  + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else ""))
     parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
-    parts.append("<h2>16 · Outstanding diligence</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
+    parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
     parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")
     sp = site.get("success_probability") or {}
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"

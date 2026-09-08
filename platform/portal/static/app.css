@@ -33,6 +33,7 @@ td.n,th.n{text-align:right;white-space:nowrap}tr.click{cursor:pointer}tr.click:h
 .tbl{overflow-x:auto}
 .pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;white-space:nowrap}
 .go{background:var(--go)}.inv{background:var(--inv)}.nogo{background:var(--nogo)}.stage{background:var(--tint);color:var(--ink2);font-weight:600;letter-spacing:.03em}
+#verifyCard ul.t li{padding:8px 0}#verifyCard .row{gap:6px}#verifyCard input[type=file]{font-size:12px}
 .tier{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:6px;padding:1px 5px;border-radius:2px;color:#fff;white-space:nowrap}
 .tier.fact{background:var(--fact)}.tier.est{background:var(--est)}.tier.conf{background:var(--conf)}.tier.pen{background:var(--nogo)}
 ul.t{list-style:none;margin:6px 0;padding:0}ul.t li{padding:4px 0;border-bottom:1px solid var(--line2)}

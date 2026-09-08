@@ -219,6 +219,7 @@ honest too:
 | [platform/docs/taxroll-sweep.md](platform/docs/taxroll-sweep.md) | The tax-roll sweep, county by county: which districts publish a roll export, what the sweep stamped from it, and why the rest did not (generated) |
 | [platform/docs/costs.md](platform/docs/costs.md) | the Development Cost Estimator and the residual land value — a preliminary site basis range per site from the stamped fields and cited allowances, and the most the land can cost |
 | [platform/docs/assembly.md](platform/docs/assembly.md) | the Parcel Assembly Engine — contiguous sites of an asked acreage from adjoining tracts, how it reads contiguity and what it is not |
+| [platform/docs/verification.md](platform/docs/verification.md) | the verification workflow — utility capacity requests, groundwater-district and CCN inquiries, zoning, access and title asks written from the site's facts, tracked draft → requested → received → verified, and a verified answer read by the engine and the memo as a fact with its provenance |
 | [docs/regrid-call-playbook.md](docs/regrid-call-playbook.md) | Buying or licensing Regrid data — terms to get in writing |
 | [docs/inherited-research.md](docs/inherited-research.md) | Claims carried in from earlier AI chats: verified, known, or wrong |
 

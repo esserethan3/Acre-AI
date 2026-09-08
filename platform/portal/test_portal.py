@@ -137,6 +137,19 @@ def main() -> None:
     _b = A.costs.budget(dict(rd.DEMO, **{"geometry.net_developable_acres": 100.0}), rd.TARGETS["data_center"])
     check(_b["developed_acres"] == [100, 100] and any("capped at the 100 net developable acres" in n for n in _b["notes"]), f"a net below it caps the budget's developed acres and says so ({_b['developed_acres']})")
     check(c.get("/api/site/Bell/DEMO-1/geometry.json?fetch=0").json()["geometry"]["complete"], "fetch=0 reads the cache")
+    # the pads on that measured ground
+    _pj = c.get("/api/site/Bell/DEMO-1/pads.json").json()
+    _pp = (_pj.get("pads") or {}).get("pads") or []
+    check(_pp and _pp[0]["rank"] == 1 and _pp[0]["acres"] < _g2["net_developable_acres"] and _pp[0]["acres"] > 100 and all(_pp[i]["acres"] >= _pp[i + 1]["acres"] for i in range(len(_pp) - 1)) and "rings" not in _pp[0],
+          f"pads.json places the largest rectangles on the developable ground, largest first ({[(x['acres'], x['long_ft'], x['short_ft']) for x in _pp]})")
+    check(len(_pj["features"]["features"]) == len(_pp) and _pj["outline"]["coordinates"] == _sq and _pj["net"]["type"] == "MultiPolygon" and _pj["features"]["features"][0]["properties"]["acres"] == _pp[0]["acres"],
+          "the answer carries the pads as GeoJSON with the outline, the net and the excluded ground for the map")
+    import pads as _pads
+    check(os.path.exists(_pads.paths("Bell", "DEMO-1")) and c.get("/api/site/Bell/DEMO-1/pads.json").json()["pads"]["built"], "the pads are cached beside the geometry")
+    _s2 = c.get("/api/site/Bell/DEMO-1").json()
+    check(_s2["pads"]["pads"][0]["acres"] == _pp[0]["acres"] and any("largest buildable pad" in f for f in _s2["sections"]["development"]["facts"]) and any("largest buildable pad" in f for f in _s2["pads_facts"]),
+          "the site payload carries the pads and the development read states the largest one")
+    check(c.get("/api/site/Bell/FLOOD-1/pads.json").json()["pads"] is None, "a parcel without measured geometry has no pads and says why")
     check(c.get("/api/site/Bell/FLOOD-1/outline.json").json()["outline"] is None or True, "a parcel outside the stub square is answered too")
     check(_ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.45, 31.05)["matched"] is False
           and _ol.pick([{"attributes": {"PROP_ID": "999"}, "geometry": {"rings": _sq}}], "DEMO-1", -97.0, 31.05) is None,
@@ -252,7 +265,7 @@ def main() -> None:
     html = c.get(rep["url"]).text
     check("ACQUISITION MEMO" in html and "PURSUE" in html and "17 · Next actions" in html and "14 · Development budget" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
     check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
-    check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html, "the memo's section 9 carries the tract measured on its outline")
+    check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html and "Buildable pads" in html and "largest buildable pad" in html, "the memo's section 9 carries the tract measured on its outline and its pads")
     md = c.get(rep["url"] + ".md").text
     check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")
     for fmt, sig in (("csv", b"county,apn"), ("geojson", b"FeatureCollection"), ("kml", b"<kml"), ("xlsx", b"PK")):

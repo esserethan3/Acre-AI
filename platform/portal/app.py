@@ -43,6 +43,7 @@ import assembly                                                           # noqa
 import costs                                                              # noqa: E402
 import verify                                                             # noqa: E402
 import geometry                                                           # noqa: E402
+import pads                                                               # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -224,6 +225,9 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         rec["geometry.gross_acres"] = geo.get("gross_acres"); rec["geometry.net_developable_acres"] = geo["net_developable_acres"]
         rec["geometry.net_share"] = geo.get("net_share"); rec["geometry.net_pieces"] = geo.get("net_pieces")
         rec["geometry.taken"] = ", ".join(c["label"].lower() for c in geo.get("constraints") or [] if c.get("excluded") and c.get("acres"))
+    pd = pads.cached(county, apn) if geo and geo.get("complete") else None
+    if pd and pd.get("pads"):
+        rec["geometry.largest_pad_acres"] = pd["pads"][0]["acres"]; rec["geometry.largest_pad_ft"] = f"{pd['pads'][0]['long_ft']:,} × {pd['pads'][0]['short_ft']:,} ft"; rec["geometry.pads"] = len(pd["pads"])
     r = rd.readiness(rec, target)
     lines = {k: fn(rec) for k, fn in LINES.items()}
     lines = {k: v for k, v in lines.items() if v}
@@ -276,6 +280,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
                                   "note": None if gates else f"no encoded county rules for {county} County yet — the lot-yield engine does not score here"},
            "generated": time.strftime("%Y-%m-%d %H:%M")}
     out["geometry"] = geometry.summary(geo) if geo else None; out["geometry_facts"] = geometry.facts(geo) if geo else []
+    out["pads"] = pads.summary(pd) if pd else None; out["pads_facts"] = pads.facts(pd) if pd else []
     out["verifications"] = [{k: v.get(k) for k in ("id", "kind", "authority", "status", "question", "sent_at", "response_at", "summary", "result")} for v in verifications]
     try:
         out["budget"] = costs.budget(rec, r["target"], pc)
@@ -756,6 +761,31 @@ def site_geometry(request: Request, county: str, apn: str, fetch: int = 1):
     return {"geometry": geometry.summary(g), "facts": geometry.facts(g),
             "net": {"type": "MultiPolygon", "coordinates": g.get("net_rings") or []}, "excluded": {"type": "MultiPolygon", "coordinates": g.get("excluded_rings") or []},
             "source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints"}
+
+
+@app.get("/api/site/{county}/{apn}/pads.json")
+def site_pads(request: Request, county: str, apn: str):
+    """The Buildable Pad Generator: the largest inscribed rectangles of the
+    developable ground, from the parcel's measured geometry — built on the
+    first call (a few seconds), cached beside the geometry. With the outline,
+    the net and the excluded polygons for the map."""
+    current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    co = rec["parcel.county"]
+    g = geometry.cached(co, apn)
+    if not g or not g.get("complete"):
+        return {"pads": None, "why": "the parcel is not measured yet — the geometry card measures it once the outline is held"}
+    p = pads.build(co, apn, g=g)
+    if not p:
+        return {"pads": None, "why": "no developable polygon to place a pad on"}
+    o = outline.cached(co, apn) or {}
+    feats = [{"type": "Feature", "properties": {"rank": x["rank"], "acres": x["acres"], "long_ft": x["long_ft"], "short_ft": x["short_ft"], "heading_deg": x["heading_deg"], "piece": x["piece"]},
+              "geometry": {"type": "Polygon", "coordinates": x["rings"]}} for x in p.get("pads") or []]
+    return {"pads": pads.summary(p), "facts": pads.facts(p), "features": {"type": "FeatureCollection", "features": feats},
+            "outline": {"type": "Polygon", "coordinates": o.get("rings") or []}, "net": {"type": "MultiPolygon", "coordinates": g.get("net_rings") or []},
+            "excluded": {"type": "MultiPolygon", "coordinates": g.get("excluded_rings") or []}}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

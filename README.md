@@ -221,6 +221,7 @@ honest too:
 | [platform/docs/assembly.md](platform/docs/assembly.md) | the Parcel Assembly Engine — contiguous sites of an asked acreage from adjoining tracts, how it reads contiguity and what it is not |
 | [platform/docs/verification.md](platform/docs/verification.md) | the verification workflow — utility capacity requests, groundwater-district and CCN inquiries, zoning, access and title asks written from the site's facts, tracked draft → requested → received → verified, and a verified answer read by the engine and the memo as a fact with its provenance |
 | [platform/docs/geometry.md](platform/docs/geometry.md) | the tract measured on its own outline — floodway, floodplain, wetlands, steep ground, transmission and pipeline corridors, footprints and road frontage clipped to the polygon, and net developable acres as the headline |
+| [platform/docs/pads.md](platform/docs/pads.md) | the Buildable Pad Generator — the largest inscribed rectangles of the developable ground at any heading, "largest pad 89 acres, 2,133 × 1,821 ft; second 22", on the site page's map and in the memo |
 | [docs/regrid-call-playbook.md](docs/regrid-call-playbook.md) | Buying or licensing Regrid data — terms to get in writing |
 | [docs/inherited-research.md](docs/inherited-research.md) | Claims carried in from earlier AI chats: verified, known, or wrong |
 

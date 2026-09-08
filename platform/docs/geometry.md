@@ -26,7 +26,7 @@ exclusions are unioned in the order of the table, and each constraint is
 reported twice — its gross acres inside the outline and the acres it *adds*
 beyond the constraints above it — so the table sums to the total excluded and
 a reader sees where the acres went. The net polygon and the exclusion polygon
-are kept (simplified to 2 m) for the pad generator and the map.
+are kept (simplified to 2 m) for the pad generator (`platform/docs/pads.md`) and the map.
 
 ## What the answer looks like
 

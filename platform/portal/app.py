@@ -176,7 +176,8 @@ def alert(ws_id: int, kind: str, text: str, data: dict | None, site_id: int | No
             (ws_id, saved_search_id, site_id, now(), kind, text, json.dumps(data or {})))
     payload: dict = {"alert_id": aid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "text": text, "data": data or {}, "site": None, "search": None}
     if site_id:
-        payload["site"] = q1("select s.id, s.county, s.apn, s.project_id, p.name as project, s.stage, s.acres, s.readiness, s.verdict from sites s left join projects p on p.id=s.project_id where s.id=?", (site_id,))
+        payload["site"] = q1("select s.id, s.county, s.apn, s.project_id, p.name as project, s.stage, s.acres, s.readiness, s.verdict, coalesce(a.name, a.email) as assignee "
+                          "from sites s left join projects p on p.id=s.project_id left join users a on a.id=s.assigned_to where s.id=?", (site_id,))
     if saved_search_id:
         payload["search"] = q1("select id, name, project_id from saved_searches where id=?", (saved_search_id,))
     try:
@@ -2917,6 +2918,7 @@ async def project_report(request: Request, pid: int):
              "when 'contacted' then 4 when 'viewed' then 5 when 'identified' then 6 else 7 end, readiness desc", (pid,))
     if not rows:
         raise HTTPException(400, "the project has no sites yet — add a search's Tier 1 list or import a parcel list")
+    _assignees(rows)
     entries = []
     for i, s_ in enumerate(rows):
         s_["snapshot"] = db.loads(s_.pop("snapshot_json", None))

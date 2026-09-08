@@ -668,7 +668,7 @@ def _site_row(entry: dict) -> dict:
     s = entry["site"]; pay = entry.get("payload") or {}; snap = s.get("snapshot") or {}
     o = pay.get("overview") or {}
     b = pay.get("budget") or {}; a = pay.get("acquisition") or {}; r = pay.get("research") or {}
-    row = {"county": s["county"], "apn": s["apn"], "stage": s.get("stage") or "identified", "stage_reason": s.get("stage_reason"),
+    row = {"county": s["county"], "apn": s["apn"], "who": s.get("assignee"), "stage": s.get("stage") or "identified", "stage_reason": s.get("stage_reason"),
            "acres": o.get("acres") if o.get("acres") is not None else s.get("acres"),
            "readiness": pay.get("readiness") if pay else s.get("readiness"), "verdict": pay.get("verdict") if pay else (s.get("verdict") or snap.get("verdict")),
            "analysis": (pay.get("analysis") or [])[:2], "reasons": (pay.get("reasons") or snap.get("reasons") or [])[:3],
@@ -750,8 +750,8 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
              "<div class=rec><b>SUMMARY</b><br>" + " ".join(f"<p>{_esc(x)}</p>" for x in sm["lines"]) + "</div>"]
     def cell(v):
         return "—" if v is None else _esc(str(v))
-    parts.append(f"<h2>1 · {glance}</h2><table><tr><th>Site</th><th>Stage</th><th>Acres</th><th>ACRE score</th><th>Verdict</th><th>Site basis</th><th>Offer</th><th>Research</th><th>Next deadline</th></tr>"
-                 + "".join(f"<tr><td>{_esc(r['county'])} {_esc(r['apn'])}{'' if r['in_index'] else ' <span class=mute>(not in the index now)</span>'}</td><td>{_esc(STAGE_LABEL.get(r['stage'], r['stage']))}</td>"
+    parts.append(f"<h2>1 · {glance}</h2><table><tr><th>Site</th><th>Stage</th><th>Who</th><th>Acres</th><th>ACRE score</th><th>Verdict</th><th>Site basis</th><th>Offer</th><th>Research</th><th>Next deadline</th></tr>"
+                 + "".join(f"<tr><td>{_esc(r['county'])} {_esc(r['apn'])}{'' if r['in_index'] else ' <span class=mute>(not in the index now)</span>'}</td><td>{_esc(STAGE_LABEL.get(r['stage'], r['stage']))}</td><td>{cell(r.get('who'))}</td>"
                            f"<td>{_acres(r['acres'])}</td><td>{'—' if r['readiness'] is None else round(r['readiness'])}</td>"
                            f"<td><span class='verdict {_cls(r['verdict'] or '')}'>{_esc(r['verdict'] or '—')}</span></td><td>{_esc(_money_range(*r['budget'])) if r['budget'] else '—'}</td>"
                            f"<td>{cell(r['offer'])}</td><td>{cell(r['research'])}</td><td>{cell(r['deadline'])}</td></tr>" for r in rows) + "</table>")
@@ -789,9 +789,9 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
     sm = _project_summary(project, rows, tasks, kind)
     brand, _, glance = MEMO_KINDS.get(kind, MEMO_KINDS["pipeline"])
     L = [f"# Acre {brand.lower()} — {project.get('name') or 'Project'}", "", _target_line(project), ""] + [f"- {x}" for x in sm["lines"]]
-    L += ["", f"## {glance}", "", "| Site | Stage | Acres | ACRE score | Verdict | Site basis | Offer | Research | Next deadline |", "|---|---|---|---|---|---|---|---|---|"]
+    L += ["", f"## {glance}", "", "| Site | Stage | Who | Acres | ACRE score | Verdict | Site basis | Offer | Research | Next deadline |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        L.append(f"| {r['county']} {r['apn']} | {STAGE_LABEL.get(r['stage'], r['stage'])} | {_acres(r['acres'])} | "
+        L.append(f"| {r['county']} {r['apn']} | {STAGE_LABEL.get(r['stage'], r['stage'])} | {r.get('who') or '—'} | {_acres(r['acres'])} | "
                  f"{'—' if r['readiness'] is None else round(r['readiness'])} | {r['verdict'] or '—'} | {_money_range(*r['budget']) if r['budget'] else '—'} | {r['offer'] or '—'} | {r['research'] or '—'} | {r['deadline'] or '—'} |")
     L += ["", "## Site by site", ""]
     for r in sm["live"][:PROJECT_MEMO_DETAIL]:

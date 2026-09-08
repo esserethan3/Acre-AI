@@ -169,10 +169,10 @@ def main() -> None:
         # the other pages
         check(go("#/tasks", "!!document.querySelector('nav[aria-label=\"Task scopes\"]')", 60) and ev("document.querySelector('#view').innerText.includes('Order the survey')") is True, "Tasks lists the seeded deadline")
         check(go("#/digest", "!!document.querySelector('#dgCopy')", 60) and ev("document.querySelector('#view').innerText.includes('joined a pipeline')") is True, "the Digest reads the week")
-        check(go("#/reports", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("!!document.querySelector('#view .rv')") is True, "Reports lists the memo with Revoke")
+        check(go("#/reports", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("!!document.querySelector('#view .rv') && !!document.querySelector('#rpKind')") is True, "Reports lists the memo with Revoke and the kind filter")
         check(go("#/alerts", "!!document.querySelector('#readAll')", 60), "Alerts renders")
         check(go("#/knowledge", "!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('Knowledge')", 60), "Knowledge renders")
-        check(go("#/data", "document.querySelector('#view').innerText.includes('Monitoring')", 60) and ev("document.querySelector('#view').innerText.includes('has not run')") is True, "Data says the monitor has not run yet")
+        check(go("#/data", "document.querySelector('#view').innerText.includes('Monitoring')", 60) and ev("document.querySelector('#view').innerText.includes('has not run') && !!document.querySelector('#wsExport')") is True, "Data says the monitor has not run yet and offers the workspace export")
         check(go("#/settings", "!!document.querySelector('#whList') && !!document.querySelector('#whGo')", 60) and ev("document.querySelector('#view').innerText.includes('API keys')") is True, "Settings shows the keys and the webhooks card")
         errs = ev("__errs")
         check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")

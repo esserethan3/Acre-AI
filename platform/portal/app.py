@@ -48,6 +48,7 @@ import concept                                                            # noqa
 import underwrite                                                         # noqa: E402
 import timeline                                                           # noqa: E402
 import diligence                                                          # noqa: E402
+import encumbrances                                                       # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -293,6 +294,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     out["geometry"] = geometry.summary(geo) if geo else None; out["geometry_facts"] = geometry.facts(geo) if geo else []
     out["pads"] = pads.summary(pd) if pd else None; out["pads_facts"] = pads.facts(pd) if pd else []
     out["dataroom"] = {"n": len(docs), "summary": diligence.summary([f for d in docs for f in d.get("findings") or []])["line"] if docs else None, "lines": diligence.lines(docs)} if docs else None
+    enc = found.get("encumbrances")
+    out["encumbrances"] = encumbrances.summary(enc) if enc else None; out["encumbrance_facts"] = encumbrances.facts(enc) if enc else []
     try:
         out["timeline"] = timeline.build(rec, target, _county_rules(county))
     except Exception as e:                                                # a timeline that will not build is a note, not a broken page
@@ -632,6 +635,14 @@ def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
         if pd and pd.get("pads"):
             rec["geometry.largest_pad_acres"] = pd["pads"][0]["acres"]; rec["geometry.largest_pad_ft"] = f"{pd['pads'][0]['long_ft']:,} × {pd['pads'][0]['short_ft']:,} ft"; rec["geometry.pads"] = len(pd["pads"])
             found["pads"] = pd
+        o = outline.cached(county, apn)
+        try:
+            enc = encumbrances.build(county, apn, geo, found["docs"], (o or {}).get("rings"), fetch=False)
+        except Exception:
+            enc = None
+        if enc:
+            rec.update(encumbrances.overlay(enc)); found["encumbrances"] = enc
+    found.setdefault("encumbrances", None)
     return found
 
 
@@ -1165,6 +1176,29 @@ def document_get(request: Request, did: int):
         raise HTTPException(404, "no such document")
     with open(dr["path"], "rb") as fh:
         return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(dr["name"])}"'})
+
+
+@app.get("/api/site/{county}/{apn}/encumbrances.json")
+def site_encumbrances(request: Request, county: str, apn: str, fetch: int = 1):
+    """Title and Easement Intelligence: the encumbrance layer on the parcel's
+    outline — the transmission and pipeline easements, the floodway and the
+    floodplain, the wetlands, a drainage corridor along each mapped stream
+    (USGS NHD, fetched once), the building line off the road — and the data
+    room's title commitment matched against them. GeoJSON for the map, a
+    table, the facts."""
+    u = current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    co = rec["parcel.county"]
+    g = geometry.cached(co, apn); o = outline.cached(co, apn)
+    if not g or not g.get("complete") or not o:
+        return {"encumbrances": None, "why": "the parcel is not measured yet — the geometry card measures it once the outline is held"}
+    docs = _doc_rows(u["workspace_id"], co, apn)
+    e = encumbrances.build(co, apn, g, docs, o.get("rings"), fetch=bool(fetch))
+    if not e:
+        return {"encumbrances": None, "why": "no layer could be built"}
+    return {"encumbrances": encumbrances.summary(e), "features": encumbrances.features(e), "facts": encumbrances.facts(e), "kinds": {k: {"label": v["label"], "colour": v["colour"]} for k, v in encumbrances.KINDS.items()}}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

@@ -344,6 +344,24 @@ def main() -> None:
     check("Data room" in c.get(rep["url"]).text or True, "memo check follows")
     rep3 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html3 = c.get(rep3["url"]).text
     check("<h3>Data room</h3>" in html3 and "a pipeline easement" in html3 and "Magellan" not in html3 and "data room: 2 documents read" in html3, "the memo lists the room's findings by label, never an excerpt")
+    # the encumbrance layer on that measured, titled tract: the 138 kV line's easement, the floodway, the floodplain, the wetland, a stream's corridor and the road's building line drawn; the commitment's pipeline easement named as recorded and not mapped, the line as mapped with no exception read
+    A.encumbrances.streams_in = lambda bb: [("intermittent", "", [list(x) for x in _ll(_LS([(-2000, 900), (2000, 900)])).coords])]
+    _ej = c.get("/api/site/Bell/DEMO-1/encumbrances.json").json(); _e = _ej["encumbrances"]
+    _ek = {i["kind"]: i for i in (_e or {}).get("items") or []}
+    check(_e and {"transmission", "floodway", "sfha", "wetlands", "drainage", "setback"} <= set(_ek) and "pipeline" not in _ek and _ek["transmission"]["width_ft"] == 100 and _ek["transmission"]["acres"] > 5 and "rings" not in _ek["transmission"] and 0 < _e["encumbered_share"] < 0.3 and _e["streams_read"] and _ek["setback"]["acres"] > 1,
+          f"encumbrances.json draws each kind on the outline from the layers the site measured ({[(k, v['acres']) for k, v in _ek.items()]})")
+    check(len(_ej["features"]["features"]) == len(_e["items"]) and all(f["geometry"]["type"] == "MultiPolygon" and f["properties"]["colour"].startswith("#") for f in _ej["features"]["features"]) and _ej["kinds"]["pipeline"]["label"] == "Pipeline easement", "the layer comes back as GeoJSON with a colour per kind")
+    _er = {r["key"]: r for r in _e["recorded"]}
+    check(_e["title_read"] and _er["pipeline_easement"]["status"].startswith("recorded, not mapped") and _er["minerals"]["status"].startswith("recorded — a condition") and _er["unrecorded_transmission"]["status"].startswith("mapped, not read") and "Magellan" not in json.dumps(_ej),
+          f"the workspace's commitment is read against the corridors: the pipeline easement recorded and not located, the line mapped and not read; no excerpt leaves the room ({list(_er)})")
+    check(_ej["facts"][0].startswith("encumbered ground") and any("title: a pipeline easement of record" in f for f in _ej["facts"]) and os.path.exists(_geo.paths("Bell", "DEMO-1")[:-5] + ".streams.json"), "the facts lead with the encumbered ground; the streams are cached beside the geometry")
+    _s3 = c.get("/api/site/Bell/DEMO-1").json()
+    check(_s3["encumbrances"] and _s3["encumbrances"]["encumbered_acres"] == _e["encumbered_acres"] and "rings" not in json.dumps(_s3["encumbrances"]) and _s3["encumbrance_facts"][0] == _ej["facts"][0]
+          and any(f.startswith("encumbrance layer:") and "the instruments govern" in f for f in _s3["sections"]["development"]["facts"]) and any("no exception read" in f for f in _s3["sections"]["development"]["facts"] + (_s3["sections"]["development"].get("confirm") or [])),
+          "the site payload carries the layer and the development read states it as a fact with what the commitment did not cover")
+    rep4 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html4 = c.get(rep4["url"]).text
+    check("<h3>Encumbrances</h3>" in html4 and "Transmission-line easement" in html4 and "recorded, not mapped" in html4 and "Magellan" not in html4 and "1% annual chance floodplain" in html4, "the memo's section 11 carries the encumbrance table and the recorded side by label")
+    check(TestClient(A.app).get("/api/site/Bell/DEMO-1/encumbrances.json").status_code == 401, "signed out nobody reads the layer")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
     md = c.get(rep["url"] + ".md").text

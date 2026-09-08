@@ -442,6 +442,14 @@ def development_readiness(rec: dict, target: dict) -> dict:
         pad = _num(rec.get("geometry.largest_pad_acres"))
         if pad is not None:
             c["facts"].append(f"largest buildable pad {pad:,.1f} acres ({rec.get('geometry.largest_pad_ft') or '—'}) inside the developable ground, {int(rec.get('geometry.pads') or 1)} pad{'s' if (rec.get('geometry.pads') or 1) != 1 else ''} of two acres or more — rectangles at any heading, not a graded site")
+    esh = _num(rec.get("encumbrance.share"))
+    if esh is not None:
+        kinds = rec.get("encumbrance.kinds") or []
+        c["facts"].append(f"encumbrance layer: {esh:.0%} of the outline under a mapped corridor, floodway, wetland or drainage strip" + (f" ({', '.join(kinds)})" if kinds else "") + " — typical widths on public layers; the instruments govern")
+        for u in rec.get("encumbrance.unmatched") or []:
+            c["confirm"].append(f"{u}: locate it on the survey or ask the title company — the map and the commitment disagree")
+        if not rec.get("encumbrance.title_read"):
+            c["confirm"].append("the title commitment's Schedule B against the mapped corridors — add the commitment to the data room and the layer reads it")
     ndocs = _num(rec.get("diligence.docs"))
     if ndocs:
         blocking = list(rec.get("diligence.blocking") or []); material = list(rec.get("diligence.material") or []); good = list(rec.get("diligence.good") or []); minor = list(rec.get("diligence.minor") or [])

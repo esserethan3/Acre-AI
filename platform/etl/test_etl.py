@@ -4829,4 +4829,62 @@ check(_dg.guess_kind("Commitment for Title Insurance.pdf", "") == "title" and _d
 _ln = _dg.lines([{"kind": "title", "findings": _f, "text_chars": 500, "uploaded_on": "2026-09-08"}])
 check(_ln[0].startswith("Title commitment (2026-09-08): 1 blocking") and "Magellan" not in _ln[0] and "a pipeline easement" in _ln[0], "the memo's lines carry labels and counts, never an excerpt")
 
+print("title and easement layer")
+import encumbrances as _en, geometry as _geo
+from shapely.geometry import box as _ebox, LineString as _eLS, Point as _ePt
+_efwd, _einv = _geo._tf(-97.45, 31.05)
+_ell = lambda g: _geo._apply(g, _einv)
+_eline = lambda a, b: [list(c) for c in _ell(_eLS([a, b])).coords]
+_eout = [[list(c) for c in _ell(_ebox(-500, -500, 500, 500)).exterior.coords]]          # a 1,000 m square, 247.1 acres
+_eg = {"complete": True,
+       "crossings": [{"kind": "transmission", "kv": 345, "owner": "ONCOR", "row_m": 45.72, "crossing_m": 1000.0, "path": [_eline((-600, 0), (600, 0))]},
+                     {"kind": "pipeline", "commodity": "CRUDE OIL", "operator": "MAGELLAN", "diameter_in": 18, "row_m": 15.24, "crossing_m": 1000.0, "path": [_eline((0, -600), (0, 600))]}],
+       "constraints": [{"key": "floodway", "rings": _geo._rings_of(_ell(_ebox(-500, 300, 500, 340))), "basis": "FEMA NFHL"}, {"key": "sfha", "rings": _geo._rings_of(_ell(_ebox(-500, 250, 500, 400)))},
+                       {"key": "x500", "rings": _geo._rings_of(_ell(_ebox(-500, 400, 500, 450)))}, {"key": "wetlands", "rings": _geo._rings_of(_ell(_ePt(-300, -300).buffer(50))), "basis": "USFWS NWI"}, {"key": "steep", "rings": []}],
+       "frontage": [{"name": "FM 436", "ft": 3281, "lines": [_eline((-600, -520), (600, -520))]}]}       # a road centreline 20 m outside the south line
+_est = [("intermittent", "", _eline((-600, -200), (600, -200)))]
+_ei = _en.items_for(_eg, _eout, _est)
+_ek = {i["kind"]: i for i in _ei}
+check([i["kind"] for i in _ei] == ["transmission", "pipeline", "floodway", "sfha", "wetlands", "drainage", "setback"], f"every kind is drawn once, in the order the map stacks them ({[i['kind'] for i in _ei]})")
+check(abs(_ek["transmission"]["acres"] - 11.3) < 0.15 and _ek["transmission"]["width_ft"] == 150 and _ek["transmission"]["length_ft"] == 3281 and "345 kV" in _ek["transmission"]["detail"] and abs(_ek["pipeline"]["acres"] - 3.77) < 0.1 and "18 in" in _ek["pipeline"]["detail"],
+      f"a crossing's easement is its path buffered to the row width and clipped to the tract ({_ek['transmission']['acres']}, {_ek['pipeline']['acres']})")
+check(abs(_ek["floodway"]["acres"] - 9.88) < 0.1 and abs(_ek["sfha"]["acres"] - 27.2) < 0.2 and not _ek["sfha"]["excludes"] and abs(_ek["wetlands"]["acres"] - 1.94) < 0.05 and "x500" not in _ek and "steep" not in _ek,
+      f"the floodway, the floodplain outside it and the wetland are drawn; the 0.2% zone and the slope are not encumbrances ({_ek['floodway']['acres']}, {_ek['sfha']['acres']}, {_ek['wetlands']['acres']})")
+check(abs(_ek["drainage"]["acres"] - 7.53) < 0.1 and _ek["drainage"]["length_ft"] == 3281 and "an unnamed reach" in _ek["drainage"]["detail"] and abs(_ek["setback"]["acres"] - 1.88) < 0.1 and not _ek["setback"]["excludes"] and "FM 436" in _ek["setback"]["detail"],
+      f"a mapped reach carries a 50 ft corridor each side; the building line runs 25 ft inside the boundary along the frontage, not off the centreline ({_ek['drainage']['acres']}, {_ek['setback']['acres']})")
+check(all(i["rings"] and i["share"] and i["source"] and i["label"] for i in _ei) and all(abs(i["share"] - i["acres"] / 247.1) < 0.002 for i in _ei), "each item carries its rings, its share of the tract, its label and its source")
+check(_en.items_for(_eg, _eout, None) and "drainage" not in {i["kind"] for i in _en.items_for(_eg, _eout, None)}, "without a streams read there is no drainage corridor and nothing else changes")
+_edocs = [{"kind": "title", "name": "Title Commitment.txt", "findings": [{"key": "pipeline_easement", "severity": "material", "count": 1, "excerpt": "Magellan Crude Oil"}, {"key": "easement", "severity": "minor", "count": 2}, {"key": "minerals", "severity": "material", "count": 1}, {"key": "clean", "severity": "good"}]}]
+_erec = {r["key"]: r for r in _en.recorded_for(_edocs, _ei)}
+check(_erec["pipeline_easement"]["status"].startswith("recorded and mapped") and _erec["pipeline_easement"]["kind"] == "pipeline" and _erec["easement"]["status"].startswith("recorded — on the whole tract") and _erec["easement"]["count"] == 2 and _erec["minerals"]["status"].startswith("recorded — a condition") and "clean" not in _erec,
+      f"the commitment's exceptions are matched to the corridors of their kind or named on the whole tract ({[(k, r['status'][:22]) for k, r in _erec.items()]})")
+check(_erec["unrecorded_transmission"]["severity"] == "material" and "no exception read" in _erec["unrecorded_transmission"]["label"] and _erec["unrecorded_transmission"]["document"] == "Title Commitment.txt" and "Magellan" not in json.dumps(_erec),
+      "a mapped line with no exception read is a question for the title company; no excerpt is carried")
+check(_en.recorded_for([], _ei) == [] and _en.recorded_for([{"kind": "phase1", "findings": [{"key": "rec", "severity": "material"}]}], _ei) == [], "no commitment, no recorded side; a Phase I is not a title document")
+_eg2 = dict(_eg, crossings=[]); _erec2 = _en.recorded_for([{"kind": "title", "findings": [{"key": "transmission_easement", "severity": "material"}]}], _en.items_for(_eg2, _eout, None))
+check(_erec2[0]["status"].startswith("recorded, not mapped") and len(_erec2) == 1, "an easement of record with no public corridor of its kind is named as recorded and not located")
+_edir = _tf.mkdtemp()
+_ee = _en.build("Bell", "T-1", _eg, _edocs, _eout, root=_edir, fetch=False)
+check(_ee and _ee["streams_read"] is False and "drainage" not in _ee["by_kind"] and _ee["title_read"] and abs(_ee["gross_acres"] - 247.1) < 0.1 and abs(_ee["encumbered_acres"] - 26.5) < 0.4 and abs(_ee["encumbered_share"] - _ee["encumbered_acres"] / 247.1) < 0.002,
+      f"build without a fetch reads no streams and unions the excluding corridors once ({_ee and (_ee['encumbered_acres'], _ee['encumbered_share'])})")
+_en.streams_in = lambda bb: _est
+_ee2 = _en.build("Bell", "T-1", _eg, _edocs, _eout, root=_edir, fetch=True)
+check(_ee2["streams_read"] and abs(_ee2["by_kind"]["drainage"] - 7.53) < 0.1 and abs(_ee2["encumbered_acres"] - 34.0) < 0.4 and _ee2["by_kind"]["sfha"] > 0 and _ee2["encumbered_acres"] < sum(v for k, v in _ee2["by_kind"].items() if _en.KINDS[k]["excludes"]),
+      f"with the streams read the corridor joins the union, overlaps counted once ({_ee2['encumbered_acres']} of {sum(v for k, v in _ee2['by_kind'].items() if _en.KINDS[k]['excludes'])})")
+check(os.path.exists(_geo.paths("Bell", "T-1", _edir)[:-5] + ".streams.json") and _en.build("Bell", "T-1", _eg, [], _eout, root=_edir, fetch=False)["streams_read"], "the streams are cached beside the geometry and read back without a fetch")
+_en.streams_in = lambda bb: [("perennial", "Colorado River", _eline((-600, -560), (600, -560)))]
+_ee3 = _en.build("Bell", "T-2", _eg, [], _eout, root=_edir, fetch=True)
+check(_ee3["nearest_stream"] == {"kind": "perennial", "name": "Colorado River", "ft": 197} and "drainage" not in _ee3["by_kind"] and any("Colorado River (perennial), runs 197 ft off the boundary" in f for f in _en.facts(_ee3)), f"a reach near the boundary that does not cross is named with its distance ({_ee3['nearest_stream']})")
+check(_en.build("Bell", "T-1", dict(_eg, complete=False), [], _eout, root=_edir) is None and _en.build("Bell", "T-1", _eg, [], None, root=_edir) is None, "no complete measurement or no outline, no layer")
+_ef = _en.facts(_ee2)
+check(_ef[0].startswith("encumbered ground 3") and "of 247.1 acres (14%)" in _ef[0] and "transmission-line easement 11.3" in _ef[0] and "overlaps counted once" in _ef[0] and any(f.startswith("27.") and "outside the floodway" in f for f in _ef) and any("building line" in f for f in _ef)
+      and any(f.startswith("title: a pipeline easement of record — recorded and mapped") for f in _ef) and any("no exception read" in f for f in _ef) and "Magellan" not in " ".join(_ef), f"the facts: the encumbered ground by kind, the floodplain, the building line, the title side ({_ef[0]})")
+_eo = _en.overlay(_ee2)
+check(_eo["encumbrance.acres"] == _ee2["encumbered_acres"] and _eo["encumbrance.kinds"] == ["transmission-line easement", "pipeline easement", "regulatory floodway", "mapped wetland", "drainage corridor along a mapped stream"] and _eo["encumbrance.unmatched"] == ["Transmission-line easement mapped, no exception read in the commitment"] and _eo["encumbrance.title_read"],
+      f"the overlay carries the acres, the kinds and what is unmatched between the map and the commitment ({_eo['encumbrance.unmatched']})")
+check(_en.overlay(None) == {} and _en.facts(None) == [], "no layer, no overlay, no facts")
+_esum = _en.summary(_ee2); _eF = _en.features(_ee2)
+check("rings" not in json.dumps(_esum["items"]) and len(_esum["items"]) == 7 and len(_eF["features"]) == 7 and all(f["geometry"]["type"] == "MultiPolygon" and f["properties"]["colour"].startswith("#") and "rings" not in f["properties"] for f in _eF["features"]),
+      "the summary strips the rings; the GeoJSON carries them with a colour per kind")
+
 print("all ETL transform tests passed")

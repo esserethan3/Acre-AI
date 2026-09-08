@@ -11,7 +11,7 @@ likely to actually work — before you spend months and hundreds of thousands
 of dollars on diligence.**
 
 Not a parcel map. Not a lead list. A site readiness engine: every parcel in
-Texas (12,122,481 of them, 253 counties, 222 engine fields each) screened
+Texas (12,122,481 of them, 253 counties, 248 engine fields each) screened
 against a stated target — the use, the load, the water, the acreage, the
 distances that matter — with a verdict, the reasons, and what is fact, what
 is Acre's estimate and what still needs an engineer's or a utility's answer.

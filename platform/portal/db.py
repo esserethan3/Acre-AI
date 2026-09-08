@@ -46,7 +46,7 @@ create table if not exists saved_searches (id integer primary key, workspace_id 
 create table if not exists alerts (id integer primary key, workspace_id integer not null, saved_search_id integer, site_id integer, at real, kind text,
     text text, data_json text, read integer default 0);
 create table if not exists reports (id integer primary key, workspace_id integer not null, site_id integer, county text, apn text, token text unique,
-    created_by integer, created real, path text, title text);
+    created_by integer, created real, path text, title text, project_id integer);
 create table if not exists activity (id integer primary key, workspace_id integer not null, user_id integer, at real, text text);
 create table if not exists requests (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
     kind text not null, question text not null, authority text, recipient text, body text, status text not null default 'draft',
@@ -100,6 +100,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     cols = {r[1] for r in con.execute("pragma table_info(workspaces)")}
     if "share_knowledge" not in cols:                                    # a column added after the first release: the pooled network is opt-in
         con.execute("alter table workspaces add column share_knowledge integer default 0"); con.commit()
+    if "project_id" not in {r[1] for r in con.execute("pragma table_info(reports)")}:   # the pipeline memo: a report of a project, not a site
+        con.execute("alter table reports add column project_id integer"); con.commit()
     return con
 
 

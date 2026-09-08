@@ -2188,8 +2188,8 @@ def project_get(request: Request, pid: int):
     p["searches"] = q("select id, name, text, last_run, last_counts_json, monitor from saved_searches where project_id=? order by created desc", (pid,))
     for s in p["searches"]:
         s["last_counts"] = db.loads(s.pop("last_counts_json", None))
-    p["reports"] = q("select id, county, apn, title, token, created from reports where workspace_id=? and site_id in (select id from sites where project_id=?) order by created desc",
-                     (u["workspace_id"], pid))
+    p["reports"] = q("select id, county, apn, project_id, title, token, created from reports where workspace_id=? and (project_id=? or site_id in (select id from sites where project_id=?)) order by created desc",
+                     (u["workspace_id"], pid, pid))
     p["activity"] = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id where e.site_id in (select id from sites where project_id=?) "
                       "order by e.at desc limit 60", (pid,))
     p["tasks"] = q("select t.id, t.county, t.apn, t.kind, t.title, t.due_at, t.offer_id, u.name as assignee from tasks t left join users u on u.id=t.assigned_to "
@@ -2539,8 +2539,9 @@ def reports(request: Request):
     u = current(request)
     if u["role"] == "external":
         ids = _member_projects(u) or [-1]
-        rows = q(f"select r.*, u.name as author from reports r left join users u on u.id=r.created_by join sites t on t.id=r.site_id where r.workspace_id=? and t.project_id in ({','.join('?' * len(ids))}) order by r.created desc limit 200",
-                 (u["workspace_id"], *ids))
+        ph = ",".join("?" * len(ids))
+        rows = q(f"select r.*, u.name as author from reports r left join users u on u.id=r.created_by left join sites t on t.id=r.site_id where r.workspace_id=? and (t.project_id in ({ph}) or r.project_id in ({ph})) order by r.created desc limit 200",
+                 (u["workspace_id"], *ids, *ids))
     else:
         rows = q("select r.*, u.name as author from reports r left join users u on u.id=r.created_by where r.workspace_id=? order by r.created desc limit 200", (u["workspace_id"],))
     return {"reports": rows, "pdf": bool(CHROME)}
@@ -2580,6 +2581,56 @@ async def report_create(request: Request):
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
+PROJECT_MEMO_PAYLOADS = 40
+
+
+@app.post("/api/projects/{pid}/report")
+async def project_report(request: Request, pid: int):
+    """The pipeline memo: every site in a project on one page for the committee —
+    the pipeline at a glance, each live site's verdict, reasons, offer, research
+    plan and next action, the sites set aside with their reasons, the deadlines —
+    kept as HTML and markdown under a share token, printed to PDF on request."""
+    u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid)
+    t0 = now()
+    p["target"] = db.loads(p.get("target_json")); target = p["target"] or target_from(u["workspace"], {})
+    rows = q("select * from sites where project_id=? order by case stage when 'closed' then 0 when 'diligence' then 1 when 'loi' then 2 when 'interested' then 3 "
+             "when 'contacted' then 4 when 'viewed' then 5 when 'identified' then 6 else 7 end, readiness desc", (pid,))
+    if not rows:
+        raise HTTPException(400, "the project has no sites yet — add a search's Tier 1 list or import a parcel list")
+    entries = []
+    for i, s_ in enumerate(rows):
+        s_["snapshot"] = db.loads(s_.pop("snapshot_json", None))
+        pay = None
+        if i < PROJECT_MEMO_PAYLOADS and s_["stage"] in memo_mod.LIVE_STAGES:
+            try:
+                pay = site_payload(s_["county"], s_["apn"], target, u["workspace_id"])
+            except Exception:
+                pay = None                                  # a parcel no longer in the index: the snapshot stands in, and the memo says so
+        entries.append({"site": s_, "payload": pay})
+    tasks = q("select t.id, t.county, t.apn, t.kind, t.title, t.due_at, u.name as assignee from tasks t left join users u on u.id=t.assigned_to "
+              "where t.done_at is null and t.site_id in (select id from sites where project_id=?) order by t.due_at is null, t.due_at limit 40", (pid,))
+    for t_ in tasks:
+        t_["overdue"] = bool(t_.get("due_at") and t_["due_at"] < now())
+    author = u.get("name") or u.get("email")
+    html = memo_mod.project_html(p, entries, u["workspace"], author=author, tasks=tasks)
+    md = memo_mod.project_markdown(p, entries, u["workspace"], tasks=tasks)
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
+        fh.write(md)
+    live = sum(1 for e in entries if e["site"]["stage"] in memo_mod.LIVE_STAGES)
+    go = sum(1 for e in entries if e["site"]["stage"] in memo_mod.LIVE_STAGES and ((e["payload"] or {}).get("verdict") or e["site"].get("verdict")) == "LIKELY GO")
+    title = f"{p['name']} — pipeline memo: {len(entries)} site{'s' if len(entries) != 1 else ''}, {live} live, {go} likely go"
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id) values (?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title, pid))
+    x("update projects set updated=? where id=?", (now(), pid))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"pipeline memo: {title}")
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "live": live, "likely_go": go, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
+
+
 @app.get("/r/{token}.pdf")
 def report_pdf(token: str):
     r = q1("select * from reports where token=?", (token,))
@@ -2595,7 +2646,8 @@ def report_pdf(token: str):
         if not os.path.exists(pdf):
             raise HTTPException(500, "the browser did not produce a PDF")
     with open(pdf, "rb") as fh:
-        return Response(fh.read(), media_type="application/pdf", headers={"content-disposition": f'inline; filename="acre-memo-{r["county"]}-{r["apn"]}.pdf"'})
+        name = f"acre-pipeline-memo-{r['project_id']}" if r.get("project_id") and not r.get("apn") else f"acre-memo-{r['county']}-{r['apn']}"
+        return Response(fh.read(), media_type="application/pdf", headers={"content-disposition": f'inline; filename="{name}.pdf"'})
 
 
 @app.get("/r/{token}.md")
@@ -2603,6 +2655,12 @@ def report_md(token: str):
     r = q1("select * from reports where token=?", (token,))
     if not r:
         raise HTTPException(404, "no such report")
+    if r.get("project_id") and not r.get("apn"):
+        mdp = (r.get("path") or "")[:-5] + ".md"
+        if not os.path.exists(mdp):
+            raise HTTPException(404, "no such report")
+        with open(mdp, encoding="utf-8") as fh:
+            return PlainTextResponse(fh.read())
     ws = q1("select * from workspaces where id=?", (r["workspace_id"],))
     if not ws:
         raise HTTPException(404, "no such report")

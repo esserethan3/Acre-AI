@@ -306,6 +306,19 @@ def main() -> None:
     check(_il2["rows"] == 2 and _il2["already"] == 2 and _il2["added"] == 0, "a headerless sheet reads county then account, and a second import adds nothing twice")
     check(c.post(f"/api/projects/{_ip}/import", json={"text": ""}).status_code == 400 and c.post(f"/api/projects/{_ip}/import", json={"content_b64": "@@"}).status_code == 400, "an empty list and a body that is not base64 are refused")
     check(len(c.get(f"/api/projects/{_ip}").json()["sites"]) == 2, "the project's pipeline holds the two imported sites")
+    # the pipeline memo: the project's sites on one page, a share link, markdown and the reports list
+    _pm = c.post(f"/api/projects/{pid}/report", json={}).json()
+    check(_pm["url"].startswith("/r/") and _pm["sites"] == 2 and _pm["live"] == 2 and _pm["likely_go"] == 1 and "pipeline memo" in _pm["title"], f"the pipeline memo is written for the project's sites with a share link ({_pm.get('title')})")
+    _ph = c.get(_pm["url"]).text
+    _pc = {"brand": "PIPELINE MEMO" in _ph, "name": pl[0]["name"] in _ph, "demo": "DEMO-1" in _ph, "flood": "FLOOD-1" in _ph, "nogo": "LIKELY NO-GO" in _ph, "go": "LIKELY GO" in _ph,
+           "table": "The pipeline at a glance" in _ph, "sections": "Site by site" in _ph, "clean": all(k not in _ph.lower() for k in ("owner_name", "legal_desc", "situs", "mail_addr"))}
+    check(all(_pc.values()), f"the memo carries the project, both sites with their verdicts, the table and the site sections, and no licensed field ({[k for k, v in _pc.items() if not v]})")
+    _pmd = c.get(_pm["url"] + ".md").text
+    check(_pmd.startswith("# Acre pipeline memo") and "| Bell DEMO-1 |" in _pmd and "FLOOD-1" in _pmd, "the memo's markdown is the same page as a table")
+    _prs = c.get("/api/reports").json()["reports"]
+    check(any(r["token"] == _pm["token"] and r["project_id"] == pid and r["apn"] is None for r in _prs), "the reports list carries the pipeline memo against its project, not a site")
+    check(any(r["token"] == _pm["token"] for r in c.get(f"/api/projects/{pid}").json()["reports"]), "the project page lists its own memo")
+    check(c.post(f"/api/projects/{_ip}/report", json={}).status_code == 200 and c.post("/api/projects/999/report", json={}).status_code == 404, "the imported project has a memo too; an unknown project is a 404")
     check(c.get("/api/site/Bell/DEMO-1").json()["pipeline"][0]["stage"] == "viewed", "opening the site page moves it from identified to viewed")
     check(c.patch(f"/api/sites/{sid}", json={"stage": "rejected"}).status_code == 400, "rejecting without a reason is refused")
     r = c.patch(f"/api/sites/{sid}", json={"stage": "loi", "reason": "owner signed at $18,500/ac"}).json()
@@ -722,7 +735,9 @@ def main() -> None:
     check(c5.get("/api/me").status_code == 401 and c.get("/api/me").status_code == 200, "changing the password ends every other session and keeps this one")
     # the review's guards: roles, forms, throttling, temporary passwords, spreadsheets
     check(c2.post("/api/search", json={"text": text}).status_code == 403 and c2.get("/api/team").status_code == 403, "an external consultant cannot run the statewide search or read the team")
-    check(c2.get("/api/reports").json()["reports"] and all(r["site_id"] == sid for r in c2.get("/api/reports").json()["reports"]), "an external consultant sees only reports on their projects")
+    _xr = c2.get("/api/reports").json()["reports"]
+    check(_xr and all(r["site_id"] == sid or (r["site_id"] is None and r["project_id"] == pid) for r in _xr) and any(r["site_id"] is None and r["project_id"] == pid for r in _xr),
+          "an external consultant sees only reports on their projects — the site memos and the pipeline memo of the project they are on")
     check(c2.get("/api/workspace").json()["keys"] == [] and "default_load_mw" not in c2.get("/api/workspace").json()["workspace"], "an external consultant gets the workspace name, not its keys or defaults")
     r = c.post("/api/search", content='{"text": "%s"}' % text, headers={"content-type": "text/plain"})
     check(r.status_code == 400, "a body that is not application/json is ignored (a cross-site form post carries nothing)")

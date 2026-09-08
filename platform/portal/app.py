@@ -55,7 +55,9 @@ import criteria as cr                                                     # noqa
 from sitelines import LINES                                               # noqa: E402
 from personas import fits, fit_line                                       # noqa: E402
 import industrialscore as isc                                             # noqa: E402
-from pricecard import price_card, load_market                             # noqa: E402
+from pricecard import price_card, load_market, market_path                # noqa: E402
+import values                                                             # noqa: E402
+import market_import as mkimp                                             # noqa: E402
 from site_memo import gates_for                                           # noqa: E402
 from export_industrial_leads import screen_bands                          # noqa: E402
 
@@ -203,9 +205,46 @@ def _county_rules(county: str) -> dict | None:
 
 
 def _market(county: str) -> tuple[dict, dict]:
-    if county not in _market_cache:
-        _market_cache[county] = (load_market(county), screen_bands(county))
-    return _market_cache[county]
+    """The operator's market file (re-read when it changes on disk) and the county's screen bands."""
+    try:
+        mt = os.path.getmtime(market_path(county))
+    except OSError:
+        mt = 0.0
+    hit = _market_cache.get(county)
+    if hit is None or hit[0] != mt:
+        _market_cache[county] = (mt, load_market(county), screen_bands(county))
+    return _market_cache[county][1], _market_cache[county][2]
+
+
+MARKET_KINDS = {"asking": "Asking price", "sale": "Closed sale of this parcel", "comp": "Comparable closed sale"}
+
+
+def _fnum(v):
+    try:
+        s = str(v).replace("$", "").replace(",", "").strip()
+        return float(s) if s else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _market_for(ws_id: int | None, county: str, apn: str, base: dict | None = None) -> dict:
+    """The parcel's market facts: the operator's feed file laid under the
+    workspace's own entries — the newest asking and last sale win, the comps
+    are unioned — in the shape the price card and the ledger read."""
+    m = dict(base if base is not None else (_market(county)[0].get(apn) or {}))
+    comps = list(m.get("comps") or [])
+    for r in (q("select * from market_facts where workspace_id=? and lower(county)=lower(?) and apn=? order by created", (ws_id, county, apn)) if ws_id is not None else []):
+        if r["kind"] == "asking":
+            m.update({"asking": r["price"], "asking_source": r["source"], "asking_licence": r["licence"], "asking_date": r["date"]})
+            if r["acres"]:
+                m["acres"] = r["acres"]
+        elif r["kind"] == "sale":
+            m.update({"last_sale": r["price"], "last_sale_date": r["date"], "last_sale_source": r["source"], "last_sale_licence": r["licence"]})
+        else:
+            comps.append({"price_per_acre": r["per_acre"], "date": r["date"], "acres": r["acres"], "distance_mi": r["distance_mi"], "source": r["source"], "licence": r["licence"]})
+    if comps:
+        m["comps"] = comps
+    return m
 
 
 def target_from(ws: dict, params: dict) -> dict:
@@ -249,7 +288,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     cd = isc.card(rec, sc)
     market, bands = _market(county)
     ac = rec.get("parcel.gross_acres")
-    pc = price_card({"acres": ac, "land_value": rec.get("parcel.land_value"), **(bands.get(apn) or {})}, market.get(apn), dev_score=sc.get("score"))
+    mk = _market_for(ws_id, county, apn, market.get(apn) or {})
+    pc = price_card({"acres": ac, "land_value": rec.get("parcel.land_value"), **(bands.get(apn) or {})}, mk, dev_score=sc.get("score"))
     gates = _gates(county)
     unverified = [g for g in gates if (g.get("status") or "") != "VERIFIED"]
     load_bearing = [g for g in gates if str(g.get("severity") or "").upper() in ("MATERIAL", "BLOCKING")]
@@ -316,6 +356,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         out["residual"] = costs.residual(rec, r["target"], out["budget"])
     except Exception as e:                                                  # noqa: BLE001 — a budget that cannot be priced says so, never breaks the page
         out["budget"], out["residual"] = {"lines": [], "why_none": f"not priced: {e}"}, {"why_none": "no budget"}
+    out["values"] = values.ledger(rec, mk, pc, out.get("residual")); out["value_facts"] = values.facts(out["values"])
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
@@ -1275,6 +1316,124 @@ def site_changes_png(request: Request, county: str, apn: str):
         raise HTTPException(404, "no comparison for this parcel")
     with open(m["png"], "rb") as fh:
         return Response(fh.read(), media_type="image/png", headers={"Cache-Control": "private, max-age=86400", "X-Change-Years": f"{m.get('from')}-{m.get('to')}"})
+
+
+@app.get("/api/site/{county}/{apn}/values.json")
+def site_values(request: Request, county: str, apn: str, use: str | None = None):
+    """The value ledger: assessed, asking, transaction and modeled figures
+    side by side with their sources, and the price card they feed."""
+    u = current(request)
+    out = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    return {"values": out.get("values"), "facts": out.get("value_facts"), "price": out.get("price")}
+
+
+@app.get("/api/site/{county}/{apn}/market")
+def market_list(request: Request, county: str, apn: str):
+    """The workspace's own market facts on the parcel, what the operator's feed file holds, and the two merged."""
+    u = current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    co = rec["parcel.county"]
+    rows = [dict(r) for r in q("select * from market_facts where workspace_id=? and lower(county)=lower(?) and apn=? order by created desc", (u["workspace_id"], co, apn))]
+    feed = _market(co)[0].get(apn) or {}
+    return {"facts": rows, "feed": feed, "kinds": MARKET_KINDS, "merged": _market_for(u["workspace_id"], co, apn, feed)}
+
+
+@app.post("/api/site/{county}/{apn}/market")
+async def market_add(request: Request, county: str, apn: str):
+    """A market fact by hand: an asking price, a closed sale of the parcel or
+    a comparable closed sale — a price, its date, the acres, the miles away,
+    and the source it comes from with its licence. Nothing is guessed: a
+    fact without a source, or a sale without its date, is refused."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    co = rec["parcel.county"]
+    kind = str(d.get("kind") or "")
+    if kind not in MARKET_KINDS:
+        raise HTTPException(400, f"kind must be one of {', '.join(MARKET_KINDS)}")
+    price, ppa, acres, dist = _fnum(d.get("price")), _fnum(d.get("price_per_acre")), _fnum(d.get("acres")), _fnum(d.get("distance_mi"))
+    date = str(d.get("date") or "").strip()[:10]
+    source = str(d.get("source") or "").strip()[:200]
+    licence = str(d.get("licence") or "").strip()[:200] or None
+    if not source:
+        raise HTTPException(400, "the source is required — where the figure comes from")
+    if kind in ("sale", "comp") and not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", date):
+        raise HTTPException(400, "a closed sale needs its date (YYYY-MM-DD)")
+    if kind == "comp":
+        if ppa is None and price and acres:
+            ppa = price / acres
+        if not ppa or ppa <= 0:
+            raise HTTPException(400, "a comparable needs its price per acre, or its price and its acres")
+        if price is None and acres:
+            price = ppa * acres
+        if price is None:
+            price = ppa
+    else:
+        if price is None or price <= 0:
+            raise HTTPException(400, "the price must be a positive number")
+        ppa = round(price / acres, 2) if acres else None
+    site_row = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], co, apn))
+    fid = x("insert into market_facts (workspace_id, site_id, county, apn, kind, price, per_acre, date, acres, distance_mi, source, licence, created_by, created) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_row["id"] if site_row else None, co, apn, kind, float(price), round(float(ppa), 2) if ppa else None, date or None, acres, dist, source, licence, u["id"], now()))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"added a market fact on {co} {apn}: {MARKET_KINDS[kind].lower()} ${float(price):,.0f} ({source})")
+    if site_row:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_row["id"], u["id"], now(), "market", f"{MARKET_KINDS[kind]} recorded: ${float(price):,.0f} — {source}" + (f" ({licence})" if licence else "")))
+    market, bands = _market(co)
+    pc = price_card({"acres": rec.get("parcel.gross_acres"), "land_value": rec.get("parcel.land_value"), **(bands.get(apn) or {})}, _market_for(u["workspace_id"], co, apn, market.get(apn) or {}), dev_score=isc.score(rec).get("score"))
+    return {"id": fid, "kind": kind, "price": float(price), "per_acre": ppa, "tier": pc.get("tier"), "price_card": pc}
+
+
+@app.delete("/api/market/{fid}")
+def market_delete(request: Request, fid: int):
+    u = current(request); require(u, "admin", "analyst")
+    r = q1("select * from market_facts where id=? and workspace_id=?", (fid, u["workspace_id"]))
+    if r is None:
+        raise HTTPException(404, "no such market fact in this workspace")
+    x("delete from market_facts where id=?", (fid,))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"removed a market fact on {r['county']} {r['apn']}: {MARKET_KINDS.get(r['kind'], r['kind'])} ${r['price']:,.0f}")
+    return {"ok": True}
+
+
+@app.post("/api/market/import")
+async def market_import_csv(request: Request):
+    """A licensed feed or a hand-kept sheet as CSV — asking prices, closed
+    sales or comparable sales for a county — read by the same parser the
+    command-line importer uses and stored as this workspace's market facts,
+    each row under the source and licence given. Rows without an apn or a
+    number are rejected and named, never guessed."""
+    import base64, csv
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    county = str(d.get("county") or "").strip()[:80]; kind = str(d.get("kind") or "asking")
+    source = str(d.get("source") or "").strip()[:200]; licence = str(d.get("licence") or "").strip()[:200]
+    if not county or kind not in mkimp.KINDS or not source or not licence:
+        raise HTTPException(400, "county, kind (asking, sales or comps), source and licence are required")
+    try:
+        blob = base64.b64decode(str(d.get("content_b64") or ""), validate=True)
+    except Exception:
+        raise HTTPException(400, "content_b64 is not base64")
+    if not blob or len(blob) > 5 * 1024 * 1024:
+        raise HTTPException(400, "a CSV up to 5 MB")
+    new, rejected = mkimp.parse_rows(csv.DictReader(io.StringIO(blob.decode("utf-8-sig", "replace"))), kind, source, licence)
+    n = 0
+    for apn, f in new.items():
+        site_row = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], county, apn))
+        sid = site_row["id"] if site_row else None
+        if kind == "asking":
+            ac = f.get("acres"); x("insert into market_facts (workspace_id, site_id, county, apn, kind, price, per_acre, date, acres, source, licence, created_by, created) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                   (u["workspace_id"], sid, county, apn, "asking", f["asking"], round(f["asking"] / ac, 2) if ac else None, f.get("asking_date"), ac, source, licence, u["id"], now())); n += 1
+        elif kind == "sales":
+            ac = f.get("acres"); x("insert into market_facts (workspace_id, site_id, county, apn, kind, price, per_acre, date, acres, source, licence, created_by, created) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                   (u["workspace_id"], sid, county, apn, "sale", f["last_sale"], round(f["last_sale"] / ac, 2) if ac else None, f.get("last_sale_date"), ac, source, licence, u["id"], now())); n += 1
+        else:
+            for c in f.get("comps") or []:
+                ac = c.get("acres")
+                x("insert into market_facts (workspace_id, site_id, county, apn, kind, price, per_acre, date, acres, distance_mi, source, licence, created_by, created) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                  (u["workspace_id"], sid, county, apn, "comp", c["price_per_acre"] * ac if ac else c["price_per_acre"], c["price_per_acre"], c.get("date"), ac, c.get("distance_mi"), source, licence, u["id"], now())); n += 1
+    db.log(_dbcon, u["workspace_id"], u["id"], f"imported a market feed for {county}: {n} {kind} facts on {len(new)} parcels from {source} ({licence}); {len(rejected)} rows rejected")
+    return {"county": county, "kind": kind, "parcels": len(new), "facts": n, "rejected": rejected[:20]}
 
 
 @app.get("/api/site/{county}/{apn}/text")

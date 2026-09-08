@@ -58,6 +58,9 @@ create table if not exists documents (id integer primary key, workspace_id integ
     kind text not null, name text not null, path text not null, size integer, sha256 text, text_chars integer, method text, findings_json text,
     uploaded_by integer, uploaded real);
 create index if not exists idx_documents_site on documents (workspace_id, county, apn);
+create table if not exists market_facts (id integer primary key, workspace_id integer not null, site_id integer, county text not null, apn text not null,
+    kind text not null, price real not null, per_acre real, date text, acres real, distance_mi real, source text not null, licence text, created_by integer, created real);
+create index if not exists idx_market_site on market_facts (workspace_id, county, apn);
 create index if not exists idx_sites_ws on sites (workspace_id, project_id);
 create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);

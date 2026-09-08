@@ -420,6 +420,26 @@ def _changes_html(site: dict) -> str:
             + "".join(f"<p class=mute>{_esc(n)}</p>" for n in m.get("notes") or []))
 
 
+_VKIND = {"assessed": "Assessed", "asking": "Asking", "transaction": "Transaction", "modeled": "Modeled"}
+
+
+def _values_html(site: dict) -> str:
+    """The value ledger — every figure with its kind and its source, never averaged."""
+    v = site.get("values") or {}
+    es = v.get("entries") or []
+    if not es:
+        return ""
+    rows = "".join(f"<tr><th>{_esc(_VKIND.get(e['kind'], e['kind']))}</th><td>{_esc(e['label'])}</td><td>{_money(e['value']) if e.get('value') is not None else '—'}</td>"
+                   f"<td>{('$' + format(e['per_acre'], ',.0f') + '/ac') if e.get('per_acre') else '—'}</td><td>{_esc(e.get('date') or '')}</td>"
+                   f"<td>{_esc(e.get('source') or '')}{(' · ' + _esc(e['licence'])) if e.get('licence') else ''}{' · verified' if e['kind'] == 'transaction' and e.get('verified') else ' · not verified' if e['kind'] == 'transaction' else ''}</td>"
+                   f"<td class=mute>{_esc(e.get('basis') or '')}</td></tr>" for e in es)
+    s = v.get("summary") or {}
+    return ("<h3>Value ledger</h3>" + (f"<p>{_esc(s.get('headline') or '')}</p>" if s.get("headline") else "")
+            + "<table><tr><th>Kind</th><th>Figure</th><th>Value</th><th>Per acre</th><th>Date</th><th>Source</th><th>Basis</th></tr>" + rows + "</table>"
+            + (f"<p>{_esc(s['against_residual'])}</p>" if s.get("against_residual") else "")
+            + f"<p class=mute>{_esc(v.get('note') or '')}</p>")
+
+
 def _outline_lines(site: dict) -> str:
     """What the cached outline says — nothing is fetched here."""
     o = outline.cached(site.get("county") or "", site.get("apn") or "")
@@ -500,7 +520,8 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                     + (f"<tr><th>Acquisition score</th><td>{price['acquisition_score']:.0f}/100 — {_esc(price.get('label'))}</td></tr>" if price.get("acquisition_score") is not None else "")
                     + (f"<tr><th>Floor</th><td>{_esc(price['usda_floor'])}</td></tr>" if price.get("usda_floor") else "") + "</table>"
                     if price.get("tier") else f"<p class=mute>{_esc(price.get('why_none') or 'no price card')}</p>")
-                 + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else ""))
+                 + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else "")
+                 + _values_html(site))
     parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
     parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")

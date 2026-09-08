@@ -38,6 +38,7 @@ from starlette.middleware.base import BaseHTTPMiddleware                  # noqa
 import db                                                                 # noqa: E402
 import memo as memo_mod                                                   # noqa: E402
 import aerial                                                             # noqa: E402
+import outline                                                            # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -487,8 +488,29 @@ def _aerial_of(county: str, apn: str, fetch: bool):
     lon, lat, ac = rec.get("location.lon"), rec.get("location.lat"), rec.get("parcel.gross_acres")
     if lon is None or lat is None:
         return rec, None
-    m = aerial.fetch(rec["parcel.county"], apn, float(lon), float(lat), ac) if fetch else aerial.cached(rec["parcel.county"], apn)
+    o = outline.fetch(rec["parcel.county"], apn, float(lon), float(lat)) if fetch else outline.cached(rec["parcel.county"], apn)
+    m = aerial.fetch(rec["parcel.county"], apn, float(lon), float(lat), ac, outline=o) if fetch else aerial.cached(rec["parcel.county"], apn)
     return rec, m
+
+
+@app.get("/api/site/{county}/{apn}/outline.json")
+def site_outline(request: Request, county: str, apn: str, fetch: int = 1):
+    """The parcel's polygon from TxGIO's StratMap layer, as GeoJSON with what
+    it says: the drawn area against the roll, the district's legal area, the
+    footprints inside it. {"outline": null} when the service has none."""
+    current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    lon, lat = rec.get("location.lon"), rec.get("location.lat")
+    o = None
+    if lon is not None and lat is not None:
+        o = outline.fetch(rec["parcel.county"], apn, float(lon), float(lat)) if fetch else outline.cached(rec["parcel.county"], apn)
+    if not o:
+        return {"outline": None, "why": "no polygon under the centroid on TxGIO's StratMap layer, or the service is out of reach from this server"}
+    return {"outline": {"type": "Feature", "properties": {k: o.get(k) for k in ("prop_id", "matched", "gis_acres", "drawn_acres", "legal_acres", "tax_year", "source", "vertices", "footprints", "fetched")},
+                        "geometry": {"type": "Polygon", "coordinates": o["rings"]}},
+            "facts": outline.facts(o, rec.get("parcel.gross_acres")), "source": "TxGIO StratMap land parcels (most recent), identify at the centroid"}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")
@@ -501,7 +523,7 @@ def site_aerial_meta(request: Request, county: str, apn: str, fetch: int = 1):
     if not m:
         return {"aerial": None, "why": "no NAIP scene at the centroid, or the Planetary Computer is out of reach from this server"}
     ac = rec.get("parcel.gross_acres")
-    return {"aerial": {k: m[k] for k in ("scene", "date", "gsd_m", "side_m", "radius_m", "source", "fetched")},
+    return {"aerial": {k: m.get(k) for k in ("scene", "date", "gsd_m", "side_m", "radius_m", "source", "fetched", "outline")},
             "alt": aerial.alt_text(m, rec["parcel.county"], apn, ac), "url": f"/api/site/{rec['parcel.county']}/{apn}/aerial.png"}
 
 

@@ -40,6 +40,7 @@ import memo as memo_mod                                                   # noqa
 import aerial                                                             # noqa: E402
 import outline                                                            # noqa: E402
 import assembly                                                           # noqa: E402
+import costs                                                              # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -265,6 +266,11 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "price": pc, "gates": {"n": len(gates), "unverified": len(unverified), "load_bearing": load_bearing[:12],
                                   "note": None if gates else f"no encoded county rules for {county} County yet — the lot-yield engine does not score here"},
            "generated": time.strftime("%Y-%m-%d %H:%M")}
+    try:
+        out["budget"] = costs.budget(rec, r["target"], pc)
+        out["residual"] = costs.residual(rec, r["target"], out["budget"])
+    except Exception as e:                                                  # noqa: BLE001 — a budget that cannot be priced says so, never breaks the page
+        out["budget"], out["residual"] = {"lines": [], "why_none": f"not priced: {e}"}, {"why_none": "no budget"}
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)

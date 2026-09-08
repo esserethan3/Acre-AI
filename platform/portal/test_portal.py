@@ -125,10 +125,15 @@ def main() -> None:
     finally:
         _ae.fetch = _fetch
     _site_demo = c.get("/api/site/Bell/DEMO-1").json()
+    check(_site_demo["budget"]["label"].startswith("Estimated site basis $") and _site_demo["budget"]["total"][0] < _site_demo["budget"]["total"][1] and any(x["key"] == "interconnection" for x in _site_demo["budget"]["lines"])
+          and _site_demo["residual"]["label"].startswith("Maximum land basis") and 'id="budgetCard"' in open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read(),
+          f"the site payload carries the budget and the residual and the page has the card: {_site_demo['budget']['label']} · {_site_demo['residual']['label']}")
     _mh = A.memo_mod.html(_site_demo, {"name": "Test", "id": 1})
     check("<img src='data:image/png;base64," in _mh and "NAIP 2022-06-11" in _mh and "alt=\"Aerial photograph" in _mh,
           "the memo embeds the cached aerial with its alt text so the PDF carries it")
     check("the drawn outline measures 1,046.0 acres" in _mh and "<span class='tier fact'>Verified fact</span>" in _mh, "the memo states what the cached outline says")
+    check("<h2>14 · Development budget and residual land value</h2>" in _mh and "Estimated site basis" in _mh and "Maximum land basis" in _mh and "<h2>17 · Next actions</h2>" in _mh,
+          "the memo carries the budget and the residual as section 14 and the later sections renumber")
     _site_flood = c.get("/api/site/Bell/FLOOD-1").json()
     check("No aerial cached for this parcel yet" in A.memo_mod.html(_site_flood, {"name": "Test", "id": 1}), "a memo written before the first look says the aerial is not cached")
     _ajs = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
@@ -208,7 +213,7 @@ def main() -> None:
     rep = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid, "rank": 1, "top_pct": 50.0, "funnel": {"analysed": 2}}).json()
     check(rep["url"].startswith("/r/") and rep["seconds"] < 60, f"the memo is generated in {rep['seconds']}s with a share link")
     html = c.get(rep["url"]).text
-    check("ACQUISITION MEMO" in html and "PURSUE" in html and "16 · Next actions" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
+    check("ACQUISITION MEMO" in html and "PURSUE" in html and "17 · Next actions" in html and "14 · Development budget" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
     check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
     md = c.get(rep["url"] + ".md").text
     check(md.startswith("# Acre acquisition memo") and "## Next actions" in md, "the markdown twin serves")

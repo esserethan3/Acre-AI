@@ -264,6 +264,30 @@ def _aerial_figure(site: dict) -> str:
             "what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>")
 
 
+def _budget_html(site: dict) -> str:
+    """The estimator's lines and the residual, as the memo's section 14."""
+    b = site.get("budget") or {}; r = site.get("residual") or {}
+    if not b.get("lines"):
+        return f"<p class=mute>{_esc(b.get('why_none') or 'No budget: no acreage on the roll.')}</p>"
+    rows = "".join(f"<tr><th>{_esc(x['label'])}</th><td>{_esc(_money_range(x['low'], x['high']))}</td><td class=mute>{_esc(x['basis'])}</td></tr>" for x in b["lines"])
+    out = (f"<p><b>{_esc(b['label'])}</b> — {b['developed_acres'][0]:,}–{b['developed_acres'][1]:,} developed acres of {b['acres']:,.0f}; "
+           f"{_esc(_money_range(b['per_acre'][0], b['per_acre'][1]))} an acre.</p><table>{rows}"
+           f"<tr><th>Total</th><td><b>{_esc(_money_range(b['total'][0], b['total'][1]))}</b></td><td class=mute>land {_esc(_money_range(*b['land']))} · hard {_esc(_money_range(*b['hard']))} · soft {_esc(_money_range(*b['soft']))}</td></tr></table>")
+    out += "".join(f"<p class=mute>{_esc(n)}</p>" for n in b.get("notes") or [])
+    if r.get("residual"):
+        out += (f"<h3>Residual land value</h3><p><b>{_esc(r['label'])}</b></p><p>{_esc(r['program'])} · site work {_esc(_money_range(*r['site']))} · "
+                f"required return {round(r['margin_pct'][0] * 100)}–{round(r['margin_pct'][1] * 100)}% on cost.</p><p><span class='tier est'>Acre estimate</span> {_esc(r['verdict'])}.</p>")
+    elif r.get("why_none"):
+        out += f"<p class=mute>Residual land value: {_esc(r['why_none'])}.</p>"
+    out += f"<p class=mute>Planning allowances (assumptions {_esc(b.get('version') or '')}, data/costs/assumptions.yaml) — a range, never a bid; {_esc(b.get('basis') or '')}.</p>"
+    return out
+
+
+def _money_range(lo, hi) -> str:
+    m = lambda v: (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}k" if v >= 1e3 else f"${v:,.0f}")
+    return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
+
+
 def _outline_lines(site: dict) -> str:
     """What the cached outline says — nothing is fetched here."""
     o = outline.cached(site.get("county") or "", site.get("apn") or "")
@@ -345,9 +369,10 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                     + (f"<tr><th>Floor</th><td>{_esc(price['usda_floor'])}</td></tr>" if price.get("usda_floor") else "") + "</table>"
                     if price.get("tier") else f"<p class=mute>{_esc(price.get('why_none') or 'no price card')}</p>")
                  + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else ""))
-    parts.append("<h2>14 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
-    parts.append("<h2>15 · Outstanding diligence</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
-    parts.append("<h2>16 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")
+    parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site))
+    parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
+    parts.append("<h2>16 · Outstanding diligence</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
+    parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")
     sp = site.get("success_probability") or {}
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")

@@ -437,7 +437,7 @@ def main() -> None:
     # the power economics on the payload, its route and the memo
     _pj = c.get("/api/site/Bell/DEMO-1/power.json").json(); _pb = _pj["power"]
     check(_pb and _pb["grid"] == "ERCOT" and str(_pb["zone"]).startswith("LZ_") and _pb["latest_year"] and _pb["prices_by_year"][_pb["latest_year"]]["mean"] > 0 and _pb["scenarios"] and _pb["scenarios"][0]["kind"] == "market" and any(s["kind"] == "ppa" for s in _pb["scenarios"])
-          and _pj["facts"][0].startswith((_pb["zone_label"] or "") + " (") and _pj["summary"]["zone"] == _pb["zone"] and _pb["mix_nearby"]["n"] > 0 and _pb["retail_tx_industrial"]["avg12_cents_per_kwh"] > 0,
+          and _pj["facts"][0].startswith((_pb["zone_label"] or "") + " (") and _pj["summary"]["zone"] == _pb["zone"] and (_pb["mix_nearby"]["n"] > 0 or not os.path.exists(os.path.join(ROOT, "data", "eia", "plants_tx.geojson"))) and _pb["retail_tx_industrial"]["avg12_cents_per_kwh"] > 0,
           f"power.json places the parcel in a zone, reads ERCOT's years and prices the load ({_pb and (_pb['zone'], _pb['latest_year'], _pb['scenarios'][0]['total'])})")
     check(c.get("/api/site/Bell/DEMO-1/power.json?use=industrial&load_mw=60").json()["power"]["scenarios"][0]["mwh"][0] == round(60 * 8760 * 0.45), "the route takes the program and the load")
     _sP = c.get("/api/site/Bell/DEMO-1").json()

@@ -46,6 +46,7 @@ RULES = [
     (r"hydrogeologist|test well|yield estimate", "order", None, "a hydrogeologist", "engage a hydrogeologist for a yield estimate on the aquifer and a test well during feasibility"),
     (r"state water plan|regional shortage", "lookup", None, "the Texas Water Development Board (the State Water Plan)", "read the county's projected shortage and strategies in the current State Water Plan"),
     (r"owner's intent|a price\b|a call\b", "call", None, "the owner of record (through the CRM)", "log the call on the Acquisition card; an offer follows from the evidence there"),
+    (r"exempt entity|governing-body vote|surplus-property", "call", None, "the exempt owner's governing body (through the CRM)", "ask the owner's staff whether the tract is surplus and what its body must vote; a public owner sells by resolution, bid or auction, not by a private negotiation"),
     (r"title commitment|schedule b|title company|easements?\b.*survey|survey.*easement|mineral|liens?\b.*title", "ask", "title", "a title company", "the title commitment and survey request on the Verification card"),
     (r"phase i|environmental site assessment|\bESA\b", "order", None, "an environmental consultant", "order a Phase I ESA (ASTM E1527-21); a Phase II on a recognised condition"),
     (r"geotechnical|borings", "order", None, "a geotechnical engineer", "order borings on the building pads"),

@@ -445,6 +445,74 @@ def main() -> None:
     rep7 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html7 = c.get(rep7["url"]).text
     check("<h3>Power economics</h3>" in html7 and "Renewable PPA against" in html7 and "95th percentile" in html7, "the memo's section 3 carries the zone's years and the scenarios")
     check(TestClient(A.app).get("/api/site/Bell/DEMO-1/power.json").status_code == 401, "signed out nobody prices the load")
+    # the acquisition CRM and the offer generator (item 18)
+    A_ = "/api/site/Bell/DEMO-1"
+    acq = c.get(A_ + "/acquisition").json()
+    check(acq["offers"] == [] and acq["contacts"] == [] and acq["suggested"]["price"] and len(acq["suggested"]["contingencies"]) >= 4 and acq["history"]["n"] == 0 and "loi" in acq["kinds"] and acq["buyer"],
+          f"an empty deal: the opening the evidence suggests (${acq['suggested']['price']:,.0f}), the contingencies from the facts, no round yet")
+    ext2 = c.post("/api/team", json={"email": "ext2@example.com", "role": "external"}).json()
+    cx2 = TestClient(A.app); cx2.post("/api/login", json={"email": "ext2@example.com", "password": ext2["temporary_password"]}); cx2.post("/api/password", json={"password": "ext2-pw-1"})
+    vw2 = c.post("/api/team", json={"email": "viewer2@example.com", "role": "viewer"}).json()
+    cv2 = TestClient(A.app); cv2.post("/api/login", json={"email": "viewer2@example.com", "password": vw2["temporary_password"]}); cv2.post("/api/password", json={"password": "viewer2-pw-1"})
+    check(cx2.get(A_ + "/acquisition").status_code == 403 and TestClient(A.app).get(A_ + "/acquisition").status_code == 401, "an external consultant is refused the negotiation; signed out nobody reads it")
+    check(c.post(A_ + "/contacts", json={"role": "owner", "name": "Test Owner Person", "email": "owner-test@example.com", "phone": "555-0100", "address": "1 Test Lane"}).json()["id"]
+          and c.post(A_ + "/contacts", json={"role": "landlord", "name": "x"}).status_code == 400 and c.post(A_ + "/contacts", json={"role": "owner"}).status_code == 400
+          and cv2.post(A_ + "/contacts", json={"role": "owner", "name": "x"}).status_code == 403, "a contact needs a known role and a name; a viewer reads and does not write")
+    ctid = cv2.get(A_ + "/acquisition").json()["contacts"][0]["id"]
+    r = c.post(A_ + "/offers", json={"kind": "loi", "price": acq["suggested"]["price"], "contact_id": ctid, "buyer": "Acme Data Centers"}).json()
+    check(r["status"] == "draft" and "not binding" in r["letter"] and r["letter"].startswith("To: Test Owner Person") and f"${acq['suggested']['price']:,.0f}" in r["letter"] and any(x["key"] == "power" for x in r["contingencies"]) and r["per_acre"],
+          "an LOI drafts from the suggestion with its letter, addressed to the contact, carrying the utility contingency")
+    oid = r["id"]
+    check(c.get(f"/api/offers/{oid}/letter").text.startswith("To: Test Owner Person") and cv2.get(f"/api/offers/{oid}/letter").status_code == 200 and cx2.get(f"/api/offers/{oid}/letter").status_code == 403, "the letter downloads as text for the workspace, not for a consultant")
+    check(c.post(A_ + "/offers", json={"kind": "loi", "price": -5}).status_code == 400 and c.post(A_ + "/offers", json={"kind": "counter", "direction": "in", "price": 5}).status_code == 400
+          and c.post(A_ + "/offers", json={"kind": "counter", "direction": "in", "price": 5, "parent_id": oid}).status_code == 400 and c.post(A_ + "/offers", json={"kind": "loi", "price": 5, "contact_id": 999999}).status_code == 400,
+          "a price above zero; a counter answers a sent offer, not a draft; a contact must exist")
+    check(c.patch(f"/api/offers/{oid}", json={"status": "accepted"}).status_code == 400, "a draft cannot be accepted — it has to go out first")
+    r = c.patch(f"/api/offers/{oid}", json={"price": acq["suggested"]["price"] + 100000, "letter": "Dear owner, edited", "contingencies": ["title", "power"]}).json()
+    check(r["status"] == "draft" and r["price"] == acq["suggested"]["price"] + 100000 and c.get(f"/api/offers/{oid}/letter").text == "Dear owner, edited" and [x["key"] for x in r["contingencies"]] == ["title", "power"], "a draft's price, letter and conditions are editable")
+    r = c.patch(f"/api/offers/{oid}", json={"status": "sent"}).json()
+    acq = c.get(A_ + "/acquisition").json()
+    check(r["status"] == "sent" and r["sent_at"] and r["expires_at"] > r["sent_at"] and any(k["kind"] == "respond" and not k["done_at"] for k in acq["tasks"]) and c.get(f"/api/sites/{sid}").json()["stage"] == "loi",
+          "a sent LOI carries its dates, sets the response deadline and leaves the site at LOI")
+    check(c.patch(f"/api/offers/{oid}", json={"price": 1}).status_code == 400, "a sent offer's terms are on the table; no edits")
+    price1 = r["price"]
+    r = c.post(A_ + "/offers", json={"kind": "counter", "direction": "in", "price": price1 * 1.3, "parent_id": oid, "contact_id": ctid}).json()
+    cid_in = r["id"]
+    acq = c.get(A_ + "/acquisition").json(); h = acq["history"]
+    check(r["status"] == "sent" and next(o for o in acq["offers"] if o["id"] == oid)["status"] == "countered" and h["n"] == 2 and h["their_last"]["price"] == price1 * 1.3 and abs(h["gap_pct"] - 0.3) < 1e-6 and h["stage"] == "loi"
+          and any(k["kind"] == "respond" and "counter" in k["title"] for k in acq["tasks"]), "their counter is on the table: ours is countered, the gap is measured, a task to answer it is set")
+    s1 = c.get(A_).json()
+    check(any(a.startswith("Answer the counter at") for a in s1["next_actions"]) and any(a.startswith("Deadline:") for a in s1["next_actions"]), "the next actions say to answer the counter and name the deadline")
+    r = c.post(A_ + "/offers", json={"kind": "counter", "direction": "out", "price": price1 * 1.1, "parent_id": cid_in, "buyer": "Acme Data Centers"}).json()
+    check(r["status"] == "draft" and "Thank you for your counter" in r["letter"] and f"${price1 * 1.3:,.0f}" in r["letter"] and f"${price1 * 1.1:,.0f}" in r["letter"], "our response drafts from their counter with both figures in the letter")
+    oid2 = r["id"]
+    c.patch(f"/api/offers/{oid2}", json={"status": "sent"})
+    s1 = c.get(A_).json(); js1 = json.dumps(s1)
+    check(s1["acquisition"]["n"] == 3 and s1["acquisition"]["our_last"]["price"] == price1 * 1.1 and abs(s1["acquisition"]["gap"] - (price1 * 1.3 - price1 * 1.1)) < 1e-6 and len(s1["acquisition"]["rounds"]) == 3 and s1["acquisition_facts"]
+          and "Test Owner" not in js1 and "owner-test@example.com" not in js1 and "1 Test Lane" not in js1 and "555-0100" not in js1, "the site payload carries the rounds and the gap and not one name, email, phone or address")
+    check(any("follow up before it expires" in a for a in s1["next_actions"]), "with our response out, the next action is to follow up")
+    rep8 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html8 = c.get(rep8["url"]).text
+    check("Acquisition — offers and counters on file" in html8 and f"${price1 * 1.3:,.0f}" in html8 and "theirs" in html8 and "Test Owner" not in html8 and "owner-test@example.com" not in html8 and "1 Test Lane" not in html8 and "555-0100" not in html8,
+          "the memo carries the rounds and the figures, never the contact")
+    r = c.post(A_ + "/comms", json={"kind": "call", "direction": "out", "summary": "Called about the counter; open to a middle figure", "contact_id": ctid}).json()
+    check(r["id"] and c.post(A_ + "/comms", json={"kind": "fax", "summary": "x"}).status_code == 400 and c.post(A_ + "/comms", json={"kind": "call"}).status_code == 400 and c.post(A_ + "/comms", json={"kind": "call", "summary": "x", "contact_id": 999999}).status_code == 400,
+          "a call is logged; an unknown kind, an empty summary or an unknown contact is refused")
+    r = c.patch(f"/api/offers/{oid2}", json={"status": "accepted"}).json()
+    ev = c.get(f"/api/sites/{sid}").json(); acq = c.get(A_ + "/acquisition").json()
+    check(r["status"] == "accepted" and ev["stage"] == "diligence" and "accepted at" in ev["stage_reason"] and any(k["title"].startswith("Purchase and sale") and not k["done_at"] for k in acq["tasks"])
+          and acq["history"]["accepted"]["price"] == price1 * 1.1 and acq["history"]["stage"] == "diligence" and any(e["kind"] == "contact" and "Called about" in e["text"] for e in ev["events"]),
+          "an accepted response moves the site to diligence, sets the contract task, and the call sits on the site's history")
+    r = c.post(A_ + "/tasks", json={"title": "Order the survey", "due_at": "2020-01-01", "kind": "survey"}).json(); tid = r["id"]
+    tl = c.get("/api/tasks?scope=overdue").json()["tasks"]
+    check(any(k["id"] == tid and k["overdue"] and k["project"] for k in tl) and c.post(A_ + "/tasks", json={"title": "x", "due_at": "soon"}).status_code == 400 and c.post(A_ + "/tasks", json={"kind": "survey"}).status_code == 400 and c.get("/api/tasks?scope=never").status_code == 400,
+          "a task with a past date is overdue on the workspace list with its project; a date is a date; a task needs a title")
+    check(any(k["id"] == tid and k["overdue"] for k in c.get(f"/api/projects/{pid}").json()["tasks"]), "the project page lists the deadline")
+    import monitor as M0
+    out0 = M0.due_tasks(); al = c.get("/api/alerts").json()["alerts"]
+    check(out0["alerts"] >= 1 and any(a["kind"] == "deadline" and "Order the survey" in a["text"] and a["data"]["overdue"] for a in al) and M0.due_tasks()["alerts"] == 0, "an overdue deadline becomes an alert, once")
+    check(c.patch(f"/api/tasks/{tid}", json={"done": True}).json()["done_at"] and not any(k["id"] == tid for k in c.get("/api/tasks").json()["tasks"]) and cv2.patch(f"/api/tasks/{tid}", json={"done": False}).status_code == 403, "a done task leaves the open list; a viewer cannot tick it")
+    check(c.delete(f"/api/contacts/{ctid}").json()["ok"] and c.get(A_ + "/acquisition").json()["contacts"] == [] and next(o for o in c.get(A_ + "/acquisition").json()["offers"] if o["id"] == oid)["contact_id"] is None, "a removed contact leaves the offers, unnamed")
+    check('id="acqCard"' in _ajs and "loadAcquisition(s, t)" in _ajs and "Record their counter" in _ajs and "Offer on the table" in _ajs and "Deadlines" in _ajs, "the site page carries the acquisition card, the project page its deadlines and the comparison its rows")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
     md = c.get(rep["url"] + ".md").text

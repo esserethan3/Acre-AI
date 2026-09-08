@@ -77,3 +77,6 @@ main:focus{outline:none}
 .up a{text-decoration:underline}
 
 .aerial{margin:0}.aerial img{display:block;width:100%;max-width:768px;border-radius:4px;border:1px solid var(--line)}.aerial figcaption{margin-top:6px}.aerial.changes img{max-width:1160px}
+.overdue,.overdue .mute{color:var(--nogo)}
+li.done{opacity:.6}
+a.ul{text-decoration:underline}

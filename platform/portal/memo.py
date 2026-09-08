@@ -23,6 +23,7 @@ import csv, io, json, time
 import html as _html
 import aerial
 import changes
+import offers
 import outline
 
 MI = 1609.344
@@ -194,8 +195,18 @@ def next_actions(site: dict) -> list[str]:
         acts.append(f"Request a wastewater will-serve letter from {o['sewer_ccn']}")
     else:
         acts.append("No sewer CCN at the parcel: price an on-site wastewater plant or a TPDES permit into the pro forma")
-    acts.append("Approach the owner of record (an entity" + (" with an out-of-state address" if o.get("owner_out_of_state") else "") + ")" if o.get("owner_is_entity")
-                else "Approach the owner of record (an individual or family; a broker-led approach usually lands better)")
+    a = site.get("acquisition") or {}
+    if a.get("accepted"):
+        acts.append(f"Offer accepted at ${a['accepted']['price']:,.0f} on {a['accepted']['date']}: execute the purchase agreement, deposit the earnest money and start the feasibility period's clock")
+    elif a.get("their_last") and (not a.get("our_last") or a["their_last"]["round"] > a["our_last"]["round"]):
+        acts.append(f"Answer the counter at ${a['their_last']['price']:,.0f} of {a['their_last']['date']}" + (f" (the gap is {a['gap_pct'] * 100:+.0f}% on our last figure)" if a.get("gap_pct") is not None else ""))
+    elif a.get("our_last") and a["our_last"].get("status") == "sent":
+        acts.append(f"{offers.KINDS.get(a['our_last']['kind'], 'Offer')} out at ${a['our_last']['price']:,.0f} since {a['our_last']['date']}: follow up before it expires")
+    else:
+        acts.append("Approach the owner of record (an entity" + (" with an out-of-state address" if o.get("owner_out_of_state") else "") + ")" if o.get("owner_is_entity")
+                    else "Approach the owner of record (an individual or family; a broker-led approach usually lands better)")
+    if a.get("next_due"):
+        acts.append(f"Deadline: {a['next_due']['title']} by {a['next_due']['date']}" + (f" — {a['overdue']} task(s) already overdue" if a.get("overdue") else ""))
     if o.get("etj_of") and str(o["etj_of"]).upper() not in ("NONE", "NULL"):
         acts.append(f"Pre-application meeting with {o['etj_of']} (the parcel is in its extraterritorial jurisdiction)")
     if o.get("in_city") and str(o["in_city"]).upper() not in ("NONE", "NULL"):
@@ -473,6 +484,25 @@ def _power_html(site: dict) -> str:
             + "".join(f"<p class=mute>{_esc(f)}</p>" for f in fs[3:]) + "".join(f"<p class=mute>{_esc(n)}</p>" for n in b.get("notes") or []))
 
 
+def _acquisition_html(site: dict) -> str:
+    """The negotiation as the memo carries it: the rounds, the figures, the
+    dates and the gap. No name and no address — the contacts stay in the
+    workspace's CRM and are never written here."""
+    a = site.get("acquisition")
+    if not a:
+        return ""
+    out = "<h3>Acquisition — offers and counters on file</h3>"
+    rows = a.get("rounds") or []
+    if rows:
+        out += "<table><tr><th>Round</th><th>Letter</th><th>Side</th><th>Price</th><th>Per acre</th><th>Status</th><th>Date</th></tr>"
+        for r in rows:
+            out += (f"<tr><td>{r['round']}</td><td>{_esc(offers.KINDS.get(r['kind'], r['kind']))}</td><td>{'ours' if r['direction'] == 'out' else 'theirs'}</td>"
+                    f"<td>{_money(r['price'])}</td><td>{_money(r['per_acre']) if r.get('per_acre') else '—'}</td><td>{_esc(r['status'])}</td><td>{_esc(r['date'])}</td></tr>")
+        out += "</table>"
+    out += "".join(f"<p>{_esc(x)}</p>" for x in site.get("acquisition_facts") or [])
+    return out
+
+
 def _outline_lines(site: dict) -> str:
     """What the cached outline says — nothing is fetched here."""
     o = outline.cached(site.get("county") or "", site.get("apn") or "")
@@ -554,7 +584,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                     + (f"<tr><th>Floor</th><td>{_esc(price['usda_floor'])}</td></tr>" if price.get("usda_floor") else "") + "</table>"
                     if price.get("tier") else f"<p class=mute>{_esc(price.get('why_none') or 'no price card')}</p>")
                  + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else "")
-                 + _values_html(site))
+                 + _values_html(site) + _acquisition_html(site))
     parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site) + _incentives_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
     parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")

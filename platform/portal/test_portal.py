@@ -578,6 +578,9 @@ def main() -> None:
     with open(os.path.join(ROOT, "deploy", "docker-compose.yml"), encoding="utf-8") as fh:
         _dc = fh.read()
     check(_dc.count("ACRE_SEARCH_LIMIT: ${ACRE_SEARCH_LIMIT") == 2, "the portal and the monitor run under the same search cap, so a re-run's Tier 1 is the saved search's")
+    check("disable: true" in _dc.split("monitor:", 1)[1].split("caddy:", 1)[0], "the monitor runs without the image's port-8300 health check, which only the portal answers")
+    _ro = os.path.join(ROOT, "deploy", "Dockerfile", "tiles")           # a path under a file: cannot be made, as on a read-only mount without the archive
+    check(A._mountable("/tiles", _ro) is False and A._mountable("/static", os.path.join(HERE, "static")) is True, "a tiles directory that cannot be made does not stop the portal; the static mount is there")
     with open(os.path.join(ROOT, "deploy", "Caddyfile"), encoding="utf-8") as fh:
         _cm = __import__("re").search(r"max_size\s+(\d+)MB", fh.read())
     _biggest = max(A.DOC_CAP, A.FILE_CAP) * 4 / 3 / (1024 * 1024)

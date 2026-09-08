@@ -2718,11 +2718,23 @@ def health():
     return {"ok": True, "index": index_status(), "reports": bool(CHROME)}
 
 
+def _mountable(mount: str, d: str) -> bool:
+    """Whether a static mount's directory is there. The tiles directory is made if it
+    can be — the archive can arrive after start-up and the mount must exist for it —
+    but on the image the county files are a read-only mount, so a host whose tiles
+    are not built yet must not stop the portal from starting: /api/me says the
+    archive is missing, and a restart mounts it once it is built."""
+    if mount == "/tiles":
+        try:
+            os.makedirs(d, exist_ok=True)
+        except OSError:
+            return False
+    return os.path.isdir(d)
+
+
 for _mount, _dir in (("/vendor", os.path.join(ROOT, "platform", "app", "vendor")), ("/tx", os.path.join(ROOT, "platform", "app", "tx")),
                      ("/static", os.path.join(HERE, "static")), ("/tiles", TILES)):   # /tiles: PMTiles by byte range (Starlette serves Range)
-    if _mount == "/tiles":
-        os.makedirs(_dir, exist_ok=True)              # the archive can arrive after start-up; the mount must exist for it
-    if os.path.isdir(_dir):
+    if _mountable(_mount, _dir):
         app.mount(_mount, StaticFiles(directory=_dir), name=_mount.strip("/"))
 
 

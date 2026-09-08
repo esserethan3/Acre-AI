@@ -41,7 +41,9 @@ docker compose -f deploy/docker-compose.yml exec portal python3 platform/portal/
 
 What runs: `portal` (uvicorn on 8300, behind Caddy), `monitor` (every six
 hours: saved searches re-run, live sites re-scored, alerts written), `caddy`
-(HTTPS, HSTS, the security headers). Caddy sets `X-Forwarded-Proto`, so the
+(HTTPS, HSTS, the security headers). The image's health check asks the portal's
+`/health`; the monitor, which serves nothing, runs with it disabled, so `docker
+compose ps` shows the portal healthy and the monitor simply up. Caddy sets `X-Forwarded-Proto`, so the
 session cookie is `Secure`, and allows a request body of 28 MB: the uploads
 travel base64 in JSON, so the data room's 20 MB document needs 27 MB on the
 wire. Raise both together if a cap changes.

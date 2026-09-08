@@ -5088,9 +5088,17 @@ check(_pf[0].startswith("North load zone (LZ_NORTH, Oncor Electric Delivery Comp
       f"the facts: the zone's years, the summer shape, the load's cost, the alternatives, the retail check, the queue, the congestion and the nearest project ({_pf[0][:80]})")
 check(not any("the zone settled" in f for f in _pf) and any("the zone settled" in f for f in _pe.facts(_pe.build(dict(_prec, **{"parcel.electric_utility": "Centerpoint Energy", "location.lon": -95.4, "location.lat": 29.8}), _pt, A=_pA, P=dict(_pP, prices={"2025": {"LZ_HOUSTON": dict(_pP["prices"]["2025"]["LZ_NORTH"], mean=43.5), "LZ_NORTH": _pP["prices"]["2025"]["LZ_NORTH"]}})))),
       "the North says nothing about itself; another zone is placed against the North")
+_pl_syn = [{"lon": -97.4, "lat": 31.1, "name": "A", "mw": 600.0, "tech": "gas", "techs": {"gas": 600.0}, "ba": "ERCO"}, {"lon": -97.6, "lat": 31.3, "name": "B", "mw": 200.0, "tech": "wind", "techs": {"wind": 200.0}, "ba": "ERCO"},
+           {"lon": -97.45, "lat": 31.05, "name": "tiny", "mw": 2.0, "tech": "solar", "techs": {"solar": 2.0}, "ba": "ERCO"}, {"lon": -99.0, "lat": 31.0, "name": "far", "mw": 900.0, "tech": "coal", "techs": {"coal": 900.0}, "ba": "ERCO"}]
+_pns = _pe.mix_nearby(-97.45, 31.05, 50, pl=_pl_syn)
+check(_pns["n"] == 3 and _pns["total_mw"] == 802 and _pns["mw"]["gas"] == 600 and [p["name"] for p in _pns["nearest"]] == ["A", "B"] and _pns["renewables_nearest"][0]["name"] == "B" and _pns["balancing_authorities"] == ["ERCO"] and abs(_pns["renewable_share"] - 202 / 802) < 1e-3,
+      f"the plants within the radius are counted by technology, the nearest named at five megawatts or more, the far one left out ({_pns['n']}, {_pns['mw']})")
 _pnb = _pb["mix_nearby"]
-check(_pnb and _pnb["n"] > 20 and _pnb["total_mw"] > 3000 and all(p["mw"] >= 5 for p in _pnb["nearest"]) and _pnb["balancing_authorities"] == ["ERCO"] and 0 < _pnb["renewable_share"] < 1 and any("within 50 miles" in f and "plants" in f for f in _pf),
-      f"the plants within fifty miles are counted by technology from EIA-860, the nearest named at five megawatts or more ({_pnb['n']}, {_pnb['mw']})")
+if _pe.plants():                                                       # the EIA-860 file is derived data kept out of git; the real read is checked where it is on the box
+    check(_pnb and _pnb["n"] > 20 and _pnb["total_mw"] > 3000 and all(p["mw"] >= 5 for p in _pnb["nearest"]) and _pnb["balancing_authorities"] == ["ERCO"] and 0 < _pnb["renewable_share"] < 1 and any("within 50 miles" in f and "plants" in f for f in _pf),
+          f"the plants within fifty miles are counted by technology from EIA-860, the nearest named at five megawatts or more ({_pnb['n']}, {_pnb['mw']})")
+else:
+    print("  [SKIP] the EIA-860 plants file is not on this box; the mix within a radius is checked on the synthetic list above")
 _pout = _pe.build({"parcel.electric_utility": "Entergy Texas Inc", "location.lon": -94.4, "location.lat": 30.3, "parcel.county": "Jefferson"}, _pt, A=_pA, P=_pP)
 check(_pout["grid"] == "MISO" and _pout["zone"] is None and _pout["scenarios"] == [] and _pe.facts(_pout)[0].startswith("outside ERCOT") and _pe.summary(_pout)["zone"] is None, "outside ERCOT there is no zone, no scenario, and the facts say which grid")
 check(_pe.facts(_pe.build(_prec, _pt, A=_pA, P={"prices": {}}))[0].startswith("no zone prices on file"), "without the price file the facts say to build it")

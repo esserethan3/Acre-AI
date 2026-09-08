@@ -32,7 +32,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 9px;
 td.n,th.n{text-align:right;white-space:nowrap}tr.click{cursor:pointer}tr.click:hover td{background:var(--tint)}
 .tbl{overflow-x:auto}
 .pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;white-space:nowrap}
-.pill.new{background:var(--acc);margin-left:4px;vertical-align:middle}   /* a Tier 1 row that was not there at the saved search's last run */
+.pill.new{background:var(--acc);margin-left:4px;vertical-align:middle}
+.al.un{border-left:3px solid var(--acc)}   /* an unread alert is marked, a read one is plain — never dimmed under 4.5:1 */   /* a Tier 1 row that was not there at the saved search's last run */
 .go{background:var(--go)}.inv{background:var(--inv)}.nogo{background:var(--nogo)}.stage{background:var(--tint);color:var(--ink2);font-weight:600;letter-spacing:.03em}
 .gantt{position:relative;height:18px;background:var(--tint);border-radius:3px;min-width:160px}.gantt .bar{position:absolute;top:3px;height:12px;background:var(--est);border-radius:2px;opacity:.75}.gantt .bar.crit{background:var(--nogo);opacity:.85}.gantt span{position:absolute;right:4px;top:0;line-height:18px}tr.crit td{background:color-mix(in srgb, var(--nogo) 6%, transparent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.grid2{grid-template-columns:1fr}}

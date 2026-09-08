@@ -116,6 +116,13 @@ def main() -> None:
         api.call("POST", "/api/reports", {"county": "Bell", "apn": "DEMO-1", "site_id": sid})
         api.call("POST", "/api/searches", {"text": "Data center site 200 to 600 acres in Bell County, 150 MW", "name": "Smoke search", "counts": {"analysed": 2, "matched": 0, "qualified": 0, "tier1": 0}, "keys": []})
         check(imp["added"] == 2, "seeded: a project with two sites, one at LOI, a deadline and a memo")
+        # an alert of each of two kinds for the Alerts page's filters — written as the monitor writes them, into the store the server holds
+        import sqlite3 as _sq
+        _con = _sq.connect(os.environ["ACRE_PORTAL_DB"], timeout=30)
+        _wsid = _con.execute("select workspace_id from sites where id=?", (sid,)).fetchone()[0]
+        _con.execute("insert into alerts (workspace_id, site_id, at, kind, text, data_json, read) values (?,?,?,?,?,?,0)", (_wsid, sid, time.time() - 60, "deadline", "Overdue 2020-01-01: Order the survey — Bell DEMO-1", json.dumps({"county": "Bell", "apn": "DEMO-1"})))
+        _con.execute("insert into alerts (workspace_id, site_id, at, kind, text, data_json, read) values (?,?,?,?,?,?,0)", (_wsid, sid, time.time() - 30, "site_changed", "Bell DEMO-1 moved 61 → 72 (INVESTIGATE → LIKELY GO)", json.dumps({"county": "Bell", "apn": "DEMO-1"})))
+        _con.commit(); _con.close()
 
         # the browser
         cdp = free_port(); prof = tempfile.mkdtemp(prefix="acre-smoke-")
@@ -183,7 +190,15 @@ def main() -> None:
         check(go("#/digest", "!!document.querySelector('#dgCopy')", 60) and ev("document.querySelector('#view').innerText.includes('joined a pipeline')") is True, "the Digest reads the week")
         check(go(f"#/digest/7/{pid}", "!!document.querySelector('#dgCopy') && document.querySelector('#view').innerText.includes('Whole workspace')", 60) and ev("!!document.querySelector('#view a[href=\"#/project/" + str(pid) + "\"]')") is True, "the Digest page reads one project and offers the whole workspace")
         check(go("#/reports", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("!!document.querySelector('#view .rv') && !!document.querySelector('#rpKind')") is True, "Reports lists the memo with Revoke and the kind filter")
-        check(go("#/alerts", "!!document.querySelector('#readAll')", 60), "Alerts renders")
+        check(go("#/alerts", "!!document.querySelector('#readAll') && document.querySelectorAll('#alList .al').length >= 2", 60)
+              and ev("!!document.querySelector('nav[aria-label=\"Alert kinds\"] a[aria-current=\"page\"]') && !!document.querySelector('#alUnread') && !!document.querySelector('#alQ')") is True,
+              "Alerts lists the seeded alerts with the kind chips, the unread toggle and the filter box")
+        check(go("#/alerts/deadline", "document.querySelectorAll('#alList .al').length === 1", 60) and ev("document.querySelector('#alList .al .up').textContent.trim() === 'deadline' && document.querySelector('#alSum').textContent.includes('deadline')") is True,
+              "the deadline chip keeps the deadline alert alone and the summary says so")
+        ev("document.querySelector('#alQ').value = 'moved'; document.querySelector('#alQ').dispatchEvent(new Event('input')); true")
+        check(until("document.querySelectorAll('#alList .al').length === 0 && document.querySelector('#alList').textContent.includes('Nothing matches')", 20), "a word that no deadline alert carries leaves the deadline list empty and says so")
+        check(go("#/alerts/all/unread", "!!document.querySelector('#alUnread') && document.querySelector('#alUnread').checked", 60) and until("document.querySelector('#alList').textContent.includes('Nothing unread')", 20),
+              "the unread-only view opens from the hash with the toggle on, and says nothing is unread once the page has been read")
         check(go("#/knowledge", "!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('Knowledge')", 60), "Knowledge renders")
         check(go("#/data", "document.querySelector('#view').innerText.includes('Monitoring')", 60) and ev("document.querySelector('#view').innerText.includes('has not run') && !!document.querySelector('#wsExport')") is True, "Data says the monitor has not run yet and offers the workspace export")
         check(go("#/settings", "!!document.querySelector('#whList') && !!document.querySelector('#whGo')", 60) and ev("document.querySelector('#view').innerText.includes('API keys') && !!document.querySelector('#ks') && !!document.querySelector('#tfa') && !!document.querySelector('#wreq')") is True, "Settings shows the keys with their scope, the two-factor card with the workspace requirement, and the webhooks card")

@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.join(ROOT, "platform", "etl"), HERE):
     if p not in sys.path:
         sys.path.insert(0, p)
-from fastapi import FastAPI, Request, HTTPException                      # noqa: E402
+from fastapi import FastAPI, Request, HTTPException, Query               # noqa: E402
 from fastapi.responses import HTMLResponse, JSONResponse, Response, PlainTextResponse   # noqa: E402
 from fastapi.staticfiles import StaticFiles                              # noqa: E402
 from starlette.middleware.base import BaseHTTPMiddleware                  # noqa: E402
@@ -2742,26 +2742,52 @@ def search_delete(request: Request, sid: int):
 def _alerts_sql(u: dict) -> tuple[str, tuple]:
     """The alerts this person can see, with their own read mark: a consultant sees their projects' alone. Read marks are
     per person (alert_reads); the alerts table's own read flag is the mark every earlier reader left, kept as read for all."""
+    frm = ("from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id "
+           "left join projects p on p.id=coalesce(t.project_id, s.project_id) left join alert_reads r on r.alert_id=a.id and r.user_id=?")
     if u["role"] == "external":
         ids = _member_projects(u) or [-1]; ph = ",".join("?" * len(ids))
-        return (f"from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id left join alert_reads r on r.alert_id=a.id and r.user_id=? "
-                f"where a.workspace_id=? and (s.project_id in ({ph}) or t.project_id in ({ph}))", (u.get("id"), u["workspace_id"], *ids, *ids))
-    return ("from alerts a left join saved_searches s on s.id=a.saved_search_id left join alert_reads r on r.alert_id=a.id and r.user_id=? where a.workspace_id=?", (u.get("id"), u["workspace_id"]))
+        return (f"{frm} where a.workspace_id=? and (s.project_id in ({ph}) or t.project_id in ({ph}))", (u.get("id"), u["workspace_id"], *ids, *ids))
+    return (f"{frm} where a.workspace_id=?", (u.get("id"), u["workspace_id"]))
+
+
+ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence")   # the kinds an alert row carries (the digest is a webhook event alone)
+ALERTS_MAX = 500
 
 
 def unread_alerts(u: dict) -> int:
+    if not u.get("id"):
+        return 0                     # a key reads the alerts and holds no read mark: nothing is unread for it
     frm, args = _alerts_sql(u)
     return int((q1(f"select count(*) as n {frm} and a.read=0 and r.user_id is null", args) or {}).get("n") or 0)
 
 
 @app.get("/api/alerts")
-def alerts(request: Request):
+def alerts(request: Request, kind: str = "", unread: int = 0, q_: str = Query("", alias="q"), limit: int = 200, offset: int = 0):
+    """The alerts this person can see, newest first — filtered by kind, by their own unread mark and by a word (the text,
+    the site's county or account, the search's name), a page at a time; with the count under the filter, the person's
+    unread count and the count by kind (under the unread and word filters, so the chips say what a kind holds)."""
     u = current(request); frm, args = _alerts_sql(u)
+    kind = (kind or "").strip().lower()
+    if kind and kind not in ALERT_KINDS:
+        raise HTTPException(400, "kind is one of " + ", ".join(ALERT_KINDS))
+    limit = max(1, min(int(limit if limit is not None else 200), ALERTS_MAX)); offset = max(0, int(offset or 0))
+    where: list[str] = []; wargs: list = []
+    if unread:
+        where.append("a.read=0 and r.user_id is null")
+    word = (q_ or "").strip()[:80]
+    if word:
+        like = f"%{word}%"
+        where.append("(a.text like ? or t.county like ? or t.apn like ? or s.name like ?)"); wargs += [like, like, like, like]
+    base_where = "".join(" and " + w for w in where)
+    kinds = {r["kind"]: int(r["n"]) for r in q(f"select a.kind, count(*) as n {frm}{base_where} group by a.kind", (*args, *wargs))}
+    kw = base_where + (" and a.kind=?" if kind else ""); kargs = (*args, *wargs, *([kind] if kind else []))
+    total = int((q1(f"select count(*) as n {frm}{kw}", kargs) or {}).get("n") or 0)
     rows = q(f"select a.id, a.workspace_id, a.saved_search_id, a.site_id, a.at, a.kind, a.text, a.data_json, s.name as search, "
-             f"case when a.read=1 or r.user_id is not null then 1 else 0 end as read {frm} order by a.at desc limit 200", args)
+             f"t.county as site_county, t.apn as site_apn, t.stage as site_stage, coalesce(t.project_id, s.project_id) as project_id, p.name as project, "
+             f"case when a.read=1 or r.user_id is not null then 1 else 0 end as read {frm}{kw} order by a.at desc, a.id desc limit ? offset ?", (*kargs, limit, offset))
     for a in rows:
         a["data"] = db.loads(a.pop("data_json", None))
-    return {"alerts": rows}
+    return {"alerts": rows, "total": total, "unread": unread_alerts(u), "kinds": kinds, "limit": limit, "offset": offset, "kind": kind or None, "q": word or None}
 
 
 @app.post("/api/alerts/read")
@@ -3127,7 +3153,7 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

@@ -2344,6 +2344,45 @@ def _import_rows(text: str) -> list[tuple[int, str, str, str]]:
     return out[:IMPORT_ROWS]
 
 
+MOVE_MAX = 200
+
+
+@app.post("/api/projects/{pid}/move")
+async def project_move(request: Request, pid: int):
+    """Several sites through the pipeline at once: {ids, stage, reason?}. The same rules as one site —
+    a reason is required on the way out — and a site already at the stage is left where it is."""
+    u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid); d = await body(request)
+    ids = d.get("ids")
+    if not isinstance(ids, list) or not ids or len(ids) > MOVE_MAX:
+        raise HTTPException(400, f"ids is a list of 1 to {MOVE_MAX} site ids")
+    try:
+        ids = sorted({int(i) for i in ids})
+    except (TypeError, ValueError):
+        raise HTTPException(400, "ids are integers")
+    stage = d.get("stage")
+    if stage not in db.STAGES:
+        raise HTTPException(400, f"stage must be one of {db.STAGES}")
+    reason = (d.get("reason") or "").strip()
+    if stage in ("rejected", "closed") and not reason:
+        raise HTTPException(400, f"say why the sites were {stage} — the reason is what Acre learns from")
+    ph = ",".join("?" * len(ids))
+    rows = q(f"select id, county, apn, stage from sites where project_id=? and workspace_id=? and id in ({ph})", (pid, u["workspace_id"], *ids))
+    have = {r["id"] for r in rows}
+    missing = [i for i in ids if i not in have]
+    if missing:
+        raise HTTPException(400, f"{len(missing)} of the ids are not sites in this project: {missing[:5]}")
+    moved, skipped = [], []
+    for r in rows:
+        if r["stage"] == stage:
+            skipped.append(r["id"]); continue
+        x("update sites set stage=?, stage_reason=?, stage_at=?, updated=? where id=?", (stage, reason or None, now(), now(), r["id"]))
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (r["id"], u["id"], now(), "stage", f"{r['stage']} → {stage}" + (f": {reason}" if reason else "")))
+        moved.append(r["id"])
+    if moved:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{p['name']}: {len(moved)} site{'s' if len(moved) != 1 else ''} → {stage}" + (f": {reason[:80]}" if reason else ""))
+    return {"moved": len(moved), "skipped": len(skipped), "ids": moved, "stage": stage}
+
+
 @app.post("/api/projects/{pid}/import")
 async def project_import(request: Request, pid: int):
     """A parcel list — a broker's sheet, a client's target list, a county's surplus
@@ -2901,7 +2940,7 @@ def data(request: Request):
         st["rule_counties"] = None
     st["exports"] = ["csv", "geojson", "kml", "xlsx"]
     st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text}", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}", "GET /api/v1/projects",
-                                  "POST /api/v1/projects/{id}/import {text | content_b64}", "POST /api/v1/projects/{id}/report", "POST /api/v1/projects/{id}/rescore", "POST /api/v1/reports/compare {sites}"],
+                                  "POST /api/v1/projects/{id}/import {text | content_b64}", "POST /api/v1/projects/{id}/report", "POST /api/v1/projects/{id}/rescore", "POST /api/v1/projects/{id}/move {ids, stage, reason}", "POST /api/v1/reports/compare {sites}"],
                      "rate": f"{API_RATE[0]} requests in {API_RATE[1] // 60} minutes per key; 429 with Retry-After past that",
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
@@ -3168,6 +3207,11 @@ async def v1_project_report(request: Request, pid: int):
 @app.post("/api/v1/projects/{pid}/rescore")
 def v1_project_rescore(request: Request, pid: int):
     return project_rescore(request, pid)
+
+
+@app.post("/api/v1/projects/{pid}/move")
+async def v1_project_move(request: Request, pid: int):
+    return await project_move(request, pid)
 
 
 @app.post("/api/v1/reports/compare")

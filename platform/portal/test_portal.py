@@ -437,6 +437,9 @@ def main() -> None:
     _wp = c.patch(f"/api/webhooks/{_wf['id']}", json={"active": True, "kinds": ["diligence"]}).json()["webhook"]
     check(_wp["active"] and _wp["failures"] == 0 and _wp["kinds"] == ["diligence"], "resuming clears the failures; the kinds can be narrowed")
     H.PAUSE_AFTER = 10
+    os.environ["ACRE_HOOK_ALLOW_LOCAL"] = "0"; _pl = c.post(f"/api/webhooks/{_wh['id']}/test", json={}).json(); os.environ["ACRE_HOOK_ALLOW_LOCAL"] = "1"
+    check(_pl["status"] == "failed" and _pl["http"] is None and "private or local" in (_pl["error"] or "") and len(_got) == _n1,
+          "the reach rules run again at send time: a name that points inside when the delivery goes out is refused, not posted (DNS rebinding)")
     _ro = c.post(f"/api/webhooks/{_wh['id']}/rotate", json={}).json(); c.post(f"/api/webhooks/{_wh['id']}/test", json={})
     check(_ro["secret"] != _wh["secret"] and H.verify(_ro["secret"], _got[-1]["headers"]["x-acre-signature"], _got[-1]["body"]) and not H.verify(_wh["secret"], _got[-1]["headers"]["x-acre-signature"], _got[-1]["body"]),
           "a rotated secret signs the next delivery and the old one no longer verifies")
@@ -445,7 +448,7 @@ def main() -> None:
           "a removed endpoint is gone with its log; a URL change is checked by the same rules and applied")
     _wh_secret = _ro["secret"]
     c.post("/api/alerts/read", json={})
-    check(c.get("/api/me").json()["unread_alerts"] == 0, "alerts can be marked read")
+    check(c.get("/api/me").json()["unread_alerts"] == 0 and all(a["read"] for a in c.get("/api/alerts").json()["alerts"]), "alerts can be marked read")
     # the memo and its exports
     rep = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid, "rank": 1, "top_pct": 50.0, "funnel": {"analysed": 2}}).json()
     check(rep["url"].startswith("/r/") and rep["seconds"] < 60, f"the memo is generated in {rep['seconds']}s with a share link")
@@ -563,6 +566,13 @@ def main() -> None:
     cx2 = TestClient(A.app); cx2.post("/api/login", json={"email": "ext2@example.com", "password": ext2["temporary_password"]}); cx2.post("/api/password", json={"password": "ext2-pw-1"})
     vw2 = c.post("/api/team", json={"email": "viewer2@example.com", "role": "viewer"}).json()
     cv2 = TestClient(A.app); cv2.post("/api/login", json={"email": "viewer2@example.com", "password": vw2["temporary_password"]}); cv2.post("/api/password", json={"password": "viewer2-pw-1"})
+    # read marks are each person's own: the admin marked everything read above; the viewer has read nothing
+    _va = cv2.get("/api/alerts").json()["alerts"]; _vu = cv2.get("/api/me").json()["unread_alerts"]
+    check(_vu == len(_va) and _vu >= 3 and not any(a["read"] for a in _va), f"a viewer who has not looked sees every alert unread whatever the admin marked ({_vu} of {len(_va)})")
+    _au = c.get("/api/me").json()["unread_alerts"]
+    _rd = cv2.post("/api/alerts/read", json={"ids": [_va[0]["id"]]}).json()
+    check(_rd["unread"] == _vu - 1 and cv2.get("/api/alerts").json()["alerts"][0]["read"] and c.get("/api/me").json()["unread_alerts"] == _au, "one alert marked read by the viewer is read for the viewer and nobody else")
+    check(cv2.post("/api/alerts/read", json={}).json()["unread"] == 0 and cv2.get("/api/me").json()["unread_alerts"] == 0 and c.get("/api/me").json()["unread_alerts"] == _au, "mark-all-read clears the viewer's badge and leaves the admin's count where it was")
     check(cv2.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}]}).status_code == 403 and cv2.post(f"/api/projects/{pid}/rescore", json={}).status_code == 403,
           "a viewer writes no comparison memo and runs no re-score")
     check(cx2.get(A_ + "/acquisition").status_code == 403 and TestClient(A.app).get(A_ + "/acquisition").status_code == 401, "an external consultant is refused the negotiation; signed out nobody reads it")
@@ -618,6 +628,9 @@ def main() -> None:
     check(any(k["id"] == tid and k["overdue"] and k["project"] for k in tl) and c.post(A_ + "/tasks", json={"title": "x", "due_at": "soon"}).status_code == 400 and c.post(A_ + "/tasks", json={"kind": "survey"}).status_code == 400 and c.get("/api/tasks?scope=never").status_code == 400,
           "a task with a past date is overdue on the workspace list with its project; a date is a date; a task needs a title")
     check(any(k["id"] == tid and k["overdue"] for k in c.get(f"/api/projects/{pid}").json()["tasks"]), "the project page lists the deadline")
+    _me_id = c.get("/api/me").json()["user"]["id"]; c.patch(f"/api/tasks/{tid}", json={"assigned_to": _me_id})
+    _mine = c.get("/api/tasks?scope=open&mine=1").json()["tasks"]
+    check([k["id"] for k in _mine] == [tid] and not cv2.get("/api/tasks?scope=open&mine=1").json()["tasks"], "mine=1 keeps the tasks assigned to the caller: the admin's one, the viewer's none")
     import monitor as M0
     out0 = M0.due_tasks(); al = c.get("/api/alerts").json()["alerts"]
     check(out0["alerts"] >= 1 and any(a["kind"] == "deadline" and "Order the survey" in a["text"] and a["data"]["overdue"] for a in al) and M0.due_tasks()["alerts"] == 0, "an overdue deadline becomes an alert, once")
@@ -813,6 +826,7 @@ def main() -> None:
     check(v1r["verdict"] == "LIKELY GO", "the bearer key scores a caller's own record")
     check(c3.get("/api/v1/site/Bell/DEMO-1", headers={"Authorization": "Bearer acre_nope"}).status_code == 401, "a bad key is refused")
     _hk = {"Authorization": "Bearer " + key}
+    check(c3.get("/api/alerts", headers=_hk).status_code == 200 and c3.post("/api/alerts/read", json={}, headers=_hk).status_code == 403, "a key reads the alerts and cannot mark them read for anyone")
     _vp = c3.get("/api/v1/projects", headers=_hk).json()["projects"]
     _vi = c3.post(f"/api/v1/projects/{pid}/import", json={"text": "Bell,DEMO-1\nBell,NOPE\n"}, headers=_hk).json()
     _vr = c3.post(f"/api/v1/projects/{pid}/report", json={}, headers=_hk).json()

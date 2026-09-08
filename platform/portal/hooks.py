@@ -21,7 +21,11 @@ rejects a t more than five minutes old.
 
 Reach. The URL must be https, must not carry credentials, and its host must not
 resolve to a loopback, private, link-local, multicast or reserved address — the
-portal will not be pointed at its own network or a cloud metadata service.
+portal will not be pointed at its own network or a cloud metadata service. The
+rules run when the URL is saved and again on every delivery: the name is
+resolved at send time, every address it returns must pass, and the connection
+is made to that address with the hostname in the Host header and the TLS
+handshake, so a name that later points inside cannot turn a delivery around.
 ACRE_HOOK_ALLOW_LOCAL=1 admits plain http and a loopback host for a development
 receiver and the tests — every other private or link-local address stays
 refused — and is never set in production. The response body is never read
@@ -33,7 +37,7 @@ project, stage, readiness, verdict) and the saved search (id, name) when the
 alert has one. Nothing licensed and nothing about an owner.
 """
 from __future__ import annotations
-import hashlib, hmac, ipaddress, json, os, secrets, socket, sys, threading, time, urllib.error, urllib.parse, urllib.request
+import hashlib, hmac, http.client, ipaddress, json, os, secrets, socket, ssl, sys, threading, time, urllib.parse
 from typing import Any, Callable
 
 EVENTS = {
@@ -107,17 +111,7 @@ def check_url(url: str) -> str | None:
         return "the endpoint must use https"
     if p.username or p.password:
         return "credentials in the URL are not accepted — verify the signature instead"
-    try:
-        infos = socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
-    except (socket.gaierror, OSError):
-        return f"{p.hostname} does not resolve"
-    for info in infos:
-        ip = str(info[4][0])
-        if allow_local() and _is_loopback(ip):                              # the development allowance admits a receiver on this machine, nothing else
-            continue
-        if _bad_ip(ip):
-            return f"{p.hostname} resolves to a private or local address ({ip}); an endpoint must be on the public internet"
-    return None
+    return _addresses(p.hostname, p.port or (443 if p.scheme == "https" else 80))[1]   # the development allowance admits a loopback receiver, nothing else
 
 
 def new_secret() -> str:
@@ -150,24 +144,53 @@ def verify(secret: str, header: str, body: bytes, now: float | None = None, tole
 
 # --------------------------------------------------------------- delivery --
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):   # a 3xx is a failure, never followed
-        return None
+def _addresses(host: str, port: int) -> tuple[list[str], str | None]:
+    """The addresses a name resolves to now, each held to the reach rules — or why not."""
+    try:
+        infos = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
+    except (socket.gaierror, OSError):
+        return [], f"{host} does not resolve"
+    ips = []
+    for info in infos:
+        ip = str(info[4][0])
+        if not (allow_local() and _is_loopback(ip)) and _bad_ip(ip):
+            return [], f"{host} resolves to a private or local address ({ip}); an endpoint must be on the public internet"
+        ips.append(ip)
+    return ips, (None if ips else f"{host} does not resolve")
 
 
 def _post(url: str, body: bytes, headers: dict) -> tuple[int | None, str | None]:
-    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
-    handlers: list[Any] = [_NoRedirect()]
-    if (urllib.parse.urlsplit(url).hostname or "") in ("127.0.0.1", "localhost", "::1"):
-        handlers.append(urllib.request.ProxyHandler({}))                   # a local receiver is reached directly, past any egress proxy
-    opener = urllib.request.build_opener(*handlers)
+    """One POST to the endpoint. The name is resolved here, at send time, every address it returns is held to the reach
+    rules again, and the connection is made to that address — the hostname goes in the Host header and the TLS handshake —
+    so a name that has come to point inside since it was checked cannot turn a delivery around (DNS rebinding). Redirects
+    are a failure, never followed; the body is never read past its status; no proxy is consulted."""
+    p = urllib.parse.urlsplit(url); https = p.scheme == "https"; host = p.hostname or ""; port = p.port or (443 if https else 80)
+    path = (p.path or "/") + (f"?{p.query}" if p.query else "")
+    ips, why = _addresses(host, port)
+    if why or not ips:
+        return None, why
+    sock = None
     try:
-        with opener.open(req, timeout=TIMEOUT) as r:
-            return int(r.status or 0), None
-    except urllib.error.HTTPError as e:
-        return e.code, f"HTTP {e.code}"
-    except (urllib.error.URLError, OSError, ValueError) as e:
-        return None, str(getattr(e, "reason", e))[:200]
+        sock = socket.create_connection((ips[0], port), timeout=TIMEOUT)
+        if https:
+            sock = ssl.create_default_context().wrap_socket(sock, server_hostname=host)
+        conn = http.client.HTTPSConnection(host, port, timeout=TIMEOUT) if https else http.client.HTTPConnection(host, port, timeout=TIMEOUT)
+        conn.sock = sock                                                    # the socket to the checked address; the name never resolves twice
+        conn.request("POST", path, body=body, headers=headers)
+        code = conn.getresponse().status
+        conn.close()
+    except (OSError, ssl.SSLError, http.client.HTTPException) as e:
+        if sock is not None:
+            try:
+                sock.close()
+            except OSError:
+                pass
+        return None, str(e)[:200]
+    if 300 <= code < 400:
+        return code, f"HTTP {code} (redirects are not followed)"
+    if code >= 400 or code < 200:
+        return code, f"HTTP {code}"
+    return code, None
 
 
 def _row(h: dict, event: str, payload: dict) -> int:

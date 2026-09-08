@@ -99,8 +99,12 @@ breaks a rule is refused by name when it is added or changed. Set
 `ACRE_HOOK_ALLOW_LOCAL=1` for a development receiver on `localhost` (the
 portal suite runs one): it admits plain `http` and a loopback host, and
 nothing else — a private range or the metadata address stays refused with it
-on. Never set it in production. The check runs when the URL is saved; a host
-whose DNS answer changes afterwards is the deployment's egress rules to catch.
+on. Never set it in production. The rules run when the URL is saved and again
+on every delivery: the name is resolved at send time, every address it returns
+must pass, and the connection is made to that address with the hostname in the
+`Host` header and the TLS handshake — a name that later points inside cannot
+turn a delivery around (DNS rebinding); the delivery fails and says so.
+Deliveries connect directly and do not use an egress proxy.
 
 ## Managing endpoints (admins, under the session)
 

@@ -35,7 +35,7 @@ Plan, TCEQ's water-rights database, the State Water Plan, the county
 clerk's real property records, IPaC, the Railroad Commission's layer, a
 licensed comps feed); an **order** to a consultant (a hydrogeologist and
 a test well, a Phase I, borings, a wetland delineation); a **call** (the
-owner, through the CRM); a **pass** to run (an intake layer that has not
+owner — or an exempt owner's governing body — through the CRM); a **pass** to run (an intake layer that has not
 run here, a scan to OCR); or a **record** to read (the aerial, the
 outline). The authority is the one the designations pass stamped — the
 utility, the district, the CCN holder, the city or the ETJ city and the
@@ -106,7 +106,7 @@ added so the plan is never empty.
 
 Tests: `platform/etl/test_etl.py` ("research agent") classes a synthetic
 site's questions — the utility's study, the RTP, the will-serve, the
-permit, the test well, the unrun layer, TxDOT, the owner's call, the
+permit, the test well, the unrun layer, TxDOT, the owner's call, the exempt owner's, the
 clerk, the zoning in an ETJ, the unmeasured input, the unanswered layer,
 the uncertain programme, the unverified gate, the map-versus-commitment
 question, the standard deliverables — checks the order and the distinct

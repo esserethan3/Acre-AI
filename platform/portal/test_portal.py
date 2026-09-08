@@ -805,6 +805,7 @@ def main() -> None:
         check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
+    check(_dp["monitor"]["last"] is None and _dp["monitor"]["stale"] and "has not run" in _dp["monitor"]["note"], "before the monitor's first pass the Data page says it has not run")
     check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 9 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
           and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
           and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401 and "X-Acre-Signature" in _dp["api"]["webhooks"] and cv2.get("/api/webhooks").status_code == 403 and _dp["api"]["docs"] == "platform/docs/api.md" and os.path.exists(os.path.join(ROOT, _dp["api"]["docs"])),
@@ -942,6 +943,9 @@ def main() -> None:
     import monitor as M
     out = M.once()
     check(out["search_searches"] >= 1 and out["site_sites"] >= 1 and out["webhooks_pending"] == 0, f"the monitor re-runs the saved search, re-scores the live sites and leaves no webhook delivery queued ({out})")
+    _mon = c.get("/api/data").json()["monitor"]; _hl = TestClient(A.app).get("/health").json()
+    check(_mon["last"] and not _mon["stale"] and _mon["pass"]["search_searches"] == out["search_searches"] and _mon["age_hours"] < 1 and _hl["monitor_last"] == _mon["last"] and _hl["monitor_stale"] is False,
+          "the Data page and /health carry the monitor's last pass, fresh, with what it did")
     import outcomes as O
     rs = O.rows(A._dbcon)
     check(len(rs) == 1 and rs[0]["outcome"] == 1 and rs[0]["power"] is not None, "the outcome dataset carries the LOI site with its components")

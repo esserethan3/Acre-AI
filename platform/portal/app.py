@@ -2941,6 +2941,22 @@ async def export(request: Request):
     return Response(data, media_type=mime, headers={"content-disposition": f'attachment; filename="{name}.{ext}"'})
 
 
+MONITOR_STALE = 12 * 3600      # a monitor pass older than this is called stale on the Data page and /health
+
+
+def monitor_status() -> dict:
+    """The monitor's last pass, from the line it writes to the activity table: when, what it did, and whether that is stale."""
+    row = q1("select at, text from activity where workspace_id=0 and text like 'monitor:%' order by at desc limit 1")
+    if not row:
+        return {"last": None, "pass": None, "stale": True, "note": "the monitor has not run yet — start platform/portal/monitor.py --every 6h, or the compose service"}
+    try:
+        passed = json.loads(row["text"][len("monitor:"):].strip())
+    except ValueError:
+        passed = None
+    age = now() - float(row["at"] or 0)
+    return {"last": row["at"], "pass": passed, "stale": age > MONITOR_STALE, "age_hours": round(age / 3600, 1)}
+
+
 @app.get("/api/data")
 def data(request: Request):
     u = current(request)
@@ -2973,6 +2989,7 @@ def data(request: Request):
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
+    st["monitor"] = monitor_status()
     st["sources"] = "platform/docs/data-rights.md"
     return st
 
@@ -3278,7 +3295,8 @@ def index():
 
 @app.get("/health")
 def health():
-    return {"ok": True, "index": index_status(), "reports": bool(CHROME)}
+    m = monitor_status()
+    return {"ok": True, "index": index_status(), "reports": bool(CHROME), "monitor_last": m["last"], "monitor_stale": m["stale"]}
 
 
 def _mountable(mount: str, d: str) -> bool:

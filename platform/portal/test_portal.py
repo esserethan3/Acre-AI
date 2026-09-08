@@ -575,6 +575,9 @@ def main() -> None:
           f"the image keeps every directory the portal writes on the state volume and reads the index and the tiles from the mount ({_bad or 'all set'})")
     with open(os.path.join(ROOT, ".dockerignore"), encoding="utf-8") as fh:
         _di = {ln.strip() for ln in fh if ln.strip() and not ln.startswith("#")}
+    with open(os.path.join(ROOT, "deploy", "docker-compose.yml"), encoding="utf-8") as fh:
+        _dc = fh.read()
+    check(_dc.count("ACRE_SEARCH_LIMIT: ${ACRE_SEARCH_LIMIT") == 2, "the portal and the monitor run under the same search cap, so a re-run's Tier 1 is the saved search's")
     with open(os.path.join(ROOT, "deploy", "Caddyfile"), encoding="utf-8") as fh:
         _cm = __import__("re").search(r"max_size\s+(\d+)MB", fh.read())
     _biggest = max(A.DOC_CAP, A.FILE_CAP) * 4 / 3 / (1024 * 1024)

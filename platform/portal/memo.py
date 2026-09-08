@@ -440,6 +440,23 @@ def _values_html(site: dict) -> str:
             + f"<p class=mute>{_esc(v.get('note') or '')}</p>")
 
 
+_ISTATUS = {"eligible": "Eligible", "likely": "Likely eligible", "uncertain": "Uncertain", "not_eligible": "Not eligible", "expired": "Expired", "discretionary": "Ask"}
+
+
+def _incentives_html(site: dict) -> str:
+    """The programmes in reach, valued where the terms allow, and the net effective development cost."""
+    b = site.get("incentives") or {}
+    rows = [r for r in b.get("programs") or [] if r.get("status") not in ("not_eligible", "expired")]
+    if not rows:
+        return ""
+    fs = site.get("incentive_facts") or []
+    tr = "".join(f"<tr><th>{_esc(r['name'])}</th><td>{_esc(_ISTATUS.get(r['status'], r['status']))}</td><td>{_esc(r.get('terms') or '')}</td>"
+                 f"<td>{(_money(r['value'][0]) + '–' + _money(r['value'][1])) if r.get('value') else '—'}</td><td class=mute>{_esc(r.get('why') or '')}{(' Ask: ' + _esc(r['ask'])) if r.get('ask') and r['ask'] != '—' else ''}</td></tr>" for r in rows)
+    return ("<h3>Incentives</h3>" + "".join(f"<p><span class='tier est'>Acre estimate</span> {_esc(f)}</p>" for f in fs[:2])
+            + "<table><tr><th>Programme</th><th>Status</th><th>Terms</th><th>Value (PV)</th><th>Why, and whom to ask</th></tr>" + tr + "</table>"
+            + "".join(f"<p class=mute>{_esc(f)}</p>" for f in fs[2:]) + "".join(f"<p class=mute>{_esc(n)}</p>" for n in b.get("notes") or []))
+
+
 def _outline_lines(site: dict) -> str:
     """What the cached outline says — nothing is fetched here."""
     o = outline.cached(site.get("county") or "", site.get("apn") or "")
@@ -522,7 +539,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                     if price.get("tier") else f"<p class=mute>{_esc(price.get('why_none') or 'no price card')}</p>")
                  + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else "")
                  + _values_html(site))
-    parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site))
+    parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site) + _incentives_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
     parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
     parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")

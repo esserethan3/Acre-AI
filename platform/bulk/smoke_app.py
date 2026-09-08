@@ -340,7 +340,7 @@ def _popup_checks(chrome: str) -> None:
                 jsf.flush()
                 js_path = jsf.name
             proc = subprocess.Popen(
-                [chrome, "--headless", "--disable-gpu", "--no-sandbox",
+                [chrome, "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
                  "--enable-unsafe-swiftshader", f"--user-data-dir={prof}",
                  *OFFLINE,
                  f"--remote-debugging-port={port}",
@@ -475,7 +475,7 @@ def _dom(chrome: str) -> str | None:
         try:
             with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
                 r = subprocess.run(
-                    [chrome, "--headless", "--disable-gpu", "--no-sandbox",
+                    [chrome, "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
                      "--enable-unsafe-swiftshader", f"--user-data-dir={prof}", *OFFLINE,
                      f"--virtual-time-budget={BUDGET_MS}", "--dump-dom",
                      f"http://127.0.0.1:{PORT}/index.html"],
@@ -494,14 +494,20 @@ def _dom(chrome: str) -> str | None:
                 jsf.write(_CDP_JS)
                 jsf.flush()
                 js_path = jsf.name
+            errf = open(os.path.join(prof, "chrome.stderr"), "w+")
             proc = subprocess.Popen(
-                [chrome, "--headless", "--disable-gpu", "--no-sandbox",
+                [chrome, "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
                  "--enable-unsafe-swiftshader", f"--user-data-dir={prof}", *OFFLINE,
                  f"--remote-debugging-port={port}",
                  f"http://127.0.0.1:{PORT}/index.html"],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            ws = _wait_for_target(port)
+                stdout=subprocess.DEVNULL, stderr=errf)
+            ws = _wait_for_target(port, tries=120)      # a minute: a cold Chromium on a loaded CI runner took longer than twenty seconds once
             if not ws:
+                # say why, so the next flake is a diagnosis rather than a retry: Chromium's own last lines
+                errf.flush(); errf.seek(0)
+                tail = [ln.rstrip() for ln in errf.read().splitlines() if ln.strip()][-4:]
+                print(f"  --    no debug target on :{port} after a minute (chromium {'exited ' + str(proc.poll()) if proc.poll() is not None else 'still running'})"
+                      + "".join(f"\n         {ln[:160]}" for ln in tail))
                 return None
 
             def ev(expr):
@@ -545,6 +551,7 @@ def main() -> None:
         if dom is not None:
             break
         print(f"  --    render attempt {attempt + 1} of 3 produced no DOM; retrying")
+        time.sleep(3)                     # let the runner's orphaned Chromium processes go before the next launch
     if dom is None:
         print("app smoke")
         check(False, "the page could be rendered at all")

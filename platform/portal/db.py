@@ -112,6 +112,9 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table reports add column project_id integer"); con.commit()
     if "scope" not in {r[1] for r in con.execute("pragma table_info(api_keys)")}:      # read-only keys: a key made before the column is a write key
         con.execute("alter table api_keys add column scope text default 'write'"); con.commit()
+    if "totp_secret" not in {r[1] for r in con.execute("pragma table_info(users)")}:    # the second factor: its secret, whether it is on, the last counter accepted
+        con.execute("alter table users add column totp_secret text"); con.execute("alter table users add column totp_enabled integer default 0")
+        con.execute("alter table users add column totp_last integer"); con.commit()
     plain = [r[0] for r in con.execute("select token from sessions") if not re.fullmatch(r"[0-9a-f]{64}", r[0] or "")]
     if plain:                                                            # sessions written before the store kept hashes: keep them, hashed
         con.executemany("update sessions set token=? where token=?", [(session_key(t), t) for t in plain]); con.commit()
@@ -154,15 +157,29 @@ def session_key(token: str) -> str:
     return hashlib.sha256((token or "").encode("utf-8")).hexdigest()
 
 
-def authenticate(con, email: str, password: str) -> dict | None:
+def check_password(con, email: str, password: str) -> dict | None:
+    """The user row when the password is theirs, else None — no session yet (the second factor may still be owed)."""
     u = con.execute("select * from users where email=?", (email.lower().strip(),)).fetchone()
     if not u or not u["pw_hash"] or not hmac.compare_digest(u["pw_hash"], _hash(password, u["salt"])):
         return None
+    return dict(u)
+
+
+def open_session(con, user_id: int) -> str:
+    """A signed-in session: the cookie's value, stored as its hash."""
     token = secrets.token_urlsafe(32)
-    con.execute("insert into sessions (token, user_id, created, expires) values (?,?,?,?)", (session_key(token), u["id"], time.time(), time.time() + 14 * 86400))
-    con.execute("update users set last_login=? where id=?", (time.time(), u["id"]))
+    con.execute("insert into sessions (token, user_id, created, expires) values (?,?,?,?)", (session_key(token), user_id, time.time(), time.time() + 14 * 86400))
+    con.execute("update users set last_login=? where id=?", (time.time(), user_id))
     con.commit()
-    return {"token": token, "user": dict(u)}
+    return token
+
+
+def authenticate(con, email: str, password: str) -> dict | None:
+    """Password alone: the session and the user, or None (the portal's sign-in checks the second factor between the two)."""
+    u = check_password(con, email, password)
+    if not u:
+        return None
+    return {"token": open_session(con, u["id"]), "user": u}
 
 
 def user_for_token(con, token: str | None) -> dict | None:
@@ -171,7 +188,7 @@ def user_for_token(con, token: str | None) -> dict | None:
     row = con.execute("select u.*, s.expires from sessions s join users u on u.id = s.user_id where s.token=?", (session_key(token),)).fetchone()
     if not row or row["expires"] < time.time():
         return None
-    d = dict(row); d.pop("pw_hash", None); d.pop("salt", None)
+    d = dict(row); d.pop("pw_hash", None); d.pop("salt", None); d.pop("totp_secret", None)   # the second factor's secret never leaves the store
     return d
 
 

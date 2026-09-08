@@ -21,6 +21,7 @@
     <form id="loginForm">
       <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
       <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+      <div id="codeRow" hidden><label for="code">Authenticator code</label><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code"></div>
       <div id="loginErr" class="bad small" style="margin-top:8px"></div>
       <div style="margin-top:16px"><button class="pri" type="submit" style="width:100%">Sign in</button></div>
     </form>

@@ -974,6 +974,46 @@ def main() -> None:
     check(_rn["since"]["left"] == [{"county": "Bell", "apn": "GONE-1"}] and _rn["since"]["entered"] == [] and not any(r_.get("new") for r_ in _rn["tier1"]) and _rn["new_alerts"] == 1
           and any(a_["kind"] == "left_tier1" and "GONE-1" in a_["text"] for a_ in c.get("/api/alerts").json()["alerts"]),
           "a run says which parcel left Tier 1 since the last run, with its alert")
+    # the second factor: a TOTP code after the password, turned on by the person, asked for without it, a code used once, off with the password, reset by an admin
+    import totp as TP
+    _v = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"   # RFC 6238's SHA-1 test secret, "12345678901234567890"
+    check(TP.code(_v, 59) == "287082" and TP.code(_v, 1111111109) == "081804" and TP.code(_v, 1234567890) == "005924" and TP.verify(_v, "287082", t=59) == 1
+          and TP.verify(_v, "287082", t=59, last=1) is None and TP.verify(_v, "287082", t=59 + 30) == 1 and TP.verify(_v, "287082", t=59 + 120) is None
+          and TP.verify(_v, "28 70 82", t=59) == 1 and TP.verify(_v, "000000", t=59) is None and TP.verify("", "287082", t=59) is None
+          and TP.uri(_v, "a@b.co").startswith("otpauth://totp/Acre:a@b.co?secret=" + _v) and len(TP.new_secret()) == 32,
+          "the TOTP arithmetic matches RFC 6238's vectors, allows one step of drift, and refuses a reused counter, a wrong code and no secret")
+    _t2 = c.post("/api/team", json={"email": "tfa@example.com", "role": "analyst"}).json()
+    ct = TestClient(A.app); ct.post("/api/login", json={"email": "tfa@example.com", "password": _t2["temporary_password"]})
+    check(ct.get("/api/workspace").status_code == 200 and ct.get("/api/projects").status_code == 403 and ct.patch("/api/workspace", json={"name": "x"}).status_code == 403,
+          "on a temporary password the Settings page's workspace read answers (the password card needs it) while every other read and every write waits")
+    ct.post("/api/password", json={"password": "tfa-pw-1234"})
+    _st = ct.post("/api/2fa/setup", json={}).json()
+    _wrong = ct.post("/api/2fa/enable", json={"code": "000000"}); _en = ct.post("/api/2fa/enable", json={"code": TP.code(_st["secret"])})
+    _me = ct.get("/api/me").json()["user"]
+    check(len(_st["secret"]) == 32 and _st["uri"].startswith("otpauth://totp/Acre:tfa@example.com?secret=") and _wrong.status_code == 400 and _en.status_code == 200 and _en.json()["enabled"]
+          and _me["totp_enabled"] == 1 and "totp_secret" not in _me and ct.post("/api/2fa/enable", json={"code": "000000"}).json()["enabled"],
+          "setup hands back a key and its otpauth link; a wrong code does not turn the factor on, the right one does, and the secret never reaches the client")
+    ct2 = TestClient(A.app)
+    _l1 = ct2.post("/api/login", json={"email": "tfa@example.com", "password": "tfa-pw-1234"})
+    _l2 = ct2.post("/api/login", json={"email": "tfa@example.com", "password": "tfa-pw-1234", "code": "000000"})
+    _c1 = TP.code(_st["secret"], time.time() + TP.STEP)    # the next step's code: the enable step used up this one's counter
+    _l3 = ct2.post("/api/login", json={"email": "tfa@example.com", "password": "tfa-pw-1234", "code": _c1})
+    _l4 = TestClient(A.app).post("/api/login", json={"email": "tfa@example.com", "password": "tfa-pw-1234", "code": _c1})
+    check(_l1.status_code == 401 and _l1.json()["detail"].startswith("second factor") and _l2.status_code == 401 and "not right" in _l2.json()["detail"] and _l3.status_code == 200
+          and "totp_secret" not in _l3.json()["user"] and ct2.get("/api/me").status_code == 200 and _l4.status_code == 401,
+          "with the factor on, the password alone is asked for the code, a wrong code is refused, the right code signs in, and the same code is refused a second time")
+    _tid = next(u_["id"] for u_ in c.get("/api/team").json()["users"] if u_["email"] == "tfa@example.com")
+    _on = next(u_["totp_enabled"] for u_ in c.get("/api/team").json()["users"] if u_["id"] == _tid)
+    _rs = c.patch(f"/api/team/{_tid}", json={"reset_2fa": True})
+    _off = next(u_["totp_enabled"] for u_ in c.get("/api/team").json()["users"] if u_["id"] == _tid)
+    ct3 = TestClient(A.app); _l5 = ct3.post("/api/login", json={"email": "tfa@example.com", "password": "tfa-pw-1234"})
+    check(_on == 1 and _rs.status_code == 200 and _off == 0 and _l5.status_code == 200 and any("second factor reset" in a_["text"] for a_ in c.get("/api/team").json()["activity"]),
+          "the Team page shows who has the factor on, an admin's reset takes it off with a log line, and the password alone signs the person in again")
+    _st2 = ct3.post("/api/2fa/setup", json={}).json(); ct3.post("/api/2fa/enable", json={"code": TP.code(_st2["secret"])})
+    _d1 = ct3.post("/api/2fa/disable", json={"password": "wrong-pw-1234"}); _d2 = ct3.post("/api/2fa/disable", json={"password": "tfa-pw-1234"})
+    _l6 = TestClient(A.app).post("/api/login", json={"email": "tfa@example.com", "password": "tfa-pw-1234"})
+    check(_d1.status_code == 401 and _d2.status_code == 200 and not _d2.json()["enabled"] and _l6.status_code == 200 and c3.post("/api/2fa/setup", json={}, headers={"Authorization": "Bearer " + key}).status_code == 403,
+          "turning the factor off takes the password, the next sign-in needs none, and a bearer key has no second factor")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]
@@ -986,7 +1026,7 @@ def main() -> None:
           and "contacts.csv" not in _xn and "Left out" in _xz.read("README.md").decode("utf-8"),
           f"an admin's workspace export is a zip of {len(_xn)} files with a README that says what was left out, and no contacts file")
     check(any(s_["apn"] == "DEMO-1" for s_ in _xs) and "email" in _xcols("users.csv") and "pw_hash" not in _xcols("users.csv") and "salt" not in _xcols("users.csv")
-          and "secret" not in _xcols("webhooks.csv") and "letter" not in _xcols("offers.csv") and "path" not in _xcols("documents.csv") and "path" not in _xcols("reports.csv")
+          and "totp_secret" not in _xcols("users.csv") and "secret" not in _xcols("webhooks.csv") and "letter" not in _xcols("offers.csv") and "path" not in _xcols("documents.csv") and "path" not in _xcols("reports.csv")
           and "key_hash" not in _xcols("api_keys.csv") and "prefix" in _xcols("api_keys.csv") and len(_xcols("comms.csv")) > 5,
           "the export carries the sites, the team and the keys by name, and no hash, salt, secret, letter or server path column — an empty table still writes its header")
     _xhash = [r_["pw_hash"] for r_ in A.q("select pw_hash from users") if r_["pw_hash"]]

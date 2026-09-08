@@ -807,7 +807,7 @@ def main() -> None:
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
     check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 9 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
           and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
-          and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401 and "X-Acre-Signature" in _dp["api"]["webhooks"] and cv2.get("/api/webhooks").status_code == 403,
+          and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401 and "X-Acre-Signature" in _dp["api"]["webhooks"] and cv2.get("/api/webhooks").status_code == 403 and _dp["api"]["docs"] == "platform/docs/api.md" and os.path.exists(os.path.join(ROOT, _dp["api"]["docs"])),
           f"the Data page names the nine bearer-key routes, the rate and the webhooks apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list and is refused the endpoints; signed out nobody reads it")
     # the knowledge network (item 20)
     kn = c.get("/api/knowledge").json()

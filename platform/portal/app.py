@@ -2972,6 +2972,7 @@ def data(request: Request):
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/digest?days= and /api/digest.md"]}
+    st["api"]["docs"] = "platform/docs/api.md"
     st["sources"] = "platform/docs/data-rights.md"
     return st
 

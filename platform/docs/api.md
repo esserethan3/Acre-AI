@@ -1,0 +1,149 @@
+# The Acre API — reference
+
+The portal's bearer-key API answers what the portal answers, for a
+customer's own GIS, model or integration. FastAPI's generated docs are
+switched off on purpose (`docs_url=None`); this page is the reference, and
+the portal suite (`platform/portal/test_portal.py`) drives every route below
+under a key on every push.
+
+## Authentication and limits
+
+- An admin creates a key under **Settings → API keys** (`POST /api/keys`);
+  it is shown once and stored as a SHA-256 hash. Send it as
+  `Authorization: Bearer acre_…`. A key acts as an analyst of its workspace:
+  it reads and writes the pipeline, never manages people, keys or webhooks.
+- **300 requests in five minutes per key** (a sliding window). Past that the
+  answer is `429` with `Retry-After` in seconds and the limit in words.
+- Bodies are JSON (`Content-Type: application/json`); anything else is read
+  as empty. Errors are `{"detail": "…"}` with the reason in a sentence:
+  `400` for a bad request, `401` for a bad key, `403` for something a key
+  may not do, `404` for a parcel, project or site the workspace does not
+  hold, `429` past the window.
+- Nothing the API returns is licensed roll data or about an owner: counties,
+  accounts, coordinates, scores, stages, prices and the engine's reads.
+
+Base path: `/api/v1`. Every route is also served under `/api/…` to the
+signed-in session (the cookie), which is what the portal's own pages call.
+
+## POST /api/v1/search — the funnel for a sentence
+
+```json
+{"text": "Data center site 200 to 600 acres in Central Texas, 345 kV within 3 miles, under 5% floodplain, no floodway, an interstate within 15 miles, 150 MW, strong groundwater",
+ "overrides": {"load_mw": 300, "acres_max": 900}}
+```
+
+`overrides` is optional (the Scenario Engine's knobs: `load_mw`,
+`water_afy`, `acres_min`, `acres_max`, `line_max_mi`, `substation_max_mi`,
+`interstate_max_mi`, `exit_max_mi`, `rail_max_mi`, `fiber_max_mi`,
+`flood_max_pct`, `slope_max_pct`, `min_readiness`; each range-checked).
+
+Answer:
+
+| field | meaning |
+|---|---|
+| `analysed`, `matched`, `qualified` | parcels analysed statewide, meeting the hard requirements, qualified (readiness ≥ 55 and no NO-GO) |
+| `tier1` | the ranked shortlist (up to 25): `rank`, `county`, `apn`, `lon`, `lat`, `acres`, `readiness`, `verdict`, `components` (`power`, `water`, `development`, `transportation`, `commercial`, `land` — each `{score, coverage}`), `coverage`, `highlights`, `reasons`, `penalties`, `bldg_count`, `bldg_footprint_m2`, `top_pct` |
+| `qualified_rows` | the qualified parcels beyond Tier 1, same shape, up to the search limit |
+| `profile` | the sentence as read — `use`, `counties`, `acres_min/max`, `flood_max_pct`, `exclude_floodway`, `line_max_mi` … and `understood`, `not_read` (what the parser said back) |
+| `target` | `{use, label, load_mw, water_afy, acres: [lo, hi]}` |
+| `read`, `note`, `where`, `truncated`, `seconds` | the chips, the caveats, the screen as SQL, whether the read was capped, the time |
+
+`POST /api/v1/search` with the same body under `/api/search/scenarios` and
+`variants: [{label?, overrides}]` (up to six) runs the base and the
+variants and answers with each variant's counts, its entrants and leavers
+against the base, and the scores that moved.
+
+## GET /api/v1/site/{county}/{apn} — one parcel, every read
+
+Query: `use` (`data_center`, `industrial`, `residential`, `land`; the
+workspace's default otherwise), `load_mw`, `water_afy`. The county is the
+name as the roll writes it (`Bastrop`, `Bell`); the account as the district
+writes it (`R71307`, `2G0047-0000-00900-0-00`).
+
+Answer, top level:
+
+| field | meaning |
+|---|---|
+| `county`, `apn`, `lon`, `lat`, `acres`, `target`, `generated` | the parcel and the target it was scored against |
+| `readiness`, `verdict`, `components`, `coverage`, `weights`, `reasons`, `penalties`, `success_probability` | the engine's answer (`success_probability` says "not yet calibrated" under 200 recorded outcomes) |
+| `facts`, `estimates`, `confirm` | every input by tier: a verified fact with its source, an Acre estimate against the target, a confirmation still needed and who answers it |
+| `analysis`, `overview`, `sections`, `lines`, `card`, `fits`, `next_actions`, `engine_note` | the page's prose, the overview grid, the six sections, the intake rows, the industrial card, the buyer fits |
+| `price`, `values`, `value_facts`, `budget`, `residual`, `feasibility`, `incentives`, `incentive_facts`, `power_economics`, `power_facts` | the price card and ledger, the development budget, the residual land value, the underwriting, the incentives, the power economics |
+| `geometry`, `geometry_facts`, `pads`, `pads_facts`, `encumbrances`, `encumbrance_facts`, `changes`, `change_facts` | the parcel measured on its own outline (net developable acres), the buildable pads, the encumbrance layer, the year-to-year change — each with the layers that did not answer named |
+| `timeline`, `gates`, `verifications`, `research`, `research_facts`, `dataroom`, `diligence`, `knowledge`, `knowledge_facts`, `acquisition`, `acquisition_facts` | the entitlement timeline, the county's cited gates, the verification requests on file, the research plan, the data room's findings by label, what the network knows, the offer rounds (prices, dates, counts — never a contact) |
+| `pipeline`, `development_score` | where the parcel sits in the workspace's pipelines; the industrial development score with its band |
+
+The per-read JSON routes under `/api/site/{county}/{apn}/…` —
+`geometry.json`, `pads.json`, `concept.json`, `underwrite.json`,
+`scenarios.json`, `timeline.json`, `encumbrances.json`, `changes.json`,
+`values.json`, `incentives.json`, `power.json`, `knowledge.json`,
+`outline.json`, `aerial.json` — answer under the session and carry the same
+objects one at a time, with their own query parameters (the program and its
+size for a concept, the years for a change comparison, the loads and waters
+for a scenario grid).
+
+## POST /api/v1/readiness — the engine on a record you hold
+
+```json
+{"record": {"parcel.county": "Bell", "parcel.gross_acres": 380, "grid.hv_line_kv": 345, "grid.hv_line_dist_mi": 0.8, "...": "any of the 248 engine fields"},
+ "use": "data_center", "load_mw": 150, "water_afy": 1500, "acres_min": 200, "acres_max": 600}
+```
+
+The record's keys are the engine's field names (`platform/docs/site-fields.md`);
+a field left out is read as unmeasured, which widens the answer rather than
+scoring as a guess. The answer is the engine's own object: `target`,
+`readiness`, `verdict`, `reasons`, `coverage`, `components`, `detail` (each
+component's inputs), `facts`, `estimates`, `confirm`, `penalties`,
+`success_probability`, `weights`, `note`.
+
+## Projects and the pipeline
+
+| route | body | answer |
+|---|---|---|
+| `GET /api/v1/projects` | — | `projects`: `id`, `name`, `description`, `criteria_text`, `use`, `profile`, `target`, `counts` (sites by stage), `sites` (total), `members`, `created`, `updated`, `archived` |
+| `POST /api/v1/projects/{id}/import` | `{"text": "County,Account,Note\nBell,R12345,broker A\n…"}` or `{"content_b64": "…"}` (CSV; a header naming a county and an account column, else county, account, note; up to 500 lines and 2 MB) | `rows`, `added`, `already`, `not_found`, `missing`, `ids` (the new site ids), `results` — one per line: `line`, `county`, `apn`, `status` (`added` / `already` / `not_found` / `missing`), `site_id`, `readiness`, `verdict`, `acres` or `why` |
+| `POST /api/v1/projects/{id}/report` | `{}` | the pipeline memo: `url` (`/r/{token}`, a page anyone can open; `.pdf` and `.md` beside it), `token`, `title`, `sites`, `live`, `likely_go`, `seconds` |
+| `POST /api/v1/projects/{id}/rescore` | `{}` | the monitor's pass for this project now: `sites` read, `alerts` raised, `moved` (`id`, `county`, `apn`, `from`, `to`, `verdict`, `was`), `seconds` |
+| `POST /api/v1/projects/{id}/move` | `{"ids": [7, 9], "stage": "contacted", "reason": "letters out 9/8"}` — `stage` is one of `identified`, `viewed`, `contacted`, `interested`, `loi`, `diligence`, `rejected`, `closed`; a reason is required for `rejected` and `closed`; up to 200 ids, all in this project | `moved`, `skipped` (already at the stage), `ids`, `stage` |
+| `POST /api/v1/reports/compare` | `{"sites": [{"county": "Bastrop", "apn": "R71307"}, {"county": "Williamson", "apn": "R641664"}]}` (two to eight; an account the index does not hold is dropped) | the comparison memo: `url`, `token`, `title`, `sites`, `likely_go`, `stages`, `seconds` |
+
+A stage move writes a `stage` event on each site with the reason, and one
+activity line; a rejection's reason is what the outcome model learns from.
+
+## Reading the rest under the session
+
+`GET /api/data` lists every read the portal offers beyond these routes —
+the per-site JSON reads above, the requests, market, acquisition and
+research reads, `GET /api/incentives/compare?sites=County:APN,…`, the
+knowledge network and its export, `GET /api/tasks?scope=&mine=`,
+`GET /api/digest?days=` and `GET /api/digest.md` — each answering to the
+signed-in session.
+
+## Being told, instead of asking
+
+Webhooks post every alert — a parcel entering or leaving a saved search's
+Tier 1, a live site whose score moved, a deadline, a document finding, and
+the day's digest — to a customer's own HTTPS endpoint as JSON signed with
+the endpoint's secret. Endpoints are registered by an admin under Settings;
+the events, the request, the signature and its verification are in
+`platform/docs/webhooks.md`.
+
+## Exports
+
+`POST /api/export` (`{"format": "csv" | "geojson" | "kml" | "xlsx", "project_id": 3}`
+or `{"text": "…", "all": true}` or `{"rows": [...]}`) answers with the file as
+an attachment; a cell that would start a spreadsheet formula is quoted.
+
+## An example, end to end
+
+```bash
+KEY=acre_…                                   # from Settings → API keys
+H='Authorization: Bearer '$KEY
+# 1. screen the state
+curl -s -H "$H" -H 'content-type: application/json' -d '{"text": "Industrial site 50 to 300 acres within 10 miles of an interstate exit in the DFW region"}' https://app.acreai.com/api/v1/search | jq '.analysed, .qualified, (.tier1[0] | {county, apn, readiness, verdict})'
+# 2. read the leader
+curl -s -H "$H" 'https://app.acreai.com/api/v1/site/Denton/R123456?use=industrial' | jq '{readiness, verdict, reasons, confirm}'
+# 3. put a broker's list into a pipeline, write the memo, and hear about changes
+curl -s -H "$H" -H 'content-type: application/json' -d '{"text": "County,Account\nDenton,R123456\nDenton,R123457\n"}' https://app.acreai.com/api/v1/projects/3/import | jq '{added, not_found}'
+curl -s -H "$H" -H 'content-type: application/json' -d '{}' https://app.acreai.com/api/v1/projects/3/report | jq .url
+```

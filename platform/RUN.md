@@ -239,6 +239,7 @@ readiness engine. One process serves the single-page front end, the JSON API
 it calls, the report share links and the bearer-key API (search, a site's payload,
 readiness on a record the caller holds, the projects, a list into a pipeline, the
 pipeline and comparison memos, the re-score and a bulk stage move — 300 requests in five minutes per key).
+The routes, their bodies and their answers are in `platform/docs/api.md`.
 Alerts can be pushed as well as read: an admin registers webhook endpoints under
 Settings and every alert is posted there as signed JSON (`platform/docs/webhooks.md`):
 

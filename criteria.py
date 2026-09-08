@@ -158,7 +158,8 @@ def parse(text: str) -> dict:
     if m:
         p["slope_max_pct"] = _n(m.group(1)); p["understood"].append(f"grade under {p['slope_max_pct']:g}%")
     # roads and rail
-    for key, pat, label in (("interstate_max_mi", r"interstate|freeway|ih-?\d*", "interstate"), ("exit_max_mi", r"(?:freeway |interstate )?exit|interchange", "freeway exit"),
+    # "an interstate exit" is the exit rule alone, not the interstate rule as well
+    for key, pat, label in (("interstate_max_mi", r"(?:interstate|freeway|ih-?\d*)(?!\s+(?:exit|interchange))", "interstate"), ("exit_max_mi", r"(?:freeway |interstate )?(?:exit|interchange)", "freeway exit"),
                             ("highway_max_mi", r"(?:state |us |u\.s\. )?highway", "highway"), ("rail_max_mi", r"rail(?:road| line| spur)?", "rail"),
                             ("airport_max_mi", r"airport", "airport"), ("fiber_max_mi", r"fiber", "fiber")):
         m = (re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |an |the )?(?:" + pat + r")", t)

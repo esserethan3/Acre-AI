@@ -4226,6 +4226,17 @@ check("ownership.tenure_min_years" in _cr.where_sql(_pq) and "reaches 7.5 years"
 _pie = _cr.parse("Industrial site within 10 miles of an interstate exit"); _pfi = _cr.parse("within 5 miles of a freeway interchange")
 check(_pie["exit_max_mi"] == 10 and _pie["interstate_max_mi"] is None and sum("within 10 mi" in u for u in _pie["understood"]) == 1 and _pfi["exit_max_mi"] == 5 and _pfi["interstate_max_mi"] is None,
       "\"within 10 miles of an interstate exit\" is one screen on the exit, not two; \"a freeway interchange\" is an exit")
+_pw1 = _cr.parse("500 to 800 acres, at least 1,000 acre-feet of water"); _pw2 = _cr.parse("300 acres outside the 100-year floodplain"); _pw3 = _cr.parse("slope under 5%"); _pw4 = _cr.parse("not a homestead"); _pw5 = _cr.parse("homes on 50 acres")
+check(_pw1["water_afy"] == 1000 and _pw1["acres_min"] == 500 and _pw1["acres_max"] == 800 and _pw2["flood_max_pct"] == 1.0 and _cr.parse("not in a floodplain")["flood_max_pct"] == 1.0 and _pw3["slope_max_pct"] == 5.0
+      and _pw4["use"] == "industrial" and any(u.startswith("use not stated") for u in _pw4["understood"]) and _pw4["homestead"] is False and _pw5["use"] == "residential",
+      "\"1,000 acre-feet\" is water and not an acreage; \"outside the 100-year floodplain\" and \"not in a floodplain\" are the 1% cap; \"slope under 5%\" reads either way round; \"homestead\" is the roll's term and \"homes\" a use")
+_px = _cr.parse("200 acres, no wetlands, no critical habitat, outside the Edwards recharge zone, no protected land, no pipelines, fiber available, on a state highway, with a rail spur"); _pxs = _cr.where_sql(_px)
+check(all(_px[k] for k in ("exclude_wetlands", "exclude_critical_habitat", "exclude_edwards", "exclude_protected", "exclude_pipelines")) and _px["fiber_max_mi"] == 0.5 and _px["highway_max_mi"] == 0.25 and _px["rail_max_mi"] == 0.5
+      and all(c in _pxs for c in ('coalesce("parcel.wetland_acres", 0) = 0', '"parcel.critical_habitat" is null', '"parcel.edwards_zone" is null', 'coalesce("parcel.protected_area_m", 1e9) > 0', 'coalesce("parcel.pipeline_m", 1e9) > 400'))
+      and sum("unstamped parcels pass" in u for u in _px["understood"]) >= 3,
+      "the mapped-layer exclusions (wetlands, critical habitat, the Edwards zones, protected land, pipelines) and the availability phrasings (fiber, highway frontage, a rail spur) are read, written into the screen, and say that an unstamped parcel passes")
+_ppl = _cr.parse("gas pipeline within 1 mile, no pipelines")
+check(_ppl["pipeline_max_mi"] == 1 and not _ppl["exclude_pipelines"] and '"parcel.pipeline_m" <= 1609.344' in _cr.where_sql(_ppl) and _cr.parse("200 acres")["pipeline_max_mi"] is None, "a pipeline distance is a numeric screen on the RRC layer, and it wins over the exclusion when both are said")
 _pfw = _cr.parse("300 acres, 345 kV within 5 miles, no floodway"); _pfd = _cr.parse("300 acres, 345 kV within 5 miles"); _pfn = _cr.parse("300 acres, under 5% floodway, under 10% floodplain")
 check(_pfw["floodway_max_pct"] == 1.0 and _pfw["flood_max_pct"] is None and any("no regulatory floodway" in u for u in _pfw["understood"]) and 'coalesce("parcel.floodway_fraction", 0) <= 0.01' in _cr.where_sql(_pfw)
       and _pfd["floodway_max_pct"] is None and 'coalesce("parcel.floodway_fraction", 0) < 0.25' in _cr.where_sql(_pfd) and "floodway" not in " ".join(_pfd["understood"])

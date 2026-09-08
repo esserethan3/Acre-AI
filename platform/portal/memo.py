@@ -364,6 +364,16 @@ def _timeline_html(site: dict) -> str:
     return out
 
 
+def _dataroom_html(site: dict) -> str:
+    """The documents in the room and what the reader found — labels and counts, never an excerpt."""
+    room = site.get("dataroom") or {}
+    ls = room.get("lines") or []
+    if not ls:
+        return ""
+    return ("<h3>Data room</h3><p>" + f"{room.get('n', len(ls))} document{'s' if room.get('n', len(ls)) != 1 else ''} on file; {_esc(room.get('summary') or '')}.</p><ul>"
+            + "".join(f"<li>{_esc(x)}</li>" for x in ls) + "</ul>")
+
+
 def _money_range(lo, hi) -> str:
     m = lambda v: (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}k" if v >= 1e3 else f"${v:,.0f}")
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
@@ -452,7 +462,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                  + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else ""))
     parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site))
     parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
-    parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
+    parts.append("<h2>16 · Outstanding diligence</h2>" + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
     parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")
     sp = site.get("success_probability") or {}
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"

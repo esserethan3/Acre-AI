@@ -4792,4 +4792,41 @@ check(_tl.text(_t1)[0] == _t1["verdict"] and all("months" in x for x in _tl.text
 _sched = _tl.schedule([_tl._step("a", "A", "x", 1, 2, 3, ""), _tl._step("b", "B", "x", 1, 2, 3, "", deps=("a",)), _tl._step("c", "C", "x", 5, 5, 5, "")], 1)
 check(_sched["total_months"] == 5.0 and _sched["critical_path"] == ["c"] and _sched["steps"]["b"]["start"] == 2.0, "the scheduler: earliest start on the dependency graph, the longest chain is the path")
 
+print("diligence reader")
+import diligence as _dg, zipfile as _zf, tempfile as _tf
+_title = """COMMITMENT FOR TITLE INSURANCE — SCHEDULE B. 10. Pipeline easement granted to Magellan Crude Oil Pipeline Company, L.P., recorded in Volume 512, Page 33.
+11. Easement to Oncor Electric Delivery Company for an electric transmission line, 150 feet wide. 12. Reservation of all oil, gas and other minerals as set out in deed dated 1962, together with a waiver of surface rights.
+13. Utility easement to the telephone company. 14. Restrictive covenants recorded in Volume 900, Page 1. 15. Federal tax lien filed against the seller."""
+_f = _dg.findings("title", _title)
+_keys = {f["key"]: f for f in _f}
+check({"pipeline_easement", "transmission_easement", "minerals", "surface_waiver", "easement", "restrictions", "lien"} <= set(_keys) and _keys["lien"]["severity"] == "blocking" and _keys["minerals"]["severity"] == "material" and _keys["surface_waiver"]["severity"] == "good" and _f[0]["severity"] == "blocking",
+      f"a Schedule B reads its pipeline and transmission easements, the mineral reservation and its surface waiver, the covenants and the lien, blocking first ({[(f['key'], f['severity']) for f in _f]})")
+check(all(len(f["excerpt"]) <= 160 for f in _f) and "Magellan" in _keys["pipeline_easement"]["excerpt"], "each finding carries a short excerpt")
+_ph = _dg.findings("phase1", "The assessment revealed no evidence of RECs in connection with the property. A historical REC (HREC) relates to a former underground storage tank removed in 1998.")
+check({f["key"] for f in _ph} >= {"clean", "hrec", "ust"} and next(f for f in _ph if f["key"] == "clean")["severity"] == "good", f"a Phase I reads its RECs, HRECs and tanks ({[f['key'] for f in _ph]})")
+_ge = _dg.findings("geotech", "The site is underlain by highly plastic clays with a potential vertical rise (PVR) of 4.5 inches; groundwater was encountered at 12 feet; drilled piers are recommended.")
+check([f["key"] for f in _ge][:1] == ["expansive"] and {"groundwater", "piers"} <= {f["key"] for f in _ge}, "a geotechnical report reads its expansive clay, the water table and the piers")
+_ut = _dg.findings("utility", "Oncor can serve 150 MW at the Navo substation with a new bay; energization is expected in 2028. A system impact study and a deposit are required.")
+check({f["key"] for f in _ut} == {"capacity", "in_service", "study"} and not any(f["severity"] == "blocking" for f in _ut) and _dg.findings("utility", "Capacity is not available at this location.")[0]["severity"] == "blocking", "a utility letter reads its megawatts, its date, its study — and a refusal as blocking")
+check(_dg.findings("zoning", "The tract is zoned AG; a rezoning is required for the proposed use.")[0]["key"] == "rezoning" and _dg.findings("water", "The district has adopted a moratorium on new permits.")[0]["severity"] == "blocking", "zoning and district letters read their refusals")
+check(_dg.findings("title", "") == [] and _dg.findings("other", "a lis pendens was filed")[0]["key"] == "lis_pendens", "no text, no findings; the generic rules fire on any kind")
+check(_dg.summary(_f)["blocking"] == 1 and "1 blocking" in _dg.summary(_f)["line"] and "in the buyer's favour" in _dg.summary(_f)["line"] and _dg.summary([])["line"] == "nothing the reader flags", "the summary counts by severity")
+_ov = _dg.overlay([{"kind": "title", "findings": _f, "text_chars": len(_title)}, {"kind": "phase1", "findings": _ph, "text_chars": 200}, {"kind": "survey", "findings": [], "text_chars": 0, "name": "scan.pdf"}])
+check(_ov["diligence.docs"] == 3 and _ov["diligence.kinds"] == ["phase1", "survey", "title"] and any("lien" in x for x in _ov["diligence.blocking"]) and _ov["diligence.unread"] == ["scan.pdf"], f"the overlay lists the room's findings by severity and names the unread scan ({_ov['diligence.blocking']})")
+_dd = _tf.mkdtemp()
+with open(os.path.join(_dd, "a.txt"), "w", encoding="utf-8") as _fh: _fh.write("pipeline easement to Kinder Morgan")
+with _zf.ZipFile(os.path.join(_dd, "b.docx"), "w") as _z: _z.writestr("word/document.xml", "<w:document><w:p><w:r><w:t>Reservation of all oil, gas and minerals</w:t></w:r></w:p></w:document>")
+check(_dg.extract_text(os.path.join(_dd, "a.txt"), "a.txt") == ("pipeline easement to Kinder Morgan", "text") and "oil, gas and minerals" in _dg.extract_text(os.path.join(_dd, "b.docx"), "b.docx")[0] and _dg.extract_text(os.path.join(_dd, "b.docx"), "b.docx")[1] == "docx", "text comes out of a text file and a .docx")
+try:
+    import pypdf as _pp
+    _w = _pp.PdfWriter(); _w.add_blank_page(width=200, height=200)
+    with open(os.path.join(_dd, "blank.pdf"), "wb") as _fh: _w.write(_fh)
+    _pt = _dg.extract_text(os.path.join(_dd, "blank.pdf"), "blank.pdf")
+    check(_pt[0].strip() == "" and _pt[1] == "none", "a PDF with no text layer reads as nothing and says so")
+except ImportError:
+    print("  (pypdf not installed here — the PDF path is untested on this box)")
+check(_dg.guess_kind("Commitment for Title Insurance.pdf", "") == "title" and _dg.guess_kind("x.pdf", "geotechnical borings boring log") == "geotech" and _dg.guess_kind("x.pdf", "") == "other", "the kind is guessed from the name or the text")
+_ln = _dg.lines([{"kind": "title", "findings": _f, "text_chars": 500, "uploaded_on": "2026-09-08"}])
+check(_ln[0].startswith("Title commitment (2026-09-08): 1 blocking") and "Magellan" not in _ln[0] and "a pipeline easement" in _ln[0], "the memo's lines carry labels and counts, never an excerpt")
+
 print("all ETL transform tests passed")

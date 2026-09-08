@@ -226,6 +226,7 @@ honest too:
 | [platform/docs/underwriting.md](platform/docs/underwriting.md) | Full Deal Underwriting — a land play or a build-and-hold as monthly cash flows with IRR, equity multiple, NPV and a sensitivity table in three cases, saved to the site and carried in the memo |
 | [platform/docs/scenarios.md](platform/docs/scenarios.md) | the Scenario Engine — change the load, the water, the acres or the miles on a search or a site and see the funnel, the scores, the budget and the residual move against the base |
 | [platform/docs/timeline.md](platform/docs/timeline.md) | the Entitlement and Permitting Timeline Engine — every step a site's program goes through with its authority, what it waits on and best / expected / difficult months, scheduled on the dependency graph with the critical path |
+| [platform/docs/data-room.md](platform/docs/data-room.md) | the Diligence Data Room — the title commitment, the survey, the Phase I, the geotechnical and the letters uploaded to a site and read for their easements, reservations, liens, conditions and refusals; findings move the score, alert the team and reach the memo |
 | [docs/regrid-call-playbook.md](docs/regrid-call-playbook.md) | Buying or licensing Regrid data — terms to get in writing |
 | [docs/inherited-research.md](docs/inherited-research.md) | Claims carried in from earlier AI chats: verified, known, or wrong |
 

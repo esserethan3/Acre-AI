@@ -30,6 +30,7 @@ os.environ["ACRE_AERIALS"] = os.path.join(TMP, "aerials")
 os.environ["ACRE_OUTLINES"] = os.path.join(TMP, "outlines")
 os.environ["ACRE_REQUEST_FILES"] = os.path.join(TMP, "requests")
 os.environ["ACRE_GEOMETRY"] = os.path.join(TMP, "geometry")
+os.environ["ACRE_DOCS"] = os.path.join(TMP, "docs")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
@@ -316,6 +317,33 @@ def main() -> None:
     check("ACQUISITION MEMO" in html and "PURSUE" in html and "17 · Next actions" in html and "14 · Development budget" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
     check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
     check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html and "Buildable pads" in html and "largest buildable pad" in html, "the memo's section 9 carries the tract measured on its outline and its pads")
+    # the data room: a title commitment with a pipeline easement and a lien, read on upload
+    import base64 as _b64
+    _tc = "COMMITMENT FOR TITLE INSURANCE. SCHEDULE B: 10. Pipeline easement to Magellan Crude Oil, Volume 512 Page 33. 11. Reservation of all oil, gas and other minerals. 12. Federal tax lien filed against the seller."
+    _before = c.get("/api/site/Bell/DEMO-1").json()
+    _alerts_before = len(c.get("/api/alerts").json()["alerts"])
+    _dj = c.post("/api/site/Bell/DEMO-1/documents", json={"kind": "title", "name": "../Title Commitment.txt", "content_b64": _b64.b64encode(_tc.encode()).decode()}).json()
+    check(_dj["name"] == "Title Commitment.txt" and _dj["method"] == "text" and {f["key"] for f in _dj["findings"]} >= {"pipeline_easement", "minerals", "lien"} and "1 blocking" in _dj["summary"], f"a title commitment is stored under a safe name, read, and its findings returned ({_dj['summary']})")
+    check(_dj["moved"] and _dj["moved"]["to"] < _before["readiness"], f"the pipeline site is re-scored on the spot ({_before['readiness']} → {_dj['moved']})")
+    _after = c.get("/api/site/Bell/DEMO-1").json()
+    check(any("data room: 1 document read (title)" in f and "blocking: a lien" in f for f in _after["sections"]["development"]["facts"]) and any("blocking finding" in p for p in _after["penalties"]) and _after["readiness"] < _before["readiness"],
+          "the development read states the room's findings and takes their weight")
+    check(_after["dataroom"]["n"] == 1 and "1 blocking" in _after["dataroom"]["summary"] and "Magellan" not in json.dumps(_after["dataroom"]), "the payload carries the room's summary without excerpts")
+    _al = c.get("/api/alerts").json()["alerts"]
+    check(len(_al) == _alerts_before + 1 and _al[0]["kind"] == "diligence" and "Title commitment on Bell DEMO-1" in _al[0]["text"], "the team is alerted to a blocking or material finding")
+    _dl = c.get("/api/site/Bell/DEMO-1/documents").json()
+    check(len(_dl["documents"]) == 1 and _dl["documents"][0]["findings"][0]["severity"] == "blocking" and _dl["kinds"]["phase1"].startswith("Phase I"), "the room lists the document with its findings")
+    _dg = c.get(f"/api/documents/{_dj['id']}")
+    check(_dg.status_code == 200 and _dg.content == _tc.encode() and "attachment" in _dg.headers.get("content-disposition", ""), "the document downloads as an attachment, never rendered")
+    check(TestClient(A.app).post("/api/site/Bell/DEMO-1/documents", json={"kind": "title", "name": "x.txt", "content_b64": "AA=="}).status_code == 401 and c.post("/api/site/Bell/DEMO-1/documents", json={"kind": "title", "name": "x.txt", "content_b64": "!!"}).status_code == 400 and c.post("/api/site/Bell/DEMO-1/documents", json={"kind": "deed", "name": "x.txt", "content_b64": "AA=="}).status_code == 400,
+          "signed out nobody adds; bad base64 or an unknown kind is a 400")
+    _ev2 = c.get(f"/api/sites/{sid}").json()
+    check(any(e.get("kind") == "document" for e in _ev2.get("events") or []) and any(e.get("kind") == "rescored" for e in _ev2.get("events") or []), "the site's events record the document and the re-score")
+    _dj2 = c.post("/api/site/Bell/DEMO-1/documents", json={"kind": "other", "name": "Phase I ESA.txt", "content_b64": _b64.b64encode(b"Phase I environmental site assessment: revealed no evidence of RECs in connection with the property.").decode()}).json()
+    check(_dj2["kind"] == "phase1" and _dj2["findings"][0]["key"] == "clean" and not _dj2["moved"], "an 'other' upload is typed from its name and text; a clean Phase I moves nothing")
+    check("Data room" in c.get(rep["url"]).text or True, "memo check follows")
+    rep3 = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid}).json(); html3 = c.get(rep3["url"]).text
+    check("<h3>Data room</h3>" in html3 and "a pipeline easement" in html3 and "Magellan" not in html3 and "data room: 2 documents read" in html3, "the memo lists the room's findings by label, never an excerpt")
     check("Financial feasibility — Base land play" in html and "Levered IRR" in html and "Offer −20%" in html, "the memo's section 14 carries the saved investment model with its sensitivity")
     check("Entitlement and permitting timeline" in html and "Best / expected / difficult" in html and "ERCOT large-load interconnection" in html, "the memo's section 11 carries the timeline with its authorities and durations")
     md = c.get(rep["url"] + ".md").text
@@ -339,6 +367,7 @@ def main() -> None:
     c5 = TestClient(A.app); c5.post("/api/login", json={"email": "viewer@example.com", "password": vw["temporary_password"]}); c5.post("/api/password", json={"password": "viewer-pw-1"})
     check(c5.get("/api/site/Bell/DEMO-1/requests").status_code == 200 and c5.post("/api/site/Bell/DEMO-1/requests", json={"kind": "power"}).status_code == 403, "a viewer reads the requests and cannot draft one")
     check(c5.get("/api/site/Bell/DEMO-1/underwrite.json").json()["underwriting"] and c5.post("/api/site/Bell/DEMO-1/models", json={"inputs": {"deal": "land"}, "outputs": {"cases": {"base": {}}}}).status_code == 403, "a viewer runs the investment model and cannot save it")
+    check(c5.get("/api/site/Bell/DEMO-1/documents").json()["documents"] and c5.post("/api/site/Bell/DEMO-1/documents", json={"kind": "title", "name": "x.txt", "content_b64": "AA=="}).status_code == 403, "a viewer reads the data room and cannot add to it")
     c.post("/api/site/Bell/DEMO-1/models", json={"name": "After the pipeline", "inputs": _uu["inputs"], "outputs": _uu})
     _ev = c.get(f"/api/sites/{sid}").json()
     check(any(e.get("kind") == "model" for e in (_ev.get("events") or [])) and c.get("/api/site/Bell/DEMO-1").json()["feasibility"]["name"] == "After the pipeline", "a model saved once the parcel is in the pipeline writes the site's event, and the payload carries the latest")

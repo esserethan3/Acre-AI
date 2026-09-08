@@ -89,7 +89,8 @@ function openDrawer(html) { const d = $('#drawer'); d.innerHTML = `<div class="r
 /* ---------------------------------------------------------------- home --- */
 async function home() {
   const ex = (await api('/api/search/examples')).examples; const recent = store.get('recent', []);
-  const [pl, al] = await Promise.all([api('/api/projects'), api('/api/alerts')]);
+  const ext = ME.user.role === 'external';
+  const [pl, al, tk, kn] = await Promise.all([api('/api/projects'), api('/api/alerts'), ext ? Promise.resolve({tasks: []}) : api('/api/tasks?scope=week').catch(() => ({tasks: []})), ext ? Promise.resolve(null) : api('/api/knowledge').catch(() => null)]);
   const counts = {}; pl.projects.forEach(p => Object.entries(p.counts || {}).forEach(([k, v]) => counts[k] = (counts[k] || 0) + v));
   const unread = al.alerts.filter(a => !a.read).slice(0, 5);
   $('#view').innerHTML = `
@@ -103,6 +104,8 @@ async function home() {
       <div class="card"><div class="up">Pipeline</div>${Object.keys(counts).length ? Object.entries(counts).map(([k, v]) => `<div class="row"><span>${STAGE_LABEL[k] || k}</span><b class="n right">${v}</b></div>`).join('') : '<p class="mute small">No sites in a project yet — run a search and add its Tier 1 list.</p>'}
         <p><a href="#/projects">Projects →</a></p></div>
       <div class="card"><div class="up">Alerts</div>${unread.length ? unread.map(a => `<p class="small">${esc(a.text)}</p>`).join('') : '<p class="mute small">Nothing new. Saved searches with monitoring on will alert you here.</p>'}<p><a href="#/alerts">Alerts →</a></p></div>
+      ${ext ? '' : `<div class="card"><div class="up">Deadlines this week</div>${tk.tasks.length ? tk.tasks.slice(0, 5).map(k => `<p class="small${k.overdue ? ' overdue' : ''}"><span class="mute">${k.due_at ? day(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a></p>`).join('') : '<p class="mute small">Nothing due this week. A sent letter, a counter and an investigation set their own.</p>'}<p><a href="#/sites">Sites →</a></p></div>
+      <div class="card"><div class="up">What the network knows</div>${kn && kn.n ? `<p class="small">${kn.n} entr${kn.n === 1 ? 'y' : 'ies'}: ${Object.entries(kn.own.kinds).slice(0, 4).map(([k, n]) => `${esc(kn.kinds[k] || k)} ${n}`).join(' · ')}${Object.keys(kn.own.by_authority).length ? ` · ${Object.keys(kn.own.by_authority).length} authorit${Object.keys(kn.own.by_authority).length === 1 ? 'y' : 'ies'} answered` : ''}</p>` : '<p class="mute small">Nothing yet. A verified answer, a decided offer, a closed or rejected site, a market fact or a document read becomes an entry.</p>'}<p><a href="#/knowledge">Knowledge network →</a></p></div>`}
       <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} parcels in ${ME.index.counties} counties, ${ME.index.fields} engine fields each, indexed ${esc(ME.index.latest || '')}.</p><p><a href="#/data">Data / Exports →</a></p></div>
     </div>
   </div>`;

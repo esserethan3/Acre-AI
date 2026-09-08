@@ -294,6 +294,18 @@ def main() -> None:
     r = c.post(f"/api/projects/{pid}/sites", json={"sites": [{"county": "Bell", "apn": "DEMO-1", "tier": 1, "how": "search"}, {"county": "Bell", "apn": "FLOOD-1"}, {"county": "Bell", "apn": "NOPE"}]}).json()
     check(r["added"] == 2 and r["skipped"] == 1, "sites are added at 'identified' and an unknown parcel is skipped")
     sid = r["ids"][0]
+    # a parcel list imported into a fresh project: a header read by name, a headerless sheet, a loose account, an unknown one, a missing county
+    _ip = c.post("/api/projects", json={"name": "Broker list", "criteria_text": "Data center site 200 to 600 acres in Central Texas, 150 MW"}).json()["id"]
+    _il = c.post(f"/api/projects/{_ip}/import", json={"text": "Property ID,County,Notes\nDEMO-1,Bell County,broker A\nflood-1,bell,\nNOPE,Bell,\nDEMO-1,,\nDEMO-1,Bell,again\n"}).json()
+    check(_il["rows"] == 5 and _il["added"] == 2 and _il["already"] == 1 and _il["not_found"] == 1 and _il["missing"] == 1
+          and [r["status"] for r in _il["results"]] == ["added", "added", "not_found", "missing", "already"] and _il["results"][1]["apn"] == "FLOOD-1" and _il["results"][0]["readiness"] is not None,
+          f"a list with a header is read by column name: two parcels join the pipeline (one found past its case and punctuation), the unknown, the county-less and the repeated lines are answered by name ({[r['status'] for r in _il['results']]})")
+    _ev = c.get(f"/api/sites/{_il['ids'][0]}").json()["events"]
+    check(any(e["kind"] == "note" and e["text"] == "broker A" for e in _ev) and any("imported list" in e["text"] for e in _ev), "the sheet's note rides on the site's record and the stage event says the site came from a list")
+    _il2 = c.post(f"/api/projects/{_ip}/import", json={"text": "Bell,DEMO-1\nBell,FLOOD-1\n"}).json()
+    check(_il2["rows"] == 2 and _il2["already"] == 2 and _il2["added"] == 0, "a headerless sheet reads county then account, and a second import adds nothing twice")
+    check(c.post(f"/api/projects/{_ip}/import", json={"text": ""}).status_code == 400 and c.post(f"/api/projects/{_ip}/import", json={"content_b64": "@@"}).status_code == 400, "an empty list and a body that is not base64 are refused")
+    check(len(c.get(f"/api/projects/{_ip}").json()["sites"]) == 2, "the project's pipeline holds the two imported sites")
     check(c.get("/api/site/Bell/DEMO-1").json()["pipeline"][0]["stage"] == "viewed", "opening the site page moves it from identified to viewed")
     check(c.patch(f"/api/sites/{sid}", json={"stage": "rejected"}).status_code == 400, "rejecting without a reason is refused")
     r = c.patch(f"/api/sites/{sid}", json={"stage": "loi", "reason": "owner signed at $18,500/ac"}).json()

@@ -190,6 +190,27 @@ def index_row(county: str, apn: str) -> dict | None:
     return rec
 
 
+def index_row_loose(county: str, apn: str) -> dict | None:
+    """index_row, then the same account read past the punctuation and the case a broker's
+    sheet carries — "r-71307", "R71307 " — and a county named with its word ("Bell County")."""
+    county = re.sub(r"\s+county$", "", str(county or "").strip(), flags=re.I)
+    apn = str(apn or "").strip()
+    if not county or not apn:
+        return None
+    rec = index_row(county, apn)
+    if rec is not None:
+        return rec
+    key = re.sub(r"[^0-9A-Z]", "", apn.upper())
+    if not key:
+        return None
+    with _index_lock:
+        cur = index_con().execute("select apn from parcels where lower(county)=lower(?) and regexp_replace(upper(apn), '[^0-9A-Z]', '', 'g')=?", (county, key))
+        rows = cur.fetchall()
+    if len(rows) != 1:                      # none, or an ambiguous account: the row says so rather than guessing
+        return None
+    return index_row(county, rows[0][0])
+
+
 def _gates(county: str) -> list:
     if county not in _gates_cache:
         _gates_cache[county] = gates_for(county)
@@ -2203,6 +2224,21 @@ async def project_patch(request: Request, pid: int):
     return {"ok": True}
 
 
+def _add_site(u: dict, pid: int, target: dict, rec: dict, apn: str, tier=None, how: str = "added", note: str | None = None) -> int:
+    """One parcel into a project's pipeline at 'identified', scored against the project's target."""
+    r = rd.readiness(rec, target)
+    snap = {"readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"], "coverage": r["coverage"],
+            "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "target": r["target"], "as_of": time.strftime("%Y-%m-%d")}
+    sid = x("insert into sites (workspace_id, project_id, county, apn, lon, lat, acres, readiness, verdict, tier, stage, stage_at, added_by, added, updated, snapshot_json) "
+            "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], pid, rec["parcel.county"], apn, rec.get("location.lon"), rec.get("location.lat"), rec.get("parcel.gross_acres"),
+             r["readiness"], r["verdict"], tier, "identified", now(), u["id"], now(), now(), json.dumps(snap)))
+    x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "stage", f"identified ({how})"))
+    if note:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "note", note[:500]))
+    return sid
+
+
 @app.post("/api/projects/{pid}/sites")
 async def project_add_sites(request: Request, pid: int):
     """Add one or many sites (county, apn) to a project's pipeline at 'identified'."""
@@ -2219,19 +2255,88 @@ async def project_add_sites(request: Request, pid: int):
         rec = index_row(county, apn)
         if rec is None:
             skipped += 1; continue
-        r = rd.readiness(rec, target)
-        snap = {"readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"], "coverage": r["coverage"],
-                "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "target": r["target"], "as_of": time.strftime("%Y-%m-%d")}
-        sid = x("insert into sites (workspace_id, project_id, county, apn, lon, lat, acres, readiness, verdict, tier, stage, stage_at, added_by, added, updated, snapshot_json) "
-                "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                (u["workspace_id"], pid, rec["parcel.county"], apn, rec.get("location.lon"), rec.get("location.lat"), rec.get("parcel.gross_acres"),
-                 r["readiness"], r["verdict"], it.get("tier"), "identified", now(), u["id"], now(), now(), json.dumps(snap)))
-        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "stage", f"identified ({it.get('how') or 'added'})"))
-        added.append(sid)
+        added.append(_add_site(u, pid, target, rec, apn, it.get("tier"), it.get("how") or "added"))
     x("update projects set updated=? where id=?", (now(), pid))
     if added:
         db.log(_dbcon, u["workspace_id"], u["id"], f"{len(added)} site(s) added to {p['name']}")
     return {"added": len(added), "skipped": skipped, "ids": added}
+
+
+IMPORT_COUNTY = ("county", "cnty", "co")
+IMPORT_APN = ("apn", "account", "account number", "account no", "account_no", "acct", "acct no", "prop id", "prop_id", "propid", "property id", "property_id",
+              "parcel", "parcel id", "parcel_id", "parcel number", "pid", "geo id", "geo_id", "geoid", "r number", "quick ref id")
+IMPORT_NOTE = ("note", "notes", "comment", "comments", "remarks", "broker", "source", "status")
+IMPORT_ROWS = 500
+
+
+def _import_rows(text: str) -> list[tuple[int, str, str, str]]:
+    """A broker's list as rows of (line, county, account, note). A header naming a county
+    column and an account column is read by name; a sheet without one is read as
+    county, account and, if there is one, a note — the way a person would."""
+    import csv
+    rows = list(csv.reader(io.StringIO(text)))
+    rows = [r for r in rows if any(c.strip() for c in r)]
+    if not rows:
+        return []
+    head = [c.strip().lower().replace("-", " ").replace("_", " ").replace("#", "").strip() for c in rows[0]]
+    ci = next((i for i, h in enumerate(head) if h in IMPORT_COUNTY), None)
+    ai = next((i for i, h in enumerate(head) if h in IMPORT_APN or h.replace(" ", "_") in IMPORT_APN), None)
+    ni = next((i for i, h in enumerate(head) if h in IMPORT_NOTE), None)
+    if ci is not None and ai is not None:
+        body_rows, start = rows[1:], 2
+    else:
+        ci, ai, ni, body_rows, start = 0, 1, 2, rows, 1
+    out = []
+    for n, r in enumerate(body_rows, start):
+        g = lambda i: r[i].strip() if i is not None and i < len(r) else ""       # noqa: E731
+        out.append((n, g(ci), g(ai), g(ni)))
+    return out[:IMPORT_ROWS]
+
+
+@app.post("/api/projects/{pid}/import")
+async def project_import(request: Request, pid: int):
+    """A parcel list — a broker's sheet, a client's target list, a county's surplus
+    list — as CSV (`text`, or `content_b64` for a file), each row a county and an
+    account with an optional note. Every account found in the index joins the
+    project's pipeline at 'identified' scored against the project's target, with the
+    note on its record; every row is answered — added, already in the project, not in
+    the index (or ambiguous), or missing its county or account — so a list of two
+    hundred comes back as two hundred lines, never a silent count."""
+    import base64
+    u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid); d = await body(request)
+    if d.get("content_b64"):
+        try:
+            blob = base64.b64decode(str(d.get("content_b64") or ""), validate=True)
+        except Exception:
+            raise HTTPException(400, "content_b64 is not base64")
+        if len(blob) > 2 * 1024 * 1024:
+            raise HTTPException(400, "a CSV up to 2 MB")
+        text = blob.decode("utf-8-sig", "replace")
+    else:
+        text = str(d.get("text") or "")[:2 * 1024 * 1024]
+    rows = _import_rows(text)
+    if not rows:
+        raise HTTPException(400, "no rows: a CSV with a county and an account per line")
+    target = db.loads(p.get("target_json")) or target_from(u["workspace"], {})
+    results, ids = [], []
+    for line, county, apn, note in rows:
+        if not county or not apn:
+            results.append({"line": line, "county": county, "apn": apn, "status": "missing", "why": "no county" if not county else "no account"}); continue
+        rec = index_row_loose(county, apn)
+        if rec is None:
+            results.append({"line": line, "county": county, "apn": apn, "status": "not_found", "why": "not in the index for that county, or more than one account reads the same"}); continue
+        found_apn, found_county = str(rec.get("apn") or apn), rec["parcel.county"]
+        if q1("select id from sites where workspace_id=? and project_id=? and lower(county)=lower(?) and apn=?", (u["workspace_id"], pid, found_county, found_apn)):
+            results.append({"line": line, "county": found_county, "apn": found_apn, "status": "already", "why": "already in this project"}); continue
+        sid = _add_site(u, pid, target, rec, found_apn, None, "imported list", note or None)
+        ids.append(sid)
+        s = q1("select readiness, verdict, acres from sites where id=?", (sid,)) or {}
+        results.append({"line": line, "county": found_county, "apn": found_apn, "status": "added", "site_id": sid, "readiness": s.get("readiness"), "verdict": s.get("verdict"), "acres": s.get("acres")})
+    x("update projects set updated=? where id=?", (now(), pid))
+    counts = {k: sum(1 for r in results if r["status"] == k) for k in ("added", "already", "not_found", "missing")}
+    if ids:
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{len(ids)} site(s) imported from a list into {p['name']}")
+    return {"rows": len(results), **counts, "ids": ids, "results": results}
 
 
 @app.get("/api/sites")

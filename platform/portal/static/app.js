@@ -375,6 +375,7 @@ async function site(county, apn) {
       <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
       <div class="card"><h2 style="margin:0 0 6px">Next actions</h2><ol class="small" style="padding-left:18px">${(s.next_actions || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
       <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
+      <section class="card" id="roomCard" aria-labelledby="roomH"><h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">Loading the documents on file…</p></section>
       <div class="card"><h2 style="margin:0 0 6px">Buyer fits</h2>${(s.fits || []).map(f => `<p class="small">${esc(f.line || f.persona + ': not a fit')}</p>`).join('')}</div>
       <div class="card" id="budgetCard"><h2 style="margin:0 0 6px">Development budget</h2>${s.budget && s.budget.lines && s.budget.lines.length ? `<p><b>${esc(s.budget.label)}</b> <span class="small mute">— ${fmt(s.budget.developed_acres[0])}–${fmt(s.budget.developed_acres[1])} developed acres of ${fmt(s.budget.acres)}; ${money(s.budget.per_acre[0])}–${money(s.budget.per_acre[1])} an acre</span></p>
         <div class="tbl"><table><thead><tr><th>Line</th><th class="n">Low</th><th class="n">High</th><th>Basis</th></tr></thead><tbody>${s.budget.lines.map(x => `<tr><td>${esc(x.label)}</td><td class="n">${money(x.low)}</td><td class="n">${money(x.high)}</td><td class="small mute">${esc(x.basis)}</td></tr>`).join('')}
@@ -404,6 +405,7 @@ async function site(county, apn) {
     api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
       ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
   loadVerify(s, t);
+  loadRoom(s);
   $('#fDeal').onchange = () => { const dev = $('#fDeal').value === 'develop'; $('#fHold').value = dev ? 3 : 24; $('#fHold').previousSibling.textContent = dev ? 'Hold after stabilisation (years) ' : 'Hold (months) '; $('#fLtc').value = dev ? 0.55 : 0; $('#fRate').value = dev ? 0.085 : 0.09; };
   $('#feasForm').onsubmit = e => { e.preventDefault(); runFeasibility(s, t); };
   $('#scenForm').onsubmit = e => { e.preventDefault(); loadSiteScenarios(s, t); };
@@ -417,6 +419,27 @@ async function site(county, apn) {
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+}
+
+/* ------------------------------------------------------------ data room --- */
+const SEV = {blocking: 'nogo', material: 'inv', minor: 'stage', good: 'go'};
+async function loadRoom(s) {
+  const card = $('#roomCard'); if (!card) return;
+  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/documents`); } catch (e) { card.innerHTML = `<h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  const canEdit = ['admin', 'analyst'].includes(ME.user.role); const K = r.kinds;
+  card.innerHTML = `<h2 id="roomH" style="margin:0 0 6px">Data room</h2>
+    <p class="small mute">The papers a deal produces — the title commitment, the survey, the Phase I, the geotechnical, the letters — read for the easements, the reservations, the liens, the conditions and the refusals in them. A finding moves the score and alerts the team; the excerpts stay in the room. ${r.summary ? '<b>' + esc(r.summary) + '</b>' : ''}</p>
+    ${r.documents.length ? `<ul class="t" id="docList">${r.documents.map(d => `<li><div class="row"><b>${esc(K[d.kind] || d.kind)}</b><a class="small" href="/api/documents/${d.id}">${esc(d.name)}</a><span class="small mute">${fmt(d.size / 1024)} KB · ${when(d.uploaded)} · ${d.text_chars < 50 ? 'no text layer read' : fmt(d.text_chars) + ' characters read (' + esc(d.method) + ')'}</span></div>
+      ${(d.findings || []).length ? `<ul class="t small">${d.findings.map(f => `<li><span class="pill ${SEV[f.severity] || 'stage'}">${esc(f.severity)}</span> ${esc(f.label)}${f.count > 1 ? ` <span class="mute">×${f.count}</span>` : ''}<div class="mute" style="margin-left:8px">…${esc(f.excerpt)}…</div></li>`).join('')}</ul>` : '<p class="small mute" style="margin:4px 0">nothing the reader flags</p>'}</li>`).join('')}</ul>` : '<p class="small mute">No document on file for this parcel yet.</p>'}
+    ${canEdit ? `<form id="docForm" class="row" style="margin-top:8px" aria-label="Add a document"><label class="small">Kind <select id="docKind">${Object.entries(K).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label class="small"><span class="sr">File</span><input type="file" id="docFile" accept=".pdf,.txt,.docx,.md"></label><button class="pri sm" type="submit">Add to the room</button><span class="small mute">PDF, Word or text, up to 20 MB; read for its text, never rendered</span></form>` : ''}`;
+  labelControls(card);
+  if (!canEdit) return;
+  $('#docForm').onsubmit = e => { e.preventDefault(); const f = $('#docFile').files[0]; if (!f) { toast('Pick a file'); return; }
+    if (f.size > 20 * 1024 * 1024) { toast('Files up to 20 MB', 4000); return; }
+    const rd = new FileReader();
+    rd.onload = async () => { try { const out = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/documents`, {body: {kind: $('#docKind').value, name: f.name, content_b64: String(rd.result).split(',')[1] || ''}});
+        toast(out.findings.length ? `Read: ${out.summary}` : 'Added — nothing the reader flags'); route(); } catch (err) { toast(err.message, 5000); } };
+    rd.readAsDataURL(f); };
 }
 
 /* ------------------------------------------------------------ scenarios --- */

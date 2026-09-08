@@ -47,6 +47,7 @@ def rescore_sites() -> dict:
         rec = A.index_row(s["county"], s["apn"])
         if rec is None:
             continue
+        A.overlay(rec, s["workspace_id"], rec["parcel.county"], s["apn"])          # the verified answers, the measurement, the room's findings
         r = rd.readiness(rec, target); n += 1
         old_r, old_v = s.get("readiness"), s.get("verdict")
         moved = (r["readiness"] is not None and old_r is not None and abs(r["readiness"] - old_r) >= MOVE) or (r["verdict"] != old_v)

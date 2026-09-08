@@ -442,6 +442,20 @@ def development_readiness(rec: dict, target: dict) -> dict:
         pad = _num(rec.get("geometry.largest_pad_acres"))
         if pad is not None:
             c["facts"].append(f"largest buildable pad {pad:,.1f} acres ({rec.get('geometry.largest_pad_ft') or '—'}) inside the developable ground, {int(rec.get('geometry.pads') or 1)} pad{'s' if (rec.get('geometry.pads') or 1) != 1 else ''} of two acres or more — rectangles at any heading, not a graded site")
+    ndocs = _num(rec.get("diligence.docs"))
+    if ndocs:
+        blocking = list(rec.get("diligence.blocking") or []); material = list(rec.get("diligence.material") or []); good = list(rec.get("diligence.good") or []); minor = list(rec.get("diligence.minor") or [])
+        c["facts"].append(f"data room: {int(ndocs)} document{'s' if ndocs != 1 else ''} read ({', '.join(rec.get('diligence.kinds') or [])})"
+                          + (f" — blocking: {'; '.join(blocking)}" if blocking else "") + (f" — material: {'; '.join(material)}" if material else "")
+                          + (f" — in the buyer's favour: {'; '.join(good)}" if good else "") + (f" — noted: {'; '.join(minor)}" if minor else ""))
+        if blocking:
+            s -= min(24.0, 12.0 * len(blocking))
+            c["penalties"].append("the data room holds a blocking finding: " + "; ".join(blocking))
+        if material:
+            s -= min(16.0, 4.0 * len(material))
+            c["penalties"].append("material findings in the data room: " + "; ".join(material[:4]))
+        for u in rec.get("diligence.unread") or []:
+            c["confirm"].append(f"{u}: no text layer — OCR the scan so the room can read it")
     dw = rec.get("parcel.dwelling_suitability")
     if dw:
         c["facts"].append(f"SSURGO rates dwellings on slab '{dw}'" + (f" — {rec.get('parcel.dwelling_limitation')}" if rec.get("parcel.dwelling_limitation") else ""))

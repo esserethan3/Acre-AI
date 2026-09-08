@@ -47,6 +47,7 @@ import pads                                                               # noqa
 import concept                                                            # noqa: E402
 import underwrite                                                         # noqa: E402
 import timeline                                                           # noqa: E402
+import diligence                                                          # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -236,16 +237,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     if rec is None:
         raise HTTPException(404, f"no parcel {apn} in {county} County in the index")
     county = rec["parcel.county"]
-    verifications = _request_rows(ws_id, county, apn) if ws_id else []
-    rec.update(verify.confirmations(verifications))
-    geo = geometry.cached(county, apn)
-    if geo and geo.get("complete") and geo.get("net_developable_acres") is not None:
-        rec["geometry.gross_acres"] = geo.get("gross_acres"); rec["geometry.net_developable_acres"] = geo["net_developable_acres"]
-        rec["geometry.net_share"] = geo.get("net_share"); rec["geometry.net_pieces"] = geo.get("net_pieces")
-        rec["geometry.taken"] = ", ".join(c["label"].lower() for c in geo.get("constraints") or [] if c.get("excluded") and c.get("acres"))
-    pd = pads.cached(county, apn) if geo and geo.get("complete") else None
-    if pd and pd.get("pads"):
-        rec["geometry.largest_pad_acres"] = pd["pads"][0]["acres"]; rec["geometry.largest_pad_ft"] = f"{pd['pads'][0]['long_ft']:,} × {pd['pads'][0]['short_ft']:,} ft"; rec["geometry.pads"] = len(pd["pads"])
+    found = overlay(rec, ws_id, county, apn)
+    verifications = found["verifications"]; geo = found["geo"]; pd = found["pads"]; docs = found["docs"]
     r = rd.readiness(rec, target)
     lines = {k: fn(rec) for k, fn in LINES.items()}
     lines = {k: v for k, v in lines.items() if v}
@@ -299,6 +292,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "generated": time.strftime("%Y-%m-%d %H:%M")}
     out["geometry"] = geometry.summary(geo) if geo else None; out["geometry_facts"] = geometry.facts(geo) if geo else []
     out["pads"] = pads.summary(pd) if pd else None; out["pads_facts"] = pads.facts(pd) if pd else []
+    out["dataroom"] = {"n": len(docs), "summary": diligence.summary([f for d in docs for f in d.get("findings") or []])["line"] if docs else None, "lines": diligence.lines(docs)} if docs else None
     try:
         out["timeline"] = timeline.build(rec, target, _county_rules(county))
     except Exception as e:                                                # a timeline that will not build is a note, not a broken page
@@ -606,6 +600,39 @@ def search_examples(request: Request):
 
 REQUEST_FILES = os.environ.get("ACRE_REQUEST_FILES") or os.path.join(ROOT, "cad_local", "portal_requests")   # responses and attachments; never in git
 FILE_CAP = 8 * 1024 * 1024
+DOCS_DIR = os.environ.get("ACRE_DOCS") or os.path.join(ROOT, "cad_local", "portal_docs")                     # the data room's files; never in git
+DOC_CAP = 20 * 1024 * 1024
+
+
+def _doc_rows(ws_id: int, county: str, apn: str) -> list:
+    rows = q("select id, kind, name, size, text_chars, method, findings_json, uploaded_by, uploaded from documents where workspace_id=? and lower(county)=lower(?) and apn=? order by uploaded", (ws_id, county, apn))
+    for r in rows:
+        r["findings"] = db.loads(r.pop("findings_json", None)) or []
+        r["uploaded_on"] = time.strftime("%Y-%m-%d", time.gmtime(r["uploaded"])) if r.get("uploaded") else None
+    return rows
+
+
+def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
+    """What the workspace knows that the index does not: the verified answers,
+    the outline's measurement, the pads, the data room's findings — laid over
+    the record before the engine runs. Returns what was found for the payload."""
+    found: dict = {"verifications": [], "geo": None, "pads": None, "docs": []}
+    if ws_id:
+        found["verifications"] = _request_rows(ws_id, county, apn)
+        rec.update(verify.confirmations(found["verifications"]))
+        found["docs"] = _doc_rows(ws_id, county, apn)
+        rec.update(diligence.overlay(found["docs"]))
+    geo = geometry.cached(county, apn)
+    if geo and geo.get("complete") and geo.get("net_developable_acres") is not None:
+        rec["geometry.gross_acres"] = geo.get("gross_acres"); rec["geometry.net_developable_acres"] = geo["net_developable_acres"]
+        rec["geometry.net_share"] = geo.get("net_share"); rec["geometry.net_pieces"] = geo.get("net_pieces")
+        rec["geometry.taken"] = ", ".join(c["label"].lower() for c in geo.get("constraints") or [] if c.get("excluded") and c.get("acres"))
+        found["geo"] = geo
+        pd = pads.cached(county, apn)
+        if pd and pd.get("pads"):
+            rec["geometry.largest_pad_acres"] = pd["pads"][0]["acres"]; rec["geometry.largest_pad_ft"] = f"{pd['pads'][0]['long_ft']:,} × {pd['pads'][0]['short_ft']:,} ft"; rec["geometry.pads"] = len(pd["pads"])
+            found["pads"] = pd
+    return found
 
 
 def _request_rows(ws_id: int, county: str, apn: str) -> list:
@@ -1059,6 +1086,85 @@ def site_timeline(request: Request, county: str, apn: str, use: str | None = Non
     t = timeline.build(rec2, target, _county_rules(rec["parcel.county"]))
     t["text"] = timeline.text(t)
     return {"timeline": t}
+
+
+@app.get("/api/site/{county}/{apn}/documents")
+def documents_list(request: Request, county: str, apn: str):
+    u = current(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    docs = _doc_rows(u["workspace_id"], rec["parcel.county"], apn)
+    fs = [f for d in docs for f in d.get("findings") or []]
+    return {"documents": docs, "kinds": diligence.KINDS, "summary": diligence.summary(fs)["line"] if docs else None}
+
+
+@app.post("/api/site/{county}/{apn}/documents")
+async def document_add(request: Request, county: str, apn: str):
+    """A document into the room: JSON {kind, name, content_b64}, 20 MB; stored
+    under a safe name, read once for its text, its findings recorded, the
+    team alerted, the pipeline site re-scored."""
+    import base64, hashlib
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    kind = str(d.get("kind") or "other")
+    if kind not in diligence.KINDS:
+        raise HTTPException(400, f"kind must be one of {', '.join(diligence.KINDS)}")
+    name = _safe_name(str(d.get("name") or "document"))
+    try:
+        blob = base64.b64decode(str(d.get("content_b64") or ""), validate=True)
+    except Exception:
+        raise HTTPException(400, "content_b64 must be base64")
+    if not blob or len(blob) > DOC_CAP:
+        raise HTTPException(400, "a file between one byte and 20 MB")
+    co = rec["parcel.county"]
+    folder = os.path.join(DOCS_DIR, str(u["workspace_id"]), _safe_name(co), _safe_name(apn))
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, f"{int(now())}-{name}")
+    with open(path, "wb") as fh:
+        fh.write(blob)
+    text, method = diligence.extract_text(path, name)
+    if kind == "other":
+        kind = diligence.guess_kind(name, text)
+    fs = diligence.findings(kind, text)
+    site_row = q1("select id, readiness, verdict, project_id, snapshot_json from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], co, apn))
+    did = x("insert into documents (workspace_id, site_id, county, apn, kind, name, path, size, sha256, text_chars, method, findings_json, uploaded_by, uploaded) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_row["id"] if site_row else None, co, apn, kind, name, path, len(blob), hashlib.sha256(blob).hexdigest(), len(text.strip()), method, json.dumps(fs), u["id"], now()))
+    sm = diligence.summary(fs)
+    db.log(_dbcon, u["workspace_id"], u["id"], f"added a {diligence.KINDS[kind].lower()} to the data room for {co} {apn}: {sm['line']}")
+    moved = None
+    if sm["blocking"] or sm["material"]:
+        x("insert into alerts (workspace_id, site_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
+          (u["workspace_id"], site_row["id"] if site_row else None, now(), "diligence", f"{diligence.KINDS[kind]} on {co} {apn}: {sm['line']} — " + "; ".join(f["label"] for f in fs if f["severity"] in ("blocking", "material"))[:300],
+           json.dumps({"county": co, "apn": apn, "document_id": did, "blocking": sm["blocking"], "material": sm["material"]})))
+    if site_row:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_row["id"], u["id"], now(), "document", f"{diligence.KINDS[kind]} added to the data room: {sm['line']}"))
+        try:
+            proj = q1("select target_json from projects where id=?", (site_row["project_id"],)) if site_row.get("project_id") else None
+            target = db.loads((proj or {}).get("target_json")) or target_from(u["workspace"], {})
+            sp = site_payload(county, apn, target, u["workspace_id"])
+            old_r, old_v = site_row.get("readiness"), site_row.get("verdict")
+            if sp["readiness"] is not None and (old_r is None or abs(sp["readiness"] - old_r) >= 0.5 or sp["verdict"] != old_v):
+                snap = db.loads(site_row.get("snapshot_json")) or {}
+                snap.update({"readiness": sp["readiness"], "verdict": sp["verdict"], "reasons": sp["reasons"], "components": sp["components"], "as_of": time.strftime("%Y-%m-%d")})
+                x("update sites set readiness=?, verdict=?, updated=?, snapshot_json=? where id=?", (sp["readiness"], sp["verdict"], now(), json.dumps(snap), site_row["id"]))
+                moved = {"from": old_r, "to": sp["readiness"], "verdict": sp["verdict"]}
+                x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_row["id"], u["id"], now(), "rescored", f"readiness {old_r if old_r is None else round(old_r)} → {round(sp['readiness'])}, {old_v} → {sp['verdict']} after the {diligence.KINDS[kind].lower()}"))
+        except HTTPException:
+            pass
+    return {"id": did, "kind": kind, "name": name, "size": len(blob), "text_chars": len(text.strip()), "method": method, "findings": fs, "summary": sm["line"], "moved": moved}
+
+
+@app.get("/api/documents/{did}")
+def document_get(request: Request, did: int):
+    u = current(request)
+    dr = q1("select * from documents where id=? and workspace_id=?", (did, u["workspace_id"]))
+    if not dr or not os.path.exists(dr["path"]):
+        raise HTTPException(404, "no such document")
+    with open(dr["path"], "rb") as fh:
+        return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(dr["name"])}"'})
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")

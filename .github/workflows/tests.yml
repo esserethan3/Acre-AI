@@ -37,4 +37,4 @@ jobs:
       - name: Portal suite
         run: python platform/portal/test_portal.py
       - name: Pyright over the portal and the engines
-        run: python -m pip install pyright==1.1.408 && pyright platform/portal/app.py platform/portal/db.py platform/portal/memo.py platform/portal/monitor.py platform/portal/outcomes.py readiness.py criteria.py
+        run: python -m pip install pyright==1.1.408 && pyright platform/portal/app.py platform/portal/db.py platform/portal/memo.py platform/portal/monitor.py platform/portal/outcomes.py platform/portal/aerial.py platform/portal/outline.py platform/portal/verify.py platform/portal/geometry.py platform/portal/pads.py platform/portal/concept.py platform/portal/diligence.py platform/portal/encumbrances.py platform/portal/changes.py platform/portal/offers.py platform/portal/research.py platform/portal/knowledge.py platform/etl/assembly.py platform/etl/costs.py platform/etl/underwrite.py platform/etl/timeline.py platform/etl/values.py platform/etl/incentives.py platform/etl/power_econ.py readiness.py criteria.py

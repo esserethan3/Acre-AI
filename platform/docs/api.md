@@ -42,7 +42,8 @@ Answer:
 | field | meaning |
 |---|---|
 | `analysed`, `matched`, `qualified` | parcels analysed statewide, meeting the hard requirements, qualified (readiness ≥ 55 and no NO-GO) |
-| `tier1` | the ranked shortlist (up to 25): `rank`, `county`, `apn`, `lon`, `lat`, `acres`, `readiness`, `verdict`, `components` (`power`, `water`, `development`, `transportation`, `commercial`, `land` — each `{score, coverage}`), `coverage`, `highlights`, `reasons`, `penalties`, `bldg_count`, `bldg_footprint_m2`, `top_pct` |
+| `tier1` | the ranked shortlist (up to 25): `rank`, `county`, `apn`, `lon`, `lat`, `acres`, `readiness`, `verdict`, `components` (`power`, `water`, `development`, `transportation`, `commercial`, `land` — each `{score, coverage}`), `coverage`, `highlights`, `reasons`, `penalties`, `bldg_count`, `bldg_footprint_m2`, `top_pct`; and, where the workspace already holds the parcel in a pipeline, `stage` (its furthest stage) and `project` |
+| `in_pipeline` | how many of the rows the workspace already holds in a pipeline |
 | `qualified_rows` | the qualified parcels beyond Tier 1, same shape, up to the search limit |
 | `profile` | the sentence as read — `use`, `counties`, `acres_min/max`, `flood_max_pct`, `exclude_floodway`, `line_max_mi` … and `understood`, `not_read` (what the parser said back) |
 | `target` | `{use, label, load_mw, water_afy, acres: [lo, hi]}` |

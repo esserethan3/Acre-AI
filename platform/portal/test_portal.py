@@ -144,6 +144,8 @@ def main() -> None:
           "the map has a non-visual equivalent: a live description of the view, the plotted sites and the parcels in view as tables, and a county picker that moves the map from the keyboard")
     # the funnel
     f = c.post("/api/search", json={"text": "Data center 200 to 600 acres, 345 kV within 3 miles, under 5% floodplain, no floodway, 150 MW"}).json()
+    check(all("bldg_count" in r and "bldg_footprint_m2" in r for r in f["tier1"]) and "builtCell" in _js and 'title="mapped building footprints' in _js,
+          "every result row carries the footprint count and area, and the results table has a Built column with its meaning in the header")
     check(f["analysed"] == 2 and f["matched"] == 1 and f["qualified"] == 1 and len(f["tier1"]) == 1, f"funnel: 2 analysed → 1 meets the hard requirements (the floodway parcel is out) → 1 Tier 1 ({f['analysed']}/{f['matched']}/{f['qualified']})")
     top = f["tier1"][0]
     check(top["apn"] == "DEMO-1" and top["verdict"] == "LIKELY GO" and top["rank"] == 1, f"the DEMO parcel is Tier 1 rank 1 and LIKELY GO (readiness {top['readiness']})")

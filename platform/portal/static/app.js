@@ -112,11 +112,13 @@ async function home() {
 
 /* -------------------------------------------------------------- search --- */
 function rowsTable(rows, opts = {}) {
-  return `<div class="tbl"><table><thead><tr><th class="n">#</th><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
+  return `<div class="tbl"><table><thead><tr><th class="n">#</th><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th class="n" title="mapped building footprints in a parcel-sized circle on the centroid (Overture), square feet">Built</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
   ${rows.map(r => `<tr class="click" data-c="${esc(r.county)}" data-a="${esc(r.apn)}"><td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres)}</td><td class="n"><b>${sc(r.readiness)}</b></td><td>${pill(r.verdict)}</td>
-    ${['power', 'water', 'development', 'transportation', 'commercial'].map(k => `<td class="n">${sc(r.components?.[k]?.score)}</td>`).join('')}<td class="small">${esc((r.highlights || [])[0] || (r.reasons || [])[0] || '')}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>` : ''}</td>` : ''}</tr>`).join('')}
+    ${['power', 'water', 'development', 'transportation', 'commercial'].map(k => `<td class="n">${sc(r.components?.[k]?.score)}</td>`).join('')}<td class="n small">${builtCell(r)}</td><td class="small">${esc((r.highlights || [])[0] || (r.reasons || [])[0] || '')}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>` : ''}</td>` : ''}</tr>`).join('')}
   </tbody></table></div>`;
 }
+// what stands on the tract, for the results table: sq ft of mapped footprint in the parcel-sized circle, "none" when the pass measured zero, a dash when unstamped
+function builtCell(r) { if (r.bldg_count === null || r.bldg_count === undefined) return '<span class="mute">—</span>'; if (!r.bldg_count) return 'none'; return `${fmt((r.bldg_footprint_m2 || 0) * 10.7639)} sq ft`; }
 function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = `#/site/${encodeURIComponent(tr.dataset.c)}/${encodeURIComponent(tr.dataset.a)}`); }
 async function searchView(q) {
   if (!q) { location.hash = '#/home'; return; }

@@ -346,6 +346,7 @@ async function site(county, apn) {
   <div class="grid" style="grid-template-columns:2fr 1fr">
     <div class="grid">
       <figure class="card aerial" id="aerialCard" hidden><img id="aerialImg" alt="" loading="lazy"><figcaption id="aerialCap" class="small mute"></figcaption></figure>
+      <section class="card" id="changeCard" aria-labelledby="changeH" hidden><h2 id="changeH" style="margin:0 0 6px">What changed</h2><p class="small mute" id="changeStatus">Comparing two NAIP years on this window — ten to twenty seconds on the first look…</p><div id="changeBody"></div></section>
       <section class="card" id="geomCard" aria-labelledby="geomH" hidden><h2 id="geomH" style="margin:0 0 6px">Parcel geometry</h2><p class="small mute" id="geomStatus">Measuring the tract on its outline — flood, wetlands, grade, corridors, frontage…</p><div id="geomBody"></div></section>
       <div class="card"><h2 style="margin:0 0 6px">Recommendation</h2><p><b>${esc(s.verdict)}</b> — ${esc((s.reasons || []).join('; '))}</p>
         <h3>AI analysis</h3><div class="para">${(s.analysis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="small mute">${esc(s.engine_note)}</p></div>
@@ -401,7 +402,7 @@ async function site(county, apn) {
     </div>
   </div>`;
   api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/aerial.json`).then(a => { const card = $('#aerialCard'); if (!card || !a || !a.aerial) return;
-    const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the yellow circle is the parcel's own area on its centroid${a.aerial.outline ? ', the cyan line the parcel\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false;
+    const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the yellow circle is the parcel's own area on its centroid${a.aerial.outline ? ', the cyan line the parcel\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false; loadChanges(s);
     api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
       ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
   loadVerify(s, t);
@@ -506,6 +507,26 @@ async function loadGeometry(s) {
     <div id="encBody"></div>`;
   if (m.complete) { loadPads(s).then(() => loadEncumbrances(s)); } else $('#padsBody').innerHTML = '<p class="small mute">Pads are placed once every layer has answered.</p>';
 }
+async function loadChanges(s, years) {
+  const card = $('#changeCard'), body = $('#changeBody'), st = $('#changeStatus'); if (!card || !body || !st) return;
+  card.hidden = false;
+  const q = years ? `?from_year=${encodeURIComponent(years[0])}&to_year=${encodeURIComponent(years[1])}` : '';
+  let r;
+  try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/changes.json${q}`); } catch (e) { st.hidden = false; st.textContent = 'The comparison could not be made from this server.'; return; }
+  if (!r || !r.changes) { st.hidden = false; st.textContent = r && r.why ? r.why : 'No comparison for this parcel.'; return; }
+  const m = r.changes; st.hidden = true;
+  const yrs = m.years || [];
+  const opts = sel => yrs.map(y => `<option value="${esc(y)}"${y === sel ? ' selected' : ''}>${esc(y)}</option>`).join('');
+  const on = (m.patches || []).filter(p => p.on_tract);
+  body.innerHTML = `<figure class="aerial changes"><img alt="${esc(r.alt)}" src="${esc(r.url)}" loading="lazy"><figcaption class="small mute">NAIP ${esc(m.date_from)} and ${esc(m.date_to)} on one grid, about ${fmt(m.side_m)} m across; the cyan line is the parcel's outline. What the camera saw on two days, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>
+    <form id="changeForm" class="small" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0"><label>From <select id="chFrom">${opts(m.from)}</select></label><label>To <select id="chTo">${opts(m.to)}</select></label><button type="submit">Compare these years</button></form>
+    <ul class="t">${(r.facts || []).map(t => `<li><span class="tier est">Acre estimate<span class="sr">: </span></span>${esc(t)}</li>`).join('')}</ul>
+    ${on.length ? `<table class="small"><caption class="sr">Patches of change on the tract</caption><tr><th>Patch on the tract</th><th>Acres</th><th>Centre (lat, lon)</th></tr>${on.slice(0, 12).map(p => `<tr><td><span class="swatch" style="background:${esc((r.kinds[p.kind] || {}).colour || '#888')}" aria-hidden="true"></span>${esc(p.label)}${p.linear ? ' (linear)' : ''}</td><td>${fmt(p.acres, 1)}</td><td class="mono">${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}</td></tr>`).join('')}</table>${on.length > 12 ? `<p class="small mute">${on.length - 12} more patches on the tract.</p>` : ''}` : ''}
+    <ul class="small mute">${Object.entries(r.kinds || {}).map(([k, v]) => `<li><span class="swatch" style="background:${esc(v.colour)}" aria-hidden="true"></span><b>${esc(v.label)}</b> — ${esc(v.means)}</li>`).join('')}</ul>
+    ${(m.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}`;
+  $('#changeForm').onsubmit = e => { e.preventDefault(); const a = $('#chFrom').value, b = $('#chTo').value; if (!(a < b)) { toast('Pick an earlier year first.'); return; } st.hidden = false; st.textContent = 'Comparing ' + a + ' with ' + b + '…'; loadChanges(s, [a, b]); };
+}
+
 async function loadEncumbrances(s) {
   const body = $('#encBody'); if (!body) return; body.innerHTML = '<h3 style="margin:14px 0 4px">Title and easements</h3><p class="small mute">Drawing the encumbrance layer…</p>';
   let e; try { e = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/encumbrances.json`); } catch (err) { body.innerHTML = `<h3 style="margin:14px 0 4px">Title and easements</h3><p class="small mute">${esc(err.message)}</p>`; return; }

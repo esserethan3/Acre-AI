@@ -718,6 +718,10 @@ def main() -> None:
     codes = [cx.post("/api/login", json={"email": "throttle@example.com", "password": "x"}).status_code for _ in range(6)]
     check(codes[:5] == [401] * 5 and codes[5] == 429, f"five bad passwords lock the email for ten minutes ({codes})")
     check(cx.post("/api/login", json={"email": "other@example.com", "password": "x"}).status_code == 401, "another email from the same address is not locked by five (an office shares an address; twenty locks it)")
+    _fw = TestClient(A.app)
+    _addr = [_fw.post("/api/login", json={"email": f"fw{i}@example.com", "password": "x"}, headers={"x-forwarded-for": f"10.0.0.{i}, 203.0.113.9"}).status_code for i in range(21)]
+    check(_addr[:20] == [401] * 20 and _addr[20] == 429, f"twenty bad passwords from one proxy-appended address lock it, however the client forges the first entry of X-Forwarded-For ({_addr[-2:]})")
+    check(_fw.post("/api/login", json={"email": "fw99@example.com", "password": "x"}, headers={"x-forwarded-for": "203.0.113.10"}).status_code == 401, "the address the proxy appended is the one that counts: another address is not locked")
     inv = c.post("/api/team", json={"email": "newhire@example.com", "role": "analyst"}).json()
     c4 = TestClient(A.app); c4.post("/api/login", json={"email": "newhire@example.com", "password": inv["temporary_password"]})
     check(c4.get("/api/projects").status_code == 403 and c4.get("/api/me").status_code == 200, "a temporary password reaches only /api/me and /api/password until it is changed")

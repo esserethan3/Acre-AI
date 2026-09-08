@@ -597,7 +597,7 @@ async def login(request: Request):
 def logout(request: Request):
     tok = request.cookies.get(COOKIE)
     if tok:
-        x("delete from sessions where token=?", (tok,))
+        x("delete from sessions where token=?", (db.session_key(tok),))
     resp = JSONResponse({"ok": True}); resp.delete_cookie(COOKIE, path="/")
     return resp
 
@@ -620,7 +620,7 @@ async def password(request: Request):
     with _dblock:
         db.set_password(_dbcon, u["id"], pw)
     # every other session of this user ends with the old password
-    x("delete from sessions where user_id=? and token<>?", (u["id"], request.cookies.get(COOKIE) or ""))
+    x("delete from sessions where user_id=? and token<>?", (u["id"], db.session_key(request.cookies.get(COOKIE) or "")))
     return {"ok": True}
 
 

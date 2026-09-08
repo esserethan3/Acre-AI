@@ -114,6 +114,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table reports add column project_id integer"); con.commit()
     if "scope" not in {r[1] for r in con.execute("pragma table_info(api_keys)")}:      # read-only keys: a key made before the column is a write key
         con.execute("alter table api_keys add column scope text default 'write'"); con.commit()
+    if "assigned_to" not in {r[1] for r in con.execute("pragma table_info(sites)")}:    # who is working a site: a user of the workspace, or nobody
+        con.execute("alter table sites add column assigned_to integer"); con.commit()
     if "totp_secret" not in {r[1] for r in con.execute("pragma table_info(users)")}:    # the second factor: its secret, whether it is on, the last counter accepted
         con.execute("alter table users add column totp_secret text"); con.execute("alter table users add column totp_enabled integer default 0")
         con.execute("alter table users add column totp_last integer"); con.commit()

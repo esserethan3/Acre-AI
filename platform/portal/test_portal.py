@@ -1033,6 +1033,18 @@ def main() -> None:
     c.patch("/api/workspace", json={"require_2fa": False}); c.post("/api/2fa/disable", json={"password": "portal-test-pw-2"}); ct3.post("/api/2fa/disable", json={"password": "tfa-pw-1234"})
     check(c.get("/api/me").json()["workspace"]["require_2fa"] == 0 and c.get("/api/me").json()["user"]["totp_enabled"] == 0 and cv2.get("/api/projects").status_code == 200,
           "the requirement and the factors come off again and a viewer reads as before")
+    # who is working a site: assigned to a person of the workspace, said on the board, the Sites page and the site's history; an "assigned to me" filter
+    _me = c.get("/api/me").json()["user"]["id"]
+    _as1 = c.patch(f"/api/sites/{sid}", json={"assigned_to": _me})
+    _asl = c.get("/api/sites?mine=1").json()["sites"]; _asp = next(s_ for s_ in c.get(f"/api/projects/{pid}").json()["sites"] if s_["id"] == sid)
+    check(_as1.status_code == 200 and _as1.json()["assignee"] and _as1.json()["assigned_to"] == _me and any(s_["id"] == sid for s_ in _asl) and all(s_["assigned_to"] == _me for s_ in _asl)
+          and _asp["assignee"] == _as1.json()["assignee"] and any(e_["kind"] == "assigned" and "assigned to" in e_["text"] for e_ in _as1.json()["events"])
+          and c.patch(f"/api/sites/{sid}", json={"assigned_to": 999999}).status_code == 400 and c.patch(f"/api/sites/{sid}", json={"assigned_to": "x"}).status_code == 400
+          and cv2.patch(f"/api/sites/{sid}", json={"assigned_to": _me}).status_code == 403 and cx2.patch(f"/api/sites/{sid}", json={"assigned_to": _me}).status_code in (403, 404),
+          "a site assigned to a person names them on the site, the list, the project and the history; a stranger or a viewer cannot assign, and nobody outside the workspace can be assigned")
+    _as0 = c.patch(f"/api/sites/{sid}", json={"assigned_to": None})
+    check(_as0.status_code == 200 and _as0.json()["assignee"] is None and not any(s_["id"] == sid for s_ in c.get("/api/sites?mine=1").json()["sites"]) and any(e_["text"] == "unassigned" for e_ in _as0.json()["events"]),
+          "unassigning clears the name, the filter and records it")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

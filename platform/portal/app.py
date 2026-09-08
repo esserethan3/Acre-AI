@@ -655,7 +655,7 @@ def logout(request: Request):
 def me(request: Request):
     u = current(request)
     return {"user": {k: v for k, v in u.items() if k != "workspace"}, "workspace": u["workspace"], "index": index_status(),
-            "stages": db.STAGES, "roles": db.ROLES, "targets": rd.TARGETS, "unread_alerts": (q1("select count(*) as n from alerts where workspace_id=? and read=0", (u["workspace_id"],)) or {}).get("n", 0)}
+            "stages": db.STAGES, "roles": db.ROLES, "targets": rd.TARGETS, "unread_alerts": unread_alerts(u)}
 
 
 @app.post("/api/password")
@@ -1522,13 +1522,15 @@ def task_delete(request: Request, tid: int):
 
 
 @app.get("/api/tasks")
-def tasks_list(request: Request, scope: str = "open"):
-    """The workspace's deadlines across every site: open (default), overdue, week, done."""
+def tasks_list(request: Request, scope: str = "open", mine: int = 0):
+    """The workspace's deadlines across every site: open (default), overdue, week, done; mine=1 keeps the ones assigned to the caller."""
     u = current(request); require(u, "admin", "analyst", "viewer")
     if scope not in ("open", "overdue", "week", "done"):
         raise HTTPException(400, "scope is open, overdue, week or done")
     where = {"open": "t.done_at is null", "overdue": "t.done_at is null and t.due_at < ?", "week": "t.done_at is null and t.due_at <= ?", "done": "t.done_at is not null"}[scope]
     args: tuple = (u["workspace_id"],) + ((now(),) if scope == "overdue" else (now() + 7 * 86400,) if scope == "week" else ())
+    if mine:
+        where += " and t.assigned_to=?"; args += (u.get("id") or -1,)
     rows = q(f"select t.*, u.name as assignee, p.name as project, s.project_id, s.stage from tasks t left join users u on u.id=t.assigned_to left join sites s on s.id=t.site_id left join projects p on p.id=s.project_id "
              f"where t.workspace_id=? and {where} order by t.due_at is null, t.due_at limit 200", args)
     for r in rows:
@@ -2553,15 +2555,26 @@ def search_delete(request: Request, sid: int):
 
 # ------------------------------------------------------------------- alerts --
 
-@app.get("/api/alerts")
-def alerts(request: Request):
-    u = current(request)
+def _alerts_sql(u: dict) -> tuple[str, tuple]:
+    """The alerts this person can see, with their own read mark: a consultant sees their projects' alone. Read marks are
+    per person (alert_reads); the alerts table's own read flag is the mark every earlier reader left, kept as read for all."""
     if u["role"] == "external":
         ids = _member_projects(u) or [-1]; ph = ",".join("?" * len(ids))
-        rows = q(f"select a.*, s.name as search from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id "
-                 f"where a.workspace_id=? and (s.project_id in ({ph}) or t.project_id in ({ph})) order by a.at desc limit 200", (u["workspace_id"], *ids, *ids))
-    else:
-        rows = q("select a.*, s.name as search from alerts a left join saved_searches s on s.id=a.saved_search_id where a.workspace_id=? order by a.at desc limit 200", (u["workspace_id"],))
+        return (f"from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id left join alert_reads r on r.alert_id=a.id and r.user_id=? "
+                f"where a.workspace_id=? and (s.project_id in ({ph}) or t.project_id in ({ph}))", (u.get("id"), u["workspace_id"], *ids, *ids))
+    return ("from alerts a left join saved_searches s on s.id=a.saved_search_id left join alert_reads r on r.alert_id=a.id and r.user_id=? where a.workspace_id=?", (u.get("id"), u["workspace_id"]))
+
+
+def unread_alerts(u: dict) -> int:
+    frm, args = _alerts_sql(u)
+    return int((q1(f"select count(*) as n {frm} and a.read=0 and r.user_id is null", args) or {}).get("n") or 0)
+
+
+@app.get("/api/alerts")
+def alerts(request: Request):
+    u = current(request); frm, args = _alerts_sql(u)
+    rows = q(f"select a.id, a.workspace_id, a.saved_search_id, a.site_id, a.at, a.kind, a.text, a.data_json, s.name as search, "
+             f"case when a.read=1 or r.user_id is not null then 1 else 0 end as read {frm} order by a.at desc limit 200", args)
     for a in rows:
         a["data"] = db.loads(a.pop("data_json", None))
     return {"alerts": rows}
@@ -2569,13 +2582,17 @@ def alerts(request: Request):
 
 @app.post("/api/alerts/read")
 async def alerts_read(request: Request):
+    """Mark alerts read — for the person asking, not the workspace: {ids} or everything they can see."""
     u = current(request); d = await body(request)
+    if not u.get("id"):
+        raise HTTPException(403, "a key reads alerts; a person marks them")
     if d.get("ids"):
         for i in d["ids"]:
-            x("update alerts set read=1 where id=? and workspace_id=?", (int(i), u["workspace_id"]))
+            x("insert or ignore into alert_reads (alert_id, user_id, at) select id, ?, ? from alerts where id=? and workspace_id=?", (u["id"], now(), int(i), u["workspace_id"]))
     else:
-        x("update alerts set read=1 where workspace_id=?", (u["workspace_id"],))
-    return {"ok": True}
+        frm, args = _alerts_sql(u)
+        x(f"insert or ignore into alert_reads (alert_id, user_id, at) select a.id, ?, ? {frm} and r.user_id is null", (u["id"], now(), *args))
+    return {"ok": True, "unread": unread_alerts(u)}
 
 
 # ------------------------------------------------------------------ reports --

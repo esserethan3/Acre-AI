@@ -1016,17 +1016,19 @@ async function alerts() {
 }
 
 /* --------------------------------------------------------------- tasks --- */
-async function tasksView(scope = 'open') {
+async function tasksView(scope = 'open', who = '') {
   if (!['open', 'overdue', 'week', 'done'].includes(scope)) scope = 'open';
-  const r = await api(`/api/tasks?scope=${scope}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  const mine = who === 'mine';
+  const r = await api(`/api/tasks?scope=${scope}${mine ? '&mine=1' : ''}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   const tabs = [['open', 'Open'], ['overdue', 'Overdue'], ['week', 'This week'], ['done', 'Done']];
   const word = {open: 'open', overdue: 'overdue', week: 'due within a week', done: 'done'}[scope];
-  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Tasks</h1><span class="mute small">${r.tasks.length} ${word}</span></div>
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Tasks</h1><span class="mute small">${r.tasks.length} ${word}${mine ? ', assigned to you' : ''}</span><label class="small right"><input type="checkbox" id="tkMine" ${mine ? 'checked' : ''}> Assigned to me</label></div>
   <p class="mute small">Every deadline across the workspace's sites. A sent letter, a counter, an investigation and the data room set their own; a deadline within two days becomes an alert. Tick one off here or on its site's Acquisition card.</p>
-  <nav class="row" aria-label="Task scopes" style="margin:10px 0">${tabs.map(([k, l]) => `<a class="chip${k === scope ? ' on' : ''}" href="#/tasks/${k}" ${k === scope ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  <nav class="row" aria-label="Task scopes" style="margin:10px 0">${tabs.map(([k, l]) => `<a class="chip${k === scope ? ' on' : ''}" href="#/tasks/${k}${mine ? '/mine' : ''}" ${k === scope ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
   ${r.tasks.length ? `<div class="tbl"><table><caption class="sr">Tasks — ${word}</caption><thead><tr>${canEdit ? '<th><span class="sr">Done</span></th>' : ''}<th>Due</th><th>Task</th><th>Site</th><th>Project</th><th>Stage</th><th>Assignee</th><th>Kind</th></tr></thead><tbody>${r.tasks.map(t => `<tr class="${t.overdue ? 'overdue' : ''}">${canEdit ? `<td><input type="checkbox" class="tdone" data-id="${t.id}" aria-label="Done: ${esc(t.title)}" ${t.done_at ? 'checked' : ''}></td>` : ''}<td class="small">${t.done_at ? `done ${day(t.done_at)}` : t.due_at ? day(t.due_at) : '<span class="mute">no date</span>'}</td><td>${esc(t.title)}</td><td><a href="#/site/${encodeURIComponent(t.county)}/${encodeURIComponent(t.apn)}">${esc(t.county)} ${esc(t.apn)}</a></td><td class="small">${t.project_id ? `<a href="#/project/${t.project_id}">${esc(t.project || '')}</a>` : '<span class="mute">—</span>'}</td><td class="small">${t.stage ? esc(STAGE_LABEL[t.stage] || t.stage) : '<span class="mute">—</span>'}</td><td class="small">${t.assignee ? esc(t.assignee) : '<span class="mute">unassigned</span>'}</td><td class="small">${esc(t.kind || '')}</td></tr>`).join('')}</tbody></table></div>`
     : `<p class="mute">${scope === 'done' ? 'Nothing finished yet.' : scope === 'overdue' ? 'Nothing overdue.' : 'Nothing due. A sent letter, a counter and an investigation set their own deadlines.'}</p>`}`;
-  document.querySelectorAll('.tdone').forEach(b => b.onchange = async () => { try { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); toast(b.checked ? 'Done' : 'Reopened'); tasksView(scope); } catch (e) { if (!e.toasted) toast(e.message, 5000); } });
+  $('#tkMine').onchange = () => location.hash = `#/tasks/${scope}${$('#tkMine').checked ? '/mine' : ''}`;
+  document.querySelectorAll('.tdone').forEach(b => b.onchange = async () => { try { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); toast(b.checked ? 'Done' : 'Reopened'); tasksView(scope, who); } catch (e) { if (!e.toasted) toast(e.message, 5000); } });
 }
 
 /* ---------------------------------------------------------------- data --- */

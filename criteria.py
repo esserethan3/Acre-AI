@@ -383,7 +383,8 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
             continue
         rows.append({"county": rec["county"], "apn": rec["apn"], "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
                      "acres": rec.get("parcel.gross_acres"), "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"],
-                     "components": r["components"], "coverage": r["coverage"], "highlights": r["facts"][:6], "penalties": r["penalties"][:4]})
+                     "components": r["components"], "coverage": r["coverage"], "highlights": r["facts"][:6], "penalties": r["penalties"][:4],
+                     "bldg_count": rec.get("parcel.bldg_count"), "bldg_footprint_m2": rec.get("parcel.bldg_footprint_m2")})
     qualified = [x for x in rows if x["verdict"] != "LIKELY NO-GO" and x["readiness"] >= (p.get("min_readiness") or 55)]
     qualified.sort(key=lambda x: (-x["readiness"], -(x["coverage"] or 0)))
     # Tier 1: LIKELY GO or readiness 68 and above; a thin result still names its

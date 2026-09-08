@@ -274,6 +274,24 @@ def main() -> None:
     check(any(e["kind"] == "note" for e in r["events"]), "a note lands in the site's history")
     p = c.get(f"/api/projects/{pid}").json()
     check(len(p["sites"]) == 2 and p["sites"][0]["stage"] == "loi" and p["activity"], "the project page lists the pipeline in stage order with its activity")
+    # the scenario engine on a search: overrides on the parsed profile, and variants against the base
+    _sc = c.post("/api/search", json={"text": "Data center 200 to 600 acres, 345 kV within 3 miles, no floodway, 150 MW", "overrides": {"load_mw": 300, "acres_max": 900}}).json()
+    check(_sc["target"]["load_mw"] == 300 and _sc["target"]["acres"][1] == 900 and any(u.startswith("scenario: load 300 MW; acres at most 900 acres") for u in _sc["profile"]["understood"]) and _sc["profile"]["scenario"] == {"load_mw": 300, "acres_max": 900},
+          f"a search takes scenario overrides on the parsed profile and says so ({[u for u in _sc['profile']['understood'] if u.startswith('scenario')]})")
+    check(c.post("/api/search", json={"text": "Data center 150 MW", "overrides": {"owner": "x"}}).status_code == 400 and c.post("/api/search", json={"text": "Data center 150 MW", "overrides": {"load_mw": -5}}).status_code == 400, "an unknown or out-of-range override is a 400")
+    _sv = c.post("/api/search/scenarios", json={"text": "Data center 200 to 600 acres, 345 kV within 3 miles, no floodway, 150 MW", "variants": [{"label": "tighter", "overrides": {"min_readiness": 99}}, {"overrides": {"load_mw": 300}}]}).json()
+    check(_sv["base"]["counts"]["tier1"] >= 1 and len(_sv["variants"]) == 2 and _sv["variants"][0]["label"] == "tighter" and _sv["variants"][0]["counts"]["tier1"] == 0 and len(_sv["variants"][0]["leavers"]) == _sv["base"]["counts"]["tier1"] and _sv["variants"][0]["entrants"] == [],
+          f"scenarios re-run the funnel per variant and list who leaves Tier 1 ({_sv['base']['counts']} → {_sv['variants'][0]['counts']})")
+    check(_sv["variants"][1]["label"] == "load 300 MW" and _sv["variants"][1]["target"]["load_mw"] == 300 and _sv["variants"][1]["shared"] + len(_sv["variants"][1]["leavers"]) == _sv["base"]["counts"]["tier1"],
+          "a variant without a label is named by what it changes; the shared and the leavers account for the base Tier 1")
+    check(c.post("/api/search/scenarios", json={"text": "x", "variants": []}).status_code == 400 and c.post("/api/search/scenarios", json={"text": "x", "variants": [{}] * 7}).status_code == 400, "no variants or more than six is a 400")
+    # the scenario engine on a site: the engine, the budget and the residual against each target
+    _ss = c.get("/api/site/Bell/DEMO-1/scenarios.json?use=data_center&load_mw=150,300&water_afy=1500,500").json()
+    check(len(_ss["rows"]) == 4 and _ss["base_row"] and _ss["base_row"]["load_mw"] == 150 and _ss["base_row"]["water_afy"] == 1500, f"four combinations with the base marked ({[(x['load_mw'], x['water_afy'], x['readiness']) for x in _ss['rows']]})")
+    _r150 = next(x for x in _ss["rows"] if x["load_mw"] == 150 and x["water_afy"] == 1500); _r300 = next(x for x in _ss["rows"] if x["load_mw"] == 300 and x["water_afy"] == 1500)
+    check(_r300["budget_total"][1] > _r150["budget_total"][1] and _r300["residual"][1] > _r150["residual"][1] and _r300["components"]["power"] <= _r150["components"]["power"],
+          f"300 MW costs more to connect, is worth more entitled, and reads the power no better ({_r150['budget_total']} vs {_r300['budget_total']}; power {_r150['components']['power']} vs {_r300['components']['power']})")
+    check(c.get("/api/site/Bell/DEMO-1/scenarios.json?load_mw=1,2,3,4&water_afy=1,2,3,4").status_code == 400 and c.get("/api/site/Bell/DEMO-1/scenarios.json?load_mw=abc").status_code == 400, "more than twelve combinations or a non-number is a 400")
     # saved searches and alerts
     text = "Data center 200 to 600 acres, 345 kV within 3 miles, no floodway, 150 MW"
     ss = c.post("/api/searches", json={"text": text, "name": "Bell DC", "project_id": pid, "counts": {"tier1": 0}, "keys": []}).json()

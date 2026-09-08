@@ -1,0 +1,80 @@
+# Assumptions for the Industrial Power Economics read (platform/etl/power_econ.py).
+# The prices themselves come from data/ercot/power_prices.json (ERCOT's own
+# settlement point price archive, EIA's fuel mix and retail series — built by
+# platform/bulk/build_power_prices.py); this file holds what the archive does
+# not say: how a parcel maps to a load zone, the charges beside the energy
+# price, the load a use draws, and the words on each zone's congestion. Every
+# figure is a low and a high, 2026 dollars; the utility's tariff, the REP's
+# contract and ERCOT's protocols govern, and every answer says so.
+version: "2026-09-08"
+load_factor:                        # the share of the year a use draws its full load
+  data_center: [0.80, 0.90]
+  industrial: [0.45, 0.65]
+  residential: [0.30, 0.45]
+  land: [0.0, 0.0]
+ancillary_per_mwh: [2.0, 5.0]       # ancillary services, ERCOT's system administration fee and the like, passed through a large customer's bill
+retail_adder_per_mwh: [1.0, 3.0]    # a retail electric provider's margin on a large industrial contract
+tcos_per_kw_yr: [55.0, 80.0]        # ERCOT's wholesale transmission charge, billed on the customer's share of the four summer coincident peaks (4CP) — the transmission cost of service; verify the year's rate with the PUC's TCOS order
+tdsp_per_kw_yr: [12.0, 36.0]        # the TDSP's delivery charge at transmission or primary voltage — a demand charge and metering; the utility's tariff governs
+cp_avoidance:                       # the share of the 4CP charge a use can avoid by dropping load through the four peak intervals
+  data_center: [0.0, 0.30]          # a campus rarely curtails; a flexible one with on-site generation or batteries can
+  industrial: [0.30, 0.80]          # a plant with a shift it can move avoids most of it
+  residential: [0.0, 0.0]
+  land: [0.0, 0.0]
+ppa:                                # a physical or virtual power purchase agreement with a Texas wind or solar project
+  wind_per_mwh: [28.0, 45.0]
+  solar_per_mwh: [32.0, 55.0]
+  matched_share: 0.70               # the share of the load's energy a PPA typically covers
+  firming_per_mwh: [5.0, 12.0]      # the cost of shaping and firming an intermittent PPA to a flat load
+peak_hours: [14, 19]                # the summer afternoon block, hour-ending 15 to 19, that a curtailable load drops
+grids:                              # the parts of Texas outside ERCOT
+  WECC: "El Paso Electric's territory sits in the Western Interconnection — WECC, not ERCOT; the zone prices here do not apply, and EPE's tariff and the western market price the load"
+  SPP: "the Panhandle and South Plains (Southwestern Public Service) and Northeast Texas (SWEPCO) sit in the Southwest Power Pool — a different market, different prices, the utility's own tariff"
+  MISO: "Southeast Texas (Entergy Texas) sits in MISO — a regulated, vertically integrated utility; its tariff prices the load, not ERCOT's zones"
+utility_keywords:                   # the first match wins, in order; a pair like "Oncor / Bluebonnet" is read on both names
+  - {match: "El Paso Electric", grid: WECC}
+  - {match: "Southwestern Public Service|Xcel|Rita Blanca|Swisher Electric|Deaf Smith|Bailey County|Lamb County|North Plains Electric|Greenbelt Electric", grid: SPP}
+  - {match: "Southwestern Electric Power|SWEPCO|Bowie-Cass|Upshur Rural|Wood County Electric|Rusk County|Panola-Harrison|Deep East Texas", grid: SPP}
+  - {match: "Entergy|Jasper-Newton|Sam Houston Electric|Sam Rayburn Municipal|Mid-South Electric|Houston County Elec", grid: MISO}
+  - {match: "Centerpoint|CenterPoint|San Bernard", zone: LZ_HOUSTON}
+  - {match: "Austin Energy", zone: LZ_AEN}
+  - {match: "City Of San Antonio|CPS Energy", zone: LZ_CPS}
+  - {match: "Bluebonnet|Pedernales|Central Texas Elec|Fayette Electric|Lower Colorado|Bandera Electric|Guadalupe Valley", zone: LZ_LCRA}
+  - {match: "Rayburn|Farmers Electric|Fannin County|Grayson-Collin|Trinity Valley", zone: LZ_RAYBN}
+  - {match: "Magic Valley|AEP Texas Central|Nueces Electric|San Patricio|Medina Electric|Karnes Electric|Victoria Electric|Rio Grande Electric|Jackson Electric|Wharton County|Brownsville|Kerrville", zone: LZ_SOUTH}
+  - {match: "AEP Texas North|Taylor Electric|Coleman County|Southwest Texas Elec|Concho Valley|Big Country|Lyntegar|South Plains Electric|City Of Lubbock|Lighthouse Electric|Golden Spread|Comanche Electric|Stamford Electric", zone: LZ_WEST}
+  - {match: "Oncor|Texas-New Mexico|TNMP|United Electric|Tri-County Electric|Cherokee County|Navarro County|HILCO|CoServ|Denton|Wise Electric|Bartlett|Heart of Texas|Navasota Valley|Bryan|College Station|Georgetown|Brazos|Mid-Tex|Cooke County|Hamilton County|Erath County|United Cooperative", zone: LZ_NORTH}
+zones:
+  LZ_NORTH:
+    label: North load zone
+    hub: HB_NORTH
+    congestion: "the Dallas–Fort Worth load pocket imports from the Panhandle and the West over the 345 kV paths that bind on windy afternoons; the 765 kV eastern loop in ERCOT's 2025 plan is the relief. The North zone's price is the reference most contracts settle against"
+  LZ_HOUSTON:
+    label: Houston load zone
+    hub: HB_HOUSTON
+    congestion: "the Houston import constraint on hot afternoons — the coast's load against the lines from the north and west; the Houston Import Project (2018) relieved it and the planned 765 kV import paths are the next. Houston prices sit a little above the North's on summer peaks"
+  LZ_SOUTH:
+    label: South load zone
+    hub: HB_SOUTH
+    congestion: "the Rio Grande Valley import constraint — the Valley's load at the end of long lines from San Antonio and the coast; the Cross Valley and CCRP 345 kV projects relieved it and more are planned. South Texas solar and Gulf wind price the zone under the North on many hours"
+  LZ_WEST:
+    label: West load zone
+    hub: HB_WEST
+    congestion: "two constraints pull the West zone both ways: the Permian's own load growth — oil-field electrification and the loads behind it — binds the import paths into the basin and has priced the West above the North on average since 2023, while the wind and solar behind the West-to-North export paths still print low or negative on windy hours; the Permian Basin Reliability Plan's 765 kV backbone (approved 2025, in service 2028–2030) is the relief for both"
+  LZ_AEN:
+    label: Austin Energy load zone
+    hub: HB_SOUTH
+    congestion: "Austin Energy's own zone — a municipal utility whose retail customers do not shop; a large load negotiates with the city, and the zone's price is what its portfolio settles at"
+  LZ_CPS:
+    label: CPS Energy load zone
+    hub: HB_SOUTH
+    congestion: "CPS Energy's own zone — San Antonio's municipal utility; a large load negotiates with CPS, whose rates and interconnection process replace a REP's contract"
+  LZ_LCRA:
+    label: LCRA load zone
+    hub: HB_SOUTH
+    congestion: "the Hill Country and the Colorado River coops on LCRA's transmission — the zone settles near the South's; the coops' own wholesale contracts with LCRA price a large load"
+  LZ_RAYBN:
+    label: Rayburn load zone
+    hub: HB_NORTH
+    congestion: "Rayburn Country's northeast Texas coops — the zone settles near the North's; the coop's wholesale contract prices a large load"
+congestion_as_of: "2025-09"

@@ -167,6 +167,12 @@ def main() -> None:
               "the site already in a pipeline is marked with a Stage column and the hide toggle is offered")
         ev("document.querySelector('#hidePipe').click(); true")
         check(until("[...document.querySelectorAll('#view tr.inpipe')].every(t => t.hidden)", 5), "the toggle hides the marked rows")
+        ev("document.querySelector('#hidePipe').click(); true")
+        check(ev("(() => { const i = document.querySelector('#view .rsel'); if (!i) return 'no checkbox'; i.click(); const b = document.querySelector('#selBar'); return !b.hidden && document.querySelector('#selN').textContent === '1 selected' && location.hash.startsWith('#/search/'); })()") is True,
+              "ticking a result shows the selection bar with the count and stays on the page")
+        ev("document.querySelector('#selAdd').click(); true")
+        check(until("document.querySelectorAll('#pp button').length >= 1", 20) and ev("document.querySelector('#pp button').click(); true") and until("document.querySelector('#toast').textContent.includes('already there')", 20),
+              "Add to a project offers the projects and adds the ticked result, or says it is already there")
         # Saved searches: Run opens the results with what entered since the last run, the new row marked
         check(go("#/searches", "!!document.querySelector('#view .run')", 60), "Saved searches lists the seeded search with Run")
         ev("document.querySelector('#view .run').click(); true")

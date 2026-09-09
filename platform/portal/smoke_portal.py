@@ -168,6 +168,11 @@ def main() -> None:
         ev("document.querySelector('#hidePipe').click(); true")
         check(until("[...document.querySelectorAll('#view tr.inpipe')].every(t => t.hidden)", 5), "the toggle hides the marked rows")
         ev("document.querySelector('#hidePipe').click(); true")
+        # where to look: the ask's hard requirements county by county, opened on demand
+        ev("document.querySelector('#whereCard').open = true; document.querySelector('#whereCard').dispatchEvent(new Event('toggle')); true")
+        check(until("document.querySelector('#whereOut').textContent.includes('meet the hard requirements')", 60)
+              and ev("document.querySelectorAll('#whereOut tbody tr').length >= 1 && document.querySelector('#whereOut').textContent.includes('Bell')") is True,
+              "the results page counts the matching parcels county by county")
         # the shortlist memo: the search's Tier 1 on one page under a share token
         check(ev("!!document.querySelector('#listMemo')") is True, "the results page offers the shortlist memo")
         _sl = api.call("POST", "/api/reports/search", {"text": q})

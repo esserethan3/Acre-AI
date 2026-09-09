@@ -163,6 +163,7 @@ async function searchView(q, overrides) {
   <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}${p.area ? `<button class="chip" id="areaClear" title="Screen the whole state again">${esc(p.area.label)} ✕</button>` : ''}</div>
   <div class="funnel"><div class="step"><span class="up">Texas parcels analysed</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the hard requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Qualified (readiness ≥ ${p.min_readiness || 55}, no NO-GO)</span><b>${fmt(f.qualified)}</b></div><div class="step hi"><span class="up">Tier 1</span><b>${f.tier1.length}</b></div></div>
   ${f.note ? `<p class="small warn">${esc(f.note)}</p>` : ''}
+  <details class="card" id="whereCard" style="margin:10px 0"><summary><b>Where they are</b> <span class="small mute">— the parcels that meet the hard requirements, county by county</span></summary><div id="whereOut"><p class="mute small">Counting…</p></div></details>
   ${since ? `<p class="small" id="sinceLine"><b>${esc(since.name)}</b> run now${since.first ? ' — its first run, so nothing is new yet; the next run says what entered and left' : `. Since the last run (${when(since.last_run)}): <b>${since.entered.length}</b> entered Tier 1${since.entered.length ? ' — ' + siteLinks(since.entered) : ''}; <b>${since.left.length}</b> left${since.left.length ? ' — ' + siteLinks(since.left) : ''}. New rows are marked.`}</p>` : ''}
   <details id="scenarioBox" class="card" style="margin:10px 0"${SCENARIO ? ' open' : ''}><summary><b>Scenario</b> <span class="small mute">— change the ask and see what moves: the load, the water, the acres, the miles; the parcels do not change, the question does</span></summary>
     <form id="scForm" class="row" style="margin-top:8px" aria-label="Scenario">${[['load_mw', 'MW'], ['water_afy', 'AF/yr'], ['acres_min', 'Acres min'], ['acres_max', 'Acres max'], ['transmission_max_mi', 'Transmission mi'], ['transmission_min_kv', 'kV'], ['exit_max_mi', 'Exit mi'], ['interstate_max_mi', 'Interstate mi'], ['flood_max_pct', 'Flood %'], ['floodway_max_pct', 'Floodway %'], ['min_readiness', 'Readiness ≥']].map(([k, l]) => `<label class="small">${l} <input class="sc" data-k="${k}" type="number" step="any" value="${(SCENARIO && SCENARIO[k] != null) ? SCENARIO[k] : (p[k] ?? '')}" style="width:74px"></label>`).join('')}
@@ -192,6 +193,19 @@ async function searchView(q, overrides) {
     try { const r = await api('/api/search/scenarios', {body: {text: q, base: SCENARIO || undefined, variants: [{overrides: ov}]}}); renderScenario(out, r); } catch (err) { out.innerHTML = `<p class="small warn">${esc(err.message)}</p>`; } };
   $('#scApply').onclick = () => { const ov = {...(SCENARIO || {}), ...scRead()}; searchView(q, Object.keys(ov).length ? ov : null); };
   if ($('#scClear')) $('#scClear').onclick = () => searchView(q, null);
+  // where to look: one group-by over the same screen, opened on demand so a search that is never asked costs nothing
+  $('#whereCard').addEventListener('toggle', async () => { const box = $('#whereCard'); if (!box.open || box.dataset.done) return; box.dataset.done = '1';
+    try { const body = {text: q}; if (SCENARIO) body.overrides = SCENARIO; if (areaBody) body.area = areaBody;
+      const w = await api('/api/search/counties', {body});
+      const pick = c => `#/search/${encodeURIComponent(q + ' in ' + c + ' County')}`;
+      $('#whereOut').innerHTML = w.counties.length
+        ? `<p class="small">${fmt(w.matched)} parcels meet the hard requirements, in <b>${w.counties_all}</b> counties${w.rest ? `; the ${w.counties.length} below hold ${fmt(w.matched - w.rest)} of them` : ''}. <span class="mute">${esc(w.note)}</span></p>
+           <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the hard requirements</caption><thead><tr><th>County</th><th class="n">Parcels</th><th class="n">Median acres</th><th class="n">Largest</th><th class="n">Median miles to HV</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
+          + w.counties.map(c => `<tr><td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${fmt(c.acres_median, 1)}</td><td class="n">${fmt(c.acres_max, 1)}</td><td class="n">${c.transmission_median_mi == null ? '—' : fmt(c.transmission_median_mi, 1)}</td>`
+              + `<td>${w.asked_counties.length ? '' : `<a class="chip" href="${pick(c.county)}">Only ${esc(c.county)}</a>`}</td></tr>`).join('')
+          + '</tbody></table></div>'
+        : '<p class="mute small">No parcel meets the hard requirements anywhere in the state, so there is no county to name.</p>'; }
+    catch (e) { $('#whereOut').innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; } });
   if ($('#areaClear')) $('#areaClear').onclick = () => { AREA = null; searchView(q, SCENARIO); };
   $('#saveSearch').onclick = () => saveSearchDialog(q, f);
   // the shortlist on one page for whoever asked: a share link, a PDF and a markdown twin, like every other memo

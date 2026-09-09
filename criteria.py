@@ -488,6 +488,25 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
                                     + "; tighten the profile to read them all" if matched > limit else None)}
 
 
+def by_county(p: dict, con=None, index_dir: str = INDEX, top: int = 40) -> dict:
+    """Where the parcels that meet the ask's hard requirements are, county by county — one
+    group-by over the same screen the funnel counts. Acreage and transmission distance are
+    the county's medians among those parcels; no readiness is scored here, so this says where
+    to look, not which parcel to buy."""
+    con = con or connect(index_dir)
+    where = where_sql(p)
+    rows = con.execute(
+        f'select county, count(*) as n, median("parcel.gross_acres") as acres, median("parcel.grid_hv_m") as hv_m, '
+        f'max("parcel.gross_acres") as acres_max from parcels where {where} group by county order by n desc, county'
+    ).fetchall()
+    out = [{"county": r[0], "matched": int(r[1]), "acres_median": round(r[2], 1) if r[2] is not None else None,
+            "transmission_median_mi": round(r[3] / MI, 1) if r[3] is not None else None,
+            "acres_max": round(r[4], 1) if r[4] is not None else None} for r in rows]
+    return {"counties": out[:top], "counties_all": len(out), "matched": sum(x["matched"] for x in out),
+            "rest": sum(x["matched"] for x in out[top:]), "note": "The parcels that meet the hard requirements, by county. "
+            "Readiness is not scored here — this says where the inventory is, not which parcel to buy."}
+
+
 def funnel_text(f: dict) -> str:
     p = f["profile"]
     out = [f"understood: {'; '.join(p['understood'])}" + (f"   (not read: {', '.join(p['ignored'])})" if p["ignored"] else ""),

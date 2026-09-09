@@ -226,6 +226,13 @@ def main() -> None:
               "the deadline chip keeps the deadline alert alone and the summary says so")
         ev("document.querySelector('#alQ').value = 'moved'; document.querySelector('#alQ').dispatchEvent(new Event('input')); true")
         check(until("document.querySelectorAll('#alList .al').length === 0 && document.querySelector('#alList').textContent.includes('Nothing matches')", 20), "a word that no deadline alert carries leaves the deadline list empty and says so")
+        check(go("#/alerts", "document.querySelectorAll('#alList .al').length >= 1", 60) and until("!!document.querySelector('.alTask')", 20), "an alert on a site offers Make a task")
+        ev("document.querySelector('.alTask').click(); true")
+        check(until("!!document.querySelector('#atGo') && document.querySelector('#atTitle').value.length > 0 && document.querySelector('#atDue').value.length === 10", 10), "the drawer opens with the alert's words as the title and a date a week out")
+        _tk0 = len(api.call("GET", "/api/tasks?scope=open")["tasks"])
+        ev("document.querySelector('#atTitle').value = 'Smoke: from the alert'; document.querySelector('#atGo').click(); true")
+        check(until("document.querySelector('#toast').textContent.includes('Task set')", 20) and any(t_["title"] == "Smoke: from the alert" and t_["assigned_to"] for t_ in api.call("GET", "/api/tasks?scope=open")["tasks"]) and len(api.call("GET", "/api/tasks?scope=open")["tasks"]) == _tk0 + 1,
+              "Set the task writes it on the alert's site, assigned to the person, and says so")
         check(go("#/alerts/all/unread", "!!document.querySelector('#alUnread') && document.querySelector('#alUnread').checked", 60) and until("document.querySelector('#alList').textContent.includes('Nothing unread')", 20),
               "the unread-only view opens from the hash with the toggle on, and says nothing is unread once the page has been read")
         check(go("#/knowledge", "!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('Knowledge')", 60), "Knowledge renders")

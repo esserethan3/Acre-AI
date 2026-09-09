@@ -1419,6 +1419,7 @@ def main() -> None:
     _fx = cx2.get("/api/pipeline").json(); _fv = cv2.get("/api/pipeline").json(); _fk = c3.get("/api/pipeline", headers=_hk).json()
     check(_fx["scoped"] and sum(_fx["by_stage"].values()) <= sum(_fn["by_stage"].values()) and _fv["by_stage"] == _fn["by_stage"] and _fk["by_stage"] == _fn["by_stage"] and TestClient(A.app).get("/api/pipeline").status_code == 401,
           "a consultant's funnel is their projects' alone, a viewer's and a key's are the workspace's, and nobody signed out reads it")
+    check('class="sm alTask"' in _ajs and "A task from this alert" in _ajs and "id=\"atGo\"" in _ajs and "assigned_to: $('#atMine').checked ? ME.user.id : null" in _ajs, "an alert with a site offers Make a task, and the drawer sets it on the site with a date, a kind and the caller as its holder")
     check('id="funnel"' in _ajs and "Across the pipelines" in _ajs and "Why sites were rejected" in _ajs and "Median days at each stage" in _ajs, "the Projects page carries the funnel card with the stage days and the reasons")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm

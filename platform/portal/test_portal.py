@@ -1346,6 +1346,28 @@ def main() -> None:
     for _pid_ in (_pc["id"], _pk["id"], _pe["id"]):
         c.patch(f"/api/projects/{_pid_}", json={"archived": True})
     check('id="copyProj"' in _ajs and 'id="cpKeep"' in _ajs and 'id="cpSites"' in _ajs and "/copy`" in _ajs, "the project page carries the Copy button with its name, its sites and its stage choice")
+    # what each person carries: the Team read counts a person's sites in the live pipelines and their open and overdue deadlines; the tasks bar sets or clears a date
+    _tm0 = {u_["id"]: u_ for u_ in c.get("/api/team").json()["users"]}
+    _wk = c.post(A_ + "/tasks", json={"title": "Workload: walk the line", "due_at": "2020-02-02", "kind": "custom", "assigned_to": _me_id}).json()["id"]
+    _wk2 = c.post(A_ + "/tasks", json={"title": "Workload: no date yet", "kind": "custom", "assigned_to": _me_id}).json()["id"]
+    c.patch(f"/api/sites/{sid}", json={"assigned_to": _me_id})
+    _tm1 = {u_["id"]: u_ for u_ in c.get("/api/team").json()["users"]}
+    check(_tm1[_me_id]["open_tasks"] == _tm0[_me_id]["open_tasks"] + 2 and _tm1[_me_id]["overdue_tasks"] == _tm0[_me_id]["overdue_tasks"] + 1 and _tm1[_me_id]["sites"] >= 1
+          and all(k_ in _tm1[_v2t] for k_ in ("sites", "open_tasks", "overdue_tasks")) and cv2.get("/api/team").json()["users"][0].get("sites") is not None,
+          "the Team read counts each person's assigned sites, open deadlines and overdue ones; a viewer reads the same")
+    _bdue = c.post("/api/tasks/bulk", json={"ids": [_wk, _wk2], "due_at": "2032-01-02"}).json(); _bdue2 = c.post("/api/tasks/bulk", json={"ids": [_wk, _wk2], "due_at": "2032-01-02"}).json()
+    _wkt = {k_["id"]: k_ for k_ in c.get("/api/tasks?scope=open").json()["tasks"]}
+    check(_bdue["changed"] == 2 and _bdue2["changed"] == 0 and _bdue2["skipped"] == 2 and _wkt[_wk]["due_at"] == A._when("2032-01-02") and _wkt[_wk2]["due_at"] == A._when("2032-01-02")
+          and c.get("/api/team").json()["users"] and {u_["id"]: u_ for u_ in c.get("/api/team").json()["users"]}[_me_id]["overdue_tasks"] == _tm0[_me_id]["overdue_tasks"],
+          "a date set on two tasks at once lands on both, a second time changes nothing, and the overdue count falls with it")
+    _bclr = c.post("/api/tasks/bulk", json={"ids": [_wk2], "due_at": ""}).json()
+    check(_bclr["changed"] == 1 and {k_["id"]: k_ for k_ in c.get("/api/tasks?scope=open").json()["tasks"]}[_wk2]["due_at"] is None
+          and any(a_["text"].startswith("1 of 1 tasks date cleared") for a_ in c.get("/api/activity?q=date%20cleared").json()["activity"]),
+          "an empty date clears the deadline and the log says so")
+    for _k in (_wk, _wk2):
+        c.delete(f"/api/tasks/{_k}")
+    check('id="tkDue"' in _ajs and "id=\"tkDueGo\"" in _ajs and "due_at: d || ''" in _ajs and '<th class="n">Sites</th><th class="n">Deadlines</th>' in _ajs and "overdue</span>" in _ajs,
+          "the tasks bar offers a date to set or clear, and the Team page carries each person's sites and deadlines")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

@@ -353,6 +353,36 @@ def main() -> None:
     check(_arc_pipe.get("archived") == 1 and _arc_pipe.get("project") == "Set aside" and 'class="ul" href="#/project/${p.project_id}"' in _ajs and "(archived)" in _ajs,
           "the site page's pipeline line says which project is archived, and marks the project link in its sentence")
     check(c.post(f"/api/projects/{_ip}/report", json={}).status_code == 200 and c.post("/api/projects/999/report", json={}).status_code == 404, "the imported project has a memo too; an unknown project is a 404")
+    # the packet: each live site's own memo bound behind one cover, under one share link
+    _pkids = [s_["id"] for s_ in c.get(f"/api/projects/{pid}").json()["sites"] if s_["stage"] not in ("rejected", "closed")]
+    _pk = c.post(f"/api/projects/{pid}/packet", json={}).json()
+    _pkh = c.get(_pk["url"]).text; _pkmd = c.get(_pk["url"] + ".md").text
+    check(_pk["sites"] == 2 and _pk["left_out"] == [] and "SITE PACKET" in _pkh and "Contents" in _pkh
+          and _pkh.count('class=pk-part') == 2 and 'id=pk1' in _pkh and 'id=pk2' in _pkh
+          and _pkh.count("<!doctype html>") == 1 and _pkh.count("<style>") == 1
+          and "DEMO-1" in _pkh and "FLOOD-1" in _pkh and "1 of 2" in _pkh
+          and _pkmd.startswith("# Acre site packet") and "## Contents" in _pkmd and _pkmd.count("# Acre acquisition memo") == 2,
+          f"the packet binds both sites' full memos into one document with one cover and one contents ({_pk['title']!r})")
+    check("overflow-wrap:anywhere" in _pkh, "a project named with one long unbroken word wraps on the cover rather than running off the page")
+    _pkr = next(r_ for r_ in c.get("/api/reports").json()["reports"] if r_["id"] == _pk["id"])
+    check(_pkr["kind"] == "packet" and _pkr["project_id"] == pid and _pkr["apn"] is None
+          and all(any("packet sent" in e["text"] for e in c.get(f"/api/sites/{i_}").json()["events"]) for i_ in _pkids),
+          "the packet is its own kind of memo and each site's record says it was sent")
+    _pk1 = c.post(f"/api/projects/{pid}/packet", json={"sites": [_pkids[0]], "note": "For the Thursday call."}).json()
+    _pk1h = c.get(_pk1["url"]).text
+    check(_pk1["sites"] == 1 and _pk1h.count("class=pk-part") == 1 and "For the Thursday call." in _pk1h and "1 of 1" in _pk1h,
+          "a packet can be a chosen site or two, with a line for the cover")
+    check(c.post(f"/api/projects/{pid}/packet", json={"sites": [999999]}).status_code == 400
+          and c.post(f"/api/projects/{pid}/packet", json={"sites": []}).status_code == 400
+          and c.post(f"/api/projects/{pid}/packet", json={"sites": list(range(1, 20))}).status_code == 400
+          and c.post(f"/api/projects/{_arc}/packet", json={}).status_code in (200, 400)
+          and c.post("/api/projects/999/packet", json={}).status_code == 404,
+          "a stranger's site, an empty list, more than twelve and an unknown project are each refused")
+    check(not any(w in _pkh for w in ("SOMEONE", "OWNER_NAME", "MAIL_ADDR", "LEGAL_DESC", "1 Main")) and "packet: 'Site packet'" in _ajs
+          and 'id="pktGo"' in _ajs and "/packet" in _ajs and "pksel" in _ajs,
+          "no owner name, mailing address or legal description is in a packet, and the project page offers one")
+    for _r in (_pk, _pk1):
+        c.delete(f"/api/reports/{_r['id']}")
     # the comparison memo: the tray's sites in the same form; the re-score on demand
     _cm = c.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}, {"county": "Bell", "apn": "NOPE"}]}).json()
     _ch = c.get(_cm["url"]).text
@@ -1508,7 +1538,7 @@ def main() -> None:
           f"the memo carries the funnel, the ask as read and every Tier 1 site, in the page and the markdown ({_sl['title'][:70]!r})")
     _slr = next(r_ for r_ in c.get("/api/reports").json()["reports"] if r_["id"] == _sl["id"])
     _slk = {r_["kind"] for r_ in c.get("/api/reports").json()["reports"]}
-    check(_slr["kind"] == "shortlist" and _slr["apn"] is None and _slr["project_id"] is None and "shortlist" in _slk and _slk <= {"site", "pipeline", "comparison", "shortlist"}
+    check(_slr["kind"] == "shortlist" and _slr["apn"] is None and _slr["project_id"] is None and "shortlist" in _slk and _slk <= {"site", "pipeline", "comparison", "shortlist", "packet"}
           and all(r_["kind"] for r_ in c.get("/api/reports").json()["reports"]),
           f"every report says which memo it is rather than being guessed from its columns ({sorted(_slk)})")
     check(c.post("/api/reports/search", json={"text": ""}).status_code == 400 and c.post("/api/reports/search", json={"text": "500 acres in Loving County with 765 kV within 1 mile and no floodplain at all"}).status_code == 400
@@ -1635,6 +1665,8 @@ def main() -> None:
           and all("DEMO-1" not in t and "SOMEONE" not in t for t in (_cmph, _cmpm, _cmp0h)),
           "without an ask the ask rows are absent, nothing is ranked, and no parcel or owner is named")
     c.delete(f"/api/reports/{_cmp['id']}"); c.delete(f"/api/reports/{_cmp0['id']}"); os.remove(_bell2); A._coverage_cache.clear()
+    check(cv2.post(f"/api/projects/{pid}/packet", json={}).status_code == 403 and cx2.post(f"/api/projects/{pid}/packet", json={}).status_code == 403,
+          "a viewer and an external consultant are refused the packet")
     check("counties: 'Counties compared'" in _ajs and "/api/reports/counties" in _ajs and 'id="cmpGo"' in _ajs and "csel" in _ajs,
           "the results page ticks counties to compare and the Reports page names the kind")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt

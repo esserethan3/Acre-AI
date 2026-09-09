@@ -1058,6 +1058,73 @@ def counties_markdown(c: dict, ws: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+PACKET_CSS = """
+.pk-cover{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+.pk-cover h1,.pk-back{overflow-wrap:anywhere}
+.pk-toc{margin:18px 0 0}.pk-toc li{margin:4px 0}
+.pk-part{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}
+.pk-part .page{padding:0;max-width:none}
+.pk-back{font-size:12px;color:var(--mute)}
+@media print{.pk-part{break-before:page;border-top:0}}
+"""
+
+
+def _inner_page(doc: str) -> str:
+    """One memo's page out of its own document, so several can be bound into one."""
+    i = doc.find("<div class=page>")
+    j = doc.rfind("</div></body></html>")
+    return doc[i:j] + "</div>" if i >= 0 and j > i else doc
+
+
+def packet_html(project: dict, parts: list, ws: dict, author: str | None = None, funnel: dict | None = None, note: str | None = None) -> str:
+    """The packet: one project's sites bound into a single document — a cover, a contents, and
+    each site's own memo in full, one after another. What a client is actually sent, in one link.
+    `parts` is a list of {site, html} where html is that site's memo document."""
+    name = project.get("name") or "Project"
+    t = project.get("target") or {}
+    rows = "".join(
+        f"<li><a href=\"#pk{i + 1}\">{i + 1}. {_esc(p_['site']['county'])} County {_esc(p_['site']['apn'])}</a> — "
+        f"{_esc(p_['site'].get('verdict') or 'not scored')}, readiness {'—' if p_['site'].get('readiness') is None else round(p_['site']['readiness'])}"
+        f"{(', ' + _esc(STAGE_LABEL.get(p_['site'].get('stage'), p_['site'].get('stage') or ''))) if p_['site'].get('stage') else ''}</li>"
+        for i, p_ in enumerate(parts))
+    fn = funnel or {}
+    fline = (f"{fn.get('analysed'):,} parcels analysed, {fn.get('qualified'):,} qualified, {len(parts)} in this packet."
+             if fn.get("analysed") else f"{len(parts)} site{'' if len(parts) == 1 else 's'} in this packet.")
+    out = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre packet — {_esc(name)}</title><style>{CSS}{PACKET_CSS}</style></head><body><div class=page>",
+           f"<div class=pk-cover><div class=brand>ACRE AI · SITE PACKET</div><h1>{_esc(name)}</h1>",
+           f"<div class=mute>{_esc(t.get('label') or t.get('use') or '')}"
+           + (f" · {t['load_mw']:,.0f} MW" if t.get("load_mw") else "") + (f" · {t['water_afy']:,.0f} acre-ft/yr" if t.get("water_afy") else "")
+           + (f" · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres" if t.get("acres") else "") + "</div>",
+           f"<div class=mute>{_esc(fline)}</div></div>",
+           (f"<p>{_esc(note)}</p>" if note else ""),
+           "<h2>Contents</h2><ol class=pk-toc>" + rows + "</ol>",
+           "<p class=mute>Each site follows in full: the recommendation, every read with its tier, the county's own rules, the price and the "
+           "outstanding diligence. Nothing here is a valuation or an offer, and no owner, mailing address or legal description is printed.</p>",
+           "</div>"]
+    for i, p_ in enumerate(parts):
+        s_ = p_["site"]
+        out.append(f"<div class=pk-part id=pk{i + 1}><div class=page><p class=pk-back>{i + 1} of {len(parts)} · "
+                   f"{_esc(name)}</p></div>{_inner_page(p_['html'])}</div>")
+    out.append("</body></html>")
+    return "".join(out)
+
+
+def packet_markdown(project: dict, parts: list, ws: dict, funnel: dict | None = None, note: str | None = None) -> str:
+    name = project.get("name") or "Project"
+    L = [f"# Acre site packet — {name}", ""]
+    if note:
+        L += [note, ""]
+    L += [f"{len(parts)} site{'' if len(parts) == 1 else 's'}.", "", "## Contents", ""]
+    L += [f"{i + 1}. {p_['site']['county']} County {p_['site']['apn']} — {p_['site'].get('verdict') or 'not scored'}, "
+          f"readiness {'—' if p_['site'].get('readiness') is None else round(p_['site']['readiness'])}" for i, p_ in enumerate(parts)]
+    for i, p_ in enumerate(parts):
+        L += ["", "---", ""]
+        L.append(p_["md"] if p_.get("md") else f"## {p_['site']['county']} County {p_['site']['apn']}\n\n_This site's memo could not be written; the parcel is no longer in the index._")
+    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Nothing here is a valuation or an offer, and no owner name, "
+          "mailing address or legal description is printed._"]
+    return "\n".join(L) + "\n"
+
+
 # ------------------------------------------------------------------ exports --
 
 FLAT = ("rank", "county", "apn", "acres", "readiness", "verdict", "stage", "stage_reason", "top_pct", "lon", "lat")

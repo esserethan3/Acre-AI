@@ -3377,6 +3377,65 @@ async def report_create(request: Request):
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
+PACKET_SITES = 12                  # what a person actually reads in one sitting, and what a browser prints without dying
+
+
+@app.post("/api/projects/{pid}/packet")
+async def project_packet(request: Request, pid: int):
+    """The packet: a project's sites bound into one document — a cover, a contents and each site's
+    own memo in full, under a single share token with a PDF and a markdown twin. The pipeline memo
+    is what the committee reads; the packet is what the client is sent."""
+    u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid); d = await body(request)
+    t0 = now()
+    p["target"] = db.loads(p.get("target_json")); target = p["target"] or target_from(u["workspace"], {})
+    want = d.get("sites")
+    rows = q("select * from sites where project_id=? order by readiness is null, readiness desc, id", (pid,))
+    if want is not None:
+        ids = set(_ids(want, cap=PACKET_SITES, what="sites"))
+        rows = [r_ for r_ in rows if r_["id"] in ids]
+        if not rows:
+            raise HTTPException(400, "none of those sites is in this project")
+    else:
+        rows = [r_ for r_ in rows if r_["stage"] in memo_mod.LIVE_STAGES]
+    if not rows:
+        raise HTTPException(400, "the project has no live site to put in a packet")
+    if len(rows) > PACKET_SITES:
+        raise HTTPException(400, f"a packet holds {PACKET_SITES} sites at most — name the ones to send")
+    _assignees(rows)
+    note = _s(d.get("note"), 600)
+    author = u.get("name") or u.get("email")
+    parts, missed = [], []
+    for r_ in rows:
+        r_["snapshot"] = db.loads(r_.pop("snapshot_json", None))
+        try:
+            pay = site_payload(r_["county"], r_["apn"], target, u["workspace_id"])
+        except Exception:
+            missed.append(f"{r_['county']} {r_['apn']}")        # a parcel no longer in the index is left out and said so
+            continue
+        r_["verdict"] = pay.get("verdict"); r_["readiness"] = pay.get("readiness")
+        parts.append({"site": r_, "html": memo_mod.html(pay, u["workspace"], author=author, project=p), "md": memo_mod.markdown(pay, u["workspace"])})
+    if not parts:
+        raise HTTPException(400, "no site in the packet is still in the index")
+    fn = _funnel(u["workspace_id"], [pid])
+    html = memo_mod.packet_html(p, parts, u["workspace"], author=author, funnel=fn, note=note)
+    md = memo_mod.packet_markdown(p, parts, u["workspace"], funnel=fn, note=note)
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
+        fh.write(md)
+    title = f"Packet: {p['name']} — {len(parts)} site{'' if len(parts) == 1 else 's'}"
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'packet')",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], pid))
+    for pt in parts:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (pt["site"]["id"], u["id"], now(), "report", f"packet sent ({token})"))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"packet: {p['name']} ({len(parts)} sites)")
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(parts), "left_out": missed,
+            "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
+
+
 RESCORE_MOVE = 5.0
 
 

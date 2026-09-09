@@ -203,6 +203,21 @@ def main() -> None:
         # counties compared: ticking the county roll-up puts two side by side
         ev("document.querySelector('#whereCard').open = true; document.querySelector('#whereCard').dispatchEvent(new Event('toggle')); true")
         check(until("!!document.querySelector('#cmpGo') && document.querySelector('#cmpGo').disabled", 60), "the roll-up offers the comparison, refused until two counties are ticked")
+        # the packet: each live site's memo bound into one document from the project page
+        check(go(f"#/project/{pid}", "!!document.querySelector('#pktGo')", 60), "the project page offers the packet")
+        ev("document.querySelector('#pktGo').click(); true")
+        check(until("!!document.querySelector('#pkMake') && document.querySelectorAll('.pksel').length >= 1", 20)
+              and ev("[...document.querySelectorAll('.pksel')].every(i => i.checked) && !document.querySelector('#pkMake').disabled") is True,
+              "the drawer lists the live sites, ticked, ready to send")
+        ev("document.querySelectorAll('.pksel').forEach(i => { i.checked = false; i.dispatchEvent(new Event('change')); }); true")
+        check(until("document.querySelector('#pkMake').disabled && document.querySelector('#pkMsg').textContent.includes('at least one')", 20),
+              "untick everything and the packet cannot be written")
+        ev("(() => { const i = document.querySelector('.pksel'); i.checked = true; i.dispatchEvent(new Event('change')); })(); document.querySelector('#pkMake').click(); true")
+        check(until("document.querySelector('#toast').textContent.includes('Packet ready')", 120), "one site ticked writes the packet and says so")
+        _pkr = [r_ for r_ in api.call("GET", "/api/reports")["reports"] if r_["kind"] == "packet"]
+        check(len(_pkr) == 1 and _pkr[0]["project_id"] == pid, f"the packet is listed as its own kind against the project ({_pkr[:1]})")
+        api.call("DELETE", f"/api/reports/{_pkr[0]['id']}")
+        check(go("#/search/" + urllib.parse.quote(q), "document.querySelectorAll('#view tbody tr').length > 0", 90), "the results come back after the packet")
         check(ev("(() => { const i = document.querySelector('#view .rsel'); if (!i) return 'no checkbox'; i.click(); const b = document.querySelector('#selBar'); return !b.hidden && document.querySelector('#selN').textContent === '1 selected' && location.hash.startsWith('#/search/'); })()") is True,
               "ticking a result shows the selection bar with the count and stays on the page")
         ev("document.querySelector('#selAdd').click(); true")

@@ -187,6 +187,15 @@ def main() -> None:
         check(ev("document.querySelector('#bulkBar') && document.querySelector('#bulkBar').hidden === true") is True, "the bulk bar is hidden until a card is ticked")
         ev("document.querySelector('.scard .sel').click(); true")
         check(until("document.querySelector('#bulkBar').hidden === false && document.querySelector('#bulkN').textContent.startsWith('1 selected')", 5), "ticking a card shows the bar with the count")
+        # a project copied from the page: the drawer, the copy's page with the same board, then set aside again
+        ev("document.querySelector('#copyProj').click(); true")
+        check(until("!!document.querySelector('#cpName') && document.querySelector('#cpName').value.endsWith('(copy)') && document.querySelector('#cpSites').checked", 10), "Copy opens a drawer named for the copy with the sites coming along")
+        ev("document.querySelector('#cpGo').click(); true")
+        check(until("location.hash !== '#/project/" + str(pid) + "' && document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('(copy)') && document.querySelectorAll('.scard').length >= 2", 30),
+              "the copy opens on its own page with the same board")
+        _cp_id = ev("+location.hash.split('/').pop()")
+        if _cp_id:
+            api.call("PATCH", f"/api/projects/{_cp_id}", {"archived": True})
         # the other pages
         # a card's drawer: who the site is assigned to, with the team listed
         ev("document.querySelector('.scard b').click(); true")

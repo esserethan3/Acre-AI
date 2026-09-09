@@ -164,7 +164,14 @@ assigned to them; the store keeps the link's hash, and a replaced, removed or
 unknown link is `404`. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row
-that was not there before. `POST /api/sites/assign {ids, assigned_to}` hands
+that was not there before. `POST /api/projects/{id}/copy {name?, sites?, stage?}` makes a project again
+under a new name (`name`, else the original's with "(copy)") — the criteria,
+profile, target, use, description and the consultants on it — and, unless
+`sites` is `false`, its pipeline: each site with its score, verdict, tier,
+snapshot and holder, every one at `identified` (`stage: "reset"`, the default)
+or where it stands with its reason (`stage: "keep"`); the tasks, offers,
+contacts, documents, questions, memos and saved searches stay with the
+original; answers `id`, `name`, `sites`, `members`, `stage`. `POST /api/sites/assign {ids, assigned_to}` hands
 up to 200 sites of the workspace to one person (or to nobody with `null`) at
 once — a site already with them is left as it is — and answers with
 `assigned`, `skipped` and the `assignee`; each hand-over writes the site's

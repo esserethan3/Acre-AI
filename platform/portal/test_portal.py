@@ -342,11 +342,13 @@ def main() -> None:
     _pm = c.post(f"/api/projects/{pid}/report", json={}).json()          # written again for the checks below
     # an archived project leaves the live list, is listed under archived=1, still opens, and comes back
     _arc = c.post("/api/projects", json={"name": "Set aside", "criteria_text": "Industrial site 50 acres in Bell County"}).json()["id"]
-    c.patch(f"/api/projects/{_arc}", json={"archived": True})
+    _arcs = c.post(f"/api/projects/{_arc}/sites", json={"county": "Bell", "apn": "FLOOD-1"}).json()["ids"][0]
+    _on_list = lambda: any(s_["id"] == _arcs for s_ in c.get("/api/sites").json()["sites"])
+    _arc_before = _on_list(); c.patch(f"/api/projects/{_arc}", json={"archived": True}); _arc_while = _on_list()
     check(not any(p_["id"] == _arc for p_ in c.get("/api/projects").json()["projects"]) and any(p_["id"] == _arc for p_ in c.get("/api/projects?archived=1").json()["projects"])
-          and c.get(f"/api/projects/{_arc}").json()["archived"] == 1 and c.patch(f"/api/projects/{_arc}", json={"archived": False}).status_code == 200
-          and any(p_["id"] == _arc for p_ in c.get("/api/projects").json()["projects"]) and not c.get("/api/projects?archived=1").json()["projects"],
-          "an archived project is listed under archived=1, still opens, and reopens into the live list")
+          and c.get(f"/api/projects/{_arc}").json()["archived"] == 1 and _arc_before and not _arc_while and c.patch(f"/api/projects/{_arc}", json={"archived": False}).status_code == 200
+          and any(p_["id"] == _arc for p_ in c.get("/api/projects").json()["projects"]) and not c.get("/api/projects?archived=1").json()["projects"] and _on_list(),
+          "an archived project is listed under archived=1, still opens, and reopens into the live list; its sites leave the Sites list with it and come back")
     check(c.post(f"/api/projects/{_ip}/report", json={}).status_code == 200 and c.post("/api/projects/999/report", json={}).status_code == 404, "the imported project has a memo too; an unknown project is a 404")
     # the comparison memo: the tray's sites in the same form; the re-score on demand
     _cm = c.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}, {"county": "Bell", "apn": "NOPE"}]}).json()
@@ -1312,6 +1314,32 @@ def main() -> None:
     _bu = c.post("/api/sites/assign", json={"ids": _bids, "assigned_to": None}).json()
     check(_bu["assigned"] == 2 and _bu["assignee"] is None and not cv2.get("/api/sites?mine=1").json()["sites"] and any(a_["text"].startswith("2 of 2 sites unassigned") for a_ in c.get("/api/activity?q=unassigned").json()["activity"]),
           "unassigning them at once clears the person's list and leaves one activity line")
+    # a project copied: the criteria, target, use, description and consultants come along, and the pipeline at identified or where each site stands; the rest stays
+    _po = c.get(f"/api/projects/{pid}").json()
+    _pc = c.post(f"/api/projects/{pid}/copy", json={}).json(); _pn = c.get(f"/api/projects/{_pc['id']}").json()
+    _pair = lambda a_, b_: [(s_, o_) for s_ in a_["sites"] for o_ in b_["sites"] if (s_["county"], s_["apn"]) == (o_["county"], o_["apn"])]
+    check(_pc["id"] != pid and _pc["name"] == _po["name"] + " (copy)" and _pc["sites"] == len(_po["sites"]) > 0 and _pc["members"] == len(_po["members"]) and _pn["name"] == _pc["name"]
+          and _pn["criteria_text"] == _po["criteria_text"] and _pn["use"] == _po["use"] and _pn["target"] == _po["target"] and _pn["profile"] == _po["profile"] and _pn["description"] == _po["description"]
+          and sorted(m_["id"] for m_ in _pn["members"]) == sorted(m_["id"] for m_ in _po["members"]) and len(_pair(_pn, _po)) == len(_po["sites"]) == len(_pn["sites"])
+          and all(s_["stage"] == "identified" and s_["stage_reason"] is None and s_["id"] != o_["id"] and s_["readiness"] == o_["readiness"] and s_["tier"] == o_["tier"] and s_["snapshot"] == o_["snapshot"]
+                  and s_["assigned_to"] == o_["assigned_to"] and s_["assignee"] == o_["assignee"] for s_, o_ in _pair(_pn, _po))
+          and len(_pn["activity"]) == len(_pn["sites"]) and all(a_["text"] == f"identified (copied from {_po['name']})" for a_ in _pn["activity"]) and not _pn["tasks"] and not _pn["searches"] and not _pn["reports"]
+          and not _pn["archived"] and any(p_["id"] == _pc["id"] for p_ in c.get("/api/projects").json()["projects"]),
+          "a copy carries the criteria, target, use, description, consultants and every site with its score, tier, snapshot and holder at identified, each with an event saying where it came from; the tasks, searches and memos stay")
+    _pk = c.post(f"/api/projects/{pid}/copy", json={"name": "  Template run  ", "stage": "keep"}).json(); _pkn = c.get(f"/api/projects/{_pk['id']}").json()
+    check(_pk["name"] == "Template run" and _pk["stage"] == "keep" and all(s_["stage"] == o_["stage"] and s_["stage_reason"] == o_["stage_reason"] and s_["stage_at"] == o_["stage_at"] for s_, o_ in _pair(_pkn, _po))
+          and all(a_["text"] == f"{s_['stage']} (copied from {_po['name']})" for s_ in _pkn["sites"] for a_ in _pkn["activity"] if a_["site_id"] == s_["id"]) and any(s_["stage"] != "identified" for s_ in _pkn["sites"]),
+          "stage=keep copies each site where it stands, with its reason and when it got there, and a name is trimmed")
+    _pe = c.post(f"/api/projects/{pid}/copy", json={"sites": False}).json(); _pen = c.get(f"/api/projects/{_pe['id']}").json()
+    check(_pe["sites"] == 0 and _pen["sites"] == [] and _pen["criteria_text"] == _po["criteria_text"] and _pen["target"] == _po["target"] and _pen["name"] == _po["name"] + " (copy)",
+          "sites=false copies the project alone — a template for the next region")
+    check(c.post(f"/api/projects/{pid}/copy", json={"stage": "later"}).status_code == 400 and c.post(f"/api/projects/{pid}/copy", json={"sites": "no"}).status_code == 400
+          and c.post("/api/projects/999999/copy", json={}).status_code == 404 and cv2.post(f"/api/projects/{pid}/copy", json={}).status_code == 403 and cx2.post(f"/api/projects/{pid}/copy", json={}).status_code == 403
+          and any(a_["text"] == f"project copied: Template run from {_po['name']} ({len(_po['sites'])} site{'' if len(_po['sites']) == 1 else 's'})" for a_ in c.get("/api/activity?q=project%20copied").json()["activity"]),
+          "an unknown stage or a non-boolean sites is a 400, an unknown project 404, a viewer and a consultant are refused, and the copy is a line in the log")
+    for _pid_ in (_pc["id"], _pk["id"], _pe["id"]):
+        c.patch(f"/api/projects/{_pid_}", json={"archived": True})
+    check('id="copyProj"' in _ajs and 'id="cpKeep"' in _ajs and 'id="cpSites"' in _ajs and "/copy`" in _ajs, "the project page carries the Copy button with its name, its sites and its stage choice")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

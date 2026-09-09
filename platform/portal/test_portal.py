@@ -1596,6 +1596,11 @@ def main() -> None:
           "an area, an override and a county in the sentence all reach it; an empty ask, a bad area and an unknown override are refused, a viewer reads it and a consultant does not")
     check('id="whereCard"' in _ajs and "/api/search/counties" in _ajs and "Median miles to HV" in _ajs and "Only ${esc(c.county)}" in _ajs,
           "the results page opens the county roll-up on demand and offers a chip per county")
+    check(all(x_["rules"] in ("own", "floor", "none") for x_ in _wc["counties"]) and _wc["rules_own"] == sum(1 for x_ in _wc["counties"] if x_["rules"] == "own")
+          and A.county_rules_flag("Bell") == "own" and A.county_rules_flag("Nowhere-at-all") == "none",
+          f"every county in the roll-up says whether its lot rules were read from its own order ({[(x_['county'], x_['rules']) for x_ in _wc['counties']]})")
+    check('id="whereOwn"' in _ajs and "RULES_BADGE" in _ajs and "rulesChip(c.rules)" in _ajs and "own order" in _ajs and "state floor" in _ajs,
+          "the roll-up and the map's table carry the standing as a chip, with a filter for the counties read from their own order")
     # why not this parcel: every hard requirement of the ask, asked about one account
     _wy = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1"}).json()
     _wyf = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "FLOOD-1"}).json()

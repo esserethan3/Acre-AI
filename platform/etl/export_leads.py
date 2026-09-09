@@ -131,6 +131,15 @@ def _public_water_note(t: dict) -> str | None:
 
 
 _BASIS_TEXT = {
+    # Somervell's chart says "2 Acre NET lot size" and the word "net" appears
+    # nowhere else in its 28 pages — no definition, no exclusion list, no other
+    # net figure. The key records that absence rather than guessing at one of
+    # the specific net keys below, and the text tells a reader the same thing
+    # the spec knows: the direction is certain, the size of it is not.
+    "net_undefined_by_instrument": "county measures this acre NET but its rules "
+                                   "never define what comes off; this count "
+                                   "divides gross acreage, so it runs high by "
+                                   "an amount the county has not stated",
     "net_of_easements": "county measures this acre NET of roads and easements; "
                         "this count divides gross acreage, so it runs high",
     "net_developable": "county measures this acre NET of water features and "

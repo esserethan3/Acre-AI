@@ -5323,6 +5323,145 @@ _fl = _kn.flat(_ents)
 check(len(_fl) == len(_ents) and _fl[0]["kind"] == "utility_response" and _fl[0]["f_mw"] == 150 and _fl[0]["f_station"] == "Navo" and all("apn" in r and "authority" in r and "source" in r for r in _fl) and any(r.get("f_findings") == "a pipeline easement; a lien" for r in _fl),
       "the export flattens every entry's fields into columns, lists joined")
 
+# ---- rulesgate: the five checks a document passes before it becomes a rule --
+# THE GATE EXISTS BECAUSE THE SPEC HAS BEEN WRONG ABOUT A DOCUMENT'S STATUS
+# TWICE. Blanco's figures sat UNVERIFIED over a cover page that said DRAFT
+# while the adopted copy said the same thing word for word, and 427 leads were
+# gated out for it. Zavala is the other direction and the dangerous one: the
+# file the county publishes today is a public hearing draft whose acreage
+# table reads exactly like law. These fixtures are TEXT, not PDFs, because CI
+# checks out a tree with no county documents in it — the gate has to be
+# provable without one.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "bulk"))
+import rulesgate as _rg                                              # noqa: E402
+
+# The real cover of Somervell's Rules & Regulations for Subdivisions, and the
+# body page carrying the authority clause and the lot chart, AS TWO PAGES.
+# The split is not cosmetic: check 3 treats page one as the cover, and the
+# character-count fallback below only applies when a caller has no pages. A
+# first draft of these fixtures was one flat string, and it failed — "draft
+# plat", eight lines into the body, landed inside the 1,200-character window
+# and rejected an adopted instrument. That is the exact false rejection the
+# cover rule exists to prevent, so the fixtures now feed the gate what
+# from_pdf feeds it.
+_SOM_COVER = """RULES & REGULATIONS FOR SUBDIVISIONS
+SOMERVELL COUNTY, TEXAS
+APPROVED AND ACCEPTED 07/14/03
+AMENDED AND APPROVED 01/19/09 03/10/14 11/13/17 02/11/19 03/11/19 03/09/20
+06/14/21 04/11/22
+"""
+_SOM_BODY = """Section 1.01 AUTHORITY: These rules are adopted by the Commissioners' Court of
+Somervell County, Texas, acting under chapter 232 of the Local Government Code.
+h. Lot sizes shall meet the requirements set forth in the following chart:
+MINIMUM LOT SIZE
+WITH ON-SITE SEWAGE. (Septic)
+WITH WELL                     WITH PUBLIC WATER
+2 Acre net lot size           1 Acre net lot size
+The 1st look plat shall further show the existing topography, and a draft plat
+may be submitted to the county engineer for comment before filing.
+"""
+_SOM_PAGES = [_SOM_COVER, _SOM_BODY]
+_SOM = "\n".join(_SOM_PAGES)
+
+_r = _rg.validate(_SOM, county="Somervell", quote="2 Acre net lot size",
+                  pages=_SOM_PAGES)
+check(_r.ok and _r.status == "VERIFIED" and [c.name for c in _r.checks] ==
+      ["county", "body", "adopted", "date", "quote"],
+      "the adopted Somervell rules clear all five checks and earn VERIFIED")
+check(_r.checks[3].evidence.endswith("04/11/22"),
+      "...and the date check reads the LAST amendment off the cover, 04/11/22 "
+      "— not the 2003 adoption, which is the version no longer in force")
+check(_r.checks[4].page == 2,
+      "...and the acreage sentence is cited to the page it sits on, because "
+      "'somewhere in the 28-page PDF' is not provenance")
+check(_r.checks[2].passed and "draft plat" in _SOM_BODY,
+      "...and 'draft plat' in the BODY does not fail the adoption check: "
+      "adopted subdivision rules discuss draft plats as ordinary business, and "
+      "scanning the whole document for the word would reject nearly every "
+      "genuine instrument")
+
+# The same document with no page list, which is what a caller who pasted text
+# hands the gate. The 1,200-character window then has to stand in for the
+# cover, and on a document this short it swallows the body. The gate is
+# CONSERVATIVE when it cannot see pages — it rejects rather than passes — and
+# that asymmetry is deliberate and asserted here so nobody 'fixes' it into
+# silence by widening the marker list.
+_flat = _rg.validate(_SOM, county="Somervell", quote="2 Acre net lot size")
+check(not _flat.ok and _flat.blocking[0].name == "adopted",
+      "without pages the gate falls back to a character window and REJECTS "
+      "this short document over its body text — the failure is toward refusing "
+      "a good document, never toward accepting a draft, and the cure is to "
+      "pass pages")
+
+# Zavala's label, on an otherwise identical cover. This is the whole point.
+_ZAV_PAGES = [_SOM_COVER.replace("SOMERVELL COUNTY, TEXAS",
+                                 "ZAVALA COUNTY, TEXAS\nPUBLIC HEARING DRAFT"),
+              _SOM_BODY.replace("Somervell County", "Zavala County")]
+_z = _rg.validate("\n".join(_ZAV_PAGES), county="Zavala",
+                  quote="2 Acre net lot size", pages=_ZAV_PAGES)
+check(not _z.ok and _z.status == "REJECTED"
+      and _z.blocking[0].name == "adopted"
+      and "public hearing draft" in _z.blocking[0].detail,
+      "a PUBLIC HEARING DRAFT cover is REJECTED even though its county, body, "
+      "dates and acreage sentence all check out — which is exactly the file "
+      "Zavala publishes and exactly the ingestion this gate exists to stop")
+
+# The wrong county's document, which is what a mis-served document-centre link
+# produces. Every other check still passes, so nothing else would catch it.
+_w = _rg.validate(_SOM, county="Hood", quote="2 Acre net lot size",
+                  pages=_SOM_PAGES)
+check(not _w.ok and _w.blocking[0].name == "county"
+      and "does not appear" in _w.blocking[0].detail,
+      "a document that never names the county being encoded is REJECTED — the "
+      "failure mode of a document-centre link served from the wrong county")
+
+# A figure that is not in the document it is credited to.
+_q = _rg.validate(_SOM, county="Somervell", quote="5 Acre net lot size",
+                  pages=_SOM_PAGES)
+check(not _q.ok and _q.blocking[0].name == "quote",
+      "a quote the document does not contain is REJECTED — the check that "
+      "catches a figure transcribed from a summary or a memory of the text")
+
+# An image-only scan. Added after the gate's second live case: Zavala's
+# published notice extracts to a single newline, and every check reported
+# "Zavala does not appear anywhere", which reads like a wrong-county finding.
+_s = _rg.validate("\n", county="Zavala", quote="anything")
+check(not _s.ok and len(_s.checks) == 1 and _s.checks[0].name == "text"
+      and "image-only scan" in _s.checks[0].detail,
+      "a scan with no text layer short-circuits with its own remedy (OCR it) "
+      "rather than reporting five checks against an empty string")
+
+# An adopted instrument with no date on its face is a provenance gap, not a
+# rejection: the county's minutes hold the date and the text is still law.
+_ND = ["RULES & REGULATIONS FOR SUBDIVISIONS\nSOMERVELL COUNTY, TEXAS\n"
+       "APPROVED AND ACCEPTED\n", _SOM_BODY]
+_nd = _rg.validate("\n".join(_ND), county="Somervell",
+                   quote="2 Acre net lot size", pages=_ND)
+check(_nd.ok and _nd.status == "UNVERIFIED" and _nd.material[0].name == "date",
+      "an adopted but undated instrument is encodable and UNVERIFIED — a "
+      "MATERIAL gap in as_of, not grounds to throw the text away")
+
+# Somervell's two rows in the spec are the proof that one minimum_lot_size
+# field could never have held this county: 2 acres is wrong for a parcel on
+# public water and 1 acre is wrong for a parcel on a well, and only the pair
+# keyed by water source is right for either.
+_som = [c for c in SPEC["counties"] if c["name"] == "Somervell"][0]
+_by_ws = {r["water_source"]: r for r in _som["lot_size_rules"]}
+check(_by_ws["individual_well"]["min_lot_acres"]["value"] == 2.0
+      and _by_ws["public_water_ccn"]["min_lot_acres"]["value"] == 1.0
+      and _by_ws["individual_well"]["measured_on"] ==
+          _by_ws["public_water_ccn"]["measured_on"] == "net_undefined_by_instrument",
+      "Somervell carries 2.0 acres on a well and 1.0 on public water, both "
+      "NET — two rows keyed by water source, because a single lot-size figure "
+      "would be wrong for one half of the county either way")
+check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
+          and r["min_lot_acres"]["provenance"]["source_type"] == "primary_ordinance"
+          for r in _som["lot_size_rules"]),
+      "...and both rows rest on the county's own ordinance, not the state floor "
+      "they replaced")
+
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

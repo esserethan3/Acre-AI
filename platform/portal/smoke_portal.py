@@ -168,6 +168,15 @@ def main() -> None:
         ev("document.querySelector('#hidePipe').click(); true")
         check(until("[...document.querySelectorAll('#view tr.inpipe')].every(t => t.hidden)", 5), "the toggle hides the marked rows")
         ev("document.querySelector('#hidePipe').click(); true")
+        # the shortlist memo: the search's Tier 1 on one page under a share token
+        check(ev("!!document.querySelector('#listMemo')") is True, "the results page offers the shortlist memo")
+        _sl = api.call("POST", "/api/reports/search", {"text": q})
+        _slh = api.call("GET", "/api/reports")
+        check(_sl["sites"] >= 1 and any(r["id"] == _sl["id"] and r["kind"] == "shortlist" for r in _slh["reports"]), "the memo is written and listed as a shortlist memo")
+        check(go("#/reports", "document.querySelectorAll('#rpBody tr').length >= 1", 60)
+              and ev("[...document.querySelectorAll('#rpKind option')].some(o => o.value === 'shortlist') && [...document.querySelectorAll('#rpBody tr')].some(r => r.textContent.includes('Shortlist memo'))") is True,
+              "the Reports page filters by kind and names the shortlist memo")
+        check(go("#/search/" + urllib.parse.quote(q), "document.querySelectorAll('#view tbody tr').length > 0", 90), "the results come back after the Reports page")
         # the map's own screen: the results page carries the area as a chip, and the chip clears it
         ev("AREA = {bbox: [-97.6, 30.9, -97.3, 31.2], for: " + json.dumps(q) + "}; route(); true")
         check(until("!!document.querySelector('#areaClear') && document.querySelector('#areaClear').textContent.includes('inside the area on the map')", 60)

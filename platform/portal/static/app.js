@@ -10,6 +10,11 @@ const pct = v => (v === null || v === undefined) ? '—' : (v >= 1 ? v.toFixed(1
 const vcls = v => v === 'LIKELY GO' ? 'go' : v === 'LIKELY NO-GO' ? 'nogo' : 'inv';
 const pill = v => `<span class="pill ${vcls(v)}">${esc(v || '—')}</span>`;
 const sc = v => (v === null || v === undefined) ? '—' : Math.round(v);
+const RULES_BADGE = {own: ['ok', 'own order', "the county's own subdivision or septic order was read"],
+  floor: ['warn', 'state floor', 'the statewide 30 TAC 285.4 minimum, with this county\u2019s own order unread'],
+  none: ['bad', 'not encoded', 'no rule set for this county']};
+const rulesChip = f => { const b = RULES_BADGE[f] || RULES_BADGE.none;
+  return `<span class="${b[0]}" title="${esc(b[2])}">${esc(b[1])}</span>`; };
 const DEAD_STAGES = ['rejected', 'closed'];          // a packet is built from the sites still being worked
 const STAGE_LABEL = {identified: 'Identified', viewed: 'Viewed', contacted: 'Contacted', interested: 'Owner interested', loi: 'LOI', diligence: 'Diligence', rejected: 'Rejected', closed: 'Closed'};
 const USE_LABEL = {data_center: 'Data center', industrial: 'Industrial', residential: 'Master-planned residential', land: 'Land investment'};
@@ -207,9 +212,10 @@ async function searchView(q, overrides) {
       const pick = c => `#/search/${encodeURIComponent(q + ' in ' + c + ' County')}`;
       $('#whereOut').innerHTML = w.counties.length
         ? `<p class="small">${fmt(w.matched)} parcels meet the hard requirements, in <b>${w.counties_all}</b> counties${w.rest ? `; the ${w.counties.length} below hold ${fmt(w.matched - w.rest)} of them` : ''}. <span class="mute">${esc(w.note)}</span></p>
-           <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the hard requirements</caption><thead><tr>${canEdit ? '<th><span class="sr">Compare</span></th>' : ''}<th>County</th><th class="n">Parcels</th><th class="n">Median acres</th><th class="n">Largest</th><th class="n">Median miles to HV</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
+           <p class="small"><label><input type="checkbox" id="whereOwn"> Only counties whose lot rules were read from their own order</label> <span class="mute">${w.rules_own} of the ${w.counties.length} listed. A county at the state floor still scores; its minimums are the statewide ones and any lot yield from them is an upper bound.</span></p>
+           <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the hard requirements</caption><thead><tr>${canEdit ? '<th><span class="sr">Compare</span></th>' : ''}<th>County</th><th class="n">Parcels</th><th class="n">Median acres</th><th class="n">Largest</th><th class="n">Median miles to HV</th><th>Rules</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
           + w.counties.map(c => `<tr>${canEdit ? `<td><input type="checkbox" class="csel" value="${esc(c.county)}" aria-label="Compare ${esc(c.county)} County"></td>` : ''}<td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${fmt(c.acres_median, 1)}</td><td class="n">${fmt(c.acres_max, 1)}</td><td class="n">${c.transmission_median_mi == null ? '—' : fmt(c.transmission_median_mi, 1)}</td>`
-              + `<td>${w.asked_counties.length ? '' : `<a class="chip" href="${pick(c.county)}">Only ${esc(c.county)}</a>`}</td></tr>`).join('')
+              + `<td>${rulesChip(c.rules)}</td><td>${w.asked_counties.length ? '' : `<a class="chip" href="${pick(c.county)}">Only ${esc(c.county)}</a>`}</td></tr>`).join('')
           + '</tbody></table></div>'
           + (canEdit ? '<div class="row small" style="margin-top:8px"><button class="sm" id="cmpGo" disabled>Compare the ticked counties</button><span class="mute" id="cmpN">Tick two to four counties to put them side by side on one page.</span></div>' : '')
         : '<p class="mute small">No parcel meets the hard requirements anywhere in the state, so there is no county to name.</p>';
@@ -219,6 +225,8 @@ async function searchView(q, overrides) {
         b.disabled = t.length < 2 || t.length > 4; $('#cmpN').textContent = t.length < 2 ? 'Tick two to four counties to put them side by side on one page.'
           : t.length > 4 ? 'Four at most: more than that is a table nobody reads.' : `${t.join(', ')} — one page, one row per fact.`; };
       document.querySelectorAll('#whereOut .csel').forEach(i => { i.onchange = cmpRefresh; });
+      if ($('#whereOwn')) $('#whereOwn').onchange = () => { const on = $('#whereOwn').checked;
+        w.counties.forEach((c, i) => { const tr = document.querySelectorAll('#whereOut tbody tr')[i]; if (tr) tr.hidden = on && c.rules !== 'own'; }); };
       if ($('#cmpGo')) $('#cmpGo').onclick = async () => { const b = $('#cmpGo'); const t = ticked(); b.disabled = true; b.textContent = 'Writing…';
         try { const r = await api('/api/reports/counties', {body: {counties: t, text: q}});
           toast(`${t.length} counties compared in ${r.seconds}s`); window.open(r.url, '_blank'); }
@@ -372,8 +380,8 @@ async function mapView() {
     const top = (ASKC.counties || []).slice(0, 15);
     txt.innerHTML = ASKC.counties.length
       ? `<p class="small">${fmt(ASKC.matched)} parcels meet the hard requirements, in <b>${ASKC.counties_all}</b> counties; the shading is ${m === 'per_1k' ? 'the rate per 1,000 parcels the county has indexed' : 'the count'}.</p>
-         <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the ask</caption><thead><tr><th>County</th><th class="n">Parcels</th><th class="n">Per 1,000</th><th class="n">Median acres</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
-        + top.map(c => `<tr><td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${c.per_1k == null ? '—' : fmt(c.per_1k, 1)}</td><td class="n">${fmt(c.acres_median, 1)}</td>`
+         <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the ask</caption><thead><tr><th>County</th><th class="n">Parcels</th><th class="n">Per 1,000</th><th class="n">Median acres</th><th>Rules</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
+        + top.map(c => `<tr><td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${c.per_1k == null ? '—' : fmt(c.per_1k, 1)}</td><td class="n">${fmt(c.acres_median, 1)}</td><td>${rulesChip(c.rules)}</td>`
             + `<td><a class="chip" href="#/search/${encodeURIComponent(LAST.profile.text + ' in ' + c.county + ' County')}">Only ${esc(c.county)}</a></td></tr>`).join('')
         + `</tbody></table></div>${ASKC.counties.length > top.length ? `<p class="small mute">${ASKC.counties.length - top.length} more counties hold at least one; the map shades them all.</p>` : ''}`
       : '<p class="mute small">No parcel meets the hard requirements anywhere in the state, so there is nothing to shade.</p>';

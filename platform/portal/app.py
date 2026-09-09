@@ -992,6 +992,8 @@ async def search_counties(request: Request):
     for row in out["counties"]:
         row["parcels"] = have.get(row["county"])
         row["per_1k"] = round(1000 * row["matched"] / row["parcels"], 2) if row.get("parcels") else None
+        row["rules"] = county_rules_flag(row["county"])
+    out["rules_own"] = sum(1 for r_ in out["counties"] if r_["rules"] == "own")
     out["text"] = text
     out["asked_counties"] = p.get("counties") or []
     out["seconds"] = round(now() - t0, 1)
@@ -3734,6 +3736,19 @@ def county_facts(county: str) -> dict:
             "special_appraisal_share": share("ag"), "homestead_share": share("homestead"), "held_7yr_share": share("held7"),
             "growth_5yr_pct": num("growth_5yr_pct"), "pop_2024": (int(r["pop_2024"]) if r.get("pop_2024") is not None else None),
             "permits_per_1k": num("permits_per_1k", 2)}
+
+
+def county_rules_flag(county: str) -> str:
+    """"own", "floor" or "none" for one county, from the cached rule file alone — no gate walk, so it
+    is cheap enough to stamp on every row of a two-hundred-county roll-up."""
+    rules = _county_rules(county)
+    if not rules:
+        return "none"
+    lot = rules.get("lot_size_rules") or []
+    if not lot:
+        return "none"
+    return "floor" if all(((r_.get("min_lot_acres") or {}).get("provenance") or {}).get("source_type") in (None, "state_rule")
+                          for r_ in lot) else "own"
 
 
 def county_rules_standing(county: str) -> dict:

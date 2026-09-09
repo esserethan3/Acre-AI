@@ -203,6 +203,12 @@ def main() -> None:
         # counties compared: ticking the county roll-up puts two side by side
         ev("document.querySelector('#whereCard').open = true; document.querySelector('#whereCard').dispatchEvent(new Event('toggle')); true")
         check(until("!!document.querySelector('#cmpGo') && document.querySelector('#cmpGo').disabled", 60), "the roll-up offers the comparison, refused until two counties are ticked")
+        check(ev("!!document.querySelector('#whereOwn') && /own order|state floor/.test(document.querySelector('#whereOut').textContent)") is True,
+              "each county in the roll-up carries the standing of its lot rules")
+        ev("document.querySelector('#whereOwn').checked = true; document.querySelector('#whereOwn').dispatchEvent(new Event('change')); true")
+        check(until("[...document.querySelectorAll('#whereOut tbody tr')].every(r => !r.hidden === /own order/.test(r.textContent))", 20),
+              "the filter leaves only the counties read from their own order")
+        ev("document.querySelector('#whereOwn').checked = false; document.querySelector('#whereOwn').dispatchEvent(new Event('change')); true")
         # why not this parcel: the card asks the index about one account
         ev("document.querySelector('#whyCard').open = true; document.querySelector('#whyCounty').value = 'Bell'; document.querySelector('#whyApn').value = 'FLOOD-1'; document.querySelector('#whyForm').dispatchEvent(new Event('submit')); true")
         check(until("document.querySelector('#whyOut').textContent.includes('hard requirements met')", 60)

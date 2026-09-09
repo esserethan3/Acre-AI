@@ -2502,6 +2502,41 @@ async def project_patch(request: Request, pid: int):
     return {"ok": True}
 
 
+COPY_STAGE = ("reset", "keep")
+
+
+@app.post("/api/projects/{pid}/copy")
+async def project_copy(request: Request, pid: int):
+    """The project again under a new name — the criteria, the profile, the target, the use, the description and the consultants on it —
+    and, unless sites=false, its pipeline: each site with its score, verdict, tier, snapshot and holder, at identified (stage=reset, the
+    default) or where it stands (stage=keep). The tasks, offers, contacts, documents, questions, memos and saved searches stay with the original."""
+    u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid); d = await body(request)
+    name = (str(d.get("name") or "")).strip()[:120] or f"{p['name']} (copy)"
+    stage = str(d.get("stage") or "reset")
+    if stage not in COPY_STAGE:
+        raise HTTPException(400, "stage is reset (every site starts at identified) or keep (each site where it stands)")
+    with_sites = d.get("sites", True)
+    if not isinstance(with_sites, bool):
+        raise HTTPException(400, "sites is true (the pipeline comes along) or false (the project alone)")
+    npid = x("insert into projects (workspace_id, name, description, criteria_text, profile_json, use, target_json, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?)",
+             (u["workspace_id"], name, p.get("description"), p.get("criteria_text"), p.get("profile_json"), p.get("use"), p.get("target_json"), u["id"], now(), now()))
+    members = [m["user_id"] for m in q("select user_id from project_members where project_id=?", (pid,))]
+    for uid in members:
+        x("insert or ignore into project_members (project_id, user_id) values (?,?)", (npid, uid))
+    n = 0
+    if with_sites:
+        for s in q("select * from sites where project_id=? and workspace_id=? order by id", (pid, u["workspace_id"])):
+            st = s["stage"] if stage == "keep" else "identified"
+            nsid = x("insert into sites (workspace_id, project_id, county, apn, lon, lat, acres, readiness, verdict, tier, stage, stage_reason, stage_at, assigned_to, added_by, added, updated, snapshot_json) "
+                     "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (u["workspace_id"], npid, s["county"], s["apn"], s.get("lon"), s.get("lat"), s.get("acres"), s.get("readiness"), s.get("verdict"), s.get("tier"), st,
+                      s.get("stage_reason") if stage == "keep" else None, s.get("stage_at") if stage == "keep" else now(), s.get("assigned_to"), u["id"], now(), now(), s.get("snapshot_json")))
+            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (nsid, u["id"], now(), "stage", f"{st} (copied from {p['name']})"))
+            n += 1
+    db.log(_dbcon, u["workspace_id"], u["id"], f"project copied: {name} from {p['name']} ({n} site{'' if n == 1 else 's'})")
+    return {"id": npid, "name": name, "sites": n, "members": len(members), "stage": stage}
+
+
 def _add_site(u: dict, pid: int, target: dict, rec: dict, apn: str, tier=None, how: str = "added", note: str | None = None) -> int:
     """One parcel into a project's pipeline at 'identified', scored against the project's target."""
     r = rd.readiness(rec, target)
@@ -2668,12 +2703,14 @@ def _assignees(rows: list) -> None:
 
 @app.get("/api/sites")
 def sites(request: Request, stage: str | None = None, mine: int = 0):
+    """Every site of the workspace's live pipelines (a consultant's: the projects they are on) — an archived project's sites are set
+    aside with it and come back when it is reopened; `stage=` keeps one stage, `mine=1` the sites assigned to the caller."""
     u = current(request)
     if u["role"] == "external":
         rows = q("select s.*, p.name as project from sites s join projects p on p.id=s.project_id join project_members m on m.project_id=p.id "
-                 "where s.workspace_id=? and m.user_id=? order by s.updated desc", (u["workspace_id"], u["id"]))
+                 "where s.workspace_id=? and m.user_id=? and p.archived=0 order by s.updated desc", (u["workspace_id"], u["id"]))
     else:
-        rows = q("select s.*, p.name as project from sites s left join projects p on p.id=s.project_id where s.workspace_id=? order by s.updated desc", (u["workspace_id"],))
+        rows = q("select s.*, p.name as project from sites s left join projects p on p.id=s.project_id where s.workspace_id=? and coalesce(p.archived, 0)=0 order by s.updated desc", (u["workspace_id"],))
     if stage:
         rows = [r for r in rows if r["stage"] == stage]
     if mine:
@@ -3348,6 +3385,7 @@ def data(request: Request):
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)",
+                             "GET /api/projects?archived= (POST /api/projects/{id}/copy {name, sites, stage} makes one again under a new name — a template, with or without its pipeline)",
                              "GET /api/calendar (your calendar-feed link's state; POST issues or replaces it, DELETE ends it — the feed a calendar app reads is /cal/{link}.ics, or ?mine=1 for your own deadlines)",
                              "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine= (every site of the pipeline; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"

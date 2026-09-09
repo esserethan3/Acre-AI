@@ -998,6 +998,36 @@ async def search_counties(request: Request):
     return out
 
 
+@app.post("/api/search/explain")
+async def search_explain(request: Request):
+    """Why a named parcel is not in the answer: every hard requirement of the ask asked about one
+    parcel, with the parcel's own figure beside it. The screen says how many parcels it dropped;
+    this says why it dropped the one a broker just named."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
+    text = _s(d.get("text"))
+    if not text:
+        raise HTTPException(400, "say what you are trying to find")
+    county, apn = _s(d.get("county"), 60), _s(d.get("apn"), 80)
+    if not county or not apn:
+        raise HTTPException(400, "county and apn")
+    ov = scenario_overrides(d.get("overrides")); ar = search_area(d.get("area"))
+    p = cr.parse(text)
+    if not p.get("use_stated"):
+        p["use"] = u["workspace"].get("default_use") or "data_center"
+    for k, v in (ov or {}).items():
+        p[k] = v
+    if ar:
+        p["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
+        p["circle"] = list(ar["circle"]) if ar.get("circle") else None
+    t0 = now()
+    with _index_lock:
+        out = cr.explain(p, county, apn, index_con(), index_dir=INDEX)
+    out["text"] = text
+    out["understood"] = p.get("understood") or []
+    out["seconds"] = round(now() - t0, 1)
+    return out
+
+
 @app.post("/api/search/scenarios")
 async def search_scenarios(request: Request):
     """The Scenario Engine on a search: the ask as parsed against up to six

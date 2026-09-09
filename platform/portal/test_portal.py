@@ -1457,6 +1457,40 @@ def main() -> None:
           "a key is not a person and a consultant off the project cannot follow its sites; an unknown site is a 404")
     check("id=\"watchBtn\"" in _ajs and "sites/${id}/watch" in _ajs and "id=\"stWatch\"" in _ajs and "watched: 'a site you follow'" in _ajs,
           "the card's drawer offers Follow, the Sites page filters to what you follow, and the Alerts page names the kind")
+    # the map's own screen: a search run again inside the box on the screen
+    _aq = "200 to 600 acres with 345 kV within 3 miles"
+    _abase = c.post("/api/search", json={"text": _aq}).json()
+    _ain = c.post("/api/search", json={"text": _aq, "area": {"bbox": [-97.6, 30.9, -97.3, 31.2]}}).json()
+    _aout = c.post("/api/search", json={"text": _aq, "area": {"bbox": [-96.0, 29.0, -95.8, 29.2]}}).json()
+    check(_abase["matched"] > 0 and _ain["matched"] == _abase["matched"] and _aout["matched"] == 0 and _ain["profile"]["area"]["bbox"] == [-97.6, 30.9, -97.3, 31.2]
+          and "inside the area on the map" in _ain["profile"]["area"]["label"] and "miles)" in _ain["profile"]["area"]["label"]
+          and any("inside the area on the map" in u_ for u_ in _ain["profile"]["understood"]),
+          f"a box round the parcels keeps them and a box elsewhere keeps none, with the area on the profile and in the chips ({_ain['profile']['area']['label']!r})")
+    _ac = c.post("/api/search", json={"text": _aq, "area": {"circle": [-97.45, 31.05, 5]}}).json()
+    _acf = c.post("/api/search", json={"text": _aq, "area": {"circle": [-95.4, 29.7, 5]}}).json()
+    check(_ac["matched"] == _abase["matched"] and _acf["matched"] == 0 and "within 5 miles of the point on the map" in _ac["profile"]["area"]["label"],
+          "a circle on the parcels keeps them and one five miles round Houston keeps none")
+    _abad = [{"bbox": [-97.6, 30.9, -97.3, 31.2], "circle": [-97.45, 31.05, 5]}, {"bbox": [1, 2, 3]}, {"bbox": [-97.3, 30.9, -97.6, 31.2]}, {"bbox": [-100.0, 28.0, -92.0, 34.0]},
+             {"circle": [-97.45, 31.05, 0]}, {"circle": [-97.45, 31.05, 999]}, {"circle": ["x", 31.05, 5]}, [1, 2], "here"]
+    _abadr = [c.post("/api/search", json={"text": _aq, "area": a_}) for a_ in _abad]
+    _anone = [c.post("/api/search", json={"text": _aq, "area": a_}) for a_ in ({}, None)]
+    check(all(r_.status_code == 400 and r_.json().get("detail") for r_ in _abadr) and not any(r_.status_code >= 500 for r_ in _abadr)
+          and all(r_.status_code == 200 and r_.json()["profile"].get("area") is None for r_ in _anone),
+          f"a box with a circle, a short box, a box drawn backwards, a box wider than six degrees, a radius of nothing or of a thousand miles, a word — each refused with its reason; no area at all is the whole state ({_abadr[3].json()['detail'][:60]!r})")
+    _asv = c.post("/api/searches", json={"text": _aq, "name": "In the box", "monitor": 0, "area": {"bbox": [-97.6, 30.9, -97.3, 31.2]}}).json()["id"]
+    _asl = next(s_ for s_ in c.get("/api/searches").json()["searches"] if s_["id"] == _asv)
+    _asr = c.post(f"/api/searches/{_asv}/run").json()
+    _asv2 = c.post("/api/searches", json={"text": _aq, "name": "Statewide", "monitor": 0}).json()["id"]
+    check(_asl["area"]["bbox"] == [-97.6, 30.9, -97.3, 31.2] and "inside the area" in _asl["area"]["label"] and _asr["profile"]["area"]["bbox"] == _asl["area"]["bbox"]
+          and _asr["matched"] == _abase["matched"] and next(s_ for s_ in c.get("/api/searches").json()["searches"] if s_["id"] == _asv2)["area"] is None
+          and c.post("/api/searches", json={"text": _aq, "area": {"bbox": [1, 2]}}).status_code == 400,
+          "a search saved with the area keeps it, lists it and screens inside it on every re-run; one saved without has none")
+    c.delete(f"/api/searches/{_asv}"); c.delete(f"/api/searches/{_asv2}")
+    _ak = c3.post("/api/v1/search", json={"text": _aq, "area": {"bbox": [-96.0, 29.0, -95.8, 29.2]}}, headers=_hk)
+    check(_ak.status_code == 200 and _ak.json()["matched"] == 0 and c3.post("/api/v1/search", json={"text": _aq, "area": {"bbox": [1, 2]}}, headers=_hk).status_code == 400,
+          "a bearer key screens inside an area too, and a bad one is refused")
+    check('id="mapSearch"' in _ajs and "Search this view" in _ajs and "MAP.getBounds()" in _ajs and 'id="areaClear"' in _ajs and "AREA.for !== q" in _ajs,
+          "the Map page offers Search this view from the map's own bounds and the results page shows the area as a chip that clears")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

@@ -32,8 +32,18 @@ signed-in session (the cookie), which is what the portal's own pages call.
 
 ```json
 {"text": "Data center site 200 to 600 acres in Central Texas, 345 kV within 3 miles, under 5% floodplain, no floodway, an interstate within 15 miles, 150 MW, strong groundwater",
- "overrides": {"load_mw": 300, "acres_max": 900}}
+ "overrides": {"load_mw": 300, "acres_max": 900},
+ "area": {"bbox": [-97.9, 30.4, -97.2, 30.9]}}
 ```
+
+`area` is optional and is the map's own screen: `{"bbox": [west, south,
+east, north]}` — what the Map page's *Search this view* sends — or
+`{"circle": [lon, lat, miles]}`. Degrees; a box wider or taller than 6° and
+a circle over 250 miles are refused, and the area narrows whatever the
+sentence already said (a county list still applies) rather than widening
+it. It comes back on `profile.area` with the label the chips show, and
+`POST /api/searches` takes the same object so a saved search re-runs inside
+it.
 
 `overrides` is optional (the Scenario Engine's knobs: `load_mw`,
 `water_afy`, `acres_min`, `acres_max`, `line_max_mi`, `substation_max_mi`,

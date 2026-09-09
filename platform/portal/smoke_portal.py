@@ -168,6 +168,12 @@ def main() -> None:
         ev("document.querySelector('#hidePipe').click(); true")
         check(until("[...document.querySelectorAll('#view tr.inpipe')].every(t => t.hidden)", 5), "the toggle hides the marked rows")
         ev("document.querySelector('#hidePipe').click(); true")
+        # the map's own screen: the results page carries the area as a chip, and the chip clears it
+        ev("AREA = {bbox: [-97.6, 30.9, -97.3, 31.2], for: " + json.dumps(q) + "}; route(); true")
+        check(until("!!document.querySelector('#areaClear') && document.querySelector('#areaClear').textContent.includes('inside the area on the map')", 60)
+              and ev("document.querySelectorAll('#view tbody tr').length > 0") is True, "a search screened to a map area says so as a chip and still lists its parcels")
+        ev("document.querySelector('#areaClear').click(); true")
+        check(until("!document.querySelector('#areaClear') && document.querySelectorAll('#view tbody tr').length > 0", 60), "the chip clears the area and the whole state is screened again")
         check(ev("(() => { const i = document.querySelector('#view .rsel'); if (!i) return 'no checkbox'; i.click(); const b = document.querySelector('#selBar'); return !b.hidden && document.querySelector('#selN').textContent === '1 selected' && location.hash.startsWith('#/search/'); })()") is True,
               "ticking a result shows the selection bar with the count and stays on the page")
         ev("document.querySelector('#selAdd').click(); true")

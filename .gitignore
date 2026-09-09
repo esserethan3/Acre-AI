@@ -48,3 +48,4 @@ data/osm/*.pbf
 data/buildings/parts/
 data/buildings/pull.*
 data/overlays/districts.geojson
+data/wells/wells.json

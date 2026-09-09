@@ -1154,10 +1154,10 @@ async function sites(stage, who) {
 async function reports() {
   const r = await api('/api/reports'); const canRevoke = ['admin', 'analyst'].includes(ME.user.role);
   const kindOf = x => x.kind || (x.apn ? 'site' : x.project_id ? 'pipeline' : 'comparison');
-  const KIND = {site: 'Site memo', pipeline: 'Pipeline memo', comparison: 'Comparison memo', shortlist: 'Shortlist memo'};
-  const n = {site: 0, pipeline: 0, comparison: 0, shortlist: 0}; r.reports.forEach(x => { n[kindOf(x)] = (n[kindOf(x)] || 0) + 1; });
+  const KIND = {site: 'Site memo', pipeline: 'Pipeline memo', comparison: 'Comparison memo', shortlist: 'Shortlist memo', county: 'County brief'};
+  const n = {site: 0, pipeline: 0, comparison: 0, shortlist: 0, county: 0}; r.reports.forEach(x => { n[kindOf(x)] = (n[kindOf(x)] || 0) + 1; });
   $('#view').innerHTML = `<h1>Reports</h1><p class="mute small">Every memo keeps a share link anyone can open without a login${r.pdf ? ', a PDF' : ''} and a markdown twin. Revoking a link takes all three away.</p>
-  <div class="row small" style="margin:8px 0;gap:12px"><label>Kind <select id="rpKind" aria-label="Memo kind"><option value="">All (${r.reports.length})</option><option value="site">Site memos (${n.site})</option><option value="pipeline">Pipeline memos (${n.pipeline})</option><option value="comparison">Comparison memos (${n.comparison})</option><option value="shortlist">Shortlist memos (${n.shortlist})</option></select></label><label>Title <input id="rpQ" placeholder="filter by title" aria-label="Filter by title" style="width:220px"></label><span class="mute" id="rpN" aria-live="polite"></span></div>
+  <div class="row small" style="margin:8px 0;gap:12px"><label>Kind <select id="rpKind" aria-label="Memo kind"><option value="">All (${r.reports.length})</option><option value="site">Site memos (${n.site})</option><option value="pipeline">Pipeline memos (${n.pipeline})</option><option value="comparison">Comparison memos (${n.comparison})</option><option value="shortlist">Shortlist memos (${n.shortlist})</option><option value="county">County briefs (${n.county})</option></select></label><label>Title <input id="rpQ" placeholder="filter by title" aria-label="Filter by title" style="width:220px"></label><span class="mute" id="rpN" aria-live="polite"></span></div>
   <div class="tbl"><table><caption class="sr">Reports</caption><thead><tr><th>Title</th><th>Kind</th><th>Author</th><th>Created</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rpBody"></tbody></table></div>`;
   const row = x => `<tr><td><a href="/r/${esc(x.token)}" target="_blank">${esc(x.title)}</a></td><td class="small">${KIND[kindOf(x)]}</td><td>${esc(x.author || '')}</td><td class="small">${when(x.created)}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a>${x.apn ? `<a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a>` : x.project_id ? `<a class="chip" href="#/project/${x.project_id}">Project</a>` : ''}<button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button>${canRevoke ? `<button class="sm rv" data-id="${x.id}" data-t="${esc(x.title || '')}">Revoke</button>` : ''}</td></tr>`;
   const draw = () => {
@@ -1307,7 +1307,7 @@ async function data() {
   <section class="card" id="covCard" aria-labelledby="covH" style="margin-top:14px"><div class="row"><h2 id="covH" style="margin:0">What Acre knows about a county</h2>
     <label class="small mute" for="covSel" style="margin-left:auto">County</label><select id="covSel" style="min-width:200px"><option value="">Choose a county…</option></select></div>
     <p class="small mute">Every read's share of that county's parcels, from the index itself. A read at 0% is one the county is missing, not one that ran and found nothing — except where the row says a blank cannot tell the two apart.</p>
-    <div id="covOut"></div></section>
+    <div id="covOut"></div>${['admin', 'analyst'].includes(ME.user.role) ? '<div class="row" style="margin-top:8px"><button class="sm" id="covBrief" disabled>County brief</button><span class="small mute">The county on one page under a share link: the land by size, the grid, the roll, its own rules and these reads. Add the last search\'s ask and it counts what meets it here.</span></div>' : ''}</section>
   <h2>Intake passes · counties complete</h2><div class="tbl"><table><thead><tr><th>Pass</th><th class="n">Counties</th><th>Coverage</th></tr></thead><tbody>${passes.map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td><div class="bar" style="height:6px;background:var(--line2);border-radius:3px;width:200px"><i style="display:block;height:100%;width:${Math.round(100 * n / (d.county_files || 254))}%;background:var(--acc)"></i></div></td></tr>`).join('')}</tbody></table></div>`;
   api('/api/coverage').then(cv => { const sel = $('#covSel'); if (!sel) return;
     sel.innerHTML += cv.counties.map(c => `<option value="${esc(c.county)}">${esc(c.county)} (${fmt(c.parcels)})</option>`).join('');
@@ -1319,7 +1319,12 @@ async function data() {
           <div class="tbl"><table><caption class="sr">Reads stamped in ${esc(r.county)}</caption><thead><tr><th>Read</th><th>Source</th><th class="n">Parcels</th><th class="n">Share</th><th>A blank means</th></tr></thead><tbody>`
           + r.reads.map(x => `<tr><td>${esc(x.label)}</td><td class="small mute">${esc(x.source)}</td><td class="n">${fmt(x.stamped)}</td><td class="n"><b class="${x.share >= 0.99 ? '' : x.share >= 0.5 ? 'warn' : 'bad'}">${x.share == null ? '—' : pct(100 * x.share)}</b></td><td class="small mute">${esc(x.blank)}</td></tr>`).join('')
           + '</tbody></table></div>'; }
-      catch (e) { out.innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; } }; }).catch(() => {});
+      catch (e) { out.innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; }
+      const b = $('#covBrief'); if (b) { b.disabled = !sel.value;
+        b.onclick = async () => { b.disabled = true; b.textContent = 'Writing…';
+          try { const r = await api('/api/reports/county', {body: {county: sel.value, text: LAST && LAST.profile ? LAST.profile.text : null}});
+            toast(`County brief ready in ${r.seconds}s — ${fmt(r.parcels)} parcels, ${r.gates} rules${r.matched == null ? '' : `, ${fmt(r.matched)} meet the ask`}`); window.open(r.url, '_blank'); }
+          catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'County brief'; } }; } }; }).catch(() => {});
   if (LAST) $('#dxGo').onclick = () => download('/api/export', {format: $('#dx').value, text: LAST.profile.text, all: true}, 'acre-search');
   if ($('#mkImport')) $('#mkImport').onsubmit = e => { e.preventDefault(); const f = $('#miFile').files[0]; if (!f) { toast('Pick a CSV'); return; } const rd = new FileReader();
     rd.onload = async () => { try { const out = await api('/api/market/import', {body: {county: $('#miCounty').value, kind: $('#miKind').value, source: $('#miSource').value, licence: $('#miLicence').value, content_b64: String(rd.result).split(',')[1] || ''}});

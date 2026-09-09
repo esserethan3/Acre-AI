@@ -834,6 +834,109 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
     return "\n".join(L) + "\n"
 
 
+# ------------------------------------------------------------- county brief --
+
+def _pctf(v) -> str:
+    return "—" if v is None else f"{100 * v:.0f}%"
+
+
+def _num(v, d: int = 0) -> str:
+    return "—" if v is None else f"{v:,.{d}f}"
+
+
+def _county_lines(c: dict, ask: dict | None) -> list[str]:
+    f = c["facts"]; L = []
+    big = sum(b["parcels"] for b in f["bands"] if b["from"] >= 100)
+    L.append(f"{f['parcels']:,} parcels are indexed in {f['county']} County; {big:,} of them are 100 acres or more, "
+             f"the largest {_num(f['acres_max'], 1)} acres, and the median tract of ten acres or more is {_num(f['acres_median_10plus'], 1)}.")
+    if f.get("land_value_per_acre_median") is not None:
+        L.append(f"The roll's median assessed land value on those tracts is ${f['land_value_per_acre_median']:,} an acre — an assessment, not a sale price; Texas discloses none.")
+    if ask and ask.get("matched") is not None:
+        detail = (f" — a median of {_num(ask.get('acres_median'), 1)} acres, the largest {_num(ask.get('acres_max'), 1)}, "
+                  f"and {_num(ask.get('transmission_median_mi'), 1)} miles to high-voltage transmission at the median") if ask.get("acres_median") else ""
+        L.append(f"Against the ask, {ask['matched']:,} parcels here meet the hard requirements{detail}. "
+                 "Readiness is not scored in this brief; the search page ranks them.")
+    L.append(f"{f['hv345_within_3mi']:,} parcels sit within three miles of a 345 kV line and {f['hv_within_3mi']:,} within three miles of any high-voltage line."
+             + (f" The county's ERCOT queue asks {_num(f['queue_mw'])} MW, {_num(f['queue_signed_mw'])} of it with a signed agreement." if f.get("queue_mw") else ""))
+    if f.get("grid_upgrade"):
+        L.append(f"The nearest planned transmission work on file: {f['grid_upgrade']}.")
+    L.append(f"On the roll, {_pctf(f['special_appraisal_share'])} of parcels carry an open-space or other special appraisal, "
+             f"{_pctf(f['homestead_share'])} a homestead, and {_pctf(f['held_7yr_share'])} have been held seven years or more by the same owner on every roll the county has."
+             + (f" Population grew {_num(f['growth_5yr_pct'], 1)}% over five years." if f.get("growth_5yr_pct") is not None else ""))
+    return L
+
+
+def county_html(c: dict, ws: dict, author: str | None = None) -> str:
+    """A county read as a county: what land there is, what the ask finds here, what the grid is
+    doing, what the roll says, the county's own encoded rules, and which of Acre's reads have run
+    here. Every figure is the index's own; nothing is a forecast."""
+    f = c["facts"]; ask = c.get("ask"); gates = c.get("gates") or []; cov = c.get("coverage") or {}
+    name = f"{f['county']} County"
+    parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre county brief — {_esc(name)}</title><style>{CSS}</style></head><body><div class=page>",
+             f"<div class=head><div><div class=brand>ACRE AI · COUNTY BRIEF</div><h1>{_esc(name)}</h1>"
+             f"<div class=mute>{_esc(c.get('text') or 'The county as the index holds it')}</div>"
+             f"<div class=mute>Indexed {_esc(cov.get('indexed') or 'not dated')}</div></div>"
+             f"<div style='text-align:right'><div class=score>{f['parcels']:,}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>PARCELS INDEXED</div></div></div>",
+             "<div class=rec><b>SUMMARY</b><br>" + "".join(f"<p>{_esc(x)}</p>" for x in _county_lines(c, ask)) + "</div>",
+             "<h2>1 · The land, by size</h2><table><tr><th>Band</th><th>Parcels</th></tr>"
+             + "".join(f"<tr><td>{b['from']:,}{'–' + format(b['to'], ',') if b['to'] else '+'} acres</td><td>{b['parcels']:,}</td></tr>" for b in f["bands"]) + "</table>"]
+    if ask:
+        parts.append(f"<h2>2 · What the ask finds here</h2><p>{_esc(c.get('text') or '')}</p>"
+                     f"<table><tr><th>Parcels meeting the hard requirements</th><th>Median acres</th><th>Largest</th><th>Median miles to HV</th></tr>"
+                     f"<tr><td>{_num(ask.get('matched'))}</td><td>{_num(ask.get('acres_median'), 1)}</td><td>{_num(ask.get('acres_max'), 1)}</td><td>{_num(ask.get('transmission_median_mi'), 1)}</td></tr></table>"
+                     f"<p class=mute>Readiness is not scored here: this is the screen's own count, not a shortlist. The search page ranks them.</p>")
+    parts.append(f"<h2>{'3' if ask else '2'} · Power</h2><table><tr><th>Within 3 miles of 345 kV</th><th>Within 3 miles of any HV line</th><th>County queue asking</th><th>With a signed agreement</th></tr>"
+                 f"<tr><td>{f['hv345_within_3mi']:,}</td><td>{f['hv_within_3mi']:,}</td><td>{_num(f.get('queue_mw'))} MW</td><td>{_num(f.get('queue_signed_mw'))} MW</td></tr></table>"
+                 + (f"<p>Nearest planned transmission work: {_esc(f['grid_upgrade'])}. A planned project is where the utility is investing, not capacity for a new load; the TSP answers that.</p>" if f.get("grid_upgrade") else ""))
+    parts.append(f"<h2>{'4' if ask else '3'} · The roll</h2><table><tr><th>Special appraisal</th><th>Homestead</th><th>Held 7 years or more</th><th>Median assessed land value an acre</th></tr>"
+                 f"<tr><td>{_pctf(f['special_appraisal_share'])}</td><td>{_pctf(f['homestead_share'])}</td><td>{_pctf(f['held_7yr_share'])}</td>"
+                 f"<td>{'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}</td></tr></table>")
+    parts.append(f"<h2>{'5' if ask else '4'} · The county's own rules</h2>")
+    if gates:
+        parts.append("<table><tr><th>Rule</th><th>Value</th><th>Status</th><th>Source</th></tr>"
+                     + "".join(f"<tr><td>{_esc(g.get('label') or g.get('key') or '')}</td><td>{_esc(str(g.get('value')) if g.get('value') is not None else '—')}</td>"
+                               f"<td>{_esc(g.get('status') or '—')}</td><td class=mute>{_esc(g.get('source') or '—')}</td></tr>" for g in gates[:24]) + "</table>")
+        if len(gates) > 24:
+            parts.append(f"<p class=mute>{len(gates) - 24} more rules are in the gate table.</p>")
+    else:
+        parts.append("<p class=mute>No rule set is encoded for this county yet: the engine reads the statutory floors and says so on every parcel here.</p>")
+    parts.append(f"<h2>{'6' if ask else '5'} · What Acre knows here</h2><table><tr><th>Read</th><th>Source</th><th>Parcels</th><th>Share</th><th>A blank means</th></tr>"
+                 + "".join(f"<tr><td>{_esc(r['label'])}</td><td class=mute>{_esc(r['source'])}</td><td>{r['stamped']:,}</td><td>{_pctf(r['share'])}</td><td class=mute>{_esc(r['blank'])}</td></tr>"
+                           for r in (cov.get("reads") or [])) + "</table>"
+                 + (f"<p class=mute>Terrain read at {_esc(', '.join(str(x['metres']) + ' m on ' + format(x['parcels'], ',') + ' parcels' for x in cov['terrain_res_m']))}.</p>" if cov.get("terrain_res_m") else ""))
+    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+                 + "<br>Every figure is the statewide index's own, counted at the day it was built: an assessment is not a price, a queue is not capacity, "
+                 "a planned project is not a bay for a new load, and a read at 0% is one this county is missing. Owner names, mailing addresses and legal descriptions are not printed.</div>")
+    parts.append("</div></body></html>")
+    return "".join(parts)
+
+
+def county_markdown(c: dict, ws: dict) -> str:
+    f = c["facts"]; ask = c.get("ask"); gates = c.get("gates") or []; cov = c.get("coverage") or {}
+    L = [f"# Acre county brief — {f['county']} County", "", c.get("text") or "The county as the index holds it", ""]
+    L += [f"- {x}" for x in _county_lines(c, ask)]
+    L += ["", "## The land, by size", "", "| Band | Parcels |", "|---|---|"]
+    L += [f"| {b['from']:,}{'–' + format(b['to'], ',') if b['to'] else '+'} acres | {b['parcels']:,} |" for b in f["bands"]]
+    if ask:
+        L += ["", "## What the ask finds here", "", "| Meeting the hard requirements | Median acres | Largest | Median miles to HV |", "|---|---|---|---|",
+              f"| {_num(ask.get('matched'))} | {_num(ask.get('acres_median'), 1)} | {_num(ask.get('acres_max'), 1)} | {_num(ask.get('transmission_median_mi'), 1)} |"]
+    L += ["", "## Power", "", f"- {f['hv345_within_3mi']:,} parcels within 3 miles of 345 kV; {f['hv_within_3mi']:,} within 3 miles of any high-voltage line",
+          f"- county queue: {_num(f.get('queue_mw'))} MW asking, {_num(f.get('queue_signed_mw'))} MW with a signed agreement"]
+    if f.get("grid_upgrade"):
+        L.append(f"- nearest planned transmission work: {f['grid_upgrade']}")
+    L += ["", "## The roll", "", f"- special appraisal on {_pctf(f['special_appraisal_share'])} of parcels",
+          f"- homestead on {_pctf(f['homestead_share'])}", f"- held seven years or more: {_pctf(f['held_7yr_share'])}",
+          f"- median assessed land value an acre: {'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}"]
+    L += ["", "## The county's own rules", ""]
+    L += ([f"- {g.get('label') or g.get('key')}: {g.get('value')} ({g.get('status') or 'unverified'}) — {g.get('source') or 'no source on file'}" for g in gates[:24]]
+          or ["- No rule set is encoded for this county yet; the engine reads the statutory floors and says so."])
+    L += ["", "## What Acre knows here", "", "| Read | Source | Parcels | Share |", "|---|---|---|---|"]
+    L += [f"| {r['label']} | {r['source']} | {r['stamped']:,} | {_pctf(r['share'])} |" for r in (cov.get("reads") or [])]
+    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Every figure is the index's own: an assessment is not a price, a queue is not capacity, "
+          "and a read at 0% is one this county is missing. Owner names and legal descriptions are not printed._"]
+    return "\n".join(L) + "\n"
+
+
 # ------------------------------------------------------------------ exports --
 
 FLAT = ("rank", "county", "apn", "acres", "readiness", "verdict", "stage", "stage_reason", "top_pct", "lon", "lat")

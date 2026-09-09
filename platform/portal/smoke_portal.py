@@ -275,6 +275,15 @@ def main() -> None:
         ev("(() => { const s = document.querySelector('#covSel'); s.value = 'Bell'; s.dispatchEvent(new Event('change')); return true; })()")
         check(until("document.querySelector('#covOut').textContent.includes('Flood zones') && document.querySelector('#covOut').textContent.includes('parcels indexed')", 30)
               and ev("document.querySelectorAll('#covOut tbody tr').length >= 8") is True, "picking a county lists every read with its share")
+        # the county brief: the same county on one shareable page
+        ev("window.__brief = null; window.open = u => { window.__brief = u; return null; }; true")
+        check(until("!!document.querySelector('#covBrief') && !document.querySelector('#covBrief').disabled", 20), "the brief is offered once a county is picked")
+        ev("document.querySelector('#covBrief').click(); true")
+        check(until("document.querySelector('#toast').textContent.includes('County brief ready')", 60) and ev("(window.__brief || '').startsWith('/r/')") is True,
+              "the brief is written and opened under its own share link")
+        _cbr = [r_ for r_ in api.call("GET", "/api/reports")["reports"] if r_["kind"] == "county"]
+        check(len(_cbr) == 1 and _cbr[0]["county"] is None and _cbr[0]["apn"] is None and "Bell" in _cbr[0]["title"], f"the brief is listed as its own kind of memo ({_cbr[:1]})")
+        api.call("DELETE", f"/api/reports/{_cbr[0]['id']}")
         check(go("#/", "document.querySelector('#view').textContent.includes('Waiting the longest')", 60) and ev("document.querySelector('#view').textContent.includes('No live site has sat') || document.querySelector('#view').textContent.includes(' d at ')") is True, "Home carries the sites waiting the longest, or says none has")
         check(go("#/settings", "!!document.querySelector('#whList') && !!document.querySelector('#whGo')", 60) and ev("document.querySelector('#view').innerText.includes('API keys') && !!document.querySelector('#ks') && !!document.querySelector('#tfa') && !!document.querySelector('#wreq')") is True, "Settings shows the keys with their scope, the two-factor card with the workspace requirement, and the webhooks card")
         check(ev("!!document.querySelector('#sess') && document.querySelectorAll('#sess tbody tr').length >= 1 && document.querySelector('#sess').textContent.includes('this device') && document.querySelector('#sess').textContent.includes('Chrome')") is True,

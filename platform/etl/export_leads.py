@@ -190,6 +190,13 @@ _BASIS_TEXT = {
     "net_of_easements_and_roadways": "county measures this acre exclusive of "
                                      "easements and roadways; this count "
                                      "divides gross acreage, so it runs high",
+    # Lampasas measures on the area SUITABLE for an on-site sewage facility,
+    # not on the deed: rock, slope and floodplain come off before the test, so
+    # a gross-acreage divisor overstates this county more than most.
+    "suitable_ossf_area": "county measures this acre as surface area SUITABLE "
+                          "for an on-site sewage facility, so rock, slope and "
+                          "floodplain come off first; this count divides gross "
+                          "acreage, so it runs high",
     # Bastrop's average-lot-size test is taken on land outside the 100-year
     # floodplain and off grades steeper than 10%. The flood half IS already
     # netted out of the divisor; the slope half is measurable with

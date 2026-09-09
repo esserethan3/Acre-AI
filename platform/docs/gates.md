@@ -242,7 +242,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | San Jacinto County (48407) | 4 | 3 | 1 | 1 |
 | Scurry County (48415) | 4 | 3 | 1 | 1 |
 | Shelby County (48419) | 4 | 3 | 1 | 1 |
-| Somervell County (48425) | 4 | 3 | 1 | 1 |
+| Somervell County (48425) | 4 | 4 | 0 | 0 |
 | Starr County (48427) | 4 | 3 | 1 | 1 |
 | Sterling County (48431) | 4 | 3 | 1 | 1 |
 | Stonewall County (48433) | 4 | 3 | 1 | 1 |
@@ -262,7 +262,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 3 | 1 | 1 |
 | Zavala County (48507) | 4 | 3 | 1 | 1 |
 
-Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 848.
+Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 122, VERIFIED 849.
 
 ## State rules
 
@@ -2821,13 +2821,13 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 848.
 
 ## Somervell County (48425)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.somervell.co/DocumentCenter/View/126](https://www.somervell.co/DocumentCenter/View/126) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.somervell.co/DocumentCenter/View/126](https://www.somervell.co/DocumentCenter/View/126) | 2026-09-09 |
+| `platting.county_instrument_read` | True | VERIFIED | MATERIAL | primary_ordinance | [https://www.somervell.co/DocumentCenter/View/126](https://www.somervell.co/DocumentCenter/View/126) | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Starr County (48427)

@@ -36164,72 +36164,125 @@ counties:
       State-floor entry. 19,174 parcels indexed in Shelby. Scored against 30 TAC 285.4 with the county's own
       order unread; the figures are floors, so every lot yield derived from them is an upper bound.
 
+# --------------------------------------------------------------- SOMERVELL ----
+# CLOSED 2026-09-09, out of the state-floor batch and onto the county's own
+# instrument. Rules & Regulations for Subdivisions, Somervell County, Texas —
+# approved and accepted 07/14/03, amended and approved through 04/11/22, 28
+# pages with a clean text layer, retrieved from the county's own document
+# centre. Its chart doubles BOTH state floors and measures them NET, so every
+# lot yield in this county just halved. Encoded only after platform/bulk/
+# rulesgate.py cleared the document on all five checks; that run is quoted in
+# the provenance note below and is the first entry in the spec to carry one.
 - fips: "48425"
   name: "Somervell"
   primary_aquifers: ["Trinity"]
   etj_cities: ["Glen Rose"]
   groundwater_district_names: ["Prairielands GCD"]
   lot_size_rules:
+    # TWO ROWS, NOT ONE FIGURE. Somervell is the cleanest demonstration in the
+    # spec of why lot size is keyed by water source: "2 acres" is wrong for a
+    # parcel on Glen Rose's supply and "1 acre" is wrong for a parcel on a
+    # well, and a single minimum_lot_size field would have to be one of them.
+    # The chart itself is laid out as two columns for exactly this reason.
     - water_source: individual_well
       sewer_source: ossf_septic
-      measured_on: gross
+      measured_on: net_undefined_by_instrument
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.somervell.co/DocumentCenter/View/126"
+          as_of: "2026-09-09"
+          ttl_days: 365
+          note: >
+            Rules & Regulations for Subdivisions, Somervell County, Texas,
+            Article III(1)(h): "Lot sizes shall meet the requirements set forth
+            in the following chart:", and the chart on the same page reads
+            "MINIMUM LOT SIZE / WITH ON-SITE SEWAGE. (Septic) / WITH WELL — 2
+            ACRE NET LOT SIZE / WITH PUBLIC WATER — 1 Acre net lot size."
+            Page 12 of 28.
+
+            Double 30 TAC 285.4(a)(1)(B)'s acre, and measured net rather than
+            gross, so it is the stricter figure twice over. The entry it
+            replaces was a state-floor row carrying 1.0 gross acres from the
+            2026-09-09 batch; the county's own document was found to be one
+            request away, and the batch's own note said to treat a lead here as
+            one phone call short of verified. This is that call.
+
+            THE DOCUMENT WAS GATED, NOT MERELY READ. platform/bulk/rulesgate.py
+            ran all five checks against the PDF before any figure was taken
+            from it: it names "SOMERVELL COUNTY, TEXAS" on its cover; §1.01
+            AUTHORITY attributes it to "the Commissioners' Court of Somervell
+            County, Texas"; the cover carries "APPROVED AND ACCEPTED" with no
+            draft marker; nine dates sit on the cover of which 04/11/22 is the
+            last in reading order; and the quoted sentence was located on page
+            12. Status VERIFIED. The gate's counter-example is Zavala, whose
+            published file is a public hearing draft with an acreage table that
+            reads exactly like this one.
+
+            Prairielands GCD Rule 4.4 arrives at two acres independently — the
+            Hill entry records it as a minimum TRACT for a well rather than a
+            minimum lot — and Somervell is the fourth Prairielands county. The
+            two numbers coincide and the county's is the binding one, because
+            the district's two acres are the tract a well may sit on while the
+            county's two acres are net and must be platted. A parcel here has
+            to satisfy both; nothing in this row rests on the district.
+    - water_source: public_water_ccn
+      sewer_source: ossf_septic
+      measured_on: net_undefined_by_instrument
       min_lot_acres:
         value: 1.0
         unit: acres
         provenance:
           status: VERIFIED
           severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
+          source_type: primary_ordinance
+          source_url: "https://www.somervell.co/DocumentCenter/View/126"
           as_of: "2026-09-09"
           ttl_days: 365
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
-    - water_source: public_water_ccn
-      sewer_source: ossf_septic
-      measured_on: gross
-      min_lot_acres:
-        value: 0.5
-        unit: acres
-        provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
-          note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            The right-hand column of the same chart: "WITH PUBLIC WATER — 1
+            Acre net lot size." Twice 285.4(a)(1)(A)'s half acre, and net.
+
+            This row matters more here than in most counties. Glen Rose is the
+            only city in Somervell and the county's public supply is
+            concentrated around it, so the public-water branch governs a real
+            share of the developable acres rather than a rounding error — and
+            at one acre net it is exactly half the well figure, which is the
+            difference between two lot counts on the same tract.
+    # WHAT "NET" MEANS HERE IS NOT DEFINED BY THE INSTRUMENT. The word appears
+    # exactly ONCE in all 28 pages — in the chart — and the Rules define no net
+    # measure, list no exclusions, and use no other net figure anywhere. That
+    # is why measured_on is net_undefined_by_instrument rather than one of the
+    # spec's specific net keys: naming an exclusion list the document does not
+    # contain would be inventing the county's rule rather than recording it.
+    # The direction is still known and still conservative — a net measure can
+    # only take acres away, so a lot count taken off gross acreage here runs
+    # HIGH, and export_leads' basis text says so on the popup. Closing this
+    # means asking the county's OSSF designated representative which of
+    # right-of-way, easements and floodplain come off before the two acres.
   platting:
     county_instrument_read:
-      value: false
+      value: true
       provenance:
-        status: UNVERIFIED
+        status: VERIFIED
         severity: MATERIAL
         source_type: primary_ordinance
+        source_url: "https://www.somervell.co/DocumentCenter/View/126"
         as_of: "2026-09-09"
         note: >
-          THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT BEEN READ.
-          This node exists so that fact is counted rather than merely narrated: it is the one
-          UNVERIFIED node in a state-floor entry, it holds spec_confidence below 1.0, and it puts a
-          not-verified row for this county in platform/docs/gates.md. Its severity is MATERIAL and not
-          BLOCKING because the state floor is a real floor and the county may only raise it — the
-          entry is scoreable, and a lot yield taken from it is an upper bound. Closing this node means
-          reading one or both county instruments; until then the encoded figures are the statewide
-          minimums and nothing more.
+          The subdivision rules were read in full. §1.01 adopts them under
+          chapter 232; the plat process, the 1st-look plat, the road standards
+          and the engineer's report for lots of five acres or less are all
+          there. What was NOT read is a separate county OSSF order, if one
+          exists — the Rules set the lot minimums themselves rather than
+          deferring to one, which is what Bosque's Article VI.B does and the
+          opposite of the hollow cross-reference Bosque's Article IV.A.2 makes.
+          So the lot figures do not depend on an unread document; a county OSSF
+          order could still add permit and inspection requirements above them.
     groundwater_cert_required:
       value: true
       provenance:
@@ -36238,36 +36291,40 @@ counties:
         source_type: statute
         as_of: "2026-09-09"
         note: >
-          SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
-          mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
-          Statute, not a county choice — see state_rules.groundwater_availability_certification.
+          SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230.
+          Certification of groundwater availability is mandatory statewide for
+          subdivisions drawing on groundwater, with the waiver limbs at
+          232.0032(a)(1)-(2). Statute, not a county choice — see
+          state_rules.groundwater_availability_certification.
   completeness:
-    pct_verified: 35
+    pct_verified: 85
     blocking_unverified: []
     material_unverified:
-    - >
-        THE COUNTY'S OWN INSTRUMENTS ARE UNREAD. This county runs its own on-site sewage programme as a TCEQ
-        authorised agent, so an OSSF order exists; whether chapter 232 subdivision regulations exist is unknown.
-        Either could raise both lot figures above the state floor, and a raised figure lowers lot yield rather
-        than raising it, so every yield here is an upper bound. THE ONE QUESTION, for the County Judge's office or
-        the County Clerk: does the county's OSSF order or its subdivision regulations set a minimum lot area above
-        30 TAC 285.4, and is it measured gross or net of floodplain and slope?
-    - >
-        ENCODED IN THE 2026-09-09 STATE-FLOOR BATCH, not from a document read for this county. The batch closed
-        the 109 counties that had no entry at all, on the operator's instruction that their regulations match the
-        counties already encoded. Before it these parcels scored provisionally with no lot rule and no yield
-        bound; they now score against the floor. Treat a lead here as one phone call short of a verified county —
-        platform/docs/ordinance-call-sheet.md names who answers.
-    - >
-        NO GROUNDWATER DISTRICT RULE WAS READ FOR THIS COUNTY. Where a district covers it, the district's own
-        minimum tract size for a well can bind a lot the county would otherwise allow, as Prairielands Rule 4.4
-        does in Hill and UTGCD Rule 4.3 does in Hood. The districts stamped on this county's parcels are named in
-        the entry where the index knows them; their rules are not encoded.
+      - >
+        WHAT "NET" EXCLUDES IS UNKNOWN. The chart says "2 Acre net lot size"
+        and "1 Acre net lot size" and the Rules never define the term. Until a
+        designated representative names the exclusions, a lot yield computed on
+        gross acreage in this county is an UPPER BOUND — every acre that comes
+        off net acreage is a lot that cannot be platted. THE ONE QUESTION, for
+        the county's OSSF designated representative or the County Clerk: for
+        the minimum lot sizes in the subdivision rules chart, what is deducted
+        from gross acreage to get the net figure — road right-of-way,
+        easements, floodplain, or some combination?
+      - >
+        NO COUNTY OSSF ORDER WAS LOCATED. Somervell runs on-site sewage under
+        TCEQ authorisation, so an order almost certainly exists, but the lot
+        minimums do not depend on it: the subdivision rules set them directly.
+        An order would add permitting, inspection and aerobic-maintenance
+        requirements above the acreage, not below it.
     ready_to_score: true
     verified_on: "2026-09-09"
     note: >
-      State-floor entry. 6,607 parcels indexed in Somervell. Scored against 30 TAC 285.4 with the county's own
-      order unread; the figures are floors, so every lot yield derived from them is an upper bound.
+      6,607 parcels indexed in Somervell. Scored against the county's own
+      Rules & Regulations for Subdivisions as amended 04/11/22 — 2.0 acres net
+      on a well, 1.0 net on public water — replacing the 1.0/0.5 gross state
+      floors this entry carried until 2026-09-09. The figures DOUBLED and the
+      measure moved from gross to net, so every lot yield in this county fell
+      by at least half.
 
 - fips: "48427"
   name: "Starr"

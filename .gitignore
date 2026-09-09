@@ -47,3 +47,4 @@ data/osm/*.pbf
 # Overture building footprints (ODbL) — pulled by build_buildings.py; the meta file and pull ledger stay
 data/buildings/parts/
 data/buildings/pull.*
+data/overlays/districts.geojson

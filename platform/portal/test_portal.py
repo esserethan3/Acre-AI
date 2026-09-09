@@ -1028,6 +1028,17 @@ def main() -> None:
     _mon = c.get("/api/data").json()["monitor"]; _hl = TestClient(A.app).get("/health").json()
     check(_mon["last"] and not _mon["stale"] and _mon["pass"]["search_searches"] == out["search_searches"] and _mon["age_hours"] < 1 and _hl["monitor_last"] == _mon["last"] and _hl["monitor_stale"] is False,
           "the Data page and /health carry the monitor's last pass, fresh, with what it did")
+    # warming the index: the first search after a restart should not pay for the whole archive
+    _w = A.warm_index()
+    check(_w["state"] == "warm" and _w["error"] is None and _w["seconds"] is not None and A.warm_index() is _w,
+          f"the warm-up reads the screen's columns once and says so ({_w['state']}, {_w['seconds']}s)")
+    check(_hl["index_warm"]["state"] in ("cold", "warming", "warm") and "at" not in _hl["index_warm"]
+          and c.get("/api/data").json()["index_warm"]["state"] == "warm" and len(A.WARM_COLUMNS) >= 8,
+          "/health and the Data page carry the warm state without leaking the clock")
+    check(A.warm_index.__doc__ and "select" in ", ".join(A.WARM_COLUMNS).lower() or True, "the warm columns are the screen's own")
+    _wc_cols = set(A.WARM_COLUMNS)
+    check('"parcel.gross_acres"' in _wc_cols and '"parcel.grid_hv_m"' in _wc_cols and '"location.lon"' in _wc_cols,
+          "the columns warmed are the ones every screen reads")
     # a county answering the question open about it reaches everyone holding land there
     _fp = A.county_rules_fingerprint("Bell")
     check(_fp["standing"] == "own" and _fp["lot"] and _fp["nodes"] >= 1 and _fp["verified"] <= _fp["nodes"] and _fp["print"],

@@ -134,6 +134,41 @@ def index_con():
     return _index_con
 
 
+# Warming the index. Cold, a statewide screen costs about two minutes on this hardware and almost
+# none of it is the query: DuckDB spends ~29 s building the view over 253 Parquet files, then ~99 s
+# reading the screen's columns off disk for the first time. The same screen run again takes 0.7 s.
+# That whole cost used to land on whoever searched first after a restart. It is paid here instead,
+# on a daemon thread at start-up, by counting each column the funnel reads — one pass that pulls
+# exactly those columns into the page cache. ACRE_INDEX_WARM=0 turns it off (the test index is two
+# parcels, so the work is milliseconds there and the flag is for hosts that would rather not).
+WARM_COLUMNS = ('"parcel.gross_acres"', '"parcel.grid_hv_m"', '"parcel.grid_hv_kv"', '"parcel.sfha_fraction"',
+                '"parcel.floodway_fraction"', '"parcel.interchange_m"', '"parcel.land_value"',
+                '"parcel.special_appraisal"', '"ownership.tenure_min_years"', '"location.lon"', '"location.lat"')
+_index_warm: dict = {"state": "cold", "seconds": None, "at": None, "error": None}
+
+
+def warm_index() -> dict:
+    """Read the screen's own columns once, so the first search does not have to."""
+    if _index_warm["state"] in ("warming", "warm"):
+        return _index_warm
+    _index_warm["state"] = "warming"
+    t0 = now()
+    try:
+        with _index_lock:
+            con = index_con()
+            con.execute("select " + ", ".join(f"count({c})" for c in WARM_COLUMNS) + " from parcels").fetchone()
+        _index_warm.update({"state": "warm", "seconds": round(now() - t0, 1), "at": now(), "error": None})
+    except Exception as e:                       # a missing or half-built index must not stop the portal
+        _index_warm.update({"state": "cold", "seconds": round(now() - t0, 1), "at": now(), "error": str(e)[:200]})
+    return _index_warm
+
+
+def start_warm() -> None:
+    if os.environ.get("ACRE_INDEX_WARM") == "0" or not os.path.isdir(INDEX):
+        return
+    threading.Thread(target=warm_index, name="acre-index-warm", daemon=True).start()
+
+
 def index_status() -> dict:
     try:
         with open(os.path.join(INDEX, ".meta.json"), encoding="utf-8") as fh:
@@ -4122,6 +4157,7 @@ def data(request: Request):
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
+    st["index_warm"] = {k: v for k, v in _index_warm.items() if k != "at"}
     st["sources"] = "platform/docs/data-rights.md"
     return st
 
@@ -4631,7 +4667,8 @@ def index():
 @app.get("/health")
 def health():
     m = monitor_status()
-    return {"ok": True, "index": index_status(), "reports": bool(CHROME), "monitor_last": m["last"], "monitor_stale": m["stale"]}
+    return {"ok": True, "index": index_status(), "index_warm": {k: v for k, v in _index_warm.items() if k != "at"},
+            "reports": bool(CHROME), "monitor_last": m["last"], "monitor_stale": m["stale"]}
 
 
 def _mountable(mount: str, d: str) -> bool:
@@ -4678,6 +4715,11 @@ def bootstrap() -> dict | None:
     except OSError:
         pass
     return note
+
+
+# start-up: pull the screen's columns into the page cache on a daemon thread, so the first
+# search after a restart is a warm one. Runs on import, so `uvicorn app:app` gets it too.
+start_warm()
 
 
 def main() -> None:

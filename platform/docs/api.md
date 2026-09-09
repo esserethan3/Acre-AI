@@ -86,6 +86,20 @@ objects one at a time, with their own query parameters (the program and its
 size for a concept, the years for a change comparison, the loads and waters
 for a scenario grid).
 
+## GET /api/v1/locate — a street address or coordinates to a parcel
+
+`?q=1100 Congress Ave, Austin, TX 78701` or `?q=30.2764, -97.7398` (either
+order). An address is one request to the US Census Bureau's geocoder — the
+typed line and nothing else; coordinates are read here. The answer is
+`point` (`kind` `address` or `coordinates`, `lon`, `lat`, the matched
+`address`, the `source`) and `parcels`: the nearest parcel centroids of the
+index within `radius_m` (1,200 m, widened once to 5,000 m when nothing is
+found), nearest first, each with `county`, `apn`, `acres`, `lon`, `lat` and
+`distance_m`. The index holds centroids, not outlines, so the first row is
+the closest centroid, not always the tract under the point; the site page's
+outline settles it. `400` for an empty or overlong line, `404` for no match
+or an address outside Texas, `502` when the geocoder does not answer.
+
 ## POST /api/v1/readiness — the engine on a record you hold
 
 ```json
@@ -104,6 +118,7 @@ component's inputs), `facts`, `estimates`, `confirm`, `penalties`,
 
 | route | body | answer |
 |---|---|---|
+| `GET /api/v1/locate?q=` | — | above: a place to a parcel |
 | `GET /api/v1/projects` | — | `projects`: `id`, `name`, `description`, `criteria_text`, `use`, `profile`, `target`, `counts` (sites by stage), `sites` (total), `members`, `created`, `updated`, `archived` |
 | `POST /api/v1/projects/{id}/import` | `{"text": "County,Account,Note\nBell,R12345,broker A\n…"}` or `{"content_b64": "…"}` (CSV; a header naming a county and an account column, else county, account, note; up to 500 lines and 2 MB) | `rows`, `added`, `already`, `not_found`, `missing`, `ids` (the new site ids), `results` — one per line: `line`, `county`, `apn`, `status` (`added` / `already` / `not_found` / `missing`), `site_id`, `readiness`, `verdict`, `acres` or `why` |
 | `POST /api/v1/projects/{id}/report` | `{}` | the pipeline memo: `url` (`/r/{token}`, a page anyone can open; `.pdf` and `.md` beside it), `token`, `title`, `sites`, `live`, `likely_go`, `seconds` |

@@ -41,6 +41,7 @@ import db                                                                 # noqa
 import memo as memo_mod                                                   # noqa: E402
 import aerial                                                             # noqa: E402
 import outline                                                            # noqa: E402
+import locate                                                             # noqa: E402
 import assembly                                                           # noqa: E402
 import costs                                                              # noqa: E402
 import verify                                                             # noqa: E402
@@ -758,6 +759,31 @@ async def password(request: Request):
     # every other session of this user ends with the old password
     x("delete from sessions where user_id=? and token<>?", (u["id"], db.session_key(request.cookies.get(COOKIE) or "")))
     return {"ok": True}
+
+
+@app.get("/api/locate")
+def locate_parcel(request: Request, q_: str = Query("", alias="q")):
+    """A street address or a pair of coordinates → the point and the parcels of the index whose centroids lie nearest it.
+    An address is one public request to the Census Bureau's geocoder (the typed line and nothing else); coordinates in
+    either order are read here. The index holds centroids, not outlines, so the answer is the closest centroids within a
+    radius with the distance to each — the site page settles which tract the point is on."""
+    current(request)
+    text = (q_ or "").strip()
+    if not text:
+        raise HTTPException(400, "type a street address, or a pair of coordinates")
+    if len(text) > locate.MAX_LEN:
+        raise HTTPException(400, f"an address is at most {locate.MAX_LEN} characters")
+    try:
+        pt = locate.resolve(text)
+    except Exception as e:                                   # the geocoder did not answer: say so, never a stack
+        raise HTTPException(502, f"the geocoder did not answer ({type(e).__name__}); try a pair of coordinates, or the county and account") from e
+    if not pt:
+        raise HTTPException(404, "no address matched — check the street, the city and the state, or type coordinates")
+    if pt.get("outside_texas"):
+        raise HTTPException(404, f"{pt['address']} is outside Texas; the index covers Texas parcels")
+    parcels, radius = locate.nearest(index_con(), pt["lon"], pt["lat"])
+    return {"query": text, "point": pt, "parcels": parcels, "radius_m": radius,
+            "note": "the nearest parcel centroids on the statewide index — the index holds no outlines, so a large tract can sit closer than its centroid says; the site page's outline settles it"}
 
 
 @app.get("/api/sessions")
@@ -3224,12 +3250,12 @@ def data(request: Request):
         st["rule_counties"] = None
     st["exports"] = ["csv", "geojson", "kml", "xlsx"]
     st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text}", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}", "GET /api/v1/projects",
-                                  "POST /api/v1/projects/{id}/import {text | content_b64}", "POST /api/v1/projects/{id}/report", "POST /api/v1/projects/{id}/rescore", "POST /api/v1/projects/{id}/move {ids, stage, reason}", "POST /api/v1/reports/compare {sites}"],
+                                  "POST /api/v1/projects/{id}/import {text | content_b64}", "POST /api/v1/projects/{id}/report", "POST /api/v1/projects/{id}/rescore", "POST /api/v1/projects/{id}/move {ids, stage, reason}", "POST /api/v1/reports/compare {sites}", "GET /api/v1/locate?q= (a street address or coordinates → the nearest parcels)"],
                      "rate": f"{API_RATE[0]} requests in {API_RATE[1] // 60} minutes per key; 429 with Retry-After past that",
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)", "GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
@@ -3595,6 +3621,12 @@ def v1_projects(request: Request):
 async def v1_project_import(request: Request, pid: int):
     """A parcel list (CSV as `text` or `content_b64`) into a project's pipeline, every line answered."""
     return await project_import(request, pid)
+
+
+@app.get("/api/v1/locate")
+def v1_locate(request: Request, q_: str = Query("", alias="q")):
+    """A street address or coordinates → the nearest parcels of the index."""
+    return locate_parcel(request, q_)
 
 
 @app.post("/api/v1/projects/{pid}/report")

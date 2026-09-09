@@ -186,6 +186,10 @@ def main() -> None:
         ev("document.querySelector('.scard b').click(); true")
         check(until("!!document.querySelector('#asgSel') && document.querySelectorAll('#asgSel option').length >= 2", 20), "a card's drawer offers who the site is assigned to, with the team listed")
         ev("const c = document.querySelector('#drawerClose'); if (c) c.click(); true")
+        _site = api.call("GET", "/api/site/Bell/DEMO-1")
+        ev("document.querySelector('#topQ').value = " + json.dumps(f"{_site['lat']:.5f}, {_site['lon']:.5f}") + "; document.querySelector('#topSearch').requestSubmit(); true")
+        check(until("location.hash.startsWith('#/locate/') && document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("document.querySelector('#view tbody tr').textContent.includes('DEMO-1') && document.querySelector('#view h1').textContent.includes('Find a parcel')") is True,
+              "a pair of coordinates in the search box finds the parcel under it")
         check(go("#/tasks", "!!document.querySelector('nav[aria-label=\"Task scopes\"]')", 60) and ev("document.querySelector('#view').innerText.includes('Order the survey')") is True, "Tasks lists the seeded deadline")
         check(go("#/digest", "!!document.querySelector('#dgCopy')", 60) and ev("document.querySelector('#view').innerText.includes('joined a pipeline')") is True, "the Digest reads the week")
         check(go(f"#/digest/7/{pid}", "!!document.querySelector('#dgCopy') && document.querySelector('#view').innerText.includes('Whole workspace')", 60) and ev("!!document.querySelector('#view a[href=\"#/project/" + str(pid) + "\"]')") is True, "the Digest page reads one project and offers the whole workspace")

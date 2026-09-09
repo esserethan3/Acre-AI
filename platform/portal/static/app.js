@@ -59,10 +59,12 @@ async function boot() {
   route();
 }
 function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n || ''; }
-$('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = '#/search/' + encodeURIComponent(q); });
+// a pair of coordinates, or a line that starts with a house number and names Texas or a zip and asks for no acres, load or miles, is a place to find — not a screen to run
+function looksLikePlace(q) { return /^\s*-?\d{1,3}(\.\d+)?\s*[,;\s]\s*-?\d{1,3}(\.\d+)?\s*$/.test(q) || (/^\d{1,6}\s+\S/.test(q) && /\b(TX|Texas|\d{5})\b/i.test(q) && !/\b(acres?|acre-feet|MW|kV|miles?|mi|sites?|parcels?|within)\b/i.test(q)); }
+$('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = (looksLikePlace(q) ? '#/locate/' : '#/search/') + encodeURIComponent(q); });
 
 /* -------------------------------------------------------------- router --- */
-const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView, tasks: tasksView, digest: digestView};
+const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, locate: locateView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView, tasks: tasksView, digest: digestView};
 window.addEventListener('hashchange', route);
 function route() {
   if (!ME) return;
@@ -70,7 +72,7 @@ function route() {
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
   const fn = VIEWS[name] || home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
-  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', digest: 'Digest', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
+  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', locate: 'Find a parcel', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', digest: 'Digest', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
   document.title = `${TITLES[name] || 'Home'} · Acre AI`;                         // 2.4.2: the tab names the view
   Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent)))
     .then(() => { labelControls(view); if (!location.hash.includes('#view')) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
@@ -132,6 +134,7 @@ let SCENARIO = null;                                   // the search-page scenar
 async function searchView(q, overrides) {
   if (!q) { location.hash = '#/home'; return; }
   if (/\b(contiguous|assembl\w*|adjoining|combine)\b/i.test(q)) { location.hash = '#/assemble/' + encodeURIComponent(q); return; }
+  if (looksLikePlace(q)) { location.hash = '#/locate/' + encodeURIComponent(q); return; }
   $('#topQ').value = q;
   if (overrides === undefined) SCENARIO = null; else SCENARIO = overrides;
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
@@ -1088,6 +1091,24 @@ async function alerts(kind = 'all', flag = '') {
   let tm = 0; $('#alQ').oninput = () => { clearTimeout(tm); tm = setTimeout(() => { st.q = $('#alQ').value.trim(); st.offset = 0; load(); }, 250); };
   const ra = $('#readAll'); if (ra) ra.onclick = async () => { const r = await api('/api/alerts/read', {body: {}}); badge(r.unread); toast('All read'); st.offset = 0; load(); };
   await load();
+}
+
+/* -------------------------------------------------------------- locate --- */
+async function locateView(q) {
+  if (!q) { location.hash = '#/home'; return; }
+  $('#topQ').value = q;
+  const v = $('#view'); v.innerHTML = `<h1>Finding the parcel…</h1><p class="mute">${esc(q)}</p>`;
+  let r;
+  try { r = await api('/api/locate?q=' + encodeURIComponent(q)); }
+  catch (e) { v.innerHTML = `<h1>Find a parcel</h1><p class="mute">${esc(q)}</p><div class="card bad">${esc(e.message || String(e))}</div><p class="small">Type a street address with its city and state, a pair of coordinates (latitude, longitude), or <a class="ul" href="#/search/${encodeURIComponent(q)}">screen the index with these words instead</a>.</p>`; return; }
+  const p = r.point; const ft = m => m < 1609 ? `${Math.round(m * 3.28084).toLocaleString()} ft` : `${(m / 1609.344).toFixed(2)} mi`;
+  v.innerHTML = `<h1>Find a parcel</h1>
+  <p>${p.kind === 'address' ? `<b>${esc(p.address)}</b> <span class="mute small">(${esc(p.source)})</span>` : '<b>The coordinates you typed</b>'} — ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}. <a class="ul" href="#/map">Map</a></p>
+  ${r.parcels.length ? `<div class="tbl"><table><caption class="sr">Parcels nearest the point</caption><thead><tr><th>County</th><th>Account</th><th class="n">Acres</th><th class="n">From the point</th></tr></thead><tbody>${r.parcels.map(s => `<tr class="click" data-c="${esc(s.county)}" data-a="${esc(s.apn)}"><td>${esc(s.county)}</td><td><a class="ul" href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.apn)}</a></td><td class="n">${s.acres == null ? '—' : s.acres.toLocaleString(undefined, {maximumFractionDigits: 1})}</td><td class="n">${ft(s.distance_m)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mute small">${esc(r.note)}. The nearest centroids within ${ft(r.radius_m)} are listed; the first row is the closest, not always the tract under the point.</p>`
+  : `<p class="mute">No parcel centroid within ${ft(r.radius_m)} of the point — the index holds parcels of every size, so this is open water, a road, or land outside Texas.</p>`}
+  <p class="small">Looking for sites instead? <a class="ul" href="#/search/${encodeURIComponent(q)}">Screen the index with these words</a>, or type a use, an acreage and a county.</p>`;
+  bindRows(v);
 }
 
 /* --------------------------------------------------------------- tasks --- */

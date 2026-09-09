@@ -811,10 +811,10 @@ def main() -> None:
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
     check(_dp["monitor"]["last"] is None and _dp["monitor"]["stale"] and "has not run" in _dp["monitor"]["note"], "before the monitor's first pass the Data page says it has not run")
-    check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 9 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
+    check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 10 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
           and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
           and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401 and "X-Acre-Signature" in _dp["api"]["webhooks"] and cv2.get("/api/webhooks").status_code == 403 and _dp["api"]["docs"] == "platform/docs/api.md" and os.path.exists(os.path.join(ROOT, _dp["api"]["docs"])),
-          f"the Data page names the nine bearer-key routes, the rate and the webhooks apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list and is refused the endpoints; signed out nobody reads it")
+          f"the Data page names the ten bearer-key routes, the rate and the webhooks apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list and is refused the endpoints; signed out nobody reads it")
     # the knowledge network (item 20)
     kn = c.get("/api/knowledge").json()
     check(kn["n"] >= 6 and "utility_response" in kn["own"]["kinds"] and any("Oncor" in a for a in kn["own"]["by_authority"]) and "Bell" in kn["own"]["by_county"] and kn["own"]["by_county"]["Bell"]["offers"]["accepted"] >= 1 and kn["own"]["by_county"]["Bell"]["outcomes"]["rejected"] + kn["own"]["by_county"]["Bell"]["outcomes"]["closed"] >= 0
@@ -1189,6 +1189,37 @@ def main() -> None:
     finally:
         A.hooks.dispatch = _disp2
         c.patch(f"/api/team/{_v2['id']}", json={"name": ""})
+
+    # find a parcel by address or coordinates: coordinates read here, an address through the geocoder (stubbed), the nearest centroids with
+    # their distances, the widened radius, the refusals — empty, too long, no match, outside Texas, the geocoder down — and the key's route
+    _d1 = c.get("/api/site/Bell/DEMO-1").json(); _dlon, _dlat = float(_d1["lon"]), float(_d1["lat"])
+    _lc = c.get(f"/api/locate?q={_dlat},{_dlon}").json()
+    check(_lc["point"]["kind"] == "coordinates" and _lc["parcels"] and _lc["parcels"][0]["apn"] == "DEMO-1" and _lc["parcels"][0]["distance_m"] < 1 and _lc["radius_m"] == A.locate.RADIUS_M
+          and all(_lc["parcels"][i]["distance_m"] <= _lc["parcels"][i + 1]["distance_m"] for i in range(len(_lc["parcels"]) - 1)),
+          "a pair of coordinates finds the parcel under it first, nearest first, without any request")
+    _lc2 = c.get(f"/api/locate?q={_dlon}, {_dlat}").json()
+    check(_lc2["point"]["lat"] == _dlat and _lc2["parcels"][0]["apn"] == "DEMO-1", "the coordinates are read in either order")
+    _geo = A.locate.geocode; A.locate.geocode = lambda text, timeout=12.0: {"lon": _dlon + 0.004, "lat": _dlat, "address": "1 DEMO RD, BELTON, TX, 76513"} if "Demo" in text else None
+    try:
+        _la = c.get("/api/locate?q=1%20Demo%20Rd%20Belton%20TX").json()
+        check(_la["point"]["kind"] == "address" and _la["point"]["address"].startswith("1 DEMO RD") and "Census" in _la["point"]["source"] and _la["parcels"][0]["apn"] == "DEMO-1"
+              and 300 < _la["parcels"][0]["distance_m"] < 500, "an address goes through the geocoder and lands on the nearest centroid with its distance")
+        check(c.get("/api/locate?q=nowhere%20at%20all").status_code == 404 and c.get("/api/locate?q=").status_code == 400 and c.get("/api/locate?q=" + "x" * 300).status_code == 400,
+              "no match, an empty line and an overlong line are refused by name")
+        A.locate.geocode = lambda text, timeout=12.0: {"lon": -118.24, "lat": 34.05, "address": "1 MAIN ST, LOS ANGELES, CA"}
+        check(c.get("/api/locate?q=1%20Main%20St%20Los%20Angeles").status_code == 404 and "outside Texas" in c.get("/api/locate?q=1%20Main%20St%20Los%20Angeles").json()["detail"], "an address outside Texas is refused by name")
+        def _down(text, timeout=12.0):
+            raise OSError("no route to host")
+        A.locate.geocode = _down
+        _ld = c.get("/api/locate?q=1%20Demo%20Rd")
+        check(_ld.status_code == 502 and "did not answer" in _ld.json()["detail"], "a geocoder that does not answer is a 502 with the reason, not a stack")
+    finally:
+        A.locate.geocode = _geo
+    _far = c.get(f"/api/locate?q={_dlat + 0.02},{_dlon}").json()
+    check(_far["radius_m"] == A.locate.WIDE_M and _far["parcels"] and _far["parcels"][0]["distance_m"] > 2000, "a point with nothing within the first radius widens the look and says so")
+    check(c.get(f"/api/locate?q={_dlat + 3.0},{_dlon}").json()["parcels"] == [] and c3.get(f"/api/v1/locate?q={_dlat},{_dlon}", headers=_hk).json()["parcels"][0]["apn"] == "DEMO-1"
+          and A.locate.parse_coords("51.5, -0.12") is None and A.locate.parse_coords("31.05 -97.45") == (-97.45, 31.05),
+          "a point with no parcel near it answers an empty list, a key reads the same route, and coordinates outside Texas are not coordinates")
 
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm

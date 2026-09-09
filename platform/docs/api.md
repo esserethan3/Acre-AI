@@ -72,6 +72,8 @@ every county on the count or on the rate, in fixed classes so one ask can be
 compared with another, with a county holding none in a neutral class of its own,
 a legend, and the same figures as a table under the map.
 
+`POST /api/search/explain {text, county, apn, overrides?, area?}` answers **why not this parcel**: every hard requirement of the ask asked about one account, each with `met` and the parcel's own figure, plus `met`, `requirements`, `failed` and `meets_all`. A parcel the index does not hold comes back `found: false` with a sentence, not an error. A viewer reads it; an external consultant does not.
+
 `POST /api/v1/search` with the same body under `/api/search/scenarios` and
 `variants: [{label?, overrides}]` (up to six) runs the base and the
 variants and answers with each variant's counts, its entrants and leavers

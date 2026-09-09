@@ -203,6 +203,13 @@ def main() -> None:
         # counties compared: ticking the county roll-up puts two side by side
         ev("document.querySelector('#whereCard').open = true; document.querySelector('#whereCard').dispatchEvent(new Event('toggle')); true")
         check(until("!!document.querySelector('#cmpGo') && document.querySelector('#cmpGo').disabled", 60), "the roll-up offers the comparison, refused until two counties are ticked")
+        # why not this parcel: the card asks the index about one account
+        ev("document.querySelector('#whyCard').open = true; document.querySelector('#whyCounty').value = 'Bell'; document.querySelector('#whyApn').value = 'FLOOD-1'; document.querySelector('#whyForm').dispatchEvent(new Event('submit')); true")
+        check(until("document.querySelector('#whyOut').textContent.includes('hard requirements met')", 60)
+              and ev("document.querySelectorAll('#whyOut tbody tr').length >= 3 && document.querySelector('#whyOut').textContent.includes('not met')") is True,
+              "the card names the parcel, counts the requirements met and marks the ones it fails")
+        ev("document.querySelector('#whyApn').value = 'NOPE-9'; document.querySelector('#whyForm').dispatchEvent(new Event('submit')); true")
+        check(until("document.querySelector('#whyOut').textContent.includes('not in the index')", 40), "an account the index does not hold is answered in words, not an error")
         # the packet: each live site's memo bound into one document from the project page
         check(go(f"#/project/{pid}", "!!document.querySelector('#pktGo')", 60), "the project page offers the packet")
         ev("document.querySelector('#pktGo').click(); true")

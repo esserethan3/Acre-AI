@@ -1585,6 +1585,35 @@ def main() -> None:
           "an area, an override and a county in the sentence all reach it; an empty ask, a bad area and an unknown override are refused, a viewer reads it and a consultant does not")
     check('id="whereCard"' in _ajs and "/api/search/counties" in _ajs and "Median miles to HV" in _ajs and "Only ${esc(c.county)}" in _ajs,
           "the results page opens the county roll-up on demand and offers a chip per county")
+    # why not this parcel: every hard requirement of the ask, asked about one account
+    _wy = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1"}).json()
+    _wyf = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "FLOOD-1"}).json()
+    _by = {t_["requirement"]: t_ for t_ in _wyf["terms"]}
+    check(_wy["found"] and _wy["meets_all"] and _wy["met"] == _wy["requirements"] and _wy["acres"] == 423.0
+          and all(t_["met"] for t_ in _wy["terms"]) and "ranked below the cut" in _wy["note"]
+          and any(t_["requirement"] == "at least 200 acres" and t_["value"] == 423.0 for t_ in _wy["terms"]),
+          f"a parcel that meets the ask says so, requirement by requirement ({_wy['met']}/{_wy['requirements']})")
+    check(_wyf["found"] and not _wyf["meets_all"] and _wyf["failed"]
+          and [t_["requirement"] for t_ in _wyf["failed"]] == [t_["requirement"] for t_ in _wyf["terms"] if not t_["met"]]
+          and "not floodway-dominated" in _by and _by["not floodway-dominated"]["met"] is False and _by["not floodway-dominated"]["value"] == 70.0
+          and "unmeasured field fails a distance cap on purpose" in _wyf["note"],
+          f"the floodway parcel is told which requirement it fails and by how much ({[(t_['requirement'], t_['value']) for t_ in _wyf['failed']]})")
+    check(c.post("/api/search/explain", json={"text": _wcq, "county": "Nowhere", "apn": "X"}).json()["found"] is False
+          and c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "NOPE"}).json()["found"] is False
+          and c.post("/api/search/explain", json={"text": "", "county": "Bell", "apn": "DEMO-1"}).status_code == 400
+          and c.post("/api/search/explain", json={"text": _wcq, "county": "Bell"}).status_code == 400
+          and c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1", "overrides": {"nope": 1}}).status_code == 400
+          and cv2.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1"}).status_code == 200
+          and cx2.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1"}).status_code == 403,
+          "a parcel the index does not hold is answered by name, not by an error; an empty ask, a missing account and an unknown override are refused; a viewer reads it and a consultant does not")
+    _wyo = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1", "overrides": {"acres_min": 100000}}).json()
+    check(not _wyo["meets_all"] and any("100,000 acres" in t_["requirement"] for t_ in _wyo["failed"]),
+          "a scenario's own numbers are the requirements it is asked against")
+    check(A.cr.where_sql(A.cr.parse(_wcq)) == " and ".join(sql for _, sql, _ in A.cr.terms(A.cr.parse(_wcq))),
+          "the screen's predicate is exactly the terms it explains, joined")
+    check('id="whyCard"' in _ajs and "/api/search/explain" in _ajs and "The ask requires" in _ajs and "whyCounties" in _ajs
+          and "<span class=\"go\">met</span>" not in _ajs and "'<span class=\"ok\">met</span>'" in _ajs,
+          "the results page asks about a named parcel and offers the counties the index holds")
     check(all(c_["parcels"] == 2 and c_["per_1k"] == round(1000 * c_["matched"] / 2, 2) for c_ in _wc["counties"]) and A.index_counties()["Bell"] == 2,
           f"each county carries the parcels it has indexed and the rate that makes a count comparable ({_wc['counties'][0]['per_1k']} per 1,000)")
     check('id="mapAsk"' in _ajs and 'id="mapAskM"' in _ajs and 'id="mapLegend"' in _ajs and "'county-fill'" in _ajs

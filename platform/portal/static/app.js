@@ -1422,7 +1422,7 @@ async function data() {
   <section class="card" id="covCard" aria-labelledby="covH" style="margin-top:14px"><div class="row"><h2 id="covH" style="margin:0">What Acre knows about a county</h2>
     <label class="small mute" for="covSel" style="margin-left:auto">County</label><select id="covSel" style="min-width:200px"><option value="">Choose a county…</option></select></div>
     <p class="small mute">Every read's share of that county's parcels, from the index itself. A read at 0% is one the county is missing, not one that ran and found nothing — except where the row says a blank cannot tell the two apart.</p>
-    <div id="covOut"></div>${['admin', 'analyst'].includes(ME.user.role) ? '<div class="row" style="margin-top:8px"><button class="sm" id="covBrief" disabled>County brief</button><span class="small mute">The county on one page under a share link: the land by size, the grid, the roll, its own rules and these reads. Add the last search\'s ask and it counts what meets it here.</span></div>' : ''}</section>
+    <div id="covOut"></div><div class="row" style="margin-top:8px"><button class="sm" id="covFollow" disabled>Follow this county</button><span class="small mute" id="covFollowN">Following a county means hearing when its own rules are read at last, whether or not you hold a site there.</span></div>${['admin', 'analyst'].includes(ME.user.role) ? '<div class="row" style="margin-top:8px"><button class="sm" id="covBrief" disabled>County brief</button><span class="small mute">The county on one page under a share link: the land by size, the grid, the roll, its own rules and these reads. Add the last search\'s ask and it counts what meets it here.</span></div>' : ''}</section>
   <h2>Intake passes · counties complete</h2><div class="tbl"><table><thead><tr><th>Pass</th><th class="n">Counties</th><th>Coverage</th></tr></thead><tbody>${passes.map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td><div class="bar" style="height:6px;background:var(--line2);border-radius:3px;width:200px"><i style="display:block;height:100%;width:${Math.round(100 * n / (d.county_files || 254))}%;background:var(--acc)"></i></div></td></tr>`).join('')}</tbody></table></div>`;
   api('/api/coverage').then(cv => { const sel = $('#covSel'); if (!sel) return;
     sel.innerHTML += cv.counties.map(c => `<option value="${esc(c.county)}">${esc(c.county)} (${fmt(c.parcels)})</option>`).join('');
@@ -1437,6 +1437,13 @@ async function data() {
           + r.reads.map(x => `<tr><td>${esc(x.label)}</td><td class="small mute">${esc(x.source)}</td><td class="n">${fmt(x.stamped)}</td><td class="n"><b class="${x.share >= 0.99 ? '' : x.share >= 0.5 ? 'warn' : 'bad'}">${x.share == null ? '—' : pct(100 * x.share)}</b></td><td class="small mute">${esc(x.blank)}</td></tr>`).join('')
           + '</tbody></table></div>'; }
       catch (e) { out.innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; }
+      const fb = $('#covFollow'); if (fb) { fb.disabled = !sel.value;
+        const mark = on => { fb.textContent = on ? 'Following' : 'Follow this county'; fb.classList.toggle('pri', !!on); fb.dataset.on = on ? '1' : ''; };
+        api('/api/counties/watching').then(w => mark((w.counties || []).some(x => x.county === sel.value))).catch(() => {});
+        fb.onclick = async () => { const on = fb.dataset.on === '1'; fb.disabled = true;
+          try { const r = await api(`/api/counties/${encodeURIComponent(sel.value)}/watch`, {method: on ? 'DELETE' : 'POST'});
+            mark(r.watching); toast(r.watching ? `Following ${esc(r.county)} — its rules changing will reach you` : `No longer following ${esc(r.county)}`); }
+          catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { fb.disabled = false; } }; }
       const b = $('#covBrief'); if (b) { b.disabled = !sel.value;
         b.onclick = async () => { b.disabled = true; b.textContent = 'Writing…';
           try { const r = await api('/api/reports/county', {body: {county: sel.value, text: LAST && LAST.profile ? LAST.profile.text : null}});

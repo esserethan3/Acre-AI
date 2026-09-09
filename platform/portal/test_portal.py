@@ -1058,6 +1058,19 @@ def main() -> None:
           f"a county whose rules are read at last raises an alert on every live site there ({_al[0]['text'][:80] if _al else None})")
     check(A.q1("select * from county_rules_seen where county='Bell'")["fingerprint"] == _fp["print"] and M.county_rules_watch()["changed"] == 0,
           "the new reading is recorded, so the same change is not announced twice")
+    # a follower with no site in the county hears it too, as an alert of their own
+    _wsx = A.q1("select id from workspaces where id<>1 order by id limit 1")
+    A.x("insert or replace into county_watch (workspace_id, county, user_id, at) values (?,?,?,?)", (1, "Loving", 1, A.now()))
+    A.x("insert or replace into county_rules_seen (county, fingerprint, standing, at) values (?,?,?,?)",
+        ("Loving", '{"s": "none", "l": [], "n": 0, "v": 0}', "none", A.now()))
+    _n0 = len(c.get("/api/alerts?kind=rules&limit=50").json()["alerts"])
+    _rw2 = M.county_rules_watch()
+    _al2 = c.get("/api/alerts?kind=rules&limit=50").json()["alerts"]
+    _lov = next((a_ for a_ in _al2 if a_.get("data", {}).get("county") == "Loving"), None)
+    check(_rw2["changed"] >= 1 and _lov is not None and _lov["data"].get("followed") is True and _lov["site_id"] is None
+          and len(_al2) == _n0 + _rw2["alerts"] and "Loving County's rules" in _lov["text"],
+          f"a followed county with no site reaches the follower alone ({(_lov or {}).get('text', '')[:70]})")
+    A.x("delete from county_watch where county='Loving'")
     check("rules" in A.ALERT_KINDS and c.get("/api/alerts?kind=rules").status_code == 200 and c.get("/api/alerts?kind=nope").status_code == 400,
           "the alert kind is one the Alerts page can filter on")
     check("rules: \"a county's rules\"" in _ajs and all(k_ in _ajs for k_ in A.ALERT_KINDS),
@@ -1600,6 +1613,27 @@ def main() -> None:
           and cx2.get("/api/coverage").status_code == 403 and TestClient(A.app).get("/api/coverage").status_code == 401,
           "the read is cached, an unknown county is a 404, a name that is not one is a 400, a viewer reads it and a consultant does not")
     check('id="covCard"' in _ajs and "api/coverage?county=" in _ajs and "A blank means" in _ajs, "the Data page carries the county picker and the table")
+    # following a county: a prospector hears about a place before they hold anything in it
+    check(c.get("/api/counties/watching").json()["counties"] == [], "nobody follows a county to begin with")
+    _fw = c.post("/api/counties/Loving/watch").json()
+    _fl = c.get("/api/counties/watching").json()["counties"]
+    check(_fw["watching"] and _fw["was"] is False and _fw["county"] == "Loving" and len(_fl) == 1
+          and _fl[0]["county"] == "Loving" and _fl[0]["sites"] == 0 and _fl[0]["rules"] in ("own", "floor", "none")
+          and c.post("/api/counties/Loving/watch").json()["was"] is True,
+          f"a county is followed once and says what is known of its rules ({_fl})")
+    check(c.post("/api/counties/Nowhere-at-all/watch").status_code == 404
+          and c.post("/api/counties/" + "x" * 80 + "/watch").status_code == 400
+          and c.post("/api/counties/Bell%3B%20drop/watch").status_code == 400
+          and cx2.post("/api/counties/Bell/watch").status_code == 403
+          and cv2.post("/api/counties/Bell/watch").status_code == 200,
+          "a county the platform does not hold, a name that is not one and a consultant are refused; a viewer may follow")
+    cv2.delete("/api/counties/Bell/watch")
+    _fu = c.delete("/api/counties/Loving/watch").json()
+    check(_fu["watching"] is False and _fu["was"] is True and c.get("/api/counties/watching").json()["counties"] == []
+          and c.delete("/api/counties/Loving/watch").json()["was"] is False,
+          "unfollowing takes it off the list and a second unfollow is quiet")
+    check('id="covFollow"' in _ajs and "/api/counties/" in _ajs and "Following a county means hearing" in _ajs,
+          "the Data page offers to follow the county it is showing")
     # whether a county's lot rules are its own or the state's floor
     _rs = _cv["rules"]
     check(_rs["encoded"] and _rs["standing"] in ("the county's own order", "the state floor") and _rs["lot_rules"]

@@ -732,7 +732,23 @@ def _target_line(project: dict) -> str:
             f"{ac[0]:,.0f}–{ac[1]:,.0f} acres")
 
 
-def project_html(project: dict, sites: list[dict], ws: dict, author: str | None = None, tasks: list[dict] | None = None, kind: str = "pipeline") -> str:
+def _funnel_lines(fn: dict | None) -> list[str]:
+    """How the pipeline has moved, in sentences, from the funnel the portal computes for the project: the live and stale counts,
+    the decided ones, the median days at each stage, the reasons sites were rejected. Nothing when there is no funnel."""
+    if not fn:
+        return []
+    out = [f"{fn.get('live', 0)} live" + (f", {fn['stale']} of them at a stage for {fn.get('stale_days', 30)} days or more" if fn.get("stale") else "")
+           + f"; {fn.get('closed', 0)} closed and {fn.get('rejected', 0)} rejected" + (f" (won {round(fn['win_rate'] * 100)}% of the decided)" if fn.get("win_rate") is not None else "")
+           + f"; {fn.get('moves_30d', 0)} move{'s' if fn.get('moves_30d', 0) != 1 else ''} and {fn.get('added_30d', 0)} joined in the last thirty days."]
+    days = fn.get("days_by_stage") or {}
+    if days:
+        out.append("Median days at a stage before moving on: " + ", ".join(f"{STAGE_LABEL.get(k, k)} {v['median_days']} ({v['n']} stay{'s' if v['n'] != 1 else ''})" for k, v in days.items() if k in STAGE_LABEL) + ".")
+    if fn.get("reasons"):
+        out.append("Rejected for: " + "; ".join(f"{r['reason']} ({r['n']})" for r in fn["reasons"]) + ".")
+    return out
+
+
+def project_html(project: dict, sites: list[dict], ws: dict, author: str | None = None, tasks: list[dict] | None = None, kind: str = "pipeline", funnel: dict | None = None) -> str:
     """The pipeline memo: every site in a project on one page for the committee —
     the pipeline at a glance, each live site's verdict, reasons, offer, research
     and next action, the sites set aside with their reasons, and the deadlines.
@@ -755,6 +771,9 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
                            f"<td>{_acres(r['acres'])}</td><td>{'—' if r['readiness'] is None else round(r['readiness'])}</td>"
                            f"<td><span class='verdict {_cls(r['verdict'] or '')}'>{_esc(r['verdict'] or '—')}</span></td><td>{_esc(_money_range(*r['budget'])) if r['budget'] else '—'}</td>"
                            f"<td>{cell(r['offer'])}</td><td>{cell(r['research'])}</td><td>{cell(r['deadline'])}</td></tr>" for r in rows) + "</table>")
+    fl = _funnel_lines(funnel) if kind == "pipeline" else []
+    if fl:
+        parts.append("<h3>How the pipeline has moved</h3>" + "".join(f"<p>{_esc(x)}</p>" for x in fl))
     parts.append("<h2>2 · Site by site</h2>")
     for r in sm["live"][:PROJECT_MEMO_DETAIL]:
         parts.append(f"<h3>{_esc(r['county'])} County {_esc(r['apn'])} — <span class='verdict {_cls(r['verdict'] or '')}'>{_esc(r['verdict'] or '—')}</span> "
@@ -784,7 +803,7 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
     return "".join(parts)
 
 
-def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dict] | None = None, kind: str = "pipeline") -> str:
+def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dict] | None = None, kind: str = "pipeline", funnel: dict | None = None) -> str:
     rows = [_site_row(e) for e in sites]
     sm = _project_summary(project, rows, tasks, kind)
     brand, _, glance = MEMO_KINDS.get(kind, MEMO_KINDS["pipeline"])
@@ -793,6 +812,9 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
     for r in rows:
         L.append(f"| {r['county']} {r['apn']} | {STAGE_LABEL.get(r['stage'], r['stage'])} | {r.get('who') or '—'} | {_acres(r['acres'])} | "
                  f"{'—' if r['readiness'] is None else round(r['readiness'])} | {r['verdict'] or '—'} | {_money_range(*r['budget']) if r['budget'] else '—'} | {r['offer'] or '—'} | {r['research'] or '—'} | {r['deadline'] or '—'} |")
+    fl = _funnel_lines(funnel) if kind == "pipeline" else []
+    if fl:
+        L += ["", "### How the pipeline has moved", ""] + [f"- {x}" for x in fl]
     L += ["", "## Site by site", ""]
     for r in sm["live"][:PROJECT_MEMO_DETAIL]:
         L += [f"### {r['county']} County {r['apn']} — {r['verdict'] or '—'} {'—' if r['readiness'] is None else round(r['readiness'])}/100 · {STAGE_LABEL.get(r['stage'], r['stage'])}" + (f" ({r['stage_reason']})" if r.get("stage_reason") else ""), ""]

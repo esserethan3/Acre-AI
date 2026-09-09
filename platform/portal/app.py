@@ -2455,25 +2455,24 @@ def projects(request: Request, archived: int = 0):
     return {"projects": ps}
 
 
-@app.get("/api/pipeline")
-def pipeline_stats(request: Request):
-    """The pipelines as one funnel, across the live projects the caller can see: sites by stage, the stale ones, how many closed and
-    were rejected (and the win rate between them), the median days a site spends at each stage before it moves (from the stage
-    events; a site's current stay is not counted until it ends), the top rejection reasons, and what moved or joined in thirty days."""
-    u = current(request)
-    scoped = u["role"] == "external"
-    ids = _member_projects(u) if scoped else []
+def _funnel(ws_id: int, project_ids: list | None = None) -> dict:
+    """The live pipelines as one funnel — the whole workspace, or the projects given: sites by stage, the stale ones, closed and
+    rejected with the win rate, the median days a site spent at each stage before it moved (from the stage events; a stay still
+    running is not counted), the top rejection reasons, and what moved or joined in thirty days."""
+    scoped = project_ids is not None
+    ids = list(project_ids or [])
+    empty = {"by_stage": {}, "live": 0, "stale": 0, "closed": 0, "rejected": 0, "win_rate": None, "days_by_stage": {}, "reasons": [], "moves_30d": 0, "added_30d": 0, "stale_days": STALE_DAYS, "scoped": scoped}
     if scoped and not ids:
-        return {"by_stage": {}, "live": 0, "stale": 0, "closed": 0, "rejected": 0, "win_rate": None, "days_by_stage": {}, "reasons": [], "moves_30d": 0, "added_30d": 0, "stale_days": STALE_DAYS, "scoped": True}
+        return empty
     ph = ",".join("?" * len(ids)); scope = f"and s.project_id in ({ph})" if scoped else ""; sargs: tuple = tuple(ids)
-    sites = q(f"select s.id, s.stage, s.stage_reason, s.stage_at, s.added from sites s left join projects p on p.id=s.project_id where s.workspace_id=? and coalesce(p.archived, 0)=0 {scope}", (u["workspace_id"], *sargs))
+    sites = q(f"select s.id, s.stage, s.stage_reason, s.stage_at, s.added from sites s left join projects p on p.id=s.project_id where s.workspace_id=? and coalesce(p.archived, 0)=0 {scope}", (ws_id, *sargs))
     _stage_age(sites)
     by_stage: dict = {}
     for s_ in sites:
         by_stage[s_["stage"]] = by_stage.get(s_["stage"], 0) + 1
     closed, rejected = by_stage.get("closed", 0), by_stage.get("rejected", 0)
     ev = q(f"select e.site_id, e.at, e.text, s.added from site_events e join sites s on s.id=e.site_id left join projects p on p.id=s.project_id "
-           f"where e.kind='stage' and s.workspace_id=? and coalesce(p.archived, 0)=0 {scope} order by e.site_id, e.at", (u["workspace_id"], *sargs))
+           f"where e.kind='stage' and s.workspace_id=? and coalesce(p.archived, 0)=0 {scope} order by e.site_id, e.at", (ws_id, *sargs))
     stays: dict = {}; prev: dict = {}
     for e in ev:
         text = e.get("text") or ""; sid_ = e["site_id"]
@@ -2490,11 +2489,18 @@ def pipeline_stats(request: Request):
             k = s_["stage_reason"].strip()[:80]
             reasons[k] = reasons.get(k, 0) + 1
     since = now() - 30 * 86400
-    moves = q1(f"select count(*) as n from site_events e join sites s on s.id=e.site_id left join projects p on p.id=s.project_id where e.kind='stage' and e.text like '%→%' and e.at>=? and s.workspace_id=? and coalesce(p.archived, 0)=0 {scope}", (since, u["workspace_id"], *sargs)) or {}
+    moves = q1(f"select count(*) as n from site_events e join sites s on s.id=e.site_id left join projects p on p.id=s.project_id where e.kind='stage' and e.text like '%→%' and e.at>=? and s.workspace_id=? and coalesce(p.archived, 0)=0 {scope}", (since, ws_id, *sargs)) or {}
     return {"by_stage": by_stage, "live": sum(1 for s_ in sites if s_["stage"] not in ("closed", "rejected")), "stale": sum(1 for s_ in sites if s_["stale"]), "closed": closed, "rejected": rejected,
             "win_rate": round(closed / (closed + rejected), 3) if closed + rejected else None, "days_by_stage": days_by_stage,
             "reasons": [{"reason": k, "n": v} for k, v in sorted(reasons.items(), key=lambda kv: -kv[1])[:8]],
             "moves_30d": int(moves.get("n") or 0), "added_30d": sum(1 for s_ in sites if (s_.get("added") or 0) >= since), "stale_days": STALE_DAYS, "scoped": scoped}
+
+
+@app.get("/api/pipeline")
+def pipeline_stats(request: Request):
+    """The pipelines as one funnel across the live projects the caller can see (a consultant's: the projects they are on) — see _funnel."""
+    u = current(request)
+    return _funnel(u["workspace_id"], _member_projects(u) if u["role"] == "external" else None)
 
 
 @app.post("/api/projects")
@@ -3275,8 +3281,9 @@ async def project_report(request: Request, pid: int):
     for t_ in tasks:
         t_["overdue"] = bool(t_.get("due_at") and t_["due_at"] < now())
     author = u.get("name") or u.get("email")
-    html = memo_mod.project_html(p, entries, u["workspace"], author=author, tasks=tasks)
-    md = memo_mod.project_markdown(p, entries, u["workspace"], tasks=tasks)
+    fn = _funnel(u["workspace_id"], [pid])
+    html = memo_mod.project_html(p, entries, u["workspace"], author=author, tasks=tasks, funnel=fn)
+    md = memo_mod.project_markdown(p, entries, u["workspace"], tasks=tasks, funnel=fn)
     token = secrets.token_urlsafe(12)
     os.makedirs(REPORTS_DIR, exist_ok=True)
     path = os.path.join(REPORTS_DIR, f"{token}.html")

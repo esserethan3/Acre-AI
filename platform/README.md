@@ -191,7 +191,7 @@ rest, the free per-county StratMap download that `txgio_pull.py` handles.
 - [x] ETL: load → score → export, with offline tests (`etl/test_etl.py`)
 - [x] Leads pipeline: 234,440 leads in 724 datasets (value, industrial, energy, solar), gate-vetted, on the map
 - [x] The portal (`portal/`): a sentence screens the index in about two seconds; a site page, a memo and a research plan per parcel; the monitor re-runs saved searches every six hours
-- [ ] Address → scorecard search in the map (the portal finds a parcel by county and account)
+- [x] Address → parcel: a street address or a pair of coordinates in the portal's search box finds the nearest parcels of the index and opens the Site Intelligence page (the Census Bureau's geocoder for the address; the index for the rest)
 
 ## Notes
 

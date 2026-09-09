@@ -1697,6 +1697,51 @@ def task_delete(request: Request, tid: int):
     return {"ok": True}
 
 
+@app.post("/api/tasks/bulk")
+async def tasks_bulk(request: Request):
+    """Several deadlines at once: {ids, done?, assigned_to?, due_at?} — the same rules as one task, a task already
+    in the asked state left as it is, one activity line for the lot. Admins and analysts."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    ids = d.get("ids")
+    if not isinstance(ids, list) or not ids or len(ids) > MOVE_MAX:
+        raise HTTPException(400, f"ids: a list of one to {MOVE_MAX} task ids")
+    try:
+        ids = sorted({int(i) for i in ids})
+    except (TypeError, ValueError) as e:
+        raise HTTPException(400, "ids must be numbers") from e
+    if not any(k in d for k in ("done", "assigned_to", "due_at")):
+        raise HTTPException(400, "nothing to change: done, assigned_to or due_at")
+    rows = q(f"select * from tasks where workspace_id=? and id in ({','.join('?' * len(ids))})", (u["workspace_id"], *ids))
+    missing = sorted(set(ids) - {r["id"] for r in rows})
+    if missing:
+        raise HTTPException(404, f"no task {missing[0]} in this workspace")
+    who = None
+    if "assigned_to" in d and d["assigned_to"] is not None:
+        try:
+            who = q1("select id, name, email from users where id=? and workspace_id=?", (int(d["assigned_to"]), u["workspace_id"]))
+        except (TypeError, ValueError):
+            who = None
+        if not who:
+            raise HTTPException(400, "assigned_to names no one in this workspace")
+    due = _when(d["due_at"]) if "due_at" in d else None
+    changed = 0
+    for t in rows:
+        sets, args = [], []
+        if "done" in d and bool(t.get("done_at")) != bool(d["done"]):
+            sets.append("done_at=?"); args.append(now() if d["done"] else None)
+        if "assigned_to" in d and t.get("assigned_to") != (who["id"] if who else None):
+            sets.append("assigned_to=?"); args.append(who["id"] if who else None)
+        if "due_at" in d and t.get("due_at") != due:
+            sets += ["due_at=?", "alerted=0"]; args.append(due)
+        if sets:
+            args.append(t["id"]); x(f"update tasks set {', '.join(sets)} where id=?", tuple(args)); changed += 1
+    said = [w for w in ((("done" if d.get("done") else "reopened") if "done" in d else ""),
+                        ((f"assigned to {who['name'] or who['email']}" if who else "unassigned") if "assigned_to" in d else ""),
+                        (("due " + time.strftime("%Y-%m-%d", time.gmtime(due))) if due else ("date cleared" if "due_at" in d else ""))) if w]
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{changed} of {len(rows)} tasks {'; '.join(said)}")
+    return {"changed": changed, "skipped": len(rows) - changed, "assignee": (who["name"] or who["email"]) if who else None}
+
+
 @app.get("/api/tasks")
 def tasks_list(request: Request, scope: str = "open", mine: int = 0):
     """The workspace's deadlines across every site: open (default), overdue, week, done; mine=1 keeps the ones assigned to the caller."""
@@ -3301,7 +3346,7 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine= (every site of the pipeline; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)","GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine= (every site of the pipeline; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

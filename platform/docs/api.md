@@ -134,7 +134,9 @@ activity line; a rejection's reason is what the outcome model learns from.
 `GET /api/data` lists every read the portal offers beyond these routes —
 the per-site JSON reads above, the requests, market, acquisition and
 research reads, `GET /api/incentives/compare?sites=County:APN,…`, the
-knowledge network and its export, `GET /api/tasks?scope=&mine=`,
+knowledge network and its export, `GET /api/tasks?scope=&mine=` (and
+`POST /api/tasks/bulk {ids, done | assigned_to | due_at}` for up to 200 tasks at
+once, answering `changed` and `skipped`),
 `GET /api/digest?days=&project=` and `GET /api/digest.md` (the window's digest for
 the workspace or, with `project=`, one project), and
 `GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can

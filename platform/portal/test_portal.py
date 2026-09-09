@@ -1133,6 +1133,56 @@ def main() -> None:
     check(_eo["ended"] == 1 and s2.get("/api/me").status_code == 401 and s1.get("/api/me").status_code == 200 and len(s1.get("/api/sessions").json()["sessions"]) == 1
           and any("signed out everywhere else" in a_["text"] for a_ in c.get("/api/team").json()["activity"]), "sign out everywhere else ends the others and keeps this one, with the activity line")
     check(c3.get("/api/sessions", headers=_hk).status_code == 403 and c3.post("/api/sessions/end_others", json={}, headers=_hk).status_code == 403, "a key has no session to list or end")
+    # the calendar feed: a person's own link to the open deadlines — an iCalendar document a calendar app reads under the link alone —
+    # shown once and kept as a hash; the workspace's deadlines or the person's own; replaced, removed, and gone with the person
+    _cs0 = c.get("/api/calendar").json()
+    check(_cs0["available"] and not _cs0["active"] and _cs0["issued"] is None and "cal_token" not in c.get("/api/me").json()["user"] and "cal_token" not in c.get("/api/team").json()["users"][0],
+          "before a link is issued the state says so, and neither the session nor the team listing carries a feed hash")
+    _k1 = c.post(A_ + "/tasks", json={"title": "Calendar: order the title commitment", "due_at": "2031-03-04", "kind": "title", "assigned_to": _me_id}).json()["id"]
+    _k2 = c.post(A_ + "/tasks", json={"title": "Calendar; a second, with punctuation", "due_at": "2031-03-05", "kind": "custom"}).json()["id"]
+    _k3 = c.post(A_ + "/tasks", json={"title": "Calendar: undated", "kind": "custom"}).json()["id"]
+    _k4 = c.post(A_ + "/tasks", json={"title": "Calendar: already done", "due_at": "2031-03-06", "kind": "custom"}).json()["id"]; c.patch(f"/api/tasks/{_k4}", json={"done": True})
+    _ci = c.post("/api/calendar", json={}).json(); _tok = _ci["url"].split("/cal/")[1][:-4]
+    _cn = TestClient(A.app)                                                   # the calendar app: no session, the link alone
+    _cf = _cn.get(_ci["url"]); _ct = _cf.text; _un = _ct.replace("\r\n ", ""); _cm = _cn.get(_ci["mine_url"]).text.replace("\r\n ", "")
+    check(_ci["url"].startswith("/cal/") and _ci["url"].endswith(".ics") and _ci["mine_url"] == _ci["url"] + "?mine=1" and not _ci["rotated"] and "once" in _ci["note"]
+          and A.q1("select 1 as ok from users where cal_token=?", (_tok,)) is None and A.q1("select id from users where cal_token=?", (A.db.session_key(_tok),))["id"] == _me_id
+          and c.get("/api/calendar").json()["active"] and (c.get("/api/calendar").json()["issued"] or 0) > 0,
+          "a link is issued and shown once, the store keeps its hash, and the state says a link is out")
+    check(_cf.status_code == 200 and _cf.headers["content-type"].startswith("text/calendar") and "no-store" in _cf.headers.get("cache-control", "") and _ct.startswith("BEGIN:VCALENDAR\r\n")
+          and _ct.endswith("END:VCALENDAR\r\n") and "\n" not in _ct.replace("\r\n", "") and all(len(ln.encode()) <= 75 for ln in _ct.split("\r\n")) and "X-WR-CALNAME:Acre — " in _ct
+          and "PRODID:" in _ct and "X-PUBLISHED-TTL:PT1H" in _ct,
+          "the feed is an iCalendar document: text/calendar, CRLF line ends, no line past 75 octets, named for the workspace, not cached")
+    check(f"UID:acre-task-{_k1}@" in _un and "DTSTART;VALUE=DATE:20310304\r\nDTEND;VALUE=DATE:20310305" in _un and "SUMMARY:Calendar: order the title commitment — Bell DEMO-1" in _un
+          and "SUMMARY:Calendar\\; a second\\, with punctuation — Bell DEMO-1" in _un and f"UID:acre-task-{_k3}@" not in _un and f"UID:acre-task-{_k4}@" not in _un
+          and "DESCRIPTION:Title · " in _un and "assigned to " in _un and "unassigned" in _un and "URL:http://testserver/#/site/Bell/DEMO-1" in _un and "\\n" in _un.split(f"UID:acre-task-{_k1}@")[1].split("END:VEVENT")[0],
+          "every open task with a date is an all-day entry named for the task and its parcel, escaped as the format asks, with the kind, the holder and the site page's address; an undated or done task is not there")
+    check(f"UID:acre-task-{_k1}@" in _cm and f"UID:acre-task-{_k2}@" not in _cm and "X-WR-CALNAME:Acre — " in _cm and "— mine" in _cm, "mine=1 keeps the entries assigned to the link's person and names the calendar so")
+    check(A.ical.escape("a,b;c\nd\\") == "a\\,b\\;c\\nd\\\\" and all(len(ln.encode()) <= 75 for ln in A.ical.fold("é" * 200).split("\r\n")) and A.ical.fold("é" * 200).replace("\r\n ", "") == "é" * 200
+          and A.ical.next_day("20311231") == "20320101" and A.ical.next_day("20320228") == "20320229" and A.ical.date(A._when("2031-03-04")) == "20310304" and A.ical.feed("x", [{"id": 1, "title": "t", "due_at": None}]).count("VEVENT") == 0,
+          "the format's helpers: the four characters escaped, folding on character bounds, the next day across a year's and a leap day's end, a due date's day, nothing for a task without one")
+    _ci2 = c.post("/api/calendar", json={}).json()
+    check(_ci2["rotated"] and _ci2["url"] != _ci["url"] and _cn.get(_ci["url"]).status_code == 404 and _cn.get(_ci2["url"]).status_code == 200 and _cn.get("/cal/nope.ics").status_code == 404
+          and _cn.get("/cal/" + "a" * 100 + ".ics").status_code == 404 and _cn.get(f"/cal/{_tok}.ics?mine=1").status_code == 404,
+          "a new link ends the old one; an unknown, a malformed or a replaced link is 404 whatever the query")
+    _vc = cv2.post("/api/calendar", json={}).json(); _vf = _cn.get(_vc["url"]).text.replace("\r\n ", "")
+    check(f"UID:acre-task-{_k2}@" in _vf and f"UID:acre-task-{_k1}@" not in _cn.get(_vc["mine_url"]).text and cv2.delete("/api/calendar").json()["ok"] and _cn.get(_vc["url"]).status_code == 404,
+          "a viewer's link reads the workspace's deadlines and their own carries none of the admin's; removing it ends it")
+    check(cx2.get("/api/calendar").json()["available"] is False and cx2.post("/api/calendar", json={}).status_code == 403 and c3.get("/api/calendar", headers=_hk).status_code == 403
+          and c3.post("/api/calendar", json={}, headers=_hk).status_code == 403 and c3.delete("/api/calendar", headers=_hk).status_code == 403 and _cn.get("/api/calendar").status_code == 401,
+          "a consultant is told the feed is not theirs, a key is refused the state, the issue and the removal, and nobody signed in reads the state")
+    _cu = c.post("/api/team", json={"email": "cal@example.com", "name": "Cal Person", "role": "analyst"}).json()
+    _cc = TestClient(A.app); _cc.post("/api/login", json={"email": "cal@example.com", "password": _cu["temporary_password"]})
+    _cc_early = _cc.post("/api/calendar", json={}).status_code; _cc.post("/api/password", json={"password": "cal-person-pw-1"})
+    _cl = _cc.post("/api/calendar", json={}).json()
+    check(_cc_early == 403 and _cn.get(_cl["url"]).status_code == 200 and c.delete(f"/api/team/{_cu['id']}").json()["ok"] and _cn.get(_cl["url"]).status_code == 404,
+          "on a temporary password no link is issued; a person removed from the team takes their link with them")
+    check(c.delete("/api/calendar").json()["ok"] and _cn.get(_ci2["url"]).status_code == 404 and not c.get("/api/calendar").json()["active"] and c.delete("/api/calendar").status_code == 404
+          and [a_["text"] for a_ in c.get("/api/activity?q=calendar%20feed&user=" + str(_me_id)).json()["activity"]][::-1] == ["calendar feed issued", "calendar feed rotated", "calendar feed removed"],
+          "removing the link ends it and the state says so; a second removal finds nothing; the log has the issue, the replacement and the removal")
+    for _k in (_k1, _k2, _k3, _k4):
+        c.delete(f"/api/tasks/{_k}")
+    check('id="cal"' in _ajs and "id=\"calGo\"" in _ajs and "'/api/calendar'" in _ajs and "calOff" in _ajs and "mine_url" in _ajs, "the Settings page carries the calendar card with its issue, its two links and its removal")
     _seen0 = A.q1("select last_seen from sessions where rowid=?", (_ss["this"],))["last_seen"]
     A.x("update sessions set last_seen=? where rowid=?", (_seen0 - 3600, _ss["this"])); s1.get("/api/me")
     check(A.q1("select last_seen from sessions where rowid=?", (_ss["this"],))["last_seen"] >= _seen0, "a request an hour after the last write moves last_seen forward")

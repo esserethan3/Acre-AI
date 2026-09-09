@@ -222,6 +222,13 @@ def main() -> None:
         check(go("#/settings", "!!document.querySelector('#whList') && !!document.querySelector('#whGo')", 60) and ev("document.querySelector('#view').innerText.includes('API keys') && !!document.querySelector('#ks') && !!document.querySelector('#tfa') && !!document.querySelector('#wreq')") is True, "Settings shows the keys with their scope, the two-factor card with the workspace requirement, and the webhooks card")
         check(ev("!!document.querySelector('#sess') && document.querySelectorAll('#sess tbody tr').length >= 1 && document.querySelector('#sess').textContent.includes('this device') && document.querySelector('#sess').textContent.includes('Chrome')") is True,
               "Settings lists where this person is signed in, with this device marked and named")
+        check(ev("!!document.querySelector('#cal') && !!document.querySelector('#calGo') && document.querySelector('#cal').textContent.includes('No link yet')") is True, "Settings offers the calendar feed, not yet issued")
+        ev("document.querySelector('#calGo').click(); true")
+        check(until("document.querySelector('#calRes').textContent.includes('shown once') && document.querySelectorAll('#calRes .mono').length === 2 && !!document.querySelector('#calOff')", 20),
+              "issuing a link shows the two feed addresses once and offers the removal")
+        _cal_url = ev("document.querySelector('#calRes .mono b').textContent")
+        _cal = urllib.request.build_opener(urllib.request.ProxyHandler({})).open(urllib.request.Request(_cal_url), timeout=30) if _cal_url else None
+        check(_cal is not None and _cal.status == 200 and _cal.headers.get_content_type() == "text/calendar" and b"BEGIN:VCALENDAR" in _cal.read(), "the feed address answers a calendar app with an iCalendar document")
         check(go("#/team", "document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("[...document.querySelectorAll('#view th')].some(t => t.textContent.trim() === 'Signed in') && [...document.querySelectorAll('#view tbody tr td')].some(t => /\\d+ devices?/.test(t.textContent))") is True,
               "Team counts each person's devices")
         check(until("!!document.querySelector('#acList p') && document.querySelector('#acSum').textContent.includes('line')", 20) and ev("!!document.querySelector('#acQ') && !!document.querySelector('#acCsv') && document.querySelector('#acList').textContent.includes('signed in')") is True,

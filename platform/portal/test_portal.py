@@ -812,6 +812,8 @@ def main() -> None:
     _sx = c.post("/api/export", json={"format": "csv", "rows": [{"county": "Bell", "apn": "DEMO-1", "lon": -97.45, "lat": 31.05, "acres": 480.0, "readiness": 70.0, "verdict": "LIKELY GO", "stage": "loi", "stage_reason": "", "assigned_to": "Demo Admin", "project": "Broker list", "updated": "2026-09-09"}]})
     check(_sx.status_code == 200 and "county,apn," in _sx.text.splitlines()[0] and _sx.text.splitlines()[0].endswith("assigned_to,project,updated") and "Demo Admin" in _sx.text and "Broker list" in _sx.text,
           "the Sites list exports the rows it shows, with the person and the project as columns")
+    check('class="rsel"' in _ajs and 'id="selBar"' not in _ajs and "selBar" in _ajs and "selAdd" in _ajs and "'acre-selected'" in _ajs and "select: canEdit" in _ajs,
+          "the search page's results carry a checkbox each for an analyst, with a bar to add the ticked rows to a project or export them")
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
     check(_dp["monitor"]["last"] is None and _dp["monitor"]["stale"] and "has not run" in _dp["monitor"]["note"], "before the monitor's first pass the Data page says it has not run")
     check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 10 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])

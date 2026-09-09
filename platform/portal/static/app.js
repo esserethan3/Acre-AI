@@ -122,8 +122,8 @@ async function home() {
 
 /* -------------------------------------------------------------- search --- */
 function rowsTable(rows, opts = {}) {
-  return `<div class="tbl"><table><thead><tr><th class="n">#</th><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th class="n" title="mapped building footprints in a parcel-sized circle on the centroid (Overture), square feet">Built</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
-  ${rows.map(r => `<tr class="click${r.stage ? ' inpipe' : ''}${r.new ? ' isnew' : ''}" data-c="${esc(r.county)}" data-a="${esc(r.apn)}"><td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}${r.new ? ' <span class="pill new">new</span>' : ''}</td><td class="n">${fmt(r.acres)}</td><td class="n"><b>${sc(r.readiness)}</b></td><td>${pill(r.verdict)}</td>
+  return `<div class="tbl"><table><thead><tr>${opts.select ? '<th><span class="sr">Select</span></th>' : ''}<th class="n">#</th><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th class="n" title="mapped building footprints in a parcel-sized circle on the centroid (Overture), square feet">Built</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
+  ${rows.map(r => `<tr class="click${r.stage ? ' inpipe' : ''}${r.new ? ' isnew' : ''}" data-c="${esc(r.county)}" data-a="${esc(r.apn)}">${opts.select ? `<td><input type="checkbox" class="rsel" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" aria-label="Select ${esc(r.county)} ${esc(r.apn)}"></td>` : ''}<td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}${r.new ? ' <span class="pill new">new</span>' : ''}</td><td class="n">${fmt(r.acres)}</td><td class="n"><b>${sc(r.readiness)}</b></td><td>${pill(r.verdict)}</td>
     ${['power', 'water', 'development', 'transportation', 'commercial'].map(k => `<td class="n">${sc(r.components?.[k]?.score)}</td>`).join('')}<td class="n small">${builtCell(r)}</td><td class="small">${esc((r.highlights || [])[0] || (r.reasons || [])[0] || '')}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>${r.project ? `<div class="small mute">${esc(r.project)}</div>` : ''}` : ''}</td>` : ''}</tr>`).join('')}
   </tbody></table></div>`;
 }
@@ -135,7 +135,7 @@ async function searchView(q, overrides) {
   if (!q) { location.hash = '#/home'; return; }
   if (/\b(contiguous|assembl\w*|adjoining|combine)\b/i.test(q)) { location.hash = '#/assemble/' + encodeURIComponent(q); return; }
   if (looksLikePlace(q)) { location.hash = '#/locate/' + encodeURIComponent(q); return; }
-  $('#topQ').value = q;
+  $('#topQ').value = q; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   if (overrides === undefined) SCENARIO = null; else SCENARIO = overrides;
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
   const reuse = !!(LAST && LAST.since && !SCENARIO && LAST.profile && LAST.profile.text === q);   // a saved search just run from its page: show that run, with what entered and left since the last one
@@ -157,9 +157,24 @@ async function searchView(q, overrides) {
     <form id="scForm" class="row" style="margin-top:8px" aria-label="Scenario">${[['load_mw', 'MW'], ['water_afy', 'AF/yr'], ['acres_min', 'Acres min'], ['acres_max', 'Acres max'], ['transmission_max_mi', 'Transmission mi'], ['transmission_min_kv', 'kV'], ['exit_max_mi', 'Exit mi'], ['interstate_max_mi', 'Interstate mi'], ['flood_max_pct', 'Flood %'], ['floodway_max_pct', 'Floodway %'], ['min_readiness', 'Readiness ≥']].map(([k, l]) => `<label class="small">${l} <input class="sc" data-k="${k}" type="number" step="any" value="${(SCENARIO && SCENARIO[k] != null) ? SCENARIO[k] : (p[k] ?? '')}" style="width:74px"></label>`).join('')}
       <button class="pri sm" type="submit">Compare</button><button class="sm" type="button" id="scApply">Apply</button>${SCENARIO ? '<button class="sm" type="button" id="scClear">Back to the ask</button>' : ''}</form><div id="scOut"></div></details>
   ${top ? `<p class="small mute">Tier 1 is ${f.tier1.length} of ${fmt(f.analysed)} Texas parcels analysed (the top ${pct(100 * f.tier1.length / f.analysed)}) and ${f.tier1.length} of the ${fmt(f.qualified)} that qualified. Target: ${esc(USE_LABEL[f.target.use] || f.target.use)}, ${fmt(f.target.load_mw)} MW, ${fmt(f.target.water_afy)} acre-ft/yr, ${fmt(f.target.acres[0])}–${fmt(f.target.acres[1])} acres.</p>` : '<p class="warn">Nothing qualified. Loosen a distance or the acreage, or drop a requirement the chips show was read too strictly.</p>'}
-  <h2 class="row">Tier 1${f.in_pipeline ? `<label class="small right" style="font-weight:400"><input type="checkbox" id="hidePipe"> hide the ${f.in_pipeline} already in a pipeline</label>` : ''}</h2>${rowsTable(f.tier1, {stage: !!f.in_pipeline})}
-  ${f.qualified > f.tier1.length ? `<h2>Qualified, next ${Math.min(75, f.qualified_rows.length - f.tier1.length)}</h2>${rowsTable(f.qualified_rows.filter(r => !f.tier1.some(t => t.apn === r.apn && t.county === r.county)).slice(0, 75), {stage: !!f.in_pipeline})}` : ''}`;
+  <h2 class="row">Tier 1${f.in_pipeline ? `<label class="small right" style="font-weight:400"><input type="checkbox" id="hidePipe"> hide the ${f.in_pipeline} already in a pipeline</label>` : ''}</h2>${rowsTable(f.tier1, {stage: !!f.in_pipeline, select: canEdit})}
+  ${f.qualified > f.tier1.length ? `<h2>Qualified, next ${Math.min(75, f.qualified_rows.length - f.tier1.length)}</h2>${rowsTable(f.qualified_rows.filter(r => !f.tier1.some(t => t.apn === r.apn && t.county === r.county)).slice(0, 75), {stage: !!f.in_pipeline, select: canEdit})}` : ''}`;
   bindRows(v); if ($('#hidePipe')) $('#hidePipe').onchange = () => v.querySelectorAll('tr.inpipe').forEach(tr => { tr.hidden = $('#hidePipe').checked; });
+  if (canEdit) {
+    // tick results across both tables: the ticked go to a project of the reader's choice, or out as a file; nothing else on the page changes
+    const bar = document.createElement('div'); bar.id = 'selBar'; bar.className = 'card row'; bar.hidden = true; bar.setAttribute('aria-live', 'polite');
+    bar.style.cssText = 'position:sticky;bottom:8px;margin-top:10px;gap:8px;flex-wrap:wrap;align-items:center';
+    bar.innerHTML = `<b id="selN">0 selected</b><button class="pri sm" id="selAdd">Add to a project</button><button class="sm" id="selExp">Export selected</button><button class="sm" id="selClear">Clear</button>`;
+    v.appendChild(bar);
+    const byKey = {}; [...f.tier1, ...(f.qualified_rows || [])].forEach(r => { const k = r.county + '|' + r.apn; if (!byKey[k]) byKey[k] = r; });
+    const picked = () => [...v.querySelectorAll('.rsel:checked')].map(i => byKey[i.dataset.c + '|' + i.dataset.a]).filter(Boolean);
+    const refresh = () => { const n = picked().length; bar.hidden = !n; $('#selN').textContent = `${n} selected`; };
+    v.querySelectorAll('.rsel').forEach(i => { i.onclick = e => e.stopPropagation(); i.onchange = refresh; });
+    $('#selClear').onclick = () => { v.querySelectorAll('.rsel:checked').forEach(i => { i.checked = false; }); refresh(); };
+    $('#selAdd').onclick = () => { const rows = picked(); if (!rows.length) return;
+      pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: rows.map(x => ({county: x.county, apn: x.apn, tier: f.tier1.includes(x) ? 1 : null, how: 'search'}))}}); toast(`${r.added} added, ${r.skipped} already there`); }, f); };
+    $('#selExp').onclick = () => { const rows = picked(); if (rows.length) download('/api/export', {format: $('#expFmt').value, rows}, 'acre-selected'); };
+  }
   const scRead = () => { const o = {}; document.querySelectorAll('#scForm .sc').forEach(i => { const base = p[i.dataset.k]; const val = i.value === '' ? null : +i.value; if (val !== (base ?? null)) o[i.dataset.k] = val; }); return o; };
   $('#scForm').onsubmit = async e => { e.preventDefault(); const ov = scRead(); const out = $('#scOut'); if (!Object.keys(ov).length) { out.innerHTML = '<p class="small mute">Nothing changed yet — move a number.</p>'; return; }
     out.innerHTML = '<p class="small mute">Re-running the funnel…</p>';

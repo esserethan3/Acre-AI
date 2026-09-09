@@ -269,6 +269,71 @@ state_rules:
         basis for every tiered rule catalogued in this spec.
       provenance: { status: VERIFIED, severity: ADVISORY, source_type: secondary, as_of: "2026-07-21" }
 
+  # ------------------------------------------------ EXEMPT WELLS, CH. 36 -----
+  # Water Code 36.117 is the statewide floor on what a groundwater district may
+  # NOT regulate, and its subsection (j) is the single most under-read sentence
+  # in Texas subdivision yield.
+  exempt_well_statute:
+    citation: "Water Code 36.117"
+    domestic_livestock_exemption:
+      tract_larger_than_acres: 10
+      max_gallons_per_day: 25000
+      district_may_restrict_production: false
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: "https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117"
+        as_of: "2026-09-09"
+        note: >
+          36.117(b)(1): a district SHALL exempt a well used solely for domestic use or to water livestock or poultry
+          where the tract is larger than ten acres and the well is drilled, completed or equipped so that it cannot
+          produce more than 25,000 gallons a day. 36.117(c) then forbids the district from restricting production from
+          such a well at all. Both conditions bind: ten acres or less, or a pump that can exceed the figure, and the
+          exemption is gone. A district may still apply its spacing rules to an exempt well under 36.117(f).
+    subdivision_carveout:
+      value: true
+      provenance:
+        status: VERIFIED
+        severity: BLOCKING
+        source_type: statute
+        source_url: "https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117"
+        as_of: "2026-09-09"
+        note: >
+          36.117(j): the exemption DOES NOT APPLY where the groundwater withdrawn is used to supply water for a
+          subdivision of land for which plat approval is required by Local Government Code ch. 232. This is the sentence
+          that decides whether a rural subdivision can be built on exempt wells, and the answer is no: the moment the
+          lots are a plattable subdivision, every well serving them is a permitted well, subject to the district's
+          spacing, acreage and production rules. Any lot-yield model that assumes free exempt wells behind a platted
+          subdivision is wrong on the statute, not merely optimistic.
+    fee_caps_general_law:
+      production_agricultural_per_acre_foot: 1
+      production_other_per_acre_foot: 10
+      export_per_thousand_gallons: 0.20
+      export_escalator_pct_per_year: 3
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: statute
+        as_of: "2026-09-09"
+        note: >
+          36.205(c) and 36.122(e)-(e-1). These are general-law ceilings and a special-law district can carry different
+          ones — 36.052(a) makes the special law prevail — so a district with its own chapter in the Special District
+          Local Laws Code must be read on its own terms before these figures are used.
+    transfer_permit_term_years:
+      no_conveyance_built: 3
+      conveyance_construction_initiated: 30
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: statute
+        as_of: "2026-09-09"
+        note: >
+          36.122(i)-(j): a permit to transfer groundwater out of a district runs at least three years, and at least
+          thirty if construction of a conveyance system began before the permit issued — and a three-year term extends
+          automatically to the longer one if construction starts inside it. A district may not deny a permit merely
+          because the water leaves the district (36.122(g)), but may limit the volume on the factors in 36.122(f).
+
   ossf_state_lot_size_floor:
     description: >
       STATEWIDE FLOOR for residential lot size where individual OSSF (septic) is
@@ -7828,6 +7893,214 @@ counties:
               and unconfined. At 66% against a 30-40% floor it is the least
               constrained water in the district — but it is a thin ribbon along
               the river, so it is only available to a tract that sits on it.
+      # --- the enabling act: Special District Local Laws Code ch. 8835 ---------
+      # BVGCD is a special-law district, and Water Code 36.052(a) makes the
+      # special law prevail over chapter 36 wherever the two differ. Several of
+      # those differences change what a landowner or a buyer is dealing with.
+      enabling_act:
+        citation: "Special District Local Laws Code ch. 8835 (Acts 2011, 82nd Leg., S.B. 1147), effective 2013-04-01"
+        territory:
+          value: ["Brazos", "Robertson"]
+          rule: "8835.004"
+          provenance:
+            status: VERIFIED
+            severity: BLOCKING
+            source_type: statute
+            source_url: "https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm"
+            as_of: "2026-09-09"
+            note: "Boundaries coextensive with Robertson and Brazos Counties."
+        taxing_authority:
+          value: false
+          rule: "8835.153"
+          provenance:
+            status: VERIFIED
+            severity: MATERIAL
+            source_type: statute
+            as_of: "2026-09-09"
+            note: >
+              Sections 36.020 and 36.201-36.204 are withheld: the district cannot levy an ad valorem tax at all. It
+              runs on well fees, which is why the fee schedule below is the whole of what a producer pays and why
+              there is no district line on a Brazos or Robertson tax bill.
+        eminent_domain:
+          value: false
+          rule: "8835.103"
+          provenance:
+            status: VERIFIED
+            severity: MATERIAL
+            source_type: statute
+            as_of: "2026-09-09"
+            note: "The district does not have the condemnation power of Water Code 36.105."
+        debt_ceiling_usd:
+          value: 500000
+          rule: "8835.152"
+          provenance:
+            status: VERIFIED
+            severity: MATERIAL
+            source_type: statute
+            as_of: "2026-09-09"
+            note: >
+              Total indebtedness at any time. A district that cannot tax and cannot borrow past half a million is not
+              going to build infrastructure; it regulates.
+        railroad_commission_wells_exempt:
+          value: true
+          rule: "8835.102"
+          provenance:
+            status: VERIFIED
+            severity: BLOCKING
+            source_type: statute
+            as_of: "2026-09-09"
+            note: >
+              A groundwater well drilled or operated under a Railroad Commission permit is under the RRC's EXCLUSIVE
+              jurisdiction and is exempt from district regulation, and water produced within the RRC authorisation may
+              be used in or exported from the district with no district permit at all. Production beyond that
+              authorisation needs a district permit and pays district fees. This is the one route by which large
+              volumes move in Brazos or Robertson outside the acreage and spacing geometry, and it is open only to
+              mining under Natural Resources Code ch. 134.
+      fees:
+        # 8835.151. These are the statutory ceilings on the initial fee, not the
+        # district's current adopted rate, which is set by board rule.
+        basis: "column pipe size, or the actual, authorised or anticipated withdrawal"
+        initial_cap_agricultural_or_existing_steam_electric:
+          value: 0.25
+          unit: dollars per acre-foot
+        initial_cap_other_use:
+          value: 0.0425
+          unit: dollars per thousand gallons
+          equivalent_per_acre_foot: 13.85
+        annual_escalator_pct:
+          value: 3
+          cumulative: true
+        export_fee_cap_combined:
+          value: 0.17
+          unit: dollars per thousand gallons
+          note: "Production and export combined, or a rate negotiated with the transporter."
+        rule: "8835.151"
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: statute
+          as_of: "2026-09-09"
+          ttl_days: 365
+          note: >
+            The special law's non-agricultural ceiling of $0.0425 per thousand gallons is about $13.85 an acre-foot,
+            ABOVE the $10 an acre-foot that Water Code 36.205(c)(2) allows a general-law district — the special law
+            prevails, so the higher figure governs here. Escalated at the permitted 3% a year from the 2013 effective
+            date the ceiling would stand near $0.062 per thousand gallons, about $20 an acre-foot, in 2026 — but that
+            is arithmetic on the CAP, not the district's adopted rate. The board sets the actual fee by rule and it
+            must be read from the current fee schedule before any pro forma relies on it.
+      board:
+        seats: 8
+        selection: appointed
+        terms_years: 4
+        compensated: false
+        tie_vote_fails: true
+        appointing_bodies:
+          Robertson County Commissioners Court: 4
+          Brazos County Commissioners Court: 2
+          City of Bryan: 1
+          City of College Station: 1
+        seat_qualifications: >
+          Robertson's four are one municipal, one bona fide agricultural producer, one director or employee of a rural
+          water supply corporation, and one representing active industrial interests. Brazos's two are an agricultural
+          producer and a rural water supply corporation. Bryan's and College Station's appointments each need Brazos
+          County Commissioners Court approval.
+        rule: "8835.051-.055"
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: statute
+          as_of: "2026-09-09"
+          note: >
+            Not elected. Two of the eight seats belong to Bryan and College Station, the two municipalities whose own
+            wells draw the same Simsboro a large new user would; four belong to Robertson County, which holds most of
+            the district's rural acreage and the one industrial seat. Anyone underwriting the politics of a large
+            permit here should read that composition rather than assume a landowner-majority board. A tie fails the
+            motion.
+
+      # --- the drought plan, and what it does NOT do ---------------------------
+      drought_contingency_plan:
+        adopted_on: "2026-08-13"
+        adoption_note: "Re-adopted with no revisions."
+        trigger_index: "Texas Palmer Drought Severity Index, with the NOAA 30-day rainfall deficit"
+        stages:
+          - stage: 1
+            label: "Mild"
+            trigger: "PDSI at mild drought"
+            production_restriction: false
+            measures: ["public education", "drought indicators published"]
+          - stage: 2
+            label: "Moderate"
+            trigger: "PDSI at moderate drought sustained six months"
+            production_restriction: false
+            measures: ["public education", "the district confirms permit holders are enforcing their own drought plans"]
+          - stage: 3
+            label: "Severe"
+            trigger: "PDSI at severe drought, or contamination of the supply, or a state or federal drought disaster declaration"
+            production_restriction: false
+            measures: ["public education", "permit-holder plan compliance", "more frequent well-level monitoring on the hydrologist's advice"]
+          - stage: 4
+            label: "Extreme"
+            trigger: "PDSI at severe drought sustained TWELVE months, or contamination, or a disaster declaration, or the district's own monitoring showing a decline likely to affect permit holders' production"
+            production_restriction: true
+            measures: ["public education", "permit-holder plan compliance", "more frequent monitoring",
+                       "designate a Depletion Management Zone under Rule 7.2 and/or restrict production by permittees, as the district determines after consulting its hydrologist"]
+        max_days_without_board_extension: 60
+        board_report_after_days: 30
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.brazosvalleygcd.org/"
+          as_of: "2026-08-13"
+          ttl_days: 400
+          note: >
+            The load-bearing fact here is a negative one: NOTHING in stages 1 through 3 restricts a permittee's
+            production. They are public education, a check that permit holders are running their own drought plans,
+            and more frequent monitoring. Only stage 4 reaches production, and even there it is discretionary — the
+            district may designate a Depletion Management Zone or restrict permittees after consulting its
+            hydrologist. A drought regime this permissive is a real differentiator against districts that curtail on a
+            schedule, and it is also why the DFC thresholds in Rule 7.2, which do bite on a stated trigger, are the
+            binding constraint in Brazos and Robertson rather than the drought plan.
+      water_conservation_plan:
+        adopted_on: "2026-08-13"
+        water_loss_target_pct: 10
+        quantified_user_caps: false
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: primary_ordinance
+          source_url: "https://www.brazosvalleygcd.org/"
+          as_of: "2026-08-13"
+          ttl_days: 400
+          note: >
+            Goals for retail, agricultural and industrial users are to notify, encourage best management practices and
+            reduce peak demand. The only number in the plan is the ten per cent ceiling on unbilled water for public
+            water suppliers, measured monthly. It imposes no per-user volumetric cap and so does not constrain a new
+            project's permitted volume.
+      well_assistance_program:
+        open_mitigations: 2
+        status_of_each: "Bidding Stage"
+        largest_budget_usd: 40000
+        any_underway: false
+        read_on: "2026-09-09"
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: primary_agency
+          source_url: "https://brazosvalleygcd.halff.com/Map/Public"
+          as_of: "2026-09-09"
+          ttl_days: 120
+          note: >
+            Rules Section 16 obliges the district to mitigate wells that large pumping impairs. Read live from the
+            district's public map service, the whole programme is two mitigations, both still at bidding and neither
+            started, one budgeted at $40,000. Well owner names are deliberately not stored. Two open mitigations is a
+            district managing isolated interference, not one with a fleet of failing wells — read it beside the
+            Simsboro decline rather than instead of it.
+        live_feed:
+          url: "https://gisservices.halff.com/ags/rest/services/BVGCD/BVGCD_NextGen_Mitigations_Prod/MapServer/0"
+          parser_id: bvgcd_mitigations_v1
+          poll_frequency_hours: 168
+          note: "The district's well and permit layer on the same server requires a token and is not readable from here; only the mitigation layer is public."
       # --- the operative rules, from the district's own rule book -------------
       # BVGCD Rules, last amended by Board action 2026-07-15. Together Rules 6.1
       # and 7.1 make yield a question of GEOMETRY, which is unusual and is why
@@ -34761,6 +35034,214 @@ counties:
               and unconfined. At 66% against a 30-40% floor it is the least
               constrained water in the district — but it is a thin ribbon along
               the river, so it is only available to a tract that sits on it.
+      # --- the enabling act: Special District Local Laws Code ch. 8835 ---------
+      # BVGCD is a special-law district, and Water Code 36.052(a) makes the
+      # special law prevail over chapter 36 wherever the two differ. Several of
+      # those differences change what a landowner or a buyer is dealing with.
+      enabling_act:
+        citation: "Special District Local Laws Code ch. 8835 (Acts 2011, 82nd Leg., S.B. 1147), effective 2013-04-01"
+        territory:
+          value: ["Brazos", "Robertson"]
+          rule: "8835.004"
+          provenance:
+            status: VERIFIED
+            severity: BLOCKING
+            source_type: statute
+            source_url: "https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm"
+            as_of: "2026-09-09"
+            note: "Boundaries coextensive with Robertson and Brazos Counties."
+        taxing_authority:
+          value: false
+          rule: "8835.153"
+          provenance:
+            status: VERIFIED
+            severity: MATERIAL
+            source_type: statute
+            as_of: "2026-09-09"
+            note: >
+              Sections 36.020 and 36.201-36.204 are withheld: the district cannot levy an ad valorem tax at all. It
+              runs on well fees, which is why the fee schedule below is the whole of what a producer pays and why
+              there is no district line on a Brazos or Robertson tax bill.
+        eminent_domain:
+          value: false
+          rule: "8835.103"
+          provenance:
+            status: VERIFIED
+            severity: MATERIAL
+            source_type: statute
+            as_of: "2026-09-09"
+            note: "The district does not have the condemnation power of Water Code 36.105."
+        debt_ceiling_usd:
+          value: 500000
+          rule: "8835.152"
+          provenance:
+            status: VERIFIED
+            severity: MATERIAL
+            source_type: statute
+            as_of: "2026-09-09"
+            note: >
+              Total indebtedness at any time. A district that cannot tax and cannot borrow past half a million is not
+              going to build infrastructure; it regulates.
+        railroad_commission_wells_exempt:
+          value: true
+          rule: "8835.102"
+          provenance:
+            status: VERIFIED
+            severity: BLOCKING
+            source_type: statute
+            as_of: "2026-09-09"
+            note: >
+              A groundwater well drilled or operated under a Railroad Commission permit is under the RRC's EXCLUSIVE
+              jurisdiction and is exempt from district regulation, and water produced within the RRC authorisation may
+              be used in or exported from the district with no district permit at all. Production beyond that
+              authorisation needs a district permit and pays district fees. This is the one route by which large
+              volumes move in Brazos or Robertson outside the acreage and spacing geometry, and it is open only to
+              mining under Natural Resources Code ch. 134.
+      fees:
+        # 8835.151. These are the statutory ceilings on the initial fee, not the
+        # district's current adopted rate, which is set by board rule.
+        basis: "column pipe size, or the actual, authorised or anticipated withdrawal"
+        initial_cap_agricultural_or_existing_steam_electric:
+          value: 0.25
+          unit: dollars per acre-foot
+        initial_cap_other_use:
+          value: 0.0425
+          unit: dollars per thousand gallons
+          equivalent_per_acre_foot: 13.85
+        annual_escalator_pct:
+          value: 3
+          cumulative: true
+        export_fee_cap_combined:
+          value: 0.17
+          unit: dollars per thousand gallons
+          note: "Production and export combined, or a rate negotiated with the transporter."
+        rule: "8835.151"
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: statute
+          as_of: "2026-09-09"
+          ttl_days: 365
+          note: >
+            The special law's non-agricultural ceiling of $0.0425 per thousand gallons is about $13.85 an acre-foot,
+            ABOVE the $10 an acre-foot that Water Code 36.205(c)(2) allows a general-law district — the special law
+            prevails, so the higher figure governs here. Escalated at the permitted 3% a year from the 2013 effective
+            date the ceiling would stand near $0.062 per thousand gallons, about $20 an acre-foot, in 2026 — but that
+            is arithmetic on the CAP, not the district's adopted rate. The board sets the actual fee by rule and it
+            must be read from the current fee schedule before any pro forma relies on it.
+      board:
+        seats: 8
+        selection: appointed
+        terms_years: 4
+        compensated: false
+        tie_vote_fails: true
+        appointing_bodies:
+          Robertson County Commissioners Court: 4
+          Brazos County Commissioners Court: 2
+          City of Bryan: 1
+          City of College Station: 1
+        seat_qualifications: >
+          Robertson's four are one municipal, one bona fide agricultural producer, one director or employee of a rural
+          water supply corporation, and one representing active industrial interests. Brazos's two are an agricultural
+          producer and a rural water supply corporation. Bryan's and College Station's appointments each need Brazos
+          County Commissioners Court approval.
+        rule: "8835.051-.055"
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: statute
+          as_of: "2026-09-09"
+          note: >
+            Not elected. Two of the eight seats belong to Bryan and College Station, the two municipalities whose own
+            wells draw the same Simsboro a large new user would; four belong to Robertson County, which holds most of
+            the district's rural acreage and the one industrial seat. Anyone underwriting the politics of a large
+            permit here should read that composition rather than assume a landowner-majority board. A tie fails the
+            motion.
+
+      # --- the drought plan, and what it does NOT do ---------------------------
+      drought_contingency_plan:
+        adopted_on: "2026-08-13"
+        adoption_note: "Re-adopted with no revisions."
+        trigger_index: "Texas Palmer Drought Severity Index, with the NOAA 30-day rainfall deficit"
+        stages:
+          - stage: 1
+            label: "Mild"
+            trigger: "PDSI at mild drought"
+            production_restriction: false
+            measures: ["public education", "drought indicators published"]
+          - stage: 2
+            label: "Moderate"
+            trigger: "PDSI at moderate drought sustained six months"
+            production_restriction: false
+            measures: ["public education", "the district confirms permit holders are enforcing their own drought plans"]
+          - stage: 3
+            label: "Severe"
+            trigger: "PDSI at severe drought, or contamination of the supply, or a state or federal drought disaster declaration"
+            production_restriction: false
+            measures: ["public education", "permit-holder plan compliance", "more frequent well-level monitoring on the hydrologist's advice"]
+          - stage: 4
+            label: "Extreme"
+            trigger: "PDSI at severe drought sustained TWELVE months, or contamination, or a disaster declaration, or the district's own monitoring showing a decline likely to affect permit holders' production"
+            production_restriction: true
+            measures: ["public education", "permit-holder plan compliance", "more frequent monitoring",
+                       "designate a Depletion Management Zone under Rule 7.2 and/or restrict production by permittees, as the district determines after consulting its hydrologist"]
+        max_days_without_board_extension: 60
+        board_report_after_days: 30
+        provenance:
+          status: VERIFIED
+          severity: BLOCKING
+          source_type: primary_ordinance
+          source_url: "https://www.brazosvalleygcd.org/"
+          as_of: "2026-08-13"
+          ttl_days: 400
+          note: >
+            The load-bearing fact here is a negative one: NOTHING in stages 1 through 3 restricts a permittee's
+            production. They are public education, a check that permit holders are running their own drought plans,
+            and more frequent monitoring. Only stage 4 reaches production, and even there it is discretionary — the
+            district may designate a Depletion Management Zone or restrict permittees after consulting its
+            hydrologist. A drought regime this permissive is a real differentiator against districts that curtail on a
+            schedule, and it is also why the DFC thresholds in Rule 7.2, which do bite on a stated trigger, are the
+            binding constraint in Brazos and Robertson rather than the drought plan.
+      water_conservation_plan:
+        adopted_on: "2026-08-13"
+        water_loss_target_pct: 10
+        quantified_user_caps: false
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: primary_ordinance
+          source_url: "https://www.brazosvalleygcd.org/"
+          as_of: "2026-08-13"
+          ttl_days: 400
+          note: >
+            Goals for retail, agricultural and industrial users are to notify, encourage best management practices and
+            reduce peak demand. The only number in the plan is the ten per cent ceiling on unbilled water for public
+            water suppliers, measured monthly. It imposes no per-user volumetric cap and so does not constrain a new
+            project's permitted volume.
+      well_assistance_program:
+        open_mitigations: 2
+        status_of_each: "Bidding Stage"
+        largest_budget_usd: 40000
+        any_underway: false
+        read_on: "2026-09-09"
+        provenance:
+          status: VERIFIED
+          severity: MATERIAL
+          source_type: primary_agency
+          source_url: "https://brazosvalleygcd.halff.com/Map/Public"
+          as_of: "2026-09-09"
+          ttl_days: 120
+          note: >
+            Rules Section 16 obliges the district to mitigate wells that large pumping impairs. Read live from the
+            district's public map service, the whole programme is two mitigations, both still at bidding and neither
+            started, one budgeted at $40,000. Well owner names are deliberately not stored. Two open mitigations is a
+            district managing isolated interference, not one with a fleet of failing wells — read it beside the
+            Simsboro decline rather than instead of it.
+        live_feed:
+          url: "https://gisservices.halff.com/ags/rest/services/BVGCD/BVGCD_NextGen_Mitigations_Prod/MapServer/0"
+          parser_id: bvgcd_mitigations_v1
+          poll_frequency_hours: 168
+          note: "The district's well and permit layer on the same server requires a token and is not readable from here; only the mitigation layer is public."
       # --- the operative rules, from the district's own rule book -------------
       # BVGCD Rules, last amended by Board action 2026-07-15. Together Rules 6.1
       # and 7.1 make yield a question of GEOMETRY, which is unusual and is why

@@ -2455,6 +2455,48 @@ def projects(request: Request, archived: int = 0):
     return {"projects": ps}
 
 
+@app.get("/api/pipeline")
+def pipeline_stats(request: Request):
+    """The pipelines as one funnel, across the live projects the caller can see: sites by stage, the stale ones, how many closed and
+    were rejected (and the win rate between them), the median days a site spends at each stage before it moves (from the stage
+    events; a site's current stay is not counted until it ends), the top rejection reasons, and what moved or joined in thirty days."""
+    u = current(request)
+    scoped = u["role"] == "external"
+    ids = _member_projects(u) if scoped else []
+    if scoped and not ids:
+        return {"by_stage": {}, "live": 0, "stale": 0, "closed": 0, "rejected": 0, "win_rate": None, "days_by_stage": {}, "reasons": [], "moves_30d": 0, "added_30d": 0, "stale_days": STALE_DAYS, "scoped": True}
+    ph = ",".join("?" * len(ids)); scope = f"and s.project_id in ({ph})" if scoped else ""; sargs: tuple = tuple(ids)
+    sites = q(f"select s.id, s.stage, s.stage_reason, s.stage_at, s.added from sites s left join projects p on p.id=s.project_id where s.workspace_id=? and coalesce(p.archived, 0)=0 {scope}", (u["workspace_id"], *sargs))
+    _stage_age(sites)
+    by_stage: dict = {}
+    for s_ in sites:
+        by_stage[s_["stage"]] = by_stage.get(s_["stage"], 0) + 1
+    closed, rejected = by_stage.get("closed", 0), by_stage.get("rejected", 0)
+    ev = q(f"select e.site_id, e.at, e.text, s.added from site_events e join sites s on s.id=e.site_id left join projects p on p.id=s.project_id "
+           f"where e.kind='stage' and s.workspace_id=? and coalesce(p.archived, 0)=0 {scope} order by e.site_id, e.at", (u["workspace_id"], *sargs))
+    stays: dict = {}; prev: dict = {}
+    for e in ev:
+        text = e.get("text") or ""; sid_ = e["site_id"]
+        if "→" in text:
+            frm = text.split("→", 1)[0].strip(); at0 = prev.get(sid_, e.get("added") or e["at"])
+            if frm in db.STAGES and e["at"] >= at0:
+                stays.setdefault(frm, []).append((e["at"] - at0) / 86400)
+        prev[sid_] = e["at"]
+    import statistics
+    days_by_stage = {k: {"median_days": round(statistics.median(v), 1), "n": len(v)} for k, v in stays.items()}
+    reasons: dict = {}
+    for s_ in sites:
+        if s_["stage"] == "rejected" and (s_.get("stage_reason") or "").strip():
+            k = s_["stage_reason"].strip()[:80]
+            reasons[k] = reasons.get(k, 0) + 1
+    since = now() - 30 * 86400
+    moves = q1(f"select count(*) as n from site_events e join sites s on s.id=e.site_id left join projects p on p.id=s.project_id where e.kind='stage' and e.text like '%→%' and e.at>=? and s.workspace_id=? and coalesce(p.archived, 0)=0 {scope}", (since, u["workspace_id"], *sargs)) or {}
+    return {"by_stage": by_stage, "live": sum(1 for s_ in sites if s_["stage"] not in ("closed", "rejected")), "stale": sum(1 for s_ in sites if s_["stale"]), "closed": closed, "rejected": rejected,
+            "win_rate": round(closed / (closed + rejected), 3) if closed + rejected else None, "days_by_stage": days_by_stage,
+            "reasons": [{"reason": k, "n": v} for k, v in sorted(reasons.items(), key=lambda kv: -kv[1])[:8]],
+            "moves_30d": int(moves.get("n") or 0), "added_30d": sum(1 for s_ in sites if (s_.get("added") or 0) >= since), "stale_days": STALE_DAYS, "scoped": scoped}
+
+
 @app.post("/api/projects")
 async def project_create(request: Request):
     u = current(request); require(u, "admin", "analyst"); d = await body(request)
@@ -3434,7 +3476,7 @@ def data(request: Request):
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)",
                              "GET /api/projects?archived= (POST /api/projects/{id}/copy {name, sites, stage} makes one again under a new name — a template, with or without its pipeline)",
                              "GET /api/calendar (your calendar-feed link's state; POST issues or replaces it, DELETE ends it — the feed a calendar app reads is /cal/{link}.ics, or ?mine=1 for your own deadlines)",
-                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine=&stale= (every site of the pipeline with its days at its stage, stale past 30; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/pipeline (the pipelines as one funnel: sites by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the top rejection reasons, thirty days of moves)", "GET /api/sites?stage=&mine=&stale= (every site of the pipeline with its days at its stage, stale past 30; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

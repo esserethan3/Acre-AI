@@ -1408,6 +1408,18 @@ def main() -> None:
     check(not _bb_bad and not _bb_raw and _pj_after and _ws_after and len(_pj_after) <= 120 and len(_ws_after) <= 120
           and c.get("/api/workspace").json()["workspace"]["name"] == _ws_name and c.get(f"/api/projects/{pid}").json()["name"] == _pj_name,
           f"a wrong type, a null, a list for an object, a 20,000-character name, a body that is not JSON — every write route answers 4xx with a reason, never 5xx; a name is never lost or left past 120 characters ({_bb_bad[:4]}, {_bb_raw[:3]})")
+    # the pipelines as one funnel: counts by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the reasons, a consultant's own projects only
+    _fn = c.get("/api/pipeline").json(); _fs = c.get("/api/sites").json()["sites"]
+    check(sum(_fn["by_stage"].values()) == len(_fs) and _fn["live"] == sum(1 for s_ in _fs if s_["stage"] not in ("closed", "rejected")) and _fn["stale"] == sum(1 for s_ in _fs if s_["stale"])
+          and _fn["closed"] == sum(1 for s_ in _fs if s_["stage"] == "closed") and _fn["rejected"] == sum(1 for s_ in _fs if s_["stage"] == "rejected")
+          and (_fn["win_rate"] is None if not (_fn["closed"] + _fn["rejected"]) else 0 <= _fn["win_rate"] <= 1) and _fn["stale_days"] == 30 and not _fn["scoped"]
+          and all(v_["n"] >= 1 and v_["median_days"] >= 0 for v_ in _fn["days_by_stage"].values()) and "identified" in _fn["days_by_stage"]
+          and all(r_["n"] >= 1 and r_["reason"] for r_ in _fn["reasons"]) and _fn["moves_30d"] >= 1 and _fn["added_30d"] >= 1,
+          f"the funnel's counts agree with the Sites list, the days at identified are measured from the moves, and the reasons and the month's moves are counted ({_fn['by_stage']}, {list(_fn['days_by_stage'])})")
+    _fx = cx2.get("/api/pipeline").json(); _fv = cv2.get("/api/pipeline").json(); _fk = c3.get("/api/pipeline", headers=_hk).json()
+    check(_fx["scoped"] and sum(_fx["by_stage"].values()) <= sum(_fn["by_stage"].values()) and _fv["by_stage"] == _fn["by_stage"] and _fk["by_stage"] == _fn["by_stage"] and TestClient(A.app).get("/api/pipeline").status_code == 401,
+          "a consultant's funnel is their projects' alone, a viewer's and a key's are the workspace's, and nobody signed out reads it")
+    check('id="funnel"' in _ajs and "Across the pipelines" in _ajs and "Why sites were rejected" in _ajs and "Median days at each stage" in _ajs, "the Projects page carries the funnel card with the stage days and the reasons")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

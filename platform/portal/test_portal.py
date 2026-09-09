@@ -666,6 +666,23 @@ def main() -> None:
     _me_id = c.get("/api/me").json()["user"]["id"]; c.patch(f"/api/tasks/{tid}", json={"assigned_to": _me_id})
     _mine = c.get("/api/tasks?scope=open&mine=1").json()["tasks"]
     check([k["id"] for k in _mine] == [tid] and not cv2.get("/api/tasks?scope=open&mine=1").json()["tasks"], "mine=1 keeps the tasks assigned to the caller: the admin's one, the viewer's none")
+    # several deadlines at once: handed to a person, marked done, reopened — the same rules as one, a task already in that state left as it is, one activity line
+    _t2 = c.post(A_ + "/tasks", json={"title": "Order the borings", "due_at": "2030-01-01", "kind": "custom"}).json()["id"]
+    _t3 = c.post(A_ + "/tasks", json={"title": "Call the district", "due_at": "2030-01-02", "kind": "follow_up"}).json()["id"]
+    _v2t = cv2.get("/api/me").json()["user"]["id"]
+    _bk = c.post("/api/tasks/bulk", json={"ids": [_t2, _t3], "assigned_to": _v2t}).json(); _bk2 = c.post("/api/tasks/bulk", json={"ids": [_t2, _t3], "assigned_to": _v2t}).json()
+    _bd = c.post("/api/tasks/bulk", json={"ids": [_t2, _t3, tid], "done": True}).json(); _dl = c.get("/api/tasks?scope=done").json()["tasks"]
+    check(_bk["changed"] == 2 and _bk["assignee"] and _bk2["changed"] == 0 and _bk2["skipped"] == 2 and _bd["changed"] == 3 and {_t2, _t3, tid} <= {k["id"] for k in _dl}
+          and all(k["assigned_to"] == _v2t for k in _dl if k["id"] in (_t2, _t3)) and any(a_["text"].startswith("3 of 3 tasks done") for a_ in c.get("/api/activity?q=tasks%20done").json()["activity"]),
+          "two tasks handed to the viewer at once (the second call skips both), three marked done at once, each on the done list with its person, one activity line")
+    _bo = c.post("/api/tasks/bulk", json={"ids": [tid], "done": False}).json()
+    check(_bo["changed"] == 1 and any(k["id"] == tid for k in c.get("/api/tasks?scope=overdue").json()["tasks"])
+          and c.post("/api/tasks/bulk", json={"ids": [_t2, 999999], "done": True}).status_code == 404 and c.post("/api/tasks/bulk", json={"ids": [_t2], "assigned_to": 999999}).status_code == 400
+          and c.post("/api/tasks/bulk", json={"ids": [_t2]}).status_code == 400 and c.post("/api/tasks/bulk", json={"ids": [], "done": True}).status_code == 400 and c.post("/api/tasks/bulk", json={"ids": ["x"], "done": True}).status_code == 400
+          and c.post("/api/tasks/bulk", json={"ids": [_t2], "due_at": "soon"}).status_code == 400 and cv2.post("/api/tasks/bulk", json={"ids": [_t2], "done": True}).status_code == 403,
+          "reopening at once puts the overdue one back; a stranger's task, a stranger, nothing to change, an empty list, a non-number, a bad date and a viewer are each refused")
+    for _tx in (_t2, _t3):
+        c.delete(f"/api/tasks/{_tx}")
     import monitor as M0
     out0 = M0.due_tasks(); al = c.get("/api/alerts").json()["alerts"]
     check(out0["alerts"] >= 1 and any(a["kind"] == "deadline" and "Order the survey" in a["text"] and a["data"]["overdue"] for a in al) and M0.due_tasks()["alerts"] == 0, "an overdue deadline becomes an alert, once")

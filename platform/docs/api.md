@@ -63,10 +63,14 @@ Answer:
 | `read`, `note`, `where`, `truncated`, `seconds` | the chips, the caveats, the screen as SQL, whether the read was capped, the time |
 
 The same body under `POST /api/search/counties` answers **where to look**: `counties`
-(each with `matched`, `acres_median`, `acres_max` and `transmission_median_mi`),
+(each with `matched`, `acres_median`, `acres_max`, `transmission_median_mi`, the
+`parcels` that county has indexed and `per_1k`, the matched per thousand of them),
 `counties_all`, `matched` and `rest` — one group-by over the same screen the
 funnel counts, with no readiness scored, so it says where the inventory is and
-not which parcel to buy.
+not which parcel to buy. The Map page paints it: *Paint the ask by county* shades
+every county on the count or on the rate, in fixed classes so one ask can be
+compared with another, with a county holding none in a neutral class of its own,
+a legend, and the same figures as a table under the map.
 
 `POST /api/v1/search` with the same body under `/api/search/scenarios` and
 `variants: [{label?, overrides}]` (up to six) runs the base and the

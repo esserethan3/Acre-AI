@@ -242,10 +242,13 @@ async function mapView() {
   v.innerHTML = `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Map</h1><span class="mute small">${LAST ? esc(LAST.profile.text) : 'Run a search to plot its Tier 1 and qualified sites; project sites plot from the pipeline.'}</span>
     ${ME.index.tiles && ME.index.tiles.parcels ? `<label class="small" style="margin-left:auto"><input type="checkbox" id="mapParcels" checked> Every parcel of an acre or more (zoom in)</label>` : ''}
     <select id="mapProj" aria-label="Project sites to plot" ${ME.index.tiles && ME.index.tiles.parcels ? '' : 'class="right"'}><option value="">Project sites: none</option></select>
-    <button id="mapSearch" title="Run the last search again, screened to the box you are looking at">Search this view</button></div><div id="map"></div>
+    <button id="mapSearch" title="Run the last search again, screened to the box you are looking at">Search this view</button></div>
+    ${LAST && LAST.profile && LAST.profile.text ? `<div class="row small" style="margin-bottom:6px"><label><input type="checkbox" id="mapAsk"> Paint the ask by county</label>
+      <label for="mapAskM" class="sr">What the shading shows</label><select id="mapAskM" disabled><option value="matched">Parcels meeting the ask</option><option value="per_1k">Per 1,000 parcels the county has</option></select>
+      <span class="mute">${esc(LAST.profile.text)}</span></div>` : ''}<div id="map"></div><div id="mapLegend" hidden></div>
     <section id="mapText" aria-labelledby="mapTextH"><div class="row" style="margin-top:12px"><h2 id="mapTextH" style="margin:0">What the map shows</h2>
       <label class="small" for="mapGoto" style="margin-left:auto">Go to county</label><select id="mapGoto"><option value="">—</option></select></div>
-      <p id="mapWhere" class="small mute" aria-live="polite">The map is loading.</p><div id="mapSites"></div><div id="mapInView"></div></section>`;
+      <p id="mapWhere" class="small mute" aria-live="polite">The map is loading.</p><div id="mapAskText"></div><div id="mapSites"></div><div id="mapInView"></div></section>`;
   // PMTiles: one file of every 1+ acre parcel (build_tiles.py), fetched by byte range from /tiles — no tile server
   if (window.pmtiles && !window.__pmtilesArmed) { maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile); window.__pmtilesArmed = true; }
   const BASEMAP = {version: 8, glyphs: new URL('/vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
@@ -258,7 +261,7 @@ async function mapView() {
   const color = ['match', ['get', 'verdict'], 'LIKELY GO', '#1f7a4d', 'LIKELY NO-GO', '#b3261e', '#b7791f'];
   // style.load fires once the style JSON and its sources exist, before any tile arrives: a basemap that cannot reach its tiles costs the backdrop, not the sites
   let armed = false; const arm = () => { if (armed || !MAP) return; armed = true;
-    fetch('/tx/counties.geojson').then(r => r.json()).then(g => { MAP.addSource('counties', {type: 'geojson', data: g}); MAP.addLayer({id: 'county-line', type: 'line', source: 'counties', paint: {'line-color': '#7a8791', 'line-width': 0.6, 'line-opacity': 0.6}}, MAP.getLayer('sites') ? 'sites' : undefined);
+    fetch('/tx/counties.geojson').then(r => r.json()).then(g => { CG = g; MAP.addSource('counties', {type: 'geojson', data: g}); MAP.addLayer({id: 'county-line', type: 'line', source: 'counties', paint: {'line-color': '#7a8791', 'line-width': 0.6, 'line-opacity': 0.6}}, MAP.getLayer('sites') ? 'sites' : undefined);
       // the county picker: the keyboard's way of moving the map
       const names = g.features.map(f => f.properties.name).sort(); const sel = $('#mapGoto'); if (!sel) return;
       sel.innerHTML += names.map(n => `<option>${esc(n)}</option>`).join('');
@@ -289,6 +292,61 @@ async function mapView() {
       MAP.on('mouseenter', layer, () => MAP.getCanvas().style.cursor = 'pointer'); MAP.on('mouseleave', layer, () => MAP.getCanvas().style.cursor = '');
     }
   };
+  // the ask painted county by county: the same group-by the results page tables, on the map that already
+  // holds the county lines. The classes are fixed, so two asks are comparable; a count is not a rate, and
+  // the measure that is a rate is offered beside it. A county with none is its own neutral class, not the
+  // pale end of the ramp, because nought here is a counted nought and not a gap in the data.
+  const ASK_BREAKS = {matched: [10, 50, 200, 1000], per_1k: [1, 5, 15, 40]};
+  const ASK_COLOURS = ['#c7e9b4', '#7fcdbb', '#41b6c4', '#2c7fb8', '#253494'];
+  const ASK_NONE = '#e3e6e4';
+  const askFmt = (m, x) => m === 'per_1k' ? fmt(x, x < 10 ? 1 : 0) : fmt(x);
+  const askBands = m => { const b = ASK_BREAKS[m];
+    return [`under ${askFmt(m, b[0])}`, `${askFmt(m, b[0])} to ${askFmt(m, b[1])}`, `${askFmt(m, b[1])} to ${askFmt(m, b[2])}`, `${askFmt(m, b[2])} to ${askFmt(m, b[3])}`, `${askFmt(m, b[3])} and over`]; };
+  const askPaint = m => ['case', ['<=', ['coalesce', ['get', m], 0], 0], ASK_NONE,
+    ['step', ['get', m], ASK_COLOURS[0], ASK_BREAKS[m][0], ASK_COLOURS[1], ASK_BREAKS[m][1], ASK_COLOURS[2], ASK_BREAKS[m][2], ASK_COLOURS[3], ASK_BREAKS[m][3], ASK_COLOURS[4]]];
+  let CG = null, ASKC = null, askClickArmed = false;
+  const drawAsk = async () => {
+    const cb = $('#mapAsk'), sel = $('#mapAskM'), leg = $('#mapLegend'), txt = $('#mapAskText');
+    if (!cb || !MAP || !MAP.getSource('counties')) return;
+    if (!cb.checked) {
+      if (MAP.getLayer('county-fill')) MAP.removeLayer('county-fill');
+      sel.disabled = true; leg.hidden = true; leg.innerHTML = ''; txt.innerHTML = ''; return;
+    }
+    sel.disabled = false; leg.hidden = false;
+    if (!ASKC) {
+      leg.innerHTML = '<p class="small mute">Counting the ask county by county…</p>';
+      try { ASKC = await api('/api/search/counties', {body: {text: LAST.profile.text}}); }
+      catch (e) { leg.innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; cb.checked = false; sel.disabled = true; return; }
+      if (CG) { const by = {}; ASKC.counties.forEach(c => { by[c.county] = c; });
+        MAP.getSource('counties').setData({type: 'FeatureCollection', features: CG.features.map(f => ({...f,
+          properties: {...f.properties, matched: (by[f.properties.name] || {}).matched || 0, per_1k: (by[f.properties.name] || {}).per_1k || 0}}))}); }
+    }
+    const m = sel.value;
+    if (!MAP.getLayer('county-fill')) MAP.addLayer({id: 'county-fill', type: 'fill', source: 'counties', paint: {'fill-color': askPaint(m), 'fill-opacity': 0.55}}, MAP.getLayer('county-line') ? 'county-line' : undefined);
+    else MAP.setPaintProperty('county-fill', 'fill-color', askPaint(m));
+    if (!askClickArmed) { askClickArmed = true;
+      MAP.on('click', 'county-fill', e => { const q = e.features[0].properties; const c = (ASKC.counties || []).find(x => x.county === q.name);
+        new maplibregl.Popup().setLngLat(e.lngLat).setHTML(c
+          ? `<b>${esc(q.name)} County</b><br>${fmt(c.matched)} parcels meet the hard requirements${c.parcels ? ` of ${fmt(c.parcels)} indexed (${fmt(c.per_1k, 1)} per 1,000)` : ''}<br>median ${fmt(c.acres_median, 1)} acres, largest ${fmt(c.acres_max, 1)}<br><a href="#/search/${encodeURIComponent(LAST.profile.text + ' in ' + c.county + ' County')}">Only ${esc(c.county)} →</a>`
+          : `<b>${esc(q.name)} County</b><br>No parcel here meets the hard requirements.`).addTo(MAP); });
+      MAP.on('mouseenter', 'county-fill', () => MAP.getCanvas().style.cursor = 'pointer'); MAP.on('mouseleave', 'county-fill', () => MAP.getCanvas().style.cursor = '');
+    }
+    const bands = askBands(m);
+    leg.innerHTML = `<div class="row small" style="flex-wrap:wrap;gap:10px;margin-top:6px" role="group" aria-label="What the shading means">
+      <b>${m === 'per_1k' ? 'Per 1,000 parcels the county has indexed' : 'Parcels meeting the ask'}</b>
+      ${bands.map((b, i) => `<span><span aria-hidden="true" style="display:inline-block;width:14px;height:10px;background:${ASK_COLOURS[i]};border:1px solid var(--line2);vertical-align:middle"></span> ${esc(b)}</span>`).join('')}
+      <span><span aria-hidden="true" style="display:inline-block;width:14px;height:10px;background:${ASK_NONE};border:1px solid var(--line2);vertical-align:middle"></span> none</span></div>
+      <p class="small mute" style="margin:4px 0 0">${m === 'per_1k' ? 'A rate: how concentrated the ask is in what that county holds.' : 'A count, not a rate — a large county holds more of everything. The other measure divides by the parcels the county has.'} The classes are fixed, so one ask can be compared with another. No readiness is scored here.</p>`;
+    const top = (ASKC.counties || []).slice(0, 15);
+    txt.innerHTML = ASKC.counties.length
+      ? `<p class="small">${fmt(ASKC.matched)} parcels meet the hard requirements, in <b>${ASKC.counties_all}</b> counties; the shading is ${m === 'per_1k' ? 'the rate per 1,000 parcels the county has indexed' : 'the count'}.</p>
+         <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the ask</caption><thead><tr><th>County</th><th class="n">Parcels</th><th class="n">Per 1,000</th><th class="n">Median acres</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
+        + top.map(c => `<tr><td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${c.per_1k == null ? '—' : fmt(c.per_1k, 1)}</td><td class="n">${fmt(c.acres_median, 1)}</td>`
+            + `<td><a class="chip" href="#/search/${encodeURIComponent(LAST.profile.text + ' in ' + c.county + ' County')}">Only ${esc(c.county)}</a></td></tr>`).join('')
+        + `</tbody></table></div>${ASKC.counties.length > top.length ? `<p class="small mute">${ASKC.counties.length - top.length} more counties hold at least one; the map shades them all.</p>` : ''}`
+      : '<p class="mute small">No parcel meets the hard requirements anywhere in the state, so there is nothing to shade.</p>';
+  };
+  if ($('#mapAsk')) { $('#mapAsk').onchange = drawAsk; $('#mapAskM').onchange = drawAsk; }
   MAP.once('style.load', arm); MAP.once('load', arm); setTimeout(arm, 4000);
   MAP.on('idle', describeView); MAP.on('moveend', describeView);
   // the map's own screen: run the last ask again, inside the box on the screen — the funnel takes it as a bbox and the chips say so

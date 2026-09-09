@@ -1,0 +1,42 @@
+{
+ "before_2000": 229,
+ "before_2000_pct": 0.034,
+ "built": "2026-09-09",
+ "completion_range": [
+  "1901-01-01",
+  "2025-08-13"
+ ],
+ "completions_by_decade": {
+  "1900s": 1,
+  "1950s": 2,
+  "1960s": 13,
+  "1970s": 30,
+  "1980s": 41,
+  "1990s": 142,
+  "2000s": 222882,
+  "2010s": 297067,
+  "2020s": 160482
+ },
+ "counts": {
+  "plugged": 116733,
+  "plugged_only": 124120,
+  "reported": 563927
+ },
+ "dated": 680660,
+ "note": "A driller's report is evidence that somebody drilled at a stated depth for a stated use on a stated date. It is NOT proof that a well exists on the ground today, still produces, or is usable. The status is a status of the paper, not of the pump. THE COVERAGE FLOOR IS THE THING TO READ FIRST: see completions_by_decade. The digitised record effectively begins in 2000 \u2014 the handful of earlier reports are a rounding error against the whole \u2014 so the absence of a report is emphatically NOT the absence of a well. Most of rural Texas was drilled before this record starts. Read a hit as evidence and a blank as silence. Undated records are the plugging reports that match no well report; they carry a plugging date instead. Owner names and addresses are carried by both services and are deliberately never requested or stored.",
+ "source": "TWDB Submitted Driller's Reports \u2014 Public/WellReports and Public/PluggingReports. Public domain.",
+ "source_url": "https://services.twdb.texas.gov/arcgis/rest/services/Public/WellReports/MapServer/0",
+ "status_values": {
+  "plugged": "a plugging report exists for this well",
+  "plugged_only": "a plugging report with no matching well report",
+  "reported": "a well report exists and no plugging report does"
+ },
+ "undated": 124120,
+ "wells": 804780,
+ "withheld": [
+  "WellOwner",
+  "WellStreet",
+  "WellCity",
+  "WellZipCode"
+ ]
+}

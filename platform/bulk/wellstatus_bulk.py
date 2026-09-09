@@ -28,11 +28,22 @@ on it. A well can silt up, go dry, be abandoned without paperwork or be
 replaced, and none of that appears in this record. The honest reading of
 "working" is "not known to be plugged".
 
-THE DATE FLOOR IS THE BIG ONE. The digitised driller's-report record begins in
-2002. A well drilled in 1978 — which is most of rural Texas — is simply absent,
-so `well_status: none` overwhelmingly means "no report since 2002", not "no
-well". This field is evidence when it is positive and nearly silent when it is
-negative, and the pass says so rather than letting a blank read as a finding.
+THE DATE FLOOR IS THE BIG ONE. The digitised driller's-report record
+effectively begins in 2000: statewide, 229 of 680,431 dated reports predate it,
+three hundredths of one per cent. A well drilled in 1978 — which is most of
+rural Texas — is simply absent, so `well_status: none` overwhelmingly means "no
+report since 2000", not "no well". This field is evidence when it is positive
+and nearly silent when it is negative, and the pass says so rather than letting
+a blank read as a finding. data/wells/wells.meta.json carries the decade
+histogram so the claim can be checked.
+
+THE USE FIELD IS NOT DECORATION. In Brazos the reported uses run Domestic 669,
+Monitor 272, Rig Supply 113, Irrigation 95, Industrial 94. A MONITOR well is a
+piezometer — it exists to measure a water level, not to produce; a RIG SUPPLY
+well served a drilling rig and is often temporary. Both are perfectly real
+wells and both stamp as `working`, because nobody has plugged them, and neither
+is a water supply a buyer can use. Anything that reads `well_status: working`
+as "this tract has water" must read `well_use` in the same breath.
 
 A tract is tested with the same parcel-sized circle the other point passes use:
 the radius of a circle with the parcel's acreage, floored at 60 m for a tiny
@@ -183,7 +194,7 @@ def main() -> None:
     if len(paths) > 1:
         print(f"TOTAL {tot['parcels']:,} parcels: a well not known to be plugged on {tot['with_working']:,} "
               f"({tot['with_working']*100/max(tot['parcels'],1):.1f}%); a plugged well on {tot['with_plugged']:,}. "
-              "A blank is 'no driller's report since 2002', not 'no well'.")
+              "A blank is 'no driller's report since 2000', not 'no well'.")
 
 
 if __name__ == "__main__":

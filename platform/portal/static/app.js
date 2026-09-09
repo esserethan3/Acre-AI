@@ -396,6 +396,10 @@ async function site(county, apn) {
   </div><div style="text-align:right;min-width:190px"><div class="score">${sc(s.readiness)}</div><div class="up">Acre score</div><div style="margin:8px 0">${pill(s.verdict)}</div>
     <div class="small mute">${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'not yet calibrated'}</div></div></div>
   <div class="tiles">${['power', 'water', 'development', 'transportation', 'commercial', 'land'].map(k => `<div class="tile" role="group" aria-label="${k} ${c[k].score == null ? 'not scored' : Math.round(c[k].score) + ' of 100'}, weight ${Math.round((s.weights[k] || 0) * 100)}%, ${Math.round((c[k].coverage || 0) * 100)}% of inputs measured"><span class="up" aria-hidden="true">${k}</span><b aria-hidden="true">${sc(c[k].score)}</b><div class="small mute" aria-hidden="true">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar" aria-hidden="true"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
+  ${(s.pipeline || []).length ? `<details class="card" id="noteCard" style="margin:12px 0"><summary><b>Add a note</b> <span class="small mute">— what you learned about this tract: a call, a document, a number. @a colleague's first name or email tells them, and everyone following the site hears about it.</span></summary>
+    <label class="small mute" for="sNote" style="display:block;margin-top:8px">Note</label><textarea id="sNote" style="width:100%" placeholder="Called the district: 1,200 AF/yr is permittable on this tract."></textarea>
+    <div class="row" style="margin-top:6px"><button class="pri sm" id="sNoteGo">Add note</button><span class="small mute">It lands on this parcel's record in ${esc(s.pipeline[0].project || 'the pipeline')}.</span></div>
+    <div id="sNoteList" class="small" style="margin-top:10px"></div></details>` : ''}
   <div class="grid" style="grid-template-columns:2fr 1fr">
     <div class="grid">
       <figure class="card aerial" id="aerialCard" hidden><img id="aerialImg" alt="" loading="lazy"><figcaption id="aerialCap" class="small mute"></figcaption></figure>
@@ -478,6 +482,15 @@ async function site(county, apn) {
       toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.disabled = false; b.textContent = 'Generate Report'; } };
   const add = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); route(); });
   $('#btnSave').onclick = add; $('#btnProject').onclick = add;
+  // a note from the page people actually read, not only from the board's card drawer
+  if ($('#noteCard')) {
+    const sidNote = (s.pipeline || [])[0].id;
+    const notes = async () => { try { const r = await api(`/api/sites/${sidNote}`, {quiet: true}); const ns = (r.events || []).filter(e => e.kind === 'note').slice(0, 5);
+        $('#sNoteList').innerHTML = ns.length ? `<h3 style="margin:0 0 4px">Lately</h3>` + ns.map(e => `<p class="small" style="margin:2px 0"><span class="mute">${when(e.at)} ${esc(e.user || '')}</span> — ${esc(e.text)}</p>`).join('') : '<p class="mute small" style="margin:0">No note on this parcel yet.</p>'; } catch (e) { /* the card still takes a note */ } };
+    $('#noteCard').addEventListener('toggle', () => { if ($('#noteCard').open && !$('#noteCard').dataset.loaded) { $('#noteCard').dataset.loaded = '1'; notes(); } });
+    $('#sNoteGo').onclick = async () => { const n = $('#sNote').value.trim(); if (!n) { toast('Say what you learned first.'); return; }
+      try { await api(`/api/sites/${sidNote}`, {method: 'PATCH', body: {note: n}}); $('#sNote').value = ''; toast('Note added'); notes(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
+  }
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };

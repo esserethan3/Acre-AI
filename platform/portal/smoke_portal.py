@@ -187,6 +187,10 @@ def main() -> None:
         # the Site Intelligence page
         check(go("#/site/Bell/DEMO-1", "document.querySelectorAll('#view .card').length > 3 && document.querySelector('#view').innerText.includes('ACRE SCORE')", 150), "the Site Intelligence page renders its cards and the score")
         check(ev("(t => t.includes('DEMO-1') && t.includes('Generate Report') && t.includes('Power') && t.includes('Water'))(document.querySelector('#view').innerText)") is True, "the page names the parcel, the memo button and the readiness reads")
+        # a note from the site page itself, not only from the board's card drawer
+        check(ev("!!document.querySelector('#noteCard') && !!document.querySelector('#sNoteGo')") is True, "the site page offers a note on a parcel already in a pipeline")
+        ev("document.querySelector('#noteCard').open = true; document.querySelector('#noteCard').dispatchEvent(new Event('toggle')); document.querySelector('#sNote').value = 'Smoke note: the district was called.'; document.querySelector('#sNoteGo').click(); true")
+        check(until("document.querySelector('#sNoteList').textContent.includes('the district was called')", 30), "the note lands on the parcel's record and the card lists it")
         # the project board and the bulk-move bar
         check(go("#/projects", "!!document.querySelector('#funnel')", 60) and ev("document.querySelector('#funnel').textContent.includes('live') && document.querySelector('#funnel').textContent.includes('Identified')") is True, "the Projects page opens with the funnel across the pipelines")
         check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the project page renders the board with both sites")

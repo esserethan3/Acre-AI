@@ -52,7 +52,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Wharton County (48481) | 2 | 2 | 0 | 0 |
 | Bastrop County (48021) | 3 | 3 | 0 | 0 |
 | Erath County (48143) | 2 | 2 | 0 | 0 |
-| Brazos County (48041) | 2 | 2 | 0 | 0 |
+| Brazos County (48041) | 15 | 14 | 1 | 1 |
 | Gaines County (48165) | 2 | 2 | 0 | 0 |
 | Walker County (48471) | 2 | 2 | 0 | 0 |
 | Hill County (48217) | 2 | 2 | 0 | 0 |
@@ -236,7 +236,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Presidio County (48377) | 4 | 3 | 1 | 1 |
 | Reagan County (48383) | 4 | 3 | 1 | 1 |
 | Roberts County (48393) | 4 | 3 | 1 | 1 |
-| Robertson County (48395) | 4 | 3 | 1 | 1 |
+| Robertson County (48395) | 17 | 15 | 2 | 2 |
 | Rusk County (48401) | 4 | 3 | 1 | 1 |
 | Sabine County (48403) | 4 | 3 | 1 | 1 |
 | San Jacinto County (48407) | 4 | 3 | 1 | 1 |
@@ -262,7 +262,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 3 | 1 | 1 |
 | Zavala County (48507) | 4 | 3 | 1 | 1 |
 
-Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 791.
+Totals: IN_FLUX 6, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 815.
 
 ## State rules
 
@@ -819,10 +819,23 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 791.
 
 ## Brazos County (48041)
 
-2 cited nodes — VERIFIED 2
+15 cited nodes — IN_FLUX 1, VERIFIED 14
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Brazos Valley Groundwater Conservation District | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].desired_future_conditions` |  | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].district_rules.last_amended` | 2026-07-15 | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].district_rules.production_to_gpm_factor` | 0.62 | VERIFIED | BLOCKING | primary_ordinance |  | 2026-07-15 |
+| `groundwater_districts[0].district_rules.spacing_from_own_perimeter_ft_per_gpm` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | Applies to new non-exempt wells outside the Brazos River Alluvium. This is the r | 2026-07-15 |
+| `groundwater_districts[0].district_rules.spacing_from_other_wells_ft_per_gpm` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | From any permitted or registered well in the same aquifer, including one the app | 2026-07-15 |
+| `groundwater_districts[0].district_rules.assigned_circles_may_overlap` | False | VERIFIED | BLOCKING | primary_ordinance | Between wells in the same aquifer. A multi-well project must therefore assemble | 2026-07-15 |
+| `groundwater_districts[0].district_rules.simsboro_max_gpm_per_well` | 3300 | VERIFIED | BLOCKING | primary_ordinance | Every new Simsboro well must be designed and equipped not to exceed 3,300 gpm un | 2026-07-15 |
+| `groundwater_districts[0].district_rules.small_tract_limit` | 7.1(g) | VERIFIED | BLOCKING | primary_ordinance | A tract under ten acres is limited to one well at twelve gallons a minute, pump | 2026-07-15 |
+| `groundwater_districts[0].district_rules.monitoring_well_per_af_per_year` | 800 | VERIFIED | MATERIAL | primary_ordinance | One monitoring well per 800 acre-feet a year of permitted production, at the per | 2026-07-15 |
+| `groundwater_districts[0].district_rules.dfc_thresholds` | 7.2(d) | VERIFIED | BLOCKING | primary_ordinance | A non-historic operating or transport permit first issued after 2026-07-15 carri | 2026-07-15 |
+| `groundwater_districts[0].district_rules.dfc_thresholds.headroom_ft_to_level_1` |  | VERIFIED | MATERIAL | primary_agency | Derived: 0.65 x the adopted DFC minus the 2026 observed arithmetic-average decli | 2026-07-15 |
+| `groundwater_districts[0].proposed_2026_cycle` |  | IN_FLUX | MATERIAL | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazoscountytx.gov/DocumentCenter/Home/View/896](https://www.brazoscountytx.gov/DocumentCenter/Home/View/896) | 2026-09-01 |
 | `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazoscountytx.gov/DocumentCenter/Home/View/896](https://www.brazoscountytx.gov/DocumentCenter/Home/View/896) | 2026-09-01 |
 
@@ -2695,10 +2708,23 @@ Totals: IN_FLUX 4, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 791.
 
 ## Robertson County (48395)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+17 cited nodes — IN_FLUX 1, UNVERIFIED 1, VERIFIED 15
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
+| `groundwater_districts[0]` | Brazos Valley Groundwater Conservation District | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].desired_future_conditions` |  | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].district_rules.last_amended` | 2026-07-15 | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].district_rules.production_to_gpm_factor` | 0.62 | VERIFIED | BLOCKING | primary_ordinance |  | 2026-07-15 |
+| `groundwater_districts[0].district_rules.spacing_from_own_perimeter_ft_per_gpm` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | Applies to new non-exempt wells outside the Brazos River Alluvium. This is the r | 2026-07-15 |
+| `groundwater_districts[0].district_rules.spacing_from_other_wells_ft_per_gpm` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | From any permitted or registered well in the same aquifer, including one the app | 2026-07-15 |
+| `groundwater_districts[0].district_rules.assigned_circles_may_overlap` | False | VERIFIED | BLOCKING | primary_ordinance | Between wells in the same aquifer. A multi-well project must therefore assemble | 2026-07-15 |
+| `groundwater_districts[0].district_rules.simsboro_max_gpm_per_well` | 3300 | VERIFIED | BLOCKING | primary_ordinance | Every new Simsboro well must be designed and equipped not to exceed 3,300 gpm un | 2026-07-15 |
+| `groundwater_districts[0].district_rules.small_tract_limit` | 7.1(g) | VERIFIED | BLOCKING | primary_ordinance | A tract under ten acres is limited to one well at twelve gallons a minute, pump | 2026-07-15 |
+| `groundwater_districts[0].district_rules.monitoring_well_per_af_per_year` | 800 | VERIFIED | MATERIAL | primary_ordinance | One monitoring well per 800 acre-feet a year of permitted production, at the per | 2026-07-15 |
+| `groundwater_districts[0].district_rules.dfc_thresholds` | 7.2(d) | VERIFIED | BLOCKING | primary_ordinance | A non-historic operating or transport permit first issued after 2026-07-15 carri | 2026-07-15 |
+| `groundwater_districts[0].district_rules.dfc_thresholds.headroom_ft_to_level_1` |  | VERIFIED | MATERIAL | primary_agency | Derived: 0.65 x the adopted DFC minus the 2026 observed arithmetic-average decli | 2026-07-15 |
+| `groundwater_districts[0].proposed_2026_cycle` |  | IN_FLUX | MATERIAL | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |

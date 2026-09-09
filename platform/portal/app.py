@@ -3269,7 +3269,7 @@ def _alerts_sql(u: dict) -> tuple[str, tuple]:
     return (f"{frm} where a.workspace_id=? {mine}", (u.get("id"), u["workspace_id"], u.get("id") or -1))
 
 
-ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "assigned", "mention", "watched")   # the kinds an alert row carries (the digest is a webhook event alone)
+ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "assigned", "mention", "watched", "rules")   # the kinds an alert row carries (the digest is a webhook event alone)
 MENTION = re.compile(r"(?<![\w.])@([\w.+-]+@[\w-]+(?:\.[\w-]+)+|[A-Za-z][\w.'-]*)")
 
 
@@ -3736,6 +3736,20 @@ def county_facts(county: str) -> dict:
             "special_appraisal_share": share("ag"), "homestead_share": share("homestead"), "held_7yr_share": share("held7"),
             "growth_5yr_pct": num("growth_5yr_pct"), "pop_2024": (int(r["pop_2024"]) if r.get("pop_2024") is not None else None),
             "permits_per_1k": num("permits_per_1k", 2)}
+
+
+def county_rules_fingerprint(county: str) -> dict:
+    """What the platform currently knows of one county's own rules, in a form two passes can compare:
+    the standing, the lot minimums, and how many of its cited nodes are verified. A change here is a
+    county answering a question that has been open — the thing every holder of land there wants told."""
+    rules = _county_rules(county) or {}
+    lot = sorted(((r_.get("water_source") or "", (r_.get("min_lot_acres") or {}).get("value"),
+                   ((r_.get("min_lot_acres") or {}).get("provenance") or {}).get("source_type") or "")
+                  for r_ in (rules.get("lot_size_rules") or [])), key=lambda t: t[0])
+    gates = _gates(county)
+    ok = sum(1 for g in gates if (g.get("status") or "") == "VERIFIED")
+    return {"standing": county_rules_flag(county), "lot": lot, "nodes": len(gates), "verified": ok,
+            "print": json.dumps({"s": county_rules_flag(county), "l": lot, "n": len(gates), "v": ok}, sort_keys=True)}
 
 
 def county_rules_flag(county: str) -> str:

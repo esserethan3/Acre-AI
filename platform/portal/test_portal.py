@@ -844,7 +844,8 @@ def main() -> None:
     check("What the network knows" in html10 and "Oncor" in html10 and "this workspace" in html10, "the memo's section 16 carries the network's read")
     c.patch("/api/workspace", json={"share_knowledge": False})
     check(c.get("/api/knowledge?pooled=1").status_code == 403 and c.get("/api/site/Bell/DEMO-1").json()["knowledge"]["shares"] is False, "sharing turned off closes the pool again and the payload says so")
-    check('id="kbCard"' in _ajs and "knowledgeView" in _ajs and "wshare" in _ajs and "'Network knows'" in _ajs and 'data-nav="knowledge"' in open(os.path.join(HERE, "static", "index.html"), encoding="utf-8").read(), "the site page carries the network card, the settings the toggle, the rail the page and the comparison its row")
+    check('id="kbCard"' in _ajs and "knowledgeView" in _ajs and "wshare" in _ajs and "'Network knows'" in _ajs and 'data-nav="knowledge"' in open(os.path.join(HERE, "static", "index.html"), encoding="utf-8").read()
+          and '<a class="ul" href="#/settings">Turn it on in Settings</a>' in _ajs, "the site page carries the network card, the settings the toggle, the rail the page and the comparison its row; the pool's Settings link is marked in its sentence")
     # team, roles, keys
     ext = c.post("/api/team", json={"email": "eng@example.com", "name": "Outside Engineer", "role": "external"}).json()
     check(ext.get("temporary_password"), "an invite returns a temporary password once")

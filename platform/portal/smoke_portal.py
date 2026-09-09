@@ -265,6 +265,11 @@ def main() -> None:
               "the unread-only view opens from the hash with the toggle on, and says nothing is unread once the page has been read")
         check(go("#/knowledge", "!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.includes('Knowledge')", 60), "Knowledge renders")
         check(go("#/data", "document.querySelector('#view').innerText.includes('Monitoring')", 60) and ev("document.querySelector('#view').innerText.includes('has not run') && !!document.querySelector('#wsExport')") is True, "Data says the monitor has not run yet and offers the workspace export")
+        # what Acre knows about a county: the picker and the table on the Data page
+        check(until("!!document.querySelector('#covSel') && document.querySelectorAll('#covSel option').length >= 2", 30), "the Data page offers the county picker")
+        ev("(() => { const s = document.querySelector('#covSel'); s.value = 'Bell'; s.dispatchEvent(new Event('change')); return true; })()")
+        check(until("document.querySelector('#covOut').textContent.includes('Flood zones') && document.querySelector('#covOut').textContent.includes('parcels indexed')", 30)
+              and ev("document.querySelectorAll('#covOut tbody tr').length >= 8") is True, "picking a county lists every read with its share")
         check(go("#/", "document.querySelector('#view').textContent.includes('Waiting the longest')", 60) and ev("document.querySelector('#view').textContent.includes('No live site has sat') || document.querySelector('#view').textContent.includes(' d at ')") is True, "Home carries the sites waiting the longest, or says none has")
         check(go("#/settings", "!!document.querySelector('#whList') && !!document.querySelector('#whGo')", 60) and ev("document.querySelector('#view').innerText.includes('API keys') && !!document.querySelector('#ks') && !!document.querySelector('#tfa') && !!document.querySelector('#wreq')") is True, "Settings shows the keys with their scope, the two-factor card with the workspace requirement, and the webhooks card")
         check(ev("!!document.querySelector('#sess') && document.querySelectorAll('#sess tbody tr').length >= 1 && document.querySelector('#sess').textContent.includes('this device') && document.querySelector('#sess').textContent.includes('Chrome')") is True,

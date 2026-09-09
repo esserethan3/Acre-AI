@@ -23,9 +23,12 @@ somebody drilled, at a stated depth, for a stated use, on a stated date. It is
 NOT proof that a well exists on the ground today, that it still produces, or
 that it is usable: a well can fail, silt up, be abandoned without a plugging
 report, or be replaced. Conversely, absence of a report is not absence of a
-well — the reporting requirement and the digitised record both have a start
-date, and the state's older wells are patchy. The status this builder writes is
-therefore a status OF THE PAPER:
+well, and this is the limit that matters most: the digitised record effectively
+begins in 2000. Statewide, 229 of 680,431 dated reports predate it — three
+hundredths of one per cent — so a tract drilled in 1978, which is most of rural
+Texas, is simply not here. Read a hit as evidence and a blank as silence. The
+meta file writes the decade histogram so that claim can be checked rather than
+taken on trust. The status this builder writes is a status OF THE PAPER:
 
     plugged      a plugging report exists for this well
     reported     a well report exists and no plugging report does
@@ -135,8 +138,18 @@ def build(county: str | None = None) -> dict:
                      "depth_ft": p["depth_ft"], "completed": None, "injurious": None,
                      "loc_error": p["loc_error"]})
     days = [r["completed"] for r in recs if r.get("completed")]
+    # the decade histogram is written so the coverage claim below evidences
+    # itself rather than asking to be believed
+    decades: dict = {}
+    for c in days:
+        decades[c[:3] + "0s"] = decades.get(c[:3] + "0s", 0) + 1
+    pre2000 = sum(v for k, v in decades.items() if k < "2000s")
     meta = {"wells": len(recs), "counts": counts,
             "completion_range": [min(days), max(days)] if days else None,
+            "completions_by_decade": dict(sorted(decades.items())),
+            "dated": len(days), "undated": len(recs) - len(days),
+            "before_2000": pre2000,
+            "before_2000_pct": round(100.0 * pre2000 / max(len(days), 1), 3),
             "built": date.today().isoformat(),
             "source": "TWDB Submitted Driller's Reports — Public/WellReports and Public/PluggingReports. Public domain.",
             "source_url": BASE + "/WellReports/MapServer/0",
@@ -146,10 +159,14 @@ def build(county: str | None = None) -> dict:
             "withheld": ["WellOwner", "WellStreet", "WellCity", "WellZipCode"],
             "note": "A driller's report is evidence that somebody drilled at a stated depth for a stated use on a "
                     "stated date. It is NOT proof that a well exists on the ground today, still produces, or is "
-                    "usable, and the absence of a report is not the absence of a well: the reporting requirement and "
-                    "the digitised record both have a start date and the older record is patchy. The status is a "
-                    "status of the paper, not of the pump. Owner names and addresses are carried by both services "
-                    "and are deliberately never requested or stored."}
+                    "usable. The status is a status of the paper, not of the pump. "
+                    "THE COVERAGE FLOOR IS THE THING TO READ FIRST: see completions_by_decade. The digitised record "
+                    "effectively begins in 2000 — the handful of earlier reports are a rounding error against the "
+                    "whole — so the absence of a report is emphatically NOT the absence of a well. Most of rural "
+                    "Texas was drilled before this record starts. Read a hit as evidence and a blank as silence. "
+                    "Undated records are the plugging reports that match no well report; they carry a plugging date "
+                    "instead. Owner names and addresses are carried by both services and are deliberately never "
+                    "requested or stored."}
     with open(os.path.join(OUT, "wells.json"), "w", encoding="utf-8") as fh:
         json.dump(recs, fh)
     with open(os.path.join(OUT, "wells.meta.json"), "w", encoding="utf-8") as fh:

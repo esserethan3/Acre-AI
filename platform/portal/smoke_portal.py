@@ -198,9 +198,18 @@ def main() -> None:
         if _cp_id:
             api.call("PATCH", f"/api/projects/{_cp_id}", {"archived": True})
         # the other pages
-        # a card's drawer: who the site is assigned to, with the team listed
+        # a card's drawer: who the site is assigned to, with the team listed (back on the live project — the copy above is set aside, and an archived project's sites leave the Sites list)
+        check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the live project's board renders again after the copy was set aside")
         ev("document.querySelector('.scard b').click(); true")
         check(until("!!document.querySelector('#asgSel') && document.querySelectorAll('#asgSel option').length >= 2", 20), "a card's drawer offers who the site is assigned to, with the team listed")
+        # follow the site from the same drawer: its moves and notes become alerts of the follower's own
+        ev("document.querySelector('#watchBtn').click(); true")
+        _apn_w = ev("document.querySelector('#drawer h2 a').textContent.trim().split(' ')[1]")
+        check(until("!!document.querySelector('#watchBtn') && document.querySelector('#watchBtn').getAttribute('aria-pressed') === 'true'", 20)
+              and [s["apn"] for s in api.call("GET", "/api/sites?watching=1")["sites"]] == [_apn_w], "Follow on the drawer makes the site one the caller follows, and the sites read says so")
+        ev("document.querySelector('#watchBtn').click(); true")
+        check(until("!!document.querySelector('#watchBtn') && document.querySelector('#watchBtn').getAttribute('aria-pressed') === 'false'", 20)
+              and not api.call("GET", "/api/sites?watching=1")["sites"], "pressing it again stops following")
         ev("const c = document.querySelector('#drawerClose'); if (c) c.click(); true")
         _site = api.call("GET", "/api/site/Bell/DEMO-1")
         ev("document.querySelector('#topQ').value = " + json.dumps(f"{_site['lat']:.5f}, {_site['lon']:.5f}") + "; document.querySelector('#topSearch').requestSubmit(); true")

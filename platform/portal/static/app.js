@@ -1029,10 +1029,12 @@ async function siteDrawer(id, p) {
     <input id="stWhy" placeholder="Why? (required when rejecting or closing — this is what Acre learns from)" style="width:100%;margin-top:8px" ${canEdit ? '' : 'disabled'}>
     ${canEdit ? '<div style="margin-top:8px"><button class="pri sm" id="stGo">Move</button></div>' : ''}
     <h3>Assigned to</h3><div class="row"><select id="asgSel" aria-label="Assigned to" ${canEdit ? '' : 'disabled'}><option value="">${esc(s.assignee || 'Nobody')}</option></select><span class="small mute">who is working this site</span></div>
+    <div class="row" style="margin-top:8px">${ME.user.id ? `<button class="sm" id="watchBtn" aria-pressed="${s.watching ? 'true' : 'false'}">${s.watching ? 'Following ✓' : 'Follow'}</button>` : ''}<span class="small mute" id="watchN">${s.watchers ? `${s.watchers} following` : 'nobody following yet'} — a follower gets an alert of their own when the site moves, gets a note, an offer or a verified answer</span></div>
     <h3>Note</h3><textarea id="note" placeholder="What you learned — a call, a document, a number. @name or @email tells a colleague" aria-describedby="noteHint"></textarea><p class="mute small" id="noteHint" style="margin:4px 0 0">@ a colleague's first name or email to send them an alert.</p><div style="margin-top:6px"><button class="sm" id="noteGo">Add note</button> ${canEdit ? '<button class="sm" id="memoGo">Generate memo</button>' : ''}</div>
     <h3>History</h3>${s.events.map(e => `<p class="small"><span class="mute">${when(e.at)}</span> ${esc(e.user || '')} · <b>${esc(e.kind)}</b> ${esc(e.text)}</p>`).join('')}
     ${canEdit ? '<p style="margin-top:14px"><button class="sm" id="delSite">Remove from project</button></p>' : ''}`);
   api('/api/team').then(t => { const sel = $('#asgSel'); if (!sel) return; sel.innerHTML = '<option value="">Nobody</option>' + t.users.map(u => `<option value="${u.id}" ${u.id === s.assigned_to ? 'selected' : ''}>${esc(u.name || u.email)}</option>`).join(''); }).catch(() => {});
+  if ($('#watchBtn')) $('#watchBtn').onclick = async () => { try { const r = await api(`/api/sites/${id}/watch`, {method: s.watching ? 'DELETE' : 'POST'}); toast(r.watching ? `Following ${r.county} ${r.apn}` : `No longer following ${r.county} ${r.apn}`); siteDrawer(id, p); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
   if (canEdit) {
     $('#asgSel').onchange = async () => { try { await api(`/api/sites/${id}`, {method: 'PATCH', body: {assigned_to: $('#asgSel').value || null}}); toast($('#asgSel').value ? 'Assigned' : 'Unassigned'); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
     $('#stGo').onclick = async () => { await api(`/api/sites/${id}`, {method: 'PATCH', body: {stage: $('#stSel').value, reason: $('#stWhy').value}}); toast('Moved'); route(); };
@@ -1056,15 +1058,15 @@ async function searches() {
 
 /* --------------------------------------------------------------- sites --- */
 async function sites(stage, who) {
-  if (stage === 'all') stage = ''; const mine = who === 'mine'; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
-  const r = await api('/api/sites?' + (stage ? 'stage=' + stage + '&' : '') + (mine ? 'mine=1' : ''));
+  if (stage === 'all') stage = ''; const mine = who === 'mine'; const watching = who === 'watching'; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+  const r = await api('/api/sites?' + (stage ? 'stage=' + stage + '&' : '') + (mine ? 'mine=1' : watching ? 'watching=1' : ''));
   // the list as a working list: a word filters it, a sort orders it, the export takes what is shown, and a tick survives both
   const SORTS = {updated: ['Updated, newest first', (a, b) => (b.updated || 0) - (a.updated || 0)], score: ['Score, highest first', (a, b) => (b.readiness || 0) - (a.readiness || 0)],
                  acres: ['Acres, largest first', (a, b) => (b.acres || 0) - (a.acres || 0)], stage: ['Stage, furthest along first', (a, b) => ME.stages.indexOf(b.stage) - ME.stages.indexOf(a.stage)],
                  county: ['County, then account', (a, b) => (a.county + ' ' + a.apn).localeCompare(b.county + ' ' + b.apn)],
                  age: ['Longest at the stage first', (a, b) => (b.days_in_stage || 0) - (a.days_in_stage || 0)]};
-  const scope = (stage ? ' at ' + STAGE_LABEL[stage] : '') + (mine ? ', assigned to you' : '');
-  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Sites</h1><span class="mute small" id="stN" aria-live="polite">${r.sites.length} in the pipeline${scope}</span><label class="small right"><input type="checkbox" id="stMine" ${mine ? 'checked' : ''}> Assigned to me</label><select id="stF" aria-label="Filter by stage"><option value="">All stages</option>${ME.stages.map(s => `<option value="${s}" ${s === stage ? 'selected' : ''}>${STAGE_LABEL[s]}</option>`).join('')}</select></div>
+  const scope = (stage ? ' at ' + STAGE_LABEL[stage] : '') + (mine ? ', assigned to you' : watching ? ', that you follow' : '');
+  $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Sites</h1><span class="mute small" id="stN" aria-live="polite">${r.sites.length} in the pipeline${scope}</span><label class="small right"><input type="checkbox" id="stMine" ${mine ? 'checked' : ''}> Assigned to me</label><label class="small"><input type="checkbox" id="stWatch" ${watching ? 'checked' : ''}> Following</label><select id="stF" aria-label="Filter by stage"><option value="">All stages</option>${ME.stages.map(s => `<option value="${s}" ${s === stage ? 'selected' : ''}>${STAGE_LABEL[s]}</option>`).join('')}</select></div>
   <div class="row small" style="margin-top:8px;gap:10px;flex-wrap:wrap"><input id="stQ" placeholder="Filter by county, account, project, person, verdict or reason" aria-label="Filter the list" style="flex:1;min-width:260px"><label>Sort <select id="stSort" aria-label="Sort by">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join('')}</select></label><select id="sexp" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="sexpGo">Export the list</button></div>
   <div class="tbl" style="margin-top:12px"><table><caption class="sr">Sites</caption><thead><tr>${canEdit ? '<th><span class="sr">Select</span></th>' : ''}<th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th>Stage</th><th class="n">At stage</th><th>Assigned to</th><th>Why</th><th>Project</th><th>Updated</th></tr></thead><tbody id="stBody"></tbody></table></div>`;
   const v = $('#view'); const picked = new Set(); let refresh = () => {};
@@ -1073,14 +1075,15 @@ async function sites(stage, who) {
   const draw = () => {
     const rows = shown(); const ids = new Set(rows.map(s => s.id)); [...picked].forEach(id => { if (!ids.has(id)) picked.delete(id); });
     $('#stBody').innerHTML = rows.map(s => `<tr class="click" data-c="${esc(s.county)}" data-a="${esc(s.apn)}">${canEdit ? `<td><input type="checkbox" class="ssel" data-id="${s.id}" ${picked.has(s.id) ? 'checked' : ''} aria-label="Select ${esc(s.county)} ${esc(s.apn)}"></td>` : ''}<td>${esc(s.county)}</td><td class="mono">${esc(s.apn)}</td><td class="n">${fmt(s.acres)}</td><td class="n"><b>${sc(s.readiness)}</b></td><td>${pill(s.verdict)}</td><td><span class="pill stage">${esc(STAGE_LABEL[s.stage] || s.stage)}</span></td><td class="n small">${s.days_in_stage} d${s.stale ? ` <span class="warn" title="No move in ${s.days_in_stage} days">stale</span>` : ''}</td><td class="small">${s.assignee ? esc(s.assignee) : '<span class="mute">—</span>'}</td><td class="small">${esc(s.stage_reason || '')}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="small">${day(s.updated)}</td></tr>`).join('')
-      || `<tr><td colspan="${canEdit ? 12 : 11}" class="mute">${r.sites.length ? 'No site matches the filter.' : mine ? 'Nothing is assigned to you. Assign a site from its card on the board, or tick sites here and assign them to yourself.' : 'No sites yet.'}</td></tr>`;
+      || `<tr><td colspan="${canEdit ? 12 : 11}" class="mute">${r.sites.length ? 'No site matches the filter.' : mine ? 'Nothing is assigned to you. Assign a site from its card on the board, or tick sites here and assign them to yourself.' : watching ? 'You follow no site yet. Follow one from its card on the board, and its moves, notes, offers and verified answers become alerts of your own.' : 'No sites yet.'}</td></tr>`;
     const nStale = rows.filter(s => s.stale).length;
     $('#stN').textContent = (rows.length === r.sites.length ? `${r.sites.length}` : `${rows.length} of ${r.sites.length}`) + ' in the pipeline' + scope + (nStale ? `, ${nStale} stale` : '');
     bindRows(v); v.querySelectorAll('.ssel').forEach(i => { i.onclick = e => e.stopPropagation(); i.onchange = () => { if (i.checked) picked.add(+i.dataset.id); else picked.delete(+i.dataset.id); refresh(); }; });
     refresh();
   };
-  const go = () => location.hash = '#/sites/' + ($('#stF').value || 'all') + ($('#stMine').checked ? '/mine' : '');
-  $('#stF').onchange = go; $('#stMine').onchange = go; $('#stQ').oninput = draw; $('#stSort').onchange = draw;
+  const go = () => location.hash = '#/sites/' + ($('#stF').value || 'all') + ($('#stMine').checked ? '/mine' : $('#stWatch').checked ? '/watching' : '');
+  $('#stWatch').onchange = () => { if ($('#stWatch').checked) $('#stMine').checked = false; go(); };
+  $('#stF').onchange = go; $('#stMine').onchange = () => { if ($('#stMine').checked) $('#stWatch').checked = false; go(); }; $('#stQ').oninput = draw; $('#stSort').onchange = draw;
   $('#sexpGo').onclick = () => { const rows = shown(); if (!rows.length) { toast('Nothing to export'); return; }
     download('/api/export', {format: $('#sexp').value, rows: rows.map(s => ({county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, stage: s.stage, stage_reason: s.stage_reason || '', assigned_to: s.assignee || '', project: s.project || '', updated: s.updated ? new Date(s.updated * 1000).toISOString().slice(0, 10) : ''}))}, 'acre-sites'); };
   if (canEdit) {
@@ -1122,7 +1125,7 @@ async function reports() {
 
 /* -------------------------------------------------------------- alerts --- */
 async function alerts(kind = 'all', flag = '') {
-  const KINDS = {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved', deadline: 'deadline', diligence: 'data room', assigned: 'assigned to you', mention: 'mentioned you'};
+  const KINDS = {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved', deadline: 'deadline', diligence: 'data room', assigned: 'assigned to you', mention: 'mentioned you', watched: 'a site you follow'};
   if (!KINDS[kind]) kind = 'all';
   const unreadOnly = flag === 'unread'; const canMark = !!ME.user.id; const canEditT = ['admin', 'analyst'].includes(ME.user.role);
   const st = {q: '', offset: 0, rows: [], total: 0, kinds: {}, unread: 0};

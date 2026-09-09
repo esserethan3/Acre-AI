@@ -1425,6 +1425,38 @@ def main() -> None:
           and "### How the pipeline has moved" in _fmd and f"- {_fnp['live']} live" in _fmd and A.memo_mod._funnel_lines(None) == [] and "How the pipeline has moved" not in c.get(c.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}]}).json()["url"]).text,
           "the pipeline memo says how the pipeline has moved — the live, closed and rejected counts and the median days at each stage — in the page and the markdown, and the comparison memo does not")
     check('id="funnel"' in _ajs and "Across the pipelines" in _ajs and "Why sites were rejected" in _ajs and "Median days at each stage" in _ajs, "the Projects page carries the funnel card with the stage days and the reasons")
+    # following a site: its stage moves, notes, offers and verified answers become the follower's own alerts
+    _w1 = c.post(f"/api/sites/{sid}/watch").json(); _w2 = c.post(f"/api/sites/{sid}/watch").json(); _wv = cv2.post(f"/api/sites/{sid}/watch").json()
+    _wrow = next(s_ for s_ in c.get("/api/sites").json()["sites"] if s_["id"] == sid)
+    check(_w1["watching"] and not _w1["was"] and _w2["was"] and _w2["watchers"] == _w1["watchers"] and _wv["watchers"] == _w1["watchers"] + 1
+          and _wrow["watching"] is True and _wrow["watchers"] == _wv["watchers"] and any(s_["id"] == sid for s_ in c.get("/api/sites?watching=1").json()["sites"])
+          and c.get(f"/api/sites/{sid}").json()["watching"] is True,
+          "a person follows a site once — a second press changes nothing — and the site says how many follow it and whether the caller does")
+    _wn = lambda cl: cl.get("/api/alerts?kind=watched&limit=200").json()["total"]
+    _wb_v, _wb_a = _wn(cv2), _wn(c)
+    _wstage = next(s_ for s_ in A.db.STAGES if s_ not in (c.get(f"/api/sites/{sid}").json()["stage"], "rejected", "closed"))
+    c.patch(f"/api/sites/{sid}", json={"stage": _wstage})
+    _wa_v = cv2.get("/api/alerts?kind=watched&limit=200").json()["alerts"]
+    check(len(_wa_v) == _wb_v + 1 and _wa_v[0]["site_id"] == sid and "→" in _wa_v[0]["text"] and _wa_v[0]["data"].get("stage") == _wstage and _wn(c) == _wb_a,
+          "a stage move tells every follower but the person who moved it, naming the stages it moved between")
+    c.patch(f"/api/sites/{sid}", json={"note": "A walk-test note for the followers."})
+    _wa_v2 = cv2.get("/api/alerts?kind=watched&limit=200").json()["alerts"]
+    check(len(_wa_v2) == _wb_v + 2 and "a note from" in _wa_v2[0]["text"] and "walk-test note" in _wa_v2[0]["text"] and _wn(c) == _wb_a,
+          "a note tells the followers with its first line, and never its writer")
+    _wm_before = cv2.get("/api/alerts?kind=mention&limit=200").json()["total"]
+    c.patch(f"/api/sites/{sid}", json={"note": "@viewer2@example.com please read this one."})
+    check(cv2.get("/api/alerts?kind=mention&limit=200").json()["total"] == _wm_before + 1 and cv2.get("/api/alerts?kind=watched&limit=200").json()["total"] == _wb_v + 2,
+          "a note that @-names a follower tells them once, as a mention — not twice")
+    _wu = cv2.delete(f"/api/sites/{sid}/watch").json(); _wu2 = cv2.delete(f"/api/sites/{sid}/watch").json()
+    c.patch(f"/api/sites/{sid}", json={"note": "After the follower left."})
+    check(_wu["was"] and not _wu["watching"] and _wu["watchers"] == _w1["watchers"] and not _wu2["was"]
+          and cv2.get("/api/alerts?kind=watched&limit=200").json()["total"] == _wb_v + 2 and not cv2.get("/api/sites?watching=1").json()["sites"],
+          "unfollowing stops the alerts and leaves the list, and a second unfollow is no error")
+    check(c3.post(f"/api/sites/{sid}/watch", headers=_hk).status_code == 403 and cx2.post(f"/api/sites/{sid}/watch").status_code == 403
+          and c.post("/api/sites/999999/watch").status_code == 404 and "watched" in A.ALERT_KINDS and c.get("/api/alerts?kind=watched").status_code == 200,
+          "a key is not a person and a consultant off the project cannot follow its sites; an unknown site is a 404")
+    check("id=\"watchBtn\"" in _ajs and "sites/${id}/watch" in _ajs and "id=\"stWatch\"" in _ajs and "watched: 'a site you follow'" in _ajs,
+          "the card's drawer offers Follow, the Sites page filters to what you follow, and the Alerts page names the kind")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

@@ -88,6 +88,7 @@ create index if not exists idx_sites_ws on sites (workspace_id, project_id);
 create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);
 create table if not exists alert_reads (alert_id integer not null, user_id integer not null, at real, primary key (alert_id, user_id));
+create table if not exists site_watch (site_id integer not null, user_id integer not null, at real, primary key (site_id, user_id));   -- who follows a site: an alert of their own when it moves
 create table if not exists webhooks (id integer primary key, workspace_id integer not null, url text not null, secret text not null, kinds_json text,
     active integer default 1, failures integer default 0, last_status text, last_at real, created_by integer, created real);
 create table if not exists webhook_deliveries (id integer primary key, webhook_id integer not null, workspace_id integer not null, event text not null, at real,

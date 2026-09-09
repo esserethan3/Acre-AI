@@ -142,7 +142,7 @@ the workspace or, with `project=`, one project — with `sitting`, the sites at 
 stage for thirty days or more, the longest first), and
 `GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can
 see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
-`deadline`, `diligence`, `assigned`, `mention` — the last two are addressed to
+`deadline`, `diligence`, `assigned`, `mention`, `watched` — the last three are addressed to
 one person and answer to that person alone; `unread=1` for the caller's own unread; `q` a word
 on the text, the site's county or account or the search's name; `limit` up
 to 500 and `offset` for the next page — answering `alerts` with the site and
@@ -172,7 +172,7 @@ profile, target, use, description and the consultants on it — and, unless
 snapshot and holder, every one at `identified` (`stage: "reset"`, the default)
 or where it stands with its reason (`stage: "keep"`); the tasks, offers,
 contacts, documents, questions, memos and saved searches stay with the
-original; answers `id`, `name`, `sites`, `members`, `stage`. `GET /api/pipeline` reads the live pipelines as one funnel — `by_stage`, `live`, `stale`, `closed`, `rejected`, `win_rate` (closed over decided, null until one is decided), `days_by_stage` (the median days a site spent at each stage before it moved, with the count of stays), `reasons` (the top rejection reasons), `moves_30d`, `added_30d` — the caller's own projects for a consultant. `GET /api/sites?stage=&mine=&stale=` lists the live pipelines' sites, each with `days_in_stage` and `stale` (a live stage for thirty days or more; a rejected or closed site never is), `stale=1` keeping those alone. `POST /api/sites/assign {ids, assigned_to}` hands
+original; answers `id`, `name`, `sites`, `members`, `stage`. `GET /api/pipeline` reads the live pipelines as one funnel — `by_stage`, `live`, `stale`, `closed`, `rejected`, `win_rate` (closed over decided, null until one is decided), `days_by_stage` (the median days a site spent at each stage before it moved, with the count of stays), `reasons` (the top rejection reasons), `moves_30d`, `added_30d` — the caller's own projects for a consultant. `GET /api/sites?stage=&mine=&stale=&watching=` lists the live pipelines' sites, each with `days_in_stage` and `stale` (a live stage for thirty days or more; a rejected or closed site never is), `stale=1` keeping those alone, and with `watchers` (how many people follow it) and `watching` (whether the caller does), `watching=1` keeping the caller's own. `POST /api/sites/{id}/watch` follows a site and `DELETE` stops — a person of the workspace on a site they can see, never a key — answering `watching`, `watchers` and `was`; from then on the site's stage moves, notes, offers and verified answers reach the follower as `watched` alerts of their own (never the person who did it, nor one already told by a mention). `POST /api/sites/assign {ids, assigned_to}` hands
 up to 200 sites of the workspace to one person (or to nobody with `null`) at
 once — a site already with them is left as it is — and answers with
 `assigned`, `skipped` and the `assignee`; each hand-over writes the site's

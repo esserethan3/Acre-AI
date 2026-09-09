@@ -589,6 +589,26 @@ def visible_projects_sql(u: dict) -> tuple[str, tuple]:
     return ("select * from projects where workspace_id=? and archived=0 order by updated desc", (u["workspace_id"],))
 
 
+def _s(v, limit: int = 4000) -> str:
+    """A body's text field as text: a string trimmed, a number written out, anything else (a list, an object, a null, a boolean) empty —
+    so a wrong type from a client is a 400 with a reason at the route, never a 500 from a method the type does not have."""
+    if v is None or isinstance(v, (dict, list, bool)):
+        return ""
+    return str(v).strip()[:limit]
+
+
+def _ids(v, cap: int = 200, what: str = "ids") -> list[int]:
+    """A body's list of ids as ints: not a list, not integers or past the cap is a 400."""
+    if not isinstance(v, list) or len(v) > cap or not all(isinstance(i, int) and not isinstance(i, bool) and 0 < i < 2 ** 53 for i in v):
+        raise HTTPException(400, f"{what} is a list of up to {cap} ids")
+    return v
+
+
+def _limit(v, default: int, cap: int = 60000) -> int:
+    n = _fnum(v)
+    return min(int(n), cap) if n and n > 0 else default
+
+
 async def body(request: Request) -> dict:
     """The JSON body, and only a JSON body: a cross-site form post (text/plain)
     is read as empty, whatever it carries."""
@@ -854,12 +874,12 @@ def mark_pipeline(u: dict, f: dict) -> None:
 @app.post("/api/search")
 async def search(request: Request):
     u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
-    text = (d.get("text") or "").strip()
+    text = _s(d.get("text"))
     if not text:
         raise HTTPException(400, "say what you are trying to find")
     t0 = now()
     ov = scenario_overrides(d.get("overrides"))
-    f = run_search(text, u["workspace"], limit=min(int(d.get("limit") or SEARCH_LIMIT), 60000), project_id=d.get("project_id"), overrides=ov or None)
+    f = run_search(text, u["workspace"], limit=_limit(d.get("limit"), SEARCH_LIMIT), project_id=d.get("project_id") if isinstance(d.get("project_id"), int) else None, overrides=ov or None)
     f["seconds"] = round(now() - t0, 1)
     mark_pipeline(u, f)
     if not u.get("api"):
@@ -873,13 +893,13 @@ async def search_scenarios(request: Request):
     variants — 150 → 300 MW, 400 → 600 acres, 3 → 7 miles — each re-run
     through the funnel, with what enters and leaves Tier 1 against the base."""
     u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
-    text = (d.get("text") or "").strip()
+    text = _s(d.get("text"))
     if not text:
         raise HTTPException(400, "say what you are trying to find")
     variants = d.get("variants") or []
-    if not isinstance(variants, list) or not variants or len(variants) > 6:
-        raise HTTPException(400, "one to six variants")
-    limit = min(int(d.get("limit") or SEARCH_LIMIT), 60000)
+    if not isinstance(variants, list) or not variants or len(variants) > 6 or not all(isinstance(v_, dict) for v_ in variants):
+        raise HTTPException(400, "one to six variants, each an object of overrides")
+    limit = _limit(d.get("limit"), SEARCH_LIMIT)
     base_ov = scenario_overrides(d.get("base")) or None
     t0 = now()
     base = run_search(text, u["workspace"], limit=limit, overrides=base_ov)
@@ -912,7 +932,7 @@ async def search_scenarios(request: Request):
 @app.post("/api/search/parse")
 async def search_parse(request: Request):
     require(current(request), "admin", "analyst", "viewer"); d = await body(request)
-    p = cr.parse(d.get("text") or "")
+    p = cr.parse(_s(d.get("text")))
     return {"profile": p, "target": cr.target_of(p) if p.get("use") else None}
 
 
@@ -2438,16 +2458,16 @@ def projects(request: Request, archived: int = 0):
 @app.post("/api/projects")
 async def project_create(request: Request):
     u = current(request); require(u, "admin", "analyst"); d = await body(request)
-    name = (d.get("name") or "").strip()
+    name = _s(d.get("name"), 120)
     if not name:
         raise HTTPException(400, "a project needs a name")
-    text = (d.get("criteria_text") or "").strip()
+    text = _s(d.get("criteria_text"))
     p = cr.parse(text) if text else None
     if p and not p.get("use_stated"):
         p["use"] = u["workspace"].get("default_use") or "data_center"
     target = cr.target_of(p) if p else target_from(u["workspace"], {"use": d.get("use")})
     pid = x("insert into projects (workspace_id, name, description, criteria_text, profile_json, use, target_json, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?)",
-            (u["workspace_id"], name, d.get("description"), text or None, json.dumps(p) if p else None, target["use"], json.dumps(target), u["id"], now(), now()))
+            (u["workspace_id"], name, _s(d.get("description")) or None, text or None, json.dumps(p) if p else None, target["use"], json.dumps(target), u["id"], now(), now()))
     db.log(_dbcon, u["workspace_id"], u["id"], f"project created: {name}")
     return {"id": pid}
 
@@ -2483,7 +2503,10 @@ async def project_patch(request: Request, pid: int):
     sets, args = [], []
     for k in ("name", "description", "criteria_text"):
         if k in d:
-            sets.append(f"{k}=?"); args.append(d[k])
+            d[k] = _s(d[k], 120 if k == "name" else 4000)
+            if k == "name" and not d[k]:
+                raise HTTPException(400, "a project needs a name")
+            sets.append(f"{k}=?"); args.append(d[k] or None if k != "name" else d[k])
     if "criteria_text" in d and d["criteria_text"]:
         p = cr.parse(d["criteria_text"])
         if not p.get("use_stated"):
@@ -2556,11 +2579,14 @@ def _add_site(u: dict, pid: int, target: dict, rec: dict, apn: str, tier=None, h
 async def project_add_sites(request: Request, pid: int):
     """Add one or many sites (county, apn) to a project's pipeline at 'identified'."""
     u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid); d = await body(request)
-    items = d.get("sites") or ([{"county": d["county"], "apn": d["apn"]}] if d.get("county") and d.get("apn") else [])
+    sites_ = d.get("sites")
+    items: list = sites_ if isinstance(sites_, list) else ([{"county": d.get("county"), "apn": d.get("apn")}] if d.get("county") and d.get("apn") else [])
     target = db.loads(p.get("target_json")) or target_from(u["workspace"], {})
     added, skipped = [], 0
     for it in items[:200]:
-        county, apn = it.get("county"), str(it.get("apn") or "")
+        if not isinstance(it, dict):
+            skipped += 1; continue
+        county, apn = _s(it.get("county"), 60), _s(it.get("apn"), 80)
         if not county or not apn:
             continue
         if q1("select id from sites where workspace_id=? and project_id=? and lower(county)=lower(?) and apn=?", (u["workspace_id"], pid, county, apn)):
@@ -2891,12 +2917,15 @@ def searches(request: Request):
 @app.post("/api/searches")
 async def search_save(request: Request):
     u = current(request); require(u, "admin", "analyst"); d = await body(request)
-    text = (d.get("text") or "").strip()
+    text = _s(d.get("text"))
     if not text:
         raise HTTPException(400, "nothing to save")
     p = cr.parse(text)
+    pid_ = d.get("project_id")
+    if pid_ is not None and not (isinstance(pid_, int) and not isinstance(pid_, bool)):
+        raise HTTPException(400, "project_id is a project's id")
     sid = x("insert into saved_searches (workspace_id, project_id, name, text, profile_json, created_by, created, monitor) values (?,?,?,?,?,?,?,?)",
-            (u["workspace_id"], d.get("project_id"), (d.get("name") or text[:60]).strip(), text, json.dumps(p), u["id"], now(), 1 if d.get("monitor", True) else 0))
+            (u["workspace_id"], pid_, _s(d.get("name"), 120) or text[:60], text, json.dumps(p), u["id"], now(), 1 if d.get("monitor", True) else 0))
     if isinstance(d.get("counts"), dict) and isinstance(d.get("keys"), list):
         # saved from a result: that result is the baseline, so the next run's newcomers alert even when Tier 1 was empty
         x("update saved_searches set last_run=?, last_counts_json=?, last_keys_json=? where id=?", (now(), json.dumps(d["counts"]), json.dumps(d["keys"]), sid))
@@ -3041,8 +3070,8 @@ async def alerts_read(request: Request):
     if not u.get("id"):
         raise HTTPException(403, "a key reads alerts; a person marks them")
     if d.get("ids"):
-        for i in d["ids"]:
-            x("insert or ignore into alert_reads (alert_id, user_id, at) select id, ?, ? from alerts where id=? and workspace_id=?", (u["id"], now(), int(i), u["workspace_id"]))
+        for i in _ids(d["ids"], 500):
+            x("insert or ignore into alert_reads (alert_id, user_id, at) select id, ?, ? from alerts where id=? and workspace_id=?", (u["id"], now(), i, u["workspace_id"]))
     else:
         frm, args = _alerts_sql(u)
         x(f"insert or ignore into alert_reads (alert_id, user_id, at) select a.id, ?, ? {frm} and r.user_id is null", (u["id"], now(), *args))
@@ -3090,7 +3119,7 @@ async def report_create(request: Request):
     """The acquisition memo: every section, generated from the site page, kept
     as HTML under a share token, printed to PDF on request."""
     u = current(request); require(u, "admin", "analyst"); d = await body(request)
-    county, apn = d.get("county"), str(d.get("apn") or "")
+    county, apn = _s(d.get("county"), 60), _s(d.get("apn"), 80)
     if not county or not apn:
         raise HTTPException(400, "county and apn")
     t0 = now()
@@ -3325,9 +3354,14 @@ async def export(request: Request):
     """Rows (a search result, a project's pipeline or an explicit list) as
     CSV, GeoJSON, KML or Excel."""
     u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
-    fmt = (d.get("format") or "csv").lower()
-    rows = d.get("rows") or []
+    fmt = (_s(d.get("format"), 12) or "csv").lower()
+    rows_ = d.get("rows")
+    rows: list = [r for r in rows_ if isinstance(r, dict)] if isinstance(rows_, list) else []
+    if d.get("text") is not None:
+        d["text"] = _s(d.get("text"))
     if d.get("project_id"):
+        if not (isinstance(d["project_id"], int) and not isinstance(d["project_id"], bool)):
+            raise HTTPException(400, "project_id is a project's id")
         p = project_for(u, int(d["project_id"]))
         for s in q("select * from sites where project_id=?", (p["id"],)):
             snap = db.loads(s.get("snapshot_json")) or {}
@@ -3583,9 +3617,18 @@ async def workspace_patch(request: Request):
     u = current(request); require(u, "admin"); d = await body(request)
     for k in ("name", "default_use", "default_load_mw", "default_water_afy"):
         if k in d:
-            if k == "default_use" and d[k] not in rd.TARGETS:
+            v = d[k]
+            if k == "default_use" and v not in rd.TARGETS:
                 raise HTTPException(400, f"use must be one of {list(rd.TARGETS)}")
-            x(f"update workspaces set {k}=? where id=?", (d[k], u["workspace_id"]))
+            if k == "name":
+                v = _s(v, 120)
+                if not v:
+                    raise HTTPException(400, "a workspace needs a name")
+            if k in ("default_load_mw", "default_water_afy"):
+                if v is not None and _fnum(v) is None:
+                    raise HTTPException(400, f"{k} is a number, or null")
+                v = _fnum(v) if v is not None else None
+            x(f"update workspaces set {k}=? where id=?", (v, u["workspace_id"]))
     if "share_knowledge" in d:
         x("update workspaces set share_knowledge=? where id=?", (1 if d["share_knowledge"] else 0, u["workspace_id"]))
         db.log(_dbcon, u["workspace_id"], u["id"], "knowledge sharing " + ("on" if d["share_knowledge"] else "off"))

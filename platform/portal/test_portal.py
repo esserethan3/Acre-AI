@@ -1387,6 +1387,24 @@ def main() -> None:
     check("Waiting the longest" in _ajs and "/api/sites?stale=1" in _ajs and "Sitting still (" in _ajs and "d.sitting.days" in _ajs, "Home carries the sites waiting the longest and the Digest page the sitting-still section")
     check('<th class="n">At stage</th>' in _ajs and "age: ['Longest at the stage first'" in _ajs and "days} d${s.stale ? ' · stale' : ''}" in _ajs.replace("s.days_in_stage", "days") and "s.stale ? 'stale' : ''" in _ajs and "stale` : ''" in _ajs,
           "the Sites list carries the days at the stage with a sort and the stale mark, the board's cards say the days, and the word 'stale' filters")
+    # a wrong type in a body is a 400 with a reason, never a 500: the write routes under the bodies a sweep of the live server once broke them with
+    _bb_routes = [("POST", A_ + "/requests"), ("PATCH", "/api/requests/999999"), ("POST", A_ + "/contacts"), ("PATCH", "/api/contacts/999999"), ("POST", A_ + "/offers"), ("POST", A_ + "/comms"),
+                  ("POST", A_ + "/tasks"), ("PATCH", "/api/tasks/999999"), ("POST", "/api/tasks/bulk"), ("POST", A_ + "/models"), ("POST", A_ + "/documents"), ("POST", A_ + "/market"),
+                  ("POST", "/api/projects"), ("PATCH", f"/api/projects/{pid}"), ("POST", f"/api/projects/{pid}/sites"), ("POST", f"/api/projects/{pid}/move"), ("POST", f"/api/projects/{pid}/import"),
+                  ("PATCH", "/api/sites/999999"), ("POST", "/api/sites/assign"), ("POST", "/api/searches"), ("PATCH", "/api/searches/999999"), ("POST", "/api/alerts/read"), ("POST", "/api/reports"),
+                  ("POST", "/api/export"), ("PATCH", "/api/workspace"), ("POST", "/api/search"), ("POST", "/api/search/scenarios"), ("POST", "/api/search/parse"), ("POST", "/api/v1/readiness")]
+    _bb_bodies = [{}, [], {"ids": "x"}, {"ids": [10 ** 12, -1, "a", None]}, {"name": 123, "title": 5, "price": "x", "acres": "many", "due_at": "soon", "stage": 5, "county": 7, "apn": {"a": 1}},
+                  {"sites": [{"county": None}, "x", 5], "profile": "no", "overrides": {"load_mw": "x", "acres": [1]}, "text": ["a"], "record": "x", "kinds": "all", "members": "me", "rows": "r", "variants": ["x"], "limit": "x"},
+                  {"name": None, "text": None, "ids": None, "assigned_to": "me", "done": "yes", "kind": 12, "status": [], "content_b64": 5, "email": ["a"], "default_load_mw": "x", "project_id": "p"},
+                  {"name": "x" * 20000, "text": "y" * 20000, "note": "z" * 20000, "title": "t" * 5000}]
+    _ws_name = c.get("/api/workspace").json()["workspace"]["name"]; _pj_name = c.get(f"/api/projects/{pid}").json()["name"]
+    _bb_bad = [(m_, p_, i_, r_.status_code) for m_, p_ in _bb_routes for i_, b_ in enumerate(_bb_bodies) for r_ in [c.request(m_, p_, json=b_)] if r_.status_code >= 500 or (r_.status_code >= 400 and "detail" not in r_.text)]
+    _bb_raw = [(m_, p_, r_.status_code) for m_, p_ in _bb_routes for r_ in [c.request(m_, p_, content=b"{not json", headers={"content-type": "application/json"}), c.request(m_, p_, content=b"a=1", headers={"content-type": "application/x-www-form-urlencoded"})] if r_.status_code >= 500]
+    _pj_after = c.get(f"/api/projects/{pid}").json()["name"]; _ws_after = c.get("/api/workspace").json()["workspace"]["name"]
+    c.patch(f"/api/projects/{pid}", json={"name": _pj_name}); c.patch("/api/workspace", json={"name": _ws_name})   # the long and the numeric names were valid renames; put the real ones back
+    check(not _bb_bad and not _bb_raw and _pj_after and _ws_after and len(_pj_after) <= 120 and len(_ws_after) <= 120
+          and c.get("/api/workspace").json()["workspace"]["name"] == _ws_name and c.get(f"/api/projects/{pid}").json()["name"] == _pj_name,
+          f"a wrong type, a null, a list for an object, a 20,000-character name, a body that is not JSON — every write route answers 4xx with a reason, never 5xx; a name is never lost or left past 120 characters ({_bb_bad[:4]}, {_bb_raw[:3]})")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

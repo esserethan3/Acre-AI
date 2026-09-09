@@ -2460,7 +2460,7 @@ def project_get(request: Request, pid: int):
               "when 'contacted' then 4 when 'viewed' then 5 when 'identified' then 6 else 7 end, readiness desc", (pid,))
     for s in sites:
         s["snapshot"] = db.loads(s.pop("snapshot_json", None))
-    _assignees(sites)
+    _assignees(sites); _stage_age(sites)
     p["sites"] = sites
     p["members"] = q("select u.id, u.name, u.email, u.role from project_members m join users u on u.id=m.user_id where m.project_id=?", (pid,))
     p["searches"] = q("select id, name, text, last_run, last_counts_json, monitor from saved_searches where project_id=? order by created desc", (pid,))
@@ -2607,6 +2607,16 @@ def _import_rows(text: str) -> list[tuple[int, str, str, str]]:
 
 
 MOVE_MAX = 200
+STALE_DAYS = 30                    # a live site that has not moved in this many days is flagged on the board and the list
+
+
+def _stage_age(rows: list) -> None:
+    """Days each site has sat at its stage (`days_in_stage`) and whether that is stale — a live stage past STALE_DAYS; a rejected or closed site never is."""
+    t = now()
+    for r in rows:
+        at = r.get("stage_at") or r.get("added") or t
+        r["days_in_stage"] = int(max(0.0, t - at) // 86400)
+        r["stale"] = bool(r.get("stage") not in ("rejected", "closed") and r["days_in_stage"] >= STALE_DAYS)
 
 
 @app.post("/api/projects/{pid}/move")
@@ -2702,9 +2712,10 @@ def _assignees(rows: list) -> None:
 
 
 @app.get("/api/sites")
-def sites(request: Request, stage: str | None = None, mine: int = 0):
+def sites(request: Request, stage: str | None = None, mine: int = 0, stale: int = 0):
     """Every site of the workspace's live pipelines (a consultant's: the projects they are on) — an archived project's sites are set
-    aside with it and come back when it is reopened; `stage=` keeps one stage, `mine=1` the sites assigned to the caller."""
+    aside with it and come back when it is reopened; `stage=` keeps one stage, `mine=1` the sites assigned to the caller, `stale=1`
+    the ones that have sat at a live stage for STALE_DAYS or more. Each carries `days_in_stage` and `stale`."""
     u = current(request)
     if u["role"] == "external":
         rows = q("select s.*, p.name as project from sites s join projects p on p.id=s.project_id join project_members m on m.project_id=p.id "
@@ -2717,7 +2728,9 @@ def sites(request: Request, stage: str | None = None, mine: int = 0):
         rows = [r for r in rows if r.get("assigned_to") == u["id"]]
     for s in rows:
         s["snapshot"] = db.loads(s.pop("snapshot_json", None))
-    _assignees(rows)
+    _assignees(rows); _stage_age(rows)
+    if stale:
+        rows = [r for r in rows if r["stale"]]
     return {"sites": rows, "stages": db.STAGES}
 
 
@@ -3387,7 +3400,7 @@ def data(request: Request):
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)",
                              "GET /api/projects?archived= (POST /api/projects/{id}/copy {name, sites, stage} makes one again under a new name — a template, with or without its pipeline)",
                              "GET /api/calendar (your calendar-feed link's state; POST issues or replaces it, DELETE ends it — the feed a calendar app reads is /cal/{link}.ics, or ?mine=1 for your own deadlines)",
-                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine= (every site of the pipeline; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine=&stale= (every site of the pipeline with its days at its stage, stale past 30; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

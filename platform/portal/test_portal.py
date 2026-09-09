@@ -1368,6 +1368,19 @@ def main() -> None:
         c.delete(f"/api/tasks/{_k}")
     check('id="tkDue"' in _ajs and "id=\"tkDueGo\"" in _ajs and "due_at: d || ''" in _ajs and '<th class="n">Sites</th><th class="n">Deadlines</th>' in _ajs and "overdue</span>" in _ajs,
           "the tasks bar offers a date to set or clear, and the Team page carries each person's sites and deadlines")
+    # days at a stage: every site says how long it has sat where it is, and a live site past thirty days is stale — on the list, the board and under stale=1
+    _sa = A.q1("select stage_at, stage from sites where id=?", (sid,)); _live = _sa["stage"] not in ("rejected", "closed")
+    A.x("update sites set stage_at=? where id=?", (time.time() - 45 * 86400, sid))
+    _st = next(s_ for s_ in c.get("/api/sites").json()["sites"] if s_["id"] == sid); _stl = c.get("/api/sites?stale=1").json()["sites"]
+    _pgs = next(s_ for s_ in c.get(f"/api/projects/{pid}").json()["sites"] if s_["id"] == sid)
+    check(_st["days_in_stage"] == 45 and _st["stale"] is _live and any(s_["id"] == sid for s_ in _stl) is _live and all(s_["stale"] for s_ in _stl) and _pgs["days_in_stage"] == 45 and _pgs["stale"] is _live and A.STALE_DAYS == 30,
+          f"a site 45 days at its stage says so on the list and the board and is stale when the stage is live ({_sa['stage']}); stale=1 keeps the stale ones alone")
+    A.x("update sites set stage='closed', stage_at=? where id=?", (time.time() - 400 * 86400, _arcs))
+    _stc = next(s_ for s_ in c.get("/api/sites").json()["sites"] if s_["id"] == _arcs)
+    check(_stc["days_in_stage"] == 400 and _stc["stale"] is False and not any(s_["id"] == _arcs for s_ in c.get("/api/sites?stale=1").json()["sites"]), "a closed site is never stale, however long it has been closed")
+    A.x("update sites set stage='identified', stage_at=? where id=?", (time.time(), _arcs)); A.x("update sites set stage_at=? where id=?", (_sa["stage_at"], sid))
+    check('<th class="n">At stage</th>' in _ajs and "age: ['Longest at the stage first'" in _ajs and "days} d${s.stale ? ' · stale' : ''}" in _ajs.replace("s.days_in_stage", "days") and "s.stale ? 'stale' : ''" in _ajs and "stale` : ''" in _ajs,
+          "the Sites list carries the days at the stage with a sort and the stale mark, the board's cards say the days, and the word 'stale' filters")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

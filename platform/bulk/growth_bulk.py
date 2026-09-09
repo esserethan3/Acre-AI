@@ -27,6 +27,13 @@ Written per parcel:
     parcel.growth_score           0-100: county growth (0-50) + tract job
                                   density (0-50); the same shape as
                                   census_growth_batch, now without geopandas
+    parcel.county_net_migration_per_1k
+                                  households the county gained on net per 1,000
+                                  residents in the IRS's latest filing pair — the
+                                  whole migration record (people, income, where
+                                  they came from) stays in data/migration and is
+                                  read by the county brief rather than copied onto
+                                  twelve million parcels
     parcel.county_permits_per_1k  housing units permitted in the county in the
                                   latest Building Permits Survey year per 1,000
                                   residents (build_permits); absent where the
@@ -144,6 +151,7 @@ def acs_income(fips: str, key: str) -> dict:
 
 
 PERMITS = os.path.join(ROOT, "data", "facilities", "permits.json")
+MIGRATION = os.path.join(ROOT, "data", "migration", "migration.json")
 
 
 def load_permits(path: str = PERMITS) -> dict:
@@ -153,6 +161,28 @@ def load_permits(path: str = PERMITS) -> dict:
             return json.load(fh).get("counties") or {}
     except (OSError, ValueError):
         return {}
+
+
+def load_migration(path: str = MIGRATION) -> dict:
+    """{county name: record} from build_migration, or {} when it is not built."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh).get("counties") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def net_migration_per_1k(entry: dict | None, pop: float | None) -> float | None:
+    """Households the county gained on net per 1,000 residents in the IRS's
+    latest filing pair. Households rather than people because a household is
+    what buys or rents a roof; None where the county is not covered, the
+    population is unknown, or one side of the flow was withheld."""
+    if not entry or not pop:
+        return None
+    net = entry.get("net_households")
+    if net is None:
+        return None
+    return round(net / pop * 1000.0, 2)
 
 
 def permits_per_1k(entry: dict | None, pop: float | None) -> float | None:
@@ -175,7 +205,8 @@ def growth_score(county_growth_pct, jobs_per_sqmi) -> int:
     return int(round(g + j))
 
 
-def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bool, permits: dict | None = None) -> dict:
+def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bool, permits: dict | None = None,
+        migration: dict | None = None) -> dict:
     county = os.path.basename(path)[:-5]
     # FIPS from the PEP file's own county names (cad_local files use the same
     # spellings: DeWitt, La Salle, McMullen, El Paso).
@@ -195,6 +226,7 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
             income = {}
     cty = pep.get(fips) or {}
     per_1k = permits_per_1k((permits or {}).get(fips), cty.get("pop2024"))
+    mig_1k = net_migration_per_1k((migration or {}).get(county), cty.get("pop2024"))
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     # Every parcel's tract in one bulk tree query (polytree), not a ring walk
     # per parcel over the county's tracts.
@@ -215,6 +247,13 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
             rec["parcel.county_permits_per_1k"] = per_1k
         else:
             rec.pop("parcel.county_permits_per_1k", None)
+        # the county's whole migration record stays in data/migration and is read
+        # by the county brief; only the per-capita figure a screen can filter on
+        # is worth a float on every parcel
+        if mig_1k is not None:
+            rec["parcel.county_net_migration_per_1k"] = mig_1k
+        else:
+            rec.pop("parcel.county_net_migration_per_1k", None)
         if hit is None:
             for k in ("parcel.tract_geoid", "parcel.tract_jobs", "parcel.tract_jobs_per_sqmi", "parcel.area_income"):
                 rec.pop(k, None)
@@ -238,11 +277,12 @@ def run(path: str, cad_dir: str, pep: dict, jobs: dict, key: str | None, dry: bo
         rec["parcel.growth_score"] = growth_score(cty.get("growth_pct"), jps)
     if not dry:
         cadio.stamp(path, data, st, drop=_OWN_FIELDS)
-    return {"parcels": n, "joined": joined, "tracts": len(tr), "county": cty, "income": bool(income), "permits_per_1k": per_1k}
+    return {"parcels": n, "joined": joined, "tracts": len(tr), "county": cty, "income": bool(income),
+            "permits_per_1k": per_1k, "net_migration_per_1k": mig_1k}
 
 
-_OWN_FIELDS = ('parcel.area_income', 'parcel.county_growth_5yr_pct', 'parcel.county_permits_per_1k', 'parcel.county_pop_2024', 'parcel.growth_score', 'parcel.tract_geoid', 'parcel.tract_jobs', 'parcel.tract_jobs_per_sqmi')
-_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.area_income', 'parcel.county_growth_5yr_pct', 'parcel.county_permits_per_1k', 'parcel.county_pop_2024', 'parcel.growth_score', 'parcel.tract_geoid', 'parcel.tract_jobs', 'parcel.tract_jobs_per_sqmi')
+_OWN_FIELDS = ('parcel.area_income', 'parcel.county_growth_5yr_pct', 'parcel.county_net_migration_per_1k', 'parcel.county_permits_per_1k', 'parcel.county_pop_2024', 'parcel.growth_score', 'parcel.tract_geoid', 'parcel.tract_jobs', 'parcel.tract_jobs_per_sqmi')
+_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.area_income', 'parcel.county_growth_5yr_pct', 'parcel.county_net_migration_per_1k', 'parcel.county_permits_per_1k', 'parcel.county_pop_2024', 'parcel.growth_score', 'parcel.tract_geoid', 'parcel.tract_jobs', 'parcel.tract_jobs_per_sqmi')
 
 
 def main() -> None:
@@ -257,6 +297,7 @@ def main() -> None:
     pep = _cached(a.cad_dir, ".pep_counties.json", pep_counties)
     jobs = _cached(a.cad_dir, ".lodes_tract_jobs.json", lodes_tract_jobs)
     permits = load_permits()
+    migration = load_migration()
     print(f"PEP: {len(pep)} counties; LODES: {len(jobs):,} tracts with jobs; ACS income: {'on' if key else 'off (no CENSUS_API_KEY)'}")
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
              sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
@@ -264,14 +305,14 @@ def main() -> None:
     for p in paths:
         t0 = time.time()
         try:
-            r = run(p, a.cad_dir, pep, jobs, key, a.dry_run, permits)
+            r = run(p, a.cad_dir, pep, jobs, key, a.dry_run, permits, migration)
         except SystemExit as e:
             print(f"{os.path.basename(p)[:-5]}: {e}"); continue
         except Exception as e:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}"); continue
         c = r["county"]
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  tract-joined {r['joined']:9,d} of {r['tracts']} tracts  "
-              f"county {c.get('pop2024', 0):,} ({c.get('growth_pct')}% 2020-24)  permits/1k {r['permits_per_1k']}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
+              f"county {c.get('pop2024', 0):,} ({c.get('growth_pct')}% 2020-24)  permits/1k {r['permits_per_1k']}  net migration/1k {r['net_migration_per_1k']}  ({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 
 if __name__ == "__main__":

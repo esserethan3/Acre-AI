@@ -1028,6 +1028,29 @@ def main() -> None:
     _mon = c.get("/api/data").json()["monitor"]; _hl = TestClient(A.app).get("/health").json()
     check(_mon["last"] and not _mon["stale"] and _mon["pass"]["search_searches"] == out["search_searches"] and _mon["age_hours"] < 1 and _hl["monitor_last"] == _mon["last"] and _hl["monitor_stale"] is False,
           "the Data page and /health carry the monitor's last pass, fresh, with what it did")
+    # a county answering the question open about it reaches everyone holding land there
+    _fp = A.county_rules_fingerprint("Bell")
+    check(_fp["standing"] == "own" and _fp["lot"] and _fp["nodes"] >= 1 and _fp["verified"] <= _fp["nodes"] and _fp["print"],
+          f"a county's rules fingerprint carries the standing, the minimums and the verified count ({_fp['standing']}, {_fp['nodes']} nodes)")
+    check(out["rules_counties"] >= 1 and out["rules_changed"] == 0 and out["rules_alerts"] == 0
+          and A.q1("select * from county_rules_seen where county='Bell'")["fingerprint"] == _fp["print"],
+          "the first pass records what it sees and raises nothing, because a county cannot have changed before it was seen")
+    check(M.county_rules_watch()["changed"] == 0, "a second pass over unchanged rules is quiet")
+    _before = len(c.get("/api/alerts?kind=rules&limit=50").json()["alerts"])
+    A.x("update county_rules_seen set fingerprint='{\"s\": \"floor\", \"l\": [], \"n\": 0, \"v\": 0}', standing='floor' where county='Bell'")
+    _rw = M.county_rules_watch()
+    _al = c.get("/api/alerts?kind=rules&limit=50").json()["alerts"]
+    check(_rw["changed"] == 1 and _rw["alerts"] >= 1 and len(_al) == _before + _rw["alerts"]
+          and "Bell County's rules read from the county's own order" in _al[0]["text"] and "acres" in _al[0]["text"]
+          and _al[0]["data"]["county"] == "Bell" and _al[0]["data"]["was"]["standing"] == "floor" and _al[0]["data"]["now"]["standing"] == "own"
+          and _al[0]["site_county"] == "Bell",
+          f"a county whose rules are read at last raises an alert on every live site there ({_al[0]['text'][:80] if _al else None})")
+    check(A.q1("select * from county_rules_seen where county='Bell'")["fingerprint"] == _fp["print"] and M.county_rules_watch()["changed"] == 0,
+          "the new reading is recorded, so the same change is not announced twice")
+    check("rules" in A.ALERT_KINDS and c.get("/api/alerts?kind=rules").status_code == 200 and c.get("/api/alerts?kind=nope").status_code == 400,
+          "the alert kind is one the Alerts page can filter on")
+    check("rules: \"a county's rules\"" in _ajs and all(k_ in _ajs for k_ in A.ALERT_KINDS),
+          "the Alerts page names every kind it can be sent, the county's rules among them")
     import outcomes as O
     rs = O.rows(A._dbcon)
     check(len(rs) == 1 and rs[0]["outcome"] == 1 and rs[0]["power"] is not None, "the outcome dataset carries the LOI site with its components")

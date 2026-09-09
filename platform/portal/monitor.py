@@ -61,6 +61,47 @@ def due_tasks(within_days: float = 2.0) -> dict:
     return {"alerts": n}
 
 
+def county_rules_watch() -> dict:
+    """A county answering the question that has been open about it — its own subdivision or septic
+    order read at last, or a figure in it changed — is news to everyone holding land there. Each
+    pass fingerprints the rules of every county a live pipeline touches and compares that with what
+    was last seen; a change becomes an alert on each of that workspace's sites in the county. The
+    first pass records and says nothing, because a county cannot have changed before it was seen."""
+    seen = {r["county"]: r for r in A.q("select * from county_rules_seen")}
+    rows = A.q("select distinct s.county, s.workspace_id from sites s left join projects p on p.id=s.project_id "
+               "where s.stage not in ('rejected', 'closed') and coalesce(p.archived, 0) = 0 and s.county is not null")
+    counties = sorted({r["county"] for r in rows})
+    n_new = n_changed = n_alerts = 0
+    for county in counties:
+        fp = A.county_rules_fingerprint(county)
+        was = seen.get(county)
+        if was is None:
+            A.x("insert or replace into county_rules_seen (county, fingerprint, standing, at) values (?,?,?,?)",
+                (county, fp["print"], fp["standing"], time.time()))
+            n_new += 1
+            continue
+        if was["fingerprint"] == fp["print"]:
+            continue
+        n_changed += 1
+        old_st, new_st = was["standing"], fp["standing"]
+        moved = (f"read from the county's own order" if new_st == "own" and old_st != "own"
+                 else "no longer read from the county's own order" if old_st == "own" and new_st != "own"
+                 else "changed")
+        mins = ", ".join(f"{w.replace('_', ' ')} {v} acres" for w, v, _ in fp["lot"] if v is not None) or "no lot minimum"
+        text = f"{county} County's rules {moved}: {mins} ({fp['verified']} of {fp['nodes']} cited nodes verified)"
+        for ws_id in sorted({r["workspace_id"] for r in rows if r["county"] == county}):
+            for site in A.q("select s.id from sites s left join projects p on p.id=s.project_id where s.workspace_id=? and s.county=? "
+                            "and s.stage not in ('rejected', 'closed') and coalesce(p.archived, 0) = 0", (ws_id, county)):
+                A.alert(ws_id, "rules", text,
+                        {"county": county, "was": {"standing": old_st}, "now": {"standing": new_st, "lot": fp["lot"],
+                         "nodes": fp["nodes"], "verified": fp["verified"]}}, site_id=site["id"])
+                n_alerts += 1
+        A.x("insert or replace into county_rules_seen (county, fingerprint, standing, at) values (?,?,?,?)",
+            (county, fp["print"], fp["standing"], time.time()))
+        print(f"  {county:<14} rules {moved}")
+    return {"counties": len(counties), "first_seen": n_new, "changed": n_changed, "alerts": n_alerts}
+
+
 DIGEST_EVERY = 23 * 3600   # a workspace's daily digest goes out once a day, whichever pass crosses the line
 
 
@@ -84,9 +125,9 @@ def daily_digest() -> dict:
 
 def once() -> dict:
     t0 = time.time()
-    a = run_searches(); b = rescore_sites(); c = due_tasks(); g = daily_digest()
+    a = run_searches(); b = rescore_sites(); c = due_tasks(); r = county_rules_watch(); g = daily_digest()
     drained = hooks.flush(60)                                       # every alert's webhook deliveries are attempted before the pass is written up
-    out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"],
+    out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"], "rules_counties": r["counties"], "rules_changed": r["changed"], "rules_alerts": r["alerts"],
            "digests": g["posted"], "webhooks_pending": 0 if drained else hooks.pending()}
     A.x("insert into activity (workspace_id, at, text) values (?,?,?)", (0, time.time(), "monitor: " + json.dumps(out)))
     return out

@@ -1288,7 +1288,7 @@ async function reports() {
 
 /* -------------------------------------------------------------- alerts --- */
 async function alerts(kind = 'all', flag = '') {
-  const KINDS = {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved', deadline: 'deadline', diligence: 'data room', assigned: 'assigned to you', mention: 'mentioned you', watched: 'a site you follow'};
+  const KINDS = {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved', deadline: 'deadline', diligence: 'data room', assigned: 'assigned to you', mention: 'mentioned you', watched: 'a site you follow', rules: "a county's rules"};
   if (!KINDS[kind]) kind = 'all';
   const unreadOnly = flag === 'unread'; const canMark = !!ME.user.id; const canEditT = ['admin', 'analyst'].includes(ME.user.role);
   const st = {q: '', offset: 0, rows: [], total: 0, kinds: {}, unread: 0};

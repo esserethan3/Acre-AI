@@ -138,7 +138,8 @@ knowledge network and its export, `GET /api/tasks?scope=&mine=` (and
 `POST /api/tasks/bulk {ids, done | assigned_to | due_at}` for up to 200 tasks at
 once, answering `changed` and `skipped`),
 `GET /api/digest?days=&project=` and `GET /api/digest.md` (the window's digest for
-the workspace or, with `project=`, one project), and
+the workspace or, with `project=`, one project — with `sitting`, the sites at a live
+stage for thirty days or more, the longest first), and
 `GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can
 see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
 `deadline`, `diligence`, `assigned`, `mention` — the last two are addressed to

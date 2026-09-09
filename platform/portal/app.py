@@ -2607,7 +2607,7 @@ def _import_rows(text: str) -> list[tuple[int, str, str, str]]:
 
 
 MOVE_MAX = 200
-STALE_DAYS = 30                    # a live site that has not moved in this many days is flagged on the board and the list
+STALE_DAYS = digest.STALE_DAYS     # a live site that has not moved in this many days is flagged on the board, the list and the digest
 
 
 def _stage_age(rows: list) -> None:

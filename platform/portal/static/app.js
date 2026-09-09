@@ -17,10 +17,14 @@ const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('acre.' 
 
 window.addEventListener('unhandledrejection', e => { if (e.reason && (e.reason.toasted || e.reason.message === 'sign in')) e.preventDefault(); });
 function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), ms); }
+let NAV = 0;                                                           // bumped on every route change; a read started under an older page never lands on the new one
+const STALE = new Promise(() => {});                                   // a promise that never settles: the view that awaited it stops where it is
 async function api(path, opts = {}) {
   const o = {method: opts.method || (opts.body ? 'POST' : 'GET'), headers: {}, credentials: 'same-origin'};
   if (opts.body !== undefined) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
+  const nav = NAV;
   const r = await fetch(path, o);
+  if (o.method === 'GET' && nav !== NAV && !opts.any) return STALE;   // the page moved on while this read was out: a slow site page must not paint over the Reports page
   if (r.status === 401 && !opts.quiet) { showLogin(); throw new Error('sign in'); }
   if (opts.raw) return r;
   const j = await r.json().catch(() => ({}));
@@ -68,6 +72,7 @@ const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, l
 window.addEventListener('hashchange', route);
 function route() {
   if (!ME) return;
+  NAV++;
   const parts = location.hash.replace(/^#\//, '').split('/'); const name = parts[0] || 'home';
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
@@ -92,8 +97,8 @@ function openDrawer(html) { const d = $('#drawer'); d.innerHTML = `<div class="r
 
 /* ---------------------------------------------------------------- home --- */
 async function home() {
-  const ex = (await api('/api/search/examples')).examples; const recent = store.get('recent', []);
   const ext = ME.user.role === 'external';
+  const ex = ext ? [] : (await api('/api/search/examples')).examples; const recent = store.get('recent', []);
   const [pl, al, tk, kn, dg] = await Promise.all([api('/api/projects'), api('/api/alerts?unread=1&limit=5'), ext ? Promise.resolve({tasks: []}) : api('/api/tasks?scope=week').catch(() => ({tasks: []})), ext ? Promise.resolve(null) : api('/api/knowledge').catch(() => null), api('/api/digest?days=7').catch(() => null)]);
   const ms = ext ? {sites: []} : await api('/api/sites?mine=1').catch(() => ({sites: []}));
   const counts = {}; pl.projects.forEach(p => Object.entries(p.counts || {}).forEach(([k, v]) => counts[k] = (counts[k] || 0) + v));
@@ -369,7 +374,7 @@ async function site(county, apn) {
       <select id="useSel" aria-label="Target use" class="sm" style="margin-left:8px">${Object.entries(USE_LABEL).map(([k, l]) => `<option value="${k}" ${k === t.use ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Generate Report</button><button id="btnSave">Save Site</button><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare Sites'}</button><button id="btnProject">Add to Project</button>
       <select id="gisFmt" aria-label="GIS export format"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export GIS</button><button id="btnShare">Share</button></div>
-    ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `<span class="pill stage">${esc(STAGE_LABEL[p.stage] || p.stage)}</span> in <a href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>${p.stage_reason ? ' — ' + esc(p.stage_reason) : ''} `).join('<br>')}</div>` : ''}
+    ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `<span class="pill stage">${esc(STAGE_LABEL[p.stage] || p.stage)}</span> in <a class="ul" href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>${p.archived ? ' <span class="mute">(archived)</span>' : ''}${p.stage_reason ? ' — ' + esc(p.stage_reason) : ''} `).join('<br>')}</div>` : ''}
   </div><div style="text-align:right;min-width:190px"><div class="score">${sc(s.readiness)}</div><div class="up">Acre score</div><div style="margin:8px 0">${pill(s.verdict)}</div>
     <div class="small mute">${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'not yet calibrated'}</div></div></div>
   <div class="tiles">${['power', 'water', 'development', 'transportation', 'commercial', 'land'].map(k => `<div class="tile" role="group" aria-label="${k} ${c[k].score == null ? 'not scored' : Math.round(c[k].score) + ' of 100'}, weight ${Math.round((s.weights[k] || 0) * 100)}%, ${Math.round((c[k].coverage || 0) * 100)}% of inputs measured"><span class="up" aria-hidden="true">${k}</span><b aria-hidden="true">${sc(c[k].score)}</b><div class="small mute" aria-hidden="true">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar" aria-hidden="true"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
@@ -540,7 +545,8 @@ const apath = s => `/api/site/${encodeURIComponent(s.county)}/${encodeURICompone
 const dateIn = ts => ts ? new Date(ts * 1000).toISOString().slice(0, 10) : '';
 async function loadAcquisition(s, t) {
   const card = $('#acqCard'); if (!card) return;
-  let a; try { a = await api(apath(s) + '/acquisition' + (t?.use ? `?use=${encodeURIComponent(t.use)}` : '')); } catch (e) { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">${esc(e.message)}${ME.user.role === 'external' ? ' — the negotiation is the client\'s; the pipeline stage above is what a consultant sees.' : ''}</p>`; return; }
+  if (ME.user.role === 'external') { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">The negotiation is the client's; the pipeline stage above is what a consultant sees.</p>`; return; }
+  let a; try { a = await api(apath(s) + '/acquisition' + (t?.use ? `?use=${encodeURIComponent(t.use)}` : ''), {quiet: true}); } catch (e) { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">${esc(e.message)}${ME.user.role === 'external' ? ' — the negotiation is the client\'s; the pipeline stage above is what a consultant sees.' : ''}</p>`; return; }
   if (!document.contains(card)) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role); const h = a.history; const sg = a.suggested; const byId = {}; a.offers.forEach(o => byId[o.id] = o);
   const cname = id => { const c = a.contacts.find(x => x.id === id); return c ? c.name : ''; };

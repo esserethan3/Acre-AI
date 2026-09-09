@@ -244,6 +244,20 @@ def main() -> None:
               "Team lists the audit log with its filters and the CSV download")
         ev("document.querySelector('#acQ').value = 'zzz-no-such-line'; document.querySelector('#acQ').dispatchEvent(new Event('input')); true")
         check(until("document.querySelector('#acList').textContent.includes('Nothing matches') && document.querySelector('#acSum').textContent.startsWith('0 ')", 20), "a word no line carries empties the log and the count says nought")
+        # a read that returns after the page has moved on never lands: bump the navigation token under a live read and watch it stay pending
+        check(ev("(async () => { const n0 = NAV; const p = api('/api/me'); NAV++; const r = await Promise.race([p.then(() => 'landed'), new Promise(res => setTimeout(() => res('held'), 1500))]); NAV = n0; return r; })()") == "held",
+              "a read that comes back after a route change is held, so a slow page never paints over the next one")
+        # the portal as an external consultant: Home renders with no refusal and the rail keeps to their pages
+        _cx = api.call("POST", "/api/team", {"email": "consult-smoke@example.com", "name": "Smoke Consultant", "role": "external"})
+        api.call("PATCH", f"/api/projects/{pid}", {"members": [_cx["id"]]})
+        _ca = Api(base); _ca.call("POST", "/api/login", {"email": "consult-smoke@example.com", "password": _cx["temporary_password"]}); _ca.call("POST", "/api/password", {"password": "consult-smoke-pw-1"})
+        ev("document.querySelector('#logout').click(); true")
+        check(until("document.querySelector('#login') && !document.querySelector('#login').hidden", 20), "sign out returns to the sign-in page")
+        ev("location.hash = '#/'; document.querySelector('#email').value = 'consult-smoke@example.com'; document.querySelector('#pw').value = 'consult-smoke-pw-1'; document.querySelector('#loginForm button[type=submit]').click(); true")
+        check(until("!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.length > 0 && document.querySelector('#whoami').textContent.includes('external')", 60)
+              and ev("!document.querySelector('#toast').textContent.includes('needs one of') && [...document.querySelectorAll('#rail a[data-nav]')].filter(a => !a.hidden).map(a => a.dataset.nav).join(',')") == "home,assemble,projects,searches,sites,reports,alerts,digest,settings",
+              "a consultant signs in to a page that renders with no refusal, and the rail keeps to their pages")
+        check(go(f"#/site/Bell/DEMO-1", "!!document.querySelector('#acqH')", 90) and ev("document.querySelector('#acqCard').textContent.includes('the client')") is True, "a consultant's site page says the negotiation is the client's without asking for it")
         errs = ev("__errs")
         check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")
     finally:

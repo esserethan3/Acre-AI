@@ -345,10 +345,13 @@ def main() -> None:
     _arcs = c.post(f"/api/projects/{_arc}/sites", json={"county": "Bell", "apn": "FLOOD-1"}).json()["ids"][0]
     _on_list = lambda: any(s_["id"] == _arcs for s_ in c.get("/api/sites").json()["sites"])
     _arc_before = _on_list(); c.patch(f"/api/projects/{_arc}", json={"archived": True}); _arc_while = _on_list()
+    _arc_pipe = next((p_ for p_ in c.get("/api/site/Bell/FLOOD-1").json()["pipeline"] if p_["project_id"] == _arc), {})
     check(not any(p_["id"] == _arc for p_ in c.get("/api/projects").json()["projects"]) and any(p_["id"] == _arc for p_ in c.get("/api/projects?archived=1").json()["projects"])
           and c.get(f"/api/projects/{_arc}").json()["archived"] == 1 and _arc_before and not _arc_while and c.patch(f"/api/projects/{_arc}", json={"archived": False}).status_code == 200
           and any(p_["id"] == _arc for p_ in c.get("/api/projects").json()["projects"]) and not c.get("/api/projects?archived=1").json()["projects"] and _on_list(),
           "an archived project is listed under archived=1, still opens, and reopens into the live list; its sites leave the Sites list with it and come back")
+    check(_arc_pipe.get("archived") == 1 and _arc_pipe.get("project") == "Set aside" and 'class="ul" href="#/project/${p.project_id}"' in _ajs and "(archived)" in _ajs,
+          "the site page's pipeline line says which project is archived, and marks the project link in its sentence")
     check(c.post(f"/api/projects/{_ip}/report", json={}).status_code == 200 and c.post("/api/projects/999/report", json={}).status_code == 404, "the imported project has a memo too; an unknown project is a 404")
     # the comparison memo: the tray's sites in the same form; the re-score on demand
     _cm = c.post("/api/reports/compare", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}, {"county": "Bell", "apn": "NOPE"}]}).json()
@@ -1184,6 +1187,9 @@ def main() -> None:
           "removing the link ends it and the state says so; a second removal finds nothing; the log has the issue, the replacement and the removal")
     for _k in (_k1, _k2, _k3, _k4):
         c.delete(f"/api/tasks/{_k}")
+    check("const nav = NAV;" in _ajs and "nav !== NAV && !opts.any) return STALE" in _ajs and "NAV++;" in _ajs and "ext ? [] : (await api('/api/search/examples'))" in _ajs
+          and "/acquisition' + (t?.use ? `?use=${encodeURIComponent(t.use)}` : ''), {quiet: true})" in _ajs and "if (ME.user.role === 'external') { card.innerHTML = `<h2 id=\"acqH\"" in _ajs,
+          "the script holds a navigation token so a read that returns after the page moved on never paints it; a consultant's Home skips the search examples; the acquisition card's refusal stays on the card")
     check('id="cal"' in _ajs and "id=\"calGo\"" in _ajs and "'/api/calendar'" in _ajs and "calOff" in _ajs and "mine_url" in _ajs, "the Settings page carries the calendar card with its issue, its two links and its removal")
     _seen0 = A.q1("select last_seen from sessions where rowid=?", (_ss["this"],))["last_seen"]
     A.x("update sessions set last_seen=? where rowid=?", (_seen0 - 3600, _ss["this"])); s1.get("/api/me")

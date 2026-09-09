@@ -1520,6 +1520,21 @@ def main() -> None:
     check(c.get(_sl["url"]).status_code == 404, "revoking the shortlist memo takes its share link away like any other")
     check('id="listMemo"' in _ajs and "/api/reports/search" in _ajs and "shortlist: 'Shortlist memo'" in _ajs and "x.kind || (x.apn" in _ajs,
           "the results page offers the shortlist memo and the Reports page names the kind from the column")
+    # what Acre knows about a county: every read's share of that county's parcels, read from the index itself
+    _cvl = c.get("/api/coverage").json()
+    _cv = c.get("/api/coverage?county=Bell").json()
+    _byl = {r_["label"]: r_ for r_ in _cv["reads"]}
+    check(any(x_["county"] == "Bell" for x_ in _cvl["counties"]) and len(_cvl["reads"]) == len(A.COVERAGE_GROUPS) and _cv["county"] == "Bell" and _cv["parcels"] == 2
+          and len(_cv["reads"]) >= 8 and all(0 <= (r_["share"] or 0) <= 1 and r_["stamped"] <= _cv["parcels"] and r_["source"] and r_["blank"] for r_ in _cv["reads"])
+          and "Flood zones" in _byl and _byl["Flood zones"]["stamped"] == 2 and "cannot tell the two apart" in _byl["Flood zones"]["blank"]
+          and "the pass has not run here" in _byl["Buildings"]["blank"],
+          f"a county's reads each carry the parcels stamped, the share and what a blank means ({[(r_['label'], r_['share']) for r_ in _cv['reads'][:3]]})")
+    _cv2 = c.get("/api/coverage?county=Bell").json()
+    check(_cv2 == _cv and c.get("/api/coverage?county=Nowhere").status_code == 404 and c.get("/api/coverage?county=" + "x" * 80).status_code == 400
+          and c.get("/api/coverage?county=Bell%3B%20drop").status_code == 400 and cv2.get("/api/coverage?county=Bell").status_code == 200
+          and cx2.get("/api/coverage").status_code == 403 and TestClient(A.app).get("/api/coverage").status_code == 401,
+          "the read is cached, an unknown county is a 404, a name that is not one is a 400, a viewer reads it and a consultant does not")
+    check('id="covCard"' in _ajs and "api/coverage?county=" in _ajs and "A blank means" in _ajs, "the Data page carries the county picker and the table")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

@@ -3468,6 +3468,99 @@ async def compare_report(request: Request):
             "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
+# What the platform actually knows about a county: one row per read, the share of the county's
+# parcels the pass stamped, and whether a blank means "the pass did not run" or "it ran and found
+# nothing in range". A pass that writes a `_checked_m` (or `_checked`) marker answers the first
+# question outright; the others are read from the value itself and say so.
+COVERAGE_GROUPS = [
+    ("Flood zones", "FEMA NFHL", ["parcel.sfha_fraction", "parcel.floodway_fraction"], "value"),
+    ("Terrain", "USGS 3DEP", ["parcel.dem_slope_pct", "parcel.elev_m"], "value"),
+    ("Transmission", "HIFLD lines", ["parcel.grid_hv_m", "parcel.grid_line_m"], "value"),
+    ("Buildings", "Overture footprints", ["parcel.bldg_checked_m"], "ran"),
+    ("Wetlands", "USFWS NWI", ["parcel.wetland_checked_m"], "ran"),
+    ("Roads", "TxDOT roadway inventory", ["parcel.road_checked_m"], "ran"),
+    ("Streams", "USGS NHD", ["parcel.stream_checked_m"], "ran"),
+    ("Fiber", "FCC Form 477 (June 2021)", ["parcel.fiber_checked_m"], "ran"),
+    ("Power plants", "EIA-860", ["parcel.plant_checked_m"], "ran"),
+    ("Environmental sites", "TCEQ registry", ["parcel.env_checked_m"], "ran"),
+    ("Traffic counts", "TxDOT stations", ["parcel.aadt_checked_m"], "ran"),
+    ("Drive time", "OpenStreetMap routing", ["parcel.drive_checked"], "ran"),
+    ("Tenure", "older StratMap rolls", ["ownership.tenure_checked"], "ran"),
+    ("Exemptions and open-space", "the district's own roll", ["parcel.taxroll_asof"], "ran"),
+    ("Land cover", "NLCD 2021", ["parcel.tree_pct", "parcel.developed_pct"], "value"),
+    ("Wildfire fuels", "LANDFIRE LF2024", ["parcel.fuel_model"], "value"),
+    ("Water and sewer CCN", "TWDB / PUC", ["parcel.water_ccn", "parcel.sewer_ccn"], "value"),
+    ("Schools", "TEA ratings", ["parcel.school_district"], "value"),
+]
+_coverage_cache: dict = {}
+
+
+def county_coverage(county: str) -> dict:
+    """One county's stamped coverage, read from its own Parquet file: the parcels, each read's
+    share, and the terrain resolution the county carries. Cached until the index is rebuilt."""
+    path = os.path.join(INDEX, f"{county}.parquet")
+    if not os.path.exists(path):
+        raise HTTPException(404, f"{county} is not in the index")
+    key = (county, os.path.getmtime(path))
+    hit = _coverage_cache.get(county)
+    if hit and hit["key"] == key:
+        return hit["out"]
+    con = index_con()
+    have = {r[0] for r in con.execute(f"describe select * from read_parquet('{path}')").fetchall()}
+    sel, groups = ["count(*) as n"], []
+    for i, (label, source, fields, kind) in enumerate(COVERAGE_GROUPS):
+        cols = [f for f in fields if f in have]
+        if not cols:
+            continue
+        any_ = " or ".join(f'"{c}" is not null' for c in cols)          # stamped = any of the group's fields carries a value
+        sel.append(f"sum(case when {any_} then 1 else 0 end) as g{i}")
+        groups.append((i, label, source, cols, kind))
+    res = (con.execute(f"select {', '.join(sel)} from read_parquet('{path}')").fetchone() or ())
+    cols_ = [d[0] for d in (con.description or [])]
+    row = dict(zip(cols_, res))
+    n = int(row.get("n") or 0)
+    out_rows = []
+    for i, label, source, cols, kind in groups:
+        stamped = min(int(row.get(f"g{i}") or 0), n)
+        out_rows.append({"label": label, "source": source, "fields": cols, "stamped": stamped, "share": round(stamped / n, 4) if n else None,
+                         "means": "the pass ran on this parcel" if kind == "ran" else "the read found something to write",
+                         "blank": "the pass has not run here" if kind == "ran" else "the pass did not run, or ran and found nothing in range — this read cannot tell the two apart"})
+    dem = con.execute(f'select cast("parcel.dem_res_m" as varchar) as r, count(*) as n from read_parquet(\'{path}\') where "parcel.dem_res_m" is not null group by 1 order by 2 desc').fetchall() if "parcel.dem_res_m" in have else []
+    meta = {}
+    try:
+        with open(os.path.join(INDEX, ".meta.json"), encoding="utf-8") as fh:
+            meta = (json.load(fh).get("counties") or {}).get(county) or {}
+    except (OSError, ValueError):
+        meta = {}
+    out = {"county": county, "parcels": n, "indexed": meta.get("indexed"), "reads": out_rows,
+           "terrain_res_m": [{"metres": r[0], "parcels": r[1]} for r in dem],
+           "note": "Every figure is the share of this county's parcels the read stamped, from the index itself. A read at 0% is one this county is missing, not one that found nothing."}
+    _coverage_cache[county] = {"key": key, "out": out}
+    if len(_coverage_cache) > 40:
+        _coverage_cache.pop(next(iter(_coverage_cache)))
+    return out
+
+
+@app.get("/api/coverage")
+def coverage(request: Request, county: str | None = None):
+    """What Acre knows, county by county: with `county=`, that county's reads and their shares;
+    without it, the counties the index holds with their parcel counts and index dates."""
+    u = current(request); require(u, "admin", "analyst", "viewer")
+    if not county:
+        try:
+            with open(os.path.join(INDEX, ".meta.json"), encoding="utf-8") as fh:
+                done = json.load(fh).get("counties") or {}
+        except (OSError, ValueError):
+            done = {}
+        rows = sorted(({"county": k, "parcels": v.get("rows", 0), "indexed": v.get("indexed")} for k, v in done.items()), key=lambda r: r["county"])
+        return {"counties": rows, "reads": [{"label": g[0], "source": g[1]} for g in COVERAGE_GROUPS]}
+    name = str(county).strip()          # not truncated: a name that is too long is not a county's, it is a mistake
+    if not re.fullmatch(r"[A-Za-z .'-]{2,40}", name):
+        raise HTTPException(400, "county is a Texas county's name")
+    with _index_lock:
+        return county_coverage(name)
+
+
 SHORTLIST_MEMO_SITES = 25          # Tier 1's own size: the shortlist is what the screen put at the top
 
 
@@ -3656,7 +3749,7 @@ def data(request: Request):
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)",
                              "GET /api/projects?archived= (POST /api/projects/{id}/copy {name, sites, stage} makes one again under a new name — a template, with or without its pipeline)",
                              "GET /api/calendar (your calendar-feed link's state; POST issues or replaces it, DELETE ends it — the feed a calendar app reads is /cal/{link}.ics, or ?mine=1 for your own deadlines)",
-                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/pipeline (the pipelines as one funnel: sites by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the top rejection reasons, thirty days of moves)", "GET /api/sites?stage=&mine=&stale=&watching= (every site of the pipeline with its days at its stage, stale past 30, and who follows it; POST /api/sites/assign {ids, assigned_to} hands several to one person at once; POST or DELETE /api/sites/{id}/watch follows a site or stops)","GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/pipeline (the pipelines as one funnel: sites by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the top rejection reasons, thirty days of moves)", "GET /api/sites?stage=&mine=&stale=&watching= (every site of the pipeline with its days at its stage, stale past 30, and who follows it; POST /api/sites/assign {ids, assigned_to} hands several to one person at once; POST or DELETE /api/sites/{id}/watch follows a site or stops)","GET /api/digest?days= and /api/digest.md", "GET /api/coverage (the counties the index holds) and ?county= (that county's reads, each with the share of its parcels the pass stamped)"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

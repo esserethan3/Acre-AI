@@ -172,7 +172,7 @@ all-day entry per open task with a date that the link's person can see (the
 task's title, county and account, kind, project, stage and holder, and the
 site page's address — never a contact or an owner), `?mine=1` for the ones
 assigned to them; the store keeps the link's hash, and a replaced, removed or
-unknown link is `404`. `POST /api/searches/{id}/run` runs a saved search again
+unknown link is `404`. `POST /api/reports/search {text, overrides?, area?}` writes the **shortlist memo** — the ask's Tier 1 (up to 25) on one page with the funnel that produced it, the ask as the parser read it, each site's score, verdict and reasons and the stage where the workspace already holds one — under the same share token, PDF and markdown; the figures are the screen's own, not each parcel opened, and the footer says so. An ask with nothing in Tier 1 is a 400. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row
 that was not there before. `POST /api/projects/{id}/copy {name?, sites?, stage?}` makes a project again

@@ -1493,6 +1493,31 @@ def main() -> None:
           "the Map page offers Search this view from the map's own bounds and the results page shows the area as a chip that clears")
     check('id="noteCard"' in _ajs and 'id="sNoteGo"' in _ajs and "kind === 'note'" in _ajs and "everyone following the site hears about it" in _ajs,
           "the Site Intelligence page takes a note on a parcel already in a pipeline and lists the last few")
+    # the shortlist memo: a search's Tier 1 on one page under a share token, the funnel that produced it said first
+    _slq = "200 to 600 acres with 345 kV within 3 miles"
+    _slf = c.post("/api/search", json={"text": _slq}).json()
+    _sl = c.post("/api/reports/search", json={"text": _slq}).json()
+    _slh = c.get(_sl["url"]).text; _slm = c.get(_sl["url"] + ".md").text
+    check(_sl["sites"] == min(len(_slf["tier1"]), 25) and _sl["analysed"] == _slf["analysed"] and _sl["qualified"] == _slf["qualified"]
+          and "SHORTLIST MEMO" in _slh and "The shortlist at a glance" in _slh and f"{_slf['qualified']:,} qualified" in _slh
+          and "The ask was read as:" in _slh and "the screen's own" in _slh and _slf["tier1"][0]["apn"] in _slh
+          and "# Acre shortlist memo" in _slm and "## The shortlist at a glance" in _slm and "the screen's own" in _slm,
+          f"the memo carries the funnel, the ask as read and every Tier 1 site, in the page and the markdown ({_sl['title'][:70]!r})")
+    _slr = next(r_ for r_ in c.get("/api/reports").json()["reports"] if r_["id"] == _sl["id"])
+    _slk = {r_["kind"] for r_ in c.get("/api/reports").json()["reports"]}
+    check(_slr["kind"] == "shortlist" and _slr["apn"] is None and _slr["project_id"] is None and "shortlist" in _slk and _slk <= {"site", "pipeline", "comparison", "shortlist"}
+          and all(r_["kind"] for r_ in c.get("/api/reports").json()["reports"]),
+          f"every report says which memo it is rather than being guessed from its columns ({sorted(_slk)})")
+    check(c.post("/api/reports/search", json={"text": ""}).status_code == 400 and c.post("/api/reports/search", json={"text": "500 acres in Loving County with 765 kV within 1 mile and no floodplain at all"}).status_code == 400
+          and cv2.post("/api/reports/search", json={"text": _slq}).status_code == 403 and cx2.post("/api/reports/search", json={"text": _slq}).status_code == 403
+          and c.post("/api/reports/search", json={"text": _slq, "area": {"bbox": [1, 2]}}).status_code == 400,
+          "an empty ask, an ask with nothing in Tier 1, a viewer, a consultant and a bad area are each refused")
+    _sla = c.post("/api/reports/search", json={"text": _slq, "area": {"bbox": [-97.6, 30.9, -97.3, 31.2]}}).json()
+    check(_sla["sites"] >= 1 and "inside the area on the map" in c.get(_sla["url"]).text, "a shortlist memo of a map area says the area in the ask it was read as")
+    c.delete(f"/api/reports/{_sl['id']}"); c.delete(f"/api/reports/{_sla['id']}")
+    check(c.get(_sl["url"]).status_code == 404, "revoking the shortlist memo takes its share link away like any other")
+    check('id="listMemo"' in _ajs and "/api/reports/search" in _ajs and "shortlist: 'Shortlist memo'" in _ajs and "x.kind || (x.apn" in _ajs,
+          "the results page offers the shortlist memo and the Reports page names the kind from the column")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

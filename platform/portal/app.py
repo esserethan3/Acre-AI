@@ -3306,7 +3306,7 @@ async def report_create(request: Request):
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)
     title = f"{out['county']} County {apn} — {out['verdict']} {out['readiness'] or '—'}/100"
-    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title) values (?,?,?,?,?,?,?,?,?)",
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind) values (?,?,?,?,?,?,?,?,?,'site')",
             (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title))
     if site_id:
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id, u["id"], now(), "report", f"memo generated ({token})"))
@@ -3412,7 +3412,7 @@ async def project_report(request: Request, pid: int):
     live = sum(1 for e in entries if e["site"]["stage"] in memo_mod.LIVE_STAGES)
     go = sum(1 for e in entries if e["site"]["stage"] in memo_mod.LIVE_STAGES and ((e["payload"] or {}).get("verdict") or e["site"].get("verdict")) == "LIKELY GO")
     title = f"{p['name']} — pipeline memo: {len(entries)} site{'s' if len(entries) != 1 else ''}, {live} live, {go} likely go"
-    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id) values (?,?,?,?,?,?,?,?,?,?)",
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'pipeline')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title, pid))
     x("update projects set updated=? where id=?", (now(), pid))
     db.log(_dbcon, u["workspace_id"], u["id"], f"pipeline memo: {title}")
@@ -3461,11 +3461,66 @@ async def compare_report(request: Request):
         fh.write(md)
     go = sum(1 for e in entries if e["payload"].get("verdict") == "LIKELY GO")
     title = f"Comparison memo: {len(entries)} sites, {go} likely go — " + named
-    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id) values (?,?,?,?,?,?,?,?,?,?)",
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'comparison')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
     db.log(_dbcon, u["workspace_id"], u["id"], f"comparison memo: {len(entries)} sites")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "likely_go": go, "stages": [e["site"]["stage"] for e in entries],
             "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
+
+
+SHORTLIST_MEMO_SITES = 25          # Tier 1's own size: the shortlist is what the screen put at the top
+
+
+@app.post("/api/reports/search")
+async def search_report(request: Request):
+    """The shortlist memo: a search's Tier 1 on one page for whoever asked for it —
+    the funnel that produced it, the ask as the parser read it, each site's score,
+    verdict and reasons, and the stage where the workspace already holds one. The
+    figures are the screen's own, not a parcel opened one at a time; the footer
+    says so, and every site links to its own page."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    text = _s(d.get("text"))
+    if not text:
+        raise HTTPException(400, "say what you are trying to find")
+    t0 = now()
+    ov = scenario_overrides(d.get("overrides")); ar = search_area(d.get("area"))
+    f = run_search(text, u["workspace"], limit=_limit(d.get("limit"), SEARCH_LIMIT), overrides=ov or None, area=ar)
+    mark_pipeline(u, f)
+    rows = (f.get("tier1") or [])[:SHORTLIST_MEMO_SITES]
+    if not rows:
+        raise HTTPException(400, "that ask put nothing in Tier 1 — there is no shortlist to send")
+    entries = []
+    for r_ in rows:
+        pay = {"readiness": r_.get("readiness"), "verdict": r_.get("verdict"), "overview": {"acres": r_.get("acres")},
+               "analysis": list(r_.get("highlights") or [])[:2], "reasons": list(r_.get("reasons") or [])[:3]}
+        site = {"county": r_["county"], "apn": r_["apn"], "acres": r_.get("acres"), "readiness": r_.get("readiness"), "verdict": r_.get("verdict"),
+                "stage": r_.get("stage") or "shortlist", "stage_reason": (f"in {r_['project']}" if r_.get("project") else None), "snapshot": {}}
+        entries.append({"site": site, "payload": pay})
+    p_ = f["profile"]
+    lead = [f"{f['analysed']:,} Texas parcels analysed; {f['matched']:,} met the hard requirements; {f['qualified']:,} qualified; the {len(entries)} below are Tier 1.",
+            "The ask was read as: " + "; ".join(p_.get("understood") or ["no screen read"]) + "."]
+    if p_.get("ignored"):
+        lead.append("Not read, because no stamped layer answers it: " + ", ".join(p_["ignored"]) + ".")
+    if f.get("in_pipeline"):
+        lead.append(f"{f['in_pipeline']} of the results are already in one of this workspace's pipelines, at the stage the table names.")
+    project = {"name": "Shortlist — " + text[:80], "criteria_text": text, "target": f.get("target"), "lead_lines": lead}
+    author = u.get("name") or u.get("email")
+    html = memo_mod.project_html(project, entries, u["workspace"], author=author, tasks=None, kind="shortlist")
+    md = memo_mod.project_markdown(project, entries, u["workspace"], tasks=None, kind="shortlist")
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
+        fh.write(md)
+    go = sum(1 for e in entries if (e["payload"].get("verdict") == "LIKELY GO"))
+    title = f"Shortlist memo: {len(entries)} sites, {go} likely go — {text[:110]}"
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'shortlist')",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"shortlist memo: {len(entries)} sites — {text[:80]}")
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "likely_go": go,
+            "analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
 @app.get("/r/{token}.pdf")

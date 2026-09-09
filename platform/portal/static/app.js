@@ -157,7 +157,7 @@ async function searchView(q, overrides) {
   const p = f.profile; const top = f.tier1[0];
   v.innerHTML = `
   <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds}s</span>
-    <span class="right"></span><button id="saveSearch">Save search</button><button id="addAll" class="pri">Add Tier 1 to a project</button>
+    <span class="right"></span><button id="saveSearch">Save search</button>${canEdit ? '<button id="listMemo">Shortlist memo</button>' : ''}<button id="addAll" class="pri">Add Tier 1 to a project</button>
     <select id="expFmt" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="exp">Export Tier 1</button><button id="expAll">Export all qualified</button><a href="#/map" class="chip">Show on map</a></div>
   <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
   <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}${p.area ? `<button class="chip" id="areaClear" title="Screen the whole state again">${esc(p.area.label)} ✕</button>` : ''}</div>
@@ -194,6 +194,11 @@ async function searchView(q, overrides) {
   if ($('#scClear')) $('#scClear').onclick = () => searchView(q, null);
   if ($('#areaClear')) $('#areaClear').onclick = () => { AREA = null; searchView(q, SCENARIO); };
   $('#saveSearch').onclick = () => saveSearchDialog(q, f);
+  // the shortlist on one page for whoever asked: a share link, a PDF and a markdown twin, like every other memo
+  if ($('#listMemo')) $('#listMemo').onclick = async () => { const b = $('#listMemo'); b.disabled = true; b.textContent = 'Writing…';
+    try { const body = {text: q}; if (SCENARIO) body.overrides = SCENARIO; if (areaBody) body.area = areaBody;
+      const r = await api('/api/reports/search', {body}); toast(`Shortlist memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); }
+    catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'Shortlist memo'; } };
   $('#addAll').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: f.tier1.map(x => ({county: x.county, apn: x.apn, tier: 1, how: 'search'}))}}); toast(`${r.added} added, ${r.skipped} already there`); }, f);
   $('#exp').onclick = () => download('/api/export', {format: $('#expFmt').value, rows: f.tier1}, 'acre-search');
   $('#expAll').onclick = () => download('/api/export', {format: $('#expFmt').value, text: q, all: true}, 'acre-search');
@@ -1134,11 +1139,11 @@ async function sites(stage, who) {
 /* ------------------------------------------------------------- reports --- */
 async function reports() {
   const r = await api('/api/reports'); const canRevoke = ['admin', 'analyst'].includes(ME.user.role);
-  const kindOf = x => x.apn ? 'site' : x.project_id ? 'pipeline' : 'comparison';
-  const KIND = {site: 'Site memo', pipeline: 'Pipeline memo', comparison: 'Comparison memo'};
-  const n = {site: 0, pipeline: 0, comparison: 0}; r.reports.forEach(x => n[kindOf(x)]++);
+  const kindOf = x => x.kind || (x.apn ? 'site' : x.project_id ? 'pipeline' : 'comparison');
+  const KIND = {site: 'Site memo', pipeline: 'Pipeline memo', comparison: 'Comparison memo', shortlist: 'Shortlist memo'};
+  const n = {site: 0, pipeline: 0, comparison: 0, shortlist: 0}; r.reports.forEach(x => { n[kindOf(x)] = (n[kindOf(x)] || 0) + 1; });
   $('#view').innerHTML = `<h1>Reports</h1><p class="mute small">Every memo keeps a share link anyone can open without a login${r.pdf ? ', a PDF' : ''} and a markdown twin. Revoking a link takes all three away.</p>
-  <div class="row small" style="margin:8px 0;gap:12px"><label>Kind <select id="rpKind" aria-label="Memo kind"><option value="">All (${r.reports.length})</option><option value="site">Site memos (${n.site})</option><option value="pipeline">Pipeline memos (${n.pipeline})</option><option value="comparison">Comparison memos (${n.comparison})</option></select></label><label>Title <input id="rpQ" placeholder="filter by title" aria-label="Filter by title" style="width:220px"></label><span class="mute" id="rpN" aria-live="polite"></span></div>
+  <div class="row small" style="margin:8px 0;gap:12px"><label>Kind <select id="rpKind" aria-label="Memo kind"><option value="">All (${r.reports.length})</option><option value="site">Site memos (${n.site})</option><option value="pipeline">Pipeline memos (${n.pipeline})</option><option value="comparison">Comparison memos (${n.comparison})</option><option value="shortlist">Shortlist memos (${n.shortlist})</option></select></label><label>Title <input id="rpQ" placeholder="filter by title" aria-label="Filter by title" style="width:220px"></label><span class="mute" id="rpN" aria-live="polite"></span></div>
   <div class="tbl"><table><caption class="sr">Reports</caption><thead><tr><th>Title</th><th>Kind</th><th>Author</th><th>Created</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rpBody"></tbody></table></div>`;
   const row = x => `<tr><td><a href="/r/${esc(x.token)}" target="_blank">${esc(x.title)}</a></td><td class="small">${KIND[kindOf(x)]}</td><td>${esc(x.author || '')}</td><td class="small">${when(x.created)}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a>${x.apn ? `<a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a>` : x.project_id ? `<a class="chip" href="#/project/${x.project_id}">Project</a>` : ''}<button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button>${canRevoke ? `<button class="sm rv" data-id="${x.id}" data-t="${esc(x.title || '')}">Revoke</button>` : ''}</td></tr>`;
   const draw = () => {

@@ -651,9 +651,15 @@ def markdown(site: dict, ws: dict) -> str:
 # ------------------------------------------------------------- project memo --
 
 STAGE_LABEL = {"identified": "identified", "viewed": "viewed", "contacted": "contacted", "interested": "owner interested", "loi": "LOI", "diligence": "diligence",
-               "rejected": "rejected", "closed": "closed", "compared": "compared"}
-LIVE_STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence", "compared")
-MEMO_KINDS = {"pipeline": ("PIPELINE MEMO", "in the pipeline", "The pipeline at a glance"), "comparison": ("COMPARISON MEMO", "compared", "The sites at a glance")}
+               "rejected": "rejected", "closed": "closed", "compared": "compared", "shortlist": "on the shortlist"}
+LIVE_STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence", "compared", "shortlist")
+MEMO_KINDS = {"pipeline": ("PIPELINE MEMO", "in the pipeline", "The pipeline at a glance"), "comparison": ("COMPARISON MEMO", "compared", "The sites at a glance"),
+              "shortlist": ("SHORTLIST MEMO", "on the shortlist", "The shortlist at a glance")}
+# what each memo's footer says its figures are
+MEMO_FOOT = {"shortlist": "Each site's figures are the screen's own — the funnel's score and verdict against the ask, read from the statewide index, not a parcel opened one at a time; "
+                          "open a site for its own memo, its budget and its measured ground. A parcel already in one of the workspace's pipelines carries the stage it stands at.",
+             "": "Each site's figures are its own memo's: facts from public records, estimates against the project's target, questions still open where an authority has not answered. "
+                 "Site basis figures are planning ranges, never bids; an offer figure is a letter on file, not a contract."}
 PROJECT_MEMO_DETAIL = 40
 
 
@@ -702,7 +708,7 @@ def _project_summary(project: dict, rows: list[dict], tasks: list[dict] | None, 
     leader = max(scored, key=lambda r: r["readiness"]) if scored else None
     budgets = [r["budget"] for r in live if r.get("budget")]
     tasks = tasks or []
-    lines = []
+    lines = list(project.get("lead_lines") or [])      # a memo whose header needs saying first: the shortlist's own funnel
     where = MEMO_KINDS.get(kind, MEMO_KINDS["pipeline"])[1]
     lines.append(f"{len(rows)} site{'s' if len(rows) != 1 else ''} {where}" + (f", {len(live)} live" if kind == "pipeline" else "")
                  + f": {vc['LIKELY GO']} likely go, {vc['INVESTIGATE']} to investigate, {vc['LIKELY NO-GO']} likely no-go" + (f"; {len(aside)} set aside" if aside else "") + ".")
@@ -797,8 +803,7 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
                      + "".join(f"<tr><td>{_esc(time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date')}{' — overdue' if t.get('overdue') else ''}</td>"
                                f"<td>{_esc(t.get('county') or '')} {_esc(t.get('apn') or '')}</td><td>{_esc(t.get('title') or '')}</td><td>{_esc(t.get('assignee') or '—')}</td></tr>" for t in tasks) + "</table>")
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
-                 + "<br>Each site's figures are its own memo's: facts from public records, estimates against the project's target, questions still open where an authority has not answered. "
-                 "Site basis figures are planning ranges, never bids; an offer figure is a letter on file, not a contract. Owner names, mailing addresses and legal descriptions are not printed.</div>")
+                 + "<br>" + MEMO_FOOT.get(kind, MEMO_FOOT[""]) + " Owner names, mailing addresses and legal descriptions are not printed.</div>")
     parts.append("</div></body></html>")
     return "".join(parts)
 
@@ -825,7 +830,7 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
         L += ["## Set aside", ""] + [f"- {r['county']} {r['apn']}: {STAGE_LABEL.get(r['stage'], r['stage'])}" + (f" — {r['stage_reason']}" if r.get("stage_reason") else "") for r in sm["aside"]]
     if tasks:
         L += ["", "## Deadlines", ""] + [f"- {time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date'}{' (overdue)' if t.get('overdue') else ''}: {t.get('county') or ''} {t.get('apn') or ''} — {t.get('title') or ''}" for t in tasks]
-    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Owner names and legal descriptions are not printed._"]
+    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. " + MEMO_FOOT.get(kind, MEMO_FOOT[""]) + " Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
 

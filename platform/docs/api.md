@@ -169,7 +169,7 @@ one person and answer to that person alone; `unread=1` for the caller's own unre
 on the text, the site's county or account or the search's name; `limit` up
 to 500 and `offset` for the next page — answering `alerts` with the site and
 the project each names, `total` under the filter, `unread` for the caller and
-`kinds` as counts), and `GET /api/coverage` (the counties the index holds, each with its parcels and the day it was indexed; with `county=`, that county's reads — the label, the source, the parcels the pass stamped, the share of the county, and what a blank means for that read, since a pass that writes a `checked` marker can say it ran while a value-only read cannot tell "did not run" from "ran and found nothing in range"), and
+`kinds` as counts), and `GET /api/coverage` (the counties the index holds, each with its parcels and the day it was indexed; with `county=`, that county's reads — the label, the source, the parcels the pass stamped, the share of the county, and what a blank means for that read, since a pass that writes a `checked` marker can say it ran while a value-only read cannot tell "did not run" from "ran and found nothing in range"; and `rules` — whether that county's lot minimums are read from its own order or sit at the 30 TAC 285.4 state floor, the minimums themselves with what each was read from and when, and how many of the county's cited rule nodes are verified), and
 `GET /api/sessions` (the caller's own live sessions —
 the device, the address, when opened and last used, this one marked — with
 `DELETE /api/sessions/{id}` and `POST /api/sessions/end_others`; a key has

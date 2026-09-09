@@ -122,6 +122,7 @@ _index_lock = threading.Lock()
 _gates_cache: dict = {}
 _market_cache: dict = {}
 _search_cache: dict = {}
+_counties_cache: dict = {}
 
 
 # ------------------------------------------------------------------ helpers --
@@ -933,6 +934,42 @@ async def search(request: Request):
     if not u.get("api"):
         db.log(_dbcon, u["workspace_id"], u["id"], f"searched: {text[:120]} → {f['qualified']:,} qualified, {len(f['tier1'])} Tier 1")
     return f
+
+
+@app.post("/api/search/counties")
+async def search_counties(request: Request):
+    """Where to look: the parcels that meet the ask's hard requirements, county by county, with
+    each county's median acreage and median distance to high-voltage transmission. One group-by
+    over the same screen the funnel counts — no readiness is scored, so it says where the
+    inventory is, not which parcel to buy."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
+    text = _s(d.get("text"))
+    if not text:
+        raise HTTPException(400, "say what you are trying to find")
+    ov = scenario_overrides(d.get("overrides")); ar = search_area(d.get("area"))
+    p = cr.parse(text)
+    if not p.get("use_stated"):
+        p["use"] = u["workspace"].get("default_use") or "data_center"
+    for k, v in (ov or {}).items():
+        p[k] = v
+    if ar:
+        p["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
+        p["circle"] = list(ar["circle"]) if ar.get("circle") else None
+    key = json.dumps({k: v for k, v in p.items() if k not in ("understood", "ignored", "text")}, sort_keys=True)
+    hit = _counties_cache.get(key)
+    t0 = now()
+    if hit and now() - hit["at"] < 900:
+        out = json.loads(json.dumps(hit["out"]))
+    else:
+        with _index_lock:
+            out = cr.by_county(p, index_con(), index_dir=INDEX)
+        _counties_cache[key] = {"at": now(), "out": json.loads(json.dumps(out))}
+        if len(_counties_cache) > 20:
+            _counties_cache.pop(next(iter(_counties_cache)))
+    out["text"] = text
+    out["asked_counties"] = p.get("counties") or []
+    out["seconds"] = round(now() - t0, 1)
+    return out
 
 
 @app.post("/api/search/scenarios")
@@ -3749,7 +3786,7 @@ def data(request: Request):
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)",
                              "GET /api/projects?archived= (POST /api/projects/{id}/copy {name, sites, stage} makes one again under a new name — a template, with or without its pipeline)",
                              "GET /api/calendar (your calendar-feed link's state; POST issues or replaces it, DELETE ends it — the feed a calendar app reads is /cal/{link}.ics, or ?mine=1 for your own deadlines)",
-                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/pipeline (the pipelines as one funnel: sites by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the top rejection reasons, thirty days of moves)", "GET /api/sites?stage=&mine=&stale=&watching= (every site of the pipeline with its days at its stage, stale past 30, and who follows it; POST /api/sites/assign {ids, assigned_to} hands several to one person at once; POST or DELETE /api/sites/{id}/watch follows a site or stops)","GET /api/digest?days= and /api/digest.md", "GET /api/coverage (the counties the index holds) and ?county= (that county's reads, each with the share of its parcels the pass stamped)"]}
+                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/pipeline (the pipelines as one funnel: sites by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the top rejection reasons, thirty days of moves)", "GET /api/sites?stage=&mine=&stale=&watching= (every site of the pipeline with its days at its stage, stale past 30, and who follows it; POST /api/sites/assign {ids, assigned_to} hands several to one person at once; POST or DELETE /api/sites/{id}/watch follows a site or stops)","GET /api/digest?days= and /api/digest.md", "POST /api/search/counties {text, overrides?, area?} (where the parcels that meet the ask's hard requirements are, county by county, with each county's median acreage and median miles to high-voltage transmission)", "GET /api/coverage (the counties the index holds) and ?county= (that county's reads, each with the share of its parcels the pass stamped)"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

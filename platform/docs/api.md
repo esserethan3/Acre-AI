@@ -62,6 +62,12 @@ Answer:
 | `target` | `{use, label, load_mw, water_afy, acres: [lo, hi]}` |
 | `read`, `note`, `where`, `truncated`, `seconds` | the chips, the caveats, the screen as SQL, whether the read was capped, the time |
 
+The same body under `POST /api/search/counties` answers **where to look**: `counties`
+(each with `matched`, `acres_median`, `acres_max` and `transmission_median_mi`),
+`counties_all`, `matched` and `rest` — one group-by over the same screen the
+funnel counts, with no readiness scored, so it says where the inventory is and
+not which parcel to buy.
+
 `POST /api/v1/search` with the same body under `/api/search/scenarios` and
 `variants: [{label?, overrides}]` (up to six) runs the base and the
 variants and answers with each variant's counts, its entrants and leavers

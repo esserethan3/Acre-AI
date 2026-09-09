@@ -839,7 +839,8 @@ def main() -> None:
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
     check(_dp["monitor"]["last"] is None and _dp["monitor"]["stale"] and "has not run" in _dp["monitor"]["note"], "before the monitor's first pass the Data page says it has not run")
     check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 10 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])
-          and _dp["api"]["session"] and all(e.startswith("GET /api/") and "/api/v1/" not in e for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
+          and _dp["api"]["session"] and all(e.split(" ", 1)[0] in ("GET", "POST") and e.split(" ", 1)[1].startswith("/api/") and "/api/v1/" not in e for e in _dp["api"]["session"])
+          and any(e.startswith("POST /api/search/counties") for e in _dp["api"]["session"]) and any("knowledge" in e for e in _dp["api"]["session"]) and any("/api/tasks" in e for e in _dp["api"]["session"])
           and _dv["api"] == _dp["api"] and TestClient(A.app).get("/api/data").status_code == 401 and "X-Acre-Signature" in _dp["api"]["webhooks"] and cv2.get("/api/webhooks").status_code == 403 and _dp["api"]["docs"] == "platform/docs/api.md" and os.path.exists(os.path.join(ROOT, _dp["api"]["docs"])),
           f"the Data page names the ten bearer-key routes, the rate and the webhooks apart from the session reads ({len(_dp['api']['session'])} session reads); a viewer reads the same list and is refused the endpoints; signed out nobody reads it")
     # the knowledge network (item 20)
@@ -1535,6 +1536,25 @@ def main() -> None:
           and cx2.get("/api/coverage").status_code == 403 and TestClient(A.app).get("/api/coverage").status_code == 401,
           "the read is cached, an unknown county is a 404, a name that is not one is a 400, a viewer reads it and a consultant does not")
     check('id="covCard"' in _ajs and "api/coverage?county=" in _ajs and "A blank means" in _ajs, "the Data page carries the county picker and the table")
+    # where to look: the ask's hard requirements counted county by county
+    _wcq = "200 to 600 acres with 345 kV within 3 miles"
+    _wf = c.post("/api/search", json={"text": _wcq}).json()
+    _wc = c.post("/api/search/counties", json={"text": _wcq}).json()
+    check(_wc["matched"] == _wf["matched"] and _wc["counties_all"] == len({r_["county"] for r_ in _wc["counties"]}) and _wc["counties"]
+          and sum(x_["matched"] for x_ in _wc["counties"]) + _wc["rest"] == _wc["matched"] and _wc["counties"][0]["county"] == "Bell"
+          and _wc["counties"][0]["acres_median"] is not None and _wc["asked_counties"] == [] and "not which parcel to buy" in _wc["note"],
+          f"the counties add up to the funnel's own matched count ({_wc['matched']} in {_wc['counties_all']}, {_wc['counties'][0]})")
+    _wc2 = c.post("/api/search/counties", json={"text": _wcq, "area": {"bbox": [-96.0, 29.0, -95.8, 29.2]}}).json()
+    _wcs = c.post("/api/search/counties", json={"text": _wcq, "overrides": {"acres_min": 100000}}).json()
+    _wcn = c.post("/api/search/counties", json={"text": "200 to 600 acres with 345 kV within 3 miles in Bell County"}).json()
+    check(_wc2["matched"] == 0 and not _wc2["counties"] and _wcs["matched"] == 0 and _wcn["asked_counties"] == ["Bell"]
+          and c.post("/api/search/counties", json={"text": ""}).status_code == 400
+          and c.post("/api/search/counties", json={"text": _wcq, "area": {"bbox": [1, 2]}}).status_code == 400
+          and c.post("/api/search/counties", json={"text": _wcq, "overrides": {"nope": 1}}).status_code == 400
+          and cv2.post("/api/search/counties", json={"text": _wcq}).status_code == 200 and cx2.post("/api/search/counties", json={"text": _wcq}).status_code == 403,
+          "an area, an override and a county in the sentence all reach it; an empty ask, a bad area and an unknown override are refused, a viewer reads it and a consultant does not")
+    check('id="whereCard"' in _ajs and "/api/search/counties" in _ajs and "Median miles to HV" in _ajs and "Only ${esc(c.county)}" in _ajs,
+          "the results page opens the county roll-up on demand and offers a chip per county")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

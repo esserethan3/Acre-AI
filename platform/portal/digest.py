@@ -18,6 +18,7 @@ from typing import Callable
 
 DAYS_MAX = 90
 LIST = 12                       # rows kept per section
+STALE_DAYS = 30                  # a live site that has not moved in this many days is sitting still (the board and the Sites list mark it stale)
 
 STAGE_LABEL = {"identified": "Identified", "viewed": "Viewed", "contacted": "Contacted", "interested": "Interested", "loi": "LOI", "diligence": "Diligence", "rejected": "Rejected", "closed": "Closed"}
 ALERT_LABEL = {"new_tier1": "entered Tier 1", "left_tier1": "left Tier 1", "site_changed": "score moved", "deadline": "deadline", "diligence": "document finding",
@@ -106,6 +107,14 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
              "list": sorted([{"title": t["title"], "county": t["county"], "apn": t["apn"], "day": _day(t["due_at"]), "state": "done" if t.get("done_at") else ("overdue" if t["due_at"] < now else "due")}
                              for t in tk if not t.get("done_at")], key=lambda t: t["day"])[:LIST]}
 
+    # sites sitting still: at a live stage for STALE_DAYS or more, the longest-waiting first
+    st = q(f"select s.id, s.county, s.apn, s.stage, s.stage_at, s.added, p.name as project, s.project_id from sites s left join projects p on p.id=s.project_id "
+           f"where s.workspace_id=? and coalesce(p.archived, 0)=0 and s.stage not in ('rejected', 'closed') and coalesce(s.stage_at, s.added, ?) <= ? {site_in} "
+           f"order by coalesce(s.stage_at, s.added, ?) asc", (ws_id, now, now - STALE_DAYS * 86400, *sargs, now))
+    sitting = {"n": len(st), "days": STALE_DAYS,
+               "list": [{"id": x["id"], "county": x["county"], "apn": x["apn"], "stage": x["stage"], "project": x.get("project"), "project_id": x.get("project_id"),
+                         "days": int(max(0.0, now - (x.get("stage_at") or x.get("added") or now)) // 86400)} for x in st[:LIST]]}
+
     # memos
     rp = q(f"select r.title, r.token, r.created, r.county, r.apn, r.project_id from reports r where r.workspace_id=? and r.created>=? " + (f"and (r.project_id in ({ph}) or r.site_id in (select id from sites where project_id in ({ph})))" if scoped else "") + " order by r.created desc",
            (ws_id, since, *ids, *ids) if scoped else (ws_id, since))
@@ -117,7 +126,7 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
 
     quiet = not (alerts["total"] or sites["added"] or moves["n"] or offers["n"] or documents["n"] or answers["answered"] or answers["verified"] or answers["requests_sent"] or answers["requests_answered"] or tasks["done"] or reports["n"])
     return {"days": days, "from": _day(since), "to": _day(now), "since": since, "at": now, "scoped": scoped, "quiet": quiet, "headline": headline(alerts, sites, moves, offers, documents, tasks),
-            "alerts": alerts, "sites": sites, "moves": moves, "offers": offers, "documents": documents, "answers": answers, "tasks": tasks, "reports": reports, "searches": searches}
+            "alerts": alerts, "sites": sites, "moves": moves, "offers": offers, "documents": documents, "answers": answers, "tasks": tasks, "sitting": sitting, "reports": reports, "searches": searches}
 
 
 def headline(alerts: dict, sites: dict, moves: dict, offers: dict, documents: dict, tasks: dict) -> str:
@@ -167,6 +176,10 @@ def markdown(d: dict, workspace: str = "") -> str:
     t = d["tasks"]
     L += ["## Deadlines", "", f"- {t['done']} done this window, {t['overdue']} overdue, {t['due_week']} due in the next seven days"]
     L += [f"- {x['day']} — {x['county']} {x['apn']}: {x['title']} ({x['state']})" for x in t["list"]] + [""]
+    st = d.get("sitting") or {}
+    if st.get("n"):
+        L += [f"## Sitting still ({st['n']} site{'s' if st['n'] != 1 else ''} at a live stage for {st['days']} days or more)", ""]
+        L += [f"- {x['county']} {x['apn']}: {x['days']} days at {x['stage']}" + (f" ({x['project']})" if x.get("project") else "") for x in st["list"]] + [""]
     if d["reports"]["n"]:
         L += [f"## Memos written ({d['reports']['n']})", ""] + [f"- {r['day']} — {r['title']}" for r in d["reports"]["list"]] + [""]
     if d["alerts"]["total"]:

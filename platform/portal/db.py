@@ -119,6 +119,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     if "totp_secret" not in {r[1] for r in con.execute("pragma table_info(users)")}:    # the second factor: its secret, whether it is on, the last counter accepted
         con.execute("alter table users add column totp_secret text"); con.execute("alter table users add column totp_enabled integer default 0")
         con.execute("alter table users add column totp_last integer"); con.commit()
+    if "cal_token" not in {r[1] for r in con.execute("pragma table_info(users)")}:      # the calendar feed's link: its hash and when it was issued; null is no feed
+        con.execute("alter table users add column cal_token text"); con.execute("alter table users add column cal_issued real"); con.commit()
     if "user_id" not in {r[1] for r in con.execute("pragma table_info(alerts)")}:      # an alert addressed to one person (an assignment, a mention); null is the workspace's
         con.execute("alter table alerts add column user_id integer"); con.commit()
     if "last_seen" not in {r[1] for r in con.execute("pragma table_info(sessions)")}:  # where a person is signed in: the device, the address, the last request
@@ -202,7 +204,7 @@ def user_for_token(con, token: str | None) -> dict | None:
     row = con.execute("select u.*, s.expires, s.last_seen, s.rowid as session_id from sessions s join users u on u.id = s.user_id where s.token=?", (session_key(token),)).fetchone()
     if not row or row["expires"] < time.time():
         return None
-    d = dict(row); d.pop("pw_hash", None); d.pop("salt", None); d.pop("totp_secret", None)   # the second factor's secret never leaves the store
+    d = dict(row); d.pop("pw_hash", None); d.pop("salt", None); d.pop("totp_secret", None); d.pop("cal_token", None)   # the second factor's secret and the feed link's hash never leave the store
     if (d.pop("last_seen", None) or 0) < time.time() - SEEN_EVERY:
         con.execute("update sessions set last_seen=? where rowid=?", (time.time(), d["session_id"])); con.commit()
     return d

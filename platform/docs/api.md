@@ -149,10 +149,19 @@ the project each names, `total` under the filter, `unread` for the caller and
 `kinds` as counts), and `GET /api/sessions` (the caller's own live sessions —
 the device, the address, when opened and last used, this one marked — with
 `DELETE /api/sessions/{id}` and `POST /api/sessions/end_others`; a key has
-none), and `GET /api/activity?from=&to=&user=&q=&limit=&offset=` (the
+none), `GET /api/calendar` (whether the caller holds a calendar-feed link and
+when it was issued — `POST` issues one, or a new one in place of the old, and
+answers `url` and `mine_url` once; `DELETE` ends it; a consultant and a key
+have none), and `GET /api/activity?from=&to=&user=&q=&limit=&offset=` (the
 workspace's audit log, newest first, with `total` and the people to filter
 by; `format=csv` for an admin; a key is refused) — each answering to the
-signed-in session. `POST /api/searches/{id}/run` runs a saved search again
+signed-in session. The feed itself is `GET /cal/{link}.ics` — read by Outlook, Google Calendar or
+Apple Calendar under the link alone, no session: an iCalendar document with an
+all-day entry per open task with a date that the link's person can see (the
+task's title, county and account, kind, project, stage and holder, and the
+site page's address — never a contact or an owner), `?mine=1` for the ones
+assigned to them; the store keeps the link's hash, and a replaced, removed or
+unknown link is `404`. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row
 that was not there before. `POST /api/sites/assign {ids, assigned_to}` hands

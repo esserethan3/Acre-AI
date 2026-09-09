@@ -60,6 +60,7 @@ import hooks                                                              # noqa
 import digest                                                             # noqa: E402
 import wsexport                                                           # noqa: E402
 import totp                                                               # noqa: E402
+import ical                                                               # noqa: E402
 import readiness as rd                                                    # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
@@ -668,7 +669,7 @@ async def login(request: Request):
         token = db.open_session(_dbcon, u["id"], agent=_agent(request), ip=_client(request))
     for k in keys:
         _login_fails.pop(k, None)
-    for k in ("pw_hash", "salt", "totp_secret"):
+    for k in ("pw_hash", "salt", "totp_secret", "cal_token"):
         u.pop(k, None)
     db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} signed in")
     resp = JSONResponse({"user": u, "workspace": q1("select * from workspaces where id=?", (u["workspace_id"],))})
@@ -3346,7 +3347,9 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)","GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine= (every site of the pipeline; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)",
+                             "GET /api/calendar (your calendar-feed link's state; POST issues or replaces it, DELETE ends it — the feed a calendar app reads is /cal/{link}.ics, or ?mine=1 for your own deadlines)",
+                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine= (every site of the pipeline; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
@@ -3557,6 +3560,76 @@ def key_revoke(request: Request, kid: int):
     u = current(request); require(u, "admin")
     x("update api_keys set revoked=1 where id=? and workspace_id=?", (kid, u["workspace_id"]))
     return {"ok": True}
+
+
+# ------------------------------------------------------------ calendar feed --
+# ical.py: the open deadlines as an iCalendar feed under a person's own link,
+# for Outlook, Google Calendar or Apple Calendar to subscribe to. The link is
+# the secret: the store keeps its hash, the link is shown once, a new one ends
+# the old, and removing the person removes the feed. A bearer key has none.
+
+CAL_ROLES = ("admin", "analyst", "viewer")
+CAL_MSG = "the calendar feed is a person's own: it is issued under a signed-in session, not a key"
+
+
+def _cal_person(u: dict) -> dict:
+    if u.get("api"):
+        raise HTTPException(403, CAL_MSG)
+    if u["role"] not in CAL_ROLES:
+        raise HTTPException(403, "a consultant reads the deadlines on the pages of the sites they are on; the feed is the workspace's own people's")
+    return u
+
+
+@app.get("/api/calendar")
+def calendar_state(request: Request):
+    """Whether the caller has a calendar-feed link and when it was issued — never the link itself, which is shown once."""
+    u = current(request)
+    if u.get("api"):
+        raise HTTPException(403, CAL_MSG)
+    row = q1("select cal_token, cal_issued from users where id=?", (u["id"],)) or {}
+    return {"available": u["role"] in CAL_ROLES, "active": bool(row.get("cal_token")), "issued": row.get("cal_issued"), "ttl": ical.TTL}
+
+
+@app.post("/api/calendar")
+async def calendar_issue(request: Request):
+    """Issue the caller's feed link, or a new one in place of the old: the deadlines of the workspace, or with `?mine=1` the caller's own."""
+    u = _cal_person(current(request))
+    had = bool((q1("select cal_token from users where id=?", (u["id"],)) or {}).get("cal_token"))
+    tok = secrets.token_urlsafe(24)
+    x("update users set cal_token=?, cal_issued=? where id=?", (db.session_key(tok), now(), u["id"]))
+    db.log(_dbcon, u["workspace_id"], u["id"], "calendar feed " + ("rotated" if had else "issued"))
+    return {"url": f"/cal/{tok}.ics", "mine_url": f"/cal/{tok}.ics?mine=1", "rotated": had,
+            "note": "shown once — add it to your calendar now; a new link ends this one"}
+
+
+@app.delete("/api/calendar")
+def calendar_remove(request: Request):
+    """End the caller's feed link: the calendar app is answered 404 from then on."""
+    u = _cal_person(current(request))
+    if not (q1("select cal_token from users where id=?", (u["id"],)) or {}).get("cal_token"):
+        raise HTTPException(404, "no feed link to remove")
+    x("update users set cal_token=null, cal_issued=null where id=?", (u["id"],))
+    db.log(_dbcon, u["workspace_id"], u["id"], "calendar feed removed")
+    return {"ok": True}
+
+
+@app.get("/cal/{token}.ics")
+def calendar_feed(request: Request, token: str, mine: int = 0):
+    """The feed itself, read by the calendar app under the link alone: every open task with a date that the link's person can see
+    (the workspace's; `mine=1` those assigned to them), an all-day entry each. An unknown, rotated or removed link is 404."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{16,80}", token or ""):
+        raise HTTPException(404, "no such feed")
+    p = q1("select u.id, u.name, u.role, u.workspace_id, w.name as ws_name, w.slug from users u join workspaces w on w.id=u.workspace_id where u.cal_token=?", (db.session_key(token),))
+    if not p or p["role"] not in CAL_ROLES:
+        raise HTTPException(404, "no such feed")
+    where = "t.workspace_id=? and t.done_at is null and t.due_at is not null" + (" and t.assigned_to=?" if mine else "")
+    args: tuple = (p["workspace_id"],) + ((p["id"],) if mine else ())
+    rows = q(f"select t.id, t.title, t.county, t.apn, t.due_at, t.done_at, t.kind, u.name as assignee, pr.name as project, s.stage from tasks t "
+             f"left join users u on u.id=t.assigned_to left join sites s on s.id=t.site_id left join projects pr on pr.id=s.project_id where {where} order by t.due_at limit 2000", args)
+    base = str(request.base_url).rstrip("/")
+    body_ = ical.feed(f"Acre — {p['ws_name']}" + (" — mine" if mine else ""), rows, base=base, slug=p.get("slug") or "acre")
+    return Response(body_, media_type="text/calendar; charset=utf-8",
+                    headers={"content-disposition": 'inline; filename="acre-deadlines.ics"', "cache-control": "private, no-store", "x-robots-tag": "noindex"})
 
 
 # ------------------------------------------------------------------- digest --

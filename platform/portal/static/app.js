@@ -176,6 +176,7 @@ async function searchView(q, overrides) {
       <label>Account <input id="whyApn" placeholder="R71307" style="width:190px" required></label>
       <button class="sm pri" type="submit">Ask</button></form>
     <datalist id="whyCounties"></datalist><div id="whyOut"></div></details>
+  <details class="card" id="edgeCard" style="margin:10px 0"><summary><b>The edge of the ask</b> <span class="small mute">— the parcels that meet everything but one requirement, and by how much they miss</span></summary><div id="edgeOut"><p class="mute small">Open to count them.</p></div></details>
   ${since ? `<p class="small" id="sinceLine"><b>${esc(since.name)}</b> run now${since.first ? ' — its first run, so nothing is new yet; the next run says what entered and left' : `. Since the last run (${when(since.last_run)}): <b>${since.entered.length}</b> entered Tier 1${since.entered.length ? ' — ' + siteLinks(since.entered) : ''}; <b>${since.left.length}</b> left${since.left.length ? ' — ' + siteLinks(since.left) : ''}. New rows are marked.`}</p>` : ''}
   <details id="scenarioBox" class="card" style="margin:10px 0"${SCENARIO ? ' open' : ''}><summary><b>Scenario</b> <span class="small mute">— change the ask and see what moves: the load, the water, the acres, the miles; the parcels do not change, the question does</span></summary>
     <form id="scForm" class="row" style="margin-top:8px" aria-label="Scenario">${[['load_mw', 'MW'], ['water_afy', 'AF/yr'], ['acres_min', 'Acres min'], ['acres_max', 'Acres max'], ['transmission_max_mi', 'Transmission mi'], ['transmission_min_kv', 'kV'], ['exit_max_mi', 'Exit mi'], ['interstate_max_mi', 'Interstate mi'], ['flood_max_pct', 'Flood %'], ['floodway_max_pct', 'Floodway %'], ['min_readiness', 'Readiness ≥']].map(([k, l]) => `<label class="small">${l} <input class="sc" data-k="${k}" type="number" step="any" value="${(SCENARIO && SCENARIO[k] != null) ? SCENARIO[k] : (p[k] ?? '')}" style="width:74px"></label>`).join('')}
@@ -246,6 +247,21 @@ async function searchView(q, overrides) {
         + `</tbody></table></div><p class="small mute">${esc(w.note)}</p>`; }
     catch (err) { out.innerHTML = `<p class="bad small">${esc(err.message || err)}</p>`; } };
   api('/api/coverage').then(cv => { const dl = $('#whyCounties'); if (dl) dl.innerHTML = cv.counties.map(c => `<option value="${esc(c.county)}">`).join(''); }).catch(() => {});
+  // the edge of the ask: asked once, when the card is opened — it reads every requirement of every
+  // parcel rather than screening on them, so it is not work to do before anyone has asked for it
+  if ($('#edgeCard')) $('#edgeCard').ontoggle = async e => { const card = e.target, out = $('#edgeOut');
+    if (!card.open || card.dataset.done) return; card.dataset.done = '1';
+    out.innerHTML = '<p class="mute small">Reading every requirement against every parcel…</p>';
+    try { const b = {text: q}; if (SCENARIO) b.overrides = SCENARIO; if (areaBody) b.area = areaBody;
+      const r = await api('/api/search/edge', {body: b});
+      if (!r.terms.length) { out.innerHTML = `<p class="small mute">${esc(r.note)}</p>`; return; }
+      out.innerHTML = `<p class="small"><b>${fmt(r.one_short)}</b> parcels meet every hard requirement but one, <b class="${r.near ? 'ok' : 'mute'}">${fmt(r.near)}</b> of them within ${r.within_pct}% of the figure the ask named <span class="mute">· ${r.seconds}s</span></p>
+        <div class="tbl"><table><caption class="sr">Each hard requirement with the parcels that fail only it</caption><thead><tr><th>The one requirement missed</th><th class="n">Parcels</th><th class="n">Within ${r.within_pct}%</th><th class="n">Median miss</th><th>The nearest</th></tr></thead><tbody>`
+        + r.terms.map(t => `<tr><td>${esc(t.requirement)}</td><td class="n">${fmt(t.n)}</td><td class="n">${t.near == null ? '<span class="mute" title="This requirement has no distance in it — a parcel fails it by no measurable amount">—</span>' : (t.near ? `<b class="ok">${fmt(t.near)}</b>` : '0')}</td>`
+            + `<td class="n">${t.short_by_median == null ? '<span class="mute">—</span>' : esc(fmt(t.short_by_median, 2) + ' ' + t.unit)}</td>`
+            + `<td class="small">${t.parcels.slice(0, 3).map(x => `<a class="ul" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>${x.short_by == null ? '' : ` <span class="mute">(${esc(fmt(x.short_by, 2))} ${esc(t.unit)} short)</span>`}`).join('<br>')}</td></tr>`).join('')
+        + `</tbody></table></div><p class="small mute">${esc(r.note)}</p>`; }
+    catch (err) { card.dataset.done = ''; out.innerHTML = `<p class="bad small">${esc(err.message || err)}</p>`; } };
   if ($('#areaClear')) $('#areaClear').onclick = () => { AREA = null; searchView(q, SCENARIO); };
   $('#saveSearch').onclick = () => saveSearchDialog(q, f);
   // the shortlist on one page for whoever asked: a share link, a PDF and a markdown twin, like every other memo

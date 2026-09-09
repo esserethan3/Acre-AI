@@ -1693,7 +1693,39 @@ def main() -> None:
     _wyo = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1", "overrides": {"acres_min": 100000}}).json()
     check(not _wyo["meets_all"] and any("100,000 acres" in t_["requirement"] for t_ in _wyo["failed"]),
           "a scenario's own numbers are the requirements it is asked against")
-    check(A.cr.where_sql(A.cr.parse(_wcq)) == " and ".join(sql for _, sql, _ in A.cr.terms(A.cr.parse(_wcq))),
+
+    # the edge of the ask: the parcels one requirement short, grouped by the one they miss. The test
+    # index holds 423 acres (DEMO-1) and 380 (FLOOD-1, also floodway-dominated), which is enough to
+    # separate a near miss from a far one and a measurable requirement from one with no distance in it
+    _eov = {"floodway_max_pct": 80, "flood_max_pct": 95}   # so the flooded parcel misses on acreage alone
+    _eg = c.post("/api/search/edge", json={"text": "at least 400 acres in Bell County", "overrides": _eov}).json()
+    _ebt = {t_["requirement"]: t_ for t_ in _eg["terms"]}
+    check(_eg["one_short"] == 1 and _eg["near"] == 1 and _eg["within_pct"] == 25 and len(_eg["terms"]) == 1
+          and _ebt["at least 400 acres"]["n"] == 1 and _ebt["at least 400 acres"]["near"] == 1
+          and _ebt["at least 400 acres"]["unit"] == "acres" and _ebt["at least 400 acres"]["asked"] == 400.0
+          and _ebt["at least 400 acres"]["short_by_median"] == 20.0
+          and [x["apn"] for x in _ebt["at least 400 acres"]["parcels"]] == ["FLOOD-1"]
+          and _ebt["at least 400 acres"]["parcels"][0]["short_by"] == 20.0 and _ebt["at least 400 acres"]["parcels"][0]["value"] == 380.0,
+          f"a parcel twenty acres short of the ask is named, with the twenty ({_eg['one_short']} one short, {_eg['near']} near)")
+    _eg2 = c.post("/api/search/edge", json={"text": "at least 1000 acres in Bell County", "overrides": _eov}).json()
+    check(_eg2["one_short"] == 2 and _eg2["near"] == 0 and _eg2["terms"][0]["short_by_median"] == 598.5
+          and "no more than 25% of the figure the ask named" in _eg2["note"],
+          f"six hundred acres short is one requirement short and not a near miss ({_eg2['near']} near of {_eg2['one_short']})")
+    _eg3 = c.post("/api/search/edge", json={"text": "at least 400 acres in Milam County", "overrides": _eov}).json()
+    _e3t = {t_["requirement"]: t_ for t_ in _eg3["terms"]}
+    check(_eg3["one_short"] == 1 and _eg3["near"] == 0 and _e3t["in Milam"]["n"] == 1
+          and _e3t["in Milam"]["near"] is None and _e3t["in Milam"]["asked"] is None and _e3t["in Milam"]["short_by_median"] is None
+          and [x["apn"] for x in _e3t["in Milam"]["parcels"]] == ["DEMO-1"],
+          "a requirement with no distance in it counts its parcels and says they fall short by no measurable amount")
+    _eg4 = c.post("/api/search/edge", json={"text": "at least 400 acres in Bell County", "within": 0.01, "overrides": _eov}).json()
+    check(_eg4["near"] == 0 and _eg4["within_pct"] == 1 and _eg4["one_short"] == 1,
+          "how near counts as near is the caller's to set")
+    check(c.post("/api/search/edge", json={"text": ""}).status_code == 400
+          and c.post("/api/search/edge", json={"text": "at least 400 acres", "overrides": {"nope": 1}}).status_code == 400
+          and cv2.post("/api/search/edge", json={"text": "at least 400 acres"}).status_code == 200
+          and cx2.post("/api/search/edge", json={"text": "at least 400 acres"}).status_code == 403,
+          "an empty ask and an unknown override are refused; a viewer reads the edge and an external consultant does not")
+    check(A.cr.where_sql(A.cr.parse(_wcq)) == " and ".join(t_.sql for t_ in A.cr.terms(A.cr.parse(_wcq))),
           "the screen's predicate is exactly the terms it explains, joined")
     check('id="whyCard"' in _ajs and "/api/search/explain" in _ajs and "The ask requires" in _ajs and "whyCounties" in _ajs
           and "<span class=\"go\">met</span>" not in _ajs and "'<span class=\"ok\">met</span>'" in _ajs,

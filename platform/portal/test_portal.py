@@ -809,6 +809,9 @@ def main() -> None:
         r = c.post("/api/export", json={"format": fmt, "project_id": pid})
         check(r.status_code == 200 and sig in r.content[:400], f"the pipeline exports as {fmt}")
     check(c.post("/api/export", json={"format": "shp", "project_id": pid}).status_code == 400, "an unknown export format is a 400")
+    _sx = c.post("/api/export", json={"format": "csv", "rows": [{"county": "Bell", "apn": "DEMO-1", "lon": -97.45, "lat": 31.05, "acres": 480.0, "readiness": 70.0, "verdict": "LIKELY GO", "stage": "loi", "stage_reason": "", "assigned_to": "Demo Admin", "project": "Broker list", "updated": "2026-09-09"}]})
+    check(_sx.status_code == 200 and "county,apn," in _sx.text.splitlines()[0] and _sx.text.splitlines()[0].endswith("assigned_to,project,updated") and "Demo Admin" in _sx.text and "Broker list" in _sx.text,
+          "the Sites list exports the rows it shows, with the person and the project as columns")
     _dp = c.get("/api/data").json(); _dv = cv2.get("/api/data").json()
     check(_dp["monitor"]["last"] is None and _dp["monitor"]["stale"] and "has not run" in _dp["monitor"]["note"], "before the monitor's first pass the Data page says it has not run")
     check(_dp["api"]["base"] == "/api/v1" and len(_dp["api"]["endpoints"]) == 10 and "429" in _dp["api"]["rate"] and all(e.split(" ", 1)[1].startswith("/api/v1/") for e in _dp["api"]["endpoints"])

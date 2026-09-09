@@ -78,7 +78,7 @@ Pricing tiers inside those products:
 | Paying customers | 0 (demo workspace) | 5 design partners → 10 | 20 |
 | ARR | — | $0.5–1.0M | $2.0M+ |
 | Recorded outcomes | 0 | 200 (the model fits) | 1,000+ |
-| Counties with verified rules | 118 of 145 encoded | 200 | 254 |
+| Counties with rules encoded | 254 of 254 (145 from a county or district instrument; 109 at the 30 TAC 285.4 state floor, county order unread) | 200 read from an instrument | 254 read |
 | Parcels under monitoring | — | every Tier 1 in every saved search | plus every live pipeline site |
 | Memos generated | — | 2,000 | 10,000 |
 | Founder-only steps | 0 documented gaps | 0 | 0 |

@@ -1,5 +1,7 @@
 # Ordinance call sheet
 
+> **2026-09-09: the 109 counties with no entry at all were encoded at the state floor** (30 TAC 285.4 — one acre on a well, half an acre on public water), each carrying an UNVERIFIED `platting.county_instrument_read` node so the unread county order is still counted. **Every item below is still open**: the floor is a floor, and the one question on each row is what replaces it with the county's own figure.
+
 Generated 2026-09-06 from the research ledger. **118 blocked items, 18,846 value leads**, sorted by leads. Each row names who can settle it and the one question to ask; the answer either encodes the county at the state floor (30 TAC 285.4: one acre on a well, half an acre on public water) or gives the county figure. Items named `County-District` are a district rule inside an already-scored county.
 
 Route: **Call** = phone the office named; **Records** = written request to the clerk or district; **Browser** = the document is online but walled off from this environment (WAF, captcha, proxy) — a person with a normal browser can download it.

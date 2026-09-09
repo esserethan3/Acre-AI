@@ -3578,6 +3578,49 @@ def county_coverage(county: str) -> dict:
     return out
 
 
+COUNTY_BANDS = ((10, 100), (100, 200), (200, 400), (400, 1000), (1000, None))
+
+
+def county_facts(county: str) -> dict:
+    """The county read as a county, not as a list of parcels: what land there is by size band,
+    what the roll says about it, and what the grid is doing there. One scan of the county's own
+    Parquet file; every figure is the index's own, and a figure the passes never stamped is null
+    rather than guessed."""
+    path = os.path.join(INDEX, f"{county}.parquet")
+    if not os.path.exists(path):
+        raise HTTPException(404, f"{county} is not in the index")
+    bands = ", ".join(
+        f'sum(case when "parcel.gross_acres" >= {lo}' + (f' and "parcel.gross_acres" < {hi}' if hi else "") + f' then 1 else 0 end) as b{i}'
+        for i, (lo, hi) in enumerate(COUNTY_BANDS))
+    row = index_con().execute(
+        f'select count(*) as n, {bands}, '
+        f'median(case when "parcel.gross_acres" >= 10 then "parcel.gross_acres" end) as acres_median, '
+        f'max("parcel.gross_acres") as acres_max, '
+        f'median(case when "parcel.gross_acres" >= 10 then "parcel.land_value" / nullif("parcel.gross_acres", 0) end) as lv_acre, '
+        f'sum(case when "parcel.grid_hv_m" < 4828 and "parcel.grid_hv_kv" >= 345 then 1 else 0 end) as hv345_3mi, '
+        f'sum(case when "parcel.grid_hv_m" < 4828 then 1 else 0 end) as hv_3mi, '
+        f'max("parcel.ercot_queue_mw") as queue_mw, max("parcel.ercot_queue_ia_mw") as queue_ia_mw, max("parcel.grid_upgrade") as grid_upgrade, '
+        f'sum(case when "parcel.special_appraisal" is not null and "parcel.special_appraisal" not in (\'\', \'NONE\') then 1 else 0 end) as ag, '
+        f'sum(case when "parcel.homestead" then 1 else 0 end) as homestead, '
+        f'sum(case when "ownership.tenure_min_years" >= 7 then 1 else 0 end) as held7, '
+        f'max("parcel.county_growth_5yr_pct") as growth_5yr_pct, max("parcel.county_pop_2024") as pop_2024, max("parcel.county_permits_per_1k") as permits_per_1k '
+        f"from read_parquet('{path}')").fetchone() or ()
+    cols = [d[0] for d in (index_con().description or [])]
+    r = dict(zip(cols, row))
+    n = int(r.get("n") or 0)
+    share = lambda k: (round(int(r.get(k) or 0) / n, 4) if n else None)
+    num = lambda k, d=1: (round(float(r[k]), d) if r.get(k) is not None else None)
+    return {"county": county, "parcels": n,
+            "bands": [{"from": lo, "to": hi, "parcels": int(r.get(f"b{i}") or 0)} for i, (lo, hi) in enumerate(COUNTY_BANDS)],
+            "acres_median_10plus": num("acres_median"), "acres_max": num("acres_max"),
+            "land_value_per_acre_median": (round(float(r["lv_acre"])) if r.get("lv_acre") is not None else None),
+            "hv345_within_3mi": int(r.get("hv345_3mi") or 0), "hv_within_3mi": int(r.get("hv_3mi") or 0),
+            "queue_mw": num("queue_mw", 0), "queue_signed_mw": num("queue_ia_mw", 0), "grid_upgrade": r.get("grid_upgrade"),
+            "special_appraisal_share": share("ag"), "homestead_share": share("homestead"), "held_7yr_share": share("held7"),
+            "growth_5yr_pct": num("growth_5yr_pct"), "pop_2024": (int(r["pop_2024"]) if r.get("pop_2024") is not None else None),
+            "permits_per_1k": num("permits_per_1k", 2)}
+
+
 @app.get("/api/coverage")
 def coverage(request: Request, county: str | None = None):
     """What Acre knows, county by county: with `county=`, that county's reads and their shares;
@@ -3651,6 +3694,55 @@ async def search_report(request: Request):
     db.log(_dbcon, u["workspace_id"], u["id"], f"shortlist memo: {len(entries)} sites — {text[:80]}")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "likely_go": go,
             "analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
+
+
+@app.post("/api/reports/county")
+async def county_report(request: Request):
+    """The county brief: one county read as a county — the land by size band, what an ask (if one
+    is given) finds there, the grid, the roll, the county's own encoded rules and which of Acre's
+    reads have run — under the same share token, PDF and markdown as every other memo."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    name = str(d.get("county") or "").strip()
+    if not re.fullmatch(r"[A-Za-z .'-]{2,40}", name):
+        raise HTTPException(400, "county is a Texas county's name")
+    t0 = now()
+    with _index_lock:
+        facts = county_facts(name)
+        cov = county_coverage(name)
+    text = _s(d.get("text"))
+    ask: dict | None = None
+    if text:
+        ov = scenario_overrides(d.get("overrides")); ar = search_area(d.get("area"))
+        p_ = cr.parse(text)
+        if not p_.get("use_stated"):
+            p_["use"] = u["workspace"].get("default_use") or "data_center"
+        for k, v in (ov or {}).items():
+            p_[k] = v
+        if ar:
+            p_["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
+            p_["circle"] = list(ar["circle"]) if ar.get("circle") else None
+        p_["counties"] = [name]
+        with _index_lock:
+            w = cr.by_county(p_, index_con(), index_dir=INDEX)
+        here = next((c_ for c_ in w["counties"] if c_["county"].lower() == name.lower()), None)
+        ask = dict(here or {"county": name, "matched": 0})
+    brief = {"facts": facts, "coverage": cov, "gates": _gates(name), "ask": ask, "text": text or None}
+    author = u.get("name") or u.get("email")
+    html = memo_mod.county_html(brief, u["workspace"], author=author)
+    md = memo_mod.county_markdown(brief, u["workspace"])
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
+        fh.write(md)
+    title = f"County brief: {name} — {facts['parcels']:,} parcels" + (f", {ask['matched']:,} meet the ask" if ask else "")
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'county')",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"county brief: {name}")
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "county": name, "parcels": facts["parcels"],
+            "matched": (ask or {}).get("matched"), "gates": len(brief["gates"]), "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
 @app.get("/r/{token}.pdf")

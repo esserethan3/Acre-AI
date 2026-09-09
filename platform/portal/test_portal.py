@@ -1555,6 +1555,41 @@ def main() -> None:
           "an area, an override and a county in the sentence all reach it; an empty ask, a bad area and an unknown override are refused, a viewer reads it and a consultant does not")
     check('id="whereCard"' in _ajs and "/api/search/counties" in _ajs and "Median miles to HV" in _ajs and "Only ${esc(c.county)}" in _ajs,
           "the results page opens the county roll-up on demand and offers a chip per county")
+    # the county brief: one county read as a county, under the same share token, PDF and markdown
+    _cb = c.post("/api/reports/county", json={"county": "Bell"}).json()
+    _cbh = c.get(_cb["url"]).text; _cbm = c.get(_cb["url"] + ".md").text
+    check(_cb["county"] == "Bell" and _cb["parcels"] == 2 and _cb["matched"] is None and "COUNTY BRIEF" in _cbh
+          and "1 · The land, by size" in _cbh and "2 · Power" in _cbh and "3 · The roll" in _cbh
+          and "4 · The county's own rules" in _cbh and "5 · What Acre knows here" in _cbh and "What the ask finds here" not in _cbh
+          and "# Acre county brief — Bell County" in _cbm and "## The land, by size" in _cbm and "## What Acre knows here" in _cbm
+          and "an assessment is not a price" in _cbh and "a read at 0% is one this county is missing" in _cbh,
+          f"a brief with no ask carries the land, the grid, the roll, the rules and the coverage, in the page and the markdown ({_cb['title'][:70]!r})")
+    _cbr = next(r_ for r_ in c.get("/api/reports").json()["reports"] if r_["id"] == _cb["id"])
+    check(_cbr["kind"] == "county" and _cbr["apn"] is None and _cbr["project_id"] is None and _cbr["county"] is None,
+          "the brief is its own kind of memo on the Reports page")
+    _cba = c.post("/api/reports/county", json={"county": "Bell", "text": _wcq}).json()
+    _cbah = c.get(_cba["url"]).text
+    check(_cba["matched"] == _wc["counties"][0]["matched"] and "2 · What the ask finds here" in _cbah and "6 · What Acre knows here" in _cbah
+          and _wcq in _cbah and "not a shortlist" in _cbah and "meet the ask" in _cba["title"]
+          and "## What the ask finds here" in c.get(_cba["url"] + ".md").text,
+          f"an ask on the brief counts what it finds in this county and says the search page ranks them ({_cba['matched']})")
+    _cbz = c.post("/api/reports/county", json={"county": "Bell", "overrides": {"acres_min": 100000}, "text": _wcq}).json()
+    check(_cbz["matched"] == 0 and "0</td>" in c.get(_cbz["url"]).text, "an ask nothing here meets is a brief that says nought, not a refusal")
+    check(all("DEMO-1" not in t and "SOMEONE" not in t for t in (_cbh, _cbm, _cbah)),
+          "no parcel, owner or address is named in a brief about a county")
+    check(c.post("/api/reports/county", json={"county": "Nowhere"}).status_code == 404
+          and c.post("/api/reports/county", json={"county": "x" * 80}).status_code == 400
+          and c.post("/api/reports/county", json={"county": "Bell; drop"}).status_code == 400
+          and c.post("/api/reports/county", json={"county": ""}).status_code == 400
+          and c.post("/api/reports/county", json={"county": "Bell", "area": {"bbox": [1, 2]}, "text": _wcq}).status_code == 400
+          and cv2.post("/api/reports/county", json={"county": "Bell"}).status_code == 403
+          and cx2.post("/api/reports/county", json={"county": "Bell"}).status_code == 403,
+          "an unknown county, a name that is not one, an empty one, a bad area, a viewer and a consultant are each refused")
+    for _r in (_cb, _cba, _cbz):
+        c.delete(f"/api/reports/{_r['id']}")
+    check(c.get(_cb["url"]).status_code == 404, "revoking the brief takes its share link away like any other")
+    check('id="covBrief"' in _ajs and "/api/reports/county" in _ajs and "county: 'County brief'" in _ajs,
+          "the Data page offers the brief beside the coverage table and the Reports page names the kind")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

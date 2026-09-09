@@ -442,7 +442,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
     if ws_id:
-        out["pipeline"] = q("select s.id, s.project_id, p.name as project, s.stage, s.stage_reason, s.stage_at from sites s left join projects p on p.id=s.project_id "
+        out["pipeline"] = q("select s.id, s.project_id, p.name as project, coalesce(p.archived, 0) as archived, s.stage, s.stage_reason, s.stage_at from sites s left join projects p on p.id=s.project_id "
                             "where s.workspace_id=? and lower(s.county)=lower(?) and s.apn=? order by s.updated desc", (ws_id, county, apn))
     return out
 

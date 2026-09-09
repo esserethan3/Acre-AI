@@ -6,7 +6,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 
 | section | cited nodes | verified | not verified | not verified and load-bearing |
 |---|---:|---:|---:|---:|
-| State rules | 12 | 8 | 4 | 4 |
+| State rules | 16 | 12 | 4 | 4 |
 | Travis County (48453) | 10 | 9 | 1 | 1 |
 | Hays County (48209) | 29 | 29 | 0 | 0 |
 | Blanco County (48031) | 7 | 6 | 1 | 1 |
@@ -52,7 +52,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Wharton County (48481) | 2 | 2 | 0 | 0 |
 | Bastrop County (48021) | 3 | 3 | 0 | 0 |
 | Erath County (48143) | 2 | 2 | 0 | 0 |
-| Brazos County (48041) | 15 | 14 | 1 | 1 |
+| Brazos County (48041) | 25 | 24 | 1 | 1 |
 | Gaines County (48165) | 2 | 2 | 0 | 0 |
 | Walker County (48471) | 2 | 2 | 0 | 0 |
 | Hill County (48217) | 2 | 2 | 0 | 0 |
@@ -236,7 +236,7 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Presidio County (48377) | 4 | 3 | 1 | 1 |
 | Reagan County (48383) | 4 | 3 | 1 | 1 |
 | Roberts County (48393) | 4 | 3 | 1 | 1 |
-| Robertson County (48395) | 17 | 15 | 2 | 2 |
+| Robertson County (48395) | 27 | 25 | 2 | 2 |
 | Rusk County (48401) | 4 | 3 | 1 | 1 |
 | Sabine County (48403) | 4 | 3 | 1 | 1 |
 | San Jacinto County (48407) | 4 | 3 | 1 | 1 |
@@ -262,11 +262,11 @@ Generated 2026-09-09 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 3 | 1 | 1 |
 | Zavala County (48507) | 4 | 3 | 1 | 1 |
 
-Totals: IN_FLUX 6, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 815.
+Totals: IN_FLUX 6, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 839.
 
 ## State rules
 
-12 cited nodes — UNVERIFIED 4, VERIFIED 8
+16 cited nodes — UNVERIFIED 4, VERIFIED 12
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -277,6 +277,10 @@ Totals: IN_FLUX 6, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 815.
 | `priority_groundwater_management_areas` |  | UNVERIFIED | MATERIAL | news | [https://www.boernestar.com/article/10949,comfort-neighbors-g…](https://www.boernestar.com/article/10949,comfort-neighbors-group-rally-set-for-saturday) | 2026-07-21 |
 | `failed_legislation_89R` |  | VERIFIED | MATERIAL | news | [https://www.boernestar.com/article/10949,comfort-neighbors-g…](https://www.boernestar.com/article/10949,comfort-neighbors-group-rally-set-for-saturday) | 2026-07-21 |
 | `reference_documents[0]` | Texas Association of Counties — 2026 County Subdivision Hand | VERIFIED | ADVISORY | secondary |  | 2026-07-21 |
+| `exempt_well_statute.domestic_livestock_exemption` |  | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.…](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117) | 2026-09-09 |
+| `exempt_well_statute.subdivision_carveout` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.…](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117) | 2026-09-09 |
+| `exempt_well_statute.fee_caps_general_law` |  | VERIFIED | MATERIAL | statute | 36.205(c) and 36.122(e)-(e-1). These are general-law ceilings and a special-law | 2026-09-09 |
+| `exempt_well_statute.transfer_permit_term_years` |  | VERIFIED | MATERIAL | statute | 36.122(i)-(j): a permit to transfer groundwater out of a district runs at least | 2026-09-09 |
 | `ossf_state_lot_size_floor` | 30 TAC 285.4(a)(1) — Facility Planning, Residential lot sizi | VERIFIED | BLOCKING | statute | [https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-C…](https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-285-4) | 2026-07-21 |
 | `county_platting_exemptions` | Tex. Loc. Gov't Code 232.0015; expanded by SB 1708 (89R) | VERIFIED | MATERIAL | statute | [https://law.justia.com/codes/texas/local-government-code/tit…](https://law.justia.com/codes/texas/local-government-code/title-7/subtitle-b/chapter-232/subchapter-a/section-232-0015/) | 2026-07-21 |
 | `county_platting_exemptions.exemptions_available[2]` |  | UNVERIFIED | MATERIAL | secondary | [https://www.texaspolicyresearch.com/bills/89th-legislature-s…](https://www.texaspolicyresearch.com/bills/89th-legislature-sb-1708/) | 2026-07-21 |
@@ -819,12 +823,22 @@ Totals: IN_FLUX 6, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 815.
 
 ## Brazos County (48041)
 
-15 cited nodes — IN_FLUX 1, VERIFIED 14
+25 cited nodes — IN_FLUX 1, VERIFIED 24
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `groundwater_districts[0]` | Brazos Valley Groundwater Conservation District | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
 | `groundwater_districts[0].desired_future_conditions` |  | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].enabling_act.territory` | ['Brazos', 'Robertson'] | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.taxing_authority` | False | VERIFIED | MATERIAL | statute | Sections 36.020 and 36.201-36.204 are withheld: the district cannot levy an ad v | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.eminent_domain` | False | VERIFIED | MATERIAL | statute | The district does not have the condemnation power of Water Code 36.105. | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.debt_ceiling_usd` | 500000 | VERIFIED | MATERIAL | statute | Total indebtedness at any time. A district that cannot tax and cannot borrow pas | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.railroad_commission_wells_exempt` | True | VERIFIED | BLOCKING | statute | A groundwater well drilled or operated under a Railroad Commission permit is und | 2026-09-09 |
+| `groundwater_districts[0].fees` | 8835.151 | VERIFIED | MATERIAL | statute | The special law's non-agricultural ceiling of $0.0425 per thousand gallons is ab | 2026-09-09 |
+| `groundwater_districts[0].board` | 8835.051-.055 | VERIFIED | MATERIAL | statute | Not elected. Two of the eight seats belong to Bryan and College Station, the two | 2026-09-09 |
+| `groundwater_districts[0].drought_contingency_plan` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-08-13 |
+| `groundwater_districts[0].water_conservation_plan` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-08-13 |
+| `groundwater_districts[0].well_assistance_program` |  | VERIFIED | MATERIAL | primary_agency | [https://brazosvalleygcd.halff.com/Map/Public](https://brazosvalleygcd.halff.com/Map/Public) | 2026-09-09 |
 | `groundwater_districts[0].district_rules.last_amended` | 2026-07-15 | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
 | `groundwater_districts[0].district_rules.production_to_gpm_factor` | 0.62 | VERIFIED | BLOCKING | primary_ordinance |  | 2026-07-15 |
 | `groundwater_districts[0].district_rules.spacing_from_own_perimeter_ft_per_gpm` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | Applies to new non-exempt wells outside the Brazos River Alluvium. This is the r | 2026-07-15 |
@@ -2708,12 +2722,22 @@ Totals: IN_FLUX 6, NOT_APPLICABLE 1, UNVERIFIED 123, VERIFIED 815.
 
 ## Robertson County (48395)
 
-17 cited nodes — IN_FLUX 1, UNVERIFIED 1, VERIFIED 15
+27 cited nodes — IN_FLUX 1, UNVERIFIED 1, VERIFIED 25
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `groundwater_districts[0]` | Brazos Valley Groundwater Conservation District | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
 | `groundwater_districts[0].desired_future_conditions` |  | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
+| `groundwater_districts[0].enabling_act.territory` | ['Brazos', 'Robertson'] | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.taxing_authority` | False | VERIFIED | MATERIAL | statute | Sections 36.020 and 36.201-36.204 are withheld: the district cannot levy an ad v | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.eminent_domain` | False | VERIFIED | MATERIAL | statute | The district does not have the condemnation power of Water Code 36.105. | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.debt_ceiling_usd` | 500000 | VERIFIED | MATERIAL | statute | Total indebtedness at any time. A district that cannot tax and cannot borrow pas | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.railroad_commission_wells_exempt` | True | VERIFIED | BLOCKING | statute | A groundwater well drilled or operated under a Railroad Commission permit is und | 2026-09-09 |
+| `groundwater_districts[0].fees` | 8835.151 | VERIFIED | MATERIAL | statute | The special law's non-agricultural ceiling of $0.0425 per thousand gallons is ab | 2026-09-09 |
+| `groundwater_districts[0].board` | 8835.051-.055 | VERIFIED | MATERIAL | statute | Not elected. Two of the eight seats belong to Bryan and College Station, the two | 2026-09-09 |
+| `groundwater_districts[0].drought_contingency_plan` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-08-13 |
+| `groundwater_districts[0].water_conservation_plan` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-08-13 |
+| `groundwater_districts[0].well_assistance_program` |  | VERIFIED | MATERIAL | primary_agency | [https://brazosvalleygcd.halff.com/Map/Public](https://brazosvalleygcd.halff.com/Map/Public) | 2026-09-09 |
 | `groundwater_districts[0].district_rules.last_amended` | 2026-07-15 | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
 | `groundwater_districts[0].district_rules.production_to_gpm_factor` | 0.62 | VERIFIED | BLOCKING | primary_ordinance |  | 2026-07-15 |
 | `groundwater_districts[0].district_rules.spacing_from_own_perimeter_ft_per_gpm` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | Applies to new non-exempt wells outside the Brazos River Alluvium. This is the r | 2026-07-15 |

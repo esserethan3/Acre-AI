@@ -200,11 +200,22 @@ async function searchView(q, overrides) {
       const pick = c => `#/search/${encodeURIComponent(q + ' in ' + c + ' County')}`;
       $('#whereOut').innerHTML = w.counties.length
         ? `<p class="small">${fmt(w.matched)} parcels meet the hard requirements, in <b>${w.counties_all}</b> counties${w.rest ? `; the ${w.counties.length} below hold ${fmt(w.matched - w.rest)} of them` : ''}. <span class="mute">${esc(w.note)}</span></p>
-           <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the hard requirements</caption><thead><tr><th>County</th><th class="n">Parcels</th><th class="n">Median acres</th><th class="n">Largest</th><th class="n">Median miles to HV</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
-          + w.counties.map(c => `<tr><td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${fmt(c.acres_median, 1)}</td><td class="n">${fmt(c.acres_max, 1)}</td><td class="n">${c.transmission_median_mi == null ? '—' : fmt(c.transmission_median_mi, 1)}</td>`
+           <div class="tbl"><table><caption class="sr">Counties holding the parcels that meet the hard requirements</caption><thead><tr>${canEdit ? '<th><span class="sr">Compare</span></th>' : ''}<th>County</th><th class="n">Parcels</th><th class="n">Median acres</th><th class="n">Largest</th><th class="n">Median miles to HV</th><th><span class="sr">Search</span></th></tr></thead><tbody>`
+          + w.counties.map(c => `<tr>${canEdit ? `<td><input type="checkbox" class="csel" value="${esc(c.county)}" aria-label="Compare ${esc(c.county)} County"></td>` : ''}<td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${fmt(c.acres_median, 1)}</td><td class="n">${fmt(c.acres_max, 1)}</td><td class="n">${c.transmission_median_mi == null ? '—' : fmt(c.transmission_median_mi, 1)}</td>`
               + `<td>${w.asked_counties.length ? '' : `<a class="chip" href="${pick(c.county)}">Only ${esc(c.county)}</a>`}</td></tr>`).join('')
           + '</tbody></table></div>'
-        : '<p class="mute small">No parcel meets the hard requirements anywhere in the state, so there is no county to name.</p>'; }
+          + (canEdit ? '<div class="row small" style="margin-top:8px"><button class="sm" id="cmpGo" disabled>Compare the ticked counties</button><span class="mute" id="cmpN">Tick two to four counties to put them side by side on one page.</span></div>' : '')
+        : '<p class="mute small">No parcel meets the hard requirements anywhere in the state, so there is no county to name.</p>';
+      // two to four counties, side by side, under the same share link as every other memo
+      const ticked = () => [...document.querySelectorAll('#whereOut .csel:checked')].map(i => i.value);
+      const cmpRefresh = () => { const t = ticked(); const b = $('#cmpGo'); if (!b) return;
+        b.disabled = t.length < 2 || t.length > 4; $('#cmpN').textContent = t.length < 2 ? 'Tick two to four counties to put them side by side on one page.'
+          : t.length > 4 ? 'Four at most: more than that is a table nobody reads.' : `${t.join(', ')} — one page, one row per fact.`; };
+      document.querySelectorAll('#whereOut .csel').forEach(i => { i.onchange = cmpRefresh; });
+      if ($('#cmpGo')) $('#cmpGo').onclick = async () => { const b = $('#cmpGo'); const t = ticked(); b.disabled = true; b.textContent = 'Writing…';
+        try { const r = await api('/api/reports/counties', {body: {counties: t, text: q}});
+          toast(`${t.length} counties compared in ${r.seconds}s`); window.open(r.url, '_blank'); }
+        catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { b.textContent = 'Compare the ticked counties'; cmpRefresh(); } }; }
     catch (e) { $('#whereOut').innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; } });
   if ($('#areaClear')) $('#areaClear').onclick = () => { AREA = null; searchView(q, SCENARIO); };
   $('#saveSearch').onclick = () => saveSearchDialog(q, f);
@@ -1212,10 +1223,10 @@ async function sites(stage, who) {
 async function reports() {
   const r = await api('/api/reports'); const canRevoke = ['admin', 'analyst'].includes(ME.user.role);
   const kindOf = x => x.kind || (x.apn ? 'site' : x.project_id ? 'pipeline' : 'comparison');
-  const KIND = {site: 'Site memo', pipeline: 'Pipeline memo', comparison: 'Comparison memo', shortlist: 'Shortlist memo', county: 'County brief'};
-  const n = {site: 0, pipeline: 0, comparison: 0, shortlist: 0, county: 0}; r.reports.forEach(x => { n[kindOf(x)] = (n[kindOf(x)] || 0) + 1; });
+  const KIND = {site: 'Site memo', pipeline: 'Pipeline memo', comparison: 'Comparison memo', shortlist: 'Shortlist memo', county: 'County brief', counties: 'Counties compared'};
+  const n = {site: 0, pipeline: 0, comparison: 0, shortlist: 0, county: 0, counties: 0}; r.reports.forEach(x => { n[kindOf(x)] = (n[kindOf(x)] || 0) + 1; });
   $('#view').innerHTML = `<h1>Reports</h1><p class="mute small">Every memo keeps a share link anyone can open without a login${r.pdf ? ', a PDF' : ''} and a markdown twin. Revoking a link takes all three away.</p>
-  <div class="row small" style="margin:8px 0;gap:12px"><label>Kind <select id="rpKind" aria-label="Memo kind"><option value="">All (${r.reports.length})</option><option value="site">Site memos (${n.site})</option><option value="pipeline">Pipeline memos (${n.pipeline})</option><option value="comparison">Comparison memos (${n.comparison})</option><option value="shortlist">Shortlist memos (${n.shortlist})</option><option value="county">County briefs (${n.county})</option></select></label><label>Title <input id="rpQ" placeholder="filter by title" aria-label="Filter by title" style="width:220px"></label><span class="mute" id="rpN" aria-live="polite"></span></div>
+  <div class="row small" style="margin:8px 0;gap:12px"><label>Kind <select id="rpKind" aria-label="Memo kind"><option value="">All (${r.reports.length})</option><option value="site">Site memos (${n.site})</option><option value="pipeline">Pipeline memos (${n.pipeline})</option><option value="comparison">Comparison memos (${n.comparison})</option><option value="shortlist">Shortlist memos (${n.shortlist})</option><option value="county">County briefs (${n.county})</option><option value="counties">Counties compared (${n.counties})</option></select></label><label>Title <input id="rpQ" placeholder="filter by title" aria-label="Filter by title" style="width:220px"></label><span class="mute" id="rpN" aria-live="polite"></span></div>
   <div class="tbl"><table><caption class="sr">Reports</caption><thead><tr><th>Title</th><th>Kind</th><th>Author</th><th>Created</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rpBody"></tbody></table></div>`;
   const row = x => `<tr><td><a href="/r/${esc(x.token)}" target="_blank">${esc(x.title)}</a></td><td class="small">${KIND[kindOf(x)]}</td><td>${esc(x.author || '')}</td><td class="small">${when(x.created)}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a>${x.apn ? `<a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a>` : x.project_id ? `<a class="chip" href="#/project/${x.project_id}">Project</a>` : ''}<button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button>${canRevoke ? `<button class="sm rv" data-id="${x.id}" data-t="${esc(x.title || '')}">Revoke</button>` : ''}</td></tr>`;
   const draw = () => {

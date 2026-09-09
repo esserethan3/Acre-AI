@@ -1570,6 +1570,9 @@ def main() -> None:
           and "# Acre county brief — Bell County" in _cbm and "## The land, by size" in _cbm and "## What Acre knows here" in _cbm
           and "an assessment is not a price" in _cbh and "a read at 0% is one this county is missing" in _cbh,
           f"a brief with no ask carries the land, the grid, the roll, the rules and the coverage, in the page and the markdown ({_cb['title'][:70]!r})")
+    check(A.memo_mod._gate_label({"path": "lot_size_rules[1].min_lot_acres"}) == "lot size rules 2 · min lot acres"
+          and A.memo_mod._gate_label({"label": "Water"}) == "Water" and A.memo_mod._gate_label({}) == "—",
+          "a rule names itself from the path it sits at, so no cell in the rules table is blank")
     _cbr = next(r_ for r_ in c.get("/api/reports").json()["reports"] if r_["id"] == _cb["id"])
     check(_cbr["kind"] == "county" and _cbr["apn"] is None and _cbr["project_id"] is None and _cbr["county"] is None,
           "the brief is its own kind of memo on the Reports page")
@@ -1596,6 +1599,44 @@ def main() -> None:
     check(c.get(_cb["url"]).status_code == 404, "revoking the brief takes its share link away like any other")
     check('id="covBrief"' in _ajs and "/api/reports/county" in _ajs and "county: 'County brief'" in _ajs,
           "the Data page offers the brief beside the coverage table and the Reports page names the kind")
+    # counties compared: the same rows, two to four columns
+    _cc = c.post("/api/reports/counties", json={"counties": ["Bell", "bell"]}).status_code
+    _cmp = c.post("/api/reports/counties", json={"counties": ["Bell", "Nowhere"]}).status_code
+    check(_cc == 400 and _cmp == 404 and c.post("/api/reports/counties", json={"counties": ["Bell"]}).status_code == 400
+          and c.post("/api/reports/counties", json={"counties": ["Bell", "Bell", "Bell", "Bell", "Bell"]}).status_code == 400
+          and c.post("/api/reports/counties", json={"counties": "Bell"}).status_code == 400
+          and c.post("/api/reports/counties", json={"counties": ["Bell", "x" * 80]}).status_code == 400
+          and cv2.post("/api/reports/counties", json={"counties": ["Bell", "Bell"]}).status_code == 403,
+          "one county, five, a repeat, a name that is not one, a county not in the index and a viewer are each refused")
+    _bell2 = os.path.join(os.environ["ACRE_INDEX"], "Coryell.parquet")          # the same two parcels under a second county's name
+    _t2 = pq.read_table(os.path.join(os.environ["ACRE_INDEX"], "Bell.parquet"))
+    for _f in ("county", "parcel.county"):
+        _i = _t2.schema.get_field_index(_f)
+        if _i >= 0:
+            _t2 = _t2.set_column(_i, _f, pyarrow.array(["Coryell"] * _t2.num_rows, pyarrow.string()))
+    pq.write_table(_t2, _bell2)
+    A._coverage_cache.clear()
+    _cmp = c.post("/api/reports/counties", json={"counties": ["Bell", "Coryell"], "text": _wcq}).json()
+    _cmph = c.get(_cmp["url"]).text; _cmpm = c.get(_cmp["url"] + ".md").text
+    _CMPWANT = ["COUNTIES COMPARED", "1 \u00b7 Side by side", "2 \u00b7 What Acre knows in each", "3 \u00b7 The counties' own rules", "Parcels meeting the ask", "no county is ranked here"]
+    _CMPMD = ["# Acre counties compared \u2014 Bell, Coryell", "## Side by side", "| Row | Bell | Coryell |"]
+    check(_cmp["counties"] == ["Bell", "Coryell"] and _cmp["matched"] == {"Bell": 1, "Coryell": 1}
+          and "COUNTIES COMPARED" in _cmph and "1 · Side by side" in _cmph and "2 · What Acre knows in each" in _cmph
+          and "3 · The counties' own rules" in _cmph and "Parcels meeting the ask" in _cmph and "no county is ranked here" in _cmph
+          and "# Acre counties compared — Bell, Coryell" in _cmpm and "## Side by side" in _cmpm and "| Row | Bell | Coryell |" in _cmpm,
+          f"two counties come back side by side with the ask counted in each, in the page and the markdown "
+          f"({_cmp.get('matched')}, missing {[k for k in _CMPWANT if k not in _cmph]}, md {[k for k in _CMPMD if k not in _cmpm]})")
+    _ccr = next(r_ for r_ in c.get("/api/reports").json()["reports"] if r_["id"] == _cmp["id"])
+    check(_ccr["kind"] == "counties" and _ccr["county"] is None and _ccr["apn"] is None, "the comparison is its own kind of memo")
+    _cmp0 = c.post("/api/reports/counties", json={"counties": ["Bell", "Coryell"]}).json()
+    _cmp0h = c.get(_cmp0["url"]).text
+    check("Population 2024" not in _cmph, "a row no county has a figure for is left out rather than printed as three dashes")
+    check(_cmp0["matched"] is None and "Parcels meeting the ask" not in _cmp0h and "Nothing here is scored or ranked" in _cmp0h
+          and all("DEMO-1" not in t and "SOMEONE" not in t for t in (_cmph, _cmpm, _cmp0h)),
+          "without an ask the ask rows are absent, nothing is ranked, and no parcel or owner is named")
+    c.delete(f"/api/reports/{_cmp['id']}"); c.delete(f"/api/reports/{_cmp0['id']}"); os.remove(_bell2); A._coverage_cache.clear()
+    check("counties: 'Counties compared'" in _ajs and "/api/reports/counties" in _ajs and 'id="cmpGo"' in _ajs and "csel" in _ajs,
+          "the results page ticks counties to compare and the Reports page names the kind")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

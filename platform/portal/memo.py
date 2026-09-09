@@ -19,7 +19,7 @@ list, the next actions, the markdown twin of the memo, and the exports
 """
 from __future__ import annotations
 import math
-import csv, io, json, time
+import csv, io, json, re, time
 import html as _html
 import aerial
 import changes
@@ -836,6 +836,19 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
 
 # ------------------------------------------------------------- county brief --
 
+def _gate_label(g: dict) -> str:
+    """A county rule names itself by the path it sits at in the rule file — `lot_size_rules[1].min_lot_acres`.
+    Read that back as words rather than printing an empty cell."""
+    p = str(g.get("label") or g.get("key") or g.get("path") or "").strip()
+    if not p:
+        return "—"
+    out = []
+    for seg in p.split("."):
+        m = re.fullmatch(r"([A-Za-z0-9_]+)(?:\[(\d+)\])?", seg)
+        out.append((m.group(1).replace("_", " ") + (f" {int(m.group(2)) + 1}" if m.group(2) else "")) if m else seg)
+    return " · ".join(out)
+
+
 def _pctf(v) -> str:
     return "—" if v is None else f"{100 * v:.0f}%"
 
@@ -893,9 +906,10 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
                  f"<td>{'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}</td></tr></table>")
     parts.append(f"<h2>{'5' if ask else '4'} · The county's own rules</h2>")
     if gates:
-        parts.append("<table><tr><th>Rule</th><th>Value</th><th>Status</th><th>Source</th></tr>"
-                     + "".join(f"<tr><td>{_esc(g.get('label') or g.get('key') or '')}</td><td>{_esc(str(g.get('value')) if g.get('value') is not None else '—')}</td>"
-                               f"<td>{_esc(g.get('status') or '—')}</td><td class=mute>{_esc(g.get('source') or '—')}</td></tr>" for g in gates[:24]) + "</table>")
+        parts.append("<table><tr><th>Rule</th><th>Value</th><th>Weight</th><th>Status</th><th>Source</th></tr>"
+                     + "".join(f"<tr><td>{_esc(_gate_label(g))}</td><td>{_esc(str(g.get('value')) if g.get('value') is not None else '—')}</td>"
+                               f"<td>{_esc((g.get('severity') or '—').lower())}</td><td>{_esc(g.get('status') or '—')}</td>"
+                               f"<td class=mute>{_esc(g.get('source') or '—')}{(' · read ' + _esc(g['as_of'])) if g.get('as_of') else ''}</td></tr>" for g in gates[:24]) + "</table>")
         if len(gates) > 24:
             parts.append(f"<p class=mute>{len(gates) - 24} more rules are in the gate table.</p>")
     else:
@@ -928,12 +942,119 @@ def county_markdown(c: dict, ws: dict) -> str:
           f"- homestead on {_pctf(f['homestead_share'])}", f"- held seven years or more: {_pctf(f['held_7yr_share'])}",
           f"- median assessed land value an acre: {'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}"]
     L += ["", "## The county's own rules", ""]
-    L += ([f"- {g.get('label') or g.get('key')}: {g.get('value')} ({g.get('status') or 'unverified'}) — {g.get('source') or 'no source on file'}" for g in gates[:24]]
+    L += ([f"- {_gate_label(g)}: {g.get('value')} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'}) — {g.get('source') or 'no source on file'}" for g in gates[:24]]
           or ["- No rule set is encoded for this county yet; the engine reads the statutory floors and says so."])
     L += ["", "## What Acre knows here", "", "| Read | Source | Parcels | Share |", "|---|---|---|---|"]
     L += [f"| {r['label']} | {r['source']} | {r['stamped']:,} | {_pctf(r['share'])} |" for r in (cov.get("reads") or [])]
     L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Every figure is the index's own: an assessment is not a price, a queue is not capacity, "
           "and a read at 0% is one this county is missing. Owner names and legal descriptions are not printed._"]
+    return "\n".join(L) + "\n"
+
+
+def _cmp_rows(cols: list, ask: bool) -> list:
+    """One row per fact, one column per county. Each row carries its own label, a way of reading the
+    value out of a county's facts, and how to print it; nothing is scored and no county is ranked —
+    the reader compares."""
+    band = lambda i: (lambda c: c["facts"]["bands"][i]["parcels"])
+    rows = [("Parcels indexed", lambda c: c["facts"]["parcels"], _num),
+            ("Tracts of 100 acres or more", lambda c: sum(b["parcels"] for b in c["facts"]["bands"] if b["from"] >= 100), _num),
+            ("Tracts of 400 acres or more", lambda c: sum(b["parcels"] for b in c["facts"]["bands"] if b["from"] >= 400), _num),
+            ("Median tract of 10 acres or more", lambda c: c["facts"]["acres_median_10plus"], lambda v: _num(v, 1)),
+            ("Largest tract, acres", lambda c: c["facts"]["acres_max"], lambda v: _num(v, 1))]
+    if ask:
+        rows += [("Parcels meeting the ask", lambda c: (c["ask"] or {}).get("matched"), _num),
+                 ("Their median acres", lambda c: (c["ask"] or {}).get("acres_median"), lambda v: _num(v, 1)),
+                 ("Their median miles to HV", lambda c: (c["ask"] or {}).get("transmission_median_mi"), lambda v: _num(v, 1))]
+    rows += [("Within 3 miles of 345 kV", lambda c: c["facts"]["hv345_within_3mi"], _num),
+             ("Within 3 miles of any HV line", lambda c: c["facts"]["hv_within_3mi"], _num),
+             ("Queue asking, MW", lambda c: c["facts"]["queue_mw"], _num),
+             ("Queue with a signed agreement, MW", lambda c: c["facts"]["queue_signed_mw"], _num),
+             ("Median assessed land value an acre", lambda c: c["facts"]["land_value_per_acre_median"], lambda v: "—" if v is None else "$" + format(int(v), ",")),
+             ("Special appraisal", lambda c: c["facts"]["special_appraisal_share"], _pctf),
+             ("Homestead", lambda c: c["facts"]["homestead_share"], _pctf),
+             ("Held 7 years or more", lambda c: c["facts"]["held_7yr_share"], _pctf),
+             ("Population 2024", lambda c: c["facts"]["pop_2024"], _num),
+             ("Population growth, 5 years", lambda c: c["facts"]["growth_5yr_pct"], lambda v: "—" if v is None else f"{v:,.1f}%"),
+             ("Homes permitted per 1,000 people", lambda c: c["facts"]["permits_per_1k"], lambda v: _num(v, 2)),
+             ("Rules encoded for the county", lambda c: len(c["gates"]), _num),
+             ("Reads at every parcel", lambda c: sum(1 for r in (c["coverage"].get("reads") or []) if (r.get("share") or 0) >= 0.99), _num),
+             ("Reads the county is missing", lambda c: sum(1 for r in (c["coverage"].get("reads") or []) if not (r.get("share") or 0)), _num)]
+    out = []
+    for label, read, fmt_ in rows:
+        vals = [read(c) for c in cols]
+        if all(v is None for v in vals):          # a row no county has a figure for says nothing; the coverage table says which read is missing
+            continue
+        out.append((label, [fmt_(v) for v in vals]))
+    return out
+
+
+def _cmp_lines(cols: list, text: str | None) -> list:
+    names = [c["county"] for c in cols]
+    big = {c["county"]: sum(b["parcels"] for b in c["facts"]["bands"] if b["from"] >= 100) for c in cols}
+    most = max(cols, key=lambda c: big[c["county"]])
+    L = [f"{', '.join(names[:-1])} and {names[-1]} side by side, on the index's own figures and nothing else. "
+         f"{most['county']} holds the most land in tracts of a hundred acres or more ({big[most['county']]:,} of them)."]
+    if text:
+        best = max(cols, key=lambda c: (c["ask"] or {}).get("matched") or 0)
+        total = sum((c["ask"] or {}).get("matched") or 0 for c in cols)
+        L.append(f"Against the ask, {total:,} parcels across the {len(cols)} meet the hard requirements"
+                 + (f", {(best['ask'] or {}).get('matched'):,} of them in {best['county']}." if total else " — none in any of them."))
+    hv = max(cols, key=lambda c: c["facts"]["hv345_within_3mi"])
+    L.append(f"{hv['county']} has the most parcels within three miles of a 345 kV line ({hv['facts']['hv345_within_3mi']:,}).")
+    gap = [c["county"] for c in cols if not c["gates"]]
+    L.append("Every county here has a rule set encoded." if not gap
+             else f"No rule set is encoded yet for {', '.join(gap)}: the engine reads the statutory floors there and says so on every parcel.")
+    L.append("Nothing here is scored or ranked: readiness is a parcel's answer, not a county's, and a county that looks better on these rows "
+             "can still hold no tract that suits the ask.")
+    return L
+
+
+def counties_html(c: dict, ws: dict, author: str | None = None) -> str:
+    """Two to four counties side by side, on the rows the county brief carries."""
+    cols = c["columns"]; text = c.get("text"); ask = bool(text)
+    names = [x["county"] for x in cols]
+    head = "".join(f"<th>{_esc(n)}</th>" for n in names)
+    body = "".join(f"<tr><td>{_esc(label)}</td>" + "".join(f"<td>{_esc(v)}</td>" for v in vals) + "</tr>" for label, vals in _cmp_rows(cols, ask))
+    parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre counties compared — {_esc(', '.join(names))}</title><style>{CSS}</style></head><body><div class=page>",
+             f"<div class=head><div><div class=brand>ACRE AI · COUNTIES COMPARED</div><h1>{_esc(' · '.join(names))}</h1>"
+             f"<div class=mute>{_esc(text or 'The counties as the index holds them')}</div></div>"
+             f"<div style='text-align:right'><div class=score>{len(cols)}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>COUNTIES</div></div></div>",
+             "<div class=rec><b>SUMMARY</b><br>" + "".join(f"<p>{_esc(x)}</p>" for x in _cmp_lines(cols, text)) + "</div>",
+             f"<h2>1 · Side by side</h2><table><tr><th>Row</th>{head}</tr>{body}</table>",
+             "<h2>2 · What Acre knows in each</h2><table><tr><th>Read</th>" + head + "</tr>"
+             + "".join("<tr><td>" + _esc(r["label"]) + "</td>" + "".join(f"<td>{_pctf((next((y for y in (x['coverage'].get('reads') or []) if y['label'] == r['label']), {}) or {}).get('share'))}</td>" for x in cols) + "</tr>"
+                       for r in (cols[0]["coverage"].get("reads") or [])) + "</table>",
+             "<h2>3 · The counties' own rules</h2>"]
+    for x in cols:
+        gs = x["gates"]
+        parts.append(f"<h3>{_esc(x['county'])}</h3>" + ("<table><tr><th>Rule</th><th>Value</th><th>Weight</th><th>Status</th></tr>"
+                     + "".join(f"<tr><td>{_esc(_gate_label(g))}</td><td>{_esc(str(g.get('value')) if g.get('value') is not None else '—')}</td>"
+                               f"<td>{_esc((g.get('severity') or '—').lower())}</td><td>{_esc(g.get('status') or '—')}</td></tr>" for g in gs[:16])
+                     + "</table>" if gs else "<p class=mute>No rule set encoded yet; the statutory floors apply.</p>"))
+    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+                 + "<br>Every figure is the statewide index's own, counted at the day it was built, and no county is ranked here: an assessment is not a price, "
+                 "a queue is not capacity, and a read at 0% is one that county is missing. Owner names, mailing addresses and legal descriptions are not printed.</div>")
+    parts.append("</div></body></html>")
+    return "".join(parts)
+
+
+def counties_markdown(c: dict, ws: dict) -> str:
+    cols = c["columns"]; text = c.get("text"); names = [x["county"] for x in cols]
+    L = [f"# Acre counties compared — {', '.join(names)}", "", text or "The counties as the index holds them", ""]
+    L += [f"- {x}" for x in _cmp_lines(cols, text)]
+    L += ["", "## Side by side", "", "| Row | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+    L += [f"| {label} | " + " | ".join(vals) + " |" for label, vals in _cmp_rows(cols, bool(text))]
+    L += ["", "## What Acre knows in each", "", "| Read | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+    L += ["| " + r["label"] + " | " + " | ".join(_pctf((next((y for y in (x["coverage"].get("reads") or []) if y["label"] == r["label"]), {}) or {}).get("share")) for x in cols) + " |"
+          for r in (cols[0]["coverage"].get("reads") or [])]
+    L += ["", "## The counties' own rules", ""]
+    for x in cols:
+        L.append(f"### {x['county']}")
+        L += ([f"- {_gate_label(g)}: {g.get('value')} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'})" for g in x["gates"][:16]]
+              or ["- No rule set encoded yet; the statutory floors apply."])
+        L.append("")
+    L += [f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. No county is ranked here: every figure is the index's own, an assessment is not a price, "
+          "a queue is not capacity, and a read at 0% is one that county is missing. Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
 

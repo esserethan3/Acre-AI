@@ -1491,6 +1491,8 @@ def main() -> None:
           "a bearer key screens inside an area too, and a bad one is refused")
     check('id="mapSearch"' in _ajs and "Search this view" in _ajs and "MAP.getBounds()" in _ajs and 'id="areaClear"' in _ajs and "AREA.for !== q" in _ajs,
           "the Map page offers Search this view from the map's own bounds and the results page shows the area as a chip that clears")
+    check('id="noteCard"' in _ajs and 'id="sNoteGo"' in _ajs and "kind === 'note'" in _ajs and "everyone following the site hears about it" in _ajs,
+          "the Site Intelligence page takes a note on a parcel already in a pipeline and lists the last few")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

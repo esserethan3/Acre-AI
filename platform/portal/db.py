@@ -89,6 +89,8 @@ create index if not exists idx_events_site on site_events (site_id);
 create index if not exists idx_alerts_ws on alerts (workspace_id, read);
 create table if not exists alert_reads (alert_id integer not null, user_id integer not null, at real, primary key (alert_id, user_id));
 create table if not exists site_watch (site_id integer not null, user_id integer not null, at real, primary key (site_id, user_id));   -- who follows a site: an alert of their own when it moves
+create table if not exists county_watch (workspace_id integer not null, county text not null, user_id integer not null, at real,
+    primary key (workspace_id, county, user_id));   -- a county followed before a site is held there
 create table if not exists county_rules_seen (county text primary key, fingerprint text not null, standing text, at real);   -- what the platform last knew of a county's own rules, so a change reaches the people holding land there
 create table if not exists webhooks (id integer primary key, workspace_id integer not null, url text not null, secret text not null, kinds_json text,
     active integer default 1, failures integer default 0, last_status text, last_at real, created_by integer, created real);

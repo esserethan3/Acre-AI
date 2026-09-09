@@ -70,7 +70,8 @@ def county_rules_watch() -> dict:
     seen = {r["county"]: r for r in A.q("select * from county_rules_seen")}
     rows = A.q("select distinct s.county, s.workspace_id from sites s left join projects p on p.id=s.project_id "
                "where s.stage not in ('rejected', 'closed') and coalesce(p.archived, 0) = 0 and s.county is not null")
-    counties = sorted({r["county"] for r in rows})
+    followed = A.q("select county, workspace_id, user_id from county_watch")     # a county followed before a site is held there
+    counties = sorted({r["county"] for r in rows} | {r["county"] for r in followed})
     n_new = n_changed = n_alerts = 0
     for county in counties:
         fp = A.county_rules_fingerprint(county)
@@ -89,13 +90,21 @@ def county_rules_watch() -> dict:
                  else "changed")
         mins = ", ".join(f"{w.replace('_', ' ')} {v} acres" for w, v, _ in fp["lot"] if v is not None) or "no lot minimum"
         text = f"{county} County's rules {moved}: {mins} ({fp['verified']} of {fp['nodes']} cited nodes verified)"
+        data = {"county": county, "was": {"standing": old_st},
+                "now": {"standing": new_st, "lot": fp["lot"], "nodes": fp["nodes"], "verified": fp["verified"]}}
+        told = set()
         for ws_id in sorted({r["workspace_id"] for r in rows if r["county"] == county}):
             for site in A.q("select s.id from sites s left join projects p on p.id=s.project_id where s.workspace_id=? and s.county=? "
                             "and s.stage not in ('rejected', 'closed') and coalesce(p.archived, 0) = 0", (ws_id, county)):
-                A.alert(ws_id, "rules", text,
-                        {"county": county, "was": {"standing": old_st}, "now": {"standing": new_st, "lot": fp["lot"],
-                         "nodes": fp["nodes"], "verified": fp["verified"]}}, site_id=site["id"])
+                A.alert(ws_id, "rules", text, data, site_id=site["id"])
                 n_alerts += 1
+            told.add(ws_id)
+        # a follower with no site in the county hears it as an alert of their own
+        for f in [r for r in followed if r["county"] == county]:
+            if f["workspace_id"] in told:
+                continue
+            A.alert(f["workspace_id"], "rules", text, dict(data, followed=True), user_id=f["user_id"])
+            n_alerts += 1
         A.x("insert or replace into county_rules_seen (county, fingerprint, standing, at) values (?,?,?,?)",
             (county, fp["print"], fp["standing"], time.time()))
         print(f"  {county:<14} rules {moved}")

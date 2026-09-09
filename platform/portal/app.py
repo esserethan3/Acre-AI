@@ -1577,6 +1577,48 @@ def _watch_site(u: dict, sid: int) -> dict:
     return s
 
 
+def _county_name(raw) -> str:
+    name = str(raw or "").strip()
+    if not re.fullmatch(r"[A-Za-z .'-]{2,40}", name):
+        raise HTTPException(400, "county is a Texas county's name")
+    return name
+
+
+@app.get("/api/counties/watching")
+def counties_watching(request: Request):
+    """The counties this person follows, each with what the platform knows of its rules. Following a
+    county is how a prospector hears about a place before they hold anything in it."""
+    u = current(request)
+    rows = q("select county, at from county_watch where workspace_id=? and user_id=? order by county", (u["workspace_id"], u["id"]))
+    for r_ in rows:
+        r_["rules"] = county_rules_flag(r_["county"])
+        r_["sites"] = (q1("select count(*) as n from sites where workspace_id=? and county=? and stage not in ('rejected','closed')",
+                          (u["workspace_id"], r_["county"])) or {}).get("n", 0)
+    return {"counties": rows, "note": "A county's own rules changing reaches every follower, whether or not they hold a site there."}
+
+
+@app.post("/api/counties/{county}/watch")
+def county_watch_on(request: Request, county: str):
+    """Follow a county: when its own subdivision or septic order is read at last, or a figure in it
+    moves, the change reaches this person as an alert of their own."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); name = _county_name(county)
+    if not _county_rules(name) and not os.path.exists(os.path.join(INDEX, f"{name}.parquet")):
+        raise HTTPException(404, f"{name} is not a county this platform holds")
+    had = q1("select 1 from county_watch where workspace_id=? and county=? and user_id=?", (u["workspace_id"], name, u["id"]))
+    if not had:
+        x("insert into county_watch (workspace_id, county, user_id, at) values (?,?,?,?)", (u["workspace_id"], name, u["id"], now()))
+    return {"county": name, "watching": True, "was": bool(had), "rules": county_rules_flag(name)}
+
+
+@app.delete("/api/counties/{county}/watch")
+def county_watch_off(request: Request, county: str):
+    """Stop following a county."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); name = _county_name(county)
+    had = q1("select 1 from county_watch where workspace_id=? and county=? and user_id=?", (u["workspace_id"], name, u["id"]))
+    x("delete from county_watch where workspace_id=? and county=? and user_id=?", (u["workspace_id"], name, u["id"]))
+    return {"county": name, "watching": False, "was": bool(had)}
+
+
 @app.post("/api/sites/{sid}/watch")
 def site_watch(request: Request, sid: int):
     """Follow a site: from now on its stage moves, notes, offers and verified answers reach the caller as alerts of their own."""

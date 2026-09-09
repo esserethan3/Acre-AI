@@ -323,6 +323,16 @@ def main() -> None:
         # the county brief: the same county on one shareable page
         ev("window.__brief = null; window.open = u => { window.__brief = u; return null; }; true")
         check(until("!!document.querySelector('#covBrief') && !document.querySelector('#covBrief').disabled", 20), "the brief is offered once a county is picked")
+        check(until("!!document.querySelector('#covFollow') && !document.querySelector('#covFollow').disabled", 20)
+              and ev("document.querySelector('#covFollow').textContent === 'Follow this county'") is True, "the county can be followed from the Data page")
+        ev("document.querySelector('#covFollow').click(); true")
+        check(until("document.querySelector('#toast').textContent.includes('Following Bell')", 20)
+              and ev("document.querySelector('#covFollow').textContent === 'Following'") is True
+              and any(x_["county"] == "Bell" for x_ in api.call("GET", "/api/counties/watching")["counties"]),
+              "following says so, marks the button and is on the list")
+        ev("document.querySelector('#covFollow').click(); true")
+        check(until("document.querySelector('#toast').textContent.includes('No longer following')", 20)
+              and not api.call("GET", "/api/counties/watching")["counties"], "unfollowing takes it off again")
         ev("document.querySelector('#covBrief').click(); true")
         check(until("document.querySelector('#toast').textContent.includes('County brief ready')", 60) and ev("(window.__brief || '').startsWith('/r/')") is True,
               "the brief is written and opened under its own share link")

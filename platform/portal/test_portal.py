@@ -1393,13 +1393,15 @@ def main() -> None:
                   ("POST", "/api/projects"), ("PATCH", f"/api/projects/{pid}"), ("POST", f"/api/projects/{pid}/sites"), ("POST", f"/api/projects/{pid}/move"), ("POST", f"/api/projects/{pid}/import"),
                   ("PATCH", "/api/sites/999999"), ("POST", "/api/sites/assign"), ("POST", "/api/searches"), ("PATCH", "/api/searches/999999"), ("POST", "/api/alerts/read"), ("POST", "/api/reports"),
                   ("POST", "/api/export"), ("PATCH", "/api/workspace"), ("POST", "/api/search"), ("POST", "/api/search/scenarios"), ("POST", "/api/search/parse"), ("POST", "/api/v1/readiness"),
-                  ("POST", "/api/team"), ("PATCH", "/api/team/999999"), ("POST", "/api/2fa/disable"), ("POST", "/api/2fa/enable"), ("POST", "/api/keys"), ("POST", "/api/webhooks"), ("POST", "/api/reports/compare"),
+                  ("POST", "/api/team"), ("PATCH", "/api/team/999999"), ("POST", "/api/2fa/disable"), ("POST", "/api/2fa/enable"), ("POST", "/api/keys"), ("POST", "/api/webhooks"), ("POST", "/api/reports/compare"), ("POST", "/api/reports/search"), ("POST", f"/api/sites/{sid}/watch"), ("DELETE", f"/api/sites/{sid}/watch"), ("POST", "/api/sites/999999/watch"),
                   ("DELETE", "/api/tasks/999999"), ("DELETE", "/api/sessions/999999"), ("DELETE", "/api/keys/999999"), ("DELETE", "/api/webhooks/999999"), ("POST", "/api/site/Nowhere/NOPE-1/offers"), ("POST", "/api/site/Nowhere/NOPE-1/market")]
     _bb_bodies = [{}, [], {"ids": "x"}, {"ids": [10 ** 12, -1, "a", None]}, {"name": 123, "title": 5, "price": "x", "acres": "many", "due_at": "soon", "stage": 5, "county": 7, "apn": {"a": 1}},
                   {"sites": [{"county": None}, "x", 5], "profile": "no", "overrides": {"load_mw": "x", "acres": [1]}, "text": ["a"], "record": "x", "kinds": "all", "members": "me", "rows": "r", "variants": ["x"], "limit": "x"},
                   {"name": None, "text": None, "ids": None, "assigned_to": "me", "done": "yes", "kind": 12, "status": [], "content_b64": 5, "email": ["a"], "default_load_mw": "x", "project_id": "p"},
                   {"name": "x" * 20000, "text": "y" * 20000, "note": "z" * 20000, "title": "t" * 5000},
-                  {"password": 12345, "code": [1], "email": "not-an-email", "role": "king", "url": "javascript:alert(1)", "scope": 7, "sites": [{"county": "Bell"}, None], "kinds": [5], "name": ["x"]}]
+                  {"password": 12345, "code": [1], "email": "not-an-email", "role": "king", "url": "javascript:alert(1)", "scope": 7, "sites": [{"county": "Bell"}, None], "kinds": [5], "name": ["x"]},
+                  {"text": "200 acres", "area": {"bbox": ["x", None, [], {}]}}, {"text": "200 acres", "area": [1, 2, 3, 4]},
+                  {"text": "200 acres", "area": {"bbox": [-180, -90, 180, 90]}}, {"text": "200 acres", "area": {"bbox": [-98, 30, -97, 31], "circle": [-98, 30, 5]}}]
     _ws_name = c.get("/api/workspace").json()["workspace"]["name"]; _pj_name = c.get(f"/api/projects/{pid}").json()["name"]
     _bb_bad = [(m_, p_, i_, r_.status_code) for m_, p_ in _bb_routes for i_, b_ in enumerate(_bb_bodies) for r_ in [c.request(m_, p_, json=b_)] if r_.status_code >= 500 or (r_.status_code >= 400 and "detail" not in r_.text)]
     _bb_raw = [(m_, p_, r_.status_code) for m_, p_ in _bb_routes for r_ in [c.request(m_, p_, content=b"{not json", headers={"content-type": "application/json"}), c.request(m_, p_, content=b"a=1", headers={"content-type": "application/x-www-form-urlencoded"})] if r_.status_code >= 500]

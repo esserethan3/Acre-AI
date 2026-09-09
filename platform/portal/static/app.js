@@ -138,15 +138,19 @@ function rowsTable(rows, opts = {}) {
 function builtCell(r) { if (r.bldg_count === null || r.bldg_count === undefined) return '<span class="mute">—</span>'; if (!r.bldg_count) return 'none'; return `${fmt((r.bldg_footprint_m2 || 0) * 10.7639)} sq ft`; }
 function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = `#/site/${encodeURIComponent(tr.dataset.c)}/${encodeURIComponent(tr.dataset.a)}`); }
 let SCENARIO = null;                                   // the search-page scenario in force (profile overrides), or null
+let AREA = null;                                       // the map area the search is screened inside ({bbox|circle, label, for: the ask it was drawn for}), or null
 async function searchView(q, overrides) {
   if (!q) { location.hash = '#/home'; return; }
   if (/\b(contiguous|assembl\w*|adjoining|combine)\b/i.test(q)) { location.hash = '#/assemble/' + encodeURIComponent(q); return; }
   if (looksLikePlace(q)) { location.hash = '#/locate/' + encodeURIComponent(q); return; }
   $('#topQ').value = q; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   if (overrides === undefined) SCENARIO = null; else SCENARIO = overrides;
+  if (AREA && AREA.for !== q) AREA = null;             // an area belongs to the ask it was drawn for; a new ask starts statewide
+  const areaBody = AREA ? (AREA.bbox ? {bbox: AREA.bbox} : {circle: AREA.circle}) : null;
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
-  const reuse = !!(LAST && LAST.since && !SCENARIO && LAST.profile && LAST.profile.text === q);   // a saved search just run from its page: show that run, with what entered and left since the last one
-  const f = reuse ? LAST : await api('/api/search', {body: SCENARIO ? {text: q, overrides: SCENARIO} : {text: q}}); LAST = f;
+  const reuse = !!(LAST && LAST.since && !SCENARIO && !AREA && LAST.profile && LAST.profile.text === q);   // a saved search just run from its page: show that run, with what entered and left since the last one
+  const body_ = {text: q}; if (SCENARIO) body_.overrides = SCENARIO; if (areaBody) body_.area = areaBody;
+  const f = reuse ? LAST : await api('/api/search', {body: body_}); LAST = f;
   const since = reuse ? f.since : null; delete f.since;
   const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
   const siteLinks = xs => xs.map(x => `<a class="ul" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>`).join(', ');
@@ -156,7 +160,7 @@ async function searchView(q, overrides) {
     <span class="right"></span><button id="saveSearch">Save search</button><button id="addAll" class="pri">Add Tier 1 to a project</button>
     <select id="expFmt" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="exp">Export Tier 1</button><button id="expAll">Export all qualified</button><a href="#/map" class="chip">Show on map</a></div>
   <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
-  <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
+  <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}${p.area ? `<button class="chip" id="areaClear" title="Screen the whole state again">${esc(p.area.label)} ✕</button>` : ''}</div>
   <div class="funnel"><div class="step"><span class="up">Texas parcels analysed</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the hard requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Qualified (readiness ≥ ${p.min_readiness || 55}, no NO-GO)</span><b>${fmt(f.qualified)}</b></div><div class="step hi"><span class="up">Tier 1</span><b>${f.tier1.length}</b></div></div>
   ${f.note ? `<p class="small warn">${esc(f.note)}</p>` : ''}
   ${since ? `<p class="small" id="sinceLine"><b>${esc(since.name)}</b> run now${since.first ? ' — its first run, so nothing is new yet; the next run says what entered and left' : `. Since the last run (${when(since.last_run)}): <b>${since.entered.length}</b> entered Tier 1${since.entered.length ? ' — ' + siteLinks(since.entered) : ''}; <b>${since.left.length}</b> left${since.left.length ? ' — ' + siteLinks(since.left) : ''}. New rows are marked.`}</p>` : ''}
@@ -188,6 +192,7 @@ async function searchView(q, overrides) {
     try { const r = await api('/api/search/scenarios', {body: {text: q, base: SCENARIO || undefined, variants: [{overrides: ov}]}}); renderScenario(out, r); } catch (err) { out.innerHTML = `<p class="small warn">${esc(err.message)}</p>`; } };
   $('#scApply').onclick = () => { const ov = {...(SCENARIO || {}), ...scRead()}; searchView(q, Object.keys(ov).length ? ov : null); };
   if ($('#scClear')) $('#scClear').onclick = () => searchView(q, null);
+  if ($('#areaClear')) $('#areaClear').onclick = () => { AREA = null; searchView(q, SCENARIO); };
   $('#saveSearch').onclick = () => saveSearchDialog(q, f);
   $('#addAll').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: f.tier1.map(x => ({county: x.county, apn: x.apn, tier: 1, how: 'search'}))}}); toast(`${r.added} added, ${r.skipped} already there`); }, f);
   $('#exp').onclick = () => download('/api/export', {format: $('#expFmt').value, rows: f.tier1}, 'acre-search');
@@ -195,10 +200,12 @@ async function searchView(q, overrides) {
 }
 function saveSearchDialog(q, f) {
   openDrawer(`<h2 style="margin-top:0">Save this search</h2><label class="small mute">Name</label><input id="ssName" style="width:100%" value="${esc(q.slice(0, 60))}"><label class="small mute" style="display:block;margin-top:10px">Project (optional)</label><select id="ssProj" style="width:100%"><option value="">—</option></select>
-    <label class="row" style="margin-top:10px"><input type="checkbox" id="ssMon" checked> Monitor: re-run on a schedule and alert me when Tier 1 changes</label><div style="margin-top:14px"><button class="pri" id="ssGo">Save</button></div>`);
+    ${f.profile && f.profile.area ? `<p class="small mute" style="margin:10px 0 0">Saved with the area: <b>${esc(f.profile.area.label)}</b> — every re-run screens inside it.</p>` : ''}<label class="row" style="margin-top:10px"><input type="checkbox" id="ssMon" checked> Monitor: re-run on a schedule and alert me when Tier 1 changes</label><div style="margin-top:14px"><button class="pri" id="ssGo">Save</button></div>`);
   api('/api/projects').then(pl => { $('#ssProj').innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); });
   $('#ssGo').onclick = async () => {
+    const a_ = f.profile && f.profile.area;
     await api('/api/searches', {body: {text: q, name: $('#ssName').value, project_id: $('#ssProj').value || null, monitor: $('#ssMon').checked,
+      area: a_ ? (a_.bbox ? {bbox: a_.bbox} : {circle: a_.circle}) : null,
       counts: {analysed: f.analysed, matched: f.matched, qualified: f.qualified, tier1: f.tier1.length}, keys: f.tier1.map(r => `${r.county}|${r.apn}`)}});
     toast('Saved'); closeDrawer();
   };
@@ -215,7 +222,8 @@ async function mapView() {
   const v = $('#view');
   v.innerHTML = `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Map</h1><span class="mute small">${LAST ? esc(LAST.profile.text) : 'Run a search to plot its Tier 1 and qualified sites; project sites plot from the pipeline.'}</span>
     ${ME.index.tiles && ME.index.tiles.parcels ? `<label class="small" style="margin-left:auto"><input type="checkbox" id="mapParcels" checked> Every parcel of an acre or more (zoom in)</label>` : ''}
-    <select id="mapProj" aria-label="Project sites to plot" ${ME.index.tiles && ME.index.tiles.parcels ? '' : 'class="right"'}><option value="">Project sites: none</option></select></div><div id="map"></div>
+    <select id="mapProj" aria-label="Project sites to plot" ${ME.index.tiles && ME.index.tiles.parcels ? '' : 'class="right"'}><option value="">Project sites: none</option></select>
+    <button id="mapSearch" title="Run the last search again, screened to the box you are looking at">Search this view</button></div><div id="map"></div>
     <section id="mapText" aria-labelledby="mapTextH"><div class="row" style="margin-top:12px"><h2 id="mapTextH" style="margin:0">What the map shows</h2>
       <label class="small" for="mapGoto" style="margin-left:auto">Go to county</label><select id="mapGoto"><option value="">—</option></select></div>
       <p id="mapWhere" class="small mute" aria-live="polite">The map is loading.</p><div id="mapSites"></div><div id="mapInView"></div></section>`;
@@ -264,6 +272,14 @@ async function mapView() {
   };
   MAP.once('style.load', arm); MAP.once('load', arm); setTimeout(arm, 4000);
   MAP.on('idle', describeView); MAP.on('moveend', describeView);
+  // the map's own screen: run the last ask again, inside the box on the screen — the funnel takes it as a bbox and the chips say so
+  $('#mapSearch').onclick = () => {
+    if (!LAST || !LAST.profile || !LAST.profile.text) { toast('Run a search first — this screens that ask to the box you are looking at.', 6000); return; }
+    const b = MAP.getBounds(); const bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+    if (bbox[2] - bbox[0] > 6 || bbox[3] - bbox[1] > 6) { toast('Zoom in first — a box wider than six degrees is most of the state, and a county list says that better.', 6000); return; }
+    AREA = {bbox, for: LAST.profile.text};
+    location.hash = '#/search/' + encodeURIComponent(LAST.profile.text);
+  };
   const pl = await api('/api/projects'); $('#mapProj').innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)} (${p.sites})</option>`).join('');
   $('#mapProj').onchange = async () => { const id = $('#mapProj').value; if (!MAP || !MAP.getSource('psites')) return; if (!id) { MAP.getSource('psites').setData(fc([])); return; }
     const p = await api(`/api/projects/${id}`); MAP.getSource('psites').setData(fc(p.sites)); listSites(LAST ? [...LAST.qualified_rows, ...LAST.tier1] : [], p.sites); if (p.sites.length) { const b = new maplibregl.LngLatBounds(); p.sites.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); } };
@@ -1049,7 +1065,7 @@ async function searches() {
   const r = await api('/api/searches'); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   $('#view').innerHTML = `<h1>Saved searches</h1><p class="mute small">Each one re-runs on the monitor's schedule; a parcel entering or leaving Tier 1 becomes an alert. Run opens the results with what entered and left since the last run, the new rows marked.</p>
   <div class="tbl"><table><thead><tr><th>Name</th><th>Criteria</th><th>Project</th><th class="n">Qualified</th><th class="n">Tier 1</th><th>Last run</th><th>Monitor</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
-  ${r.searches.map(s => `<tr><td><b>${esc(s.name)}</b></td><td class="small">${esc(s.text)}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="n">${s.last_counts ? fmt(s.last_counts.qualified) : '—'}</td><td class="n">${s.last_counts ? s.last_counts.tier1 : '—'}</td><td class="small">${when(s.last_run)}</td>
+  ${r.searches.map(s => `<tr><td><b>${esc(s.name)}</b></td><td class="small">${esc(s.text)}${s.area ? ` <span class="pill stage">${esc(s.area.label)}</span>` : ''}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="n">${s.last_counts ? fmt(s.last_counts.qualified) : '—'}</td><td class="n">${s.last_counts ? s.last_counts.tier1 : '—'}</td><td class="small">${when(s.last_run)}</td>
     <td>${canEdit ? `<input type="checkbox" class="mon" aria-label="Monitor ${esc(s.name)}" data-id="${s.id}" ${s.monitor ? 'checked' : ''}>` : (s.monitor ? 'on' : 'off')}</td><td class="row"><button class="sm run" data-id="${s.id}">Run</button><a class="chip" href="#/search/${encodeURIComponent(s.text)}">Open</a>${canEdit ? `<button class="sm del" data-id="${s.id}">Delete</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="mute">None yet — save one from AI Search.</td></tr>'}</tbody></table></div>`;
   document.querySelectorAll('.run').forEach(b => b.onclick = async () => { b.disabled = true; try { const f = await api(`/api/searches/${b.dataset.id}/run`, {method: 'POST'}); LAST = f; toast(`${fmt(f.qualified)} qualified, ${f.tier1.length} Tier 1${f.since && !f.since.first ? `, ${f.since.entered.length} entered and ${f.since.left.length} left since the last run` : ''}${f.new_alerts ? `, ${f.new_alerts} new alert(s)` : ''}`); location.hash = '#/search/' + encodeURIComponent(f.profile.text); } catch (e) { b.disabled = false; if (!e.toasted) toast(e.message, 5000); } });
   document.querySelectorAll('.mon').forEach(c => c.onchange = () => api(`/api/searches/${c.dataset.id}`, {method: 'PATCH', body: {monitor: c.checked ? 1 : 0}}));

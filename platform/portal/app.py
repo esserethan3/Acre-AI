@@ -27,7 +27,7 @@ place a workspace writes a name — its own contacts on its own deal — and
 those rows are read by the acquisition routes alone, for that workspace.
 """
 from __future__ import annotations
-import argparse, calendar, io, json, os, re, secrets, subprocess, sys, threading, time
+import argparse, calendar, io, json, math, os, re, secrets, subprocess, sys, threading, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.join(ROOT, "platform", "etl"), HERE):
@@ -447,6 +447,45 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     return out
 
 
+AREA_MAX_DEG = 6.0          # a drawn box wider or taller than this is most of the state; a county list says that better
+AREA_MAX_MI = 250.0         # and a drawn circle no larger than this
+
+
+def search_area(d) -> dict | None:
+    """The area a search is screened inside, as the map sends it: `{"bbox": [west, south, east, north]}`
+    from the view or a drawn rectangle, or `{"circle": [lon, lat, miles]}` from a dropped pin. Degrees,
+    checked for shape and size; it narrows whatever the sentence already said, never widens it."""
+    if d is None or d == {}:
+        return None
+    if not isinstance(d, dict):
+        raise HTTPException(400, "area is an object with a bbox or a circle")
+    if ("bbox" in d) == ("circle" in d):
+        raise HTTPException(400, "area carries a bbox ([west, south, east, north]) or a circle ([lon, lat, miles]), one of the two")
+    def nums(k: str, n: int) -> list:
+        v = d[k]
+        if not isinstance(v, (list, tuple)) or len(v) != n:
+            raise HTTPException(400, f"area {k} is {n} numbers")
+        try:
+            return [float(x_) for x_ in v]
+        except (TypeError, ValueError):
+            raise HTTPException(400, f"area {k} is {n} numbers") from None
+    if "bbox" in d:
+        x0, y0, x1, y1 = nums("bbox", 4)
+        if not (-180 <= x0 < x1 <= 180 and -90 <= y0 < y1 <= 90):
+            raise HTTPException(400, "area bbox is [west, south, east, north] in degrees, west under east and south under north")
+        if x1 - x0 > AREA_MAX_DEG or y1 - y0 > AREA_MAX_DEG:
+            raise HTTPException(400, f"that box is wider than {AREA_MAX_DEG:g}° — zoom in, or name the counties in the sentence")
+        w_mi = (x1 - x0) * 111.32 * math.cos(math.radians((y0 + y1) / 2)) / 1.609344
+        h_mi = (y1 - y0) * 110.54 / 1.609344
+        return {"bbox": [x0, y0, x1, y1], "label": f"inside the area on the map (about {w_mi:.0f} by {h_mi:.0f} miles)"}
+    cx, cy, r = nums("circle", 3)
+    if not (-180 <= cx <= 180 and -90 <= cy <= 90):
+        raise HTTPException(400, "area circle is [lon, lat, miles]")
+    if not (0.1 <= r <= AREA_MAX_MI):
+        raise HTTPException(400, f"an area circle's radius is 0.1 to {AREA_MAX_MI:g} miles")
+    return {"circle": [cx, cy, r], "label": f"within {r:g} miles of the point on the map"}
+
+
 SCENARIO_KEYS = {                                   # what a scenario may change on a parsed profile: key → (label, unit, low, high)
     "load_mw": ("load", "MW", 0, 5000), "water_afy": ("water", "acre-ft/yr", 0, 100000), "acres_min": ("acres at least", "acres", 0, 100000), "acres_max": ("acres at most", "acres", 1, 200000),
     "transmission_max_mi": ("transmission within", "mi", 0.1, 100), "transmission_min_kv": ("transmission of at least", "kV", 12, 765), "substation_max_mi": ("substation within", "mi", 0.1, 100),
@@ -483,7 +522,7 @@ def scenario_label(ov: dict) -> str:
     return "; ".join(bits) or "as asked"
 
 
-def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int | None = None, overrides: dict | None = None) -> dict:
+def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int | None = None, overrides: dict | None = None, area: dict | None = None) -> dict:
     p = cr.parse(text)
     if not p.get("use_stated"):
         p["use"] = ws.get("default_use") or "data_center"
@@ -496,6 +535,15 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
             p[k] = v
         p["scenario"] = overrides
         p["understood"].append("scenario: " + scenario_label(overrides))
+    if area:
+        # the map's own screen: it replaces whatever region the sentence drew and narrows a county list rather than widening it
+        had = p.get("region_label")
+        p["bbox"] = list(area["bbox"]) if area.get("bbox") else None
+        p["circle"] = list(area["circle"]) if area.get("circle") else None
+        p["area"] = {k_: v_ for k_, v_ in area.items() if k_ in ("bbox", "circle", "label")}
+        p["region_label"] = area["label"]
+        p["understood"] = [u_ for u_ in p["understood"] if u_ != had]
+        p["understood"].append(area["label"] + (" (the counties named still apply)" if p.get("counties") else ""))
     key = (json.dumps({k: v for k, v in p.items() if k not in ("understood", "ignored", "text")}, sort_keys=True), limit)
     hit = _search_cache.get(key)
     if hit and now() - hit["at"] < 900:
@@ -878,8 +926,8 @@ async def search(request: Request):
     if not text:
         raise HTTPException(400, "say what you are trying to find")
     t0 = now()
-    ov = scenario_overrides(d.get("overrides"))
-    f = run_search(text, u["workspace"], limit=_limit(d.get("limit"), SEARCH_LIMIT), project_id=d.get("project_id") if isinstance(d.get("project_id"), int) else None, overrides=ov or None)
+    ov = scenario_overrides(d.get("overrides")); ar = search_area(d.get("area"))
+    f = run_search(text, u["workspace"], limit=_limit(d.get("limit"), SEARCH_LIMIT), project_id=d.get("project_id") if isinstance(d.get("project_id"), int) else None, overrides=ov or None, area=ar)
     f["seconds"] = round(now() - t0, 1)
     mark_pipeline(u, f)
     if not u.get("api"):
@@ -3027,6 +3075,7 @@ def searches(request: Request):
     rows = q(f"select s.*, p.name as project from saved_searches s left join projects p on p.id=s.project_id where s.workspace_id=?{sc} order by s.created desc", (u["workspace_id"],) + sa)
     for s in rows:
         s["profile"] = db.loads(s.pop("profile_json", None)); s["last_counts"] = db.loads(s.pop("last_counts_json", None)); s.pop("last_keys_json", None)
+        s["area"] = db.loads(s.pop("area_json", None))
     return {"searches": rows}
 
 
@@ -3040,8 +3089,9 @@ async def search_save(request: Request):
     pid_ = d.get("project_id")
     if pid_ is not None and not (isinstance(pid_, int) and not isinstance(pid_, bool)):
         raise HTTPException(400, "project_id is a project's id")
-    sid = x("insert into saved_searches (workspace_id, project_id, name, text, profile_json, created_by, created, monitor) values (?,?,?,?,?,?,?,?)",
-            (u["workspace_id"], pid_, _s(d.get("name"), 120) or text[:60], text, json.dumps(p), u["id"], now(), 1 if d.get("monitor", True) else 0))
+    ar = search_area(d.get("area"))
+    sid = x("insert into saved_searches (workspace_id, project_id, name, text, profile_json, created_by, created, monitor, area_json) values (?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], pid_, _s(d.get("name"), 120) or text[:60], text, json.dumps(p), u["id"], now(), 1 if d.get("monitor", True) else 0, json.dumps(ar) if ar else None))
     if isinstance(d.get("counts"), dict) and isinstance(d.get("keys"), list):
         # saved from a result: that result is the baseline, so the next run's newcomers alert even when Tier 1 was empty
         x("update saved_searches set last_run=?, last_counts_json=?, last_keys_json=? where id=?", (now(), json.dumps(d["counts"]), json.dumps(d["keys"]), sid))
@@ -3054,7 +3104,7 @@ def search_run(request: Request, sid: int):
     s = q1("select * from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
     if not s or (u["role"] == "external" and s.get("project_id") not in _member_projects(u)):
         raise HTTPException(404, "no such saved search")
-    f = run_search(s["text"], u["workspace"], project_id=s.get("project_id"))
+    f = run_search(s["text"], u["workspace"], project_id=s.get("project_id"), area=db.loads(s.get("area_json")))
     new_alerts = record_run(s, f, u["id"])
     f["new_alerts"] = new_alerts
     return f
@@ -3487,7 +3537,7 @@ async def export(request: Request):
                          "highlights": snap.get("highlights"), "reasons": snap.get("reasons")})
         name = f"acre-{db.slugify(p['name'])}"
     elif d.get("text"):
-        f = run_search(d["text"], u["workspace"]); mark_pipeline(u, f)
+        f = run_search(d["text"], u["workspace"], area=search_area(d.get("area"))); mark_pipeline(u, f)
         rows = f["tier1"] + [r for r in f["qualified_rows"] if r not in f["tier1"]] if d.get("all") else f["tier1"]
         name = "acre-search"
     else:
@@ -3542,7 +3592,7 @@ def data(request: Request):
     except Exception:
         st["rule_counties"] = None
     st["exports"] = ["csv", "geojson", "kml", "xlsx"]
-    st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text}", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}", "GET /api/v1/projects",
+    st["api"] = {"base": "/api/v1", "auth": "Authorization: Bearer acre_…", "endpoints": ["POST /api/v1/search {text, area?} (area is {bbox: [west, south, east, north]} or {circle: [lon, lat, miles]} — the map's own screen)", "GET /api/v1/site/{county}/{apn}?use=", "POST /api/v1/readiness {record, use}", "GET /api/v1/projects",
                                   "POST /api/v1/projects/{id}/import {text | content_b64}", "POST /api/v1/projects/{id}/report", "POST /api/v1/projects/{id}/rescore", "POST /api/v1/projects/{id}/move {ids, stage, reason}", "POST /api/v1/reports/compare {sites}", "GET /api/v1/locate?q= (a street address or coordinates → the nearest parcels)"],
                      "rate": f"{API_RATE[0]} requests in {API_RATE[1] // 60} minutes per key; 429 with Retry-After past that",
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",

@@ -122,6 +122,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table users add column totp_last integer"); con.commit()
     if "cal_token" not in {r[1] for r in con.execute("pragma table_info(users)")}:      # the calendar feed's link: its hash and when it was issued; null is no feed
         con.execute("alter table users add column cal_token text"); con.execute("alter table users add column cal_issued real"); con.commit()
+    if "area_json" not in {r[1] for r in con.execute("pragma table_info(saved_searches)")}:   # the map area a saved search is screened inside, if it was saved with one
+        con.execute("alter table saved_searches add column area_json text"); con.commit()
     if "user_id" not in {r[1] for r in con.execute("pragma table_info(alerts)")}:      # an alert addressed to one person (an assignment, a mention); null is the workspace's
         con.execute("alter table alerts add column user_id integer"); con.commit()
     if "last_seen" not in {r[1] for r in con.execute("pragma table_info(sessions)")}:  # where a person is signed in: the device, the address, the last request

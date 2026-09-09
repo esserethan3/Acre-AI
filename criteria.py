@@ -29,6 +29,7 @@ parcels meeting Acme's criteria" is arithmetic, not marketing.
 """
 from __future__ import annotations
 import argparse, json, math, os, re, sys
+from typing import NamedTuple
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import readiness as rd                                              # noqa: E402
@@ -325,6 +326,22 @@ def _numeric_profile(p: dict) -> dict:
     return out
 
 
+class Term(NamedTuple):
+    """One hard requirement. `label` is the words a person reads, `sql` the predicate that decides
+    it, `value` the parcel's own figure to print beside it, `gap` how far the parcel falls short in
+    `unit` — positive when the requirement is not met, so the smallest gap is the nearest miss —
+    and `scale` the figure the ask named, against which a gap is near or far: ten acres short of 500
+    is near, ten acres short of 12 is not. A requirement with no distance in it (on protected land or
+    not, in this county or not) has no gap, and a parcel that fails it fails by no measurable
+    amount."""
+    label: str
+    sql: str
+    value: str | None = None
+    gap: str | None = None
+    unit: str = ""
+    scale: float = 0.0
+
+
 def terms(p: dict) -> list:
     """The hard requirements one at a time: a plain-language label, the SQL that decides it, and
     (where there is one) the parcel's own figure to print beside it. `where_sql` joins them; the
@@ -334,40 +351,54 @@ def terms(p: dict) -> list:
     p = _numeric_profile(p)
     t: list = [("the parcel has a location in the index", '"location.lon" is not null', None)]
     if p.get("acres_min"):
-        t.append((f'at least {p["acres_min"]:,.0f} acres', f'"parcel.gross_acres" >= {p["acres_min"]}', '"parcel.gross_acres"'))
+        t.append((f'at least {p["acres_min"]:,.0f} acres', f'"parcel.gross_acres" >= {p["acres_min"]}', '"parcel.gross_acres"',
+                  f'{p["acres_min"]} - "parcel.gross_acres"', "acres", p["acres_min"]))
     if p.get("acres_max"):
-        t.append((f'no more than {p["acres_max"]:,.0f} acres', f'"parcel.gross_acres" <= {p["acres_max"]}', '"parcel.gross_acres"'))
+        t.append((f'no more than {p["acres_max"]:,.0f} acres', f'"parcel.gross_acres" <= {p["acres_max"]}', '"parcel.gross_acres"',
+                  f'"parcel.gross_acres" - {p["acres_max"]}', "acres", p["acres_max"]))
     if p.get("transmission_max_mi"):
-        t.append((f'high-voltage transmission within {p["transmission_max_mi"]:g} miles', f'"parcel.grid_hv_m" <= {p["transmission_max_mi"] * MI}', f'"parcel.grid_hv_m" / {MI}'))
+        t.append((f'high-voltage transmission within {p["transmission_max_mi"]:g} miles', f'"parcel.grid_hv_m" <= {p["transmission_max_mi"] * MI}', f'"parcel.grid_hv_m" / {MI}',
+                  f'"parcel.grid_hv_m" / {MI} - {p["transmission_max_mi"]}', "miles", p["transmission_max_mi"]))
     if p.get("transmission_min_kv"):
-        t.append((f'that line at {p["transmission_min_kv"]:g} kV or above', f'"parcel.grid_hv_kv" >= {p["transmission_min_kv"]}', '"parcel.grid_hv_kv"'))
+        t.append((f'that line at {p["transmission_min_kv"]:g} kV or above', f'"parcel.grid_hv_kv" >= {p["transmission_min_kv"]}', '"parcel.grid_hv_kv"',
+                  f'{p["transmission_min_kv"]} - "parcel.grid_hv_kv"', "kV", p["transmission_min_kv"]))
     if p.get("substation_max_mi"):
-        t.append((f'a substation within {p["substation_max_mi"]:g} miles', f'"parcel.substation_m" <= {p["substation_max_mi"] * MI}', f'"parcel.substation_m" / {MI}'))
+        t.append((f'a substation within {p["substation_max_mi"]:g} miles', f'"parcel.substation_m" <= {p["substation_max_mi"] * MI}', f'"parcel.substation_m" / {MI}',
+                  f'"parcel.substation_m" / {MI} - {p["substation_max_mi"]}', "miles", p["substation_max_mi"]))
     if p.get("flood_max_pct") is not None:
-        t.append((f'no more than {p["flood_max_pct"]:g}% in the 100-year floodplain', f'coalesce("parcel.sfha_fraction", 0) <= {p["flood_max_pct"] / 100.0}', '100 * coalesce("parcel.sfha_fraction", 0)'))
+        t.append((f'no more than {p["flood_max_pct"]:g}% in the 100-year floodplain', f'coalesce("parcel.sfha_fraction", 0) <= {p["flood_max_pct"] / 100.0}', '100 * coalesce("parcel.sfha_fraction", 0)',
+                  f'100 * coalesce("parcel.sfha_fraction", 0) - {p["flood_max_pct"]}', "points", p["flood_max_pct"]))
     if p.get("floodway_max_pct") is not None:
-        t.append((f'no more than {p["floodway_max_pct"]:g}% in the floodway', f'coalesce("parcel.floodway_fraction", 0) <= {p["floodway_max_pct"] / 100.0}', '100 * coalesce("parcel.floodway_fraction", 0)'))
+        t.append((f'no more than {p["floodway_max_pct"]:g}% in the floodway', f'coalesce("parcel.floodway_fraction", 0) <= {p["floodway_max_pct"] / 100.0}', '100 * coalesce("parcel.floodway_fraction", 0)',
+                  f'100 * coalesce("parcel.floodway_fraction", 0) - {p["floodway_max_pct"]}', "points", p["floodway_max_pct"]))
     elif p.get("exclude_floodway"):
-        t.append(("not floodway-dominated", 'coalesce("parcel.floodway_fraction", 0) < 0.25', '100 * coalesce("parcel.floodway_fraction", 0)'))
+        t.append(("not floodway-dominated", 'coalesce("parcel.floodway_fraction", 0) < 0.25', '100 * coalesce("parcel.floodway_fraction", 0)',
+                  '100 * coalesce("parcel.floodway_fraction", 0) - 25', "points", 25.0))
     for key, col, word in (("interstate_max_mi", "parcel.interstate_m", "an interstate"), ("highway_max_mi", "parcel.highway_m", "a state highway"),
                            ("rail_max_mi", "parcel.rail_m", "a rail line"), ("airport_max_mi", "parcel.airport_m", "an airport"), ("fiber_max_mi", "parcel.fiber_m", "mapped fiber")):
         if p.get(key):
-            t.append((f'{word} within {p[key]:g} miles', f'"{col}" <= {p[key] * MI}', f'"{col}" / {MI}'))
+            t.append((f'{word} within {p[key]:g} miles', f'"{col}" <= {p[key] * MI}', f'"{col}" / {MI}',
+                      f'"{col}" / {MI} - {p[key]}', "miles", p[key]))
     if p.get("exit_max_mi"):
         # the exit distance is stamped where the highway pass has run since the
         # interchange layer; elsewhere the drive-time pass's minutes to the
         # nearest exit stand in, at 40 mph (1.5 minutes a mile)
         t.append((f'a freeway exit within {p["exit_max_mi"]:g} miles',
                   f'("parcel.interchange_m" <= {p["exit_max_mi"] * MI} or ("parcel.interchange_m" is null and "parcel.drive_exit_min" <= {p["exit_max_mi"] * 1.5}))',
-                  f'coalesce("parcel.interchange_m" / {MI}, "parcel.drive_exit_min" / 1.5)'))
+                  f'coalesce("parcel.interchange_m" / {MI}, "parcel.drive_exit_min" / 1.5)',
+                  f'coalesce("parcel.interchange_m" / {MI}, "parcel.drive_exit_min" / 1.5) - {p["exit_max_mi"]}', "miles", p["exit_max_mi"]))
     if p.get("slope_max_pct") is not None:
-        t.append((f'slope no steeper than {p["slope_max_pct"]:g}%', f'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0) <= {p["slope_max_pct"]}', 'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0)'))
+        t.append((f'slope no steeper than {p["slope_max_pct"]:g}%', f'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0) <= {p["slope_max_pct"]}', 'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0)',
+                  f'coalesce("parcel.dem_slope_pct", "parcel.soil_slope_pct", 0) - {p["slope_max_pct"]}', "points", p["slope_max_pct"]))
     if p.get("hospital_max_mi"):
-        t.append((f'a hospital within {p["hospital_max_mi"]:g} miles', f'"parcel.hospital_m" <= {p["hospital_max_mi"] * MI}', f'"parcel.hospital_m" / {MI}'))
+        t.append((f'a hospital within {p["hospital_max_mi"]:g} miles', f'"parcel.hospital_m" <= {p["hospital_max_mi"] * MI}', f'"parcel.hospital_m" / {MI}',
+                  f'"parcel.hospital_m" / {MI} - {p["hospital_max_mi"]}', "miles", p["hospital_max_mi"]))
     if p.get("min_tree_pct") is not None:
-        t.append((f'at least {p["min_tree_pct"]:g}% tree cover', f'("parcel.tree_pct" is null or "parcel.tree_pct" >= {p["min_tree_pct"]})', '"parcel.tree_pct"'))
+        t.append((f'at least {p["min_tree_pct"]:g}% tree cover', f'("parcel.tree_pct" is null or "parcel.tree_pct" >= {p["min_tree_pct"]})', '"parcel.tree_pct"',
+                  f'{p["min_tree_pct"]} - "parcel.tree_pct"', "points", p["min_tree_pct"]))
     if p.get("max_tree_pct") is not None:
-        t.append((f'no more than {p["max_tree_pct"]:g}% tree cover', f'("parcel.tree_pct" is null or "parcel.tree_pct" <= {p["max_tree_pct"]})', '"parcel.tree_pct"'))
+        t.append((f'no more than {p["max_tree_pct"]:g}% tree cover', f'("parcel.tree_pct" is null or "parcel.tree_pct" <= {p["max_tree_pct"]})', '"parcel.tree_pct"',
+                  f'"parcel.tree_pct" - {p["max_tree_pct"]}', "points", p["max_tree_pct"]))
     if p.get("exclude_etj"):
         t.append(("outside every city's extraterritorial jurisdiction", 'upper(coalesce("parcel.etj_of", \'NONE\')) = \'NONE\'', None))
     if p.get("require_oz"):
@@ -380,9 +411,11 @@ def terms(p: dict) -> list:
     if p.get("exclude_line"):
         t.append(("no transmission line crossing the tract", 'coalesce("parcel.grid_hv_m", 1e9) > 100', f'"parcel.grid_hv_m" / {MI}'))
     if p.get("max_land_value"):
-        t.append((f'assessed land value no more than ${p["max_land_value"]:,.0f}', f'("parcel.land_value" is null or "parcel.land_value" <= {p["max_land_value"]})', '"parcel.land_value"'))
+        t.append((f'assessed land value no more than ${p["max_land_value"]:,.0f}', f'("parcel.land_value" is null or "parcel.land_value" <= {p["max_land_value"]})', '"parcel.land_value"',
+                  f'"parcel.land_value" - {p["max_land_value"]}', "dollars", p["max_land_value"]))
     if p.get("pipeline_max_mi"):
-        t.append((f'a pipeline within {p["pipeline_max_mi"]:g} miles', f'"parcel.pipeline_m" <= {p["pipeline_max_mi"] * MI}', f'"parcel.pipeline_m" / {MI}'))
+        t.append((f'a pipeline within {p["pipeline_max_mi"]:g} miles', f'"parcel.pipeline_m" <= {p["pipeline_max_mi"] * MI}', f'"parcel.pipeline_m" / {MI}',
+                  f'"parcel.pipeline_m" / {MI} - {p["pipeline_max_mi"]}', "miles", p["pipeline_max_mi"]))
     elif p.get("exclude_pipelines"):
         t.append(("no pipeline crossing the tract", 'coalesce("parcel.pipeline_m", 1e9) > 400', f'"parcel.pipeline_m" / {MI}'))
     if p.get("exclude_wetlands"):
@@ -402,7 +435,8 @@ def terms(p: dict) -> list:
     if p.get("sewer_ccn_required"):
         t.append(("inside a sewer CCN", 'upper(coalesce("parcel.sewer_ccn", \'NONE\')) <> \'NONE\'', None))
     if p.get("min_tenure_years"):
-        t.append((f'held {min(p["min_tenure_years"], TENURE_MAX):g}+ years by the same owner', tenure_sql(min(p["min_tenure_years"], TENURE_MAX)), '"ownership.tenure_min_years"'))
+        t.append((f'held {min(p["min_tenure_years"], TENURE_MAX):g}+ years by the same owner', tenure_sql(min(p["min_tenure_years"], TENURE_MAX)), '"ownership.tenure_min_years"',
+                  f'{min(p["min_tenure_years"], TENURE_MAX)} - "ownership.tenure_min_years"', "years", min(p["min_tenure_years"], TENURE_MAX)))
     if p.get("exclude_recent_buyers"):
         t.append(("not bought or newly opened on the last roll", 'coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false', None))
     if p.get("special_appraisal") == "open-space":
@@ -420,7 +454,8 @@ def terms(p: dict) -> list:
     if p.get("max_price_per_acre"):
         t.append((f'assessed land value no more than ${p["max_price_per_acre"]:,.0f} an acre',
                   f'("parcel.land_value" is null or "parcel.land_value" / nullif("parcel.gross_acres", 0) <= {p["max_price_per_acre"]})',
-                  '"parcel.land_value" / nullif("parcel.gross_acres", 0)'))
+                  '"parcel.land_value" / nullif("parcel.gross_acres", 0)',
+                  f'"parcel.land_value" / nullif("parcel.gross_acres", 0) - {p["max_price_per_acre"]}', "dollars an acre", p["max_price_per_acre"]))
     if p.get("counties"):
         t.append(("in " + ", ".join(p["counties"][:6]) + (" and others" if len(p["counties"]) > 6 else ""),
                   "county in (" + ",".join("'" + c.replace("'", "''") + "'" for c in p["counties"]) + ")", None))
@@ -433,12 +468,12 @@ def terms(p: dict) -> list:
                   f'(("location.lon" - {cx}) * {kx}) * (("location.lon" - {cx}) * {kx}) + (("location.lat" - {cy}) * {ky}) * (("location.lat" - {cy}) * {ky}) <= {(r * MI) ** 2}', None))
     # a value screen never rescues a parcel the roll says is public or protected land
     t.append(("not public or protected land held in fee", 'coalesce("parcel.protected_area_kind", \'\') not in (\'fee\')', None))
-    return t
+    return [x if isinstance(x, Term) else Term(*x) for x in t]
 
 
 def where_sql(p: dict) -> str:
     """The hard requirements as one SQL predicate — every term of `terms(p)`, joined."""
-    return " and ".join(sql for _, sql, _ in terms(p))
+    return " and ".join(t.sql for t in terms(p))
 
 
 def tenure_sql(n: float) -> str:
@@ -527,8 +562,8 @@ def explain(p: dict, county: str, apn: str, con=None, index_dir: str = INDEX) ->
     every hard requirement still has to earn its place in Tier 1, and the answer says so."""
     con = con or connect(index_dir)
     ts = terms(p)
-    sel = ", ".join(f"({sql}) as t{i}" for i, (_, sql, _) in enumerate(ts))
-    vals = ", ".join(f"({v}) as v{i}" for i, (_, _, v) in enumerate(ts) if v)
+    sel = ", ".join(f"({t.sql}) as t{i}" for i, t in enumerate(ts))
+    vals = ", ".join(f"({t.value}) as v{i}" for i, t in enumerate(ts) if t.value)
     q = (f'select {sel}' + (", " + vals if vals else "") + ', "parcel.gross_acres" as acres, county as cty '
          f"from parcels where county = ? and apn = ? limit 1")
     row = con.execute(q, [county, apn]).fetchone()
@@ -538,9 +573,9 @@ def explain(p: dict, county: str, apn: str, con=None, index_dir: str = INDEX) ->
     cols = [d[0] for d in (con.description or [])]
     r = dict(zip(cols, row))
     out = []
-    for i, (label, _, v) in enumerate(ts):
-        got = r.get(f"v{i}") if v else None
-        out.append({"requirement": label, "met": bool(r.get(f"t{i}")),
+    for i, t in enumerate(ts):
+        got = r.get(f"v{i}") if t.value else None
+        out.append({"requirement": t.label, "met": bool(r.get(f"t{i}")),
                     "value": (round(float(got), 2) if isinstance(got, (int, float)) and not isinstance(got, bool) else got)})
     failed = [x for x in out if not x["met"]]
     return {"found": True, "county": r.get("cty") or county, "apn": apn, "acres": round(float(r["acres"]), 1) if r.get("acres") is not None else None,
@@ -551,6 +586,74 @@ def explain(p: dict, county: str, apn: str, con=None, index_dir: str = INDEX) ->
                      if not failed else
                      "A requirement not met is the screen's own reading of the index, not a judgement about the land: "
                      "an unmeasured field fails a distance cap on purpose, because a cap must be met and not merely unknown.")}
+
+
+def near_misses(p: dict, con=None, index_dir: str = INDEX, per_term: int = 6, within: float = 0.25) -> dict:
+    """The parcels that fail exactly one hard requirement, grouped by which one.
+
+    A screen that answers with nothing, or with four tracts where the buyer wanted forty, leaves the
+    obvious question unasked: what would one more mile of transmission, or fifty fewer acres, have
+    found? This asks every requirement of every parcel at once and keeps the parcels that fail on
+    one and only one — the ask's own edge, measured. Each group carries how many parcels sit there,
+    how far the median one falls short in the requirement's own unit, and the nearest few by name.
+
+    A parcel with no location in the index is not a near miss but an unplaceable record, so the
+    location term screens rather than counts. A requirement with no distance in it (outside the
+    Edwards zone, in this county) still groups its parcels; they simply fail by no amount, and the
+    nearest few are then only the first few. Nothing here is scored: a parcel that would meet every
+    requirement after one is widened still has to earn its readiness."""
+    con = con or connect(index_dir)
+    ts = terms(p)
+    rest = ts[1:]
+    if not rest:
+        return {"terms": [], "near": 0, "requirements": 0, "note": "This ask has no requirement to fall short of."}
+    e_cols = [f"coalesce(({t.sql}), false) as t{i}" for i, t in enumerate(rest)]
+    e_cols += [f"({t.value}) as v{i}" for i, t in enumerate(rest) if t.value]
+    e_cols += [f"({t.gap}) as g{i}" for i, t in enumerate(rest) if t.gap]
+    # near is measured against the figure the ask named, not in the bare unit: ten acres short of
+    # 500 is a near miss and ten acres short of 12 is a different parcel altogether
+    e_cols += [f"({t.gap}) / {float(t.scale) or 1.0} as r{i}" for i, t in enumerate(rest) if t.gap]
+    misses = " + ".join(f"(case when t{i} then 0 else 1 end)" for i in range(len(rest)))
+    fail_i = " ".join(f"when not t{i} then {i}" for i in range(len(rest)))
+    fail_g = " ".join(f"when not t{i} then g{i}" for i, t in enumerate(rest) if t.gap)
+    fail_v = " ".join(f"when not t{i} then v{i}" for i, t in enumerate(rest) if t.value)
+    fail_r = " ".join(f"when not t{i} then r{i}" for i, t in enumerate(rest) if t.gap)
+    base = (f'with e as (select county, apn, "parcel.gross_acres" as ac, "location.lon" as lon, "location.lat" as lat, '
+            + ", ".join(e_cols) + f" from parcels where {ts[0].sql}), "
+            f"m as (select *, {misses} as misses from e), "
+            "f as (select county, apn, ac, lon, lat, (case " + fail_i + " end) as fi, "
+            + ("(case " + fail_g + " end) as fg, " if fail_g else "cast(null as double) as fg, ")
+            + ("(case " + fail_v + " end) as fv, " if fail_v else "cast(null as double) as fv, ")
+            + ("(case " + fail_r + " end) as fr " if fail_r else "cast(null as double) as fr ")
+            + "from m where misses = 1) ")
+    counts = con.execute(base + f"select fi, count(*), median(fg), count(fg), count(*) filter (where fr <= {within}) from f group by fi").fetchall()
+    rows = con.execute(base + f"select fi, county, apn, ac, lon, lat, fg, fv from f "
+                              f"qualify row_number() over (partition by fi order by fr nulls last) <= {per_term}").fetchall()
+    near: dict = {}
+    for r in rows:
+        near.setdefault(int(r[0]), []).append({"county": r[1], "apn": r[2], "acres": round(r[3], 1) if r[3] is not None else None,
+                                               "lon": r[4], "lat": r[5], "short_by": _r2(r[6]), "value": _r2(r[7])})
+    out = []
+    for fi, n, gap_med, n_gap, n_near in counts:
+        t = rest[int(fi)]
+        out.append({"requirement": t.label, "unit": t.unit, "n": int(n), "measured": int(n_gap),
+                    "near": int(n_near) if t.gap else None, "asked": (float(t.scale) or None) if t.gap else None,
+                    "short_by_median": _r2(gap_med), "parcels": near.get(int(fi), [])})
+    # the parcels that could be reached by widening one figure lead; a requirement with nothing to
+    # measure falls back to how many parcels fail it, which is still the size of what is being ruled out
+    out.sort(key=lambda x: (-(x["near"] or 0), -x["n"]))
+    total = sum(x["n"] for x in out)
+    close = sum(x["near"] for x in out if x["near"] is not None)
+    pct = int(round(100 * within))
+    return {"terms": out, "one_short": total, "near": close, "within_pct": pct, "requirements": len(rest),
+            "note": ("No parcel in the index falls one requirement short of this ask." if not total else
+                     f"{total:,} parcels meet every hard requirement but one, and {close:,} of them fall short by no more than "
+                     f"{pct}% of the figure the ask named. A parcel is counted once, under the requirement it fails; nothing here "
+                     "is scored, and a requirement with no distance in it is failed by no measurable amount.")}
+
+
+def _r2(x):
+    return round(float(x), 2) if isinstance(x, (int, float)) and not isinstance(x, bool) else None
 
 
 def funnel_text(f: dict) -> str:

@@ -1065,6 +1065,40 @@ async def search_explain(request: Request):
     return out
 
 
+@app.post("/api/search/edge")
+async def search_edge(request: Request):
+    """The ask's own edge: the parcels that meet every hard requirement but one, grouped by the one
+    they fail, with how far short they fall in that requirement's own unit. A screen that answers
+    with four tracts where the buyer wanted forty leaves the obvious question unasked — what would
+    one more mile, or fifty fewer acres, have found — and this answers it in figures rather than by
+    running the search again and again."""
+    u = current(request); require(u, "admin", "analyst", "viewer"); d = await body(request)
+    text = _s(d.get("text"))
+    if not text:
+        raise HTTPException(400, "say what you are trying to find")
+    ov = scenario_overrides(d.get("overrides")); ar = search_area(d.get("area"))
+    p = cr.parse(text)
+    if not p.get("use_stated"):
+        p["use"] = u["workspace"].get("default_use") or "data_center"
+    for k, v in (ov or {}).items():
+        p[k] = v
+    if ar:
+        p["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
+        p["circle"] = list(ar["circle"]) if ar.get("circle") else None
+    try:
+        within = float(d.get("within") or 0.25)
+    except (TypeError, ValueError):
+        within = 0.25
+    within = min(max(within, 0.01), 1.0)
+    t0 = now()
+    with _index_lock:
+        out = cr.near_misses(p, index_con(), index_dir=INDEX, within=within)
+    out["text"] = text
+    out["understood"] = p.get("understood") or []
+    out["seconds"] = round(now() - t0, 1)
+    return out
+
+
 @app.post("/api/search/scenarios")
 async def search_scenarios(request: Request):
     """The Scenario Engine on a search: the ask as parsed against up to six

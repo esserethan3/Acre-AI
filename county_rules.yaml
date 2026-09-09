@@ -26452,6 +26452,32 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    reported_min_lot_public_water_acres: 0.5
+    reported_min_lot_private_well_acres: 1.0
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        THESE FIGURES ARE THE STATE FLOOR, NOT A RAISE ON IT. 30 TAC
+        285.4(a)(1) sets exactly 0.5 acres on a public supply and 1.0 on a
+        well, so the reported county figures and the floor already encoded
+        below are the same two numbers. NOT ONE ACRE OF THIS COUNTY'S YIELD
+        MOVES on this finding, and the rows are left exactly as they were.
+
+        What the finding does buy is confidence, and confidence in one
+        direction only. The reported public-water figure is well attested; the
+        private-well figure is reported at HIGH CONFIDENCE rather than
+        verified, and the difference matters because the well row is the one
+        this platform scores every parcel against. A county figure can only sit
+        AT or ABOVE the floor, so the risk here is one-sided: if the report is
+        wrong, the true figure is larger and the encoded yield is an
+        overestimate. Status stays UNVERIFIED until the county's own order is
+        read, because a figure that happens to equal the floor is still not a
+        figure anyone has read.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -27425,6 +27451,26 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    county_subdivision_rules_exist: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        REPORTED: the county has subdivision rules; the numeric minimum is open.
+        Existence alone changes nothing about the encoded floor, but it does
+        change what to ask for — the question moves from "does an instrument
+        exist" to "what does section X say", which is a call the County Clerk
+        can answer rather than a search.
+
+        A NOTE ON THE NAME. "Camp" is an ordinary English word as well as a
+        Texas county, which is why rulesgate requires the phrase "Camp County"
+        rather than the bare name: a document mentioning a camp, a campground or
+        a summer camp would otherwise satisfy a bare-name check and let an
+        unrelated instrument through. Live Oak and Orange have the same problem.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -27844,6 +27890,26 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    subdivision_rules_current: true
+    reported_adopted_on: "2025-12-23"
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        REPORTED: current subdivision rules exist and were adopted 2025-12-23.
+        THE ACREAGE IS UNRESOLVED — the existence and the date are the finding,
+        the number is not.
+
+        A NINE-MONTH-OLD INSTRUMENT IS THE MOST VALUABLE KIND TO CHASE and the
+        most dangerous to guess at, because a county that has just rewritten its
+        rules is a county whose old figures are wrong and whose new ones nobody
+        has indexed. This entry keeps the state floor and flags the date, so the
+        next research pass knows there is a specific document with a specific
+        adoption date to ask the County Clerk for by name.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -29206,6 +29272,25 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    local_program: true
+    residential_permit_fee_usd: 310
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        REPORTED: the county runs its own on-site sewage programme as a TCEQ
+        authorised agent and charges $310 for a residential permit. A fee is a
+        COST fact, not a yield fact — it belongs in a development budget and
+        changes no lot count — but it is also the strongest available evidence
+        that a written county order exists, because a county cannot lawfully
+        charge a permit fee under a programme it has not adopted by order.
+
+        So the fee is the lead, not the answer: RECORDS REQUEST for the adopted
+        order. Until it is in hand the lot rows stay at the state floor.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -30144,6 +30229,26 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    reported_min_lot_public_water_acres: 0.5
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        REPORTED as the operative baseline on a public supply, and it is the 30
+        TAC 285.4(a)(1)(A) floor exactly — so, as in Aransas, the finding
+        confirms the encoded row rather than changing it.
+
+        THE PRIVATE-WELL BRANCH IS OPEN, and in this county that is the branch
+        that matters least and is hardest to close: Galveston is nearly all
+        served by public supply, so the well row governs a small share of the
+        acres while being the row this platform scores against by default. The
+        practical effect is that the county's leads are priced off a row whose
+        water assumption rarely holds here. That is a scoring-model observation,
+        not a rule, and it belongs in the note rather than in a figure.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -31089,6 +31194,22 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    records_request_required: true
+    designated_representative: "Jason Turner"
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        RECORDS REQUIRED, and there is a named person to ask: the county's
+        designated representative for on-site sewage is Jason Turner. A named
+        official is what turns a research task into a phone call, which is the
+        difference between a county that stays at the floor for another year and
+        one that closes in a week. The lot rows stay at the 30 TAC 285.4 floor
+        until the order is read.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -32554,6 +32675,19 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    records_request_required: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        RECORDS REQUIRED. No county instrument was reachable online; the rules,
+        if written, are held in the county's own files. The lot rows stay at the
+        30 TAC 285.4 floor, which for this county means the encoded yields are
+        upper bounds and nothing about them has been read.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -34227,6 +34361,32 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    reported_min_lot_sq_ft: 5000
+    reported_floodplain_excluded: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        REPORTED: a 5,000 square foot minimum lot, PLUS enough acreage to site
+        an on-site sewage facility, with floodplain subtracted before the test.
+
+        THE 5,000 SQUARE FEET IS NOT THE BINDING NUMBER — it is 0.115 acres,
+        well under both limbs of the 30 TAC 285.4 floor, so on any septic lot
+        the state floor governs and the county's own figure never binds. What
+        binds is the second half of the sentence, "enough acreage for an OSSF",
+        which is not a number at all and cannot be encoded as one.
+
+        The floodplain exclusion IS material and IS new: it makes this a NET
+        county in a coastal one where floodplain is a large share of the ground,
+        so a lot count taken off gross acreage here runs high by more than the
+        usual margin. It is not encoded as measured_on yet because the exclusion
+        was reported rather than read, and a net basis with no instrument behind
+        it would understate yield on the strength of a summary. Recorded as the
+        open question instead.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -36032,6 +36192,19 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    records_request_required: true
+    designated_representative: "Kyle Lomax"
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        RECORDS REQUIRED. The county's Director and OSSF Inspector is Kyle
+        Lomax. Same standing as Hockley: a named official, no instrument read,
+        rows held at the 30 TAC 285.4 floor.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -37240,6 +37413,29 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    subdivision_fixed_min_lot: none_found
+    manufactured_home_rental_community_area_basis: net_of_easements
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        REPORTED, and the useful half is the negative: NO fixed subdivision lot
+        minimum was found. A county with no county-set minimum falls to the 30
+        TAC 285.4 floor, which is what the rows below already carry, so the
+        encoded figures are right for the reason the entry now states rather
+        than by default.
+
+        The one net basis found belongs to the MANUFACTURED-HOME RENTAL
+        COMMUNITY rules and is defined there as gross less easements. It is
+        recorded but NOT applied to the lot rows: an MHRC is a rental community
+        under separate county rules, not a platted subdivision, and carrying its
+        measure across would net acres off lots it was never written for. Kaufman
+        and Sabine are already in the spec as counties whose overlay rules are
+        kept separate from their lot rules for the same reason.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -37866,6 +38062,32 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    permit_required_all_acreage: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        REPORTED, NOT READ HERE. The county is reported to require an OSSF
+        permit on every tract regardless of acreage — i.e. it does not honour
+        the 30 TAC 285 planning-material exemption for large tracts. That is a
+        PERMIT rule, not a lot-size rule: it adds a step and a fee to a
+        development, it does not change how many lots a tract yields, so no
+        figure in this entry moves on it.
+
+        RETRIEVAL FAILED 2026-09-09, and the failure is instructive. Every
+        plausible Texas domain for this county — co.wichita.tx.us,
+        wichitacountytx.gov, wichitacounty.gov, wichitacountytexas.gov —
+        refused the connection from here. The one host that DID answer,
+        wichitacounty.org, is Wichita County KANSAS: its navigation offers a
+        Register of Deeds and an Appraiser, which are Kansas offices and not
+        Texas ones. Reading a lot minimum off that site would have produced a
+        confident, sourced, entirely wrong Texas rule, and it is precisely what
+        rulesgate's county check exists to stop — a document that never names
+        "Wichita County, Texas" cannot pass it however official it looks.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -38180,6 +38402,40 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  # ---------------------------------------------------------------------------
+  # DO NOT INGEST THE PUBLISHED FILE. Zavala is the case that produced
+  # platform/bulk/rulesgate.py, and it is recorded here so the next reader does
+  # not spend the afternoon this one did.
+  ossf_program:
+    adopts: unknown
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: primary_ordinance
+      source_url: "https://www.co.zavala.tx.us/"
+      as_of: "2026-09-09"
+      ttl_days: 180
+      note: >
+        ADOPTION NOT VERIFIED. The subdivision file the county currently
+        publishes is labelled a PUBLIC HEARING DRAFT — a proposal put out for
+        comment, not law — and it carries an acreage table that reads exactly
+        like an adopted one. A reader who goes straight to the table gets
+        numbers the county has never enacted.
+
+        RETRIEVED AND GATED 2026-09-09. co.zavala.tx.us serves two files under
+        the heading "Subdivision Regulation Public Notice", English and
+        Spanish. The English one was fetched and put through rulesgate: it is a
+        two-page image-only scan with NO TEXT LAYER AT ALL, so the gate
+        short-circuited at check 0 rather than reporting five checks against an
+        empty string. Nothing in it has been read. That is a different fact
+        from failing a check and the entry says so rather than implying the
+        document was examined and found wanting.
+
+        WHAT WOULD CLOSE THIS: a signed Commissioners Court order, a final
+        adopted PDF, or approved minutes naming the adoption date. Until one of
+        those exists, the lot rows below stay at the 30 TAC 285.4 state floor —
+        which is where they were before this research and where they remain.
+        NOTHING IN THE DRAFT WAS ENCODED.
   completeness:
     pct_verified: 35
     blocking_unverified: []

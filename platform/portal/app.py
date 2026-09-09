@@ -3771,6 +3771,66 @@ async def county_report(request: Request):
             "matched": (ask or {}).get("matched"), "gates": len(brief["gates"]), "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
+COMPARE_COUNTIES_MAX = 4
+
+
+@app.post("/api/reports/counties")
+async def counties_report(request: Request):
+    """Two to four counties side by side on the rows the brief carries — the land by size, what an
+    ask (if one is given) finds in each, the grid, the roll, the rules each county has encoded and
+    what Acre knows there — so a shortlist of counties can be settled on one page."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    names = d.get("counties")
+    if not isinstance(names, list) or not 2 <= len(names) <= COMPARE_COUNTIES_MAX:
+        raise HTTPException(400, f"name two to {COMPARE_COUNTIES_MAX} counties to compare")
+    want = []
+    for raw in names:
+        nm = str(raw or "").strip()
+        if not re.fullmatch(r"[A-Za-z .'-]{2,40}", nm):
+            raise HTTPException(400, "each county is a Texas county's name")
+        if nm.lower() in {w.lower() for w in want}:
+            raise HTTPException(400, "name each county once")
+        want.append(nm)
+    t0 = now()
+    text = _s(d.get("text"))
+    asks: dict = {}
+    if text:
+        ov = scenario_overrides(d.get("overrides"))
+        p_ = cr.parse(text)
+        if not p_.get("use_stated"):
+            p_["use"] = u["workspace"].get("default_use") or "data_center"
+        for k, v in (ov or {}).items():
+            p_[k] = v
+        p_["counties"] = list(want)
+        with _index_lock:
+            w = cr.by_county(p_, index_con(), index_dir=INDEX)
+        asks = {c_["county"].lower(): c_ for c_ in w["counties"]}
+    cols = []
+    with _index_lock:
+        for nm in want:
+            facts = county_facts(nm)                     # a county not in the index is a 404 here as everywhere
+            cols.append({"county": nm, "facts": facts, "coverage": county_coverage(nm), "gates": _gates(nm),
+                         "ask": dict(asks.get(nm.lower()) or {"county": nm, "matched": 0}) if text else None})
+    cmp_ = {"columns": cols, "text": text or None}
+    author = u.get("name") or u.get("email")
+    html = memo_mod.counties_html(cmp_, u["workspace"], author=author)
+    md = memo_mod.counties_markdown(cmp_, u["workspace"])
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
+        fh.write(md)
+    title = "Counties compared: " + ", ".join(want) + (f" — {sum((c_['ask'] or {}).get('matched') or 0 for c_ in cols):,} meet the ask" if text else "")
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'counties')",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    db.log(_dbcon, u["workspace_id"], u["id"], "counties compared: " + ", ".join(want))
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "counties": want,
+            "matched": {c_["county"]: (c_["ask"] or {}).get("matched") for c_ in cols} if text else None,
+            "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
+
+
 @app.get("/r/{token}.pdf")
 def report_pdf(token: str):
     r = q1("select * from reports where token=?", (token,))

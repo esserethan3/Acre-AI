@@ -200,6 +200,9 @@ def main() -> None:
         ev("document.querySelector('#mapAsk').click(); true")
         check(until("!MAP.getLayer('county-fill') && document.querySelector('#mapLegend').hidden", 30), "unticking takes the shading and its legend away")
         check(go("#/search/" + urllib.parse.quote(q), "document.querySelectorAll('#view tbody tr').length > 0", 90), "the results come back after the map")
+        # counties compared: ticking the county roll-up puts two side by side
+        ev("document.querySelector('#whereCard').open = true; document.querySelector('#whereCard').dispatchEvent(new Event('toggle')); true")
+        check(until("!!document.querySelector('#cmpGo') && document.querySelector('#cmpGo').disabled", 60), "the roll-up offers the comparison, refused until two counties are ticked")
         check(ev("(() => { const i = document.querySelector('#view .rsel'); if (!i) return 'no checkbox'; i.click(); const b = document.querySelector('#selBar'); return !b.hidden && document.querySelector('#selN').textContent === '1 selected' && location.hash.startsWith('#/search/'); })()") is True,
               "ticking a result shows the selection bar with the count and stays on the page")
         ev("document.querySelector('#selAdd').click(); true")

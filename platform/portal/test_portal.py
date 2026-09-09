@@ -1566,6 +1566,17 @@ def main() -> None:
           and cx2.get("/api/coverage").status_code == 403 and TestClient(A.app).get("/api/coverage").status_code == 401,
           "the read is cached, an unknown county is a 404, a name that is not one is a 400, a viewer reads it and a consultant does not")
     check('id="covCard"' in _ajs and "api/coverage?county=" in _ajs and "A blank means" in _ajs, "the Data page carries the county picker and the table")
+    # whether a county's lot rules are its own or the state's floor
+    _rs = _cv["rules"]
+    check(_rs["encoded"] and _rs["standing"] in ("the county's own order", "the state floor") and _rs["lot_rules"]
+          and all(x_["acres"] and x_["water"] and x_["measured_on"] for x_ in _rs["lot_rules"])
+          and _rs["cited_nodes"] >= 1 and 0 <= _rs["verified_nodes"] <= _rs["cited_nodes"] and 0 <= (_rs["confidence"] or 0) <= 1,
+          f"the coverage read says whether the county's lot rules are its own or the state's ({_rs['standing']}, {_rs['verified_nodes']}/{_rs['cited_nodes']} verified)")
+    check(A.county_rules_standing("Nowhere-at-all") == {"encoded": False, "standing": "not encoded",
+          "note": "No rule set for this county: the engine reads the statutory floors and says so on every parcel here."},
+          "a county with no rule set says so rather than implying a floor it does not carry")
+    check('id="covRules"' in _ajs and "st.floor_only ? 'warn' : 'ok'" in _ajs and "not encoded" in _ajs,
+          "the Data page marks a state-floor county differently from one read from its own order")
     # where to look: the ask's hard requirements counted county by county
     _wcq = "200 to 600 acres with 345 kV within 3 miles"
     _wf = c.post("/api/search", json={"text": _wcq}).json()
@@ -1632,6 +1643,10 @@ def main() -> None:
     check(A.memo_mod._gate_label({"path": "lot_size_rules[1].min_lot_acres"}) == "lot size rules 2 · min lot acres"
           and A.memo_mod._gate_label({"label": "Water"}) == "Water" and A.memo_mod._gate_label({}) == "—",
           "a rule names itself from the path it sits at, so no cell in the rules table is blank")
+    import html as _htm
+    check("Standing: " in _cbh and _htm.escape(_cv["rules"]["note"]) in _cbh and "Lot on" in _cbh
+          and "Standing: **" in _cbm and _cv["rules"]["note"] in _cbm,
+          "the county brief opens its rules section with where the rules came from")
     _cbr = next(r_ for r_ in c.get("/api/reports").json()["reports"] if r_["id"] == _cb["id"])
     check(_cbr["kind"] == "county" and _cbr["apn"] is None and _cbr["project_id"] is None and _cbr["county"] is None,
           "the brief is its own kind of memo on the Reports page")

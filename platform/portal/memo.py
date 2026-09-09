@@ -904,7 +904,17 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
     parts.append(f"<h2>{'4' if ask else '3'} · The roll</h2><table><tr><th>Special appraisal</th><th>Homestead</th><th>Held 7 years or more</th><th>Median assessed land value an acre</th></tr>"
                  f"<tr><td>{_pctf(f['special_appraisal_share'])}</td><td>{_pctf(f['homestead_share'])}</td><td>{_pctf(f['held_7yr_share'])}</td>"
                  f"<td>{'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}</td></tr></table>")
+    st = c.get("rules") or {}
     parts.append(f"<h2>{'5' if ask else '4'} · The county's own rules</h2>")
+    if st.get("encoded"):
+        parts.append(f"<p><b>Standing: {_esc(st.get('standing') or '')}.</b> {_esc(st.get('note') or '')}"
+                     + (f" {st['verified_nodes']} of {st['cited_nodes']} cited nodes are verified." if st.get("cited_nodes") else "") + "</p>")
+        if st.get("lot_rules"):
+            parts.append("<table><tr><th>Lot on</th><th>Minimum</th><th>Measured</th><th>From</th></tr>"
+                         + "".join(f"<tr><td>{_esc((r.get('water') or '').replace('_', ' '))} · {_esc((r.get('sewer') or '').replace('_', ' '))}</td>"
+                                   f"<td>{_num(r.get('acres'), 2)} acres</td><td>{_esc(r.get('measured_on') or 'gross')}</td>"
+                                   f"<td class=mute>{_esc((r.get('source_type') or '').replace('_', ' '))}"
+                                   f"{(' · ' + _esc(r['as_of'])) if r.get('as_of') else ''}</td></tr>" for r in st["lot_rules"]) + "</table>")
     if gates:
         parts.append("<table><tr><th>Rule</th><th>Value</th><th>Weight</th><th>Status</th><th>Source</th></tr>"
                      + "".join(f"<tr><td>{_esc(_gate_label(g))}</td><td>{_esc(str(g.get('value')) if g.get('value') is not None else '—')}</td>"
@@ -942,6 +952,12 @@ def county_markdown(c: dict, ws: dict) -> str:
           f"- homestead on {_pctf(f['homestead_share'])}", f"- held seven years or more: {_pctf(f['held_7yr_share'])}",
           f"- median assessed land value an acre: {'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}"]
     L += ["", "## The county's own rules", ""]
+    st = c.get("rules") or {}
+    if st.get("encoded"):
+        L += [f"- Standing: **{st.get('standing')}**. {st.get('note')}", ""]
+        L += [f"- minimum lot on {(r.get('water') or '').replace('_', ' ')} with {(r.get('sewer') or '').replace('_', ' ')}: "
+              f"{_num(r.get('acres'), 2)} acres, measured {r.get('measured_on') or 'gross'} ({(r.get('source_type') or '').replace('_', ' ')})"
+              for r in (st.get("lot_rules") or [])] + [""]
     L += ([f"- {_gate_label(g)}: {g.get('value')} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'}) — {g.get('source') or 'no source on file'}" for g in gates[:24]]
           or ["- No rule set is encoded for this county yet; the engine reads the statutory floors and says so."])
     L += ["", "## What Acre knows here", "", "| Read | Source | Parcels | Share |", "|---|---|---|---|"]

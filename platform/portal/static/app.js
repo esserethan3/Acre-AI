@@ -1422,7 +1422,9 @@ async function data() {
       out.innerHTML = '<p class="mute small">Reading the index…</p>';
       try { const r = await api('/api/coverage?county=' + encodeURIComponent(sel.value));
         const res = (r.terrain_res_m || []).map(x => `${x.metres} m on ${fmt(x.parcels)}`).join(', ');
+        const st = r.rules || {};
         out.innerHTML = `<p class="small"><b>${esc(r.county)}</b> — ${fmt(r.parcels)} parcels indexed${r.indexed ? `, last ${esc(r.indexed)}` : ''}${res ? ` · terrain read at ${esc(res)}` : ''}</p>
+          <p class="small" id="covRules">Lot rules: <b class="${st.encoded ? (st.floor_only ? 'warn' : 'ok') : 'bad'}">${esc(st.standing || 'not encoded')}</b>${(st.lot_rules || []).map(x => ` · ${esc((x.water || '').replace(/_/g, ' '))} ${fmt(x.acres, 2)} ac`).join('')}${st.cited_nodes ? ` · ${st.verified_nodes} of ${st.cited_nodes} cited nodes verified` : ''}<br><span class="mute">${esc(st.note || '')}</span></p>
           <div class="tbl"><table><caption class="sr">Reads stamped in ${esc(r.county)}</caption><thead><tr><th>Read</th><th>Source</th><th class="n">Parcels</th><th class="n">Share</th><th>A blank means</th></tr></thead><tbody>`
           + r.reads.map(x => `<tr><td>${esc(x.label)}</td><td class="small mute">${esc(x.source)}</td><td class="n">${fmt(x.stamped)}</td><td class="n"><b class="${x.share >= 0.99 ? '' : x.share >= 0.5 ? 'warn' : 'bad'}">${x.share == null ? '—' : pct(100 * x.share)}</b></td><td class="small mute">${esc(x.blank)}</td></tr>`).join('')
           + '</tbody></table></div>'; }

@@ -3736,6 +3736,39 @@ def county_facts(county: str) -> dict:
             "permits_per_1k": num("permits_per_1k", 2)}
 
 
+def county_rules_standing(county: str) -> dict:
+    """How well the platform knows this county's own rules, as opposed to the state's. The engine
+    scores a state-floor county and a county read from its own order alike; a buyer choosing between
+    them should be able to see which is which, so this says it plainly."""
+    rules = _county_rules(county)
+    if not rules:
+        return {"encoded": False, "standing": "not encoded",
+                "note": "No rule set for this county: the engine reads the statutory floors and says so on every parcel here."}
+    lot = []
+    floor_only = True
+    for r_ in (rules.get("lot_size_rules") or []):
+        m = r_.get("min_lot_acres") or {}
+        pv = m.get("provenance") or {}
+        lot.append({"water": r_.get("water_source"), "sewer": r_.get("sewer_source"),
+                    "acres": m.get("value"), "measured_on": r_.get("measured_on") or "gross",
+                    "source_type": pv.get("source_type"), "as_of": pv.get("as_of")})
+        if pv.get("source_type") not in (None, "state_rule"):
+            floor_only = False
+    gates = _gates(county)
+    ok = sum(1 for g in gates if (g.get("status") or "") == "VERIFIED")
+    read = ((rules.get("platting") or {}).get("county_instrument_read") or {}).get("value")
+    standing = ("the county's own order" if not floor_only else "the state floor")
+    return {"encoded": True, "standing": standing, "floor_only": floor_only,
+            "county_instrument_read": (True if read is None and not floor_only else bool(read)),
+            "lot_rules": lot, "cited_nodes": len(gates), "verified_nodes": ok,
+            "confidence": round(ok / len(gates), 2) if gates else None,
+            "note": ("Read from this county's own instrument, so the minimum is the county's own figure."
+                     if not floor_only else
+                     "Encoded at the statewide floor of 30 TAC 285.4 with the county's own order unread. A county may "
+                     "raise that floor and may not go below it, so the figures here are minimums and any lot yield taken "
+                     "from them is an upper bound.")}
+
+
 @app.get("/api/coverage")
 def coverage(request: Request, county: str | None = None):
     """What Acre knows, county by county: with `county=`, that county's reads and their shares;
@@ -3753,7 +3786,9 @@ def coverage(request: Request, county: str | None = None):
     if not re.fullmatch(r"[A-Za-z .'-]{2,40}", name):
         raise HTTPException(400, "county is a Texas county's name")
     with _index_lock:
-        return county_coverage(name)
+        out = county_coverage(name)
+    out["rules"] = county_rules_standing(name)
+    return out
 
 
 SHORTLIST_MEMO_SITES = 25          # Tier 1's own size: the shortlist is what the screen put at the top
@@ -3841,7 +3876,8 @@ async def county_report(request: Request):
             w = cr.by_county(p_, index_con(), index_dir=INDEX)
         here = next((c_ for c_ in w["counties"] if c_["county"].lower() == name.lower()), None)
         ask = dict(here or {"county": name, "matched": 0})
-    brief = {"facts": facts, "coverage": cov, "gates": _gates(name), "ask": ask, "text": text or None}
+    brief = {"facts": facts, "coverage": cov, "gates": _gates(name), "ask": ask, "text": text or None,
+             "rules": county_rules_standing(name)}
     author = u.get("name") or u.get("email")
     html = memo_mod.county_html(brief, u["workspace"], author=author)
     md = memo_mod.county_markdown(brief, u["workspace"])

@@ -312,6 +312,8 @@ def main() -> None:
         ev("(() => { const s = document.querySelector('#covSel'); s.value = 'Bell'; s.dispatchEvent(new Event('change')); return true; })()")
         check(until("document.querySelector('#covOut').textContent.includes('Flood zones') && document.querySelector('#covOut').textContent.includes('parcels indexed')", 30)
               and ev("document.querySelectorAll('#covOut tbody tr').length >= 8") is True, "picking a county lists every read with its share")
+        check(ev("!!document.querySelector('#covRules') && /own order|state floor/.test(document.querySelector('#covRules').textContent) && /\\d+ of \\d+ cited nodes verified/.test(document.querySelector('#covRules').textContent)") is True,
+              "the county's lot rules say whether they are its own or the state's floor, with the cited nodes counted")
         # the county brief: the same county on one shareable page
         ev("window.__brief = null; window.open = u => { window.__brief = u; return null; }; true")
         check(until("!!document.querySelector('#covBrief') && !document.querySelector('#covBrief').disabled", 20), "the brief is offered once a county is picked")

@@ -666,12 +666,12 @@ def _failed(keys: tuple) -> None:
 @app.post("/api/login")
 async def login(request: Request):
     d = await body(request)
-    email = (d.get("email") or "").strip().lower()
+    email = _s(d.get("email"), 200).lower()
     keys = (f"e:{email}", f"a:{_client(request)}")
     if _throttled(keys):
         raise HTTPException(429, "too many attempts — wait ten minutes")
     with _dblock:
-        u = db.check_password(_dbcon, email, d.get("password") or "")
+        u = db.check_password(_dbcon, email, _s(d.get("password"), 1000))
     if not u:
         _failed(keys)
         raise HTTPException(401, "that email and password do not match")
@@ -747,7 +747,7 @@ async def tfa_enable(request: Request):
         raise HTTPException(400, "set the second factor up first")
     if row["totp_enabled"]:
         return {"enabled": True}
-    counter = totp.verify(row["totp_secret"], d.get("code"))
+    counter = totp.verify(row["totp_secret"], _s(d.get("code"), 12))
     if counter is None:
         raise HTTPException(400, "that code is not right — check the phone's clock and try the next one")
     x("update users set totp_enabled=1, totp_last=? where id=?", (counter, u["id"]))
@@ -759,7 +759,7 @@ async def tfa_enable(request: Request):
 async def tfa_disable(request: Request):
     u = current(request); _person(u); d = await body(request)
     with _dblock:
-        ok = db.check_password(_dbcon, u["email"], d.get("password") or "")
+        ok = db.check_password(_dbcon, u["email"], _s(d.get("password"), 1000))
     if not ok:
         raise HTTPException(401, "your password is needed to turn the second factor off")
     x("update users set totp_secret=null, totp_enabled=0, totp_last=null where id=?", (u["id"],))
@@ -772,9 +772,9 @@ async def password(request: Request):
     u = current(request); d = await body(request)
     if u.get("api"):
         raise HTTPException(403, "keys have no password")
-    pw = d.get("password") or ""
-    if len(pw) < 10:
-        raise HTTPException(400, "use at least ten characters")
+    pw_ = d.get("password"); pw: str = pw_ if isinstance(pw_, str) else ""
+    if len(pw) < 10 or len(pw) > 1000:
+        raise HTTPException(400, "use at least ten characters (and at most a thousand)")
     with _dblock:
         db.set_password(_dbcon, u["id"], pw)
     # every other session of this user ends with the old password
@@ -3519,17 +3519,17 @@ def activity(request: Request, q_: str = Query("", alias="q"), user: int = 0, fr
 @app.post("/api/team")
 async def team_invite(request: Request):
     u = current(request); require(u, "admin"); d = await body(request)
-    email = (d.get("email") or "").strip().lower(); role = d.get("role") or "analyst"
+    email = _s(d.get("email"), 200).lower(); role = _s(d.get("role"), 20) or "analyst"
     if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
         raise HTTPException(400, "an email address")
     if q1("select id from users where email=?", (email,)):
         raise HTTPException(409, "that address already has a login")
     with _dblock:
         try:
-            nu = db.create_user(_dbcon, u["workspace_id"], email, d.get("name") or email.split("@")[0], role, None, must_change=True)
+            nu = db.create_user(_dbcon, u["workspace_id"], email, _s(d.get("name"), 120) or email.split("@")[0], role, None, must_change=True)
         except ValueError as e:
             raise HTTPException(400, str(e))
-    if d.get("project_id") and role == "external":
+    if isinstance(d.get("project_id"), int) and role == "external":
         x("insert or ignore into project_members (project_id, user_id) values (?,?)", (int(d["project_id"]), nu["id"]))
     db.log(_dbcon, u["workspace_id"], u["id"], f"invited {email} as {role}")
     return nu

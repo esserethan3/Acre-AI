@@ -5442,6 +5442,78 @@ check(_nd.ok and _nd.status == "UNVERIFIED" and _nd.material[0].name == "date",
       "an adopted but undated instrument is encodable and UNVERIFIED — a "
       "MATERIAL gap in as_of, not grounds to throw the text away")
 
+# EVERY source_type IN THE SPEC IS A DECLARED TERM. This is a closed
+# vocabulary that nothing validated until "research_report" was added for the
+# 2026-09-09 batch and turned out to be brand new — eleven nodes deep before
+# anyone noticed the term had never existed. A typo (primary_ordnance,
+# state_rules) would have been just as invisible, and the portal branches on
+# this field: platform/portal/app.py reads a county as resting on the STATE
+# FLOOR when every lot rule's source_type is state_rule or absent, and as
+# having its own rule otherwise. A misspelled state_rule silently promotes a
+# floor county to a read one.
+_SRC_TYPES = {
+    "primary_ordinance",   # the county's or district's own adopted instrument
+    "primary_agency",      # an agency's own published material, not an ordinance
+    "statute",             # Texas statute or administrative code
+    "state_rule",          # the 30 TAC 285.4 floor standing in for an unread county
+    "research_report",     # reported by research, no instrument read — never a lot figure
+    "news", "secondary", "secondary_summary", "none",
+}
+_seen = {}
+def _walk(node, path):
+    if isinstance(node, dict):
+        pv = node.get("provenance")
+        if isinstance(pv, dict) and pv.get("source_type"):
+            _seen.setdefault(pv["source_type"], path)
+        for k, v in node.items():
+            _walk(v, f"{path}.{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            _walk(v, f"{path}[{i}]")
+_walk(SPEC, "spec")
+check(set(_seen) <= _SRC_TYPES,
+      f"every source_type is a declared term (undeclared: "
+      f"{ {k: _seen[k] for k in set(_seen) - _SRC_TYPES} })")
+
+# A RESEARCH REPORT MAY NEVER BE THE SOURCE OF A LOT FIGURE. The batch-2
+# counties are the reason this is a rule and not a habit: eleven of them had
+# figures reported that turned out to EQUAL 30 TAC 285.4 exactly, and encoding
+# those as county rules would have moved every one of them from "resting on the
+# state floor" to "county rule read" in the portal — the same numbers, a
+# completely false standing, and no way to tell afterwards which counties had
+# actually been read. Reported findings live in ossf_program; lot rows carry
+# only instruments and the floor.
+_bad = [(c["name"], r["water_source"])
+        for c in SPEC["counties"] for r in c.get("lot_size_rules") or []
+        if ((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
+            "source_type") in ("research_report", "news", "secondary",
+                               "secondary_summary")]
+check(not _bad, f"no lot figure rests on a research report or a secondary "
+                f"source (offenders: {_bad})")
+
+# The twelve batch-2 counties still read as FLOOR counties, which is the whole
+# point: research told us about their permit programmes, their fees and their
+# named officials, and told us nothing that raises a lot minimum.
+_b2 = ["Zavala", "Wichita", "Aransas", "Nueces", "Galveston", "Upshur",
+       "Cherokee", "Camp", "Deaf Smith", "Lamar", "Hockley", "Scurry"]
+_idx = {c["name"]: c for c in SPEC["counties"]}
+check(all(all(((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
+              "source_type") == "state_rule"
+              for r in _idx[n].get("lot_size_rules") or [])
+          and _idx[n].get("ossf_program") for n in _b2),
+      "the twelve batch-2 counties each carry a research finding AND still rest "
+      "every lot figure on the state floor — a fee, a permit rule or a named "
+      "official is not an acreage")
+
+# Zavala specifically: nothing from the draft was ingested.
+check(_idx["Zavala"]["ossf_program"]["adopts"] == "unknown"
+      and "ADOPTION NOT VERIFIED" in _idx["Zavala"]["ossf_program"]["provenance"]["note"]
+      and all(r["min_lot_acres"]["value"] in (0.5, 1.0)
+              for r in _idx["Zavala"]["lot_size_rules"]),
+      "Zavala's published PUBLIC HEARING DRAFT contributed NO figure — the "
+      "entry records that its adoption is unverified and holds both rows at "
+      "the state floor")
+
 # Somervell's two rows in the spec are the proof that one minimum_lot_size
 # field could never have held this county: 2 acres is wrong for a parcel on
 # public water and 1 acre is wrong for a parcel on a well, and only the pair

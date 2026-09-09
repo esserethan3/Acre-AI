@@ -188,6 +188,18 @@ def main() -> None:
               and ev("document.querySelectorAll('#view tbody tr').length > 0") is True, "a search screened to a map area says so as a chip and still lists its parcels")
         ev("document.querySelector('#areaClear').click(); true")
         check(until("!document.querySelector('#areaClear') && document.querySelectorAll('#view tbody tr').length > 0", 60), "the chip clears the area and the whole state is screened again")
+        # the ask painted county by county, on the map that already holds the county lines
+        check(go("#/map", "!!document.querySelector('#mapAsk')", 90) and until("typeof MAP !== 'undefined' && !!MAP && !!MAP.getSource && !!MAP.getSource('counties')", 60),
+              "the Map page offers to paint the ask by county, over the county lines it already draws")
+        ev("document.querySelector('#mapAsk').click(); true")
+        check(until("!!document.querySelector('#mapAskText table') && !!MAP.getLayer('county-fill')", 90)
+              and ev("(() => { const g = MAP.getSource('counties')._data; const b = g.features.find(f => f.properties.name === 'Bell'); return g.features.length === 254 && !!b && b.properties.matched >= 1 && b.properties.per_1k > 0; })()") is True,
+              "the shading and the table are the same count, joined onto every county in the state")
+        check(ev("document.querySelector('#mapLegend').textContent.includes('none') && document.querySelector('#mapLegend').textContent.includes('A count, not a rate') && !document.querySelector('#mapAskM').disabled") is True,
+              "the legend names its classes and the none class, and the rate can be asked for instead")
+        ev("document.querySelector('#mapAsk').click(); true")
+        check(until("!MAP.getLayer('county-fill') && document.querySelector('#mapLegend').hidden", 30), "unticking takes the shading and its legend away")
+        check(go("#/search/" + urllib.parse.quote(q), "document.querySelectorAll('#view tbody tr').length > 0", 90), "the results come back after the map")
         check(ev("(() => { const i = document.querySelector('#view .rsel'); if (!i) return 'no checkbox'; i.click(); const b = document.querySelector('#selBar'); return !b.hidden && document.querySelector('#selN').textContent === '1 selected' && location.hash.startsWith('#/search/'); })()") is True,
               "ticking a result shows the selection bar with the count and stays on the page")
         ev("document.querySelector('#selAdd').click(); true")

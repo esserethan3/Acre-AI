@@ -1555,6 +1555,12 @@ def main() -> None:
           "an area, an override and a county in the sentence all reach it; an empty ask, a bad area and an unknown override are refused, a viewer reads it and a consultant does not")
     check('id="whereCard"' in _ajs and "/api/search/counties" in _ajs and "Median miles to HV" in _ajs and "Only ${esc(c.county)}" in _ajs,
           "the results page opens the county roll-up on demand and offers a chip per county")
+    check(all(c_["parcels"] == 2 and c_["per_1k"] == round(1000 * c_["matched"] / 2, 2) for c_ in _wc["counties"]) and A.index_counties()["Bell"] == 2,
+          f"each county carries the parcels it has indexed and the rate that makes a count comparable ({_wc['counties'][0]['per_1k']} per 1,000)")
+    check('id="mapAsk"' in _ajs and 'id="mapAskM"' in _ajs and 'id="mapLegend"' in _ajs and "'county-fill'" in _ajs
+          and "ASK_BREAKS = {matched: [10, 50, 200, 1000], per_1k: [1, 5, 15, 40]}" in _ajs and "A count, not a rate" in _ajs
+          and "The classes are fixed, so one ask can be compared with another" in _ajs and "ASK_NONE" in _ajs,
+          "the Map page paints the ask by county with fixed classes, a rate beside the count, a none class of its own and a legend")
     # the county brief: one county read as a county, under the same share token, PDF and markdown
     _cb = c.post("/api/reports/county", json={"county": "Bell"}).json()
     _cbh = c.get(_cb["url"]).text; _cbm = c.get(_cb["url"] + ".md").text

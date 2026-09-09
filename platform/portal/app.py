@@ -148,6 +148,28 @@ def index_status() -> dict:
             "latest": max((v.get("indexed", "") for v in done.values()), default=None)}
 
 
+_meta_counties: dict = {}
+
+
+def index_counties() -> dict:
+    """Each county's indexed parcel count, from the index's own meta file. It is the denominator
+    that turns a count of matching parcels into a rate — a big county holds more of everything."""
+    path = os.path.join(INDEX, ".meta.json")
+    try:
+        key = os.path.getmtime(path)
+    except OSError:
+        return {}
+    if _meta_counties.get("key") != key:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                meta = json.load(fh)
+        except (OSError, ValueError):
+            return {}
+        _meta_counties.clear()
+        _meta_counties.update({"key": key, "rows": {k: v.get("rows", 0) for k, v in (meta.get("counties") or {}).items()}})
+    return _meta_counties.get("rows") or {}
+
+
 def q(sql: str, args: tuple = ()) -> list:
     with _dblock:
         return db.rows(_dbcon.execute(sql, args))
@@ -966,6 +988,10 @@ async def search_counties(request: Request):
         _counties_cache[key] = {"at": now(), "out": json.loads(json.dumps(out))}
         if len(_counties_cache) > 20:
             _counties_cache.pop(next(iter(_counties_cache)))
+    have = index_counties()
+    for row in out["counties"]:
+        row["parcels"] = have.get(row["county"])
+        row["per_1k"] = round(1000 * row["matched"] / row["parcels"], 2) if row.get("parcels") else None
     out["text"] = text
     out["asked_counties"] = p.get("counties") or []
     out["seconds"] = round(now() - t0, 1)

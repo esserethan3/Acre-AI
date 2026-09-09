@@ -2691,25 +2691,71 @@ async def site_patch(request: Request, sid: int):
     if "assigned_to" in d:
         # who is working the site: a person of the workspace, or nobody; the board and the Sites page say who, and the site's history records the hand-over
         require(u, "admin", "analyst")
-        who = d["assigned_to"]
-        if who in (None, "", 0, "0"):
-            x("update sites set assigned_to=null, updated=? where id=?", (now(), sid))
-            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "assigned", "unassigned"))
-        else:
-            try:
-                t = q1("select id, name, email from users where id=? and workspace_id=?", (int(who), u["workspace_id"]))
-            except (TypeError, ValueError):
-                t = None
-            if not t:
-                raise HTTPException(400, "assign the site to someone in this workspace")
-            x("update sites set assigned_to=?, updated=? where id=?", (t["id"], now(), sid))
-            x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "assigned", f"assigned to {t['name'] or t['email']}"))
-            if t["id"] != u.get("id") and (s.get("assigned_to") != t["id"]):
-                # the person it went to hears about it — an alert of their own; nobody is told about their own hand-over to themselves
-                alert(u["workspace_id"], "assigned", f"{u.get('name') or u.get('email')} assigned you {s['county']} {s['apn']}" + (f" ({memo_mod.STAGE_LABEL.get(s['stage'], s['stage'])})" if s.get("stage") else ""),
-                      {"county": s["county"], "apn": s["apn"], "by": u.get("name") or u.get("email"), "stage": s.get("stage")}, site_id=sid, user_id=t["id"])
-        db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: " + ("unassigned" if who in (None, "", 0, "0") else "assigned"))
+        t = _assignee(u, d["assigned_to"])
+        _assign_site(u, s, t)
+        db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: " + ("assigned" if t else "unassigned"))
     return site_get(request, sid)
+
+
+def _assignee(u: dict, who) -> dict | None:
+    """The person of the workspace a site goes to, or None for nobody; anyone else is refused."""
+    if who in (None, "", 0, "0"):
+        return None
+    try:
+        t = q1("select id, name, email from users where id=? and workspace_id=?", (int(who), u["workspace_id"]))
+    except (TypeError, ValueError):
+        t = None
+    if not t:
+        raise HTTPException(400, "assign the site to someone in this workspace")
+    return t
+
+
+def _assign_site(u: dict, s: dict, t: dict | None) -> bool:
+    """One site to a person or to nobody: the row, the history line and the person's own alert;
+    False when the site already stood that way, so nothing is written twice."""
+    sid = s["id"]
+    if t is None:
+        if s.get("assigned_to") is None:
+            return False
+        x("update sites set assigned_to=null, updated=? where id=?", (now(), sid))
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "assigned", "unassigned"))
+        return True
+    if s.get("assigned_to") == t["id"]:
+        return False
+    x("update sites set assigned_to=?, updated=? where id=?", (t["id"], now(), sid))
+    x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "assigned", f"assigned to {t['name'] or t['email']}"))
+    if t["id"] != u.get("id"):
+        # the person it went to hears about it — an alert of their own; nobody is told about their own hand-over to themselves
+        alert(u["workspace_id"], "assigned", f"{u.get('name') or u.get('email')} assigned you {s['county']} {s['apn']}" + (f" ({memo_mod.STAGE_LABEL.get(s['stage'], s['stage'])})" if s.get("stage") else ""),
+              {"county": s["county"], "apn": s["apn"], "by": u.get("name") or u.get("email"), "stage": s.get("stage")}, site_id=sid, user_id=t["id"])
+    return True
+
+
+@app.post("/api/sites/assign")
+async def sites_assign(request: Request):
+    """Several sites to one person at once — {ids, assigned_to} — under the same rules as one: a person of
+    the workspace or nobody, a site already with them left as it is, a hand-over on each site's history
+    and an alert to the person, one activity line for the lot. Up to MOVE_MAX sites a call."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    ids = d.get("ids")
+    if not isinstance(ids, list) or not ids or len(ids) > MOVE_MAX:
+        raise HTTPException(400, f"ids: a list of one to {MOVE_MAX} site ids")
+    try:
+        ids = sorted({int(i) for i in ids})
+    except (TypeError, ValueError) as e:
+        raise HTTPException(400, "every id must be a number") from e
+    t = _assignee(u, d.get("assigned_to"))
+    rows = q(f"select * from sites where workspace_id=? and id in ({','.join('?' * len(ids))})", (u["workspace_id"], *ids))
+    missing = sorted(set(ids) - {r["id"] for r in rows})
+    if missing:
+        raise HTTPException(404, f"no site {missing[0]} in this workspace")
+    for r in rows:
+        if r.get("project_id"):
+            project_for(u, r["project_id"])
+    changed = sum(1 for r in rows if _assign_site(u, r, t))
+    who = (t["name"] or t["email"]) if t else None
+    db.log(_dbcon, u["workspace_id"], u["id"], f"{changed} of {len(rows)} sites " + (f"assigned to {who}" if t else "unassigned"))
+    return {"assigned": changed, "skipped": len(rows) - changed, "assignee": who, "assigned_to": t["id"] if t else None}
 
 
 @app.delete("/api/sites/{sid}")
@@ -3255,7 +3301,7 @@ def data(request: Request):
                      "webhooks": "an admin registers endpoints under Settings (GET/POST/PATCH/DELETE /api/webhooks); every alert is posted as JSON signed with X-Acre-Signature — platform/docs/webhooks.md",
                  # the portal's own reads, under the signed-in session (the cookie), for a customer's scripts and integrations
                  "session": ["GET /api/site/{county}/{apn}/{geometry,pads,concept,underwrite,scenarios,timeline,encumbrances,changes,values,incentives,power,knowledge}.json",
-                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)", "GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine=", "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/sites?stage=&mine= (every site of the pipeline; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

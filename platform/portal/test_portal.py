@@ -1221,6 +1221,24 @@ def main() -> None:
           and A.locate.parse_coords("51.5, -0.12") is None and A.locate.parse_coords("31.05 -97.45") == (-97.45, 31.05),
           "a point with no parcel near it answers an empty list, a key reads the same route, and coordinates outside Texas are not coordinates")
 
+    # several sites assigned at once from the Sites page: the same rules as one, a site already with that person left as it is, an alert to the person per site, one activity line
+    _bp = c.post("/api/projects", json={"name": "Bulk assign", "criteria_text": "Industrial site 50 acres in Bell County"}).json()["id"]
+    _bids = c.post(f"/api/projects/{_bp}/sites", json={"sites": [{"county": "Bell", "apn": "DEMO-1"}, {"county": "Bell", "apn": "FLOOD-1"}]}).json()["ids"]
+    _v2id = cv2.get("/api/me").json()["user"]["id"]; _v2n0 = cv2.get("/api/alerts?kind=assigned").json()["total"]
+    _ba = c.post("/api/sites/assign", json={"ids": _bids, "assigned_to": _v2id}).json()
+    _ba2 = c.post("/api/sites/assign", json={"ids": _bids, "assigned_to": _v2id}).json()
+    _v2n1 = cv2.get("/api/alerts?kind=assigned").json()["total"]; _v2m = cv2.get("/api/sites?mine=1").json()["sites"]
+    check(_ba["assigned"] == 2 and _ba["assigned_to"] == _v2id and _ba["assignee"] and _ba2["assigned"] == 0 and _ba2["skipped"] == 2 and _v2n1 == _v2n0 + 2
+          and all(any(s_["id"] == i for s_ in _v2m) for i in _bids) and all(any(e_["kind"] == "assigned" and "assigned to" in e_["text"] for e_ in c.get(f"/api/sites/{i}").json()["events"]) for i in _bids),
+          f"two sites assigned at once reach the person ({_ba['assigned']} assigned, then {_ba2['skipped']} skipped; the viewer's assigned alerts {_v2n0} → {_v2n1}; both on their list with the history line)")
+    check(c.post("/api/sites/assign", json={"ids": _bids + [999999], "assigned_to": _v2id}).status_code == 404 and c.post("/api/sites/assign", json={"ids": _bids, "assigned_to": 999999}).status_code == 400
+          and c.post("/api/sites/assign", json={"ids": [], "assigned_to": _v2id}).status_code == 400 and c.post("/api/sites/assign", json={"ids": list(range(1, 202)), "assigned_to": _v2id}).status_code == 400
+          and c.post("/api/sites/assign", json={"ids": ["x"], "assigned_to": _v2id}).status_code == 400 and c.post("/api/sites/assign", json={"ids": "1", "assigned_to": _v2id}).status_code == 400
+          and cv2.post("/api/sites/assign", json={"ids": _bids, "assigned_to": _v2id}).status_code == 403 and cx2.post("/api/sites/assign", json={"ids": _bids, "assigned_to": _v2id}).status_code in (403, 404),
+          "a site outside the workspace, a stranger, an empty list, over two hundred, a non-number, a bare string, a viewer and a consultant are each refused")
+    _bu = c.post("/api/sites/assign", json={"ids": _bids, "assigned_to": None}).json()
+    check(_bu["assigned"] == 2 and _bu["assignee"] is None and not cv2.get("/api/sites?mine=1").json()["sites"] and any(a_["text"].startswith("2 of 2 sites unassigned") for a_ in c.get("/api/activity?q=unassigned").json()["activity"]),
+          "unassigning them at once clears the person's list and leaves one activity line")
     # the workspace export: every table the workspace owns as CSV in a zip or one JSON document — admins only; no contact, secret, hash, path, letter or excerpt
     import io as _io, zipfile as _zf, csv as _csvm
     _xc = c.post(A_ + "/contacts", json={"role": "owner", "name": "Export Owner Person", "email": "export-owner@example.com", "phone": "555-0199", "address": "9 Export Lane"}).json()["id"]

@@ -1025,13 +1025,28 @@ async function searches() {
 
 /* --------------------------------------------------------------- sites --- */
 async function sites(stage, who) {
-  if (stage === 'all') stage = ''; const mine = who === 'mine';
+  if (stage === 'all') stage = ''; const mine = who === 'mine'; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   const r = await api('/api/sites?' + (stage ? 'stage=' + stage + '&' : '') + (mine ? 'mine=1' : ''));
   $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Sites</h1><span class="mute small">${r.sites.length} in the pipeline${stage ? ' at ' + STAGE_LABEL[stage] : ''}${mine ? ', assigned to you' : ''}</span><label class="small right"><input type="checkbox" id="stMine" ${mine ? 'checked' : ''}> Assigned to me</label><select id="stF" aria-label="Filter by stage"><option value="">All stages</option>${ME.stages.map(s => `<option value="${s}" ${s === stage ? 'selected' : ''}>${STAGE_LABEL[s]}</option>`).join('')}</select></div>
-  <div class="tbl" style="margin-top:12px"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th>Stage</th><th>Assigned to</th><th>Why</th><th>Project</th><th>Updated</th></tr></thead><tbody>
-  ${r.sites.map(s => `<tr class="click" data-c="${esc(s.county)}" data-a="${esc(s.apn)}"><td>${esc(s.county)}</td><td class="mono">${esc(s.apn)}</td><td class="n">${fmt(s.acres)}</td><td class="n"><b>${sc(s.readiness)}</b></td><td>${pill(s.verdict)}</td><td><span class="pill stage">${esc(STAGE_LABEL[s.stage] || s.stage)}</span></td><td class="small">${s.assignee ? esc(s.assignee) : '<span class="mute">—</span>'}</td><td class="small">${esc(s.stage_reason || '')}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="small">${day(s.updated)}</td></tr>`).join('') || `<tr><td colspan="10" class="mute">${mine ? 'Nothing is assigned to you. Assign a site from its card on the board.' : 'No sites yet.'}</td></tr>`}</tbody></table></div>`;
+  <div class="tbl" style="margin-top:12px"><table><thead><tr>${canEdit ? '<th><span class="sr">Select</span></th>' : ''}<th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th>Stage</th><th>Assigned to</th><th>Why</th><th>Project</th><th>Updated</th></tr></thead><tbody>
+  ${r.sites.map(s => `<tr class="click" data-c="${esc(s.county)}" data-a="${esc(s.apn)}">${canEdit ? `<td><input type="checkbox" class="ssel" data-id="${s.id}" aria-label="Select ${esc(s.county)} ${esc(s.apn)}"></td>` : ''}<td>${esc(s.county)}</td><td class="mono">${esc(s.apn)}</td><td class="n">${fmt(s.acres)}</td><td class="n"><b>${sc(s.readiness)}</b></td><td>${pill(s.verdict)}</td><td><span class="pill stage">${esc(STAGE_LABEL[s.stage] || s.stage)}</span></td><td class="small">${s.assignee ? esc(s.assignee) : '<span class="mute">—</span>'}</td><td class="small">${esc(s.stage_reason || '')}</td><td>${s.project ? `<a href="#/project/${s.project_id}">${esc(s.project)}</a>` : ''}</td><td class="small">${day(s.updated)}</td></tr>`).join('') || `<tr><td colspan="${canEdit ? 11 : 10}" class="mute">${mine ? 'Nothing is assigned to you. Assign a site from its card on the board, or tick sites here and assign them to yourself.' : 'No sites yet.'}</td></tr>`}</tbody></table></div>`;
   bindRows($('#view')); const go = () => location.hash = '#/sites/' + ($('#stF').value || 'all') + ($('#stMine').checked ? '/mine' : '');
   $('#stF').onchange = go; $('#stMine').onchange = go;
+  if (canEdit) {
+    // several sites to one person at once: tick the rows, pick the person, Assign — the same rules as the card's own choice
+    const v = $('#view'); const bar = document.createElement('div'); bar.id = 'asgBar'; bar.className = 'card row'; bar.hidden = true; bar.setAttribute('aria-live', 'polite');
+    bar.style.cssText = 'position:sticky;bottom:8px;margin-top:10px;gap:8px;flex-wrap:wrap;align-items:center';
+    bar.innerHTML = `<b id="asgN">0 selected</b><label class="small mute" for="asgWho">Assign to</label><select id="asgWho" aria-label="Person for the selected sites"><option value="">Nobody</option></select><button class="pri sm" id="asgGo">Assign</button><button class="sm" id="asgClear">Clear</button>`;
+    v.querySelector('.tbl').after(bar);
+    api('/api/team').then(t => { const sel = $('#asgWho'); if (!sel) return; sel.innerHTML = '<option value="">Nobody</option>' + t.users.map(u => `<option value="${u.id}" ${u.id === ME.user.id ? 'selected' : ''}>${esc(u.name || u.email)}</option>`).join(''); }).catch(() => {});
+    const picked = () => [...v.querySelectorAll('.ssel:checked')].map(i => +i.dataset.id);
+    const refresh = () => { const n = picked().length; bar.hidden = !n; $('#asgN').textContent = `${n} selected`; };
+    v.querySelectorAll('.ssel').forEach(i => { i.onclick = e => e.stopPropagation(); i.onchange = refresh; });
+    $('#asgClear').onclick = () => { v.querySelectorAll('.ssel:checked').forEach(i => { i.checked = false; }); refresh(); };
+    $('#asgGo').onclick = async () => { const ids = picked(); if (!ids.length) return;
+      try { const r = await api('/api/sites/assign', {body: {ids, assigned_to: $('#asgWho').value || null}}); toast(r.assignee ? `${r.assigned} assigned to ${r.assignee}${r.skipped ? `, ${r.skipped} already theirs` : ''}` : `${r.assigned} unassigned`); route(); }
+      catch (e) { if (!e.toasted) toast(e.message, 6000); } };
+  }
 }
 
 /* ------------------------------------------------------------- reports --- */

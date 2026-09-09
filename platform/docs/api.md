@@ -153,7 +153,11 @@ by; `format=csv` for an admin; a key is refused) — each answering to the
 signed-in session. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
 Tier 1 since the search's last run — with `new: true` on each Tier 1 row
-that was not there before.
+that was not there before. `POST /api/sites/assign {ids, assigned_to}` hands
+up to 200 sites of the workspace to one person (or to nobody with `null`) at
+once — a site already with them is left as it is — and answers with
+`assigned`, `skipped` and the `assignee`; each hand-over writes the site's
+history and the person's own alert, as the single site's `assigned_to` does.
 
 ## Being told, instead of asking
 

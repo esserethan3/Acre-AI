@@ -18,6 +18,7 @@ The module is `platform/portal/hooks.py`; the routes are in `app.py`.
 | `diligence` | a document added to the data room carries a blocking or material finding |
 | `assigned` | a site was assigned to a person; the payload's `for` names them (`id`, `name`, `email`) so a relay can route it, and `data.by` says who assigned it |
 | `mention` | a person was named with @ in a site note (by email, or by the first word of their name when it names one other person alone — the writer is never a candidate); `for` names them, `data.by` the writer, `data.note` the note's first 300 characters |
+| `watched` | a site a person follows moved a stage, took a note, had an offer move or a request verified; `for` names the follower, `data.by` who did it (the person who did it is never told, nor one already told by a mention) |
 | `digest` | the day's changes as one summary — sites that joined a pipeline, stage moves, offers, documents, answers, deadlines, memos, alerts (`data` is the object `GET /api/digest?days=1` returns); the monitor posts it once a day to the endpoints that take it and skips a quiet day |
 | `ping` | the Settings page's Test button — one synchronous attempt, always delivered whatever the endpoint subscribes to |
 

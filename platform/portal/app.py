@@ -1094,6 +1094,8 @@ async def request_update(request: Request, rid: int):
         db.log(_dbcon, u["workspace_id"], u["id"], f"{verify.KINDS[r['kind']]['label'].lower()} for {r['county']} {r['apn']}: {r['status']} → {status}")
         if r.get("site_id"):
             x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (r["site_id"], u["id"], now(), "request", f"{verify.KINDS[r['kind']]['label']}: {status}"))
+            if status == "verified":
+                _tell_watchers(q1("select * from sites where id=?", (r["site_id"],)), u["id"], f"{verify.KINDS[r['kind']]['label']} verified — {verify.summary(_request(rid, u)) or r.get('authority') or ''}".rstrip(" —"), {"request_id": rid, "kind": r["kind"], "by": u.get("name") or u.get("email")})
     out = _request(rid, u); out["summary"] = verify.summary(out)
     return out
 
@@ -1370,6 +1372,63 @@ def _when(v) -> float | None:
         raise HTTPException(400, "a date is YYYY-MM-DD")
 
 
+def _tell_watchers(site: dict | None, actor_id: int | None, what: str, data: dict | None = None, skip: set | None = None) -> int:
+    """The people following a site each get an alert of their own when it moves — a stage, a note,
+    an offer, a verified answer — never the person who did it, and never one already told another way
+    (a mention, an assignment). Returns how many were told."""
+    if not site:
+        return 0
+    told = 0
+    for w in q("select w.user_id from site_watch w join users u on u.id=w.user_id where w.site_id=? and u.workspace_id=?", (site["id"], site["workspace_id"])):
+        if w["user_id"] == actor_id or (skip and w["user_id"] in skip):
+            continue
+        alert(site["workspace_id"], "watched", f"{site['county']} {site['apn']}: {what}", {"county": site["county"], "apn": site["apn"], **(data or {})}, site_id=site["id"], user_id=w["user_id"])
+        told += 1
+    return told
+
+
+def _watch_site(u: dict, sid: int) -> dict:
+    """The site a person may follow: in their workspace, and in a project they can see."""
+    if u.get("api"):
+        raise HTTPException(403, "a key is not a person; following is for the people of the workspace")
+    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not s:
+        raise HTTPException(404, "no such site")
+    if s.get("project_id"):
+        project_for(u, s["project_id"])
+    return s
+
+
+@app.post("/api/sites/{sid}/watch")
+def site_watch(request: Request, sid: int):
+    """Follow a site: from now on its stage moves, notes, offers and verified answers reach the caller as alerts of their own."""
+    u = current(request); s = _watch_site(u, sid)
+    had = q1("select 1 from site_watch where site_id=? and user_id=?", (sid, u["id"]))
+    if not had:
+        x("insert into site_watch (site_id, user_id, at) values (?,?,?)", (sid, u["id"], now()))
+    return {"id": sid, "watching": True, "watchers": (q1("select count(*) as n from site_watch where site_id=?", (sid,)) or {}).get("n", 0), "was": bool(had), "county": s["county"], "apn": s["apn"]}
+
+
+@app.delete("/api/sites/{sid}/watch")
+def site_unwatch(request: Request, sid: int):
+    """Stop following a site."""
+    u = current(request); s = _watch_site(u, sid)
+    had = q1("select 1 from site_watch where site_id=? and user_id=?", (sid, u["id"]))
+    x("delete from site_watch where site_id=? and user_id=?", (sid, u["id"]))
+    return {"id": sid, "watching": False, "watchers": (q1("select count(*) as n from site_watch where site_id=?", (sid,)) or {}).get("n", 0), "was": bool(had), "county": s["county"], "apn": s["apn"]}
+
+
+def _watching(rows: list, u: dict) -> None:
+    """Stamp each site row with `watchers` (how many follow it) and `watching` (whether the caller does)."""
+    if not rows:
+        return
+    ids = [r["id"] for r in rows]; ph = ",".join("?" * len(ids))
+    n = {r["site_id"]: r["n"] for r in q(f"select site_id, count(*) as n from site_watch where site_id in ({ph}) group by site_id", tuple(ids))}
+    me = {r["site_id"] for r in q(f"select site_id from site_watch where user_id=? and site_id in ({ph})", (u.get("id") or -1, *ids))}
+    for r in rows:
+        r["watchers"] = n.get(r["id"], 0); r["watching"] = r["id"] in me
+
+
 def _move_stage(site_id: dict | None, u: dict, to: str, why: str) -> None:
     """Advance the pipeline when the deal does — never backwards, never off a closed or rejected site."""
     if not site_id:
@@ -1380,6 +1439,7 @@ def _move_stage(site_id: dict | None, u: dict, to: str, why: str) -> None:
     x("update sites set stage=?, stage_reason=?, stage_at=?, updated=? where id=?", (to, why, now(), now(), s["id"]))
     x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (s["id"], u["id"], now(), "stage", f"{s['stage']} → {to}: {why}"))
     db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: {s['stage']} → {to} ({why})")
+    _tell_watchers(s, u["id"], f"{memo_mod.STAGE_LABEL.get(s['stage'], s['stage'])} → {memo_mod.STAGE_LABEL.get(to, to)} — {why}", {"stage": to, "from": s["stage"], "by": u.get("name") or u.get("email")})
 
 
 def _site_event(site_id: dict | None, u: dict, kind: str, text: str) -> None:
@@ -1589,6 +1649,7 @@ async def offer_patch(request: Request, oid: int):
         label = str(offers.KINDS.get(o["kind"], o["kind"])).lower()
         _site_event(site_id, u, "offer", f"{label} at ${o['price']:,.0f}: {o['status']} → {status}")
         db.log(_dbcon, u["workspace_id"], u["id"], f"{label} on {o['county']} {o['apn']}: {o['status']} → {status}")
+        _tell_watchers(q1("select * from sites where id=?", (site_id["id"],)) if site_id else None, u["id"], f"{label} at ${o['price']:,.0f}: {o['status']} → {status}", {"offer_id": oid, "status": status, "by": u.get("name") or u.get("email")})
         if status == "sent" and o["direction"] == "out":
             for t in offers.tasks_for(o["kind"], o, now()):
                 x("insert into tasks (workspace_id, site_id, county, apn, offer_id, kind, title, due_at, created_by, created) values (?,?,?,?,?,?,?,?,?,?)",
@@ -2723,6 +2784,7 @@ async def project_move(request: Request, pid: int):
             skipped.append(r["id"]); continue
         x("update sites set stage=?, stage_reason=?, stage_at=?, updated=? where id=?", (stage, reason or None, now(), now(), r["id"]))
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (r["id"], u["id"], now(), "stage", f"{r['stage']} → {stage}" + (f": {reason}" if reason else "")))
+        _tell_watchers({**r, "workspace_id": u["workspace_id"]}, u["id"], f"{memo_mod.STAGE_LABEL.get(r['stage'], r['stage'])} → {memo_mod.STAGE_LABEL.get(stage, stage)}" + (f" — {reason}" if reason else ""), {"stage": stage, "from": r["stage"], "by": u.get("name") or u.get("email")})
         moved.append(r["id"])
     if moved:
         db.log(_dbcon, u["workspace_id"], u["id"], f"{p['name']}: {len(moved)} site{'s' if len(moved) != 1 else ''} → {stage}" + (f": {reason[:80]}" if reason else ""))
@@ -2786,10 +2848,11 @@ def _assignees(rows: list) -> None:
 
 
 @app.get("/api/sites")
-def sites(request: Request, stage: str | None = None, mine: int = 0, stale: int = 0):
+def sites(request: Request, stage: str | None = None, mine: int = 0, stale: int = 0, watching: int = 0):
     """Every site of the workspace's live pipelines (a consultant's: the projects they are on) — an archived project's sites are set
     aside with it and come back when it is reopened; `stage=` keeps one stage, `mine=1` the sites assigned to the caller, `stale=1`
-    the ones that have sat at a live stage for STALE_DAYS or more. Each carries `days_in_stage` and `stale`."""
+    the ones that have sat at a live stage for STALE_DAYS or more, `watching=1` the ones the caller follows. Each carries `days_in_stage`,
+    `stale`, `watchers` and `watching`."""
     u = current(request)
     if u["role"] == "external":
         rows = q("select s.*, p.name as project from sites s join projects p on p.id=s.project_id join project_members m on m.project_id=p.id "
@@ -2802,9 +2865,11 @@ def sites(request: Request, stage: str | None = None, mine: int = 0, stale: int 
         rows = [r for r in rows if r.get("assigned_to") == u["id"]]
     for s in rows:
         s["snapshot"] = db.loads(s.pop("snapshot_json", None))
-    _assignees(rows); _stage_age(rows)
+    _assignees(rows); _stage_age(rows); _watching(rows, u)
     if stale:
         rows = [r for r in rows if r["stale"]]
+    if watching:
+        rows = [r for r in rows if r["watching"]]
     return {"sites": rows, "stages": db.STAGES}
 
 
@@ -2818,7 +2883,7 @@ def site_get(request: Request, sid: int):
         project_for(u, s["project_id"])
     s["snapshot"] = db.loads(s.pop("snapshot_json", None))
     s["events"] = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id where e.site_id=? order by e.at desc", (sid,))
-    _assignees([s])
+    _assignees([s]); _watching([s], u)
     return s
 
 
@@ -2843,14 +2908,17 @@ async def site_patch(request: Request, sid: int):
         x("update sites set stage=?, stage_reason=?, stage_at=?, updated=? where id=?", (stage, reason or None, now(), now(), sid))
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "stage", f"{s['stage']} → {stage}" + (f": {reason}" if reason else "")))
         db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: {s['stage']} → {stage}")
+        _tell_watchers(s, u["id"], f"{memo_mod.STAGE_LABEL.get(s['stage'], s['stage'])} → {memo_mod.STAGE_LABEL.get(stage, stage)}" + (f" — {reason}" if reason else ""), {"stage": stage, "from": s["stage"], "by": u.get("name") or u.get("email")})
     if "note" in d and (d["note"] or "").strip():
         note = d["note"].strip()
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "note", note))
         x("update sites set updated=? where id=?", (now(), sid))
+        named = set()
         for who in _mentions(u["workspace_id"], note, u.get("id")):
             # an @ in a note tells that person: an alert of their own, on the site, with the note's first line
             alert(u["workspace_id"], "mention", f"{u.get('name') or u.get('email')} mentioned you on {s['county']} {s['apn']}: {note.splitlines()[0][:140]}",
-                  {"county": s["county"], "apn": s["apn"], "by": u.get("name") or u.get("email"), "note": note[:300]}, site_id=sid, user_id=who["id"])
+                  {"county": s["county"], "apn": s["apn"], "by": u.get("name") or u.get("email"), "note": note[:300]}, site_id=sid, user_id=who["id"]); named.add(who["id"])
+        _tell_watchers(s, u["id"], f"a note from {u.get('name') or u.get('email')}: {note.splitlines()[0][:140]}", {"by": u.get("name") or u.get("email"), "note": note[:300]}, skip=named)
     if "contact" in d and isinstance(d["contact"], dict):
         require(u, "admin", "analyst")
         x("insert into site_events (site_id, user_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
@@ -3056,7 +3124,7 @@ def _alerts_sql(u: dict) -> tuple[str, tuple]:
     return (f"{frm} where a.workspace_id=? {mine}", (u.get("id"), u["workspace_id"], u.get("id") or -1))
 
 
-ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "assigned", "mention")   # the kinds an alert row carries (the digest is a webhook event alone)
+ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "assigned", "mention", "watched")   # the kinds an alert row carries (the digest is a webhook event alone)
 MENTION = re.compile(r"(?<![\w.])@([\w.+-]+@[\w-]+(?:\.[\w-]+)+|[A-Za-z][\w.'-]*)")
 
 
@@ -3483,7 +3551,7 @@ def data(request: Request):
                              "GET /api/site/{county}/{apn}/{requests,market,acquisition,research}", "GET /api/incentives/compare?sites=", "GET /api/workspace/export?format=zip|json (admins)", "GET /api/knowledge?county=&pooled=", "GET /api/knowledge/export?format=", "GET /api/tasks?scope=&mine= (POST /api/tasks/bulk {ids, done | assigned_to | due_at} for several at once)",
                              "GET /api/projects?archived= (POST /api/projects/{id}/copy {name, sites, stage} makes one again under a new name — a template, with or without its pipeline)",
                              "GET /api/calendar (your calendar-feed link's state; POST issues or replaces it, DELETE ends it — the feed a calendar app reads is /cal/{link}.ics, or ?mine=1 for your own deadlines)",
-                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/pipeline (the pipelines as one funnel: sites by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the top rejection reasons, thirty days of moves)", "GET /api/sites?stage=&mine=&stale= (every site of the pipeline with its days at its stage, stale past 30; POST /api/sites/assign {ids, assigned_to} hands several to one person at once)","GET /api/digest?days= and /api/digest.md"]}
+                             "GET /api/alerts?kind=&unread=&q=&limit=&offset=", "GET /api/sessions (a person's own; DELETE …/{id}, POST …/end_others)", "GET /api/activity?from=&to=&user=&q=&limit=&offset=&format=json|csv (the audit log; CSV for admins)", "GET /api/locate?q= (a street address or coordinates → the nearest parcels; a key reads the same under the v1 base)",  "GET /api/pipeline (the pipelines as one funnel: sites by stage, the stale ones, closed and rejected with the win rate, median days at each stage, the top rejection reasons, thirty days of moves)", "GET /api/sites?stage=&mine=&stale=&watching= (every site of the pipeline with its days at its stage, stale past 30, and who follows it; POST /api/sites/assign {ids, assigned_to} hands several to one person at once; POST or DELETE /api/sites/{id}/watch follows a site or stops)","GET /api/digest?days= and /api/digest.md"]}
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()

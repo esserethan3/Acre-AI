@@ -812,6 +812,9 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
 FLAT = ("rank", "county", "apn", "acres", "readiness", "verdict", "stage", "stage_reason", "top_pct", "lon", "lat")
 
 
+FLAT_EXTRA = ("assigned_to", "project", "updated")
+
+
 def _flat(r: dict) -> dict:
     d = {k: r.get(k) for k in FLAT}
     for k, c in (r.get("components") or {}).items():
@@ -819,6 +822,9 @@ def _flat(r: dict) -> dict:
     d["reasons"] = "; ".join(r.get("reasons") or [])
     d["highlights"] = "; ".join(r.get("highlights") or [])
     d["penalties"] = "; ".join(r.get("penalties") or [])
+    for k in FLAT_EXTRA:                                   # the Sites list's own columns ride along when a row carries them
+        if k in r:
+            d[k] = r.get(k)
     return d
 
 

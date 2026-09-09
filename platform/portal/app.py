@@ -3399,9 +3399,15 @@ def data(request: Request):
 
 @app.get("/api/team")
 def team(request: Request):
+    """The workspace's people with what each carries: live sessions, the sites assigned to them in the live pipelines, their open
+    deadlines and how many of those are overdue — and the audit log's latest hundred lines."""
     u = current(request); require(u, "admin", "analyst", "viewer")
     return {"users": q("select u.id, u.email, u.name, u.role, u.created, u.last_login, u.must_change, u.totp_enabled, "
-                       "(select count(*) from sessions s where s.user_id=u.id and s.expires>?) as sessions from users u where u.workspace_id=? order by u.created", (now(), u["workspace_id"])),
+                       "(select count(*) from sessions s where s.user_id=u.id and s.expires>?) as sessions, "
+                       "(select count(*) from sites s2 left join projects p2 on p2.id=s2.project_id where s2.assigned_to=u.id and coalesce(p2.archived, 0)=0) as sites, "
+                       "(select count(*) from tasks t where t.assigned_to=u.id and t.done_at is null) as open_tasks, "
+                       "(select count(*) from tasks t where t.assigned_to=u.id and t.done_at is null and t.due_at < ?) as overdue_tasks "
+                       "from users u where u.workspace_id=? order by u.created", (now(), now(), u["workspace_id"])),
             "activity": q("select a.*, u.name as user from activity a left join users u on u.id=a.user_id where a.workspace_id=? order by a.at desc limit 100", (u["workspace_id"],))}
 
 

@@ -7727,6 +7727,202 @@ counties:
   # NO WATER AXIS. The classification turns on SEWER service, not water: "All
   # Lots shall meet the minimum Lot size for the type of sanitary sewer service
   # being used." A public supply buys nothing here.
+
+  # ---------------------------------------------------------------- BVGCD ----
+  # Brazos Valley Groundwater Conservation District supervises Brazos and
+  # Robertson counties and sits inside Groundwater Management Area 12 with four
+  # other districts. Its desired future conditions are the ceiling on how far
+  # the district may let water levels fall by 2070 — and, read against how far
+  # they have actually fallen, they are the closest thing in the public record
+  # to an answer for "can this district permit a large new user here".
+  #
+  # A DFC is not a pumping limit. It is a quantitative statement of the aquifer
+  # condition the district has committed to, from which TWDB computes the
+  # modeled available groundwater the district must then permit within. So the
+  # headroom below is a planning constraint, not a permit: it says how much of
+  # the allowed decline is already spent, which is what governs whether a
+  # district can say yes to another few thousand acre-feet a year.
+  #
+  # Source: Advanced Groundwater Solutions, "Status of Water Levels compared to
+  # Desired Future Conditions 2026", presented to BVGCD 2026-07-15. Observed
+  # figures are the arithmetic average of the district's own DFC observation
+  # wells; the weighted figure is the same data kriged onto a grid and averaged,
+  # which is the district's second method and is reported where it was computed.
+  groundwater_districts:
+    - district_name: "Brazos Valley Groundwater Conservation District"
+      district_type: gcd_ch36
+      coverage: full
+      gma: 12
+      provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15" }
+      desired_future_conditions:
+        adopted_on: "2021-11-30"
+        baseline_year: 2000
+        horizon_year: 2070
+        measure: artesian_head_decline_ft
+        tracked_on: "2026-07-15"
+        mag_run: "GAM RUN 21-017 MAG, TWDB published 2022-11-01"
+        provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15", ttl_days: 400, note: "AGS DFC tracking update presented to the district board 2026-07-15." }
+        aquifers:
+          # allowed = the adopted DFC; observed = arithmetic average of the
+          # district's DFC wells 2000-2026; spent_pct = observed / allowed
+          - name: "Sparta"
+            allowed_decline_ft: 53
+            observed_decline_ft: 11
+            observed_decline_weighted_ft: 9
+            spent_pct: 21
+            since_2010_ft: -3          # negative: the head ROSE three feet since 2010
+            note: "Recovering. The 2010-2026 arithmetic average is a three-foot rise and the weighted average a six-foot rise."
+          - name: "Queen City"
+            allowed_decline_ft: 44
+            observed_decline_ft: 8
+            spent_pct: 18
+            since_2010_ft: 3
+            note: "Four observation wells; too few for a weighted average, which the district leaves blank rather than estimating."
+          - name: "Carrizo"
+            allowed_decline_ft: 84
+            observed_decline_ft: 21
+            observed_decline_weighted_ft: 19
+            spent_pct: 25
+            since_2010_ft: 19
+            note: "Nearly all of the decline is post-2010: 19 of the 21 feet. The College Station and TAMU wells carry it."
+          - name: "Calvert Bluff"
+            allowed_decline_ft: 111
+            observed_decline_ft: 8
+            spent_pct: 7
+            since_2010_ft: 5
+          - name: "Simsboro"
+            allowed_decline_ft: 262
+            observed_decline_ft: 73
+            observed_decline_weighted_ft: 76
+            spent_pct: 29
+            since_2010_ft: 51
+            recent_ft_per_year: { 2021: 1, 2022: 9, 2023: 15, 2024: 8, 2025: 2, 2026: 5 }
+            note: >
+              The aquifer a large user in this district would actually pump, and
+              the only one whose rate of decline has moved: 33 feet spent by
+              2020 and 73 by 2026, with 2022-2024 alone taking 32 of them. At
+              the six-year mean of about 7 ft/yr the remaining 189 feet last
+              into the 2050s, well inside the 2070 horizon; at the 2023 rate of
+              15 ft/yr it does not. Any volume question in Brazos or Robertson
+              turns on this line.
+          - name: "Hooper"
+            allowed_decline_ft: 167
+            observed_decline_ft: 18
+            spent_pct: 11
+            since_2010_ft: 5
+          - name: "Yegua-Jackson"
+            allowed_decline_ft: 67
+            baseline_year: 2010          # this one alone is measured from 2010
+            observed_decline_ft: 0
+            observed_decline_weighted_ft: 0
+            spent_pct: 0
+            note: "Flat since 2010 on both methods. The only BVGCD aquifer whose DFC did not change in the 2016-to-2021 cycle."
+          - name: "Brazos River Alluvium"
+            measure: percent_saturation
+            allowed_min_saturation_pct: { north_of_hwy_21: 30, south_of_hwy_21: 40 }
+            observed_saturation_pct: 66
+            observed_by_year: { 2021: 68, 2022: 69, 2023: 63, 2024: 64, 2025: 64, 2026: 66 }
+            note: >
+              Measured as percent saturation ((well depth - depth to water) /
+              well depth), not as head decline, because the alluvium is shallow
+              and unconfined. At 66% against a 30-40% floor it is the least
+              constrained water in the district — but it is a thin ribbon along
+              the river, so it is only available to a tract that sits on it.
+      # --- the operative rules, from the district's own rule book -------------
+      # BVGCD Rules, last amended by Board action 2026-07-15. Together Rules 6.1
+      # and 7.1 make yield a question of GEOMETRY, which is unusual and is why
+      # they are encoded as mechanics rather than as a single number:
+      #
+      #   Rule 7.1(c)(1)  gpm = permitted acre-feet a year x 0.62
+      #   Rule 6.1(b)(1)  the well must sit at least one foot per gpm inside the
+      #                   perimeter of the tract legally assigned to it (50 ft floor)
+      #   Rule 7.1(c)(1)  those assigned circles may not overlap between wells in
+      #                   the same aquifer, for wells permitted after 2023-09-14
+      #
+      # So a well pumping G gpm needs a circle of radius G feet inside its own
+      # tract: pi*G^2/43,560 acres. Inverted, a tract of A acres with the well at
+      # its centre supports sqrt(A*43,560/pi) gpm. That single relation prices
+      # water in acres here:
+      #
+      #     10 ac ->   372 gpm ->   601 AF/yr        320 ac -> 2,106 gpm -> 3,397 AF/yr
+      #     40 ac ->   745 gpm -> 1,201 AF/yr        640 ac -> 2,979 gpm -> 4,805 AF/yr
+      #    100 ac -> 1,178 gpm -> 1,899 AF/yr        785 ac -> 3,299 gpm -> 5,321 AF/yr
+      #
+      # 785 acres is the hinge: below it the acreage rule binds, above it the
+      # Simsboro pump cap of 3,300 gpm does, and no single new Simsboro well can
+      # be permitted for more than about 5,320 acre-feet a year however much land
+      # is assembled behind it. A larger project needs more wells, and their
+      # circles may not overlap — so the land requirement scales with the water.
+      district_rules:
+        last_amended:
+          value: "2026-07-15"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15", ttl_days: 365, note: "Rules of the Brazos Valley Groundwater Conservation District, approved amended 2026-07-15." }
+        production_to_gpm_factor:
+          value: 0.62                       # acre-feet a year x 0.62 = average annual gpm
+          rule: "7.1(c)(1)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15" }
+        spacing_from_own_perimeter_ft_per_gpm:
+          value: 1.0
+          min_ft: 50
+          rule: "6.1(b)(1)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "Applies to new non-exempt wells outside the Brazos River Alluvium. This is the rule that converts a water volume into an acreage requirement." }
+        spacing_from_other_wells_ft_per_gpm:
+          value: 2.0
+          rule: "6.1(b)(2)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "From any permitted or registered well in the same aquifer, including one the applicant has applied for. Rule 6.2 waives this against other permitted wells only where it would stop the owner producing their own production-based acreage." }
+        assigned_circles_may_overlap:
+          value: false
+          rule: "7.1(c)(1)"
+          applies_from: "2023-09-14"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "Between wells in the same aquifer. A multi-well project must therefore assemble land for each well separately." }
+        simsboro_max_gpm_per_well:
+          value: 3300
+          rule: "7.1(d)"
+          implied_max_af_per_year: 5323
+          implied_min_assigned_acres: 785
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "Every new Simsboro well must be designed and equipped not to exceed 3,300 gpm under normal operating conditions. The district says it will adopt limits for other formations as the science supports them; none is adopted yet." }
+        small_tract_limit:
+          under_acres: 10
+          max_wells: 1
+          max_gpm: 12
+          metered: false
+          rule: "7.1(g)"
+          applies_from: "2025-10-09"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "A tract under ten acres is limited to one well at twelve gallons a minute, pump capability verified by the district. This is a hard ceiling on any small-tract water strategy in Brazos or Robertson." }
+        monitoring_well_per_af_per_year:
+          value: 800
+          rule: "7.2(c)(7)"
+          applies_from: "2026-07-15"
+          provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-15", note: "One monitoring well per 800 acre-feet a year of permitted production, at the permittee's expense, with telemetered pressure transducers calibrated annually — but only where the application requires a hydrogeologic study under Rule 8.4(b)(7)(B). A 5,000 AF/yr project is therefore about six monitoring wells. The Board may reduce the count." }
+        dfc_thresholds:
+          # Rule 7.2(d): three triggers on the three-year average district-wide
+          # drawdown, as a share of the aquifer's adopted DFC
+          level_1_pct: 65
+          level_2_pct: 80
+          level_3_pct: 90
+          level_1_curtailment_floor_af_per_acre_per_year: 1.0
+          rule: "7.2(d)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "A non-historic operating or transport permit first issued after 2026-07-15 carries a curtailment condition: if monitoring falls past 65% of the aquifer's adopted DFC, pumping is curtailed until levels recover — but not below one acre-foot per acre per year of the permit's contiguous acreage while in Level 1. That floor is the worst case a buyer should underwrite, and it is a function of acreage, so again land buys water here." }
+          headroom_ft_to_level_1:
+            # the adopted DFC x 65%, less the decline already observed in 2026
+            Sparta: 23
+            "Queen City": 21
+            Carrizo: 34
+            "Calvert Bluff": 64
+            Simsboro: 97
+            Hooper: 91
+            "Yegua-Jackson": 44
+            provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency, as_of: "2026-07-15", note: "Derived: 0.65 x the adopted DFC minus the 2026 observed arithmetic-average decline. The Simsboro reaches Level 1 at 170 feet and stands at 73, so 97 feet remain — about fourteen years at the six-year mean of 7 ft/yr, or six at the 2023 rate of 15 ft/yr." }
+      proposed_2026_cycle:
+        # GMA 12 has developed these for the 2026 planning cycle. They are not
+        # adopted, and the district's baseline moves from 2000 to 2010 for six
+        # of the seven, so they are not comparable to the figures above without
+        # rebasing. IN_FLUX on purpose: underwriting against a proposed DFC is
+        # underwriting against a number that can still move.
+        baseline_year: 2010
+        horizon_year: 2080
+        decline_ft: { Sparta: 57, "Queen City": 46, Carrizo: 84, "Calvert Bluff": 119, Simsboro: 330, Hooper: 146, "Yegua-Jackson": 68 }
+        provenance: { status: IN_FLUX, severity: MATERIAL, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15", ttl_days: 180, note: "Proposed by GMA 12 for the 2026 cycle, not adopted. The Simsboro allowance would rise from 262 ft to 330 ft and the Hooper would FALL from 167 to 146; a rebase from a 2000 to a 2010 baseline accounts for part but not all of the change." }
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic
@@ -34464,6 +34660,202 @@ counties:
   primary_aquifers: ["Carrizo"]
   etj_cities: ["Hearne", "Calvert", "Franklin", "Bremond", "Bryan"]
   groundwater_district_names: ["Brazos Valley GCD"]
+
+  # ---------------------------------------------------------------- BVGCD ----
+  # Brazos Valley Groundwater Conservation District supervises Brazos and
+  # Robertson counties and sits inside Groundwater Management Area 12 with four
+  # other districts. Its desired future conditions are the ceiling on how far
+  # the district may let water levels fall by 2070 — and, read against how far
+  # they have actually fallen, they are the closest thing in the public record
+  # to an answer for "can this district permit a large new user here".
+  #
+  # A DFC is not a pumping limit. It is a quantitative statement of the aquifer
+  # condition the district has committed to, from which TWDB computes the
+  # modeled available groundwater the district must then permit within. So the
+  # headroom below is a planning constraint, not a permit: it says how much of
+  # the allowed decline is already spent, which is what governs whether a
+  # district can say yes to another few thousand acre-feet a year.
+  #
+  # Source: Advanced Groundwater Solutions, "Status of Water Levels compared to
+  # Desired Future Conditions 2026", presented to BVGCD 2026-07-15. Observed
+  # figures are the arithmetic average of the district's own DFC observation
+  # wells; the weighted figure is the same data kriged onto a grid and averaged,
+  # which is the district's second method and is reported where it was computed.
+  groundwater_districts:
+    - district_name: "Brazos Valley Groundwater Conservation District"
+      district_type: gcd_ch36
+      coverage: full
+      gma: 12
+      provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15" }
+      desired_future_conditions:
+        adopted_on: "2021-11-30"
+        baseline_year: 2000
+        horizon_year: 2070
+        measure: artesian_head_decline_ft
+        tracked_on: "2026-07-15"
+        mag_run: "GAM RUN 21-017 MAG, TWDB published 2022-11-01"
+        provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15", ttl_days: 400, note: "AGS DFC tracking update presented to the district board 2026-07-15." }
+        aquifers:
+          # allowed = the adopted DFC; observed = arithmetic average of the
+          # district's DFC wells 2000-2026; spent_pct = observed / allowed
+          - name: "Sparta"
+            allowed_decline_ft: 53
+            observed_decline_ft: 11
+            observed_decline_weighted_ft: 9
+            spent_pct: 21
+            since_2010_ft: -3          # negative: the head ROSE three feet since 2010
+            note: "Recovering. The 2010-2026 arithmetic average is a three-foot rise and the weighted average a six-foot rise."
+          - name: "Queen City"
+            allowed_decline_ft: 44
+            observed_decline_ft: 8
+            spent_pct: 18
+            since_2010_ft: 3
+            note: "Four observation wells; too few for a weighted average, which the district leaves blank rather than estimating."
+          - name: "Carrizo"
+            allowed_decline_ft: 84
+            observed_decline_ft: 21
+            observed_decline_weighted_ft: 19
+            spent_pct: 25
+            since_2010_ft: 19
+            note: "Nearly all of the decline is post-2010: 19 of the 21 feet. The College Station and TAMU wells carry it."
+          - name: "Calvert Bluff"
+            allowed_decline_ft: 111
+            observed_decline_ft: 8
+            spent_pct: 7
+            since_2010_ft: 5
+          - name: "Simsboro"
+            allowed_decline_ft: 262
+            observed_decline_ft: 73
+            observed_decline_weighted_ft: 76
+            spent_pct: 29
+            since_2010_ft: 51
+            recent_ft_per_year: { 2021: 1, 2022: 9, 2023: 15, 2024: 8, 2025: 2, 2026: 5 }
+            note: >
+              The aquifer a large user in this district would actually pump, and
+              the only one whose rate of decline has moved: 33 feet spent by
+              2020 and 73 by 2026, with 2022-2024 alone taking 32 of them. At
+              the six-year mean of about 7 ft/yr the remaining 189 feet last
+              into the 2050s, well inside the 2070 horizon; at the 2023 rate of
+              15 ft/yr it does not. Any volume question in Brazos or Robertson
+              turns on this line.
+          - name: "Hooper"
+            allowed_decline_ft: 167
+            observed_decline_ft: 18
+            spent_pct: 11
+            since_2010_ft: 5
+          - name: "Yegua-Jackson"
+            allowed_decline_ft: 67
+            baseline_year: 2010          # this one alone is measured from 2010
+            observed_decline_ft: 0
+            observed_decline_weighted_ft: 0
+            spent_pct: 0
+            note: "Flat since 2010 on both methods. The only BVGCD aquifer whose DFC did not change in the 2016-to-2021 cycle."
+          - name: "Brazos River Alluvium"
+            measure: percent_saturation
+            allowed_min_saturation_pct: { north_of_hwy_21: 30, south_of_hwy_21: 40 }
+            observed_saturation_pct: 66
+            observed_by_year: { 2021: 68, 2022: 69, 2023: 63, 2024: 64, 2025: 64, 2026: 66 }
+            note: >
+              Measured as percent saturation ((well depth - depth to water) /
+              well depth), not as head decline, because the alluvium is shallow
+              and unconfined. At 66% against a 30-40% floor it is the least
+              constrained water in the district — but it is a thin ribbon along
+              the river, so it is only available to a tract that sits on it.
+      # --- the operative rules, from the district's own rule book -------------
+      # BVGCD Rules, last amended by Board action 2026-07-15. Together Rules 6.1
+      # and 7.1 make yield a question of GEOMETRY, which is unusual and is why
+      # they are encoded as mechanics rather than as a single number:
+      #
+      #   Rule 7.1(c)(1)  gpm = permitted acre-feet a year x 0.62
+      #   Rule 6.1(b)(1)  the well must sit at least one foot per gpm inside the
+      #                   perimeter of the tract legally assigned to it (50 ft floor)
+      #   Rule 7.1(c)(1)  those assigned circles may not overlap between wells in
+      #                   the same aquifer, for wells permitted after 2023-09-14
+      #
+      # So a well pumping G gpm needs a circle of radius G feet inside its own
+      # tract: pi*G^2/43,560 acres. Inverted, a tract of A acres with the well at
+      # its centre supports sqrt(A*43,560/pi) gpm. That single relation prices
+      # water in acres here:
+      #
+      #     10 ac ->   372 gpm ->   601 AF/yr        320 ac -> 2,106 gpm -> 3,397 AF/yr
+      #     40 ac ->   745 gpm -> 1,201 AF/yr        640 ac -> 2,979 gpm -> 4,805 AF/yr
+      #    100 ac -> 1,178 gpm -> 1,899 AF/yr        785 ac -> 3,299 gpm -> 5,321 AF/yr
+      #
+      # 785 acres is the hinge: below it the acreage rule binds, above it the
+      # Simsboro pump cap of 3,300 gpm does, and no single new Simsboro well can
+      # be permitted for more than about 5,320 acre-feet a year however much land
+      # is assembled behind it. A larger project needs more wells, and their
+      # circles may not overlap — so the land requirement scales with the water.
+      district_rules:
+        last_amended:
+          value: "2026-07-15"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15", ttl_days: 365, note: "Rules of the Brazos Valley Groundwater Conservation District, approved amended 2026-07-15." }
+        production_to_gpm_factor:
+          value: 0.62                       # acre-feet a year x 0.62 = average annual gpm
+          rule: "7.1(c)(1)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15" }
+        spacing_from_own_perimeter_ft_per_gpm:
+          value: 1.0
+          min_ft: 50
+          rule: "6.1(b)(1)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "Applies to new non-exempt wells outside the Brazos River Alluvium. This is the rule that converts a water volume into an acreage requirement." }
+        spacing_from_other_wells_ft_per_gpm:
+          value: 2.0
+          rule: "6.1(b)(2)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "From any permitted or registered well in the same aquifer, including one the applicant has applied for. Rule 6.2 waives this against other permitted wells only where it would stop the owner producing their own production-based acreage." }
+        assigned_circles_may_overlap:
+          value: false
+          rule: "7.1(c)(1)"
+          applies_from: "2023-09-14"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "Between wells in the same aquifer. A multi-well project must therefore assemble land for each well separately." }
+        simsboro_max_gpm_per_well:
+          value: 3300
+          rule: "7.1(d)"
+          implied_max_af_per_year: 5323
+          implied_min_assigned_acres: 785
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "Every new Simsboro well must be designed and equipped not to exceed 3,300 gpm under normal operating conditions. The district says it will adopt limits for other formations as the science supports them; none is adopted yet." }
+        small_tract_limit:
+          under_acres: 10
+          max_wells: 1
+          max_gpm: 12
+          metered: false
+          rule: "7.1(g)"
+          applies_from: "2025-10-09"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "A tract under ten acres is limited to one well at twelve gallons a minute, pump capability verified by the district. This is a hard ceiling on any small-tract water strategy in Brazos or Robertson." }
+        monitoring_well_per_af_per_year:
+          value: 800
+          rule: "7.2(c)(7)"
+          applies_from: "2026-07-15"
+          provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_ordinance, as_of: "2026-07-15", note: "One monitoring well per 800 acre-feet a year of permitted production, at the permittee's expense, with telemetered pressure transducers calibrated annually — but only where the application requires a hydrogeologic study under Rule 8.4(b)(7)(B). A 5,000 AF/yr project is therefore about six monitoring wells. The Board may reduce the count." }
+        dfc_thresholds:
+          # Rule 7.2(d): three triggers on the three-year average district-wide
+          # drawdown, as a share of the aquifer's adopted DFC
+          level_1_pct: 65
+          level_2_pct: 80
+          level_3_pct: 90
+          level_1_curtailment_floor_af_per_acre_per_year: 1.0
+          rule: "7.2(d)"
+          provenance: { status: VERIFIED, severity: BLOCKING, source_type: primary_ordinance, as_of: "2026-07-15", note: "A non-historic operating or transport permit first issued after 2026-07-15 carries a curtailment condition: if monitoring falls past 65% of the aquifer's adopted DFC, pumping is curtailed until levels recover — but not below one acre-foot per acre per year of the permit's contiguous acreage while in Level 1. That floor is the worst case a buyer should underwrite, and it is a function of acreage, so again land buys water here." }
+          headroom_ft_to_level_1:
+            # the adopted DFC x 65%, less the decline already observed in 2026
+            Sparta: 23
+            "Queen City": 21
+            Carrizo: 34
+            "Calvert Bluff": 64
+            Simsboro: 97
+            Hooper: 91
+            "Yegua-Jackson": 44
+            provenance: { status: VERIFIED, severity: MATERIAL, source_type: primary_agency, as_of: "2026-07-15", note: "Derived: 0.65 x the adopted DFC minus the 2026 observed arithmetic-average decline. The Simsboro reaches Level 1 at 170 feet and stands at 73, so 97 feet remain — about fourteen years at the six-year mean of 7 ft/yr, or six at the 2023 rate of 15 ft/yr." }
+      proposed_2026_cycle:
+        # GMA 12 has developed these for the 2026 planning cycle. They are not
+        # adopted, and the district's baseline moves from 2000 to 2010 for six
+        # of the seven, so they are not comparable to the figures above without
+        # rebasing. IN_FLUX on purpose: underwriting against a proposed DFC is
+        # underwriting against a number that can still move.
+        baseline_year: 2010
+        horizon_year: 2080
+        decline_ft: { Sparta: 57, "Queen City": 46, Carrizo: 84, "Calvert Bluff": 119, Simsboro: 330, Hooper: 146, "Yegua-Jackson": 68 }
+        provenance: { status: IN_FLUX, severity: MATERIAL, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15", ttl_days: 180, note: "Proposed by GMA 12 for the 2026 cycle, not adopted. The Simsboro allowance would rise from 262 ft to 330 ft and the Hooper would FALL from 167 to 146; a rebase from a 2000 to a 2010 baseline accounts for part but not all of the change." }
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic

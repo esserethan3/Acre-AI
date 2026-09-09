@@ -64,7 +64,7 @@ Answer:
 
 The same body under `POST /api/search/counties` answers **where to look**: `counties`
 (each with `matched`, `acres_median`, `acres_max`, `transmission_median_mi`, the
-`parcels` that county has indexed and `per_1k`, the matched per thousand of them),
+`parcels` that county has indexed and `per_1k`, the matched per thousand of them, and `rules` — `own` where the county's lot minimums were read from its own order, `floor` where they are the 30 TAC 285.4 statewide minimum, `none` where no rule set exists, with `rules_own` counting the listed counties read from their own order),
 `counties_all`, `matched` and `rest` — one group-by over the same screen the
 funnel counts, with no readiness scored, so it says where the inventory is and
 not which parcel to buy. The Map page paints it: *Paint the ask by county* shades

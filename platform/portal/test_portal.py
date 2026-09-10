@@ -107,8 +107,10 @@ def main() -> None:
     _ae.newest_scenes = lambda *a, **k: []                      # no imagery service in the suite: the aerial stays what the cache holds
     _oj = c.get("/api/site/Bell/DEMO-1/outline.json").json()
     check(_oj["outline"]["properties"]["gis_acres"] == 480.2 and _oj["outline"]["properties"]["matched"] is True and _oj["outline"]["geometry"]["coordinates"] == _sq
-          and any("1,046.0 acres" in f and "disagree by more than a tenth" in f for f in _oj["facts"]) and _oj["outline"]["properties"]["drawn_acres"] == 1046.05 and any("legal area is 423.0" in f for f in _oj["facts"]),
-          "outline.json carries the polygon, its own measured area against the roll and the district's legal area: " + str(_oj["facts"]))
+          and any("1,046.0 acres" in f for f in _oj["facts"]) and _oj["outline"]["properties"]["drawn_acres"] == 1046.05
+          and any("legal area is 423.0 acres, 60% below the drawn outline" in f and "a survey settles" in f for f in _oj["facts"])
+          and not any("may be a neighbour" in f for f in _oj["facts"]),
+          "outline.json carries the polygon, its own measured area, and the DISTRICT'S LEGAL AREA as the cross-check — the roll cannot be the check, being this polygon's own GIS_AREA: " + str(_oj["facts"]))
     _oc = json.load(open(_ol.paths("Bell", "DEMO-1")))
     check("OWNER_NAME" not in json.dumps(_oc) and "SOMEONE" not in json.dumps(_oc) and "Main" not in json.dumps(_oc) and _oc["prop_id"] == "DEMO-1",
           "the outline cache keeps the id, the areas and the rings — never the owner's name or addresses")

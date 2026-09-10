@@ -201,24 +201,73 @@ def footprints_inside(rings, parts: str | None = None) -> dict | None:
     return {"count": len(areas), "footprint_m2": round(sum(areas)), "largest_m2": round(max(areas)) if areas else 0}
 
 
-def facts(o: dict, roll_acres) -> list[str]:
-    """What the outline says, in the engine's voice."""
+def confirmed(o: dict, roll_acres) -> str | None:
+    """How we know the polygon is THIS parcel's — "id", "area", or None.
+
+    The id test is the obvious one, and it is the one that fails silently.
+    It compares the digits of the layer's PROP_ID against the account, but
+    only some districts publish the account there: Bexar publishes a
+    six-digit internal id, so the comparison is False on all 703,258 of its
+    parcels and the caveat it used to raise was noise on every one of them.
+    A warning that fires on everything is read as decoration.
+
+    The area test is narrower and much stronger. parcel.gross_acres IS this
+    layer's GIS_AREA — stratmap_convert reads that field — so a GIS_AREA
+    equal to the roll acreage to the last bit means the polygon that came
+    back is the very record the parcel's acreage was read from. It cannot
+    be a neighbour's. It is sufficient, not necessary: the 51 counties
+    published in Web Mercator carry a cos^2(latitude) correction and a
+    parcel with no GIS_AREA falls back to LEGAL_AREA, so a miss here proves
+    nothing either way.
+    """
+    if o.get("matched"):
+        return "id"
+    gis = o.get("gis_acres")
+    if (gis is not None and isinstance(roll_acres, (int, float))
+            and roll_acres > 0 and abs(gis - roll_acres) <= 1e-9 * max(1.0, roll_acres)):
+        return "area"
+    return None
+
+
+def facts(o: dict, roll_acres) -> list:
+    """What the outline says, in the engine's voice.
+
+    THE ACREAGE CROSS-CHECK IS AGAINST LEGAL_AREA, NOT THE ROLL. Comparing
+    the drawn polygon against parcel.gross_acres was circular — gross_acres
+    is this polygon's own published GIS_AREA, so the test compared the
+    shape to itself and could never fire, on any parcel in the state. The
+    district's LEGAL_AREA is the one acreage on the record that was not
+    derived from these rings: it comes off the instrument. Where the two
+    disagree the deed and the map disagree, which is worth a sentence
+    every time, not only past a threshold.
+    """
     out = []
-    ga = o.get("drawn_acres") if o.get("drawn_acres") is not None else o.get("gis_acres"); la = o.get("legal_acres")
+    if not o:
+        return out
+    ga = o.get("drawn_acres") if o.get("drawn_acres") is not None else o.get("gis_acres")
+    la = o.get("legal_acres")
     src = f"TxGIO StratMap {o.get('tax_year') or ''} from {o.get('source') or 'the district'}".strip()
     if ga is not None:
-        line = f"the drawn outline measures {ga:,.1f} acres ({src}, {o.get('vertices', 0)} vertices)"
-        if isinstance(roll_acres, (int, float)) and roll_acres > 0 and abs(ga - roll_acres) / roll_acres > 0.1:
-            line += f" against {roll_acres:,.1f} on the roll — the outline and the roll disagree by more than a tenth; the survey settles it"
-        if la is not None and ga and abs(la - ga) / ga > 0.1:
-            line += f"; the district's legal area is {la:,.1f}"
-        out.append(line)
+        out.append(f"the drawn outline measures {ga:,.1f} acres ({src}, {o.get('vertices', 0)} vertices)")
+        if la is not None and ga:
+            gap = (la - ga) / ga * 100.0
+            if abs(gap) < 1.0:
+                out.append(f"the district's legal area is {la:,.1f} acres — the deed and the map agree")
+            else:
+                out.append(f"the district's legal area is {la:,.1f} acres, {abs(gap):,.0f}% "
+                           f"{'above' if gap > 0 else 'below'} the drawn outline — the deed and the map "
+                           f"disagree; a survey settles which acreage you are buying")
     fp = o.get("footprints")
     if fp:
         if fp["count"]:
             out.append(f"{fp['count']:,} mapped building footprint{'s' if fp['count'] != 1 else ''} inside the outline itself, {fp['footprint_m2'] * 10.7639:,.0f} sq ft in all, the largest {fp['largest_m2'] * 10.7639:,.0f} sq ft (Overture)")
         else:
             out.append("no mapped building footprint inside the outline itself (Overture)")
-    if not o.get("matched"):
-        out.append("the outline is the polygon under the centroid; its id did not match the account's, so it may be a neighbour's or a re-platted tract")
+    how = confirmed(o, roll_acres)
+    if how == "area":
+        out.append("the outline is the record the parcel's own acreage was read from, so it is this tract, "
+                   "not a neighbour's — the district publishes an internal id here, not the account number")
+    elif how is None:
+        out.append("the outline is the polygon the centroid falls inside; neither its id nor its area ties it "
+                   "to this account, so it may be a neighbour's or a re-platted tract")
     return out

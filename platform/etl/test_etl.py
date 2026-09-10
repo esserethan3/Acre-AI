@@ -4730,6 +4730,19 @@ check(_slw.LINES["power"].__name__ == "power_line",
 check(_slw._tidy("a   b\n\nc") == "a b c",
       "the wrapper still collapses runs of whitespace, which is why it exists")
 
+# THIRTEEN MARKERS ARE WRITTEN; ten are gated on by a site row. The other three
+# are read by the ENERGY engine, whose card says "no well within 400 m — no
+# offset control": the same measured absence, in a sentence a buyer reads, and
+# outside the audit while it looked only at sitelines.
+import spotcheck as _spk                                            # noqa: E402
+_fams = _spk.marker_families()
+check(len(_fams) >= 12,
+      f"the marker audit reads its pairings from the site rows AND the engines "
+      f"({len(_fams)} families)")
+check(any(w.startswith("energyscore.") for w, _ in _fams.values()),
+      f"...including the engine-read markers, which no row gates on "
+      f"({sorted({w.split('.')[0] for w, _ in _fams.values()})})")
+
 # ---- the range a buyer actually types ---------------------------------------
 # "between 40 and 80 acres" is the most natural way to ask for a range and the
 # parser did not read it as one: the range pattern needed "-" or "to", so the

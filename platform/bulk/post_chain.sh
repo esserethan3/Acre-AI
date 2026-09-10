@@ -160,4 +160,6 @@ echo "== 8b. every absence marker against the layer it speaks for"
 python3 $BULK/spotcheck.py --markers 2>&1 | keep markers | tail -20 || true
 echo "== 8c. the memo against real owner, legal and situs values"
 python3 $BULK/spotcheck.py --redaction --n 5 2>&1 | keep redaction | tail -20 || true
+echo "== 8d. every sentence the product shows, scanned for defects"
+python3 $BULK/spotcheck.py --prose --n 5 2>&1 | keep prose | tail -20 || true
 echo "done"

@@ -5,6 +5,7 @@ spotcheck — read a handful of random parcels the way a buyer would.
     python3 platform/bulk/spotcheck.py --n 8 --seed 3
     python3 platform/bulk/spotcheck.py --county Wise --n 3
     python3 platform/bulk/spotcheck.py --markers      # every absence marker vs the layer it speaks for
+    python3 platform/bulk/spotcheck.py --redaction    # no real owner or legal description reaches a memo
 Picks counties whose intake ledger is complete, one random parcel with a
 centroid from each, and prints explain_parcel's report — every gate, every
 site line, the screen verdict — so a run's output can be eyeballed end to
@@ -23,9 +24,15 @@ what share carry any of the fields that row actually reports. A marker at
 A layer genuinely absent from a county looks the same, so the flag is a
 question, not a verdict — but it is the question worth asking after a pass
 grows.
+
+--redaction checks the memo against the REAL owner name, legal description
+and situs address of the parcel it was written for. The suite already tests
+this, but with a fixture owner called JANE Q PUBLIC — and a fixture cannot
+tell you whether a real district's legal description survives a real
+rendering. Reading it out of cad_local can.
 """
 from __future__ import annotations
-import argparse, os, random, sys
+import argparse, os, random, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -102,6 +109,88 @@ def markers(county: str | None) -> int:
     return 0
 
 
+SENSITIVE = ("_owner", "_legal", "_situs")
+_WORD = re.compile(r"[A-Za-z]{6,}")
+
+
+def redaction(county: str | None, per_county: int, seed: int) -> int:
+    """Render real memos and look for the parcel's own owner, legal and situs text.
+
+    A distinctive word appearing in a memo is not proof by itself, and saying
+    so honestly is what makes the check usable rather than a wall of noise.
+    Three things explain a word innocently, and each is subtracted:
+
+      the record's own public fields — La Salle parcels sit in COTULLA, on
+      TRAVIS street, over the CARRIZO-Wilcox, and a situs address is a street
+      in a town, so those words reach the memo from the city, road and aquifer
+      fields it is entitled to print;
+
+      the memo's own vocabulary — SURVEY, SUBDIVISION, DEVELOPMENT, Section
+      and INTERSTATE are words a legal description and a memo template both
+      use, which a control memo rendered for a DIFFERENT parcel in the same
+      county cancels without a hand-kept stopword list;
+
+      and the county's own name — Austin County legal descriptions say AUSTIN
+      and so does any memo that names the market.
+
+    What survives all three is a word that reached this memo from this
+    parcel's owner, legal description or situs and from nowhere else.
+    """
+    counties = [county] if county else finished_counties() or ic.counties_on_disk()
+    rnd = random.Random(seed)
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    import site_memo as sm
+    leaks, n, read = [], 0, 0
+    for c in counties:
+        try:
+            # The whole record, not read_lite's projection: the memo reads
+            # every field, and the point is to check what a real one renders.
+            data, _ = cadio.read(os.path.join(ic.CAD, f"{c}.json"))
+        except Exception as e:
+            print(f"{c}: unreadable ({type(e).__name__} {e})")
+            continue
+        cand = [(k, v) for k, v in data.items() if isinstance(v, dict)
+                and v.get("location.lon") is not None
+                and any(v.get(s) for s in SENSITIVE)]
+        if len(cand) < 2:
+            continue
+        read += 1
+        gates = sm.gates_for(c)
+        picks = rnd.sample(cand, min(per_county + 1, len(cand)))
+        c_apn, c_rec = picks[0]
+        control = sm.memo(c, c_apn, c_rec, None, None, gates).upper()
+        for apn, rec in picks[1:]:
+            n += 1
+            try:
+                text = sm.memo(c, apn, rec, None, None, gates).upper()
+            except Exception as e:
+                leaks.append((c, "RAISED", f"{type(e).__name__} {e}"))
+                continue
+            public = " ".join(str(v) for k, v in rec.items()
+                              if k not in SENSITIVE and isinstance(v, (str, int, float))).upper()
+            for s in SENSITIVE:
+                for t in _WORD.findall(str(rec.get(s) or "")):
+                    T = t.upper()
+                    if T in text and T not in public and T not in control and T != c.upper():
+                        leaks.append((c, s, t))
+    print(f"{n} parcels across {read} counties, each memo checked against the parcel's own "
+          f"owner, legal description and situs")
+    # A privacy check that read nothing and reported "clean" is the worst
+    # possible outcome: it looks like assurance and carries none.
+    if not n:
+        print("NO PARCEL WAS READ — this proves nothing; check that cad_local holds "
+              "the county and that its records carry _owner/_legal/_situs")
+        return 1
+    if leaks:
+        print(f"\n{len(leaks)} findings:")
+        for x in leaks[:20]:
+            print(f"   {x[0]}  {x[1]}  {x[2]}")
+        return 1
+    print("nothing from _owner, _legal or _situs reaches a memo that the record's own "
+          "public fields, the memo's boilerplate or the county's name do not explain")
+    return 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5)
@@ -109,9 +198,13 @@ def main() -> None:
     ap.add_argument("--county")
     ap.add_argument("--markers", action="store_true",
                     help="audit absence markers against the layers they speak for")
+    ap.add_argument("--redaction", action="store_true",
+                    help="check memos against the real owner, legal and situs values")
     a = ap.parse_args()
     if a.markers:
         raise SystemExit(markers(a.county))
+    if a.redaction:
+        raise SystemExit(redaction(a.county, a.n, a.seed))
     rnd = random.Random(a.seed)
     if a.county:
         counties = [a.county] * a.n

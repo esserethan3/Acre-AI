@@ -3850,7 +3850,28 @@ def county_facts(county: str) -> dict:
 
 
 PWS_PATH = os.path.join(ROOT, "data", "pws", "pws.json")
+DEBT_PATH = os.path.join(ROOT, "data", "debt", "debt.json")
 _PWS_CACHE: dict | None = None
+_DEBT_CACHE: dict | None = None
+
+
+def debt_facts(county: str) -> dict | None:
+    """What the county government owes, fiscal 2025, or None.
+
+    Only `tax_supported` is pledged against the ad valorem taxing power — the
+    part a landowner there stands behind. `revenue_supported` is repaid from
+    project receipts or by a private borrower and includes whatever toll or
+    finance corporation the Bond Review Board folds into the county's record;
+    see build_debt.py. The two are printed apart and never summed.
+    """
+    global _DEBT_CACHE
+    if _DEBT_CACHE is None:
+        try:
+            with open(DEBT_PATH, encoding="utf-8") as fh:
+                _DEBT_CACHE = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            _DEBT_CACHE = {}
+    return (_DEBT_CACHE or {}).get(county) or (_DEBT_CACHE or {}).get(county.title())
 
 
 def pws_facts(county: str) -> dict | None:
@@ -4041,7 +4062,8 @@ async def county_report(request: Request):
         here = next((c_ for c_ in w["counties"] if c_["county"].lower() == name.lower()), None)
         ask = dict(here or {"county": name, "matched": 0})
     brief = {"facts": facts, "coverage": cov, "gates": _gates(name), "ask": ask, "text": text or None,
-             "rules": county_rules_standing(name), "water": pws_facts(name)}
+             "rules": county_rules_standing(name), "water": pws_facts(name),
+             "debt": debt_facts(name)}
     author = u.get("name") or u.get("email")
     html = memo_mod.county_html(brief, u["workspace"], author=author)
     md = memo_mod.county_markdown(brief, u["workspace"])

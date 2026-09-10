@@ -1,0 +1,29 @@
+{
+ "county_names_unresolved": {},
+ "geographic_rows": 16497,
+ "join_note": "Counties come from SDWIS's own GEOGRAPHIC_AREA table, not from matching utility names. A system serving several counties is counted in each. There is deliberately NO join to parcel.water_ccn: a PUC certificate holder and an EPA system id share no key, and matching them by name would attach one utility's violations to another utility's parcels.",
+ "reading_note": "A violation is a record, not a measurement of today's water. Monitoring and reporting violations outnumber health-based ones and mean a system failed to sample or file, which is worth knowing about an operator and is not the same as unsafe water; they are never summed together here. A county with no violations may simply have few systems, so the system count is published beside the violation count and neither stands alone.",
+ "retrieved": "2026-09-09",
+ "source": "EPA Envirofacts SDWIS, primacy agency TX",
+ "source_url": "https://data.epa.gov/efservice/SDWIS/WATER_SYSTEM/PRIMACY_AGENCY_CODE/TX/JSON",
+ "systems_active": 7410,
+ "systems_pulled": 16594,
+ "systems_with_no_county": 97,
+ "violations_pulled": 209589,
+ "violations_since": 2020,
+ "vocabulary_note": "Envirofacts does not serve SDWIS's REF_CODE_VALUES table, so there is no authoritative contaminant-code lookup available. Codes are named only where grouping the Texas violation set by rule family corroborates the identity; everything else prints as its code. The violation CATEGORY needs no lookup \u2014 it is EPA's own short vocabulary and is reported in full.",
+ "withheld_columns": [
+  "admin_name",
+  "email_addr",
+  "phone_number",
+  "phone_ext_number",
+  "alt_phone_number",
+  "fax_number",
+  "address_line1",
+  "address_line2",
+  "city_name",
+  "zip_code",
+  "org_name"
+ ],
+ "withheld_note": "SDWIS names each system's administrator with their email address, direct and alternate telephone numbers, fax number and street address. None of it is requested into this dataset. The county roll-up needs a system's size, source and compliance record and nothing about the person who runs it."
+}

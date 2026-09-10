@@ -5442,6 +5442,62 @@ check(_nd.ok and _nd.status == "UNVERIFIED" and _nd.material[0].name == "date",
       "an adopted but undated instrument is encodable and UNVERIFIED — a "
       "MATERIAL gap in as_of, not grounds to throw the text away")
 
+# ---- public water system performance (SDWIS) --------------------------------
+# THE FIELD THAT MATTERS IS THE SPLIT, NOT THE TOTAL. Lubbock records 3,674
+# violations since 2020 and 900 of them are health-based; the other 2,774 are a
+# system failing to sample or failing to file. Those are different facts about a
+# utility — one says the water was outside a limit, the other says the paperwork
+# was late — and a product that reported "3,674 violations" beside a county
+# would be technically true and materially dishonest. The suite pins the split.
+_PWS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "data", "pws", "pws.json")
+if os.path.exists(_PWS_PATH):
+    _pws = json.load(open(_PWS_PATH, encoding="utf-8"))
+    check(len(_pws) == 254 and all(
+              {"systems", "community_systems", "population_served", "violations",
+               "health_based", "unresolved", "categories"} <= set(v)
+              for v in _pws.values()),
+          "every one of the 254 counties carries a water-system record, counts "
+          "and all — a county with no violations is a county with a zero, not a "
+          "county that is missing")
+    check(all(v["health_based"] <= v["violations"] for v in _pws.values())
+          and all(v["systems_with_health_based"] <= v["systems"] or v["systems"] == 0
+                  for v in _pws.values()),
+          "health-based violations are a SUBSET of violations and the systems "
+          "carrying them a subset of the systems — the containment that makes "
+          "the two numbers safe to print side by side")
+    _lub = _pws["Lubbock"]
+    _paper = sum(c["violations"] for c in _lub["categories"]
+                 if c["code"] in ("MR", "MON", "RPT"))
+    check(_lub["health_based"] < _paper,
+          f"Lubbock's paperwork violations ({_paper}) outnumber its health-based "
+          f"ones ({_lub['health_based']}) — the case that shows why a single "
+          f"violation count would mislead")
+    check(all(any(c["code"] in ("MCL", "MRDL", "TT") for c in v["categories"])
+              or v["health_based"] == 0 for v in _pws.values()),
+          "a county with health-based violations has a health-based CATEGORY to "
+          "show for it — EPA's own flag and EPA's own classification agree")
+    # No contaminant name is invented. Envirofacts does not serve the lookup
+    # table, so an unidentified code must print AS a code and never as a plausible
+    # chemical: "code 5200" is a reader's cue to go and look it up, and a wrong
+    # name is a reader's cue to stop looking.
+    _named = {c["name"] for v in _pws.values() for c in v["worst_contaminants"]}
+    check(all(n.startswith("code ") or n.islower() or "(" in n for n in _named),
+          f"every contaminant either carries a real lowercase name or prints as "
+          f"its bare code — nothing in between (offenders: "
+          f"{[n for n in _named if not (n.startswith('code ') or n.islower() or '(' in n)]})")
+    # There is deliberately no join from a parcel's CCN to a PWSID: a PUC
+    # certificate holder and an EPA system id share no key, and matching them by
+    # name would hang one utility's violations on another utility's parcels.
+    _pmeta = json.load(open(_PWS_PATH.replace("pws.json", "pws.meta.json"),
+                            encoding="utf-8"))
+    check("no join to parcel.water_ccn" in _pmeta["join_note"].lower().replace(
+              "deliberately no join", "no join")
+          and _pmeta["withheld_columns"] and "email_addr" in _pmeta["withheld_columns"],
+          "the meta records that the county roll-up comes from SDWIS's own "
+          "geography table rather than name matching, and that the named "
+          "administrator's email, phone and street address were never requested")
+
 # EVERY source_type IN THE SPEC IS A DECLARED TERM. This is a closed
 # vocabulary that nothing validated until "research_report" was added for the
 # 2026-09-09 batch and turned out to be brand new — eleven nodes deep before

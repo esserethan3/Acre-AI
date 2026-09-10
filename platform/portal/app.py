@@ -3985,10 +3985,30 @@ def county_rules_standing(county: str) -> dict:
     gates = _gates(county)
     ok = sum(1 for g in gates if (g.get("status") or "") == "VERIFIED")
     read = ((rules.get("platting") or {}).get("county_instrument_read") or {}).get("value")
-    standing = ("the county's own order" if not floor_only else
-                "the state floor, ASSUMED" if assumed else "the state floor, checked")
+    # A THIRD STATE BETWEEN "ASSUMED" AND "CHECKED". Somebody has now looked at
+    # these counties, found a live OSSF programme or an adoption in motion, and
+    # failed to recover the number. That is worse than a checked floor — a live
+    # local programme is exactly where a stricter figure lives — and better than
+    # an untouched one, because the search itself is evidence about where to
+    # look next. Rendering it as "ASSUMED" throws away the search; rendering it
+    # as "checked" would claim a finding nobody made.
+    rec = rules.get("county_rule_recovery") or {}
+    outstanding = str(rec.get("status") or "") in ("RECORDS_REQUIRED", "PARTIAL")
+    # THE STANDING IS THE WORST ROW, NOT THE BEST. A county can hold a mix: two
+    # rows still standing on the assumed floor and a third read from a report.
+    # `floor_only` goes False on the first non-floor row, so testing it first
+    # would have Aransas — whose well-and-septic row is still an assumption —
+    # announce "the county's own order" on the strength of a public-sewer row
+    # that bulk scoring never reaches, because bulk scoring assumes a well.
+    # Any row still assumed is what the reader needs to hear about.
+    standing = ("the state floor, its own rules SOUGHT AND NOT RECOVERED" if outstanding else
+                ("some rows the county's own, some the state floor ASSUMED" if not floor_only
+                 else "the state floor, ASSUMED") if assumed else
+                "the county's own order" if not floor_only else "the state floor, checked")
     return {"encoded": True, "standing": standing, "floor_only": floor_only,
             "floor_assumed": bool(assumed),
+            "recovery_status": rec.get("status"),
+            "documents_required": list(rec.get("documents_required") or []),
             "county_instrument_read": (True if read is None and not floor_only else bool(read)),
             "lot_rules": lot, "cited_nodes": len(gates), "verified_nodes": ok,
             "confidence": round(ok / len(gates), 2) if gates else None,
@@ -4000,7 +4020,13 @@ def county_rules_standing(county: str) -> dict:
                      "minimum and any lot yield taken from them is an UPPER bound — Sutton sat here at "
                      "one acre until its own regulations turned out to require ten. Treat a yield here "
                      "as a ceiling, not an estimate."
-                     if assumed else
+                     if assumed and not outstanding else
+                     "THIS COUNTY'S RULES WERE SOUGHT AND THE NUMBER WAS NOT RECOVERED. A live local "
+                     "programme or an adoption in motion was found, so a stricter county figure is more "
+                     "likely here than in a county nobody has examined — and the figures below are still "
+                     "only 30 TAC 285.4's floor, so every lot yield from them is an UPPER bound. What is "
+                     "outstanding is named in documents_required, not left as a shrug."
+                     if outstanding else
                      "This county's instruments were read and set nothing above the statewide floor of "
                      "30 TAC 285.4, so the state's figure is the county's figure. That is a finding, "
                      "not an assumption.")}

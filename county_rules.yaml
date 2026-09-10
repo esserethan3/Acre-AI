@@ -25279,6 +25279,41 @@ counties:
   - Limited Land Divisions (four lots plus a remainder at one acre each) are the cheap path here — no fees and no
     full plat.
 
+  # THE DISTRICT RULE IS ABOUT WELLS, NOT LOTS, AND THE DISTINCTION IS THE POINT.
+  groundwater_district_rules:
+    - district_name: "Colorado County Groundwater Conservation District"
+      rule: "4.2.2"
+      amended: "2026-03-18"
+      well_min_tract_acres: 1.0
+      applies_to_exempt_wells: true
+      applies_to_non_exempt_wells: true
+      exception: "TDLR-approved safeguards against sewer/effluent contamination"
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: research_report
+        as_of: "2026-09-10"
+        ttl_days: 180
+        note: >
+          REPORTED from the district's rules as amended 18 March 2026: NO WELL,
+          exempt or non-exempt, may be drilled on property smaller than one
+          acre unless TDLR-approved safeguards against sewer and effluent
+          contamination exist. New wells must also ordinarily meet the state
+          property-line requirements.
+
+          THIS IS A SEPARATE REQUIREMENT FROM THE COUNTY'S OSSF RULE, and the
+          two must not be merged. The county's OSSF order adopts 30 TAC 285
+          rather than raising the acreage; the DISTRICT independently makes a
+          one-acre tract a condition of drilling at all. A parcel under an acre
+          in this county is therefore not merely septic-constrained — it may not
+          be able to have a well, which is a different and harder problem.
+
+          DO NOT CONVERT THE DISTRICT'S PERMIT-EXEMPTION ACREAGE THRESHOLDS INTO
+          LOT-SIZE REQUIREMENTS. A threshold that decides whether a well needs a
+          permit is not a threshold that decides whether a lot may exist, and
+          reading one as the other is how a district rule becomes a phantom
+          county minimum.
+
 - fips: '48417'
   name: Shackelford
   trerc_region: 12
@@ -26461,6 +26496,39 @@ counties:
   primary_aquifers: ["Gulf_Coast"]
   etj_cities: ["Rockport", "Fulton", "Aransas Pass"]
   lot_size_rules:
+
+    # THE FULLY-SERVED ROW, WHICH NO STATE FLOOR CAN SUPPLY. 30 TAC 285.4 sets
+    # minimum lot area for lots using an ON-SITE SEWAGE FACILITY. A lot on
+    # public water and public sewer uses neither, so the statute is silent and
+    # the county's own subdivision framework is the only source of a number.
+    # Reported at a quarter acre. Encoded as its own row rather than folded
+    # into the note, because a fully-served parcel scored against the 0.5-acre
+    # OSSF row is being held to double the minimum that actually applies.
+    - water_source: public_water_ccn
+      sewer_source: public_sewer
+      measured_on: gross
+      min_lot_acres:
+        value: 0.25
+        unit: acres
+        provenance:
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.aransascounty.org/"
+          as_of: "2026-09-10"
+          ttl_days: 180
+          note: >
+            REPORTED from the operative county subdivision framework: 0.25 acre
+            where both public water and public sewer serve the lot, 0.5 acre on
+            public water without public sewer, 1.0 acre on private water without
+            public sewer — "subject to the regulations' exceptions and later
+            amendments", which is the county's own qualifier and is carried here
+            rather than dropped.
+
+            NOT A DERIVATION OF THE STATE FLOOR. The floor governs OSSF lots and
+            says nothing about a lot on public sewer, so this figure stands or
+            falls on the county instrument alone and is UNVERIFIED until that
+            instrument is read.
     - water_source: individual_well
       sewer_source: ossf_septic
       measured_on: gross
@@ -26619,6 +26687,40 @@ counties:
     note: >
       State-floor entry. 24,961 parcels indexed in Aransas. Scored against 30 TAC 285.4 with the county's own
       order unread; the figures are floors, so every lot yield derived from them is an upper bound.
+
+  # THE REPORT THAT MOVED ARANSAS OFF AN ASSUMED FLOOR. The two OSSF rows above
+  # were encoded in the 2026-09-09 state-floor batch as ASSUMED — 30 TAC 285.4
+  # standing in for a county rule nobody had looked for. A read of the county's
+  # own framework now reports the same two numbers, which is worth recording
+  # precisely because it is the outcome the floor's critics do not expect: here
+  # the assumption was right.
+  #
+  # It is still a REPORT, not a document this repository has read, so the rows
+  # keep status UNVERIFIED. What changed is the reason to believe them.
+  ossf_program_report:
+    reported_min_lot_private_water_no_sewer_acres: 1.0
+    reported_min_lot_public_water_no_sewer_acres: 0.5
+    reported_min_lot_public_water_and_sewer_acres: 0.25
+    private_well_subdivision_requires_groundwater_analysis: true
+    groundwater_analysis_includes_long_term_availability: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        A PRIVATE-WELL SUBDIVISION HERE MUST DEMONSTRATE GROUNDWATER, INCLUDING
+        LONG-TERM AVAILABILITY. That is a schedule and a cost on the well-served
+        route, not a lot-size figure, and it is recorded here rather than as an
+        acreage. It sits on top of the statewide certification SB 2440 already
+        makes mandatory.
+
+        GROUNDWATER-DISTRICT COVERAGE IS PARCEL-SPECIFIC AND MOSTLY ABSENT. The
+        Corpus Christi Aquifer Storage and Recovery Conservation District reaches
+        only limited territory; it is not a countywide Aransas GCD and must not
+        be read as one. A parcel here is more likely outside any district than
+        inside one, which removes a permitting step and removes a protection.
 
 - fips: "48011"
   name: "Armstrong"
@@ -32823,6 +32925,41 @@ counties:
       State-floor entry. 15,678 parcels indexed in Hockley. Scored against 30 TAC 285.4 with the county's own
       order unread; the figures are floors, so every lot yield derived from them is an upper bound.
 
+  county_rule_recovery:
+    status: RECORDS_REQUIRED
+    checked_on: "2026-09-10"
+    documents_required:
+      - "the county's current TCEQ-approved OSSF order"
+      - "the county's current chapter 232 subdivision regulations"
+    do_not_default_to_state_floor_as_verified: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        AN ACTIVE OSSF INSPECTION PROGRAMME IS CONFIRMED; THE CONTROLLING ORDER
+        IS NOT RECOVERED. No complete currently-adopted subdivision rule set
+        carrying a lot-size provision was located either.
+
+        ONE PLAT IS NOT A COUNTY RULE. A commissioners packet shows a
+        private-well subdivision being put through the chapter 230 thirty-year
+        groundwater analysis. That is the statute working on one plat; it is NOT
+        evidence of a universal 2.5-acre county minimum, and it must not be
+        encoded as one.
+
+        GROUNDWATER COVERAGE IS PARCEL-DEPENDENT. High Plains UWCD covers part
+        of the county; South Plains UWCD holds a much smaller annexed area. A
+        county-level district assumption is wrong in both directions here.
+
+        A FAILED SEARCH IS NOT PROOF THE RULE DOES NOT EXIST, and this node does
+        not claim it is. The state-floor rows above stay as the only available
+        bound, still labelled assumed, still an upper bound on lot yield. What
+        this node adds is that the county HAS been looked at, that a local
+        programme or an adoption in motion was found, and that the number is
+        outstanding rather than absent.
+
 - fips: "48225"
   name: "Houston"
   primary_aquifers: ["Carrizo"]
@@ -33092,6 +33229,9 @@ counties:
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
   subdivision_regulations:
     rulemaking_status: pending_or_adoption_unverified
+
+    hearing_noticed_for: "2026-07-14"
+    adoption_order_located: false
     hearing_noticed_for: "2026-07-14"
     adoption_order_found: false
     provenance:
@@ -34484,6 +34624,43 @@ counties:
       State-floor entry. 14,826 parcels indexed in Kleberg. Scored against 30 TAC 285.4 with the county's own
       order unread; the figures are floors, so every lot yield derived from them is an upper bound.
 
+  county_rule_recovery:
+    status: PARTIAL
+    checked_on: "2026-09-10"
+    documents_required:
+      - "the subdivision regulations and addenda adopted 5 August 2024"
+      - "the county's current TCEQ-approved OSSF order"
+    do_not_default_to_state_floor_as_verified: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        MINUTES ARE EVIDENCE OF ADOPTION, NOT THE TEXT ADOPTED. The
+        Commissioners Court record of 5 August 2024 verifies adoption of updated
+        subdivision regulations and addenda, and its language refers to
+        half-acre and one-acre tracts, septic tanks, water wells, groundwater
+        testing and a thirty-year water-supply demonstration.
+
+        THE WORDING IS TOO AMBIGUOUS TO TRANSLATE INTO "private well = X acres".
+        The half-acre and one-acre language is retained here AS OBSERVED
+        EVIDENCE and deliberately not promoted into a scored row until the
+        adopted text is obtained. Note that both numbers coincide with the state
+        floor, which makes the temptation to "confirm" the floor from them
+        strong and the reasoning circular.
+
+        GROUNDWATER IS PARCEL-SPECIFIC: Kenedy County GCD extends into part of
+        Kleberg rather than covering it.
+
+        A FAILED SEARCH IS NOT PROOF THE RULE DOES NOT EXIST, and this node does
+        not claim it is. The state-floor rows above stay as the only available
+        bound, still labelled assumed, still an upper bound on lot yield. What
+        this node adds is that the county HAS been looked at, that a local
+        programme or an adoption in motion was found, and that the number is
+        outstanding rather than absent.
+
 - fips: "48275"
   name: "Knox"
   primary_aquifers: ["Seymour"]
@@ -35428,6 +35605,37 @@ counties:
     note: >
       State-floor entry. 9,943 parcels indexed in Madison. Scored against 30 TAC 285.4 with the county's own
       order unread; the figures are floors, so every lot yield derived from them is an upper bound.
+
+  county_rule_recovery:
+    status: PARTIAL
+    checked_on: "2026-09-10"
+    documents_required:
+      - "the final adopted post-2024 subdivision regulations"
+      - "the county's current TCEQ-approved OSSF order"
+    do_not_default_to_state_floor_as_verified: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        A DRAFT IS NOT LAW. The county's wastewater/OSSF office and permitting
+        programme are verified, and detailed subdivision language from the 2024
+        rule-revision process was located — including soil and site evaluation
+        concepts. The copy recovered was expressly a DRAFT/COMMENT version.
+
+        No numeric OSSF lot size is loaded from it, and none should be until the
+        adopted text is in hand. A draft provision that reads like a rule is the
+        most dangerous kind of source, because it is specific enough to look
+        checked.
+
+        A FAILED SEARCH IS NOT PROOF THE RULE DOES NOT EXIST, and this node does
+        not claim it is. The state-floor rows above stay as the only available
+        bound, still labelled assumed, still an upper bound on lot yield. What
+        this node adds is that the county HAS been looked at, that a local
+        programme or an adoption in motion was found, and that the number is
+        outstanding rather than absent.
 
 - fips: "48315"
   name: "Marion"
@@ -36634,6 +36842,37 @@ counties:
     note: >
       State-floor entry. 16,176 parcels indexed in Newton. Scored against 30 TAC 285.4 with the county's own
       order unread; the figures are floors, so every lot yield derived from them is an upper bound.
+
+  county_rule_recovery:
+    status: RECORDS_REQUIRED
+    checked_on: "2026-09-10"
+    documents_required:
+      - "the countywide chapter 232 subdivision regulations"
+      - "the current controlling OSSF documentation for the county outside SRA jurisdiction"
+    do_not_default_to_state_floor_as_verified: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE SABINE RIVER AUTHORITY IS AN OVERLAY, NOT A COUNTY UNIVERSAL. TCEQ
+        material verifies SRA as the OSSF authorised agent within its Newton
+        jurisdiction, and SRA's current Toledo Bend rules regulate OSSFs inside
+        the reservoir jurisdiction and incorporate 30 TAC 285.
+
+        THAT ESTABLISHES A GEOGRAPHIC RULE, NOT A COUNTYWIDE LOT SIZE. A parcel
+        outside the reservoir jurisdiction is governed by something this entry
+        has not recovered. Encoding SRA's rule as Newton's would apply a
+        reservoir rule to the whole county.
+
+        A FAILED SEARCH IS NOT PROOF THE RULE DOES NOT EXIST, and this node does
+        not claim it is. The state-floor rows above stay as the only available
+        bound, still labelled assumed, still an upper bound on lot yield. What
+        this node adds is that the county HAS been looked at, that a local
+        programme or an adoption in motion was found, and that the number is
+        outstanding rather than absent.
 
 - fips: "48353"
   name: "Nolan"
@@ -39056,6 +39295,49 @@ counties:
       State-floor entry. 34,736 parcels indexed in San Jacinto. Scored against 30 TAC 285.4 with the county's
       own order unread; the figures are floors, so every lot yield derived from them is an upper bound.
 
+  # NEITHER FIGURE IS AN EXCEPTIONLESS MINIMUM, and the entry above reads as if
+  # both were. The county's material reproduces the sizing provisions — 0.5 acre
+  # on public water with an individual OSSF, 1.0 acre on an individual well with
+  # an OSSF — and then supplies a SITE-SPECIFIC PLANNING ROUTE below them, on a
+  # professional engineer's or registered sanitarian's design with county
+  # approval. A product that stores only the two numbers reports a floor the
+  # county itself does not treat as absolute.
+  lot_size_alternatives:
+    - route: site_specific_planning
+      requires:
+        - "design by a registered professional engineer or a registered sanitarian"
+        - "county approval of the site-specific plan"
+        - "appropriate separation between the well and the OSSF"
+      applies_to: ["public_water_ccn__ossf_septic", "individual_well__ossf_septic"]
+      min_lot_acres: null
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: research_report
+        as_of: "2026-09-10"
+        ttl_days: 180
+        note: >
+          REPORTED: both sizing rows carry a site-specific planning exception,
+          so the 0.5 and 1.0 figures are the by-right minimums and not the
+          smallest lot the county will approve. The regulations also preserve
+          STRICTER county subdivision minima where those apply, which cuts the
+          other way — the by-right figure is not necessarily the operative one
+          in either direction.
+
+          NO ACREAGE IS ENCODED FOR THIS ROUTE because the report gives none: a
+          site-specific design is approved on its merits, not against a second
+          published number. `min_lot_acres: null` is the honest value and is
+          deliberately not a guess.
+
+          NOT SCORED. No engine reads lot_size_alternatives, and this must not
+          be folded into the by-right rows — an exception available on an
+          engineer's design is not an alternative reading of the requirement.
+
+          LOWER TRINITY GCD COVERS THIS COUNTY. Its groundwater rules LAYER ON
+          TOP of the county OSSF rule rather than replacing it; the district's
+          own minimum tract size for a well, if it sets one, can bind a lot the
+          county would otherwise allow. Those rules are not encoded here.
+
 - fips: "48415"
   name: "Scurry"
   primary_aquifers: []
@@ -39207,6 +39489,39 @@ counties:
       State-floor entry. 13,258 parcels indexed in Scurry. Scored against 30 TAC 285.4 with the county's own
       order unread; the figures are floors, so every lot yield derived from them is an upper bound.
 
+  county_rule_recovery:
+    status: RECORDS_REQUIRED
+    checked_on: "2026-09-10"
+    documents_required:
+      - "the county's current OSSF order"
+      - "the county's chapter 232 subdivision regulation text"
+    do_not_default_to_state_floor_as_verified: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE GROUNDWATER SIDE LOOKS CLEAR AND THE SEPTIC SIDE DOES NOT. The
+        county Health Unit confirms a county OSSF inspector and programme, but
+        no publishable current order or chapter 232 text sufficient to establish
+        an acreage was found.
+
+        NO GROUNDWATER DISTRICT OVERLAY. A current local hazard-mitigation
+        document reports no municipal water district and no groundwater
+        conservation district in the county, and TWDB's GMA 7 material is
+        consistent with Scurry sitting outside any named GCD. That is a real
+        finding and it is recorded as one — it removes a permitting step, and it
+        removes a protection.
+
+        A FAILED SEARCH IS NOT PROOF THE RULE DOES NOT EXIST, and this node does
+        not claim it is. The state-floor rows above stay as the only available
+        bound, still labelled assumed, still an upper bound on lot yield. What
+        this node adds is that the county HAS been looked at, that a local
+        programme or an adoption in motion was found, and that the number is
+        outstanding rather than absent.
+
 - fips: "48419"
   name: "Shelby"
   primary_aquifers: ["Carrizo"]
@@ -39354,6 +39669,37 @@ counties:
 # lot yield in this county just halved. Encoded only after platform/bulk/
 # rulesgate.py cleared the document on all five checks; that run is quoted in
 # the provenance note below and is the first entry in the spec to carry one.
+
+  county_rule_recovery:
+    status: RECORDS_REQUIRED
+    checked_on: "2026-09-10"
+    documents_required:
+      - "the county's current chapter 232 subdivision regulations"
+      - "confirmation of the present OSSF regulating authority and its order"
+    do_not_default_to_state_floor_as_verified: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        NOTHING WAS FOUND, AND NOTHING IS INFERRED FROM THAT. No current
+        official county subdivision regulation and no current OSSF order
+        establishing a numeric minimum was located.
+
+        A GMA IS NOT A GCD. TWDB places Shelby in Groundwater Management Area
+        11, and GMA materials alone do not prove that a particular groundwater
+        conservation district covers any given Shelby parcel, let alone all of
+        them. Neither a district requirement nor the state 0.5/1.0 figures are
+        encoded from absence of evidence.
+
+        A FAILED SEARCH IS NOT PROOF THE RULE DOES NOT EXIST, and this node does
+        not claim it is. The state-floor rows above stay as the only available
+        bound, still labelled assumed, still an upper bound on lot yield. What
+        this node adds is that the county HAS been looked at, that a local
+        programme or an adoption in motion was found, and that the number is
+        outstanding rather than absent.
 - fips: "48425"
   name: "Somervell"
   primary_aquifers: ["Trinity"]
@@ -39506,6 +39852,47 @@ counties:
       floors this entry carried until 2026-09-09. The figures DOUBLED and the
       measure moved from gross to net, so every lot yield in this county fell
       by at least half.
+
+  # TWO FACTS THAT CHANGE WHAT A LARGE TRACT BUYS HERE.
+  ossf_permit_exemption:
+    large_tract_exemption_available: false
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        REPORTED: the county's OSSF order adopts 30 TAC 285 AND REQUIRES A
+        COUNTY PERMIT REGARDLESS OF ACREAGE. The state's large-tract route out
+        of OSSF planning materials — 285.4's four-parts, five-acres, third-degree
+        relatives structure — therefore does not buy an exemption from the
+        COUNTY's permit here, whatever it does for the state's planning
+        submission. A pro forma that assumes big lots skip the county process is
+        wrong in Somervell.
+  groundwater_district_rules:
+    - district_name: "Prairielands Groundwater Conservation District"
+      well_min_tract_acres: 2.0
+      applies_to_wells_drilled_after: "2017-05-15"
+      registration_required: true
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: research_report
+        as_of: "2026-09-10"
+        ttl_days: 180
+        note: >
+          REPORTED: a new well drilled after 15 May 2017 must sit on a tract of
+          at least two acres, and new wells must be registered. The date is the
+          part worth keeping — an existing well predating it is not evidence
+          that a new one may be drilled on the same tract.
+
+          IT AGREES WITH THE COUNTY, WHICH IS WHY IT MATTERS LITTLE HERE AND A
+          GREAT DEAL ELSEWHERE. Somervell's own chart already requires two net
+          acres on a well, so the district adds no constraint a buyer here would
+          feel. In a county whose chart says one acre, the same district rule
+          would halve the lot count, and this row exists so the next reader can
+          see that the two requirements are independent and both live.
 
 - fips: "48427"
   name: "Starr"

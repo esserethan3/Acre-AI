@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""
+collect — fetching a county's delinquency file, keeping the original forever,
+and noticing when the county changes it under us.
+
+RAW IS NEVER OVERWRITTEN. Every fetch lands in
+    cad_local/raw/tax_delinquency/{county_fips}/{YYYY-MM-DD}/
+under cad_local because a delinquent roll carries owner names and mailing
+addresses and cad_local is the tree git is told to ignore. A second fetch on
+the same day writes a second file with a counter rather than replacing the
+first: comparing snapshots over time is the only way to see a parcel cure its
+delinquency or a balance grow, and an overwrite destroys that permanently.
+
+A snapshot record is written beside every attempt — success or failure — so
+the pipeline is auditable: URL, timestamp, HTTP status, content type,
+checksum, size, parser, and the counts the run produced.
+
+FAILURE NEVER DELETES GOOD DATA. A county whose source 404s today keeps
+yesterday's snapshot and its parcel stamps; the ledger records
+latest_attempt_status=failed beside latest_successful_source_date, and the
+product goes on showing the older data with its own date attached.
+"""
+from __future__ import annotations
+import hashlib, json, os, ssl, time, urllib.error, urllib.request
+from datetime import date, datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RAW = os.path.join(ROOT, "cad_local", "raw", "tax_delinquency")
+LEDGER = os.path.join(ROOT, "cad_local", ".delinquency.json")
+INCOMING = os.path.join(ROOT, "incoming", "tax_delinquency")
+CA = "/root/.ccr/ca-bundle.crt"
+UA = "acre-ai-tax-delinquency/1.0 (Texas parcel research; contact via repository)"
+# Polite by default. A county tax office runs one server; a bulk file is one
+# request and a portal is not to be walked at speed.
+MIN_INTERVAL_S = 2.0
+_last_request: dict = {}
+
+# An HTML error page served with a .csv name is the classic silent corruption:
+# the parser reads "<!DOCTYPE html>" as a header row and produces one junk
+# record instead of failing. Sniffed on the BYTES, never on the extension.
+HTML_SNIFF = (b"<!doctype html", b"<html", b"<head", b"<?xml")
+PDF_MAGIC = b"%PDF-"
+ZIP_MAGIC = b"PK\x03\x04"
+XLSX_MAGIC = ZIP_MAGIC
+XLS_MAGIC = b"\xd0\xcf\x11\xe0"
+
+
+class SourceError(RuntimeError):
+    """The fetch did not produce something a parser may be handed."""
+
+
+def _ctx():
+    return ssl.create_default_context(cafile=CA if os.path.exists(CA) else None)
+
+
+def _throttle(host: str) -> None:
+    last = _last_request.get(host, 0.0)
+    wait = MIN_INTERVAL_S - (time.time() - last)
+    if wait > 0:
+        time.sleep(wait)
+    _last_request[host] = time.time()
+
+
+def raw_dir(county_fips: str, on: str | None = None) -> str:
+    return os.path.join(RAW, str(county_fips), on or date.today().isoformat())
+
+
+def _unique(path: str) -> str:
+    """A path that does not exist yet. Snapshots are immutable."""
+    if not os.path.exists(path):
+        return path
+    stem, ext = os.path.splitext(path)
+    n = 2
+    while os.path.exists(f"{stem}.{n}{ext}"):
+        n += 1
+    return f"{stem}.{n}{ext}"
+
+
+def sniff(blob: bytes) -> str:
+    head = blob[:1024].lstrip()[:64].lower()
+    if any(head.startswith(m) for m in HTML_SNIFF):
+        return "html"
+    if blob.startswith(PDF_MAGIC):
+        return "pdf"
+    if blob.startswith(XLS_MAGIC):
+        return "xls"
+    if blob.startswith(ZIP_MAGIC):
+        return "zip_or_xlsx"
+    return "text"
+
+
+def fetch(url: str, county_fips: str, *, filename: str | None = None, expect: str | None = None,
+          timeout: int = 300, tries: int = 3) -> dict:
+    """Fetch a source into an immutable dated snapshot; return its record.
+
+    `expect` is the shape the registry says this source has ("text", "zip_or_xlsx",
+    "pdf", "xls"). When the bytes disagree, the fetch FAILS rather than handing
+    a parser something it will misread — an HTML challenge page saved as
+    delinquent.csv is the single most common way a pipeline like this starts
+    publishing nonsense.
+    """
+    host = url.split("/")[2] if "://" in url else url
+    rec = {"county_fips": str(county_fips), "source_url": url, "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "http_status": None, "content_type": None, "bytes": 0, "sha256": None, "path": None,
+           "detected": None, "ok": False, "error": None}
+    last: Exception | None = None
+    for attempt in range(tries):
+        try:
+            _throttle(host)
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
+                blob = r.read()
+                rec["http_status"] = r.status
+                rec["content_type"] = r.headers.get("Content-Type")
+            break
+        except urllib.error.HTTPError as e:
+            rec["http_status"] = e.code
+            last = e
+            if e.code in (400, 401, 403, 404, 410):     # a permanent answer; retrying is rude and pointless
+                rec["error"] = f"HTTP {e.code}"
+                return rec
+            time.sleep(2 ** attempt)
+        except Exception as e:                           # noqa: BLE001 — transport of any kind, back off and retry
+            last = e
+            time.sleep(2 ** attempt)
+    else:
+        rec["error"] = f"{type(last).__name__}: {last}"
+        return rec
+
+    rec["bytes"] = len(blob)
+    rec["sha256"] = hashlib.sha256(blob).hexdigest()
+    rec["detected"] = sniff(blob)
+    if not blob:
+        rec["error"] = "empty response"
+        return rec
+    if expect and rec["detected"] != expect:
+        rec["error"] = (f"expected {expect}, got {rec['detected']} — refusing to hand this to a parser"
+                        + (" (an HTML page served under a data URL)" if rec["detected"] == "html" else ""))
+        return rec
+    d = raw_dir(county_fips)
+    os.makedirs(d, exist_ok=True)
+    name = filename or (url.rsplit("/", 1)[-1].split("?")[0] or "download") or "download"
+    # Immutability means never OVERWRITING a snapshot, not writing the same
+    # bytes twice. Three re-runs of Dallas on one day wrote 830 MB of identical
+    # zip. If a snapshot in today's directory already has this checksum, that
+    # IS this snapshot.
+    existing = _same_bytes(d, rec["sha256"], len(blob))
+    if existing:
+        rec["path"], rec["ok"], rec["reused"] = existing, True, True
+        return rec
+    path = _unique(os.path.join(d, name))
+    with open(path, "wb") as fh:
+        fh.write(blob)
+    rec["path"], rec["ok"] = path, True
+    return rec
+
+
+def _same_bytes(directory: str, sha: str, size: int) -> str | None:
+    """A file already in this directory with the same size and checksum."""
+    for f in sorted(os.listdir(directory)) if os.path.isdir(directory) else []:
+        p = os.path.join(directory, f)
+        if not os.path.isfile(p) or os.path.getsize(p) != size:
+            continue
+        h = hashlib.sha256()
+        with open(p, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        if h.hexdigest() == sha:
+            return p
+    return None
+
+
+def snapshots(county_fips: str) -> list:
+    """Every snapshot held for a county, oldest first — the history that makes
+    'this parcel cured its delinquency' answerable later."""
+    base = os.path.join(RAW, str(county_fips))
+    if not os.path.isdir(base):
+        return []
+    return sorted(os.path.join(base, d) for d in os.listdir(base) if os.path.isdir(os.path.join(base, d)))
+
+
+def read_ledger() -> dict:
+    if os.path.exists(LEDGER):
+        with open(LEDGER, encoding="utf-8") as fh:
+            return json.load(fh)
+    return {}
+
+
+def record_run(county: str, entry: dict) -> dict:
+    """Merge one run's outcome into the ledger under a lock.
+
+    A FAILED RUN NEVER CLEARS THE LAST GOOD ONE. latest_successful_* is only
+    written by a run that succeeded; a failure writes latest_attempt_* beside
+    it and leaves the rest, so the product keeps serving the last good data
+    with its true date rather than going blank.
+    """
+    import fcntl
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    with open(LEDGER + ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        led = read_ledger()
+        cur = dict(led.get(county) or {})
+        cur["latest_attempt_at"] = entry.get("retrieved_at") or datetime.now(timezone.utc).isoformat(timespec="seconds")
+        cur["latest_attempt_status"] = "ok" if entry.get("ok") else "failed"
+        cur["latest_attempt_error"] = entry.get("error")
+        if entry.get("ok"):
+            for k in ("source_url", "source_date", "sha256", "bytes", "path", "parser",
+                      "records_ingested", "records_rejected", "records_matched", "records_unmatched"):
+                if entry.get(k) is not None:
+                    cur["latest_successful_" + k if k in ("source_url", "source_date") else k] = entry[k]
+            cur["latest_successful_at"] = cur["latest_attempt_at"]
+        led[county] = cur
+        tmp = LEDGER + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(led, fh, indent=1, sort_keys=True)
+        os.replace(tmp, LEDGER)
+        return cur
+
+
+def incoming_files(county: str) -> list:
+    """Files a person dropped in incoming/tax_delinquency/<County>/ — how a
+    records-request response enters the system without new code."""
+    d = os.path.join(INCOMING, county)
+    if not os.path.isdir(d):
+        return []
+    return sorted(os.path.join(d, f) for f in os.listdir(d) if not f.startswith("."))
+
+
+def adopt_incoming(county: str, county_fips: str) -> list:
+    """Copy dropped files into today's immutable snapshot and return their
+    records. The drop folder stays as the person left it."""
+    import shutil
+    out = []
+    for src in incoming_files(county):
+        with open(src, "rb") as fh:
+            blob = fh.read()
+        d = raw_dir(county_fips)
+        os.makedirs(d, exist_ok=True)
+        dest = _unique(os.path.join(d, os.path.basename(src)))
+        shutil.copy2(src, dest)
+        out.append({"county_fips": str(county_fips), "source_url": None, "source_name": "records request response",
+                    "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "http_status": None,
+                    "content_type": None, "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest(),
+                    "path": dest, "detected": sniff(blob), "ok": True, "error": None})
+    return out

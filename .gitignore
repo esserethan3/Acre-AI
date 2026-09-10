@@ -64,3 +64,10 @@ data/facilities/.dof.zip
 # national raster are not.
 data/wildfire/.whp2023.zip
 data/wildfire/.whp2023_cls_conus.tif
+
+# Tax-delinquency records-request responses. A county's delinquent roll carries
+# owner names, mailing addresses, situs and legal descriptions; incoming/ is
+# where a person drops one before it is imported. The README that explains the
+# drop is ours and travels.
+incoming/*
+!incoming/README.md

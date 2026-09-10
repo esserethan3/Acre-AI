@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""
+stream — the large-county path: fold 5.2 million rows into per-parcel
+aggregates without ever holding them all.
+
+Dallas's weekly file is 5,247,132 rows over 2.8 GB. Materialising those as
+record objects is several gigabytes of process memory, in a container that
+shares one cgroup with every other pass, so the county that most needs this
+layer is the one that cannot have it. The whole aggregation is associative —
+sums, minima, maxima, counts, ORs — so it folds: read a chunk, match it, add
+it into an accumulator keyed by parcel, discard the chunk.
+
+The accumulator holds only MATCHED parcels (26,106 for Dallas, not 959,695
+accounts), so its size is bounded by the county's parcel count and not by the
+file's length. The detailed per-taxing-unit records are written out as they
+stream, so a site page can still load one parcel's twenty rows on demand.
+
+The same zip is never extracted: 2.8 GB of flat file against a container with
+four gigabytes free is a disk failure, so the member is read through
+zipfile.open as a stream.
+"""
+from __future__ import annotations
+import io, json, os, zipfile
+from dataclasses import asdict
+from decimal import Decimal
+
+import adapters as A
+import match as M
+import schema as S
+
+CHUNK = 50_000
+
+
+def iter_lines(path: str, *, member: str | None = None, encoding: str = "latin-1"):
+    """Lines from a text file, or from one member of a zip, never extracted."""
+    if path.lower().endswith(".zip"):
+        z = zipfile.ZipFile(path)
+        name = member or _largest_member(z)
+        with z.open(name) as fh:
+            for line in io.TextIOWrapper(fh, encoding=encoding, newline=""):
+                yield line.rstrip("\r\n")
+    else:
+        with open(path, encoding=encoding, errors="replace") as fh:
+            for line in fh:
+                yield line.rstrip("\r\n")
+
+
+def _largest_member(z: zipfile.ZipFile) -> str:
+    return max(z.infolist(), key=lambda i: i.file_size).filename
+
+
+def _rows(lines, cfg: dict):
+    """Fixed-width rows as dicts, one at a time."""
+    spec = cfg.get("columns") or {}
+    width = cfg.get("record_length")
+    for line in lines:
+        if not line.strip():
+            continue
+        if width and len(line) != int(width):
+            yield None                                  # a wrong-length line is a reject, counted upstream
+            continue
+        yield {k: line[v[0]:v[0] + v[1]].strip() for k, v in spec.items()}
+
+
+class Accumulator:
+    """Per-parcel running totals. The fold's only state."""
+
+    def __init__(self):
+        self.parcels: dict = {}
+
+    def add(self, rec) -> None:
+        """Fold one attached record in — but ONLY if it establishes something.
+
+        A record whose status is UNKNOWN says nothing about the parcel: the
+        tax was billed and the source does not assert delinquency. Keeping
+        those made Dallas's parcel file 690,295 entries and 612 MB, of which
+        664,000 were "no delinquency found" — a fact that belongs to the
+        COUNTY (this source covers Dallas) and not to each parcel separately.
+        Worse, the detail file reached 5.1 GB and filled the disk. Absence of
+        a delinquent record is carried by the county's registry status, and
+        a parcel is written here only when there is debt or a deferral to
+        describe.
+        """
+        if rec.delinquent_status == S.STATUS_UNKNOWN:
+            return
+        p = self.parcels.setdefault(rec.parcel_id, {
+            "statuses": [], "years": set(), "units": set(), "unit_types": set(),
+            "base": None, "pi": None, "fees": None, "total": None,
+            "deferred": False, "suit": False, "foreclosure": False, "sale": False,
+            "records": 0, "match": [], "conf": []})
+        p["records"] += 1
+        p["statuses"].append(rec.delinquent_status)
+        p["match"].append(rec.match_confidence)
+        p["conf"].append(rec.source_confidence)
+        p["deferred"] = p["deferred"] or bool(rec.deferred_status)
+        p["suit"] = p["suit"] or bool(rec.tax_suit_status)
+        p["foreclosure"] = p["foreclosure"] or bool(rec.foreclosure_status)
+        p["sale"] = p["sale"] or bool(rec.tax_sale_status)
+        if not rec.is_delinquent():
+            return
+        if rec.tax_year is not None:
+            p["years"].add(rec.tax_year)
+        if rec.taxing_unit_name:
+            p["units"].add(rec.taxing_unit_name.upper())
+        if rec.taxing_unit_type and rec.taxing_unit_type != "unknown":
+            p["unit_types"].add(rec.taxing_unit_type)
+        p["base"] = _add(p["base"], rec.base_tax_due)
+        p["pi"] = _add(p["pi"], _add(rec.penalty_due, rec.interest_due))
+        p["fees"] = _add(p["fees"], _add(rec.attorney_fee_due, rec.other_fee_due))
+        p["total"] = _add(p["total"], rec.total_due)
+
+    def summaries(self, county: str, county_fips: str, source: dict) -> dict:
+        out = {}
+        for apn, p in self.parcels.items():
+            years = sorted(p["years"])
+            d = S.ParcelDelinquency(
+                parcel_id=apn, county=county, county_fips=county_fips,
+                status=S.worst_status(p["statuses"]),
+                tax_delinquent=bool(years) or any(
+                    s in (S.STATUS_DELINQUENT, S.STATUS_SUIT, S.STATUS_FORECLOSURE, S.STATUS_SALE) for s in p["statuses"]),
+                delinquent_year_count=len(years),
+                oldest_delinquent_year=years[0] if years else None,
+                newest_delinquent_year=years[-1] if years else None,
+                delinquent_taxing_unit_count=len(p["units"]),
+                taxing_unit_types=sorted(p["unit_types"]),
+                total_base_tax_due=p["base"], total_penalty_interest=p["pi"],
+                total_fees=p["fees"], total_amount_due=p["total"],
+                has_deferred_tax=p["deferred"], has_tax_suit=p["suit"],
+                has_foreclosure=p["foreclosure"], has_tax_sale=p["sale"],
+                record_count=p["records"],
+                match_confidence=_weakest(p["match"], S.MATCH_LEVELS),
+                confidence=_weakest(p["conf"], S.CONFIDENCES),
+                source_name=source.get("source_name"), source_url=source.get("source_url"),
+                source_date=source.get("source_date"), retrieved_at=source.get("retrieved_at"),
+                parser=source.get("parser"))
+            out[apn] = {k: (str(v) if isinstance(v, Decimal) else v) for k, v in asdict(d).items()}
+        return out
+
+
+# What a persisted detail row keeps. NOT the whole record:
+#   - owner name, mailing address, situs and legal description are MATCHER
+#     INPUT ONLY. They have done their job by the time a row is written, and
+#     persisting them would put owner identity in a file the site page loads.
+#     schema.redact() removes them; this is the single place that decides.
+#   - county, source_url, source_date, retrieved_at, parser and confidence are
+#     constant for the whole run and live in _meta. Repeating them on 1.38
+#     million lines cost 834 MB in the first Dallas run.
+_DROP = ("county", "county_fips", "source_name", "source_url", "source_file", "source_date",
+         "retrieved_at", "parser", "source_confidence", "raw_record_reference")
+
+
+def detail(rec) -> dict:
+    """One persisted detail row: redacted, de-duplicated of run constants,
+    and keeping raw_record_reference's line number so a disputed figure can
+    still be traced back to the byte range it came from."""
+    d = S.redact(rec)
+    ref = d.get("raw_record_reference")
+    for k in _DROP:
+        d.pop(k, None)
+    d = {k: v for k, v in d.items() if v is not None and v != []}
+    if ref:
+        d["line"] = str(ref).rsplit("#", 1)[-1]
+    return d
+
+
+def _add(a, b):
+    if a is None:
+        return b
+    return a if b is None else a + b
+
+
+def _weakest(values, order):
+    rank = -1
+    for v in values:
+        if v in order:
+            rank = max(rank, order.index(v))
+    return order[rank] if rank >= 0 else order[-1]
+
+
+def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
+         keys: M.ParcelKeys, crosswalk: dict | None = None, member: str | None = None,
+         records_out=None, progress=None) -> tuple:
+    """Stream the file into (accumulator, report, qa_counters).
+
+    `records_out` is an open text file the attached detail rows are written to
+    as JSON lines — restricted output, never the parcel file.
+    """
+    acc = Accumulator()
+    report = {"records": 0, "attached": 0, "unmatched": 0, "ambiguous": 0,
+              "by_method": {}, "by_confidence": {}, "parcels_in_county": keys.parcel_count}
+    counters = {"lines": 0, "bad_length": 0, "rejects": 0, "reject_reasons": {},
+                "years": {}, "sum_base": Decimal(0), "sum_total": Decimal(0),
+                "delinquent": 0, "deferred": 0, "unknown": 0}
+    chunk = []
+    for row in _rows(iter_lines(path, member=member, encoding=cfg.get("encoding", "latin-1")), cfg):
+        counters["lines"] += 1
+        if row is None:
+            counters["bad_length"] += 1
+            continue
+        chunk.append(row)
+        if len(chunk) >= CHUNK:
+            _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report, counters, records_out)
+            chunk = []
+            if progress:
+                progress(counters["lines"])
+    if chunk:
+        _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report, counters, records_out)
+    report["match_rate"] = round(report["attached"] / report["records"], 4) if report["records"] else 0.0
+    return acc, report, counters
+
+
+def _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report, counters, records_out) -> None:
+    recs, rejects = A.rows_to_records(chunk, cfg, county=county, county_fips=county_fips, source=source)
+    counters["rejects"] += len(rejects)
+    for r in rejects:
+        k = str(r.get("reason", "")).split("(")[0].strip()
+        counters["reject_reasons"][k] = counters["reject_reasons"].get(k, 0) + 1
+    rep = M.match_records(recs, keys, crosswalk=crosswalk or {},
+                          attach_below_high=bool(cfg.get("attach_below_high")))
+    report["records"] += rep["records"]
+    report["attached"] += rep["attached"]
+    report["unmatched"] += rep["unmatched"]
+    report["ambiguous"] += rep["ambiguous"]
+    for k, v in rep["by_method"].items():
+        report["by_method"][k] = report["by_method"].get(k, 0) + v
+    for k, v in rep["by_confidence"].items():
+        report["by_confidence"][k] = report["by_confidence"].get(k, 0) + v
+    for r in recs:
+        if r.tax_year is not None:
+            counters["years"][r.tax_year] = counters["years"].get(r.tax_year, 0) + 1
+        if r.delinquent_status == S.STATUS_DEFERRED:
+            counters["deferred"] += 1
+        elif r.is_delinquent():
+            counters["delinquent"] += 1
+            if r.base_tax_due is not None:
+                counters["sum_base"] += r.base_tax_due
+            if r.total_due is not None:
+                counters["sum_total"] += r.total_due
+        else:
+            counters["unknown"] += 1
+        if r.parcel_id and r.delinquent_status != S.STATUS_UNKNOWN:
+            acc.add(r)
+            if records_out is not None:
+                records_out.write(json.dumps(detail(r), sort_keys=True) + "\n")

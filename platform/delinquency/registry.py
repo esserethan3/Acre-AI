@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""
+registry — which office collects each Texas county's taxes, where its
+delinquency data lives, and how far the research on it has actually got.
+
+THE REGISTRY IS THE SOURCE OF TRUTH AND THE CHECKPOINT. Research across 254
+counties is not one sitting; a run picks up at whatever is still
+NOT_RESEARCHED and never restarts at Anderson. Nothing else in this package
+decides what to work on next.
+
+The 254 counties and their FIPS are not typed in here. They are read from
+county_rules.yaml, which the engine already keeps for every county in the
+state — a second hand-maintained list of Texas counties would drift from the
+first, and the drift would be silent.
+
+A STATUS IS A CLAIM ABOUT EVIDENCE, NOT ABOUT EFFORT. Finding a county tax
+office's website is not CONFIRMED anything: the question is whether a source
+exposes DELINQUENT tax information at useful scale, and a county moves past
+NOT_RESEARCHED only with a URL that was actually fetched and a note saying
+what was seen in it. `evidence` is required for every status except
+NOT_RESEARCHED, and validate() fails the registry without it.
+"""
+from __future__ import annotations
+import json, os, re
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RULES = os.path.join(ROOT, "county_rules.yaml")
+REGISTRY = os.path.join(ROOT, "data", "tax_delinquency", "sources.yaml")
+INDEX_DIR = os.path.join(ROOT, "cad_local", "index")
+
+# Every status a county can hold, and what each one CLAIMS.
+STATUSES = {
+    "CONFIRMED_AUTOMATED": "a verified delinquency source AND ingestion running against it here",
+    "CONFIRMED_DOWNLOAD":  "a verified bulk file of delinquent accounts; ingestion not yet built",
+    "CONFIRMED_API":       "a verified API that returns delinquent tax information",
+    "CONFIRMED_PORTAL":    "the official portal shows delinquency per account; no bulk route confirmed",
+    "PARTIAL":             "some delinquency information exists; countywide completeness unverified",
+    "RECORDS_REQUEST_REQUIRED": "no usable public electronic bulk source found; PIA request prepared",
+    "BLOCKED":             "a technical or access barrier prevents responsible collection",
+    "NOT_RESEARCHED":      "not yet examined",
+}
+# Statuses that assert something was actually seen. Each needs evidence.
+NEEDS_EVIDENCE = set(STATUSES) - {"NOT_RESEARCHED"}
+CONFIRMED = {"CONFIRMED_AUTOMATED", "CONFIRMED_DOWNLOAD", "CONFIRMED_API", "CONFIRMED_PORTAL"}
+CONFIDENCES = {"HIGH", "MEDIUM", "LOW", "UNKNOWN"}
+FEASIBILITY = {"EASY", "MODERATE", "DIFFICULT", "MANUAL", "RECORDS_REQUEST", "UNKNOWN"}
+FREQUENCIES = {"DAILY", "WEEKLY", "MONTHLY", "QUARTERLY", "ANNUALLY", "UNKNOWN"}
+
+# The order counties are worked in. ACRE's own coverage first — a delinquency
+# layer is worth nothing on a county holding no parcels — then the rest.
+PRIORITY_RESEARCH_ORDER = ("NOT_RESEARCHED", "PARTIAL", "RECORDS_REQUEST_REQUIRED", "BLOCKED")
+
+
+def _counties_from_rules() -> list:
+    """(name, 5-digit FIPS) for all 254, from the engine's own county file."""
+    import yaml
+    with open(RULES, encoding="utf-8") as fh:
+        rules = yaml.safe_load(fh)
+    rows = rules if isinstance(rules, list) else rules.get("counties", [])
+    out = []
+    for r in rows:
+        name, fips = r.get("name"), str(r.get("fips") or "").strip()
+        if name and re.fullmatch(r"48\d{3}", fips):
+            out.append((name, fips))
+    return sorted(set(out))
+
+
+def acre_counties() -> set:
+    """The counties ACRE actually holds parcels for, read off the statewide
+    index. Research is prioritised by this — a source for a county with no
+    parcels in the product cannot be shown to anyone."""
+    if not os.path.isdir(INDEX_DIR):
+        return set()
+    return {f[:-8] for f in os.listdir(INDEX_DIR) if f.endswith(".parquet")}
+
+
+def blank(name: str, fips: str) -> dict:
+    """A county's row before anyone has looked at it. Every field the schema
+    knows is present and empty, so a half-filled row is visibly half-filled
+    rather than missing keys."""
+    return {
+        "county_name": name,
+        "county_fips": fips,
+        "research_status": "NOT_RESEARCHED",
+        "primary_collector": {"name": None, "type": None, "official_url": None},
+        "appraisal_district": {"name": None, "official_url": None},
+        "taxing_units_collected": [],
+        "delinquency_source": {
+            "source_type": None, "official": None, "source_url": None, "landing_page_url": None,
+            "file_format": None, "requires_login": None, "requires_captcha": None,
+            "bulk_download_available": None, "account_lookup_available": None,
+        },
+        "data_fields_available": {},
+        "account_identifier": None,
+        "automation_feasibility": "UNKNOWN",
+        "update_frequency": "UNKNOWN",
+        "confidence": "UNKNOWN",
+        "public_access": None,
+        "usage_terms_url": None,
+        "redistribution_notes": None,
+        "automation_notes": None,
+        "records_request_required": False,
+        "evidence": [],
+        "last_verified": None,
+        "notes": None,
+    }
+
+
+def seed() -> dict:
+    """A registry with all 254 counties at NOT_RESEARCHED."""
+    return {name: blank(name, fips) for name, fips in _counties_from_rules()}
+
+
+def load(path: str = REGISTRY) -> dict:
+    import yaml
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        doc = yaml.safe_load(fh) or {}
+    return doc.get("counties", {})
+
+
+def save(counties: dict, path: str = REGISTRY, about: str | None = None) -> None:
+    """Write the registry, merging in any county missing from it. A county
+    that county_rules.yaml knows and the registry does not is added at
+    NOT_RESEARCHED rather than silently omitted — the coverage count must
+    always be out of 254."""
+    import yaml
+    merged = dict(seed())
+    merged.update(counties)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    doc = {"_about": about or (
+        "Where each Texas county's DELINQUENT property-tax information lives, and how far the research "
+        "on it has got. Seeded from county_rules.yaml so the county list and FIPS cannot drift. A status "
+        "above NOT_RESEARCHED requires evidence: a URL actually fetched and what was seen in it. "
+        "See platform/docs/TAX_DELINQUENCY_ARCHITECTURE.md."),
+        "_statuses": STATUSES,
+        "counties": {k: merged[k] for k in sorted(merged)}}
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(doc, fh, sort_keys=False, width=100, allow_unicode=True)
+    os.replace(tmp, path)
+
+
+def validate(counties: dict) -> list:
+    """Every way a registry row can be wrong. Returns problems, [] when clean."""
+    problems = []
+    expected = dict(_counties_from_rules())
+    missing = set(expected) - set(counties)
+    if missing:
+        problems.append(f"{len(missing)} counties absent from the registry: {', '.join(sorted(missing)[:6])}"
+                        + ("..." if len(missing) > 6 else ""))
+    for name, c in sorted(counties.items()):
+        st = c.get("research_status")
+        if st not in STATUSES:
+            problems.append(f"{name}: research_status {st!r} is not one of the eight")
+        if name in expected and str(c.get("county_fips")) != expected[name]:
+            problems.append(f"{name}: county_fips {c.get('county_fips')!r} disagrees with county_rules.yaml ({expected[name]})")
+        if c.get("confidence") not in CONFIDENCES:
+            problems.append(f"{name}: confidence {c.get('confidence')!r} is not one of {sorted(CONFIDENCES)}")
+        if c.get("automation_feasibility") not in FEASIBILITY:
+            problems.append(f"{name}: automation_feasibility {c.get('automation_feasibility')!r} unknown")
+        if c.get("update_frequency") not in FREQUENCIES:
+            problems.append(f"{name}: update_frequency {c.get('update_frequency')!r} unknown — use UNKNOWN, do not invent a cadence")
+        # THE RULE THAT KEEPS A STATUS HONEST.
+        if st in NEEDS_EVIDENCE and not c.get("evidence"):
+            problems.append(f"{name}: status {st} claims something was seen but carries no evidence")
+        if st in NEEDS_EVIDENCE and not c.get("last_verified"):
+            problems.append(f"{name}: status {st} carries no last_verified date")
+        # A CONFIRMED_* status is a claim that DELINQUENCY is exposed, not that
+        # a tax website exists. The evidence has to say which.
+        if st in CONFIRMED:
+            ev = " ".join(str(e.get("saw") or "") for e in c.get("evidence") or [])
+            if not ev.strip():
+                problems.append(f"{name}: {st} needs evidence recording what was seen in the source")
+            if not (c.get("delinquency_source") or {}).get("source_url") and not (c.get("delinquency_source") or {}).get("landing_page_url"):
+                problems.append(f"{name}: {st} carries no source_url or landing_page_url")
+        # A records request is redundant only where a BULK route already exists.
+        # CONFIRMED_PORTAL means delinquency is visible per account and bulk is
+        # NOT available — which is precisely when a request is the way to bulk,
+        # so the two belong together rather than conflicting.
+        HAS_BULK = ("CONFIRMED_AUTOMATED", "CONFIRMED_DOWNLOAD", "CONFIRMED_API")
+        if c.get("records_request_required") and st in HAS_BULK:
+            problems.append(f"{name}: records_request_required but {st} already has a bulk route")
+        if st == "RECORDS_REQUEST_REQUIRED" and not c.get("records_request_required"):
+            problems.append(f"{name}: status RECORDS_REQUEST_REQUIRED but records_request_required is not set")
+    return problems
+
+
+def counts(counties: dict) -> dict:
+    out = {s: 0 for s in STATUSES}
+    for c in counties.values():
+        out[c.get("research_status", "NOT_RESEARCHED")] = out.get(c.get("research_status", "NOT_RESEARCHED"), 0) + 1
+    return out
+
+
+def next_counties(counties: dict, n: int = 10, acre_first: bool = True) -> list:
+    """What to research next. ACRE's own counties before the rest, then by the
+    priority order, then alphabetically so a run is reproducible."""
+    mine = acre_counties() if acre_first else set()
+    def key(item):
+        name, c = item
+        st = c.get("research_status", "NOT_RESEARCHED")
+        try:
+            rank = PRIORITY_RESEARCH_ORDER.index(st)
+        except ValueError:
+            return (9, 9, name)
+        return (0 if name in mine else 1, rank, name)
+    todo = [(n_, c) for n_, c in counties.items() if c.get("research_status") in PRIORITY_RESEARCH_ORDER]
+    return [n_ for n_, _ in sorted(todo, key=key)[:n]]
+
+
+def as_json(counties: dict) -> str:
+    """The registry as JSON, for anything that wants it in the shape the
+    brief named. YAML is the source of truth because that is what the rest of
+    this repository's per-county registries use."""
+    return json.dumps({"counties": [counties[k] for k in sorted(counties)]}, indent=2)

@@ -1,0 +1,379 @@
+{
+ "_about": "Dallas County Tax Office jurisdiction codes -> taxing unit name and type. Parsed from the county's own '2025 Entities Collected by the Dallas County Tax Office' (TRW-03).",
+ "_source": "https://www.dallascounty.org/Assets/uploads/docs/tax/trw/5_Entities_Collected_by_the_Dallas_County_Tax_Office_v11.pdf",
+ "_retrieved": "2026-09-10",
+ "units": {
+  "1002": {
+   "name": "Dallas County",
+   "type": "county"
+  },
+  "1021": {
+   "name": "Dallas County Hospital District",
+   "type": "hospital_district"
+  },
+  "1031": {
+   "name": "Dallas College",
+   "type": "college_district"
+  },
+  "1102": {
+   "name": "Dallas",
+   "type": "school_district"
+  },
+  "1103": {
+   "name": "Cedar Hill",
+   "type": "school_district"
+  },
+  "1105": {
+   "name": "Highland Park",
+   "type": "school_district"
+  },
+  "1107": {
+   "name": "Lancaster",
+   "type": "school_district"
+  },
+  "1108": {
+   "name": "Mesquite",
+   "type": "school_district"
+  },
+  "1110": {
+   "name": "Coppell",
+   "type": "school_district"
+  },
+  "1111": {
+   "name": "Grand Prairie",
+   "type": "school_district"
+  },
+  "1113": {
+   "name": "DeSoto",
+   "type": "school_district"
+  },
+  "1114": {
+   "name": "Duncanville",
+   "type": "school_district"
+  },
+  "1116": {
+   "name": "Sunnyvale",
+   "type": "school_district"
+  },
+  "1201": {
+   "name": "Addison",
+   "type": "city"
+  },
+  "1202": {
+   "name": "Balch Springs",
+   "type": "city"
+  },
+  "1203": {
+   "name": "Carrollton",
+   "type": "city"
+  },
+  "1204": {
+   "name": "Cedar Hill",
+   "type": "city"
+  },
+  "1205": {
+   "name": "Cockrell Hill",
+   "type": "city"
+  },
+  "1207": {
+   "name": "Coppell",
+   "type": "city"
+  },
+  "1208": {
+   "name": "Dallas",
+   "type": "city"
+  },
+  "1209": {
+   "name": "DeSoto",
+   "type": "city"
+  },
+  "1210": {
+   "name": "Duncanville",
+   "type": "city"
+  },
+  "1211": {
+   "name": "Farmers Branch",
+   "type": "city"
+  },
+  "1215": {
+   "name": "Glenn Heights",
+   "type": "city"
+  },
+  "1216": {
+   "name": "Grand Prairie",
+   "type": "city"
+  },
+  "1218": {
+   "name": "Highland Park",
+   "type": "city"
+  },
+  "1219": {
+   "name": "Hutchins",
+   "type": "city"
+  },
+  "1220": {
+   "name": "Irving",
+   "type": "city"
+  },
+  "1221": {
+   "name": "Lancaster",
+   "type": "city"
+  },
+  "1223": {
+   "name": "Mesquite",
+   "type": "city"
+  },
+  "1226": {
+   "name": "Richardson",
+   "type": "city"
+  },
+  "1227": {
+   "name": "Rowlett",
+   "type": "city"
+  },
+  "1228": {
+   "name": "Sachse",
+   "type": "city"
+  },
+  "1229": {
+   "name": "Seagoville",
+   "type": "city"
+  },
+  "1230": {
+   "name": "Sunnyvale",
+   "type": "city"
+  },
+  "1231": {
+   "name": "University Park",
+   "type": "city"
+  },
+  "1232": {
+   "name": "Wilmer",
+   "type": "city"
+  },
+  "1303": {
+   "name": "Valwood Improvement Authority",
+   "type": "special_district"
+  },
+  "1305": {
+   "name": "Irving FCD Section III",
+   "type": "special_district"
+  },
+  "1306": {
+   "name": "Irving FCD Section I",
+   "type": "special_district"
+  },
+  "1312": {
+   "name": "Dallas County MUD #4",
+   "type": "municipal_utility_district"
+  },
+  "1313": {
+   "name": "Wilmer MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "1314": {
+   "name": "Texas Tri-Modal MUD #2",
+   "type": "municipal_utility_district"
+  },
+  "2001": {
+   "name": "Brookfield PID",
+   "type": "special_district"
+  },
+  "2002": {
+   "name": "Downtown Standard PID",
+   "type": "special_district"
+  },
+  "2003": {
+   "name": "Deep Ellum Standard PID",
+   "type": "special_district"
+  },
+  "2004": {
+   "name": "Forum Estates PID",
+   "type": "special_district"
+  },
+  "2005": {
+   "name": "Fairway Bend PID",
+   "type": "special_district"
+  },
+  "2006": {
+   "name": "Prestonwood Standard PID",
+   "type": "special_district"
+  },
+  "2007": {
+   "name": "Uptown Standard PID",
+   "type": "special_district"
+  },
+  "2008": {
+   "name": "Midtown Standard PID",
+   "type": "special_district"
+  },
+  "2009": {
+   "name": "Westchester PID",
+   "type": "special_district"
+  },
+  "2010": {
+   "name": "South Side Standard PID",
+   "type": "special_district"
+  },
+  "2011": {
+   "name": "High Pointe PID",
+   "type": "special_district"
+  },
+  "2012": {
+   "name": "Lake Parks PID",
+   "type": "special_district"
+  },
+  "2013": {
+   "name": "Monterrey Park PID",
+   "type": "special_district"
+  },
+  "2014": {
+   "name": "Peninsula PID",
+   "type": "special_district"
+  },
+  "2015": {
+   "name": "Silverado Springs PID",
+   "type": "special_district"
+  },
+  "2016": {
+   "name": "Waterford Oaks PID",
+   "type": "special_district"
+  },
+  "2017": {
+   "name": "Country Club Park PID",
+   "type": "special_district"
+  },
+  "2018": {
+   "name": "Glendover Estates PID",
+   "type": "special_district"
+  },
+  "2019": {
+   "name": "High Hawk PID",
+   "type": "special_district"
+  },
+  "2021": {
+   "name": "Parkview PID",
+   "type": "special_district"
+  },
+  "2022": {
+   "name": "Mills Branch PID",
+   "type": "special_district"
+  },
+  "2023": {
+   "name": "Oak Hollows/Sheffield Village PID",
+   "type": "special_district"
+  },
+  "2024": {
+   "name": "Southwest Village PID",
+   "type": "special_district"
+  },
+  "2025": {
+   "name": "Rolling Meadows PID",
+   "type": "special_district"
+  },
+  "2026": {
+   "name": "Lake Highlands PID",
+   "type": "special_district"
+  },
+  "2027": {
+   "name": "Knox Street PID",
+   "type": "special_district"
+  },
+  "2028": {
+   "name": "Lone Star Meadows PID",
+   "type": "special_district"
+  },
+  "2029": {
+   "name": "Candle Meadow PID",
+   "type": "special_district"
+  },
+  "2030": {
+   "name": "Lancaster Boardwalk PID",
+   "type": "special_district"
+  },
+  "2031": {
+   "name": "Beltline Ashmoore PID",
+   "type": "special_district"
+  },
+  "2032": {
+   "name": "Meadowview PID",
+   "type": "special_district"
+  },
+  "2033": {
+   "name": "Millbrook East PID",
+   "type": "special_district"
+  },
+  "2034": {
+   "name": "University Crossing PID",
+   "type": "special_district"
+  },
+  "2035": {
+   "name": "Klyde Warren PID",
+   "type": "special_district"
+  },
+  "2037": {
+   "name": "Winding Hollow PID",
+   "type": "special_district"
+  },
+  "2039": {
+   "name": "Pleasant Run Estates PID",
+   "type": "special_district"
+  },
+  "2040": {
+   "name": "Stillwater Canyon PID",
+   "type": "special_district"
+  },
+  "2041": {
+   "name": "North Lake Highlands PID",
+   "type": "special_district"
+  },
+  "2042": {
+   "name": "Cedar Hill PID No. 4",
+   "type": "special_district"
+  },
+  "2043": {
+   "name": "Berkshire Park PID",
+   "type": "special_district"
+  },
+  "2044": {
+   "name": "Cedar Hill PID No 5",
+   "type": "special_district"
+  },
+  "2045": {
+   "name": "Crescent Heights PID",
+   "type": "special_district"
+  },
+  "2046": {
+   "name": "Greenway Trails PID",
+   "type": "special_district"
+  },
+  "2047": {
+   "name": "RedBird PID",
+   "type": "special_district"
+  },
+  "2048": {
+   "name": "Far East Dallas PID",
+   "type": "special_district"
+  },
+  "2114": {
+   "name": "Levee District 14",
+   "type": "special_district"
+  },
+  "2208": {
+   "name": "Midtown Premium PID",
+   "type": "special_district"
+  },
+  "2209": {
+   "name": "Walingford Village PID",
+   "type": "special_district"
+  },
+  "2210": {
+   "name": "South Side Premium PID",
+   "type": "special_district"
+  },
+  "2211": {
+   "name": "Oak Lawn/Hi Line PID",
+   "type": "special_district"
+  }
+ }
+}

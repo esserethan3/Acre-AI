@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""
+validate — the checks a county's run must survive before anything it produced
+is allowed to reach a parcel.
+
+THE PRINCIPLE: SUSPICIOUS DATA IS NOT PUBLISHED. A parser reading the wrong
+column, a county serving a login page under a data URL, a spreadsheet that
+turned every account into a float — each of these produces a file that parses
+without raising and is entirely wrong. The only defence is to compare this run
+against what the source looked like last time and refuse the ones that moved
+in ways a real roll does not move.
+
+Severities:
+    FAIL  the run is rejected; the previous snapshot's stamps stay in place
+    WARN  the run publishes and the warning travels with it into the QA file
+"""
+from __future__ import annotations
+from datetime import date
+from decimal import Decimal
+
+import schema as S
+
+# A roll that loses this much of its record count against the previous run is
+# a truncated download or a changed export, not a county whose taxpayers all
+# paid at once. 60% is deliberately loose — a real cumulative roll shrinks
+# sharply after a big collection month — and it still catches 42,000 -> 17.
+COLLAPSE_RATIO = 0.4
+# Reject rate above which the parser is reading the wrong file, not meeting a
+# few bad rows.
+MAX_REJECT_RATE = 0.10
+# A match rate below this means the identifier is wrong for this county, and
+# publishing it would attach a handful of accidental matches and miss the rest.
+MIN_MATCH_RATE = 0.50
+# Balances that jump this much against the last run are a units or column
+# error far more often than a real change.
+BALANCE_JUMP = 10.0
+
+
+def _sum(records, attr) -> Decimal:
+    t = Decimal(0)
+    for r in records:
+        v = getattr(r, attr, None)
+        if v is not None:
+            t += v
+    return t
+
+
+def check_run(county: str, records: list, rejects: list, match_report: dict, *,
+              previous: dict | None = None, source: dict | None = None,
+              this_year: int | None = None) -> dict:
+    """Every check, as a QA record with findings. `previous` is the last
+    successful run's QA record for this county, or None on a first run."""
+    this_year = this_year or date.today().year
+    source = source or {}
+    findings = []
+    def fail(msg): findings.append({"severity": "FAIL", "message": msg})
+    def warn(msg): findings.append({"severity": "WARN", "message": msg})
+
+    n = len(records)
+    parsed_total = n + len(rejects)
+    qa = {
+        "county": county,
+        "county_fips": records[0].county_fips if records else None,
+        "checked_at": date.today().isoformat(),
+        "source_url": source.get("source_url"),
+        "source_date": source.get("source_date"),
+        "sha256": source.get("sha256"),
+        "parser": records[0].parser if records else source.get("parser"),
+        "source_record_count": parsed_total,
+        "parsed_record_count": n,
+        "invalid_record_count": len(rejects),
+        "reject_reasons": _top_reasons(rejects),
+        "duplicate_count": match_report.get("duplicates", 0),
+        "match_rate": match_report.get("match_rate"),
+        "attached": match_report.get("attached"),
+        "unmatched": match_report.get("unmatched"),
+        "ambiguous": match_report.get("ambiguous"),
+        "by_match_confidence": match_report.get("by_confidence"),
+        "min_tax_year": None, "max_tax_year": None,
+        "sum_base_tax": None, "sum_total_due": None,
+        "delinquent_records": 0, "deferred_records": 0, "unknown_status_records": 0,
+        "findings": findings, "publishable": True,
+    }
+
+    if n == 0:
+        fail("the run produced zero records — a delinquent roll with no accounts is a broken fetch, not an empty county")
+        qa["publishable"] = False
+        return qa
+
+    years = [r.tax_year for r in records if r.tax_year is not None]
+    qa["min_tax_year"], qa["max_tax_year"] = (min(years), max(years)) if years else (None, None)
+    qa["sum_base_tax"] = str(_sum(records, "base_tax_due"))
+    qa["sum_total_due"] = str(_sum(records, "total_due"))
+    qa["delinquent_records"] = sum(1 for r in records if r.is_delinquent())
+    qa["deferred_records"] = sum(1 for r in records if r.delinquent_status == S.STATUS_DEFERRED)
+    qa["unknown_status_records"] = sum(1 for r in records if r.delinquent_status == S.STATUS_UNKNOWN)
+
+    # -- structural checks -------------------------------------------------
+    rate = len(rejects) / parsed_total if parsed_total else 0
+    if rate > MAX_REJECT_RATE:
+        fail(f"{rate:.0%} of rows were rejected ({len(rejects)} of {parsed_total}) — the parser is reading the wrong columns or the wrong file")
+    elif rejects:
+        warn(f"{len(rejects)} rows rejected ({rate:.1%})")
+
+    if not years:
+        fail("not one record carries a tax year — the year column is unmapped or unparseable")
+    elif len(years) < n * 0.9:
+        warn(f"{n - len(years)} of {n} records carry no tax year ({(n - len(years)) / n:.0%})")
+    if years and qa["max_tax_year"] > this_year + 1:
+        fail(f"a tax year of {qa['max_tax_year']} is in the future — the column is not a tax year")
+
+    if all(r.total_due is None for r in records) and all(r.base_tax_due is None for r in records):
+        fail("no record carries either a base tax or a total due — no money column was mapped")
+
+    neg = sum(1 for r in records if r.total_due is not None and r.total_due < 0)
+    if neg > n * 0.05:
+        warn(f"{neg} records carry a negative total due — legitimate as credits, but {neg / n:.0%} of the file is a lot")
+
+    # Delinquency must be ASSERTED by the source, not inferred. A run whose
+    # records are mostly UNKNOWN parsed fine and established nothing.
+    if qa["unknown_status_records"] == n:
+        fail("no record could be established as delinquent — the source states no delinquency and the config "
+             "does not declare the file to be a delinquent roll; publishing this would infer debt from an unpaid balance")
+    elif qa["unknown_status_records"] > n * 0.5:
+        warn(f"{qa['unknown_status_records']} of {n} records have no established delinquency and will not reach a parcel")
+
+    # -- matching ----------------------------------------------------------
+    mr = match_report.get("match_rate")
+    if mr is not None and mr < MIN_MATCH_RATE:
+        fail(f"only {mr:.1%} of records matched a parcel — the account identifier does not line up with this county's apn; "
+             f"publishing would attach a few accidental matches and silently drop the rest")
+    if match_report.get("ambiguous"):
+        warn(f"{match_report['ambiguous']} records matched a key that resolves to more than one parcel and were left unattached")
+
+    # -- against the previous run -----------------------------------------
+    if previous:
+        pn = previous.get("parsed_record_count") or 0
+        if pn and n < pn * COLLAPSE_RATIO:
+            fail(f"record count collapsed from {pn:,} to {n:,} ({n / pn:.0%} of the last run) — a truncated download or a changed export")
+        elif pn and n > pn * 5:
+            warn(f"record count grew from {pn:,} to {n:,} — check the file is not a multi-year cumulative where a single year was expected")
+        pt = previous.get("sum_total_due")
+        if pt not in (None, "0"):
+            try:
+                prev_total, cur_total = Decimal(pt), Decimal(qa["sum_total_due"])
+                if prev_total > 0 and (cur_total > prev_total * Decimal(BALANCE_JUMP) or cur_total * Decimal(BALANCE_JUMP) < prev_total):
+                    fail(f"total balance moved from {prev_total:,.2f} to {cur_total:,.2f} — a factor of "
+                         f"{max(cur_total, prev_total) / max(min(cur_total, prev_total), Decimal(1)):,.0f}; that is a units or column change, not collections")
+            except Exception:                              # noqa: BLE001 — a previous QA file we cannot read is not a reason to fail today's run
+                warn("the previous run's totals could not be compared")
+        if previous.get("sha256") and previous["sha256"] == source.get("sha256"):
+            warn("the source file is byte-identical to the last run — the county has not republished")
+
+    # -- the wall ----------------------------------------------------------
+    leaked = set()
+    for r in records[:200]:
+        leaked |= S.carries_pii(S.summarise(r.parcel_id or "x", county, r.county_fips, [r]))
+    if leaked:
+        fail(f"owner identity reached the parcel-level summary: {sorted(leaked)}")
+
+    qa["publishable"] = not any(f["severity"] == "FAIL" for f in findings)
+    return qa
+
+
+def _top_reasons(rejects: list, n: int = 5) -> list:
+    from collections import Counter
+    c = Counter(str(r.get("reason", "")).split("(")[0].strip() for r in rejects)
+    return [{"reason": k, "count": v} for k, v in c.most_common(n)]
+
+
+def format_findings(qa: dict) -> str:
+    if not qa["findings"]:
+        return "QA PASS"
+    lines = [f"QA {'PASS with warnings' if qa['publishable'] else 'FAIL'}"]
+    lines += [f"  [{f['severity']}] {f['message']}" for f in qa["findings"]]
+    return "\n".join(lines)

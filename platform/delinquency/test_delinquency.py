@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""
+The tax-delinquency suite.
+
+    python3 platform/delinquency/test_delinquency.py
+
+Every fixture is BUILT HERE, from the published layouts, never downloaded. A
+suite that depends on a county's website fails when the county reorganises,
+and a fixture cut from a real roll would put real owners' names in git.
+"""
+from __future__ import annotations
+import json, os, sys, tempfile
+from decimal import Decimal
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import adapters as A          # noqa: E402
+import collect as C           # noqa: E402
+import match as M             # noqa: E402
+import normalize as N         # noqa: E402
+import registry as R          # noqa: E402
+import requests_gen as RQ     # noqa: E402
+import schema as S            # noqa: E402
+import stream as ST           # noqa: E402
+import validate as V          # noqa: E402
+
+FAILED = 0
+
+
+def check(cond, label):
+    global FAILED
+    print(f"  [{'PASS' if cond else 'FAIL'}] {label}")
+    if not cond:
+        FAILED += 1
+
+
+def section(t):
+    print(f"\n{t}")
+
+
+# ------------------------------------------------------------------- money
+section("money, at the precision a tax bill is owed in")
+check(N.parse_money("$1,234.56") == Decimal("1234.56"), "a formatted dollar amount")
+check(N.parse_money("(123.00)") == Decimal("-123.00") and N.parse_money("123.00-") == Decimal("-123.00"),
+      "accounting negatives are CREDITS and are preserved, not clamped at zero")
+check(N.parse_money("") is None and N.parse_money("N/A") is None and N.parse_money(None) is None,
+      "an empty cell is None, which is not the same as $0.00 — zero reads as a paid account")
+try:
+    N.parse_money("about four hundred")
+    ok = False
+except N.MoneyParseError:
+    ok = True
+check(ok, "a cell that is neither empty nor a number RAISES rather than silently becoming zero")
+check(N.parse_money(0.1) + N.parse_money(0.2) == Decimal("0.3"),
+      "floats from a spreadsheet reader route through str() so 0.1+0.2 is 0.3, not 0.30000000000000004")
+check(N.parse_implied_decimal("00000002003") == Decimal("20.03"),
+      "Dallas's LEVY 00000002003 is $20.03 — read as a plain number it is a hundredfold overstatement")
+check(N.parse_implied_decimal("$1,234.56") == Decimal("1234.56"),
+      "...and a formatted cell in an implied-decimal column falls back rather than mis-scaling")
+
+# -------------------------------------------------------------------- year
+section("tax years")
+check(N.parse_tax_year("2022 County M&O", this_year=2026) == 2022, "a year inside a longer label")
+check(N.parse_tax_year("22", this_year=2026) is None,
+      "a two-digit year is REFUSED — '22' is 1922 as readily as 2022 and nothing in the cell settles it")
+check(N.parse_tax_year(2030, this_year=2026) is None, "a year beyond next year is not a tax year")
+check(N.parse_tax_year(1974, this_year=2026) == 1974,
+      "1974 IS a tax year — Dallas's cumulative roll carries live receivables that old")
+
+# ----------------------------------------------------------------- account
+section("account numbers")
+check(N.normalize_account("04007-002-1920", "Bexar") == "040070021920", "Bexar's dashes are cosmetic")
+check(N.normalize_account("04007-002-1920", "Kerr") == "04007-002-1920",
+      "a county whose rule has NOT been read off its own file keeps its separators — stripping them could merge '12-345' with '123-45'")
+check(N.looks_scientific("1.23E+10") and not N.looks_scientific("040070021920"),
+      "an account that arrived as scientific notation is detectable")
+
+# ------------------------------------------------------------------ schema
+section("the wall between a record and a parcel")
+rec = S.DelinquentRecord(county="Dallas", county_fips="48113", source_account_number="X1",
+                         tax_year=2022, taxing_unit_name="DALLAS COUNTY", taxing_unit_type="county",
+                         total_due=Decimal("100"), delinquent_status=S.STATUS_DELINQUENT,
+                         owner_name="A PERSON", situs_address="1 MAIN ST",
+                         legal_description="LOT 1 BLK 2", owner_mailing_address="PO BOX 1")
+check(S.carries_pii(rec) == S.PII_FIELDS, "a raw record MAY carry owner identity — the matcher needs it")
+check(S.carries_pii(S.summarise("p", "Dallas", "48113", [rec])) == set(),
+      "a parcel summary CANNOT carry it: the type has no slot, so it is absent rather than redacted")
+check(S.carries_pii(S.redact(rec)) == set(), "redact() strips every PII field")
+check(S.carries_pii(ST.detail(rec)) == set(),
+      "a persisted detail row is redacted too — identity has done its job by match time")
+
+suit = S.DelinquentRecord(county="Dallas", county_fips="48113", source_account_number="X1", tax_year=2023,
+                          taxing_unit_name="DALLAS ISD", delinquent_status=S.STATUS_SUIT, tax_suit_status=True)
+p = S.summarise("p", "Dallas", "48113", [rec, suit])
+check(p.status == S.STATUS_SUIT,
+      "a parcel's standing is the WORST of its records — one unit in suit is not hidden by five current ones")
+check(p.delinquent_year_count == 2 and p.oldest_delinquent_year == 2022, "years counted across units")
+check("CURRENT" not in S.STATUSES,
+      "there is no CURRENT status a pipeline can reach: absence from a delinquent roll does not prove taxes are paid")
+
+hi = S.DelinquentRecord(county="D", county_fips="1", source_account_number="a", match_confidence=S.MATCH_EXACT, source_confidence=S.CONF_HIGH)
+lo = S.DelinquentRecord(county="D", county_fips="1", source_account_number="a", match_confidence=S.MATCH_MEDIUM, source_confidence=S.CONF_LOW)
+q = S.summarise("p", "D", "1", [hi, lo])
+check(q.match_confidence == S.MATCH_MEDIUM and q.confidence == S.CONF_LOW,
+      "a summary is only as good as its WEAKEST record, not its best")
+
+# ------------------------------------------------------------------ dedupe
+section("duplicates")
+a = S.DelinquentRecord(county="D", county_fips="1", source_account_number="A", normalized_account_number="A",
+                       tax_year=2022, taxing_unit_name="COUNTY", total_due=Decimal("1"))
+b = S.DelinquentRecord(county="D", county_fips="1", source_account_number="A", normalized_account_number="A",
+                       tax_year=2023, taxing_unit_name="COUNTY", total_due=Decimal("1"))
+c = S.DelinquentRecord(county="D", county_fips="1", source_account_number="A", normalized_account_number="A",
+                       tax_year=2022, taxing_unit_name="ISD", total_due=Decimal("1"))
+dup = S.DelinquentRecord(county="D", county_fips="1", source_account_number="A", normalized_account_number="A",
+                         tax_year=2022, taxing_unit_name="COUNTY", total_due=Decimal("1"))
+kept, dropped = M.dedupe([a, b, c, dup])
+check(len(kept) == 3 and dropped == 1,
+      "one parcel over two years and two units is FOUR real rows, not one — dedupe is on county+account+year+unit+bill, never the parcel")
+
+# ----------------------------------------------------------------- parsing
+section("parsing a delimited roll")
+tmp = tempfile.mkdtemp()
+csv_path = os.path.join(tmp, "roll.csv")
+with open(csv_path, "w", encoding="utf-8") as fh:
+    fh.write("ACCOUNT_NO,TAX_YEAR,ENTITY,BASE_DUE,TOTAL_DUE,OWNER_NAME\n")
+    fh.write('R-1,2022,COUNTY,"$1,000.00","$1,250.00",SOMEONE\n')
+    fh.write("R-2,2023,ISD,2000.00,2300.00,SOMEONE ELSE\n")
+    fh.write("TRAILER,,,,,\n")
+recs, rej = A.parse(csv_path, {"adapter": "csv", "rows_are_delinquent": True, "taxing_unit_type": "county"},
+                    county="Test", county_fips="48001", source={"source_name": "t", "source_confidence": "HIGH"})
+check(len(recs) == 2 and len(rej) == 1, "two records; the trailer line is a reject")
+check("blank or trailer row" in rej[0]["reason"],
+      "a row with an account and every other column empty is a trailer line, not a claim that somebody owes taxes")
+check(all(r.delinquent_status == S.STATUS_DELINQUENT for r in recs), "rows_are_delinquent applies where the county says the file IS the roll")
+
+html_path = os.path.join(tmp, "roll2.csv")
+with open(html_path, "w", encoding="utf-8") as fh:
+    fh.write("<!DOCTYPE html><html><body>Access denied</body></html>")
+try:
+    A.parse(html_path, {"adapter": "csv"}, county="Test", county_fips="48001", source={})
+    ok = False
+except ValueError as e:
+    ok = "HTML" in str(e)
+check(ok, "an HTML page served under a .csv name is REFUSED — the classic way a pipeline starts publishing nonsense")
+check(C.sniff(b"<!DOCTYPE html>") == "html" and C.sniff(b"%PDF-") == "pdf" and C.sniff(b"PK\x03\x04") == "zip_or_xlsx",
+      "the fetcher sniffs BYTES, never the extension")
+
+# ------------------------------------------- inference is not establishment
+section("delinquency is asserted by the source, never inferred")
+unpaid = os.path.join(tmp, "unpaid.csv")
+with open(unpaid, "w", encoding="utf-8") as fh:
+    fh.write("ACCOUNT_NO,TAX_YEAR,ENTITY,TOTAL_DUE\nR-9,2024,COUNTY,500.00\n")
+recs2, _ = A.parse(unpaid, {"adapter": "csv"}, county="Test", county_fips="48001", source={})
+check(recs2[0].delinquent_status == S.STATUS_UNKNOWN,
+      "an unpaid balance with no delinquency assertion is UNKNOWN — unpaid is not the same as legally delinquent")
+
+# a county-documented rule, and the Dallas fixed-width shape, built from the layout
+fw = os.path.join(tmp, "flat.txt")
+def dallas_line(acct, year, juris, levy, due, total, suit=" ", defer=" ", inst="N"):
+    ln = list(" " * 534)
+    def put(start, length, val):
+        v = str(val)[:length].ljust(length)
+        ln[start:start + length] = list(v)
+    put(0, 34, acct); put(34, 4, year); put(38, 4, juris); put(42, 34, acct)
+    put(76, 11, str(levy).zfill(11)); put(100, 8, due); put(489, 11, str(total).zfill(11))
+    put(121, 1, suit); put(218, 1, defer); put(488, 1, inst)
+    put(204, 7, "0000000"); put(211, 7, "0000000")
+    return "".join(ln)
+with open(fw, "w", encoding="latin-1") as fh:
+    fh.write(dallas_line("ACCT-A", "2022", "1002", 2003, "20230201", 3221) + "\n")   # past due, balance -> delinquent
+    fh.write(dallas_line("ACCT-B", "2025", "1002", 5000, "20991231", 5000) + "\n")   # due date in the future
+    fh.write(dallas_line("ACCT-C", "2022", "1002", 1000, "20230201", 1000, suit="J") + "\n")
+    fh.write(dallas_line("ACCT-D", "2022", "1021", 1000, "20230201", 1000, defer="D") + "\n")
+cfg = {"adapter": "fixed_width", "implied_decimals": 2, "delinquent_rule": "past_due_date_with_balance",
+       "encoding": "latin-1", "record_length": 534,
+       "flag_values": {"suit": ["A", "J", "L"], "deferred": ["D"], "installment": ["Q", "H", "D", "Y"]},
+       "columns": {"account": [42, 34], "tax_year": [34, 4], "taxing_unit": [38, 4], "base_tax": [76, 11],
+                   "due_date": [100, 8], "total_due": [489, 11], "suit_flag": [121, 1],
+                   "deferred_flag": [218, 1], "installment_flag": [488, 1]},
+       "fields": {k: k for k in ("account", "tax_year", "taxing_unit", "base_tax", "due_date",
+                                 "total_due", "suit_flag", "deferred_flag", "installment_flag")}}
+recs3, rej3 = A.parse(fw, cfg, county="Dallas", county_fips="48113", source={"source_confidence": "HIGH"})
+by = {r.source_account_number: r for r in recs3}
+check(by["ACCT-A"].delinquent_status == S.STATUS_DELINQUENT and by["ACCT-A"].base_tax_due == Decimal("20.03"),
+      "past due date + balance is delinquent under the county's own documented rule, at $20.03 not $2,003")
+check(by["ACCT-B"].delinquent_status == S.STATUS_UNKNOWN,
+      "a bill whose due date has not arrived is NOT delinquent, however unpaid")
+check(by["ACCT-C"].delinquent_status == S.STATUS_SUIT,
+      "Dallas writes SUIT as 'A','J','L' — without the county's own value set every one of its 237,400 suit rows reads as no suit")
+check(by["ACCT-D"].delinquent_status == S.STATUS_DEFERRED and by["ACCT-D"].delinquent_status != S.STATUS_DELINQUENT,
+      "a Tax Code 33.06 deferral is NOT ordinary delinquency and must not be presented as distress")
+
+# ---------------------------------------------------------------- matching
+section("matching, where a false positive is worse than a miss")
+keys = M.ParcelKeys("Test")
+keys.by_account = {"R1": "R1", "R2": "R2"}
+keys.parcel_count = 2
+keys.add_text_keys("R1", situs="1 MAIN ST", legal="LOT 1")
+keys.add_text_keys("R2", situs="1 MAIN ST", legal="LOT 2")        # a shared situs
+check("1 MAIN ST" in keys.ambiguous["situs"] and "1 MAIN ST" not in keys.by_situs,
+      "a key resolving to two parcels is dropped from the index — it must not hand one tract's debt to the other")
+
+mk = lambda **kw: S.DelinquentRecord(county="Test", county_fips="48001", **kw)
+rs = [mk(source_account_number="R1", normalized_account_number="R1", delinquent_status=S.STATUS_DELINQUENT),
+      mk(source_account_number="ZZ", normalized_account_number="ZZ", legal_description="LOT 2", delinquent_status=S.STATUS_DELINQUENT),
+      mk(source_account_number="YY", normalized_account_number="YY", situs_address="1 MAIN ST", delinquent_status=S.STATUS_DELINQUENT),
+      mk(source_account_number="XX", normalized_account_number="XX", owner_name="A PERSON", delinquent_status=S.STATUS_DELINQUENT)]
+rep = M.match_records(rs, keys)
+check(rs[0].match_confidence == S.MATCH_EXACT and rs[0].parcel_id == "R1", "account match is EXACT and attaches")
+check(rs[1].match_confidence == S.MATCH_HIGH and rs[1].parcel_id == "R2", "a unique legal description is HIGH and attaches")
+check(rs[2].parcel_id is None and rep["ambiguous"] == 1, "an ambiguous situs attaches to NEITHER parcel and is counted")
+check(rs[3].match_confidence == S.MATCH_UNMATCHED and rs[3].parcel_id is None,
+      "owner name alone never attaches — a landowner holds many parcels, so the name says nothing about which one owes")
+
+lowk = M.ParcelKeys("Test"); lowk.by_account = {"R1": "R1"}; lowk.parcel_count = 1
+lowk.add_text_keys("R1", situs="9 ELM ST")
+one = [mk(source_account_number="Q", normalized_account_number="Q", situs_address="9 ELM ST", delinquent_status=S.STATUS_DELINQUENT)]
+M.match_records(one, lowk)
+check(one[0].match_confidence == S.MATCH_MEDIUM and one[0].parcel_id is None,
+      "a unique situs is recorded as MEDIUM but does NOT auto-attach — that is a deliberate per-county opt-in")
+M.match_records(one, lowk, attach_below_high=True)
+check(one[0].parcel_id == "R1", "...and attaches once a county is opted in on purpose")
+
+unk = [mk(source_account_number="R1", normalized_account_number="R1", delinquent_status=S.STATUS_UNKNOWN)]
+M.match_records(unk, keys)
+check(M.group_by_parcel(unk) == {},
+      "an UNKNOWN record establishes nothing and never reaches a parcel — absence is a county fact, not 690,295 parcel rows")
+
+# -------------------------------------------------------------- validation
+section("suspicious data is not published")
+good = [mk(source_account_number="R1", tax_year=2022, taxing_unit_name="COUNTY",
+           base_tax_due=Decimal("100"), total_due=Decimal("120"),
+           delinquent_status=S.STATUS_DELINQUENT, match_confidence=S.MATCH_EXACT)]
+qa = V.check_run("Test", good, [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "ambiguous": 0, "by_confidence": {}})
+check(qa["publishable"] and not qa["findings"], "a clean run publishes")
+qa = V.check_run("Test", good, [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "ambiguous": 0},
+                 previous={"parsed_record_count": 42000, "sum_total_due": "120"})
+check(not qa["publishable"] and any("collapsed" in f["message"] for f in qa["findings"]),
+      "42,000 records last week and 1 this week is a truncated download, and it FAILS")
+qa = V.check_run("Test", good, [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "ambiguous": 0},
+                 previous={"parsed_record_count": 1, "sum_total_due": "1"})
+check(not qa["publishable"] and any("units or column" in f["message"] for f in qa["findings"]),
+      "a hundredfold jump in total balance is a units error, not collections")
+qa = V.check_run("Test", good, [], {"match_rate": 0.1, "attached": 1, "unmatched": 9, "ambiguous": 0})
+check(not qa["publishable"] and any("identifier" in f["message"] for f in qa["findings"]),
+      "a 10% match rate means the identifier is wrong for this county and FAILS rather than attaching a few accidents")
+nodel = [mk(source_account_number="R1", tax_year=2022, total_due=Decimal("5"), delinquent_status=S.STATUS_UNKNOWN)]
+qa = V.check_run("Test", nodel, [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "ambiguous": 0})
+check(not qa["publishable"] and any("infer debt" in f["message"] for f in qa["findings"]),
+      "a run that established no delinquency FAILS rather than publishing unpaid balances as debt")
+qa = V.check_run("Test", [], [], {"match_rate": 0, "attached": 0, "unmatched": 0, "ambiguous": 0})
+check(not qa["publishable"], "zero records is a broken fetch, not an empty county")
+
+# ---------------------------------------------------------------- registry
+section("the registry, and what a status is allowed to claim")
+seed = R.seed()
+check(len(seed) == 254, "all 254 counties, seeded from county_rules.yaml so the list cannot drift")
+check(R.validate(seed) == [], "a fresh seed validates clean")
+bad = dict(seed)
+bad["Anderson"] = dict(seed["Anderson"], research_status="CONFIRMED_DOWNLOAD")
+probs = R.validate(bad)
+check(any("no evidence" in p for p in probs) and any("last_verified" in p for p in probs),
+      "a CONFIRMED status with no evidence and no date is REJECTED — finding a tax website is not a status")
+bad["Anderson"] = dict(seed["Anderson"], research_status="CONFIRMED_DOWNLOAD",
+                       evidence=[{"url": "http://x", "saw": "a delinquent roll"}], last_verified="2026-01-01",
+                       delinquency_source=dict(seed["Anderson"]["delinquency_source"], source_url="http://x"))
+check(not any("Anderson" in p for p in R.validate(bad)), "...and passes once it carries both")
+bad["Anderson"]["update_frequency"] = "every other Tuesday"
+check(any("do not invent a cadence" in p for p in R.validate(bad)), "an invented update cadence is rejected; UNKNOWN is the honest value")
+bad["Anderson"]["update_frequency"] = "UNKNOWN"
+bad["Anderson"]["records_request_required"] = True
+check(any("already has a bulk route" in p for p in R.validate(bad)),
+      "a records request is redundant where bulk already exists — but is CORRECT alongside CONFIRMED_PORTAL, which has no bulk")
+port = dict(seed)
+port["Andrews"] = dict(seed["Andrews"], research_status="CONFIRMED_PORTAL", records_request_required=True,
+                       evidence=[{"url": "http://y", "saw": "per-account delinquent balance"}], last_verified="2026-01-01",
+                       delinquency_source=dict(seed["Andrews"]["delinquency_source"], landing_page_url="http://y"))
+check(not any("Andrews" in p for p in R.validate(port)), "...CONFIRMED_PORTAL plus a records request validates")
+
+# ------------------------------------------------------------ PIA requests
+section("records requests")
+d = tempfile.mkdtemp()
+path = RQ.generate("Testville", "48999", office="Testville County Tax Assessor-Collector", directory=d)
+body = open(path, encoding="utf-8").read()
+check("NOT SENT" in body, "the template says on its face that it has not been sent")
+check("existing records" in body.lower() and "552.231" in body,
+      "it asks for EXISTING records and names the section that lets an office refuse to build a new report")
+trk = os.path.join(d, "t.csv")
+RQ.track("Testville", "48999", request_file=path, path=trk)
+row = list(__import__("csv").DictReader(open(trk, encoding="utf-8")))[0]
+check(row["request_sent"] == "no", "request_sent is NEVER set by the generator — only a person records that")
+
+# --------------------------------------------------------------- the fold
+section("the streaming fold gives the same answer as the in-memory path")
+acc = ST.Accumulator()
+for r in [mk(source_account_number="R1", parcel_id="R1", tax_year=2022, taxing_unit_name="COUNTY",
+             taxing_unit_type="county", total_due=Decimal("100"), delinquent_status=S.STATUS_DELINQUENT,
+             match_confidence=S.MATCH_EXACT, source_confidence=S.CONF_HIGH),
+          mk(source_account_number="R1", parcel_id="R1", tax_year=2023, taxing_unit_name="ISD",
+             taxing_unit_type="school_district", total_due=Decimal("50"), delinquent_status=S.STATUS_SUIT,
+             tax_suit_status=True, match_confidence=S.MATCH_EXACT, source_confidence=S.CONF_HIGH)]:
+    acc.add(r)
+folded = acc.summaries("Test", "48001", {"source_name": "t"})["R1"]
+check(folded["total_amount_due"] == "150" and folded["delinquent_year_count"] == 2
+      and folded["status"] == S.STATUS_SUIT and folded["has_tax_suit"] is True,
+      f"the fold sums, counts and takes the worst status ({folded['status']}, ${folded['total_amount_due']})")
+acc2 = ST.Accumulator()
+acc2.add(mk(source_account_number="R9", parcel_id="R9", delinquent_status=S.STATUS_UNKNOWN))
+check(acc2.parcels == {}, "an UNKNOWN record is not folded — it would make the parcel file 664,000 rows of nothing")
+
+print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
+raise SystemExit(1 if FAILED else 0)

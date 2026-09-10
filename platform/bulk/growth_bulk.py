@@ -46,7 +46,7 @@ market. The location sub-score treats these as context, not as a claim that
 this parcel will appreciate.
 """
 from __future__ import annotations
-import argparse, csv, glob, gzip, io, json, math, os, ssl, sys, time, urllib.parse, urllib.request
+import argparse, csv, gzip, io, json, math, os, ssl, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

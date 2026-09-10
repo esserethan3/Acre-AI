@@ -22,7 +22,7 @@ not on file. The class is a reading aid across forty code tables; the code is
 what the ordinance actually says.
 """
 from __future__ import annotations
-import argparse, glob, json, os, sys, time
+import argparse, json, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

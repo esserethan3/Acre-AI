@@ -28,7 +28,7 @@ MAJOR SOURCE under nonattainment NSR — a permitting cost that depends on the
 project's own emissions, not a prohibition. The popup says both.
 """
 from __future__ import annotations
-import argparse, glob, os, sys, time
+import argparse, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

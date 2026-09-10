@@ -21,7 +21,7 @@ district boundary is not an attendance zone, and one year's letter is one
 year's letter; the popup says both.
 """
 from __future__ import annotations
-import argparse, glob, json, os, sys, time
+import argparse, json, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

@@ -39,7 +39,7 @@ queue is by county because ERCOT locates a project by its point of
 interconnection, not a coordinate.
 """
 from __future__ import annotations
-import argparse, glob, json, os, sys, time
+import argparse, json, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

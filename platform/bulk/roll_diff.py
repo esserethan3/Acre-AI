@@ -56,7 +56,7 @@ vintage is deleted after the diff — a second copy of every county would
 not fit the disk.
 """
 from __future__ import annotations
-import argparse, glob, json, math, os, re, sys, time
+import argparse, json, math, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

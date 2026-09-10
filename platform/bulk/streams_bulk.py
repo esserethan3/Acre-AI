@@ -24,7 +24,7 @@ floodplain and a drainage setback as much as an amenity — the sentence
 rendered from these fields says both. Public domain (USGS, The National Map).
 """
 from __future__ import annotations
-import argparse, glob, json, os, ssl, sys, time, urllib.parse, urllib.request
+import argparse, json, os, ssl, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

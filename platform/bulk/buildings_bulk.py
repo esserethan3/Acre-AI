@@ -25,7 +25,7 @@ detection, not a survey, a permit or a visit; a small parcel's circle
 reaches its neighbours' houses. The sentence says both.
 """
 from __future__ import annotations
-import argparse, glob, json, math, os, sys, time
+import argparse, json, math, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

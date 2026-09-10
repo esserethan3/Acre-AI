@@ -24,7 +24,7 @@ off and the sentence says lots, not sales. A Regrid pull with
 last_ownership_transfer_date turns the second count on by itself.
 """
 from __future__ import annotations
-import argparse, glob, math, os, sys, time
+import argparse, math, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

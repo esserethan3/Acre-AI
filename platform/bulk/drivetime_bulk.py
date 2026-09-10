@@ -27,7 +27,7 @@ class default — planning minutes, not a measured trip, and the row says so.
 Attribution: © OpenStreetMap contributors (ODbL).
 """
 from __future__ import annotations
-import argparse, glob, gzip, json, math, os, sys, time
+import argparse, gzip, json, math, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

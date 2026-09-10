@@ -29,7 +29,7 @@ proximity, not an interchange or a curb cut. Written per parcel:
 The county's highway segments are cached once in cad_local/.highways_<County>.json.
 """
 from __future__ import annotations
-import argparse, glob, json, math, os, ssl, sys, time, urllib.parse, urllib.request
+import argparse, json, math, os, ssl, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

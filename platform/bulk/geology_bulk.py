@@ -23,7 +23,7 @@ This is a 1:250,000 geology — ±125 m on the ground, a formation, not a boring
 log — and every sentence rendered from it says so.
 """
 from __future__ import annotations
-import argparse, glob, json, os, re, sys, time
+import argparse, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

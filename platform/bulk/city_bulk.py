@@ -31,7 +31,7 @@ landowners may petition out (SB 2038), so "in the ETJ" means "the city could
 have jurisdiction", and the county file says nothing more.
 """
 from __future__ import annotations
-import argparse, glob, math, os, sys, time
+import argparse, math, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

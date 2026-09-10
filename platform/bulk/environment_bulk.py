@@ -27,7 +27,7 @@ position. A registry is not a Phase I: presence is not contamination, absence
 is not a clean site, and an outfall is a plant, not a sewer tap.
 """
 from __future__ import annotations
-import argparse, glob, json, math, os, sys, time
+import argparse, json, math, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

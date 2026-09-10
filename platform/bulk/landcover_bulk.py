@@ -20,7 +20,7 @@ boundary, and 2021 imagery is not this year's: the sentence says both. NLCD
 is a USGS/MRLC product, public domain.
 """
 from __future__ import annotations
-import argparse, glob, math, os, ssl, sys, time, urllib.request
+import argparse, math, os, ssl, sys, time, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

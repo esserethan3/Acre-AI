@@ -15,7 +15,7 @@ different road gets that road's count: the popup says "at the nearest
 station, not this frontage" every time, and FAR_M keeps the reach short.
 """
 from __future__ import annotations
-import argparse, glob, json, os, sys, time
+import argparse, json, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

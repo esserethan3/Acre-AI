@@ -947,11 +947,15 @@ def enforcement_line(r: dict) -> str | None:
     """
     m = _num(r.get("parcel.enforce_m"))
     if m is None:
-        # env_checked_m is written on every parcel the pass touches, so its
-        # presence with no enforce_m means the pass RAN and found nothing.
+        # enforce_checked_m — not env_checked_m — is the marker that says this
+        # layer was consulted here. They are not the same fact: every county in
+        # Texas carries env_checked_m from a run that predates the enforcement
+        # layer, and gating on it made "no facility within 5 km" a claim nobody
+        # had measured. A parcel whose county has not been re-stamped says
+        # nothing at all, which is the honest answer.
         return ("no facility with a formal action, a penalty or a year out of "
                 "compliance within 5 km — EPA ECHO"
-                if r.get("parcel.env_checked_m") is not None else None)
+                if r.get("parcel.enforce_checked_m") is not None else None)
     who = r.get("parcel.enforce_name") or "a facility"
     dist = f"{m:,.0f} m" if m < 1000 else f"{m / 1000:,.1f} km"
     bits = [f"{who} {dist}"]
@@ -1194,7 +1198,8 @@ SITE_FIELDS = (
     "parcel.rail_m", "parcel.rail_class", "parcel.rail_owner", "parcel.rail_line",
     "parcel.airport_m", "parcel.airport_name", "parcel.airport_faa", "parcel.airport_customs",
     "parcel.in_military", "parcel.in_airport",
-    "parcel.env_checked_m", "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",
+    "parcel.env_checked_m", "parcel.enforce_checked_m",
+    "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",
     "parcel.env_sites_1km", "parcel.pst_m", "parcel.outfall_m", "parcel.outfall_permittee",
     "parcel.water_right_m", "parcel.water_right_id",
     "parcel.zoning_city", "parcel.zoning_code", "parcel.zoning_desc", "parcel.zoning_class",

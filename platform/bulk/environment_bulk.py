@@ -20,6 +20,12 @@ Reads data/facilities/tceq_sites.geojson (build_tceq.py) and stamps:
     parcel.outfall_permittee  who holds the permit (a city, a WSC, a plant)
     parcel.water_right_m      metres to the nearest surface-water diversion point
     parcel.water_right_id     the right's id
+    parcel.enforce_checked_m  ENFORCE_FAR_M — written on every parcel this pass
+                              queried the ENFORCEMENT layer for, which env_checked_m
+                              cannot stand in for: a county last stamped before that
+                              layer existed carries env_checked_m and no enforce_m,
+                              and the row would read a never-measured absence as a
+                              measured one
     parcel.enforce_m          metres to the nearest facility a regulator has ACTED
                               on — one carrying a formal action, a penalty, or a
                               year or more out of compliance (EPA ECHO)
@@ -68,7 +74,7 @@ ENFORCE_FAR_M = 5000.0
 FIELDS = ("parcel.env_checked_m", "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",
           "parcel.env_sites_1km", "parcel.pst_m", "parcel.outfall_m", "parcel.outfall_permittee",
           "parcel.water_right_m", "parcel.water_right_id",
-          "parcel.enforce_m", "parcel.enforce_name", "parcel.enforce_actions",
+          "parcel.enforce_checked_m", "parcel.enforce_m", "parcel.enforce_name", "parcel.enforce_actions",
           "parcel.enforce_penalties", "parcel.enforce_penalty_usd", "parcel.enforce_last",
           "parcel.enforce_qtrs_nc", "parcel.enforce_1km")
 
@@ -185,6 +191,8 @@ def stamp(path: str, sites: list, rights: list, enforce: list | None = None, dry
         for k in FIELDS:
             rec.pop(k, None)
         rec["parcel.env_checked_m"] = ENV_FAR_M
+        if enforce is not None:
+            rec["parcel.enforce_checked_m"] = ENFORCE_FAR_M
         if e and e[0] is not None:
             rec["parcel.env_site_m"] = round(e[0], 1)
             rec["parcel.env_site_kind"] = e[1].get("KIND")

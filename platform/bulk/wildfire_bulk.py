@@ -122,13 +122,22 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--resume", action="store_true",
+                    help="skip counties already carrying parcel.whp_checked — for continuing an "
+                         "interrupted run, NOT for re-running after a change to this pass")
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
     if not a.county and not a.all:
         ap.error("--county NAME or --all")
+    paths = cadio.county_paths(a.cad_dir, a.county)
+    if a.resume:
+        before = len(paths)
+        paths = [p for p in paths if not cadio.carries(p, "parcel.whp_checked")]
+        print(f"--resume: {before - len(paths)} of {before} counties already stamped, "
+              f"{len(paths)} to do", flush=True)
     band, inv, to_ras, nodata = load()
     print(f"WHP raster {band.shape[1]} x {band.shape[0]} px loaded ({band.nbytes / 1e6:.0f} MB)")
-    for p in cadio.county_paths(a.cad_dir, a.county):
+    for p in paths:
         t0 = time.time()
         try:
             r = run(p, band, inv, to_ras, nodata, a.dry_run)

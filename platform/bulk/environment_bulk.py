@@ -241,11 +241,22 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--resume", action="store_true",
+                    help="skip counties already carrying parcel.env_checked_m — for continuing an "
+                         "interrupted run, NOT for re-running after a change to this pass")
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     a = ap.parse_args()
     if not a.county and not a.all:
         ap.error("--county NAME or --all")
     paths = cadio.county_paths(a.cad_dir, a.county)
+    if a.resume:
+        before = len(paths)
+        # BOTH markers: env_checked_m predates the enforcement layer and every
+        # county already carries it, so keying on it alone skipped all 253.
+        paths = [p for p in paths
+                 if not cadio.carries_all(p, ("parcel.env_checked_m", "parcel.enforce_checked_m"))]
+        print(f"--resume: {before - len(paths)} of {before} counties already stamped, "
+              f"{len(paths)} to do", flush=True)
     sites, rights = _load("tceq_sites"), _load("tceq_water_rights")
     enforce = _load("enforcement", "build_enforcement.py")
     for p in paths:

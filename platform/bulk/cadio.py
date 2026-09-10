@@ -68,6 +68,51 @@ PLAIN_ENV = "CADIO_PLAIN"
 _COUNTY_NAMES: frozenset[str] | None = None
 
 
+def carries(path: str, field: str, sample: int = 40) -> bool:
+    """True when this county's first records already carry `field`.
+
+    A statewide pass is a long walk, and this session lost three of them
+    part-way: a pkill took a process group, a memory cgroup killed a sweep
+    beside one, and the container was reclaimed while the session idled between
+    turns. Files survive all three; processes survive none. Each pass is
+    per-county and idempotent, so the only cost of an interruption should be the
+    county in flight — but only if a re-run can tell which counties are done.
+    That is what a pass's own marker already records.
+
+    IT SAYS THE PASS RAN, NOT THAT IT RAN WITH TODAY'S CODE. --resume is for
+    continuing an interrupted run; a deliberate re-run after a change to the
+    pass must not use it.
+    """
+    return carries_all(path, (field,), sample)
+
+
+def carries_all(path: str, fields, sample: int = 40) -> bool:
+    """True when the county's first records carry EVERY field in `fields`.
+
+    ALL of them, not any, and that distinction is the whole point. The first
+    version of --resume for environment_bulk keyed on parcel.env_checked_m
+    alone, and every county in Texas has carried that since an older run — so
+    it skipped all 253 and did none of the enforcement work the run existed to
+    do. That is precisely the marker-outliving-its-layer bug this repo already
+    carries an audit for, reproduced inside the resume flag written to survive
+    an interruption. A pass that has grown a layer must key on the marker for
+    the layer it grew.
+    """
+    want = tuple(fields)
+    if not want:
+        return True
+    n = 0
+    for _apn, rec in iter_records(path):
+        if not isinstance(rec, dict):
+            continue
+        if all(rec.get(f) is not None for f in want):
+            return True
+        n += 1
+        if n >= sample:
+            break
+    return False
+
+
 def county_paths(cad_dir: str, county: str | None = None) -> list[str]:
     """Every cad_local file that IS a Texas county, in name order.
 

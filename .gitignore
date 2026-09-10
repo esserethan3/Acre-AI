@@ -49,3 +49,8 @@ data/buildings/parts/
 data/buildings/pull.*
 data/overlays/districts.geojson
 data/wells/wells.json
+
+# The ECHO exporter download cache: 428 MB of national data that
+# build_enforcement.py streams a Texas slice out of. The 2.8 MB result is
+# committed; the raw archive is not.
+data/facilities/.echo_exporter.zip

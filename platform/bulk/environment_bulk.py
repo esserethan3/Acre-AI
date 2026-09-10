@@ -20,6 +20,21 @@ Reads data/facilities/tceq_sites.geojson (build_tceq.py) and stamps:
     parcel.outfall_permittee  who holds the permit (a city, a WSC, a plant)
     parcel.water_right_m      metres to the nearest surface-water diversion point
     parcel.water_right_id     the right's id
+    parcel.enforce_m          metres to the nearest facility a regulator has ACTED
+                              on — one carrying a formal action, a penalty, or a
+                              year or more out of compliance (EPA ECHO)
+    parcel.enforce_name       that facility's name as EPA carries it
+    parcel.enforce_actions    how many formal enforcement actions are on its record
+    parcel.enforce_penalties  how many penalties it has paid
+    parcel.enforce_penalty_usd  those penalties totalled, in dollars
+    parcel.enforce_last       the date of its last formal action
+    parcel.enforce_qtrs_nc    quarters out of compliance on the record
+    parcel.enforce_1km        how many such facilities lie within 1 km
+
+A REGISTRY ENTRY AND AN ENFORCEMENT RECORD ARE DIFFERENT FACTS. The env_site
+fields say a site is on a list. The enforce fields say an agency did something
+about a facility — which is the sharper signal, and still not a finding about
+this land.
 
 Distances are straight-line metres from the parcel centroid to the registry's
 point, and several registries locate a site at its address or a digitised map
@@ -45,16 +60,23 @@ PST_FAR_M = 2000.0
 OUTFALL_FAR_M = 10000.0
 WR_FAR_M = 10000.0
 ENV_KINDS = ("superfund", "brownfield", "ihw", "msw", "landfill", "drycleaner", "gw_contam")
+# Same cap as the registry sites, for the same reason: a compliance history five
+# kilometres away is a fact about the region, not about this tract, and every
+# stamped field costs its key name on twelve million records.
+ENFORCE_FAR_M = 5000.0
 
 FIELDS = ("parcel.env_checked_m", "parcel.env_site_m", "parcel.env_site_kind", "parcel.env_site_name",
           "parcel.env_sites_1km", "parcel.pst_m", "parcel.outfall_m", "parcel.outfall_permittee",
-          "parcel.water_right_m", "parcel.water_right_id")
+          "parcel.water_right_m", "parcel.water_right_id",
+          "parcel.enforce_m", "parcel.enforce_name", "parcel.enforce_actions",
+          "parcel.enforce_penalties", "parcel.enforce_penalty_usd", "parcel.enforce_last",
+          "parcel.enforce_qtrs_nc", "parcel.enforce_1km")
 
 
-def _load(name: str) -> list:
+def _load(name: str, builder: str = "build_tceq.py") -> list:
     p = os.path.join(FACILITIES, f"{name}.geojson")
     if not os.path.exists(p):
-        raise SystemExit(f"{p} missing — run build_tceq.py first")
+        raise SystemExit(f"{p} missing — run {builder} first")
     with open(p, encoding="utf-8") as fh:
         return json.load(fh).get("features", [])
 
@@ -124,7 +146,7 @@ class Points:
         return out
 
 
-def stamp(path: str, sites: list, rights: list, dry: bool = False) -> dict:
+def stamp(path: str, sites: list, rights: list, enforce: list | None = None, dry: bool = False) -> dict:
     # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
     # gigabytes the box kills; the pass reads centroids and its own fields only.
     data, st = cadio.read_lite(path, _LITE_FIELDS)
@@ -156,8 +178,10 @@ def stamp(path: str, sites: list, rights: list, dry: bool = False) -> dict:
     q_pst = Points(pst, lat0).query(lons, lats, PST_FAR_M)
     q_out = Points(outf, lat0).query(lons, lats, OUTFALL_FAR_M)
     q_wr = Points(near(rights, WR_FAR_M), lat0).query(lons, lats, WR_FAR_M)
-    n_env = n_near = n_out = 0
-    for rec, e, p, o, w in zip(recs, q_env, q_pst, q_out, q_wr):
+    enf = near(enforce or [], ENFORCE_FAR_M)
+    q_enf = Points(enf, lat0).query(lons, lats, ENFORCE_FAR_M, NEAR_M)
+    n_env = n_near = n_out = n_enf = 0
+    for rec, e, p, o, w, f in zip(recs, q_env, q_pst, q_out, q_wr, q_enf):
         for k in FIELDS:
             rec.pop(k, None)
         rec["parcel.env_checked_m"] = ENV_FAR_M
@@ -181,14 +205,28 @@ def stamp(path: str, sites: list, rights: list, dry: bool = False) -> dict:
             rec["parcel.water_right_m"] = round(w[0], 1)
             if w[1].get("NAME"):
                 rec["parcel.water_right_id"] = w[1]["NAME"]
+        if f and f[0] is not None:
+            rec["parcel.enforce_m"] = round(f[0], 1)
+            fp = f[1]
+            rec["parcel.enforce_name"] = fp.get("NAME") or "unnamed facility"
+            for prop, field in (("FORMAL_ACTIONS", "parcel.enforce_actions"),
+                                ("PENALTY_COUNT", "parcel.enforce_penalties"),
+                                ("PENALTIES_USD", "parcel.enforce_penalty_usd"),
+                                ("QTRS_IN_NC", "parcel.enforce_qtrs_nc"),
+                                ("LAST_FORMAL_ACTION", "parcel.enforce_last")):
+                if fp.get(prop) is not None:
+                    rec[field] = fp[prop]
+            n_enf += 1
+        if f and f[2]:
+            rec["parcel.enforce_1km"] = f[2]
     if not dry:
         cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": len(recs), "env": n_env, "near": n_near, "outfall": n_out,
-            "sites": len(env), "pst": len(pst), "outfalls": len(outf)}
+            "enforce": n_enf, "sites": len(env), "pst": len(pst), "outfalls": len(outf)}
 
 
-_OWN_FIELDS = ('parcel.env_checked_m', 'parcel.env_site_kind', 'parcel.env_site_m', 'parcel.env_site_name', 'parcel.env_sites_1km', 'parcel.outfall_m', 'parcel.outfall_permittee', 'parcel.pst_m', 'parcel.water_right_id', 'parcel.water_right_m')
-_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.env_checked_m', 'parcel.env_site_kind', 'parcel.env_site_m', 'parcel.env_site_name', 'parcel.env_sites_1km', 'parcel.outfall_m', 'parcel.outfall_permittee', 'parcel.pst_m', 'parcel.water_right_id', 'parcel.water_right_m')
+_OWN_FIELDS = tuple(sorted(FIELDS))
+_LITE_FIELDS = ("location.lon", "location.lat") + _OWN_FIELDS
 
 
 def main() -> None:
@@ -201,10 +239,11 @@ def main() -> None:
         ap.error("--county NAME or --all")
     paths = cadio.county_paths(a.cad_dir, a.county)
     sites, rights = _load("tceq_sites"), _load("tceq_water_rights")
+    enforce = _load("enforcement", "build_enforcement.py")
     for p in paths:
         t0 = time.time()
         try:
-            r = stamp(p, sites, rights, dry=a.dry_run)
+            r = stamp(p, sites, rights, enforce, dry=a.dry_run)
         except SystemExit as e:
             print(f"{os.path.basename(p)[:-5]}: {e}")
             continue
@@ -212,7 +251,8 @@ def main() -> None:
             print(f"{os.path.basename(p)[:-5]}: FAILED {e}")
             continue
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  listed site within 10 km {r['env']:9,d}  "
-              f"within 1 km {r['near']:7,d}  outfall within 10 km {r['outfall']:9,d}  ({time.time()-t0:.0f}s)", flush=True)
+              f"within 1 km {r['near']:7,d}  outfall within 10 km {r['outfall']:9,d}  "
+              f"enforcement within 5 km {r['enforce']:9,d}  ({time.time()-t0:.0f}s)", flush=True)
 
 
 if __name__ == "__main__":

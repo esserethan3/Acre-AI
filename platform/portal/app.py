@@ -3851,8 +3851,29 @@ def county_facts(county: str) -> dict:
 
 PWS_PATH = os.path.join(ROOT, "data", "pws", "pws.json")
 DEBT_PATH = os.path.join(ROOT, "data", "debt", "debt.json")
+SPILLS_PATH = os.path.join(ROOT, "data", "spills", "spills.json")
 _PWS_CACHE: dict | None = None
 _DEBT_CACHE: dict | None = None
+_SPILLS_CACHE: dict | None = None
+
+
+def spill_facts(county: str) -> dict | None:
+    """How often TCEQ's emergency responders were called out in this county.
+
+    A COUNTY RATE, never a distance. TCEQ publishes these incidents with a
+    county and a ZIP and no coordinate, so there is no honest way to say one
+    happened near a given tract — and a ZIP centroid would put every release in
+    a ZIP at one invented point. The parcel-level environmental facts stay
+    where they are: registry distances and facility compliance histories.
+    """
+    global _SPILLS_CACHE
+    if _SPILLS_CACHE is None:
+        try:
+            with open(SPILLS_PATH, encoding="utf-8") as fh:
+                _SPILLS_CACHE = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            _SPILLS_CACHE = {}
+    return (_SPILLS_CACHE or {}).get(county) or (_SPILLS_CACHE or {}).get(county.title())
 
 
 def debt_facts(county: str) -> dict | None:
@@ -4086,7 +4107,7 @@ async def county_report(request: Request):
         ask = dict(here or {"county": name, "matched": 0})
     brief = {"facts": facts, "coverage": cov, "gates": _gates(name), "ask": ask, "text": text or None,
              "rules": county_rules_standing(name), "water": pws_facts(name),
-             "debt": debt_facts(name)}
+             "debt": debt_facts(name), "spills": spill_facts(name)}
     author = u.get("name") or u.get("email")
     html = memo_mod.county_html(brief, u["workspace"], author=author)
     md = memo_mod.county_markdown(brief, u["workspace"])

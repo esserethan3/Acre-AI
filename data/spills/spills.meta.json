@@ -1,0 +1,10 @@
+{
+ "source": "TCEQ Emergency Response, data.texas.gov resource xagr-a3x2",
+ "url": "https://data.texas.gov/resource/xagr-a3x2.json",
+ "license": "public domain (State of Texas)",
+ "retrieved": "2026-09-10",
+ "incidents": 46285,
+ "counties": 254,
+ "grain": "COUNTY \u2014 TCEQ publishes no coordinate for these incidents, so this is a rate for the county and never a distance to a tract",
+ "note": "an incident is a report TCEQ logged, not a finding of contamination; many are resolved as nothing or referred on"
+}

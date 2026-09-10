@@ -1892,8 +1892,11 @@ def main() -> None:
           and any("workspace export" in a_["text"] for a_ in c.get("/api/team").json()["activity"]),
           "a viewer, a consultant and a bearer key are refused the export, nobody signed out gets it, an unknown format is a 400, and the export is logged")
     c.delete(f"/api/contacts/{_xc}")
-    print("all portal tests passed" if not _fails else f"{_fails} portal test(s) failed")
-    sys.exit(1 if _fails else 0)
+    # NOTE: everything above this point once sat BELOW the sys.exit() at the
+    # end of main(). The county-debt checks were appended there and had never
+    # run — a block of tests that read as coverage in the file and executed
+    # zero times in CI. Anything added here must stay ABOVE the exit.
+
 
     # ---- what stands behind the county's tax rate ----------------------------
     # The tax-supported figure and the revenue-supported one are printed apart
@@ -1902,20 +1905,72 @@ def main() -> None:
     # corporations into the same record, so the second is often somebody else's
     # debt entirely.
     _cbd = A.debt_facts("Bell")
-    check(_cbd and _cbd["tax_supported"] is not None
-          and f"${_cbd['tax_supported']:,}" in _cbh
-          and "not a rate" in _cbh and "COUNTY's debt alone" in _cbh
-          and "School district debt is normally the largest" in _cbh,
+    _dbits = {"figure": f"${_cbd['tax_supported']:,}" if _cbd else "",
+              "not a rate": "not a rate", "county only": "COUNTY's debt alone",
+              # Lower-case "school": the renderer writes it mid-sentence. The
+              # dead version of this check capitalised it and could never have
+              # matched — which nobody found, because it never ran.
+              "school debt": "school district debt is normally the largest"}
+    _dmiss = [k for k, v in _dbits.items() if v not in _cbh]
+    check(_cbd and _cbd["tax_supported"] is not None and not _dmiss,
           f"the brief says what stands behind the rate (${_cbd['tax_supported']:,} "
           f"tax-supported), that a balance is not a rate, and that the school and "
-          f"MUD debt most of a rural tax bill actually is are not in the figure")
+          f"MUD debt most of a rural tax bill actually is are not in the figure "
+          f"(missing: {_dmiss})")
     check(f"${_cbd['tax_supported']:,} tax-supported" in _cbm
           and "not counted here" in _cbm,
           "...and the markdown carries the same figure and the same limit")
-    # A county with no debt record still renders, as with water.
-    _wb_nodebt = dict(_wb, debt=None)
-    check("stands behind the rate" not in _memo_w.county_html(_wb_nodebt, {"name": "W"}),
+    # A county with no debt record still renders. Tested through the real path
+    # rather than a hand-built brief dict: emptying the cache the app reads is
+    # exactly what a county absent from the Bond Review Board's file looks like.
+    def _brief_without(attr: str) -> str:
+        saved = getattr(A, attr)
+        setattr(A, attr, {})
+        try:
+            u_ = c.post("/api/reports/county", json={"county": "Bell"}).json()
+            return c.get(u_["url"]).text
+        finally:
+            setattr(A, attr, saved)
+
+    check("stands behind the rate" not in _brief_without("_DEBT_CACHE"),
           "with no debt record the line is omitted rather than printed empty")
+
+    # ---- TCEQ call-outs: the one environmental fact that CANNOT be a distance -
+    # Every other environmental fact ACRE carries is a distance, because its
+    # source gives a point. TCEQ's Emergency Response dataset gives a county, a
+    # ZIP and no coordinate, so the brief must present it as a county rate and
+    # say why — and must never be tempted into a ZIP centroid, which would put
+    # every release in a ZIP at one invented spot.
+    _cbs = A.spill_facts("Bell")
+    check(_cbs and _cbs.get("incidents"),
+          "the spills read finds Bell County in the TCEQ record")
+    check(f"{_cbs['incidents_since_2015']:,} times since 2015" in _cbh
+          and "COUNTY RATE and cannot be a distance" in _cbh
+          and "no coordinate" in _cbh
+          and "ZIP centroid would invent a location" in _cbh,
+          f"the brief gives the county's call-out rate ({_cbs['incidents_since_2015']:,} "
+          f"since 2015) and says in words that it is not a distance and why one "
+          f"cannot be manufactured")
+    check("REPORT the agency logged, not a finding of contamination" in _cbh,
+          "...and that an incident is a report, not a finding — many are resolved "
+          "as nothing or referred on")
+    check(f"**{_cbs['incidents_since_2015']:,} since 2015**" in _cbm
+          and "not a distance" in _cbm,
+          "the markdown carries the same rate and the same limit")
+    # The media split is printed from the source's own words, and must not be
+    # summed into a single "incidents" number that hides what was released.
+    check(all(f"into the {k}" in _cbh for k in (_cbs.get("media") or {})),
+          f"each medium is named as the source names it: {list((_cbs.get('media') or {}))}")
+    check("emergency responders were called out" not in _brief_without("_SPILLS_CACHE"),
+          "with no spills record the paragraph is omitted rather than printed empty")
+    # And the parcel-level environmental facts are NOT displaced by it.
+    check("registry distances and the facility compliance histories" in _cbh,
+          "the county rate points the reader back to the parcel-level facts rather "
+          "than standing in for them")
+
+    print("all portal tests passed" if not _fails else f"{_fails} portal test(s) failed")
+    sys.exit(1 if _fails else 0)
+
 
 
 

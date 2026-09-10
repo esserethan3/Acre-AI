@@ -162,9 +162,7 @@ def main() -> None:
     except ImportError as e:                       # shapely absent: the inside stamp still runs
         print(f"  nearest district not measured ({e}) — inside/outside only")
         near = None
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     tot = {"parcels": 0, "inside": 0, "basin": 0, "taxing": 0, "near": 0}
     for p in paths:
         t0 = time.time()

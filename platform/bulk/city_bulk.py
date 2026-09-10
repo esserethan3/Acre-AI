@@ -302,9 +302,7 @@ def main() -> None:
     ov = Overlays()
     if "cities" not in ov.layer_names():
         raise SystemExit("cities overlay missing — run build_cities.py first")
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     for p in paths:
         t0 = time.time()
         try:

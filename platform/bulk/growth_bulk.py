@@ -299,9 +299,7 @@ def main() -> None:
     permits = load_permits()
     migration = load_migration()
     print(f"PEP: {len(pep)} counties; LODES: {len(jobs):,} tracts with jobs; ACS income: {'on' if key else 'off (no CENSUS_API_KEY)'}")
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     for p in paths:
         t0 = time.time()
         try:

@@ -155,9 +155,7 @@ def main() -> None:
         ap.error("--county NAME or --all")
     projs = load_projects(a.cad_dir)
     print(f"{len(projs):,} TxDOT projects loaded")
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     for p in paths:
         t0 = time.time()
         try:

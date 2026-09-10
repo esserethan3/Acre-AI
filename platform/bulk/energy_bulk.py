@@ -215,9 +215,7 @@ def main() -> None:
     for p, what in ((QUEUE, "build_power_queue.py"), (PLANTS, "build_generators.py")):
         if not os.path.exists(p):
             raise SystemExit(f"{os.path.relpath(p, ROOT)} missing — run {what} first")
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     for p in paths:
         t0 = time.time()
         try:

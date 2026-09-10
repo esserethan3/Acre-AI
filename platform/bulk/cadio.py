@@ -41,7 +41,7 @@ whatever nobody notices.
 """
 
 from __future__ import annotations
-import gzip, json, os, tempfile
+import glob, gzip, json, os, sys, tempfile
 from typing import Iterator
 
 Stamp = tuple[int, int]
@@ -63,6 +63,40 @@ Stamp = tuple[int, int]
 # files through load().
 GZIP_MAGIC = b"\x1f\x8b"
 PLAIN_ENV = "CADIO_PLAIN"
+
+
+_COUNTY_NAMES: frozenset[str] | None = None
+
+
+def county_paths(cad_dir: str, county: str | None = None) -> list[str]:
+    """Every cad_local file that IS a Texas county, in name order.
+
+    WHY A POSITIVE TEST AND NOT A BLACKLIST. Twenty-nine passes each carried the
+    same line: take *.json, drop anything with a dot in its stem (which sheds
+    Bell.market.json and Bell.taxroll.json) and anything starting with a dot.
+    That is a filter for the files we know about, and cad_local also holds files
+    written by other parts of the system. lead_history.json — the monitor's own
+    record — has no dot in its stem and passed all twenty-nine. Most passes then
+    read it, found no coordinates and stamped nothing, which is harmless and
+    invisible. build_index did not: it would have written a lead_history.parquet
+    and put a phantom county in the statewide index, which is why build_index
+    alone already carried a hand-added `!= "lead_history"` clause.
+
+    A blacklist that grows by one name each time something new appears in the
+    directory is the wrong shape. There are exactly 254 Texas counties and the
+    list does not change, so the test is whether the stem is one of them.
+    """
+    global _COUNTY_NAMES
+    if _COUNTY_NAMES is None:
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        from build_tx_map import FIPS_NAME
+        _COUNTY_NAMES = frozenset(FIPS_NAME.values())
+    if county:
+        return [os.path.join(cad_dir, f"{county}.json")]
+    return sorted(p for p in glob.glob(os.path.join(cad_dir, "*.json"))
+                  if os.path.basename(p)[:-5] in _COUNTY_NAMES)
 
 
 def _keep_gz(path: str) -> bool:

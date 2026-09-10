@@ -101,9 +101,7 @@ def main() -> None:
     a = ap.parse_args()
     if not a.county and not a.all:
         ap.error("--county NAME or --all")
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     ov = Overlays()
     if "school_districts" not in ov.layer_names() or not os.path.exists(RATINGS):
         raise SystemExit("school districts overlay or TEA ratings missing — run build_schools.py first")

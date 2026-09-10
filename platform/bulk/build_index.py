@@ -224,9 +224,7 @@ def main() -> None:
     if not a.county and not a.all and not a.stale:
         ap.error("--county NAME, --all or --stale")
     fields = field_set()
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".") and os.path.basename(p)[:-5] != "lead_history"))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     if a.all and not a.redo:
         paths = [p for p in paths if os.path.basename(p)[:-5] not in meta.get("counties", {})]
     if a.stale:

@@ -21,8 +21,9 @@ parcel, straight-line metres to:
                                                 (what is downstream, not its
                                                 condition) and NID storage
     parcel.wind_project / parcel.wind_project_m the nearest wind turbine within
-    parcel.wind_project_mw / parcel.turbines_5km WIND_M (USWTDB): its project, the
-                                                project's MW, turbines within 5 km
+                                                WIND_M (USWTDB), and its project
+    parcel.wind_project_mw / parcel.turbines_5km that project's MW, and how many
+                                                turbines stand within 5 km
     parcel.solar_project / parcel.solar_project_m / parcel.solar_project_mw
                                                 the utility-scale solar project
                                                 within SOLAR_M (USPVDB), its MW ac

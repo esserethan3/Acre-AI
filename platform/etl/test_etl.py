@@ -6366,6 +6366,50 @@ check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
       "they replaced")
 
 
+print("\nthe field dictionary")
+# platform/docs/site-fields.md is the reference page for every parcel.* field the
+# passes stamp, generated from the passes' own docstrings. It had silently lost
+# 22 of them — twenty of which travel with the site document — because the parser
+# wanted two spaces between a field name and its description, and these blocks
+# align descriptions in a column: the longest name in a block leaves one space by
+# construction, and a name longer than the column leaves none. The separator is
+# now one space; these three checks are what makes that safe, and they are the
+# checks the strict rule was standing in for.
+import glob as _glob, re as _re                                  # noqa: E402
+_REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import field_dictionary as _fdict                                # noqa: E402
+
+_pass_files = sorted(_glob.glob(os.path.join(_REPO, "platform", "bulk", "*_bulk.py")))
+_unparsed = []
+for _p in _pass_files:
+    _src = open(_p, encoding="utf-8").read()
+    _m = _re.match(r'(?s)^(?:#[^\n]*\n)*\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', _src)
+    for _n, _line in enumerate(_m.group(1).splitlines(), 1) if _m else []:
+        if not _line.lstrip().startswith("parcel."):
+            continue
+        if _fdict.FIELD_RE.match(_line) or _fdict.CONT_RE.match(_line):
+            continue
+        _unparsed.append(f"{os.path.basename(_p)}:{_n}")
+check(not _unparsed,
+      f"every line in a pass docstring that begins parcel. is read as a field line "
+      f"or a continuation — a field that looks documented and reaches no reader is "
+      f"worse than one nobody wrote down (unparsed: {_unparsed})")
+
+_blank = [(os.path.basename(_p), _f) for _p in _pass_files
+          for _f, _d in _fdict.fields_of(_p) if not _d.strip()]
+check(not _blank,
+      f"...and every field it reads carries a description, so relaxing the separator "
+      f"cannot admit a bare name with an empty cell ({_blank})")
+
+_text, _total, _mods, _in_site = _fdict.render()
+with open(os.path.join(_REPO, "platform", "docs", "site-fields.md"), encoding="utf-8") as _fh:
+    _committed = _fh.read()
+check(_committed == _text,
+      f"platform/docs/site-fields.md is what field_dictionary.py would write today "
+      f"({_total} fields, {_mods} modules, {_in_site} in the site document) — "
+      f"re-run it after adding a pass")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

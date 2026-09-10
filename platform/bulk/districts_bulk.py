@@ -24,6 +24,7 @@ data/overlays/districts.geojson, built by build_districts.py):
     parcel.district_near    the nearest district within ten miles when the parcel
                             is in none — name
     parcel.district_near_kind
+                            that district's kind, from the same list
     parcel.district_near_m  metres to its edge
 
 WHY THIS MATTERS TWICE OVER. To a buyer, a district inside the fence is a cost:

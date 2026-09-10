@@ -117,25 +117,41 @@ def finished_counties() -> list[str]:
 
 
 def marker_families() -> dict:
-    """{marker field: (row name, the fields that row reports)} read off sitelines.
+    """{marker field: (where it is read, the fields read beside it)}.
 
-    The pairing that matters is the row's, not the pass's: environment_bulk
-    writes env_checked_m and the enforce_* fields in one tuple, and it was
-    the ROW pairing env_checked_m with enforce_m that made the false claim.
+    The pairing that matters is the READER's, not the pass's: environment_bulk
+    writes env_checked_m and the enforce_* fields in one tuple, and it was the
+    ROW pairing env_checked_m with enforce_m that made the false claim.
+
+    Read from the site rows AND from the scoring engines. Thirteen markers are
+    written; ten are gated on by a row. The other three — wells_checked_m,
+    live_well_checked_m and cleanup_checked_m — are read by energyscore, whose
+    card says "no well within 400 m — no offset control": the same measured
+    absence, in a sentence a buyer reads, and outside this audit until now.
     """
     import inspect, re
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    sys.path.insert(0, ROOT)
     import sitelines
-    out = {}
-    for name, fn in sitelines.LINES.items():
+    readers = [(f"row:{name}", fn) for name, fn in sitelines.LINES.items()]
+    for mod_name in ("energyscore", "industrialscore", "solarscore", "readiness"):
         try:
-            src = inspect.getsource(fn)
+            mod = __import__(mod_name)
+        except Exception:
+            continue
+        for fname, fn in vars(mod).items():
+            if fname.startswith("score") and callable(fn) and getattr(fn, "__module__", "") == mod_name:
+                readers.append((f"{mod_name}.{fname}", fn))
+    out = {}
+    for name, fn in readers:
+        try:
+            src = inspect.getsource(inspect.unwrap(fn))
         except (OSError, TypeError):
             continue
         reads = set(re.findall(r"parcel\.[A-Za-z0-9_]+", src))
         for mk in (f for f in reads if f.endswith("_checked_m")):
             fam = tuple(sorted(f for f in reads if not f.endswith("_checked_m")))
-            if fam:
+            if fam and mk not in out:          # the first reader found wins the name
                 out[mk] = (name, fam)
     return out
 
@@ -188,12 +204,13 @@ def markers(county: str | None) -> int:
             t[0] += n_mk; t[1] += n_fam; t[2] += n_recs
             if n_mk and not n_fam:
                 flagged.setdefault(mk, []).append(c)
-    print(f"{'marker':30s} {'row':12s} {'marker':>8s} {'layer':>8s}   counties with the marker and no layer")
+    w = max([len(r) for r, _ in fams.values()] + [10])
+    print(f"{'marker':30s} {'read by':{w}s} {'marker':>8s} {'layer':>8s}   counties with the marker and no layer")
     for mk, (row, fam) in sorted(fams.items()):
         n_mk, n_fam, n = totals[mk]
         bad = flagged.get(mk, [])
         note = f"{len(bad)}: {', '.join(bad[:4])}{' …' if len(bad) > 4 else ''}" if bad else "—"
-        print(f"  {mk:28s} {row:12s} {100*n_mk/n if n else 0:7.1f}% {100*n_fam/n if n else 0:7.1f}%   {note}")
+        print(f"  {mk:28s} {row:{w}s} {100*n_mk/n if n else 0:7.1f}% {100*n_fam/n if n else 0:7.1f}%   {note}")
     if flagged:
         print(f"\n{sum(len(v) for v in flagged.values())} county-marker pairs carry a marker and none of "
               f"the layer it speaks for — either the layer is genuinely absent there, or the pass grew "

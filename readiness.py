@@ -39,7 +39,11 @@ import argparse, json, math, os, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from industrialscore import _num, clamp, _named                    # noqa: E402
-from landscore import acres_phrase, figure                         # noqa: E402
+from landscore import acres_phrase, figure, searched               # noqa: E402
+try:                                                              # noqa: E402
+    from facilities_bulk import FAR_M as RAIL_FAR_M, AIRPORT_FAR_M  # noqa: E402
+except Exception:                                                 # pragma: no cover
+    RAIL_FAR_M, AIRPORT_FAR_M = 40000.0, 25000.0
 
 MI = 1609.344
 SQFT_PER_M2 = 10.7639
@@ -563,18 +567,27 @@ def transportation_readiness(rec: dict, target: dict) -> dict:
     elif hm is not None:
         s += 10.0 / (1.0 + (hm / MI) / 5.0)
         c["facts"].append(f"{rec.get('parcel.highway_name') or 'state highway'} {_miles(hm)} (TxDOT)")
+    # facilities_bulk writes in_military on every parcel it reads ("NONE" when
+    # the parcel is outside one), so its presence is the proof the pass ran.
+    # Without that guard the rail fact below asserted "no active rail within
+    # reach" over a parcel nobody had measured; with it, an absent distance is
+    # a measured absence and says which circle came up empty.
+    _fac_ran = rec.get("parcel.in_military") is not None
     rm = _num(rec.get("parcel.rail_m"))
     if rm is not None:
         measured += 1
         s += 20.0 / (1.0 + (rm / MI) / 2.0)
         c["facts"].append(f"{rec.get('parcel.rail_class') or 'rail'} ({rec.get('parcel.rail_owner') or ''}) {_miles(rm)} (FRA)")
-    else:
-        c["facts"].append("no active rail within reach")
+    elif _fac_ran:
+        c["facts"].append(f"no active rail within {searched(RAIL_FAR_M)}")
     am = _num(rec.get("parcel.airport_m"))
     if am is not None:
         measured += 1
         s += 8.0 / (1.0 + (am / MI) / 15.0)
         c["facts"].append(f"{rec.get('parcel.airport_name') or 'public-use airport'} {_miles(am)}")
+    elif _fac_ran:
+        # the pass looked and found none; silence here read as "not checked"
+        c["facts"].append(f"no public-use airport within {searched(AIRPORT_FAR_M)}")
     tm = _num(rec.get("parcel.intermodal_m")); ptm = _num(rec.get("parcel.port_m"))
     if tm is not None or ptm is not None:
         measured += 1

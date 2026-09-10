@@ -24,6 +24,12 @@ try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
 except Exception:                                                          # pragma: no cover
     ROAD_SYS = {}
+try:                                                                       # noqa: E402
+    from facilities_bulk import FAR_M as RAIL_FAR_M, AIRPORT_FAR_M         # noqa: E402
+except Exception:                                                          # pragma: no cover
+    RAIL_FAR_M, AIRPORT_FAR_M = 40000.0, 25000.0
+
+from landscore import searched                                              # noqa: E402
 
 MI = 1609.344
 
@@ -1074,7 +1080,7 @@ def rail_line(r: dict) -> str | None:
     if m is None:
         # facilities_bulk always writes in_military, so its presence means the
         # pass ran and found no active line within 25 mi.
-        return (("no active rail line within 25 mi" + freight_clause(r))
+        return ((f"no active rail line within {searched(RAIL_FAR_M)}" + freight_clause(r))
                 if r.get("parcel.in_military") is not None else None)
     who = r.get("parcel.rail_owner") or "railroad"
     cls = r.get("parcel.rail_class") or "rail"
@@ -1086,7 +1092,14 @@ def rail_line(r: dict) -> str | None:
 def airport_line(r: dict) -> str | None:
     m = _num(r.get("parcel.airport_m"))
     if m is None:
-        return None
+        # facilities_bulk drops the field past AIRPORT_FAR_M, so a missing
+        # distance is a MEASURED absence, not an unread one — the same shape
+        # rail_line has always spoken, and in_military is the same proof the
+        # pass ran. Left as None it read as silence on 852,125 parcels (7.0%
+        # of the state), where the honest answer was already known.
+        return (f"no public-use airport within {searched(AIRPORT_FAR_M)} — TxDOT carries "
+                "public-use fields only, so a private strip would not appear"
+                if r.get("parcel.in_military") is not None else None)
     name = r.get("parcel.airport_name") or "airport"
     faa = f" ({r['parcel.airport_faa']})" if r.get("parcel.airport_faa") else ""
     cust = ", customs port of entry" if r.get("parcel.airport_customs") else ""

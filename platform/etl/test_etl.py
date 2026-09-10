@@ -2385,8 +2385,20 @@ check("Phase I environmental assessment" in _is.card({**_irec, "parcel.env_check
       "the card's not-measured list says 'Phase I' once the registries were checked, 'condition' before")
 # rail and airports, from facilities_bulk
 check(_sl.rail_line({}) is None, "rail unmeasured says nothing")
-check(_sl.rail_line({"parcel.in_military": "NONE"}) == "no active rail line within 25 mi",
+check(_sl.rail_line({"parcel.in_military": "NONE"}) == "no active rail line within 24 mi",
       "the facilities pass having run, an absent rail distance is a measured absence")
+# A row reporting an absence claims everything inside a circle, so the circle it
+# names must never be wider than the one the pass actually swept. 40,000 m is
+# 24.85 mi, and the row said 25 — a line at 24.9 mi was found by nobody and
+# denied by the popup. The spoken radius is floored, from the pass's constant.
+for _cap in (_sl.RAIL_FAR_M, _sl.AIRPORT_FAR_M):
+    _spoken = float(_sl.searched(_cap).split()[0]) * 1609.344
+    check(_spoken <= _cap, f"the spoken circle ({_spoken:,.0f} m) is inside the swept one ({_cap:,.0f} m)")
+check(_sl.airport_line({}) is None, "airport unmeasured says nothing")
+_apt_none = _sl.airport_line({"parcel.in_military": "NONE"})
+check(_apt_none.startswith("no public-use airport within 15 mi"),
+      "the pass having run, an absent airport distance is a measured absence, not silence: " + str(_apt_none))
+check("private strip" in _apt_none, "and it says what the layer would have missed")
 _rl = _sl.rail_line({"parcel.rail_m": 950.0, "parcel.rail_owner": "BNSF", "parcel.rail_class": "main line",
                      "parcel.rail_line": "WICHITA FALLS", "parcel.in_military": "NONE"})
 check(_rl.startswith("BNSF main line (WICHITA FALLS) 0.6 mi") and "not a distance" in _rl,
@@ -3531,7 +3543,7 @@ _rlf = _sl.rail_line({"parcel.rail_m": 900.0, "parcel.rail_owner": "BNSF", "parc
                       "parcel.intermodal_m": 14500.0, "parcel.port": "Port of Houston Barbours Cut", "parcel.port_m": 48000.0})
 check(_rlf.endswith("· intermodal terminal BNSF Alliance 9 mi · port terminal Port of Houston Barbours Cut 30 mi — NHS intermodal connectors, straight-line"),
       "the rail row names the terminals where freight changes mode: " + _rlf)
-check(_sl.rail_line({"parcel.in_military": "NONE", "parcel.intermodal": "X", "parcel.intermodal_m": 60000.0}).startswith("no active rail line within 25 mi · intermodal terminal X 37 mi"),
+check(_sl.rail_line({"parcel.in_military": "NONE", "parcel.intermodal": "X", "parcel.intermodal_m": 60000.0}).startswith("no active rail line within 24 mi · intermodal terminal X 37 mi"),
       "no line nearby still names the terminal")
 check(_sl.rail_line({"parcel.rail_m": 900.0}).endswith("not a distance"), "without the terminals the row reads as before")
 _ffb = {"parcel.highway_m": 900.0, "parcel.highway_name": "SH 29", "parcel.interstate_m": 3000.0}

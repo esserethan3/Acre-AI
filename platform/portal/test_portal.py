@@ -1618,7 +1618,7 @@ def main() -> None:
     _fw = c.post("/api/counties/Loving/watch").json()
     _fl = c.get("/api/counties/watching").json()["counties"]
     check(_fw["watching"] and _fw["was"] is False and _fw["county"] == "Loving" and len(_fl) == 1
-          and _fl[0]["county"] == "Loving" and _fl[0]["sites"] == 0 and _fl[0]["rules"] in ("own", "floor", "none")
+          and _fl[0]["county"] == "Loving" and _fl[0]["sites"] == 0 and _fl[0]["rules"] in ("own", "floor", "assumed", "none")
           and c.post("/api/counties/Loving/watch").json()["was"] is True,
           f"a county is followed once and says what is known of its rules ({_fl})")
     check(c.post("/api/counties/Nowhere-at-all/watch").status_code == 404
@@ -1636,7 +1636,7 @@ def main() -> None:
           "the Data page offers to follow the county it is showing")
     # whether a county's lot rules are its own or the state's floor
     _rs = _cv["rules"]
-    check(_rs["encoded"] and _rs["standing"] in ("the county's own order", "the state floor") and _rs["lot_rules"]
+    check(_rs["encoded"] and _rs["standing"] in ("the county's own order", "the state floor, checked", "the state floor, ASSUMED") and _rs["lot_rules"]
           and all(x_["acres"] and x_["water"] and x_["measured_on"] for x_ in _rs["lot_rules"])
           and _rs["cited_nodes"] >= 1 and 0 <= _rs["verified_nodes"] <= _rs["cited_nodes"] and 0 <= (_rs["confidence"] or 0) <= 1,
           f"the coverage read says whether the county's lot rules are its own or the state's ({_rs['standing']}, {_rs['verified_nodes']}/{_rs['cited_nodes']} verified)")
@@ -1664,11 +1664,13 @@ def main() -> None:
           "an area, an override and a county in the sentence all reach it; an empty ask, a bad area and an unknown override are refused, a viewer reads it and a consultant does not")
     check('id="whereCard"' in _ajs and "/api/search/counties" in _ajs and "Median miles to HV" in _ajs and "Only ${esc(c.county)}" in _ajs,
           "the results page opens the county roll-up on demand and offers a chip per county")
-    check(all(x_["rules"] in ("own", "floor", "none") for x_ in _wc["counties"]) and _wc["rules_own"] == sum(1 for x_ in _wc["counties"] if x_["rules"] == "own")
+    check(all(x_["rules"] in ("own", "floor", "assumed", "none") for x_ in _wc["counties"]) and _wc["rules_own"] == sum(1 for x_ in _wc["counties"] if x_["rules"] == "own")
           and A.county_rules_flag("Bell") == "own" and A.county_rules_flag("Nowhere-at-all") == "none",
           f"every county in the roll-up says whether its lot rules were read from its own order ({[(x_['county'], x_['rules']) for x_ in _wc['counties']]})")
-    check('id="whereOwn"' in _ajs and "RULES_BADGE" in _ajs and "rulesChip(c.rules)" in _ajs and "own order" in _ajs and "state floor" in _ajs,
-          "the roll-up and the map's table carry the standing as a chip, with a filter for the counties read from their own order")
+    check('id="whereOwn"' in _ajs and "RULES_BADGE" in _ajs and "rulesChip(c.rules)" in _ajs and "own order" in _ajs
+          and "floor ASSUMED" in _ajs and "floor checked" in _ajs,
+          "the roll-up and the map's table carry the standing as a chip, and an ASSUMED floor gets its own badge — "
+          "'floor checked' and 'floor ASSUMED' are opposite facts about a number and used to share one label")
     # why not this parcel: every hard requirement of the ask, asked about one account
     _wy = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "DEMO-1"}).json()
     _wyf = c.post("/api/search/explain", json={"text": _wcq, "county": "Bell", "apn": "FLOOD-1"}).json()

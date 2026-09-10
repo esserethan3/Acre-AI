@@ -120,15 +120,31 @@ def _date(v) -> str | None:
     return f"{m.group(1)}" if m else None
 
 
-def summarise(large: list, small: list) -> dict:
+def summarise(large: list, small: list) -> tuple[dict, dict]:
     by: dict = collections.defaultdict(lambda: {"mw": 0.0, "n": 0, "ia_mw": 0.0, "ia_n": 0, "fuel_mw": collections.defaultdict(float),
                                                  "phase_mw": collections.defaultdict(float), "cod": [], "top": None})
+    dropped: dict = {}
     for size, rows in (("large", large), ("small", small)):
         for r in rows:
             county = str(r.get("County") or "").strip()
             if not county:
                 continue
             mw = _num(r.get("Capacity (MW)"))
+            if mw <= 0:
+                # 80 of the report's 1,810 rows carry no positive capacity, and
+                # they are two kinds of thing, neither of them queued generation:
+                #   * a wind REPOWER, whose capacity column is the NET CHANGE in
+                #     nameplate from replacing turbines — "Trinity Hills Wind
+                #     repower", -27 MW, in Young County, with a signed agreement
+                #   * a zero-capacity filing (65 of them, mostly "... SLF")
+                # Summed, the first kind subtracts. Young read "2,177 MW in 8
+                # projects, -27 MW with a signed agreement" on all 15,017 of its
+                # parcels — a signed-agreement subtotal below zero, and a repower
+                # counted as the county's eighth queued project. Neither row is
+                # new capacity, so neither is counted as any; how many were left
+                # out is carried into the meta rather than quietly dropped.
+                dropped[county] = dropped.get(county, 0) + 1
+                continue
             group = fuel_group(r.get("Fuel"), r.get("Technology"))
             ph = "agreement" if _date(r.get("IA Signed")) else phase_of(r.get("GIM Study Phase"))
             b = by[county]
@@ -151,7 +167,7 @@ def summarise(large: list, small: list) -> dict:
                        "phase_mw": {k: round(v) for k, v in b["phase_mw"].items()},
                        "cod_first": cods[0] if cods else None, "cod_median": cods[len(cods) // 2] if cods else None,
                        "top": b["top"]}
-    return out
+    return out, dropped
 
 
 def build(path: str | None = None) -> dict:
@@ -162,7 +178,7 @@ def build(path: str | None = None) -> dict:
     wb = openpyxl.load_workbook(path, read_only=True)
     large = _rows(wb["Project Details - Large Gen"]) if "Project Details - Large Gen" in wb.sheetnames else []
     small = _rows(wb["Project Details - Small Gen"]) if "Project Details - Small Gen" in wb.sheetnames else []
-    summ = summarise(large, small)
+    summ, dropped = summarise(large, small)
     m = re.search(r"GIS_Report_([A-Za-z]+)(\d{4})", os.path.basename(path))
     as_of = f"{m.group(2)}-{datetime.datetime.strptime(m.group(1), '%B').month:02d}" if m else None
     with open(OUT, "w", encoding="utf-8") as fh:
@@ -171,6 +187,9 @@ def build(path: str | None = None) -> dict:
             "licence": "ERCOT public market information; the report's own disclaimer applies (a queue is not a commitment to build)",
             "as_of": as_of, "retrieved": datetime.date.today().isoformat(),
             "projects_large": len(large), "projects_small": len(small), "counties": len(summ),
+            # a capacity-reducing amendment is a negative row in ERCOT's report; it is
+            # not new generation, so it is not summed into any county's queued MW
+            "dropped_nonpositive_rows": sum(dropped.values()), "dropped_by_county": dropped,
             "queue_mw_total": round(sum(v["queue_mw"] for v in summ.values())),
             "ia_mw_total": round(sum(v["ia_mw"] for v in summ.values())),
             "unit": "county; the report locates a project by its point of interconnection (a substation or line), not a coordinate",

@@ -101,6 +101,10 @@ ledger so it can be stopped and restarted:
 python3 platform/bulk/ccn_bulk.py --all             # water + sewer CCN (fast, local)
 # local layers the passes read (each pulled once from its public source):
 python3 platform/bulk/build_cities.py               # city limits
+python3 platform/bulk/build_overlays.py <src_dir>   # agency boundary shapefiles → data/overlays/*.geojson (the generic converter)
+python3 platform/bulk/build_ccn.py <src_dir>        # PUC water and sewer CCN service areas → ccn_water/ccn_sewer.geojson (ccn_bulk stamps them)
+python3 platform/bulk/build_districts.py            # every Texas water and utility district, fourteen kinds, as one overlay
+python3 platform/bulk/build_lake_bands.py <src_dir> # the reservoir bands where a river authority, not the county, permits septic
 python3 platform/bulk/build_facilities.py           # rail, airports, military land
 python3 platform/bulk/build_tceq.py                 # TCEQ registries, water rights
 python3 platform/bulk/build_zoning.py               # 45 cities' zoning districts
@@ -139,6 +143,10 @@ python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per c
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
 python3 platform/bulk/build_permits.py              # Census Building Permits Survey, units per county 2022-24
+python3 platform/bulk/build_migration.py            # IRS county-to-county migration and the AGI that moved with it
+python3 platform/bulk/build_pws.py [--since 2021]   # SDWIS: how the public water systems serving each county are performing
+python3 platform/bulk/build_debt.py                 # Bond Review Board: what each county owes, and what it merely issued for somebody else
+python3 platform/bulk/build_wells.py [--county X]   # TWDB driller's reports and plugging reports (wells.json gitignored; .meta.json committed)
 python3 platform/bulk/build_fiber.py                # FCC Form 477 fiber-to-the-premises by 2010 census block (fiber_bulk stamps it)
 python3 platform/bulk/roll_diff.py --county Llano [--vintage 2023]   # the roll against the earlier StratMap vintage: new, changed hands, turnover within a mile
 python3 platform/bulk/roll_diff.py --tenure --counties Llano,Burnet --skip-done   # the tenure bracket against the 2019 and 2022 vintages (ownership.tenure_min/max_years)
@@ -148,6 +156,7 @@ python3 platform/bulk/build_grid_upgrades.py [--refresh]   # ERCOT TPIT planned 
 bash platform/bulk/resume_passes.sh --all             # after an interruption: tenure → highway → energy → index, one process at a time; run terrain10.sh after it, not beside it
 python3 platform/bulk/build_power_queue.py --fetch  # ERCOT interconnection queue by county (energy_bulk stamps it with the plants)
 python3 platform/bulk/build_generators.py --fetch 2024   # EIA-860 plants, operable and proposed
+python3 platform/bulk/build_power_prices.py --years 2022 2023 2024 2025 2026   # ERCOT settlement prices, the ERCOT fuel mix and the EIA industrial rate
 python3 platform/bulk/build_roads_osm.py --all --pbf data/osm/texas-latest.osm.pbf   # every county's road graph from a state extract (geo2day.com), six minutes
 python3 platform/bulk/drivetime_bulk.py --county Llano   # minutes by road to the exit, hospital and town (the chain's drivetime pass)
 python3 platform/bulk/roll_map.py && python3 platform/bulk/roll_page.py out.html   # "Where the Roll Is Moving": counts per two-kilometre cell, then the page

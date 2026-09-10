@@ -1105,6 +1105,28 @@ if os.path.exists(_WF) and os.path.exists(_CHECKS):
           "...this suite included — it is the one that was skipped")
 
 print()
+print("every builder is written down")
+import glob
+# A puller nobody can find is a puller nobody re-runs, and a layer that is
+# never re-pulled goes quietly stale under a product that still cites it.
+# Ten builders had accumulated with no line in either document. README.md owns
+# the standalone map build; RUN.md owns the intake layers; a builder in
+# neither is the drift this check exists to catch.
+_DOCS = [os.path.join(os.path.dirname(APP), "RUN.md"),
+         os.path.join(os.path.dirname(APP), "..", "README.md")]
+_prose = ""
+for _d in _DOCS:
+    if os.path.exists(_d):
+        with open(_d, encoding="utf-8") as _fh:
+            _prose += _fh.read()
+_builders = sorted(os.path.basename(x)
+                   for x in glob.glob(os.path.join(os.path.dirname(APP), "bulk", "build_*.py")))
+_undocumented = [b for b in _builders if b not in _prose]
+check(_builders and not _undocumented,
+      f"every platform/bulk/build_*.py has a line in RUN.md or README.md "
+      f"({len(_builders)} builders; undocumented: {_undocumented})")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

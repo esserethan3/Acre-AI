@@ -16,7 +16,7 @@ looked" looks like and that is a different fact.
 """
 
 from __future__ import annotations
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 import landtax                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -1271,3 +1271,24 @@ LINES = {
     "schools": schools_line,
     "services": services_line,
 }
+
+
+def _tidy(s: str | None) -> str | None:
+    """Collapse runs of spaces in a rendered row.
+
+    ACRE stores what the agency published, character for character — NBI's
+    FEATURES_DESC really is "TOWN CR  &  UP RR", FRA's street field really is
+    "ALLEY  STREET", and SSURGO really names a map unit "Latch-Mollville,
+    frequently ponded complex" with two spaces after the comma. That is the
+    right thing to keep in the field, because it is what the source says and a
+    consumer joining on it needs the source's own text. It is the wrong thing
+    to print: a row reading "BNSF RR  SW 1ST  NW 1ST" looks like a formatting
+    bug in ACRE rather than padding in a federal inventory, and the difference
+    is invisible to the person reading it. So the field keeps the source's
+    text and the row presents it readably. Tabs and newlines collapse too;
+    nothing else about the string changes.
+    """
+    return re.sub(r"[ \t\r\n]{2,}", " ", s).strip() if isinstance(s, str) else s
+
+
+LINES = {k: (lambda f: lambda r: _tidy(f(r)))(v) for k, v in LINES.items()}

@@ -272,6 +272,92 @@ def markers(county: str | None) -> int:
 
 SENSITIVE = ("_owner", "_legal", "_situs")
 _WORD = re.compile(r"[A-Za-z]{6,}")
+# THE RUN CHECK NEEDS THE WHOLE SEQUENCE, NOT THE DISTINCTIVE WORDS. _WORD keeps
+# only words of six letters or more, which is right for "is this one word
+# suspicious" and wrong for "did a phrase survive": in "SHALLOW WATER RANCH LLC"
+# it keeps SHALLOW alone, so SHALLOW and WATER are not adjacent TOKENS however
+# adjacent they are as WORDS, and a verbatim leak of the name could not form a
+# run. A planted leak proved it before this line existed.
+_ANYWORD = re.compile(r"[A-Za-z0-9']+")
+
+
+def _phrases(value: str) -> list:
+    """Consecutive word pairs and triples from a sensitive value, each holding at
+    least one distinctive word — so "OF THE" cannot fire and "SHALLOW WATER" can."""
+    ws = _ANYWORD.findall(str(value or ""))
+    out = []
+    for n in (3, 2):
+        for i in range(len(ws) - n + 1):
+            run = ws[i:i + n]
+            if any(len(w) >= 6 for w in run):
+                out.append([w.upper() for w in run])
+    return out
+
+
+def _template_words() -> set:
+    """Every word the memo's own code can emit from a STRING LITERAL.
+
+    A word the renderer can print with no owner input is not evidence that an
+    owner name reached the page. The control memo was supposed to cancel these,
+    and it cancels only the clauses the control parcel happens to render: a
+    CONDITIONAL clause that fires for one parcel and not the control is
+    indistinguishable from a leak. Upton's "SHALLOW" (industrialscore's
+    "shallow rock or hardpan") and Hopkins's "ACTION" (sitelines' "formal
+    action") were reported as findings for exactly that reason.
+
+    String literals only, via ast — not the raw text. A word in a comment
+    cannot reach a memo, and subtracting it could hide a real leak.
+    """
+    import ast, glob as _glob
+    # ONLY THE MODULES THAT CAN RENDER A MEMO, reached from site_memo outward by
+    # reading its IMPORT STATEMENTS.
+    #
+    # Two wrong versions preceded this one and each was caught by a planted leak.
+    # Walking every loaded module under ROOT is far too wide: in the test process
+    # that includes the TEST FILE, so a surname planted in a fixture became
+    # "template vocabulary" and the detector went silent on the very leak the
+    # fixture existed to catch. Walking runtime globals for module objects is too
+    # NARROW: site_memo does `from sitelines import LINES`, and a dict carries no
+    # __module__, so the file that writes most of a memo's sentences was missing
+    # and every siteline template word would have been re-flagged.
+    #
+    # The import statements are the honest answer to "what code can write this
+    # page", and they survive both a function-level import and a from-import of
+    # a plain value.
+    where = {}
+    for d in ("platform/etl", "platform/bulk", "platform/portal", "."):
+        for f in _glob.glob(os.path.join(ROOT, d, "*.py")):
+            where.setdefault(os.path.basename(f)[:-3], f)
+    seen, files = set(), []
+    stack = ["site_memo"]
+    while stack:
+        name = stack.pop()
+        f = where.get(name)
+        if not f or f in seen:
+            continue
+        seen.add(f)
+        files.append(f)
+        try:
+            with open(f, encoding="utf-8") as fh:
+                tree = ast.parse(fh.read())
+        except (OSError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                stack.extend(a.name.split(".")[0] for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                stack.append(node.module.split(".")[0])
+    words = set()
+    for f in files:
+        try:
+            with open(f, encoding="utf-8") as fh:
+                tree = ast.parse(fh.read())
+        except (OSError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                words.update(w.upper() for w in _WORD.findall(node.value))
+    return words
 
 
 def redaction(county: str | None, per_county: int, seed: int) -> int:
@@ -301,7 +387,8 @@ def redaction(county: str | None, per_county: int, seed: int) -> int:
     rnd = random.Random(seed)
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
     import site_memo as sm
-    leaks, n, read = [], 0, 0
+    leaks, weak, n, read = [], [], 0, 0
+    TEMPLATE = _template_words()
     for c in counties:
         try:
             # Streamed, and the WHOLE record for the ones kept: the memo reads
@@ -330,10 +417,30 @@ def redaction(county: str | None, per_county: int, seed: int) -> int:
             public = " ".join(str(v) for k, v in rec.items()
                               if k not in SENSITIVE and isinstance(v, (str, int, float))).upper()
             for s in SENSITIVE:
-                for t in _WORD.findall(str(rec.get(s) or "")):
-                    T = t.upper()
-                    if T in text and T not in public and T not in control and T != c.upper():
-                        leaks.append((c, s, t))
+                toks = [t.upper() for t in _WORD.findall(str(rec.get(s) or ""))]
+                # WORD BOUNDARIES, NOT SUBSTRINGS. The tokens are extracted with
+                # a word regex and were then tested with plain `in`, so a short
+                # owner token matched inside any longer memo word: DESIGN inside
+                # "designation" flagged Lubbock, INCORPORATED inside
+                # "unincorporated" flagged Parker. The module's own docstring
+                # already warns about this shape twice, for "0 acres" inside
+                # "5.0 acres"; the same mistake was live here.
+                hit = [T for T in toks
+                       if re.search(rf"\b{re.escape(T)}\b", text)
+                       and not re.search(rf"\b{re.escape(T)}\b", public)
+                       and not re.search(rf"\b{re.escape(T)}\b", control)
+                       and T != c.upper()]
+                # A RUN OF ADJACENT OWNER WORDS, IN ORDER, IS THE REAL SIGNATURE
+                # and outranks every excuse below. One common word can arrive
+                # from the template; "SHALLOW WATER" arriving in that order,
+                # from an owner reading "SHALLOW WATER RANCH LLC", cannot.
+                run = any(re.search(r"\b" + r"\s+".join(re.escape(w) for w in ph) + r"\b", text)
+                          for ph in _phrases(rec.get(s)))
+                for T in hit:
+                    if run or T not in TEMPLATE:
+                        leaks.append((c, s, T))
+                    else:
+                        weak.append((c, s, T))
     print(f"{n} parcels across {read} counties, each memo checked against the parcel's own "
           f"owner, legal description and situs")
     # A privacy check that read nothing and reported "clean" is the worst
@@ -342,13 +449,25 @@ def redaction(county: str | None, per_county: int, seed: int) -> int:
         print("NO PARCEL WAS READ — this proves nothing; check that cad_local holds "
               "the county and that its records carry _owner/_legal/_situs")
         return 1
+    # SHOWN, NOT SUPPRESSED. A word the renderer can emit on its own is a weak
+    # signal, not a non-signal, and a check that silently drops its weak tier is
+    # one nobody can audit. These do not fail the run.
+    if weak:
+        agg = {}
+        for c_, f_, t_ in weak:
+            agg.setdefault(t_, set()).add(c_)
+        print(f"\n{len(weak)} word(s) matched but the memo's own templates can print them "
+              f"without any owner input — reported, not counted:")
+        for t_, cs in sorted(agg.items(), key=lambda kv: -len(kv[1]))[:12]:
+            print(f"   {t_:22s} {len(cs)} county(ies)")
     if leaks:
         print(f"\n{len(leaks)} findings:")
         for x in leaks[:20]:
             print(f"   {x[0]}  {x[1]}  {x[2]}")
         return 1
     print("nothing from _owner, _legal or _situs reaches a memo that the record's own "
-          "public fields, the memo's boilerplate or the county's name do not explain")
+          "public fields, the memo's boilerplate, the memo's templates or the county's "
+          "name do not explain")
     return 0
 
 
@@ -767,6 +886,7 @@ LEAD_KINDS = ("", "industrial_", "energy_", "solar_")
 def exports(county: str | None, control: str = "Bell") -> int:
     """Read the built lead exports and look for the roll's owner, legal and
     situs text in them. Returns 1 when a word survives every subtraction."""
+    TEMPLATE = _template_words()
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
     from export_leads import slug
     from enrich_legal import subdivision_of
@@ -840,7 +960,9 @@ def exports(county: str | None, control: str = "Bell") -> int:
                 # The one thing published on purpose: this parcel's plat name.
                 mine -= (allowed_county | {w.upper() for w in
                                            _WORD.findall(str(subdivision_of(rec.get("_legal")) or ""))})
-                rows.append((props, mine))
+                # the raw word runs, for the promotion below
+                phr = [ph for f_ in SENSITIVE for ph in _phrases(rec.get(f_))]
+                rows.append((props, mine, phr))
             # THE PROPERTY'S OWN VOCABULARY, learned from the file rather than
             # kept in a list. The incentives line is a fixed sentence with one
             # variable in it — "designation", "deferral", "qualified" — and an
@@ -850,24 +972,35 @@ def exports(county: str | None, control: str = "Bell") -> int:
             # own owner, legal or situs text. A real description leaking into
             # one parcel's row is not subtracted by that.
             spoken: dict = {}
-            for props, mine in rows:
+            for props, mine, _ in rows:
                 for key, val in props.items():
                     if not isinstance(val, str):
                         continue
                     for w in set(_WORD.findall(val.upper())):
                         if w not in mine:
                             spoken[(key, w)] = spoken.get((key, w), 0) + 1
-            for props, mine in rows:
+            # AND THE SAME TEMPLATE SUBTRACTION THE MEMO CHECK USES. The peer
+            # test above needs a word to appear on two OTHER parcels in the same
+            # property, which a RARE CONDITIONAL property never supplies:
+            # "cotenancy", "habitat" and the lead notes fire on a handful of
+            # features in a file, so a common word in one owner's name had
+            # nothing to be cancelled against and was reported as a leak. A word
+            # the exporter's own code can print is not evidence that an owner
+            # name reached the map — and a RUN of adjacent owner words still
+            # outranks the excuse, exactly as it does in the memo check.
+            for props, mine, phr in rows:
                 if not mine:
                     continue
                 for key, val in props.items():
                     if not isinstance(val, str):
                         continue
                     V = val.upper()
+                    run = any(re.search(r"\b" + r"\s+".join(re.escape(w) for w in ph) + r"\b", V)
+                              for ph in phr)
                     for t in mine:
-                        if spoken.get((key, t), 0) >= 2:
+                        if not re.search(rf"\b{re.escape(t)}\b", V):
                             continue
-                        if re.search(rf"\b{re.escape(t)}\b", V):
+                        if run or (spoken.get((key, t), 0) < 2 and t not in TEMPLATE):
                             leaks.append((os.path.basename(path), key))
     # THE OTHER TWO PRODUCTS ARE CHEAP TO CHECK AND WERE NEVER CHECKED. Both
     # are built from an explicit column list, which is exactly the argument

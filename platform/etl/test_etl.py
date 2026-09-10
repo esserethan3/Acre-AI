@@ -4627,10 +4627,32 @@ check(_bq.phase_of("SS Completed, FIS Started, IA Not Signed") == "full study" a
 _qs = _bq.summarise([{"INR": "25INR0001", "Project Name": "Big Sun", "County": "Pecos", "Fuel": "SOL", "Technology": "PV", "Capacity (MW)": 400,
                       "GIM Study Phase": "SS Completed, FIS Started, IA Not Signed", "IA Signed": None, "Projected COD": __import__("datetime").datetime(2028, 6, 30)},
                      {"INR": "24INR0002", "Project Name": "Pecos Peaker", "County": "Pecos", "Fuel": "GAS", "Technology": "GT", "Capacity (MW)": 900,
-                      "GIM Study Phase": "SS Completed, FIS Complete, IA Signed", "IA Signed": __import__("datetime").datetime(2025, 12, 1), "Projected COD": "2027"}], [])
+                      "GIM Study Phase": "SS Completed, FIS Complete, IA Signed", "IA Signed": __import__("datetime").datetime(2025, 12, 1), "Projected COD": "2027"}], [])[0]
 check(_qs["Pecos"]["queue_mw"] == 1300 and _qs["Pecos"]["ia_mw"] == 900 and _qs["Pecos"]["queue_n"] == 2 and _qs["Pecos"]["fuel_mw"]["gas"] == 900
       and _qs["Pecos"]["top"]["name"] == "Pecos Peaker" and _qs["Pecos"]["top"]["phase"] == "agreement" and _qs["Pecos"]["cod_first"] == "2027",
       "a county's queue sums megawatts, counts projects, splits by fuel and agreement, and names the largest")
+# 80 of the report's 1,810 rows carry no positive capacity: a wind REPOWER files
+# the NET CHANGE in nameplate (Young County's "Trinity Hills Wind repower", -27 MW,
+# with a signed agreement), and 65 more are zero-capacity filings. Summed, the
+# first kind subtracts — every one of Young's 15,017 parcels read "2,177 MW in
+# 8 projects, -27 MW with a signed agreement".
+_dt = __import__("datetime")
+_qneg, _qdrop = _bq.summarise([{"INR": "25INR0003", "Project Name": "Hill Wind", "County": "Young", "Fuel": "WIN", "Technology": "WT", "Capacity (MW)": 2204,
+                                "GIM Study Phase": "SS Completed, FIS Started, IA Not Signed", "IA Signed": None, "Projected COD": "2029"},
+                               {"INR": "25INR0004", "Project Name": "Trinity Hills Wind repower", "County": "Young", "Fuel": "WIN", "Technology": "WT",
+                                "Capacity (MW)": -27, "GIM Study Phase": "SS Completed, FIS Complete, IA Signed",
+                                "IA Signed": _dt.datetime(2026, 1, 1), "Projected COD": "2027"},
+                               {"INR": "25INR0005", "Project Name": "Mercury Storage SLF", "County": "Young", "Fuel": "OTH", "Technology": "BA",
+                                "Capacity (MW)": 0, "GIM Study Phase": "SS Started", "IA Signed": None, "Projected COD": None}], [])
+check(_qneg["Young"]["ia_mw"] == 0 and _qneg["Young"]["queue_mw"] == 2204 and _qneg["Young"]["queue_n"] == 1,
+      "a repower's net change and a zero-capacity filing are not queued generation, so neither is counted as any: "
+      + str({k: _qneg["Young"][k] for k in ("queue_mw", "queue_n", "ia_mw")}))
+check(all(v >= 0 for v in _qneg["Young"]["fuel_mw"].values()) and all(v >= 0 for v in _qneg["Young"]["phase_mw"].values()),
+      "...and no split of the county's megawatts can come out below zero")
+check(_qdrop == {"Young": 2}, "how many rows were left out is reported, not quietly dropped: " + str(_qdrop))
+check("wind" not in _qneg["Young"]["fuel_mw"] or _qneg["Young"]["fuel_mw"]["wind"] == 2204,
+      "the real wind project still stands at its own capacity")
+
 _eb = _mod("energy_bulk")
 _qf = _eb.queue_fields(_qs["Pecos"], "2026-08")
 check(_qf["parcel.ercot_queue_mw"] == 1300 and _qf["parcel.ercot_queue_ia_mw"] == 900 and "Pecos Peaker — gas, 900 MW, agreement signed, COD 2027" == _qf["parcel.ercot_queue_top"]

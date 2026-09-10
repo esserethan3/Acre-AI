@@ -535,7 +535,11 @@ def search_area(d) -> dict | None:
             raise HTTPException(400, f"that box is wider than {AREA_MAX_DEG:g}° — zoom in, or name the counties in the sentence")
         w_mi = (x1 - x0) * 111.32 * math.cos(math.radians((y0 + y1) / 2)) / 1.609344
         h_mi = (y1 - y0) * 110.54 / 1.609344
-        return {"bbox": [x0, y0, x1, y1], "label": f"inside the area on the map (about {w_mi:.0f} by {h_mi:.0f} miles)"}
+        # Whole miles round a drawn box away: zoom in and a real half-mile
+        # selection read "about 0 by 0 miles", which is the map telling the
+        # user their own box is nothing. Same ladder as the acreage line.
+        return {"bbox": [x0, y0, x1, y1],
+                "label": f"inside the area on the map (about {rd.figure(w_mi)} by {rd.figure(h_mi)} miles)"}
     cx, cy, r = nums("circle", 3)
     if not (-180 <= cx <= 180 and -90 <= cy <= 90):
         raise HTTPException(400, "area circle is [lon, lat, miles]")
@@ -2142,7 +2146,7 @@ async def assemble(request: Request):
         con.close()
     r["understood"] = req["understood"]
     if not u.get("api"):
-        db.log(_dbcon, u["workspace_id"], u["id"], f"assembled: {lo:,.0f}–{hi:,.0f} ac within {radius:g} mi of {label or f'{lat:.4f},{lon:.4f}'} → {len(r['assemblages'])} assemblages")
+        db.log(_dbcon, u["workspace_id"], u["id"], f"assembled: {rd.figure(lo)}–{rd.figure(hi)} ac within {radius:g} mi of {label or f'{lat:.4f},{lon:.4f}'} → {len(r['assemblages'])} assemblages")
     return r
 
 
@@ -3337,7 +3341,11 @@ def record_run(s: dict, f: dict, user_id: int | None) -> int:
         for k in keys:
             if k not in prev:
                 r = by_key[k]
-                alert(s["workspace_id"], "new_tier1", f"New Tier 1 site for “{s['name']}”: {r['county']} {r['apn']}, {r['acres'] or 0:,.0f} ac, readiness {r['readiness']:.0f} ({r['verdict']})",
+                alert(s["workspace_id"], "new_tier1", # "or 0" made an unrecorded acreage read as zero, and ",.0f"
+                      # made a sub-acre tract read as zero as well — two ways to
+                      # assert something the roll does not say, in one alert.
+                      f"New Tier 1 site for “{s['name']}”: {r['county']} {r['apn']}, "
+                      f"{rd.acres_phrase(r.get('acres'))}, readiness {r['readiness']:.0f} ({r['verdict']})",
                       {"county": r["county"], "apn": r["apn"], "acres": r.get("acres"), "readiness": r["readiness"], "verdict": r["verdict"]}, saved_search_id=s["id"])
                 n += 1
         for k in prev - set(keys):

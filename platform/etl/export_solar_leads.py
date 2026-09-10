@@ -41,7 +41,7 @@ sys.path.insert(0, ROOT)
 APP = os.path.join(ROOT, "platform", "app")
 
 import solarscore as ss                                            # noqa: E402
-from export_leads import merge_manifest, write_manifest, slug                            # noqa: E402
+from export_leads import write_manifest, slug                            # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import cadio                                                             # noqa: E402
 

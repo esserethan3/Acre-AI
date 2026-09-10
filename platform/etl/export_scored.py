@@ -267,7 +267,6 @@ def export_from_db(county: str, strategy: str, limit: int) -> dict:
     Gated per ROW rather than per dataset, because the database can hold
     counties from different sources side by side."""
     from landingest import LICENSE_CODES, UNKNOWN_LICENSE
-    import psycopg2
     from psycopg2.extras import RealDictCursor
     from load_cad_local import connect
     conn = connect(); cur = conn.cursor(cursor_factory=RealDictCursor)

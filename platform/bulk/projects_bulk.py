@@ -24,7 +24,7 @@ filtered here either — a seal coat is not growth, and a consumer that wants
 growth should read TYPE_OF_WORK. The pass measures; it does not judge.
 """
 from __future__ import annotations
-import argparse, datetime, json, math, os, ssl, sys, time, urllib.parse, urllib.request
+import argparse, datetime, json, os, ssl, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

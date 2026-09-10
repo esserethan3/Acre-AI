@@ -23,7 +23,7 @@ a substitute for it.
 """
 
 from __future__ import annotations
-import argparse, json, os, sys, time, urllib.request
+import argparse, os, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

@@ -121,7 +121,7 @@ def layout(program: str, value: float | None, net_rings: list, lon0: float, lat0
     """The concept, pure: from the net polygon rings (lon/lat), the frontage
     segments and corridor paths (lon/lat) and the excluded rings."""
     from shapely import affinity
-    from shapely.geometry import LineString, MultiLineString
+    from shapely.geometry import LineString
     from shapely.ops import unary_union
     P = PROGRAMS.get(program)
     if not P:

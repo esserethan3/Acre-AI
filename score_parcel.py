@@ -34,7 +34,7 @@ connectors come online (see landingest.py), fewer fields need hand-keying.
 """
 
 from __future__ import annotations
-import json, sys, argparse
+import json, argparse
 
 from landspec import load
 from landingest import ParcelRef, ManualConnector, DECLARED, assemble

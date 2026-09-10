@@ -33,7 +33,7 @@ what the filer said, not a measurement. It is mass-market and business
 broadband: a long-haul route or dark fiber past the fence is not in it.
 """
 from __future__ import annotations
-import argparse, collections, json, os, sys, time, urllib.parse, urllib.request
+import argparse, collections, json, os, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BROADBAND = os.path.join(ROOT, "data", "broadband")
 ROWS = os.path.join(BROADBAND, "form477_tx_fiber_2021-06.json")

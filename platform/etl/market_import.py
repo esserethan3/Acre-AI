@@ -19,7 +19,7 @@ parcel's asking or last sale is overwritten, its comps are de-duplicated on
 (price_per_acre, date, acres).
 """
 from __future__ import annotations
-import argparse, csv, json, os, sys
+import argparse, csv, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KINDS = ("asking", "sales", "comps")
 

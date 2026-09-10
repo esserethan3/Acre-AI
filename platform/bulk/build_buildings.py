@@ -17,7 +17,7 @@ in the data-rights matrix. The footprints themselves are ML detections on
 imagery of various dates: a building is where the model saw one.
 """
 from __future__ import annotations
-import argparse, json, os, sys, time
+import argparse, json, os, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "buildings")
 PARTS = os.path.join(OUT, "parts")

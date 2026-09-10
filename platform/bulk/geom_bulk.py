@@ -35,7 +35,7 @@ one-point-per-request pattern.
 """
 
 from __future__ import annotations
-import argparse, json, math, os, ssl, sys, time, urllib.parse, urllib.request
+import argparse, json, os, ssl, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

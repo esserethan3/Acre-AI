@@ -24,7 +24,7 @@ made here; the screen's own area definition is the sensitivity to disclose.
 Pure numpy: no scipy or pysal on the box.
 """
 from __future__ import annotations
-import argparse, json, math, os, sys
+import argparse, json, math, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 K, K_ALT, PERMS, Q = 8, 12, 999, 0.05
 

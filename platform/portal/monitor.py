@@ -24,7 +24,6 @@ import app as A                                                   # noqa: E402
 import db                                                         # noqa: E402
 import hooks                                                      # noqa: E402
 import digest                                                     # noqa: E402
-import readiness as rd                                            # noqa: E402
 
 MOVE = 5.0            # readiness points that count as a change
 LIVE = ("identified", "viewed", "contacted", "interested", "loi", "diligence")

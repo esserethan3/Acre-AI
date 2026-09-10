@@ -17,7 +17,7 @@ a fact with its provenance — "utility confirmed: 150 MW at Navo by 2028-Q2
 public layer holds.
 """
 from __future__ import annotations
-import json, time
+import time
 
 KINDS = {
     "power": {"label": "Utility capacity request", "result_fields": [("mw", "MW available", "number"), ("station", "Substation", "text"), ("in_service", "In service by", "text"), ("cost", "Customer cost (if quoted)", "text"), ("note", "Note", "text")]},

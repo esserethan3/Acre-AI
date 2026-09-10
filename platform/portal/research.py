@@ -22,7 +22,7 @@ authorities are the ones the designations pass stamped, and the plan is
 the workspace's — the memo carries the questions and their status.
 """
 from __future__ import annotations
-import hashlib, re, time
+import hashlib, re
 
 STATES = ("unknown", "requested", "received", "verified")
 TRANSITIONS = {"unknown": ("requested", "received"), "requested": ("received", "unknown"), "received": ("verified", "requested"), "verified": ("received",)}

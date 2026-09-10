@@ -24,7 +24,7 @@ variogram the sampling supports, and drillers' reports cluster where the
 subdivisions are. This is the honest baseline, reported as one.
 """
 from __future__ import annotations
-import argparse, json, math, os, sys
+import argparse, json, math, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 K, POWERS, SUPPORT_M = 16, (1.0, 2.0, 3.0), 3000.0
 

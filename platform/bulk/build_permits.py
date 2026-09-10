@@ -10,7 +10,7 @@ Only counties with a permit-issuing place appear in the file (223 of 254 in
 the growth pass leaves the field off there. Census is public domain.
 """
 from __future__ import annotations
-import json, os, ssl, sys, time, urllib.request
+import json, os, ssl, time, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEST = os.path.join(ROOT, "data", "facilities", "permits.json")
 YEARS = (2022, 2023, 2024)

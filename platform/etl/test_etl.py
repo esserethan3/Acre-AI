@@ -324,7 +324,7 @@ check((_unknown["band"][1] - _unknown["band"][0])
 # against the pro forma's own 0.30. The substitute was both better and surer
 # than the model it replaced.
 print("financial fallback")
-from landscore import (score_financial, yield_bound, _pro_forma,       # noqa: E402
+from landscore import (score_financial, yield_bound,                  # noqa: E402
                        FINANCIAL_NO_BASIS_BASE)
 
 _fin_row = row_from_rec("Comal", "N-1", dict(REC, **{"parcel.land_value": 900_000,
@@ -4761,7 +4761,7 @@ check(_p1["score"] > _p0["score"] and any("planned transmission: Oasis" in f and
 check(any(c_.startswith("whether Oasis 345kV") for c_ in _p1["confirm"]), "the confirmation names the project the TSP must answer for")
 _p2 = _rd.readiness(dict(_rd.DEMO, **{"parcel.grid_upgrade_asof": "2026-07-13", "parcel.grid_upgrades_10mi": 0}), "data_center")["detail"]["power"]
 check(any("no planned or future ERCOT transmission project" in f for f in _p2["facts"]), "a parcel the layer measured with nothing near says so")
-import importlib as _il, sys as _sys2
+import importlib as _il
 _bgu = _il.import_module("build_grid_upgrades")
 check(_bgu.norm("W A Parish Switching Station") == "WAPARISH" and _bgu.norm("Rio Medina_x000D_") == "RIOMEDINA" and _bgu.norm("5380") == "5380", "terminal names normalise to the substation key")
 

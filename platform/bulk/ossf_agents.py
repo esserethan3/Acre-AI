@@ -50,7 +50,7 @@ a county already in the cache is never re-fetched.
 """
 
 from __future__ import annotations
-import argparse, json, os, re, sys, time, urllib.parse, urllib.request, html
+import argparse, os, re, sys, time, urllib.parse, urllib.request, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

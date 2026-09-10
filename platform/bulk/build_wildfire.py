@@ -38,7 +38,7 @@ USFS Rocky Mountain Research Station, public domain
 (www.fs.usda.gov/rds/archive/catalog/RDS-2015-0047-4).
 """
 from __future__ import annotations
-import argparse, os, shutil, ssl, sys, urllib.request, zipfile
+import argparse, os, shutil, ssl, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEST = os.path.join(ROOT, "data", "wildfire")

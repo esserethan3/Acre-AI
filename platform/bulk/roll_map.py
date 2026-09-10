@@ -16,7 +16,7 @@ is plats being filed; its turnover share is deeds moving; both are the roll's
 fact between two StratMap vintages, not sales.
 """
 from __future__ import annotations
-import argparse, collections, glob, json, os, sys, time
+import argparse, collections, json, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402

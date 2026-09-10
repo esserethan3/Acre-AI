@@ -38,7 +38,7 @@ reporting — often its address. A Phase I is still the answer.
 EPA ECHO, public domain (echo.epa.gov/tools/data-downloads).
 """
 from __future__ import annotations
-import argparse, csv, io, json, os, ssl, sys, urllib.request, zipfile
+import argparse, csv, io, os, ssl, sys, urllib.request, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_facilities import _write, FACILITIES                     # noqa: E402

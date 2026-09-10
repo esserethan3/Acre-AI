@@ -56,11 +56,29 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  "parcel.nfip_claims", "parcel.nfip_paid", "parcel.disasters_since_2015", "parcel.wind_turbines_5km", "parcel.fiber_providers",
                  "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.city_pop", "parcel.town_pop", "ownership.tenure_years",
                  "parcel.tax_savings_est", "parcel.rollback_est",
+                 # The well pass's two counts. Neither ends in a suffix the rule
+                 # above recognises, so without naming them here they would index
+                 # as STRINGS — which renders perfectly and silently breaks every
+                 # numeric screen over them, because "10" < "9" as text.
+                 "parcel.wells_reported", "parcel.wells_plugged",
+                 # A district's creation year is a number worth screening on —
+                 # "MUDs created since 2015" is a real question about where the
+                 # rooftops are going — and sorts wrongly as text.
+                 "parcel.district_created",
                  "location.lon", "location.lat"}
 BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parcel.roll_new", "parcel.roll_owner_changed",
               "parcel.flood_zones_checked", "parcel.existing_well", "parcel.airport_customs", "parcel.orphan_well_near",
               "parcel.wells_on_site", "parcel.fiber_business", "parcel.lcra_wqz", "parcel.built_cover", "parcel.recent_buyer",
-              "parcel.homestead", "parcel.tax_exempt"}
+              "parcel.homestead", "parcel.tax_exempt",
+              # NOT the same field as parcel.wells_on_site above, which the
+              # groundwater pass stamps from the district's records. This one is
+              # the well pass's own: a driller's report whose coordinate falls
+              # inside the parcel-sized circle.
+              "parcel.well_on_tract",
+              # The districts pass's levy flag. Same defect as the well fields
+              # and found the same way — by typing every field a new pass stamps
+              # BEFORE the statewide run rather than after the index is built.
+              "parcel.district_taxing"}
 KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years",
             "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
 

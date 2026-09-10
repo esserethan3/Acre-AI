@@ -5442,6 +5442,50 @@ check(_nd.ok and _nd.status == "UNVERIFIED" and _nd.material[0].name == "date",
       "an adopted but undated instrument is encodable and UNVERIFIED — a "
       "MATERIAL gap in as_of, not grounds to throw the text away")
 
+# ---- every field a pass stamps is typed on purpose ---------------------------
+# THE INDEX DECIDES A COLUMN'S TYPE FROM ITS NAME, and a field the rule does not
+# recognise becomes a STRING. That renders perfectly and silently breaks every
+# numeric screen over it, because "10" < "9" as text and a boolean becomes the
+# non-empty string "False". Three of the well pass's ten fields and one of the
+# districts pass's ten landed that way and were caught only by typing them by
+# hand before the statewide index was rebuilt — after the rebuild the damage is
+# a 12-million-row column of the wrong kind and a screen that quietly lies.
+#
+# So a new pass's fields are declared here with the type they are meant to have.
+# Adding a pass means adding a line, which is the point: the failure this
+# prevents is invisible at every other stage.
+import build_index as _bi                                            # noqa: E402
+import districts_bulk as _dbulk                                      # noqa: E402
+import wellstatus_bulk as _wbulk                                     # noqa: E402
+_EXPECT = {
+    # the wells pass
+    "parcel.well_on_tract": "bool", "parcel.well_status": "string",
+    "parcel.wells_reported": "double", "parcel.wells_plugged": "double",
+    "parcel.well_depth_ft": "double", "parcel.well_completed": "string",
+    "parcel.well_use": "string", "parcel.well_nearest_m": "double",
+    "parcel.well_nearest_status": "string", "parcel.wells_1mi": "double",
+    # the districts pass
+    "parcel.district": "string", "parcel.district_kind": "string",
+    "parcel.district_id": "string", "parcel.district_created": "double",
+    "parcel.district_acres": "double", "parcel.district_taxing": "bool",
+    "parcel.districts_n": "double", "parcel.district_near": "string",
+    "parcel.district_near_kind": "string", "parcel.district_near_m": "double",
+}
+_declared = set(_dbulk.FIELDS) | set(_wbulk.FIELDS)
+check(_declared == set(_EXPECT),
+      f"every field the wells and districts passes stamp has a declared type "
+      f"(undeclared: {sorted(_declared - set(_EXPECT))}; "
+      f"stale: {sorted(set(_EXPECT) - _declared)})")
+_wrong = {f: (_bi.kind(f), want) for f, want in _EXPECT.items() if _bi.kind(f) != want}
+check(not _wrong,
+      f"...and the index types each one as intended (got, wanted: {_wrong})")
+# The specific bug, named so it cannot come back quietly: a count that indexes
+# as text sorts 10 before 9, and a flag that indexes as text is always truthy.
+check(_bi.kind("parcel.wells_reported") == "double"
+      and _bi.kind("parcel.district_taxing") == "bool",
+      "a count is a number and a levy flag is a boolean — the two shapes that "
+      "the name-suffix rule cannot guess and that fail silently when wrong")
+
 # ---- what each county government owes (Bond Review Board) --------------------
 # ONLY TAX-SUPPORTED DEBT IS THE LANDOWNER'S. Revenue-supported debt is repaid
 # from a project's own receipts or by a private borrower, and the board rolls a

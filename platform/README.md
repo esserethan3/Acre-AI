@@ -55,7 +55,7 @@ platform/
 │   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)
 │   ├── geology_bulk.py       # Geologic Atlas formation, lithology, faults (build_geology.py)
 │   ├── polytree.py           # one bulk STRtree lookup the polygon passes share (ring walk as fallback)
-│   ├── spotcheck.py          # random finished parcels end to end, plus five real-data audits: --markers, --redaction, --prose, --index, --exports
+│   ├── spotcheck.py          # random finished parcels end to end, plus six real-data audits: --markers, --redaction, --prose, --index, --ranges, --exports
 │   ├── designations_bulk.py  # Opportunity Zone, EPA nonattainment, electric utility, PAD-US protected land, GCD / aquifer / Edwards / PGMA, USFWS critical habitat (build_incentives/air_quality/electric/protected/habitat + build_overlays)
 │   ├── rrc_infra_bulk.py     # RRC pipelines (nearest line, nearest gas line) + disposal wells
 │   ├── traffic_bulk.py       # nearest TxDOT annual count station (build_traffic.py)

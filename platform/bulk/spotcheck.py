@@ -8,6 +8,7 @@ spotcheck — read a handful of random parcels the way a buyer would.
     python3 platform/bulk/spotcheck.py --redaction    # no real owner or legal description reaches a memo
     python3 platform/bulk/spotcheck.py --prose        # every sentence the product shows, scanned for defects
     python3 platform/bulk/spotcheck.py --index        # every screening column, typed against its own values
+    python3 platform/bulk/spotcheck.py --ranges       # every numeric column against what its own name promises
     python3 platform/bulk/spotcheck.py --exports      # the built map products against the roll they came from
 Picks counties whose intake ledger is complete, one random parcel with a
 centroid from each, and prints explain_parcel's report — every gate, every
@@ -58,6 +59,30 @@ which read as coverage while the real column stayed text on 1.4M parcels; and
 it listed a COUNT among the booleans, which would have collapsed "seven wells
 on the tract" to true. This mode reads the parquet, and for every string
 column reports the share of its values that parse as a number.
+
+--ranges asks a different question of the same index: not whether a column is
+TYPED as a number but whether the number is inside the range its own name
+promises. It reads PARQUET FOOTER STATISTICS ONLY — 253 counties in two seconds,
+no data scan, no memory — so it can run beside a statewide pass. It found
+HIFLD's -999999 "voltage unknown" sentinel stamped as a real kV on 23,033
+parcels; an ERCOT wind repower, whose capacity column is the NET CHANGE in
+nameplate, summed into a county's queued megawatts until the signed-agreement
+subtotal read -27 MW; and a traffic growth of 164,000% computed off a base of
+nine vehicles a day.
+
+Its bounds are deliberately loose, because it exists to catch a SENTINEL or a
+unit error and not to police plausibility. Four of its first nine hits were the
+RULE being wrong rather than the data, and each correction is written into the
+rules: a change percentage goes negative and can pass 100; slope in percent
+passes 100 above 45 degrees; elevation is signed on the coast; and acreage has
+no useful ceiling, because Bastrop's largest "district" is the Brazos River
+Authority at 27.3 million acres. The one bound that is a real invariant is
+location.lat/lon against the Texas envelope — a centroid outside it is a
+swapped axis or a wrong CRS, and neither announces itself.
+
+It names every numeric column it had NO RULE FOR. A range audit that silently
+skips a third of the schema and prints "all clear" is the failure this file
+keeps finding in other checks.
 
 --exports reads the BUILT map products — app/leads_*.geojson — against the
 county roll they were made from. --redaction covers the memo, which is rendered
@@ -490,6 +515,150 @@ INDEX_MIN_VALUES = 200
 INDEX_SHARE = 0.95
 
 
+# What a field's own name promises about the values under it. Bounds are
+# generous on purpose: this mode exists to catch a SENTINEL or a unit error,
+# not to police plausibility, and a sweep that cries wolf is a sweep nobody
+# runs twice. Four of the first nine hits were the RULE being wrong, and each
+# correction is written in rather than left for the next reader:
+#   * a change percentage goes NEGATIVE and passes 100 — traffic falls, county
+#     population shrinks, and a corridor can double
+#   * slope in PERCENT passes 100 above 45 degrees; Bexar and Comal reach 212
+#   * ELEVATION is signed: coastal Aransas and Brazoria dip below sea level
+#   * acreage has no useful ceiling — Bastrop's biggest "district" is the
+#     Brazos River Authority at 27.3 million acres, which is the Brazos basin
+NUMERIC_PARQUET_TYPES = {"INT32", "INT64", "INT96", "FLOAT", "DOUBLE"}
+
+
+def _range_rules():
+    import re as _re
+    rules = [
+        (_re.compile(r"_fraction$"),                 0.0,    1.0,      "a share of one"),
+        # SIGNED and generous, because a change percentage falls below zero and
+        # a corridor's traffic can more than double. Skipping them outright
+        # would have let a sentinel through in exactly the columns that carry
+        # the widest real values.
+        (_re.compile(r"_pct$"),                      -100.0, 1.0e5,    "a percentage"),
+        (_re.compile(r"_(m|km|ft)$"),                0.0,    2.0e6,    "a distance"),
+        (_re.compile(r"_\d+(?:mi|km|m|ft)$"),        0.0,    1.0e9,    "a count within a radius"),
+        (_re.compile(r"_kv$"),                       0.0,    1000.0,   "kilovolts"),
+        (_re.compile(r"_mw$"),                       0.0,    5.0e4,    "megawatts"),
+        (_re.compile(r"_min$"),                      0.0,    1.0e4,    "minutes"),
+        (_re.compile(r"_(years|yr)$"),               0.0,    300.0,    "years"),
+        (_re.compile(r"_deg$"),                      -180.0, 360.0,    "degrees"),
+        (_re.compile(r"_mag$"),                      -2.0,   10.0,     "an earthquake magnitude"),
+        (_re.compile(r"_score$"),                    0.0,    100.0,    "a score"),
+        (_re.compile(r"_(count|n)$"),                0.0,    1.0e9,    "a count"),
+        (_re.compile(r"_per_1k$"),                   0.0,    1.0e5,    "a rate per thousand"),
+        (_re.compile(r"_(sqft|m2|af|vpd|units)$"),   0.0,    1.0e12,   "a non-negative quantity"),
+        # acreage has no useful ceiling in Texas: the Brazos River Authority is
+        # a special district covering its whole basin, 27.3 million acres
+        (_re.compile(r"_(acres|ac)$"),               0.0,    2.0e8,    "acreage"),
+        (_re.compile(r"_(value|usd)$"),              0.0,    1.0e13,   "money"),
+        (_re.compile(r"_(year|since|retire|created)$"), 1700.0, 2200.0, "a calendar year"),
+        (_re.compile(r"_mbps$"),                     0.0,    1.0e7,    "megabits a second"),
+        (_re.compile(r"_(actions|penalties|providers|qtrs_nc|xings|lots)$"),
+                                                     0.0,    1.0e6,    "a count"),
+        (_re.compile(r"_tons_us$"),                  0.0,    1.0e4,    "short tons"),
+        # THE ONE BOUND THAT IS A REAL GEOGRAPHIC INVARIANT. Every parcel in
+        # this index is in Texas; a centroid outside the state's envelope is a
+        # swapped axis, a wrong CRS or a corrupt row, and none of those announce
+        # themselves. Texas spans roughly 25.8-36.6 N and 106.7-93.5 W.
+        (_re.compile(r"^location\.lat$"),            25.0,   37.0,     "a Texas latitude"),
+        (_re.compile(r"^location\.lon$"),            -107.0, -93.0,    "a Texas longitude"),
+        (_re.compile(r"^parcel\.(aadt|county_pop_2024|area_income|tract_jobs)$"),
+                                                     0.0,    1.0e9,    "a non-negative quantity"),
+        (_re.compile(r"^parcel\.wells_"),            0.0,    1.0e5,    "a well count"),
+        (_re.compile(r"_per_acre$"),                 0.0,    1.0e9,    "money an acre"),
+        (_re.compile(r"_per_sqmi$"),                 0.0,    1.0e7,    "a density a square mile"),
+        (_re.compile(r"_cm$"),                       0.0,    1.0e4,    "centimetres"),
+        (_re.compile(r"_est$"),                      0.0,    1.0e13,   "an estimate in money"),
+        (_re.compile(r"_acres_prev$"),               0.0,    2.0e8,    "acreage on the previous roll"),
+        (_re.compile(r"^parcel\.zoning_read$"),      0.0,    1.0e4,    "a count of cities read"),
+        (_re.compile(r"_trains_day$"),               0.0,    1.0e4,    "trains a day"),
+    ]
+    # elev_m is a distance by suffix and signed in fact; it is excluded rather
+    # than given a floor nobody can defend for the whole state
+    return rules, {"parcel.elev_m"}
+
+
+def ranges(county: str | None) -> int:
+    """Check every numeric index column against what its own name promises.
+
+    Reads PARQUET FOOTER STATISTICS ONLY — no data scan, so it costs no memory
+    and can run beside a statewide pass. It found HIFLD's -999999 voltage
+    sentinel stamped as a real kV on 23,033 parcels, and an ERCOT wind-repower
+    row whose capacity is a NET CHANGE summed into "MW queued" until a county
+    reported -27 MW under a signed agreement.
+
+    It reports the columns it had NO RULE FOR by name. A range audit that
+    silently skips two thirds of the schema and prints "all clear" is the
+    failure this file keeps finding in other checks.
+    """
+    try:
+        import duckdb
+    except ImportError:
+        print("duckdb is not installed; the range audit needs it")
+        return 0
+    import glob
+    import build_index as bi
+    rules, skip = _range_rules()
+    con = duckdb.connect(config={"memory_limit": "600MB", "threads": 2})
+    files = sorted(glob.glob(os.path.join(bi.INDEX, f"{county}.parquet" if county else "*.parquet")))
+    if not files:
+        print(f"NO INDEX FILE WAS READ from {bi.INDEX} — this proves nothing")
+        return 1
+    def rule(f):
+        for rx, lo, hi, what in rules:
+            if rx.search(f):
+                return lo, hi, what
+        return None
+    bad: dict = {}
+    checked, unruled = set(), set()
+    for f in files:
+        cty = os.path.basename(f)[:-8]
+        for col, kind, mn, mx in con.execute(
+                "select path_in_schema, any_value(type), min(try_cast(stats_min_value as double)), "
+                "max(try_cast(stats_max_value as double)) from parquet_metadata(?) "
+                "group by 1", [f]).fetchall():
+            if col in skip:
+                continue
+            r = rule(col)
+            if not r:
+                # only a column the file actually stores as a number is a column
+                # this mode could have checked; naming the strings as "unchecked"
+                # would bury the ones that matter
+                if str(kind).upper() in NUMERIC_PARQUET_TYPES:
+                    unruled.add(col)
+                continue
+            checked.add(col)
+            if mn is None or mx is None:
+                continue
+            lo, hi, what = r
+            if mn < lo or mx > hi:
+                e = bad.setdefault(col, {"what": what, "bound": (lo, hi), "lo": mn, "hi": mx, "counties": []})
+                e["lo"] = min(e["lo"], mn); e["hi"] = max(e["hi"], mx)
+                e["counties"].append(cty)
+    print(f"{len(checked)} columns checked over {len(files)} county file(s), from footer statistics\n")
+    for col, e in sorted(bad.items(), key=lambda z: -len(z[1]["counties"])):
+        lo, hi = e["bound"]
+        cs = sorted(e["counties"])
+        print(f"{col}")
+        print(f"   its name promises {e['what']} in [{lo:g}, {hi:g}]; the files hold "
+              f"[{e['lo']:,.4g}, {e['hi']:,.4g}] in {len(cs)}/{len(files)} — {', '.join(cs[:5])}"
+              f"{' …' if len(cs) > 5 else ''}")
+    if not bad:
+        print("every column with a rule sits inside the range its own name promises")
+    # NAMING WHAT WAS NOT CHECKED IS THE POINT. A clean bill over a third of
+    # the schema reads exactly like a clean bill over all of it.
+    if unruled:
+        print(f"\n{len(unruled)} numeric columns have no rule here and were NOT checked:")
+        for n in sorted(unruled)[:40]:
+            print(f"   {n}")
+        if len(unruled) > 40:
+            print(f"   … and {len(unruled) - 40} more")
+    return 1 if bad else 0
+
+
 def index_types(county: str | None) -> int:
     """Read the built index and report every string column whose values are
     numbers. Returns 1 when a column is mistyped or a name in the type rule
@@ -779,9 +948,13 @@ def main() -> None:
                     help="scan every sentence the product shows for defects")
     ap.add_argument("--index", action="store_true",
                     help="type every screening column against the values it actually holds")
+    ap.add_argument("--ranges", action="store_true",
+                    help="check every numeric index column against what its own name promises")
     ap.add_argument("--exports", action="store_true",
                     help="read the built map products against the roll they came from")
     a = ap.parse_args()
+    if a.ranges:
+        raise SystemExit(ranges(a.county))
     if a.index:
         raise SystemExit(index_types(a.county))
     if a.exports:

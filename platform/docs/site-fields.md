@@ -32,7 +32,7 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | `parcel.aadt_year` | ✓ | the year of that count |
 | `parcel.aadt_road` | ✓ | the road the station is on, as signed (SH 6, US 287) |
 | `parcel.aadt_m` | ✓ | metres to the station |
-| `parcel.aadt_5yr_pct` | ✓ | change against the station's count five years earlier |
+| `parcel.aadt_5yr_pct` | ✓ | change against the station's count five years earlier, absent where that count is under MIN_BASE_AADT or the change exceeds MAX_GROWTH_PCT — see growth_pct |
 | `parcel.aadt_10yr_pct` | ✓ | ...and against its count ten years earlier |
 | `parcel.aadt_19yr_pct` | ✓ | ...and nineteen, the oldest TxDOT's service carries |
 | `parcel.aadt_trend_yr` | ✓ | how many years the longest of those spans, so a reader knows whether the trend is a decade or half a decade |

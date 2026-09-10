@@ -4618,6 +4618,23 @@ check('props["recent_buyer"] = True' in open(os.path.join(_here, "export_leads.p
 # Energy: the county's ERCOT queue and the nearest EIA-860 plant, the power
 # row's clauses, the personas' grid-coming criterion, the chain pass.
 print("energy: queue summary, plant stamp, power row, personas, chain")
+# A ratio is only a growth rate if the denominator is a traffic count. Wilbarger
+# read "+164000% over 10 yr" beside 14,769 vehicles a day, off a base of nine;
+# Jefferson "+130440% over 19 yr" off a base of ten. Both bounds are measured
+# over the 7.8M parcels carrying a ten-year figure: p99 is 480%, and above
+# 1,000% the implied base has a median of 99 with 88% under 500 — a station
+# record that changed identity. The 300-1,000% band below it sits on a median
+# base of 1,380 and is left alone.
+_tb = _mod("traffic_bulk")
+check(_tb.growth_pct(14769, 9) is None and _tb.growth_pct(13054, 10) is None,
+      "a base of nine vehicles a day is not a denominator")
+check(_tb.growth_pct(14769, 100) is None and _tb.growth_pct(14769, 1336) is None,
+      "...and neither is one that implies the road grew more than tenfold")
+check(_tb.growth_pct(8000, 1380) == 479.7, "a real corridor at the 99th percentile still reports")
+check(_tb.growth_pct(12000, 14000) == -14.3, "a decline reports; the bound is on the size of the change, not its sign")
+check(_tb.growth_pct(14769, 0) is None and _tb.growth_pct(None, 100) is None and _tb.growth_pct(100, "x") is None,
+      "a missing or unusable count says nothing")
+
 _bq = _mod("build_power_queue")
 check(_bq.fuel_group("OTH", "BA") == "battery" and _bq.fuel_group("SOL", "PV") == "solar" and _bq.fuel_group("GAS", "CC") == "gas"
       and _bq.fuel_group("WIN", "WT") == "wind" and _bq.fuel_group("OTH", "OT") == "other",

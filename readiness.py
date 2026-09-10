@@ -140,6 +140,28 @@ def _acres(v) -> str:
     return f"{a:,.0f} acres"
 
 
+# The same ladder, public, for the surfaces that are not this engine. The
+# portal was carrying its own "{v:,.0f}" formats and had the identical defect
+# in three places — a map box a user drew reading "about 0 by 0 miles", and a
+# new-Tier-1 alert reading "0 ac" for a tract whose acreage the roll never
+# recorded. One formatter, imported, rather than a fourth copy of the ladder.
+acres_phrase = _acres
+
+
+def figure(v) -> str:
+    """A quantity at a precision that does not round it away, with no unit —
+    for a sentence that supplies its own ("about {figure(w)} by {figure(h)}
+    miles"). Two decimals below one, one below ten, whole above."""
+    n = _num(v)
+    if n is None:
+        return "an unrecorded number"
+    if abs(n) < 1:
+        return f"{n:,.2f}"
+    if abs(n) < 10:
+        return f"{n:,.1f}"
+    return f"{n:,.0f}"
+
+
 def power_readiness(rec: dict, target: dict) -> dict:
     """Transmission, substation, grid activity, generation next door, the
     utility to call — read against the target load."""

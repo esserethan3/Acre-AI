@@ -1565,6 +1565,21 @@ def main() -> None:
           and _asr["matched"] == _abase["matched"] and next(s_ for s_ in c.get("/api/searches").json()["searches"] if s_["id"] == _asv2)["area"] is None
           and c.post("/api/searches", json={"text": _aq, "area": {"bbox": [1, 2]}}).status_code == 400,
           "a search saved with the area keeps it, lists it and screens inside it on every re-run; one saved without has none")
+    # A DRAWN BOX MUST NOT READ AS NOTHING. The label was whole miles, so a box
+    # a user drew around a block came back "about 0 by 0 miles" — the map
+    # telling them their own selection is nothing. Same defect as the site rows
+    # that printed "0 acres" and "0 mi", in a surface the prose sweep does not
+    # reach because it renders here rather than in sitelines.
+    _small = A.search_area({"bbox": [-97.75, 30.27, -97.7457, 30.2744]})["label"]
+    _big = A.search_area({"bbox": [-97.75, 30.27, -97.5, 30.45]})["label"]
+    import re as _re_a
+    _nums = lambda t: [float(x) for x in _re_a.findall(r"(\d+(?:\.\d+)?) by (\d+(?:\.\d+)?)", t)[0]]
+    _sw, _sh = _nums(_small)
+    _bw, _bh = _nums(_big)
+    check(_sw > 0 and _sh > 0 and _sw < 1 and _sh < 1,
+          f"a sub-mile box a user drew says its real size, not zero ({_small})")
+    check(_bw >= 10 and _bh >= 10 and "." not in _big.split("(about ")[1],
+          f"and a box miles across still reads in whole miles ({_big})")
     c.delete(f"/api/searches/{_asv}"); c.delete(f"/api/searches/{_asv2}")
     _ak = c3.post("/api/v1/search", json={"text": _aq, "area": {"bbox": [-96.0, 29.0, -95.8, 29.2]}}, headers=_hk)
     check(_ak.status_code == 200 and _ak.json()["matched"] == 0 and c3.post("/api/v1/search", json={"text": _aq, "area": {"bbox": [1, 2]}}, headers=_hk).status_code == 400,

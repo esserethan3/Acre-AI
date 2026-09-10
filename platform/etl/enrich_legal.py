@@ -391,7 +391,16 @@ def subdivision_of(legal) -> str | None:
     the popup was designed to receive.
 
     Returns None for anything the parser cannot read as a plat name, which is
-    the safe direction: an unnamed lead falls back to its APN."""
+    the safe direction: an unnamed lead falls back to its APN.
+
+    IT IS NOT IDEMPOTENT, and that matters for any repair run over an artifact
+    rather than over the roll. "Oak Hills Estates" is a plat name, not a legal
+    description, so a second pass returns None and the name is gone. Repairing
+    the 471 built exports in place did exactly that to the one county already
+    re-exported through the fixed code — 74 plat names wiped, restored by a
+    clean re-export. A repair pass must decide from the ROLL ("is this value
+    the raw _legal for this account?"), which is decidable and idempotent, not
+    from the value in front of it."""
     try:
         parsed = regex_parse(str(legal or "")) or {}
     except Exception:                       # a parser fault must not leak the input

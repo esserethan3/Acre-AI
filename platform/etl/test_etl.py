@@ -6130,6 +6130,27 @@ if os.path.exists(_any_county):
           "...and the same county IS stale when the schema it was built with "
           "is not the schema in force")
 
+# ---- one acreage ladder, for every surface that prints one ------------------
+# The portal carried its own "{v:,.0f}" formats and had the same defect in three
+# places the prose sweep does not reach, because they render in app.py rather
+# than in sitelines: a box a user drew on the map reading "about 0 by 0 miles",
+# a new-Tier-1 alert reading "0 ac" — from "{r['acres'] or 0:,.0f}", which turns
+# an unrecorded acreage into zero AND rounds a sub-acre tract to zero — and an
+# assemblage log with the same rounding. These two names are the contract they
+# now import instead of copying.
+import readiness as _rdn                                            # noqa: E402
+check(_rdn.acres_phrase is _rdn._acres,
+      "acres_phrase is the engine's own acreage ladder, exported rather than "
+      "reimplemented — a fourth copy is how the first three drifted")
+check(_rdn.acres_phrase(None) == "no acreage on the roll" and _rdn.acres_phrase(0.014) == "0.01 acres",
+      "an unrecorded acreage says so and a 0.014-acre tract is not zero")
+check((_rdn.figure(0.26), _rdn.figure(0.3), _rdn.figure(9.4), _rdn.figure(15.4), _rdn.figure(1234))
+      == ("0.26", "0.30", "9.4", "15", "1,234"),
+      f"figure() keeps a sub-unit quantity visible, one decimal under ten, and "
+      f"whole above ({[_rdn.figure(v) for v in (0.26, 0.3, 9.4, 15.4, 1234)]})")
+check(_rdn.figure(None) == "an unrecorded number" and _rdn.figure("x") == "an unrecorded number",
+      "...and says so rather than printing a zero it was never given")
+
 # ---- the roll's own text must not reach a map product -----------------------
 # Three exporters wrote rec["_legal"] into a property the map popup renders as
 # the lead's title: the appraisal district's whole legal description, byte for
@@ -6145,6 +6166,12 @@ check(_elg.subdivision_of("ABS: 589 SUR: I&GN RY CO 44 AC") is None,
 for _bad in ("", None, "x" * 400, 12345):
     check(_elg.subdivision_of(_bad) is None,
           f"...and None for {str(_bad)[:12]!r}, so nothing unparseable is passed through")
+# Stated because assuming otherwise cost 74 plat names. A plat name is not a
+# legal description, so parsing one a second time returns None: an in-place
+# repair over an artifact must decide from the ROLL, not from the value.
+check(_elg.subdivision_of(_elg.subdivision_of("LOT: 4 BLK: 2 ADDN: OAK HILLS ESTATES")) is None,
+      "subdivision_of is NOT idempotent — a repair pass keyed on its own output "
+      "erases the name it just extracted")
 
 # The rule, stated over the source rather than the output: in a lead exporter,
 # the roll's owner, legal and situs fields may be READ, and the only thing that

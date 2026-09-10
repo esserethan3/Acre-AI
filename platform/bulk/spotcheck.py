@@ -484,21 +484,29 @@ def exports(county: str | None, control: str = "Bell") -> int:
     from enrich_legal import subdivision_of
     APP = os.path.join(ROOT, "platform", "app")
 
-    def vocab(c: str) -> tuple[dict, set]:
-        data, _ = cadio.read(os.path.join(ic.CAD, f"{c}.json"))
+    def vocab(c: str, keep: set | None = None) -> tuple[dict, set]:
+        """(the sensitive text of the parcels in `keep`, the county's public
+        vocabulary) — streamed. Loading a county whole to build this was fine
+        for Llano and killed the process on the giants: Harris is 350 MB of
+        JSON and several gigabytes of Python. The public words are a set, and
+        the only records worth holding are the ones an export actually names —
+        about a thousand per county, not half a million."""
         v = {c.upper()}
-        for rec in data.values():
+        held: dict = {}
+        for apn, rec in cadio.iter_records(os.path.join(ic.CAD, f"{c}.json")):
             if not isinstance(rec, dict):
                 continue
             for k, val in rec.items():
                 if k in SENSITIVE or not isinstance(val, (str, int, float)):
                     continue
                 v.update(w.upper() for w in _WORD.findall(str(val)))
-        return data, v
+            if keep is not None and apn in keep:
+                held[apn] = {k: rec.get(k) for k in SENSITIVE}
+        return held, v
 
     counties = [county] if county else finished_counties() or ic.counties_on_disk()
     try:
-        _, control_words = vocab(control)
+        _, control_words = vocab(control)          # words only; no record is held
     except Exception as e:
         print(f"control county {control} unreadable ({type(e).__name__} {e}) — "
               f"without it every shared word reads as a leak")
@@ -509,19 +517,27 @@ def exports(county: str | None, control: str = "Bell") -> int:
         paths = [p for p in paths if os.path.exists(p)]
         if not paths:
             continue
+        # The APNs the exports actually name, so the roll read holds only those.
+        wanted: set = set()
+        docs: dict = {}
+        for path in paths:
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    docs[path] = json.load(fh)
+            except (OSError, ValueError) as e:
+                print(f"{os.path.basename(path)}: unreadable ({type(e).__name__} {e})")
+                continue
+            for ft in docs[path].get("features") or []:
+                a = (ft.get("properties") or {}).get("apn")
+                if a:
+                    wanted.add(a)
         try:
-            data, innocent = vocab(c)
+            data, innocent = vocab(c, wanted)
         except Exception as e:
             print(f"{c}: roll unreadable ({type(e).__name__} {e})")
             continue
         allowed_county = innocent | control_words
-        for path in paths:
-            try:
-                with open(path, encoding="utf-8") as fh:
-                    doc = json.load(fh)
-            except (OSError, ValueError) as e:
-                print(f"{os.path.basename(path)}: unreadable ({type(e).__name__} {e})")
-                continue
+        for path, doc in docs.items():
             files += 1
             rows = []
             for ft in doc.get("features") or []:

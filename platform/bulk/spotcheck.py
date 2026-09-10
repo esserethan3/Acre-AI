@@ -6,6 +6,7 @@ spotcheck — read a handful of random parcels the way a buyer would.
     python3 platform/bulk/spotcheck.py --county Wise --n 3
     python3 platform/bulk/spotcheck.py --markers      # every absence marker vs the layer it speaks for
     python3 platform/bulk/spotcheck.py --redaction    # no real owner or legal description reaches a memo
+    python3 platform/bulk/spotcheck.py --prose        # every sentence the product shows, scanned for defects
 Picks counties whose intake ledger is complete, one random parcel with a
 centroid from each, and prints explain_parcel's report — every gate, every
 site line, the screen verdict — so a run's output can be eyeballed end to
@@ -30,6 +31,23 @@ and situs address of the parcel it was written for. The suite already tests
 this, but with a fixture owner called JANE Q PUBLIC — and a fixture cannot
 tell you whether a real district's legal description survives a real
 rendering. Reading it out of cad_local can.
+
+--prose renders every sentence the product shows a buyer — the 34 site rows,
+the memo, the readiness components, the persona line, the price card — over
+real parcels and scans them for the defects a fixture cannot produce. This
+found, in one night: a parcel the roll records as 0.014 acres reading "0 acres
+on the roll"; a gas pipeline 0.2 m from the centroid reading "0 m"; a hospital
+fifty metres away reading "0 mi"; "`ossf_program` = None" in ninety of 180
+memos; "1 lots under 2 ac"; and NBI's own "BNSF RR  SW 1ST  NW 1ST" reading as
+ACRE's formatting.
+
+THE DETECTOR IS THE PART THAT NEEDS THE CARE. Three of its first nine classes
+were its own false positives, and each is now written into the pattern rather
+than left for the next reader to rediscover: a run of spaces matches markdown
+list indentation unless the line is stripped first; "\b0 acres" matches inside
+"5.0 acres" and "\b0 mi" inside "50 mi", so a digit or a decimal point before
+the zero disqualifies it; and "\b1 acres" matches inside "18.1 acres" for the
+same reason. A sweep that cries wolf is a sweep nobody runs twice.
 """
 from __future__ import annotations
 import argparse, os, random, re, sys
@@ -191,6 +209,110 @@ def redaction(county: str | None, per_county: int, seed: int) -> int:
     return 0
 
 
+# Each pattern is anchored against the false positive that first fooled it.
+# (?<![\d.,]) keeps "0 acres" out of "5.0 acres" and "0 mi" out of "50 mi";
+# (?<![\d.]) keeps "1 acres" out of "18.1 acres"; the space check runs on a
+# stripped line, because markdown list indentation is not a defect.
+PROSE_CHECKS = (
+    (re.compile(r"(?<![\d.,])0 (acres?|mi|km|m|ft|MW|kV|af|acre-ft)\b"),
+     "a quantity rounded to zero"),
+    (re.compile(r"\bNone\b"), "a Python literal"),
+    (re.compile(r"\bnan\b|\bNaN\b|\binf\b"), "nan or inf"),
+    (re.compile(r"(?<![\d.])1 (acres|miles|feet|years|days|lots|parcels|penalties|actions|quarters)\b"),
+     "one of something, pluralised"),
+    (re.compile(r"  +"), "a run of spaces from the source"),
+    (re.compile(r"·\s*·|·\s*$|—\s*—"), "an empty separator"),
+    (re.compile(r"\bundefined\b|\bnull\b", re.I), "a JavaScript placeholder"),
+    (re.compile(r"\{|\}"), "an unformatted brace"),
+)
+
+
+def _surfaces(county: str, apn: str, rec: dict, gates: list) -> list:
+    """(where, sentence) for everything this parcel would show a buyer."""
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    import sitelines, site_memo, personas
+    sys.path.insert(0, ROOT)
+    import readiness as rdy
+    out = []
+    for name, fn in sitelines.LINES.items():
+        try:
+            v = fn(rec)
+        except Exception as e:
+            out.append((f"row:{name}", f"RAISED {type(e).__name__} {e}"))
+            continue
+        if v:
+            out.append((f"row:{name}", v))
+    try:
+        for line in site_memo.memo(county, apn, rec, None, None, gates).splitlines():
+            if line.strip():
+                out.append(("memo", line.lstrip()))
+    except Exception as e:
+        out.append(("memo", f"RAISED {type(e).__name__} {e}"))
+    for use in ("data_center", "industrial"):
+        try:
+            r = rdy.readiness(rec, use)
+        except Exception as e:
+            out.append((f"readiness:{use}", f"RAISED {type(e).__name__} {e}"))
+            continue
+        for k, c in r["components"].items():
+            if k.startswith("_") or not isinstance(c, dict):
+                continue
+            for key in ("facts", "estimates", "penalties", "confirm"):
+                for line in c.get(key) or []:
+                    out.append((f"readiness:{use}.{k}", str(line)))
+    try:
+        pl = personas.fit_line(personas.fits(rec))
+        if pl:
+            out.append(("personas", pl))
+    except Exception as e:
+        out.append(("personas", f"RAISED {type(e).__name__} {e}"))
+    return out
+
+
+def prose(county: str | None, per_county: int, seed: int) -> int:
+    counties = [county] if county else finished_counties() or ic.counties_on_disk()
+    rnd = random.Random(seed)
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    import site_memo as sm
+    hits, examples, n, read = {}, {}, 0, 0
+    for c in counties:
+        try:
+            data, _ = cadio.read(os.path.join(ic.CAD, f"{c}.json"))
+        except Exception as e:
+            print(f"{c}: unreadable ({type(e).__name__} {e})")
+            continue
+        cand = [(k, v) for k, v in data.items()
+                if isinstance(v, dict) and v.get("location.lon") is not None]
+        if not cand:
+            continue
+        read += 1
+        gates = sm.gates_for(c)
+        for apn, rec in rnd.sample(cand, min(per_county, len(cand))):
+            n += 1
+            for where, text in _surfaces(c, apn, rec, gates):
+                if text.startswith("RAISED"):
+                    hits["a renderer that raised"] = hits.get("a renderer that raised", 0) + 1
+                    examples.setdefault("a renderer that raised", (where, text))
+                    continue
+                for rx, why in PROSE_CHECKS:
+                    if rx.search(text):
+                        hits[why] = hits.get(why, 0) + 1
+                        examples.setdefault(why, (where, text[:130]))
+    print(f"{n} parcels across {read} counties, every sentence each would show")
+    if not n:
+        print("NO PARCEL WAS READ — this proves nothing")
+        return 1
+    if not hits:
+        print("no defect found in any of them")
+        return 0
+    print()
+    for why, c in sorted(hits.items(), key=lambda kv: -kv[1]):
+        where, ex = examples[why]
+        print(f"  {c:6d}  {why}")
+        print(f"          {where}: {ex!r}")
+    return 1
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5)
@@ -200,11 +322,15 @@ def main() -> None:
                     help="audit absence markers against the layers they speak for")
     ap.add_argument("--redaction", action="store_true",
                     help="check memos against the real owner, legal and situs values")
+    ap.add_argument("--prose", action="store_true",
+                    help="scan every sentence the product shows for defects")
     a = ap.parse_args()
     if a.markers:
         raise SystemExit(markers(a.county))
     if a.redaction:
         raise SystemExit(redaction(a.county, a.n, a.seed))
+    if a.prose:
+        raise SystemExit(prose(a.county, a.n, a.seed))
     rnd = random.Random(a.seed)
     if a.county:
         counties = [a.county] * a.n

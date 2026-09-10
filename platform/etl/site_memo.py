@@ -38,6 +38,19 @@ def _money(v) -> str:
     return f"${v:,.0f}" if isinstance(v, (int, float)) else "—"
 
 
+def _clip(v, n: int = 80) -> str:
+    """A citation, clipped, and honest about having been clipped.
+
+    str(x)[:80] cut "…no county carve-out found in the 2025 Llano County
+    Subdivision Regulations" to "…found in the 2025", which reads as a whole
+    citation ending on a year — and because the cut landed on a trailing space
+    it also left two spaces before the date that follows. A reader cannot tell
+    a clipped citation from a complete one unless it says so.
+    """
+    t = str(v or "").strip()
+    return t if len(t) <= n else t[:n].rstrip() + "…"
+
+
 def _gate_value(g: dict) -> str:
     """A gate node's value, or an em-dash where it has none.
 
@@ -141,7 +154,19 @@ def memo(county: str, apn: str, rec: dict, market: dict | None, band: dict | Non
         L.append("Load-bearing ones:")
         for g in gates:
             if str(g.get("severity") or "").upper() in ("MATERIAL", "BLOCKING"):
-                L.append(f"- `{g['path']}` = {_gate_value(g)} — {g.get('status') or '—'}, {g.get('source_type') or ''} {str(g.get('source') or '')[:80]} (as of {g.get('as_of') or '—'})")
+                # Two joins that only misbehave when a part is missing, and a
+                # node that records a finding rather than a figure is exactly
+                # the node that has missing parts. An absent value used to
+                # print "= — —" (the em-dash standing in for the value, then
+                # the em-dash separating it from the status), and an absent
+                # source_type left two spaces where it would have been.
+                _val = _gate_value(g)
+                _src = " ".join(x for x in (g.get("source_type"), _clip(g.get("source"))) if x)
+                L.append(f"- `{g['path']}`"
+                         + (f" = {_val}" if _val != "—" else " (no value — a finding, not a figure)")
+                         + f" — {g.get('status') or 'status unrecorded'}"
+                         + (f", {_src}" if _src else "")
+                         + f" (as of {g.get('as_of') or 'no date on the instrument'})")
     else:
         L.append(f"No encoded rules for {county} County in county_rules.yaml — the lot-yield engine will not score here until they are.")
     L += ["", "## What this memo does not know", ""]

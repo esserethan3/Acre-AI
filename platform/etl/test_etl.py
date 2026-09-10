@@ -6378,6 +6378,20 @@ check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
       "they replaced")
 
 
+print("\nthe citation the memo clips")
+import site_memo as _sm2                                         # noqa: E402
+check(_sm2._clip("short one") == "short one",
+      "a citation that fits is left exactly as it is")
+_long = "SB 2440 / LGC 232.0032 applies statewide; no county carve-out found in the 2025 Llano County Subdivision Regulations"
+check(_sm2._clip(_long).endswith("…") and len(_sm2._clip(_long)) <= 81,
+      "a citation that does not fit says so — it read as a whole sentence "
+      "ending on a year: " + _sm2._clip(_long)[-30:])
+check("  " not in _sm2._clip(_long),
+      "...and the clip does not land on a trailing space, which put two spaces "
+      "before the date that follows")
+check(_sm2._clip(None) == "" and _sm2._clip("") == "",
+      "no citation clips to nothing, not to 'None'")
+
 print("\nwhat 180 real memos were saying")
 # The sitelines sweep, run against the flagship artifact instead of the rows.
 # Three defects, each in a different file, none reachable from a fixture.

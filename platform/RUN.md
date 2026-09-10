@@ -164,6 +164,24 @@ python3 platform/bulk/priority_counties.py --md platform/docs/priority-counties.
 bash platform/bulk/statewide.sh                     # the chain and then post_chain, as one resumable command
 REDO=services,growth WORKERS=4 bash platform/bulk/post_chain.sh   # re-stamp named passes everywhere, then the products
 
+**A long pass will be interrupted, so make the interruption cheap.** Three
+statewide passes died part-way in one session: a `pkill` took a process group,
+the memory cgroup killed a sweep running beside one, and the container was
+reclaimed while the session idled between turns. Files survive all three;
+processes survive none. Every pass is per-county and idempotent, so `--resume`
+asks the data which counties are done and costs only the county in flight:
+
+```bash
+python3 platform/bulk/environment_bulk.py --all --resume   # skips counties carrying every marker this pass writes
+python3 platform/bulk/wildfire_bulk.py --all --resume
+```
+
+It keys on EVERY marker the pass writes, not one. Keyed on
+`parcel.env_checked_m` alone — which every county has carried since an older
+run — the environment pass reported "253 of 253 already stamped, 0 to do" and
+did none of the enforcement work the run existed for. `--resume` continues an
+interrupted run; a deliberate re-run after a change to the pass must not use it.
+
 The five real-data reads post_chain ends with, each runnable on its own. They
 read what is on disk rather than what the code intends, which is the only way
 to catch the failures that never raise:

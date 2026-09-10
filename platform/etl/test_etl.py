@@ -4709,6 +4709,37 @@ check(_land["verdict"] == "LIKELY NO-GO" and any("assemblage" in r for r in _lan
 
 import criteria as _cr
 
+# ---- resuming an interrupted pass, without skipping the work ----------------
+# Three statewide passes died part-way in one session: a pkill took a process
+# group, a memory cgroup killed a sweep beside one, and the container was
+# reclaimed while the session idled between turns. Files survive all three and
+# processes survive none, so --resume asks the DATA which counties are done.
+#
+# The first version keyed environment_bulk on parcel.env_checked_m alone. Every
+# county has carried that since an older run, so it reported "253 of 253
+# already stamped, 0 to do" and did none of the enforcement work the run
+# existed for — the marker-outliving-its-layer bug, reproduced inside the flag
+# written to make interruptions cheap. A pass keys on EVERY marker it writes.
+import sys as _sys_ca                                               # noqa: E402
+_sys_ca.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "bulk"))
+import cadio as _cio                                                # noqa: E402
+import tempfile as _tf_ca, json as _json_ca                         # noqa: E402
+with _tf_ca.TemporaryDirectory() as _d_ca:
+    _pth = os.path.join(_d_ca, "Test.json")
+    with open(_pth, "w", encoding="utf-8") as _fh_ca:
+        _json_ca.dump({"A1": {"parcel.env_checked_m": 5000.0},
+                       "A2": {"parcel.env_checked_m": 5000.0}}, _fh_ca)
+    check(_cio.carries(_pth, "parcel.env_checked_m") is True,
+          "carries() sees a marker the county already has")
+    check(_cio.carries(_pth, "parcel.enforce_checked_m") is False,
+          "...and does not see one it does not")
+    check(_cio.carries_all(_pth, ("parcel.env_checked_m", "parcel.enforce_checked_m")) is False,
+          "carries_all needs EVERY marker — the old one alone must not mark a "
+          "county done, or a pass that grew a layer skips the layer it grew")
+    check(_cio.carries_all(_pth, ("parcel.env_checked_m",)) is True,
+          "...and is satisfied when every marker asked for is there")
+
 # ---- the rows stay readable to the audit that reads them --------------------
 # Every siteline is wrapped so its output has runs of whitespace collapsed. The
 # first wrapper was an anonymous lambda, and spotcheck --markers reads each

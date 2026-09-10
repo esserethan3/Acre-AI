@@ -4,6 +4,7 @@ statewide_pull — every Texas county's parcels from TxGIO StratMap.
 
     python3 platform/bulk/statewide_pull.py --all
     python3 platform/bulk/statewide_pull.py --all --skip-larger-than 800
+    python3 platform/bulk/statewide_pull.py --county Donley
 
 254 counties, ~9.4 GB of source ZIPs. Downloads one county, converts it, DELETES
 the ZIP, moves on — peak disk is the JSON plus one ZIP, not the whole state.
@@ -106,16 +107,39 @@ def fetch(url: str, dest: str, tries: int = 3, expect: int | None = None) -> boo
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true")
+    # A gap found by counties.py is one county, not the state. Without this the
+    # only way to fetch it was --all, which walks the whole catalogue to skip
+    # 253 files it already has — so the recorded fix for Donley ("re-run
+    # statewide_pull for Donley") was not a command anyone could type.
+    ap.add_argument("--county", help="pull one county by name, e.g. Donley")
     ap.add_argument("--skip-larger-than", type=float, default=None,
                     help="skip counties whose ZIP exceeds this many MB")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
     args = ap.parse_args()
-    if not args.all:
-        sys.exit("--all")
+    if not args.all and not args.county:
+        sys.exit("--all or --county NAME")
 
     os.makedirs(SRC, exist_ok=True)
     res = catalogue()
+    if args.county:
+        want = args.county.replace(" County", "").strip().lower()
+        res = [r for r in res if county_of(r).lower() == want]
+        if not res:
+            # Two different failures wear the same shape, and telling them apart
+            # is the whole point: a typo is the caller's to fix, while a real
+            # Texas county absent from TxGIO's collection is not fixable by
+            # re-running this tool at all. Donley is the second kind — absent
+            # from every Land Parcels vintage from 2019 to 2025-06-01.
+            import counties as _cty
+            known = {c.lower() for c in _cty.ROSTER}
+            if want in known:
+                sys.exit(f"{args.county} is a Texas county but TxGIO's Land Parcels "
+                         f"collection does not carry it, so no re-run of this tool "
+                         f"can fetch it — the parcels have to come from the county's "
+                         f"own appraisal district")
+            sys.exit(f"{args.county} is not a Texas county name — check the spelling "
+                     f"against platform/bulk/counties.py's roster")
     res.sort(key=lambda r: r.get("filesize") or 0)     # small counties first
     print(f"{len(res)} counties, "
           f"{sum(x.get('filesize') or 0 for x in res)/1e9:.1f} GB total\n")

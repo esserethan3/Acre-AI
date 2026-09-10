@@ -42524,13 +42524,30 @@ research_backlog:
       two acres. That is worth knowing before reading any of them: in this part
       of Texas the district, not the county, is often the binding instrument.
   - priority: 16
-    item: "Donley County has no parcel data at all — absent since the statewide pull, and no tool noticed"
+    item: "Donley County has no parcel data at all — and TxGIO has never published any"
     why: >
       cad_local holds 253 of 254 counties. Donley was missing from every --all
       run of every bulk tool because discovery globbed filenames, and a glob
       reports what is present and can say nothing about what is absent.
       platform/bulk/counties.py now checks the roster and prints the gap on
-      every run; re-running statewide_pull for Donley is the fix.
+      every run.
+
+      THE RE-RUN IS NOT THE FIX, which this entry used to say it was. The
+      current collection (Land Parcels, 2025-06-01) holds 254 resources, and
+      one of them is the statewide archive — so it carries 253 counties, not
+      254, and Donley is the one it omits. Every earlier vintage was checked
+      against the same question: 2024-02-01 (254 files), 2023-02-01 (223),
+      2022-07-01 (231), 2021-07-07 (195), 2019-03-01 (230). None of the six
+      contains a Donley file under any label or FIPS. statewide_pull --county
+      Donley now says so in as many words rather than reporting a spelling
+      error, because the two failures look identical from the caller's side
+      and only one of them is the caller's to fix.
+
+      What is left is the district. platform/docs/taxroll-sweep.md already
+      records that donleycad.org publishes no roll export, so this needs a
+      Public Information Act request to Donley CAD, or the county's parcels
+      digitised from another source. Until then Donley scores on the state
+      floor with 0 parcels indexed, which is what its gate rows already say.
 
   # ---- CHECKED AND REJECTED — do not re-chase -------------------------------
   # Kept here because the cost of re-finding these is the same every time, and

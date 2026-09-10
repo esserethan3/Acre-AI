@@ -54,7 +54,7 @@ WHAT IS NOT HERE, and must not be inferred from a high score:
 
 from __future__ import annotations
 
-from landscore import SubScore, clamp, attenuate, acres_phrase, figure, metres, num
+from landscore import SubScore, clamp, attenuate, acres_phrase, figure, metres, num, volts
 
 MIN_ACRES = 10.0            # below this it is a lot, not a site
 SITE_AC = 25.0              # single-user plant, mid-box
@@ -244,7 +244,7 @@ def score_power(rec: dict) -> SubScore:
     """
     any_m = _num(rec.get("parcel.grid_line_m"))
     hv_m = _num(rec.get("parcel.grid_hv_m"))
-    hv_kv = _num(rec.get("parcel.grid_hv_kv"))
+    hv_kv = volts(rec.get("parcel.grid_hv_kv"))
     sub_m = _num(rec.get("parcel.substation_m"))
     if any_m is None and hv_m is None and sub_m is None:
         return SubScore("power", None,
@@ -261,7 +261,7 @@ def score_power(rec: dict) -> SubScore:
             s += 5.0
             drivers.append("EHV — a large-load campus without a line rebuild")
     elif any_m is not None:
-        kv = _num(rec.get("parcel.grid_line_kv"))
+        kv = volts(rec.get("parcel.grid_line_kv"))
         s += 8.0 / (1.0 + any_m / 1000.0)
         pens.append((f"nearest line is {kv:,.0f} kV" if kv else
                      "nearest line voltage unknown")
@@ -789,7 +789,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
     hv_kv = _num(rec.get("parcel.grid_hv_kv"))
     hv_m = _num(rec.get("parcel.grid_hv_m"))
     any_m = _num(rec.get("parcel.grid_line_m"))
-    any_kv = _num(rec.get("parcel.grid_line_kv"))
+    any_kv = volts(rec.get("parcel.grid_line_kv"))
     hwy = _num(rec.get("parcel.highway_m"))
     ih = _num(rec.get("parcel.interstate_m"))
     mult, why = location_multiplier(rec)

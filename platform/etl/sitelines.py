@@ -29,7 +29,7 @@ try:                                                                       # noq
 except Exception:                                                          # pragma: no cover
     RAIL_FAR_M, AIRPORT_FAR_M = 40000.0, 25000.0
 
-from landscore import searched                                              # noqa: E402
+from landscore import searched, volts                                       # noqa: E402
 
 MI = 1609.344
 
@@ -756,8 +756,8 @@ def power_line(r: dict) -> str | None:
     """Who serves the meter (designations_bulk, HIFLD territories) and how close
     the wires are (grid_bulk). Proximity is not hosting capacity, and a
     territory is not a rate — the sentence says both."""
-    hv_m, hv_kv = _num(r.get("parcel.grid_hv_m")), _num(r.get("parcel.grid_hv_kv"))
-    any_m, any_kv = _num(r.get("parcel.grid_line_m")), _num(r.get("parcel.grid_line_kv"))
+    hv_m, hv_kv = _num(r.get("parcel.grid_hv_m")), volts(r.get("parcel.grid_hv_kv"))
+    any_m, any_kv = _num(r.get("parcel.grid_line_m")), volts(r.get("parcel.grid_line_kv"))
     sub = _num(r.get("parcel.substation_m"))
     util, kind = r.get("parcel.electric_utility"), r.get("parcel.electric_utility_type")
     grid = not (hv_m is None and any_m is None and sub is None)

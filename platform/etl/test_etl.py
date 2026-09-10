@@ -2680,6 +2680,20 @@ _pl = _sl.power_line({"parcel.electric_utility": "Pedernales Electric Coop, Inc"
 check(_pl.startswith("utility: Pedernales Electric Coop, Inc (cooperative)") and "138-kV transmission" in _pl
       and "not hosting capacity" in _pl,
       "the power line leads with the utility and keeps the wires sentence")
+# HIFLD's transmission layer writes -999999 where the voltage is unrecorded.
+# Stamped raw it reached the popup as "distribution only — -999,999 kV" on
+# 23,033 parcels in 41 counties (Bexar and Dallas among them), because every
+# reader tested the value for truthiness and -999999 is true.
+check(_ls.volts(-999999) is None and _ls.volts(0) is None and _ls.volts(-1) is None,
+      "a voltage at or below zero is the absence of a voltage, not a small one")
+check(_ls.volts(138) == 138.0 and _ls.volts("345") == 345.0, "a real voltage reads through")
+_sent = {"parcel.electric_utility": "Oncor", "parcel.grid_line_m": 4012.0, "parcel.grid_line_kv": -999999}
+check("voltage unknown" in _sl.power_line(_sent) and "-999" not in _sl.power_line(_sent),
+      "the sentinel reads as an unknown voltage, not as a number: " + _sl.power_line(_sent))
+check("4,012 m" in _sl.power_line(_sent) or "4012" in _sl.power_line(_sent),
+      "...and the distance, which the source did record, still stands")
+check("138 kV" in _sl.power_line({**_sent, "parcel.grid_line_kv": 138}),
+      "a recorded voltage is unaffected")
 check("omits AEP Texas" in _sl.power_line({"parcel.electric_utility": "NONE"})
       and "not a rate" in _sl.power_line({"parcel.electric_utility": "Oncor Electric Delivery Company LLC"})
       and _sl.power_line({}) is None,

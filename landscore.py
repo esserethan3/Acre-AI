@@ -118,6 +118,20 @@ def figure(v) -> str:
     return f"{n:,.0f}"
 
 
+def volts(v) -> float | None:
+    """A line voltage in kV, or None when the source did not know one.
+
+    HIFLD's transmission layer writes -999999 where the voltage is unrecorded,
+    and grid_bulk stamped that straight through: 23,033 parcels across 41
+    counties — Bexar and Dallas among them — carried it, and the popup read
+    "distribution only — -999,999 kV 4,012 m" because every reader tested the
+    value for truthiness and -999999 is true. A voltage at or below zero is
+    not a voltage; it is the absence of one, and it must read that way.
+    """
+    n = num(v)
+    return n if n is not None and n > 0 else None
+
+
 def searched(cap_m: float) -> str:
     """A pass's search radius as whole miles, ALWAYS ROUNDED DOWN.
 

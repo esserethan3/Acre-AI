@@ -6378,6 +6378,32 @@ check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
       "they replaced")
 
 
+print("\nacreage at the precision the roll recorded")
+# Found by running the readiness engine over 1,800 real parcels: "%,.0f acres"
+# reads fine for a ranch and lies about everything smaller. A parcel the roll
+# records as 0.014 acres rendered "0 acres on the roll" — a FACT line stating
+# something the roll does not say — and every value from 0.5 to 1.49 rendered
+# "1 acres", wrong number and wrong plural at once. 292 of 506 misstated lines
+# in a three-county sample were sub-acre parcels reading as zero.
+import re as _re2                                                # noqa: E402
+import readiness as _rdy                                         # noqa: E402
+check(_rdy._acres(0.014) == "0.01 acres" and _rdy._acres(0.255) == "0.26 acres",
+      "a sub-acre tract keeps two decimals instead of rounding out of existence")
+check(_rdy._acres(1) == "1 acre" and _rdy._acres(1.4) == "1.4 acres"
+      and _rdy._acres(2.6) == "2.6 acres",
+      "exactly one acre is singular; 1.4 is not '1 acres'")
+check(_rdy._acres(40) == "40 acres" and _rdy._acres(1234.5) == "1,234 acres",
+      "...and a ranch still reads in whole acres with a thousands separator")
+check(_rdy._acres(None) == "no acreage on the roll",
+      "an unrecorded acreage says so rather than reading as zero")
+_lf = _rdy.land_fit({"parcel.gross_acres": 0.014}, {"acres": (200.0, 2000.0)})
+check(any("0.01 acres" in f for f in _lf["facts"])
+      and not any(_re2.search(r"(?<![\d.])0 acres", f) for f in _lf["facts"] + _lf["penalties"]),
+      "and the land component's own lines carry it: " + str(_lf["facts"]))
+_lf0 = _rdy.land_fit({}, {"acres": (200.0, 2000.0)})
+check(_lf0["score"] is None and not _lf0["facts"],
+      "a parcel with no acreage on the roll is still unscored, not scored at zero")
+
 print("\nsource text, presented readably")
 # ACRE stores what the agency published, character for character. NBI's
 # FEATURES_DESC really is "TOWN CR  &  UP RR" (15 of 3,594 Texas structures

@@ -118,6 +118,28 @@ def _miles(m) -> str:
     return f"{m / MI:,.1f} mi"
 
 
+def _acres(v) -> str:
+    """A tract's acreage, at the precision the roll actually recorded.
+
+    "%,.0f acres" reads fine for a ranch and lies about everything smaller: a
+    parcel the roll records as 0.014 acres rendered as "0 acres on the roll",
+    which is a fact line stating something the roll does not say, and every
+    value from 0.5 to 1.49 rendered as "1 acres" — wrong number and wrong
+    plural at once. 292 of 506 misstated lines in a three-county sample were
+    sub-acre parcels reading as zero.
+    """
+    a = _num(v)
+    if a is None:
+        return "no acreage on the roll"
+    if a == 1:
+        return "1 acre"
+    if a < 1:
+        return f"{a:,.2f} acres"
+    if a < 10:
+        return f"{a:,.1f} acres"
+    return f"{a:,.0f} acres"
+
+
 def power_readiness(rec: dict, target: dict) -> dict:
     """Transmission, substation, grid activity, generation next door, the
     utility to call — read against the target load."""
@@ -265,7 +287,7 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 cite = f"{rule.get('source_title')}, as of {rule.get('as_of')}; {rule.get('status')}"
                 if cap and acres > 0:
                     permitted = cap * acres
-                    c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year — {permitted:,.0f} acre-ft/yr on this tract's {acres:,.0f} acres ({cite})")
+                    c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)} ({cite})")
                     if need > 0:
                         if permitted >= need:
                             s += 8.0
@@ -273,7 +295,7 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         else:
                             s -= 10.0
                             more = (need - permitted) / cap
-                            c["penalties"].append(f"district cap short of the target: {permitted:,.0f} acre-ft/yr allowed on {acres:,.0f} acres against {need:,.0f} needed — about {more:,.0f} more contiguous acres of groundwater rights, or a utility supply")
+                            c["penalties"].append(f"district cap short of the target: {permitted:,.0f} acre-ft/yr allowed on {_acres(acres)} against {need:,.0f} needed — about {more:,.0f} more contiguous acres of groundwater rights, or a utility supply")
                             c["estimates"].append(f"{name}'s {cap:g} af/ac rule means the target needs roughly {need / cap:,.0f} contiguous acres of rights")
                 elif rule.get("by_aquifer_afy_per_acre") and acres > 0:
                     by = rule["by_aquifer_afy_per_acre"]
@@ -282,7 +304,7 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         best = max(by.values())
                         if best * acres < need:
                             s -= 8.0
-                            c["penalties"].append(f"district cap short of the target: at most {best * acres:,.0f} acre-ft/yr on {acres:,.0f} acres from the best aquifer against {need:,.0f} needed")
+                            c["penalties"].append(f"district cap short of the target: at most {best * acres:,.0f} acre-ft/yr on {_acres(acres)} from the best aquifer against {need:,.0f} needed")
                 elif rule.get("status") == "NO_CAP":
                     c["facts"].append(f"{name}'s rules set no per-acre production cap — permits are by need, spacing and historic use ({cite})")
                 elif rule.get("status") == "PARTIAL":
@@ -677,17 +699,17 @@ def land_fit(rec: dict, target: dict) -> dict:
     if ac is None:
         return c
     c["coverage"] = 1.0
-    c["facts"].append(f"{ac:,.0f} acres on the roll")
+    c["facts"].append(f"{_acres(ac)} on the roll")
     if lo <= ac <= hi:
         c["score"] = 100.0
         c["estimates"].append(f"within the {lo:,.0f}–{hi:,.0f} acre target")
     elif ac < lo:
         c["score"] = clamp(100.0 * ac / lo)
-        c["penalties"].append(f"{ac:,.0f} acres is under the {lo:,.0f}-acre floor — an assemblage")
+        c["penalties"].append(f"{_acres(ac)} is under the {lo:,.0f}-acre floor — an assemblage")
         c["confirm"].append("adjoining owners and whether an assemblage is realistic — the roll's neighbours and a call")
     else:
         c["score"] = clamp(100.0 - 20.0 * math.log10(ac / hi + 1.0))
-        c["estimates"].append(f"{ac:,.0f} acres is over the {hi:,.0f}-acre ceiling — a partial take or a larger plan")
+        c["estimates"].append(f"{_acres(ac)} is over the {hi:,.0f}-acre ceiling — a partial take or a larger plan")
     c["confirm"].append("shape efficiency and contiguous ownership — the parcel outline and the roll's neighbours (the engine reads centroids)")
     return c
 

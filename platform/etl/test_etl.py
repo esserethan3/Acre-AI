@@ -5790,6 +5790,64 @@ check(_idx["Zavala"]["ossf_program"]["adopts"] == "unknown"
       "entry records that its adoption is unverified and holds both rows at "
       "the state floor")
 
+# Batch 3's other half: eight counties where research established something
+# real and established NO NUMBER. The temptation with these is to let the
+# finding leak into the figure — a county that runs its own OSSF programme
+# "probably" requires an acre, a county with a 2022 plat order "probably"
+# matches its neighbours. That is precisely the reasoning that put a one-acre
+# figure on Sutton, where the real rule is ten. So the contract is: the finding
+# is recorded, the figure does not move, and the floor stays marked assumed.
+_b3p = {
+    "Hudspeth":  ("subdivision_regulations", "rulemaking_status"),
+    "Briscoe":   ("subdivision_regulations", "records_request_required"),
+    "Foard":     ("subdivision_regulations", "adoption_status"),
+    "Pecos":     ("subdivision_regulations", "exist"),
+    "Crane":     ("subdivision_regulations", "exist"),
+    "Martin":    ("ossf_program", "county_administered"),
+    "Upton":     ("ossf_program", "county_administered"),
+    "Culberson": ("ossf_program", "permitting_authority"),
+}
+_missing = [n for n, (k, f) in _b3p.items()
+            if f not in (_idx[n].get(k) or {})]
+check(not _missing,
+      f"each of the eight partial batch-3 counties records what research DID "
+      f"establish — a pending hearing, an existing plat order, a county-run "
+      f"OSSF programme, a state permitting authority (missing: {_missing})")
+
+_moved = [n for n in _b3p
+          if not all(r["min_lot_acres"]["value"] in (0.5, 1.0)
+                     and ((r.get("min_lot_acres") or {}).get("provenance") or {}
+                          ).get("floor_basis") == "assumed"
+                     for r in _idx[n]["lot_size_rules"])]
+check(not _moved,
+      f"...and NOT ONE of them moved a lot figure or promoted its floor to "
+      f"checked — a programme, a hearing notice or a purpose clause is not an "
+      f"acreage, and the county instrument is still unread (offenders: {_moved})")
+
+# Hudspeth is the named case: a proposed 2026 document must never be read as
+# adopted, and its short ttl is what will bring the question back.
+_hud = _idx["Hudspeth"]["subdivision_regulations"]
+check(_hud["adoption_order_found"] is False
+      and _hud["rulemaking_status"] == "pending_or_adoption_unverified"
+      and _hud["provenance"]["ttl_days"] <= 90,
+      "Hudspeth's July 2026 hearing is recorded as PROPOSED with no adoption "
+      "order found, on a short clock so the county comes back for a re-read "
+      "rather than sitting on a stale answer")
+
+# Culberson is the opposite case and the reason floor_basis is not a proxy for
+# confidence: the STATE is the OSSF authority here, which makes 285.4 likelier
+# to be the operative rule — and still does not promote the row to checked,
+# because chapter 232 is a different instrument and nobody has read it.
+_cul = _idx["Culberson"]["ossf_program"]
+check(_cul["county_administered"] is False
+      and _cul["chapter_232_rules_verified"] is False
+      and all(((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
+              "floor_basis") == "assumed"
+              for r in _idx["Culberson"]["lot_size_rules"]),
+      "Culberson's OSSF authority is TCEQ Region 6, evidenced by two issued "
+      "permits — and the lot rows stay ASSUMED anyway, because the county's "
+      "own subdivision instrument is a separate document and is still unread")
+
 # Somervell's two rows in the spec are the proof that one minimum_lot_size
 # field could never have held this county: 2 acres is wrong for a parcel on
 # public water and 1 acre is wrong for a parcel on a well, and only the pair

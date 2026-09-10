@@ -27461,6 +27461,23 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  subdivision_regulations:
+    published_regulations_found: false
+    records_request_required: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        RECORDS REQUIRED — AND THE ABSENCE IS ITSELF EVIDENCE. Agendas and
+        minutes are online through August 2026 and no published subdivision
+        regulations appear in them; the 2025 record shows subdivision rules
+        still being DISCUSSED rather than standing as an adopted set. That is
+        not the same as a county with no rules, and it is not grounds to assume
+        the state floor is the operative figure: it is grounds to ask the clerk.
+        The lot rows stay at the floor, marked assumed, until the answer comes.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -29506,6 +29523,25 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  subdivision_regulations:
+    exist: true
+    stated_purpose_includes_ossf: true
+    stated_purpose_includes_groundwater_protection: true
+    numeric_ossf_minimum: unresolved
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE RULES EXIST AND THEY ARE ABOUT EXACTLY THIS. The official county site
+        publishes Subdivision Regulations whose stated purposes include ensuring
+        proper construction of on-site sewage facilities and protecting
+        groundwater. A county that writes those purposes into its order is a
+        county with a real prospect of a lot-area clause — but no fixed numeric
+        minimum was found in the searchable text, and a purpose clause is not a
+        figure. Nothing moves until the number is read.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -29923,6 +29959,29 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    county_administered: false
+    permitting_authority: "TCEQ Region 6"
+    evidence_permits: ["2017 Van Horn area", "2019 Orla area"]
+    chapter_232_rules_verified: false
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE STATE PERMITS HERE, NOT THE COUNTY. Direct TCEQ OSSF authorisations
+        were issued in Culberson County — a 2017 Van Horn-area permit and a 2019
+        Orla-area authorisation — by TCEQ Region 6, which is what state
+        administration of on-site sewage looks like on the ground. Where the
+        state is the OSSF authority, 30 TAC 285.4 is the operative lot rule and
+        the floor is likelier to be the real figure than in a county running its
+        own programme. That is a reason to raise confidence, NOT a licence to
+        invent a county-specific acreage: chapter 232 subdivision rules are a
+        separate instrument and have not been verified here. This is also why
+        the row is not promoted to floor_basis checked — the authority is
+        evidenced, the county's own subdivision instrument still is not.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -31291,6 +31350,25 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  subdivision_regulations:
+    rulemaking_confirmed: true
+    adoption_status: unverified
+    hearing_noticed_for: "2022-01-10"
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE HEARING IS ON THE RECORD; THE ADOPTION IS NOT. The county published a
+        10 January 2022 notice to consider adopting subdivision regulations
+        covering water, wastewater, drainage and roads. Four years on, no final
+        order or adopted text is verifiable online. Either it was adopted and is
+        not posted — in which case a stricter lot figure may already bind here —
+        or it was not. Both readings are open, so no figure moves; the question
+        for the County Clerk is whether the January 2022 regulations were
+        adopted, and if so what minimum lot area they set.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -33012,6 +33090,25 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  subdivision_regulations:
+    rulemaking_status: pending_or_adoption_unverified
+    hearing_noticed_for: "2026-07-14"
+    adoption_order_found: false
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 90
+      note: >
+        RULEMAKING IS IN FLIGHT AND THE PROPOSED TEXT IS NOT THE RULE. The county
+        noticed a 14 July 2026 public hearing to consider NEW subdivision
+        regulations for unincorporated Hudspeth County, and its forms page still
+        runs the Model Subdivision Rules process. The posted court-orders page
+        shows no 2026 adoption order. A proposed document must never be read as
+        adopted, so nothing here moves a lot figure; what it buys is a date to
+        go back on. The short ttl is deliberate — this county is expected to
+        change, and a stale-live gate is the right way to be told.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -35581,6 +35678,25 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    county_administered: true
+    application_records_water_source: true
+    application_records_acreage: true
+    numeric_local_enhancement: unresolved
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE COUNTY RUNS ITS OWN OSSF PROGRAMME. Its official application asks for
+        acreage, distinguishes a private well from a public water supply, and
+        requires compliance with 30 TAC ch. 285. An application that asks those
+        two questions is an application built to apply a rule that depends on
+        them — which is why this county is a strong candidate for a stricter
+        figure — but no adopted county rule stating a stricter numerical acreage
+        minimum has been found. The floor rows stand, marked assumed.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -37489,6 +37605,25 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  subdivision_regulations:
+    exist: true
+    adopted_year: 2022
+    scope: subdivision_plats
+    numeric_ossf_minimum: unresolved
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE RULES EXIST — THE NUMBER HAS NOT BEEN RECOVERED FROM THEM. The County
+        Clerk publishes 2022 plat regulations for subdivision plats, so this is
+        emphatically not a county without rules; a reliable numerical OSSF lot
+        minimum has simply not been read out of them yet. That distinction is the
+        whole point of this node: "no rules found" and "rules found, figure not
+        yet read" are different states of knowledge and only the second one is
+        one document away from closing.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -40853,6 +40988,21 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    county_administered: true
+    numeric_local_enhancement: unresolved
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        THE COUNTY RUNS ITS OWN OSSF PROGRAMME: the current county website
+        publishes an Application for On-Site Sewage Facility. No adopted acreage
+        clause has been found behind it. Recorded so that this county is not
+        confused with one that has no programme at all — the question here is
+        what its order says, not whether it has one.
   completeness:
     pct_verified: 35
     blocking_unverified: []

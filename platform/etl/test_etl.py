@@ -6378,6 +6378,29 @@ check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
       "they replaced")
 
 
+print("\nsource text, presented readably")
+# ACRE stores what the agency published, character for character. NBI's
+# FEATURES_DESC really is "TOWN CR  &  UP RR" (15 of 3,594 Texas structures
+# carry runs of spaces), FRA's street field really is "ALLEY  STREET", and
+# SSURGO names a map unit "Latch-Mollville,  frequently ponded complex". That
+# belongs in the field — a consumer joining on it needs the source's own text —
+# and not in a row, where it reads as a formatting bug in ACRE rather than
+# padding in a federal inventory. Found by rendering all 34 rows over 720 real
+# parcels in six counties: 48 rows in the sample carried a run of spaces
+# straight from the source, and none of the 24,480 renders raised.
+import sitelines as _slines                                       # noqa: E402
+_pad = _slines.LINES["bridges"]({"parcel.bridge_posted": "Hughes Adams St over BNSF RR  SW 1ST  NW 1ST",
+                                 "parcel.bridge_posted_m": 6920.0,
+                                 "parcel.bridge_posted_status": "POSTED FOR LOAD"})
+check("BNSF RR SW 1ST NW 1ST" in _pad and "  " not in _pad,
+      "a row collapses runs of spaces the source put in a name, so NBI's own "
+      "padding does not read as ACRE's formatting: " + _pad[:80])
+check(_slines.LINES["bridges"]({}) is None,
+      "...and a row with nothing to say is still silent, not an empty string")
+check(all(("  " not in v) for k, fn in _slines.LINES.items()
+          for v in [fn(REC)] if isinstance(v, str)),
+      "...on every row, not just the one that surfaced it")
+
 print("\nthe generated reference pages")
 # platform/docs/site-fields.md is the reference page for every parcel.* field the
 # passes stamp, generated from the passes' own docstrings. It had silently lost

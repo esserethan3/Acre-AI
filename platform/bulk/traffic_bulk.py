@@ -9,7 +9,9 @@ Reads the layer build_traffic.py wrote and stamps, per parcel:
     parcel.aadt_year        the year of that count
     parcel.aadt_road        the road the station is on, as signed (SH 6, US 287)
     parcel.aadt_m           metres to the station
-    parcel.aadt_5yr_pct     change against the station's count five years earlier
+    parcel.aadt_5yr_pct     change against the station's count five years earlier,
+                            absent where that count is under MIN_BASE_AADT or the
+                            change exceeds MAX_GROWTH_PCT — see growth_pct
     parcel.aadt_10yr_pct    ...and against its count ten years earlier
     parcel.aadt_19yr_pct    ...and nineteen, the oldest TxDOT's service carries
     parcel.aadt_trend_yr    how many years the longest of those spans, so a reader
@@ -51,12 +53,36 @@ def load_stations() -> list:
         return json.load(fh).get("features", [])
 
 
+# A ratio is only a growth rate if the denominator is a traffic count. TxDOT's
+# older records include stations whose count is a handful of vehicles — a
+# renumbered station, a service road logged before it carried through traffic —
+# and dividing today's count by that produces arithmetic, not a trend. Wilbarger
+# read "+164000% over 10 yr" beside 14,769 vehicles a day, off a base of nine;
+# Jefferson read "+130440% over 19 yr" off a base of ten.
+#
+# Both bounds are measured, not guessed, over the 7.8 million parcels carrying a
+# ten-year figure. The distribution's 99th percentile is 480%; above 1,000% the
+# implied base has a median of 99 vehicles a day and 88% of cases sit under 500,
+# which is the signature of a station record that changed identity rather than a
+# road that grew. In the 300-1,000% band directly below it the implied base has
+# a median of 1,380 and only 8% fall under 100 — those are real corridors, and
+# they are left alone.
+#
+# Past either bound the span is simply absent and the row does not speak about
+# it. A number a reader can see is wrong costs more than a number missing.
+MIN_BASE_AADT = 100.0
+MAX_GROWTH_PCT = 1000.0
+
+
 def growth_pct(now, before) -> float | None:
     try:
         now, before = float(now), float(before)
     except (TypeError, ValueError):
         return None
-    return round((now - before) / before * 100.0, 1) if before > 0 else None
+    if before < MIN_BASE_AADT:
+        return None
+    pct = round((now - before) / before * 100.0, 1)
+    return pct if abs(pct) <= MAX_GROWTH_PCT else None
 
 
 def run(path: str, stations: list, dry: bool = False) -> dict:

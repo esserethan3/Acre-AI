@@ -192,6 +192,7 @@ python3 platform/bulk/spotcheck.py --markers        # every absence marker again
 python3 platform/bulk/spotcheck.py --redaction      # memos against the parcel's real owner, legal and situs
 python3 platform/bulk/spotcheck.py --prose          # every sentence the product shows, scanned for defects
 python3 platform/bulk/spotcheck.py --index          # every screening column, typed against the values it holds
+python3 platform/bulk/spotcheck.py --ranges         # every numeric column against what its own name promises (2s statewide)
 python3 platform/bulk/spotcheck.py --exports        # the built map products, index columns and tiles against the roll
 ```
 #   or the two halves by hand:

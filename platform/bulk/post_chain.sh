@@ -168,6 +168,14 @@ python3 $BULK/spotcheck.py --prose --n 5 2>&1 | keep prose | tail -20 || true
 # and makes every numeric screen over it return the wrong tracts.
 echo "== 8e. every screening column, typed against its own values"
 python3 $BULK/spotcheck.py --index 2>&1 | keep index_types | tail -20 || true
+# Footer statistics only — 253 counties in two seconds, so it can run anywhere.
+# It asks a different question from 8e: not "is this column typed as a number"
+# but "is the number inside the range its own name promises". It found HIFLD's
+# -999999 voltage sentinel stamped as a real kV, an ERCOT repower's net capacity
+# change summed into a county's queued MW until the signed-agreement subtotal
+# went below zero, and a traffic growth of 164,000% off a base of nine vehicles.
+echo "== 8g. every numeric column against what its name promises"
+python3 $BULK/spotcheck.py --ranges 2>&1 | keep ranges | tail -30 || true
 # The map products are written once and served; nothing was reading them back.
 # Three exporters were putting the roll's whole legal description into a
 # property the popup renders as the lead's title.

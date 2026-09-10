@@ -286,7 +286,7 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
     """The measurement, from layers already fetched (each None when unmeasured).
     Pure: nothing is read from disk or the network here."""
     import numpy as np, shapely
-    from shapely.geometry import LineString, box
+    from shapely.geometry import LineString
     from shapely.ops import unary_union
     fwd, inv = _tf(lon0, lat0)
     parcel_ll = polygon(rings)

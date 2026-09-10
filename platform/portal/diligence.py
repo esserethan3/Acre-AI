@@ -20,7 +20,7 @@ Nothing is rendered or executed; the file is bytes on disk under a safe
 name, read once for its text.
 """
 from __future__ import annotations
-import io, os, re, subprocess, zipfile
+import os, re, subprocess, zipfile
 
 KINDS = {"title": "Title commitment", "survey": "Survey", "phase1": "Phase I environmental site assessment", "geotech": "Geotechnical report",
          "utility": "Utility letter", "water": "Water or district letter", "zoning": "Zoning or entitlement letter", "appraisal": "Appraisal", "other": "Other document"}

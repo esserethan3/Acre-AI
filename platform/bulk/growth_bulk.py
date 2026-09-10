@@ -52,7 +52,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
-from landoverlay import _in_geom                                   # noqa: E402  (kept for the fallback)
 from polytree import PolyTree                                     # noqa: E402
 
 PEP = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv"

@@ -43,7 +43,7 @@ licensed data) plus a ranked terminal report.
 """
 
 from __future__ import annotations
-import argparse, json, math, os, sys
+import argparse, json, os, sys
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

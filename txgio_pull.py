@@ -18,7 +18,7 @@ no license, for any Texas county.
 """
 
 from __future__ import annotations
-import json, os, sys, argparse, zipfile, tempfile, glob, urllib.request, ssl
+import json, os, argparse, zipfile, tempfile, glob, urllib.request, ssl
 from datetime import date
 
 from landingest import _looks_entity, stratmap_acres  # entity heuristic + acreage unit fix

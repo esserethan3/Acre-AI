@@ -22,7 +22,7 @@ Two jobs, and only one of them needs a broker:
 
 from __future__ import annotations
 import json, os, glob
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from landspec import load, Parcel, Ownership
 from landscore import score, score_water
@@ -219,7 +219,7 @@ def consistency_checks() -> list[tuple[str, bool, str]]:
 # checks below exist so it cannot silently switch off again.
 
 def freshness_checks() -> list[tuple[str, bool, str]]:
-    import importlib, tempfile, json as _json
+    import tempfile, json as _json
     from datetime import date as _date, timedelta as _td
     import landspec as ls
     import landfeeds as lf
@@ -1070,7 +1070,6 @@ def overlay_checks() -> list[tuple[str, bool, str]]:
 def yield_mechanics_checks() -> list[tuple[str, bool, str]]:
     """Divisors, averages and stated minimums are DIFFERENT numbers, and the
     engine must consume each where it belongs."""
-    import yaml as _y
     import landspec as ls
     spec = ls.load("county_rules.yaml")
     by = {c["name"]: c for c in spec["counties"]}

@@ -26,7 +26,7 @@ What it reports, and why each number:
 Nothing here is a p-hack: one seed, every metric printed, the baseline first.
 """
 from __future__ import annotations
-import argparse, csv, json, os, random, statistics, sys, time
+import argparse, csv, json, os, random, statistics, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BUCKETS = {"chase": 3, "look": 2, "pass": 1, "not_touch": 0}
 ALIASES = {"not touch": "not_touch", "nottouch": "not_touch", "no": "not_touch", "avoid": "not_touch",

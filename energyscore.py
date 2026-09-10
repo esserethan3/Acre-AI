@@ -36,7 +36,6 @@ encumbrance", never "the minerals are yours to buy".
 
 from __future__ import annotations
 import math
-from dataclasses import dataclass, field
 
 from landscore import SubScore, clamp, attenuate
 

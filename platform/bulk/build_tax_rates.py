@@ -18,7 +18,7 @@ boundaries are not a layer this program reads — so every rendering of a
 rate says which units it counted. Needs openpyxl (pip install openpyxl).
 """
 from __future__ import annotations
-import json, os, ssl, sys, urllib.request
+import json, os, ssl, urllib.request
 from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FACILITIES = os.path.join(ROOT, "data", "facilities")

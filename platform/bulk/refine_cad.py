@@ -44,7 +44,7 @@ careful queries beat 9,000 rude ones.
 """
 
 from __future__ import annotations
-import argparse, json, os, ssl, sys, time, urllib.parse, urllib.request
+import argparse, json, os, ssl, time, urllib.parse, urllib.request
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

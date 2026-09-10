@@ -25,7 +25,7 @@ an error. Owner names do not enter the export at all.
 """
 
 from __future__ import annotations
-import argparse, glob, json, os, sys
+import argparse, json, os, sys
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

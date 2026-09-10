@@ -20,7 +20,7 @@ so bands are wide; "waterfront" = adjacent to the lake polygon, not "for sale".
 from __future__ import annotations
 import json, math
 from landspec import load, Parcel
-from landscore import score, STRATEGIES
+from landscore import score
 from landingest import (ParcelRef, FemaNfhlConnector, UsgsSlopeConnector,
                         TceqCcnConnector, OsrmDriveTimeConnector)
 

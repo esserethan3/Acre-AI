@@ -27,7 +27,7 @@ separates megawatts with an agreement from megawatts asking. Large-load
 (data-center) requests are a different ERCOT process and not in this report.
 """
 from __future__ import annotations
-import argparse, collections, datetime, glob, json, os, re, sys, urllib.request
+import argparse, collections, datetime, glob, json, os, re, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ERCOT = os.path.join(ROOT, "data", "ercot")
 OUT = os.path.join(ERCOT, "queue_by_county.json")

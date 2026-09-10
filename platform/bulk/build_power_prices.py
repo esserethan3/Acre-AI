@@ -19,7 +19,7 @@ public domain. Nothing here is a forecast: a year's average is what that
 year did, and the file says which year.
 """
 from __future__ import annotations
-import argparse, io, json, os, ssl, statistics, time, urllib.request, zipfile
+import argparse, io, json, os, ssl, time, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "ercot", "power_prices.json")

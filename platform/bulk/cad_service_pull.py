@@ -28,7 +28,7 @@ by 10.76x and it took a second source to prove which one was lying.
 """
 
 from __future__ import annotations
-import argparse, json, os, ssl, sys, time, urllib.parse, urllib.request
+import argparse, json, os, ssl, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 _CA = "/root/.ccr/ca-bundle.crt"

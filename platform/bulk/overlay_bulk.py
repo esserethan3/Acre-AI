@@ -30,7 +30,7 @@ with the answer for their own cell, never interpolated.
 """
 
 from __future__ import annotations
-import argparse, json, os, sys
+import argparse, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

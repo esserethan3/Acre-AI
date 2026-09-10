@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
-from access_bulk import _seg_dist_m, county_bbox                   # noqa: E402
+from access_bulk import county_bbox                                # noqa: E402
 
 URL = ("https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/"
        "TxDOT_Roadway_Inventory/FeatureServer/0/query")

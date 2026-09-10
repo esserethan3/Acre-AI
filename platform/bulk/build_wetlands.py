@@ -15,7 +15,7 @@ The map service at fwspublicservices.wim.usgs.gov serves the same polygons
 but a coastal county's box takes an hour of paging; the file takes a minute.
 """
 from __future__ import annotations
-import os, ssl, subprocess, sys, time, urllib.request
+import os, ssl, subprocess, time, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NWI_DIR = os.path.join(ROOT, "data", "nwi")
 URL = "https://documentst.ecosphere.fws.gov/wetlands/data/State-Downloads/TX_geodatabase_wetlands.zip"

@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "platform", "app")
 
 import industrialscore as isc                                          # noqa: E402
-from export_leads import merge_manifest, write_manifest, slug                          # noqa: E402
+from export_leads import write_manifest, slug                          # noqa: E402
 from sitelines import LINES                                            # noqa: E402
 from pricecard import price_card, price_line, load_market              # noqa: E402
 from personas import fits, fit_line                                     # noqa: E402

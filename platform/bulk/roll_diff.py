@@ -62,7 +62,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 import cadio                                                       # noqa: E402
-from activity_bulk import counts, RADIUS_M                         # noqa: E402
+from activity_bulk import counts                         # noqa: E402
 
 SCRATCH = os.path.join(ROOT, "cad_local", "src", "roll")
 LEDGER = os.path.join(ROOT, "cad_local", ".roll_diff.json")

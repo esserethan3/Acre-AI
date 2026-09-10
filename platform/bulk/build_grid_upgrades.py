@@ -23,7 +23,7 @@ a fact about where the TSP is investing and when; whether it adds a bay for
 a new load is the TSP's answer.
 """
 from __future__ import annotations
-import argparse, collections, glob, json, os, re, sys, time, urllib.request
+import argparse, collections, glob, json, os, re, time, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 URL = "https://www.ercot.com/files/docs/2022/03/02/ERCOT-July-Ad-Hoc-TPIT-No-Cost-071326-UPDATE.xlsx"   # ERCOT keeps the path and replaces the file
 XLSX = os.path.join(ROOT, "data", "ercot", "tpit.xlsx")

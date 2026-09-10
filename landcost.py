@@ -19,7 +19,7 @@ parcels and kill bad ones. NOT good enough to bid. The engine says so.
 
 from __future__ import annotations
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 # ------------------------------------------------------------- unit costs ----

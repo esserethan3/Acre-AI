@@ -20,7 +20,7 @@ from __future__ import annotations
 import os, sys, copy, argparse
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from landspec import (load, Parcel, Ownership,                      # noqa: E402
+from landspec import (Parcel, Ownership,                      # noqa: E402
                       recompute_readiness, walk_provenance)
 from landscore import score, STRATEGIES               # noqa: E402
 from landlocation import LocationInputs               # noqa: E402
@@ -214,7 +214,6 @@ _COLS = ("apn", "strategy", "score", "band_lo", "band_hi", "gates_passed", "cond
 
 
 def run(county: str | None, strategy: str, batch: int = 5000) -> int:
-    import psycopg2
     from psycopg2.extras import RealDictCursor, execute_values
     from load_cad_local import connect                      # reuse the env-based connection
     spec = load_live(os.path.join(os.path.dirname(__file__), "..", "..", "county_rules.yaml"))

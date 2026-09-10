@@ -15,14 +15,11 @@ Three principles carried from the spec:
 """
 
 from __future__ import annotations
-import math
 from dataclasses import dataclass, field
-from typing import Any
 
-from landlocation import LocationInputs, score_location_full
-from landspec import (Parcel, Ownership, load, run_gates, yield_bound, state_floor,
-                      county_floor, recompute_readiness, walk_provenance, is_stale,
-                      attenuate)
+from landlocation import score_location_full
+from landspec import (Parcel, Ownership, load, run_gates, yield_bound, walk_provenance,
+                      is_stale, attenuate)
 
 
 # ------------------------------------------------------------- strategies ----

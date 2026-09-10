@@ -38,7 +38,7 @@ alert has one. Nothing licensed and nothing about an owner.
 """
 from __future__ import annotations
 import hashlib, hmac, http.client, ipaddress, json, os, secrets, socket, ssl, sys, threading, time, urllib.parse
-from typing import Any, Callable
+from typing import Callable
 
 EVENTS = {
     "new_tier1": "a parcel entered a saved search's Tier 1",

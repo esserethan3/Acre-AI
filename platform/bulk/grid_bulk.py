@@ -33,6 +33,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cadio                                                       # noqa: E402
+from landscore import volts                                        # noqa: E402
 
 from access_bulk import _seg_dist_m                                # noqa: E402
 
@@ -98,7 +99,9 @@ class LineIndex:
     def __init__(self, feats, cell=CELL):
         self.cell, self.grid = cell, {}
         for f in feats:
-            v = (f.get("attributes") or {}).get("VOLTAGE")
+            # HIFLD writes -999999 for an unrecorded voltage. Kept raw it is a
+            # number every downstream truthiness test believes.
+            v = volts((f.get("attributes") or {}).get("VOLTAGE"))
             for path in (f.get("geometry") or {}).get("paths", []):
                 for a, b in zip(path, path[1:]):
                     for i in range(int(min(a[0], b[0]) / cell), int(max(a[0], b[0]) / cell) + 1):
@@ -195,7 +198,13 @@ def main() -> None:
         best, best_hv, sub = memo[key]
         if best:
             rec["parcel.grid_line_m"] = round(best[0], 1)
-            rec["parcel.grid_line_kv"] = best[1]
+            # a line whose voltage the source did not record still has a
+            # distance; the field is left absent rather than filled with a
+            # number that means "unknown"
+            if best[1] is None:
+                rec.pop("parcel.grid_line_kv", None)
+            else:
+                rec["parcel.grid_line_kv"] = best[1]
             rec["parcel.grid_line_class"] = _volt_class(best[1])
             hit += 1
         else:

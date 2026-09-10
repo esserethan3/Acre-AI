@@ -3760,6 +3760,90 @@ if os.path.exists(_xpath):
           f"ones that are not a public right")
 
 print()
+print("enforcement history (EPA ECHO)")
+import build_enforcement as _be                                      # noqa: E402
+
+# The cut is "a regulator DID something", and the quarters floor is measured,
+# not picked: 8,177 Texas facilities have at least one quarter out of
+# compliance, which is ordinary, against 5,032 with a year or more.
+check(_be.MIN_QTRS_NC == 4,
+      "a year out of compliance is the floor, because one quarter is ordinary")
+check(_be.qualifies({"FAC_FORMAL_ACTION_COUNT": "1"})
+      and _be.qualifies({"FAC_PENALTY_COUNT": "2"})
+      and _be.qualifies({"FAC_QTRS_WITH_NC": "4"}),
+      "a formal action, a penalty or four quarters each qualify on their own")
+check(not _be.qualifies({"FAC_QTRS_WITH_NC": "3"})
+      and not _be.qualifies({"FAC_FORMAL_ACTION_COUNT": "0", "FAC_PENALTY_COUNT": "0"})
+      and not _be.qualifies({}),
+      "three quarters, zero counts and an empty row do not — the layer is about "
+      "action taken, not about being regulated")
+check(_be._num("$1,234,567") == 1234567.0 and _be._num("") == 0.0 and _be._num(None) == 0.0,
+      "ECHO writes penalties with a dollar sign and thousands separators, and a "
+      "blank is zero rather than a crash")
+
+_el = _sl.enforcement_line
+check(_el({}) is None, "no fields and no environment pass is silence")
+check(_el({"parcel.env_checked_m": 10000.0}).startswith("no facility with a formal action"),
+      "the pass having run and found nothing is a finding")
+_ep2 = _el({"parcel.enforce_m": 3841.0, "parcel.enforce_name": "CITY OF MART WWTP",
+            "parcel.enforce_actions": 2, "parcel.enforce_penalties": 2,
+            "parcel.enforce_penalty_usd": 67845, "parcel.enforce_qtrs_nc": 4,
+            "parcel.enforce_last": "2023-08-14"})
+check("3.8 km" in _ep2 and "2 formal actions" in _ep2
+      and "2 penalties totalling $67,845" in _ep2
+      and "4 quarters out of compliance" in _ep2,
+      "the row names the facility, the distance, the actions, the money and the "
+      "time out of compliance: " + _ep2)
+check("belongs to the FACILITY, not to this land" in _ep2,
+      "...and refuses to turn a facility's compliance record into a finding "
+      "about the acre next door")
+_e1 = _el({"parcel.enforce_m": 620.0, "parcel.enforce_name": "X",
+           "parcel.enforce_penalties": 1, "parcel.enforce_penalty_usd": 5000,
+           "parcel.enforce_actions": 1})
+check("1 penalty totalling $5,000" in _e1 and "1 formal action" in _e1
+      and "penalties" not in _e1 and "actions" not in _e1,
+      "one penalty and one action are singular — a row that says '1 penalties' "
+      "reads as generated: " + _e1)
+
+_etypes = {"parcel.enforce_m": "double", "parcel.enforce_name": "string",
+           "parcel.enforce_actions": "double", "parcel.enforce_penalties": "double",
+           "parcel.enforce_penalty_usd": "double", "parcel.enforce_last": "string",
+           "parcel.enforce_qtrs_nc": "double", "parcel.enforce_1km": "double"}
+_ewrong = {k: _bi.kind(k) for k, v in _etypes.items() if _bi.kind(k) != v}
+check(not _ewrong,
+      f"a dollar figure and three counts index as numbers — indexed as text, "
+      f"'over $100,000' would screen the wrong tracts in silence (wrong: {_ewrong})")
+check(all(k in _sl.SITE_FIELDS for k in _etypes),
+      "and all eight travel with the site document")
+
+import environment_bulk as _eb                                       # noqa: E402
+check(all(k in _eb.FIELDS for k in _etypes),
+      "the environment pass declares every one of them, so a re-run clears the "
+      "old value instead of leaving a stale penalty beside a new distance")
+
+_epath = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
+                                      "data", "facilities", "enforcement.geojson"))
+if os.path.exists(_epath):
+    with open(_epath, encoding="utf-8") as _fh:
+        _ef = json.load(_fh)["features"]
+    _eoob = [x for x in _ef if not (-107 <= x["geometry"]["coordinates"][0] <= -93
+                                    and 25 <= x["geometry"]["coordinates"][1] <= 37)]
+    check(not _eoob,
+          f"every one of the {len(_ef):,} facilities lands inside Texas — ECHO's "
+          f"own TX rows include coordinates in Louisiana and Delaware (strays: "
+          f"{len(_eoob)})")
+    check(all(_be.qualifies({"FAC_FORMAL_ACTION_COUNT": x["properties"]["FORMAL_ACTIONS"] or 0,
+                             "FAC_PENALTY_COUNT": x["properties"]["PENALTY_COUNT"] or 0,
+                             "FAC_QTRS_WITH_NC": x["properties"]["QTRS_IN_NC"] or 0})
+              for x in _ef),
+          "and every one of them earns its place by the same rule the builder "
+          "applied — nothing is in the layer that a re-run would exclude")
+    check(not any("SNC_FLG" in x["properties"] for x in _ef),
+          "EPA's significant-non-compliance flag is absent, because it reads 'N' "
+          "on all 170,713 Texas rows and a field that is always false is worse "
+          "than no field")
+
+print()
 print("geoai audit: geometry repair, weight sensitivity, discount clusters")
 _pt = _mod("polytree")
 _bow = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(0, 0), (2, 2), (2, 0), (0, 2), (0, 0)]]}, "properties": {"NAME": "bow-tie"}}

@@ -902,6 +902,46 @@ def crossings_line(r: dict) -> str | None:
             "not a proven route, and the inventory's own last revision can be old")
 
 
+def enforcement_line(r: dict) -> str | None:
+    """The nearest facility a regulator has ACTED on (EPA ECHO via
+    environment_bulk).
+
+    Deliberately separate from the environment row. That one reports a REGISTRY
+    entry — a fact about paperwork, where presence is not contamination. This
+    one reports something an agency DID: a formal action, a penalty paid, a run
+    of quarters out of compliance. It is the sharper signal and still not a
+    finding about this land: EPA places a facility at the coordinate it reports,
+    often its mailing address, and a compliance history belongs to the facility,
+    not to the acre next door.
+    """
+    m = _num(r.get("parcel.enforce_m"))
+    if m is None:
+        # env_checked_m is written on every parcel the pass touches, so its
+        # presence with no enforce_m means the pass RAN and found nothing.
+        return ("no facility with a formal action, a penalty or a year out of "
+                "compliance within 5 km — EPA ECHO"
+                if r.get("parcel.env_checked_m") is not None else None)
+    who = r.get("parcel.enforce_name") or "a facility"
+    dist = f"{m:,.0f} m" if m < 1000 else f"{m / 1000:,.1f} km"
+    bits = [f"{who} {dist}"]
+    acts, pens = _num(r.get("parcel.enforce_actions")), _num(r.get("parcel.enforce_penalties"))
+    usd, qtrs = _num(r.get("parcel.enforce_penalty_usd")), _num(r.get("parcel.enforce_qtrs_nc"))
+    if acts:
+        bits.append(f"{acts:,.0f} formal action{'s' if acts != 1 else ''}")
+    if pens:
+        amount = f" totalling ${usd:,.0f}" if usd else ""
+        bits.append(f"{pens:,.0f} penalt{'ies' if pens != 1 else 'y'}{amount}")
+    if qtrs:
+        bits.append(f"{qtrs:,.0f} quarters out of compliance")
+    if r.get("parcel.enforce_last"):
+        bits.append(f"last action {r['parcel.enforce_last']}")
+    n = _num(r.get("parcel.enforce_1km"))
+    if n and n > 1:
+        bits.append(f"{n:,.0f} such facilities within 1 km")
+    return (" · ".join(bits) + " — EPA ECHO; a compliance record belongs to the "
+            "FACILITY, not to this land, and EPA's coordinate is often its address")
+
+
 def rail_line(r: dict) -> str | None:
     """Distance to the nearest active line and whose it is — never a spur."""
     m = _num(r.get("parcel.rail_m"))
@@ -1034,6 +1074,9 @@ SITE_FIELDS = (
     "parcel.rail_xing", "parcel.rail_xing_m", "parcel.rail_xing_access", "parcel.rail_xing_public",
     "parcel.rail_xing_devices", "parcel.rail_xing_railroad",
     "parcel.rail_xing_trains_day", "parcel.rail_xings_3mi", "parcel.rail_xing_on_road",
+    "parcel.enforce_m", "parcel.enforce_name", "parcel.enforce_actions",
+    "parcel.enforce_penalties", "parcel.enforce_penalty_usd", "parcel.enforce_last",
+    "parcel.enforce_qtrs_nc", "parcel.enforce_1km",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
@@ -1114,6 +1157,7 @@ LINES = {
     "rail": rail_line,
     "airport": airport_line,
     "environment": environment_line,
+    "enforcement": enforcement_line,
     "zoning": zoning_line,
     "schools": schools_line,
     "services": services_line,

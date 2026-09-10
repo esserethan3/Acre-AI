@@ -66,6 +66,12 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  # And the crossing read's two, for the identical reason: "day"
                  # and "3mi" are not suffixes the rule knows.
                  "parcel.rail_xing_trains_day", "parcel.rail_xings_3mi",
+                 # And the enforcement read's four counts. "actions",
+                 # "penalties", "usd" and "nc" are none of them suffixes the rule
+                 # knows; a dollar figure indexed as text makes "screen out
+                 # anything over $100,000" return the wrong tracts silently.
+                 "parcel.enforce_actions", "parcel.enforce_penalties",
+                 "parcel.enforce_penalty_usd", "parcel.enforce_qtrs_nc",
                  # The well pass's two counts. Neither ends in a suffix the rule
                  # above recognises, so without naming them here they would index
                  # as STRINGS — which renders perfectly and silently breaks every

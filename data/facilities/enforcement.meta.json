@@ -1,0 +1,9 @@
+{
+ "source": "EPA ECHO exporter (ECHO_EXPORTER.csv)",
+ "url": "https://echo.epa.gov/files/echodownloads/echo_exporter.zip",
+ "license": "public domain (US EPA)",
+ "kept": "formal action, or a penalty, or 4+ quarters in non-compliance",
+ "note": "an enforcement record is about a FACILITY's compliance, not about the land near it; EPA's coordinate is often the facility's address",
+ "retrieved": "2026-09-10",
+ "features": 7164
+}

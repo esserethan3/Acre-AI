@@ -3849,6 +3849,30 @@ def county_facts(county: str) -> dict:
             "permits_per_1k": num("permits_per_1k", 2)}
 
 
+PWS_PATH = os.path.join(ROOT, "data", "pws", "pws.json")
+_PWS_CACHE: dict | None = None
+
+
+def pws_facts(county: str) -> dict | None:
+    """How the public water systems serving one county are performing, or None.
+
+    Read from data/pws/pws.json once and held, because it is 318 KB of counts
+    that never change between builds and the brief asks for one county of it.
+
+    NOTHING HERE IS JOINED TO A PARCEL. SDWIS keys on its own system ids and the
+    parcel keys on a PUC certificate holder; the two registries share no key, so
+    this is a county fact and is printed as one. See build_pws.py's join_note.
+    """
+    global _PWS_CACHE
+    if _PWS_CACHE is None:
+        try:
+            with open(PWS_PATH, encoding="utf-8") as fh:
+                _PWS_CACHE = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            _PWS_CACHE = {}
+    return (_PWS_CACHE or {}).get(county) or (_PWS_CACHE or {}).get(county.title())
+
+
 def county_rules_fingerprint(county: str) -> dict:
     """What the platform currently knows of one county's own rules, in a form two passes can compare:
     the standing, the lot minimums, and how many of its cited nodes are verified. A change here is a
@@ -4017,7 +4041,7 @@ async def county_report(request: Request):
         here = next((c_ for c_ in w["counties"] if c_["county"].lower() == name.lower()), None)
         ask = dict(here or {"county": name, "matched": 0})
     brief = {"facts": facts, "coverage": cov, "gates": _gates(name), "ask": ask, "text": text or None,
-             "rules": county_rules_standing(name)}
+             "rules": county_rules_standing(name), "water": pws_facts(name)}
     author = u.get("name") or u.get("email")
     html = memo_mod.county_html(brief, u["workspace"], author=author)
     md = memo_mod.county_markdown(brief, u["workspace"])

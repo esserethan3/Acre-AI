@@ -288,9 +288,7 @@ def main() -> None:
     if ELECTRIC not in ov.layer_names():
         print(f"  !! data/overlays/{ELECTRIC}.geojson missing — run build_electric.py; "
               f"the electric utility stays UNSTAMPED on this run", flush=True)
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     idx: dict = {}                       # one prepared index per layer, shared across counties
     for p in paths:
         t0 = time.time()

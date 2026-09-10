@@ -82,9 +82,7 @@ def main() -> None:
     for layer in ("ccn_water", "ccn_sewer"):
         if layer not in ov.layer_names():
             raise SystemExit(f"{layer} overlay missing — run build_ccn.py first")
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     tot = {"parcels": 0, "water": 0, "sewer": 0}
     for p in paths:
         t0 = time.time()

@@ -523,8 +523,7 @@ def main() -> None:
         ap.error("--county NAME, --counties A,B or --all")
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
              [os.path.join(a.cad_dir, f"{c.strip()}.json") for c in a.counties.split(",") if c.strip()] if a.counties else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".") and os.path.basename(p)[:-5] != "lead_history"))
+             cadio.county_paths(a.cad_dir))
     if a.tenure:
         done = {}
         if a.skip_done and os.path.exists(TENURE_LEDGER):

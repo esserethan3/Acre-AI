@@ -173,9 +173,7 @@ def main() -> None:
     for r in allrecs:
         by_county.setdefault(r["county"], []).append(r)
     print(f"  {len(allrecs):,} well records across {len(by_county)} counties")
-    paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
-             sorted(p for p in glob.glob(os.path.join(a.cad_dir, "*.json"))
-                    if "." not in os.path.basename(p)[:-5] and not os.path.basename(p).startswith(".")))
+    paths = cadio.county_paths(a.cad_dir, a.county)
     tot = {"parcels": 0, "with_working": 0, "with_plugged": 0}
     for p in paths:
         county = os.path.basename(p)[:-5]

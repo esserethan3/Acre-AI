@@ -5456,6 +5456,33 @@ check(_p4["pads"] == [] and "no buildable pad of 2 acres" in _pads.facts(_p4)[0]
 _p5 = _pads.generate([], _gl0, _gt0)
 check(_p5.get("why_none") == "no developable polygon" and _pads.facts(_p5) == [], "no polygon, no pads")
 
+print("the parcel outline, and how it is tied to the account")
+import outline as _ol
+# Bexar's PROP_ID is a six-digit internal id, so the digit comparison against
+# the account is False on all 703,258 of its parcels. The area identity is the
+# proof that survives: gross_acres IS this layer's GIS_AREA.
+_olb = {"prop_id": "157061", "matched": False, "gis_acres": 26.7790792782, "legal_acres": 26.93, "drawn_acres": 26.79,
+        "tax_year": "2025", "source": "Bexar Appraisal District", "vertices": 8,
+        "footprints": {"count": 0, "footprint_m2": 0, "largest_m2": 0}}
+_olf = _ol.facts(_olb, 26.7790792782)
+check(_ol.confirmed(_olb, 26.7790792782) == "area"
+      and not any("may be a neighbour" in f for f in _olf)
+      and any("the record the parcel's own acreage was read from" in f for f in _olf),
+      f"an id in another id space does not raise the neighbour caveat when the areas are the same record ({_olf[-1][:60]})")
+check(_ol.confirmed(dict(_olb, matched=True), None) == "id", "a matching id needs no acreage")
+check(_ol.confirmed(dict(_olb, gis_acres=26.9), 26.7790792782) is None
+      and any("may be a neighbour" in f for f in _ol.facts(dict(_olb, gis_acres=26.9), 26.7790792782)),
+      "neither id nor area ties the polygon to the account — the caveat stands")
+# THE ACREAGE CROSS-CHECK MUST NOT BE THE ROLL. gross_acres is this polygon's
+# own GIS_AREA, so a roll comparison compares the shape to itself and passes
+# on every parcel in the state, including one whose deed says something else.
+check(any("the deed and the map agree" in f for f in _olf), "26.79 drawn against 26.93 legal is under a percent — they agree")
+_ol5 = dict(_olb, gis_acres=5.6382316148, drawn_acres=5.64, legal_acres=5.0)
+_ol5f = _ol.facts(_ol5, 5.6382316148)
+check(any("11% below the drawn outline" in f and "a survey settles" in f for f in _ol5f),
+      f"a deed of 5.0 acres under a 5.64-acre outline is an 11% disagreement OF THE DRAWN OUTLINE (not 13% of the deed — the base is the figure the sentence names), and the roll could never have caught either ({[f for f in _ol5f if 'legal' in f]})")
+check(_ol.facts(None, 5.0) == [] and _ol.facts({}, None) == [], "no outline, no facts")
+
 print("site concept")
 import concept as _con
 from shapely.geometry import LineString as _cls

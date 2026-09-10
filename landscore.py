@@ -118,6 +118,20 @@ def figure(v) -> str:
     return f"{n:,.0f}"
 
 
+def searched(cap_m: float) -> str:
+    """A pass's search radius as whole miles, ALWAYS ROUNDED DOWN.
+
+    A sentence that reports an absence makes a claim about everything inside a
+    circle, so the circle it names must never be wider than the one the pass
+    actually swept. facilities_bulk stops at 40,000 m; "no rail within 25 mi"
+    overstated that by 0.15 mi, and a line sitting at 24.9 mi fell in the gap —
+    found by nobody, denied by the popup. Flooring gives away a little reach
+    and keeps the sentence true. Callers pass the pass's own constant so the
+    two can never drift apart.
+    """
+    return f"{int(float(cap_m) / 1609.344)} mi"
+
+
 # ------------------------------------------------------------- sub-scores ----
 
 def _apply_well_evidence(parcel: Parcel, s: float, conf: float,

@@ -12,7 +12,9 @@ Reads the layers build_facilities.py wrote and stamps, per parcel:
     parcel.rail_class       "main line", "branch line", "industrial lead", ...
     parcel.rail_owner       owning railroad reporting mark, e.g. "UP", "BNSF"
     parcel.rail_line        subdivision name where the layer carries one
-    parcel.airport_m        metres to the nearest public-use airport
+    parcel.airport_m        metres to the nearest public-use airport; absent past
+                            AIRPORT_FAR_M, which the airport row reports as an
+                            absence rather than as silence
     parcel.airport_name     its name
     parcel.airport_faa      its FAA identifier
     parcel.airport_customs  True where it is a customs port of entry

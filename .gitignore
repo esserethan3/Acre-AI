@@ -58,3 +58,9 @@ data/facilities/.echo_exporter.zip
 # The FAA daily obstacle download cache: build_obstacles.py streams a Texas
 # slice out of it. The 3.3 MB result is committed; the raw archive is not.
 data/facilities/.dof.zip
+
+# The USFS WHP national archive: build_wildfire.py clips a Texas window out
+# of it. The 4 MB result is committed; the 368 MB archive and the extracted
+# national raster are not.
+data/wildfire/.whp2023.zip
+data/wildfire/.whp2023_cls_conus.tif

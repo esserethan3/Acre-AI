@@ -76,6 +76,11 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  # the rule knows — the fourth field this session to need
                  # naming for that reason.
                  "parcel.obstacles_5mi",
+                 # The WHP class number. "value" IS in the suffix list, but
+                 # "parcel.whp_value" ends in "_value" only by luck of naming —
+                 # it is named here so the intent is explicit rather than
+                 # depending on a regex that happens to match.
+                 "parcel.whp_value",
                  # The well pass's two counts. Neither ends in a suffix the rule
                  # above recognises, so without naming them here they would index
                  # as STRINGS — which renders perfectly and silently breaks every
@@ -104,7 +109,9 @@ BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parc
               "parcel.bridge_on_road",
               # The crossing read's two flags: is it a public crossing, and is
               # it on the road this parcel actually uses.
-              "parcel.rail_xing_public", "parcel.rail_xing_on_road"}
+              "parcel.rail_xing_public", "parcel.rail_xing_on_road",
+              # The wildfire pass's measured-absence marker.
+              "parcel.whp_checked"}
 KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years",
             "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
 

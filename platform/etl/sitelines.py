@@ -164,14 +164,34 @@ def wildfire_line(r: dict) -> str | None:
     model. What would burn, not whether it will — no hazard rating here."""
     model, group = r.get("parcel.fuel_model"), r.get("parcel.fuel_group")
     burn, high = _num(r.get("parcel.burnable_pct")), _num(r.get("parcel.high_fuel_pct"))
-    if not model:
+    whp = r.get("parcel.whp_class")
+    if not model and not whp and not r.get("parcel.whp_checked"):
         return None
-    bits = [f"{model}" + (f" ({group})" if group and group not in str(model) else "")]
+    bits = []
+    if model:
+        bits.append(f"{model}" + (f" ({group})" if group and group not in str(model) else ""))
     if burn is not None:
         bits.append(f"{burn:g}% of the window burnable")
     if high is not None:
         bits.append(f"{high:g}% high-load shrub, timber or grass fuel" + (" — a wildfire assessment reads this first" if high >= 25 else ""))
-    return " · ".join(bits) + " — LANDFIRE 2024 fuel models at the centroid: what would burn, not a hazard rating"
+    tail = "LANDFIRE 2024 fuel models at the centroid: what would burn, not a hazard rating"
+    # The Forest Service's hazard class sits BESIDE the fuel model, not over it:
+    # the fuel model says what would burn, WHP says whether a fire here would be
+    # hard to contain, which folds in ignition history and terrain the fuel model
+    # cannot see. Two tracts on identical grass can land in different classes.
+    if whp:
+        near = _num(r.get("parcel.whp_high_pct"))
+        bits.append(f"USFS hazard potential {whp}"
+                    + (f", {near:g}% of the window High or Very High" if near else ""))
+        tail += ("; USFS Wildfire Hazard Potential 2023 RANKS places against each other "
+                 "and is not a probability that this tract burns, an insurance rating or "
+                 "a forecast for any year")
+        if whp in ("Non-burnable", "Water"):
+            tail += (" — and Non-burnable and Water are the ABSENCE of a hazard class, "
+                     "which is why neither carries a number")
+    elif r.get("parcel.whp_checked"):
+        bits.append("no USFS hazard class coded at the centroid")
+    return " · ".join(bits) + " — " + tail
 
 
 def landcover_line(r: dict) -> str | None:
@@ -1158,6 +1178,8 @@ SITE_FIELDS = (
     "parcel.obstacle", "parcel.obstacle_m", "parcel.obstacle_ft",
     "parcel.obstacle_type", "parcel.obstacle_lit", "parcel.obstacles_5mi",
     "parcel.aadt_10yr_pct", "parcel.aadt_19yr_pct", "parcel.aadt_trend_yr",
+    "parcel.whp_checked", "parcel.whp_class", "parcel.whp_value",
+    "parcel.whp_high_pct", "parcel.whp_burnable_pct",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",

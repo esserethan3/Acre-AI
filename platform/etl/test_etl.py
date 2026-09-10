@@ -3973,6 +3973,74 @@ check(all(k in _tb.FIELDS for k in _ttypes),
       "leaving a nineteen-year figure beside a fresh five-year one")
 
 print()
+print("wildfire hazard potential (USFS WHP 2023)")
+import build_wildfire as _bw                                        # noqa: E402
+import wildfire_bulk as _wb2                                        # noqa: E402
+
+# The class codes were read off the raster's own value attribute table, not
+# recalled. The distinction that matters is 6 and 7: they are the ABSENCE of a
+# hazard class, and folding them into the ordinal scale would rank a lake as
+# more dangerous than a Very High hillside in any numeric screen.
+check(_bw.CLASS == {1: "Very Low", 2: "Low", 3: "Moderate", 4: "High",
+                    5: "Very High", 6: "Non-burnable", 7: "Water"},
+      "the WHP classes come from the raster's own attribute table")
+check(_bw.HAZARD_SCALE == (1, 2, 3, 4, 5) and 6 not in _bw.HAZARD_SCALE
+      and 7 not in _bw.HAZARD_SCALE,
+      "the hazard SCALE stops at 5 — Non-burnable and Water are off it, so no "
+      "numeric screen can rank a lake above a Very High hillside")
+check(_bw.HIGH == (4, 5), "High and Very High are the two the window share counts")
+
+check(_wb2.window_radius_px(0) == 1 and _wb2.window_radius_px(None) == 1,
+      "a parcel with no acreage still gets one pixel, never zero — a zero-radius "
+      "window is an empty array and a silent absence")
+check(_wb2.window_radius_px(10) == 1 and _wb2.window_radius_px(100000) == _wb2.MAX_R_PX,
+      "a ten-acre tract is under one 270 m pixel, and a vast one is capped so the "
+      "window stays about the parcel rather than the county")
+
+_wl = _sl.wildfire_line
+check(_wl({}) is None, "no fuel model, no hazard class and no pass is silence")
+_w1 = _wl({"parcel.fuel_model": "GR2", "parcel.burnable_pct": 88.0,
+           "parcel.high_fuel_pct": 12.0, "parcel.whp_class": "Moderate",
+           "parcel.whp_high_pct": 6.0, "parcel.whp_checked": True})
+check("GR2" in _w1 and "USFS hazard potential Moderate" in _w1,
+      "the fuel model and the hazard class stand BESIDE each other — the first "
+      "says what would burn, the second whether a fire would be hard to contain")
+check("RANKS places against each other" in _w1
+      and "not a probability that this tract burns" in _w1
+      and "insurance rating" in _w1,
+      "...and the row refuses all three misreadings of a hazard class")
+_w2 = _wl({"parcel.whp_class": "Water", "parcel.whp_checked": True})
+check("ABSENCE of a hazard class" in _w2 and "neither carries a number" in _w2,
+      "water says in words why it has no number")
+check("no USFS hazard class coded" in _wl({"parcel.whp_checked": True}),
+      "a parcel the pass measured and found uncoded says so, rather than going quiet")
+
+_wtypes = {"parcel.whp_checked": "bool", "parcel.whp_class": "string",
+           "parcel.whp_value": "double", "parcel.whp_high_pct": "double",
+           "parcel.whp_burnable_pct": "double"}
+check(not {k: _bi.kind(k) for k, v in _wtypes.items() if _bi.kind(k) != v},
+      "the class number indexes as a number and the measured-absence marker as a bool")
+check(all(k in _sl.SITE_FIELDS for k in _wtypes) and all(k in _wb2.FIELDS for k in _wtypes),
+      "all five travel with the site document and are declared by the pass")
+
+_wpath = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
+                                      "data", "wildfire", "whp_texas.tif"))
+if os.path.exists(_wpath):
+    import rasterio as _rio                                          # noqa: E402
+    with _rio.open(_wpath) as _wr:
+        check(str(_wr.crs) == "EPSG:5070",
+              f"the clip stays in the source's own CONUS Albers ({_wr.crs}) — "
+              f"reprojecting a class raster resamples categories into ones that "
+              f"were never in it")
+        check(_wr.res == (270.0, 270.0), f"at the source's 270 m pixel {_wr.res}")
+        _wnd = int(_wr.nodata or 255)
+        _wa = _wr.read(1)
+    _wbad = set(int(v) for v in _wa.flatten().tolist()) - set(_bw.CLASS) - {_wnd}
+    check(not _wbad,
+          f"and every pixel is a coded class or nodata — nothing outside the "
+          f"attribute table survived the clip (strays: {sorted(_wbad)})")
+
+print()
 print("geoai audit: geometry repair, weight sensitivity, discount clusters")
 _pt = _mod("polytree")
 _bow = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(0, 0), (2, 2), (2, 0), (0, 2), (0, 0)]]}, "properties": {"NAME": "bow-tie"}}

@@ -48,6 +48,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | ECHO enforcement and compliance history | U.S. Environmental Protection Agency | public domain; a compliance record describes the FACILITY, EPA's coordinate is often its mailing address, and nothing here is a finding about neighbouring land | "EPA ECHO" |
 | Emergency Response incident record | Texas Commission on Environmental Quality (data.texas.gov) | public domain; county-grain only — TCEQ publishes no coordinate, and an incident is a report logged rather than a finding | "TCEQ Emergency Response" |
 | Digital Obstacle File | Federal Aviation Administration | public domain; a record of a structure at the accuracy code the record carries, not a lease, an easement or a statement about guy wires | "FAA Digital Obstacle File, <currency date>" |
+| Wildfire Hazard Potential 2023 | USDA Forest Service, Rocky Mountain Research Station | public domain; a RELATIVE ranking of containment difficulty, not a probability, an insurance rating or a forecast | "USFS Wildfire Hazard Potential 2023" |
 | Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES, Building Permits Survey county files | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |
 | Opportunity Zones | HUD / Treasury | public domain | "HUD" |
 | Nonattainment areas (Green Book) | EPA | public domain | "EPA Green Book" |

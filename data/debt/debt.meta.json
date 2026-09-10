@@ -1,0 +1,24 @@
+{
+ "aggregation_note": "A county's page is not the county government alone: the board rolls the county and every issuer it files alongside it \u2014 toll road authorities, housing finance, health facilities, industrial development and public facility corporations \u2014 into ONE record reached by several names. Harris is six names on one page and its revenue-supported balance is very largely the Harris County Toll Road Authority's. The tax-supported / revenue-supported split still separates what the taxing power backs from what it does not, which is the distinction that matters; included_issuers names whose debt is in each record so revenue_supported is never read as 'the county owes this too'.",
+ "conduit_note": "A CONDUIT issuance is debt sold through a county on behalf of a private borrower: the borrower repays it, the county pledges nothing, and no taxpayer there is liable for a cent. The board's register marks such an issuer with a '-CONDUIT' suffix that resolves to the SAME page as the issuer itself \u2014 it is a search alias, not a second entity, and a first pass here read it as one and double-counted. has_conduit_debt is therefore a flag on the county, and the money it refers to already sits inside revenue_supported. It is never added to tax_supported.",
+ "counties_with_their_own_figure": 254,
+ "counties_without": [],
+ "county_issuers_listed": 329,
+ "distinct_issuer_pages": 254,
+ "issuer_pages_fetched": 254,
+ "issuers_unparsed": [],
+ "issuers_unresolved": [
+  "Texas Midwest Public Facility Corporation",
+  "IAH Public Facility Corporation",
+  "Capital Industrial Development Corporation",
+  "North Central Texas Health Facilities Development Corporation",
+  "Capital Health Facilities Development Corporation",
+  "East Fort Bend County Development Authority",
+  "County Jail Public Facility Corporation of Willacy County"
+ ],
+ "reading_note": "A balance is not a rate. What a county owes says where a rate could go, not where it will: a county can retire debt, refund it, or levy against a growing base and never raise the rate at all. Only tax_supported is secured by the taxing power; revenue_supported is repaid from a project's own receipts or by a private borrower, and summing the two would tell a buyer they stand behind debts nobody will bill them for.",
+ "retrieved": "2026-09-10",
+ "scope_note": "This is the COUNTY GOVERNMENT's debt alone, and it is usually the smaller part of what a rural acre is levied for. School district debt is normally the largest single component and a MUD's bonds can dwarf both; neither is included. Neither can be joined honestly either \u2014 an ISD crosses county lines and the board's register carries no geography \u2014 so apportioning them would be a guess dressed as a figure.",
+ "source": "Texas Bond Review Board data center",
+ "source_url": "https://data.brb.texas.gov/"
+}

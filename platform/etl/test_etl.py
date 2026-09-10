@@ -4839,6 +4839,60 @@ check(any(w.startswith("energyscore.") for w, _ in _fams.values()),
       f"...including the engine-read markers, which no row gates on "
       f"({sorted({w.split('.')[0] for w, _ in _fams.values()})})")
 
+# ---- the redaction audit's own detector, against PLANTED leaks ---------------
+# A privacy check is only worth its output if it catches a leak and does not cry
+# wolf, and this one did both wrongly on the statewide run of 2026-09-10. Four
+# findings, all false, from two separate defects:
+#
+#   SUBSTRING WHERE A WORD WAS MEANT. Tokens come out of a word regex and were
+#   tested with plain `in`, so DESIGN matched inside "designation" (Lubbock) and
+#   INCORPORATED inside "unincorporated" (Parker). The module's own docstring
+#   warns about this exact shape twice, for "0 acres" inside "5.0 acres".
+#
+#   THE CONTROL CANCELS ONLY WHAT IT RENDERS. A conditional clause that fires
+#   for one parcel and not for the control memo is indistinguishable from a
+#   leak: SHALLOW from "shallow rock or hardpan" (Upton) and ACTION from
+#   "formal action" (Hopkins) are template vocabulary the renderer emits with
+#   no owner input at all.
+#
+# And the fix for the second nearly opened a hole: a run of adjacent owner WORDS
+# outranks the template excuse, but _WORD keeps only words of six letters or
+# more, so in "SHALLOW WATER RANCH LLC" it keeps SHALLOW alone and the run could
+# never form. A planted leak caught that before it shipped; _phrases now walks
+# the raw sequence. These cases are the audit's own regression suite.
+_TPL = _spk._template_words()
+check(len(_TPL) > 500, f"the template vocabulary is read from real string literals ({len(_TPL)} words)")
+
+def _leaks(owner, memo, county="Wise"):
+    _t = [w.upper() for w in _spk._WORD.findall(owner)]
+    _x = memo.upper()
+    _w = lambda t, h: bool(_re.search(r"\b" + _re.escape(t) + r"\b", h))
+    _hit = [T for T in _t if _w(T, _x) and T != county.upper()]
+    _run = any(_re.search(r"\b" + r"\s+".join(_re.escape(w) for w in ph) + r"\b", _x)
+               for ph in _spk._phrases(owner))
+    return [T for T in _hit if _run or T not in _TPL]
+
+for _who, _own, _memo, _want in (
+    ("a whole owner name verbatim", "HOLLINGSWORTH FAMILY TRUST",
+     "The tract is held by HOLLINGSWORTH FAMILY TRUST and sits north of town.", True),
+    ("one distinctive surname alone", "ZBRANEK ENTERPRISES LLC",
+     "Contact ZBRANEK about the eastern boundary.", True),
+    ("an owner built only from template words", "SHALLOW WATER RANCH LLC",
+     "The site has SHALLOW WATER RANCH conditions to the south.", True),
+    ("a legal description verbatim", "ABSTRACT 412 HOLLINGSWORTH SURVEY TRACT 3",
+     "Lying in the HOLLINGSWORTH SURVEY, abstract 412.", True),
+    ("Upton: a template word, not adjacent", "SHALLOW CREEK HOLDINGS",
+     "restrictive layer at 41 cm - shallow rock or hardpan", False),
+    ("Lubbock: DESIGN inside designation", "DESIGN GROUP LP",
+     "Opportunity Zone - 2018 designation of the census tract", False),
+    ("Parker: INCORPORATED inside unincorporated", "INCORPORATED VENTURES",
+     "unincorporated, outside any city's ETJ - county platting only", False),
+):
+    _got = bool(_leaks(_own, _memo))
+    check(_got == _want,
+          f"redaction detector, {_who}: expected {'a finding' if _want else 'silence'}, "
+          f"got {_leaks(_own, _memo) or 'silence'}")
+
 # ---- the range a buyer actually types ---------------------------------------
 # "between 40 and 80 acres" is the most natural way to ask for a range and the
 # parser did not read it as one: the range pattern needed "-" or "to", so the

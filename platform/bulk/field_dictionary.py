@@ -18,7 +18,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BULK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "etl")); sys.path.insert(0, BULK)
 DEST = os.path.join(ROOT, "platform", "docs", "site-fields.md")
-FIELD_RE = re.compile(r"^\s{4}(parcel\.[A-Za-z0-9_]+(?:\s*/\s*parcel\.[A-Za-z0-9_]+)*)\s{2,}(.*\S)?\s*$")
+# A field line is `parcel.name` (or a / -joined group of them) at exactly four
+# spaces, with its description on the same line or on the continuations below.
+# The separator was two spaces, which sounds harmless and silently dropped 21
+# fields: these blocks align descriptions in a column, so the LONGEST name in
+# any block necessarily leaves one space, and a name too long for the column
+# leaves none at all. Both are the format working as intended, not sloppiness.
+# One space is enough because the four-space indent already separates a field
+# line from prose; test_etl asserts no `parcel.` line goes unparsed and that
+# no field arrives without a description, which is what the strict rule was
+# really guarding against.
+FIELD_RE = re.compile(r"^\s{4}(parcel\.[A-Za-z0-9_]+(?:\s*/\s*parcel\.[A-Za-z0-9_]+)*)(?:\s+(\S.*?))?\s*$")
 CONT_RE = re.compile(r"^\s{20,}(\S.*\S)\s*$")
 
 
@@ -45,7 +55,9 @@ def fields_of(path: str) -> list:
     return [(n, d) for names, d in out for n in names]
 
 
-def main() -> None:
+def render() -> tuple[str, int, int, int]:
+    """(page text, fields, modules, fields in the site document) — no write, so
+    a test can compare the committed page against what this would produce."""
     try:
         from sitelines import SITE_FIELDS
     except Exception:
@@ -85,9 +97,15 @@ def main() -> None:
         for f, d in rows:
             lines.append(f"| `{f}` | {'✓' if f in SITE_FIELDS else ''} | {d.replace('|', '/')} |")
         lines.append("")
+    in_site = sum(1 for _, _, r in sections + others for f, _ in r if f in SITE_FIELDS)
+    return "\n".join(lines), total, len(sections) + len(others), in_site
+
+
+def main() -> None:
+    text, total, modules, in_site = render()
     with open(DEST, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines))
-    print(f"{DEST}: {total} fields, {len(sections) + len(others)} modules, {sum(1 for _, _, r in sections + others for f, _ in r if f in SITE_FIELDS)} in the site document")
+        fh.write(text)
+    print(f"{DEST}: {total} fields, {modules} modules, {in_site} in the site document")
 
 
 if __name__ == "__main__":

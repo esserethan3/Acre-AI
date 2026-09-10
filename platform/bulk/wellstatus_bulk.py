@@ -17,7 +17,7 @@ cad_local/<County>.json, per parcel:
     parcel.well_completed       most recent completion date on the tract
     parcel.well_use             the deepest unplugged well's stated use
     parcel.well_nearest_m       metres to the nearest well of any status
-    parcel.well_nearest_status
+    parcel.well_nearest_status  that well's status, working or plugged
     parcel.wells_1mi            reports within a mile, any status — the density
                                 that says whether the neighbours found water
 

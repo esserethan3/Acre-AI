@@ -12,7 +12,7 @@ data/overlays/ccn_water and ccn_sewer, built by build_ccn.py):
                           bounded water service area
     parcel.water_ccn_no   the PUC certificate number (joins to the docket)
     parcel.sewer_ccn      same for sewer
-    parcel.sewer_ccn_no
+    parcel.sewer_ccn_no   its certificate number
 
 WHAT A HIT MEANS. Inside a water CCN the certificate holder must serve on
 request (Water Code 13.250), so a subdivision there can plat on public water

@@ -26,7 +26,11 @@ what share carry any of the fields that row actually reports. A marker at
 100% whose layer is at 0% is the signature; it exits 1 when it finds one.
 A layer genuinely absent from a county looks the same, so the flag is a
 question, not a verdict — but it is the question worth asking after a pass
-grows.
+grows. It reads finished counties when there are any and an even sample of
+thirty otherwise: it once demanded a county with EVERY pass done, which is a
+state the roll is essentially never in, so the audit printed "no county has
+every pass yet" and exited — inside a chain step ending in `|| true`, where
+checking nothing and passing look exactly alike.
 
 --redaction checks the memo against the REAL owner name, legal description
 and situs address of the parcel it was written for. The suite already tests
@@ -156,13 +160,34 @@ def marker_families() -> dict:
     return out
 
 
+SAMPLE_COUNTIES = 30
+
+
 def markers(county: str | None) -> int:
     fams = marker_families()
-    counties = [county] if county else finished_counties()
+    # A COUNTY NEED NOT HAVE RUN EVERY PASS FOR THIS AUDIT TO MEAN SOMETHING.
+    # The counting below is per marker: a county that has not run a family's
+    # pass carries none of its markers and is simply not evidence about it.
+    # Insisting on a fully finished county meant the audit ran only when the
+    # whole state was idle — and it never is. It printed "no county has every
+    # pass yet" and exited, inside a chain step that ends in `|| true`, so an
+    # audit that checked nothing was indistinguishable from one that passed.
+    if county:
+        counties, why, note = [county], county, ""
+    elif (finished := finished_counties()):
+        counties, why = finished, f"{len(finished)} finished counties"
+        note = ""
+    else:
+        # deterministic, bounded: the audit streams every record it is given and
+        # shares a memory cgroup with whatever else the chain is running
+        every = sorted(ic.counties_on_disk())
+        counties = every[::max(1, len(every) // SAMPLE_COUNTIES)][:SAMPLE_COUNTIES]
+        why = f"{len(counties)} of {len(every)} counties"
+        note = " (no county has every pass yet, so they were sampled evenly by name)"
     if not counties:
-        raise SystemExit("no county has every pass yet")
+        raise SystemExit("no county files on disk")
     fields = tuple(sorted({f for mk, (_, fam) in fams.items() for f in (mk,) + fam}))
-    print(f"{len(fams)} markers over {len(counties)} counties\n")
+    print(f"{len(fams)} markers over {why}{note}\n")
     # A CHECK THAT FOUND NOTHING TO CHECK MUST NOT READ AS A PASS. The pairings
     # are read from each row's SOURCE, and wrapping the rows to tidy their
     # whitespace made every row's source one comprehension line with no

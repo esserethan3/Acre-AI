@@ -1893,6 +1893,29 @@ def main() -> None:
     print("all portal tests passed" if not _fails else f"{_fails} portal test(s) failed")
     sys.exit(1 if _fails else 0)
 
+    # ---- what stands behind the county's tax rate ----------------------------
+    # The tax-supported figure and the revenue-supported one are printed apart
+    # and never added: only the first is pledged against the taxing power, and
+    # the Bond Review Board folds a county's toll authority and finance
+    # corporations into the same record, so the second is often somebody else's
+    # debt entirely.
+    _cbd = A.debt_facts("Bell")
+    check(_cbd and _cbd["tax_supported"] is not None
+          and f"${_cbd['tax_supported']:,}" in _cbh
+          and "not a rate" in _cbh and "COUNTY's debt alone" in _cbh
+          and "School district debt is normally the largest" in _cbh,
+          f"the brief says what stands behind the rate (${_cbd['tax_supported']:,} "
+          f"tax-supported), that a balance is not a rate, and that the school and "
+          f"MUD debt most of a rural tax bill actually is are not in the figure")
+    check(f"${_cbd['tax_supported']:,} tax-supported" in _cbm
+          and "not counted here" in _cbm,
+          "...and the markdown carries the same figure and the same limit")
+    # A county with no debt record still renders, as with water.
+    _wb_nodebt = dict(_wb, debt=None)
+    check("stands behind the rate" not in _memo_w.county_html(_wb_nodebt, {"name": "W"}),
+          "with no debt record the line is omitted rather than printed empty")
+
+
 
 if __name__ == "__main__":
     main()

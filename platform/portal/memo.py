@@ -928,6 +928,26 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
     parts.append(h("The roll") + f"<table><tr><th>Special appraisal</th><th>Homestead</th><th>Held 7 years or more</th><th>Median assessed land value an acre</th></tr>"
                  f"<tr><td>{_pctf(f['special_appraisal_share'])}</td><td>{_pctf(f['homestead_share'])}</td><td>{_pctf(f['held_7yr_share'])}</td>"
                  f"<td>{'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}</td></tr></table>")
+    debt = c.get("debt")
+    if debt and debt.get("tax_supported") is not None:
+        parts.append(f"<p>What stands behind the rate, fiscal {debt.get('fiscal_year') or '—'}: "
+                     f"the county government owes <b>${debt['tax_supported']:,}</b> of "
+                     f"tax-supported debt"
+                     + (f", and a further ${debt['revenue_supported']:,} is outstanding on the "
+                        f"revenue side — toll, facility and finance-corporation bonds the board "
+                        f"folds into this county's record, repaid from their own receipts rather "
+                        f"than from the levy" if debt.get("revenue_supported") else
+                        " and carries no revenue-supported debt")
+                     + (". Some of that revenue-side balance is CONDUIT debt: sold through the "
+                        "county for a private borrower who repays it, with the county pledging "
+                        "nothing and no taxpayer here liable for any of it."
+                        if debt.get("has_conduit_debt") else ".")
+                     + "</p><p class=mute>Only the tax-supported figure is secured by the county's "
+                       "taxing power, and it is not a rate: a county can retire debt, refund it, or "
+                       "levy against a growing base and never raise the rate at all. This is the "
+                       "COUNTY's debt alone — school district debt is normally the largest single "
+                       "part of a rural tax bill and a MUD's bonds can dwarf both, and neither is "
+                       "counted here.</p>")
     if water and water.get("systems"):
         cats = water.get("categories") or []
         paper = sum(x["violations"] for x in cats if x["code"] in ("MR", "MON", "RPT"))
@@ -1008,6 +1028,15 @@ def county_markdown(c: dict, ws: dict) -> str:
     L += ["", "## The roll", "", f"- special appraisal on {_pctf(f['special_appraisal_share'])} of parcels",
           f"- homestead on {_pctf(f['homestead_share'])}", f"- held seven years or more: {_pctf(f['held_7yr_share'])}",
           f"- median assessed land value an acre: {'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}"]
+    dbt = c.get("debt")
+    if dbt and dbt.get("tax_supported") is not None:
+        L += [f"- county government debt, FY{dbt.get('fiscal_year') or '—'}: "
+              f"**${dbt['tax_supported']:,} tax-supported**"
+              + (f", ${dbt['revenue_supported']:,} revenue-supported (repaid from project "
+                 f"receipts, not the levy)" if dbt.get("revenue_supported") else ""),
+              "- _only the tax-supported figure is secured by the taxing power, and a balance is "
+              "not a rate. School district and MUD debt — usually the larger part of a rural tax "
+              "bill — are not counted here._"]
     w = c.get("water")
     if w and w.get("systems"):
         paper = sum(x["violations"] for x in (w.get("categories") or [])

@@ -18,7 +18,7 @@ list, the next actions, the markdown twin of the memo, and the exports
 (CSV, GeoJSON, KML, Excel) of any row set.
 """
 from __future__ import annotations
-import math
+import itertools, math
 import csv, io, json, re, time
 import html as _html
 import aerial
@@ -876,6 +876,23 @@ def _county_lines(c: dict, ask: dict | None) -> list[str]:
     L.append(f"On the roll, {_pctf(f['special_appraisal_share'])} of parcels carry an open-space or other special appraisal, "
              f"{_pctf(f['homestead_share'])} a homestead, and {_pctf(f['held_7yr_share'])} have been held seven years or more by the same owner on every roll the county has."
              + (f" Population grew {_num(f['growth_5yr_pct'], 1)}% over five years." if f.get("growth_5yr_pct") is not None else ""))
+    w = c.get("water")
+    if w and w.get("systems"):
+        L.append(f"{w['systems']:,} active public water systems serve some part of this county, "
+                 f"{w['community_systems']:,} of them serving people where they live and reaching "
+                 f"{w['population_served']:,} between them"
+                 + (f"; {w['groundwater_systems']:,} draw groundwater and {w['purchased_systems']:,} buy "
+                    f"their water rather than produce it" if w.get("groundwater_systems") else "")
+                 + ". "
+                 + (f"Since 2020, {w['health_based']:,} health-based violations are on record across "
+                    f"{w['systems_with_health_based']:,} of them"
+                    + (f", most often {w['worst_contaminants'][0]['name']}" if w.get("worst_contaminants") else "")
+                    + f"; the other {w['violations'] - w['health_based']:,} violations are a system "
+                      f"failing to sample or failing to file, which is a different fact and is never "
+                      f"added to the first."
+                    if w.get("violations") else
+                    "No violation is on record here since 2020 — which may mean good water or few "
+                    "systems, and the system count above is the half that says which."))
     return L
 
 
@@ -884,28 +901,68 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
     doing, what the roll says, the county's own encoded rules, and which of Acre's reads have run
     here. Every figure is the index's own; nothing is a forecast."""
     f = c["facts"]; ask = c.get("ask"); gates = c.get("gates") or []; cov = c.get("coverage") or {}
+    water = c.get("water")
     name = f"{f['county']} County"
+    # Section numbers used to be written out as "'3' if ask else '2'" at every
+    # heading, which held only while the sections never changed. Adding the
+    # water section would have renumbered four headings by hand and silently
+    # skipped one on the no-ask path. A counter cannot do that.
+    _n = itertools.count(1)
+    h = lambda t: f"<h2>{next(_n)} · {t}</h2>"
     parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre county brief — {_esc(name)}</title><style>{CSS}</style></head><body><div class=page>",
              f"<div class=head><div><div class=brand>ACRE AI · COUNTY BRIEF</div><h1>{_esc(name)}</h1>"
              f"<div class=mute>{_esc(c.get('text') or 'The county as the index holds it')}</div>"
              f"<div class=mute>Indexed {_esc(cov.get('indexed') or 'not dated')}</div></div>"
              f"<div style='text-align:right'><div class=score>{f['parcels']:,}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>PARCELS INDEXED</div></div></div>",
              "<div class=rec><b>SUMMARY</b><br>" + "".join(f"<p>{_esc(x)}</p>" for x in _county_lines(c, ask)) + "</div>",
-             "<h2>1 · The land, by size</h2><table><tr><th>Band</th><th>Parcels</th></tr>"
+             h("The land, by size") + "<table><tr><th>Band</th><th>Parcels</th></tr>"
              + "".join(f"<tr><td>{b['from']:,}{'–' + format(b['to'], ',') if b['to'] else '+'} acres</td><td>{b['parcels']:,}</td></tr>" for b in f["bands"]) + "</table>"]
     if ask:
-        parts.append(f"<h2>2 · What the ask finds here</h2><p>{_esc(c.get('text') or '')}</p>"
+        parts.append(h("What the ask finds here") + f"<p>{_esc(c.get('text') or '')}</p>"
                      f"<table><tr><th>Parcels meeting the hard requirements</th><th>Median acres</th><th>Largest</th><th>Median miles to HV</th></tr>"
                      f"<tr><td>{_num(ask.get('matched'))}</td><td>{_num(ask.get('acres_median'), 1)}</td><td>{_num(ask.get('acres_max'), 1)}</td><td>{_num(ask.get('transmission_median_mi'), 1)}</td></tr></table>"
                      f"<p class=mute>Readiness is not scored here: this is the screen's own count, not a shortlist. The search page ranks them.</p>")
-    parts.append(f"<h2>{'3' if ask else '2'} · Power</h2><table><tr><th>Within 3 miles of 345 kV</th><th>Within 3 miles of any HV line</th><th>County queue asking</th><th>With a signed agreement</th></tr>"
+    parts.append(h("Power") + f"<table><tr><th>Within 3 miles of 345 kV</th><th>Within 3 miles of any HV line</th><th>County queue asking</th><th>With a signed agreement</th></tr>"
                  f"<tr><td>{f['hv345_within_3mi']:,}</td><td>{f['hv_within_3mi']:,}</td><td>{_num(f.get('queue_mw'))} MW</td><td>{_num(f.get('queue_signed_mw'))} MW</td></tr></table>"
                  + (f"<p>Nearest planned transmission work: {_esc(f['grid_upgrade'])}. A planned project is where the utility is investing, not capacity for a new load; the TSP answers that.</p>" if f.get("grid_upgrade") else ""))
-    parts.append(f"<h2>{'4' if ask else '3'} · The roll</h2><table><tr><th>Special appraisal</th><th>Homestead</th><th>Held 7 years or more</th><th>Median assessed land value an acre</th></tr>"
+    parts.append(h("The roll") + f"<table><tr><th>Special appraisal</th><th>Homestead</th><th>Held 7 years or more</th><th>Median assessed land value an acre</th></tr>"
                  f"<tr><td>{_pctf(f['special_appraisal_share'])}</td><td>{_pctf(f['homestead_share'])}</td><td>{_pctf(f['held_7yr_share'])}</td>"
                  f"<td>{'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}</td></tr></table>")
+    if water and water.get("systems"):
+        cats = water.get("categories") or []
+        paper = sum(x["violations"] for x in cats if x["code"] in ("MR", "MON", "RPT"))
+        # The split has to ADD UP. A table showing 3,674 violations of which 900
+        # are health-based and 1,682 are monitoring invites the reader to
+        # subtract and find 1,092 unaccounted for — which is real, and is EPA's
+        # own "Other" category, so it gets its own column rather than a gap.
+        other = max(0, water["violations"] - water["health_based"] - paper)
+        parts.append(h("The water that is already here")
+                     + "<table><tr><th>Active systems</th><th>Serving homes</th><th>People served</th>"
+                       "<th>On groundwater</th><th>Buying their water</th></tr>"
+                     + f"<tr><td>{water['systems']:,}</td><td>{water['community_systems']:,}</td>"
+                       f"<td>{water['population_served']:,}</td><td>{water['groundwater_systems']:,}</td>"
+                       f"<td>{water['purchased_systems']:,}</td></tr></table>"
+                     + "<table><tr><th>Violations since 2020</th><th>Health-based</th>"
+                       "<th>Monitoring or reporting</th><th>Other</th><th>Still open</th>"
+                       "<th>Systems with a health-based one</th></tr>"
+                     + f"<tr><td>{water['violations']:,}</td><td>{water['health_based']:,}</td>"
+                       f"<td>{paper:,}</td><td>{other:,}</td><td>{water['unresolved']:,}</td>"
+                       f"<td>{water['systems_with_health_based']:,}</td></tr></table>")
+        if water.get("health_based_rules"):
+            parts.append("<table><tr><th>What the health-based ones broke</th><th>Violations</th></tr>"
+                         + "".join(f"<tr><td>{_esc(r['rule'])}</td><td>{r['violations']:,}</td></tr>"
+                                   for r in water["health_based_rules"]) + "</table>")
+        parts.append("<p class=mute>A health-based violation means the water left the plant outside a "
+                     "limit or a required treatment was not performed. A monitoring or reporting "
+                     "violation means the operator failed to sample or failed to file — worth knowing "
+                     "about an operator, and never the same thing, so the two are never summed. A "
+                     "violation is a record and not a measurement of today's water: a system that "
+                     "fixed a problem still carries the violations that led to it, which is why the "
+                     "still-open count is given apart. These are the systems serving the COUNTY, not "
+                     "this parcel's own supplier — a PUC certificate and an EPA system id share no "
+                     "key, and Acre does not guess at the join by name.</p>")
     st = c.get("rules") or {}
-    parts.append(f"<h2>{'5' if ask else '4'} · The county's own rules</h2>")
+    parts.append(h("The county's own rules"))
     if st.get("encoded"):
         parts.append(f"<p><b>Standing: {_esc(st.get('standing') or '')}.</b> {_esc(st.get('note') or '')}"
                      + (f" {st['verified_nodes']} of {st['cited_nodes']} cited nodes are verified." if st.get("cited_nodes") else "") + "</p>")
@@ -924,7 +981,7 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
             parts.append(f"<p class=mute>{len(gates) - 24} more rules are in the gate table.</p>")
     else:
         parts.append("<p class=mute>No rule set is encoded for this county yet: the engine reads the statutory floors and says so on every parcel here.</p>")
-    parts.append(f"<h2>{'6' if ask else '5'} · What Acre knows here</h2><table><tr><th>Read</th><th>Source</th><th>Parcels</th><th>Share</th><th>A blank means</th></tr>"
+    parts.append(h("What Acre knows here") + f"<table><tr><th>Read</th><th>Source</th><th>Parcels</th><th>Share</th><th>A blank means</th></tr>"
                  + "".join(f"<tr><td>{_esc(r['label'])}</td><td class=mute>{_esc(r['source'])}</td><td>{r['stamped']:,}</td><td>{_pctf(r['share'])}</td><td class=mute>{_esc(r['blank'])}</td></tr>"
                            for r in (cov.get("reads") or [])) + "</table>"
                  + (f"<p class=mute>Terrain read at {_esc(', '.join(str(x['metres']) + ' m on ' + format(x['parcels'], ',') + ' parcels' for x in cov['terrain_res_m']))}.</p>" if cov.get("terrain_res_m") else ""))
@@ -951,6 +1008,26 @@ def county_markdown(c: dict, ws: dict) -> str:
     L += ["", "## The roll", "", f"- special appraisal on {_pctf(f['special_appraisal_share'])} of parcels",
           f"- homestead on {_pctf(f['homestead_share'])}", f"- held seven years or more: {_pctf(f['held_7yr_share'])}",
           f"- median assessed land value an acre: {'—' if f.get('land_value_per_acre_median') is None else '$' + format(f['land_value_per_acre_median'], ',')}"]
+    w = c.get("water")
+    if w and w.get("systems"):
+        paper = sum(x["violations"] for x in (w.get("categories") or [])
+                    if x["code"] in ("MR", "MON", "RPT"))
+        other = max(0, w["violations"] - w["health_based"] - paper)
+        L += ["", "## The water that is already here", "",
+              f"- {w['systems']:,} active public water systems, {w['community_systems']:,} serving "
+              f"homes, {w['population_served']:,} people served",
+              f"- {w['groundwater_systems']:,} on groundwater; {w['purchased_systems']:,} buy their "
+              f"water rather than produce it",
+              f"- since 2020: {w['violations']:,} violations — **{w['health_based']:,} "
+              f"health-based** across {w['systems_with_health_based']:,} systems, {paper:,} "
+              f"monitoring or reporting, {other:,} other; {w['unresolved']:,} of the total still open"]
+        L += [f"- health-based violations by rule: "
+              + "; ".join(f"{r['rule']} {r['violations']:,}" for r in w["health_based_rules"])
+              ] if w.get("health_based_rules") else []
+        L += ["- _a health-based violation means the water was outside a limit; a monitoring or "
+              "reporting one means the operator failed to sample or file. The two are never summed. "
+              "These are the systems serving the COUNTY, not this parcel's supplier — a PUC "
+              "certificate and an EPA system id share no key and Acre does not guess at the join._"]
     L += ["", "## The county's own rules", ""]
     st = c.get("rules") or {}
     if st.get("encoded"):

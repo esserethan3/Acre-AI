@@ -1739,12 +1739,23 @@ def main() -> None:
     # the county brief: one county read as a county, under the same share token, PDF and markdown
     _cb = c.post("/api/reports/county", json={"county": "Bell"}).json()
     _cbh = c.get(_cb["url"]).text; _cbm = c.get(_cb["url"] + ".md").text
+    # THE SECTIONS ARE CHECKED BY ORDER, NOT BY NUMBER. These assertions used to
+    # name "4 · The county's own rules" outright, and adding the water section
+    # broke two tests that had nothing to do with water — the same brittleness
+    # that made memo.county_html compute its own headings as "'3' if ask else
+    # '2'". Both are now a counter and a sequence, so the next insertion moves
+    # the numbers and neither the renderer nor the suite has to be edited.
+    import re as _re_cb
+    _cbsec = lambda h: [m[1] for m in _re_cb.findall(r"<h2>(\d+) · ([^<]+)</h2>", h)]
+    _cbnum = lambda h: [int(m[0]) for m in _re_cb.findall(r"<h2>(\d+) · ([^<]+)</h2>", h)]
     check(_cb["county"] == "Bell" and _cb["parcels"] == 2 and _cb["matched"] is None and "COUNTY BRIEF" in _cbh
-          and "1 · The land, by size" in _cbh and "2 · Power" in _cbh and "3 · The roll" in _cbh
-          and "4 · The county's own rules" in _cbh and "5 · What Acre knows here" in _cbh and "What the ask finds here" not in _cbh
+          and _cbsec(_cbh) == ["The land, by size", "Power", "The roll",
+                               "The water that is already here",
+                               "The county's own rules", "What Acre knows here"]
+          and _cbnum(_cbh) == [1, 2, 3, 4, 5, 6] and "What the ask finds here" not in _cbh
           and "# Acre county brief — Bell County" in _cbm and "## The land, by size" in _cbm and "## What Acre knows here" in _cbm
           and "an assessment is not a price" in _cbh and "a read at 0% is one this county is missing" in _cbh,
-          f"a brief with no ask carries the land, the grid, the roll, the rules and the coverage, in the page and the markdown ({_cb['title'][:70]!r})")
+          f"a brief with no ask carries the land, the grid, the roll, the water, the rules and the coverage, in the page and the markdown ({_cb['title'][:70]!r})")
     check(A.memo_mod._gate_label({"path": "lot_size_rules[1].min_lot_acres"}) == "lot size rules 2 · min lot acres"
           and A.memo_mod._gate_label({"label": "Water"}) == "Water" and A.memo_mod._gate_label({}) == "—",
           "a rule names itself from the path it sits at, so no cell in the rules table is blank")
@@ -1757,10 +1768,42 @@ def main() -> None:
           "the brief is its own kind of memo on the Reports page")
     _cba = c.post("/api/reports/county", json={"county": "Bell", "text": _wcq}).json()
     _cbah = c.get(_cba["url"]).text
-    check(_cba["matched"] == _wc["counties"][0]["matched"] and "2 · What the ask finds here" in _cbah and "6 · What Acre knows here" in _cbah
+    check(_cba["matched"] == _wc["counties"][0]["matched"]
+          and _cbsec(_cbah)[:2] == ["The land, by size", "What the ask finds here"]
+          and _cbsec(_cbah)[-1] == "What Acre knows here"
+          and _cbnum(_cbah) == list(range(1, len(_cbsec(_cbah)) + 1))
+          and len(_cbsec(_cbah)) == len(_cbsec(_cbh)) + 1
           and _wcq in _cbah and "not a shortlist" in _cbah and "meet the ask" in _cba["title"]
           and "## What the ask finds here" in c.get(_cba["url"] + ".md").text,
           f"an ask on the brief counts what it finds in this county and says the search page ranks them ({_cba['matched']})")
+
+    # ---- the water already serving the county --------------------------------
+    # THE THREE-WAY SPLIT MUST ADD UP. A reader given "96 violations, 15 of them
+    # health-based" will subtract, so the brief shows all three parts —
+    # health-based, monitoring-or-reporting and EPA's own "other" — and they sum
+    # to the total it also prints. An earlier draft showed only the first two
+    # and left the remainder looking like a hole.
+    _cbw = A.pws_facts("Bell")
+    _paper = sum(x["violations"] for x in _cbw["categories"] if x["code"] in ("MR", "MON", "RPT"))
+    _other = _cbw["violations"] - _cbw["health_based"] - _paper
+    check(_cbw["health_based"] + _paper + _other == _cbw["violations"] and _other >= 0
+          and f"<td>{_cbw['violations']:,}</td>" in _cbh
+          and f"<td>{_cbw['health_based']:,}</td>" in _cbh
+          and f"<td>{_paper:,}</td>" in _cbh and f"<td>{_other:,}</td>" in _cbh,
+          f"the water table's three parts ({_cbw['health_based']} health-based, "
+          f"{_paper} monitoring or reporting, {_other} other) sum to the "
+          f"{_cbw['violations']} violations it prints beside them")
+    check("never summed" in _cbh and "share no key" in _cbh
+          and "not this parcel's own supplier" in _cbh
+          and "never summed" in _cbm and "not this parcel's supplier" in _cbm
+          and "share no key" in _cbm,
+          "page and markdown both say a health-based violation and a paperwork "
+          "one are never added together, and that these are the COUNTY's systems "
+          "rather than this parcel's supplier — the join Acre refuses to guess")
+    check("@" not in _cbw.get("worst_contaminants", [{}])[0].get("name", "")
+          and all(not any(ch.isdigit() for ch in x["means"]) for x in _cbw["categories"]),
+          "no administrator's email or phone reaches the brief — the water rows "
+          "carry counts and EPA's own category words, nothing about a person")
     _cbz = c.post("/api/reports/county", json={"county": "Bell", "overrides": {"acres_min": 100000}, "text": _wcq}).json()
     check(_cbz["matched"] == 0 and "0</td>" in c.get(_cbz["url"]).text, "an ask nothing here meets is a brief that says nought, not a refusal")
     check(all("DEMO-1" not in t and "SOMEONE" not in t for t in (_cbh, _cbm, _cbah)),

@@ -4709,6 +4709,27 @@ check(_land["verdict"] == "LIKELY NO-GO" and any("assemblage" in r for r in _lan
 
 import criteria as _cr
 
+# ---- the rows stay readable to the audit that reads them --------------------
+# Every siteline is wrapped so its output has runs of whitespace collapsed. The
+# first wrapper was an anonymous lambda, and spotcheck --markers reads each
+# row's SOURCE to learn which fields it reports — so every row's source became
+# one comprehension line with no parcel.* names in it, the audit found ZERO
+# marker families, and it printed "every marker is backed by the layer its row
+# reports". A clean bill of health over nothing at all, which is worse than a
+# red one. __wrapped__ is load-bearing, not decoration.
+import inspect as _insp                                             # noqa: E402
+import sitelines as _slw                                            # noqa: E402
+_opaque = [k for k, fn in _slw.LINES.items()
+           if "parcel." not in _insp.getsource(_insp.unwrap(fn))]
+check(not _opaque,
+      f"every siteline's source is readable through its tidy wrapper — the "
+      f"marker audit reads it to pair a marker with its layer ({_opaque[:6]})")
+check(_slw.LINES["power"].__name__ == "power_line",
+      f"...and each row keeps its own name ({_slw.LINES['power'].__name__})")
+# The tidying itself still happens.
+check(_slw._tidy("a   b\n\nc") == "a b c",
+      "the wrapper still collapses runs of whitespace, which is why it exists")
+
 # ---- the range a buyer actually types ---------------------------------------
 # "between 40 and 80 acres" is the most natural way to ask for a range and the
 # parser did not read it as one: the range pattern needed "-" or "to", so the

@@ -147,21 +147,45 @@ def markers(county: str | None) -> int:
         raise SystemExit("no county has every pass yet")
     fields = tuple(sorted({f for mk, (_, fam) in fams.items() for f in (mk,) + fam}))
     print(f"{len(fams)} markers over {len(counties)} counties\n")
+    # A CHECK THAT FOUND NOTHING TO CHECK MUST NOT READ AS A PASS. The pairings
+    # are read from each row's SOURCE, and wrapping the rows to tidy their
+    # whitespace made every row's source one comprehension line with no
+    # parcel.* names in it. This found zero markers and printed "every marker
+    # is backed by the layer its row reports" — a clean bill over nothing.
+    if not fams:
+        print("NO MARKER FAMILY WAS FOUND in sitelines — either no row gates on a "
+              "marker, or the rows are wrapped in something inspect.getsource "
+              "cannot see through. This proves nothing.")
+        return 1
     flagged = {}
     totals = {mk: [0, 0, 0] for mk in fams}          # marker, family, parcels
     for c in counties:
+        # COUNTED IN ONE STREAMING PASS. read_lite held a projected dict for
+        # every parcel — 1.7 million of them on Harris, several gigabytes for
+        # an answer that is four integers per marker. This audit runs at the
+        # end of a chain, beside whatever is still working, in the same memory
+        # cgroup; twice this session an unbounded read here or in a sibling
+        # sweep was OOM-killed, once taking a statewide pass with it.
+        per = {mk: [0, 0] for mk in fams}
+        n_recs = 0
         try:
-            data, _ = cadio.read_lite(os.path.join(ic.CAD, f"{c}.json"), fields)
+            for _apn, r in cadio.iter_records(os.path.join(ic.CAD, f"{c}.json")):
+                if not isinstance(r, dict):
+                    continue
+                n_recs += 1
+                for mk, (row, fam) in fams.items():
+                    if r.get(mk) is not None:
+                        per[mk][0] += 1
+                    if any(r.get(f) is not None for f in fam):
+                        per[mk][1] += 1
         except Exception as e:
             print(f"{c}: unreadable ({e})"); continue
-        recs = [r for r in data.values() if isinstance(r, dict)]
-        if not recs:
+        if not n_recs:
             continue
-        for mk, (row, fam) in fams.items():
-            n_mk = sum(1 for r in recs if r.get(mk) is not None)
-            n_fam = sum(1 for r in recs if any(r.get(f) is not None for f in fam))
+        for mk in fams:
+            n_mk, n_fam = per[mk]
             t = totals[mk]
-            t[0] += n_mk; t[1] += n_fam; t[2] += len(recs)
+            t[0] += n_mk; t[1] += n_fam; t[2] += n_recs
             if n_mk and not n_fam:
                 flagged.setdefault(mk, []).append(c)
     print(f"{'marker':30s} {'row':12s} {'marker':>8s} {'layer':>8s}   counties with the marker and no layer")
@@ -213,20 +237,20 @@ def redaction(county: str | None, per_county: int, seed: int) -> int:
     leaks, n, read = [], 0, 0
     for c in counties:
         try:
-            # The whole record, not read_lite's projection: the memo reads
+            # Streamed, and the WHOLE record for the ones kept: the memo reads
             # every field, and the point is to check what a real one renders.
-            data, _ = cadio.read(os.path.join(ic.CAD, f"{c}.json"))
+            # Loading the county whole to find them is what OOM-killed this
+            # sweep and, once, the statewide pass running beside it.
+            picks = _sample(os.path.join(ic.CAD, f"{c}.json"), per_county + 1, rnd,
+                            lambda r: r.get("location.lon") is not None
+                            and any(r.get(s) for s in SENSITIVE))
         except Exception as e:
             print(f"{c}: unreadable ({type(e).__name__} {e})")
             continue
-        cand = [(k, v) for k, v in data.items() if isinstance(v, dict)
-                and v.get("location.lon") is not None
-                and any(v.get(s) for s in SENSITIVE)]
-        if len(cand) < 2:
+        if len(picks) < 2:
             continue
         read += 1
         gates = sm.gates_for(c)
-        picks = rnd.sample(cand, min(per_county + 1, len(cand)))
         c_apn, c_rec = picks[0]
         control = sm.memo(c, c_apn, c_rec, None, None, gates).upper()
         for apn, rec in picks[1:]:
@@ -318,7 +342,61 @@ def _surfaces(county: str, apn: str, rec: dict, gates: list) -> list:
             out.append(("personas", pl))
     except Exception as e:
         out.append(("personas", f"RAISED {type(e).__name__} {e}"))
+    # THE THREE ENGINES' OWN SENTENCES. Every sub-score carries drivers and
+    # penalties, and those ARE the card a buyer reads on an industrial, energy
+    # or solar lead. The sweep had never rendered them: it covered the site
+    # rows, the memo, the readiness components and the persona line, which is
+    # everything that renders in sitelines and readiness and nothing that
+    # renders in the engines. The industrial card's own copy of the distance
+    # bug was found by hand for exactly that reason.
+    for mod_name in ("industrialscore", "energyscore", "solarscore"):
+        try:
+            eng = __import__(mod_name)
+            sc = eng.score(rec)
+        except Exception as e:
+            out.append((mod_name, f"RAISED {type(e).__name__} {e}"))
+            continue
+        for key, sub in (sc.get("subscores") or {}).items():
+            for line in list(getattr(sub, "drivers", []) or []) + list(getattr(sub, "penalties", []) or []):
+                out.append((f"{mod_name}:{key}", str(line)))
+    # And the price card's one sentence, which quotes acreage and dollars.
+    try:
+        import pricecard
+        _ac = pricecard._num(rec.get("parcel.gross_acres"))
+        card = pricecard.price_card({"acres": _ac,
+                                     "land_value": rec.get("parcel.land_value") or rec.get("_mkt_value")},
+                                    None, dev_score=70.0)
+        pline = pricecard.price_line(card)
+        if pline:
+            out.append(("pricecard", pline))
+    except Exception as e:
+        out.append(("pricecard", f"RAISED {type(e).__name__} {e}"))
     return out
+
+
+def _sample(path: str, k: int, rnd, want=lambda rec: True) -> list:
+    """k random records from a county file, streamed.
+
+    Reservoir sampling, because the alternative is what the first version did:
+    load the county whole, list every candidate, then sample. That is fine for
+    Llano and it is several gigabytes on Harris, and everything in this session
+    shares one memory cgroup with whatever pass is running — the sweep was
+    OOM-killed twice, and the first time it took a statewide pass down with it.
+    The reservoir holds k records and reads each county once.
+    """
+    keep: list = []
+    seen = 0
+    for apn, rec in cadio.iter_records(path):
+        if not isinstance(rec, dict) or not want(rec):
+            continue
+        seen += 1
+        if len(keep) < k:
+            keep.append((apn, rec))
+        else:
+            j = rnd.randrange(seen)
+            if j < k:
+                keep[j] = (apn, rec)
+    return keep
 
 
 def prose(county: str | None, per_county: int, seed: int) -> int:
@@ -329,17 +407,16 @@ def prose(county: str | None, per_county: int, seed: int) -> int:
     hits, examples, n, read = {}, {}, 0, 0
     for c in counties:
         try:
-            data, _ = cadio.read(os.path.join(ic.CAD, f"{c}.json"))
+            picks = _sample(os.path.join(ic.CAD, f"{c}.json"), per_county, rnd,
+                            lambda r: r.get("location.lon") is not None)
         except Exception as e:
             print(f"{c}: unreadable ({type(e).__name__} {e})")
             continue
-        cand = [(k, v) for k, v in data.items()
-                if isinstance(v, dict) and v.get("location.lon") is not None]
-        if not cand:
+        if not picks:
             continue
         read += 1
         gates = sm.gates_for(c)
-        for apn, rec in rnd.sample(cand, min(per_county, len(cand))):
+        for apn, rec in picks:
             n += 1
             for where, text in _surfaces(c, apn, rec, gates):
                 if text.startswith("RAISED"):

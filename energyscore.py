@@ -37,7 +37,7 @@ encumbrance", never "the minerals are yours to buy".
 from __future__ import annotations
 import math
 
-from landscore import SubScore, clamp, attenuate
+from landscore import SubScore, clamp, attenuate, acres_phrase, metres
 
 # Plays EIA does not contour. Absent thickness in these is a PUBLISHING gap.
 UNCONTOURED = {"Barnett", "Haynesville-Bossier", "Bone Spring", "Delaware",
@@ -130,7 +130,7 @@ def score_proven(rec: dict) -> SubScore:
         drivers.append("no well on the parcel (boundary checked)")
     if near_m is not None:
         if near_m <= 400:
-            drivers.append(f"{status or 'well'} {near_m:,.0f} m away")
+            drivers.append(f"{status or 'well'} {metres(near_m)} away")
             # CONTINUOUS INSIDE THE RADIUS. Banding this made 221 of Midland's
             # top 400 leads tie on the same number, so which ones reached the
             # map was a coin flip reported as a rank. A well at the fence line
@@ -143,7 +143,7 @@ def score_proven(rec: dict) -> SubScore:
         # Searched and found nothing. That is a real answer about undrilled
         # acreage, not a missing one — no offset control, at full confidence.
         s -= 12.0
-        pens.append(f"no well within {checked:,.0f} m — no offset control")
+        pens.append(f"no well within {metres(checked)} — no offset control")
     else:
         conf = attenuate(conf, 0.85)
     # Never confuse offset control with title.
@@ -267,7 +267,7 @@ def score_water(rec: dict) -> SubScore:
     # trucking it far enough turns a good well marginal.
     dw = rec.get("parcel.disposal_well_m")
     if dw is not None:
-        drivers.append(f"disposal well {dw:,.0f} m away")
+        drivers.append(f"disposal well {metres(dw)} away")
         s += 12.0 / (1.0 + (dw / 4000.0))     # trucking cost is continuous too
         # DISTANCE IS NOT CAPACITY, and the layers cannot tell them apart: RRC
         # publishes OBJECTID, API and a location for disposal wells and nothing
@@ -320,13 +320,13 @@ def score_scale(rec: dict) -> SubScore:
     # to 100 acres matters far more than 900 to 990.
     s = clamp(18.0 * math.log10(max(ac, 1.0)) + 14.0)
     if ac >= 640:
-        drivers.append(f"{ac:,.0f} acres — a section or more")
+        drivers.append(f"{acres_phrase(ac)} — a section or more")
     elif ac >= 160:
-        drivers.append(f"{ac:,.0f} acres — a quarter-section or better")
+        drivers.append(f"{acres_phrase(ac)} — a quarter-section or better")
     elif ac >= 20:
-        drivers.append(f"{ac:,.0f} acres")
+        drivers.append(f"{acres_phrase(ac)}")
     else:
-        pens.append(f"{ac:,.0f} acres — a small interest whatever is under it")
+        pens.append(f"{acres_phrase(ac)} — a small interest whatever is under it")
     pens.append("GROSS surface acres, not net mineral acres — the fraction of "
                 "the estate this account holds is in the deed")
     conf = attenuate(1.0, 0.8)
@@ -360,14 +360,14 @@ def score_takeaway(rec: dict) -> SubScore:
     s, conf = 45.0, 1.0
     if gas_m is not None:
         com = rec.get("parcel.gas_pipeline_commodity") or "gas"
-        drivers.append(f"{com.lower()} line {gas_m:,.0f} m away")
+        drivers.append(f"{com.lower()} line {metres(gas_m)} away")
         # A gathering line next door and one 10 km away are different projects,
         # and so are one at 900 m and one at 1,100 m — the tie-in cost does not
         # jump at a round number.
         s += 30.0 / (1.0 + (gas_m / 2500.0))
     elif any_m is not None:
         com = (rec.get("parcel.pipeline_commodity") or "pipeline").lower()
-        drivers.append(f"{com} line {any_m:,.0f} m away")
+        drivers.append(f"{com} line {metres(any_m)} away")
         s += 8.0
         pens.append("no GAS line within reach — gas would need a new gathering tie")
     else:
@@ -425,16 +425,16 @@ def score_liability(rec: dict) -> SubScore:
         # Nearer is worse, smoothly: a plume does not stop at 300 m.
         s -= 15.0 + 10.0 / (1.0 + (op / 300.0))
         pens.append(f"OPEN {rec.get('parcel.cleanup_open_kind') or 'cleanup'} site "
-                    f"{op:,.0f} m away — a live remediation obligation")
+                    f"{metres(op)} away — a live remediation obligation")
     if cl is not None:
         s -= 6.0
-        pens.append(f"closed cleanup site {cl:,.0f} m away — remediated and signed "
+        pens.append(f"closed cleanup site {metres(cl)} away — remediated and signed "
                     f"off, but it happened here")
     if rec.get("parcel.cleanup_checked_m") and op is None and cl is None:
         # A register is not an assessment: nobody has REPORTED one. It adds
         # doubt when present and cannot clear a parcel when absent.
         drivers.append(f"no cleanup site listed within "
-                       f"{rec['parcel.cleanup_checked_m']:,.0f} m")
+                       f"{metres(rec['parcel.cleanup_checked_m'])}")
         pens.append("a site register is not a site assessment — absence means "
                     "none reported, not clean ground")
         conf = attenuate(conf, 0.9)
@@ -443,7 +443,7 @@ def score_liability(rec: dict) -> SubScore:
         pens.append("no boundary — cannot tell what is ON the parcel")
     if not pens:
         r = rec.get("parcel.wells_checked_m")
-        drivers.append(f"no well within {r:,.0f} m — no visible surface liability"
+        drivers.append(f"no well within {metres(r)} — no visible surface liability"
                        if r else "no visible surface liability")
     return SubScore("liability", clamp(s), drivers, pens, conf)
 

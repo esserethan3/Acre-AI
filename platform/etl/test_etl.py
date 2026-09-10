@@ -3783,8 +3783,20 @@ check(_be._num("$1,234,567") == 1234567.0 and _be._num("") == 0.0 and _be._num(N
 
 _el = _sl.enforcement_line
 check(_el({}) is None, "no fields and no environment pass is silence")
-check(_el({"parcel.env_checked_m": 10000.0}).startswith("no facility with a formal action"),
+check(_el({"parcel.enforce_checked_m": 5000.0}).startswith("no facility with a formal action"),
       "the pass having run and found nothing is a finding")
+# The marker has to be the enforcement layer's own. Orange County carries
+# env_checked_m on all 45,893 parcels from a run that predates the enforcement
+# layer and enforce_m on none of them, so gating on env_checked_m printed
+# "no facility with a formal action within 5 km" — a measured absence — for a
+# query that had never been made, on every parcel in Texas.
+check(_el({"parcel.env_checked_m": 10000.0}) is None,
+      "...but the ENVIRONMENT pass having run is not the enforcement layer having "
+      "been consulted: a county stamped before that layer existed says nothing "
+      "here rather than reporting an absence nobody measured")
+check(_el({"parcel.env_checked_m": 10000.0, "parcel.enforce_checked_m": 5000.0})
+      .startswith("no facility with a formal action"),
+      "...and once it has been consulted, the absence is a finding again")
 _ep2 = _el({"parcel.enforce_m": 3841.0, "parcel.enforce_name": "CITY OF MART WWTP",
             "parcel.enforce_actions": 2, "parcel.enforce_penalties": 2,
             "parcel.enforce_penalty_usd": 67845, "parcel.enforce_qtrs_nc": 4,

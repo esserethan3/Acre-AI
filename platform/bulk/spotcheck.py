@@ -54,6 +54,14 @@ it listed a COUNT among the booleans, which would have collapsed "seven wells
 on the tract" to true. This mode reads the parquet, and for every string
 column reports the share of its values that parse as a number.
 
+AND A HALF-REBUILT INDEX READS AS THE OLD ONE. DuckDB unions the county files
+by widening, so a column that is DOUBLE in the counties already rebuilt and
+VARCHAR in the rest resolves to VARCHAR for the whole state: correcting a type
+changes nothing at all until the LAST county carries it, and the window in
+between is silent. Measured with Llano alone rebuilt, typeof("parcel.aadt")
+over the statewide read was VARCHAR across all 12,122,481 rows. So this mode
+also reports any column whose parquet type differs between counties.
+
 IT MUST NOT SIMPLY DEMAND NUMBERS. A census GEOID, a block id and a CCN number
 are all digits and none of them has a magnitude worth screening on, so
 build_index.STRING_NAMES declares them and this mode honours the declaration —
@@ -372,6 +380,7 @@ def index_types(county: str | None) -> int:
         print(f"NO INDEX FILE WAS READ from {bi.INDEX} — this proves nothing")
         return 1
     tot: dict = {}
+    seen_types: dict = {}       # column -> {parquet type: [county, ...]}
     for f in files:
         # Batched, and only the string columns. Reading a whole county table at
         # once costs gigabytes on a giant — Harris is 350 MB of JSON across 320
@@ -379,6 +388,9 @@ def index_types(county: str | None) -> int:
         # still working; it took the ETL suite down with it the first time.
         # One batch of the columns in question answers the same question.
         pf = pq.ParquetFile(f)
+        for n in pf.schema_arrow.names:
+            seen_types.setdefault(n, {}).setdefault(
+                str(pf.schema_arrow.field(n).type), []).append(os.path.basename(f)[:-8])
         names = [n for n in pf.schema_arrow.names
                  if str(pf.schema_arrow.field(n).type) == "string"]
         if not names:
@@ -397,6 +409,22 @@ def index_types(county: str | None) -> int:
                         if len(e[2]) < 3:
                             e[2].append(v[:40])
     print(f"\n{len(files)} county index files, {len(tot)} string columns carrying values")
+
+    # A HALF-REBUILT INDEX READS AS THE OLD ONE, silently. DuckDB unions the
+    # county files by widening, so a column that is DOUBLE in the counties
+    # already rebuilt and VARCHAR in the rest resolves to VARCHAR for the whole
+    # state — a corrected type does nothing at all until the LAST county
+    # carries it. Measured: with Llano alone rebuilt, typeof("parcel.aadt")
+    # over the statewide read was VARCHAR across all 12,122,481 rows.
+    mixed = {n: t for n, t in seen_types.items() if len(t) > 1}
+    if mixed:
+        bad = 1
+        print(f"\n{len(mixed)} column(s) carry DIFFERENT types in different counties. DuckDB widens")
+        print("on union, so the whole statewide read takes the older type until the rebuild finishes:")
+        for n, t in sorted(mixed.items()):
+            parts = ", ".join(f"{k} in {len(v)} ({v[0]}…)" for k, v in sorted(t.items()))
+            print(f"   {n:44s} {parts}")
+        print("Run build_index.py --stale to finish it.")
     flagged = []
     for name, (n, num, ex) in sorted(tot.items()):
         if n < INDEX_MIN_VALUES or num / n < INDEX_SHARE:

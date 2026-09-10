@@ -6130,6 +6130,29 @@ if os.path.exists(_any_county):
           "...and the same county IS stale when the schema it was built with "
           "is not the schema in force")
 
+# ---- and why a half-finished rebuild is worth naming ------------------------
+# The reason the fingerprint has to make EVERY county stale, and the reason
+# --status lists the ones still behind: DuckDB unions the county files by
+# widening. While some carry the new type and some the old, the statewide read
+# takes the OLD one, so a corrected type does nothing at all until the last
+# county is rebuilt — silently, with the right answer visible in each rebuilt
+# file on its own. This pins the behaviour the docs claim.
+import tempfile as _tf                                              # noqa: E402
+import duckdb as _ddb                                               # noqa: E402
+import pyarrow as _pa                                               # noqa: E402
+import pyarrow.parquet as _pq                                       # noqa: E402
+with _tf.TemporaryDirectory() as _d:
+    _pq.write_table(_pa.table({"v": _pa.array([1.0, 2.0], _pa.float64())}),
+                    os.path.join(_d, "rebuilt.parquet"))
+    _pq.write_table(_pa.table({"v": _pa.array(["9475", "10000"], _pa.string())}),
+                    os.path.join(_d, "not_yet.parquet"))
+    _both = _ddb.connect().execute(
+        f"select distinct typeof(v) from read_parquet('{_d}/*.parquet', union_by_name=true)").fetchall()
+    check([r[0] for r in _both] == ["VARCHAR"],
+          f"one county left on the old type drags the whole statewide read back "
+          f"to text — which is why a schema change makes every county stale and "
+          f"--status names the stragglers (got {[r[0] for r in _both]})")
+
 # ---- what each county government owes (Bond Review Board) --------------------
 # ONLY TAX-SUPPORTED DEBT IS THE LANDOWNER'S. Revenue-supported debt is repaid
 # from a project's own receipts or by a private borrower, and the board rolls a

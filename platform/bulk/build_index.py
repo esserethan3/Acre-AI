@@ -47,6 +47,12 @@ After any pass, --stale rebuilds the counties whose file is newer than their
 index entry OR whose stored schema fingerprint is not the current one, so a
 change to the type rule above makes every county stale rather than leaving it
 indexed with types that are no longer in force; the chain's post step runs it.
+
+A REBUILD IS ALL-OR-NOTHING PER COLUMN. DuckDB unions the county files by
+widening, so while some counties carry the new type and some the old, the
+statewide read takes the OLD one — a corrected type does nothing until the last
+county is rebuilt. --status names the counties still on an older schema for
+that reason, and it is not a cosmetic count.
 """
 from __future__ import annotations
 import argparse, hashlib, json, os, re, sys, time
@@ -337,6 +343,20 @@ def main() -> None:
     if a.status:
         done = meta.get("counties", {})
         print(f"{len(done)} counties indexed, {sum(v['rows'] for v in done.values()):,} rows, {sum(v['bytes'] for v in done.values()) / 1e9:.2f} GB")
+        # A HALF-REBUILT INDEX READS AS THE OLD ONE. DuckDB unions the county
+        # files by widening: a column that is DOUBLE in the counties already
+        # rebuilt and VARCHAR in the rest resolves to VARCHAR for the whole
+        # state, so a corrected type does nothing until the LAST county carries
+        # it. That window is silent, so it is stated here.
+        cur = fingerprint(field_set())
+        old_schema = sorted(c for c, v in done.items() if v.get("schema") != cur)
+        if old_schema:
+            print(f"{len(old_schema)} of {len(done)} were built under an older schema — "
+                  f"until every one is rebuilt, DuckDB widens each differing column back to "
+                  f"VARCHAR across the whole state. Run --stale.")
+            print("   " + ", ".join(old_schema[:12]) + (" …" if len(old_schema) > 12 else ""))
+        else:
+            print(f"every county carries the current schema {cur}")
         return
     if not a.county and not a.all and not a.stale:
         ap.error("--county NAME, --all or --stale")

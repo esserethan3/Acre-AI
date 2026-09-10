@@ -38,6 +38,19 @@ def _money(v) -> str:
     return f"${v:,.0f}" if isinstance(v, (int, float)) else "—"
 
 
+def _gate_value(g: dict) -> str:
+    """A gate node's value, or an em-dash where it has none.
+
+    str(None) is "None", and the memo printed "`ossf_program` = None" on every
+    parcel in a county carrying a node that records a FINDING rather than a
+    figure — a county that runs its own OSSF programme, say. The finding is in
+    the note beside it; the Python literal was never meant to be read by a
+    buyer.
+    """
+    v = g.get("value")
+    return "—" if v is None else str(v)[:60]
+
+
 def gates_for(county: str) -> list[dict]:
     """The county's cited rule nodes from county_rules.yaml (gate_table.walk), or []."""
     try:
@@ -128,7 +141,7 @@ def memo(county: str, apn: str, rec: dict, market: dict | None, band: dict | Non
         L.append("Load-bearing ones:")
         for g in gates:
             if str(g.get("severity") or "").upper() in ("MATERIAL", "BLOCKING"):
-                L.append(f"- `{g['path']}` = {str(g.get('value'))[:60]} — {g.get('status') or '—'}, {g.get('source_type') or ''} {str(g.get('source') or '')[:80]} (as of {g.get('as_of') or '—'})")
+                L.append(f"- `{g['path']}` = {_gate_value(g)} — {g.get('status') or '—'}, {g.get('source_type') or ''} {str(g.get('source') or '')[:80]} (as of {g.get('as_of') or '—'})")
     else:
         L.append(f"No encoded rules for {county} County in county_rules.yaml — the lot-yield engine will not score here until they are.")
     L += ["", "## What this memo does not know", ""]

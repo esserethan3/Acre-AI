@@ -620,7 +620,7 @@ def growth_line(r: dict) -> str | None:
     if lots is not None:
         # activity_bulk: lots under two acres within a mile, from the roll's
         # own acreage; sales counted only where the roll carries real tenure
-        bits.append(f"{lots:,.0f} lots under 2 ac within a mile" +
+        bits.append(f"{lots:,.0f} lot{'' if lots == 1 else 's'} under 2 ac within a mile" +
                     (f" ({new_lots:,.0f} sold in the last 3 yrs)" if new_lots is not None else ""))
     if g5 is not None:
         bits.append(f"county {g5:+.1f}% 2020–24" + (f" ({pop:,.0f} people)" if pop else ""))

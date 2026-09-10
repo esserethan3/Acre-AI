@@ -23,6 +23,7 @@ import csv, io, json, re, time
 import html as _html
 import aerial
 import changes
+import readiness as _rd
 import offers
 import outline
 
@@ -42,6 +43,24 @@ def _n(v):
 def _mi(m) -> str:
     v = _n(m)
     return "—" if v is None else f"{v / MI:,.1f} mi" if v >= 160 else f"{v:,.0f} m"
+
+
+def _elev(v) -> str:
+    """An elevation, or a plain statement that none was read.
+
+    This was "{o.get('elev_m') or 0:,.0f} m", so a parcel the slope pass has
+    not reached said "Elevation 0 m" — a fact line putting a Texas tract at sea
+    level. Same defect as "0 acres on the roll", in a memo the prose sweep does
+    not render."""
+    n = _n(v)
+    return "not read here" if n is None else f"{n:,.0f} m"
+
+
+def _slope(v) -> str:
+    """Mean slope, or a statement that none was measured — "or 0" made an
+    unmeasured parcel read as dead flat, which is a claim about the ground."""
+    n = _n(v)
+    return "not measured here" if n is None else f"{n:.1f}%"
 
 
 def _money(v) -> str:
@@ -272,7 +291,7 @@ def _aerial_figure(site: dict) -> str:
         b64 = base64.b64encode(fh.read()).decode("ascii")
     alt = aerial.alt_text(m, site.get("county") or "", site.get("apn") or "", o.get("acres"))
     return (f"<figure style='margin:10px 0'><img src='data:image/png;base64,{b64}' alt=\"{_esc(alt)}\" style='width:100%;max-width:640px;border:1px solid #ccc'>"
-            f"<figcaption class=mute>NAIP {_esc(m.get('date') or '')} at {m.get('gsd_m') or 0.6} m, about {m.get('side_m') or 0:,.0f} m across; the circle is the parcel's own area on its centroid — "
+            f"<figcaption class=mute>NAIP {_esc(m.get('date') or '')} at {m.get('gsd_m') or 0.6} m, about {_rd.figure(m.get('side_m'))} m across; the circle is the parcel's own area on its centroid — "
             "what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>")
 
 
@@ -424,7 +443,7 @@ def _changes_html(site: dict) -> str:
     rows = "".join(f"<tr><th>{_esc(p['label'])}{' (linear)' if p.get('linear') else ''}</th><td>{p['acres']:,.1f}</td><td>{p.get('lat', 0):.5f}, {p.get('lon', 0):.5f}</td></tr>" for p in ps)
     return (f"<h3>What changed, {_esc(m.get('date_from') or '')} to {_esc(m.get('date_to') or '')}</h3>"
             f"<figure style='margin:10px 0'><img src='data:image/png;base64,{b64}' alt=\"{_esc(alt)}\" style='width:100%;max-width:900px;border:1px solid #ccc'>"
-            f"<figcaption class=mute>NAIP {_esc(m.get('date_from') or '')} and {_esc(m.get('date_to') or '')} on one grid, about {m.get('side_m') or 0:,.0f} m across; orange cleared, red new hard surface, blue new water, purple water gone, green greened; the cyan line is the parcel's outline. "
+            f"<figcaption class=mute>NAIP {_esc(m.get('date_from') or '')} and {_esc(m.get('date_to') or '')} on one grid, about {_rd.figure(m.get('side_m'))} m across; orange cleared, red new hard surface, blue new water, purple water gone, green greened; the cyan line is the parcel's outline. "
             "What the camera saw on two days, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>"
             + "<ul>" + "".join(f"<li><span class='tier est'>Acre estimate</span> {_esc(t)}</li>" for t in fs) + "</ul>"
             + (f"<table><tr><th>Patch on the tract</th><th>Acres</th><th>Centre (lat, lon)</th></tr>{rows}</table>" if rows else "")
@@ -562,7 +581,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre memo — {_esc(site['county'])} County {_esc(site['apn'])}</title><style>{CSS}</style></head><body><div class=page>",
              f"<div class=head><div><div class=brand>ACRE AI · ACQUISITION MEMO</div><h1>{_esc(site['county'])} County, parcel {_esc(site['apn'])}</h1>"
              f"<div class=mute>{o.get('acres') or 0:,.1f} acres · {_esc(o.get('site_class') or '')} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · target: {_esc(use)}, "
-             f"{t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr, {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres</div>"
+             f"{t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr, {_rd.figure(t['acres'][0])}–{_rd.figure(t['acres'][1])} acres</div>"
              + (f"<div class=mute>Project: {_esc(project['name'])}</div>" if project else "") + "</div>"
              f"<div style='text-align:right'><div class=score>{'—' if r is None else round(r)}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>ACRE SCORE</div>"
              f"<div style='margin-top:6px'><span class='verdict {_cls(v)}'>{_esc(v)}</span></div></div></div>",
@@ -597,7 +616,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
     parts.append(f"<h2>7 · Environmental</h2>{_lines({'lines': env}) or '<p class=mute>No environmental rows stamped here yet.</p>'}")
     parts.append(f"<h2>8 · Flood</h2><p>Special flood hazard area: {_pct(o.get('sfha_fraction'))} of the parcel · regulatory floodway: {_pct(o.get('floodway_fraction'))} · {_esc(card.get('flood_risk') or '')}</p>{_lines({'lines': fld})}")
-    parts.append(f"<h2>9 · Topography and ground</h2><p>Elevation {o.get('elev_m') or 0:,.0f} m · mean slope {o.get('slope_pct') or 0:.1f}% · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}" + _geometry_html(site))
+    parts.append(f"<h2>9 · Topography and ground</h2><p>Elevation {_elev(o.get('elev_m'))} · mean slope {_slope(o.get('slope_pct'))} · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}" + _geometry_html(site))
     parts.append(f"<h2>10 · Development readiness — {'—' if d['score'] is None else round(d['score'])}/100</h2>{_tiered(d)}"
                  + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}}))
     parts.append("<h2>11 · Restrictions and the county's gates</h2>"

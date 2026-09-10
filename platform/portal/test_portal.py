@@ -74,6 +74,14 @@ def main() -> None:
     check(_m._clauses(["held at least 8 years — owner unchanged (StratMap rolls 2019,2023)", "owner's mailing address is out of state (roll)", ""]) ==
           "held at least 8 years — owner unchanged (StratMap rolls 2019,2023); owner's mailing address is out of state (roll).",
           "the memo joins the engine's facts as clauses with a full stop, not run together")
+    # "or 0" on a measured quantity asserts a figure nobody read. The memo's
+    # topography line said "Elevation 0 m · mean slope 0.0%" for a parcel the
+    # slope pass had not reached — a Texas tract at sea level on dead flat
+    # ground — and this memo is rendered here, not in sitelines, so the prose
+    # sweep never saw it.
+    check(_m._elev(None) == "not read here" and _m._slope(None) == "not measured here"
+          and _m._elev(412.7) == "413 m" and _m._slope(3.42) == "3.4%",
+          "the memo says an elevation was not read rather than putting the tract at sea level")
     check(_m._tenure_clause({"tenure_min_years": 7.5, "tenure_years": 1.0}) == " holding for at least 7 years"
           and _m._tenure_clause({"tenure_max_years": 2.5}) == " holding for under 3 years"
           and _m._tenure_clause({"tenure_years": 1.0}) == " holding for 1 year (the roll's own flag)" and _m._tenure_clause({}) == "",

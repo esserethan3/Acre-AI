@@ -28050,47 +28050,46 @@ counties:
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic
-      measured_on: gross
+      measured_on: net_of_row_utility_drainage_easements_and_floodplain
       min_lot_acres:
-        value: 1.0
+        value: 2.0
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://www.co.clay.tx.us/"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
+            REPORTED from the Subdivision Regulations adopted November 2024: an
+            OSSF lot is 1.5 acres NET, and where a water well AND an OSSF are
+            both present the minimum becomes TWO ACRES. Net acreage excludes
+            right-of-way, drainage easements, utility easements and floodplain.
+
+            This row is the well-and-septic case, so it carries the two acres —
+            DOUBLE 30 TAC 285.4(a)(1)(B), on a net basis, which makes Clay
+            materially stricter than the floor this entry assumed until today.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
-      measured_on: gross
+      measured_on: net_of_row_utility_drainage_easements_and_floodplain
       min_lot_acres:
-        value: 0.5
+        value: 1.5
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://www.co.clay.tx.us/"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            The general OSSF minimum, 1.5 acres net, where there is no well on
+            the lot. Three times the state's half acre. The four exclusions —
+            right-of-way, drainage easements, utility easements and floodplain —
+            are recorded as the basis; only the floodplain part of that list is
+            something this platform measures, and the divisor already nets
+            floodplain, so the remaining three make the yield an upper bound.
   platting:
     county_instrument_read:
       value: false
@@ -31243,6 +31242,11 @@ counties:
   primary_aquifers: ["Carrizo"]
   etj_cities: ["Crockett", "Grapeland", "Lovelady", "Kennard", "Latexo"]
   lot_size_rules:
+    # THE COUNTY WAS READ AND ITS RULE IS THE STATE'S. Appendix A §A4.1 sets a
+    # half acre, or one acre with a private well on the land — 30 TAC 285.4's
+    # two figures exactly, on the same gross basis. So the floor remains the
+    # source of these numbers, and what the reading bought is recorded in
+    # ossf_program: this county is no longer one where the floor is ASSUMED.
     - water_source: individual_well
       sewer_source: ossf_septic
       measured_on: gross
@@ -31254,19 +31258,13 @@ counties:
           severity: BLOCKING
           source_type: state_rule
           source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
+          as_of: "2026-09-10"
           ttl_days: 365
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
+            30 TAC 285.4(a)(1)(B). Houston County's own Appendix A §A4.1 sets
+            the same one acre for a lot with a private well, so the county adds
+            nothing above the floor and the floor is cited as the binding
+            authority. See ossf_program for the county's instrument.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
       measured_on: gross
@@ -31278,14 +31276,11 @@ counties:
           severity: BLOCKING
           source_type: state_rule
           source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
+          as_of: "2026-09-10"
           ttl_days: 365
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            30 TAC 285.4(a)(1)(A), matched by the county's own half acre where
+            the water is not a well on the lot.
   platting:
     county_instrument_read:
       value: false
@@ -31314,6 +31309,28 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    subdivision_regulations_read: true
+    min_lot_public_or_other_water_acres: 0.5
+    min_lot_private_well_acres: 1.0
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      source_url: "https://www.co.houston.tx.us/page/houston.County.News"
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        REPORTED from the county's Subdivision Regulations, Appendix A §A4.1: a
+        half-acre minimum, or one acre if a private water well is placed on the
+        land. The figures equal 30 TAC 285.4 exactly and on the same gross
+        basis, so they are recorded here rather than in lot_size_rules — a row
+        that repeats the floor moves a county's STANDING from "floor assumed"
+        to "county rule read" without moving any number, and that promotion has
+        to be earned by a document, not by a summary of one.
+
+        What the finding does buy is the standing itself, once the regulations
+        are in hand: this county stops being one where nobody has looked.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -31561,45 +31578,39 @@ counties:
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: 1.0
+        value: 2.0
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://www.co.jack.tx.us/"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
+            REPORTED from the county's current OSSF permit instructions, which
+            state it plainly: one acre with public water, TWO ACRES with a
+            private well, per single-family residence. Double 30 TAC
+            285.4(a)(1)(B), and the row every bulk-scored Jack parcel meets,
+            because bulk scoring assumes a well.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: 0.5
+        value: 1.0
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://www.co.jack.tx.us/"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            One acre on public water — double the state's half acre for the same
+            pairing. Note the shape of this county's rule: it doubles BOTH state
+            figures rather than raising one, so the well-versus-public-water gap
+            stays 2:1 while both floors move up.
   platting:
     county_instrument_read:
       value: false
@@ -31874,47 +31885,46 @@ counties:
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic
-      measured_on: gross
+      measured_on: net_of_floodplain
       min_lot_acres:
         value: 1.0
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://www.co.jim-wells.tx.us/"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
+            REPORTED from the subdivision regulations linked off the county's
+            Safety & Inspection page: no public water with an OSSF requires one
+            acre, and FLOODPLAIN ACREAGE DOES NOT COUNT toward the minimum.
+
+            THE COUNTY'S BASIS AND THE ENGINE'S ARITHMETIC ALREADY AGREE HERE,
+            which is worth stating because it is the only county in this batch
+            where that is true. landspec divides USABLE acres — gross less the
+            SFHA share — by the county floor, so a rule that excludes floodplain
+            from the lot area is exactly what the platform was already
+            computing. Recording measured_on net_of_floodplain here documents a
+            match rather than an outstanding gap.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
-      measured_on: gross
+      measured_on: net_of_floodplain
       min_lot_acres:
         value: 0.5
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://www.co.jim-wells.tx.us/"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            Half an acre on public water with an OSSF, floodplain excluded. The
+            figures equal 285.4; the floodplain exclusion is the county's own
+            and is the part that is not the state's.
   platting:
     county_instrument_read:
       value: false
@@ -31977,49 +31987,74 @@ counties:
   etj_cities: ["Karnes City", "Kenedy", "Runge", "Falls City"]
   groundwater_district_names: ["Evergreen UWCD"]
   lot_size_rules:
+    # FOUR COMBINATIONS, NOT ONE FIGURE. Encoding Karnes as "minimum lot = 2
+    # acres" would be right for exactly one of the four utility pairings its
+    # regulations actually price, and wrong by a factor of two on two others.
+    # The county writes them out as a grid and so does this entry.
+    #
+    # public water + public sewer  no county minimum   (see the note below)
+    # public water + OSSF          1.00 acre
+    # private well + public sewer  1.00 acre
+    # private well + OSSF          2.00 acres
     - water_source: individual_well
+      sewer_source: ossf_septic
+      measured_on: gross
+      min_lot_acres:
+        value: 2.0
+        unit: acres
+        provenance:
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.co.karnes.tx.us/"
+          as_of: "2026-09-10"
+          ttl_days: 180
+          note: >
+            REPORTED: private well plus conventional septic requires two acres.
+            Double 30 TAC 285.4(a)(1)(B), and the row this platform scores every
+            Karnes parcel against, because bulk scoring assumes an individual
+            well. Reported rather than read here.
+
+            The regulations also require that an OSSF on a lot of TWO ACRES OR
+            LESS be engineered by a registered professional engineer or a
+            registered sanitarian — which is a cost on the smaller lot, not a
+            further limit on its size, and is recorded in completeness rather
+            than as an acreage.
+    - water_source: individual_well
+      sewer_source: public_sewer
+      measured_on: gross
+      min_lot_acres:
+        value: 1.0
+        unit: acres
+        provenance:
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.co.karnes.tx.us/"
+          as_of: "2026-09-10"
+          ttl_days: 180
+          note: >
+            A well with public sewer halves the requirement to one acre — the
+            well is what needs the room, and the septic field is what needed the
+            other acre. This is the row a public-sewer parcel on a well should
+            be scored against, and it is invisible to any product that stores a
+            single county minimum.
+    - water_source: public_water_ccn
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
         value: 1.0
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.co.karnes.tx.us/"
+          as_of: "2026-09-10"
+          ttl_days: 180
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
-    - water_source: public_water_ccn
-      sewer_source: ossf_septic
-      measured_on: gross
-      min_lot_acres:
-        value: 0.5
-        unit: acres
-        provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
-          note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            Public water with conventional septic: one acre, double the state's
+            half acre for the same pairing. The septic field is the constraint.
   platting:
     county_instrument_read:
       value: false
@@ -32048,6 +32083,50 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  # THE DENSE LOT ROUTE IS AN ELECTION, NOT A FLOOR, which is why it is here
+  # and not in lot_size_rules. Those rows are what a subdivider may do BY
+  # RIGHT; this is a smaller lot available only on conditions, and putting it
+  # among the by-right rows would let the engine's max-across-rules quietly
+  # treat it as an alternative reading of the same requirement.
+  lot_size_alternatives:
+    - route: dense_lot
+      requires:
+        - "OSSF designed by a registered professional engineer or registered sanitarian"
+        - "designated OSSF area shown"
+        - "designated well area shown where a well is used"
+        - "required setback areas shown"
+        - "restrictions recorded on the plat or in the covenants"
+      min_lot_acres:
+        public_water_ccn__ossf_septic: 0.5
+        individual_well__public_sewer: 0.5
+        individual_well__ossf_septic: 1.0
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: research_report
+        source_url: "https://www.co.karnes.tx.us/"
+        as_of: "2026-09-10"
+        ttl_days: 180
+        note: >
+          REPORTED: Karnes offers a Dense Lot route that halves each of the
+          standard figures — public water with OSSF to half an acre, private
+          well with public sewer to half an acre, private well with OSSF to one
+          acre — in exchange for engineered design, designated drainfield and
+          well locations, shown setbacks and recorded plat restrictions.
+
+          IT DOUBLES THE LOT COUNT AND IT COSTS ENGINEERING. For a 100-acre
+          tract on a well with septic, the by-right route yields 50 lots and the
+          Dense Lot route yields 100. That is the largest single swing any
+          county rule in this file produces, and a product that stored only "2
+          acres" for Karnes would never surface it. Equally, a product that
+          stored only the Dense Lot figure would promise a density that requires
+          a sanitarian's design and a plat restriction to obtain.
+
+          NOT SCORED: no engine reads lot_size_alternatives, and it should not
+          be folded into the by-right rows to make it read. It is here so the
+          memo can say the option exists and what it takes, and so the next
+          person to build an elective-route model has the conditions written
+          down rather than having to re-read the regulations.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -33977,47 +34056,52 @@ counties:
   lot_size_rules:
     - water_source: individual_well
       sewer_source: ossf_septic
-      measured_on: gross
+      measured_on: net_of_road_and_drainage_easements
       min_lot_acres:
         value: 1.0
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://co.nacogdoches.tx.us/Downloads/Nacogdoches_County_Subdivision_Regulations.pdf"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
+            REPORTED from county regulations effective 2013-10-22: a private
+            well with septic requires ONE ACRE, and DRAINAGE AND ROAD EASEMENTS
+            ARE EXCLUDED from that acre. The regulations also require a 100-foot
+            radius between the well and the septic drainfield.
+
+            The acre equals 30 TAC 285.4(a)(1)(B). THE BASIS IS WHAT MOVES: an
+            acre net of road and drainage easements is a bigger tract than an
+            acre gross, and on a long thin roadside parcel the difference is
+            real. Recorded as measured_on — which, as landspec's own comment
+            says, no code currently reads. So the yield here is an UPPER BOUND
+            by whatever the easements take, and this note is where that is
+            written down rather than implied.
+
+            The 100-foot well-to-drainfield radius is a geometry constraint, not
+            an area one: it can defeat a lot that satisfies the acre, on a shape
+            the acreage alone cannot see. Recorded in completeness.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
-      measured_on: gross
+      measured_on: net_of_road_and_drainage_easements
       min_lot_acres:
         value: 0.5
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          as_of: "2026-09-10"
+          ttl_days: 180
+          source_url: "https://co.nacogdoches.tx.us/Downloads/Nacogdoches_County_Subdivision_Regulations.pdf"
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            21,780 square feet — exactly half an acre — is the floor the same
+            regulations set for an occupied dwelling on a lot in a subdivision
+            without sanitary sewer. It equals 285.4(a)(1)(A); the net basis is
+            again the part that is not the state's.
   platting:
     county_instrument_read:
       value: false
@@ -35688,6 +35772,11 @@ counties:
         decline_ft: { Sparta: 57, "Queen City": 46, Carrizo: 84, "Calvert Bluff": 119, Simsboro: 330, Hooper: 146, "Yegua-Jackson": 68 }
         provenance: { status: IN_FLUX, severity: MATERIAL, source_type: primary_agency, source_url: "https://www.brazosvalleygcd.org/", as_of: "2026-07-15", ttl_days: 180, note: "Proposed by GMA 12 for the 2026 cycle, not adopted. The Simsboro allowance would rise from 262 ft to 330 ft and the Hooper would FALL from 167 to 146; a rebase from a 2000 to a 2010 baseline accounts for part but not all of the change." }
   lot_size_rules:
+    # THE COUNTY'S OWN FIGURE IS BELOW THE STATE'S AND SO CANNOT BIND. The OSSF
+    # Order effective 2025-09-01 sets a half acre for subdivisions on individual
+    # OSSFs. For a well lot that is under 285.4(a)(1)(B)'s one acre, and a county
+    # may not go below the state; for a public-water lot the two coincide. Either
+    # way the state floor is the number, which is why these rows still cite it.
     - water_source: individual_well
       sewer_source: ossf_septic
       measured_on: gross
@@ -35699,19 +35788,14 @@ counties:
           severity: BLOCKING
           source_type: state_rule
           source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
+          as_of: "2026-09-10"
           ttl_days: 365
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
+            30 TAC 285.4(a)(1)(B). Robertson's September 2025 OSSF Order sets a
+            half acre, which is BELOW this and therefore inoperative on a well
+            lot — a county may raise the state minimum and may not lower it. The
+            order's real effect is on permitting rather than acreage and is
+            recorded in ossf_program.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
       measured_on: gross
@@ -35723,14 +35807,11 @@ counties:
           severity: BLOCKING
           source_type: state_rule
           source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
+          as_of: "2026-09-10"
           ttl_days: 365
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            30 TAC 285.4(a)(1)(A), and the county's own half acre lands exactly
+            on it. Read rather than assumed — see ossf_program.
   platting:
     county_instrument_read:
       value: false
@@ -35759,6 +35840,32 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  ossf_program:
+    order_effective: "2025-09-01"
+    permit_required_all_acreage: true
+    county_subdivision_floor_acres: 0.5
+    permit_contingent_on_subdivision_compliance: true
+    provenance:
+      status: UNVERIFIED
+      severity: MATERIAL
+      source_type: research_report
+      source_url: "https://www.co.robertson.tx.us/"
+      as_of: "2026-09-10"
+      ttl_days: 180
+      note: >
+        REPORTED: an OSSF Order effective 2025-09-01 requiring a permit
+        REGARDLESS OF LOT SIZE, setting a half-acre floor for subdivisions of
+        single-family dwellings on individual OSSFs, and refusing a permit where
+        the tract violates the county's subdivision regulations.
+
+        THE ACREAGE IS INOPERATIVE AND THE OTHER TWO CLAUSES ARE NOT. Half an
+        acre is below 285.4's one acre for a well lot, so it never binds; but
+        removing the large-tract permit exemption is a real cost and a real
+        step, and making the OSSF permit contingent on subdivision compliance
+        couples two instruments that are usually independent — a tract that
+        cannot be platted cannot get its septic permit either. The county's
+        chapter 232 subdivision regulations remain unread, and that coupling is
+        why they now matter more here than in most counties.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -36681,6 +36788,46 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  # A GEOMETRY RULE, NOT AN AREA RULE, and it can defeat a tract that satisfies
+  # every acreage figure in this file. Recorded on the district rather than as
+  # a lot minimum because that is what it is.
+  groundwater_districts:
+    - district_name: Sterling County Underground Water Conservation District
+      district_type: gcd_ch36
+      coverage: countywide
+      well_setback_rules:
+        property_line_setback_ft: 330
+        applies_to: every_new_well_exempt_or_not
+        preregistration_required: true
+        exception: inside_the_city_of_sterling_city
+        provenance:
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.sterlingcountyuwcd.org/"
+          as_of: "2026-09-10"
+          ttl_days: 180
+          note: >
+            REPORTED: every new well — exempt or non-exempt — must sit at least
+            330 FEET from every property line, except inside the city of
+            Sterling City, and all wells must be preregistered.
+
+            WHY THIS IS NOT AN ACREAGE. A 330-foot setback from EVERY boundary
+            means a well can only sit in the interior of a tract shrunk by 330
+            feet on all sides. A square tract needs about 5.0 acres before any
+            interior exists at all, and a long thin tract may have none at any
+            acreage — a 200-foot-wide strip has no legal well location however
+            many acres it runs to. So this rule prices SHAPE, and every lot-size
+            figure in this spec prices AREA. They are not interchangeable and
+            the larger of two acreages is not the answer.
+
+            NOT APPLIED YET: testing it needs the parcel POLYGON, not the
+            centroid and acreage the lot-size machinery uses — specifically
+            whether the polygon negatively buffered by 330 feet is non-empty.
+            The geometry module already holds outlines for parcels that have
+            been looked at, so this is a real next step rather than a wish, and
+            it is recorded with the arithmetic it needs so nobody has to
+            rediscover it.
   completeness:
     pct_verified: 35
     blocking_unverified: []
@@ -36819,49 +36966,143 @@ counties:
   etj_cities: ["Sonora"]
   groundwater_district_names: ["Sutton County UWCD"]
   lot_size_rules:
+    # THE WELL RULE CONTROLS, AND IT IS TEN ACRES. Sutton is the county that
+    # ended the practice of defaulting an unread county to the state floor.
+    # Until today this entry said 1.0 acre on a well — the 30 TAC 285.4 floor,
+    # assumed because nobody had read the county. The county's own regulations
+    # say TEN. A tract here was being advertised at ten times the lots it can
+    # actually be platted into, and the error ran in the direction that sells.
+    #
+    # The three figures compose. The septic rule and the well rule are separate
+    # requirements on the same lot and BOTH must be met, so each row below is
+    # the larger of the two that apply to it:
+    #   septic, any water          25,100 sq ft  = 0.576 ac
+    #   individual well            10 acres                   <- controls
+    #   public/TCEQ-approved sewer 12,500 sq ft  = 0.287 ac
     - water_source: individual_well
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: 1.0
+        value: 10.0
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.co.sutton.tx.us/page/sutton.Sewage"
+          as_of: "2026-09-10"
+          ttl_days: 180
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot on an individual well and an on-site sewage
-            facility, restated at state_rules.ossf_state_lot_size_floor. THE FLOOR IS THE VERIFIED FACT HERE; THE
-            COUNTY'S OWN INSTRUMENT IS NOT. A county may adopt a stricter minimum and may not go below this one, so
-            the encoded figure is a floor: the county's true figure is this or higher, never lower, and a lot yield
-            derived from it is an upper bound. Encoded in the 2026-09-09 state-floor batch on the operator's
-            instruction that the counties in it apply the same regulations as the counties already read, the documents
-            being harder to find rather than different. What that instruction does not establish is a reading of this
-            county's own OSSF order or its chapter 232 subdivision regulations, so the county-instrument exposure is
-            recorded in completeness.material_unverified exactly as it is for Hill and Hood, which carry the same
-            floor for the same reason and are the precedent this batch follows.
+            REPORTED from the county's published subdivision regulations: lots
+            served by individual wells must be at least TEN ACRES; lots using
+            individual septic must contain at least 25,100 sq ft. Both bind a
+            well-and-septic lot, so ten acres controls and this row carries it.
+
+            RETRIEVAL FAILED 2026-09-10 and the entry says so rather than
+            implying the document was read here. The cited copy sits on a
+            content host that now answers 404 for the whole county directory,
+            the Internet Archive holds no snapshot of it, and the county's own
+            On-Site Sewage page publishes only an OSSF application packet —
+            which was fetched and is an image-only scan with no text layer, so
+            platform/bulk/rulesgate.py stops at check 0 on it.
+
+            ENCODED ANYWAY, AND THE DIRECTION IS WHY. A reported figure that
+            RESTRICTS is not the same risk as one that PERMITS. If this ten is
+            wrong the platform understates yield here and may pass over a good
+            tract; if the assumed one were kept and the ten is right, the
+            platform recommends tracts that cannot be platted as modelled, to
+            somebody about to spend money on them. The second error is the one
+            that reaches a buyer. So the restrictive figure stands at
+            UNVERIFIED until the regulations are in hand.
+
+            THE ONE QUESTION, for the OSSF designated representative named on
+            the county's sewage page: please send the current subdivision
+            regulations, or confirm the minimum lot area for a lot served by an
+            individual well and an on-site sewage facility.
+    - water_source: individual_well
+      sewer_source: public_sewer
+      measured_on: gross
+      min_lot_acres:
+        value: 10.0
+        unit: acres
+        provenance:
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.co.sutton.tx.us/page/sutton.Sewage"
+          as_of: "2026-09-10"
+          ttl_days: 180
+          note: >
+            The ten-acre individual-well rule does not care what the sewer is.
+            A lot on a well and a public sewer still needs ten acres for the
+            well; the 12,500 sq ft sewer figure is the smaller of the two and
+            does not bind. Same standing as the row above.
     - water_source: public_water_ccn
       sewer_source: ossf_septic
       measured_on: gross
       min_lot_acres:
-        value: 0.5
+        value: 0.58
         unit: acres
         provenance:
-          status: VERIFIED
-          severity: BLOCKING
-          source_type: state_rule
-          source_url: "https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y"
-          as_of: "2026-09-09"
-          ttl_days: 365
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.co.sutton.tx.us/page/sutton.Sewage"
+          as_of: "2026-09-10"
+          ttl_days: 180
           note: >
-            30 TAC 285.4(a)(1), the statewide floor for a residential lot served by a public water supply with an
-            on-site sewage facility. The same standing as the well row above: the state floor is read and cited, the
-            county's own instrument is not. This row is the weaker of the two wherever the county has substantial
-            public water service, because a county minimum above half an acre is commonplace and would not be visible
-            from here.
+            25,100 square feet — 0.5762 acres, carried at 0.58. With no well on
+            the lot the ten-acre rule does not apply and the septic figure
+            controls. It is slightly ABOVE 30 TAC 285.4(a)(1)(A)'s half acre,
+            so the county is stricter here too, by about a tenth of an acre.
+    - water_source: public_water_ccn
+      sewer_source: public_sewer
+      measured_on: gross
+      min_lot_acres:
+        value: 0.29
+        unit: acres
+        provenance:
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.co.sutton.tx.us/page/sutton.Sewage"
+          as_of: "2026-09-10"
+          ttl_days: 180
+          note: >
+            12,500 square feet — 0.287 acres, carried at 0.29. Full utilities:
+            no well, no on-site sewage, so neither the ten-acre rule nor the
+            25,100 sq ft rule applies. 30 TAC 285.4 does not reach this lot at
+            all, because it governs lots served by on-site sewage facilities.
+  # THE GROUNDWATER DISTRICT AGREES WITH THE COUNTY, from the other direction.
+  # Sutton County UWCD's exempt route for a domestic or livestock well is a
+  # tract of TEN ACRES OR MORE producing no more than 25,000 gal/day; a
+  # domestic or livestock well on less than ten acres is NOT exempt and needs a
+  # permit. Two independent instruments — the county's plat rules and the
+  # district's well rules — landing on the same ten acres is the strongest
+  # signal in this entry that the figure is real.
+  groundwater_districts:
+    - district_name: Sutton County Underground Water Conservation District
+      district_type: gcd_ch36
+      coverage: countywide
+      exempt_well_rules:
+        min_tract_acres: 10.0
+        max_gal_per_day: 25000
+        use: domestic_or_livestock
+        provenance:
+          status: UNVERIFIED
+          severity: MATERIAL
+          source_type: research_report
+          source_url: "https://www.suttoncountyuwcd.org/drilling-a-new-well-application"
+          as_of: "2026-09-10"
+          ttl_days: 180
+          note: >
+            REPORTED: the exempt domestic/livestock route requires ten acres or
+            more and no more than 25,000 gallons a day; below ten acres such a
+            well is non-exempt and must be permitted. Reported rather than read
+            — the district's page was not retrieved here. It is recorded beside
+            the county rule because the two agree, and because a buyer planning
+            a well on a smaller tract meets the district's permit requirement
+            whatever the county's plat rules say.
   platting:
     county_instrument_read:
       value: false
@@ -37749,6 +37990,41 @@ counties:
           SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of groundwater availability is
           mandatory statewide for subdivisions drawing on groundwater, with the waiver limbs at 232.0032(a)(1)-(2).
           Statute, not a county choice — see state_rules.groundwater_availability_certification.
+  # NOT A LOT MINIMUM. The county's more-stringent OSSF amendment does not
+  # raise the minimum lot size anywhere; it requires a TREATMENT TYPE on small
+  # lots inside one mapped area. Recording it as "Val Verde: 1 acre" would be
+  # the most natural mistake to make from a one-line summary and would be
+  # wrong twice — it would invent a county-wide minimum that does not exist,
+  # and it would hide the actual constraint, which is a cost, not an area.
+  ossf_overlays:
+    - name: Amistad Land Use and Zoning Area
+      rule: aerobic_required_at_or_below_1_acre
+      threshold_acres: 1.0
+      applies_to: new_and_replacement_ossf
+      provenance:
+        status: UNVERIFIED
+        severity: MATERIAL
+        source_type: research_report
+        source_url: "https://www.valverdecounty.texas.gov/DocumentCenter/View/1760/"
+        as_of: "2026-09-10"
+        ttl_days: 180
+        note: >
+          REPORTED: within the Amistad Land Use and Zoning Area, any lot of ONE
+          ACRE OR SMALLER must use an AEROBIC system for a new or replacement
+          on-site sewage facility. Outside that area, and on larger lots inside
+          it, the amendment sets no additional requirement.
+
+          WHAT IT COSTS RATHER THAN WHAT IT FORBIDS. An aerobic system runs
+          several times the installed cost of a conventional drainfield and
+          carries a mandatory two-year maintenance contract under state law. So
+          a sub-acre lot in this area is buildable and more expensive, which
+          belongs in a development budget rather than in a lot-yield divisor.
+
+          NOT APPLIED TO ANY PARCEL YET: the platform holds no polygon for the
+          Amistad Land Use and Zoning Area, so no Val Verde parcel can be told
+          whether it is inside. Recorded as an overlay awaiting geometry, which
+          is the honest state — the alternative would be applying it county-wide
+          and overstating cost on every parcel outside the area.
   completeness:
     pct_verified: 35
     blocking_unverified: []

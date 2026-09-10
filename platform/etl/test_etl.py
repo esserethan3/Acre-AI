@@ -5627,21 +5627,91 @@ check(set(_seen) <= _SRC_TYPES,
       f"every source_type is a declared term (undeclared: "
       f"{ {k: _seen[k] for k in set(_seen) - _SRC_TYPES} })")
 
-# A RESEARCH REPORT MAY NEVER BE THE SOURCE OF A LOT FIGURE. The batch-2
-# counties are the reason this is a rule and not a habit: eleven of them had
-# figures reported that turned out to EQUAL 30 TAC 285.4 exactly, and encoding
-# those as county rules would have moved every one of them from "resting on the
-# state floor" to "county rule read" in the portal — the same numbers, a
-# completely false standing, and no way to tell afterwards which counties had
-# actually been read. Reported findings live in ossf_program; lot rows carry
-# only instruments and the floor.
-_bad = [(c["name"], r["water_source"])
-        for c in SPEC["counties"] for r in c.get("lot_size_rules") or []
-        if ((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
-            "source_type") in ("research_report", "news", "secondary",
-                               "secondary_summary")]
-check(not _bad, f"no lot figure rests on a research report or a secondary "
-                f"source (offenders: {_bad})")
+# A RESEARCH REPORT MAY SOURCE A LOT FIGURE ONLY WHERE IT IS STRICTER THAN THE
+# STATE FLOOR. The rule started life in batch 2 as a flat ban, and batch 3
+# showed the ban was aimed at the wrong thing.
+#
+# What batch 2 caught was eleven counties whose reported figures EQUALLED
+# 30 TAC 285.4 exactly. Encoding those as county rules would have moved each
+# from "resting on the state floor" to "county rule read" with no number
+# changing — a false standing, unrecoverable afterwards. That is still banned.
+#
+# What batch 3 brought was Sutton, reported at TEN ACRES on a well against the
+# one acre this file had assumed. Refusing that figure because its document
+# could not be retrieved would have kept the platform advertising ten times the
+# lots the county permits. The two cases differ in the direction of the error,
+# and the direction is what the rule should turn on:
+#
+#   a reported figure EQUAL to the floor adds nothing and costs the standing
+#   a reported figure BELOW the floor is not lawful anyway — a county may not
+#     go under 285.4 — so it can never be the binding number
+#   a reported figure ABOVE the floor restricts, and being wrong about it
+#     understates yield, which is the recoverable direction; being wrong the
+#     other way recommends tracts that cannot be platted, to a buyer
+#
+# So: strictly above the applicable floor, and UNVERIFIED, or it does not go in
+# a lot row at all.
+_FLOOR = {"individual_well": 1.0, "public_water_ccn": 0.5,
+          "centralized_groundwater": 1.0, "any": 0.5}
+_SOFT = ("research_report", "news", "secondary", "secondary_summary")
+_bad, _softstat = [], []
+for c in SPEC["counties"]:
+    for r in c.get("lot_size_rules") or []:
+        mla = r.get("min_lot_acres") or {}
+        pv = mla.get("provenance") or {}
+        if pv.get("source_type") not in _SOFT:
+            continue
+        # a public-sewer row is not an OSSF lot, so 285.4 does not reach it and
+        # there is no floor to be stricter than
+        floor = None if r.get("sewer_source") == "public_sewer" else \
+            _FLOOR.get(r.get("water_source"))
+        # A THIRD WAY TO EARN THE ROW: change the BASIS rather than the number.
+        # Nacogdoches measures its acre NET of road and drainage easements and
+        # Jim Wells nets the floodplain. The figure equals 285.4 and the tract
+        # it describes does not — a net acre is a bigger piece of ground than a
+        # gross one, and on a long roadside parcel the difference decides
+        # whether a lot fits. Those rows say something the floor cannot, so they
+        # belong in lot_size_rules; Houston and Robertson, whose rules coincide
+        # with the state in both number and basis, do not and were moved out.
+        if (r.get("measured_on") or "gross") != "gross":
+            continue
+        if floor is not None and (mla.get("value") or 0) <= floor:
+            _bad.append((c["name"], r["water_source"], mla.get("value"), floor))
+        if pv.get("status") != "UNVERIFIED":
+            _softstat.append((c["name"], r["water_source"], pv.get("status")))
+check(not _bad,
+      f"a lot figure sourced to a research report is STRICTER than the state "
+      f"floor it replaces — a figure equal to the floor would move the standing "
+      f"without moving the number (offenders: {_bad})")
+# ...AND IT IS MATERIAL, NOT BLOCKING. Severity is not a synonym for
+# importance here: recompute_readiness treats any BLOCKING+UNVERIFIED node as a
+# spec gap that makes the whole county a STUB, and a stub county is dropped from
+# the product. Marking Sutton's ten acres BLOCKING — which is what "this is the
+# most important number in the entry" suggests — removed Sutton from the map
+# entirely on the first run. That is strictly worse than showing ten acres with
+# a caveat: it hides the inventory instead of pricing it. The figure is
+# scoreable; what is missing is the document, and a missing document is a
+# provenance gap.
+_hardsev = [(c["name"], r["water_source"])
+            for c in SPEC["counties"] for r in c.get("lot_size_rules") or []
+            if ((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
+                "source_type") in _SOFT
+            and ((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
+                "severity") == "BLOCKING"]
+check(not _hardsev,
+      f"a research-sourced lot figure is MATERIAL, never BLOCKING — BLOCKING "
+      f"plus UNVERIFIED makes the county a stub and drops it from the product "
+      f"(offenders: {_hardsev})")
+
+check(not _softstat,
+      f"...and every such figure is UNVERIFIED, because a report is not a read "
+      f"instrument however specific its numbers (offenders: {_softstat})")
+# Sutton is the case that forced the refinement, pinned by name.
+_sut = {(r["water_source"], r.get("sewer_source")): r["min_lot_acres"]["value"]
+        for r in [c for c in SPEC["counties"] if c["name"] == "Sutton"][0]["lot_size_rules"]}
+check(_sut[("individual_well", "ossf_septic")] == 10.0,
+      f"Sutton carries TEN acres on a well and septic, not the one acre it was "
+      f"assumed to have — a tenfold overstatement of lot yield removed")
 
 # The twelve batch-2 counties still read as FLOOR counties, which is the whole
 # point: research told us about their permit programmes, their fees and their

@@ -48,7 +48,7 @@ WHAT IS NOT HERE, and must not be inferred from a high score:
 
 from __future__ import annotations
 
-from landscore import SubScore, clamp, attenuate
+from landscore import SubScore, clamp, attenuate, acres_phrase, metres
 
 # A utility-scale array needs roughly 5-10 acres per MW. These are the sizes at
 # which a developer's economics change, not arbitrary bands.
@@ -89,8 +89,8 @@ def score_interconnect(rec: dict) -> SubScore:
     drivers, pens = [], []
     s, conf = 30.0, 1.0
     if hv_m is not None:
-        drivers.append(f"{hv_kv:,.0f} kV line {hv_m:,.0f} m away"
-                       if hv_kv else f"transmission line {hv_m:,.0f} m away")
+        drivers.append(f"{hv_kv:,.0f} kV line {metres(hv_m)} away"
+                       if hv_kv else f"transmission line {metres(hv_m)} away")
         # CONTINUOUS IN DISTANCE, because the cost is. Banding this into
         # near/mid/far tied 65 Frio parcels at exactly 73.0 and made the
         # top-300 cut arbitrary among equals — a step function throws away
@@ -139,16 +139,16 @@ def score_assembly(rec: dict) -> SubScore:
     # so 900 acres outranks 710 instead of tying with it.
     if ac >= UTILITY_AC:
         s += 50.0
-        drivers.append(f"{ac:,.0f} acres — about {mw:,.0f} MW on one parcel")
+        drivers.append(f"{acres_phrase(ac)} — about {mw:,.0f} MW on one parcel")
     elif ac >= 200:
         s += 32.0
-        drivers.append(f"{ac:,.0f} acres — about {mw:,.0f} MW, or a piece of a "
+        drivers.append(f"{acres_phrase(ac)} — about {mw:,.0f} MW, or a piece of a "
                        f"larger assembly")
     elif ac >= SMALL_AC:
         s += 12.0
-        drivers.append(f"{ac:,.0f} acres — community scale, not utility")
+        drivers.append(f"{acres_phrase(ac)} — community scale, not utility")
     else:
-        pens.append(f"{ac:,.0f} acres — too small to matter on its own")
+        pens.append(f"{acres_phrase(ac)} — too small to matter on its own")
     s += min(8.0, 8.0 * (ac / (UTILITY_AC * 3)))     # size within the band
     co = rec.get("parcel.cotenant_accounts")
     ow = rec.get("parcel.cotenant_owners")

@@ -54,7 +54,7 @@ WHAT IS NOT HERE, and must not be inferred from a high score:
 
 from __future__ import annotations
 
-from landscore import SubScore, clamp, attenuate
+from landscore import SubScore, clamp, attenuate, acres_phrase, figure, metres, num
 
 MIN_ACRES = 10.0            # below this it is a lot, not a site
 SITE_AC = 25.0              # single-user plant, mid-box
@@ -74,15 +74,11 @@ ENTITLED_PER_ACRE = {"CAMPUS": 60_000.0, "SITE": 75_000.0, "FLEX": 90_000.0}
 MI = 1609.344
 
 
-def _m(v: float) -> str:
-    """Metres, where rounding to a whole number would round the fact away.
-
-    The industrial card said "gas pipeline 0 m away — process gas is a tap, not
-    a build" for a pipeline the record puts 0.2 m from the centroid. A line
-    that close is the strongest fact on the card and it read as missing data.
-    Same floor as sitelines._m, for the same reason.
-    """
-    return "under a metre" if v < 1 else f"{v:,.0f} m"
+# The card's metres, the readiness engine's acreage and the map's bare figure
+# are one ladder now, in landscore, because every engine already imports it and
+# each private copy is how the same "0 m" reached five surfaces. These names
+# stay so the eleven call sites below and readiness's import do not move.
+_m = metres
 
 
 def site_class(ac: float) -> str:
@@ -110,12 +106,7 @@ def dem_res_m(rec: dict) -> int:
     return int(round(v)) if v else 30
 
 
-def _num(v) -> float | None:
-    try:
-        f = float(v)
-    except (TypeError, ValueError):
-        return None
-    return f
+_num = num
 
 
 def _named(v) -> bool:

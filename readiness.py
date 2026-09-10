@@ -39,6 +39,7 @@ import argparse, json, math, os, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from industrialscore import _num, clamp, _named                    # noqa: E402
+from landscore import acres_phrase, figure                         # noqa: E402
 
 MI = 1609.344
 SQFT_PER_M2 = 10.7639
@@ -118,48 +119,11 @@ def _miles(m) -> str:
     return f"{m / MI:,.1f} mi"
 
 
-def _acres(v) -> str:
-    """A tract's acreage, at the precision the roll actually recorded.
-
-    "%,.0f acres" reads fine for a ranch and lies about everything smaller: a
-    parcel the roll records as 0.014 acres rendered as "0 acres on the roll",
-    which is a fact line stating something the roll does not say, and every
-    value from 0.5 to 1.49 rendered as "1 acres" — wrong number and wrong
-    plural at once. 292 of 506 misstated lines in a three-county sample were
-    sub-acre parcels reading as zero.
-    """
-    a = _num(v)
-    if a is None:
-        return "no acreage on the roll"
-    if a == 1:
-        return "1 acre"
-    if a < 1:
-        return f"{a:,.2f} acres"
-    if a < 10:
-        return f"{a:,.1f} acres"
-    return f"{a:,.0f} acres"
-
-
-# The same ladder, public, for the surfaces that are not this engine. The
-# portal was carrying its own "{v:,.0f}" formats and had the identical defect
-# in three places — a map box a user drew reading "about 0 by 0 miles", and a
-# new-Tier-1 alert reading "0 ac" for a tract whose acreage the roll never
-# recorded. One formatter, imported, rather than a fourth copy of the ladder.
-acres_phrase = _acres
-
-
-def figure(v) -> str:
-    """A quantity at a precision that does not round it away, with no unit —
-    for a sentence that supplies its own ("about {figure(w)} by {figure(h)}
-    miles"). Two decimals below one, one below ten, whole above."""
-    n = _num(v)
-    if n is None:
-        return "an unrecorded number"
-    if abs(n) < 1:
-        return f"{n:,.2f}"
-    if abs(n) < 10:
-        return f"{n:,.1f}"
-    return f"{n:,.0f}"
+# The ladder itself lives in landscore, where every engine that prints a
+# quantity can reach it — the same "0 acres" and "0 m" reached five surfaces
+# because each module carried its own copy. These names stay because the
+# components below and the portal both call them.
+_acres = acres_phrase
 
 
 def power_readiness(rec: dict, target: dict) -> dict:

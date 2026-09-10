@@ -60,6 +60,64 @@ def clamp(x: float, lo: float = 0.0, hi: float = 100.0) -> float:
     return max(lo, min(hi, x))
 
 
+# ---- one ladder for every engine that prints a quantity ----------------------
+# The same defect reached five surfaces because each carried its own format
+# string: "0 acres on the roll" in the readiness engine, "gas pipeline 0 m" on
+# the industrial card, "0 acres — a small interest whatever is under it" on the
+# energy card, "about 0 by 0 miles" on the map and "Elevation 0 m" in the memo.
+# Every engine already imports this module, so this is where the ladder lives.
+
+def num(v) -> float | None:
+    """A float, or None for anything that is not one — never a zero."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f else None
+
+
+def metres(v) -> str:
+    """Metres, where rounding to a whole number would round the fact away.
+
+    A gas pipeline 0.2 m from the centroid printed "0 m", which reads as
+    missing data rather than as a line crossing the tract — and it is the
+    closest thing on the row, so it is the one that most needed saying."""
+    n = num(v)
+    return "an unrecorded distance" if n is None else "under a metre" if n < 1 else f"{n:,.0f} m"
+
+
+def acres_phrase(v) -> str:
+    """A tract's acreage at the precision the roll recorded, with its noun.
+
+    "%,.0f acres" reads fine for a ranch and lies about everything smaller: a
+    parcel the roll records as 0.014 acres rendered "0 acres", and every value
+    from 0.5 to 1.49 rendered "1 acres" — wrong number and wrong plural at
+    once."""
+    a = num(v)
+    if a is None:
+        return "no acreage on the roll"
+    if a == 1:
+        return "1 acre"
+    if a < 1:
+        return f"{a:,.2f} acres"
+    if a < 10:
+        return f"{a:,.1f} acres"
+    return f"{a:,.0f} acres"
+
+
+def figure(v) -> str:
+    """A quantity with no unit, for a sentence that supplies its own — two
+    decimals below one, one below ten, whole above."""
+    n = num(v)
+    if n is None:
+        return "an unrecorded number"
+    if abs(n) < 1:
+        return f"{n:,.2f}"
+    if abs(n) < 10:
+        return f"{n:,.1f}"
+    return f"{n:,.0f}"
+
+
 # ------------------------------------------------------------- sub-scores ----
 
 def _apply_well_evidence(parcel: Parcel, s: float, conf: float,

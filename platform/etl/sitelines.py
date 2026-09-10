@@ -1315,4 +1315,22 @@ def _tidy(s: str | None) -> str | None:
     return re.sub(r"[ \t\r\n]{2,}", " ", s).strip() if isinstance(s, str) else s
 
 
-LINES = {k: (lambda f: lambda r: _tidy(f(r)))(v) for k, v in LINES.items()}
+def _tidied(fn):
+    """fn with its output tidied, and its original still reachable.
+
+    __wrapped__ is not decoration: inspect.getsource follows it, and
+    spotcheck --markers reads each row's SOURCE to learn which fields the row
+    reports, so it can tell a marker backed by a layer from one left over from
+    an older run. Without it every row's source is this one line, the audit
+    found zero markers, and it printed "every marker is backed by the layer its
+    row reports" — a clean bill of health over nothing at all.
+    """
+    def row(r):
+        return _tidy(fn(r))
+    row.__wrapped__ = fn
+    row.__name__ = getattr(fn, "__name__", "row")
+    row.__doc__ = getattr(fn, "__doc__", None)
+    return row
+
+
+LINES = {k: _tidied(v) for k, v in LINES.items()}

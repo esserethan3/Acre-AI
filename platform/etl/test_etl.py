@@ -3543,6 +3543,126 @@ check(_ff1.value == _ff0.value + 8 and _ff2.value == _ff0.value + 8 and _ff3.val
 check(all(k in _sl.SITE_FIELDS for k in ("parcel.intermodal", "parcel.intermodal_m", "parcel.port", "parcel.port_m")), "the terminal fields travel with the site document")
 
 print()
+print("posted bridges (FHWA National Bridge Inventory)")
+import build_bridges as _bb                                          # noqa: E402
+import services_bulk as _sv                                          # noqa: E402
+
+# NBI codes a coordinate as DDMMSSss in a fixed-width integer string. The
+# failure that matters is the all-zero one: 56,951 rows go through this and an
+# uncoded location parsed as 0/0 puts a Texas bridge in the Gulf of Guinea,
+# where it would silently be the nearest structure to nothing at all.
+check(_bb.dms("00000000", False) is None and _bb.dms("", True) is None,
+      "an uncoded NBI location is None, not a point off West Africa")
+check(abs(_bb.dms("29362100", False) - 29.60583) < 1e-4
+      and abs(_bb.dms("094272880", True) - 94.45800) < 1e-4,
+      "29°36'21.00\" and 094°27'28.80\" parse to decimal degrees")
+check(_bb.dms("29992100", False) is None and _bb.dms("29369900", False) is None,
+      "60 minutes or 60 seconds is a corrupt code, refused rather than rolled over")
+
+# Item 10/53 code 99.99 m means "no clearance restriction" and a literal 0 is a
+# missing code. Treating either as a real height would put a 0-foot headroom on
+# a bridge trucks drive over every day.
+check(_bb.clearance_m({"MIN_VERT_CLR_010": "99.99", "VERT_CLR_OVER_MT_053": "99.99"}) is None,
+      "99.99 m is NBI for 'no restriction', not a 328-foot clearance")
+check(_bb.clearance_m({"MIN_VERT_CLR_010": "0", "VERT_CLR_OVER_MT_053": "0"}) is None,
+      "a coded zero is missing data, not a bridge with no headroom")
+check(_bb.clearance_m({"MIN_VERT_CLR_010": "5.18", "VERT_CLR_OVER_MT_053": "4.42"}) == 4.42,
+      "where both are coded the LOWER one binds — a truck meets the worst of them")
+
+# The name match is what lifts a nearby bridge toward a relevant one. It must
+# join what two agencies spell differently and must never join two routes that
+# merely share a number.
+_rk = [("FM 1980", "F M 1980", True), ("CR 220", "COUNTY ROAD 220", True),
+       ("FM 611", "FARM TO MARKET ROAD 611", True), ("IH 35", "INTERSTATE 35", True),
+       ("Main St", "MAIN STREET", True), ("County Line Rd", "COUNTY LINE ROAD", True),
+       ("US 190", "SH 190", False), ("CR 220", "CR 221", False),
+       ("CR 3504", "CR 350", False), (None, "CR 1", False), ("", "", False)]
+_rkbad = [(a, b, w) for a, b, w in _rk if _sv.same_road(a, b) is not w]
+check(not _rkbad,
+      f"the road-name key joins what TxDOT and FHWA spell differently and keeps "
+      f"US 190 apart from SH 190 (failures: {_rkbad})")
+
+_bl = _sl.bridges_line
+check(_bl({}) is None,
+      "no bridge fields and no services pass is silence, not a claim of clear roads")
+check(_bl({"parcel.hospital_m": 9000.0}) ==
+      "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory",
+      "the pass having RUN and found nothing is a finding, and reads differently "
+      "from the pass never having run")
+_bon = _bl({"parcel.bridge_posted": "CR 402 over NAVASOTA RIVER", "parcel.bridge_posted_m": 598.0,
+            "parcel.bridge_posted_tons_us": 30.0, "parcel.bridge_posted_status": "posted for load",
+            "parcel.bridge_posted_carries": "CR 402", "parcel.bridges_posted_5mi": 7,
+            "parcel.bridge_on_road": True})
+check("POSTED FOR LOAD, rated 30 US tons" in _bon and "598 m" in _bon
+      and "7 posted or closed structures within 5 mi" in _bon
+      and "it carries CR 402, which is what this parcel's nearest mapped road is called" in _bon,
+      "a posted bridge on the parcel's own road names the limit in US tons, the "
+      "distance, the count and the name match: " + _bon)
+check("not a proven route" in _bon and "not a road network" in _bon,
+      "...and still refuses to say the trucks must cross it — NBI is points, not a network")
+_bcl = _bl({"parcel.bridge_posted": "CR 220 over COLORADO RIVER", "parcel.bridge_posted_m": 3400.0,
+            "parcel.bridge_posted_status": "closed", "parcel.bridges_posted_5mi": 1})
+check("CLOSED" in _bcl and "2.1 mi" in _bcl and "within 5 mi" not in _bcl,
+      "a closed structure says CLOSED, and a count of one is not restated as a "
+      "count beside the structure it already named: " + _bcl)
+check("14.5 ft" in _bl({"parcel.bridge_low_clear": "SH 16 over LLANO RIVER",
+                        "parcel.bridge_low_clear_m": 4100.0, "parcel.bridge_low_clear_ft": 14.5}),
+      "a low-clearance structure reports headroom in feet, which is the unit on the sign")
+
+# The index typing trap, checked BEFORE the statewide run rather than after.
+# "_tons_us" and "_5mi" match no suffix the rule knows ("1mi" is listed, "5mi"
+# is not), so both would have indexed as TEXT, where "30" sorts below "4" and a
+# screen for "posted under 10 tons" returns the wrong tracts in silence.
+import build_index as _bi                                            # noqa: E402
+_btypes = {"parcel.bridge_posted": "string", "parcel.bridge_posted_m": "double",
+           "parcel.bridge_posted_tons_us": "double", "parcel.bridge_posted_status": "string",
+           "parcel.bridge_posted_carries": "string", "parcel.bridges_posted_5mi": "double",
+           "parcel.bridge_low_clear": "string", "parcel.bridge_low_clear_m": "double",
+           "parcel.bridge_low_clear_ft": "double", "parcel.bridge_on_road": "bool"}
+_bwrong = {k: _bi.kind(k) for k, v in _btypes.items() if _bi.kind(k) != v}
+check(not _bwrong,
+      f"every bridge field indexes as the type it is — a tonnage and a count as "
+      f"numbers, the name match as a boolean (wrong: {_bwrong})")
+check(all(k in _sl.SITE_FIELDS for k in _btypes),
+      "and all ten travel with the site document")
+
+# The layer itself, which ships in the repo.
+_bpath = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
+                                      "data", "facilities", "bridges.geojson"))
+if os.path.exists(_bpath):
+    with open(_bpath, encoding="utf-8") as _fh:
+        _bf = json.load(_fh)["features"]
+    _boob = [x for x in _bf if not (-107 <= x["geometry"]["coordinates"][0] <= -93
+                                    and 25 <= x["geometry"]["coordinates"][1] <= 37)]
+    check(not _boob,
+          f"every one of the {len(_bf):,} structures lands inside Texas — the DMS "
+          f"parse and the west-longitude sign are both right (strays: {len(_boob)})")
+    check(all(x["properties"].get("COUNTY") for x in _bf),
+          "and every one resolves to a named county, so a county read never "
+          "silently drops a bridge it should have counted")
+    _bkinds = {x["properties"]["KIND"] for x in _bf}
+    check(_bkinds == {"bridge_posted", "bridge_lowclear"},
+          f"the two kinds are the only two, and mutually exclusive: {sorted(_bkinds)}")
+    check(all(x["properties"].get("RESTRICTED") for x in _bf),
+          "every structure in the layer carries a restriction — that is the "
+          "layer's whole contract, and Texas's other 53,000 bridges are absent "
+          "because 'a bridge exists here' tells a buyer nothing")
+    _bposted = [x for x in _bf if x["properties"]["KIND"] == "bridge_posted"]
+    check(all(x["properties"].get("STATUS") for x in _bposted),
+          "and everything filed under the status fact has a status to print")
+    # POSTED and CLOSED are narrower claims than the kind. A handful of Texas
+    # structures are coded 'open, temporary structure' or 'not yet open': real
+    # constraints carrying no weight limit. Widening POSTED to cover them would
+    # invent a posting that does not exist, so they must stay outside it — and
+    # must still be in the layer, with their status printed verbatim.
+    _bneither = [x["properties"]["STATUS"] for x in _bposted
+                 if not (x["properties"]["POSTED"] or x["properties"]["CLOSED"])]
+    check(set(_bneither) <= {"open, temporary structure", "not yet open"},
+          f"the only structures NOT claimed as posted or closed are the ones NBI "
+          f"codes as temporary or not yet open — no posting is invented for them, "
+          f"and none is silently dropped ({sorted(set(_bneither))})")
+
+print()
 print("geoai audit: geometry repair, weight sensitivity, discount clusters")
 _pt = _mod("polytree")
 _bow = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(0, 0), (2, 2), (2, 0), (0, 2), (0, 0)]]}, "properties": {"NAME": "bow-tie"}}

@@ -1,0 +1,10 @@
+{
+ "source": "FHWA National Bridge Inventory",
+ "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/TX25.txt",
+ "inventory_year": 2025,
+ "license": "public domain (US DOT)",
+ "kept": "posted, closed or vertically restricted structures only",
+ "note": "a point, not a route: nothing here says a given tract's trucks must cross a given bridge",
+ "retrieved": "2026-09-10",
+ "features": 3594
+}

@@ -56,6 +56,13 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  "parcel.nfip_claims", "parcel.nfip_paid", "parcel.disasters_since_2015", "parcel.wind_turbines_5km", "parcel.fiber_providers",
                  "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.city_pop", "parcel.town_pop", "ownership.tenure_years",
                  "parcel.tax_savings_est", "parcel.rollback_est",
+                 # The bridge read's two numbers. "_tons_us" and "_5mi" match no
+                 # suffix the rule knows — "1mi" is listed, "5mi" is not — so both
+                 # would index as STRINGS, where "30" sorts below "4" and a screen
+                 # for "posted under 10 tons" silently returns the wrong tracts.
+                 # Same defect as the well counts above, caught the same way: by
+                 # typing every field a new pass stamps before the statewide run.
+                 "parcel.bridge_posted_tons_us", "parcel.bridges_posted_5mi",
                  # The well pass's two counts. Neither ends in a suffix the rule
                  # above recognises, so without naming them here they would index
                  # as STRINGS — which renders perfectly and silently breaks every
@@ -78,7 +85,10 @@ BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parc
               # The districts pass's levy flag. Same defect as the well fields
               # and found the same way — by typing every field a new pass stamps
               # BEFORE the statewide run rather than after the index is built.
-              "parcel.district_taxing"}
+              "parcel.district_taxing",
+              # The bridge read's name match: the posted structure carries a road
+              # of the same name as this parcel's own nearest mapped road.
+              "parcel.bridge_on_road"}
 KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years",
             "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
 

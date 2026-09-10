@@ -34,8 +34,38 @@ parcel, straight-line metres to:
                                                 2015 within QUAKE_M and the count —
                                                 induced seismicity, a disposal-well
                                                 fact, not a fault under the parcel
+    parcel.bridge_posted                        the nearest bridge POSTED FOR LOAD or
+                                                CLOSED within BRIDGE_M, named by the road
+                                                it carries and what it crosses (FHWA NBI)
+    parcel.bridge_posted_m                      how far that structure is, straight-line
+    parcel.bridge_posted_tons_us                its operating rating in US short tons —
+                                                the load the rating engineer allows,
+                                                against a 40-ton legal load
+    parcel.bridge_posted_status                 what NBI codes it as: posted for load,
+                                                closed, or one of the rarer restrictions
+    parcel.bridge_posted_carries                the road that structure carries
+    parcel.bridges_posted_5mi                   how many posted or closed structures
+                                                are within five miles
+    parcel.bridge_low_clear                     the nearest structure with a coded
+                                                vertical clearance under 30 m
+    parcel.bridge_low_clear_m                   how far that structure is, straight-line
+    parcel.bridge_low_clear_ft                  that clearance in feet — the number on
+                                                the sign a driver reads
+    parcel.bridge_on_road                       true when the nearest posted structure
+                                                carries a road named as this parcel's
+                                                nearest mapped road is named
 Straight-line miles are not drive time or a response time, and a point on a
 compiled list is not a verified emergency room — the sentence says so.
+
+THE BRIDGE READ IS PROXIMITY, NOT A ROUTE. NBI gives a point, not a network, so
+a posted bridge 1.2 km away is a bridge 1.2 km away — it is not proof that this
+tract's trucks must cross it, and its absence is not proof they need not. What
+lifts it from proximity toward evidence is parcel.bridge_on_road: when the
+posted structure carries a road of the same name as the parcel's own nearest
+mapped road, the two facts are probably about the same piece of asphalt. Even
+that is a name match, not a traversal, and the sentence says so. Proving it
+needs a routed network and the actual access point, neither of which exists at
+screening time.
 """
 from __future__ import annotations
 import argparse, json, os, sys, time
@@ -49,19 +79,33 @@ from build_facilities import FACILITIES                            # noqa: E402
 MI = 1609.344
 HOSPITAL_FAR_M, FIRE_FAR_M, SCHOOL_FAR_M, CEMETERY_M, DAM_M, WIND_M = 100 * MI, 50 * MI, 50 * MI, 500.0, 2000.0, 5000.0
 SOLAR_M, QUAKE_M, FREIGHT_M = 10000.0, 25000.0, 100 * MI
+# Five miles. Past that a straight-line bridge read stops carrying information
+# about this tract's way out and starts describing the county's road network.
+BRIDGE_M = 5 * MI
 RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M, "dam": DAM_M,
-          "turbine": WIND_M, "solar": SOLAR_M, "quake": QUAKE_M, "intermodal": FREIGHT_M, "port": FREIGHT_M}
+          "turbine": WIND_M, "solar": SOLAR_M, "quake": QUAKE_M, "intermodal": FREIGHT_M, "port": FREIGHT_M,
+          "bridge_posted": BRIDGE_M, "bridge_lowclear": BRIDGE_M}
 KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery", "dam": "dam",
-       "turbine": "wind_project", "solar": "solar_project", "quake": "quake", "intermodal": "intermodal", "port": "port"}
+       "turbine": "wind_project", "solar": "solar_project", "quake": "quake", "intermodal": "intermodal", "port": "port",
+       "bridge_posted": "bridge_posted", "bridge_lowclear": "bridge_low_clear"}
 EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storage_af"},       # props carried beside the name
          "turbine": {"PROJECT_MW": "parcel.wind_project_mw"}, "solar": {"MW_AC": "parcel.solar_project_mw"},
-         "quake": {"MAG": "parcel.quake_mag"}}
-COUNT = {"turbine": (WIND_M, "parcel.turbines_5km"), "quake": (QUAKE_M, "parcel.quakes_25km")}   # counts, where one is a fact
+         "quake": {"MAG": "parcel.quake_mag"},
+         "bridge_posted": {"RATING_TONS_US": "parcel.bridge_posted_tons_us",
+                           "STATUS": "parcel.bridge_posted_status",
+                           "CARRIES": "parcel.bridge_posted_carries"},
+         "bridge_lowclear": {"CLEARANCE_FT": "parcel.bridge_low_clear_ft"}}
+COUNT = {"turbine": (WIND_M, "parcel.turbines_5km"), "quake": (QUAKE_M, "parcel.quakes_25km"),
+         "bridge_posted": (BRIDGE_M, "parcel.bridges_posted_5mi")}   # counts, where one is a fact
 FIELDS = (tuple(f"parcel.{k}{s}" for k in KEY.values() for s in ("", "_m"))
-          + tuple(v for ex in EXTRA.values() for v in ex.values()) + tuple(v[1] for v in COUNT.values()))
+          + tuple(v for ex in EXTRA.values() for v in ex.values()) + tuple(v[1] for v in COUNT.values())
+          + ("parcel.bridge_on_road",))
+# Read but never written: the roads pass's name for this parcel's nearest mapped
+# road, which is what turns a nearby posted bridge into a probable one.
+ROAD_FIELD = "parcel.nearest_road"
 LAYERS = {"structures.geojson": "build_structures", "dams.geojson": "build_dams", "wind_turbines.geojson": "build_wind",
           "solar_projects.geojson": "build_solar", "earthquakes.geojson": "build_quakes",
-          "freight_terminals.geojson": "build_freight"}
+          "freight_terminals.geojson": "build_freight", "bridges.geojson": "build_bridges"}
 
 
 def load_points() -> dict:
@@ -77,8 +121,48 @@ def load_points() -> dict:
     return by_kind
 
 
+# Route designations first, longest phrase first, so "county road 220" becomes
+# "cr 220" BEFORE "road" is dropped as a type word. Order matters: putting
+# "farm to market" after "farm to market road" would leave a stray "road".
+_ROAD_ROUTES = (("farm to market road", "fm"), ("ranch to market road", "rm"),
+                ("farm to market", "fm"), ("ranch to market", "rm"),
+                ("county road", "cr"), ("park road", "pr"), ("ranch road", "rr"),
+                ("interstate highway", "ih"), ("state highway", "sh"),
+                ("state hwy", "sh"), ("us highway", "us"), ("u s highway", "us"),
+                ("business", "bus"), ("interstate", "ih"), ("f m", "fm"), ("u s", "us"))
+# Type words carry no identity: 'Main St' and 'MAIN STREET' are one road.
+_ROAD_NOISE = ("road", "rd", "street", "st", "avenue", "ave", "drive", "dr",
+               "lane", "ln", "highway", "hwy", "boulevard", "blvd")
+
+
+def _road_key(name: str | None) -> str | None:
+    """A road name reduced to what two sources would agree on.
+
+    TxDOT calls it 'FM 1980' and NBI calls it 'F M 1980'; one writes 'CR 220'
+    and the other 'COUNTY ROAD 220'. Expanding the route designations, dropping
+    the type words and squeezing out every non-alphanumeric leaves 'fm1980' and
+    'cr220', which match. It is deliberately crude: this key only ever
+    qualifies a bridge ALREADY within five miles, so a false match costs a
+    caveat on one parcel while being too strict costs the whole signal. What it
+    must NOT do is collapse two different routes — 'US 190' and 'SH 190' keep
+    their prefixes and stay apart.
+    """
+    if not name:
+        return None
+    txt = " ".join("".join(c if c.isalnum() else " " for c in str(name).lower()).split())
+    for phrase, short in _ROAD_ROUTES:
+        txt = txt.replace(phrase, short)
+    key = "".join(w for w in txt.split() if w not in _ROAD_NOISE)
+    return key or None
+
+
+def same_road(parcel_road: str | None, bridge_carries: str | None) -> bool:
+    a, b = _road_key(parcel_road), _road_key(bridge_carries)
+    return bool(a and b and a == b)
+
+
 def run(path: str, points: dict, dry: bool = False) -> dict:
-    data, st = cadio.read_lite(path, ("location.lon", "location.lat") + FIELDS)   # streamed: a giant stays under a gigabyte
+    data, st = cadio.read_lite(path, ("location.lon", "location.lat", ROAD_FIELD) + FIELDS)   # streamed: a giant stays under a gigabyte
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
@@ -115,6 +199,9 @@ def run(path: str, points: dict, dry: bool = False) -> dict:
             for prop, field in EXTRA.get(kind, {}).items():
                 if props.get(prop) is not None:
                     rec[field] = props[prop]
+            if kind == "bridge_posted" and same_road(rec.get(ROAD_FIELD), props.get("CARRIES")):
+                rec["parcel.bridge_on_road"] = True
+                n["bridge_on_road"] = n.get("bridge_on_road", 0) + 1
             n[kind] += 1
             med.setdefault(kind, []).append(d)
     if not dry:
@@ -148,6 +235,8 @@ def main() -> None:
               f"cemetery within 500 m {s['cemetery']:7,d}  dam within 2 km {s['dam']:7,d}  turbine within 5 km {s['turbine']:7,d}  "
               f"solar within 10 km {s['solar']:7,d}  quake within 25 km {s['quake']:7,d}  "
               f"intermodal within 100 mi {s['intermodal']:7,d}  "
+              f"posted bridge within 5 mi {s['bridge_posted']:7,d} (on the parcel's own road {s.get('bridge_on_road', 0):6,d})  "
+              f"low clearance within 5 mi {s['bridge_lowclear']:7,d}  "
               f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 

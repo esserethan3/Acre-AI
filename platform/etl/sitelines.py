@@ -815,6 +815,50 @@ def freight_clause(r: dict) -> str:
     return (" · " + " · ".join(bits) + " — NHS intermodal connectors, straight-line") if bits else ""
 
 
+def bridges_line(r: dict) -> str | None:
+    """Posted, closed and low-clearance structures near the way out (NBI via
+    services_bulk).
+
+    The honest shape of this fact matters more than the fact. NBI publishes a
+    POINT for each structure, not a network, so ACRE can say a posted bridge is
+    1.2 km away and can never say a truck must cross it. What lifts it toward
+    evidence is the name: when the structure carries a road named the same as
+    this parcel's own nearest mapped road, the two records are probably about
+    the same asphalt — and the sentence still calls that a name match.
+    """
+    m = _num(r.get("parcel.bridge_posted_m"))
+    lc = _num(r.get("parcel.bridge_low_clear_m"))
+    if m is None and lc is None:
+        # services_bulk always writes hospital_m (its radius is 100 miles, and
+        # every Texas parcel has a hospital inside it), so hospital_m present
+        # with no bridge fields means the pass RAN and found nothing — which is
+        # a finding, and different from the pass never having run.
+        return ("no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory"
+                if r.get("parcel.hospital_m") is not None else None)
+    bits = []
+    if m is not None:
+        name = r.get("parcel.bridge_posted") or "unnamed structure"
+        status = (r.get("parcel.bridge_posted_status") or "posted").upper()
+        tons = _num(r.get("parcel.bridge_posted_tons_us"))
+        limit = f", rated {tons:,.0f} US tons" if tons else ""
+        dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+        bits.append(f"{name} {dist} — {status}{limit}")
+        n = _num(r.get("parcel.bridges_posted_5mi"))
+        if n and n > 1:
+            bits.append(f"{n:,.0f} posted or closed structures within 5 mi")
+        if r.get("parcel.bridge_on_road"):
+            carries = r.get("parcel.bridge_posted_carries") or "the same road"
+            bits.append(f"it carries {carries}, which is what this parcel's nearest mapped road is called")
+    if lc is not None:
+        ft = _num(r.get("parcel.bridge_low_clear_ft"))
+        head = f"{ft:,.1f} ft" if ft else "a coded restriction"
+        bits.append(f"lowest headroom nearby {head} ({r.get('parcel.bridge_low_clear') or 'unnamed structure'})")
+    tail = ("a point near this tract, not a proven route: NBI gives structures, not a "
+            "road network, so neither a posted bridge nor its absence says what a truck "
+            "must cross")
+    return " · ".join(bits) + " — " + tail
+
+
 def rail_line(r: dict) -> str | None:
     """Distance to the nearest active line and whose it is — never a spur."""
     m = _num(r.get("parcel.rail_m"))
@@ -940,6 +984,10 @@ SITE_FIELDS = (
     "parcel.solar_project", "parcel.solar_project_m", "parcel.solar_project_mw",
     "parcel.quake", "parcel.quake_m", "parcel.quake_mag", "parcel.quakes_25km",
     "parcel.intermodal", "parcel.intermodal_m", "parcel.port", "parcel.port_m",
+    "parcel.bridge_posted", "parcel.bridge_posted_m", "parcel.bridge_posted_tons_us",
+    "parcel.bridge_posted_status", "parcel.bridge_posted_carries", "parcel.bridges_posted_5mi",
+    "parcel.bridge_low_clear", "parcel.bridge_low_clear_m", "parcel.bridge_low_clear_ft",
+    "parcel.bridge_on_road",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
@@ -993,6 +1041,7 @@ def site_fields(rec: dict) -> dict:
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
+    "bridges": bridges_line,
     "highway": highway_line,
     "traffic": traffic_line,
     "city": city_line,

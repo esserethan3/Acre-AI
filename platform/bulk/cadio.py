@@ -189,19 +189,35 @@ def compress(path: str, level: int = 6) -> tuple[int, int]:
     return before, os.path.getsize(path)
 
 
+def _refuse_clobber(path: str, stamp: "Stamp | None") -> None:
+    """Raise if the file changed since the stamp was taken.
+
+    CALLED TWICE PER WRITE, and the second call is the one that matters.
+    Checking only before the write leaves the whole write as a blind window: a
+    second pass that starts and finishes inside it is never seen, and the
+    os.replace at the end then drops its fields on the floor. That window is
+    0.6s for a 1.2 MB county and about 170 seconds for Harris — long enough for
+    a pass run by hand to land inside it while the chain works through the
+    state, which is exactly how a county ends up silently missing a layer.
+    Re-checking immediately before os.replace narrows it to the stat call.
+    """
+    if stamp is None:
+        return
+    now = stamp_of(path)
+    if now is not None and now != stamp:
+        raise Clobbered(
+            f"{os.path.basename(path)} changed under us "
+            f"(size {stamp[1]:,} -> {now[1]:,}) — another tool is writing it. "
+            f"Nothing was overwritten; re-run this county when it is free.")
+
+
 def write(path: str, data: dict, stamp: Stamp | None = None) -> None:
     """Replace a county file atomically, refusing a clobber.
 
     Pass the stamp from read() to enable the check; pass None only where the
     file is being created rather than updated.
     """
-    if stamp is not None:
-        now = stamp_of(path)
-        if now is not None and now != stamp:
-            raise Clobbered(
-                f"{os.path.basename(path)} changed under us "
-                f"(size {stamp[1]:,} -> {now[1]:,}) — another tool is writing it. "
-                f"Nothing was overwritten; re-run this county when it is free.")
+    _refuse_clobber(path, stamp)
     d = os.path.dirname(os.path.abspath(path))
     gz = _keep_gz(path)
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".tmp")
@@ -219,6 +235,7 @@ def write(path: str, data: dict, stamp: Stamp | None = None) -> None:
             os.fsync((raw or fh).fileno())
         if raw is not None:
             raw.close()
+        _refuse_clobber(path, stamp)
         os.replace(tmp, path)
         tmp = None
     finally:
@@ -307,13 +324,7 @@ def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()
     """Stream the county file through a temp file, dropping `drop` from every
     record and laying updates[apn] over it, then replace the original
     atomically (clobber-checked like write()). Returns the records written."""
-    if stamp is not None:
-        now = stamp_of(path)
-        if now is not None and now != stamp:
-            raise Clobbered(
-                f"{os.path.basename(path)} changed under us "
-                f"(size {stamp[1]:,} -> {now[1]:,}) — another tool is writing it. "
-                f"Nothing was overwritten; re-run this county when it is free.")
+    _refuse_clobber(path, stamp)
     d = os.path.dirname(os.path.abspath(path))
     gz = _keep_gz(path)
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".cadio-", suffix=".tmp")
@@ -342,6 +353,7 @@ def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()
             os.fsync((raw or fh).fileno())
         if raw is not None:
             raw.close()
+        _refuse_clobber(path, stamp)
         os.replace(tmp, path)
         tmp = None
     finally:

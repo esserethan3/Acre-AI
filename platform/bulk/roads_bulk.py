@@ -21,7 +21,7 @@ out. (access_bulk measured the same thing for a few counties' value leads from
 the 2023 snapshot; this is the statewide pass on the current layer.)
 """
 from __future__ import annotations
-import argparse, glob, json, math, os, sys, time
+import argparse, json, math, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

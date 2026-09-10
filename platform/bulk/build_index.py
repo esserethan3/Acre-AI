@@ -37,7 +37,7 @@ everything else is a string (lists and dicts as JSON). After any pass,
 chain's post step runs it.
 """
 from __future__ import annotations
-import argparse, glob, json, os, re, sys, time
+import argparse, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402

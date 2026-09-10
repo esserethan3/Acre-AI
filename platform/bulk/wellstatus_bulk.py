@@ -50,7 +50,7 @@ the radius of a circle with the parcel's acreage, floored at 60 m for a tiny
 lot, because the roll gives a centroid and an acreage, not an outline.
 """
 from __future__ import annotations
-import argparse, glob, json, math, os, sys, time
+import argparse, json, math, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

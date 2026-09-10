@@ -22,7 +22,7 @@ filling it needs a Section 404 permit, is the Corps' call after a delineation.
 The sentence rendered from these fields says so every time.
 """
 from __future__ import annotations
-import argparse, glob, math, os, sys, time
+import argparse, math, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

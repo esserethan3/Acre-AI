@@ -25,7 +25,7 @@ a spur needs a switch, a siding agreement and the railroad's consent, and the
 popup says so wherever the number appears.
 """
 from __future__ import annotations
-import argparse, glob, json, math, os, sys, time
+import argparse, json, math, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

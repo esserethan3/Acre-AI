@@ -36,7 +36,7 @@ WHAT "NOT MAPPED" MEANS. Water bodies, some urban land and unmapped survey
 areas carry no rating; the fields are left absent, not "Not limited".
 """
 from __future__ import annotations
-import argparse, glob, json, os, re, ssl, sys, time, urllib.parse, urllib.request
+import argparse, json, os, re, ssl, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

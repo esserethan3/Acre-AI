@@ -48,7 +48,7 @@ The layer carries no tax rate and no debt: those are filed per district per year
 with the Comptroller and the Bond Review Board, and are a separate read.
 """
 from __future__ import annotations
-import argparse, glob, os, sys, time
+import argparse, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

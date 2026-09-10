@@ -30,7 +30,7 @@ Overlapping CCNs (a WSC and a city, or a pending transfer) are joined with
 " | " so nothing is silently dropped.
 """
 from __future__ import annotations
-import argparse, glob, os, sys, time
+import argparse, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)

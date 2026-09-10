@@ -1,0 +1,10 @@
+{
+ "source": "FAA Digital Obstacle File (DAILY_DOF_DAT)",
+ "url": "https://aeronav.faa.gov/Obst_Data/DAILY_DOF_DAT.ZIP",
+ "currency_date": "09/07/26",
+ "license": "public domain (FAA)",
+ "kept": "200 ft AGL and above \u2014 the 14 CFR 77.9(a) notice threshold \u2014 excluding wind turbines and transmission towers, which ACRE stamps from USWTDB and HIFLD",
+ "note": "an FAA record of a structure at the accuracy its record carries; not a lease, not an easement, and silent about guy wires",
+ "retrieved": "2026-09-10",
+ "features": 12003
+}

@@ -54,3 +54,7 @@ data/wells/wells.json
 # build_enforcement.py streams a Texas slice out of. The 2.8 MB result is
 # committed; the raw archive is not.
 data/facilities/.echo_exporter.zip
+
+# The FAA daily obstacle download cache: build_obstacles.py streams a Texas
+# slice out of it. The 3.3 MB result is committed; the raw archive is not.
+data/facilities/.dof.zip

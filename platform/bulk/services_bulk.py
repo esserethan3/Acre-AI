@@ -73,6 +73,17 @@ parcel, straight-line metres to:
     parcel.rail_xing_on_road                    true when that crossing's street is
                                                 named as this parcel's nearest mapped
                                                 road is named
+    parcel.obstacle                             the nearest structure standing 200 ft or
+                                                more above ground within OBSTACLE_M,
+                                                named by its kind and height (FAA DOF)
+    parcel.obstacle_m                           how far it is, straight-line
+    parcel.obstacle_ft                          how tall it is, above ground
+    parcel.obstacle_type                        what the FAA calls it — TOWER, STACK,
+                                                MET, REFINERY, CRANE
+    parcel.obstacle_lit                         how it is lit at night, which is what a
+                                                buyer standing on the tract will see
+    parcel.obstacles_5mi                        how many such structures are within five
+                                                miles
 Straight-line miles are not drive time or a response time, and a point on a
 compiled list is not a verified emergency room — the sentence says so.
 
@@ -106,13 +117,18 @@ BRIDGE_M = 5 * MI
 # every tract in a rail county and describe the corridor rather than the
 # tract's way out. The name match is what carries the signal either way.
 XING_M = 3 * MI
+# Five miles for obstacles. A 2,000 ft broadcast mast is visible far further,
+# but past five miles it stops being a fact about this tract and becomes a fact
+# about the horizon.
+OBSTACLE_M = 5 * MI
 RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M, "dam": DAM_M,
           "turbine": WIND_M, "solar": SOLAR_M, "quake": QUAKE_M, "intermodal": FREIGHT_M, "port": FREIGHT_M,
-          "bridge_posted": BRIDGE_M, "bridge_lowclear": BRIDGE_M, "rail_crossing": XING_M}
+          "bridge_posted": BRIDGE_M, "bridge_lowclear": BRIDGE_M, "rail_crossing": XING_M,
+          "obstacle": OBSTACLE_M}
 KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery", "dam": "dam",
        "turbine": "wind_project", "solar": "solar_project", "quake": "quake", "intermodal": "intermodal", "port": "port",
        "bridge_posted": "bridge_posted", "bridge_lowclear": "bridge_low_clear",
-       "rail_crossing": "rail_xing"}
+       "rail_crossing": "rail_xing", "obstacle": "obstacle"}
 EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storage_af"},       # props carried beside the name
          "turbine": {"PROJECT_MW": "parcel.wind_project_mw"}, "solar": {"MW_AC": "parcel.solar_project_mw"},
          "quake": {"MAG": "parcel.quake_mag"},
@@ -127,10 +143,13 @@ EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storag
                            "PUBLIC": "parcel.rail_xing_public",
                            "DEVICES": "parcel.rail_xing_devices",
                            "RAILROAD": "parcel.rail_xing_railroad",
-                           "TRAINS_PER_DAY": "parcel.rail_xing_trains_day"}}
+                           "TRAINS_PER_DAY": "parcel.rail_xing_trains_day"},
+         "obstacle": {"AGL_FT": "parcel.obstacle_ft", "TYPE": "parcel.obstacle_type",
+                      "LIGHTING": "parcel.obstacle_lit"}}
 COUNT = {"turbine": (WIND_M, "parcel.turbines_5km"), "quake": (QUAKE_M, "parcel.quakes_25km"),
          "bridge_posted": (BRIDGE_M, "parcel.bridges_posted_5mi"),
-         "rail_crossing": (XING_M, "parcel.rail_xings_3mi")}   # counts, where one is a fact
+         "rail_crossing": (XING_M, "parcel.rail_xings_3mi"),
+         "obstacle": (OBSTACLE_M, "parcel.obstacles_5mi")}   # counts, where one is a fact
 FIELDS = (tuple(f"parcel.{k}{s}" for k in KEY.values() for s in ("", "_m"))
           + tuple(v for ex in EXTRA.values() for v in ex.values()) + tuple(v[1] for v in COUNT.values())
           )
@@ -146,7 +165,7 @@ ROAD_FIELD = "parcel.nearest_road"
 LAYERS = {"structures.geojson": "build_structures", "dams.geojson": "build_dams", "wind_turbines.geojson": "build_wind",
           "solar_projects.geojson": "build_solar", "earthquakes.geojson": "build_quakes",
           "freight_terminals.geojson": "build_freight", "bridges.geojson": "build_bridges",
-          "rail_crossings.geojson": "build_crossings"}
+          "rail_crossings.geojson": "build_crossings", "obstacles.geojson": "build_obstacles"}
 
 
 def load_points() -> dict:
@@ -281,6 +300,7 @@ def main() -> None:
               f"posted bridge within 5 mi {s['bridge_posted']:7,d} (on the parcel's own road {s.get('parcel.bridge_on_road', 0):6,d})  "
               f"low clearance within 5 mi {s['bridge_lowclear']:7,d}  "
               f"rail crossing within 3 mi {s['rail_crossing']:7,d} (on the parcel's own road {s.get('parcel.rail_xing_on_road', 0):6,d})  "
+              f"200 ft+ structure within 5 mi {s['obstacle']:7,d}  "
               f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 

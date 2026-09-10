@@ -1081,6 +1081,30 @@ if _noscreen:
           f"yet: {_noscreen[:6]}")
 
 print()
+print("local checks mirror CI")
+# Running "the suites" from memory means running the ones you remember. Three
+# commits went in green on the ETL, portal and engine suites and red in CI,
+# because each added a row to sitelines.LINES and none ran THIS suite — the one
+# that owns the popup contract. platform/checks.sh is the list; this check is
+# what stops the list drifting from the workflow it copies.
+_WF = os.path.join(os.path.dirname(APP), "..", ".github", "workflows", "tests.yml")
+_CHECKS = os.path.join(os.path.dirname(APP), "checks.sh")
+if os.path.exists(_WF) and os.path.exists(_CHECKS):
+    with open(_WF, encoding="utf-8") as _fh:
+        _wf = _fh.read()
+    with open(_CHECKS, encoding="utf-8") as _fh:
+        _sh = _fh.read()
+    # Every "run: python <script>.py" step in the workflow, by script path.
+    _steps = sorted(set(re.findall(r"run:\s*python3?\s+(\S+\.py)\b", _wf)))
+    _absent = [x for x in _steps if x not in _sh]
+    check(_steps and not _absent,
+          f"every suite the workflow runs is in platform/checks.sh, so running "
+          f"the checks locally runs what CI runs ({len(_steps)} steps; missing: "
+          f"{_absent})")
+    check("test_tx_map.py" in _sh,
+          "...this suite included — it is the one that was skipped")
+
+print()
 if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

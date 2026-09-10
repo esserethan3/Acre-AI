@@ -1,0 +1,44 @@
+#!/bin/sh
+# checks.sh — every suite CI runs, in CI's order, from the repo root:
+#
+#     sh platform/checks.sh            # the seven that need no extra install
+#     sh platform/checks.sh --pyright  # ...and the type check, which installs pyright
+#
+# WHY THIS EXISTS. On 2026-09-10 three commits went in green on the ETL, portal
+# and engine suites and red in CI, because all three added a row to
+# sitelines.LINES and none of them ran the MAP BUILD suite — the one that owns
+# the popup contract saying every LINES row must reach the map. Running "the
+# suites" from memory means running the ones you remember. This file is the
+# list, and it is derived from .github/workflows/tests.yml so the two cannot
+# drift apart silently: test_tx_map.py checks that every `run: python ...` step
+# in the workflow appears here.
+#
+# It stops at the first failure, like CI, and prints which step failed.
+set -e
+cd "$(dirname "$0")/.."
+
+run() {
+    printf '\n=== %s\n' "$1"
+    shift
+    if ! "$@"; then
+        printf '\nFAILED: %s\n' "$*" >&2
+        exit 1
+    fi
+}
+
+run "syntax of every module" \
+    python3 -m compileall -q platform industrialscore.py landspec.py landingest.py \
+        landtax.py landbacktest.py
+run "ETL transform suite"     python3 platform/etl/test_etl.py
+run "map build suite"         python3 platform/bulk/test_tx_map.py
+run "app smoke"               python3 platform/bulk/smoke_app.py
+run "engine regression suite" python3 landbacktest.py
+run "portal suite"            python3 platform/portal/test_portal.py
+run "portal browser smoke"    python3 platform/portal/smoke_portal.py
+
+if [ "$1" = "--pyright" ]; then
+    run "pyright" sh -c 'python3 -m pip install -q pyright==1.1.408 && \
+        pyright $(sed -n "s/.*pyright==1.1.408 \&\& pyright //p" .github/workflows/tests.yml)'
+fi
+
+printf '\nall checks passed\n'

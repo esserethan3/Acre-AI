@@ -287,10 +287,21 @@ def traffic_line(r: dict) -> str | None:
     d = _num(r.get("parcel.aadt_m"))
     if d is not None:
         bits.append(f"station {d:,.0f} m away")
-    g = _num(r.get("parcel.aadt_5yr_pct"))
-    if g is not None:
-        bits.append(f"{g:+.0f}% over 5 yr")
-    return " · ".join(bits) + " — TxDOT annual count at the nearest station, not this frontage"
+    # Longest span first: a decade of counts says more than five years, and
+    # five says more than nothing. Each is a MEASURED change between two of
+    # TxDOT's own counts, never a fitted rate.
+    for field, years in (("parcel.aadt_19yr_pct", 19), ("parcel.aadt_10yr_pct", 10),
+                         ("parcel.aadt_5yr_pct", 5)):
+        g = _num(r.get(field))
+        if g is not None:
+            bits.append(f"{g:+.0f}% over {years} yr")
+    tail = " — TxDOT annual count at the nearest station, not this frontage"
+    if _num(r.get("parcel.aadt_trend_yr")):
+        tail += ("; the change is measured between two of TxDOT's counts and is NOT a "
+                 "projection — TxDOT publishes no forward AADT, and a line fitted through "
+                 "a series that fell in 2020 and recovered unevenly would be ACRE's model "
+                 "under TxDOT's name")
+    return " · ".join(bits) + tail
 
 
 def tax_line(r: dict) -> str | None:
@@ -1146,6 +1157,7 @@ SITE_FIELDS = (
     "parcel.enforce_qtrs_nc", "parcel.enforce_1km",
     "parcel.obstacle", "parcel.obstacle_m", "parcel.obstacle_ft",
     "parcel.obstacle_type", "parcel.obstacle_lit", "parcel.obstacles_5mi",
+    "parcel.aadt_10yr_pct", "parcel.aadt_19yr_pct", "parcel.aadt_trend_yr",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",

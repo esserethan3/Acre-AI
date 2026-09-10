@@ -6050,6 +6050,86 @@ check(_bi.kind("parcel.wells_reported") == "double"
       "a count is a number and a levy flag is a boolean — the two shapes that "
       "the name-suffix rule cannot guess and that fail silently when wrong")
 
+# ---- the type rule, read against the columns it actually produced ------------
+# The block above declares the types two passes' fields should have. It cannot
+# catch the failure that ran statewide: a radius the rule had never been told
+# about. "1mi", "500m" and "1km" were named; "3mi", "5mi", "10mi", "5km" and
+# "25km" were not, so five counts of things-within-a-radius indexed as TEXT.
+# Measured on the real Llano index before the fix: a screen for "a road carrying
+# 10,000+ vehicles a day" returned all 29,547 parcels instead of 2,067, because
+# "9475" sorts above "10000" as a string. Nothing errored.
+_RADII = ("parcel.lots_1mi", "parcel.rail_xings_3mi", "parcel.obstacles_5mi",
+          "parcel.grid_upgrades_10mi", "parcel.wetlands_500m", "parcel.enforce_1km",
+          "parcel.quakes_25km", "parcel.turbines_5km")
+_not_num = [f for f in _RADII if _bi.kind(f) != "double"]
+check(not _not_num,
+      f"a count within ANY radius is a number, not just the three radii that "
+      f"happened to be listed (text-typed: {_not_num})")
+
+# The opposite error, and the reason "_year" is deliberately NOT a suffix: TEA's
+# accountability year is "2024-25", so the obvious generalisation would have
+# emptied the column rather than typed it. Identifiers are the same shape of
+# trap — a GEOID parses as a float and has no magnitude worth screening on.
+check(_bi.kind("parcel.school_year") == "string",
+      'parcel.school_year stays text — TEA writes "2024-25" and a numeric '
+      "column would hold NULL on every row of it")
+_ids = ("parcel.tract_geoid", "parcel.fiber_block", "parcel.sewer_ccn_no", "apn")
+check(all(_bi.kind(f) == "string" for f in _ids),
+      f"a census GEOID, a block id, a CCN number and an appraisal account stay "
+      f"text however numeric they look ({[(f, _bi.kind(f)) for f in _ids]})")
+
+# A derived figure typed while the figure it derives from is not. The growth
+# pass's _per_1k, _sqmi and _pct fields all matched the suffix rule; the county
+# population, tract job count and tract median income they are computed from
+# matched nothing and indexed as text on every parcel in the state.
+_RAW = ("parcel.county_pop_2024", "parcel.tract_jobs", "parcel.area_income")
+check(all(_bi.kind(f) == "double" for f in _RAW),
+      f"a raw count or dollar figure is a number even when the rate computed "
+      f"from it already was ({[(f, _bi.kind(f)) for f in _RAW]})")
+
+# A name in the type rule that names nothing is worse than an absence: it reads
+# as though the question had already been asked. Three did — "parcel.traffic_aadt"
+# for the real "parcel.aadt" among them — while the real columns stayed text.
+_known = set(_bi.field_set())
+_dead = sorted(n for n in (set(_bi.NUMERIC_NAMES) | set(_bi.BOOL_NAMES) | set(_bi.STRING_NAMES))
+               if n.startswith("parcel.") and n not in _known)
+check(not _dead,
+      f"every name in the type rule is a field the schema carries — a name that "
+      f"matches nothing types nothing (dead: {_dead})")
+
+# And a count listed among the booleans. rrc_wells_bulk stamps len(hits); as a
+# boolean, seven wells on the tract and one are the same fact.
+check(_bi.kind("parcel.wells_on_site") == "double"
+      and _bi.kind("parcel.wells_live_on_site") == "double",
+      "wells on the tract is a count, not a flag — a wrong type is not a "
+      "smaller mistake than no type")
+
+# ---- and the staleness test can see a type change ---------------------------
+# It compared mtimes only, so correcting the rule left every county indexed with
+# the types it already had, for good, and the only way to notice was to read the
+# parquet. The fingerprint covers the TYPES, not just the field list.
+import time as _time                                                 # noqa: E402
+_fields_now = _bi.field_set()
+_fp = _bi.fingerprint(_fields_now)
+_bi.STRING_NAMES.add("parcel.aadt")                  # retype one field, same list
+_fp_retyped = _bi.fingerprint(_fields_now)
+_bi.STRING_NAMES.discard("parcel.aadt")
+check(_fp != _fp_retyped,
+      "the schema fingerprint moves when a field's TYPE moves, with the field "
+      "list unchanged — that is the case mtimes cannot see")
+_future = _time.strftime("%Y-%m-%d %H:%M", _time.localtime(_time.time() + 7200))
+_meta_fresh = {"counties": {"Llano": {"indexed": _future, "schema": _fp}}}
+_meta_old = {"counties": {"Llano": {"indexed": _future, "schema": "0" * 16}}}
+_any_county = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "cad_local", "Llano.json")
+if os.path.exists(_any_county):
+    check(not _bi.is_stale(_any_county, _meta_fresh, _fp),
+          "a county indexed after its file was written, under the current "
+          "schema, is not stale")
+    check(_bi.is_stale(_any_county, _meta_old, _fp),
+          "...and the same county IS stale when the schema it was built with "
+          "is not the schema in force")
+
 # ---- what each county government owes (Bond Review Board) --------------------
 # ONLY TAX-SUPPORTED DEBT IS THE LANDOWNER'S. Revenue-supported debt is repaid
 # from a project's own receipts or by a private borrower, and the board rolls a

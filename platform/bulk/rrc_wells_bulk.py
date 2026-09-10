@@ -4,6 +4,22 @@ rrc_wells_bulk — oil & gas wells on and around each lead, from the RRC.
 
     python3 platform/bulk/rrc_wells_bulk.py --county Atascosa --leads
 
+    parcel.wells_checked_m  400 m on every parcel the pass measured, so an
+                            absent distance reads "no well within 400 m" rather
+                            than "never looked"
+    parcel.nearest_well_m   metres to the nearest RRC well of any status
+    parcel.nearest_well_status  that well's RRC status text — a plugged well and
+                            a producing one are not the same fact about a tract
+    parcel.wells_on_site    COUNT of wells inside the parcel boundary, and only
+                            where a boundary is held; a centroid cannot answer
+                            "on this parcel" and the field is left absent
+    parcel.wells_live_on_site  how many of those are producing
+    parcel.nearest_live_well_m  metres to the nearest PRODUCING well, measured
+                            at pooled-unit scale rather than parcel scale
+    parcel.live_well_checked_m  1,600 m, the unit-scale radius that was searched
+    parcel.orphan_well_near  True when an orphan well is within 400 m — a
+                            liability question of its own, never a lease answer
+
 WHY. Texas splits the surface estate from the mineral estate, and a producing
 well is the most visible consequence: a pad, a tank battery, an access road and
 a lease road easement the surface owner did not choose and usually cannot move.

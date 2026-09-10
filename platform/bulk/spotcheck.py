@@ -7,6 +7,7 @@ spotcheck — read a handful of random parcels the way a buyer would.
     python3 platform/bulk/spotcheck.py --markers      # every absence marker vs the layer it speaks for
     python3 platform/bulk/spotcheck.py --redaction    # no real owner or legal description reaches a memo
     python3 platform/bulk/spotcheck.py --prose        # every sentence the product shows, scanned for defects
+    python3 platform/bulk/spotcheck.py --index        # every screening column, typed against its own values
 Picks counties whose intake ledger is complete, one random parcel with a
 centroid from each, and prints explain_parcel's report — every gate, every
 site line, the screen verdict — so a run's output can be eyeballed end to
@@ -40,6 +41,26 @@ on the roll"; a gas pipeline 0.2 m from the centroid reading "0 m"; a hospital
 fifty metres away reading "0 mi"; "`ossf_program` = None" in ninety of 180
 memos; "1 lots under 2 ac"; and NBI's own "BNSF RR  SW 1ST  NW 1ST" reading as
 ACRE's formatting.
+
+--index audits the statewide screening index against its own contents. Every
+column is typed by a rule in build_index.kind, and a field the rule does not
+recognise falls through to TEXT — which renders perfectly, sorts "10" below
+"9", and makes a numeric screen return the wrong tracts without erroring. The
+rule named three radii ("1mi", "500m", "1km") and not the others, so five
+counts of things-within-a-radius indexed as text; it named three fields that
+no pass has ever stamped ("parcel.traffic_aadt" for the real "parcel.aadt"),
+which read as coverage while the real column stayed text on 1.4M parcels; and
+it listed a COUNT among the booleans, which would have collapsed "seven wells
+on the tract" to true. This mode reads the parquet, and for every string
+column reports the share of its values that parse as a number.
+
+IT MUST NOT SIMPLY DEMAND NUMBERS. A census GEOID, a block id and a CCN number
+are all digits and none of them has a magnitude worth screening on, so
+build_index.STRING_NAMES declares them and this mode honours the declaration —
+an identifier flagged here is the declaration missing, not the type. The
+opposite trap is sharper: "_year" looks like the obvious suffix to add, and
+adding it would have emptied parcel.school_year, because TEA's accountability
+year is "2024-25".
 
 THE DETECTOR IS THE PART THAT NEEDS THE CARE. Three of its first nine classes
 were its own false positives, and each is now written into the pattern rather
@@ -313,6 +334,93 @@ def prose(county: str | None, per_county: int, seed: int) -> int:
     return 1
 
 
+# A column has to hold enough values before "they all look numeric" means
+# anything; one row that happens to read "12" is not a mistyped column.
+INDEX_MIN_VALUES = 200
+INDEX_SHARE = 0.95
+
+
+def index_types(county: str | None) -> int:
+    """Read the built index and report every string column whose values are
+    numbers. Returns 1 when a column is mistyped or a name in the type rule
+    names nothing."""
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        print("pyarrow is not installed; the index audit needs it")
+        return 0
+    import glob
+    import build_index as bi
+    bad = 0
+
+    # 1. Names in the type rule that the schema never contains. A name that
+    #    matches nothing is invisible: it reads as though the question had
+    #    already been asked.
+    declared = set(bi.field_set())
+    dead = sorted(n for n in (set(bi.NUMERIC_NAMES) | set(bi.BOOL_NAMES) | set(bi.STRING_NAMES))
+                  if n.startswith("parcel.") and n not in declared)
+    if dead:
+        bad = 1
+        print(f"{len(dead)} name(s) in the type rule that no pass stamps and the schema never carries:")
+        for n in dead:
+            print(f"   {n}")
+    else:
+        print("type rule: every name it carries is a field the schema has")
+
+    files = sorted(glob.glob(os.path.join(bi.INDEX, f"{county}.parquet" if county else "*.parquet")))
+    if not files:
+        print(f"NO INDEX FILE WAS READ from {bi.INDEX} — this proves nothing")
+        return 1
+    tot: dict = {}
+    for f in files:
+        # Batched, and only the string columns. Reading a whole county table at
+        # once costs gigabytes on a giant — Harris is 350 MB of JSON across 320
+        # columns — and this runs at the end of a chain, beside whatever else is
+        # still working; it took the ETL suite down with it the first time.
+        # One batch of the columns in question answers the same question.
+        pf = pq.ParquetFile(f)
+        names = [n for n in pf.schema_arrow.names
+                 if str(pf.schema_arrow.field(n).type) == "string"]
+        if not names:
+            continue
+        for batch in pf.iter_batches(batch_size=50_000, columns=names):
+            for name in names:
+                e = tot.setdefault(name, [0, 0, []])
+                for v in batch.column(name).to_pylist():
+                    if v in (None, ""):
+                        continue
+                    e[0] += 1
+                    try:
+                        float(v)
+                        e[1] += 1
+                    except (TypeError, ValueError):
+                        if len(e[2]) < 3:
+                            e[2].append(v[:40])
+    print(f"\n{len(files)} county index files, {len(tot)} string columns carrying values")
+    flagged = []
+    for name, (n, num, ex) in sorted(tot.items()):
+        if n < INDEX_MIN_VALUES or num / n < INDEX_SHARE:
+            continue
+        if name in bi.STRING_NAMES:                   # declared an identifier, and it is
+            continue
+        flagged.append((name, n, num / n, ex))
+    if flagged:
+        bad = 1
+        print(f"\n{len(flagged)} column(s) hold numbers and are typed as TEXT — a numeric screen over")
+        print("these sorts them as strings and returns the wrong tracts without erroring:")
+        for name, n, share, ex in sorted(flagged, key=lambda r: -r[1]):
+            # Never round a share with exceptions up to 100%: a column that is
+            # 99.997% numeric is a column with an answer in the 0.003%.
+            pct = f"{share:6.1%}" if not ex else f"{min(share, 0.9994):6.1%}"
+            tail = f"  {n - round(n * share):,} that are not: {ex}" if ex else ""
+            print(f"   {name:44s} {n:9,d} values  {pct} numeric{tail}")
+        print("\nEither type it in build_index (a suffix or a name) or, if it is an")
+        print("identifier, declare it in build_index.STRING_NAMES so it stays text on purpose.")
+    else:
+        print("no string column holds numbers: every screening column is typed as what it is")
+    return bad
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5)
@@ -324,7 +432,11 @@ def main() -> None:
                     help="check memos against the real owner, legal and situs values")
     ap.add_argument("--prose", action="store_true",
                     help="scan every sentence the product shows for defects")
+    ap.add_argument("--index", action="store_true",
+                    help="type every screening column against the values it actually holds")
     a = ap.parse_args()
+    if a.index:
+        raise SystemExit(index_types(a.county))
     if a.markers:
         raise SystemExit(markers(a.county))
     if a.redaction:

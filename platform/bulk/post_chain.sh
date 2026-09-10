@@ -162,4 +162,10 @@ echo "== 8c. the memo against real owner, legal and situs values"
 python3 $BULK/spotcheck.py --redaction --n 5 2>&1 | keep redaction | tail -20 || true
 echo "== 8d. every sentence the product shows, scanned for defects"
 python3 $BULK/spotcheck.py --prose --n 5 2>&1 | keep prose | tail -20 || true
+# And the index that was just rebuilt at 7b, typed against the values it holds.
+# It runs AFTER the rebuild on purpose: the question is what the parquet says,
+# not what the rule intends. A column of numbers typed as text renders perfectly
+# and makes every numeric screen over it return the wrong tracts.
+echo "== 8e. every screening column, typed against its own values"
+python3 $BULK/spotcheck.py --index 2>&1 | keep index_types | tail -20 || true
 echo "done"

@@ -4709,6 +4709,49 @@ check(_land["verdict"] == "LIKELY NO-GO" and any("assemblage" in r for r in _lan
 
 import criteria as _cr
 
+# ---- the range a buyer actually types ---------------------------------------
+# "between 40 and 80 acres" is the most natural way to ask for a range and the
+# parser did not read it as one: the range pattern needed "-" or "to", so the
+# single-bound fallback took the SECOND number as a floor. A buyer asking for
+# 40 to 80 acres was shown 80 acres and up — everything they excluded and none
+# of what they asked for — and the understood line reported it back as
+# "80+ acres", so the screen was wrong and said so confidently.
+for _txt, _lo, _hi in (("300 to 600 acres", 300.0, 600.0),
+                       ("300-600 acres", 300.0, 600.0),
+                       ("300–600 acres", 300.0, 600.0),
+                       ("between 40 and 80 acres", 40.0, 80.0),
+                       ("between 300 and 600 acres", 300.0, 600.0),
+                       ("40 acres to 80 acres", 40.0, 80.0),
+                       ("from 40 to 80 acres", 40.0, 80.0)):
+    _prange = _cr.parse(_txt)
+    check((_prange.get("acres_min"), _prange.get("acres_max")) == (_lo, _hi),
+          f"{_txt!r} is a range: {_lo:,.0f} to {_hi:,.0f} "
+          f"(got {_prange.get('acres_min')}, {_prange.get('acres_max')})")
+# "and" is a range separator only after "between" — a sentence joining two
+# different criteria with "and" is not a range, and reading it as one would
+# invent an acreage ceiling out of a voltage.
+_pa = _cr.parse("300 acres and 345 kV within 3 miles")
+check((_pa.get("acres_min"), _pa.get("acres_max"), _pa.get("transmission_min_kv")) == (300.0, None, 345.0),
+      f"...and 'and' joining two criteria is not a range "
+      f"({_pa.get('acres_min')}, {_pa.get('acres_max')}, {_pa.get('transmission_min_kv')})")
+
+# A bound asked for in a shape the parser does not read is said out loud rather
+# than silently dropped: this one states its ceiling readably and its floor not.
+_pu = _cr.parse("at least 300 and no more than 600 acres")
+check(_pu.get("acres_max") == 600.0 and _pu.get("acres_min") is None
+      and any("lower acreage bound was asked for and not read" in u for u in _pu["understood"]),
+      f"a floor stated in an unread shape is reported as unread, not omitted ({_pu['understood']})")
+# And the note must not fire on a sentence that asked for no floor at all —
+# "no more than 50 acres" contains "more than".
+for _clean in ("no more than 50 acres", "not more than 50 acres", "up to 600 acres",
+               "300 acres, under 5% floodplain", "1,000+ acres", "between 40 and 80 acres"):
+    # NOT _pc: that name is the pricecard module 800 lines below, and binding a
+    # dict to it here made the ledger check raise instead of run. Same shadow
+    # that bit _sl earlier in this file.
+    _pclean = _cr.parse(_clean)
+    check(not any("not read" in u for u in _pclean["understood"]),
+          f"{_clean!r} reports no unread bound ({[u for u in _pclean['understood'] if 'not read' in u]})")
+
 # --- district rules, the tenure bracket and the planned grid on the readiness read ---------------------------
 _hp = dict(_rd.DEMO, **{"parcel.gcd": "High Plains UWCD No.1", "parcel.gross_acres": 423.0})
 _w = _rd.readiness(_hp, "data_center")["detail"]["water"]

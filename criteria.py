@@ -118,7 +118,17 @@ def parse(text: str) -> dict:
     if m:
         p["water_afy"] = round(_n(m.group(1)) * 1120.0); p["understood"].append(f"water {m.group(1)} MGD ≈ {p['water_afy']:,.0f} acre-ft/yr")
     # acreage
-    m = re.search(_NUM + r"\s*(?:-|to)\s*" + _NUM + r"\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t)
+    # A RANGE IS THE MOST NATURAL WAY TO ASK AND THE EASIEST TO INVERT. This
+    # read "40 to 80 acres" and "40-80 acres" and not "between 40 and 80 acres"
+    # — where the fallback below then took the SECOND number as a floor, so a
+    # buyer asking for 40 to 80 acres was shown 80 acres and up: everything
+    # they excluded and none of what they asked for, reported back to them as
+    # "80+ acres". "and" is only a range separator after "between", because
+    # "300 acres and 345 kV within 3 miles" is not a range. The unit may also
+    # appear on both numbers ("40 acres to 80 acres").
+    _AC = r"(?:acre(?!-?\s?f(?:ee)?t)s?|ac\b)"
+    m = (re.search(r"between\s+" + _NUM + r"\s*" + _AC + r"?\s*and\s*" + _NUM + r"\s*" + _AC, t)
+         or re.search(_NUM + r"\s*" + _AC + r"?\s*(?:-|–|—|to)\s*" + _NUM + r"\s*" + _AC, t))
     if m:
         p["acres_min"], p["acres_max"] = _n(m.group(1)), _n(m.group(2)); p["understood"].append(f"{p['acres_min']:,.0f}-{p['acres_max']:,.0f} acres")
     else:
@@ -129,6 +139,25 @@ def parse(text: str) -> dict:
         m = re.search(r"(?:over|at least|minimum|min\.?|more than|\bof)?\s*" + _NUM + r"\s*\+?\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t_min)
         if m:
             p["acres_min"] = _n(m.group(1)); p["understood"].append(f"{p['acres_min']:,.0f}+ acres")
+    # A BOUND ASKED FOR AND NOT READ IS SAID OUT LOUD. "at least 300 and no
+    # more than 600 acres" states its ceiling in a form the fallback reads and
+    # its floor in one it does not, so the screen ran from nothing to 600 acres
+    # and the understood line simply omitted the floor — a reader has to notice
+    # an absence to catch it. The cue must sit in the same clause as the word
+    # "acre", or "300 acres, under 5% floodplain" would report a phantom.
+    for _clause in re.split(r"[;,]", t):
+        if "acre" not in _clause and " ac " not in f" {_clause} ":
+            continue
+        # "no more than 50 acres" contains "more than", so the first version of
+        # this line reported a missing FLOOR on a sentence that asked for a
+        # ceiling — the same substring trap as "\b0 acres" inside "5.0 acres".
+        if p["acres_min"] is None and re.search(
+                r"at least|minimum|\bmin\b|(?<!no )(?<!not )more than|or more|\bover\b", _clause):
+            p["understood"].append("a lower acreage bound was asked for and not read — "
+                                   "say it as a range (\"300 to 600 acres\")")
+        if p["acres_max"] is None and re.search(r"no more than|maximum|\bmax\b|up to|at most|less than|\bunder\b", _clause):
+            p["understood"].append("an upper acreage bound was asked for and not read — "
+                                   "say it as a range (\"300 to 600 acres\")")
     # power
     m = re.search(_NUM + r"\s*-?\s*kv", t)
     if m:

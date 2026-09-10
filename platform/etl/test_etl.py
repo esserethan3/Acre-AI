@@ -3663,6 +3663,103 @@ if os.path.exists(_bpath):
           f"and none is silently dropped ({sorted(set(_bneither))})")
 
 print()
+print("rail crossings (FRA Crossing Inventory)")
+import build_crossings as _bc                                        # noqa: E402
+
+# The code maps in build_crossings were DERIVED by joining FRA's coded feed to
+# its decoded one over all 27,591 Texas records, not recalled. The check that
+# matters is the counter-intuitive one: crossing TYPE has no code 1 at all —
+# 2 is Private and 3 is PUBLIC — so the natural guess would have labelled every
+# public crossing in Texas as something else.
+check(_bc.TYPE == {"2": "Private", "3": "Public"},
+      "FRA crossing type is 2=Private, 3=Public with no code 1 — the mapping was "
+      "read off 27,591 joined records, and guessing it would have been wrong")
+check(_bc.AT_GRADE == "1" and _bc.NOT_CLOSED == "2",
+      "position 1 is At Grade and crossingclosed 2 means NOT closed — the second "
+      "reads backwards and is exactly the kind of code no one should assume")
+
+check(_bc.devices({"gates": "2", "flashpai": "1", "xbuck": "2"}) == "gates"
+      and _bc.devices({"gates": "0", "flashpai": "1"}) == "flashing lights"
+      and _bc.devices({"gates": "0", "flashpai": "0", "xbuck": "2"}).startswith("passive"),
+      "the device reported is the strongest one present — gates outrank lights "
+      "outrank crossbucks, because that is what a driver meets")
+check(_bc.devices({}).startswith("passive"),
+      "and a crossing reporting no device at all is passive, not unknown — the "
+      "absence of a device IS the hazard")
+
+_xl = _sl.crossings_line
+check(_xl({}) is None,
+      "no crossing fields and no services pass is silence")
+check(_xl({"parcel.hospital_m": 900.0}) ==
+      "no open at-grade rail crossing within 3 mi — FRA Crossing Inventory",
+      "the pass having run and found none is a finding of its own")
+_xp = _xl({"parcel.rail_xing": "CR 402 \u00d7 UP", "parcel.rail_xing_m": 410.0,
+           "parcel.rail_xing_access": "Private", "parcel.rail_xing_devices": "passive \u2014 crossbucks only",
+           "parcel.rail_xing_trains_day": 14, "parcel.rail_xings_3mi": 4,
+           "parcel.rail_xing_on_road": True})
+check("PRIVATE" in _xp and "not by right" in _xp
+      and "the kind a development can be asked to upgrade" in _xp
+      and "14 trains a day" in _xp
+      and "it crosses the road this parcel's nearest mapped road is named" in _xp,
+      "a private passive crossing on the parcel's own road says all three things "
+      "that matter — it is not a right, it is unsignalled, and it is on the way "
+      "out: " + _xp)
+_xg = _xl({"parcel.rail_xing": "MAIN ST \u00d7 BNSF", "parcel.rail_xing_m": 3200.0,
+           "parcel.rail_xing_access": "Public", "parcel.rail_xing_devices": "gates",
+           "parcel.rail_xing_trains_day": 62, "parcel.rail_xings_3mi": 1})
+check("public crossing" in _xg and "gates" in _xg
+      and "can be asked to upgrade" not in _xg and "within 3 mi" not in _xg,
+      "a gated public crossing carries no upgrade warning and no restated count "
+      "of one: " + _xg)
+
+_xtypes = {"parcel.rail_xing": "string", "parcel.rail_xing_m": "double",
+           "parcel.rail_xing_access": "string", "parcel.rail_xing_devices": "string",
+           "parcel.rail_xing_railroad": "string", "parcel.rail_xing_trains_day": "double",
+           "parcel.rail_xings_3mi": "double", "parcel.rail_xing_public": "bool",
+           "parcel.rail_xing_on_road": "bool"}
+_xwrong = {k: _bi.kind(k) for k, v in _xtypes.items() if _bi.kind(k) != v}
+check(not _xwrong,
+      f"trains-a-day and the three-mile count index as numbers and the two flags "
+      f"as booleans — 'day' and '3mi' match no suffix rule (wrong: {_xwrong})")
+check(all(k in _sl.SITE_FIELDS for k in _xtypes),
+      "and all nine travel with the site document")
+
+# Every field the pass declares must actually be stamped by it. An entry in
+# BOOL_NAMES with nothing writing to it is an orphan that reads as a promise.
+import services_bulk as _sv2                                         # noqa: E402
+_written = (set(f"parcel.{k}{sfx}" for k in _sv2.KEY.values() for sfx in ("", "_m"))
+            | {v for ex in _sv2.EXTRA.values() for v in ex.values()}
+            | {v[1] for v in _sv2.COUNT.values()}
+            | {f for _, f in _sv2.ON_ROAD.values()})
+_orphan = [f for f in (set(_xtypes) | set(_btypes)) if f not in _written]
+check(not _orphan,
+      f"every bridge and crossing field the index types is one the pass actually "
+      f"writes — a typed field nothing stamps is a promise with no data behind it "
+      f"(orphans: {sorted(_orphan)})")
+
+_xpath = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
+                                      "data", "facilities", "rail_crossings.geojson"))
+if os.path.exists(_xpath):
+    with open(_xpath, encoding="utf-8") as _fh:
+        _xf = json.load(_fh)["features"]
+    _xoob = [x for x in _xf if not (-107 <= x["geometry"]["coordinates"][0] <= -93
+                                    and 25 <= x["geometry"]["coordinates"][1] <= 37)]
+    check(not _xoob,
+          f"every one of the {len(_xf):,} crossings lands inside Texas — FRA's own "
+          f"Texas file carries a longitude of -963.55 and crossings filed under "
+          f"Harris County that plot in Kansas and California, and the box drops "
+          f"them (strays: {len(_xoob)})")
+    check(all(x["properties"].get("KIND") == "rail_crossing" for x in _xf),
+          "the layer is one kind — open, at grade — because a grade-separated "
+          "crossing constrains no truck and a closed one is not there")
+    _xpassive = sum(1 for x in _xf if x["properties"]["PASSIVE"])
+    _xpriv = sum(1 for x in _xf if not x["properties"]["PUBLIC"])
+    check(_xpassive > 0 and _xpriv > 0 and _xpassive < len(_xf) and _xpriv < len(_xf),
+          f"and it separates the two facts a buyer acts on: {_xpassive:,} passive "
+          f"crossings that a development can be asked to signal, {_xpriv:,} private "
+          f"ones that are not a public right")
+
+print()
 print("geoai audit: geometry repair, weight sensitivity, discount clusters")
 _pt = _mod("polytree")
 _bow = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(0, 0), (2, 2), (2, 0), (0, 2), (0, 0)]]}, "properties": {"NAME": "bow-tie"}}

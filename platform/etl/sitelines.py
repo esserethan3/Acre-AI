@@ -859,6 +859,49 @@ def bridges_line(r: dict) -> str | None:
     return " · ".join(bits) + " — " + tail
 
 
+def crossings_line(r: dict) -> str | None:
+    """The nearest OPEN AT-GRADE highway-rail crossing (FRA Form 71 via
+    services_bulk).
+
+    Three facts live in one crossing and they are not interchangeable. A
+    PRIVATE crossing is not a public right — it exists by agreement with the
+    railroad, and a tract that reaches the road network only across one has an
+    access question a buyer wants before a title company raises it. A PASSIVE
+    crossing, crossbucks and nothing else, is the one a development can be made
+    to upgrade, and signals are not cheap. Trains per day is simply how long the
+    road is shut. Grade-separated crossings are absent from the layer because
+    they constrain nothing; closed ones are absent because they are not there.
+    """
+    m = _num(r.get("parcel.rail_xing_m"))
+    if m is None:
+        # services_bulk always writes hospital_m, so its presence with no
+        # crossing means the pass RAN and found none within three miles.
+        return ("no open at-grade rail crossing within 3 mi — FRA Crossing Inventory"
+                if r.get("parcel.hospital_m") is not None else None)
+    name = r.get("parcel.rail_xing") or "unnamed crossing"
+    dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+    bits = [f"{name} {dist}"]
+    access = r.get("parcel.rail_xing_access")
+    if access == "Private":
+        bits.append("PRIVATE — a crossing by agreement with the railroad, not by right")
+    elif access:
+        bits.append("public crossing")
+    dev = r.get("parcel.rail_xing_devices")
+    if dev:
+        bits.append(dev + (" — the kind a development can be asked to upgrade"
+                           if dev.startswith("passive") else ""))
+    tpd = _num(r.get("parcel.rail_xing_trains_day"))
+    if tpd:
+        bits.append(f"{tpd:,.0f} trains a day")
+    n = _num(r.get("parcel.rail_xings_3mi"))
+    if n and n > 1:
+        bits.append(f"{n:,.0f} within 3 mi")
+    if r.get("parcel.rail_xing_on_road"):
+        bits.append("it crosses the road this parcel's nearest mapped road is named")
+    return (" · ".join(bits) + " — FRA Crossing Inventory; a point near this tract, "
+            "not a proven route, and the inventory's own last revision can be old")
+
+
 def rail_line(r: dict) -> str | None:
     """Distance to the nearest active line and whose it is — never a spur."""
     m = _num(r.get("parcel.rail_m"))
@@ -988,6 +1031,9 @@ SITE_FIELDS = (
     "parcel.bridge_posted_status", "parcel.bridge_posted_carries", "parcel.bridges_posted_5mi",
     "parcel.bridge_low_clear", "parcel.bridge_low_clear_m", "parcel.bridge_low_clear_ft",
     "parcel.bridge_on_road",
+    "parcel.rail_xing", "parcel.rail_xing_m", "parcel.rail_xing_access", "parcel.rail_xing_public",
+    "parcel.rail_xing_devices", "parcel.rail_xing_railroad",
+    "parcel.rail_xing_trains_day", "parcel.rail_xings_3mi", "parcel.rail_xing_on_road",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
@@ -1042,6 +1088,7 @@ LINES = {
     "utilities": utilities_line,
     "road": road_line,
     "bridges": bridges_line,
+    "crossings": crossings_line,
     "highway": highway_line,
     "traffic": traffic_line,
     "city": city_line,

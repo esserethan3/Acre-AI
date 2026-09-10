@@ -63,6 +63,9 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  # Same defect as the well counts above, caught the same way: by
                  # typing every field a new pass stamps before the statewide run.
                  "parcel.bridge_posted_tons_us", "parcel.bridges_posted_5mi",
+                 # And the crossing read's two, for the identical reason: "day"
+                 # and "3mi" are not suffixes the rule knows.
+                 "parcel.rail_xing_trains_day", "parcel.rail_xings_3mi",
                  # The well pass's two counts. Neither ends in a suffix the rule
                  # above recognises, so without naming them here they would index
                  # as STRINGS — which renders perfectly and silently breaks every
@@ -88,7 +91,10 @@ BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parc
               "parcel.district_taxing",
               # The bridge read's name match: the posted structure carries a road
               # of the same name as this parcel's own nearest mapped road.
-              "parcel.bridge_on_road"}
+              "parcel.bridge_on_road",
+              # The crossing read's two flags: is it a public crossing, and is
+              # it on the road this parcel actually uses.
+              "parcel.rail_xing_public", "parcel.rail_xing_on_road"}
 KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years",
             "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
 

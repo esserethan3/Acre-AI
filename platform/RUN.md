@@ -163,6 +163,19 @@ python3 platform/bulk/roll_map.py && python3 platform/bulk/roll_page.py out.html
 python3 platform/bulk/priority_counties.py --md platform/docs/priority-counties.md   # people added 2020-24 x pass status
 bash platform/bulk/statewide.sh                     # the chain and then post_chain, as one resumable command
 REDO=services,growth WORKERS=4 bash platform/bulk/post_chain.sh   # re-stamp named passes everywhere, then the products
+
+The five real-data reads post_chain ends with, each runnable on its own. They
+read what is on disk rather than what the code intends, which is the only way
+to catch the failures that never raise:
+
+```bash
+python3 platform/bulk/spotcheck.py --n 3            # random finished parcels, read end to end
+python3 platform/bulk/spotcheck.py --markers        # every absence marker against the layer it speaks for
+python3 platform/bulk/spotcheck.py --redaction      # memos against the parcel's real owner, legal and situs
+python3 platform/bulk/spotcheck.py --prose          # every sentence the product shows, scanned for defects
+python3 platform/bulk/spotcheck.py --index          # every screening column, typed against the values it holds
+python3 platform/bulk/spotcheck.py --exports        # the built map products, index columns and tiles against the roll
+```
 #   or the two halves by hand:
 python3 platform/bulk/intake_chain.py --workers 4   # highway, roads, traffic, city/ETJ, designations, wetlands, land cover,
                                                     # 3DEP slope, LANDFIRE fuels, zoning, schools, TxDOT projects, growth
@@ -261,7 +274,8 @@ Settings and every alert is posted there as signed JSON (`platform/docs/webhooks
 ```bash
 pip install -r requirements-optional.txt        # duckdb, pyarrow, fastapi, uvicorn (osmium is optional)
 python3 platform/bulk/build_index.py --all       # cad_local/index: 12.1M parcels, 248 fields, ~2.0 GB (35 min on two cores)
-python3 platform/bulk/build_index.py --stale     # after any pass: only the counties whose file is newer than its index entry (post_chain runs it)
+python3 platform/bulk/build_index.py --stale     # after any pass: the counties whose file is newer than their index entry OR whose schema fingerprint has moved (post_chain runs it)
+python3 platform/bulk/build_index.py --status     # rows and bytes, and the counties still on an older schema — a half-rebuilt index reads as the old one, because DuckDB widens on union
 python3 platform/bulk/build_tiles.py --tippecanoe ~/tippecanoe/tippecanoe   # every 1+ acre parcel from the index → cad_local/tiles/parcels.pmtiles; the portal serves it at /tiles by byte range (pmtiles.js, BSD-3, vendored beside maplibre-gl.js)
 python3 platform/portal/app.py --port 8300       # first run prints the demo workspace's sign-in
 python3 platform/portal/app.py --create-workspace "Acme Data Centers" --admin cto@acme.com --admin-name "A. Chen"

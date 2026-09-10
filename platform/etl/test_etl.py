@@ -3844,6 +3844,92 @@ if os.path.exists(_epath):
           "than no field")
 
 print()
+print("tall structures and the FAA notice height")
+import build_obstacles as _bo                                        # noqa: E402
+
+check(_bo.MIN_AGL_FT == 200,
+      "the cut is 200 ft because that is 14 CFR 77.9(a)'s own notice threshold, "
+      "not a round number picked for tidiness")
+check(set(_bo.COVERED_ELSEWHERE) == {"WINDMILL", "T-L TWR"},
+      "turbines and transmission towers are excluded — 36,860 of Texas's 68,477 "
+      "obstacles, both already stamped from sources that carry megawatts and kV")
+check(abs(_bo.dms("30 10 45.00N") - 30.179167) < 1e-5
+      and abs(_bo.dms("088 04 39.00W") + 88.077500) < 1e-5,
+      "DOF coordinates parse, and a WESTERN longitude comes back NEGATIVE — the "
+      "sign is the whole difference between Texas and the Indian Ocean")
+check(_bo.dms("30 10 45.00") is None and _bo.dms("30 60 45.00N") is None
+      and _bo.dms("") is None and _bo.dms("30 10 60.00N") is None,
+      "a missing hemisphere, 60 minutes, 60 seconds and an empty field are each "
+      "refused rather than silently mis-parsed")
+
+# 14 CFR 77.9 arithmetic. Both limbs reach exactly 200 ft at their outer edge,
+# which is what makes the flat rule the right thing beyond 20,000 ft.
+_fn = _sl.faa_notice_height_ft
+check(_fn(None)[0] == 200 and "no airport in range" in _fn(None)[1],
+      "with no airport in range the answer is the flat 200 ft rule")
+check(_fn(3048.0)[0] == 100, "10,000 ft from an airport, 100:1 gives 100 ft")
+check(_fn(1524.0)[0] == 50, "5,000 ft gives 50 ft — the constraint tightens as you close")
+check(_fn(6096.0)[0] == 200 and "beyond the 20,000 ft slope" in _fn(6096.0)[1],
+      "at 20,000 ft the slope reaches exactly 200 ft and the flat rule takes over, "
+      "so the two limbs meet without a step")
+check(_fn(60.0)[0] >= 1,
+      "and a parcel on the airport fence gets a positive number, not a zero that "
+      "would read as 'nothing may be built'")
+
+_av = _sl.aviation_line
+check(_av({}) is None, "no airport, no obstacle and no services pass is silence")
+_a1 = _av({"parcel.airport_m": 3200.0, "parcel.airport_name": "Llano Muni",
+           "parcel.obstacle": "Tower 1,200 ft, Llano", "parcel.obstacle_m": 2100.0,
+           "parcel.obstacle_ft": 1200, "parcel.obstacle_lit": "red",
+           "parcel.obstacles_5mi": 3})
+check("104 ft above ground" in _a1 and "100:1 slope" in _a1 and "Llano Muni 2.0 mi" in _a1,
+      "near an airport the notice height comes off the slope, and the airport is "
+      "named: " + _a1[:120])
+check("nearest structure of that height" in _a1 and "tallest" not in _a1,
+      "...and the structure is called the NEAREST one, because that is what a "
+      "nearest-neighbour query returns — calling it the tallest would claim "
+      "something about the others in range that nothing checked")
+check("not to the end of its nearest runway" in _a1 and "stricter 100:1 limb" in _a1
+      and "not a determination, which only the FAA makes" in _a1,
+      "the row states all three of its own limits: the airport point stands in "
+      "for the runway end, the stricter limb is assumed because no runway length "
+      "is carried, and the FAA alone determines")
+
+_otypes = {"parcel.obstacle": "string", "parcel.obstacle_m": "double",
+           "parcel.obstacle_ft": "double", "parcel.obstacle_type": "string",
+           "parcel.obstacle_lit": "string", "parcel.obstacles_5mi": "double"}
+_owrong = {k: _bi.kind(k) for k, v in _otypes.items() if _bi.kind(k) != v}
+check(not _owrong, f"every obstacle field indexes as its own type (wrong: {_owrong})")
+check(all(k in _sl.SITE_FIELDS for k in _otypes),
+      "and all six travel with the site document")
+_owritten = (set(f"parcel.{k}{sfx}" for k in _sv2.KEY.values() for sfx in ("", "_m"))
+             | {v for ex in _sv2.EXTRA.values() for v in ex.values()}
+             | {v[1] for v in _sv2.COUNT.values()})
+check(not [f for f in _otypes if f not in _owritten],
+      "and every one is a field the pass actually stamps")
+
+_opath = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
+                                      "data", "facilities", "obstacles.geojson"))
+if os.path.exists(_opath):
+    with open(_opath, encoding="utf-8") as _fh:
+        _of = json.load(_fh)["features"]
+    check(all(x["properties"]["AGL_FT"] >= 200 for x in _of),
+          f"every one of the {len(_of):,} kept structures stands 200 ft or more")
+    check(not [x for x in _of if x["properties"]["TYPE"] in _bo.COVERED_ELSEWHERE],
+          "and none is a turbine or a transmission tower")
+    _ooob = [x for x in _of if not (-107 <= x["geometry"]["coordinates"][0] <= -93
+                                    and 25 <= x["geometry"]["coordinates"][1] <= 37)]
+    check(not _ooob, f"every one lands inside Texas (strays: {len(_ooob)})")
+    # The extreme heights here are REAL, and the reflex to filter them would
+    # have deleted four true facts: two border aerostats and the 2,000 ft
+    # broadcast masts. A plausibility cap belongs where the data is wrong, and
+    # this is the one source this session where it was not.
+    _otall = sorted((x["properties"]["AGL_FT"] for x in _of), reverse=True)
+    check(_otall[0] > 9000,
+          f"the tallest entries are kept, not capped — Texas really does have "
+          f"tethered aerostats on the border at {_otall[0]:,} ft")
+
+print()
 print("geoai audit: geometry repair, weight sensitivity, discount clusters")
 _pt = _mod("polytree")
 _bow = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(0, 0), (2, 2), (2, 0), (0, 2), (0, 0)]]}, "properties": {"NAME": "bow-tie"}}

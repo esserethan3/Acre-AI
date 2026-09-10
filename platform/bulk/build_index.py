@@ -72,6 +72,10 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  # anything over $100,000" return the wrong tracts silently.
                  "parcel.enforce_actions", "parcel.enforce_penalties",
                  "parcel.enforce_penalty_usd", "parcel.enforce_qtrs_nc",
+                 # And the obstacle read's count. "5mi" is still not a suffix
+                 # the rule knows — the fourth field this session to need
+                 # naming for that reason.
+                 "parcel.obstacles_5mi",
                  # The well pass's two counts. Neither ends in a suffix the rule
                  # above recognises, so without naming them here they would index
                  # as STRINGS — which renders perfectly and silently breaks every

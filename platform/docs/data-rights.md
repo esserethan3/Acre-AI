@@ -47,6 +47,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | Highway-Rail Crossing Inventory (Form 71) | Federal Railroad Administration | public domain (US DOT); a crossing record's own last revision can be decades old and the layer carries no warranty that a private crossing is still in use | "FRA Crossing Inventory" |
 | ECHO enforcement and compliance history | U.S. Environmental Protection Agency | public domain; a compliance record describes the FACILITY, EPA's coordinate is often its mailing address, and nothing here is a finding about neighbouring land | "EPA ECHO" |
 | Emergency Response incident record | Texas Commission on Environmental Quality (data.texas.gov) | public domain; county-grain only — TCEQ publishes no coordinate, and an incident is a report logged rather than a finding | "TCEQ Emergency Response" |
+| Digital Obstacle File | Federal Aviation Administration | public domain; a record of a structure at the accuracy code the record carries, not a lease, an easement or a statement about guy wires | "FAA Digital Obstacle File, <currency date>" |
 | Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES, Building Permits Survey county files | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |
 | Opportunity Zones | HUD / Treasury | public domain | "HUD" |
 | Nonattainment areas (Green Book) | EPA | public domain | "EPA Green Book" |

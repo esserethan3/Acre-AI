@@ -942,6 +942,73 @@ def enforcement_line(r: dict) -> str | None:
             "FACILITY, not to this land, and EPA's coordinate is often its address")
 
 
+# 14 CFR 77.9. Notice to the FAA is required for construction that exceeds
+# 200 ft above ground ANYWHERE (77.9(a)), and — nearer an airport — for
+# anything that pierces an imaginary slope rising from the runway end
+# (77.9(b)). The slope depends on the runway: 100:1 out to 20,000 ft for a
+# public runway longer than 3,200 ft, 50:1 out to 10,000 ft for a shorter one.
+# Both reach exactly 200 ft at their outer edge, which is why the flat rule
+# takes over there.
+FAA_NOTICE_FT = 200
+FAA_SLOPE_LONG, FAA_SLOPE_LONG_REACH_FT = 100.0, 20000.0
+FT_PER_M = 3.28084
+
+
+def faa_notice_height_ft(airport_m: float | None) -> tuple[int, str]:
+    """The height above ground at which 14 CFR 77.9 notice becomes required
+    here, and which limb of the rule produced it.
+
+    The airports layer carries no runway length, so the 100:1 limb — the one
+    for a public runway over 3,200 ft — is applied wherever an airport is in
+    range. That is the STRICTER of the two, so the error runs toward telling a
+    developer to file when they might not have had to, which is the safe
+    direction for a screening figure and is said in the sentence. It is also
+    measured to the airport's point rather than to the near end of the nearest
+    runway, which the rule actually uses.
+    """
+    if airport_m is None:
+        return FAA_NOTICE_FT, "the flat 200 ft rule, with no airport in range"
+    ft = airport_m * FT_PER_M
+    if ft >= FAA_SLOPE_LONG_REACH_FT:
+        return FAA_NOTICE_FT, "the flat 200 ft rule — beyond the 20,000 ft slope"
+    return max(1, int(ft / FAA_SLOPE_LONG)), "the 100:1 slope from the nearest airport"
+
+
+def aviation_line(r: dict) -> str | None:
+    """How tall this tract can be built before the FAA has to be told, and what
+    is already tall nearby (14 CFR 77.9; FAA Digital Obstacle File).
+
+    Two facts a data centre or a plant needs and nothing else in the stack
+    carried: the height that triggers a Form 7460-1, and whether there is a
+    guyed mast on the skyline.
+    """
+    airport_m = _num(r.get("parcel.airport_m"))
+    om = _num(r.get("parcel.obstacle_m"))
+    if airport_m is None and om is None and r.get("parcel.hospital_m") is None:
+        return None
+    ft, why = faa_notice_height_ft(airport_m)
+    bits = [f"FAA notice above about {ft:,} ft above ground ({why})"]
+    if airport_m is not None:
+        bits.append(f"{r.get('parcel.airport_name') or 'an airport'} {airport_m / MI:,.1f} mi")
+    if om is not None:
+        # The NEAREST such structure, not the tallest — the pass queries a
+        # nearest-neighbour tree, and calling it the tallest would be a claim
+        # about the other structures in range that nothing here checked.
+        lit = r.get("parcel.obstacle_lit")
+        dist = f"{om:,.0f} m" if om < 1000 else f"{om / MI:,.1f} mi"
+        bits.append(f"nearest structure of that height {r.get('parcel.obstacle') or 'unnamed'} at {dist}"
+                    + (f", {lit}" if lit and lit != "unknown" else ""))
+        n = _num(r.get("parcel.obstacles_5mi"))
+        if n and n > 1:
+            bits.append(f"{n:,.0f} structures of 200 ft or more within 5 mi")
+    else:
+        bits.append("no structure of 200 ft or more within 5 mi")
+    return (" · ".join(bits) + " — 14 CFR 77.9 applied to the distance to the nearest "
+            "airport POINT, not to the end of its nearest runway, and on the stricter "
+            "100:1 limb because the airports layer carries no runway length; a screening "
+            "figure, not a determination, which only the FAA makes")
+
+
 def rail_line(r: dict) -> str | None:
     """Distance to the nearest active line and whose it is — never a spur."""
     m = _num(r.get("parcel.rail_m"))
@@ -1077,6 +1144,8 @@ SITE_FIELDS = (
     "parcel.enforce_m", "parcel.enforce_name", "parcel.enforce_actions",
     "parcel.enforce_penalties", "parcel.enforce_penalty_usd", "parcel.enforce_last",
     "parcel.enforce_qtrs_nc", "parcel.enforce_1km",
+    "parcel.obstacle", "parcel.obstacle_m", "parcel.obstacle_ft",
+    "parcel.obstacle_type", "parcel.obstacle_lit", "parcel.obstacles_5mi",
     "parcel.in_city", "parcel.etj_of", "parcel.etj_city_m",
     "parcel.city_50k", "parcel.city_50k_m", "parcel.town_5k", "parcel.town_5k_m",
     "parcel.soil_unit", "parcel.septic_suitability", "parcel.hydrologic_group",
@@ -1156,6 +1225,7 @@ LINES = {
     "fiber": fiber_line,
     "rail": rail_line,
     "airport": airport_line,
+    "aviation": aviation_line,
     "environment": environment_line,
     "enforcement": enforcement_line,
     "zoning": zoning_line,

@@ -125,6 +125,7 @@ python3 platform/bulk/build_bridges.py              # FHWA NBI: the Texas bridge
 python3 platform/bulk/build_crossings.py            # FRA Form 71: open at-grade highway-rail crossings (public/private, devices, trains a day)
 python3 platform/bulk/build_enforcement.py          # EPA ECHO: Texas facilities a regulator has acted on (430 MB download, cached and gitignored)
 python3 platform/bulk/build_spills.py               # TCEQ Emergency Response call-outs per county (a county rate; the source carries no coordinate)
+python3 platform/bulk/build_obstacles.py            # FAA DOF: Texas structures 200 ft+ above ground (15 MB download, cached and gitignored)
 python3 platform/bulk/build_land_values.py          # USDA Texas land values, the ag floor the price card quotes
 python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
 python3 platform/bulk/ordinance_requests.py --list  # the blocked counties to write to (100+ leads); --csv, then fill addresses; --draft; --send (SMTP env, see the docstring)

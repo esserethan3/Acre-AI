@@ -5,6 +5,13 @@ TWDB drillers'-report evidence at BULK scale — one pull, then a local join.
     cd platform
     python3 bulk/twdb_wells_bulk.py --county Burnet
 
+    parcel.area_supply_well_count  supply wells with a RECORDED DEPTH in the
+                            surrounding area — see the quirk noted below
+    parcel.area_well_median_depth_ft  the median of those depths, in feet
+    parcel.existing_well    True when a driller's report falls inside the
+                            parcel-sized box; only ever asserted positively, so
+                            its absence is not evidence of no well
+
 Why this exists. `TwdbWellConnector` answers one parcel per network call, which
 is right for a shortlist and impossible for a county: 50,601 parcels at a
 second or two each is fifteen to thirty hours, and it would hammer a public

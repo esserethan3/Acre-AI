@@ -28,16 +28,28 @@ ownership FLAGS (entity, out-of-state, tenure years) and the public-source
 site fields.
 
 Types are decided by a rule, not by the first value seen, so every county's
-file has the same schema and DuckDB unions them: a field named *_m, *_pct,
-*_fraction, *_mw, *_kv, *_acres, *_ft, *_min, *_n, *_score, *_1mi, *_500m,
-*_1km, *_per_1k, *_years, *_since, *_retire or a few named ones is a double
-(a value that will not parse is NULL); a few named flags are booleans;
-everything else is a string (lists and dicts as JSON). After any pass,
---stale rebuilds the counties whose file is newer than its index entry; the
-chain's post step runs it.
+file has the same schema and DuckDB unions them. kind() applies three tests in
+order: STRING_NAMES (identifiers and coded text that look numeric and must stay
+text), then BOOL_NAMES, then NUMERIC_NAMES and the suffix rule — a field named
+*_m, *_pct, *_acres, *_cm, *_af, *_per_1k, a count within ANY radius (*_1mi,
+*_5km, *_25km …) or a few named ones is a double, a value that will not parse
+is NULL, and everything else is a string (lists and dicts as JSON).
+
+A FIELD THE RULE DOES NOT RECOGNISE FALLS THROUGH TO TEXT, WHICH IS THE ONE
+FAILURE HERE THAT NEVER ERRORS. It renders perfectly and sorts "10" below "9":
+measured on the real Llano index, a screen for "a road carrying 10,000+
+vehicles a day" returned all 29,547 parcels instead of 2,067. Run
+`spotcheck.py --index` after a rebuild — it reads the parquet and reports every
+string column whose values are numbers, and every name in this rule that names
+no field at all.
+
+After any pass, --stale rebuilds the counties whose file is newer than their
+index entry OR whose stored schema fingerprint is not the current one, so a
+change to the type rule above makes every county stale rather than leaving it
+indexed with types that are no longer in force; the chain's post step runs it.
 """
 from __future__ import annotations
-import argparse, json, os, re, sys, time
+import argparse, hashlib, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
@@ -45,16 +57,50 @@ import cadio                                                       # noqa: E402
 INDEX = os.path.join(ROOT, "cad_local", "index")
 META = os.path.join(INDEX, ".meta.json")
 CHUNK = 100_000
-NUMERIC_SUFFIX = re.compile(r"_(m|pct|fraction|mw|kv|acres|ft|min|n|score|1mi|500m|1km|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr|m2|sqft)$")
+# A radius is part of a field's name, not a spelling to be listed one at a
+# time. "1mi", "500m" and "1km" were named here; "3mi", "5mi", "10mi", "5km"
+# and "25km" were not, so five counts of things-within-a-radius indexed as
+# TEXT, where "10" sorts below "9" and a screen returns the wrong tracts
+# without erroring. This matches any radius.
+RADIUS = r"\d+(?:mi|km|m|ft)"
+NUMERIC_SUFFIX = re.compile(r"_(" + RADIUS + r"|m|pct|fraction|mw|kv|acres|ft|min|n|score|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr|m2|sqft|cm|af)$")
+
+# Identifiers and coded text that look numeric and must never be typed as one.
+# A census GEOID or a CCN number parses as a float and renders as digits, but
+# nothing screens on their magnitude, a 15-digit block id does not survive a
+# float64 intact, and 0.9% of sewer CCN values are two numbers ("20049 | 20549")
+# that would go NULL. parcel.school_year is here for a different reason and is
+# the reason "_year" is NOT in the suffix rule above: TEA's accountability year
+# is "2024-25", so the obvious generalisation would have emptied the column
+# rather than typed it. The two real year fields are named below instead.
+STRING_NAMES = {"parcel.tract_geoid", "parcel.fiber_block", "parcel.sewer_ccn_no",
+                "parcel.water_ccn_no", "parcel.school_district_no", "parcel.water_right_id",
+                "parcel.district_id", "parcel.school_year",
+                # The two key columns. An appraisal account number is numeric in
+                # most districts and not in others ("A0479360102", "0A"), which
+                # is the whole reason it is a key and not a quantity.
+                "apn", "county"}
 NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_per_acre", "parcel.lots_1mi", "parcel.roll_new_1mi", "parcel.relief_m", "parcel.dem_res_m",
-                 "parcel.plant_since", "parcel.plant_retire", "parcel.county_growth_pct", "parcel.tract_jobs_sqmi", "parcel.tract_income",
-                 "parcel.tax_rate", "parcel.traffic_aadt", "parcel.traffic_year", "parcel.school_score", "parcel.growth_score",
+                 "parcel.plant_since", "parcel.plant_retire",
+                 # The traffic read. These were named "parcel.traffic_aadt" and
+                 # "parcel.traffic_year" — names no pass has ever stamped, so
+                 # the rule read as coverage while the real fields indexed as
+                 # TEXT: 1.4M parcels carrying a count of vehicles a day that a
+                 # numeric screen could not order. A name in this list that
+                 # matches nothing is worse than an absence, because it looks
+                 # like the question was already asked. spotcheck --index now
+                 # fails on one.
+                 "parcel.aadt", "parcel.aadt_year",
+                 # "parcel.tax_rate" was named here too. It is one of four
+                 # candidate keys underwrite.py READS; no pass stamps any of
+                 # them, so it typed nothing. A read key is not a stamped field.
+                 "parcel.school_score", "parcel.growth_score",
                  "parcel.flood_500yr_fraction", "parcel.flood_ve_fraction", "parcel.floodway_fraction", "parcel.sfha_fraction",
-                 "parcel.developed_pct", "parcel.tree_pct", "parcel.fuel_burnable_pct", "parcel.fuel_high_pct", "parcel.wetland_acres",
-                 "parcel.waterbody_acres", "parcel.roll_acres_prev", "parcel.roll_turnover_1mi_pct", "parcel.quake_n", "parcel.quake_max_mag",
+                 "parcel.developed_pct", "parcel.tree_pct", "parcel.fuel_high_pct", "parcel.wetland_acres",
+                 "parcel.waterbody_acres", "parcel.roll_acres_prev", "parcel.roll_turnover_1mi_pct",
                  "parcel.env_sites_1km", "parcel.wetlands_500m", "parcel.area_supply_well_count", "parcel.area_well_median_depth_ft",
-                 "parcel.nfip_claims", "parcel.nfip_paid", "parcel.disasters_since_2015", "parcel.wind_turbines_5km", "parcel.fiber_providers",
-                 "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "parcel.city_pop", "parcel.town_pop", "ownership.tenure_years",
+                 "parcel.fiber_providers",
+                 "parcel.fiber_down_mbps", "parcel.fiber_up_mbps", "ownership.tenure_years",
                  "parcel.tax_savings_est", "parcel.rollback_est",
                  # The bridge read's two numbers. "_tons_us" and "_5mi" match no
                  # suffix the rule knows — "1mi" is listed, "5mi" is not — so both
@@ -90,15 +136,35 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  # "MUDs created since 2015" is a real question about where the
                  # rooftops are going — and sorts wrongly as text.
                  "parcel.district_created",
+                 # A planned upgrade's in-service year. "_year" is deliberately
+                 # NOT a suffix in the rule above — TEA's accountability year is
+                 # "2024-25" — so the two real year fields are named here and
+                 # parcel.school_year is pinned as a string.
+                 "parcel.grid_upgrade_year",
+                 # The count of cities whose zoning is on file: len(cities) in
+                 # zoning_bulk, and a number on 947,000 parcels that indexed as
+                 # text because "read" is not a unit.
+                 "parcel.zoning_read",
+                 # Both of these are COUNTS — len(hits) in rrc_wells_bulk — and
+                 # parcel.wells_on_site was listed as a BOOLEAN, which would have
+                 # collapsed "seven wells on the tract" to true and lost the
+                 # number. A wrong type is not a smaller mistake than no type.
+                 "parcel.wells_on_site", "parcel.wells_live_on_site",
+                 # The growth pass's three raw figures. Its DERIVED fields were
+                 # typed by the suffix rule (_per_1k, _sqmi, _pct) and the raw
+                 # ones they are computed from were not — a county population, a
+                 # tract's job count and a tract's median household income all
+                 # indexed as text. "$85,000 and up" is a screen a buyer makes.
+                 "parcel.county_pop_2024", "parcel.tract_jobs", "parcel.area_income",
                  "location.lon", "location.lat"}
 BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parcel.roll_new", "parcel.roll_owner_changed",
               "parcel.flood_zones_checked", "parcel.existing_well", "parcel.airport_customs", "parcel.orphan_well_near",
-              "parcel.wells_on_site", "parcel.fiber_business", "parcel.lcra_wqz", "parcel.built_cover", "parcel.recent_buyer",
+              "parcel.fiber_business", "parcel.lcra_wqz",
               "parcel.homestead", "parcel.tax_exempt",
-              # NOT the same field as parcel.wells_on_site above, which the
-              # groundwater pass stamps from the district's records. This one is
-              # the well pass's own: a driller's report whose coordinate falls
-              # inside the parcel-sized circle.
+              # NOT the same field as parcel.wells_on_site, which rrc_wells_bulk
+              # stamps as a COUNT and which is typed as a number above. This one
+              # is the well pass's own flag: a driller's report whose coordinate
+              # falls inside the parcel-sized circle.
               "parcel.well_on_tract",
               # The districts pass's levy flag. Same defect as the well fields
               # and found the same way — by typing every field a new pass stamps
@@ -117,6 +183,8 @@ KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "owners
 
 
 def kind(field: str) -> str:
+    if field in STRING_NAMES:          # before every other rule: an identifier
+        return "string"                # that looks like a number is still an id
     if field in BOOL_NAMES:
         return "bool"
     if field in NUMERIC_NAMES or NUMERIC_SUFFIX.search(field):
@@ -181,6 +249,16 @@ def schema_for(fields: list):
     return pa.schema(cols)
 
 
+def fingerprint(fields: list) -> str:
+    """A short digest of the whole schema — every field and the type it was
+    given. The staleness test compared MTIMES only, so a change to the type
+    rule was invisible to it: every county kept the types it was built with,
+    for good, and the only way to notice was to read the parquet. A county
+    whose stored fingerprint differs from this one is now stale by definition."""
+    body = "\n".join(f"{f}:{kind(f)}" for f in sorted(fields))
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+
+
 def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
     import pyarrow as pa, pyarrow.parquet as pq
     county = os.path.basename(path).split(".")[0]
@@ -211,14 +289,20 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
         flush()
     writer.close()
     os.replace(tmp, dest)
-    return {"county": county, "rows": n, "skipped": bad, "bytes": os.path.getsize(dest), "indexed": time.strftime("%Y-%m-%d %H:%M")}
+    return {"county": county, "rows": n, "skipped": bad, "bytes": os.path.getsize(dest),
+            "indexed": time.strftime("%Y-%m-%d %H:%M"), "schema": fingerprint(fields)}
 
 
-def is_stale(path: str, meta: dict) -> bool:
-    """True when the county has no index entry or its file was written after
-    the entry's 'indexed' minute (a pass stamped it since)."""
+def is_stale(path: str, meta: dict, schema: str | None = None) -> bool:
+    """True when the county has no index entry, its file was written after the
+    entry's 'indexed' minute (a pass stamped it since), or the schema it was
+    built with is not the schema in force now (a field was added, or a field's
+    TYPE changed — a column of numbers that used to be text does not fix itself
+    when the rule is corrected)."""
     entry = meta.get("counties", {}).get(os.path.basename(path)[:-5])
     if not entry or not entry.get("indexed"):
+        return True
+    if schema and entry.get("schema") != schema:
         return True
     try:
         indexed = time.mktime(time.strptime(entry["indexed"], "%Y-%m-%d %H:%M")) + 60
@@ -260,18 +344,24 @@ def main() -> None:
     paths = cadio.county_paths(a.cad_dir, a.county)
     if a.all and not a.redo:
         paths = [p for p in paths if os.path.basename(p)[:-5] not in meta.get("counties", {})]
+    schema = fingerprint(fields)
     if a.stale:
-        paths = [p for p in paths if is_stale(p, meta)]
+        before = len(paths)
+        paths = [p for p in paths if is_stale(p, meta, schema)]
         if not paths:
-            print("index up to date: no county file is newer than its index entry")
+            print("index up to date: no county file is newer than its index entry, "
+                  f"and all {before} carry the current schema {schema}")
             return
+        if meta.get("schema") and meta["schema"] != schema:
+            print(f"schema changed {meta['schema']} -> {schema}: every county is stale", flush=True)
     print(f"{len(paths)} counties, {len(fields)} fields", flush=True)
     from concurrent.futures import ProcessPoolExecutor
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=max(1, a.workers)) as ex:
         for r in ex.map(build_county, paths, [fields] * len(paths)):
             meta.setdefault("counties", {})[r["county"]] = r
-            meta["fields"] = fields; meta["type_rule"] = "suffix rule in build_index.kind"
+            meta["fields"] = fields; meta["schema"] = schema
+            meta["type_rule"] = "build_index.kind: STRING_NAMES, then BOOL_NAMES, then NUMERIC_NAMES/NUMERIC_SUFFIX"
             save_meta(meta)
             print(f"{r['county']:<14} {r['rows']:>9,} rows  {r['bytes'] / 1e6:>7.1f} MB  {time.strftime('%H:%M')}", flush=True)
     done = meta["counties"]

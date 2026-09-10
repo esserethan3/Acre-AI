@@ -138,4 +138,15 @@ echo "== 7b. the statewide index: every county stamped since its index entry (th
 python3 $BULK/build_index.py --stale --workers 2 | tail -3
 echo "== 8. three random parcels, read end to end"
 python3 $BULK/spotcheck.py --n 3 --seed 7 2>&1 | tail -80
+# Two checks that only real county data can make, so they belong at the end of
+# a run rather than in the suites. The first catches a pass that grew a layer
+# after a county was last stamped, which leaves the old marker on disk and the
+# row reading a never-measured absence as a measured one. The second checks the
+# memo against the parcel's REAL owner, legal description and situs, which the
+# suite can only do against a fixture. Neither stops the run — a layer can be
+# genuinely absent from a county — but both print what they found.
+echo "== 8b. every absence marker against the layer it speaks for"
+python3 $BULK/spotcheck.py --markers 2>&1 | tail -20 || true
+echo "== 8c. the memo against real owner, legal and situs values"
+python3 $BULK/spotcheck.py --redaction --n 5 2>&1 | tail -20 || true
 echo "done"

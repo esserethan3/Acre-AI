@@ -58,7 +58,10 @@ def _cell(v) -> str:
     return s.replace("|", "\\|").replace("\n", " ").strip()
 
 
-def main() -> None:
+def render() -> tuple[str, "Counter"]:
+    """(page text, status counts) — no write, so a test can compare the committed
+    page against what this would produce. The header carries today's date, so a
+    comparison has to normalise that line rather than the whole page."""
     with open(RULES, encoding="utf-8") as fh:
         spec = yaml.safe_load(fh)
     sections = [("State rules", spec.get("state_rules") or {})]
@@ -96,8 +99,13 @@ def main() -> None:
     for title, n, ok, bad, load in per:
         lines.append(f"| {title} | {n} | {ok} | {bad} | {load} |")
     lines += ["", "Totals: " + ", ".join(f"{k} {v}" for k, v in sorted(total.items())) + ".", ""]
+    return "\n".join(lines + body), total
+
+
+def main() -> None:
+    text, total = render()
     with open(DEST, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines + body))
+        fh.write(text)
     print(f"wrote {DEST}: {sum(total.values())} cited nodes — " + ", ".join(f"{k} {v}" for k, v in sorted(total.items())))
 
 

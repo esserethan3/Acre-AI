@@ -6366,7 +6366,7 @@ check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
       "they replaced")
 
 
-print("\nthe field dictionary")
+print("\nthe generated reference pages")
 # platform/docs/site-fields.md is the reference page for every parcel.* field the
 # passes stamp, generated from the passes' own docstrings. It had silently lost
 # 22 of them — twenty of which travel with the site document — because the parser
@@ -6409,6 +6409,22 @@ check(_committed == _text,
       f"platform/docs/site-fields.md is what field_dictionary.py would write today "
       f"({_total} fields, {_mods} modules, {_in_site} in the site document) — "
       f"re-run it after adding a pass")
+
+# gates.md is the same shape and the more expensive one to let drift: it is the
+# citation table for every provenance node in county_rules.yaml, and that file
+# was edited a dozen times this week. Its header stamps the day it was written,
+# so the comparison normalises that one line — the date floating is correct, the
+# 1,008 rows under it drifting is not.
+import gate_table as _gtab                                       # noqa: E402
+_gate_text, _gate_total = _gtab.render()
+with open(os.path.join(_REPO, "platform", "docs", "gates.md"), encoding="utf-8") as _fh:
+    _gate_committed = _fh.read()
+_undate = lambda _t: _re.sub(r"^Generated \d{4}-\d{2}-\d{2} ", "Generated <date> ", _t, flags=_re.M)
+check(_undate(_gate_committed) == _undate(_gate_text),
+      f"platform/docs/gates.md is what gate_table.py would write from today's "
+      f"county_rules.yaml ({sum(_gate_total.values())} cited nodes: "
+      + ", ".join(f"{_k} {_v}" for _k, _v in sorted(_gate_total.items()))
+      + ") — re-run it after editing a rule")
 
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")

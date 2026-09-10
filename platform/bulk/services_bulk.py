@@ -54,6 +54,25 @@ parcel, straight-line metres to:
     parcel.bridge_on_road                       true when the nearest posted structure
                                                 carries a road named as this parcel's
                                                 nearest mapped road is named
+    parcel.rail_xing                            the nearest OPEN AT-GRADE highway-rail
+                                                crossing within XING_M, named by the
+                                                street and the railroad (FRA Form 71)
+    parcel.rail_xing_m                          how far that crossing is, straight-line
+    parcel.rail_xing_access                     Public or Private — a private crossing
+                                                exists by agreement with the railroad,
+                                                not by right
+    parcel.rail_xing_public                     the same fact as a boolean, because a
+                                                screen filters on a flag, not a word
+    parcel.rail_xing_devices                    gates, flashing lights, or passive —
+                                                a passive crossing is the one a
+                                                development can be made to upgrade
+    parcel.rail_xing_railroad                   whose track it is
+    parcel.rail_xing_trains_day                 through and switching trains per day
+    parcel.rail_xings_3mi                       how many open at-grade crossings are
+                                                within three miles
+    parcel.rail_xing_on_road                    true when that crossing's street is
+                                                named as this parcel's nearest mapped
+                                                road is named
 Straight-line miles are not drive time or a response time, and a point on a
 compiled list is not a verified emergency room — the sentence says so.
 
@@ -82,30 +101,52 @@ SOLAR_M, QUAKE_M, FREIGHT_M = 10000.0, 25000.0, 100 * MI
 # Five miles. Past that a straight-line bridge read stops carrying information
 # about this tract's way out and starts describing the county's road network.
 BRIDGE_M = 5 * MI
+# Three miles for crossings, not five. There are 13,986 of them against 3,594
+# restricting bridges, so the same radius would put a crossing near almost
+# every tract in a rail county and describe the corridor rather than the
+# tract's way out. The name match is what carries the signal either way.
+XING_M = 3 * MI
 RADIUS = {"hospital": HOSPITAL_FAR_M, "fire": FIRE_FAR_M, "school": SCHOOL_FAR_M, "cemetery": CEMETERY_M, "dam": DAM_M,
           "turbine": WIND_M, "solar": SOLAR_M, "quake": QUAKE_M, "intermodal": FREIGHT_M, "port": FREIGHT_M,
-          "bridge_posted": BRIDGE_M, "bridge_lowclear": BRIDGE_M}
+          "bridge_posted": BRIDGE_M, "bridge_lowclear": BRIDGE_M, "rail_crossing": XING_M}
 KEY = {"hospital": "hospital", "fire": "fire_station", "school": "school", "cemetery": "cemetery", "dam": "dam",
        "turbine": "wind_project", "solar": "solar_project", "quake": "quake", "intermodal": "intermodal", "port": "port",
-       "bridge_posted": "bridge_posted", "bridge_lowclear": "bridge_low_clear"}
+       "bridge_posted": "bridge_posted", "bridge_lowclear": "bridge_low_clear",
+       "rail_crossing": "rail_xing"}
 EXTRA = {"dam": {"HAZARD": "parcel.dam_hazard", "STORAGE_AF": "parcel.dam_storage_af"},       # props carried beside the name
          "turbine": {"PROJECT_MW": "parcel.wind_project_mw"}, "solar": {"MW_AC": "parcel.solar_project_mw"},
          "quake": {"MAG": "parcel.quake_mag"},
          "bridge_posted": {"RATING_TONS_US": "parcel.bridge_posted_tons_us",
                            "STATUS": "parcel.bridge_posted_status",
                            "CARRIES": "parcel.bridge_posted_carries"},
-         "bridge_lowclear": {"CLEARANCE_FT": "parcel.bridge_low_clear_ft"}}
+         "bridge_lowclear": {"CLEARANCE_FT": "parcel.bridge_low_clear_ft"},
+         "rail_crossing": {"ACCESS": "parcel.rail_xing_access",
+                           # The word for the sentence AND the boolean for the
+                           # criteria index: "public crossings only" is a filter,
+                           # and filtering a string is how a screen goes wrong.
+                           "PUBLIC": "parcel.rail_xing_public",
+                           "DEVICES": "parcel.rail_xing_devices",
+                           "RAILROAD": "parcel.rail_xing_railroad",
+                           "TRAINS_PER_DAY": "parcel.rail_xing_trains_day"}}
 COUNT = {"turbine": (WIND_M, "parcel.turbines_5km"), "quake": (QUAKE_M, "parcel.quakes_25km"),
-         "bridge_posted": (BRIDGE_M, "parcel.bridges_posted_5mi")}   # counts, where one is a fact
+         "bridge_posted": (BRIDGE_M, "parcel.bridges_posted_5mi"),
+         "rail_crossing": (XING_M, "parcel.rail_xings_3mi")}   # counts, where one is a fact
 FIELDS = (tuple(f"parcel.{k}{s}" for k in KEY.values() for s in ("", "_m"))
           + tuple(v for ex in EXTRA.values() for v in ex.values()) + tuple(v[1] for v in COUNT.values())
-          + ("parcel.bridge_on_road",))
+          )
+# Two layers answer "is this thing on the road this parcel actually uses" the
+# same way: match the road name the layer carries against the road name the
+# roads pass stamped. {kind: (property holding the layer's road name, field)}.
+ON_ROAD = {"bridge_posted": ("CARRIES", "parcel.bridge_on_road"),
+           "rail_crossing": ("STREET", "parcel.rail_xing_on_road")}
+FIELDS = FIELDS + tuple(f for _, f in ON_ROAD.values())
 # Read but never written: the roads pass's name for this parcel's nearest mapped
-# road, which is what turns a nearby posted bridge into a probable one.
+# road, which is what turns a nearby structure into a probably-relevant one.
 ROAD_FIELD = "parcel.nearest_road"
 LAYERS = {"structures.geojson": "build_structures", "dams.geojson": "build_dams", "wind_turbines.geojson": "build_wind",
           "solar_projects.geojson": "build_solar", "earthquakes.geojson": "build_quakes",
-          "freight_terminals.geojson": "build_freight", "bridges.geojson": "build_bridges"}
+          "freight_terminals.geojson": "build_freight", "bridges.geojson": "build_bridges",
+          "rail_crossings.geojson": "build_crossings"}
 
 
 def load_points() -> dict:
@@ -199,9 +240,11 @@ def run(path: str, points: dict, dry: bool = False) -> dict:
             for prop, field in EXTRA.get(kind, {}).items():
                 if props.get(prop) is not None:
                     rec[field] = props[prop]
-            if kind == "bridge_posted" and same_road(rec.get(ROAD_FIELD), props.get("CARRIES")):
-                rec["parcel.bridge_on_road"] = True
-                n["bridge_on_road"] = n.get("bridge_on_road", 0) + 1
+            if kind in ON_ROAD:
+                prop, field = ON_ROAD[kind]
+                if same_road(rec.get(ROAD_FIELD), props.get(prop)):
+                    rec[field] = True
+                    n[field] = n.get(field, 0) + 1
             n[kind] += 1
             med.setdefault(kind, []).append(d)
     if not dry:
@@ -235,8 +278,9 @@ def main() -> None:
               f"cemetery within 500 m {s['cemetery']:7,d}  dam within 2 km {s['dam']:7,d}  turbine within 5 km {s['turbine']:7,d}  "
               f"solar within 10 km {s['solar']:7,d}  quake within 25 km {s['quake']:7,d}  "
               f"intermodal within 100 mi {s['intermodal']:7,d}  "
-              f"posted bridge within 5 mi {s['bridge_posted']:7,d} (on the parcel's own road {s.get('bridge_on_road', 0):6,d})  "
+              f"posted bridge within 5 mi {s['bridge_posted']:7,d} (on the parcel's own road {s.get('parcel.bridge_on_road', 0):6,d})  "
               f"low clearance within 5 mi {s['bridge_lowclear']:7,d}  "
+              f"rail crossing within 3 mi {s['rail_crossing']:7,d} (on the parcel's own road {s.get('parcel.rail_xing_on_road', 0):6,d})  "
               f"({time.time()-t0:.0f}s{', dry run' if a.dry_run else ''})", flush=True)
 
 

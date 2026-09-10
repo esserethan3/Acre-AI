@@ -44,6 +44,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | OpenStreetMap drivable roads from a state extract (geo2day.com's texas.pbf; the Overpass mirrors as the fallback), the drive-time graph | OpenStreetMap contributors | ODbL 1.0 — attribution required, share-alike on derived databases; the graph is not redistributed | "© OpenStreetMap contributors" |
 | NHS intermodal connectors, rail network, airports | BTS / FRA / FAA | public domain | "BTS NTAD" |
 | National Bridge Inventory (posted, closed and low-clearance structures) | Federal Highway Administration | public domain (US DOT); the inventory year is stamped in the layer's meta and the operating rating is the rating engineer's figure, not a warranty | "FHWA National Bridge Inventory, <year>" |
+| Highway-Rail Crossing Inventory (Form 71) | Federal Railroad Administration | public domain (US DOT); a crossing record's own last revision can be decades old and the layer carries no warranty that a private crossing is still in use | "FRA Crossing Inventory" |
 | Census PEP, ACS, TIGERweb tracts and districts, LEHD LODES, Building Permits Survey county files | U.S. Census Bureau | public domain; ACS API needs a free key (no fee) | "U.S. Census Bureau" |
 | Opportunity Zones | HUD / Treasury | public domain | "HUD" |
 | Nonattainment areas (Green Book) | EPA | public domain | "EPA Green Book" |

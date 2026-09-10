@@ -122,6 +122,7 @@ python3 platform/bulk/build_solar.py                # U.S. Large-Scale Solar PV 
 python3 platform/bulk/build_quakes.py               # USGS earthquakes M2.5+ since 2015, Texas box
 python3 platform/bulk/build_freight.py              # NHS intermodal rail and port terminals, Texas
 python3 platform/bulk/build_bridges.py              # FHWA NBI: the Texas bridges that constrain a truck (posted, closed, low clearance)
+python3 platform/bulk/build_crossings.py            # FRA Form 71: open at-grade highway-rail crossings (public/private, devices, trains a day)
 python3 platform/bulk/build_land_values.py          # USDA Texas land values, the ag floor the price card quotes
 python3 platform/bulk/field_dictionary.py           # regenerate platform/docs/site-fields.md after adding a pass
 python3 platform/bulk/ordinance_requests.py --list  # the blocked counties to write to (100+ leads); --csv, then fill addresses; --draft; --send (SMTP env, see the docstring)

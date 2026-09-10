@@ -1,0 +1,3 @@
+county,county_fips,office,contact_page,request_generated,request_file,request_sent,date_sent,response_received,response_date,file_received,format,status,notes
+Bexar,48029,Bexar County Tax Assessor-Collector,https://www.bexar.org/1515/Tax-Assessor-Collector,2026-09-10,/home/user/Acre-AI/records_requests/bexar_delinquent_tax_roll_request.txt,no,,no,,no,,GENERATED,
+Harris,48201,Harris County Tax Assessor-Collector,https://www.hctax.net/Property/DelinquentTax,2026-09-10,/home/user/Acre-AI/records_requests/harris_delinquent_tax_roll_request.txt,no,,no,,no,,GENERATED,

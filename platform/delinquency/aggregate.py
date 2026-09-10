@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""
+aggregate — records into the per-parcel file the stamping pass reads, and the
+QA report for the run.
+
+Two outputs, and they live in different trees on purpose:
+
+    cad_local/<County>.delinquency.json    gitignored, beside the county's
+                                           parcels. Parcel-level ONLY — built
+                                           through schema.summarise(), so it
+                                           cannot carry owner identity.
+    reports/tax_delinquency/<fips>_qa.json committed. Counts, sums, findings,
+                                           provenance. No account numbers, no
+                                           identity — a QA file is something a
+                                           person pastes into a bug report.
+
+The detailed per-taxing-unit records stay in
+cad_local/<County>.delinquency.records.json, restricted, and are what a site
+page loads ON DEMAND. They are deliberately not folded into the parcel file:
+a map tile request must not carry a parcel's twenty-row tax history.
+"""
+from __future__ import annotations
+import json, os
+from dataclasses import asdict
+from datetime import date
+from decimal import Decimal
+
+import match as M
+import schema as S
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CAD = os.path.join(ROOT, "cad_local")
+REPORTS = os.path.join(ROOT, "reports", "tax_delinquency")
+
+
+def _plain(v):
+    return str(v) if isinstance(v, Decimal) else v
+
+
+def parcel_file(county: str, cad_dir: str = CAD) -> str:
+    return os.path.join(cad_dir, f"{county}.delinquency.json")
+
+
+def records_file(county: str, cad_dir: str = CAD) -> str:
+    return os.path.join(cad_dir, f"{county}.delinquency.records.json")
+
+
+def build(county: str, county_fips: str, records: list, *, meta: dict | None = None) -> dict:
+    """Parcel-level summaries for every parcel any attached record names."""
+    grouped = M.group_by_parcel(records)
+    out = {}
+    for apn, rs in grouped.items():
+        out[apn] = {k: _plain(v) for k, v in asdict(S.summarise(apn, county, county_fips, rs)).items()}
+    return {"_meta": dict(meta or {}, county=county, county_fips=county_fips,
+                          parcels=len(out), records=len(records),
+                          built=date.today().isoformat()),
+            "parcels": out}
+
+
+def write(county: str, payload: dict, records: list, *, cad_dir: str = CAD) -> tuple:
+    """Write both files atomically. Asserts the wall before writing the parcel
+    file — a summary that somehow carried an owner field never reaches disk."""
+    for apn, row in payload.get("parcels", {}).items():
+        bad = S.carries_pii(row)
+        if bad:
+            raise ValueError(f"{county}/{apn}: parcel summary carries owner identity {sorted(bad)} — refusing to write")
+    os.makedirs(cad_dir, exist_ok=True)
+    p = parcel_file(county, cad_dir)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=1, sort_keys=True)
+    os.replace(tmp, p)
+
+    r = records_file(county, cad_dir)
+    tmp = r + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"_meta": payload.get("_meta", {}),
+                   "records": [{k: _plain(v) for k, v in asdict(x).items()} for x in records if x.parcel_id]},
+                  fh, indent=1, sort_keys=True)
+    os.replace(tmp, r)
+    return p, r
+
+
+def write_qa(county_fips: str, qa: dict, *, reports_dir: str = REPORTS) -> str:
+    """The QA record. Committed, so it must carry no identity and no accounts."""
+    os.makedirs(reports_dir, exist_ok=True)
+    p = os.path.join(reports_dir, f"{county_fips}_qa.json")
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(qa, fh, indent=1, sort_keys=True)
+    os.replace(tmp, p)
+    return p
+
+
+def previous_qa(county_fips: str, reports_dir: str = REPORTS) -> dict | None:
+    p = os.path.join(reports_dir, f"{county_fips}_qa.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def load_parcels(county: str, cad_dir: str = CAD) -> dict:
+    p = parcel_file(county, cad_dir)
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh).get("parcels", {})

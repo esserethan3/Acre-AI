@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""
+match — connecting a county's tax records to ACRE parcels.
+
+THE GOVERNING RULE: A FALSE MATCH IS WORSE THAN A MISSED ONE. An unmatched
+record costs a lead. A wrong match tells a user that the owner of a tract owes
+money they do not owe, on a page that looks authoritative. So every level
+below an identifier match must be UNAMBIGUOUS to attach at all — a key that
+resolves to two parcels attaches to neither — and owner-name evidence never
+attaches on its own at any confidence, because a landowner holds many parcels
+and the name says nothing about which one carries the debt.
+
+The levels, strongest first:
+
+  1  account   the normalised account equals the parcel's apn             EXACT
+  2  crosswalk a county-specific id map (CAD account <-> collector account) EXACT/HIGH
+  3  legal     normalised legal description, unique within the county      HIGH
+  4  situs     normalised situs address, unique within the county          MEDIUM
+  5  owner+    owner name AND (situs or legal) agreeing                    LOW  (never auto-attaches)
+  6  spatial   a mappable coordinate inside a parcel                       reserved; not implemented,
+                                                                          because no source read so far
+                                                                          publishes a coordinate
+
+Matching is a hash join over dictionaries built once per county, not a scan
+per record: 18,000 records against 703,258 parcels is O(n+m), and the nested
+loop that shape invites is 12 billion comparisons.
+"""
+from __future__ import annotations
+import os
+from collections import defaultdict
+
+import normalize as N
+import schema as S
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+INDEX_DIR = os.path.join(ROOT, "cad_local", "index")
+CROSSWALK_DIR = os.path.join(ROOT, "data", "tax_delinquency", "crosswalks")
+
+# What each method is worth. A method absent here cannot attach at all.
+METHOD_CONFIDENCE = {
+    "account": S.MATCH_EXACT,
+    "crosswalk": S.MATCH_EXACT,
+    "legal": S.MATCH_HIGH,
+    "situs": S.MATCH_MEDIUM,
+    "owner_plus": S.MATCH_LOW,
+}
+
+
+class ParcelKeys:
+    """The county's parcels indexed by every key a tax record might carry.
+
+    A key that resolves to MORE THAN ONE parcel is dropped from the index
+    entirely rather than resolving to the first. Two tracts sharing a situs
+    address (a split, a duplex, a mobile-home park) must not silently hand
+    one tract's debt to the other, and "ambiguous" is a reportable outcome
+    that "first hit wins" would hide.
+    """
+
+    def __init__(self, county: str):
+        self.county = county
+        self.by_account: dict = {}
+        self.by_legal: dict = {}
+        self.by_situs: dict = {}
+        self.ambiguous: dict = defaultdict(set)
+        self.parcel_count = 0
+
+    @classmethod
+    def from_index(cls, county: str, index_dir: str = INDEX_DIR):
+        """Build from the statewide parquet index.
+
+        The index carries apn and county and NOT owner, situs or legal — those
+        were never written to it, by the same rule that keeps them out of
+        memos. So levels 3-5 can only be built where a county-local crosswalk
+        supplies them; the index alone supports level 1.
+        """
+        import duckdb
+        path = os.path.join(index_dir, f"{county}.parquet")
+        self = cls(county)
+        if not os.path.exists(path):
+            return self
+        con = duckdb.connect()
+        rows = con.execute(f"select apn from read_parquet(?) where apn is not null", [path]).fetchall()
+        self.parcel_count = len(rows)
+        for (apn,) in rows:
+            k = N.normalize_account(apn, county)
+            if k is None:
+                continue
+            if k in self.by_account and self.by_account[k] != apn:
+                self.ambiguous["account"].add(k)
+                self.by_account.pop(k, None)
+            elif k not in self.ambiguous["account"]:
+                self.by_account[k] = apn
+        return self
+
+    def add_text_keys(self, apn: str, *, legal: str | None = None, situs: str | None = None) -> None:
+        for value, table, kind in ((legal, self.by_legal, "legal"), (situs, self.by_situs, "situs")):
+            k = N.normalize_text(value)
+            if not k:
+                continue
+            if k in table and table[k] != apn:
+                self.ambiguous[kind].add(k)
+                table.pop(k, None)
+            elif k not in self.ambiguous[kind]:
+                table[k] = apn
+
+
+def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> dict:
+    """A county's collector-account -> CAD-account map, when one has been
+    established. {} where none exists — never a guess."""
+    import json
+    path = os.path.join(directory, f"{county}.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    return doc.get("map") or {}
+
+
+def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = None,
+                  attach_below_high: bool = False) -> dict:
+    """Attach records to parcels. Mutates parcel_id / match_method /
+    match_confidence on each record and returns the match report.
+
+    `attach_below_high` is off by default: MEDIUM (situs) and LOW (owner)
+    evidence is RECORDED on the record but parcel_id is left unset, so a
+    person can review the candidates without the product asserting them.
+    Turning it on is a deliberate act, per county, after the county's address
+    quality has been looked at.
+    """
+    crosswalk = crosswalk or {}
+    report = {"records": len(records), "parcels_in_county": keys.parcel_count,
+              "by_method": defaultdict(int), "by_confidence": defaultdict(int),
+              "ambiguous": 0, "unmatched": 0, "attached": 0}
+
+    for r in records:
+        apn = method = None
+        acct = r.normalized_account_number or N.normalize_account(r.source_account_number, keys.county)
+
+        if acct and acct in keys.by_account:
+            apn, method = keys.by_account[acct], "account"
+        elif acct and acct in crosswalk:
+            cw = N.normalize_account(crosswalk[acct], keys.county)
+            if cw and cw in keys.by_account:
+                apn, method = keys.by_account[cw], "crosswalk"
+        if apn is None and r.source_property_id:
+            pid = N.normalize_account(r.source_property_id, keys.county)
+            if pid and pid in keys.by_account:
+                apn, method = keys.by_account[pid], "account"
+        if apn is None and r.legal_description:
+            k = N.normalize_text(r.legal_description)
+            if k in keys.ambiguous["legal"]:
+                report["ambiguous"] += 1
+            elif k in keys.by_legal:
+                apn, method = keys.by_legal[k], "legal"
+        if apn is None and r.situs_address:
+            k = N.normalize_text(r.situs_address)
+            if k in keys.ambiguous["situs"]:
+                report["ambiguous"] += 1
+            elif k in keys.by_situs:
+                apn, method = keys.by_situs[k], "situs"
+        # Level 5 needs owner AND a property key agreeing. Owner name alone is
+        # not a level at all here: it identifies a person, not a parcel.
+        if apn is None and r.owner_name and (r.situs_address or r.legal_description):
+            k = N.normalize_text(r.situs_address) or N.normalize_text(r.legal_description)
+            cand = keys.by_situs.get(k) or keys.by_legal.get(k)
+            if cand:
+                apn, method = cand, "owner_plus"
+
+        if method is None:
+            r.match_method, r.match_confidence, r.parcel_id = None, S.MATCH_UNMATCHED, None
+            report["unmatched"] += 1
+            report["by_confidence"][S.MATCH_UNMATCHED] += 1
+            continue
+
+        conf = METHOD_CONFIDENCE[method]
+        r.match_method, r.match_confidence = method, conf
+        report["by_method"][method] += 1
+        report["by_confidence"][conf] += 1
+        # THE ATTACH GATE. Below HIGH the evidence is recorded and the record
+        # stays detached, so nothing the product shows rests on an address
+        # guess unless someone turned that on for this county on purpose.
+        if conf in (S.MATCH_EXACT, S.MATCH_HIGH) or (attach_below_high and conf not in S.NO_AUTO_ATTACH):
+            r.parcel_id = apn
+            report["attached"] += 1
+        else:
+            r.parcel_id = None
+
+    report["by_method"] = dict(report["by_method"])
+    report["by_confidence"] = dict(report["by_confidence"])
+    report["match_rate"] = round(report["attached"] / report["records"], 4) if report["records"] else 0.0
+    return report
+
+
+def group_by_parcel(records: list) -> dict:
+    """Attached records, grouped for summarise(). Detached records are simply
+    absent — they are not evidence about any parcel."""
+    out = defaultdict(list)
+    for r in records:
+        # An UNKNOWN-status record establishes nothing about the parcel; see
+        # stream.Accumulator.add. Absence of delinquency is a county-level
+        # fact carried by the registry, not a row written against every parcel.
+        if r.parcel_id and r.delinquent_status != S.STATUS_UNKNOWN:
+            out[r.parcel_id].append(r)
+    return dict(out)
+
+
+def dedupe(records: list) -> tuple:
+    """Collapse rows that are the same row. Returns (kept, dropped_count).
+
+    The key is county+account+year+unit+bill, never the parcel: a parcel with
+    four taxing units over five years legitimately has twenty rows, and a
+    parcel-keyed dedupe would delete nineteen of them along with their money.
+    """
+    seen, kept, dropped = {}, [], 0
+    for r in records:
+        k = r.dedupe_key()
+        if k in seen:
+            dropped += 1
+            # Keep the row carrying more information rather than the first seen.
+            if (r.total_due is not None) and (seen[k].total_due is None):
+                kept[kept.index(seen[k])] = r
+                seen[k] = r
+            continue
+        seen[k] = r
+        kept.append(r)
+    return kept, dropped

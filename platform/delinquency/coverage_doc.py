@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""
+coverage_doc — the human-readable statewide tracker, generated from the
+registry so the two cannot disagree.
+
+    python3 platform/delinquency/cli.py coverage
+"""
+from __future__ import annotations
+import os
+from datetime import date
+
+import registry as R
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "platform", "docs", "TEXAS_TAX_DELINQUENCY_COVERAGE.md")
+ORDER = ["CONFIRMED_AUTOMATED", "CONFIRMED_DOWNLOAD", "CONFIRMED_API", "CONFIRMED_PORTAL",
+         "PARTIAL", "RECORDS_REQUEST_REQUIRED", "BLOCKED", "NOT_RESEARCHED"]
+
+
+def _yn(v) -> str:
+    return "yes" if v is True else ("no" if v is False else "—")
+
+
+def write(counties: dict, path: str = OUT) -> str:
+    counts = R.counts(counties)
+    mine = R.acre_counties()
+    done = sum(counts[k] for k in ORDER if k != "NOT_RESEARCHED")
+    L = []
+    L.append("# Texas property-tax delinquency: statewide coverage\n")
+    L.append(f"Generated {date.today().isoformat()} from `data/tax_delinquency/sources.yaml` "
+             f"by `platform/delinquency/cli.py coverage`. Do not edit by hand.\n")
+    L.append(f"**{done} of {len(counties)} counties researched** "
+             f"({done / len(counties):.1%}). ACRE holds parcels in {len(mine)} counties.\n")
+    L.append("| Status | Counties | Means |")
+    L.append("|---|---:|---|")
+    for k in ORDER:
+        L.append(f"| {k} | {counts[k]} | {R.STATUSES[k]} |")
+    L.append("")
+    L.append("A county is only above NOT_RESEARCHED when a URL was actually fetched and what was seen "
+             "in it is recorded in the registry's `evidence`. Finding a tax website is not a status; "
+             "establishing that a source exposes DELINQUENCY is.\n")
+    L.append("## Researched counties\n")
+    L.append("| County | FIPS | Collector | Source type | Bulk | API | Delinquency confirmed | Status | Confidence | Update | Notes |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    rows = [(n, c) for n, c in sorted(counties.items()) if c.get("research_status") != "NOT_RESEARCHED"]
+    for n, c in rows:
+        d = c.get("delinquency_source") or {}
+        st = c["research_status"]
+        confirmed = "yes" if st in R.CONFIRMED else ("partial" if st == "PARTIAL" else "no")
+        note = (c.get("notes") or "").split(".")[0]
+        L.append(f"| {n} | {c['county_fips']} | {(c.get('primary_collector') or {}).get('name') or '—'} "
+                 f"| {d.get('source_type') or '—'} | {_yn(d.get('bulk_download_available'))} "
+                 f"| {'yes' if d.get('source_type') == 'api' else 'no'} | {confirmed} | {st} "
+                 f"| {c.get('confidence')} | {c.get('update_frequency')} | {note[:140]} |")
+    L.append("")
+    L.append(f"## Not yet researched ({counts['NOT_RESEARCHED']})\n")
+    todo = [n for n, c in sorted(counties.items()) if c.get("research_status") == "NOT_RESEARCHED"]
+    acre_todo = [n for n in todo if n in mine]
+    L.append(f"{len(acre_todo)} of them hold ACRE parcels and are worked first. "
+             f"`cli.py next` gives the queue; the registry is the checkpoint, so a run resumes rather than restarting.\n")
+    L.append("Next twenty: " + ", ".join(R.next_counties(counties, 20)) + "\n")
+    L.append("<details><summary>All unresearched counties</summary>\n")
+    L.append(", ".join(todo) + "\n")
+    L.append("</details>\n")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L))
+    return path

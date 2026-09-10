@@ -1,0 +1,37 @@
+{
+ "ambiguous": 0,
+ "attached": 3752212,
+ "by_match_confidence": {
+  "EXACT": 3752212,
+  "UNMATCHED": 1493497
+ },
+ "checked_at": "2026-09-10",
+ "county": "Dallas",
+ "county_fips": "48113",
+ "deferred_records": 94745,
+ "delinquent_records": 1291502,
+ "duplicate_count": 0,
+ "findings": [],
+ "invalid_record_count": 1423,
+ "match_rate": 0.7153,
+ "max_tax_year": 2025,
+ "min_tax_year": 1974,
+ "parcels_with_delinquency_or_deferral": 30221,
+ "parsed_record_count": 5245709,
+ "parser": "tx_dallas_fixed_width_v1",
+ "publishable": true,
+ "reject_reasons": [
+  {
+   "count": 1423,
+   "reason": "no account number in the mapped column"
+  }
+ ],
+ "sha256": "3451d92cf8fe503cb5b86da9a4e2ecba977adf62d6f3254adaa07c1f69123126",
+ "source_date": null,
+ "source_record_count": 5247132,
+ "source_url": "https://www.dallascounty.org/Assets/uploads/docs/tax/trw/trwfile.752039.zip",
+ "sum_base_tax": "368869103.25",
+ "sum_total_due": "538514097.74",
+ "unknown_status_records": 3859462,
+ "unmatched": 1493497
+}

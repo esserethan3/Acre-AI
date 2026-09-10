@@ -3930,6 +3930,49 @@ if os.path.exists(_opath):
           f"tethered aerostats on the border at {_otall[0]:,} ft")
 
 print()
+print("traffic trend, measured and never projected")
+import traffic_bulk as _tb                                           # noqa: E402
+
+check([y for _, _, y in _tb.SPANS] == [5, 10, 19],
+      "the spans are five, ten and NINETEEN years — TxDOT's oldest field is 2006 "
+      "against a 2025 latest, and calling that twenty would overstate the base "
+      "year by one")
+check(_tb.growth_pct(13000, 10000) == 30.0 and _tb.growth_pct(900, 1000) == -10.0,
+      "growth is a plain change between two counts, and a fall comes back negative")
+check(_tb.growth_pct(100, 0) is None and _tb.growth_pct(100, None) is None
+      and _tb.growth_pct(None, 100) is None and _tb.growth_pct(100, "n/a") is None,
+      "a zero base, a missing base and a non-numeric one are each None — a station "
+      "whose older count is absent has no trend, not an infinite one")
+
+# The case that settles why ACRE reports spans instead of a projection: a real
+# Limestone station falls 15% over nineteen years and rises 22% over ten. Any
+# single fitted rate through that series is wrong in one direction or the other,
+# and would carry TxDOT's name while doing it.
+_tt = _sl.traffic_line({"parcel.aadt": 5334, "parcel.aadt_year": 2025,
+                        "parcel.aadt_road": "SH 164", "parcel.aadt_m": 611.0,
+                        "parcel.aadt_5yr_pct": 8.0, "parcel.aadt_10yr_pct": 22.0,
+                        "parcel.aadt_19yr_pct": -15.0, "parcel.aadt_trend_yr": 19})
+check("-15% over 19 yr" in _tt and "+22% over 10 yr" in _tt and "+8% over 5 yr" in _tt,
+      "all three spans are reported, longest first, and they disagree in sign — "
+      "which is the whole argument against fitting one rate: " + _tt[:110])
+check("NOT a projection" in _tt and "TxDOT publishes no forward AADT" in _tt,
+      "...and the row says outright that this is measured, not projected, and why")
+_tn = _sl.traffic_line({"parcel.aadt": 900, "parcel.aadt_year": 2025,
+                        "parcel.aadt_road": "FM 12", "parcel.aadt_m": 2100.0})
+check("over" not in _tn and "NOT a projection" not in _tn,
+      "a station with no history carries no trend and no disclaimer about one: " + _tn)
+
+_ttypes = {"parcel.aadt_10yr_pct": "double", "parcel.aadt_19yr_pct": "double",
+           "parcel.aadt_trend_yr": "double"}
+check(not {k: _bi.kind(k) for k, v in _ttypes.items() if _bi.kind(k) != v},
+      "the two new percentages and the span index as numbers")
+check(all(k in _sl.SITE_FIELDS for k in _ttypes),
+      "and travel with the site document")
+check(all(k in _tb.FIELDS for k in _ttypes),
+      "and the pass declares them, so a re-run clears a stale trend rather than "
+      "leaving a nineteen-year figure beside a fresh five-year one")
+
+print()
 print("geoai audit: geometry repair, weight sensitivity, discount clusters")
 _pt = _mod("polytree")
 _bow = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[(0, 0), (2, 2), (2, 0), (0, 2), (0, 0)]]}, "properties": {"NAME": "bow-tie"}}

@@ -10,6 +10,16 @@ Reads the layer build_traffic.py wrote and stamps, per parcel:
     parcel.aadt_road        the road the station is on, as signed (SH 6, US 287)
     parcel.aadt_m           metres to the station
     parcel.aadt_5yr_pct     change against the station's count five years earlier
+    parcel.aadt_10yr_pct    ...and against its count ten years earlier
+    parcel.aadt_19yr_pct    ...and nineteen, the oldest TxDOT's service carries
+    parcel.aadt_trend_yr    how many years the longest of those spans, so a reader
+                            knows whether the trend is a decade or half a decade
+
+MEASURED, NEVER PROJECTED. TxDOT publishes twenty years of counts and no
+forward-looking field. Fitting a line through them and calling the result a
+projection would put ACRE's model behind TxDOT's name, and a series that fell
+40% in 2020 and recovered unevenly is exactly the series a fitted line lies
+about. The spans are reported as they are.
 A station is a point on a road, so a parcel 2 km from the station on a
 different road gets that road's count: the popup says "at the nearest
 station, not this frontage" every time, and FAR_M keeps the reach short.
@@ -25,7 +35,12 @@ from access_bulk import county_bbox                                # noqa: E402
 
 FAR_M = 3000.0
 FIELDS = ("parcel.aadt_checked_m", "parcel.aadt", "parcel.aadt_year", "parcel.aadt_road",
-          "parcel.aadt_m", "parcel.aadt_5yr_pct")
+          "parcel.aadt_m", "parcel.aadt_5yr_pct", "parcel.aadt_10yr_pct",
+          "parcel.aadt_19yr_pct", "parcel.aadt_trend_yr")
+# {property on the station: (field, years spanned)}. HIST_19 is the oldest the
+# service carries — 2006 against a 2025 latest, so nineteen years, not twenty.
+SPANS = (("AADT5", "parcel.aadt_5yr_pct", 5), ("AADT10", "parcel.aadt_10yr_pct", 10),
+         ("AADT19", "parcel.aadt_19yr_pct", 19))
 
 
 def load_stations() -> list:
@@ -76,9 +91,14 @@ def run(path: str, stations: list, dry: bool = False) -> dict:
         if p.get("ROAD"):
             rec["parcel.aadt_road"] = p["ROAD"]
         rec["parcel.aadt_m"] = round(d, 1)
-        g = growth_pct(p.get("AADT"), p.get("AADT5"))
-        if g is not None:
-            rec["parcel.aadt_5yr_pct"] = g
+        longest = None
+        for prop, field, years in SPANS:
+            g = growth_pct(p.get("AADT"), p.get(prop))
+            if g is not None:
+                rec[field] = g
+                longest = years
+        if longest:
+            rec["parcel.aadt_trend_yr"] = longest
         hit += 1
         vals.append(float(p["AADT"]))
     if not dry:
@@ -88,8 +108,8 @@ def run(path: str, stations: list, dry: bool = False) -> dict:
             "median_aadt": vals[len(vals) // 2] if vals else None}
 
 
-_OWN_FIELDS = ('parcel.aadt', 'parcel.aadt_5yr_pct', 'parcel.aadt_checked_m', 'parcel.aadt_m', 'parcel.aadt_road', 'parcel.aadt_year')
-_LITE_FIELDS = ('location.lon', 'location.lat', 'parcel.aadt', 'parcel.aadt_5yr_pct', 'parcel.aadt_checked_m', 'parcel.aadt_m', 'parcel.aadt_road', 'parcel.aadt_year')
+_OWN_FIELDS = tuple(sorted(FIELDS))
+_LITE_FIELDS = ("location.lon", "location.lat") + _OWN_FIELDS
 
 
 def main() -> None:

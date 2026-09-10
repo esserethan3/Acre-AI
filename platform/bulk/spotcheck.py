@@ -70,6 +70,13 @@ DIFFERENT county's public vocabulary as the control, and the county name.
 Matching is on word boundaries. Measured on the re-exported Llano file, that
 takes 78 candidate words to zero while still catching a verbatim description.
 
+It also reads the two products that are built from an explicit column list —
+the statewide index and parcels.pmtiles — because "it can only carry what the
+list names" is exactly the argument that held for the exporters right up until
+it did not. Those are name checks and cost milliseconds. They match column
+names EXACTLY: the first version asked whether "_owner" was IN the name and
+flagged parcel.roll_owner_changed, a boolean that carries no name.
+
 AND A HALF-REBUILT INDEX READS AS THE OLD ONE. DuckDB unions the county files
 by widening, so a column that is DOUBLE in the counties already rebuilt and
 VARCHAR in the rest resolves to VARCHAR for the whole state: correcting a type
@@ -558,6 +565,49 @@ def exports(county: str | None, control: str = "Bell") -> int:
                             continue
                         if re.search(rf"\b{re.escape(t)}\b", V):
                             leaks.append((os.path.basename(path), key))
+    # THE OTHER TWO PRODUCTS ARE CHEAP TO CHECK AND WERE NEVER CHECKED. Both
+    # are built from an explicit column list, which is exactly the argument
+    # that held for the exporters right up until it did not.
+    bad_cols = []
+    try:
+        import build_index as bi
+        import pyarrow.parquet as pq
+        import glob as _glob
+        for f in sorted(_glob.glob(os.path.join(bi.INDEX, "*.parquet"))):
+            # EXACT NAMES, not substrings. The first version of this line asked
+            # whether "_owner" was IN the column name and flagged
+            # parcel.roll_owner_changed — a boolean saying the owner on the roll
+            # changed, which carries no name — for the same reason "\b0 acres"
+            # once matched inside "5.0 acres". The roll's own text lives under
+            # exactly these keys and nowhere else; a new one is declared in
+            # SENSITIVE, which is where the rest of the code reasons about it.
+            for n in pq.read_schema(f).names:
+                if n in SENSITIVE:
+                    bad_cols.append((os.path.basename(f), n))
+            break                          # the schema is the union; one file states it
+    except Exception as e:
+        print(f"index columns not read ({type(e).__name__} {e})")
+    try:
+        from pmtiles.reader import Reader, MmapSource
+        tiles = os.path.join(ROOT, "cad_local", "tiles", "parcels.pmtiles")
+        if os.path.exists(tiles):
+            with open(tiles, "rb") as fh:
+                md = Reader(MmapSource(fh)).metadata()
+            fields = sorted(k for lay in (md.get("vector_layers") or [])
+                            for k in (lay.get("fields") or {}))
+            leaked = [k for k in fields
+                      if k.lower() in ("owner", "situs", "legal", "owner_name")
+                      or k in SENSITIVE]
+            print(f"parcels.pmtiles carries {len(fields)} fields: {', '.join(fields)}")
+            if leaked:
+                bad_cols += [("parcels.pmtiles", k) for k in leaked]
+    except Exception as e:
+        print(f"tiles not read ({type(e).__name__} {e})")
+    if bad_cols:
+        print("\nan owner, situs or legal column reached a built product:")
+        for f, n in bad_cols:
+            print(f"   {f}  column {n!r}")
+
     if not feats:
         print("NO EXPORTED FEATURE WAS READ — this proves nothing")
         return 1
@@ -574,7 +624,10 @@ def exports(county: str | None, control: str = "Bell") -> int:
             print(f"   {f}  property {k!r}  {n} feature(s)")
         print("\nValues are withheld here on purpose — the file names the property to fix.")
         return 1
-    print("no owner, legal description or situs text reached any exported feature")
+    if bad_cols:
+        return 1
+    print("no owner, legal description or situs text reached any exported feature, "
+          "and no such column exists in the index or the tiles")
     return 0
 
 

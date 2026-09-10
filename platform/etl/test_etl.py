@@ -6618,19 +6618,39 @@ check(_sut[("individual_well", "ossf_septic")] == 10.0,
       f"Sutton carries TEN acres on a well and septic, not the one acre it was "
       f"assumed to have — a tenfold overstatement of lot yield removed")
 
-# The twelve batch-2 counties still read as FLOOR counties, which is the whole
-# point: research told us about their permit programmes, their fees and their
-# named officials, and told us nothing that raises a lot minimum.
+# The twelve batch-2 counties still rest every OSSF lot figure on the state
+# floor, which is the whole point: research told us about their permit
+# programmes, their fees and their named officials, and told us nothing that
+# raises a lot minimum for a lot on a septic system.
+#
+# THE TEST IS ABOUT OSSF ROWS SPECIFICALLY, AND IT DID NOT USED TO SAY SO. It
+# asserted "every lot figure", which held only because 30 TAC 285.4 covers the
+# two OSSF pairings and no county had a row outside them. Aransas now does: a
+# quarter acre where public water AND public sewer serve the lot. The statute
+# prices lots that use an on-site sewage facility, so it is SILENT on that row
+# — there is no floor for a report to be quietly promoted over, which is the
+# abuse this check exists to catch. Narrowed to the rows the floor governs,
+# rather than relaxed.
 _b2 = ["Zavala", "Wichita", "Aransas", "Nueces", "Galveston", "Upshur",
        "Cherokee", "Camp", "Deaf Smith", "Lamar", "Hockley", "Scurry"]
 _idx = {c["name"]: c for c in SPEC["counties"]}
-check(all(all(((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
-              "source_type") == "state_rule"
-              for r in _idx[n].get("lot_size_rules") or [])
-          and _idx[n].get("ossf_program") for n in _b2),
-      "the twelve batch-2 counties each carry a research finding AND still rest "
-      "every lot figure on the state floor — a fee, a permit rule or a named "
-      "official is not an acreage")
+_b2bad = [(n, r.get("water_source"), r.get("sewer_source"),
+           ((r.get("min_lot_acres") or {}).get("provenance") or {}).get("source_type"))
+          for n in _b2 for r in _idx[n].get("lot_size_rules") or []
+          if r.get("sewer_source") == "ossf_septic"
+          and ((r.get("min_lot_acres") or {}).get("provenance") or {}).get("source_type") != "state_rule"]
+check(not _b2bad and all(_idx[n].get("ossf_program") for n in _b2),
+      f"the twelve batch-2 counties each carry a research finding AND still rest "
+      f"every SEPTIC lot figure on the state floor — a fee, a permit rule or a "
+      f"named official is not an acreage (offenders: {_b2bad})")
+# ...and the one row that is NOT on the floor is not on the floor because the
+# floor has nothing to say about it.
+_ar = [r for r in _idx["Aransas"]["lot_size_rules"] if r.get("sewer_source") == "public_sewer"]
+check(len(_ar) == 1 and _ar[0]["min_lot_acres"]["value"] == 0.25
+      and _ar[0]["min_lot_acres"]["provenance"]["status"] == "UNVERIFIED",
+      "Aransas's fully-served row carries a quarter acre from a report and stays "
+      "UNVERIFIED — 30 TAC 285.4 prices OSSF lots and cannot supply this figure "
+      "at any confidence")
 
 # Zavala specifically: nothing from the draft was ingested.
 check(_idx["Zavala"]["ossf_program"]["adopts"] == "unknown"

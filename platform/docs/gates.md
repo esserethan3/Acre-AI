@@ -144,7 +144,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Runnels County (48399) | 2 | 2 | 0 | 0 |
 | McCulloch County (48307) | 2 | 2 | 0 | 0 |
 | Kerr County (48265) | 8 | 8 | 0 | 0 |
-| Colorado County (48089) | 7 | 6 | 1 | 1 |
+| Colorado County (48089) | 8 | 6 | 2 | 2 |
 | Shackelford County (48417) | 6 | 6 | 0 | 0 |
 | Zapata County (48505) | 7 | 6 | 1 | 1 |
 | Henderson County (48213) | 10 | 7 | 3 | 3 |
@@ -153,7 +153,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Irion County (48235) | 7 | 6 | 1 | 1 |
 | Limestone County (48293) | 6 | 5 | 1 | 1 |
 | Anderson County (48001) | 4 | 1 | 3 | 3 |
-| Aransas County (48007) | 5 | 1 | 4 | 4 |
+| Aransas County (48007) | 7 | 1 | 6 | 6 |
 | Armstrong County (48011) | 4 | 1 | 3 | 3 |
 | Baylor County (48023) | 4 | 1 | 3 | 3 |
 | Borden County (48033) | 4 | 1 | 3 | 3 |
@@ -197,7 +197,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Hardeman County (48197) | 4 | 1 | 3 | 3 |
 | Hartley County (48205) | 4 | 1 | 3 | 3 |
 | Hemphill County (48211) | 4 | 1 | 3 | 3 |
-| Hockley County (48219) | 5 | 1 | 4 | 4 |
+| Hockley County (48219) | 6 | 1 | 5 | 5 |
 | Houston County (48225) | 5 | 1 | 4 | 4 |
 | Hudspeth County (48229) | 5 | 1 | 4 | 4 |
 | Hutchinson County (48233) | 4 | 1 | 3 | 3 |
@@ -209,14 +209,14 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Kenedy County (48261) | 4 | 1 | 3 | 3 |
 | Kent County (48263) | 4 | 1 | 3 | 3 |
 | King County (48269) | 4 | 1 | 3 | 3 |
-| Kleberg County (48273) | 4 | 1 | 3 | 3 |
+| Kleberg County (48273) | 5 | 1 | 4 | 4 |
 | Knox County (48275) | 4 | 1 | 3 | 3 |
 | Lamar County (48277) | 5 | 1 | 4 | 4 |
 | Lampasas County (48281) | 4 | 3 | 1 | 1 |
 | Lipscomb County (48295) | 4 | 1 | 3 | 3 |
 | Live Oak County (48297) | 4 | 1 | 3 | 3 |
 | Loving County (48301) | 4 | 1 | 3 | 3 |
-| Madison County (48313) | 4 | 1 | 3 | 3 |
+| Madison County (48313) | 5 | 1 | 4 | 4 |
 | Marion County (48315) | 4 | 1 | 3 | 3 |
 | Martin County (48317) | 5 | 1 | 4 | 4 |
 | Maverick County (48323) | 4 | 1 | 3 | 3 |
@@ -225,7 +225,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Moore County (48341) | 4 | 1 | 3 | 3 |
 | Motley County (48345) | 4 | 1 | 3 | 3 |
 | Nacogdoches County (48347) | 4 | 1 | 3 | 3 |
-| Newton County (48351) | 4 | 1 | 3 | 3 |
+| Newton County (48351) | 5 | 1 | 4 | 4 |
 | Nolan County (48353) | 4 | 1 | 3 | 3 |
 | Nueces County (48355) | 5 | 1 | 4 | 4 |
 | Ochiltree County (48357) | 4 | 1 | 3 | 3 |
@@ -239,10 +239,10 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Robertson County (48395) | 29 | 24 | 5 | 5 |
 | Rusk County (48401) | 4 | 1 | 3 | 3 |
 | Sabine County (48403) | 5 | 2 | 3 | 3 |
-| San Jacinto County (48407) | 4 | 3 | 1 | 1 |
-| Scurry County (48415) | 5 | 1 | 4 | 4 |
-| Shelby County (48419) | 4 | 1 | 3 | 3 |
-| Somervell County (48425) | 4 | 4 | 0 | 0 |
+| San Jacinto County (48407) | 5 | 3 | 2 | 2 |
+| Scurry County (48415) | 6 | 1 | 5 | 5 |
+| Shelby County (48419) | 5 | 1 | 4 | 4 |
+| Somervell County (48425) | 6 | 4 | 2 | 2 |
 | Starr County (48427) | 4 | 1 | 3 | 3 |
 | Sterling County (48431) | 5 | 1 | 4 | 4 |
 | Stonewall County (48433) | 4 | 1 | 3 | 3 |
@@ -262,7 +262,7 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 1 | 3 | 3 |
 | Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
+Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 369, VERIFIED 643.
 
 ## State rules
 
@@ -1692,7 +1692,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 
 ## Colorado County (48089)
 
-7 cited nodes — UNVERIFIED 1, VERIFIED 6
+8 cited nodes — UNVERIFIED 2, VERIFIED 6
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -1703,6 +1703,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.colorado.tx.us/upload/page/6238/Subdivision%2…](https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf) | 2026-09-04 |
 | `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | The county OSSF order is named by the subdivision regulations and by the TCEQ au | 2026-09-04 |
+| `groundwater_district_rules[0]` | Colorado County Groundwater Conservation District | UNVERIFIED | MATERIAL | research_report | REPORTED from the district's rules as amended 18 March 2026: NO WELL, exempt or | 2026-09-10 |
 
 ## Shackelford County (48417)
 
@@ -1815,15 +1816,17 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 
 ## Aransas County (48007)
 
-5 cited nodes — UNVERIFIED 4, VERIFIED 1
+7 cited nodes — UNVERIFIED 6, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 0.25 | UNVERIFIED | MATERIAL | research_report | [https://www.aransascounty.org/](https://www.aransascounty.org/) | 2026-09-10 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[2].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | THESE FIGURES ARE THE STATE FLOOR, NOT A RAISE ON IT. 30 TAC 285.4(a)(1) sets ex | 2026-09-09 |
+| `ossf_program_report` |  | UNVERIFIED | MATERIAL | research_report | A PRIVATE-WELL SUBDIVISION HERE MUST DEMONSTRATE GROUNDWATER, INCLUDING LONG-TER | 2026-09-10 |
 
 ## Armstrong County (48011)
 
@@ -2310,7 +2313,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 
 ## Hockley County (48219)
 
-5 cited nodes — UNVERIFIED 4, VERIFIED 1
+6 cited nodes — UNVERIFIED 5, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -2319,6 +2322,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED, and there is a named person to ask: the county's designated re | 2026-09-09 |
+| `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | AN ACTIVE OSSF INSPECTION PROGRAMME IS CONFIRMED; THE CONTROLLING ORDER IS NOT R | 2026-09-10 |
 
 ## Houston County (48225)
 
@@ -2447,7 +2451,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 
 ## Kleberg County (48273)
 
-4 cited nodes — UNVERIFIED 3, VERIFIED 1
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -2455,6 +2459,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
+| `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | MINUTES ARE EVIDENCE OF ADOPTION, NOT THE TEXT ADOPTED. The Commissioners Court | 2026-09-10 |
 
 ## Knox County (48275)
 
@@ -2525,7 +2530,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 
 ## Madison County (48313)
 
-4 cited nodes — UNVERIFIED 3, VERIFIED 1
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -2533,6 +2538,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
+| `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | A DRAFT IS NOT LAW. The county's wastewater/OSSF office and permitting programme | 2026-09-10 |
 
 ## Marion County (48315)
 
@@ -2625,7 +2631,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 
 ## Newton County (48351)
 
-4 cited nodes — UNVERIFIED 3, VERIFIED 1
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -2633,6 +2639,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
+| `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | THE SABINE RIVER AUTHORITY IS AN OVERLAY, NOT A COUNTY UNIVERSAL. TCEQ material | 2026-09-10 |
 
 ## Nolan County (48353)
 
@@ -2807,7 +2814,7 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 
 ## San Jacinto County (48407)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+5 cited nodes — UNVERIFIED 2, VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -2815,8 +2822,22 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.san-jacinto.tx.us/upload/page/6948/docs/Count…](https://www.co.san-jacinto.tx.us/upload/page/6948/docs/County%20Clerk/Subdivision_Rules_x_Regulations_Adopted_August_8x_2006.pdf) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
+| `lot_size_alternatives[0]` |  | UNVERIFIED | MATERIAL | research_report | REPORTED: both sizing rows carry a site-specific planning exception, so the 0.5 | 2026-09-10 |
 
 ## Scurry County (48415)
+
+6 cited nodes — UNVERIFIED 5, VERIFIED 1
+
+| governs | value | status | severity | source type | source | as of |
+|---|---|---|---|---|---|---|
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
+| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
+| `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED. The county's Director and OSSF Inspector is Kyle Lomax. Same s | 2026-09-09 |
+| `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | THE GROUNDWATER SIDE LOOKS CLEAR AND THE SEPTIC SIDE DOES NOT. The county Health | 2026-09-10 |
+
+## Shelby County (48419)
 
 5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
@@ -2826,22 +2847,11 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
-| `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED. The county's Director and OSSF Inspector is Kyle Lomax. Same s | 2026-09-09 |
-
-## Shelby County (48419)
-
-4 cited nodes — UNVERIFIED 3, VERIFIED 1
-
-| governs | value | status | severity | source type | source | as of |
-|---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
-| `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
+| `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | NOTHING WAS FOUND, AND NOTHING IS INFERRED FROM THAT. No current official county | 2026-09-10 |
 
 ## Somervell County (48425)
 
-4 cited nodes — VERIFIED 4
+6 cited nodes — UNVERIFIED 2, VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -2849,6 +2859,8 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 643.
 | `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.somervell.co/DocumentCenter/View/126](https://www.somervell.co/DocumentCenter/View/126) | 2026-09-09 |
 | `platting.county_instrument_read` | True | VERIFIED | MATERIAL | primary_ordinance | [https://www.somervell.co/DocumentCenter/View/126](https://www.somervell.co/DocumentCenter/View/126) | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
+| `ossf_permit_exemption` |  | UNVERIFIED | MATERIAL | research_report | REPORTED: the county's OSSF order adopts 30 TAC 285 AND REQUIRES A COUNTY PERMIT | 2026-09-10 |
+| `groundwater_district_rules[0]` | Prairielands Groundwater Conservation District | UNVERIFIED | MATERIAL | research_report | REPORTED: a new well drilled after 15 May 2017 must sit on a tract of at least t | 2026-09-10 |
 
 ## Starr County (48427)
 

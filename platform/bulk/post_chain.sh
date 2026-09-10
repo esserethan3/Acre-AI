@@ -18,6 +18,17 @@
 set -u
 cd "$(dirname "$0")/../.."
 BULK=platform/bulk; ETL=platform/etl
+
+# EVERY LONG STEP KEEPS ITS FULL OUTPUT. The console only ever showed each
+# step's last few lines, and a pipe to tail produces nothing until the step
+# ends — so a pass that died halfway left no record of how far it got and no
+# sign of life while it ran. A statewide traffic pass vanished that way for six
+# hours. keep() tees the whole stream to a per-step file under cad_local
+# (gitignored, beside the data it is about) and passes it on to the tail the
+# console still wants.
+RUNLOG=cad_local/.post_chain
+mkdir -p "$RUNLOG"
+keep() { tee "$RUNLOG/$1.log"; }
 # Every pass streams its county now, so a worker costs under a gigabyte; four is a safe default on 16 GB.
 WORKERS=${WORKERS:-4}
 tests=1; [ "${1:-}" = "--no-tests" ] && tests=0
@@ -118,8 +129,8 @@ ls platform/app/scored_*.geojson | wc -l | awk '{print "   scored datasets: " $1
 echo "== 5. value leads: screen, vet, export, digest"; date -u +%H:%M
 run_sharded $BULK/value_screen.py
 run_sharded $BULK/vet_leads.py
-python3 $ETL/export_leads.py --all | tail -2
-python3 $ETL/digest_leads.py --top 25 | tail -2
+python3 $ETL/export_leads.py --all 2>&1 | keep export_leads | tail -2
+python3 $ETL/digest_leads.py --top 25 2>&1 | keep digest_leads | tail -2
 echo "== 5b. the ordinance research queue, re-ordered by the leads just found"
 python3 $BULK/research_queue.py --md > platform/docs/ordinance-queue.md && wc -l platform/docs/ordinance-queue.md
 
@@ -131,13 +142,13 @@ if [ "$tests" = 1 ]; then
   python3 $BULK/smoke_app.py | tail -1
 fi
 echo "== 7. compress every finished county in place (a retried pass rewrites plain JSON)"
-python3 $BULK/intake_chain.py --compress | tail -3
+python3 $BULK/intake_chain.py --compress 2>&1 | keep compress | tail -3
 df -h / | tail -1 | awk '{print "   disk free: " $4}'
 python3 $BULK/intake_chain.py --status | head -20
 echo "== 7b. the statewide index: every county stamped since its index entry (the portal's funnel reads it)"
-python3 $BULK/build_index.py --stale --workers 2 | tail -3
+python3 $BULK/build_index.py --stale --workers 2 2>&1 | keep build_index | tail -3
 echo "== 8. three random parcels, read end to end"
-python3 $BULK/spotcheck.py --n 3 --seed 7 2>&1 | tail -80
+python3 $BULK/spotcheck.py --n 3 --seed 7 2>&1 | keep spotcheck | tail -80
 # Two checks that only real county data can make, so they belong at the end of
 # a run rather than in the suites. The first catches a pass that grew a layer
 # after a county was last stamped, which leaves the old marker on disk and the
@@ -146,7 +157,7 @@ python3 $BULK/spotcheck.py --n 3 --seed 7 2>&1 | tail -80
 # suite can only do against a fixture. Neither stops the run — a layer can be
 # genuinely absent from a county — but both print what they found.
 echo "== 8b. every absence marker against the layer it speaks for"
-python3 $BULK/spotcheck.py --markers 2>&1 | tail -20 || true
+python3 $BULK/spotcheck.py --markers 2>&1 | keep markers | tail -20 || true
 echo "== 8c. the memo against real owner, legal and situs values"
-python3 $BULK/spotcheck.py --redaction --n 5 2>&1 | tail -20 || true
+python3 $BULK/spotcheck.py --redaction --n 5 2>&1 | keep redaction | tail -20 || true
 echo "done"

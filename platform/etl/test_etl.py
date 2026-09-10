@@ -6378,8 +6378,25 @@ check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
       "they replaced")
 
 
-print("\ndistances that do not round the fact away")
+print("\nwhat 180 real memos were saying")
+# The sitelines sweep, run against the flagship artifact instead of the rows.
+# Three defects, each in a different file, none reachable from a fixture.
+import industrialscore as _ind                                   # noqa: E402
+import site_memo as _smem                                        # noqa: E402
 import sitelines as _slines                                      # noqa: E402
+check(_ind._m(0.2) == "under a metre" and _ind._m(48) == "48 m",
+      "the industrial card carries the same metres floor — its 'gas pipeline "
+      "0 m away' was the strongest fact on the card reading as missing data")
+check(_smem._gate_value({"value": None}) == "—"
+      and _smem._gate_value({"value": "0.5 ac"}) == "0.5 ac",
+      "a gate node with no value prints an em-dash, not the Python literal None "
+      "— the memo said '`ossf_program` = None' on every parcel in such a county")
+check(_slines.LINES["growth"]({"parcel.lots_1mi": 1}).startswith("1 lot under 2 ac"),
+      "one lot is a lot, not '1 lots'")
+check("312 lots under 2 ac" in _slines.LINES["growth"]({"parcel.lots_1mi": 312}),
+      "...and 312 of them are still lots")
+
+print("\ndistances that do not round the fact away")
 import re as _re2                                                # noqa: E402
 # The same sweep that caught the acreage: 800 real parcels x 34 rows, looking
 # for a quantity printed as a bare zero. Two survived. A gas pipeline 0.2 m

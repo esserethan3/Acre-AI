@@ -74,6 +74,17 @@ ENTITLED_PER_ACRE = {"CAMPUS": 60_000.0, "SITE": 75_000.0, "FLEX": 90_000.0}
 MI = 1609.344
 
 
+def _m(v: float) -> str:
+    """Metres, where rounding to a whole number would round the fact away.
+
+    The industrial card said "gas pipeline 0 m away — process gas is a tap, not
+    a build" for a pipeline the record puts 0.2 m from the centroid. A line
+    that close is the strongest fact on the card and it read as missing data.
+    Same floor as sitelines._m, for the same reason.
+    """
+    return "under a metre" if v < 1 else f"{v:,.0f} m"
+
+
 def site_class(ac: float) -> str:
     if ac >= CAMPUS_AC:
         return "CAMPUS"
@@ -122,7 +133,7 @@ def wetland_row(rec: dict) -> str:
         return f"no mapped vegetated wetland within {checked / 1000:,.0f} km — NWI, not a delineation"
     t = rec.get("parcel.wetland_type") or "wetland"
     return (f"centroid in a mapped {t} — Section 404 before a pad; NWI, not a delineation" if m <= 0
-            else f"mapped {t} {m:,.0f} m off — NWI, not a delineation")
+            else f"mapped {t} {_m(m)} off — NWI, not a delineation")
 
 
 def road_access(rec: dict) -> str:
@@ -135,7 +146,7 @@ def road_access(rec: dict) -> str:
     if m is None:
         return f"no mapped public road within {checked / 1000:,.0f} km — very probably landlocked"
     name = rec.get("parcel.nearest_road") or "mapped road"
-    dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+    dist = _m(m) if m < 1000 else f"{m / MI:,.1f} mi"
     return f"{name} {dist} — centroid to centreline, not frontage; legal access unverified"
 
 
@@ -160,7 +171,7 @@ def score_freight(rec: dict) -> SubScore:
     if hwy is not None:
         s += 45.0 / (1.0 + hwy / 1500.0)
         if hwy <= 1500:
-            drivers.append(f"{name} {hwy:,.0f} m away")
+            drivers.append(f"{name} {_m(hwy)} away")
         elif hwy <= 8000:
             drivers.append(f"{name} {hwy / MI:,.1f} mi away")
         else:
@@ -216,7 +227,7 @@ def score_freight(rec: dict) -> SubScore:
         cls = rec.get("parcel.rail_class") or "rail"
         if rail <= 1000:
             s += 15.0
-            drivers.append(f"{who} {cls} {rail:,.0f} m away — a spur is a switch "
+            drivers.append(f"{who} {cls} {_m(rail)} away — a spur is a switch "
                            f"agreement, not a distance")
         elif rail <= 5000:
             s += 6.0
@@ -253,8 +264,8 @@ def score_power(rec: dict) -> SubScore:
     s, conf = 25.0, 1.0
     if hv_m is not None and (hv_kv or 0) >= TRANSMISSION_KV:
         s += 40.0 / (1.0 + hv_m / 2000.0)
-        drivers.append(f"{hv_kv:,.0f} kV transmission {hv_m:,.0f} m away"
-                       if hv_kv else f"transmission line {hv_m:,.0f} m away")
+        drivers.append(f"{hv_kv:,.0f} kV transmission {_m(hv_m)} away"
+                       if hv_kv else f"transmission line {_m(hv_m)} away")
         if hv_kv and hv_kv >= 345:
             s += 5.0
             drivers.append("EHV — a large-load campus without a line rebuild")
@@ -323,7 +334,7 @@ def score_utilities(rec: dict) -> SubScore:
     if gas is not None:
         if gas <= 2000:
             s += 15.0
-            drivers.append(f"gas pipeline {gas:,.0f} m away — process gas is a tap, not a build")
+            drivers.append(f"gas pipeline {_m(gas)} away — process gas is a tap, not a build")
         elif gas <= 10000:
             s += 5.0
             drivers.append(f"gas pipeline {gas / 1000:,.1f} km away")
@@ -411,7 +422,7 @@ def score_buildable(rec: dict) -> SubScore:
                         f"permit and mitigation before a pad (NWI, not a delineation)")
         elif wm <= 100:
             s -= 5.0
-            pens.append(f"mapped wetland {wm:,.0f} m off — a buffer the site plan must draw")
+            pens.append(f"mapped wetland {_m(wm)} off — a buffer the site plan must draw")
     # The foundation (soil_bulk, SSURGO's dwellings interpretation): a slab on
     # Blackland clay is a post-tension slab or piers, and the survey says so.
     dw = str(rec.get("parcel.dwelling_suitability") or "").lower()
@@ -482,14 +493,14 @@ def score_buildable(rec: dict) -> SubScore:
         pens.append(f"mapped {str(coll).lower()} — geotechnical investigation before any pad")
     fault_m = _num(rec.get("parcel.fault_m"))
     if fault_m is not None and fault_m <= 300:
-        drivers.append(f"mapped fault {fault_m:,.0f} m — aseismic in Texas; a grading and "
+        drivers.append(f"mapped fault {_m(fault_m)} — aseismic in Texas; a grading and "
                        f"groundwater fact, not a shaking hazard")
     # TCEQ registries, from environment_bulk. A listed site next door is a
     # Phase I before a pad, not a verdict; absence is not a clean site.
     env_m = _num(rec.get("parcel.env_site_m"))
     if env_m is not None and env_m <= 500:
         s -= 15.0
-        pens.append(f"listed {rec.get('parcel.env_site_kind') or 'TCEQ'} site {env_m:,.0f} m away "
+        pens.append(f"listed {rec.get('parcel.env_site_kind') or 'TCEQ'} site {_m(env_m)} away "
                     f"— Phase I before a pad")
     elif env_m is not None and rec.get("parcel.env_site_kind") == "superfund" and env_m <= 2000:
         s -= 5.0
@@ -831,8 +842,8 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                   if water is not None else "unmeasured — CCN pass not run"),
         "power": (f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi away"
                   if hv_m is not None and (hv_kv or 0) >= TRANSMISSION_KV else
-                  (f"distribution only — {any_kv:,.0f} kV line {any_m:,.0f} m away"
-                   if any_kv else f"line {any_m:,.0f} m away, voltage unknown")
+                  (f"distribution only — {any_kv:,.0f} kV line {_m(any_m)} away"
+                   if any_kv else f"line {_m(any_m)} away, voltage unknown")
                   if any_m is not None else "unmeasured — grid pass not run here"),
         "highway_access": ((f"{rec.get('parcel.highway_name') or 'state highway'} "
                             f"{hwy / MI:,.1f} mi" if hwy is not None else "no highway pass")

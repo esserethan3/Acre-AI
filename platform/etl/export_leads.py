@@ -140,6 +140,13 @@ _BASIS_TEXT = {
                                    "never define what comes off; this count "
                                    "divides gross acreage, so it runs high by "
                                    "an amount the county has not stated",
+    "net_of_road_and_drainage_easements":
+        "county measures this acre NET of road and drainage easements; this "
+        "count divides gross acreage, so it runs high by the easement share",
+    "net_of_row_utility_drainage_easements_and_floodplain":
+        "county measures this acre NET of right-of-way, utility and drainage "
+        "easements AND floodplain; the count nets floodplain but not the "
+        "easements, so it still runs high",
     "net_of_easements": "county measures this acre NET of roads and easements; "
                         "this count divides gross acreage, so it runs high",
     "net_developable": "county measures this acre NET of water features and "

@@ -8,6 +8,7 @@ spotcheck — read a handful of random parcels the way a buyer would.
     python3 platform/bulk/spotcheck.py --redaction    # no real owner or legal description reaches a memo
     python3 platform/bulk/spotcheck.py --prose        # every sentence the product shows, scanned for defects
     python3 platform/bulk/spotcheck.py --index        # every screening column, typed against its own values
+    python3 platform/bulk/spotcheck.py --exports      # the built map products against the roll they came from
 Picks counties whose intake ledger is complete, one random parcel with a
 centroid from each, and prints explain_parcel's report — every gate, every
 site line, the screen verdict — so a run's output can be eyeballed end to
@@ -54,6 +55,21 @@ it listed a COUNT among the booleans, which would have collapsed "seven wells
 on the tract" to true. This mode reads the parquet, and for every string
 column reports the share of its values that parse as a number.
 
+--exports reads the BUILT map products — app/leads_*.geojson — against the
+county roll they were made from. --redaction covers the memo, which is rendered
+on demand; these files are written once and served, and nothing was reading
+them back. Three exporters were writing rec["_legal"] into a property the map
+popup renders as the lead's title: the appraisal district's whole legal
+description, byte for byte, on 142,647 features across 471 files.
+
+The subtraction that makes it usable is the same shape as --redaction's, with
+one addition. A plat name IS published on purpose — the popup names a parcel by
+its subdivision and falls back to its APN — so this parcel's own parsed
+subdivision is subtracted too, along with the county's public vocabulary, a
+DIFFERENT county's public vocabulary as the control, and the county name.
+Matching is on word boundaries. Measured on the re-exported Llano file, that
+takes 78 candidate words to zero while still catching a verbatim description.
+
 AND A HALF-REBUILT INDEX READS AS THE OLD ONE. DuckDB unions the county files
 by widening, so a column that is DOUBLE in the counties already rebuilt and
 VARCHAR in the rest resolves to VARCHAR for the whole state: correcting a type
@@ -79,7 +95,7 @@ the zero disqualifies it; and "\b1 acres" matches inside "18.1 acres" for the
 same reason. A sweep that cries wolf is a sweep nobody runs twice.
 """
 from __future__ import annotations
-import argparse, os, random, re, sys
+import argparse, json, os, random, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -449,6 +465,119 @@ def index_types(county: str | None) -> int:
     return bad
 
 
+# The map products, and the county whose public words act as the control.
+LEAD_KINDS = ("", "industrial_", "energy_", "solar_")
+
+
+def exports(county: str | None, control: str = "Bell") -> int:
+    """Read the built lead exports and look for the roll's owner, legal and
+    situs text in them. Returns 1 when a word survives every subtraction."""
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    from export_leads import slug
+    from enrich_legal import subdivision_of
+    APP = os.path.join(ROOT, "platform", "app")
+
+    def vocab(c: str) -> tuple[dict, set]:
+        data, _ = cadio.read(os.path.join(ic.CAD, f"{c}.json"))
+        v = {c.upper()}
+        for rec in data.values():
+            if not isinstance(rec, dict):
+                continue
+            for k, val in rec.items():
+                if k in SENSITIVE or not isinstance(val, (str, int, float)):
+                    continue
+                v.update(w.upper() for w in _WORD.findall(str(val)))
+        return data, v
+
+    counties = [county] if county else finished_counties() or ic.counties_on_disk()
+    try:
+        _, control_words = vocab(control)
+    except Exception as e:
+        print(f"control county {control} unreadable ({type(e).__name__} {e}) — "
+              f"without it every shared word reads as a leak")
+        return 1
+    leaks, files, feats = [], 0, 0
+    for c in counties:
+        paths = [os.path.join(APP, f"leads_{k}{slug(c)}.geojson") for k in LEAD_KINDS]
+        paths = [p for p in paths if os.path.exists(p)]
+        if not paths:
+            continue
+        try:
+            data, innocent = vocab(c)
+        except Exception as e:
+            print(f"{c}: roll unreadable ({type(e).__name__} {e})")
+            continue
+        allowed_county = innocent | control_words
+        for path in paths:
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    doc = json.load(fh)
+            except (OSError, ValueError) as e:
+                print(f"{os.path.basename(path)}: unreadable ({type(e).__name__} {e})")
+                continue
+            files += 1
+            rows = []
+            for ft in doc.get("features") or []:
+                props = ft.get("properties") or {}
+                rec = data.get(props.get("apn"))
+                if not isinstance(rec, dict):
+                    continue
+                feats += 1
+                mine = set()
+                for sfield in SENSITIVE:
+                    mine.update(w.upper() for w in _WORD.findall(str(rec.get(sfield) or "")))
+                # The one thing published on purpose: this parcel's plat name.
+                mine -= (allowed_county | {w.upper() for w in
+                                           _WORD.findall(str(subdivision_of(rec.get("_legal")) or ""))})
+                rows.append((props, mine))
+            # THE PROPERTY'S OWN VOCABULARY, learned from the file rather than
+            # kept in a list. The incentives line is a fixed sentence with one
+            # variable in it — "designation", "deferral", "qualified" — and an
+            # owner called OPPORTUNITY LAND LLC makes one of those words look
+            # like a leak. A word is this property's vocabulary when it appears
+            # there on at least two OTHER parcels that do not carry it in their
+            # own owner, legal or situs text. A real description leaking into
+            # one parcel's row is not subtracted by that.
+            spoken: dict = {}
+            for props, mine in rows:
+                for key, val in props.items():
+                    if not isinstance(val, str):
+                        continue
+                    for w in set(_WORD.findall(val.upper())):
+                        if w not in mine:
+                            spoken[(key, w)] = spoken.get((key, w), 0) + 1
+            for props, mine in rows:
+                if not mine:
+                    continue
+                for key, val in props.items():
+                    if not isinstance(val, str):
+                        continue
+                    V = val.upper()
+                    for t in mine:
+                        if spoken.get((key, t), 0) >= 2:
+                            continue
+                        if re.search(rf"\b{re.escape(t)}\b", V):
+                            leaks.append((os.path.basename(path), key))
+    if not feats:
+        print("NO EXPORTED FEATURE WAS READ — this proves nothing")
+        return 1
+    print(f"{files} lead export(s), {feats:,} features matched to their roll record, "
+          f"control county {control}")
+    if leaks:
+        seen: dict = {}
+        for f, k in leaks:
+            seen.setdefault((f, k), 0)
+            seen[(f, k)] += 1
+        print(f"\n{len(leaks)} word(s) from a parcel's owner, legal description or situs "
+              f"reached its own exported feature:")
+        for (f, k), n in sorted(seen.items(), key=lambda r: -r[1])[:20]:
+            print(f"   {f}  property {k!r}  {n} feature(s)")
+        print("\nValues are withheld here on purpose — the file names the property to fix.")
+        return 1
+    print("no owner, legal description or situs text reached any exported feature")
+    return 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5)
@@ -462,9 +591,13 @@ def main() -> None:
                     help="scan every sentence the product shows for defects")
     ap.add_argument("--index", action="store_true",
                     help="type every screening column against the values it actually holds")
+    ap.add_argument("--exports", action="store_true",
+                    help="read the built map products against the roll they came from")
     a = ap.parse_args()
     if a.index:
         raise SystemExit(index_types(a.county))
+    if a.exports:
+        raise SystemExit(exports(a.county))
     if a.markers:
         raise SystemExit(markers(a.county))
     if a.redaction:

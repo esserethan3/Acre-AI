@@ -6130,6 +6130,44 @@ if os.path.exists(_any_county):
           "...and the same county IS stale when the schema it was built with "
           "is not the schema in force")
 
+# ---- the roll's own text must not reach a map product -----------------------
+# Three exporters wrote rec["_legal"] into a property the map popup renders as
+# the lead's title: the appraisal district's whole legal description, byte for
+# byte, on 142,647 features across 471 built files. The popup's own comment says
+# what it expects there — "Name the parcel instead: its subdivision, else its
+# APN" — so the fix is the parsed plat name, not a blank.
+import enrich_legal as _elg                                         # noqa: E402
+check(_elg.subdivision_of("LOT: 4 BLK: 2 ADDN: OAK HILLS ESTATES") == "Oak Hills Estates",
+      "subdivision_of returns the plat name out of a platted-lot description")
+check(_elg.subdivision_of("ABS: 589 SUR: I&GN RY CO 44 AC") is None,
+      "...and None for a survey tract, which has no plat name — an unnamed lead "
+      "falls back to its APN, which is public")
+for _bad in ("", None, "x" * 400, 12345):
+    check(_elg.subdivision_of(_bad) is None,
+          f"...and None for {str(_bad)[:12]!r}, so nothing unparseable is passed through")
+
+# The rule, stated over the source rather than the output: in a lead exporter,
+# the roll's owner, legal and situs fields may be READ, and the only thing that
+# may leave is what subdivision_of returns. Anything else is the defect coming
+# back.
+_EXPORTERS = ("export_leads.py", "export_industrial_leads.py",
+              "export_energy_leads.py", "export_solar_leads.py")
+_ETL_DIR = os.path.dirname(os.path.abspath(__file__))
+_raw = []
+for _fn in _EXPORTERS:
+    with open(os.path.join(_ETL_DIR, _fn), encoding="utf-8") as _fh:
+        for _i, _line in enumerate(_fh, 1):
+            _code = _line.split("#", 1)[0]
+            for _sf in ("_owner", "_legal", "_situs"):
+                if f'"{_sf}"' not in _code:
+                    continue
+                if f'subdivision_of(rec.get("{_sf}"))' in _code:
+                    continue          # the parsed plat name, which is the point
+                _raw.append(f"{_fn}:{_i} {_sf}")
+check(not _raw,
+      f"no lead exporter passes the roll's owner, legal description or situs "
+      f"through to a feature — only subdivision_of's plat name leaves ({_raw})")
+
 # ---- and why a half-finished rebuild is worth naming ------------------------
 # The reason the fingerprint has to make EVERY county stale, and the reason
 # --status lists the ones still behind: DuckDB unions the county files by

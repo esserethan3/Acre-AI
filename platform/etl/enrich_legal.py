@@ -378,6 +378,28 @@ estate_or_heirs_signal (estate, heirs, deceased, life-estate language).
 Return JSON: {"legals": [{"i": n, ...}...], "owners": [{"i": n, ...}...]}."""
 
 
+def subdivision_of(legal) -> str | None:
+    """The plat name inside a legal description, and NOTHING else — for the
+    lead exports, whose popup names a parcel by its subdivision and falls back
+    to its APN.
+
+    Three exporters were writing `rec["_legal"]` into that field: the appraisal
+    district's whole description, byte for byte, on 142,647 features across 471
+    built map products. The popup then rendered forty characters of it as the
+    lead's title. Owner names, mailing addresses, situs and legal descriptions
+    do not leave the county file; a plat name is a public filing and is what
+    the popup was designed to receive.
+
+    Returns None for anything the parser cannot read as a plat name, which is
+    the safe direction: an unnamed lead falls back to its APN."""
+    try:
+        parsed = regex_parse(str(legal or "")) or {}
+    except Exception:                       # a parser fault must not leak the input
+        return None
+    name = parsed.get("subdivision")
+    return name.strip() or None if isinstance(name, str) else None
+
+
 def build_requests(legals: list[str], owners: list[str]) -> list[dict]:
     reqs = []
     for start in range(0, len(legals), CHUNK):

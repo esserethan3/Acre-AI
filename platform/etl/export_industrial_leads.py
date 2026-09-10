@@ -44,6 +44,7 @@ from pricecard import price_card, price_line, load_market              # noqa: E
 from personas import fits, fit_line                                     # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import cadio                                                           # noqa: E402
+from enrich_legal import subdivision_of                                # noqa: E402
 
 TOP_N = 300
 
@@ -85,7 +86,11 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, market: dict | None = None
         "buyers": " · ".join(x for x in (fit_line(f) for f in fits(rec).values()) if x) or None,
         **{f"fit_{k}": v["fit"] for k, v in fits(rec).items() if v.get("fit") is not None},
         "land_val": rec.get("parcel.land_value"),
-        "legal": rec.get("_legal"),
+        # The PLAT NAME, never the description. This read rec["_legal"] and
+        # put the appraisal district's whole legal description into a public
+        # map product — the popup names a lead by its subdivision, and it was
+        # rendering forty characters of a legal description instead.
+        "legal": subdivision_of(rec.get("_legal")),
         "confidence": (f"{sc['confidence']:.0%} — scored on {len(measured)} "
                        f"of {len(subs)}: " + ", ".join(measured)),
         "flags": ("NOT measured: " + ", ".join(cd["not_measured"]) + ". "

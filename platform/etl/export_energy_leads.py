@@ -44,6 +44,7 @@ APP = os.path.join(ROOT, "platform", "app")
 
 import energyscore as es                                          # noqa: E402
 from export_leads import write_manifest, slug                           # noqa: E402
+from enrich_legal import subdivision_of                                 # noqa: E402
 
 
 def _cad_load(path):
@@ -280,7 +281,11 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
         "aquifer": (" + ".join(aq) + " — extent only, no yield or water-right claim"
                     if aq else "no major aquifer mapped" if aq == [] else None),
         "land_val": rec.get("parcel.land_value"),
-        "legal": rec.get("_legal"),
+        # The PLAT NAME, never the description. This read rec["_legal"] and
+        # put the appraisal district's whole legal description into a public
+        # map product — the popup names a lead by its subdivision, and it was
+        # rendering forty characters of a legal description instead.
+        "legal": subdivision_of(rec.get("_legal")),
         # Confidence is not decoration. Say what was measured and what the
         # ranking actually rests on, since the band is only honest if the
         # reader knows it is a band.

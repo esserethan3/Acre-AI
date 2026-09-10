@@ -168,4 +168,9 @@ python3 $BULK/spotcheck.py --prose --n 5 2>&1 | keep prose | tail -20 || true
 # and makes every numeric screen over it return the wrong tracts.
 echo "== 8e. every screening column, typed against its own values"
 python3 $BULK/spotcheck.py --index 2>&1 | keep index_types | tail -20 || true
+# The map products are written once and served; nothing was reading them back.
+# Three exporters were putting the roll's whole legal description into a
+# property the popup renders as the lead's title.
+echo "== 8f. the built map products against the roll they came from"
+python3 $BULK/spotcheck.py --exports 2>&1 | keep exports | tail -20 || true
 echo "done"

@@ -152,117 +152,117 @@ Generated 2026-09-10 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Reeves County (48389) | 7 | 5 | 2 | 2 |
 | Irion County (48235) | 7 | 6 | 1 | 1 |
 | Limestone County (48293) | 6 | 5 | 1 | 1 |
-| Anderson County (48001) | 4 | 3 | 1 | 1 |
-| Aransas County (48007) | 5 | 3 | 2 | 2 |
-| Armstrong County (48011) | 4 | 3 | 1 | 1 |
-| Baylor County (48023) | 4 | 3 | 1 | 1 |
-| Borden County (48033) | 4 | 3 | 1 | 1 |
-| Bowie County (48037) | 5 | 4 | 1 | 1 |
-| Brazoria County (48039) | 5 | 3 | 2 | 2 |
-| Briscoe County (48045) | 4 | 3 | 1 | 1 |
-| Brooks County (48047) | 4 | 3 | 1 | 1 |
+| Anderson County (48001) | 4 | 1 | 3 | 3 |
+| Aransas County (48007) | 5 | 1 | 4 | 4 |
+| Armstrong County (48011) | 4 | 1 | 3 | 3 |
+| Baylor County (48023) | 4 | 1 | 3 | 3 |
+| Borden County (48033) | 4 | 1 | 3 | 3 |
+| Bowie County (48037) | 5 | 2 | 3 | 3 |
+| Brazoria County (48039) | 5 | 1 | 4 | 4 |
+| Briscoe County (48045) | 4 | 1 | 3 | 3 |
+| Brooks County (48047) | 4 | 1 | 3 | 3 |
 | Callahan County (48059) | 4 | 3 | 1 | 1 |
-| Camp County (48063) | 5 | 3 | 2 | 2 |
-| Carson County (48065) | 4 | 3 | 1 | 1 |
-| Cass County (48067) | 4 | 3 | 1 | 1 |
-| Castro County (48069) | 4 | 3 | 1 | 1 |
-| Cherokee County (48073) | 5 | 3 | 2 | 2 |
-| Childress County (48075) | 4 | 3 | 1 | 1 |
+| Camp County (48063) | 5 | 1 | 4 | 4 |
+| Carson County (48065) | 4 | 1 | 3 | 3 |
+| Cass County (48067) | 4 | 1 | 3 | 3 |
+| Castro County (48069) | 4 | 1 | 3 | 3 |
+| Cherokee County (48073) | 5 | 1 | 4 | 4 |
+| Childress County (48075) | 4 | 1 | 3 | 3 |
 | Clay County (48077) | 4 | 1 | 3 | 3 |
-| Cochran County (48079) | 4 | 3 | 1 | 1 |
-| Coke County (48081) | 4 | 3 | 1 | 1 |
-| Coleman County (48083) | 4 | 3 | 1 | 1 |
-| Collingsworth County (48087) | 4 | 3 | 1 | 1 |
-| Cottle County (48101) | 4 | 3 | 1 | 1 |
-| Crane County (48103) | 4 | 3 | 1 | 1 |
-| Crockett County (48105) | 4 | 3 | 1 | 1 |
-| Crosby County (48107) | 4 | 3 | 1 | 1 |
-| Culberson County (48109) | 4 | 3 | 1 | 1 |
-| Dawson County (48115) | 4 | 3 | 1 | 1 |
-| Deaf Smith County (48117) | 5 | 3 | 2 | 2 |
+| Cochran County (48079) | 4 | 1 | 3 | 3 |
+| Coke County (48081) | 4 | 1 | 3 | 3 |
+| Coleman County (48083) | 4 | 1 | 3 | 3 |
+| Collingsworth County (48087) | 4 | 1 | 3 | 3 |
+| Cottle County (48101) | 4 | 1 | 3 | 3 |
+| Crane County (48103) | 4 | 1 | 3 | 3 |
+| Crockett County (48105) | 4 | 1 | 3 | 3 |
+| Crosby County (48107) | 4 | 1 | 3 | 3 |
+| Culberson County (48109) | 4 | 1 | 3 | 3 |
+| Dawson County (48115) | 4 | 1 | 3 | 3 |
+| Deaf Smith County (48117) | 5 | 1 | 4 | 4 |
 | Delta County (48119) | 4 | 3 | 1 | 1 |
-| Dickens County (48125) | 4 | 3 | 1 | 1 |
-| Dimmit County (48127) | 4 | 3 | 1 | 1 |
-| Donley County (48129) | 4 | 3 | 1 | 1 |
-| Duval County (48131) | 4 | 3 | 1 | 1 |
-| Eastland County (48133) | 4 | 3 | 1 | 1 |
-| Fisher County (48151) | 4 | 3 | 1 | 1 |
-| Foard County (48155) | 4 | 3 | 1 | 1 |
-| Galveston County (48167) | 5 | 3 | 2 | 2 |
-| Garza County (48169) | 4 | 3 | 1 | 1 |
-| Glasscock County (48173) | 4 | 3 | 1 | 1 |
-| Hale County (48189) | 4 | 3 | 1 | 1 |
-| Hall County (48191) | 4 | 3 | 1 | 1 |
-| Hansford County (48195) | 4 | 3 | 1 | 1 |
-| Hardeman County (48197) | 4 | 3 | 1 | 1 |
-| Hartley County (48205) | 4 | 3 | 1 | 1 |
-| Hemphill County (48211) | 4 | 3 | 1 | 1 |
-| Hockley County (48219) | 5 | 3 | 2 | 2 |
-| Houston County (48225) | 5 | 3 | 2 | 2 |
-| Hudspeth County (48229) | 4 | 3 | 1 | 1 |
-| Hutchinson County (48233) | 4 | 3 | 1 | 1 |
+| Dickens County (48125) | 4 | 1 | 3 | 3 |
+| Dimmit County (48127) | 4 | 1 | 3 | 3 |
+| Donley County (48129) | 4 | 1 | 3 | 3 |
+| Duval County (48131) | 4 | 1 | 3 | 3 |
+| Eastland County (48133) | 4 | 1 | 3 | 3 |
+| Fisher County (48151) | 4 | 1 | 3 | 3 |
+| Foard County (48155) | 4 | 1 | 3 | 3 |
+| Galveston County (48167) | 5 | 1 | 4 | 4 |
+| Garza County (48169) | 4 | 1 | 3 | 3 |
+| Glasscock County (48173) | 4 | 1 | 3 | 3 |
+| Hale County (48189) | 4 | 1 | 3 | 3 |
+| Hall County (48191) | 4 | 1 | 3 | 3 |
+| Hansford County (48195) | 4 | 1 | 3 | 3 |
+| Hardeman County (48197) | 4 | 1 | 3 | 3 |
+| Hartley County (48205) | 4 | 1 | 3 | 3 |
+| Hemphill County (48211) | 4 | 1 | 3 | 3 |
+| Hockley County (48219) | 5 | 1 | 4 | 4 |
+| Houston County (48225) | 5 | 1 | 4 | 4 |
+| Hudspeth County (48229) | 4 | 1 | 3 | 3 |
+| Hutchinson County (48233) | 4 | 1 | 3 | 3 |
 | Jack County (48237) | 4 | 1 | 3 | 3 |
-| Jeff Davis County (48243) | 4 | 3 | 1 | 1 |
-| Jim Hogg County (48247) | 4 | 3 | 1 | 1 |
+| Jeff Davis County (48243) | 4 | 1 | 3 | 3 |
+| Jim Hogg County (48247) | 4 | 1 | 3 | 3 |
 | Jim Wells County (48249) | 4 | 1 | 3 | 3 |
 | Karnes County (48255) | 6 | 1 | 5 | 5 |
-| Kenedy County (48261) | 4 | 3 | 1 | 1 |
-| Kent County (48263) | 4 | 3 | 1 | 1 |
-| King County (48269) | 4 | 3 | 1 | 1 |
-| Kleberg County (48273) | 4 | 3 | 1 | 1 |
-| Knox County (48275) | 4 | 3 | 1 | 1 |
-| Lamar County (48277) | 5 | 3 | 2 | 2 |
+| Kenedy County (48261) | 4 | 1 | 3 | 3 |
+| Kent County (48263) | 4 | 1 | 3 | 3 |
+| King County (48269) | 4 | 1 | 3 | 3 |
+| Kleberg County (48273) | 4 | 1 | 3 | 3 |
+| Knox County (48275) | 4 | 1 | 3 | 3 |
+| Lamar County (48277) | 5 | 1 | 4 | 4 |
 | Lampasas County (48281) | 4 | 3 | 1 | 1 |
-| Lipscomb County (48295) | 4 | 3 | 1 | 1 |
-| Live Oak County (48297) | 4 | 3 | 1 | 1 |
-| Loving County (48301) | 4 | 3 | 1 | 1 |
-| Madison County (48313) | 4 | 3 | 1 | 1 |
-| Marion County (48315) | 4 | 3 | 1 | 1 |
-| Martin County (48317) | 4 | 3 | 1 | 1 |
-| Maverick County (48323) | 4 | 3 | 1 | 1 |
+| Lipscomb County (48295) | 4 | 1 | 3 | 3 |
+| Live Oak County (48297) | 4 | 1 | 3 | 3 |
+| Loving County (48301) | 4 | 1 | 3 | 3 |
+| Madison County (48313) | 4 | 1 | 3 | 3 |
+| Marion County (48315) | 4 | 1 | 3 | 3 |
+| Martin County (48317) | 4 | 1 | 3 | 3 |
+| Maverick County (48323) | 4 | 1 | 3 | 3 |
 | Milam County (48331) | 4 | 3 | 1 | 1 |
-| Mitchell County (48335) | 4 | 3 | 1 | 1 |
-| Moore County (48341) | 4 | 3 | 1 | 1 |
-| Motley County (48345) | 4 | 3 | 1 | 1 |
+| Mitchell County (48335) | 4 | 1 | 3 | 3 |
+| Moore County (48341) | 4 | 1 | 3 | 3 |
+| Motley County (48345) | 4 | 1 | 3 | 3 |
 | Nacogdoches County (48347) | 4 | 1 | 3 | 3 |
-| Newton County (48351) | 4 | 3 | 1 | 1 |
-| Nolan County (48353) | 4 | 3 | 1 | 1 |
-| Nueces County (48355) | 5 | 3 | 2 | 2 |
-| Ochiltree County (48357) | 4 | 3 | 1 | 1 |
-| Oldham County (48359) | 4 | 3 | 1 | 1 |
-| Panola County (48365) | 4 | 3 | 1 | 1 |
-| Parmer County (48369) | 4 | 3 | 1 | 1 |
-| Pecos County (48371) | 4 | 3 | 1 | 1 |
-| Presidio County (48377) | 4 | 3 | 1 | 1 |
-| Reagan County (48383) | 4 | 3 | 1 | 1 |
-| Roberts County (48393) | 4 | 3 | 1 | 1 |
-| Robertson County (48395) | 29 | 26 | 3 | 3 |
-| Rusk County (48401) | 4 | 3 | 1 | 1 |
-| Sabine County (48403) | 5 | 4 | 1 | 1 |
+| Newton County (48351) | 4 | 1 | 3 | 3 |
+| Nolan County (48353) | 4 | 1 | 3 | 3 |
+| Nueces County (48355) | 5 | 1 | 4 | 4 |
+| Ochiltree County (48357) | 4 | 1 | 3 | 3 |
+| Oldham County (48359) | 4 | 1 | 3 | 3 |
+| Panola County (48365) | 4 | 1 | 3 | 3 |
+| Parmer County (48369) | 4 | 1 | 3 | 3 |
+| Pecos County (48371) | 4 | 1 | 3 | 3 |
+| Presidio County (48377) | 4 | 1 | 3 | 3 |
+| Reagan County (48383) | 4 | 1 | 3 | 3 |
+| Roberts County (48393) | 4 | 1 | 3 | 3 |
+| Robertson County (48395) | 29 | 24 | 5 | 5 |
+| Rusk County (48401) | 4 | 1 | 3 | 3 |
+| Sabine County (48403) | 5 | 2 | 3 | 3 |
 | San Jacinto County (48407) | 4 | 3 | 1 | 1 |
-| Scurry County (48415) | 5 | 3 | 2 | 2 |
-| Shelby County (48419) | 4 | 3 | 1 | 1 |
+| Scurry County (48415) | 5 | 1 | 4 | 4 |
+| Shelby County (48419) | 4 | 1 | 3 | 3 |
 | Somervell County (48425) | 4 | 4 | 0 | 0 |
-| Starr County (48427) | 4 | 3 | 1 | 1 |
-| Sterling County (48431) | 5 | 3 | 2 | 2 |
-| Stonewall County (48433) | 4 | 3 | 1 | 1 |
+| Starr County (48427) | 4 | 1 | 3 | 3 |
+| Sterling County (48431) | 5 | 1 | 4 | 4 |
+| Stonewall County (48433) | 4 | 1 | 3 | 3 |
 | Sutton County (48435) | 7 | 1 | 6 | 6 |
-| Swisher County (48437) | 4 | 3 | 1 | 1 |
-| Terrell County (48443) | 4 | 3 | 1 | 1 |
-| Terry County (48445) | 4 | 3 | 1 | 1 |
-| Throckmorton County (48447) | 4 | 3 | 1 | 1 |
-| Upshur County (48459) | 5 | 3 | 2 | 2 |
-| Upton County (48461) | 4 | 3 | 1 | 1 |
-| Uvalde County (48463) | 4 | 3 | 1 | 1 |
-| Val Verde County (48465) | 5 | 3 | 2 | 2 |
-| Ward County (48475) | 4 | 3 | 1 | 1 |
-| Wheeler County (48483) | 4 | 3 | 1 | 1 |
-| Wichita County (48485) | 5 | 3 | 2 | 2 |
-| Wilbarger County (48487) | 4 | 3 | 1 | 1 |
-| Yoakum County (48501) | 4 | 3 | 1 | 1 |
-| Zavala County (48507) | 5 | 3 | 2 | 2 |
+| Swisher County (48437) | 4 | 1 | 3 | 3 |
+| Terrell County (48443) | 4 | 1 | 3 | 3 |
+| Terry County (48445) | 4 | 1 | 3 | 3 |
+| Throckmorton County (48447) | 4 | 1 | 3 | 3 |
+| Upshur County (48459) | 5 | 1 | 4 | 4 |
+| Upton County (48461) | 4 | 1 | 3 | 3 |
+| Uvalde County (48463) | 4 | 1 | 3 | 3 |
+| Val Verde County (48465) | 5 | 1 | 4 | 4 |
+| Ward County (48475) | 4 | 1 | 3 | 3 |
+| Wheeler County (48483) | 4 | 1 | 3 | 3 |
+| Wichita County (48485) | 5 | 1 | 4 | 4 |
+| Wilbarger County (48487) | 4 | 1 | 3 | 3 |
+| Yoakum County (48501) | 4 | 1 | 3 | 3 |
+| Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
+Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 349, VERIFIED 643.
 
 ## State rules
 
@@ -1804,103 +1804,103 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Anderson County (48001)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Aransas County (48007)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | THESE FIGURES ARE THE STATE FLOOR, NOT A RAISE ON IT. 30 TAC 285.4(a)(1) sets ex | 2026-09-09 |
 
 ## Armstrong County (48011)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Baylor County (48023)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Borden County (48033)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Bowie County (48037)
 
-5 cited nodes — UNVERIFIED 1, VERIFIED 4
+5 cited nodes — UNVERIFIED 3, VERIFIED 2
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `ossf_program` |  | VERIFIED | MATERIAL | primary_ordinance | This verifies the SEPTIC limb only. The chapter 232 subdivision limb remains unr | 2026-09-09 |
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Brazoria County (48039)
 
-5 cited nodes — IN_FLUX 1, UNVERIFIED 1, VERIFIED 3
+5 cited nodes — IN_FLUX 1, UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `current_rule_verification_pending` |  | IN_FLUX | MATERIAL | secondary_summary |  | 2026-09-09 |
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Briscoe County (48045)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Brooks County (48047)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -1917,69 +1917,69 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Camp County (48063)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | REPORTED: the county has subdivision rules; the numeric minimum is open. Existen | 2026-09-09 |
 
 ## Carson County (48065)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Cass County (48067)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Castro County (48069)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Cherokee County (48073)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | REPORTED: current subdivision rules exist and were adopted 2025-12-23. THE ACREA | 2026-09-09 |
 
 ## Childress County (48075)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -1996,122 +1996,122 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Cochran County (48079)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Coke County (48081)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Coleman County (48083)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Collingsworth County (48087)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Cottle County (48101)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Crane County (48103)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Crockett County (48105)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Crosby County (48107)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Culberson County (48109)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Dawson County (48115)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Deaf Smith County (48117)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | REPORTED: the county runs its own on-site sewage programme as a TCEQ authorised | 2026-09-09 |
@@ -2129,224 +2129,224 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Dickens County (48125)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Dimmit County (48127)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Donley County (48129)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Duval County (48131)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Eastland County (48133)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Fisher County (48151)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Foard County (48155)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Galveston County (48167)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | REPORTED as the operative baseline on a public supply, and it is the 30 TAC 285. | 2026-09-09 |
 
 ## Garza County (48169)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Glasscock County (48173)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hale County (48189)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hall County (48191)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hansford County (48195)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hardeman County (48197)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hartley County (48205)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hemphill County (48211)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hockley County (48219)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED, and there is a named person to ask: the county's designated re | 2026-09-09 |
 
 ## Houston County (48225)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | [https://www.co.houston.tx.us/page/houston.County.News](https://www.co.houston.tx.us/page/houston.County.News) | 2026-09-10 |
 
 ## Hudspeth County (48229)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Hutchinson County (48233)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -2363,23 +2363,23 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Jeff Davis County (48243)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Jim Hogg County (48247)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -2409,67 +2409,67 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Kenedy County (48261)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Kent County (48263)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## King County (48269)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Kleberg County (48273)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Knox County (48275)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Lamar County (48277)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED. No county instrument was reachable online; the rules, if writt | 2026-09-09 |
@@ -2487,78 +2487,78 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Lipscomb County (48295)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Live Oak County (48297)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Loving County (48301)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Madison County (48313)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Marion County (48315)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Martin County (48317)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Maverick County (48323)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -2575,34 +2575,34 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Mitchell County (48335)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Moore County (48341)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Motley County (48345)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -2619,129 +2619,129 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Newton County (48351)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Nolan County (48353)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Nueces County (48355)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | REPORTED: a 5,000 square foot minimum lot, PLUS enough acreage to site an on-sit | 2026-09-09 |
 
 ## Ochiltree County (48357)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Oldham County (48359)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Panola County (48365)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Parmer County (48369)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Pecos County (48371)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Presidio County (48377)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Reagan County (48383)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Roberts County (48393)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Robertson County (48395)
 
-29 cited nodes — IN_FLUX 1, UNVERIFIED 2, VERIFIED 26
+29 cited nodes — IN_FLUX 1, UNVERIFIED 4, VERIFIED 24
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -2769,32 +2769,32 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 | `groundwater_districts[0].district_rules.dfc_thresholds` | 7.2(d) | VERIFIED | BLOCKING | primary_ordinance | A non-historic operating or transport permit first issued after 2026-07-15 carri | 2026-07-15 |
 | `groundwater_districts[0].district_rules.dfc_thresholds.headroom_ft_to_level_1` |  | VERIFIED | MATERIAL | primary_agency | Derived: 0.65 x the adopted DFC minus the 2026 observed arithmetic-average decli | 2026-07-15 |
 | `groundwater_districts[0].proposed_2026_cycle` |  | IN_FLUX | MATERIAL | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-10 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | [https://www.co.robertson.tx.us/](https://www.co.robertson.tx.us/) | 2026-09-10 |
 
 ## Rusk County (48401)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Sabine County (48403)
 
-5 cited nodes — UNVERIFIED 1, VERIFIED 4
+5 cited nodes — UNVERIFIED 3, VERIFIED 2
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `ossf_overlays[0]` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.anra.org/wp-content/uploads/2022/10/TCEQ_Approve…](https://www.anra.org/wp-content/uploads/2022/10/TCEQ_Approved_OSSF_Order_2021-11-09.pdf) | 2026-09-09 |
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -2811,24 +2811,24 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Scurry County (48415)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED. The county's Director and OSSF Inspector is Kyle Lomax. Same s | 2026-09-09 |
 
 ## Shelby County (48419)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -2845,35 +2845,35 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Starr County (48427)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Sterling County (48431)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `groundwater_districts[0].well_setback_rules` |  | UNVERIFIED | MATERIAL | research_report | [https://www.sterlingcountyuwcd.org/](https://www.sterlingcountyuwcd.org/) | 2026-09-10 |
 
 ## Stonewall County (48433)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
@@ -2893,158 +2893,158 @@ Totals: IN_FLUX 7, NOT_APPLICABLE 1, UNVERIFIED 155, VERIFIED 837.
 
 ## Swisher County (48437)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Terrell County (48443)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Terry County (48445)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Throckmorton County (48447)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Upshur County (48459)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | REPORTED, and the useful half is the negative: NO fixed subdivision lot minimum | 2026-09-09 |
 
 ## Upton County (48461)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Uvalde County (48463)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Val Verde County (48465)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_overlays[0]` | Amistad Land Use and Zoning Area | UNVERIFIED | MATERIAL | research_report | [https://www.valverdecounty.texas.gov/DocumentCenter/View/176…](https://www.valverdecounty.texas.gov/DocumentCenter/View/1760/) | 2026-09-10 |
 
 ## Ward County (48475)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Wheeler County (48483)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Wichita County (48485)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | REPORTED, NOT READ HERE. The county is reported to require an OSSF permit on eve | 2026-09-09 |
 
 ## Wilbarger County (48487)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Yoakum County (48501)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+4 cited nodes — UNVERIFIED 3, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 
 ## Zavala County (48507)
 
-5 cited nodes — UNVERIFIED 2, VERIFIED 3
+5 cited nodes — UNVERIFIED 4, VERIFIED 1
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | SB 2440 (88R); Tex. Loc. Gov't Code 232.0032; 30 TAC ch. 230. Certification of g | 2026-09-09 |
 | `ossf_program` |  | UNVERIFIED | MATERIAL | primary_ordinance | [https://www.co.zavala.tx.us/](https://www.co.zavala.tx.us/) | 2026-09-09 |

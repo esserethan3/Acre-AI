@@ -10,8 +10,16 @@ const pct = v => (v === null || v === undefined) ? '—' : (v >= 1 ? v.toFixed(1
 const vcls = v => v === 'LIKELY GO' ? 'go' : v === 'LIKELY NO-GO' ? 'nogo' : 'inv';
 const pill = v => `<span class="pill ${vcls(v)}">${esc(v || '—')}</span>`;
 const sc = v => (v === null || v === undefined) ? '—' : Math.round(v);
+// FOUR STANDINGS, NOT THREE. "floor" used to mean both "read and it adds
+// nothing" and "nobody looked", and those are opposite facts about a number.
+// Sutton sat in the second group at one acre on a well until its own rules
+// turned out to require ten — a tenfold overstatement of lot yield, in the
+// direction that sells. An assumed floor is now its own badge and its own
+// colour, because a buyer choosing between two counties should see which one
+// nobody has checked.
 const RULES_BADGE = {own: ['ok', 'own order', "the county's own subdivision or septic order was read"],
-  floor: ['warn', 'state floor', 'the statewide 30 TAC 285.4 minimum, with this county\u2019s own order unread'],
+  floor: ['ok', 'floor checked', "this county's instruments were read and set nothing above 30 TAC 285.4, so the state's figure is the county's"],
+  assumed: ['warn', 'floor ASSUMED', 'nobody has read this county: 30 TAC 285.4 is standing in for a rule that may be far stricter, so any lot yield here is a ceiling and not an estimate'],
   none: ['bad', 'not encoded', 'no rule set for this county']};
 const rulesChip = f => { const b = RULES_BADGE[f] || RULES_BADGE.none;
   return `<span class="${b[0]}" title="${esc(b[2])}">${esc(b[1])}</span>`; };

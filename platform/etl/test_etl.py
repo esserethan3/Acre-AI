@@ -5323,6 +5323,60 @@ _fl = _kn.flat(_ents)
 check(len(_fl) == len(_ents) and _fl[0]["kind"] == "utility_response" and _fl[0]["f_mw"] == 150 and _fl[0]["f_station"] == "Navo" and all("apn" in r and "authority" in r and "source" in r for r in _fl) and any(r.get("f_findings") == "a pipeline easement; a lien" for r in _fl),
       "the export flattens every entry's fields into columns, lists joined")
 
+# ---- an ASSUMED floor is not a CHECKED floor ---------------------------------
+# THE OPERATOR'S RULE, AND SUTTON IS WHY. Until batch 3, a county nobody had
+# read carried 30 TAC 285.4's 0.5/1.0 marked VERIFIED, indistinguishable in the
+# data from a county whose instruments were read and found to add nothing.
+# Sutton sat in the first group at one acre on a well; its own regulations
+# require TEN. The floor is a LOWER bound on the true minimum and therefore an
+# UPPER bound on lot yield, and the error always runs in the direction that
+# sells. So the two cases are now separate facts.
+_floor_rows = [(c["name"], r) for c in SPEC["counties"]
+               for r in c.get("lot_size_rules") or []
+               if ((r.get("min_lot_acres") or {}).get("provenance") or {}).get(
+                   "source_type") == "state_rule"]
+_nobasis = [n for n, r in _floor_rows
+            if (r["min_lot_acres"]["provenance"].get("floor_basis")
+                not in ("assumed", "checked"))]
+check(not _nobasis,
+      f"every row resting on the state floor says whether that floor was "
+      f"CHECKED against the county's instruments or merely ASSUMED "
+      f"(unmarked: {sorted(set(_nobasis))[:6]})")
+_assumed_verified = [(n, r["water_source"]) for n, r in _floor_rows
+                     if r["min_lot_acres"]["provenance"].get("floor_basis") == "assumed"
+                     and r["min_lot_acres"]["provenance"].get("status") == "VERIFIED"]
+check(not _assumed_verified,
+      f"no ASSUMED floor is marked VERIFIED — the statute is verified, that it "
+      f"is this county's minimum is not, and one node cannot claim both "
+      f"(offenders: {_assumed_verified[:5]})")
+_assumed_blocking = [(n, r["water_source"]) for n, r in _floor_rows
+                     if r["min_lot_acres"]["provenance"].get("floor_basis") == "assumed"
+                     and r["min_lot_acres"]["provenance"].get("severity") == "BLOCKING"]
+check(not _assumed_blocking,
+      f"...and none is BLOCKING either, which with UNVERIFIED would make every "
+      f"one of those counties a stub and drop it from the product entirely "
+      f"(offenders: {_assumed_blocking[:5]})")
+# The counties that were genuinely read keep their standing. Tyler is not an
+# OSSF authorized agent at all; Brown's 2023 order was read and its
+# more-stringent section carries no lot size; Kinney's 141 pages do not contain
+# the figure. Those are findings, and a finding is not an assumption.
+_by = {c["name"]: c for c in SPEC["counties"]}
+_checked = [n for n in ("Tyler", "Brown", "Kinney")
+            if all(r["min_lot_acres"]["provenance"].get("floor_basis") == "checked"
+                   for r in _by[n]["lot_size_rules"])]
+check(_checked == ["Tyler", "Brown", "Kinney"],
+      f"a county whose instruments WERE read and set nothing above the floor "
+      f"keeps its verified standing (checked: {_checked})")
+# And every assumed note carries the warning in words, not only in a flag.
+_assumed_notes = [n for n, r in _floor_rows
+                  if r["min_lot_acres"]["provenance"].get("floor_basis") == "assumed"
+                  and "ASSUMED, NOT CHECKED" not in (
+                      r["min_lot_acres"]["provenance"].get("note") or "")]
+check(not _assumed_notes,
+      f"every assumed-floor note opens by saying so, so a reader who never "
+      f"sees the flag still cannot mistake it for a reading "
+      f"(silent: {sorted(set(_assumed_notes))[:5]})")
+
 # ---- rulesgate: the five checks a document passes before it becomes a rule --
 # THE GATE EXISTS BECAUSE THE SPEC HAS BEEN WRONG ABOUT A DOCUMENT'S STATUS
 # TWICE. Blanco's figures sat UNVERIFIED over a cover page that said DRAFT

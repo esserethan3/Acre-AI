@@ -3917,8 +3917,20 @@ def county_rules_flag(county: str) -> str:
     lot = rules.get("lot_size_rules") or []
     if not lot:
         return "none"
-    return "floor" if all(((r_.get("min_lot_acres") or {}).get("provenance") or {}).get("source_type") in (None, "state_rule")
-                          for r_ in lot) else "own"
+    if any(((r_.get("min_lot_acres") or {}).get("provenance") or {}).get("source_type") not in (None, "state_rule")
+           for r_ in lot):
+        return "own"
+    # TWO KINDS OF FLOOR, AND THE DIFFERENCE IS THE WHOLE POINT. "floor" means
+    # somebody read this county's instruments and found nothing above 30 TAC
+    # 285.4 — Tyler is not an OSSF authorized agent at all; Brown's 2023 order
+    # was read and its more-stringent section contains no lot size; Kinney's 141
+    # pages do not carry the figure. "assumed" means nobody has looked, and the
+    # statute is standing in for a rule that may not resemble it. Sutton sat in
+    # the second group at one acre until its own regulations turned out to say
+    # TEN, so the two must never render the same.
+    return "assumed" if any(
+        ((r_.get("min_lot_acres") or {}).get("provenance") or {}).get("floor_basis") == "assumed"
+        for r_ in lot) else "floor"
 
 
 def county_rules_standing(county: str) -> dict:
@@ -3930,7 +3942,7 @@ def county_rules_standing(county: str) -> dict:
         return {"encoded": False, "standing": "not encoded",
                 "note": "No rule set for this county: the engine reads the statutory floors and says so on every parcel here."}
     lot = []
-    floor_only = True
+    floor_only, assumed = True, False
     for r_ in (rules.get("lot_size_rules") or []):
         m = r_.get("min_lot_acres") or {}
         pv = m.get("provenance") or {}
@@ -3939,19 +3951,30 @@ def county_rules_standing(county: str) -> dict:
                     "source_type": pv.get("source_type"), "as_of": pv.get("as_of")})
         if pv.get("source_type") not in (None, "state_rule"):
             floor_only = False
+        if pv.get("floor_basis") == "assumed":
+            assumed = True
     gates = _gates(county)
     ok = sum(1 for g in gates if (g.get("status") or "") == "VERIFIED")
     read = ((rules.get("platting") or {}).get("county_instrument_read") or {}).get("value")
-    standing = ("the county's own order" if not floor_only else "the state floor")
+    standing = ("the county's own order" if not floor_only else
+                "the state floor, ASSUMED" if assumed else "the state floor, checked")
     return {"encoded": True, "standing": standing, "floor_only": floor_only,
+            "floor_assumed": bool(assumed),
             "county_instrument_read": (True if read is None and not floor_only else bool(read)),
             "lot_rules": lot, "cited_nodes": len(gates), "verified_nodes": ok,
             "confidence": round(ok / len(gates), 2) if gates else None,
             "note": ("Read from this county's own instrument, so the minimum is the county's own figure."
                      if not floor_only else
-                     "Encoded at the statewide floor of 30 TAC 285.4 with the county's own order unread. A county may "
-                     "raise that floor and may not go below it, so the figures here are minimums and any lot yield taken "
-                     "from them is an upper bound.")}
+                     "NOBODY HAS READ THIS COUNTY'S RULES. The figures are 30 TAC 285.4's statewide "
+                     "minimum standing in for a county rule that has not been looked for. A county may "
+                     "raise that floor and may not go below it, so these are LOWER bounds on the "
+                     "minimum and any lot yield taken from them is an UPPER bound — Sutton sat here at "
+                     "one acre until its own regulations turned out to require ten. Treat a yield here "
+                     "as a ceiling, not an estimate."
+                     if assumed else
+                     "This county's instruments were read and set nothing above the statewide floor of "
+                     "30 TAC 285.4, so the state's figure is the county's figure. That is a finding, "
+                     "not an assumption.")}
 
 
 @app.get("/api/coverage")

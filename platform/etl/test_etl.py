@@ -5442,6 +5442,58 @@ check(_nd.ok and _nd.status == "UNVERIFIED" and _nd.material[0].name == "date",
       "an adopted but undated instrument is encodable and UNVERIFIED — a "
       "MATERIAL gap in as_of, not grounds to throw the text away")
 
+# ---- what each county government owes (Bond Review Board) --------------------
+# ONLY TAX-SUPPORTED DEBT IS THE LANDOWNER'S. Revenue-supported debt is repaid
+# from a project's own receipts or by a private borrower, and the board rolls a
+# county's toll road authority and finance corporations into the same record —
+# Harris is six issuer names on one page and its revenue balance is very largely
+# the toll road's. Summing the two would tell a buyer they stand behind debts
+# nobody will ever bill them for.
+_DEBT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "data", "debt", "debt.json")
+if os.path.exists(_DEBT_PATH):
+    _debt = json.load(open(_DEBT_PATH, encoding="utf-8"))
+    _dmeta = json.load(open(_DEBT_PATH.replace("debt.json", "debt.meta.json"),
+                            encoding="utf-8"))
+    check(len(_debt) == 254 and all(v.get("fiscal_year") == 2025 for v in _debt.values()),
+          "all 254 counties carry a debt record from the same fiscal year — a "
+          "county owing nothing is a zero, not a gap")
+    _bad = [(n, v["tax_supported"], v["revenue_supported"], v["total_outstanding"])
+            for n, v in _debt.items()
+            if None not in (v["tax_supported"], v["revenue_supported"], v["total_outstanding"])
+            and v["tax_supported"] + v["revenue_supported"] != v["total_outstanding"]]
+    check(not _bad, f"tax-supported plus revenue-supported equals the total the "
+                    f"board prints, in every county (off: {_bad[:3]})")
+    # Camp is the whole argument in one county: $1.2m the county owes against
+    # $19.2m of conduit debt a private borrower repays. A single "county debt"
+    # figure would have said Camp owes 16 times what it does.
+    _camp = _debt["Camp"]
+    check(_camp["has_conduit_debt"] and _camp["tax_supported"] < _camp["revenue_supported"] / 10,
+          f"Camp's conduit debt (${_camp['revenue_supported']:,} revenue-supported) "
+          f"dwarfs what the county itself owes (${_camp['tax_supported']:,}) — the "
+          f"case a single debt figure would have got sixteenfold wrong")
+    # THE DEDUPLICATION HELD. 329 issuer names resolve to 254 pages, one per
+    # county. A first pass read each name as its own issuer and double-counted
+    # the same page under its "-CONDUIT" alias.
+    check(_dmeta["county_issuers_listed"] > _dmeta["distinct_issuer_pages"] == 254
+          and _dmeta["issuer_pages_fetched"] == 254
+          and max(len(v["included_issuers"]) for v in _debt.values()) > 1,
+          f"{_dmeta['county_issuers_listed']} issuer NAMES collapse to "
+          f"{_dmeta['distinct_issuer_pages']} pages, each read once — the alias "
+          f"that made the first pass count Camp's debt twice")
+    check(all(any(n_.strip().endswith(" County") for n_ in v["included_issuers"])
+              for v in _debt.values() if v["included_issuers"]),
+          "every record includes the county itself among its names, so no "
+          "county's figure is really some finance corporation's")
+    check("never read as" in _dmeta["aggregation_note"]
+          and "no taxpayer there is liable" in _dmeta["conduit_note"]
+          and "not a rate" in _dmeta["reading_note"]
+          and "school district" in _dmeta["scope_note"].lower(),
+          "the meta records all four things a reader has to know: what the "
+          "revenue figure contains, that conduit debt is nobody's tax burden, "
+          "that a balance is not a rate, and that school and MUD debt — usually "
+          "the larger part of the bill — is not here at all")
+
 # ---- public water system performance (SDWIS) --------------------------------
 # THE FIELD THAT MATTERS IS THE SPLIT, NOT THE TOTAL. Lubbock records 3,674
 # violations since 2020 and 900 of them are health-based; the other 2,774 are a

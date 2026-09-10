@@ -6378,6 +6378,34 @@ check(all(r["min_lot_acres"]["provenance"]["status"] == "VERIFIED"
       "they replaced")
 
 
+print("\ndistances that do not round the fact away")
+import sitelines as _slines                                      # noqa: E402
+import re as _re2                                                # noqa: E402
+# The same sweep that caught the acreage: 800 real parcels x 34 rows, looking
+# for a quantity printed as a bare zero. Two survived. A gas pipeline 0.2 m
+# from the centroid printed "natural gas pipeline 0 m" — the closest thing on
+# the row, reading as missing data instead of as a pipeline crossing the tract.
+# And "hospital Saint David's Medical Center 0 mi, 1 min by road", where the
+# hospital is fifty metres away. Whole miles are right for a drive and wrong
+# for something across the road.
+check(_slines._m(0.2) == "under a metre" and _slines._m(0.9) == "under a metre",
+      "a sub-metre distance says so instead of printing zero")
+check(_slines._m(1) == "1 m" and _slines._m(48) == "48 m" and _slines._m(999) == "999 m",
+      "...and a metre or more is unchanged")
+check(_slines._miles(50) == "50 m" and _slines._miles(159) == "159 m",
+      "under a tenth of a mile drops to metres, where the number means something")
+check(_slines._miles(800) == "0.5 mi" and _slines._miles(24000) == "15 mi",
+      "...a fraction of a mile keeps its decimal, and a real drive stays in whole miles")
+check(_slines._dist(0.2) == "under a metre" and _slines._dist(25000) == "15.5 mi",
+      "_dist carries the same floor, since seven rows had inlined a copy of it")
+_gas = _slines.LINES["utilities"]({"parcel.gas_pipeline_m": 0.2,
+                                   "parcel.gas_pipeline_commodity": "Natural Gas"})
+check("under a metre" in _gas and "0 m" not in _gas,
+      "the utilities row says a pipeline is on top of the centroid: " + _gas[:70])
+_hos = _slines.LINES["services"]({"parcel.hospital": "St David's", "parcel.hospital_m": 50.0})
+check("50 m" in _hos and not _re2.search(r"(?<![\d.,])0 mi\b", _hos),
+      "and the services row puts a hospital across the road in metres: " + _hos[:60])
+
 print("\nacreage at the precision the roll recorded")
 # Found by running the readiness engine over 1,800 real parcels: "%,.0f acres"
 # reads fine for a ranch and lies about everything smaller. A parcel the roll
@@ -6385,7 +6413,6 @@ print("\nacreage at the precision the roll recorded")
 # something the roll does not say — and every value from 0.5 to 1.49 rendered
 # "1 acres", wrong number and wrong plural at once. 292 of 506 misstated lines
 # in a three-county sample were sub-acre parcels reading as zero.
-import re as _re2                                                # noqa: E402
 import readiness as _rdy                                         # noqa: E402
 check(_rdy._acres(0.014) == "0.01 acres" and _rdy._acres(0.255) == "0.26 acres",
       "a sub-acre tract keeps two decimals instead of rounding out of existence")

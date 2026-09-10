@@ -56,7 +56,7 @@ def utilities_line(r: dict) -> str | None:
     if gas is not None:
         what = r.get("parcel.gas_pipeline_commodity") or "gas"
         bits.append(f"{str(what).lower()} pipeline {gas / 1000:,.1f} km" if gas >= 1000
-                    else f"{str(what).lower()} pipeline {gas:,.0f} m")
+                    else f"{str(what).lower()} pipeline {_m(gas)}")
     elif checked is not None:
         bits.append(f"no gas pipeline within {checked / 1000:,.0f} km")
     tail = " — a CCN is an obligation to serve, not a main at the fence"
@@ -65,8 +65,32 @@ def utilities_line(r: dict) -> str | None:
     return " · ".join(bits) + tail
 
 
+def _m(v: float) -> str:
+    """Metres, where rounding to a whole number would round the fact away.
+
+    A gas pipeline 0.2 m from the centroid printed "0 m", which reads as
+    missing data rather than as a pipeline crossing the tract — and it is the
+    closest thing on the row, so it is the one that most needed saying. Under a
+    metre the distance is not the point; being on top of it is.
+    """
+    return "under a metre" if v < 1 else f"{v:,.0f} m"
+
+
+def _miles(m: float) -> str:
+    """Miles, dropping to metres where a whole mile would round to zero.
+
+    "hospital Saint David's Medical Center 0 mi, 1 min by road" — the hospital
+    is 50 m away and the row said zero. Whole miles are right for anything a
+    drive away and wrong for anything across the road.
+    """
+    if m < 160.0:                       # under a tenth of a mile; metres read truer
+        return _m(m)
+    v = m / MI
+    return f"{v:,.1f} mi" if v < 1 else f"{v:,.0f} mi"
+
+
 def _dist(m: float) -> str:
-    return f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+    return _m(m) if m < 1000 else f"{m / MI:,.1f} mi"
 
 
 def streams_line(r: dict) -> str | None:
@@ -113,14 +137,14 @@ def services_line(r: dict) -> str | None:
     if hm is None and fm is None and sm is None:
         return None
     bits = []
-    bits.append(f"hospital {r.get('parcel.hospital') or 'unnamed'} {hm / MI:,.0f} mi" + drive_clause(r, "parcel.drive_hospital_min") if hm is not None
+    bits.append(f"hospital {r.get('parcel.hospital') or 'unnamed'} {_miles(hm)}" + drive_clause(r, "parcel.drive_hospital_min") if hm is not None
                 else "no hospital within 100 mi")
     bits.append(f"fire/EMS station {fm / MI:,.1f} mi" if fm is not None else "no fire station within 50 mi")
     bits.append(f"school {r.get('parcel.school') or 'unnamed'} {sm / MI:,.1f} mi" if sm is not None
                 else "no school within 50 mi")
     cm = _num(r.get("parcel.cemetery_m"))
     if cm is not None:
-        bits.append(f"{r.get('parcel.cemetery') or 'a cemetery'} {cm:,.0f} m — the public has a right of "
+        bits.append(f"{r.get('parcel.cemetery') or 'a cemetery'} {_m(cm)} — the public has a right of "
                     "access to a cemetery across private land (Health & Safety Code 711.041)")
     dm = _num(r.get("parcel.dam_m"))
     if dm is not None:
@@ -216,7 +240,7 @@ def structures_line(r: dict) -> str | None:
     if not n:
         head = f"no mapped building footprint within {chk:,.0f} m of the centroid"
         if near is not None:
-            head += f" · nearest mapped building {near:,.0f} m"
+            head += f" · nearest mapped building {_m(near)}"
         return head + tail
     fp, big = _num(r.get("parcel.bldg_footprint_m2")) or 0.0, _num(r.get("parcel.bldg_largest_m2")) or 0.0
     src = r.get("parcel.bldg_source")
@@ -260,7 +284,7 @@ def road_line(r: dict) -> str | None:
     cls = ROAD_SYS.get(r.get("parcel.nearest_road_sys") or "")
     what = (f"{name} ({cls})" if name and cls and cls.lower() not in name.lower()
             else name or cls or "mapped road")
-    dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+    dist = _dist(m)
     return f"{what} {dist} — centroid to centreline, not frontage; legal access unverified"
 
 
@@ -271,7 +295,7 @@ def highway_line(r: dict) -> str | None:
     bits = []
     if hwy is not None:
         name = r.get("parcel.highway_name") or r.get("parcel.highway_class") or "state highway"
-        bits.append(f"{name} {hwy / MI:,.1f} mi" if hwy >= 400 else f"{name} {hwy:,.0f} m")
+        bits.append(f"{name} {hwy / MI:,.1f} mi" if hwy >= 400 else f"{name} {_m(hwy)}")
     else:
         bits.append("no state highway within 25 mi")
     if ih is not None:
@@ -306,7 +330,7 @@ def traffic_line(r: dict) -> str | None:
             + (f" ({year:.0f})" if year else "")]
     d = _num(r.get("parcel.aadt_m"))
     if d is not None:
-        bits.append(f"station {d:,.0f} m away")
+        bits.append(f"station {_m(d)} away")
     # Longest span first: a decade of counts says more than five years, and
     # five says more than nothing. Each is a MEASURED change between two of
     # TxDOT's own counts, never a fitted rate.
@@ -409,11 +433,11 @@ def market_clause(r: dict) -> str:
     bm, tm = _num(r.get("parcel.city_50k_m")), _num(r.get("parcel.town_5k_m"))
     bits = []
     if _named(big) and bm is not None:
-        bits.append(f"nearest 50,000+ city {big} {bm / MI:,.0f} mi")
+        bits.append(f"nearest 50,000+ city {big} {_miles(bm)}")
     elif big is not None:
         bits.append("no city of 50,000 within 100 mi")
     if _named(town) and tm is not None:
-        bits.append(f"nearest 5,000+ town {town} {tm / MI:,.0f} mi" + drive_clause(r, "parcel.drive_town_min"))
+        bits.append(f"nearest 5,000+ town {town} {_miles(tm)}" + drive_clause(r, "parcel.drive_town_min"))
     elif town is not None:
         bits.append("no town of 5,000 within 50 mi")
     return (" · " + " · ".join(bits)) if bits else ""
@@ -468,7 +492,7 @@ def geology_line(r: dict) -> str | None:
     if lith:
         bits.append(str(lith))
     if fault is not None:
-        bits.append(f"mapped fault {fault:,.0f} m — aseismic; a grading and groundwater fact")
+        bits.append(f"mapped fault {_m(fault)} — aseismic; a grading and groundwater fact")
     if coll:
         bits.append(f"mapped {str(coll).lower()} — geotechnical before a pad")
     # Induced seismicity (services_bulk, USGS catalog): a count within 25 km
@@ -704,7 +728,7 @@ def protected_line(r: dict) -> str | None:
     if kind:
         return f"inside {what} — PAD-US"
     if dist is not None:
-        return f"{what} {dist:,.0f} m away — public land next door — PAD-US"
+        return f"{what} {_m(dist)} away — public land next door — PAD-US"
     return None
 
 
@@ -745,8 +769,8 @@ def power_line(r: dict) -> str | None:
         if hv_m is not None and (hv_kv or 0) >= 100:
             s = f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi"
         elif any_m is not None:
-            s = (f"distribution only — {any_kv:,.0f} kV {any_m:,.0f} m" if any_kv
-                 else f"line {any_m:,.0f} m, voltage unknown")
+            s = (f"distribution only — {any_kv:,.0f} kV {_m(any_m)}" if any_kv
+                 else f"line {_m(any_m)}, voltage unknown")
         else:
             s = "no line within reach"
         if sub is not None:
@@ -840,9 +864,9 @@ def freight_clause(r: dict) -> str:
     bits = []
     im, pm = _num(r.get("parcel.intermodal_m")), _num(r.get("parcel.port_m"))
     if im is not None:
-        bits.append(f"intermodal terminal {r.get('parcel.intermodal') or 'unnamed'} {im / MI:,.0f} mi")
+        bits.append(f"intermodal terminal {r.get('parcel.intermodal') or 'unnamed'} {_miles(im)}")
     if pm is not None:
-        bits.append(f"port terminal {r.get('parcel.port') or 'unnamed'} {pm / MI:,.0f} mi")
+        bits.append(f"port terminal {r.get('parcel.port') or 'unnamed'} {_miles(pm)}")
     return (" · " + " · ".join(bits) + " — NHS intermodal connectors, straight-line") if bits else ""
 
 
@@ -872,7 +896,7 @@ def bridges_line(r: dict) -> str | None:
         status = (r.get("parcel.bridge_posted_status") or "posted").upper()
         tons = _num(r.get("parcel.bridge_posted_tons_us"))
         limit = f", rated {tons:,.0f} US tons" if tons else ""
-        dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+        dist = _dist(m)
         bits.append(f"{name} {dist} — {status}{limit}")
         n = _num(r.get("parcel.bridges_posted_5mi"))
         if n and n > 1:
@@ -910,7 +934,7 @@ def crossings_line(r: dict) -> str | None:
         return ("no open at-grade rail crossing within 3 mi — FRA Crossing Inventory"
                 if r.get("parcel.hospital_m") is not None else None)
     name = r.get("parcel.rail_xing") or "unnamed crossing"
-    dist = f"{m:,.0f} m" if m < 1000 else f"{m / MI:,.1f} mi"
+    dist = _dist(m)
     bits = [f"{name} {dist}"]
     access = r.get("parcel.rail_xing_access")
     if access == "Private":
@@ -957,7 +981,7 @@ def enforcement_line(r: dict) -> str | None:
                 "compliance within 5 km — EPA ECHO"
                 if r.get("parcel.enforce_checked_m") is not None else None)
     who = r.get("parcel.enforce_name") or "a facility"
-    dist = f"{m:,.0f} m" if m < 1000 else f"{m / 1000:,.1f} km"
+    dist = _m(m) if m < 1000 else f"{m / 1000:,.1f} km"
     bits = [f"{who} {dist}"]
     acts, pens = _num(r.get("parcel.enforce_actions")), _num(r.get("parcel.enforce_penalties"))
     usd, qtrs = _num(r.get("parcel.enforce_penalty_usd")), _num(r.get("parcel.enforce_qtrs_nc"))
@@ -1030,7 +1054,7 @@ def aviation_line(r: dict) -> str | None:
         # nearest-neighbour tree, and calling it the tallest would be a claim
         # about the other structures in range that nothing here checked.
         lit = r.get("parcel.obstacle_lit")
-        dist = f"{om:,.0f} m" if om < 1000 else f"{om / MI:,.1f} mi"
+        dist = _dist(om)
         bits.append(f"nearest structure of that height {r.get('parcel.obstacle') or 'unnamed'} at {dist}"
                     + (f", {lit}" if lit and lit != "unknown" else ""))
         n = _num(r.get("parcel.obstacles_5mi"))
@@ -1055,7 +1079,7 @@ def rail_line(r: dict) -> str | None:
     who = r.get("parcel.rail_owner") or "railroad"
     cls = r.get("parcel.rail_class") or "rail"
     line = f" ({r['parcel.rail_line']})" if r.get("parcel.rail_line") else ""
-    dist = f"{m:,.0f} m" if m < 400 else f"{m / MI:,.1f} mi"
+    dist = _m(m) if m < 400 else f"{m / MI:,.1f} mi"
     return f"{who} {cls}{line} {dist} — a spur is a switch agreement, not a distance" + freight_clause(r)
 
 
@@ -1088,7 +1112,7 @@ def environment_line(r: dict) -> str | None:
     if m is not None:
         kind = KIND_LABEL.get(r.get("parcel.env_site_kind") or "", "listed site")
         name = f" ({r['parcel.env_site_name']})" if r.get("parcel.env_site_name") else ""
-        dist = f"{m:,.0f} m" if m < 1600 else f"{m / MI:,.1f} mi"
+        dist = _m(m) if m < 1600 else f"{m / MI:,.1f} mi"
         bits.append(f"{kind}{name} {dist}")
     elif checked is not None:
         bits.append(f"no listed remediation, waste or contamination site within {checked / 1000:g} km")

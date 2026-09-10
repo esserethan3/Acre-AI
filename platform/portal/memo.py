@@ -876,6 +876,15 @@ def _county_lines(c: dict, ask: dict | None) -> list[str]:
     L.append(f"On the roll, {_pctf(f['special_appraisal_share'])} of parcels carry an open-space or other special appraisal, "
              f"{_pctf(f['homestead_share'])} a homestead, and {_pctf(f['held_7yr_share'])} have been held seven years or more by the same owner on every roll the county has."
              + (f" Population grew {_num(f['growth_5yr_pct'], 1)}% over five years." if f.get("growth_5yr_pct") is not None else ""))
+    sp = c.get("spills")
+    if sp and sp.get("incidents"):
+        media = sp.get("media") or {}
+        L += [f"- TCEQ emergency response call-outs: **{sp['incidents_since_2015']:,} since 2015** "
+              f"({sp['incidents']:,} on the record) — "
+              + (", ".join(f"{v:,} into the {k}" for k, v in media.items()) or "no medium recorded"),
+              "- _a COUNTY rate, not a distance: TCEQ publishes no coordinate for these, so nothing "
+              "here places a release near a tract. An incident is a report logged, not a finding of "
+              "contamination._"]
     w = c.get("water")
     if w and w.get("systems"):
         L.append(f"{w['systems']:,} active public water systems serve some part of this county, "
@@ -948,6 +957,26 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
                        "COUNTY's debt alone — school district debt is normally the largest single "
                        "part of a rural tax bill and a MUD's bonds can dwarf both, and neither is "
                        "counted here.</p>")
+    sp = c.get("spills")
+    if sp and sp.get("incidents"):
+        media = sp.get("media") or {}
+        bits = ", ".join(f"{v:,} into the {k}" for k, v in media.items()) or "no medium recorded"
+        nat = list((sp.get("top_natures") or {}).items())[:3]
+        parts.append(f"<p>TCEQ's emergency responders were called out in this county "
+                     f"<b>{sp['incidents_since_2015']:,} times since 2015</b> "
+                     f"({sp['incidents']:,} on the whole record, "
+                     f"{_esc(str(sp.get('first_incident') or '')[:4])}–"
+                     f"{_esc(str(sp.get('last_incident') or '')[:4])}) — {_esc(bits)}."
+                     + (f" Most often reported as: {_esc(', '.join(f'{k} ({v:,})' for k, v in nat))}."
+                        if nat else "")
+                     + "</p><p class=mute>This is a COUNTY RATE and cannot be a distance: TCEQ "
+                       "publishes these incidents with a county and a ZIP and no coordinate, so "
+                       "nothing here says a release happened near any particular tract, and a ZIP "
+                       "centroid would invent a location none of them had. An incident is also a "
+                       "REPORT the agency logged, not a finding of contamination — many are "
+                       "resolved as nothing or referred to another agency. The parcel-level "
+                       "environmental facts are the registry distances and the facility compliance "
+                       "histories on the site page.</p>")
     if water and water.get("systems"):
         cats = water.get("categories") or []
         paper = sum(x["violations"] for x in cats if x["code"] in ("MR", "MON", "RPT"))

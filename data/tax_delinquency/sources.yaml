@@ -5897,7 +5897,7 @@ counties:
   Gaines:
     county_name: Gaines
     county_fips: '48165'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -5907,32 +5907,64 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
+      source_type: appraisal_roll_only
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://gainescad.org/data-downloads/
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: true
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: the district publishes certified appraisal rolls and a PDF run of mineral tax statements;
+      neither is a delinquency source
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    automation_notes: PIA request to the Gaines County tax assessor-collector for the existing electronic
+      delinquent tax roll. The appraisal district's data-downloads page is well organised and machine-readable,
+      which makes the absence of any delinquency product there a real answer rather than an unreachable
+      page.
+    records_request_required: true
+    evidence:
+    - url: https://gainescad.org/data-downloads/
+      checked: '2026-09-11'
+      saw: downloads page listing certified appraisal rolls for 2025 and 2026 split into Real, Personal
+        and Mineral property data export files, each named in full by the district. No delinquent roll,
+        unpaid-account file, struck-off list or collection export is offered anywhere on it.
+    - url: https://gainescad.org/wp-content/uploads/2024/11/2024-MINERAL-TS-3.zip
+      checked: '2026-09-11'
+      saw: '159,150,893 bytes, downloaded and opened. Three members, all PDF: ''2024 MINERAL TS 1.pdf''
+        69,323,244 bytes, ''2024 MINERAL TS 2.pdf'' 70,553,030 bytes, ''2024 MINERAL TS 3.pdf'' 40,766,411
+        bytes. No data file, no layout. The district labels it ''2024 Mineral Tax Statements'' — the printed
+        bill run, not a delinquency roll.'
+    last_verified: '2026-09-11'
+    notes: 'Thirteen pages read, twelve of them about property tax. The district''s data-downloads page
+      names every file in full — ''2026 Certified Appraisal Roll – Real Property Data Export Files'',
+      the same for Personal and Mineral, and the 2025 set — which is how those fifteen files were placed
+      as value rolls rather than left unread.
+
+      One file was not an appraisal roll: ''2024 Mineral Tax Statements''. Downloaded and opened — 159,150,893
+      bytes containing three PDFs, ''2024 MINERAL TS 1.pdf'' (69.3 MB), ''TS 2.pdf'' (70.6 MB) and ''TS
+      3.pdf'' (40.8 MB), and nothing else. That is the printed statement run the district mails to mineral
+      owners: the bill, at billing time, as paper. It is not machine-readable and a statement is not a
+      delinquency record — it says what was charged, not what went unpaid.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: DOWNLOAD
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Galveston:
     county_name: Galveston
     county_fips: '48167'

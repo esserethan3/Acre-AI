@@ -1,7 +1,7 @@
 #!/bin/sh
 # checks.sh — every suite CI runs, in CI's order, from the repo root:
 #
-#     sh platform/checks.sh            # the seven that need no extra install
+#     sh platform/checks.sh            # the eight that need no extra install
 #     sh platform/checks.sh --pyright  # ...and the type check, which installs pyright
 #
 # WHY THIS EXISTS. On 2026-09-10 three commits went in green on the ETL, portal
@@ -33,6 +33,7 @@ run "ETL transform suite"     python3 platform/etl/test_etl.py
 run "map build suite"         python3 platform/bulk/test_tx_map.py
 run "app smoke"               python3 platform/bulk/smoke_app.py
 run "engine regression suite" python3 landbacktest.py
+run "tax-delinquency suite"   python3 platform/delinquency/test_delinquency.py
 run "portal suite"            python3 platform/portal/test_portal.py
 run "portal browser smoke"    python3 platform/portal/smoke_portal.py
 

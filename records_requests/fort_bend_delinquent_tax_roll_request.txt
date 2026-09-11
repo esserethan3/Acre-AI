@@ -24,6 +24,14 @@ I am requesting EXISTING RECORDS. I am not asking your office to create a new
 report, perform custom analysis, or answer questions about the data. If the
 information exists in more than one file, a copy of each is sufficient.
 
+Section 33.03 of the Tax Code provides that "[e]ach year the collector for
+each taxing unit shall prepare a current and a cumulative delinquent tax roll
+for the taxing unit", and, for tax years from 2024 onward, that the collector
+"shall indicate on each delinquent tax roll for the taxing unit that a
+delinquent tax included on the roll is deferred or abated under Section 33.06
+or 33.065, if applicable." I am asking for that roll, in the form your office
+already keeps it.
+
 Where your system maintains them, please include the fields associated with
 each delinquent account:
 

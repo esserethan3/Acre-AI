@@ -805,5 +805,65 @@ check(FK.verdict([{"url": "https://x.org/Data.zip", "text": ""}])[0] == "review"
       "and one publishing a file called Data.zip has not")
 
 
+section("the county's own words are recovered, never invented")
+# The sweep scraped most hrefs out of page source and recorded them with a
+# placeholder instead of a label, so "2025-Gaines-Real-Certified.zip" arrived
+# with nothing to read. The county's page says "2025 Certified Appraisal Roll
+# - Real Property Data Export Files" right next to it.
+import relabel as RL                # noqa: E402
+_page = ('<div><a href="/f/2025-Gaines-Real-Certified.zip">2025 Certified Appraisal Roll '
+         '- Real Property Data Export Files</a>'
+         '<a href="/f/icon.zip"><img src="i.png"></a>'
+         '<a href="/f/late.zip">2024 DELINQUENT TAX ROLL</a></div>')
+_got = RL.labels("https://gainescad.org/data-downloads/", _page)
+check(_got.get("https://gainescad.org/f/2025-Gaines-Real-Certified.zip", "").startswith(
+      "2025 Certified Appraisal Roll"), "an anchor's text is read off the page")
+check("https://gainescad.org/f/icon.zip" not in _got,
+      "an anchor holding only an image yields no label, and stays unplaceable")
+
+_lead = {"fetched": ["https://gainescad.org/data-downloads/"],
+         "files": [{"url": "https://gainescad.org/f/2025-Gaines-Real-Certified.zip",
+                    "text": RL.PLACEHOLDER},
+                   {"url": "https://gainescad.org/f/icon.zip", "text": RL.PLACEHOLDER},
+                   {"url": "https://gainescad.org/f/never-on-any-page.zip", "text": ""}]}
+check(RL.county(_lead, get=lambda u: (200, _page, u)) == 1,
+      "only the file the page actually names gains words")
+check(_lead["files"][1]["text"] == RL.PLACEHOLDER and _lead["files"][2]["text"] == "",
+      "the other two keep what they had — a label is never invented")
+check(FK.kind(_lead["files"][0]["url"], _lead["files"][0]["text"]) == "APPRAISAL",
+      "and the recovered words are what place the file")
+
+
+section("a bulk file is looked for where no page links it")
+# Dallas, Angelina and Ector publish the same ACT product from three unrelated
+# directories under three unrelated names. Eighteen of the twenty-four ACT
+# counties came back "nothing published" from a link crawl, which is not the
+# same finding.
+import acthunt as AH                # noqa: E402
+_index = ('<html><title>Index of /trw</title><a href="trwfile.752039.zip">trwfile</a>'
+          '<a href="readme.pdf">readme</a></html>')
+_r = AH.hunt({"site": "https://x.org/", "fetched": []},
+             get=lambda u: (200, _index, u),
+             head=lambda u: {"status": 200, "bytes": 91_000_000, "type": "application/zip"})
+check(any(f["url"].endswith("trwfile.752039.zip") for f in _r["files"]),
+      "a directory listing nobody links still names its files")
+check(all(not f["url"].endswith("readme.pdf") for f in _r["files"]),
+      "and the file that is not the product is not reported as one")
+check(len(_r["tried"]) == len(AH.PAGES) + len(AH.DIRS),
+      "every path asked for is logged, because the value of a miss is showing what was asked")
+_miss = AH.hunt({"site": "https://x.org/", "fetched": []},
+                get=lambda u: (404, "", u), head=lambda u: {"status": 404})
+check(not _miss["files"] and all(t["status"] == 404 for t in _miss["tried"]),
+      "a clean miss is a recorded result, not an absence of one")
+_shut = AH.hunt({"site": "https://x.org/", "fetched": []},
+                get=lambda u: (403, "", u), head=lambda u: {"status": 403})
+check(not _shut["files"], "a host that refuses us is left alone, not worked around")
+try:
+    AH.hunt({"county": "Nowhere"}, get=lambda u: (200, "", u))
+    check(False, "a county with no host to ask refuses instead of reporting nothing found")
+except AH.NoHosts:
+    check(True, "a county with no host to ask refuses instead of reporting nothing found")
+
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

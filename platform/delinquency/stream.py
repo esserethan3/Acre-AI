@@ -49,17 +49,26 @@ def _largest_member(z: zipfile.ZipFile) -> str:
     return max(z.infolist(), key=lambda i: i.file_size).filename
 
 
-def _rows(lines, cfg: dict):
-    """Fixed-width rows as dicts, one at a time."""
-    spec = cfg.get("columns") or {}
+def _rows(lines, cfg: dict, counters: dict):
+    """Fixed-width rows as dicts, one at a time.
+
+    ONE LINE MAY YIELD SEVERAL ROWS where the county packs repeating
+    taxing-unit blocks into a single account record (see
+    `adapters.fixed_width_dicts`), so lines and rows are counted HERE and
+    separately. Letting the caller count what it consumes made Cameron report
+    2,048,869 "source records" for a file of 336,882 lines — a QA figure meant
+    to say how big the county's file is, quietly restating how many records we
+    made out of it.
+    """
     width = cfg.get("record_length")
-    for line in lines:
+    for n, line in enumerate(lines):
         if not line.strip():
             continue
+        counters["lines"] += 1
         if width and len(line) != int(width):
-            yield None                                  # a wrong-length line is a reject, counted upstream
+            counters["bad_length"] += 1                  # a wrong-length line is a reject, reported as one
             continue
-        yield {k: line[v[0]:v[0] + v[1]].strip() for k, v in spec.items()}
+        yield from A.fixed_width_dicts(line, cfg, n)
 
 
 class Accumulator:
@@ -192,17 +201,15 @@ def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
                 "years": {}, "sum_base": Decimal(0), "sum_total": Decimal(0),
                 "delinquent": 0, "deferred": 0, "unknown": 0}
     chunk = []
-    for row in _rows(iter_lines(path, member=member, encoding=cfg.get("encoding", "latin-1")), cfg):
-        counters["lines"] += 1
-        if row is None:
-            counters["bad_length"] += 1
-            continue
+    seen = 0
+    for row in _rows(iter_lines(path, member=member, encoding=cfg.get("encoding", "latin-1")), cfg, counters):
         chunk.append(row)
+        seen += 1
         if len(chunk) >= CHUNK:
             _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report, counters, records_out)
             chunk = []
             if progress:
-                progress(counters["lines"])
+                progress(seen)
     if chunk:
         _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report, counters, records_out)
     report["match_rate"] = round(report["attached"] / report["records"], 4) if report["records"] else 0.0

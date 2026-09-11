@@ -244,6 +244,16 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
         f.append({"severity": "FAIL", "message": "zero records parsed"})
     if total and qa["invalid_record_count"] / total > V.MAX_REJECT_RATE:
         f.append({"severity": "FAIL", "message": f"{qa['invalid_record_count'] / total:.0%} of rows rejected — the parser is reading the wrong file"})
+    # A `prior_year_with_balance` county draws the delinquent/current line at a
+    # year declared in its config. When the county's roll advances past that
+    # year the declaration goes stale IN THE DIRECTION OF SILENCE: the newly
+    # prior year stops qualifying and a whole year of debt disappears without
+    # anything failing. So the file having moved on is a hard stop.
+    if ing.get("delinquent_rule") == "prior_year_with_balance" and qa["max_tax_year"] is not None \
+            and qa["max_tax_year"] > int(ing.get("current_tax_year", 0)):
+        f.append({"severity": "FAIL", "message":
+                  f"the file now carries tax year {qa['max_tax_year']} but `current_tax_year` is "
+                  f"{ing.get('current_tax_year')} — bump it, or a year of delinquency goes silently missing"})
     if counters["unknown"] and counters["delinquent"] == 0:
         f.append({"severity": "FAIL", "message": "no record could be established as delinquent — publishing would infer debt from an unpaid balance"})
     if prev and (prev.get("parsed_record_count") or 0) and qa["parsed_record_count"] < prev["parsed_record_count"] * V.COLLAPSE_RATIO:

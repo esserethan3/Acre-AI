@@ -26,6 +26,7 @@ request, or an honest BLOCKED.
 from __future__ import annotations
 import csv, io, json, os, re
 from datetime import date
+from decimal import Decimal
 
 import normalize as N
 import schema as S
@@ -47,6 +48,7 @@ ALIASES = {
     "tax_year": ("taxyear", "year", "levyyear", "ty"),
     "taxing_unit": ("taxingunit", "jurisdiction", "entity", "entityname", "taxunit", "unit", "jurisdictionname"),
     "base_tax": ("basetax", "basetaxdue", "taxdue", "basedue", "levy", "taxamount", "originaltax"),
+    "base_tax_paid": ("basetaxpaid", "taxpaid", "basepaid", "amountpaid", "paid"),
     "penalty": ("penalty", "penaltydue", "pen"),
     "interest": ("interest", "interestdue", "int"),
     "penalty_interest": ("penaltyinterest", "pandi", "pi", "penaltyandinterest", "penint"),
@@ -86,8 +88,23 @@ _TRUEISH = {"y", "yes", "t", "true", "1", "d", "delinquent", "del", "x"}
 #                              assertion — distinct from an unpaid balance,
 #                              which the same file reports separately as
 #                              "Current Year Total".
+#   prior_year_with_balance    the file is a combined roll whose CURRENT-YEAR
+#                              section the county does not call delinquent and
+#                              whose PRIOR-YEAR section it does. Cameron
+#                              publishes exactly this and titles it "Tax
+#                              Current Year and Prior Year Delinquent": every
+#                              pre-current year in its file carries a balance
+#                              on 100% of rows, while the current year is the
+#                              whole roll, 91% of it paid. So a row is
+#                              delinquent only when its tax year is strictly
+#                              older than the config's declared
+#                              `current_tax_year` AND something is still owed.
+#                              A current-year row stays UNKNOWN even when it
+#                              owes money, because the county has not called
+#                              that year delinquent and this layer does not
+#                              call it for them.
 DELINQUENT_RULES = ("rows_are_delinquent", "flag_column", "past_due_date_with_balance",
-                    "positive_delinquent_total")
+                    "positive_delinquent_total", "prior_year_with_balance")
 
 
 # A sentinel date meaning "none". Collin's layout states it outright: "NOTE:
@@ -110,6 +127,61 @@ def _ymd(value, fmt: str = "YYYYMMDD"):
         return None
     iso = f"{y}-{m}-{d}"
     return None if iso in _NULL_DATES else iso
+
+
+def fixed_width_dicts(line: str, cfg: dict, lineno) -> list:
+    """One fixed-width LINE as one or more row dicts.
+
+    A flat line is one row. A line carrying a REPEATING BLOCK becomes ONE ROW
+    PER POPULATED BLOCK.
+
+    Cameron's file (the "EZ-TAX 3.6" vendor layout, shared with other Texas
+    collectors) writes one 3,082-byte record per ACCOUNT AND TAX YEAR, and
+    inside it twenty fixed 118-byte taxing-unit blocks starting at offset 722
+    — entity code, base tax due, base tax paid, penalty/interest balance,
+    attorney-fee balance and five additional-amount balances. Six blocks is
+    the commonest row; eleven is the most seen.
+
+    Expanding those into separate records rather than summing them into one
+    is what the brief means by preserving taxing-unit detail: a parcel owing
+    the school district and the drainage district separately keeps both, and
+    `DelinquentRecord.dedupe_key` — which already includes the taxing unit —
+    can tell them apart. It is also what prevents double counting, because
+    this file publishes NO account-level total to add on top of the blocks;
+    the account's balance simply IS the sum of its unit rows, computed once
+    by the parcel fold.
+
+    The row's traceability stays exact: `__line__` carries "<line>.<block>",
+    so a disputed figure resolves to one byte range and not merely to a line.
+    """
+    spec = cfg.get("columns") or {}
+    base = {k: line[v[0]:v[0] + v[1]].strip() for k, v in spec.items()}
+    rb = cfg.get("repeat_block")
+    if not rb:
+        base["__line__"] = str(lineno)
+        return [base]
+    start, stride = int(rb["start"]), int(rb["stride"])
+    count, bspec = int(rb["count"]), dict(rb["fields"])
+    # The block is present only if its ANCHOR field is non-blank. Declared per
+    # county (`anchor`, defaulting to the first field) because "all-blank
+    # means absent" is not safe on a block whose amounts are zero-filled.
+    anchor = rb.get("anchor") or next(iter(bspec))
+    out = []
+    for b in range(count):
+        o = start + b * stride
+        cells = {k: line[o + v[0]:o + v[0] + v[1]].strip() for k, v in bspec.items()}
+        if not cells.get(anchor):
+            continue
+        row = dict(base, **cells)
+        row["__line__"] = f"{lineno}.{b + 1}"
+        out.append(row)
+    if not out:
+        # An account/year record with no populated unit block still has to be
+        # SEEN — counted, and rejected or left UNKNOWN by the ordinary rules —
+        # rather than vanishing between the line count and the record count.
+        base["__line__"] = str(lineno)
+        out.append(base)
+    return out
 
 
 def _key(h: str) -> str:
@@ -208,31 +280,48 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
     # P and M match zero ACRE parcels, which is the point — a business's
     # personal-property debt must never attach to a land parcel.
     prefixes = tuple(cfg.get("account_prefix_filter") or ())
+    # The same exclusion where the county codes property class in its OWN
+    # column instead of in the account number. Cameron's PROPERTY TYPE is R
+    # real, P business personal, MH mobile home, M mineral and SPE special
+    # inventory; only R may reach a land parcel. A mobile home is excluded
+    # with the rest: it is taxed as personalty and its debt belongs to the
+    # home, not to the tract it stands on.
+    ptypes = {str(v).strip().upper() for v in (cfg.get("property_type_filter") or ())}
     parser = source.get("parser") or parser_name(cfg.get("adapter", "csv"), county)
     records, rejects, excluded = [], [], []
 
     for i, row in enumerate(rows):
         if not fmap:
             fmap = guess_map(list(row.keys()))
+        # Where a line expanded into several rows (a repeating taxing-unit
+        # block), the record's id is "<line>.<block>" and not the position in
+        # this chunk — the point of the reference is that it resolves to a
+        # byte range in the delivered file.
+        rid = str(row.get("__line__", i))
         def g(f):
             col = fmap.get(f)
             return row.get(col) if col else None
 
         acct_raw = g("account")
         if acct_raw is None or not str(acct_raw).strip():
-            rejects.append({"line": i, "reason": "no account number in the mapped column"})
+            rejects.append({"line": rid, "reason": "no account number in the mapped column"})
             continue
         if prefixes and not str(acct_raw).strip().upper().startswith(prefixes):
             # EXCLUDED BY DESIGN, NOT REJECTED. Collin's delinquent roll is 70%
             # personal-property and mineral accounts, and dropping them is the
             # point of the filter. Counting them as parse failures made the
             # reject rate 70% and failed the county's QA on a working parser.
-            excluded.append({"line": i, "reason": f"account prefix not in {list(prefixes)} — not real property"})
+            excluded.append({"line": rid, "reason": f"account prefix not in {list(prefixes)} — not real property"})
             continue
+        if ptypes:
+            pt = str(g("property_type") or "").strip().upper()
+            if pt not in ptypes:
+                excluded.append({"line": rid, "reason": f"property type {pt or '(blank)'!r} not in {sorted(ptypes)} — not real property"})
+                continue
         if N.looks_scientific(acct_raw):
             # Unrecoverable: the low-order digits are gone. The file has to be
             # re-read with the account column forced to text.
-            rejects.append({"line": i, "reason": f"account arrived as scientific notation ({acct_raw!r}) — re-read the file as text"})
+            rejects.append({"line": rid, "reason": f"account arrived as scientific notation ({acct_raw!r}) — re-read the file as text"})
             continue
         places = cfg.get("implied_decimals")
         money = (lambda v, field: N.parse_implied_decimal(v, places, field=field)) if places else N.parse_money
@@ -244,22 +333,40 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             atty = money(g("attorney_fee"), field="attorney_fee")
             other = money(g("other_fee"), field="other_fee")
             total = money(g("total_due"), field="total_due")
+            paid = money(g("base_tax_paid"), field="base_tax_paid")
         except N.MoneyParseError as e:
-            rejects.append({"line": i, "reason": str(e)})
+            rejects.append({"line": rid, "reason": str(e)})
             continue
         # A combined penalty-and-interest column stays in penalty_due with
         # interest left None rather than being split by a guess: the county
         # does not publish the split, so neither do we.
         if pi is not None and pen is None and inter is None:
             pen = pi
+        # A source that publishes LEVY and PAID instead of a base BALANCE.
+        # Cameron's layout names its per-entity columns "BASETAX DUE" and
+        # "BASETAX PAID" while every other money column in the same block is
+        # already headed BALANCE, so the base still owed is the subtraction
+        # the layout itself sets up — arithmetic the county defines, not an
+        # inference about anyone's standing. An overpayment stays negative
+        # rather than being clamped to zero: a credit is a real fact about an
+        # account and `parse_money` deliberately preserves it.
+        if paid is not None:
+            base = (base if base is not None else Decimal(0)) - paid
+        # Some counties publish the parts and no total. Summing them is only
+        # ever done when the config SAYS the file has no total column, because
+        # adding a published total to the parts that make it up is exactly the
+        # double count this layer exists to avoid.
+        if total is None and cfg.get("total_from_parts"):
+            parts = [v for v in (base, pen, inter, atty, other) if v is not None]
+            total = sum(parts, Decimal(0)) if parts else None
 
         # A row carrying an account and NOTHING ELSE is a blank or trailer
         # line, not a debt. Without this a file's footer row becomes a parcel
         # marked DELINQUENT with no year and no amount — a claim that someone
         # owes taxes, made out of an empty line.
-        if all(v is None for v in (base, pen, inter, pi, atty, other, total)) and not any(
+        if all(v is None for v in (base, pen, inter, pi, atty, other, total, paid)) and not any(
                 str(g(f) or "").strip() for f in ("tax_year", "taxing_unit", "delinquent_flag", "deferred_flag", "suit_flag")):
-            rejects.append({"line": i, "reason": "account present but every data column empty — a blank or trailer row"})
+            rejects.append({"line": rid, "reason": "account present but every data column empty — a blank or trailer row"})
             continue
 
         year = N.parse_tax_year(g("tax_year"), this_year=this_year)
@@ -282,6 +389,15 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             established = True
         elif cfg.get("delinquent_rule") == "positive_delinquent_total":
             established = total is not None and total > 0
+        elif cfg.get("delinquent_rule") == "prior_year_with_balance":
+            # Only the county's PRIOR-YEAR section is the county calling a
+            # debt delinquent; its current-year section is the whole roll.
+            cy = cfg.get("current_tax_year")
+            if cy is None:
+                raise ValueError("prior_year_with_balance needs `current_tax_year` — "
+                                 "the boundary is the county's, not this parser's")
+            owed = total if total is not None else base
+            established = bool(year is not None and year < int(cy) and owed is not None and owed > 0)
         elif cfg.get("delinquent_rule") == "past_due_date_with_balance":
             # Only where the COUNTY documents this reading of its own file.
             due = _ymd(g("due_date"), dfmt)
@@ -320,7 +436,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             source_date=source.get("source_date"), retrieved_at=source.get("retrieved_at"),
             parser=parser,
             source_confidence=source.get("source_confidence", S.CONF_UNKNOWN),
-            raw_record_reference=f"{source.get('path')}#{i}" if source.get("path") else None,
+            raw_record_reference=f"{source.get('path')}#{rid}" if source.get("path") else None,
         ))
     return records, rejects, excluded
 
@@ -350,10 +466,11 @@ def from_fixed_width(path: str, cfg: dict, **kw) -> tuple:
         raise ValueError("a fixed-width source needs a `columns` map of name -> [start, length]")
     rows = []
     with open(path, encoding=cfg.get("encoding", "utf-8"), errors="replace") as fh:
-        for line in fh:
+        for n, line in enumerate(fh):
+            line = line.rstrip("\r\n")
             if not line.strip():
                 continue
-            rows.append({k: line[v[0]:v[0] + v[1]].strip() for k, v in spec.items()})
+            rows.extend(fixed_width_dicts(line, cfg, n))
     return rows_to_records(rows, cfg, source=dict(kw.pop("source", {}), path=path), **kw)
 
 

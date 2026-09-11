@@ -170,6 +170,11 @@ COUNTY_ACCOUNT_RULES: dict[str, dict] = {
     # county's real-property delinquent accounts. Verified against
     # cad_local/index/Collin.parquet.
     "Collin": {"upper": True, "strip_separators": True, "zero_pad": None},
+    # Cameron's CAD account is 16 digits written 2-4-4-4-2 with dashes
+    # ("82-9000-1000-0108-01"); the tax office writes the same 16 digits with
+    # no separators. Stripping them matches 174,371 of the county's 175,338
+    # ACRE parcels (99.4%). Verified against cad_local/index/Cameron.parquet.
+    "Cameron": {"upper": True, "strip_separators": True, "zero_pad": None},
 }
 
 

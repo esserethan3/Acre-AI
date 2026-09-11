@@ -617,6 +617,21 @@ for _href, _text in [("/treasurer", "County Treasurer"), ("/sheriff", "Sheriff's
     check(not DSC.FOLLOW.search(f"{_href} {_text}"),
           f"but {_text!r} is not — widening the net is not the same as dropping it")
 
+section("the tax-year floor catches bad columns, not old debts")
+# The floor was 1950, chosen when Dallas's 1974 was the oldest year anyone had
+# seen. Tarrant carries 47 receivables for 1939-1949, each with a balance and a
+# delinquency date of 1 February the following year. The floor was dropping the
+# year off every one: the record still became DELINQUENT (the rule reads the
+# date), but a parcel's oldest_delinquent_year could come out a decade wrong.
+check(N.parse_tax_year("1939", this_year=2026) == 1939,
+      "a 1939 receivable keeps its year — Tarrant really does carry them")
+check(N.parse_tax_year("1974", this_year=2026) == 1974, "and Dallas's 1974 still does")
+for _bad in ("0701", "1234", "9999", "1899"):
+    check(N.parse_tax_year(_bad, this_year=2026) is None,
+          f"while {_bad!r} is still refused — the floor's actual job")
+check(N.parse_tax_year("22", this_year=2026) is None,
+      "and a two-digit year stays refused: 22 is 1922 as readily as 2022")
+
 section("a fingerprint that fires on a footer is worse than no fingerprint")
 # BIS Consultants is a WEB DESIGN firm. Its credit line sits in the footer of
 # every appraisal district site it builds, and the fingerprint matched it on

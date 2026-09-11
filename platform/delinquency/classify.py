@@ -36,6 +36,8 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import filekind as FK
+
 # WHAT COUNTS AS HAVING SEARCHED A COUNTY.
 #
 # A raw page count is the wrong gate: a collector's home page plus an appraisal
@@ -68,10 +70,29 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
     site = lead.get("site") or d.get("collector_website") or ""
 
     # --- a promising file, an endpoint, or a portal: a person reads it -------
+    #
+    # Not every candidate file needs a person. The sweep flagged 127 counties
+    # DISCOVERY_MEDIUM, and most of what it found is an appraisal district's
+    # value roll — which the district itself titled "certified appraisal roll".
+    # An appraisal roll says what property is worth, never what is owed and
+    # unpaid, so a county whose every published file is identified BY ITS OWN
+    # PUBLISHED NAME as something other than delinquency has been searched, and
+    # the answer is the same "nothing published in bulk" that a county with no
+    # files at all gets. filekind refuses to place anything ambiguous, so the
+    # counties that come back `review` here are the genuinely unread ones.
+    files = lead.get("files") or []
+    resolution, why_files = FK.verdict(files)
     if cls in ("DISCOVERY_HIGH", "DISCOVERY_MEDIUM"):
-        return _review(county, f"{cls}: {len(lead.get('files') or [])} candidate file(s), "
-                               f"{len(lead.get('arcgis') or [])} endpoint(s) — a person must read what "
-                               f"the county says these contain before any status is claimed", lead)
+        endpoints = (lead.get("arcgis") or []) + (lead.get("ftp") or [])
+        if resolution != "no_delinquency_file" or endpoints:
+            # An endpoint is a query surface, not a filename, so filekind has
+            # nothing to say about it and a person has to look regardless.
+            reason = (f"{len(endpoints)} live endpoint(s) which no filename test can characterise"
+                      if endpoints and resolution == "no_delinquency_file" else why_files)
+            return _review(county, f"{cls}: {len(files)} candidate file(s), "
+                                   f"{len(endpoints)} endpoint(s) — {reason}", lead)
+        # falls through to the records-request branch, which still has to clear
+        # the page floor before it may say anything about the county.
 
     # --- refused at the door ------------------------------------------------
     if cls == "BLOCKED" or (blocked and pages == 0):
@@ -101,9 +122,18 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
         sale = lead.get("sale_only") or []
         access = "PORTAL" if portals else "NONE_FOUND"
         saw = (f"{pages} pages of the county's official web presence fetched and read, "
-               f"{tax_pages} of them about property tax. "
-               f"No downloadable tax roll, delinquent tax roll, bulk data file or open-data export "
-               f"was linked from any of them.")
+               f"{tax_pages} of them about property tax. ")
+        # Two different findings share this status and must not share a sentence.
+        # A county with no files at all published nothing; a county with files
+        # published something that is not delinquency, and the evidence has to
+        # say which files those were so the reader can disagree with us.
+        if files:
+            saw += (f"{len(files)} downloadable file(s) were linked and every one of them is named by "
+                    f"the county as something other than a delinquent tax roll. No delinquent tax "
+                    f"roll, unpaid-account file or bulk delinquency export was linked from any page.")
+        else:
+            saw += (f"No downloadable tax roll, delinquent tax roll, bulk data file or open-data "
+                    f"export was linked from any of them.")
         if portals:
             saw += (f" Account lookup runs on a hosted portal ({portals[0]['url'][:90]}), which shows "
                     f"one account at a time and offers no bulk route.")
@@ -126,7 +156,8 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
                             "siblings at once — ask the vendor, not seven counties." if hints else "")),
             "evidence": [{"url": site, "checked": lead["checked"], "saw": saw},
                          {"url": "; ".join(fetched[:6]), "checked": lead["checked"],
-                          "saw": f"the pages actually read ({len(fetched)} of them, first six listed)"}],
+                          "saw": f"the pages actually read ({len(fetched)} of them, first six listed)"}]
+                        + _file_evidence(files, lead["checked"]),
         }
 
     # --- too thin to claim anything -----------------------------------------
@@ -139,6 +170,21 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
                                f"link-following probe cannot read at all", lead)
     return _review(county, f"{pages} page(s) read but none of them about property tax — the tax "
                            f"office's own section was never reached", lead)
+
+
+def _file_evidence(files: list, checked: str) -> list:
+    """One evidence row per kind of file the county publishes, naming actual
+    files. Somebody auditing this county must be able to see exactly what we
+    looked at and what we decided it was, and to overrule us from the URL."""
+    if not files:
+        return []
+    out = []
+    for k, urls in sorted(FK.summarise(files).items()):
+        out.append({"url": "; ".join(u for u in urls[:4] if u),
+                    "checked": checked,
+                    "saw": f"{len(urls)} file(s) identified from the county's own published name as "
+                           f"{FK.MEANS[k]} (first four listed)"})
+    return out
 
 
 def _review(county: str, why: str, lead: dict) -> dict:

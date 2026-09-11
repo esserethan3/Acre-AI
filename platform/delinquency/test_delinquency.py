@@ -772,5 +772,38 @@ with tempfile.TemporaryDirectory() as _d:
     check(not [f for f in os.listdir(_d) if f.endswith(".tmp")],
           "the write is atomic: no temp file is left behind")
 
+section("a file is what the county calls IT, not what its directory is called")
+# Two defects lived here, both of which changed county outcomes.
+#
+# The first: vendor download endpoints put the real filename in a query
+# parameter and a meaningless verb in the path — chamberscad.org/Forms/
+# ZipFileDownload?fileName=2026+Certified+Values.zip. Matching the whole URL
+# let "/Forms/" satisfy ADMIN's "form", so files this module genuinely cannot
+# place came back "administrative material" and closed their counties.
+#
+# The second: a levy or tax roll is the COLLECTOR's product. It sat in the
+# appraisal pattern, which is the pattern that DISMISSES a county.
+import filekind as FK               # noqa: E402
+_vendor = ("https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&"
+           "fileName=1788984119_2026+Certified+Values.zip")
+check(FK.kind(_vendor, "2026 Certified Values") == "UNKNOWN",
+      "a directory called /Forms/ does not make a file administrative")
+check(FK.kind("https://x.org/Forms/ExcelDownload?fileName=2025+Archer+CAD+Certified+"
+              "Appraisal+Roll+-+Real-Personal.csv", "") == "APPRAISAL",
+      "but the filename in the parameter still decides")
+check(FK.kind("https://x.org/files/2025-CALLAHAN-TAXROLL_A03.zip", "") == "COLLECTION",
+      "a tax roll is the collector's file, and the collector's file is never a dismissal")
+check(FK.verdict([{"url": "https://x.org/2025-TAXROLL.zip", "text": ""}])[0] == "review",
+      "so a county that publishes one goes to a person, not to a records request")
+check(FK.kind("https://x.org/delinquent/data.zip", "") == "DELINQUENT",
+      "a delinquency signal in the path still counts — that direction is never dismissed")
+check(FK.verdict([{"url": "https://x.org/2025-certified-appraisal-roll.zip", "text": ""},
+                  {"url": "https://x.org/2025-tax-rates.xlsx", "text": ""}])[0]
+      == "no_delinquency_file",
+      "a county publishing only value rolls and rate sheets has been searched")
+check(FK.verdict([{"url": "https://x.org/Data.zip", "text": ""}])[0] == "review",
+      "and one publishing a file called Data.zip has not")
+
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

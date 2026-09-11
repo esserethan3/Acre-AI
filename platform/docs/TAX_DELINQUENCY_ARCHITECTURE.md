@@ -507,6 +507,39 @@ passed for ever after. It now **refuses** a `stream: false` county rather than
 guess, and counts that as a skip, which `--require` still turns into a
 failure. A fixture that pins a bug is worse than no fixture.
 
+## The roll is not discretionary
+
+    Sec. 33.03. DELINQUENT TAX ROLL. (a) Each year the collector for each
+    taxing unit shall prepare a current and a cumulative delinquent tax roll
+    for the taxing unit.
+
+    (b) The collector for a taxing unit shall indicate on each delinquent tax
+    roll for the taxing unit that a delinquent tax included on the roll is
+    deferred or abated under Section 33.06 or 33.065, if applicable.
+
+Texas Tax Code, read from the Legislature's own text on 2026-09-11
+(`tcss.legis.texas.gov/resources/TX/htm/TX.33.htm`). Subsection (b) was added
+by S.B. 539 of the 88th Legislature and takes effect for 1 January 2024.
+
+**This changes what a records request is.** Every county now sitting at
+RECORDS_REQUEST_REQUIRED is not a county where we are asking whether such a
+record exists. It is a county where the roll exists by statutory duty, is
+prepared every year, for every taxing unit the office collects for, and is
+simply not published. "We have no such record" is not an available answer, and
+the request letter now says so in the statute's own words.
+
+Subsection (b) matters separately. The deferral it requires the roll to
+indicate is the elderly / disabled / disabled-veteran homestead deferral under
+33.06 and the appreciating-homestead deferral under 33.065 — exactly the
+distinction this project keeps between DELINQUENT and DEFERRED, and exactly
+what ACT's `DEFERRAL 'D'` and True Automation's `deferral_begin`/`deferral_end`
+encode. A roll for 2024 or later should carry that flag; where one does not,
+that is a question to ask the office rather than an absence to assume.
+
+What it does NOT do is make a county's data public in a usable form, and it
+does not turn a records request into a download. It raises the floor under the
+ask; the file still has to arrive.
+
 ## Records requests: three queues
 
     READY_TO_SEND        established from the county's own pages that no usable

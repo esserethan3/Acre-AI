@@ -14,6 +14,24 @@ must produce existing records, and under 552.231 it may decline to create a
 new report or perform custom analysis. Asking for "a list of everyone more
 than two years behind" invites a refusal; asking for the cumulative delinquent
 tax roll in its native export format does not.
+
+AND THE ROLL IS NOT DISCRETIONARY. Tax Code 33.03(a): "Each year the collector
+for each taxing unit shall prepare a current and a cumulative delinquent tax
+roll for the taxing unit." Verified against the Legislature's own text at
+tcss.legis.texas.gov/resources/TX/htm/TX.33.htm on 2026-09-11. That single
+sentence changes what a records request is: we are not asking whether such a
+record exists, we are asking for one the collector is required by statute to
+prepare, every year, for every taxing unit it collects for. Every county now
+sitting at RECORDS_REQUEST_REQUIRED is in that position — the roll exists, it
+is simply not published.
+
+33.03(b), added by S.B. 539 of the 88th Legislature and effective 1 January
+2024, requires the roll to INDICATE deferral or abatement under 33.06 (elderly,
+disabled, or disabled-veteran homestead) or 33.065 (appreciating homestead).
+That is the same distinction this project keeps between DELINQUENT and
+DEFERRED, and it means a roll for 2024 or later should carry a deferral flag.
+Where one does not, that is a question worth asking rather than an absence to
+assume.
 """
 from __future__ import annotations
 import csv, os
@@ -89,6 +107,14 @@ tax collection attorneys.
 I am requesting EXISTING RECORDS. I am not asking your office to create a new
 report, perform custom analysis, or answer questions about the data. If the
 information exists in more than one file, a copy of each is sufficient.
+
+Section 33.03 of the Tax Code provides that "[e]ach year the collector for
+each taxing unit shall prepare a current and a cumulative delinquent tax roll
+for the taxing unit", and, for tax years from 2024 onward, that the collector
+"shall indicate on each delinquent tax roll for the taxing unit that a
+delinquent tax included on the roll is deferred or abated under Section 33.06
+or 33.065, if applicable." I am asking for that roll, in the form your office
+already keeps it.
 
 Where your system maintains them, please include the fields associated with
 each delinquent account:

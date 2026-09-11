@@ -84,7 +84,12 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
     resolution, why_files = FK.verdict(files)
     if cls in ("DISCOVERY_HIGH", "DISCOVERY_MEDIUM"):
         endpoints = (lead.get("arcgis") or []) + (lead.get("ftp") or [])
-        if resolution != "no_delinquency_file" or endpoints:
+        # A foreclosure sale notice settles a county as surely as an appraisal
+        # roll does, in the other direction: it IS delinquency, and it is the
+        # one shape of delinquency that is never countywide, so finding one
+        # does not mean a roll is published. The records-request branch below
+        # names it in the evidence rather than claiming coverage from it.
+        if resolution not in ("no_delinquency_file", "sale_list_only") or endpoints:
             # An endpoint is a query surface, not a filename, so filekind has
             # nothing to say about it and a person has to look regardless.
             reason = (f"{len(endpoints)} live endpoint(s) which no filename test can characterise"
@@ -161,6 +166,7 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
         if portals:
             saw += (f" Account lookup runs on a hosted portal ({portals[0]['url'][:90]}), which shows "
                     f"one account at a time and offers no bulk route.")
+        sale = sale + [{"url": u} for u in (FK.summarise(files).get("SALE") or [])]
         if sale:
             saw += (f" Tax-SALE material is published ({sale[0]['url'][:80]}); a sale list is the tail "
                     f"of delinquency that has reached foreclosure and is not countywide coverage.")

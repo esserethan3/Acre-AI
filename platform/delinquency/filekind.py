@@ -52,7 +52,19 @@ APPRAISAL = re.compile(
 # The collector's own delinquency product.
 DELINQUENT = re.compile(
     r"delinq|past[-_ ]?due|unpaid[-_ ]?(balance|account|tax)|"
-    r"struck[-_ ]?off|tax[-_ ]?suit|attorney[-_ ]?file|trwfile|wkldel|txtrwt", re.I)
+    r"tax[-_ ]?suit|attorney[-_ ]?file|trwfile|wkldel|txtrwt", re.I)
+
+# The foreclosure tail. A tax-sale notice, sheriff's or constable's sale list,
+# resale list or struck-off inventory IS delinquency — it is the small end of it
+# that reached judgment and sale, and it is never countywide coverage. It needs
+# its own name for two reasons. Calling it DELINQUENT would promise a
+# countywide roll that it is not. Letting it fall through dismisses it wrongly:
+# San Saba's six sale notices were reading as APPRAISAL off "Notice_of_Sale"
+# matching that pattern's "notices", and Morris' "Tax Sale - August 4, 2026"
+# was unplaceable. Three counties publish this and none of them was named right.
+SALE = re.compile(r"tax[-_ ]?sale|struck[-_ ]?off|sheriff'?s?[-_ ]?sale|"
+                  r"constable'?s?[-_ ]?sale|notice[-_ ]?of[-_ ]?(re)?sale|"
+                  r"\bresale\b|foreclos", re.I)
 
 # The COLLECTOR's own product: the collection-transfer pair, a levy or tax
 # roll, an "original tax amounts" export. Every one of these carries what was
@@ -65,14 +77,26 @@ DELINQUENT = re.compile(
 # "2026-MIDLAND-CERTIFIED-COLLECTORS-3.zip" and "2023-COLLECTOR-FILE.zip",
 # Callahan "2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip", Morris "Morris CAD
 # 2025 Tax Roll.csv", Ector "ORIGINAL_TAX_AMOUNTS_RE-BPP-2025-10-25.ZIP".
+# "assessor-collector" is the officer's statutory title, not a description of
+# a file. Lipscomb's file list sits under a banner reading "ALL PUBLIC
+# INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR
+# BY MAIL OR EMAILED", and that one word placed all twenty-two of its
+# truth-in-taxation rate worksheets as collector products, which held the
+# county in the review queue on the strength of a mailing address. The
+# collector's PRODUCT still matches: Midland's "2023-COLLECTOR-FILE.zip" and
+# "CERTIFIED-COLLECTORS-3.zip" have no "assessor" in front of them.
 COLLECTION = re.compile(r"col{1,2}_dat|col{1,2}_tot|collection[-_ ]?(transfer|data)|"
-                        r"colldata|coll[-_ ]?data|collector|"
+                        r"colldata|coll[-_ ]?data|"
+                        # ...and "collector" must be the product, not the office. King
+                        # publishes "2024 Adopted Tax Rates with Collector Information" —
+                        # the rate sheet with each unit's collector's contact details.
+                        r"(?<!assessor)(?<!assessor[-_/ ])collector(?![-_ ]?(contact|info))|"
                         r"tax[-_ ]?roll|taxroll|levy[-_ ]?roll|"
                         r"orig(inal)?[-_ ]?tax|origtax|"
                         r"tax[-_ ]?statement|mineral[-_ ]?statement", re.I)
 
 # Administrative noise: rates, budgets, forms, minutes.
-ADMIN = re.compile(r"tax[-_ ]?rate|rate[-_ ]?history|exemption|budget|form|agenda|minutes|"
+ADMIN = re.compile(r"tax[-_ ]?rate|rate[-_ ]?history|exemption|budget|\bforms?\b|agenda|minutes|"
                    r"calendar|salary|policy|report[-_ ]?card|annual[-_ ]?report|"
                    r"hearing|notice[-_ ]?of[-_ ]?meeting|reappraisal[-_ ]?plan|"
     r"holiday|schedule|gis[-_ ]?map|tax[-_ ]?calc|effective[-_ ]?rate|"
@@ -91,6 +115,12 @@ ADMIN = re.compile(r"tax[-_ ]?rate|rate[-_ ]?history|exemption|budget|form|agend
     # Calculation Data" — TNT is Truth in Taxation, the rate worksheet.
     r"\bTNT\b|rate[-_ ]?calculation|calculation[-_ ]?(data|work)|"
     r"truth[-_ ]?in[-_ ]?taxation|worksheet|newsletter|depreciation|"
+    # Loving and Wilbarger each publish a "Location Code Jurisdiction
+    # Information" CSV beside their appraisal rolls: the table of taxing-unit
+    # codes, reference data for reading the roll. It was being placed only
+    # because "INFORMATION" contains "form", which is not a reason; named for
+    # what it is, it is administrative.
+    r"jurisdiction|location[-_ ]?code|"
                    r"utilit|staxfull|mtrffull|petrofull|iftafull|all-reports", re.I)
 
 # Mapping layers. A county that publishes its parcel boundaries, roads, plats
@@ -106,7 +136,7 @@ GIS = re.compile(r"parcels?[-_. ]|[-_. ]parcels?\b|^parcels?\b|boundar|"
                  r"\babstracts?\s*$|\bESD[S0-9]?\b|water[-_ ]?district|school[-_ ]?lines|"
                  r"gis[-_ ]?file", re.I)
 
-ORDER = ("DELINQUENT", "COLLECTION", "APPRAISAL", "GIS", "ADMIN", "UNKNOWN")
+ORDER = ("DELINQUENT", "SALE", "COLLECTION", "APPRAISAL", "GIS", "ADMIN", "UNKNOWN")
 
 
 # Vendor download endpoints carry the real filename in a query parameter and a
@@ -142,6 +172,8 @@ def kind(url: str, text: str = "") -> str:
     # Everything that DISMISSES a file must read only the file's own name and
     # the county's own link text, so a directory name can never dismiss it.
     label = f"{_called(url)} {text}"
+    if SALE.search(label):
+        return "SALE"
     if COLLECTION.search(label):
         return "COLLECTION"
     if APPRAISAL.search(label):
@@ -151,6 +183,18 @@ def kind(url: str, text: str = "") -> str:
     if ADMIN.search(label):
         return "ADMIN"
     return "UNKNOWN"
+
+
+# A label of the shape "<what it is> - <whose it is>" describes on the left and
+# names on the right, and the name is a government body, so it reads like a
+# subject: Lipscomb's "2023 Tax Rate Calculation Worksheet - Farm Market Road"
+# and "- North Plains Water District" were placed as mapping layers off "Road"
+# and "Water District" while the words that say what the file IS sat in front
+# of the dash. So the description is read on its own first. A head that says
+# nothing ("2024 - Certified Appraisal Roll") places nothing and the whole
+# label is read as before, and DELINQUENT is already settled before any of
+# this, so nothing here can dismiss a delinquency signal.
+_DESCRIBES = re.compile(r"^(.{4,}?)\s+[-\u2013\u2014]\s*\S")
 
 
 def words(f: dict) -> str:
@@ -185,6 +229,11 @@ def kind_of(f: dict) -> str:
     if DELINQUENT.search(f"{url} {said}"):
         return "DELINQUENT"
     if said:
+        head = _DESCRIBES.match(f.get("text") or "")
+        if head:
+            by_head = kind("", head.group(1))
+            if by_head != "UNKNOWN":
+                return by_head
         by_words = kind("", said)
         if by_words != "UNKNOWN":
             return by_words
@@ -207,6 +256,11 @@ def verdict(files: list) -> tuple:
     if s.get("DELINQUENT"):
         return "delinquency_file_present", (
             f"{len(s['DELINQUENT'])} file(s) whose own published name states delinquency")
+    if s.get("SALE") and not s.get("COLLECTION") and not s.get("UNKNOWN"):
+        return "sale_list_only", (
+            f"the only delinquency material published is {len(s['SALE'])} foreclosure sale "
+            f"notice(s) — the tail of delinquency that reached judgment and sale, never a "
+            f"countywide roll")
     if s.get("COLLECTION"):
         return "review", (
             f"{len(s['COLLECTION'])} collector-side file(s) — a collection-transfer export, levy "
@@ -225,6 +279,8 @@ def verdict(files: list) -> tuple:
 # What each kind MEANS, in words an auditor can check against the file itself.
 MEANS = {
     "DELINQUENT": "the collector's delinquent / unpaid-account product",
+    "SALE": "a foreclosure sale notice or struck-off list — delinquency that reached judgment "
+            "and sale, never countywide coverage",
     "COLLECTION": "a vendor collection-transfer export, which carries bills and may or may not "
                   "separate delinquent ones",
     "APPRAISAL": "an appraisal district value roll — what property is worth, not what is owed",

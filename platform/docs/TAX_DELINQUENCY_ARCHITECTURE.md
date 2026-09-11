@@ -328,6 +328,36 @@ A levy or tax roll is the **collector's** product and was sitting in the
 pattern that dismisses a county. It now sits with the collection-transfer
 exports, which never close a county — they open one.
 
+Three more, all from the same mistake in different clothes: **a name is not a
+description.**
+
+* An **officer's title** is not a description of a file. Lipscomb's twenty-two
+  truth-in-taxation rate worksheets sit under a page banner ending "…OUR COUNTY
+  TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED", and that one word placed all
+  twenty-two as collector products, holding the county in the review queue on
+  the strength of a mailing address. The collector's *product* still matches —
+  Midland's `2023-COLLECTOR-FILE.zip` has no "assessor" in front of it — and so
+  does "collector information", which is a phone number, not a file.
+* A **taxing unit's name** is not a description either. "2023 Tax Rate
+  Calculation Worksheet - Farm Market Road" read as a road layer. A label
+  shaped `<what it is> - <whose it is>` describes on the left and names on the
+  right, so the description is read on its own first; a head that says nothing
+  hands back to the whole label, and DELINQUENT is settled before any of it.
+* `form` was matching inside "INFORMATION", which dismissed Loving's and
+  Wilbarger's taxing-unit code table for the wrong reason. It is now dismissed
+  for being a taxing-unit code table.
+
+**The foreclosure tail has its own kind.** A tax-sale notice, sheriff's or
+constable's sale list, resale notice or struck-off inventory **is** delinquency
+— it is the small end of it that reached judgment and sale — and it is never
+countywide coverage. Calling it DELINQUENT would promise a roll it is not;
+letting it fall through dismisses it wrongly, which is what was happening:
+San Saba's six sale notices read as appraisal material off "Notice_of_Sale"
+matching "notices", and Morris' sale list could not be placed at all. `SALE`
+sits directly below DELINQUENT, and a county whose only delinquency material is
+a sale notice resolves to `sale_list_only` — researched, with the evidence
+naming the list and saying why it is not coverage.
+
 **`relabel.py` — recover the county's own words, never invent them.** The
 sweep scraped most hrefs out of page source and recorded them with the
 placeholder "(from page source, not a rendered link)", so all that survived was

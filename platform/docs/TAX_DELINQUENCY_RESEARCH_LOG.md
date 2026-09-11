@@ -770,3 +770,179 @@ commercial list-broker's blog post, not from Hood. **The status stands.**
 Worth stating plainly because the temptation ran the other way: a third-party
 page saying a county publishes something is not evidence that it does, and
 would have produced a CONFIRMED_DOWNLOAD backed by nothing.
+
+# Round 6 — the last fifteen, read one at a time
+
+Fifteen counties were still NOT_RESEARCHED. Each one was held there by
+something specific, and the point of this round was to find out what, rather
+than to lower a threshold until they passed.
+
+## A mailing address closed twenty-two files
+
+Lipscomb publishes twenty-two truth-in-taxation rate worksheets, one per taxing
+unit, under a page banner reading "ALL PUBLIC INFORMATION REQUESTS SHOULD BE
+SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED". The word
+`collector` in that banner matched the collector-product pattern, so every one
+of the twenty-two came back as a collector file and the county sat in the
+review queue on the strength of a mailing address.
+
+Two rules came out of it, and both are general:
+
+**An officer's title is not a description of a file.** `assessor-collector` is
+the statutory name of the office. The collector's PRODUCT still matches —
+Midland's `2023-COLLECTOR-FILE.zip` and `CERTIFIED-COLLECTORS-3.zip` have no
+"assessor" in front of them — and so does a genuine collection export. King
+County turned up the same error in a second shape: "2024 Adopted Tax Rates with
+Collector Information" is a rate sheet listing each unit's collector's phone
+number.
+
+**A taxing unit's name is not a description either.** "2023 Tax Rate
+Calculation Worksheet - Farm Market Road" and "- North Plains Water District"
+were being read as mapping layers, off "Road" and "Water District", while the
+words that say what the file IS sat in front of the dash. A label shaped
+`<what it is> - <whose it is>` describes on the left and names on the right, so
+the description is now read on its own first. A head that says nothing ("2024 -
+Certified Appraisal Roll") places nothing and the whole label is read as
+before, and delinquency is settled ahead of all of it, so none of this can
+dismiss a delinquency signal.
+
+A third, smaller one: `form` was matching inside "INFORMATION", which is how
+Loving's and Wilbarger's "Location Code Jurisdiction Information" — the table
+of taxing-unit codes — was being dismissed. It is now dismissed for being a
+taxing-unit code table, which is a reason.
+
+## The endpoints, opened
+
+Three counties statewide carry a live endpoint, and all three were in the
+fifteen. An endpoint is a query surface, so no filename test can characterise
+it and `classify` refuses to. These were opened.
+
+**Nacogdoches** links one Experience Builder "Parcel Map" four times. Its
+configuration names two layers; its organisation
+(`services9.arcgis.com/hmAqtTW1a9v8J2zg`) publishes exactly three services —
+Public_Parcels, TMProp, Boundary_dissolve — and the complete field list of every
+layer in them was read. Parcel id, property type, longitude, latitude, geometry
+and edit tracking. No tax, levy, balance, payment, suit or delinquency field
+anywhere.
+
+**Runnels** links one web map holding Abstracts, Runnels Roads and
+Runnels_Parcels, on an organisation publishing those three services and nothing
+else. The parcel layer's columns are the truncated shapefile export names
+`SW_dbo_bas` through `SW_dbo__22` — unlabelled appraisal-database columns, none
+identifiable as a balance, and no tax layer in the organisation at all.
+
+**Brown**'s "online mapping page" is a parcel viewer whose own query string
+selects `Brown.DBO.Parcels.prop_id`. Its ArcGIS item refuses anonymous requests
+— GWM_0003, "You do not have permissions to access this resource" — and the
+organisation reports itself private. That refusal was left alone. What can be
+said is what the county says it is, which is a map of parcels.
+
+## Four files that had to be opened to be named
+
+**Andrews** published `Andrews.zip` with no link text at all. 14 MB, and it is
+the district's GIS package: Abstracts, City_Limits, Lot_Lines, Ownership,
+Parcels, Streets, Subdivisions, a file geodatabase, and `_TableAccounts.csv`
+whose `schema.ini` declares 39 columns — identity, legal, situs, mailing,
+acreage, land_val, imprv_val, market, deed volume and page. No levy, payment,
+balance, penalty, suit or delinquency column.
+
+**Dallam**'s `order.txt` is 495 bytes, last modified 11 June 2000, and is a
+form-to-mail email template of placeholder tokens. Web plumbing.
+
+**La Salle**'s "2024 LSC Mineral Statements" is 80 MB; its index was read by
+range request rather than downloading it, and holds three PDFs named
+"2024 Mineral Statements - 46682-50363", "- 50364-53976" and "- 53977-end".
+The printed statement run for mineral accounts, split by account number. Bills
+as mailed, not balances owed, and not real property.
+
+**Hockley, Stephens and Nolan** publish runs of files labelled only with a
+month name. One workbook from each was opened and read: they are the county
+government's own utility bills — TXU, Xcel, Atmos, Reliant, for the courthouse,
+jail, precinct barns and the airport — the local-government energy reporting.
+Nothing to do with property tax.
+
+## The foreclosure tail needed its own name
+
+Morris publishes "Tax Sale - August 4, 2026"; San Saba six sale notices;
+Throckmorton a notice of resale. San Saba's were being read as APPRAISAL,
+because `Notice_of_Sale_.pdf` matched that pattern's "notices", and Morris'
+could not be placed at all. None of the three was named right.
+
+A sale list IS delinquency — it is the small end of it that reached judgment and
+sale — and it is never countywide coverage. Calling it DELINQUENT would promise
+a roll that it is not; letting it fall through dismisses it wrongly. It now has
+its own kind, and a county whose only delinquency material is a sale notice gets
+its own resolution saying exactly that. `struck-off` moved there too: struck-off
+inventory is what the taxing units took at sale, not a countywide roll.
+
+## Morris: a real collector's roll, published openly, with no delinquency in it
+
+Morris CAD's Data Records page has a section its own heading calls "Tax Rolls",
+holding `Morris CAD 2025 Tax Roll.csv`. It is 52 MB and it is the collector's
+roll, not the appraisal district's: 58,655 rows, one per account per taxing
+unit, 16 units, carrying `Tax_Rate` and `Jurisdiction` per unit, `Tax_Amount`
+(levied), `Tax_Due` (outstanding), `Penalty`, `Additional_Penalty`, `Discount`
+and a month-by-month penalty-and-interest schedule `Oct_PI` … `Jun_PI`.
+
+Its schema is delinquency-capable, which is why it is worth recording:
+`Delinquent_Start_Date`, `Delinquent_Work_Month_Adj`/`_Year_Adj`, `Has_Suit`,
+`Suit_Code`, `Suit_Number`, `Has_Bankruptcy`, `Has_Judgement`,
+`Is_Tax_Deferred` with deferral begin and end dates — which is exactly the
+marking Tax Code 33.03(b) requires on a delinquent roll — plus `Is_Ag_Rollback`
+and `ARB_Penalty_Amount`.
+
+**And in the published snapshot it carries no delinquency.** Measured across
+all 58,655 rows: tax year 2025 only; `Dpi_Year` 2025 and `Dpi_Month` 10;
+`Delinquent_Start_Date` empty on every row; `Has_Suit` False and `Suit_Code`
+empty on every row; `Is_Tax_Deferred` true on seven. `Tax_Amount` is positive on
+49,167 rows totalling $16,949,212.20, and `Tax_Due` is positive on 45,988
+totalling $16,268,963.62 — **96.0% of the levy still outstanding.**
+
+A roll with 96% of the levy unpaid and the delinquency date unset everywhere is
+a capture taken at billing, in October, months before the February 1 delinquency
+date. Every unpaid line in it is a current bill. Reading `Tax_Due` as debt would
+be the exact error this project refuses: inferring delinquency from an unpaid
+bill.
+
+So Morris is PARTIAL, not CONFIRMED_DOWNLOAD. But the finding is better than a
+negative, because it names a cheap and checkable next action that is not a
+records request: ask for **the same export refreshed after February 1**. The
+file is already machine-readable, already published openly, and already has the
+columns. Only its capture date is wrong.
+
+## Is Morris alone? Forty-five counties, 5,440 files, one roll
+
+Morris sits on a CAD web platform shared by 45 counties, all serving files
+through `/Forms/ExcelDownload?subPath=Data Records`. If one of them publishes
+the collector's roll, the others might.
+
+Each county's own Data Records listing was read — the page, its anchors, and
+the `title-sub` section headings that are the district's own words for each
+group. The link crawl had reached about 200 files across these counties; the
+listings hold **5,440**. Every one was classified.
+
+The answer is that **Morris is the only one of the 45 publishing a
+machine-readable collector roll**. Lynn's "2021 Tax Roll" and Morris' own 2024
+are PDF taxroll books; Jones publishes a "Tax Levy" PDF — those belong to
+`printed_taxroll_pdf`, already recorded as a negative family. Everything else is
+appraisal rolls, rate worksheets, statutory publications, audits, cap-rate
+notices and maps.
+
+That is worth as much as the positive. Forty-four counties on a platform that
+demonstrably CAN serve the roll do not serve it, and the request log makes that
+checkable rather than asserted. No county may be given the new family on the
+strength of the platform: the platform is a website vendor and the roll is a
+collections-system export.
+
+## Three counties that were never dead
+
+Fisher, Motley and Haskell had all read zero pages, which is the correct outcome
+for requests that never landed and exactly why they stayed NOT_RESEARCHED. Asked
+again, all three answer: `fishercounty.org` and `fishercad.org` both serve,
+`co.motley.tx.us` serves, and Haskell's county site serves at
+`haskellcountytx.org`, which redirects to a `.gov`. Only `haskellcad.com` — the
+host the Comptroller directory names — is down, answering 503 or nothing.
+
+The lesson is the threshold's, not the counties': a county whose host did not
+answer has told us about the network. The fix is to ask again, from every host
+that answers, and never to lower the bar so that silence counts as a search.

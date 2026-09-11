@@ -6687,18 +6687,160 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Fisher",
-  "fetched": [],
-  "files": [],
+  "fetched": [
+   "https://www.fishercounty.org",
+   "https://www.fishercounty.org/page/fisher.Tax.Rate",
+   "https://www.fishercounty.org/page/fisher.Treasurer.Reports",
+   "https://www.fishercounty.org/page/fisher.StatementofFinancialCondition",
+   "https://www.fishercad.org",
+   "https://www.fishercad.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.fishercad.org/home/DataRecords",
+   "https://certifiedpayments.net/paymentwizard_2.aspx"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784054080_2026+Fisher+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_140708.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral/Utility Appraisal Roll",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1786482178_2026+Certified+Mineral-Utility+Appraisal+Roll.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752842279_2025+Fisher+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250714_101029.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1753733895_FISHER+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721073888_2024+Fisher+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240710_081107.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722371484_FISHER+CAD+2024+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691004199_2023+Fisher+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230717_154959.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.fishercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691004636_FISHER+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
-  "portals": [],
+  "pages_read": 8,
+  "portals": [
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=4402570"
+   },
+   {
+    "text": "Please click Here to pay your taxes.",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=4402570"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=4402570"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=4402570"
+   },
+   {
+    "text": "",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "HOME",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "FAQ",
+    "url": "https://certifiedpayments.net/faq.aspx"
+   },
+   {
+    "text": "MAKE PAYMENT",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "SEARCH PAYMENTS",
+    "url": "https://certifiedpayments.net/Consumer/Payments"
+   },
+   {
+    "text": "BUREAU LOGIN",
+    "url": "https://reports.certifiedpayments.net/"
+   },
+   {
+    "text": "CONTACT",
+    "url": "https://certifiedpayments.net/ContactUs.aspx"
+   },
+   {
+    "text": "FAQ",
+    "url": "https://certifiedpayments.net/FAQ.aspx"
+   },
+   {
+    "text": "PRIVACY",
+    "url": "https://certifiedpayments.net/PrivacyStatement.aspx"
+   },
+   {
+    "text": "LEGAL",
+    "url": "https://certifiedpayments.net/LegalNotices.aspx"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.fishercounty.org",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 2,
+  "vendor_hints": [
+   "certified_payments",
+   "custom_arcgis"
+  ]
  },
  "Floyd": {
   "arcgis": [],
@@ -9085,15 +9227,21 @@
   "checked": "2026-09-11",
   "classification": "NO_SIGNAL",
   "county": "Haskell",
-  "fetched": [],
+  "fetched": [
+   "https://www.haskellcountytx.gov",
+   "https://www.haskellcountytx.gov/page/haskell.Abatement",
+   "https://www.haskellcountytx.gov/page/haskell.Tax.Rate",
+   "https://www.haskellcountytx.gov/page/haskell.Utility.Reports",
+   "https://www.haskellcountytx.gov/page/haskell.Treasurer.Reports"
+  ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
+  "pages_read": 5,
   "portals": [],
   "sale_only": [],
-  "site": "https://www.haskellcad.com",
-  "tax_pages": 0,
+  "site": "https://www.haskellcountytx.gov",
+  "tax_pages": 1,
   "vendor_hints": []
  },
  "Hemphill": {
@@ -17544,11 +17692,14 @@
   "checked": "2026-09-11",
   "classification": "NO_SIGNAL",
   "county": "Motley",
-  "fetched": [],
+  "fetched": [
+   "https://www.co.motley.tx.us",
+   "https://www.co.motley.tx.us/page/motley.Financial.Reports"
+  ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
+  "pages_read": 2,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.motley.tx.us",

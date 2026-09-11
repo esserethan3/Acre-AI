@@ -84,7 +84,7 @@ counties:
   Andrews:
     county_name: Andrews
     county_fips: '48003'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -107,19 +107,41 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://andrewscad.org/tax-collections/
+      checked: '2026-09-11'
+      saw: ten of the eleven files the district publishes are named by it as certified appraisal rolls
+        (real, mineral, PACS file sets, 2024-2026), a GIS map, or an estimated tax calculator.
+    - url: https://andrewscad.org/wp-content/uploads/2026/04/Andrews.zip
+      checked: '2026-09-11'
+      saw: 'the eleventh was linked without any text and could not be placed from its name. Downloaded
+        (14,158,894 bytes) and opened: it is the district''s GIS package — Abstracts, City_Limits, Lot_Lines,
+        Ownership, Parcels, Streets and Subdivisions shapefiles, a file geodatabase, and _TableAccounts.csv.
+        The CSV''s schema.ini declares 39 columns: account and owner identity, legal description, situs
+        and mailing address, acreage, neighbourhood, school, city, county, land_val, imprv_val, market,
+        and deed volume/page. There is no levy, payment, balance, penalty, suit or delinquency column.
+        It is appraisal and mapping data.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Angelina:
     county_name: Angelina
     county_fips: '48005'
@@ -1783,7 +1805,7 @@ counties:
   Brown:
     county_name: Brown
     county_fips: '48049'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -1806,19 +1828,41 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The appraisal district's site and the collector's map were both read; only the map is
+      closed to us, and a parcel map is not a delinquency source in any county.
+    records_request_required: true
+    evidence:
+    - url: https://brown-cad.org/
+      checked: '2026-09-11'
+      saw: five downloadable files, every one named by the district as a certified appraisal export (real
+        estate, mineral, BPP, all property types) or parcel shapefiles. No delinquent tax roll, unpaid-account
+        file or collector export is linked from any page.
+    - url: https://harrisgovern.maps.arcgis.com/apps/webappviewer/index.html?id=0e5a241f76914e56ba743e85747109cd
+      checked: '2026-09-11'
+      saw: 'the county''s ''online mapping page'' is a parcel viewer: its own query string selects Brown.DBO.Parcels.prop_id.
+        Its ArcGIS item was requested and the organisation refused it — GWM_0003, ''You do not have permissions
+        to access this resource'', and the organisation''s portal reports access ''private''. The refusal
+        was not worked around. What can be said is what the county says it is: a map of parcels, not a
+        tax file.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Burleson:
     county_name: Burleson
     county_fips: '48051'
@@ -4128,7 +4172,7 @@ counties:
   Dallam:
     county_name: Dallam
     county_fips: '48111'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -4151,19 +4195,38 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://dallamcad.org/tax-information-2/
+      checked: '2026-09-11'
+      saw: the county's and the district's tax pages link no downloadable tax roll, delinquent roll or
+        bulk export at all.
+    - url: https://www.dallam.org/forms/order.txt
+      checked: '2026-09-11'
+      saw: 'the only file on the county site that could not be placed from its name. Fetched (495 bytes,
+        last modified 11 June 2000) and read: it is a form-to-mail email template of placeholder tokens
+        — [name], [street], [city], [phone], Item Reference, Payment Information, Comments — with no data
+        of any kind in it. Web plumbing, not a record.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Dallas:
     county_name: Dallas
     county_fips: '48113'
@@ -9993,7 +10056,7 @@ counties:
   La Salle:
     county_name: La Salle
     county_fips: '48283'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -10016,19 +10079,39 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://lasallecountytxtax.org/
+      checked: '2026-09-11'
+      saw: the tax office's own site publishes one downloadable file and its rate-calculation worksheets;
+        no delinquent roll, tax roll or bulk export is linked from any of the six pages read.
+    - url: https://lasallecountytxtax.org/wp-content/uploads/2024/10/2024-Minerat-Statemets.zip
+      checked: '2026-09-11'
+      saw: 'the one file, ''2024 LSC Mineral Statements'' (80,633,585 bytes). Its index was read by range
+        request rather than downloading it: three members, ''2024 Mineral Statements - 46682-50363.pdf'',
+        ''- 50364-53976.pdf'' and ''- 53977-end.pdf''. It is the printed statement run for MINERAL accounts,
+        split by account number — the bills as mailed, in PDF. Printed statements are what was billed,
+        not what is owed, and mineral accounts are not real property.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Lamar:
     county_name: Lamar
     county_fips: '48277'
@@ -12142,7 +12225,7 @@ counties:
   Morris:
     county_name: Morris
     county_fips: '48343'
-    research_status: NOT_RESEARCHED
+    research_status: PARTIAL
     primary_collector:
       name: null
       type: null
@@ -12152,32 +12235,78 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      source_type: BULK_FILE
+      official: true
+      source_url: https://www.morriscad.com/Forms/ExcelDownload?subPath=Data%20Records&fileName=1760454850_Morris+CAD+2025+Tax+Roll.csv
+      landing_page_url: https://www.morriscad.com/home/DataRecords
+      file_format: csv
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: the appraisal district publishes the collector's own tax roll as an open CSV; the snapshot
+      published carries no delinquency
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: Do NOT ingest this as delinquency. Ask Morris CAD for the same export refreshed
+      after February 1, when Tax_Due means delinquency and Delinquent_Start_Date populates. The file is
+      already machine-readable and already carries the columns; only its capture date is wrong for this
+      purpose.
+    records_request_required: true
+    evidence:
+    - url: https://www.morriscad.com/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s Data Records page carries a section headed ''Tax Rolls'' holding two files:
+        ''2025'' (Morris CAD 2025 Tax Roll.csv) and ''2024'' (a PDF). The 2025 file is the collector''s
+        roll, not an appraisal roll, and the heading is the district''s own word for it.'
+    - url: https://www.morriscad.com/Forms/ExcelDownload?subPath=Data%20Records&fileName=1760454850_Morris+CAD+2025+Tax+Roll.csv
+      checked: '2026-09-11'
+      saw: 'downloaded (52,114,150 bytes) and read. 58,655 rows, one per account per taxing unit, 16 taxing
+        units. Carries Tax_Rate and Jurisdiction per unit, Tax_Amount (levied), Tax_Due (outstanding),
+        Penalty, Additional_Penalty, Discount and a monthly penalty-and-interest schedule Oct_PI through
+        Jun_PI. It also carries the delinquency columns: Delinquent_Start_Date, Delinquent_Work_Month_Adj/_Year_Adj,
+        Has_Suit, Suit_Code, Suit_Number, Has_Bankruptcy, Has_Judgement, Is_Tax_Deferred with deferral
+        begin and end dates, Is_Ag_Rollback and ARB_Penalty_Amount. Owner, mailing, situs and legal columns
+        are present in the file and were not read beyond confirming their names.'
+    - url: https://www.morriscad.com/Forms/ExcelDownload?subPath=Data%20Records&fileName=1760454850_Morris+CAD+2025+Tax+Roll.csv
+      checked: '2026-09-11'
+      saw: 'WHAT THE FILE ACTUALLY SAYS, measured in aggregate over all 58,655 rows: tax year 2025 only;
+        Dpi_Year 2025 and Dpi_Month 10; Delinquent_Start_Date EMPTY on every row; Has_Suit False and Suit_Code
+        empty on every row; Is_Tax_Deferred True on 7. Tax_Amount positive on 49,167 rows totalling $16,949,212.20;
+        Tax_Due positive on 45,988 rows totalling $16,268,963.62, which is 96.0% of the levy still outstanding.
+        A roll with 96% of the levy unpaid and no delinquency date anywhere is a capture taken at BILLING,
+        in October, before the February 1 delinquency date. Every unpaid line in it is a current bill,
+        so no delinquency may be read out of it.'
+    - url: https://www.morriscad.com/home/DataRecords
+      checked: '2026-09-11'
+      saw: the same page publishes 'Tax Sale - August 4, 2026' (august 26 tax sale list.pdf) and five
+        'Collection Audits'. A sale list is the tail of delinquency that reached judgment and sale and
+        is never countywide coverage; the collection audits are the collector's annual audit letters,
+        not account data.
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: MEDIUM
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: NONE_IN_SOURCE
+    vendor:
+      key: collector_roll_csv_dpi
+      name: Collector tax roll CSV (Dpi / monthly-PI schema)
+      version: null
+      proof: PROBABLE
   Motley:
     county_name: Motley
     county_fips: '48345'
@@ -12220,7 +12349,7 @@ counties:
   Nacogdoches:
     county_name: Nacogdoches
     county_fips: '48347'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -12243,19 +12372,44 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://nacocad.org/
+      checked: '2026-09-11'
+      saw: eight downloadable files, every one a certified appraisal roll (2023-2026) or a mineral and
+        industrial value notice. No delinquent tax roll, unpaid-account file or collector export.
+    - url: https://experience.arcgis.com/experience/214087e6d2be4a82afeecefbe34d638c
+      checked: '2026-09-11'
+      saw: 'the ''Parcel Map'' linked four times from the district''s site. Its configuration was read
+        and names two feature layers, both on services9.arcgis.com/hmAqtTW1a9v8J2zg: Public_Parcels layer
+        1 (Public_ID) and layer 2 (Public_Boundary).'
+    - url: https://services9.arcgis.com/hmAqtTW1a9v8J2zg/arcgis/rest/services
+      checked: '2026-09-11'
+      saw: the organisation publishes exactly three services — Public_Parcels, TMProp and Boundary_dissolve
+        — and the complete field list of every layer in them was read. Between them they carry parcelid,
+        gid, Prop_Type, Longitude, Latitude, Shape and edit-tracking columns, and in Boundary_dissolve
+        a Group_ID. There is no tax, levy, balance, payment, suit or delinquency field in any layer. The
+        endpoint is mapping, not money owed.
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Navarro:
     county_name: Navarro
     county_fips: '48349'
@@ -13917,7 +14071,7 @@ counties:
   Runnels:
     county_name: Runnels
     county_fips: '48399'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -13940,19 +14094,44 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://runnelscad.org/
+      checked: '2026-09-11'
+      saw: three downloadable files and all three are rate tables the district titles 'Tax Rates' and
+        'Entity Taxable Values List' (2019, 2021, 2025). No tax roll, delinquent roll or collector export
+        is published.
+    - url: https://runnelscad.maps.arcgis.com/apps/webappviewer/index.html?id=2ec16f599b7247a6b30875ea5b353123
+      checked: '2026-09-11'
+      saw: 'the district''s ''ONLINE MAP''. Its web map (e185402b0e77469999dcabeb61dcd98c) was read and
+        holds three operational layers: Abstracts, Runnels Roads and Runnels_Parcels, all on services7.arcgis.com/ZBhj1vSHtyYLR1HF,
+        over NAIP and World Imagery basemaps.'
+    - url: https://services7.arcgis.com/ZBhj1vSHtyYLR1HF/arcgis/rest/services
+      checked: '2026-09-11'
+      saw: the organisation publishes exactly those three services and nothing else. Runnels_Parcels'
+        attribute columns are the truncated shapefile export names SW_dbo_bas through SW_dbo__22 plus
+        the shape fields — unlabelled appraisal-database columns, with no column identifiable as a tax
+        balance and no tax or delinquency layer anywhere in the organisation.
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Rusk:
     county_name: Rusk
     county_fips: '48401'

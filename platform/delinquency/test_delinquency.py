@@ -849,8 +849,9 @@ check(any(f["url"].endswith("trwfile.752039.zip") for f in _r["files"]),
       "a directory listing nobody links still names its files")
 check(all(not f["url"].endswith("readme.pdf") for f in _r["files"]),
       "and the file that is not the product is not reported as one")
-check(len(_r["tried"]) == len(AH.PAGES) + len(AH.DIRS),
-      "every path asked for is logged, because the value of a miss is showing what was asked")
+check(len(_r["tried"]) == len(AH.PAGES) + len(AH.DIRS) + 1,
+      "every path asked for is logged — plus the canary — because the value of a miss "
+      "is being able to show exactly what was asked for")
 _miss = AH.hunt({"site": "https://x.org/", "fetched": []},
                 get=lambda u: (404, "", u), head=lambda u: {"status": 404})
 check(not _miss["files"] and all(t["status"] == 404 for t in _miss["tried"]),
@@ -858,6 +859,13 @@ check(not _miss["files"] and all(t["status"] == 404 for t in _miss["tried"]),
 _shut = AH.hunt({"site": "https://x.org/", "fetched": []},
                 get=lambda u: (403, "", u), head=lambda u: {"status": 403})
 check(not _shut["files"], "a host that refuses us is left alone, not worked around")
+_soft = AH.hunt({"site": "https://x.org/", "fetched": []},
+                get=lambda u: (200, "<html>welcome</html>", u), head=lambda u: {"status": 200})
+check(_soft.get("soft404") == ["https://x.org/"],
+      "a host that answers 200 to a path that cannot exist is caught by the canary")
+check("means nothing" in AH.evidence(_soft, "2026-09-11")[0]["saw"],
+      "and its 200s are not recorded as though pages were found")
+
 _ev = AH.evidence(_miss, "2026-09-11")
 check(_ev and "404" in _ev[0]["saw"] and "paths requested by name" in _ev[0]["saw"],
       "a miss becomes evidence naming the hosts, the count and the codes seen")

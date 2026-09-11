@@ -67,7 +67,14 @@ INDEX = re.compile(r"index of /|<title>\s*index of|parent directory", re.I)
 ARCHIVE = re.compile(r'href=["\']([^"\']+\.(?:zip|txt|csv|dat|exe|gz|tar|xls[xm]?))["\']', re.I)
 # The product's own vocabulary, wherever it appears.
 PRODUCT = re.compile(r"trwfile|unpaid[-_ ]?balance|delinq|tax[-_ ]?roll|taxroll|"
-                     r"collector|current[-_ ]?and[-_ ]?prior|struck[-_ ]?off", re.I)
+                     r"collector|current[-_ ]?and[-_ ]?prior|struck[-_ ]?off|"
+                     # The True Automation collection-transfer pair, which Taylor
+                     # and Kimble both publish and which is the other family
+                     # known to carry what is still owed. Taylor's own file is
+                     # TaylorCAD_CollData_Delinquent_11Sep26.zip; a sibling that
+                     # ships the same product without the word "delinquent" in
+                     # its name would otherwise go unseen.
+                     r"col{1,2}[-_ ]?dat|colldata|collection|orig(inal)?[-_ ]?tax", re.I)
 
 
 def _roots(lead: dict, extra=()) -> list:
@@ -107,6 +114,18 @@ def hunt(lead: dict, get=None, head=None, extra_roots=()) -> dict:
         raise NoHosts(f"{lead.get('county') or '?'}: no official host is known for this county, "
                       f"so nothing was asked for. Supply the collector or appraisal-district URL.")
     for root in roots:
+        # CANARY. Many county sites answer 200 for every path — a catch-all
+        # page, a JavaScript shell, or a themed "not found" served with the
+        # wrong status. Aransas answered 200 to forty-four of the paths asked
+        # for and held none of them. Recording "44 paths answered 200" as
+        # evidence of anything would be a lie about that host, so ask for one
+        # path that cannot exist and find out what a miss looks like here.
+        canary = urljoin(root, "acre-ai-no-such-path-9f3c2b/")
+        c_st, c_body, _ = get(canary)
+        soft = c_st == 200
+        out["tried"].append({"url": canary, "status": c_st, "canary": True})
+        if soft:
+            out.setdefault("soft404", []).append(root)
         for path in PAGES + DIRS:
             u = urljoin(root, path)
             st, body, final = get(u)
@@ -131,12 +150,17 @@ def hunt(lead: dict, get=None, head=None, extra_roots=()) -> dict:
     return out
 
 
+_REG = {}
+
+
 def registry_roots(county: str) -> list:
     """Every official URL the registry already holds for this county. Counties
     researched before the statewide sweep are not in the leads file at all,
     and those are exactly the ones whose answers we most want to check."""
-    import registry as R
-    c = (R.load().get(county) or {})
+    if not _REG:
+        import registry as R
+        _REG.update(R.load())
+    c = (_REG.get(county) or {})
     out = []
     for v in [(c.get("primary_collector") or {}).get("official_url"),
               (c.get("appraisal_district") or {}).get("official_url"),
@@ -162,14 +186,20 @@ def evidence(result: dict, checked: str) -> list:
         codes[t["status"]] = codes.get(t["status"], 0) + 1
     spread = ", ".join(f"{n}x HTTP {c or 'no answer'}" for c, n in
                        sorted(codes.items(), key=lambda kv: -kv[1]))
+    soft = result.get("soft404") or []
+    caveat = ""
+    if soft:
+        # Without this the row reads as though dozens of real pages were found.
+        caveat = (f" {len(soft)} of these host(s) answered HTTP 200 to a path that cannot exist, so "
+                  f"a 200 from them means nothing; only the content of a page counts there.")
     rows = [{
         "url": "; ".join(f"https://{h}/" for h in hosts),
         "checked": checked,
         "saw": (f"{len(tried)} bulk-data paths requested by name across {len(hosts)} official "
                 f"host(s) — the landing-page and directory names the ACT publishers Dallas, "
                 f"Angelina and Ector actually use — rather than only following links. Responses: "
-                f"{spread}. {len(result.get('listings') or [])} directory listing(s) returned. "
-                f"Nothing was guessed by filename and no access control was touched."),
+                f"{spread}.{caveat} {len(result.get('listings') or [])} directory listing(s) "
+                f"returned. Nothing was guessed by filename and no access control was touched."),
     }]
     for f in (result.get("files") or [])[:6]:
         rows.append({"url": f["url"], "checked": checked,
@@ -207,18 +237,58 @@ def save_hunts(new: dict, path: str = HUNTS) -> None:
     os.replace(tmp, path)
 
 
+def _one(n: str, lead: dict, roots: list) -> tuple:
+    try:
+        return n, hunt(lead, extra_roots=roots), None
+    except NoHosts as e:
+        return n, None, str(e)
+    except Exception as e:                                   # noqa: BLE001
+        # One county's exception must not end a statewide hunt, and it must not
+        # look like a clean miss either.
+        return n, None, f"{type(e).__name__}: {e}"
+
+
+def _drain(stream, total: int):
+    """Save and yield each county as it lands."""
+    import datetime
+    for n, r, err in stream:
+        if r is not None:
+            r["county"], r["checked"] = n, datetime.date.today().isoformat()
+            save_hunts({n: r})
+        yield n, r, err
+
+
 def main(argv: list) -> int:
     import datetime
+    from concurrent.futures import ThreadPoolExecutor
     import discover as DSC
     leads = DSC.load()
     names = [a for a in argv if not a.startswith("-")]
+    jobs = 1
+    for a in argv:
+        if a.startswith("--jobs"):
+            jobs = int(a.split("=")[1]) if "=" in a else 6
+    # The throttle is per host and different counties are different hosts, so
+    # running several at once is no faster against any one server.
+    work = []
     for n in names:
         lead = dict(leads.get(n) or {"county": n})
         lead.setdefault("county", n)
-        try:
-            r = hunt(lead, extra_roots=registry_roots(n))
-        except NoHosts as e:
-            print(f"\n===== {n}: NOT SEARCHED — {e}")
+        work.append((n, lead, registry_roots(n)))
+    # Saved as each county finishes, not at the end: a statewide hunt takes
+    # hours and an interruption must keep the counties it completed.
+    if jobs > 1:
+        from concurrent.futures import as_completed
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            futs = [pool.submit(_one, *a) for a in work]
+            stream = (f.result() for f in as_completed(futs))
+            results = list(_drain(stream, len(work)))
+    else:
+        results = list(_drain((_one(*a) for a in work), len(work)))
+    for n, r, err in results:
+        if err:
+            print(f"\n===== {n}: NOT SEARCHED — {err}")
+            sys.stdout.flush()
             continue
         ok = sum(1 for t in r["tried"] if t["status"] == 200)
         print(f"\n===== {n}: {len(r['tried'])} paths requested, {ok} answered 200, "
@@ -228,8 +298,6 @@ def main(argv: list) -> int:
         for f in r["files"]:
             print(f"   FILE     {f['url']}\n            {f['status']} {f['bytes']} {f['type']}")
         sys.stdout.flush()
-        r["county"], r["checked"] = n, datetime.date.today().isoformat()
-        save_hunts({n: r})
     return 0
 
 

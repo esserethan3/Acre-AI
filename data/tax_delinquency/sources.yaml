@@ -7064,6 +7064,11 @@ counties:
       checked: '2026-09-11'
       saw: the county home page is readable and carries only tax-RATE material — abatement guidelines,
         TIRZ reports, Comptroller links. Every property-tax link points at grayson.propertytaxpayments.net
+    - url: https://grayson.propertytaxpayments.net/landing-page-en-us
+      checked: '2026-09-11'
+      saw: 'asked once more on this date from the same environment, with no headers, cookies or workarounds:
+        still HTTP 403 Forbidden. Four of the six counties recorded BLOCKED answered on this re-check
+        and this one did not, so the refusal is not a passing outage. Not bypassed.'
     last_verified: '2026-09-11'
     notes: null
     quality:
@@ -10939,6 +10944,11 @@ counties:
       checked: '2026-09-11'
       saw: one page reachable, carrying no tax-roll or delinquency material. The tax office's own section
         was never read
+    - url: https://www.co.liberty.tx.us/page/liberty.TaxAssessor
+      checked: '2026-09-11'
+      saw: 'asked once more on this date from the same environment, with no headers, cookies or workarounds:
+        still HTTP 403 Forbidden. Four of the six counties recorded BLOCKED answered on this re-check
+        and this one did not, so the refusal is not a passing outage. Not bypassed.'
     last_verified: '2026-09-11'
     notes: null
     quality:

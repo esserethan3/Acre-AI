@@ -416,6 +416,18 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
                   f"{ing.get('current_tax_year')} — bump it, or a year of delinquency goes silently missing"})
     if counters["unknown"] and counters["delinquent"] == 0:
         f.append({"severity": "FAIL", "message": "no record could be established as delinquent — publishing would infer debt from an unpaid balance"})
+    # THE MATCH-RATE FLOOR, WHICH THIS PATH DID NOT HAVE. validate.check_run
+    # has enforced it since the beginning, and the streaming path never calls
+    # check_run — it re-implements a subset of the findings inline, and this
+    # one was not in the subset. Every streaming county has been running
+    # without it. It went unnoticed because Dallas, Cameron, Angelina and
+    # Tarrant all match well; Ector matched ZERO rows on an otherwise perfect
+    # parse of 1,425,946 records and the run reported QA PASS.
+    if report["match_rate"] is not None and report["match_rate"] < V.MIN_MATCH_RATE:
+        f.append({"severity": "FAIL", "message":
+                  f"only {report['match_rate']:.1%} of records matched a parcel — the account "
+                  f"identifier does not line up with this county's apn; publishing would attach a "
+                  f"few accidental matches and silently drop the rest"})
     if prev and (prev.get("parsed_record_count") or 0) and qa["parsed_record_count"] < prev["parsed_record_count"] * V.COLLAPSE_RATIO:
         f.append({"severity": "FAIL", "message": f"record count collapsed from {prev['parsed_record_count']:,} to {qa['parsed_record_count']:,}"})
     if prev and prev.get("sum_total_due") not in (None, "0"):

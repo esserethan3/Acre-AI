@@ -3863,7 +3863,7 @@ counties:
   Ector:
     county_name: Ector
     county_fips: '48135'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
       name: null
       type: null
@@ -3873,32 +3873,171 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      source_type: bulk_download
+      official: true
+      source_url: https://www.ectorcad.org/downloads/ubf/UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP
+      landing_page_url: https://www.ectorcad.org/home/downloads
+      file_format: fixed_width_ascii_in_zip
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+      source_name: Ector CAD Unpaid Balance File (ACT TRW)
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'Parses on Dallas''s ACT TRW config unchanged: 1,425,946 records, 247 rejected,
+      0 wrong-length lines, 536,006 established delinquent. BLOCKED ON AN IDENTIFIER CROSSWALK, exactly
+      as Tarrant was: the file''s TAX-UNIT-ACCT is a CAD account (''R100057233'') while ACRE''s Ector
+      apn is a 17-character geo id (''26790-00501-01100''), and no transformation of one produces the
+      other. Ector CAD publishes certified appraisal roll exports that should carry both identifiers;
+      that is the bridge to build.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.ectorcad.org/home/downloads
+      checked: '2026-09-11'
+      saw: 'Downloads page listing UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP beside certified appraisal,
+        preliminary and mineral rolls. The page says of the UBF: ''This file includes ONLY accounts that
+        have an original tax amount due, and there are no penalty or interest amounts calculated. Also
+        includes a record layout with file totals.'''
+    - url: https://www.ectorcad.org/downloads/ubf/UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP
+      checked: '2026-09-11'
+      saw: '52,520,459 bytes. Members: Field_layout.txt (41 fields, last ending at position 534), Important_Read_Me.txt
+        (''Amounts due are current as of 08/20/2026''), UNPAID ACCOUNTS SUMMARY.txt (Count/Levy/Levy Due
+        per jurisdiction per year from 1987), and UNPAID ACCOUNTS.txt (763,013,255 bytes, 535-byte lines).
+        Summary header reads ''TRW UNPAID ACCOUNTS SUMMARY WITH 2025 PAID'' and ''Program:tc404_file v1.41''
+        — ACT''s own program name.'
+    last_verified: '2026-09-11'
+    notes: 'ACT TRW, PUBLISHED UNDER A DIFFERENT NAME. This county is why the trwfile hunt failed. Ector
+      publishes the ACT bulk delinquency export as UNPAID_BALANCE_FILE_<date>.ZIP, not trwfile.<date>.zip,
+      and the zip''s own summary member names the product outright: ''TRW UNPAID ACCOUNTS SUMMARY WITH
+      2025 PAID'', ''Program:tc404_file v1.41''. The shipped Field_layout.txt is the Dallas TRW layout
+      field for field: 41 fields ending at position 534, ACCOUNT / YEAR / JURISDICTION / TAX-UNIT-ACCT
+      (documented as ''Appraisal District No.'') / LEVY and LEVY-BALANCE with assumed decimals / DUE-DATE
+      YYYYMMDD / SUIT valued ''A,J,L'' / DEFERRAL ''D'' / TOT_AMT_DUE with 30-, 60- and 90-day ageing.
+      Dallas''s production ingestion config parses it unchanged, which is the third county to verify the
+      act_trw family.
+
+
+      THE LESSON IS ABOUT THE SIGNAL, NOT THE COUNTY. Three counties now publish this product under three
+      unrelated filenames from three unrelated directories: Dallas trwfile.<serial>.zip, Angelina trwfile.<date>.zip,
+      Ector UNPAID_BALANCE_FILE_<date>.ZIP. Searching for the filename was searching for the wrong thing.
+      The reliable signature is the 534-byte record with SUIT ''A,J,L'' and DEFERRAL ''D'', and the reliable
+      search is for any bulk file on an ACT county''s site whatever it is called.
+
+
+      RECONCILIATION IS SHIPPED WITH IT. ''UNPAID ACCOUNTS SUMMARY.txt'' gives Count, Levy and Levy Due
+      per jurisdiction per year, from 1987 forward — the county''s own aggregate to check a run against.
+
+
+      THE CAD''S OWN PAGE UNDERSTATES IT: ''This file includes ONLY accounts that have an original tax
+      amount due, and there are no penalty or interest amounts calculated.'' True as far as it goes —
+      there is no separable penalty or interest column, exactly as in Dallas — but the file is the unpaid
+      population with due dates and suit and deferral flags, not a billing extract.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    ingestion:
+      adapter: fixed_width
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      record_length: 534
+      implied_decimals: 2
+      delinquent_rule: past_due_date_with_balance
+      taxing_unit_type: unknown
+      source_date: null
+      columns:
+        account:
+        - 42
+        - 34
+        source_account:
+        - 0
+        - 34
+        tax_year:
+        - 34
+        - 4
+        taxing_unit:
+        - 38
+        - 4
+        base_tax:
+        - 76
+        - 11
+        due_date:
+        - 100
+        - 8
+        total_due:
+        - 489
+        - 11
+        suit_flag:
+        - 121
+        - 1
+        deferred_flag:
+        - 218
+        - 1
+        attorney_fee:
+        - 204
+        - 7
+        other_fee:
+        - 211
+        - 7
+        installment_flag:
+        - 488
+        - 1
+        owner:
+        - 225
+        - 40
+        mailing:
+        - 265
+        - 40
+      fields:
+        account: account
+        tax_year: tax_year
+        taxing_unit: taxing_unit
+        base_tax: base_tax
+        due_date: due_date
+        total_due: total_due
+        suit_flag: suit_flag
+        deferred_flag: deferred_flag
+        attorney_fee: attorney_fee
+        other_fee: other_fee
+        installment_flag: installment_flag
+        owner: owner
+        mailing: mailing
+      unit_code_map: true
+      flag_values:
+        suit:
+        - A
+        - J
+        - L
+        deferred:
+        - D
+        installment:
+        - Q
+        - H
+        - D
+        - Y
+      taxing_unit_name: Ector County Tax Office (ACT TRW jurisdictions)
+      zip_member: UNPAID ACCOUNTS.txt
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: HIGH
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: INCLUDED_COUNTY_ASSERTS
+      tax_suit_confidence: CONFIRMED
+    vendor:
+      key: act_trw
+      name: ACT 'trwfile' delinquent export
+      version: tc404_file v1.41
+      proof: CONFIRMED
   Edwards:
     county_name: Edwards
     county_fips: '48137'
@@ -7070,7 +7209,7 @@ counties:
   Kimble:
     county_name: Kimble
     county_fips: '48267'
-    research_status: NOT_RESEARCHED
+    research_status: PARTIAL
     primary_collector:
       name: null
       type: null
@@ -7080,32 +7219,62 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      source_type: bulk_download
+      official: true
+      source_url: https://kimblecad.org/wp-content/uploads/2024/03/DelinquentTaxRollExport.zip
+      landing_page_url: https://kimblecad.org/downloads/
+      file_format: fixed_width_ascii_in_zip
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+      source_name: Kimble CAD Delinquent Tax Roll Export (2022)
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: LOW
+    public_access: open download, no login, no fee — but the newest delinquent export is from 2022
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    automation_notes: 'The format is the True Automation collection transfer file already documented for
+      Taylor, so an adapter would be shared. The obstacle is currency, not format: ask the CAD or the
+      collector for a current export.'
+    records_request_required: true
+    evidence:
+    - url: https://kimblecad.org/downloads/
+      checked: '2026-09-11'
+      saw: 'Downloads page with a ''Delinquent Tax Roll Reports'' section: ''Delinquent Tax Roll Report
+        2023'' (PDF), ''Delinquent Tax Roll Report 2022'' (PDF) and ''Delinquent Tax Roll Export 2022''
+        (ZIP). Separately listed: ''2021 Collection Transfer Files'' pointing at coll_tot.zip. The page
+        says nothing about what any of them contain, who produces them or how current they are.'
+    - url: https://kimblecad.org/wp-content/uploads/2024/03/DelinquentTaxRollExport.zip
+      checked: '2026-09-11'
+      saw: 183,369 bytes, Last-Modified 14 March 2024. Members col_dat.txt and col_tot.txt - the same
+        data/totals pair as Taylor's True Automation collection transfer export, so this is that vendor
+        product. The export covers 2022 and nothing newer is published.
+    last_verified: '2026-09-11'
+    notes: PARTIAL rather than CONFIRMED_DOWNLOAD because what is published is FOUR YEARS OLD. A 2022
+      delinquent export cannot say who is delinquent now, and publishing it as current coverage would
+      be exactly the false claim this layer exists to refuse. The format is solved - it is Taylor's vendor
+      product - so the records request here asks for currency, not for data that does not exist.
     discovery:
       classification: DISCOVERY_HIGH
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: NOT_BUILT
+      semantic_confidence: MEDIUM
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: true_automation_collections
+      name: True Automation Collection Transfer File
+      version: null
+      proof: SUSPECTED
   King:
     county_name: King
     county_fips: '48269'
@@ -8595,7 +8764,7 @@ counties:
   Midland:
     county_name: Midland
     county_fips: '48329'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
       name: null
       type: null
@@ -8605,32 +8774,58 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      source_type: bulk_download
+      official: true
+      source_url: https://midcad.org/wp-content/uploads/2026/01/2024-and-Prior-Years-Delinquent-Attorney-File-2.zip
+      landing_page_url: https://midcad.org/
+      file_format: CSV_in_zip
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+      source_name: Midland CAD Delinquent Attorney File
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: CSV and XLSX of the same content, plus a _matrix.txt. Buildable once the column
+      meanings are read; no layout document is published.
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://midcad.org/wp-content/uploads/2026/01/2024-and-Prior-Years-Delinquent-Attorney-File-2.zip
+      checked: '2026-09-11'
+      saw: 120,361,355 bytes, Last-Modified 2 January 2026. Members '2025 DELINQUENT ATTORNEY FILE.csv',
+        the same as .xlsx, and a _matrix.txt. A delinquent attorney file is the population a county turns
+        over to its delinquent-tax counsel, which is a statement by the county that these accounts are
+        delinquent.
+    - url: https://midcad.org/
+      checked: '2026-09-11'
+      saw: The appraisal district's own pages do NOT mention the delinquent attorney file, describe its
+        contents, or link it from a data page - it was found only in page source. So the file is public
+        and reachable but undocumented by its publisher.
+    last_verified: '2026-09-11'
+    notes: 'The file exists, is current to January 2026, and is named unambiguously. What is missing is
+      the publisher''s description: nothing on midcad.org says what the columns mean, which taxing units
+      are covered, or whether the current year is included. The name says ''2024 and Prior Years'' while
+      the member inside says ''2025'', and that disagreement has to be resolved before any year is claimed.
+      Recorded as CONFIRMED_DOWNLOAD because a bulk file of delinquent accounts is verifiably published;
+      semantic_confidence stays MEDIUM and current_year_policy UNKNOWN because the county has not said.'
     discovery:
       classification: DISCOVERY_HIGH
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: NOT_BUILT
+      semantic_confidence: MEDIUM
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Milam:
     county_name: Milam
     county_fips: '48331'
@@ -10435,7 +10630,7 @@ counties:
   Sabine:
     county_name: Sabine
     county_fips: '48403'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
       name: null
       type: null
@@ -10445,32 +10640,59 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
+      source_type: bulk_download
+      official: true
+      source_url: https://www.co.sabine.tx.us/upload/page/3457/DELINQUENT%20ROLL%2007-27-2026.xlsx
+      landing_page_url: https://www.co.sabine.tx.us/page/sabine.County.Assessor.Collector
+      file_format: XLSX
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
       account_lookup_available: null
+      source_name: Sabine County Delinquent Tax Roll Listing
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'Buildable: a single-sheet xlsx, 58 columns, one row per property per taxing unit.
+      geoid is the join candidate. No layout document is published, so column meanings rest on their headers
+      alone.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.co.sabine.tx.us/page/sabine.County.Assessor.Collector
+      checked: '2026-09-11'
+      saw: The Assessor-Collector's own page offers 'Delinquent Tax Roll Listing as of 07/27/2026' and
+        states '(Listing is updated every Monday)'. This is the collector publishing it, not the appraisal
+        district.
+    - url: https://www.co.sabine.tx.us/upload/page/3457/DELINQUENT ROLL 07-27-2026.xlsx
+      checked: '2026-09-11'
+      saw: '11,354,410 bytes. One sheet, 58,814 rows x 58 columns. Header row: yr, id, code, geoid, ownerid,
+        owner_name, owner_incareof, owner_line1..3, owner_city and on. ''code'' varies within one property
+        (1, 31, 60 on the same id), so this is one row per property PER TAXING UNIT, not per account -
+        the per-unit detail the model needs, and a double-counting risk if the rows were summed naively.
+        NOTE the sheet is named ''DELINQUENT ROLL 06-24-2026'' while the file is dated 07-27-2026; the
+        sheet name is stale and the file date should be trusted over it.'
+    last_verified: '2026-09-11'
+    notes: 'The county publishes no layout and no totals, so column meanings rest on their headers. current_year_policy
+      is UNKNOWN: nothing on the page or in the file says whether the current year''s unpaid bills are
+      in the listing or held out, and ''delinquent roll'' alone does not settle it. That question goes
+      to the collector before any figure is published.'
     discovery:
       classification: DISCOVERY_HIGH
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: MEDIUM
+      parcel_match_rate: null
+      financial_reconciliation: NO_AGGREGATE_PUBLISHED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   San Augustine:
     county_name: San Augustine
     county_fips: '48405'
@@ -11365,17 +11587,17 @@ counties:
       OVERLAP: Tarrant collects for slices of Denton, Ellis, Johnson, Parker and Wise; 96,397 records
       carry an Overlap County Code and are excluded, because that property is in that county.
 
-      INGESTING. 13,716,250 records parsed, 0 rejected, 0 invalid, 0 duplicates, 0 ambiguous;
-      3,802,465 rows matched a parcel, every one EXACT through the crosswalk; 3,180,959 established
-      delinquent; 15,393 parcels carry a delinquency or deferral; $155,100,694.90 delinquent across
-      tax years 1939-2025. QA PASS.
+      INGESTING. 13,716,250 records parsed, 0 rejected, 0 invalid, 0 duplicates, 0 ambiguous; 3,802,465
+      rows matched a parcel, every one EXACT through the crosswalk; 3,180,959 established delinquent;
+      15,393 parcels carry a delinquency or deferral; $155,100,694.90 delinquent across tax years 1939-2025.
+      QA PASS.
 
       WHY parcel_match_rate IS 0.2772 AND WHY THAT IS NOT A DEFECT. It is the share of ROWS, and this
-      file is a full tax roll rather than a delinquent-only one: 13.7M receivables covering every
-      account, every taxing unit and every year, most of them paid. The unmatched majority is
-      business personal property, mineral accounts and accounts with no map number - none of which is
-      a land parcel. The figure comparable to Collin''s 0.7674 is the crosswalk''s own coverage, 90.29%
-      of ACRE''s Tarrant parcels. Both are recorded because they answer different questions.'
+      file is a full tax roll rather than a delinquent-only one: 13.7M receivables covering every account,
+      every taxing unit and every year, most of them paid. The unmatched majority is business personal
+      property, mineral accounts and accounts with no map number - none of which is a land parcel. The
+      figure comparable to Collin''s 0.7674 is the crosswalk''s own coverage, 90.29% of ACRE''s Tarrant
+      parcels. Both are recorded because they answer different questions.'
     ingestion:
       adapter: fixed_width
       expect: zip_or_xlsx
@@ -11453,7 +11675,7 @@ counties:
   Taylor:
     county_name: Taylor
     county_fips: '48441'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
       name: null
       type: null
@@ -11463,32 +11685,81 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      source_type: bulk_download
+      official: true
+      source_url: https://taylor-cad.org/wp-content/uploads/2026/09/TaylorCAD_CollData_Delinquent_11Sep26.zip
+      landing_page_url: https://taylor-cad.org/data-downloads/
+      file_format: fixed_width_ascii_in_zip
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+      source_name: 'Taylor CAD Collections Data Export: Delinquent Taxes'
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'Buildable now: 1,459-byte fixed-width, positions documented by the vendor. Blocked
+      on nothing but adapter work. geo_id (pos 18-67) is the join candidate and must be checked against
+      ACRE''s Taylor apn before ingestion.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://taylor-cad.org/data-downloads/
+      checked: '2026-09-11'
+      saw: 'Downloads page separating three collection products by name: ''Collections Data Export'' (standard
+        tax roll), ''Collections Data Export: Current Year with Paid Bills'', and ''Collections Data Export:
+        Delinquent Taxes''. Four weekly vintages of each are kept — 20Aug26, 28Aug26, 04Sep26, 11Sep26
+        — so the cadence is weekly. THE COUNTY ITSELF MAKES THE CURRENT/DELINQUENT SPLIT; this layer does
+        not have to infer it.'
+    - url: https://taylor-cad.org/wp-content/uploads/2023/12/CollectionTransferFileLayout_8_1_0_x.pdf
+      checked: '2026-09-11'
+      saw: 'Published record layout, titled ''True Automation Collection Transfer File Layout - 8.0.50.x''.
+        States: ''Each record in the data file will contain information about a bill within the collections
+        system.'' Fields include prop_id(1-12), geo_id(18-67), entity_cd(785-789), entity_tax_yr(790-793),
+        effective_due_dt(836-860), base_mno/base_ins (original) SEPARATE FROM base_mno_due/base_ins_due
+        (outstanding), suit_num(935-984), judgement_date(1035-1059), deferral_begin/end(1188-1237, documented
+        as Over-65 Deferral), bill_type (L=Levy, S=Supplement). A totals file gives bill_count and sums
+        per entity/year — a reconciliation aggregate shipped with the data.'
+    - url: https://taylor-cad.org/wp-content/uploads/2026/09/TaylorCAD_CollData_Delinquent_11Sep26.zip
+      checked: '2026-09-11'
+      saw: '1,625,341 bytes. Members coll_dat.txt (54,305,439 bytes) and coll_tot.txt (44,700). Read against
+        the published layout: 37,221 records, 37,150 carrying an amount due, every record carrying an
+        effective_due_dt, 7,415 with a suit number, 3,861 with an Over-65 deferral, tax years 1997-2024.
+        Max year 2024 against a 2026 file is the county''s own delinquent/current split showing through.'
+    last_verified: '2026-09-11'
+    notes: 'A NEW VENDOR FAMILY, NOT JUST A COUNTY. The layout document is titled for the VENDOR - True
+      Automation - not for Taylor, so this is a product other True Automation collection counties can
+      be expected to publish. Kimble''s downloads page carries col_dat.txt and col_tot.txt, the same member
+      names, which is the first sibling.
+
+
+      NOT YET INGESTING. The record is 1,459 bytes on disk where the published layout documents fields
+      to 1,450; the PDF is titled 8.0.50.x while its filename says 8_1_0_x, so the file is a later version
+      with fields the document does not cover. Every documented position verified correct against real
+      records, so the extra bytes are at the tail. Money carries two implied decimals: the raw sum reads
+      $441,287,221 as whole units and $4,412,872.21 with the decimal, and only the latter is credible
+      for a county of this size. That has to be confirmed against coll_tot.txt before any figure is published.'
     discovery:
       classification: DISCOVERY_HIGH
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: HIGH
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: CONFIRMED
+    vendor:
+      key: true_automation_collections
+      name: True Automation Collection Transfer File
+      version: 8.0.50.x / 8.1.0.x
+      proof: CONFIRMED
   Terrell:
     county_name: Terrell
     county_fips: '48443'

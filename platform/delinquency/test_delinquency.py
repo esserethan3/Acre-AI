@@ -858,6 +858,12 @@ check(not _miss["files"] and all(t["status"] == 404 for t in _miss["tried"]),
 _shut = AH.hunt({"site": "https://x.org/", "fetched": []},
                 get=lambda u: (403, "", u), head=lambda u: {"status": 403})
 check(not _shut["files"], "a host that refuses us is left alone, not worked around")
+_ev = AH.evidence(_miss, "2026-09-11")
+check(_ev and "404" in _ev[0]["saw"] and "paths requested by name" in _ev[0]["saw"],
+      "a miss becomes evidence naming the hosts, the count and the codes seen")
+check(len(AH.evidence(_r, "2026-09-11")) > 1 and
+      "lead until its bytes are read" in AH.evidence(_r, "2026-09-11")[1]["saw"],
+      "and a hit is recorded as a lead, never as a confirmed source")
 try:
     AH.hunt({"county": "Nowhere"}, get=lambda u: (200, "", u))
     check(False, "a county with no host to ask refuses instead of reporting nothing found")

@@ -41,7 +41,8 @@
     "modified": "Fri, 28 Aug 2026 23:30:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Estimated Tax Calculator (Excel)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://andrewscad.org/wp-content/uploads/2026/08/2026-Tax-Calc-Est.xlsx"
    },
@@ -50,7 +51,8 @@
     "modified": "Sat, 08 Aug 2026 00:15:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 GIS Map",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/zip",
     "url": "https://andrewscad.org/wp-content/uploads/2026/08/2026-GIS-Map.zip"
    },
@@ -59,7 +61,8 @@
     "modified": "Fri, 24 Jul 2026 00:24:30 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll (PACS Files)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/zip",
     "url": "https://andrewscad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll.zip"
    },
@@ -68,7 +71,8 @@
     "modified": "Fri, 24 Jul 2026 00:37:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Appraisal Roll (Excel)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://andrewscad.org/wp-content/uploads/2026/07/2026-Certified-Mineral-Appraisal-Roll.xlsx"
    },
@@ -77,7 +81,8 @@
     "modified": "Fri, 24 Jul 2026 00:38:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Real Appraisal Roll (Excel)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://andrewscad.org/wp-content/uploads/2026/07/2026-Certified-Real-Appraisal-Roll.xlsx"
    },
@@ -86,7 +91,8 @@
     "modified": "Thu, 24 Jul 2025 21:49:31 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll (PACS Files)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/zip",
     "url": "https://andrewscad.org/wp-content/uploads/2025/07/2025-Certified-Roll-PACS-FILES.zip"
    },
@@ -95,7 +101,8 @@
     "modified": "Thu, 24 Jul 2025 21:17:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll (Excel)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/zip",
     "url": "https://andrewscad.org/wp-content/uploads/2025/07/2025-Certified-Appr-Rolls-Excel.zip"
    },
@@ -104,7 +111,8 @@
     "modified": "Thu, 08 Aug 2024 08:57:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll (PACS Files)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/zip",
     "url": "https://andrewscad.org/wp-content/uploads/2024/08/2024-Certified-Appraisal-Roll.zip"
    },
@@ -113,7 +121,8 @@
     "modified": "Thu, 08 Aug 2024 08:58:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Mineral Roll (Excel)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/zip",
     "url": "https://andrewscad.org/wp-content/uploads/2024/08/2024-Ceritified-Mineral-Roll.zip"
    },
@@ -122,7 +131,8 @@
     "modified": "Thu, 08 Aug 2024 08:58:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Real Roll (Excel)",
+    "text_source": "https://andrewscad.org/tax-information/",
     "type": "application/zip",
     "url": "https://andrewscad.org/wp-content/uploads/2024/08/2024-Certified-Real-Roll.zip"
    },
@@ -205,7 +215,8 @@
     "modified": "Fri, 24 Jul 2026 18:26:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Appraisal Roll",
+    "text_source": "https://aransascad.org/",
     "type": "application/zip",
     "url": "https://aransascad.org/wp-content/uploads/2026/07/ARANSAS-CAD-2026-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -214,7 +225,8 @@
     "modified": "Tue, 21 Jul 2026 16:29:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Roll",
+    "text_source": "https://aransascad.org/",
     "type": "application/zip",
     "url": "https://aransascad.org/wp-content/uploads/2026/07/2026-07-20-Certified-Roll.zip"
    }
@@ -625,7 +637,8 @@
     "modified": "Tue, 21 Jul 2026 17:15:41 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Export",
+    "text_source": "https://atascosacad.com/data-export/",
     "type": "application/zip",
     "url": "https://atascosacad.com/wp-content/uploads/2026/07/2026-ATASCOSA-CERTIFIED-EXPORT.zip"
    }
@@ -854,7 +867,8 @@
     "modified": "Fri, 14 Aug 2026 18:36:22 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Roll",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-ALL-ENTITIES_1.zip"
    },
@@ -863,7 +877,8 @@
     "modified": "Fri, 14 Aug 2026 18:36:28 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2026/08/2026-MINERAL-CERTIFIED-ROLL-ALL-ENTITIES.zip"
    },
@@ -872,7 +887,8 @@
     "modified": "Thu, 21 May 2026 15:11:18 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Roll",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2026/05/2026_PRELIMINARY-ROLL.zip"
    },
@@ -881,7 +897,8 @@
     "modified": "Tue, 05 Aug 2025 16:22:50 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Roll",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2025/08/2025-CERTIFIED-ROLL.zip"
    },
@@ -890,7 +907,8 @@
     "modified": "Thu, 01 May 2025 15:31:59 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Preliminary Roll",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2025/05/2025-PRELIMINARY-ROLL.zip"
    },
@@ -899,7 +917,8 @@
     "modified": "Thu, 22 Aug 2024 14:15:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2024/08/2024-CERTIFIED-ROLL-ALL-ENTITIES.zip"
    },
@@ -908,7 +927,8 @@
     "modified": "Wed, 29 May 2024 21:29:34 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Preliminary Appraisal Roll",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2024/05/2024-PRELIMINARY-APPRAISAL-ROLL.zip"
    },
@@ -917,7 +937,8 @@
     "modified": "Mon, 28 Aug 2023 16:39:11 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Bandera CAD Certified Appraisal Roll Export (Zip File)",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2023/08/2023-CERTIFIED-ROLL.zip"
    },
@@ -926,7 +947,8 @@
     "modified": "Tue, 06 Jun 2023 06:09:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Bandera CAD Certified Appraisal Roll Export (Zip File)",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2023/06/2022-CERTIFIED-ROLLALL-ENTITIES.zip"
    },
@@ -935,7 +957,8 @@
     "modified": "Mon, 12 Jun 2023 20:28:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "GIS Data Download",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2023/06/Data.zip"
    },
@@ -944,7 +967,8 @@
     "modified": "Tue, 06 Jun 2023 06:08:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Bandera CAD Certified Appraisal Roll Export (Zip File)",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/zip",
     "url": "https://bancad.org/wp-content/uploads/2023/06/2021-Bandera-CAD-Certified-Appraisal-Roll-Export.zip"
    },
@@ -953,7 +977,8 @@
     "modified": "Tue, 06 Jun 2023 06:08:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Bandera CAD Property List (Excel File)",
+    "text_source": "https://bancad.org/downloads-data-download-disclaimer/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://bancad.org/wp-content/uploads/2023/06/Bandera-CAD-Property-List-20210831.xlsx"
    }
@@ -1059,7 +1084,8 @@
     "modified": "Tue, 18 Aug 2026 19:41:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 DATA EXPORT FILES \u2013 REAL PROPERTY AS OF 8.18.2026",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/08/REAL-PROPERTY-EXTRACT-8.18.2026.zip"
    },
@@ -1068,7 +1094,8 @@
     "modified": "Thu, 30 Jul 2026 18:28:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 DATA EXPORT FILES \u2013 CERTIFIED REAL PROPERTY",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/07/2026-RE-PUBLIC-DOWNLOAD-AS-OF-CERTIFICATION.zip"
    },
@@ -1077,7 +1104,8 @@
     "modified": "Tue, 18 Aug 2026 19:41:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 DATA EXPORT FILES \u2013 PERSONAL PROPERTY AS OF 8.18.2026",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/08/PERSONAL-PROPERTY-EXTRACT-8.18.2026.zip"
    },
@@ -1086,7 +1114,8 @@
     "modified": "Thu, 30 Jul 2026 18:29:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 DATA EXPORT FILES \u2013 CERTIFIED PERSONAL PROPERTY",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/07/2026-PP-PUBLIC-DOWNLOAD-AS-OF-CERTIFICATION.zip"
    },
@@ -1095,7 +1124,8 @@
     "modified": "Mon, 28 Jul 2025 20:27:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 DATA EXPORT FILES as of CERTIFICATION",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2025/07/DATA-EXPORT-7.28.2025.zip"
    },
@@ -1104,7 +1134,8 @@
     "modified": "Wed, 14 Jan 2026 21:33:04 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 DATA EXPORT FILES as of LATEST SUPPLEMENT",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/01/DATA-EXPORT-01.14.2026.zip"
    },
@@ -1113,7 +1144,8 @@
     "modified": "Mon, 28 Jul 2025 21:07:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 DATA EXPORT FILES",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2025/07/2024-DATA-EXPORT-FILE-1.zip"
    },
@@ -1122,7 +1154,8 @@
     "modified": "Fri, 10 Apr 2026 15:46:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "GIS FILES",
+    "text_source": "https://bastropcad.org/exports-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/GIS/Bastrop.zip"
    },
@@ -1131,7 +1164,8 @@
     "modified": "Thu, 30 Jul 2026 18:28:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Reports",
+    "text_source": "https://bastropcad.org/2026-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/07/2026-CERTIFIED-REPORTS.zip"
    },
@@ -1140,7 +1174,8 @@
     "modified": "Fri, 05 Jun 2026 14:59:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Appraisal Roll Summary and New Value Reports",
+    "text_source": "https://bastropcad.org/2026-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/06/06.03.2026-TU-APPRAISAL-ROLL-SUMMARY-REPORTS.zip"
    },
@@ -1149,7 +1184,8 @@
     "modified": "Thu, 28 May 2026 11:54:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Appraisal Roll Summary and New Value Reports",
+    "text_source": "https://bastropcad.org/2026-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/05/APPRAISAL-ROLL-SUMMARY-AND-NEW-CONST.zip"
    },
@@ -1158,7 +1194,8 @@
     "modified": "Thu, 28 May 2026 11:54:26 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Effective Rate Assumption Reports",
+    "text_source": "https://bastropcad.org/2026-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/05/EFFECTIVE-RATE-ASSUMPTION-REPORT.zip"
    },
@@ -1167,7 +1204,8 @@
     "modified": "Wed, 09 Sep 2026 19:22:28 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Top 10",
+    "text_source": "https://bastropcad.org/2026-valuation-reports/",
     "type": "application/zip",
     "url": "https://bastropcad.org/wp-content/uploads/2026/09/2026-TOP-TEN-TAXPAYER-at-CERTIFICATION.zip"
    }
@@ -1341,7 +1379,8 @@
     "modified": "Tue, 30 Sep 2025 20:09:20 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll CSV",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "application/zip",
     "url": "https://beecad.org/wp-content/uploads/2025/09/BEE-CAD-2025-CERTIFIED-APPRAISAL-ROLL-CSV.zip"
    },
@@ -1350,7 +1389,8 @@
     "modified": "Mon, 30 Sep 2024 21:49:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "text/csv",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1721914066_2024-Bee-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20240722_133337.csv"
    },
@@ -1359,7 +1399,8 @@
     "modified": "Mon, 30 Sep 2024 21:48:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "application/zip",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1722949651_BEE-CAD-2024-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -1368,7 +1409,8 @@
     "modified": "Mon, 30 Sep 2024 21:46:30 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "text/csv",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1690321383_2023-Bee-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20230720_192814.csv"
    },
@@ -1377,7 +1419,8 @@
     "modified": "Mon, 30 Sep 2024 21:45:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Mineral Appraisal Roll (Zip)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "application/zip",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1690321628_BEE-CAD-2023-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -1386,7 +1429,8 @@
     "modified": "Mon, 30 Sep 2024 21:31:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Real and Personal Appraisal Roll (Excel)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "text/csv",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1669127855_2022-BEE-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20220721_183657.csv"
    },
@@ -1395,7 +1439,8 @@
     "modified": "Mon, 30 Sep 2024 21:31:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Mineral Appraisal Roll (Zip)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "application/zip",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1669127897_BEE-CAD-2022-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -1404,7 +1449,8 @@
     "modified": "Mon, 30 Sep 2024 21:26:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Real and Personal Appraisal Roll (Excel)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "text/csv",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1669128061_2021-BEE-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20210717_121334.csv"
    },
@@ -1413,7 +1459,8 @@
     "modified": "Mon, 30 Sep 2024 21:26:20 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Mineral Appraisal Roll (Zip)",
+    "text_source": "https://beecad.org/data-and-records/",
     "type": "application/zip",
     "url": "https://beecad.org/wp-content/uploads/2024/09/1669128157_2021-MINERAL-OPEN-RECORDS.zip"
    }
@@ -1716,7 +1763,8 @@
     "modified": "Tue, 11 Aug 2026 20:10:21 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "File Layout Reference \u2013 Updated 7.2026",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2026/08/2026-Export-Layout-as-of-7.-2026.zip"
    },
@@ -1725,7 +1773,8 @@
     "modified": "Tue, 11 Aug 2026 19:57:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2026 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-TOTALS-ALL-ENTITIES.zip"
    },
@@ -1734,7 +1783,8 @@
     "modified": "Tue, 26 Aug 2025 16:45:13 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2025 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2025/08/2025-CERTIFIED-EXPORT.zip"
    },
@@ -1743,7 +1793,8 @@
     "modified": "Mon, 19 Aug 2024 19:09:15 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2024 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2024/08/2024-CERTIFICATION-EXPORT.zip"
    },
@@ -1752,7 +1803,8 @@
     "modified": "Fri, 18 Aug 2023 19:00:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2023 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/2023-CERTIFIED-EXPORT.zip"
    },
@@ -1761,7 +1813,8 @@
     "modified": "Thu, 03 Aug 2023 13:18:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2022 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/2022-CERTIFIED-DATA-DOWNLOAD.zip"
    },
@@ -1770,7 +1823,8 @@
     "modified": "Thu, 03 Aug 2023 13:20:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2021 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/2021-CERTIFICATION-EXPORT.zip"
    },
@@ -1779,7 +1833,8 @@
     "modified": "Thu, 03 Aug 2023 13:22:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2020 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/2020-CERTIFICATION-EXPORTS-1.zip"
    },
@@ -1788,7 +1843,8 @@
     "modified": "Thu, 03 Aug 2023 13:24:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2019 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/2019-CERTIFED-APPRAISAL-EXPORT-1.zip"
    },
@@ -1797,7 +1853,8 @@
     "modified": "Thu, 03 Aug 2023 13:26:04 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2018 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/2018-Certified-All-Detail.zip"
    },
@@ -1806,7 +1863,8 @@
     "modified": "Thu, 03 Aug 2023 13:27:11 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2017 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/2017-Certified-Export.zip"
    },
@@ -1815,7 +1873,8 @@
     "modified": "Thu, 03 Aug 2023 13:29:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download 2016 Certified Data",
+    "text_source": "https://brazoscad.org/certified-data-downloads/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/Brazos-2016-Certified-Export.zip"
    },
@@ -1824,7 +1883,8 @@
     "modified": "Sat, 02 May 2026 01:06:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Shapefiles Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2026/05/BrazosCADParcels_20260422.zip"
    },
@@ -1833,7 +1893,8 @@
     "modified": "Wed, 28 Aug 2024 20:19:29 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Shapefiles Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2024/08/Public_Parcel_Boundary_certified.zip"
    },
@@ -1842,7 +1903,8 @@
     "modified": "Fri, 29 Sep 2023 19:11:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Shapefiles Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/09/WEB_CERTIFIED_PARCEL_BOUNDARY.zip"
    },
@@ -1851,7 +1913,8 @@
     "modified": "Mon, 25 Mar 2024 13:32:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brazos County Monthly Shapefiles Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2024/03/PUBLIC_PARCEL_BOUNDARY.zip"
    },
@@ -1860,7 +1923,8 @@
     "modified": "Tue, 01 Aug 2023 16:12:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Shapefiles Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/Web_Parcel_Boundary-1.zip"
    },
@@ -1869,7 +1933,8 @@
     "modified": "Tue, 01 Aug 2023 16:14:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brazos County 2021 Certified Shapefiles Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/Website_Parcel_Boundary.zip"
    },
@@ -1878,7 +1943,8 @@
     "modified": "Tue, 01 Aug 2023 16:15:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brazos County 2020 Certified Shapefiles Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/Certified_Parcel_Boundary_.zip"
    },
@@ -1887,7 +1953,8 @@
     "modified": "Tue, 01 Aug 2023 16:17:47 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brazos County Map Book Download",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/Map_Books-08-02-19.zip"
    },
@@ -1896,7 +1963,8 @@
     "modified": "Tue, 01 Aug 2023 16:18:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "1916 Map Book",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/1916_Map_Books.zip"
    },
@@ -1905,7 +1973,8 @@
     "modified": "Tue, 01 Aug 2023 16:20:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "1920 Map Book",
+    "text_source": "https://brazoscad.org/tax-information/gis/",
     "type": "application/zip",
     "url": "https://brazoscad.org/wp-content/uploads/2023/08/1920_Maps_Books.zip"
    }
@@ -2045,7 +2114,8 @@
     "modified": "",
     "status": 429,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 TAX RATES",
+    "text_source": "https://brewstercotad.org/tax-information/",
     "type": "",
     "url": "https://brewstercotad.org/wp-content/uploads/2026/01/2025-TAX-RATES.xlsx"
    },
@@ -2054,7 +2124,8 @@
     "modified": "",
     "status": 429,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 TAX RATES",
+    "text_source": "https://brewstercotad.org/tax-information/",
     "type": "",
     "url": "https://brewstercotad.org/wp-content/uploads/2024/12/2024-TAX-RATES.xlsx"
    },
@@ -2063,7 +2134,8 @@
     "modified": "Mon, 30 Oct 2023 14:51:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 TAX RATES",
+    "text_source": "https://brewstercotad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://brewstercotad.org/wp-content/uploads/2023/10/2023-TAX-RATES.xlsx"
    },
@@ -2072,7 +2144,8 @@
     "modified": "Wed, 29 Nov 2023 21:08:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brewster CAD 2024 Depreciation Schedule",
+    "text_source": "https://brewstercotad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://brewstercotad.org/wp-content/uploads/2023/11/2024-depreciation-rates-2.xlsx"
    },
@@ -2081,7 +2154,8 @@
     "modified": "Sun, 19 Feb 2023 15:15:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brewster CAD 2023 Depreciation Schedule",
+    "text_source": "https://brewstercotad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://brewstercotad.org/wp-content/uploads/2023/02/2023-depreciation-rates.xlsx"
    }
@@ -2200,7 +2274,8 @@
     "modified": "Fri, 17 Jul 2026 21:31:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brown CAD 2026 Certified Real Estate Export",
+    "text_source": "https://brown-cad.org/downloads/",
     "type": "application/zip",
     "url": "https://brown-cad.org/wp-content/uploads/2026/07/Brown-CAD-2026-Certified-Real-Estate-Export.zip"
    },
@@ -2209,7 +2284,8 @@
     "modified": "Fri, 17 Jul 2026 21:31:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brown CAD 2026 Certified Mineral Export",
+    "text_source": "https://brown-cad.org/downloads/",
     "type": "application/zip",
     "url": "https://brown-cad.org/wp-content/uploads/2026/07/Brown-CAD-2026-Certified-Mineral-Export.zip"
    },
@@ -2218,7 +2294,8 @@
     "modified": "Fri, 17 Jul 2026 21:31:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brown CAD 2026 Certified BPP Export",
+    "text_source": "https://brown-cad.org/downloads/",
     "type": "application/zip",
     "url": "https://brown-cad.org/wp-content/uploads/2026/07/Brown-CAD-2026-Certified-BPP-Export.zip"
    },
@@ -2227,7 +2304,8 @@
     "modified": "Fri, 17 Jul 2026 21:40:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brown CAD 2026 Certified Export (ALL PROPERTY TYPES)",
+    "text_source": "https://brown-cad.org/downloads/",
     "type": "application/zip",
     "url": "https://brown-cad.org/wp-content/uploads/2026/07/Brown-CAD-2026-Certified-Export-All-properties.zip"
    },
@@ -2236,7 +2314,8 @@
     "modified": "Thu, 20 Aug 2026 17:00:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Brown CAD Parcel Data (.shp) \u2013 August 20, 2026",
+    "text_source": "https://brown-cad.org/downloads/",
     "type": "application/zip",
     "url": "https://brown-cad.org/wp-content/uploads/2026/08/Brown_CAD_Ownership_8-20-2026.zip"
    }
@@ -2480,7 +2559,8 @@
     "modified": "Wed, 29 Mar 2023 21:37:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Excel file",
+    "text_source": "https://caldwellcad.org/forms/",
     "type": "application/vnd.ms-excel",
     "url": "https://caldwellcad.org/wp-content/uploads/2023/03/Business-Personal-Property-Rendition-Supplemental-Spreadsheet.xls"
    }
@@ -2670,7 +2750,8 @@
     "modified": "Thu, 19 Nov 2020 15:26:25 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Tax Roll",
+    "text_source": "https://callahancad.org/",
     "type": "application/zip",
     "url": "https://callahancad.org/wp-content/uploads/2020/11/2020-CALLAHAN-CAD-TAX-ROLL-BOOK_TAXROLL.zip"
    },
@@ -2679,7 +2760,8 @@
     "modified": "Tue, 21 Dec 2021 16:10:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Tax Roll",
+    "text_source": "https://callahancad.org/",
     "type": "application/zip",
     "url": "https://callahancad.org/wp-content/uploads/2021/12/Callahan-CAD.zip"
    },
@@ -2688,7 +2770,8 @@
     "modified": "Thu, 12 Jan 2023 18:02:01 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Tax Roll",
+    "text_source": "https://callahancad.org/",
     "type": "application/zip",
     "url": "https://callahancad.org/wp-content/uploads/2023/01/2022-Tax-Roll-Book.zip"
    },
@@ -2697,7 +2780,8 @@
     "modified": "Wed, 13 Dec 2023 19:50:25 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Tax Roll",
+    "text_source": "https://callahancad.org/",
     "type": "application/zip",
     "url": "https://callahancad.org/wp-content/uploads/2023/12/2023-Callahan-Tax-Roll-Book.zip"
    },
@@ -2706,7 +2790,8 @@
     "modified": "Wed, 08 Jan 2025 20:29:14 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Tax Roll",
+    "text_source": "https://callahancad.org/",
     "type": "application/zip",
     "url": "https://callahancad.org/wp-content/uploads/2025/01/2024-tax-rolls.zip"
    },
@@ -2715,7 +2800,8 @@
     "modified": "Wed, 24 Jun 2026 00:28:02 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Tax Roll",
+    "text_source": "https://callahancad.org/",
     "type": "application/zip",
     "url": "https://callahancad.org/wp-content/uploads/2026/06/2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip"
    }
@@ -2798,7 +2884,8 @@
     "modified": "Thu, 15 Jun 2023 19:49:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Mineral Notices",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2023/06/Camp.zip"
    },
@@ -2807,7 +2894,8 @@
     "modified": "Thu, 16 May 2024 20:10:58 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Mineral Notices",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2024/05/Camp-Mineral-Notices.zip"
    },
@@ -2816,7 +2904,8 @@
     "modified": "Wed, 21 May 2025 20:48:04 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Mineral Notices",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2025/05/CampCAD-M_N.zip"
    },
@@ -2825,7 +2914,8 @@
     "modified": "Wed, 22 Jul 2026 14:47:34 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Appraisal Roll",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2026/07/2022-CAMP-CAD-CERTIFIED-ROLL.zip"
    },
@@ -2834,7 +2924,8 @@
     "modified": "Wed, 22 Jul 2026 14:55:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Appraisal Roll",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2026/07/2023-CERTIFIED-APPRAISAL-ROLL.zip"
    },
@@ -2843,7 +2934,8 @@
     "modified": "Wed, 22 Jul 2026 14:56:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2026/07/2024-CERTIFIED-APPRAISAL-ROLL.zip"
    },
@@ -2852,7 +2944,8 @@
     "modified": "Wed, 22 Jul 2026 14:57:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2026/07/2025-CAMP-CAD-VALUES-AS-OF-CERTIFICATION.zip"
    },
@@ -2861,7 +2954,8 @@
     "modified": "Thu, 30 Jul 2026 13:14:58 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll",
+    "text_source": "https://campcad.org/downloads/",
     "type": "application/zip",
     "url": "https://campcad.org/wp-content/uploads/2026/07/2026-CAMP-CAD-AS-OF-CERTIFICATION.zip"
    }
@@ -4009,7 +4103,8 @@
     "modified": "Mon, 02 Feb 2026 17:09:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Depreciation Schedule for Tax Year 2026",
+    "text_source": "https://coloradocad.org/tax-rate-calculation-worksheets/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://coloradocad.org/wp-content/uploads/2026/02/CCAD-Depreciation-Table.xlsx"
    },
@@ -4018,7 +4113,8 @@
     "modified": "Tue, 10 Sep 2024 20:21:52 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Depreciation Schedule for Tax Year 2024",
+    "text_source": "https://coloradocad.org/tax-rate-calculation-worksheets/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://coloradocad.org/wp-content/uploads/2024/09/2024-CCAD-BPP-Depreciation-Table-for-Tax-Year-2024.xlsx"
    }
@@ -4115,7 +4211,8 @@
     "modified": "Tue, 14 Apr 2026 18:30:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "CAD Utility Use",
+    "text_source": "https://comanchecad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://comanchecad.org/wp-content/uploads/2026/04/2026-Electric-Water-Usage-for-Website.xlsx"
    }
@@ -4922,7 +5019,8 @@
     "modified": "Mon, 15 Dec 2025 15:14:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733946367_2024-10-02_000533_APPRAISAL_ABSTRACT_SUBDV-2024-Certified-Tax-Roll.zip"
    },
@@ -4931,7 +5029,8 @@
     "modified": "Mon, 15 Dec 2025 15:14:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 BPP",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733947038_DELTA-CAD-2024-CERTIFIED-BPP-OPEN-RECORDS.zip"
    },
@@ -4940,7 +5039,8 @@
     "modified": "Mon, 15 Dec 2025 15:15:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733947167_2023-07-25_000480_2023-CERT-APP-ROLL_100K-HS.zip"
    },
@@ -4949,7 +5049,8 @@
     "modified": "Mon, 15 Dec 2025 15:16:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Txt",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733947535_2022-08-16_CERTIFIED-APP-ROLL-2022.zip"
    },
@@ -4958,7 +5059,8 @@
     "modified": "Mon, 15 Dec 2025 15:17:01 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Txt",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733947965_2021-Certified-Appraisal-Roll.zip"
    },
@@ -4967,7 +5069,8 @@
     "modified": "Mon, 15 Dec 2025 15:17:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2018",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733948241_2018-07-25_000333-Certified-Appraisal-Roll.zip"
    },
@@ -4976,7 +5079,8 @@
     "modified": "Mon, 15 Dec 2025 15:18:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2016",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733948501_2016-Certified-Appraisal-Roll-zip-file.zip"
    },
@@ -4985,7 +5089,8 @@
     "modified": "Mon, 15 Dec 2025 15:18:28 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2013",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733949015_2013-Appraisal-Roll1.zip"
    },
@@ -4994,7 +5099,8 @@
     "modified": "Mon, 15 Dec 2025 15:19:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2011",
+    "text_source": "https://delta-cad.org/data-and-reports/",
     "type": "application/zip",
     "url": "https://delta-cad.org/wp-content/uploads/2025/12/1733949177_2011-08-22_000096_APPRAISAL_ENTITY_INFO.zip"
    }
@@ -5371,7 +5477,8 @@
     "modified": "Tue, 12 Nov 2024 16:13:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Tax Rate",
+    "text_source": "https://duvalcad.org/tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://duvalcad.org/wp-content/uploads/2024/11/2024-Tax-Rates.xlsx"
    }
@@ -5910,7 +6017,8 @@
     "modified": "Thu, 04 Jan 2024 22:46:26 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Utility Consumption Report",
+    "text_source": "https://erath-cad.com/tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://erath-cad.com/wp-content/uploads/2024/01/Utility-Consumption-2023-1.xlsx"
    },
@@ -5919,7 +6027,8 @@
     "modified": "Tue, 01 Aug 2023 19:44:05 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Utility Consumption Report",
+    "text_source": "https://erath-cad.com/tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://erath-cad.com/wp-content/uploads/2021/01/Utility-Consumption-2020-1.xlsx"
    },
@@ -5928,7 +6037,8 @@
     "modified": "Tue, 01 Aug 2023 19:44:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 Utility Consumption Report",
+    "text_source": "https://erath-cad.com/tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://erath-cad.com/wp-content/uploads/2020/01/Utility-Consumption-2019.xlsx"
    },
@@ -6064,7 +6174,8 @@
     "modified": "Mon, 04 Aug 2025 16:48:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Shapefile Downloads",
+    "text_source": "https://fayettecad.org/gis-data-downloads",
     "type": "application/zip",
     "url": "https://fayettecad.org/wp-content/uploads/2025/08/FayetteCadGISData2025.zip"
    }
@@ -6586,7 +6697,8 @@
     "modified": "Sat, 23 Nov 2024 02:41:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Mineral Tax Statements",
+    "text_source": "https://gainescad.org/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2024/11/2024-MINERAL-TS-3.zip"
    },
@@ -6595,7 +6707,8 @@
     "modified": "Mon, 27 Jul 2026 20:53:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll \u2013 Real Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Real-Property-Data.zip"
    },
@@ -6604,7 +6717,8 @@
     "modified": "Mon, 27 Jul 2026 20:53:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll \u2013 Personal Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-BPP-Property-Data.zip"
    },
@@ -6613,7 +6727,8 @@
     "modified": "Mon, 27 Jul 2026 20:52:57 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll \u2013 Mineral Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Mineral-Appraisal-data.zip"
    },
@@ -6622,7 +6737,8 @@
     "modified": "Fri, 17 Apr 2026 19:48:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll \u2013 Real Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2026/04/2025-Gaines-Real-Certified.zip"
    },
@@ -6631,7 +6747,8 @@
     "modified": "Fri, 17 Apr 2026 19:48:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll \u2013 Personal Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2026/04/2025-Gaines-BPP-Certified.zip"
    },
@@ -6640,7 +6757,8 @@
     "modified": "Fri, 17 Apr 2026 19:45:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll \u2013 Mineral Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2026/04/2025-Gaines-Mineral-Certified.zip"
    },
@@ -6649,7 +6767,8 @@
     "modified": "Mon, 19 Aug 2024 08:53:33 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll \u2013 Real Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2024/08/2024-Gaines-Real-Appraisal-Roll.zip"
    },
@@ -6658,7 +6777,8 @@
     "modified": "Mon, 19 Aug 2024 08:53:37 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll \u2013 Personal Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2024/08/2024-Gaines-Personal-Appraisal-Roll.zip"
    },
@@ -6667,7 +6787,8 @@
     "modified": "Mon, 19 Aug 2024 08:53:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll \u2013 Mineral Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2024/08/2024-Gaines-Mineral-Appraisal-Roll.zip"
    },
@@ -6676,7 +6797,8 @@
     "modified": "Tue, 05 Mar 2024 14:56:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Appraisal Roll \u2013 Real Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2024/03/2023-Gaines-Certified-Real.zip"
    },
@@ -6685,7 +6807,8 @@
     "modified": "Tue, 05 Mar 2024 14:56:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Cer",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2024/03/2023-Gaines-Certified-Personal-Prop.zip"
    },
@@ -6694,7 +6817,8 @@
     "modified": "Thu, 29 Feb 2024 15:25:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Appraisal Roll \u2013 Mineral Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2024/02/2023-GAINES-CAD-MINERAL-ROLL.zip"
    },
@@ -6703,7 +6827,8 @@
     "modified": "Mon, 28 Aug 2023 00:11:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Appraisal Roll \u2013 Real/Personal Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2022/09/2022-Certified-Appraisal-Roll.zip"
    },
@@ -6712,7 +6837,8 @@
     "modified": "Mon, 28 Aug 2023 00:11:11 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Appraisal Roll \u2013 Mineral Property Data Export Files",
+    "text_source": "https://gainescad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://gainescad.org/wp-content/uploads/2022/09/2022-Certified-Mineral-Roll.zip"
    }
@@ -6834,7 +6960,8 @@
     "modified": "Mon, 10 Aug 2026 13:42:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "text/csv",
     "url": "https://garzacad.org/wp-content/uploads/2026/08/A085dwacc-1.csv"
    },
@@ -6843,7 +6970,8 @@
     "modified": "Mon, 10 Aug 2026 13:42:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "text/csv",
     "url": "https://garzacad.org/wp-content/uploads/2026/08/A085dwsal-1.csv"
    },
@@ -6852,7 +6980,8 @@
     "modified": "Mon, 10 Aug 2026 16:01:28 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Roll",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2026/08/A085dwacc-2.zip"
    },
@@ -6861,7 +6990,8 @@
     "modified": "Mon, 10 Aug 2026 16:01:33 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Roll",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2026/08/A085dwacc.zip"
    },
@@ -6870,7 +7000,8 @@
     "modified": "Mon, 10 Aug 2026 16:01:37 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Roll",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2026/08/a085DWACC3.zip"
    },
@@ -6879,7 +7010,8 @@
     "modified": "Fri, 23 Jun 2023 18:26:13 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Appraisal Roll Real Properties",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2023/06/A085-Real-dwacc.zip"
    },
@@ -6888,7 +7020,8 @@
     "modified": "Fri, 23 Jun 2023 18:26:48 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Mineral Roll",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2023/06/2021-A085-Mineral-Cert-AppraisalRoll.zip"
    },
@@ -6897,7 +7030,8 @@
     "modified": "Fri, 23 Jun 2023 18:28:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Certified Appraisal Roll (Excel)",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2023/06/A085dwacc2020.zip"
    },
@@ -6906,7 +7040,8 @@
     "modified": "Fri, 23 Jun 2023 18:29:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 Certified Appraisal Roll Real Properties",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2023/06/2019-Certified-Roll-Real-Props.zip"
    },
@@ -6915,7 +7050,8 @@
     "modified": "Fri, 23 Jun 2023 18:35:15 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 Certified Appraisal Roll All Properties",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2023/06/2019-Certified-Roll-All-Props.zip"
    },
@@ -6924,7 +7060,8 @@
     "modified": "Fri, 23 Jun 2023 18:36:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 Certified Appraisal Roll (Excel)",
+    "text_source": "https://garzacad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://garzacad.org/wp-content/uploads/2023/06/2019-Certified-Roll-excel.zip"
    },
@@ -6933,7 +7070,8 @@
     "modified": "Fri, 30 Jan 2026 15:54:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Utility Usage Report",
+    "text_source": "https://garzacad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://garzacad.org/wp-content/uploads/2026/01/Utility-2025.xlsx"
    },
@@ -6942,7 +7080,8 @@
     "modified": "Tue, 21 Jan 2025 15:44:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Utility Usage Report",
+    "text_source": "https://garzacad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://garzacad.org/wp-content/uploads/2025/01/Utility-2024.xlsx"
    }
@@ -7298,7 +7437,8 @@
     "modified": "Tue, 20 Jan 2026 23:06:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 BPP Depreciation Schedule",
+    "text_source": "https://graycad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://graycad.org/wp-content/uploads/2026/01/DEPBP26.xlsx"
    },
@@ -7307,7 +7447,8 @@
     "modified": "Thu, 11 Jan 2024 16:00:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Utilities",
+    "text_source": "https://graycad.org/general-info/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://graycad.org/wp-content/uploads/2024/01/UTILITIES-2023.xlsx"
    },
@@ -7316,7 +7457,8 @@
     "modified": "Thu, 30 Jul 2026 15:22:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Roll",
+    "text_source": "https://graycad.org/general-info/",
     "type": "text/csv",
     "url": "https://graycad.org/wp-content/uploads/2026/07/2026-Gray-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20260710_150316-1.csv"
    },
@@ -7325,7 +7467,8 @@
     "modified": "Thu, 21 Aug 2025 20:16:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Roll",
+    "text_source": "https://graycad.org/general-info/",
     "type": "text/csv",
     "url": "https://graycad.org/wp-content/uploads/2025/08/2025-Gray-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20250711_133142.csv"
    },
@@ -7334,7 +7477,8 @@
     "modified": "Fri, 09 Aug 2024 19:48:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Roll",
+    "text_source": "https://graycad.org/general-info/",
     "type": "text/csv",
     "url": "https://graycad.org/wp-content/uploads/2024/08/ORR2024-Gray-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20240715_114629.csv"
    },
@@ -7343,7 +7487,8 @@
     "modified": "Tue, 22 Aug 2023 18:57:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Roll",
+    "text_source": "https://graycad.org/general-info/",
     "type": "text/csv",
     "url": "https://graycad.org/wp-content/uploads/2023/08/2023-Gray-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20230711_101146.csv"
    },
@@ -8120,7 +8265,8 @@
     "modified": "Fri, 14 Aug 2026 20:04:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 CERTIFIED ROLL",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://hardin-cad.org/wp-content/uploads/2026/08/2026-Certified-Roll.zip"
    },
@@ -8129,7 +8275,8 @@
     "modified": "Wed, 19 Nov 2025 22:00:13 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 CERTIFIED ROLL",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://hardin-cad.org/wp-content/uploads/2025/11/2025-HCAD-CERTIFIED-ROLL.zip"
    },
@@ -8138,7 +8285,8 @@
     "modified": "Tue, 13 Aug 2024 20:35:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 CERTIFIED ROLL",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://hardin-cad.org/wp-content/uploads/2024/08/2024-Certified-Roll.zip"
    },
@@ -8147,7 +8295,8 @@
     "modified": "Sun, 02 Jul 2023 22:06:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 HARDIN CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "text/csv",
     "url": "https://hardin-cad.org/wp-content/uploads/2021/08/2021-HARDIN-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20210716_135900.csv"
    },
@@ -8156,7 +8305,8 @@
     "modified": "Sun, 02 Jul 2023 22:06:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 HARDIN CAD CERTIFIED MINERAL APPRAISAL ROLL",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "text/csv",
     "url": "https://hardin-cad.org/wp-content/uploads/2021/08/Hardin-CAD-2021-Certified-Mineral-Appraisal-Roll.csv"
    },
@@ -8165,7 +8315,8 @@
     "modified": "Sun, 02 Jul 2023 22:06:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 HARDIN CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "text/csv",
     "url": "https://hardin-cad.org/wp-content/uploads/2020/08/2020-HARDIN-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20200722_130324ReList_Landscape.csv"
    },
@@ -8174,7 +8325,8 @@
     "modified": "Sun, 02 Jul 2023 22:06:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 HARDIN CAD CERTIFIED MINERAL APPRAISAL ROLL",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://hardin-cad.org/wp-content/uploads/2020/08/2020-HARDIN-CAD-CERTIFIED-MINERAL-ROLL.zip"
    },
@@ -8183,7 +8335,8 @@
     "modified": "Sun, 02 Jul 2023 22:06:05 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 HARDIN CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://hardin-cad.org/wp-content/uploads/2019/08/2019-HARDIN-CAD-Certified-Appraisal-Roll-Real-Personal-Excel.xlsx"
    },
@@ -8192,7 +8345,8 @@
     "modified": "Sun, 02 Jul 2023 22:06:04 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 HARDIN CAD MINERAL APPRAISAL ROLL",
+    "text_source": "https://hardin-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://hardin-cad.org/wp-content/uploads/2019/07/Hardin-CAD.zip"
    },
@@ -8540,7 +8694,8 @@
     "modified": "Fri, 16 Jun 2023 22:13:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 HCAD Utility Data Report",
+    "text_source": "https://henderson-cad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://henderson-cad.org/wp-content/uploads/2023/01/2022-HCAD-Utility-Data-Report.xlsx"
    },
@@ -8549,7 +8704,8 @@
     "modified": "Fri, 16 Jun 2023 22:13:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 HCAD Utility Data Report",
+    "text_source": "https://henderson-cad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://henderson-cad.org/wp-content/uploads/2022/01/Copy-of-2021-HCAD-Utility-Data-Report.xlsx"
    },
@@ -8558,7 +8714,8 @@
     "modified": "Fri, 16 Jun 2023 22:12:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 HCAD Utility Data Report",
+    "text_source": "https://henderson-cad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://henderson-cad.org/wp-content/uploads/2020/02/Copy-of-2019-HCAD-Utility-Data-Report-1.xlsx"
    }
@@ -8678,7 +8835,8 @@
     "modified": "Fri, 28 Aug 2026 21:19:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Map Shape Files (Updated 8/28/2026)",
+    "text_source": "https://hillcad.org/download-data/",
     "type": "application/zip",
     "url": "https://hillcad.org/wp-content/uploads/2026/08/HillCADMapFiles.zip"
    },
@@ -8687,7 +8845,8 @@
     "modified": "Thu, 27 Aug 2026 18:28:45 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Hill CAD Appraisal Data Export as of 8/27/2026",
+    "text_source": "https://hillcad.org/download-data/",
     "type": "application/zip",
     "url": "https://hillcad.org/wp-content/uploads/2026/08/2024-Hill-CAD-Data-as-of-082726.zip"
    },
@@ -8696,7 +8855,8 @@
     "modified": "Thu, 27 Aug 2026 18:28:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Hill CAD Appraisal Data Export as of 8/27/2026",
+    "text_source": "https://hillcad.org/download-data/",
     "type": "application/zip",
     "url": "https://hillcad.org/wp-content/uploads/2026/08/2025-Hill-CAD-Data-as-of-082726.zip"
    },
@@ -8705,7 +8865,8 @@
     "modified": "Thu, 27 Aug 2026 15:11:04 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Hill CAD Appraisal Data Export as of 8/27/2026",
+    "text_source": "https://hillcad.org/download-data/",
     "type": "application/zip",
     "url": "https://hillcad.org/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-082726.zip"
    },
@@ -8714,7 +8875,8 @@
     "modified": "Fri, 24 Jul 2026 20:07:26 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Hill CAD Certified Mineral Data Export",
+    "text_source": "https://hillcad.org/download-data/",
     "type": "application/zip",
     "url": "https://hillcad.org/wp-content/uploads/2026/07/2026-Hill-CAD-Certified-Mineral-Data.zip"
    }
@@ -9197,7 +9359,8 @@
     "modified": "Mon, 18 May 2026 19:21:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "View Notices",
+    "text_source": "https://www.hockleycad.org",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2026/05/HOCKLEY-INDIVIDUAL-NOTICES-FOR-WEBSITE.zip"
    },
@@ -9206,7 +9369,8 @@
     "modified": "Wed, 29 Apr 2026 20:00:47 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2026/04/2026-PRELIMINARY-APPRAISAL-ROLL.zip"
    },
@@ -9215,7 +9379,8 @@
     "modified": "Thu, 30 Apr 2026 13:23:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Mineral Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2026/04/pandadatafiles_hockley-cad-2026-prelim-mineral-appraisal-roll-csv_2026-04-30_1239.zip"
    },
@@ -9224,7 +9389,8 @@
     "modified": "Wed, 30 Apr 2025 21:39:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Preliminary Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2025/04/2025-Preliminary-Appraisal-Roll.zip"
    },
@@ -9233,7 +9399,8 @@
     "modified": "Thu, 29 May 2025 14:14:54 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Preliminary Mineral Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2025/05/HOCKLEY-CAD-2025-PRELIM-OPEN-RECORDS-MINERAL-APPRAISAL-ROLL.zip"
    },
@@ -9242,7 +9409,8 @@
     "modified": "Thu, 10 Oct 2024 08:41:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Preliminary Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2024/10/2024-Preliminary-Appraisal-Roll.zip"
    },
@@ -9251,7 +9419,8 @@
     "modified": "Thu, 10 Oct 2024 08:41:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Preliminary Mineral Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2024/10/HOCKLEY-CAD-2024-SENDAWAY.zip"
    },
@@ -9260,7 +9429,8 @@
     "modified": "Thu, 10 Oct 2024 08:41:13 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Preliminary Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2024/10/2023-PRELIMINARY-APPRAISAL-ROLL.zip"
    },
@@ -9269,7 +9439,8 @@
     "modified": "Thu, 10 Oct 2024 08:40:48 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Preliminary Appraisal Roll",
+    "text_source": "https://www.hockleycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://www.hockleycad.org/wp-content/uploads/2024/10/2022-PRELIMINARY-APPRAISAL-ROLL.zip"
    }
@@ -9605,7 +9776,8 @@
     "modified": "Tue, 09 Mar 2021 15:38:14 GMT",
     "status": 200,
     "strong": false,
-    "text": "",
+    "text": "January",
+    "text_source": "https://www.hopkinscountytx.org/page/hopkins.Utility",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/8684/2021/Jan21%20Utilities.xls"
    },
@@ -9763,7 +9935,8 @@
     "modified": "Mon, 17 Aug 2026 17:42:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Download",
+    "text_source": "https://houstoncountytaxoffice.com/tnt-data/",
     "type": "application/zip",
     "url": "https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/Houston-County-Supporting-Documentation.zip"
    },
@@ -9772,7 +9945,8 @@
     "modified": "Mon, 17 Aug 2026 17:39:48 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Download",
+    "text_source": "https://houstoncountytaxoffice.com/tnt-data/",
     "type": "application/zip",
     "url": "https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/ESD1-documents.zip"
    },
@@ -9781,7 +9955,8 @@
     "modified": "Mon, 17 Aug 2026 17:40:50 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Downloads",
+    "text_source": "https://houstoncountytaxoffice.com/tnt-data/",
     "type": "application/zip",
     "url": "https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/ESD2-documents.zip"
    },
@@ -9790,7 +9965,8 @@
     "modified": "Mon, 17 Aug 2026 17:41:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Download",
+    "text_source": "https://houstoncountytaxoffice.com/tnt-data/",
     "type": "application/zip",
     "url": "https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/Grapeland-Hospital-District.zip"
    },
@@ -9799,7 +9975,8 @@
     "modified": "Mon, 17 Aug 2026 17:41:33 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Download",
+    "text_source": "https://houstoncountytaxoffice.com/tnt-data/",
     "type": "application/zip",
     "url": "https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/HCHD-documents.zip"
    },
@@ -10204,7 +10381,8 @@
     "modified": "Wed, 29 Jul 2026 18:54:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll",
+    "text_source": "https://howardcad.org/downloads/",
     "type": "application/zip",
     "url": "https://howardcad.org/wp-content/uploads/2026/07/2026-CERTIFIED-MINERAL-ROLL.zip"
    },
@@ -10213,7 +10391,8 @@
     "modified": "Fri, 08 Aug 2025 19:46:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Mineral Roll",
+    "text_source": "https://howardcad.org/downloads/",
     "type": "application/zip",
     "url": "https://howardcad.org/wp-content/uploads/2025/08/HOWARD_2025Certified_Mineral_AppraisalRoll_Dataset-1.zip"
    }
@@ -10905,7 +11084,8 @@
     "modified": "Wed, 15 Apr 2020 19:30:30 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "March (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Jasper%20March%20Utility%20List%202020.xls"
    },
@@ -10914,7 +11094,8 @@
     "modified": "",
     "status": 0,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "May (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%202020%20May.xls"
    },
@@ -10923,7 +11104,8 @@
     "modified": "Mon, 27 Jul 2020 18:17:25 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "June (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%202020.xls"
    },
@@ -10932,7 +11114,8 @@
     "modified": "Mon, 19 Oct 2020 16:49:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "September (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Sept-Current%20Utility%20List%202020.xls"
    },
@@ -10941,7 +11124,8 @@
     "modified": "",
     "status": 0,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "November (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%20202012.xls"
    },
@@ -10950,7 +11134,8 @@
     "modified": "",
     "status": 0,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "December (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%202020-%20dec.xls"
    },
@@ -10959,7 +11144,8 @@
     "modified": "Fri, 15 Mar 2019 13:37:28 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "January (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/docs/Utilities/2019/Jasper%20Current%20Utility%20List%202019.xls"
    },
@@ -10968,7 +11154,8 @@
     "modified": "Mon, 17 Jun 2019 20:09:48 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "February (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/docs/Utilities/2019/Jasper%20Feburary%20Utility%20List%202019.xls"
    },
@@ -10977,7 +11164,8 @@
     "modified": "Mon, 16 Sep 2019 16:32:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "August (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2019/Current%20Utility%20List%202019%20Jasper.xls"
    },
@@ -10986,7 +11174,8 @@
     "modified": "",
     "status": 0,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "May (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/docs/Utilities/2018/Current%20Utility%20List%202018.xls"
    },
@@ -10995,7 +11184,8 @@
     "modified": "Tue, 18 Dec 2018 21:52:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "November (XLS)",
+    "text_source": "https://www.co.jasper.tx.us/page/Utility.Reports",
     "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/docs/Utilities/2018/UtilityNov2018Jasper.xls"
    },
@@ -11004,7 +11194,8 @@
     "modified": "Wed, 20 Sep 2023 20:32:59 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Utility Report",
+    "text_source": "https://jaspercad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://jaspercad.org/wp-content/uploads/2023/09/UTILITY.xlsx-2022.xlsx"
    },
@@ -11679,7 +11870,8 @@
     "modified": "Thu, 08 Feb 2024 20:25:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Excel Version",
+    "text_source": "https://kendallad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://kendallad.org/wp-content/uploads/2024/02/2024-BUSINESS-PERSONAL-PROPERTY-DEPRECIATION-SCHEDULE.xlsx"
    },
@@ -11688,7 +11880,8 @@
     "modified": "Tue, 08 Sep 2026 16:06:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Delinquent Tax Roll",
+    "text_source": "https://kendallad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://kendallad.org/wp-content/uploads/2026/09/KENDALL-COUNTY-AS-OF-8-31-26.xlsx"
    }
@@ -11835,7 +12028,8 @@
     "modified": "Mon, 20 Jul 2026 20:00:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll Export",
+    "text_source": "https://kenedycad.org/forms-2/",
     "type": "application/zip",
     "url": "https://kenedycad.org/wp-content/uploads/2026/07/Certified-Mineral-Appraisal-Roll.zip"
    },
@@ -11844,7 +12038,8 @@
     "modified": "Mon, 20 Jul 2026 20:00:34 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll Export",
+    "text_source": "https://kenedycad.org/forms-2/",
     "type": "application/zip",
     "url": "https://kenedycad.org/wp-content/uploads/2026/07/Certified-Appraisal-Roll-Export-all-Properties.zip"
    },
@@ -11853,7 +12048,8 @@
     "modified": "Tue, 19 May 2026 20:55:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Appraisal Roll Export",
+    "text_source": "https://kenedycad.org/forms-2/",
     "type": "application/zip",
     "url": "https://kenedycad.org/wp-content/uploads/2026/05/Preliminary-Appraisal-Roll-Export-all-prop-types.zip"
    },
@@ -11862,7 +12058,8 @@
     "modified": "Tue, 19 May 2026 20:59:20 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Mineral Roll Export",
+    "text_source": "https://kenedycad.org/forms-2/",
     "type": "application/zip",
     "url": "https://kenedycad.org/wp-content/uploads/2026/05/Preliminary-Appraisal-Roll-Export-Mineral.zip"
    }
@@ -12166,7 +12363,8 @@
     "modified": "Wed, 19 Aug 2026 15:23:14 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Property Listing \u2013 CSV File",
+    "text_source": "https://kerrcad.org/appraisal-exports/",
     "type": "text/csv",
     "url": "https://kerrcad.org/wp-content/uploads/2026/08/propertylisting.csv"
    }
@@ -12233,7 +12431,8 @@
     "modified": "Thu, 06 Aug 2026 00:53:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2026/08/2026-08-05_000738_APPRAISAL_HEADER.zip"
    },
@@ -12242,7 +12441,8 @@
     "modified": "Thu, 25 Sep 2025 17:37:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2025/09/2025-CERTIFIED-APPRAISAL-ROLL.zip"
    },
@@ -12251,7 +12451,8 @@
     "modified": "Wed, 07 Aug 2024 09:48:52 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/08/CERT-ROLL-8-6-2024_APPRAISAL_ENTITY.zip"
    },
@@ -12260,7 +12461,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:25 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Appraisal Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2024-01-08_2023-CERT-ROLL-AS-OF-SUPP-23.zip"
    },
@@ -12269,7 +12471,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:33 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Appraisal Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2022-07-26_000541-2022-CERTIFIED-APPRAISAL-ROLL.zip"
    },
@@ -12278,7 +12481,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Appraisal Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2021-08-17_CERTIFIED-APPRAISAL-ROLL.zip"
    },
@@ -12287,7 +12491,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Certified Appraisal Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2020-08-03_2020-CERTIFIED-APPRAISAL-ROLL.zip"
    },
@@ -12296,7 +12501,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:20 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Tax Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2022-Kimble-Tax-Roll.zip"
    },
@@ -12305,7 +12511,8 @@
     "modified": "Thu, 25 Sep 2025 17:37:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Mineral Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2025/09/2025-CERTIFIED-MINERAL-ROLL.zip"
    },
@@ -12314,7 +12521,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:41 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Mineral Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2022-08-09_2022-CERTIFIED-MINERAL-ROLL.zip"
    },
@@ -12323,7 +12531,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Mineral Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2021-08-16_MINERAL-ROLL.zip"
    },
@@ -12332,7 +12541,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Mineral Roll",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2020-08-20_2020-MINERAL-ROLL.zip"
    },
@@ -12341,7 +12551,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:14 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "Delinquent Tax Roll Export 2022",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/DelinquentTaxRollExport.zip"
    },
@@ -12350,7 +12561,8 @@
     "modified": "Thu, 18 Jun 2026 23:02:15 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Values Excluding Industrial and Mineral (.csv file)",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "text/csv",
     "url": "https://kimblecad.org/wp-content/uploads/2026/06/Kimble_2026_Appraisal_Info_2026_20260526.csv"
    },
@@ -12359,7 +12571,8 @@
     "modified": "Thu, 12 Jun 2025 21:40:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Preliminary Values Excluding Industrial and Mineral (zip file)",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2025/06/2025-Preliminary-Totals-Excluding-Industrial-and-Minerals.zip"
    },
@@ -12368,7 +12581,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Preliminary Values Excluding Industrial and Mineral",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2023-06-14_2023-PRELIM-VALUE-EXCLUD-MINERAL-INDUSTRIAL.zip"
    },
@@ -12377,7 +12591,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Appraisal Notice Excluding Industrial and Mineral",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2022-APPRAISAL-NOTICE-DATED.zip"
    },
@@ -12386,7 +12601,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:31 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Appraisal Notice Excluding Industrial and Mineral",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "text/csv",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2022-APPRAISAL-NOTICE-DATED.csv"
    },
@@ -12395,7 +12611,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:13 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Preliminary Values Excluding Industrial and Mineral",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2022-06-03_000539_PRELIM-RECORDS.zip"
    },
@@ -12404,7 +12621,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Preliminary Records Excluding Industrial and Mineral",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "text/csv",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2022-Prelim-Records.csv"
    },
@@ -12413,7 +12631,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:05 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Preliminary Values Excluding Personal Property and Mineral Values",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/2021-PRELIMINARY-VALUE-EXCLUDING-PERSONAL-PROPERTY-AND-MINERALS.zip"
    },
@@ -12422,7 +12641,8 @@
     "modified": "Thu, 14 Mar 2024 14:20:57 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Kimble Parcels",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/GIS_Data.zip"
    },
@@ -12431,7 +12651,8 @@
     "modified": "Thu, 14 Mar 2024 14:21:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Collection Transfer Files",
+    "text_source": "https://kimblecad.org/downloads/",
     "type": "application/zip",
     "url": "https://kimblecad.org/wp-content/uploads/2024/03/coll_tot.zip"
    }
@@ -12531,7 +12752,8 @@
     "modified": "Wed, 17 May 2023 02:22:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023-2024 PROPOSED BUDGET",
+    "text_source": "https://kinneycad.org/tax-information/",
     "type": "application/zip",
     "url": "https://kinneycad.org/wp-content/uploads/2023/05/2023-2024-BUDGET-WITH-ADDITIONAL-EMP.zip"
    },
@@ -12540,7 +12762,8 @@
     "modified": "Wed, 18 Sep 2024 20:39:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 TAX RATES",
+    "text_source": "https://kinneycad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://kinneycad.org/wp-content/uploads/2024/09/all-tax-rates-2024.xlsx"
    },
@@ -12549,7 +12772,8 @@
     "modified": "Thu, 23 Mar 2023 23:35:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Historic Adopted Tax Rates",
+    "text_source": "https://kinneycad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://kinneycad.org/wp-content/uploads/2023/03/Kinney-CAD-2016-2021-HISTORIC-Tax-Rates.xlsx"
    }
@@ -12678,7 +12902,8 @@
     "modified": "Mon, 28 Oct 2024 13:34:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 LSC Mineral Statements",
+    "text_source": "https://lasallecountytxtax.org/",
     "type": "application/zip",
     "url": "https://lasallecountytxtax.org/wp-content/uploads/2024/10/2024-Minerat-Statemets.zip"
    }
@@ -12756,7 +12981,8 @@
     "modified": "Tue, 21 Apr 2026 21:43:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "VIEW NOW",
+    "text_source": "https://lamarcad.org/",
     "type": "application/zip",
     "url": "https://lamarcad.org/wp-content/uploads/2026/04/4.21.2026-lamar.zip"
    },
@@ -12765,7 +12991,8 @@
     "modified": "Thu, 16 Nov 2023 21:48:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Historical Tax Rates",
+    "text_source": "https://lamarcad.org/tax-information/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://lamarcad.org/wp-content/uploads/2023/11/Copy-of-5-yr-HISTORY-TAX-RATES-FOR-WEBSITE-002.xlsx"
    },
@@ -12774,7 +13001,8 @@
     "modified": "Tue, 29 Oct 2024 16:14:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Partial Exemptions",
+    "text_source": "https://lamarcad.org/local-annual-reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://lamarcad.org/wp-content/uploads/2024/10/Copy-of-partial-exemption-data-list-2024-4-1.xlsx"
    }
@@ -12959,7 +13187,8 @@
     "modified": "",
     "status": 0,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2018 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://lampasascad.com/open-records-downloads/",
     "type": "",
     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2018-LAMPASAS-CAD-CERTIFIED-REAL-PERSONAL-APPRAISAL-ROLL-\u2013-EXCEL-2018-07-17-1.xls"
    },
@@ -12968,7 +13197,8 @@
     "modified": "Thu, 16 Feb 2023 00:20:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://lampasascad.com/open-records-downloads/",
     "type": "application/vnd.ms-excel",
     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2019-LAMPASAS-CAD-CERTIFIED-APPRAISAL-ROLL-EXCEL.xls"
    },
@@ -12977,7 +13207,8 @@
     "modified": "Thu, 16 Feb 2023 00:23:05 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://lampasascad.com/open-records-downloads/",
     "type": "text/csv",
     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2020-LAMPASAS-CAD-Certified-Appraisal-Roll-Real-Personal-Excel.csv"
    },
@@ -12986,7 +13217,8 @@
     "modified": "Thu, 16 Feb 2023 00:25:58 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://lampasascad.com/open-records-downloads/",
     "type": "text/csv",
     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2021-LAMPASAS-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20210721_160833.csv"
    },
@@ -12995,7 +13227,8 @@
     "modified": "Thu, 16 Feb 2023 00:29:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
+    "text_source": "https://lampasascad.com/open-records-downloads/",
     "type": "text/csv",
     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2022-LAMPASAS-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20220720_163709.csv"
    },
@@ -13912,7 +14145,8 @@
     "modified": "Wed, 22 Oct 2025 01:17:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Tax Rates",
+    "text_source": "https://llanocad.net/adopted-tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://llanocad.net/wp-content/uploads/2025/10/Llano2025TTLTaxrate.xlsx"
    },
@@ -13921,7 +14155,8 @@
     "modified": "Wed, 30 Oct 2024 16:46:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Tax Rates",
+    "text_source": "https://llanocad.net/adopted-tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://llanocad.net/wp-content/uploads/2024/10/Llano2024TTLTaxrate.xlsx"
    },
@@ -13930,7 +14165,8 @@
     "modified": "Wed, 21 Feb 2024 19:11:37 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Tax Rates",
+    "text_source": "https://llanocad.net/adopted-tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://llanocad.net/wp-content/uploads/2024/02/Llano2023TTLTaxrate-2.xlsx"
    }
@@ -14695,7 +14931,8 @@
     "modified": "Wed, 28 Jan 2026 00:40:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Business Personal Property Depreciation Schedule",
+    "text_source": "https://masoncad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://masoncad.org/wp-content/uploads/2026/01/2026-depreciation-rates.xlsx"
    }
@@ -14748,7 +14985,8 @@
     "modified": "Wed, 06 Dec 2023 10:33:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 GIS Data",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2023/12/2021GISData.zip"
    },
@@ -14757,7 +14995,8 @@
     "modified": "Wed, 06 Dec 2023 10:34:13 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 GIS Data",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2023/12/2022GISDATA.zip"
    },
@@ -14766,7 +15005,8 @@
     "modified": "Wed, 06 Dec 2023 10:35:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 GIS Data",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2023/12/2023-GIS-DATA.zip"
    },
@@ -14775,7 +15015,8 @@
     "modified": "Mon, 26 Aug 2024 19:21:31 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 GIS Data",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2024/08/2024-GIS-DATA.zip"
    },
@@ -14784,7 +15025,8 @@
     "modified": "Tue, 14 Apr 2026 19:35:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 GIS Data",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2026/04/2025_GIS.zip"
    },
@@ -14793,7 +15035,8 @@
     "modified": "Wed, 06 Dec 2023 10:32:41 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Appraisal Roll",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2023/12/2021-CERTIFIED-ROLL-AND-FINAL-MINERAL-DISC-CASH-FLOW.zip"
    },
@@ -14802,7 +15045,8 @@
     "modified": "Wed, 06 Dec 2023 10:33:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Appraisal Roll",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2023/12/2022-Certified-Appraisal-Roll.zip"
    },
@@ -14811,7 +15055,8 @@
     "modified": "",
     "status": 429,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Appraisal Roll",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "",
     "url": "https://matagorda-cad.org/wp-content/uploads/2023/12/2023-CERTIFIED-APPRAISAL-ROLL.zip"
    },
@@ -14820,7 +15065,8 @@
     "modified": "",
     "status": 429,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "",
     "url": "https://matagorda-cad.org/wp-content/uploads/2024/08/2024-CERTIFIED-ROLL-.zip"
    },
@@ -14829,7 +15075,8 @@
     "modified": "Tue, 14 Apr 2026 19:35:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2026/04/2025_CERTIFIED_APPRAISAL_ROLL.zip"
    },
@@ -14838,7 +15085,8 @@
     "modified": "Thu, 10 Sep 2026 00:30:25 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll",
+    "text_source": "https://matagorda-cad.org/tax-information/",
     "type": "application/zip",
     "url": "https://matagorda-cad.org/wp-content/uploads/2026/09/2026-CERTIFIED-APPRAISAL-ROLL.zip"
    }
@@ -15245,7 +15493,8 @@
     "modified": "Mon, 17 Aug 2026 13:00:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Midland Certified Real Property Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/08/2026-MIDLAND-CERTIFIED-COLLECTORS-3.zip"
    },
@@ -15254,7 +15503,8 @@
     "modified": "Tue, 05 Aug 2025 13:22:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Midland Certified Real Property Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2025/08/2025-Certified-Real-Property-Roll.zip"
    },
@@ -15263,7 +15513,8 @@
     "modified": "Wed, 05 Mar 2025 15:02:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2024/11/2024-MIDLAND-CAD-10.11.24.zip"
    },
@@ -15272,7 +15523,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Midland Certified Real.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/12/2023-MIDLAND-CERTIFIED-APPRAISAL-ROLL-REAL-BPP-MH.zip"
    },
@@ -15281,7 +15533,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:48 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Midland Certified Real.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/04/2022_MIDLAND_.zip"
    },
@@ -15290,7 +15543,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Midland Certified Real.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/04/2021_CERTIFIED_REAL.zip"
    },
@@ -15299,7 +15553,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Personal Roll.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/04/2021_CERTIFIED_PERSONAL_ROLL.zip"
    },
@@ -15308,7 +15563,8 @@
     "modified": "Thu, 28 May 2026 21:32:25 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Real Property Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/05/2026-MIDLAND-COLLECTORS-REAL-MH.zip"
    },
@@ -15317,7 +15573,8 @@
     "modified": "Thu, 28 May 2026 21:32:27 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary BPP Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/05/2026-MIDLAND-COLLECTORS-BPP.zip"
    },
@@ -15344,7 +15601,8 @@
     "modified": "Mon, 16 Jun 2025 22:13:58 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Preliminary Real Property Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2025/06/2025-Preliminary-Real-Property-Roll.zip"
    },
@@ -15353,7 +15611,8 @@
     "modified": "Mon, 16 Jun 2025 22:09:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Preliminary Mineral Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2025/06/2025-Preliminary-Mineral-Tax-Roll.zip"
    },
@@ -15362,7 +15621,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:58 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Preliminary Appraisal Roll.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2024/06/2024-PRELIMINARY-APPRAISAL-ROLL.zip"
    },
@@ -15371,7 +15631,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Real Preliminary Data.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/05/2023-REAL-PRELIMINARY-DATA-EXCLUDES-CONFIDENTIAL-OWNERS.zip"
    },
@@ -15380,7 +15641,8 @@
     "modified": "Tue, 28 Jul 2026 14:29:04 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Midland Certified Mineral Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/07/MIDLAND-CAD-2026-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -15389,7 +15651,8 @@
     "modified": "Tue, 28 Jul 2026 14:27:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Midland IUP 2026 Certified Mineral Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/07/MIDLAND-CAD-IUP-2026-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -15416,7 +15679,8 @@
     "modified": "Tue, 05 Aug 2025 13:22:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Midland Certified Mineral Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2025/08/2025-Certified-Mineral-Roll.zip"
    },
@@ -15425,7 +15689,8 @@
     "modified": "Thu, 10 Apr 2025 20:37:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Mineral Roll",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2025/04/pandadatafiles_midland-cad-2024-certified-mineral-open-records-zip_2025-03-27_1822.zip"
    },
@@ -15434,7 +15699,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Midland Certified Mineral.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/12/2023-MIDLAND-CERTIFIED-APPRAISAL-ROLL-MINERAL-INDUSTRIAL.zip"
    },
@@ -15443,7 +15709,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:52 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Midland Mineral Tax Roll.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/08/MINERAL-ROLL.zip"
    },
@@ -15452,7 +15719,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Mineral.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/04/2021_CERTIFIED_MINERAL.zip"
    },
@@ -15461,7 +15729,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:45 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Mineral Tax Roll.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/04/2020_MINERAL_TAX_ROLL.zip"
    },
@@ -15470,7 +15739,8 @@
     "modified": "Mon, 17 Aug 2026 13:01:19 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 MCAD Web File",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/08/2026-MIDLAND-CERTIFIED-WEB-3.zip"
    },
@@ -15479,7 +15749,8 @@
     "modified": "Wed, 04 Mar 2026 17:11:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 and Prior Years Delinquent Attorney File",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/03/2025-AND-PRIOR-DELQ-ATTORNEY-FILE.zip"
    },
@@ -15488,7 +15759,8 @@
     "modified": "Fri, 02 Jan 2026 16:41:41 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 and Prior Years Delinquent Attorney File",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2026/01/2024-and-Prior-Years-Delinquent-Attorney-File-2.zip"
    },
@@ -15497,7 +15769,8 @@
     "modified": "Thu, 13 Nov 2025 21:08:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 MCAD Web File",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2025/11/2025-MCAD-Web-File.zip"
    },
@@ -15506,7 +15779,8 @@
     "modified": "Wed, 05 Mar 2025 15:02:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 MCAD Web file.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2025/01/2024-Midland-Web-File-12.30.24-1.zip"
    },
@@ -15515,7 +15789,8 @@
     "modified": "Wed, 05 Mar 2025 15:02:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Collectors File.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2024/12/2024-Collectors-File.zip"
    },
@@ -15524,7 +15799,8 @@
     "modified": "Wed, 05 Mar 2025 15:02:04 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 and Prior Years Delinquent Attorney File.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2024/12/2023-Delinquent-Attorney-File.zip"
    },
@@ -15533,7 +15809,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:54 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Collector File.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/10/2023-COLLECTOR-FILE.zip"
    },
@@ -15542,7 +15819,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:47 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 1ST Quarter Delinquent Attorney File.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/04/2022_1ST_QUARTER_DELINQUENT_ATTORNEY_FILE.zip"
    },
@@ -15551,7 +15829,8 @@
     "modified": "Wed, 05 Mar 2025 15:01:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Cert Collector R No Confidential Mtg.zip",
+    "text_source": "https://midcad.org/open-records/",
     "type": "application/zip",
     "url": "https://midcad.org/wp-content/uploads/2023/04/2020_CERT_COLLECTOR_R_NO_CONFIDENTIAL_Mtg.zip"
    }
@@ -15739,7 +16018,8 @@
     "modified": "Mon, 03 Aug 2026 20:58:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "HB3693 Utility Report",
+    "text_source": "https://millscad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://millscad.org/wp-content/uploads/2026/08/working-copy-of-Mills-Utility-Report-2026.xlsx"
    },
@@ -15748,7 +16028,8 @@
     "modified": "Thu, 18 Jun 2026 18:20:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2027 Proposed Budget",
+    "text_source": "https://millscad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://millscad.org/wp-content/uploads/2026/06/2027-Proposed-Budget.xlsx"
    },
@@ -15757,7 +16038,8 @@
     "modified": "Mon, 22 Sep 2025 21:40:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Partial Exemptions",
+    "text_source": "https://millscad.org/reports-plans/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://millscad.org/wp-content/uploads/2025/09/Copy-of-Partial-Exemptions-2025.xlsx"
    },
@@ -15766,7 +16048,8 @@
     "modified": "Mon, 22 Sep 2025 21:15:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Partial Exemptions",
+    "text_source": "https://millscad.org/reports-plans/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://millscad.org/wp-content/uploads/2025/09/Copy-of-Partial-Exemptions-2024-1.xlsx"
    }
@@ -15857,7 +16140,8 @@
     "modified": "Fri, 31 Jul 2026 19:19:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Roll Mineral (ZIP)",
+    "text_source": "https://mitchellcad.org/",
     "type": "text/csv",
     "url": "https://mitchellcad.org/wp-content/uploads/2026/07/2026-mineral.csv"
    },
@@ -15866,7 +16150,8 @@
     "modified": "Fri, 31 Jul 2026 19:18:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll (Excel)",
+    "text_source": "https://mitchellcad.org/",
     "type": "application/zip",
     "url": "https://mitchellcad.org/wp-content/uploads/2026/07/2026-07_-CERTIFIED-ROLL.zip"
    },
@@ -15875,7 +16160,8 @@
     "modified": "Fri, 31 Jul 2026 19:19:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Roll Real BPP (ZIP)",
+    "text_source": "https://mitchellcad.org/",
     "type": "text/csv",
     "url": "https://mitchellcad.org/wp-content/uploads/2026/07/2026-MH-Real-Personal-Certified.csv"
    },
@@ -15884,7 +16170,8 @@
     "modified": "Mon, 25 Aug 2025 14:48:29 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Roll Mineral (zip)",
+    "text_source": "https://mitchellcad.org/",
     "type": "application/zip",
     "url": "https://mitchellcad.org/wp-content/uploads/2025/08/2025-mineral-roll.zip"
    },
@@ -15893,7 +16180,8 @@
     "modified": "Mon, 25 Aug 2025 14:47:34 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll (excel)",
+    "text_source": "https://mitchellcad.org/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://mitchellcad.org/wp-content/uploads/2025/08/2025-APPRAISAL_ROLL.xlsx"
    },
@@ -15902,7 +16190,8 @@
     "modified": "Mon, 25 Aug 2025 14:35:47 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Roll Real BPP (zip)",
+    "text_source": "https://mitchellcad.org/",
     "type": "application/zip",
     "url": "https://mitchellcad.org/wp-content/uploads/2025/08/2025-roll-real-bpp.zip"
    },
@@ -15911,7 +16200,8 @@
     "modified": "Fri, 16 Aug 2024 18:20:25 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Roll Mineral and Real excel",
+    "text_source": "https://mitchellcad.org/",
     "type": "text/csv",
     "url": "https://mitchellcad.org/wp-content/uploads/2024/08/2024-REAL-AND-BPP-APPRAISAL-ROLL-EXCEL-1.csv"
    },
@@ -15920,7 +16210,8 @@
     "modified": "Fri, 16 Aug 2024 18:20:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Roll Mineral excel",
+    "text_source": "https://mitchellcad.org/",
     "type": "text/csv",
     "url": "https://mitchellcad.org/wp-content/uploads/2024/08/2024-MINERAL-APPRAISAL-ROL-EXCEL-1.csv"
    },
@@ -15929,7 +16220,8 @@
     "modified": "Fri, 16 Aug 2024 18:20:34 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Roll All properties",
+    "text_source": "https://mitchellcad.org/",
     "type": "application/zip",
     "url": "https://mitchellcad.org/wp-content/uploads/2024/08/2024-Certified-Roll-all-types-Properties.zip"
    }
@@ -16006,7 +16298,8 @@
     "modified": "Mon, 17 Nov 2025 21:35:01 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Adopted Tax Rates",
+    "text_source": "https://moorecad.org/tax-rates/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://moorecad.org/wp-content/uploads/2025/11/Tax-Rates-for-Moore-County-2025.xlsx"
    }
@@ -16294,7 +16587,8 @@
     "modified": "Thu, 06 Aug 2026 12:31:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll",
+    "text_source": "https://nacocad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://nacocad.org/wp-content/uploads/2026/08/2026-08-05_Certified_Apprsl_Roll.zip"
    },
@@ -16312,7 +16606,8 @@
     "modified": "Fri, 15 Aug 2025 19:10:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll",
+    "text_source": "https://nacocad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://nacocad.org/wp-content/uploads/2025/08/2025-07-30_Certified_Apprsl_Roll.zip"
    },
@@ -16321,7 +16616,8 @@
     "modified": "Wed, 11 Jun 2025 13:07:26 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Mineral-Industrial Value Notices from P&A",
+    "text_source": "https://nacocad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://nacocad.org/wp-content/uploads/2025/06/NACOGDOCHES-CAD-2025-MINERAL-NOTICES.zip"
    },
@@ -16330,7 +16626,8 @@
     "modified": "Mon, 16 Dec 2024 23:19:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll",
+    "text_source": "https://nacocad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://nacocad.org/wp-content/uploads/2024/12/2024-11-15_Certifed_Appraisal_Roll.zip"
    },
@@ -16339,7 +16636,8 @@
     "modified": "Mon, 08 Jul 2024 21:23:29 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Mineral-Industrial Value Notices from P&A",
+    "text_source": "https://nacocad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://nacocad.org/wp-content/uploads/2024/07/NACOGDOCHES-CAD-2024-MINERAL-NOTICES.zip"
    },
@@ -16348,7 +16646,8 @@
     "modified": "Mon, 23 Dec 2024 23:27:52 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Appraisal Roll",
+    "text_source": "https://nacocad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://nacocad.org/wp-content/uploads/2024/12/2023-12-22_Certified_Appraisal_Roll.zip"
    },
@@ -16357,7 +16656,8 @@
     "modified": "Sun, 04 Jun 2023 17:54:21 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Mineral-Industrial Value Notices from P&A",
+    "text_source": "https://nacocad.org/open-records-downloads/",
     "type": "application/zip",
     "url": "https://nacocad.org/wp-content/uploads/2023/06/pandadatafiles_nacogdoches-cad-2023-mineral-notices-zip_2023-05-25_1316.zip"
    }
@@ -17014,7 +17314,8 @@
     "modified": "Thu, 30 Jul 2026 14:09:50 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Export-Files.zip"
    },
@@ -17023,7 +17324,8 @@
     "modified": "Thu, 30 Jul 2026 14:12:29 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2026/07/ORANGE-CAD-2026-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -17032,7 +17334,8 @@
     "modified": "Fri, 17 Apr 2026 17:58:34 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Preliminary Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2026/04/2026-Property-Data-Exports.zip"
    },
@@ -17041,7 +17344,8 @@
     "modified": "Mon, 28 Jul 2025 15:26:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2025/07/2025-Certified-Export-Files.zip"
    },
@@ -17050,7 +17354,8 @@
     "modified": "Thu, 07 Aug 2025 14:02:27 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Mineral Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2025/08/ORANGE-CAD-2025-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -17059,7 +17364,8 @@
     "modified": "Mon, 21 Apr 2025 14:22:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Preliminary Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2025/04/2025-Property-Data-Export.zip"
    },
@@ -17068,7 +17374,8 @@
     "modified": "Mon, 05 Aug 2024 14:00:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2024/08/2024-Certified-Export-Files.zip"
    },
@@ -17077,7 +17384,8 @@
     "modified": "Wed, 07 Aug 2024 16:02:25 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Minerals",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2024/08/ORANGE-CAD-2024-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -17086,7 +17394,8 @@
     "modified": "Thu, 09 May 2024 20:48:59 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Preliminary Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2024/05/2024-Preliminary-Roll.zip"
    },
@@ -17095,7 +17404,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:15 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Minerals",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2023/08/ORANGE-CAD-2023-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -17104,7 +17414,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:15 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2023/07/2023-Certified-Data-Vendor-Exports.zip"
    },
@@ -17113,7 +17424,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:14 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Preliminary Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2023/06/2023-Preliminary-Roll-as-of-06-06-2023.zip"
    },
@@ -17122,7 +17434,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Minerals",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2022/08/ORANGE-CAD-2022-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
    },
@@ -17131,7 +17444,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2022/08/2022-Orange-CAD-Certified-Data.zip"
    },
@@ -17140,7 +17454,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Preliminary Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2022/05/2022-Preliminary-Data-for-Website.zip"
    },
@@ -17149,7 +17464,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/ORANGE-CAD-2021-CERTIFIED-OPEN-RECORDS.zip"
    },
@@ -17158,7 +17474,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Minerals",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/ORANGE-CAD-2021-CERTIFIED-MINERAL-FILES.zip"
    },
@@ -17167,7 +17484,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Preliminary Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/2021-Preliminary-Roll.zip"
    },
@@ -17176,7 +17494,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:01 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/2020-Certified-Roll.zip"
    },
@@ -17185,7 +17504,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:01 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/2019-Certified-Roll.zip"
    },
@@ -17194,7 +17514,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2018 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/2018-Certified-Roll.zip"
    },
@@ -17203,7 +17524,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:01 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2017 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/2017-Certified-Roll.zip"
    },
@@ -17212,7 +17534,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2016 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/2016-Certified-Roll.zip"
    },
@@ -17221,7 +17544,8 @@
     "modified": "Thu, 24 Aug 2023 12:45:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2015 Certified Roll",
+    "text_source": "https://orangecad.net/data-downloads/",
     "type": "application/zip",
     "url": "https://orangecad.net/wp-content/uploads/2021/07/2015-Certified-Roll.zip"
    }
@@ -17803,7 +18127,8 @@
     "modified": "Thu, 25 May 2023 10:18:15 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Parcels",
+    "text_source": "https://rainscad.org/gis-downloads/",
     "type": "application/zip",
     "url": "https://rainscad.org/wp-content/uploads/2023/05/PARCELS_BIS.zip"
    },
@@ -17812,7 +18137,8 @@
     "modified": "Fri, 22 Nov 2024 21:42:18 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Annual Report",
+    "text_source": "https://rainscad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://rainscad.org/wp-content/uploads/2024/11/ANNUAL-REPORT-2024.xlsx"
    }
@@ -18337,7 +18663,8 @@
     "modified": "Fri, 01 Sep 2023 21:26:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certified Appraisal Roll",
+    "text_source": "https://robertsoncad.com/reports-plans/",
     "type": "application/zip",
     "url": "https://robertsoncad.com/wp-content/uploads/2023/08/Robertson-CAD-Certified-Appraisal-Roll.zip"
    }
@@ -18472,7 +18799,8 @@
     "modified": "Thu, 15 Jan 2026 20:53:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Tax Rates",
+    "text_source": "https://runnelscad.org/reports/",
     "type": "text/csv",
     "url": "https://runnelscad.org/wp-content/uploads/2026/01/2025_taxrates.csv"
    },
@@ -18481,7 +18809,8 @@
     "modified": "Fri, 08 Apr 2022 13:06:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Tax Rates",
+    "text_source": "https://runnelscad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://runnelscad.org/wp-content/uploads/2022/04/2021-RCAD-TAX-RATES-TOTALS-9-23-2021.xlsx"
    },
@@ -18490,7 +18819,8 @@
     "modified": "Mon, 21 Oct 2019 22:04:05 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Entity Taxable Values List",
+    "text_source": "https://runnelscad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://runnelscad.org/wp-content/uploads/2019/10/2019-TAX-RATES.xlsx"
    }
@@ -18900,7 +19230,8 @@
     "modified": "Wed, 03 Sep 2025 15:52:22 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 CERTIFIED ROLL",
+    "text_source": "https://sjcad.org/certified-appraisal-rolls/",
     "type": "application/zip",
     "url": "https://sjcad.org/wp-content/uploads/2025/09/2025-Certified-Roll.zip"
    },
@@ -18909,7 +19240,8 @@
     "modified": "Tue, 23 Sep 2025 18:17:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 MINERAL ROLL",
+    "text_source": "https://sjcad.org/certified-appraisal-rolls/",
     "type": "application/zip",
     "url": "https://sjcad.org/wp-content/uploads/2025/09/2025-MINERAL-ROLL.zip"
    },
@@ -18918,7 +19250,8 @@
     "modified": "Thu, 09 Jul 2026 20:32:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 CERTIFIED ROLL",
+    "text_source": "https://sjcad.org/certified-appraisal-rolls/",
     "type": "application/zip",
     "url": "https://sjcad.org/wp-content/uploads/2026/07/County.zip"
    },
@@ -18927,7 +19260,8 @@
     "modified": "Thu, 09 Jul 2026 20:39:05 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 PRELIMINARY ROLL",
+    "text_source": "https://sjcad.org/certified-appraisal-rolls/",
     "type": "application/zip",
     "url": "https://sjcad.org/wp-content/uploads/2026/07/ALL-ENTITIES.zip"
    }
@@ -19021,7 +19355,8 @@
     "modified": "Thu, 13 Aug 2026 21:03:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll",
+    "text_source": "https://sanpatcad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://sanpatcad.org/wp-content/uploads/2026/08/2026-Certified-Apraisal-Roll.zip"
    },
@@ -19030,7 +19365,8 @@
     "modified": "Fri, 14 Aug 2026 01:51:26 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Data",
+    "text_source": "https://sanpatcad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://sanpatcad.org/wp-content/uploads/2026/08/ALL-ENTITIES.zip"
    },
@@ -19039,7 +19375,8 @@
     "modified": "Thu, 13 Aug 2026 21:03:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Rolls",
+    "text_source": "https://sanpatcad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://sanpatcad.org/wp-content/uploads/2026/08/2026-Certitied-Mineral-Roll.zip"
    },
@@ -19048,7 +19385,8 @@
     "modified": "Thu, 06 Aug 2026 15:50:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "San Patricio CAD Map Files Download",
+    "text_source": "https://sanpatcad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://sanpatcad.org/wp-content/uploads/2026/08/SanPatricioParcels2026.zip"
    }
@@ -19236,7 +19574,8 @@
     "modified": "Wed, 11 Mar 2026 22:50:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Partial Exemption Report",
+    "text_source": "https://www.schleichercad.org/reports/",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.schleichercad.org/wp-content/uploads/2026/03/PARTIAL-EXEMPTION-REPORTS.xlsx"
    }
@@ -19289,7 +19628,8 @@
     "modified": "Thu, 30 Jul 2026 16:05:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "ShapeFile Download",
+    "text_source": "https://scurrytex.com/data-downloads/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2026/07/Updated-Shapefiles-072726.zip"
    },
@@ -19298,7 +19638,8 @@
     "modified": "Wed, 12 Aug 2026 20:06:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Complete Roll",
+    "text_source": "https://scurrytex.com/data-downloads/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2026/08/2026-08-12-CERTIFIED-COMPLETE-ROLL.zip"
    },
@@ -19307,7 +19648,8 @@
     "modified": "Wed, 12 Aug 2026 20:38:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll",
+    "text_source": "https://scurrytex.com/data-downloads/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2026/08/2026-08-12-CERTIFIED-MINERAL-ROLL-2.zip"
    },
@@ -19316,7 +19658,8 @@
     "modified": "Wed, 12 Aug 2026 20:26:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Personal Roll",
+    "text_source": "https://scurrytex.com/data-downloads/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2026/08/2026-08-12-CERTIFIED-PERSONAL-ROLL.zip"
    },
@@ -19325,7 +19668,8 @@
     "modified": "Wed, 12 Aug 2026 20:27:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Real Roll",
+    "text_source": "https://scurrytex.com/data-downloads/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2026/08/2026-08-12-CERTIFIED-REAL-ROLL.zip"
    },
@@ -19334,7 +19678,8 @@
     "modified": "Tue, 29 Jul 2025 20:04:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Complete Roll",
+    "text_source": "https://scurrytex.com/tax-information/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2025/07/2025-07-29_COMPLETE-CERTIFIED-ROLL.zip"
    },
@@ -19343,7 +19688,8 @@
     "modified": "Tue, 29 Jul 2025 20:01:47 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Mineral Roll",
+    "text_source": "https://scurrytex.com/tax-information/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2025/07/2025-07-29_CERTIFIED-MINERAL-ROLL.zip"
    },
@@ -19352,7 +19698,8 @@
     "modified": "Tue, 29 Jul 2025 20:02:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Personal Roll",
+    "text_source": "https://scurrytex.com/tax-information/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2025/07/2025-07-29_CERTIFIED-PERSONAL-ROLL.zip"
    },
@@ -19361,7 +19708,8 @@
     "modified": "Tue, 29 Jul 2025 20:04:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Real Roll",
+    "text_source": "https://scurrytex.com/tax-information/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2025/07/2025-07-29_CERTIFIED-REAL-ROLL.zip"
    },
@@ -19370,7 +19718,8 @@
     "modified": "Wed, 12 Aug 2026 20:36:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll",
+    "text_source": "https://scurrytex.com/tax-information/",
     "type": "application/zip",
     "url": "https://scurrytex.com/wp-content/uploads/2026/08/2026-08-12-CERTIFIED-MINERAL-ROLL.zip"
    }
@@ -19456,7 +19805,8 @@
     "modified": "Thu, 10 Sep 2026 00:49:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll Data Export Files",
+    "text_source": "https://shackelfordcad.com/appraisal-roll-downloads",
     "type": "application/zip",
     "url": "https://shackelfordcad.com/wp-content/uploads/2026/09/2026-08-03_000431_APPRAISAL_IMPROVEMENT_DETAIL.zip"
    },
@@ -19465,7 +19815,8 @@
     "modified": "Mon, 25 Aug 2025 20:36:59 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Appraisal Roll Data Export Files",
+    "text_source": "https://shackelfordcad.com/appraisal-roll-downloads",
     "type": "application/zip",
     "url": "https://shackelfordcad.com/wp-content/uploads/2025/08/2025-08-25_000412_APPRAISAL_IMPROVEMENT_INFO.zip"
    },
@@ -19474,7 +19825,8 @@
     "modified": "Thu, 21 Aug 2025 21:02:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Appraisal Export Layout \u2013 8.0.31",
+    "text_source": "https://shackelfordcad.com/appraisal-roll-downloads",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://shackelfordcad.com/wp-content/uploads/2025/08/Appraisal-Export-Layout-8.0.31.xlsx"
    },
@@ -19483,7 +19835,8 @@
     "modified": "Wed, 25 Sep 2024 15:20:55 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certified Appraisal Roll",
+    "text_source": "https://shackelfordcad.com/appraisal-roll-downloads",
     "type": "application/zip",
     "url": "https://shackelfordcad.com/wp-content/uploads/2024/09/2024-06-07_000398_APPRAISAL_IMPROVEMENT_DETAIL_ATTR.zip"
    },
@@ -19492,7 +19845,8 @@
     "modified": "Fri, 03 Oct 2025 18:01:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Tax Rates and Exemptions Table",
+    "text_source": "https://shackelfordcad.com/adopted-tax-rates-and-exemptions",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://shackelfordcad.com/wp-content/uploads/2025/10/2025-Tax-Rates-and-Exemptions-Table.xlsx"
    },
@@ -19501,7 +19855,8 @@
     "modified": "Wed, 20 Nov 2024 20:44:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Tax Rates and Exemptions Table",
+    "text_source": "https://shackelfordcad.com/adopted-tax-rates-and-exemptions",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://shackelfordcad.com/wp-content/uploads/2024/11/2024-Tax-Rates-and-Exemptions-Table-2.xlsx"
    },
@@ -19510,7 +19865,8 @@
     "modified": "Wed, 04 Oct 2023 13:47:52 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Tax Rates and Exemptions Table",
+    "text_source": "https://shackelfordcad.com/adopted-tax-rates-and-exemptions",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://shackelfordcad.com/wp-content/uploads/2023/10/2023-Tax-Rates-and-Exemptions-Table.xlsx"
    }
@@ -19602,7 +19958,8 @@
     "modified": "Thu, 20 Aug 2026 17:59:14 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Certified Roll - 2026",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_fd398e437ecf447db391718121a6a721.zip?dn=2026-08-20_001098_2026%20CERTIFIED%20SUPP%201.zip"
    },
@@ -19611,7 +19968,8 @@
     "modified": "Mon, 28 Jul 2025 17:44:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Certified Roll - 2025",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/zip",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_e7c9f809bec440aab76a3a0aceba37ac.zip?dn=2025-07-28_001040_CERTIFIED.zip"
    },
@@ -19620,7 +19978,8 @@
     "modified": "Fri, 09 Aug 2024 14:13:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Certified Roll - 2024",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/52b28e_ed839a6c335f459bb846dde74761d9c9.zip?dn=Certification-2024.zip"
    },
@@ -19629,7 +19988,8 @@
     "modified": "Thu, 27 Jul 2023 15:10:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Certified Roll - 2023",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/zip",
     "url": "https://www.shelbycad.com/_files/archives/efb702_c1bd9bd8e6f84556bc84cb4b9830ed73.zip?dn=TRANSFER%20FILES-2023-07-21-CERTIFIED%20TOTALS%2040K%20HS.zip"
    },
@@ -19638,7 +19998,8 @@
     "modified": "Fri, 05 Aug 2022 13:52:26 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Certified Roll - 2022",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_8a813128b96148b6a71e93d7a8196477.zip?dn=2022%20CERTIFIED%20TRANSFER%20FILES%20-%20appr_transfer_totals_mt.zip"
    },
@@ -19647,7 +20008,8 @@
     "modified": "Tue, 03 Aug 2021 20:28:41 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Certified Roll - 2021",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_22cdcff008824299862d1655dcdd40b3.zip?dn=Certified%20Roll%202021.zip"
    },
@@ -19656,7 +20018,8 @@
     "modified": "Fri, 18 Jun 2021 18:52:33 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Certified Roll - 2020",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_0e1bf8feba574a169f09d2b54d1579ee.zip?dn=Certified%20Roll%202020.zip"
    },
@@ -19665,7 +20028,8 @@
     "modified": "Wed, 29 Jul 2026 18:31:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mineral Appraisal Roll - 2026",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/zip",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_012a3ab0911a4b0da31707697eaa1cf4.zip?dn=2026%20MINERAL%20CERTIFIED.zip"
    },
@@ -19674,7 +20038,8 @@
     "modified": "Fri, 08 Aug 2025 13:53:53 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mineral Appraisal Roll - 2025",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/zip",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_b7c6cc6a56a141f9a059099b5fb6aadf.zip?dn=SHELBY%20CAD%202025%20CERTIFIED%20MINERAL%20OPEN%20RECORDS.zip"
    },
@@ -19683,7 +20048,8 @@
     "modified": "Fri, 09 Aug 2024 14:17:30 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mineral Appraisal Roll - 2024",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/52b28e_23920e43f39e4c17992767f30439aaba.zip?dn=Certified%20SHELBY%20CAD%202024%20SENDAWAY.zip"
    },
@@ -19692,7 +20058,8 @@
     "modified": "Thu, 27 Jul 2023 15:43:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mineral Appraisal Roll - 2023",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/zip",
     "url": "https://www.shelbycad.com/_files/archives/efb702_83864c6ea84c40ad974f659e9ea27e4d.zip?dn=SHELBY%20CAD%202023%20CERTIFIED%20MINERAL%20OPEN%20RECORDS.zip"
    },
@@ -19701,7 +20068,8 @@
     "modified": "Wed, 03 Aug 2022 14:20:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mineral Appraisal Roll - 2022",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_ae57b4c0a3bf41beaae2c4721f6ddb22.zip?dn=SHELBY%20CAD%202022%20CERTIFIED%20MINERAL%20OPEN%20RECORDS.zip"
    },
@@ -19710,7 +20078,8 @@
     "modified": "Tue, 03 Aug 2021 19:35:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mineral Appraisal Roll - 2021",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_a7fed3e953ec4888ace62e9573f1057f.zip?dn=4.%20SHELBY%20CAD%202021%20CERTIFIED%20OPEN%20RECORDS%20RECAP.zip"
    },
@@ -19719,7 +20088,8 @@
     "modified": "Tue, 03 Aug 2021 19:41:28 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mineral Appraisal Roll - 2020",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_41e7fbc0d09345aab2ef773c216bbcb4.zip?dn=Mineral%20Certified%20Roll%202020.zip"
    },
@@ -19728,7 +20098,8 @@
     "modified": "Thu, 20 Aug 2026 18:11:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Parcel Coverage as of 8.15.2026",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_9bc7e61174ec4b7689788e4aca1da1b4.zip?dn=Parcel%20Coverage%208.15.2026.zip"
    },
@@ -19737,7 +20108,8 @@
     "modified": "Fri, 18 Jun 2021 18:44:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Roads",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_6cb1a86553e4486589fa4f6874d504a6.zip?dn=shelbyrds_pacs.shp.zip"
    },
@@ -19746,7 +20118,8 @@
     "modified": "Fri, 18 Jun 2021 18:44:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "School Lines",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_45cb50b17d1a4987835d2404a72c016d.zip?dn=school-lines_2013.zip"
    },
@@ -19755,7 +20128,8 @@
     "modified": "Thu, 07 May 2026 20:55:31 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Preliminary Roll SCAD ONLY- 2026",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/zip",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_7411d93aac8e463b90357fb3087567af.zip?dn=2026-05-07%20PRELIMINARY%20DATAI.zip"
    },
@@ -19764,7 +20138,8 @@
     "modified": "Wed, 20 May 2026 18:21:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Preliminary Roll MIUP- 2026",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/zip",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_f42de24f00824caebb459683523c6dba.zip?dn=2026%20MIUP%20PRELIMINARY%20FILE.zip"
    },
@@ -19773,7 +20148,8 @@
     "modified": "Fri, 19 May 2023 13:44:48 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "(Appraisal Transfer Layout)",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.shelbycad.com/_files/ugd/071ca3_21f74521b21740f49d2df255f9acd061.xlsx?dn=Appraisal%20Export%20Layout%20-%208.0.27.xlsx"
    },
@@ -19782,7 +20158,8 @@
     "modified": "Thu, 20 Aug 2026 18:17:43 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Supplemental Roll #3 - 2026",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_cc132dfaebb244a39dda532402bf0969.zip?dn=2026-08-20_001099_2026%20CERT%20SUPP%203.zip"
    },
@@ -19791,7 +20168,8 @@
     "modified": "Thu, 20 Aug 2026 17:51:59 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Supplemental Roll #23 - 2025",
+    "text_source": "https://www.shelbycad.com/open-records",
     "type": "application/x-zip-compressed",
     "url": "https://www.shelbycad.com/_files/archives/071ca3_b51030944414438397f3aac34d8da060.zip?dn=2026-07-29_001094_2025%20SUPP%2023.zip"
    }
@@ -20202,7 +20580,8 @@
     "modified": "Wed, 15 Jul 2026 18:26:41 GMT",
     "status": 200,
     "strong": false,
-    "text": "",
+    "text": "November",
+    "text_source": "https://www.co.stephens.tx.us/page/stephens.Utility.Reports",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://newtools.cira.state.tx.us/upload/page/2608/2025/NOV%2025%20utility%20post.xlsx"
    },

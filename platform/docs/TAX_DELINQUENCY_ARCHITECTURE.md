@@ -295,6 +295,80 @@ process's whole dictionary, making it last-writer-wins, and two sweeps running
 at once took the count *backwards* from 111 probed counties to 89. It now
 re-reads, unions and renames a pid-unique temp file into place.
 
+**`filekind.py` — what a published file IS, from what the county calls it.**
+The repaired sweep collected 1,338 candidate files across 127 counties and put
+every one of those counties in the "a person must read these" queue. Most of
+what it found is an appraisal district's **value roll** — titled by the
+district itself as a certified appraisal roll — and an appraisal roll says what
+property is worth, never what is owed and unpaid. Rediscovering that 127 times
+by hand is the work this layer removes.
+
+It is deliberately asymmetric. **DELINQUENT wins over every other kind**: a
+file naming delinquency is the one thing that must never be explained away, and
+a delinquency signal counts wherever it appears, path included. Everything that
+*dismisses* a file reads only the file's own name and the county's own link
+text, so a directory can never dismiss a file. Anything it cannot place comes
+back `UNKNOWN` and its county stays in the queue. Calling an appraisal roll
+"not delinquency" is safe because the district titled it; calling an
+unrecognised file "not delinquency" would be a guess.
+
+Two defects in it changed county outcomes before they were found, both by
+checking the output against the counties' own pages:
+
+* Vendor download endpoints put the real filename in a query parameter and a
+  verb in the path — `/Forms/ZipFileDownload?fileName=2026+Certified+Values
+  .zip`. Matching the whole URL let `/Forms/` satisfy the administrative
+  pattern's "form", so files it genuinely could not place came back as
+  administrative material and **closed their counties**.
+* Those names arrive URL-encoded, so every word boundary is a `+` that no
+  pattern matches, and a plainly titled "2025 Certified Appraisal Roll" was
+  unplaceable unless the link text happened to repeat it.
+
+A levy or tax roll is the **collector's** product and was sitting in the
+pattern that dismisses a county. It now sits with the collection-transfer
+exports, which never close a county — they open one.
+
+**`relabel.py` — recover the county's own words, never invent them.** The
+sweep scraped most hrefs out of page source and recorded them with the
+placeholder "(from page source, not a rendered link)", so all that survived was
+a filename. `2025-Gaines-Real-Certified.zip` cannot be placed from its name;
+the sentence Gaines wrote beside it — *2025 Certified Appraisal Roll – Real
+Property Data Export Files* — places it instantly. This re-reads only pages
+already in a county's `fetched` list, parses them with an HTML parser rather
+than a regex, and attaches each link's real anchor text. An anchor holding only
+an image yields nothing, and that file stays unplaceable.
+
+**`acthunt.py` — ask for what nobody links.** Dallas, Angelina and Ector
+publish the same 534-byte ACT product from three unrelated directories under
+three unrelated names:
+
+    Dallas    /Assets/uploads/docs/tax/trw/trwfile.752039.zip
+    Angelina  /files/pdf/tax/Delinquent/trwfile.110125.zip
+    Ector     /downloads/ubf/UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP
+
+Eighteen of the twenty-four ACT counties came back "nothing published" from a
+link crawl, which is **not the same finding**. So this asks for landing pages
+by name, in the small stable vocabulary counties use for bulk data, and for
+directories by name, taken from those three observed publishers — many county
+servers still return an index listing, which names every file in the directory
+including the ones no page links.
+
+It is not a scanner: the path list is short, fixed, derived from real
+publishers, guesses no filenames, and is requested once per host at the normal
+two-second throttle. A 401, 403 or login page is recorded and left alone. A hit
+is a lead and never a status. A clean miss is worth recording too — *these
+paths were requested on both official hosts and all of them returned 404* is a
+far stronger basis for a records request than *no page linked a file*.
+
+Validated against the counties whose answers are already held. On Ector it
+found the published unpaid-balance file plus **four more unpaid-balance files
+the statewide sweep never saw**, in a directory no page links. That same
+validation caught a silent no-op: Dallas and Angelina were researched before
+the sweep and are not in the leads file, so the hunter had no host to ask and
+reported *0 paths requested, 0 files found* — for the two counties whose files
+are in our hands. It now raises `NoHosts` and falls back to the official URLs
+the registry already holds.
+
 **`vendors.py` + `vendors.yaml` — the compounding bet.** Cameron's real value
 was never one county: its file is a vendor product, and the repeating-block
 support written for it is a property of the product. The registry records each

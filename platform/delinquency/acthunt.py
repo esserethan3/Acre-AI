@@ -147,7 +147,68 @@ def registry_roots(county: str) -> list:
     return out
 
 
+def evidence(result: dict, checked: str) -> list:
+    """Turn a hunt into evidence rows. A MISS is the important case: a county
+    closed on 'no page linked a file' is a weak finding, and a county closed on
+    'these named paths were requested on both official hosts and every one of
+    them returned 404' is a strong one. The rows name the hosts, the count, and
+    the status codes actually seen, so the next reader can repeat it."""
+    tried = result.get("tried") or []
+    if not tried:
+        return []
+    hosts = sorted({urlparse(t["url"]).netloc for t in tried})
+    codes = {}
+    for t in tried:
+        codes[t["status"]] = codes.get(t["status"], 0) + 1
+    spread = ", ".join(f"{n}x HTTP {c or 'no answer'}" for c, n in
+                       sorted(codes.items(), key=lambda kv: -kv[1]))
+    rows = [{
+        "url": "; ".join(f"https://{h}/" for h in hosts),
+        "checked": checked,
+        "saw": (f"{len(tried)} bulk-data paths requested by name across {len(hosts)} official "
+                f"host(s) — the landing-page and directory names the ACT publishers Dallas, "
+                f"Angelina and Ector actually use — rather than only following links. Responses: "
+                f"{spread}. {len(result.get('listings') or [])} directory listing(s) returned. "
+                f"Nothing was guessed by filename and no access control was touched."),
+    }]
+    for f in (result.get("files") or [])[:6]:
+        rows.append({"url": f["url"], "checked": checked,
+                     "saw": (f"found by name, not by link, on {f.get('found_on')}: HTTP "
+                             f"{f.get('status')}, {f.get('bytes'):,} bytes, {f.get('type')}. "
+                             f"Not yet parsed — a file is a lead until its bytes are read.")})
+    return rows
+
+
+HUNTS = os.path.join(os.path.dirname(os.path.dirname(HERE)), "cad_local", "dq", "acthunt.json")
+
+
+def load_hunts(path: str = HUNTS) -> dict:
+    import json
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def save_hunts(new: dict, path: str = HUNTS) -> None:
+    """Merge and rename into place, for the same reason the leads file does: a
+    long hunt that is interrupted must keep the counties it finished, and two
+    processes must not delete each other's work. The request log is the point
+    of the file — a county's status will cite what was asked for."""
+    import json
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    merged = load_hunts(path)
+    merged.update(new)
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(merged, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+    os.replace(tmp, path)
+
+
 def main(argv: list) -> int:
+    import datetime
     import discover as DSC
     leads = DSC.load()
     names = [a for a in argv if not a.startswith("-")]
@@ -166,6 +227,9 @@ def main(argv: list) -> int:
             print(f"   page     {p['url']}  archives={p['archives']} listing={p['listing']}")
         for f in r["files"]:
             print(f"   FILE     {f['url']}\n            {f['status']} {f['bytes']} {f['type']}")
+        sys.stdout.flush()
+        r["county"], r["checked"] = n, datetime.date.today().isoformat()
+        save_hunts({n: r})
     return 0
 
 

@@ -614,3 +614,117 @@ error. And `regress.py --update` pointed at a non-streaming county rejected all
 golden file recording the harness's own failure, which would have passed on
 every future run. Both refuse now. A fixture that pins a bug is worse than no
 fixture.
+
+# Round 5 — the sweep's own output, read properly
+
+The statewide sweep left 145 counties NOT_RESEARCHED and 127 of them sitting
+in a queue that said *a person must read these files*. Reading 1,338 candidate
+filenames by hand is not research; most of those files say what they are.
+
+## An appraisal roll is not a delinquency source, and the districts say so
+
+1,232 of the 1,338 candidates carry the word "certified" and 878 carry
+"appraisal". They are appraisal-district **value rolls** — what property is
+worth, never what is owed and unpaid. `filekind.py` places a file from what the
+county calls it, and only where the name is unambiguous: **DELINQUENT wins over
+every other kind**, a delinquency signal counts wherever it appears including
+the directory path, and anything unplaceable comes back UNKNOWN and keeps its
+county in the queue. Calling an appraisal roll "not delinquency" is safe
+because the district titled it; calling an unrecognised file "not delinquency"
+would be a guess.
+
+That closed **69 counties** with evidence naming the files examined and what
+each was identified as, four real URLs per kind. Researched 109 → 178, of ACRE's
+parcels 77.4% → 87.5%. Machine-readable coverage did not move, and should not
+have: these are counties that publish nothing in bulk, which is a finding.
+
+## Two defects in it, both of which had already changed county outcomes
+
+Found by checking the classifier's output against the counties' own pages
+rather than against itself.
+
+* **A directory was dismissing files.** Vendor download endpoints put the real
+  filename in a query parameter and a verb in the path —
+  `/Forms/ZipFileDownload?fileName=2026+Certified+Values.zip`. Matching the
+  whole URL let `/Forms/` satisfy the administrative pattern's "form", so 13
+  files it genuinely could not place came back as *administrative material* and
+  **closed three counties that should have stayed open**. Dismissal now reads
+  only the file's own name and the county's own link text.
+* **Every word boundary was a `+`.** Those names arrive URL-encoded, so a
+  plainly titled "2025 Certified Appraisal Roll" was unplaceable unless the
+  link text happened to repeat it.
+
+And a category error: a **levy or tax roll is the collector's product** and was
+sitting in the pattern that dismisses a county. Moved in with the
+collection-transfer exports, which never close a county — they open one. That
+move surfaced Midland's `2026-MIDLAND-CERTIFIED-COLLECTORS-3.zip`, Callahan's
+`2025-CALLAHAN-TAXROLL`, Morris's `Morris CAD 2025 Tax Roll.csv` and Ector's
+`ORIGINAL_TAX_AMOUNTS`.
+
+## Callahan: a real collector's roll that is still not a delinquency source
+
+Callahan CAD publishes a "Tax Roll" for 2020 through 2025. The 2025 archive was
+downloaded and opened: **four PDFs, 32 MB, and no data file at all**. The
+per-account pages carry a DLQ DATE per taxing unit, so this genuinely is the
+collector's roll rather than an appraisal roll — and it is still not
+delinquency. The summary report, printed 2026-03-10, gives its own columns as
+TAX, PAID, BALANCE, P&I, ATTY FEE, TOTAL DUE, and every one of the eleven
+taxing units shows **PAID 0.00 with BALANCE equal to TAX** — 70,925 property
+units, $33,211,951.38 levied, $33,211,951.38 outstanding.
+
+That is the roll **as certified**, not a collections position. Reading those
+balances as delinquency would infer debt from an unpaid bill, which is the one
+thing this programme never does. RECORDS_REQUEST_REQUIRED, and a strong one:
+the county's own filenames carry its collections-system report codes
+(A01–A04), so the electronic form exists and only the printout is published.
+
+## The sweep was throwing away the counties' own words
+
+The probe collected candidates two ways. Links it could render arrived with the
+county's description attached; the rest were scraped out of page source as bare
+hrefs and stored with the placeholder *"(from page source, not a rendered
+link)"*. All that survived those was a filename.
+`2025-Gaines-Real-Certified.zip` cannot be placed from its name. The sentence
+Gaines wrote beside it — *2025 Certified Appraisal Roll – Real Property Data
+Export Files* — places it instantly.
+
+`relabel.py` re-reads only pages already fetched, parses them with an HTML
+parser instead of a regex, and attaches each link's real anchor text. It never
+invents one: an anchor holding only an image yields nothing and that file stays
+unplaceable. Gaines, Delta, Garza, Camp, Andrews, Bandera, Hardin, Gray,
+Bastrop, Orange, Scurry and Matagorda were all in the review queue over files
+their own pages describe in full.
+
+## Eighteen ACT counties were closed by a link crawl, which is a different finding
+
+Dallas, Angelina and Ector publish the **same 534-byte ACT product** from three
+unrelated directories under three unrelated names:
+
+    Dallas    /Assets/uploads/docs/tax/trw/trwfile.752039.zip
+    Angelina  /files/pdf/tax/Delinquent/trwfile.110125.zip
+    Ector     /downloads/ubf/UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP
+
+A link-following crawler finds these only where a page happens to link them.
+`acthunt.py` instead asks for landing pages **by name**, in the small stable
+vocabulary counties use for bulk data, and for directories by name, taken from
+those three observed publishers — many county servers still return an index
+listing, which names every file in the directory including the ones nothing
+links. It guesses no filenames, touches no access control, and records a 401,
+403 or login page and leaves it alone. A hit is a lead; the bytes still decide.
+
+Validated against the counties whose answers are already held:
+
+* **Ector** — found the published unpaid-balance file **plus four more the
+  statewide sweep never saw**, in a directory no page links
+  (`UNPAIDBALANCE-REAL_BPP`, `-MINERAL`, `_PI_RE-BPP`, `_MIN_PAI`).
+* **Dallas** — 72 paths requested, `trwfile.752039.zip` (276,761,043 bytes)
+  and a sample file recovered from the landing page asked for by name.
+
+That validation also caught a silent no-op. Dallas and Angelina were researched
+before the statewide sweep and are not in the leads file, so the hunter had no
+host to ask and reported *0 paths requested, 0 candidate files* — **for the two
+counties whose files are in our hands**. An empty result reads exactly like "we
+looked and there is nothing". It raises `NoHosts` now and falls back to the
+official URLs the registry already holds. This is the fourth time in this
+programme that a component's failure mode was to return a confident nothing;
+each one is now an explicit refusal.

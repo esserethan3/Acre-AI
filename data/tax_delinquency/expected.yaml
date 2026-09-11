@@ -1,0 +1,45 @@
+_about: 'Production-scale golden fixtures. Each figure was verified once against something outside this
+  pipeline and is now pinned: a change that moves one is a change to what ACRE tells a buyer, and has
+  to be a decision rather than a side effect. Regenerate ONLY with regress.py --update, and only when
+  you can say in the commit message why each number moved.'
+counties:
+  Cameron:
+    expected:
+      input_lines: 336882
+      bad_length_lines: 1
+      parsed_records: 1799518
+      rejected: 0
+      excluded_not_real_property: 249350
+      attached: 1346952
+      match_rate: 0.7485
+      parcels: 11272
+      delinquent_records: 513356
+      deferred_records: 71421
+      paid_records: 1125477
+      current_balance_records: 89264
+      unknown_records: 0
+      min_tax_year: 1988
+      max_tax_year: 2025
+      sum_base_tax: '17724776.34'
+      sum_total_due: '37908812.69'
+    snapshot: TXTRWT-WEEKLY-TXT-9-4-2026.zip
+  Dallas:
+    expected:
+      input_lines: 5247132
+      bad_length_lines: 0
+      parsed_records: 5245709
+      rejected: 1423
+      excluded_not_real_property: 0
+      attached: 3752212
+      match_rate: 0.7153
+      parcels: 30221
+      delinquent_records: 1291502
+      deferred_records: 94745
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 3859462
+      min_tax_year: 1974
+      max_tax_year: 2025
+      sum_base_tax: '368869103.25'
+      sum_total_due: '538514097.74'
+    snapshot: trwfile.752039.zip

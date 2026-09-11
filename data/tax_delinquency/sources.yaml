@@ -469,38 +469,80 @@ counties:
   Bell:
     county_name: Bell
     county_fips: '48027'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Tax Appraisal District of Bell County (the CAD collects; the county contracts collection to
+        it)
+      type: appraisal_district
+      official_url: https://bellcad.org/data-portal/
     appraisal_district:
-      name: null
-      official_url: null
+      name: Tax Appraisal District of Bell County
+      official_url: https://bellcad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+      source_type: bulk_download
+      official: true
+      source_url: https://bellcad.org/wp-content/uploads/2019/06/BellCAD_Delinquent_Roll_Condensed_20260717.xlsx
+      landing_page_url: https://bellcad.org/data-portal/
+      file_format: XLSX (also .rar collection exports)
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      owner_name: true
+      mailing_address: true
+      situs_address: true
+      legal_description: true
+      tax_year: true
+      taxing_unit: false
+      base_tax: true
+      penalty_interest: false
+      total_due: false
+      delinquent_indicator: true
+      property_type_code: true
+    account_identifier: prop_id (e.g. 453860). ACRE's Bell apn is a 10-digit GEO ID (0000020000) — a different
+      identifier.
+    automation_feasibility: MODERATE
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+    confidence: HIGH
+    public_access: public download, no login, no fee
+    usage_terms_url: https://bellcad.org/data-portal/
+    redistribution_notes: unclear — no terms published on the portal
+    automation_notes: 'IDENTIFIER MISMATCH, UNRESOLVED. prop_id was tested against ACRE''s Bell apn raw
+      and zero-padded to 8/9/10/11/12 characters: every variant matched 0. The 144 raw coincidental matches
+      (1.7%) are numeric collisions and are NOT used. ACRE''s Bell key is a geo id, which agrees with
+      the note already carried in data/taxroll/sources.yaml. TWO CONFIG FEATURES ARE STILL NEEDED before
+      this county can run, and are deliberately not written speculatively: a value-based property-type
+      filter (Bell has an explicit prop_type COLUMN rather than an account prefix), and a newest-year
+      read for years_owed, which is a RANGE STRING (''2016-2021'') on 8,466 of 18,867 rows. The existing
+      tax-year parser already takes the first year in such a range, which is the OLDEST and therefore
+      the correct single value.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://bellcad.org/data-portal/
+      checked: '2026-09-11'
+      saw: Data Portal with Appraisal, Collections and GIS sections. Collections offers BellCAD_Delinquent_Roll_Condensed_20260717.xlsx,
+        BellCAD-Collections-Delinquent-Roll-20260727.rar, BellCAD-Collections-Delinquent-Prior-20260727.rar
+        and BellCAD-Collections-2026-Only-20260727.rar, plus a Collection Transfer File Layout PDF. No
+        fee or request process stated
+    - url: https://bellcad.org/wp-content/uploads/2019/06/BellCAD_Delinquent_Roll_Condensed_20260717.xlsx
+      checked: '2026-09-11'
+      saw: '2,833,515 bytes downloaded and opened. Sheet Public_Delinquent_Data, 18,867 rows, 15 columns:
+        prop_id, prop_type, state_cd, state_cd_desc, Base_Tax_Due, years_owed, situs_*, Ownr_Name, Ownr_Addr,
+        legal_desc, collections_only, DataDate (2026-07-17). prop_type splits Real Property 8,307 / Personal
+        Property 5,074 / Auto 3,114 / MH 2,372, and the 10,559 non-real ids match ZERO ACRE parcels —
+        the column is a reliable real-property filter. Base_Tax_Due carries explicit decimal points'
+    - url: https://www.bellcountytx.com/county_government/tax_assessor-collector/property_taxes.php
+      checked: '2026-09-11'
+      saw: the county states property tax collection duties are CONTRACTED TO THE TAX APPRAISAL DISTRICT
+        — so the appraisal district, not the assessor-collector, is the collector holding this data
+    last_verified: '2026-09-11'
+    notes: 'A good illustration of why the collector must be identified rather than assumed: in Bell the
+      appraisal district collects, and the delinquent roll is published on the CAD''s data portal, not
+      the assessor-collector''s site. Source quality is HIGH; only the account-to-parcel crosswalk is
+      missing.'
   Bexar:
     county_name: Bexar
     county_fips: '48029'
@@ -1708,38 +1750,47 @@ counties:
   Comal:
     county_name: Comal
     county_fips: '48091'
-    research_status: NOT_RESEARCHED
+    research_status: PARTIAL
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Comal County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.co.comal.tx.us/tax/
     appraisal_district:
-      name: null
-      official_url: null
+      name: Comal Appraisal District
+      official_url: https://comalad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
+      source_type: official_page
+      official: true
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.comal.tx.us/tax/DelinquentTaxRoll.html
       file_format: null
-      requires_login: null
+      requires_login: false
       requires_captcha: null
       bulk_download_available: null
-      account_lookup_available: null
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: LOW
+    public_access: a Delinquent Tax List page exists on the tax office site
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+    redistribution_notes: unclear
+    automation_notes: The county tax office publishes a page named DelinquentTaxRoll.html — a promising
+      signal — but a direct fetch returned HTTP 503 on 2026-09-11 and the page's contents were NOT seen.
+      Status is PARTIAL on the existence of the page alone; it is NOT classified as a confirmed source
+      on a page title. Retry is the next step.
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.co.comal.tx.us/tax/DelinquentTaxRoll.html
+      checked: '2026-09-11'
+      saw: page exists and is titled 'Delinquent Tax List - Comal County Tax Office' in the county's own
+        site index, but the fetch returned HTTP 503 Service Unavailable and no content was read. Nothing
+        about scope, format or completeness is known
+    last_verified: '2026-09-11'
+    notes: PARTIAL pending a successful fetch. Explicitly not promoted on a page title — the whole point
+      of the evidence rule.
   Comanche:
     county_name: Comanche
     county_fips: '48093'
@@ -3069,38 +3120,50 @@ counties:
   Fort Bend:
     county_name: Fort Bend
     county_fips: '48157'
-    research_status: NOT_RESEARCHED
+    research_status: PARTIAL
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Fort Bend County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.fortbendcountytx.gov/government/departments/tax-assessor-collector/property-taxes
     appraisal_district:
-      name: null
-      official_url: null
+      name: Fort Bend Central Appraisal District
+      official_url: https://www.fbcad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
+      source_type: contracted_portal
+      official: true
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://actweb.acttax.com/act_webdev/fbc/index.jsp
       file_format: null
-      requires_login: null
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
+      bulk_download_available: false
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: LOW
+    public_access: per-account lookup via the county's contracted portal
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    redistribution_notes: unclear — no terms published
+    automation_notes: 'Uses the ACT (acttax.com) contracted portal that the county links as its public
+      tax system. The portal''s landing page documents only its SEARCH interface (owner, address, account,
+      CAD reference, fiduciary number) and says nothing about whether an account view labels prior-year
+      delinquency. That is why this is PARTIAL and not CONFIRMED_PORTAL: the delinquency question is unanswered,
+      and walking accounts to answer it would be abusive. Bexar, Fort Bend and Galveston all sit on this
+      same vendor and share this same open question.'
+    records_request_required: true
+    evidence:
+    - url: https://actweb.acttax.com/act_webdev/fbc/index.jsp
+      checked: '2026-09-11'
+      saw: 'ACT portal for Fort Bend: search by owner, property address, account number, CAD reference
+        number or fiduciary number; pay up to 50 accounts at once. NO bulk download, export or delinquent-account
+        report offered, and the page does not state whether prior-year balances are shown'
+    last_verified: '2026-09-11'
+    notes: PARTIAL — actweb.acttax.com/act_webdev/fbc/index.jsp. Delinquency exposure unverified; no bulk
+      route found. PIA request generated.
   Franklin:
     county_name: Franklin
     county_fips: '48159'
@@ -3244,38 +3307,52 @@ counties:
   Galveston:
     county_name: Galveston
     county_fips: '48167'
-    research_status: NOT_RESEARCHED
+    research_status: PARTIAL
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Galveston County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.galvestoncountytx.gov/our-county/tax-assessor-collector/property-tax
     appraisal_district:
-      name: null
-      official_url: null
+      name: Galveston Central Appraisal District
+      official_url: https://galvestoncad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
+      source_type: contracted_portal
+      official: true
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.galvestoncountytx.gov/our-county/tax-assessor-collector/property-tax/lookup-pay-property-taxes
       file_format: null
-      requires_login: null
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
+      bulk_download_available: false
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: LOW
+    public_access: per-account lookup via the county's contracted portal
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    redistribution_notes: unclear — no terms published
+    automation_notes: 'Uses the ACT (acttax.com) contracted portal that the county links as its public
+      tax system. The portal''s landing page documents only its SEARCH interface (owner, address, account,
+      CAD reference, fiduciary number) and says nothing about whether an account view labels prior-year
+      delinquency. That is why this is PARTIAL and not CONFIRMED_PORTAL: the delinquency question is unanswered,
+      and walking accounts to answer it would be abusive. Bexar, Fort Bend and Galveston all sit on this
+      same vendor and share this same open question.'
+    records_request_required: true
+    evidence:
+    - url: https://www.galvestoncountytx.gov/our-county/tax-assessor-collector/property-tax
+      checked: '2026-09-11'
+      saw: county Property Tax page links account lookup and payment to the ACT (acttax.com) portal; searchable
+        by owner, address, account number, long account number or fiduciary number. No downloadable tax
+        roll or delinquent data product offered on the page. A direct fetch of the property-tax page returned
+        HTTP 403, so this rests on the county's own linked-portal description rather than a full page
+        read
+    last_verified: '2026-09-11'
+    notes: PARTIAL — acttax portal linked from the county's Lookup/Pay Property Taxes page. Delinquency
+      exposure unverified; no bulk route found. PIA request generated.
   Garza:
     county_name: Garza
     county_fips: '48169'
@@ -3992,38 +4069,45 @@ counties:
   Hays:
     county_name: Hays
     county_fips: '48209'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Hays County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.hayscountytx.gov/175/Tax-Assessor-Collector
     appraisal_district:
-      name: null
-      official_url: null
+      name: Hays Central Appraisal District
+      official_url: https://hayscad.com/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
+      source_type: none_found
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.hayscountytx.gov/303/Property-Tax
       file_format: null
-      requires_login: null
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: LOW
+    public_access: account search only; no data product published
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    redistribution_notes: unclear
+    automation_notes: No downloadable tax roll or delinquent data product found on the county's tax pages.
+      Only the statutory delinquency explanation (unpaid on 1 February, additional penalty up to 15% on
+      1 July) and links to search tools.
+    records_request_required: true
+    evidence:
+    - url: https://www.hayscountytx.gov/303/Property-Tax
+      checked: '2026-09-11'
+      saw: county property-tax pages explain delinquency dates and penalties and link to search tools
+        and the Comptroller's PTAD. No tax roll download, delinquent roll or data-request product is offered
+    last_verified: '2026-09-11'
+    notes: Nothing published; a request to the assessor-collector is the route. Hays is Hill Country and
+      ACRE-relevant, so worth a follow-up call rather than only a written request.
   Hemphill:
     county_name: Hemphill
     county_fips: '48211'
@@ -4097,38 +4181,46 @@ counties:
   Hidalgo:
     county_name: Hidalgo
     county_fips: '48215'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Hidalgo County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://hidalgocountytx.gov/
     appraisal_district:
-      name: null
-      official_url: null
+      name: Hidalgo County Appraisal District
+      official_url: https://hidalgoad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
+      source_type: none_found
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://hidalgoad.org/the-public-information-act/
       file_format: null
-      requires_login: null
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: LOW
+    public_access: appraisal-district property search; no tax-office bulk product found
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    redistribution_notes: unclear
+    automation_notes: Search surfaced the APPRAISAL DISTRICT's property search and e-services, not the
+      tax assessor-collector's own data products. The collector is the office that holds the delinquent
+      roll, so the request is addressed there. Not enough was seen to classify the portal's delinquency
+      exposure.
+    records_request_required: true
+    evidence:
+    - url: https://hidalgoad.org/the-public-information-act/
+      checked: '2026-09-11'
+      saw: Hidalgo CAD publishes a Public Information Act page and property search/e-services portals.
+        No delinquent tax roll, bulk download or tax-office data product was found on the district's site
+    last_verified: '2026-09-11'
+    notes: 'Weakly researched: the tax assessor-collector''s own site was not reached directly. Re-check
+      before relying on this classification; the status reflects what was actually seen.'
   Hill:
     county_name: Hill
     county_fips: '48217'
@@ -6267,38 +6359,47 @@ counties:
   Montgomery:
     county_name: Montgomery
     county_fips: '48339'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Montgomery County Tax Office
+      type: county_tax_office
+      official_url: https://www.mctx.org/departments/departments_q_-_z/tax_office/index.php
     appraisal_district:
-      name: null
-      official_url: null
+      name: Montgomery Central Appraisal District
+      official_url: https://mcad-tx.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
+      source_type: none_found
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.mctx.org/departments/departments_q_-_z/tax_office/forms_and_downloads.php
       file_format: null
-      requires_login: null
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: LOW
+    public_access: forms and Tax Trust listings published; no delinquent roll found
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    redistribution_notes: unclear
+    automation_notes: The only delinquency-adjacent products published are Tax Trust Listings and foreclosure-sale
+      information. THOSE ARE NOT FULL DELINQUENCY COVERAGE — a tax-trust list is property already struck
+      off to the taxing units, which is the far end of the process, and a parcel can be delinquent for
+      years without appearing on it.
+    records_request_required: true
+    evidence:
+    - url: https://www.mctx.org/departments/departments_q_-_z/tax_office/forms_and_downloads.php
+      checked: '2026-09-11'
+      saw: 'tax office Forms and Downloads page: forms and applications only. The office''s delinquency-related
+        publications are a Tax Trust Property page and Delinquent Tax P&I / foreclosure sale information
+        — struck-off and sale lists, not a delinquent roll'
+    last_verified: '2026-09-11'
+    notes: No bulk delinquent roll found on the tax office site. Classified on the explicit rule that
+      tax-sale and struck-off lists are supplemental signals, never full delinquency coverage.
   Moore:
     county_name: Moore
     county_fips: '48341'

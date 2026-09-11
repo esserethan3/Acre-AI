@@ -133,12 +133,18 @@ class DelinquentRecord:
     def dedupe_key(self) -> tuple:
         """The composite key a duplicate is judged on.
 
-        NEVER the parcel id alone. One parcel legitimately carries many rows —
-        several taxing units, several tax years, a supplemental bill — and
-        collapsing on parcel id would delete real debt. Two rows are the same
-        row only when county, account, year, unit and bill all agree.
+        THE IDENTITY IS THE SOURCE ACCOUNT, NOT THE MATCH KEY. Two rows are the
+        same row only when the COUNTY says they are the same account — so this
+        keys on source_account_number, verbatim. The normalised form is a key
+        for FINDING a parcel and is deliberately lossy: Travis's match key is
+        a 9-digit slice of a 14-digit account, so accounts ...0000 and ...0001
+        share it. Keying identity on the normalised form collapsed those into
+        one row and silently deleted $407,215.58 of real Travis debt — one
+        parcel there carries four separate accounts totalling $51,689.
+        And never the parcel id alone: one parcel legitimately carries many
+        rows across taxing units, years and supplemental bills.
         """
-        return (self.county_fips, self.normalized_account_number or self.source_account_number,
+        return (self.county_fips, self.source_account_number or self.normalized_account_number,
                 self.tax_year, (self.taxing_unit_name or "").upper(), self.bill_id or "")
 
     def is_delinquent(self) -> bool:

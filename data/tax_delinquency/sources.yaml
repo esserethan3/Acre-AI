@@ -1500,38 +1500,141 @@ counties:
   Collin:
     county_name: Collin
     county_fips: '48085'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Collin County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.collincountytx.gov/tax-assessor/property-taxes
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Collin Central Appraisal District
+      official_url: https://collincad.org/
+    taxing_units_collected:
+    - 172 units listed in the TU file shipped inside the download (county, cities, ISDs, college, MUDs,
+      PIDs)
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+      source_type: bulk_download
+      official: true
+      source_url: https://www.collincountytx.gov/docs/default-source/tax-assessor/tax-rolls/delinquent-tax-roll.zip
+      landing_page_url: https://www.collincountytx.gov/tax-assessor/property-taxes
+      file_format: fixed-width ASCII in ZIP (AM master, AR receivable, AS year summary, TU unit codes)
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      owner_name: true
+      mailing_address: true
+      situs_address: true
+      legal_description: true
+      tax_year: true
+      taxing_unit: true
+      base_tax: true
+      penalty_interest: false
+      total_due: true
+      delinquent_indicator: true
+      deferred_indicator: true
+      suit_indicator: true
+      installment_indicator: true
+      property_type_code: true
+    account_identifier: 'account prefix is the property type: R real, P personal, M mineral, L/V/H/T/K
+      other. The R-number matches ACRE''s Collin apn once separators are stripped (both 13 chars).'
+    automation_feasibility: EASY
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+    confidence: HIGH
+    public_access: public download, no login, no fee
+    usage_terms_url: https://www.collincountytx.gov/tax-assessor/property-taxes
+    redistribution_notes: Public record; no terms published on the page. Owner columns remain restricted
+      by ACRE policy.
+    automation_notes: 'The download is a DEDICATED DELINQUENT roll, not a full roll filtered. Four members:
+      AM master (950 B V2), AR receivable (224 B — V1 widths for unit/sequence despite the V2 master),
+      AS a year-by-year summary the county computes itself, TU the taxing-unit code list. The AR file
+      is the per-year per-unit detail this layer ingests. The zip''s member names carry the run date (AR<MMDDYY>.DAT),
+      so the largest member is selected rather than a hard-coded name.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.collincountytx.gov/tax-assessor/property-taxes
+      checked: '2026-09-11'
+      saw: '''The Delinquent Tax Roll is a data file that lists all property accounts with delinquent
+        taxes for the past 20 years as of the date the roll is processed.'' States the files are fixed-width
+        ASCII and include real property, business personal property and personal property'
+    - url: https://www.collincountytx.gov/docs/default-source/tax-assessor/tax-rolls/delinquent-tax-roll.zip
+      checked: '2026-09-11'
+      saw: 5,756,535 bytes, application/x-zip-compressed. Members AM090526.DAT 21,696,085 (22,790 master
+        accounts), AR090526.DAT 54,400,912 (240,712 receivable rows, all exactly 224 bytes), AS090526.DAT
+        (a Year/Count/AmountDue summary running from 1989), TU090526.DAT (172 taxing-unit codes)
+    - url: https://www.collincountytx.gov/docs/default-source/tax-assessor/tax-rolls/file-layout.pdf
+      checked: '2026-09-11'
+      saw: 'official Mortgage/Attorney File Layout. Receivable file carries Year, Tax Unit, Receivable
+        Type, Sequence, Value, Exemptions, Levy, Amount Due, Delinquency Date, 3307 Date, Judgment Date,
+        Suit Number, Suit Date, Bankruptcy Number/Date, Status Codes, Installment flags. ''NOTE: 1/1/9999
+        indicates a blank or NULL date.'' Master file carries Start/End Deferral dates with the rule ''If
+        there is a date in the start deferral date and 1/1/9999 in the end deferral date then the account
+        is in deferral'''
+    - url: cad_local/index/Collin.parquet
+      checked: '2026-09-11'
+      saw: 'identifier verified empirically against the master file: of 22,790 delinquent accounts, prefix
+        P (12,222 personal) and M (669 mineral) match ZERO ACRE parcels — confirming the prefix is the
+        property-type marker — while prefix R (9,689 real) matches 6,140 ACRE apns (63.4%) once separators
+        are stripped. Field offsets in AR verified by date-anchor: MM/DD/YYYY dates fall at 87/97/107/135/163/194/204/214
+        in all 3,001 sampled records'
+    last_verified: '2026-09-11'
+    notes: 'Real property only: accounts are filtered to the R prefix, so business personal property and
+      mineral accounts cannot attach to a land parcel. DEFERRAL IS NOT CAPTURED — the deferral dates live
+      in the AM master file and this layer ingests the AR receivable file, so a Collin deferral will read
+      as ordinary delinquency until the master is joined. The AS member is the county''s own year-by-year
+      count and amount, which makes a real reconciliation possible.'
+    ingestion:
+      adapter: fixed_width
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      record_length: 224
+      date_format: MMDDYYYY
+      delinquent_rule: past_due_date_with_balance
+      account_prefix_filter:
+      - R
+      unit_code_map: true
+      flag_nonempty:
+      - suit_flag
+      columns:
+        account:
+        - 0
+        - 30
+        tax_year:
+        - 30
+        - 4
+        taxing_unit:
+        - 34
+        - 3
+        base_tax:
+        - 64
+        - 11
+        total_due:
+        - 75
+        - 12
+        due_date:
+        - 87
+        - 10
+        delinquency_date:
+        - 87
+        - 10
+        suit_flag:
+        - 117
+        - 18
+        installment_flag:
+        - 190
+        - 1
+      fields:
+        account: account
+        tax_year: tax_year
+        taxing_unit: taxing_unit
+        base_tax: base_tax
+        total_due: total_due
+        due_date: due_date
+        delinquency_date: delinquency_date
+        suit_flag: suit_flag
+        installment_flag: installment_flag
   Collingsworth:
     county_name: Collingsworth
     county_fips: '48087'
@@ -2305,38 +2408,86 @@ counties:
   Denton:
     county_name: Denton
     county_fips: '48121'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Denton County Tax Assessor/Collector
+      type: county_tax_office
+      official_url: https://www.dentoncounty.gov/778/Tax-Assessor-Collector
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Denton Central Appraisal District
+      official_url: https://www.dentoncad.com/
+    taxing_units_collected:
+    - the units in the TU file shipped with the download
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
-    update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+      source_type: bulk_download
+      official: true
+      source_url: https://apps.dentoncounty.gov/website/taxfiles/Download.ashx?file=TaxRoll_V1_20260908_085155.zip
+      landing_page_url: https://www.dentoncounty.gov/890/Tax-Roll-Data-Current-Delinquent
+      file_format: fixed-width ASCII in ZIP (AM/AR/AS/TU)
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      owner_name: true
+      mailing_address: true
+      situs_address: true
+      legal_description: true
+      tax_year: true
+      taxing_unit: true
+      base_tax: true
+      penalty_interest: false
+      total_due: true
+      delinquent_indicator: true
+      deferred_indicator: true
+      suit_indicator: true
+      installment_indicator: true
+      property_type_code: true
+    account_identifier: 6-digit number + 3-letter office suffix (e.g. 333222DEN). DOES NOT MATCH ACRE's
+      Denton apn (SL9104A-00000G-0000-0022-0000 style).
+    automation_feasibility: MODERATE
+    update_frequency: WEEKLY
+    confidence: HIGH
+    public_access: public HTTPS download, no login, no fee
+    usage_terms_url: https://www.dentoncounty.gov/890/Tax-Roll-Data-Current-Delinquent
+    redistribution_notes: The county cites Tax Code 1.10 as the requirement to make these electronic files
+      publicly available. Owner columns remain restricted by ACRE policy.
+    automation_notes: 'IDENTIFIER MISMATCH, UNRESOLVED — the reason this is not CONFIRMED_AUTOMATED. The
+      master file''s ''Appraisal District Number'' was tested as a crosswalk and is heterogeneous (''0181710-0172652-RI'',
+      ''637940DEN'', ''M1057-000F32-2005''): only 1,094 of 43,171 values (2.5%) match an ACRE Denton apn.
+      A different DCAD crosswalk is needed. The county also publishes an SFTP route whose credentials
+      are printed on its own page; those are deliberately NOT stored here — the HTTPS directory at apps.dentoncounty.gov/website/taxfiles/
+      serves the same files without them.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.dentoncounty.gov/890/Tax-Roll-Data-Current-Delinquent
+      checked: '2026-09-11'
+      saw: 'page titled ''Tax Roll Data - Current & Delinquent''. Two products: ''Tax Roll - encompasses
+        all accounts, whether paid or unpaid'' and ''Delinquent Tax Roll - includes only unpaid (delinquent)
+        accounts''. ''These files are updated weekly.'' Cites Section 1.10 of the Texas Property Tax Code
+        as the mandate'
+    - url: https://www.dentoncounty.gov/DocumentCenter/View/11841/File-Layout-Guide-PDF
+      checked: '2026-09-11'
+      saw: SFTP File Layout & Data Guide. Master (MM/AM), Receivable (MR/AR), Statistic (MS/AS), Tax Unit
+        (TU). '01/01/9999 indicates a blank or NULL date'; 'If Start Deferral Date exists and End Deferral
+        Date is 01/01/9999, the account is in deferral'. Field order is IDENTICAL to Collin County's published
+        layout — the same tax-software vendor
+    - url: https://apps.dentoncounty.gov/website/taxfiles/
+      checked: '2026-09-11'
+      saw: public HTTPS directory listing two dated archives. TaxRoll_V1_20260908_085155.zip (7,981,009
+        bytes) contains AM/AR/AS/TU = the ATTORNEY (delinquent) file; TaxRoll_V1_20260908_084508.zip (104,737,718
+        bytes) contains MM/MR/MS/TU = the MORTGAGE (full) roll
+    - url: (bytes) AR090826.DAT
+      checked: '2026-09-11'
+      saw: 223,564 receivable rows, every one exactly 224 bytes, MM/DD/YYYY dates at offsets 87/97/107/135/163/194/204/214
+        — identical to Collin's verified layout. The AS member ends 'ALL 223564 41256863.00', giving a
+        county-computed reconciliation total
+    last_verified: '2026-09-11'
+    notes: 'Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent
+      roll with full per-year per-unit detail and the county''s own reconciliation totals. Ingestion is
+      blocked only on the account-to-parcel crosswalk. The AR layout is already implemented (Collin uses
+      the identical one), so this county becomes automated the day a verified crosswalk exists.'
   Dickens:
     county_name: Dickens
     county_fips: '48125'
@@ -2585,38 +2736,56 @@ counties:
   El Paso:
     county_name: El Paso
     county_fips: '48141'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: El Paso Consolidated Tax Office
+      type: consolidated_tax_office
+      official_url: https://www.elpasotexas.gov/tax-office
     appraisal_district:
-      name: null
-      official_url: null
+      name: El Paso Central Appraisal District
+      official_url: https://www.epcad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
+      source_type: paid_records_request
+      official: true
       source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
+      landing_page_url: https://www.elpasotexas.gov/tax-office/forms-and-faqs
+      file_format: Excel, or zipped text on request
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: false
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      delinquent_indicator: true
+      property_type_code: true
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: a Delinquent Tax Roll file exists and is sold to the public for a $73.20 cost-recovery
+      fee
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    redistribution_notes: unclear — no terms published
+    automation_notes: A COMPLETE DELINQUENT TAX ROLL EXISTS as a named county product; it is simply not
+      a free download. $73.20 is a statutory cost-recovery charge for a public record, not a vendor licence,
+      so this stays inside the free/public-sources rule — but it cannot be fetched by the pipeline, so
+      it is a records request.
+    records_request_required: true
+    evidence:
+    - url: https://www.elpasotexas.gov/assets/Documents/CoEP/Tax-Office/DTR-Info.pdf
+      checked: '2026-09-11'
+      saw: 'Delinquent Tax Roll (DTR) information sheet, revised 1/2/2026: the DTR file costs $73.20,
+        is processed on receipt of payment in about 2 business days, is converted to Excel but can be
+        supplied as a zipped text file on request, and ships with a list of state property-classification
+        codes'
+    - url: https://www.elpasotexas.gov/assets/Documents/CoEP/Tax-Office/Forms/DTR-Request-Form-new.pdf
+      checked: '2026-09-11'
+      saw: the county's own Delinquent Tax Roll Request Form
+    last_verified: '2026-09-11'
+    notes: El Paso is a CONSOLIDATED tax office, not a county assessor-collector — the collector for the
+      city, county and several districts together. A single request therefore covers more units than in
+      a split-collector county.
   Ellis:
     county_name: Ellis
     county_fips: '48139'
@@ -8131,38 +8300,105 @@ counties:
   Travis:
     county_name: Travis
     county_fips: '48453'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Travis County Tax Office
+      type: county_tax_office
+      official_url: https://tax-office.traviscountytx.gov/
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Travis Central Appraisal District
+      official_url: https://traviscad.org/
+    taxing_units_collected:
+    - all jurisdictions the Travis County Tax Office collects for (the file's Delinquent Total is an account-level
+      total across them)
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+      source_type: bulk_download
+      official: true
+      source_url: https://tax-office.traviscountytx.gov/voterdata/TaxDelqOpenData.csv
+      landing_page_url: https://tax-office.traviscountytx.gov/about-us/reports-data/property-taxes
+      file_format: CSV
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      owner_name: true
+      mailing_address: true
+      situs_address: true
+      legal_description: true
+      tax_year: true
+      taxing_unit: false
+      base_tax: false
+      penalty_interest: false
+      total_due: true
+      delinquent_indicator: true
+      deferred_indicator: false
+      suit_indicator: true
+      property_type_code: true
+    account_identifier: 14-char account = '0' + 9-digit property id + 4-digit sequence; the 9-digit id
+      IS ACRE's Travis apn
+    automation_feasibility: EASY
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+    confidence: HIGH
+    public_access: open-data CSV, no login, no fee
+    usage_terms_url: https://tax-office.traviscountytx.gov/about-us/reports-data/property-taxes
+    redistribution_notes: County publishes it as open data with a 'working documents, not warranted' disclaimer.
+      Owner columns remain restricted by ACRE policy.
+    automation_notes: 'DELINQUENT-ONLY FILE, one row per account, so there are no per-taxing-unit rows
+      to double count — ''Delinquent Total'' is already the account-level total across all jurisdictions
+      and all years. Cause # is present but the county''s own layout warns it ''does not guarantee suit
+      has been or will be filed'', so tax_suit_status is taken from Judgement Date, NOT from a cause number.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://tax-office.traviscountytx.gov/voterdata/TaxDelqOpenData.csv
+      checked: '2026-09-11'
+      saw: '1,910,509 bytes, text/csv, Last-Modified 2026-09-09. 8,258 data rows, 31 columns: Account
+        #, Last Tax Roll Year, Property Type Code, values, Delinquent Total, Current Year Total, Total
+        Due, Sequence #, 1st Year Delinquent, Cause #, Judgement Date, Bankruptcy Number, owner and legal
+        columns. Amounts carry EXPLICIT decimal points (12845.88) — no implied decimals'
+    - url: https://tax-office.traviscountytx.gov/pages/DelinquentFileLayout.php
+      checked: '2026-09-11'
+      saw: 'official field-by-field layout PDF. ''Delinquent Total: Total Delinquent for all jurisdictions
+        for all years (Including penalty, fees & interest)''. ''1st Year delinquent: Earliest delinquent
+        year. A blank or 0 indicates either the amount due is fees only (no taxes) or that the account
+        was paid off in the previous 24 hours.'' ''Cause#: Cause or suit reference number (does not guarantee
+        suit has been or will be filed).'' ACCOUNT# is a ''Fourteen character reference number common
+        to Tax Office and Appraisal District'''
+    - url: cad_local/index/Travis.parquet
+      checked: '2026-09-11'
+      saw: 'identifier verified empirically: all 8,258 accounts are exactly 14 digits beginning ''0'';
+        trailing 4 chars are ''0000'' on 7,898 (95.6%) with a small tail of sequence suffixes. account[1:10]
+        yields 8,160 distinct keys of which 7,401 (90.7%) match an ACRE Travis apn, and ACRE''s Travis
+        apns are all numeric and <=9 chars'
+    last_verified: '2026-09-11'
+    notes: COMPLETENESS NOT INDEPENDENTLY VERIFIED. The layout describes the delinquent total as covering
+      all jurisdictions and all years, but the county publishes no delinquent-account count to check 8,258
+      against, and the open-data portal's Delinquent Parcels page is marked Expired. Treated as the county's
+      delinquent file, not proven to be every delinquent account.
+    ingestion:
+      adapter: csv
+      expect: text
+      encoding: utf-8-sig
+      stream: false
+      delinquent_rule: positive_delinquent_total
+      account_slice:
+      - 1
+      - 9
+      taxing_unit_name: Travis County Tax Office (all jurisdictions)
+      taxing_unit_type: unknown
+      fields:
+        account: 'Account #'
+        tax_year: 1st Year Delinquent
+        total_due: Delinquent Total
+        owner: Owner Name
+        situs: Street Name
+        legal: Legal Description
+        mailing: Address 2
+        property_type: Property Type Code
+        suit_flag: Judgement Date
+      flag_nonempty:
+      - suit_flag
   Trinity:
     county_name: Trinity
     county_fips: '48455'
@@ -8796,38 +9032,61 @@ counties:
   Williamson:
     county_name: Williamson
     county_fips: '48491'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Williamson County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.wilcotx.gov/687/Tax-Assessor-Collector
     appraisal_district:
-      name: null
-      official_url: null
+      name: Williamson Central Appraisal District
+      official_url: https://www.wcad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+      source_type: bulk_download
+      official: true
+      source_url: https://www.wilcotx.gov/DocumentCenter/View/8552/Current-Year-and-Prior-Taxes-Due-zip-9-8-2026
+      landing_page_url: https://www.wilcotx.gov/761/Property-Tax-Roll-Information-Request
+      file_format: fixed-width text in ZIP (also offered as Excel)
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      owner_name: true
+      mailing_address: true
+      situs_address: true
+      legal_description: true
+      tax_year: true
+      taxing_unit: true
+      total_due: true
+      delinquent_indicator: true
+    account_identifier: per-row taxing-unit code + account (e.g. M336663) + a dashed property id (2-89-0000-5500-03-01);
+      the M prefix marks mobile-home accounts
+    automation_feasibility: MODERATE
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: public download, no login, no fee
     usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+    redistribution_notes: unclear — no terms published on the page
+    automation_notes: File is 109,659,678 bytes of fixed-width text inside a 5.5 MB zip, with a header
+      line enumerating taxing-unit codes. NOT YET PARSED — the county publishes a Tax File Layout PDF
+      (DocumentCenter/View/6539) that has to be read before offsets are assigned. Deliberately not guessed.
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.wilcotx.gov/761/Property-Tax-Roll-Information-Request
+      checked: '2026-09-11'
+      saw: 'downloadable products listed: ''Current Year and Prior Taxes Due (Excel) 9-8-2026'', the same
+        in zip, ''Current Year Tax Roll (zip) 8-31-2026'', and ''Tax File Layout 08.21.19 (PDF)''. ''Prior
+        Taxes Due'' is the delinquency product'
+    - url: https://www.wilcotx.gov/DocumentCenter/View/8552/Current-Year-and-Prior-Taxes-Due-zip-9-8-2026
+      checked: '2026-09-11'
+      saw: 5,535,943 bytes downloaded; contains DataExport597254.txt, 109,659,678 bytes of fixed-width
+        records. Sample row shows taxing-unit code, account, dashed property id, owner, address and a
+        legal description
+    last_verified: '2026-09-11'
+    notes: 'CONFIRMED_DOWNLOAD on a verified file that was actually fetched and opened. Ingestion deferred:
+      the layout PDF must be read first rather than offsets inferred from sample rows.'
   Wilson:
     county_name: Wilson
     county_fips: '48493'

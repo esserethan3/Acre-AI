@@ -58,6 +58,7 @@ ALIASES = {
     "due_date": ("duedate", "datedue", "delinquencydate", "delinqdate"),
     "delinquency_date": ("delinquencydate", "delinqdate", "datedelinquent"),
     "installment_flag": ("installmentflag", "installment", "paymentagreement", "splitpmtflag"),
+    "property_type": ("propertytypecode", "sptbcode", "statecode", "propertytype", "proptype"),
     "suit_flag": ("suit", "taxsuit", "lawsuit", "suitflag", "litigation", "causeno", "causenumber"),
     "owner": ("owner", "ownername", "name", "ownername1", "taxpayer", "taxpayername"),
     "mailing": ("mailingaddress", "mailaddress", "address", "owneraddress", "mailingaddr"),
@@ -77,18 +78,38 @@ _TRUEISH = {"y", "yes", "t", "true", "1", "d", "delinquent", "del", "x"}
 #                              states exactly this of its TRW file: "The
 #                              DUE-DATE of the account will be a prior date if
 #                              the account is delinquent."
-DELINQUENT_RULES = ("rows_are_delinquent", "flag_column", "past_due_date_with_balance")
+#   positive_delinquent_total  the source publishes a column that IS the
+#                              delinquent amount (Travis names it "Delinquent
+#                              Total" and its layout defines it as "Total
+#                              Delinquent for all jurisdictions for all years"),
+#                              so a positive value there is the county's own
+#                              assertion — distinct from an unpaid balance,
+#                              which the same file reports separately as
+#                              "Current Year Total".
+DELINQUENT_RULES = ("rows_are_delinquent", "flag_column", "past_due_date_with_balance",
+                    "positive_delinquent_total")
 
 
-def _ymd(value):
-    """YYYYMMDD as an ISO date, or None. Anything else is None, not a guess."""
+# A sentinel date meaning "none". Collin's layout states it outright: "NOTE:
+# 1/1/9999 indicates a blank or NULL date." Read as a real date it is a
+# delinquency date eight thousand years in the future.
+_NULL_DATES = {"9999-01-01", "1900-01-01", "0001-01-01"}
+
+
+def _ymd(value, fmt: str = "YYYYMMDD"):
+    """A date as ISO, or None. Anything not matching the declared format is
+    None, never a guess — and the counties' own null sentinels are None too."""
     s = re.sub(r"[^0-9]", "", str(value or ""))
     if len(s) != 8:
         return None
-    y, m, d = s[:4], s[4:6], s[6:]
+    if fmt == "MMDDYYYY":
+        m, d, y = s[:2], s[2:4], s[4:]
+    else:
+        y, m, d = s[:4], s[4:6], s[6:]
     if not ("1900" <= y <= "2999" and "01" <= m <= "12" and "01" <= d <= "31"):
         return None
-    return f"{y}-{m}-{d}"
+    iso = f"{y}-{m}-{d}"
+    return None if iso in _NULL_DATES else iso
 
 
 def _key(h: str) -> str:
@@ -171,8 +192,24 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
     unit_type = cfg.get("taxing_unit_type", "unknown")
     units = load_units(county) if cfg.get("unit_code_map") else {}
     flagv = cfg.get("flag_values") or {}
+    # Fields where ANY non-empty value sets the flag — a judgment date, a
+    # bankruptcy number. Declared per county so a date column is never treated
+    # as truthy by accident.
+    nonempty = set(cfg.get("flag_nonempty") or ())
+    dfmt = cfg.get("date_format", "YYYYMMDD")
+    # A documented slice of the source account used as the MATCH key. Travis
+    # writes a 14-digit account that is "0" + a 9-digit property id + a 4-digit
+    # sequence; ACRE's Travis apn is that 9-digit id. The slice is declared per
+    # county from its own layout, never inferred, and source_account_number
+    # still keeps the full 14 characters.
+    aslice = cfg.get("account_slice")
+    # Keep only accounts whose first character marks the property type we want.
+    # Collin prefixes real property with R, personal with P and mineral with M;
+    # P and M match zero ACRE parcels, which is the point — a business's
+    # personal-property debt must never attach to a land parcel.
+    prefixes = tuple(cfg.get("account_prefix_filter") or ())
     parser = source.get("parser") or parser_name(cfg.get("adapter", "csv"), county)
-    records, rejects = [], []
+    records, rejects, excluded = [], [], []
 
     for i, row in enumerate(rows):
         if not fmap:
@@ -184,6 +221,13 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
         acct_raw = g("account")
         if acct_raw is None or not str(acct_raw).strip():
             rejects.append({"line": i, "reason": "no account number in the mapped column"})
+            continue
+        if prefixes and not str(acct_raw).strip().upper().startswith(prefixes):
+            # EXCLUDED BY DESIGN, NOT REJECTED. Collin's delinquent roll is 70%
+            # personal-property and mineral accounts, and dropping them is the
+            # point of the filter. Counting them as parse failures made the
+            # reject rate 70% and failed the county's QA on a working parser.
+            excluded.append({"line": i, "reason": f"account prefix not in {list(prefixes)} — not real property"})
             continue
         if N.looks_scientific(acct_raw):
             # Unrecoverable: the low-order digits are gone. The file has to be
@@ -219,18 +263,28 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             continue
 
         year = N.parse_tax_year(g("tax_year"), this_year=this_year)
-        delinquency_date = _ymd(g("delinquency_date"))
-        flag = _flag(g("delinquent_flag"), flagv.get("delinquent"))
-        deferred = _flag(g("deferred_flag"), flagv.get("deferred"))
-        suit = _flag(g("suit_flag"), flagv.get("suit"))
+        delinquency_date = _ymd(g("delinquency_date"), dfmt)
+        def _set(f):
+            if f not in nonempty:
+                return _flag(g(f), flagv.get(f.replace("_flag", "")))
+            raw = str(g(f) or "").strip()
+            if not raw:
+                return False
+            # A column whose "empty" is a sentinel date is empty, not set.
+            return False if _ymd(raw, dfmt) is None and re.fullmatch(r"[\d/\-]{8,10}", raw) else True
+        flag = _set("delinquent_flag")
+        deferred = _set("deferred_flag")
+        suit = _set("suit_flag")
 
         # THE ONE DECISION THAT MATTERS.
         established = False
         if flag is True or (rows_are_delinquent and flag is not False):
             established = True
+        elif cfg.get("delinquent_rule") == "positive_delinquent_total":
+            established = total is not None and total > 0
         elif cfg.get("delinquent_rule") == "past_due_date_with_balance":
             # Only where the COUNTY documents this reading of its own file.
-            due = _ymd(g("due_date"))
+            due = _ymd(g("due_date"), dfmt)
             owed = total if total is not None else base
             established = bool(due and due < str(date.today()) and owed is not None and owed > 0)
             if due:
@@ -245,7 +299,8 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
         records.append(S.DelinquentRecord(
             county=county, county_fips=county_fips,
             source_account_number=str(acct_raw).strip(),
-            normalized_account_number=N.normalize_account(acct_raw, county),
+            normalized_account_number=N.normalize_account(
+                str(acct_raw).strip()[aslice[0]:aslice[0] + aslice[1]] if aslice else acct_raw, county),
             source_property_id=(str(g("property_id")).strip() if g("property_id") else None),
             tax_year=year,
             taxing_unit_name=_unit_name(g("taxing_unit"), units, unit_default),
@@ -259,7 +314,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             attorney_fee_due=atty, other_fee_due=other, total_due=total,
             delinquent_status=status, delinquency_date=delinquency_date,
             deferred_status=deferred, tax_suit_status=suit,
-            installment_status=_flag(g("installment_flag"), flagv.get("installment")),
+            installment_status=_set("installment_flag"),
             source_name=source.get("source_name"), source_url=source.get("source_url"),
             source_file=source.get("path"), source_record_id=str(i),
             source_date=source.get("source_date"), retrieved_at=source.get("retrieved_at"),
@@ -267,7 +322,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             source_confidence=source.get("source_confidence", S.CONF_UNKNOWN),
             raw_record_reference=f"{source.get('path')}#{i}" if source.get("path") else None,
         ))
-    return records, rejects
+    return records, rejects, excluded
 
 
 # ------------------------------------------------------------------ adapters

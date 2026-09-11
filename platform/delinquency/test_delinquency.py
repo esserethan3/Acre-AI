@@ -117,6 +117,18 @@ dup = S.DelinquentRecord(county="D", county_fips="1", source_account_number="A",
 kept, dropped = M.dedupe([a, b, c, dup])
 check(len(kept) == 3 and dropped == 1,
       "one parcel over two years and two units is FOUR real rows, not one — dedupe is on county+account+year+unit+bill, never the parcel")
+# THE MATCH KEY IS LOSSY AND IS NOT AN IDENTITY. Travis's key is a 9-digit
+# slice of a 14-digit account, so two separate accounts on one property share
+# it. Keying identity on the slice deleted $407,215.58 of real Travis debt.
+s1 = S.DelinquentRecord(county="Travis", county_fips="48453", source_account_number="01028702260000",
+                        normalized_account_number="102870226", tax_year=2022, taxing_unit_name="U",
+                        total_due=Decimal("4625.99"))
+s2 = S.DelinquentRecord(county="Travis", county_fips="48453", source_account_number="01028702260001",
+                        normalized_account_number="102870226", tax_year=2022, taxing_unit_name="U",
+                        total_due=Decimal("284.34"))
+kept2, dropped2 = M.dedupe([s1, s2])
+check(len(kept2) == 2 and dropped2 == 0 and sum(r.total_due for r in kept2) == Decimal("4910.33"),
+      "two source accounts sharing one lossy match key are TWO rows — identity is the county's account, not our key")
 
 # ----------------------------------------------------------------- parsing
 section("parsing a delimited roll")
@@ -127,7 +139,7 @@ with open(csv_path, "w", encoding="utf-8") as fh:
     fh.write('R-1,2022,COUNTY,"$1,000.00","$1,250.00",SOMEONE\n')
     fh.write("R-2,2023,ISD,2000.00,2300.00,SOMEONE ELSE\n")
     fh.write("TRAILER,,,,,\n")
-recs, rej = A.parse(csv_path, {"adapter": "csv", "rows_are_delinquent": True, "taxing_unit_type": "county"},
+recs, rej, _exc = A.parse(csv_path, {"adapter": "csv", "rows_are_delinquent": True, "taxing_unit_type": "county"},
                     county="Test", county_fips="48001", source={"source_name": "t", "source_confidence": "HIGH"})
 check(len(recs) == 2 and len(rej) == 1, "two records; the trailer line is a reject")
 check("blank or trailer row" in rej[0]["reason"],
@@ -151,7 +163,7 @@ section("delinquency is asserted by the source, never inferred")
 unpaid = os.path.join(tmp, "unpaid.csv")
 with open(unpaid, "w", encoding="utf-8") as fh:
     fh.write("ACCOUNT_NO,TAX_YEAR,ENTITY,TOTAL_DUE\nR-9,2024,COUNTY,500.00\n")
-recs2, _ = A.parse(unpaid, {"adapter": "csv"}, county="Test", county_fips="48001", source={})
+recs2, _, _ = A.parse(unpaid, {"adapter": "csv"}, county="Test", county_fips="48001", source={})
 check(recs2[0].delinquent_status == S.STATUS_UNKNOWN,
       "an unpaid balance with no delinquency assertion is UNKNOWN — unpaid is not the same as legally delinquent")
 
@@ -180,7 +192,7 @@ cfg = {"adapter": "fixed_width", "implied_decimals": 2, "delinquent_rule": "past
                    "deferred_flag": [218, 1], "installment_flag": [488, 1]},
        "fields": {k: k for k in ("account", "tax_year", "taxing_unit", "base_tax", "due_date",
                                  "total_due", "suit_flag", "deferred_flag", "installment_flag")}}
-recs3, rej3 = A.parse(fw, cfg, county="Dallas", county_fips="48113", source={"source_confidence": "HIGH"})
+recs3, rej3, _ = A.parse(fw, cfg, county="Dallas", county_fips="48113", source={"source_confidence": "HIGH"})
 by = {r.source_account_number: r for r in recs3}
 check(by["ACCT-A"].delinquent_status == S.STATUS_DELINQUENT and by["ACCT-A"].base_tax_due == Decimal("20.03"),
       "past due date + balance is delinquent under the county's own documented rule, at $20.03 not $2,003")

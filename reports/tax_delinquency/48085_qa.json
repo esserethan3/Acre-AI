@@ -1,0 +1,33 @@
+{
+ "ambiguous": 0,
+ "attached": 55312,
+ "by_match_confidence": {
+  "EXACT": 55312,
+  "UNMATCHED": 16766
+ },
+ "checked_at": "2026-09-11",
+ "county": "Collin",
+ "county_fips": "48085",
+ "deferred_records": 0,
+ "delinquent_records": 72012,
+ "duplicate_count": 0,
+ "excluded_not_real_property": 168634,
+ "findings": [],
+ "invalid_record_count": 0,
+ "match_rate": 0.7674,
+ "max_tax_year": 2025,
+ "min_tax_year": 1989,
+ "parcels_with_delinquency_or_deferral": 6137,
+ "parsed_record_count": 72078,
+ "parser": "tx_collin_fixed_width_v1",
+ "publishable": true,
+ "reject_reasons": [],
+ "sha256": "47124db03e4dc44fc447fe8d027073ab0450ab0ab1e3050c398a1ac3db4d71d8",
+ "source_date": null,
+ "source_record_count": 240712,
+ "source_url": "https://www.collincountytx.gov/docs/default-source/tax-assessor/tax-rolls/delinquent-tax-roll.zip",
+ "sum_base_tax": "49581073.42",
+ "sum_total_due": "35882930.27",
+ "unknown_status_records": 66,
+ "unmatched": 16766
+}

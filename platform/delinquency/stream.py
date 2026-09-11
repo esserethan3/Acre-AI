@@ -188,7 +188,7 @@ def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
     acc = Accumulator()
     report = {"records": 0, "attached": 0, "unmatched": 0, "ambiguous": 0,
               "by_method": {}, "by_confidence": {}, "parcels_in_county": keys.parcel_count}
-    counters = {"lines": 0, "bad_length": 0, "rejects": 0, "reject_reasons": {},
+    counters = {"lines": 0, "bad_length": 0, "rejects": 0, "excluded": 0, "reject_reasons": {},
                 "years": {}, "sum_base": Decimal(0), "sum_total": Decimal(0),
                 "delinquent": 0, "deferred": 0, "unknown": 0}
     chunk = []
@@ -210,8 +210,9 @@ def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
 
 
 def _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report, counters, records_out) -> None:
-    recs, rejects = A.rows_to_records(chunk, cfg, county=county, county_fips=county_fips, source=source)
+    recs, rejects, excluded = A.rows_to_records(chunk, cfg, county=county, county_fips=county_fips, source=source)
     counters["rejects"] += len(rejects)
+    counters["excluded"] = counters.get("excluded", 0) + len(excluded)
     for r in rejects:
         k = str(r.get("reason", "")).split("(")[0].strip()
         counters["reject_reasons"][k] = counters["reject_reasons"].get(k, 0) + 1

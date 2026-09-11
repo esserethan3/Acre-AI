@@ -175,6 +175,10 @@ COUNTY_ACCOUNT_RULES: dict[str, dict] = {
     # no separators. Stripping them matches 174,371 of the county's 175,338
     # ACRE parcels (99.4%). Verified against cad_local/index/Cameron.parquet.
     "Cameron": {"upper": True, "strip_separators": True, "zero_pad": None},
+    # Angelina's ACT file writes the appraisal-district number as 15 bare
+    # digits; ACRE's apn is the same 15 digits dashed 4-3-3-3-2. Stripping
+    # separators joins 4,592 of the file's 7,305 delinquent accounts (62.9%).
+    "Angelina": {"upper": True, "strip_separators": True, "zero_pad": None},
 }
 
 

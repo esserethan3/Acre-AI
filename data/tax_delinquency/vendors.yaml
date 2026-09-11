@@ -215,15 +215,11 @@ vendors:
       saw: Ellis routes 'Search and Pay Taxes' to actweb.acttax.com/ellis/ellis/index.jsp; Kaufman routes
         'Pay Taxes Online' to actweb.acttax.com/kaufman. Seven ACT counties are now known and none of
         them publishes a bulk delinquency file
-    notes: 'AN ACT HIT IS NOT A LEAD, IT IS A WARNING: it usually means the county''s delinquency is visible
-      only per account and a records request is the route. The open question across all five counties
-      is the same one — whether an ACT account view labels PRIOR-YEAR delinquency — and it is one question
-      to a vendor, not five to counties.
-
-      SEVEN COUNTIES AND COUNTING — Bexar, Fort Bend, Galveston, McLennan, Jefferson, Ellis, Kaufman.
-      That consistency is itself the finding: ACT counties do not publish bulk delinquency, so an ACT
-      fingerprint should route a county straight to the records-request queue instead of to another hour
-      of browsing.'
+    notes: 'AN ACT PORTAL HIT IS NOT PROOF OF NO BULK — that was this project''s mistake for two rounds.
+      The portal (actweb.acttax.com) and the trwfile export are two different ACT products, and a county
+      can run the portal while also publishing the file. See act_trw. The portal itself still offers no
+      bulk route and the open question about it is unchanged: does an account view label PRIOR-YEAR delinquency?
+      That is one question to a vendor, not seven to counties.'
   truth_in_taxation:
     key: truth_in_taxation
     name: Truth-in-Taxation sites (truthintaxes.com and kin)
@@ -283,60 +279,6 @@ vendors:
       checked: '2026-09-11'
       saw: '''GovEase Registration Page'' listed for the county''s tax sales'
     notes: 'Same warning as truth_in_taxation: a hit lowers a county''s rank rather than raising it.'
-  dallas_trw:
-    key: dallas_trw
-    name: Dallas TRW (county-built, no sibling found)
-    product: Tax Roll (TRW) file
-    versions: []
-    confidence: CONFIRMED
-    what_it_is: 'Dallas''s own weekly ASCII extract of current AND delinquent accounts. Searched for siblings
-      and found none: Tarrant''s page uses the words ''Tax Roll'' for a different file in the AM/AR family.
-      Recorded as a family of one so nobody spends another session hunting for TRW counties.'
-    is_a_delinquency_source: true
-    verified_on:
-    - Dallas
-    document_confirmed_for: []
-    assumed_for: []
-    ruled_out_for: []
-    url_patterns:
-    - dallascounty.org/departments/tax/tax-roll.php
-    download_patterns:
-    - Assets/uploads/docs/tax/trw/trwfile.<rotating number>.zip
-    file_formats:
-    - fixed_width_ascii_in_zip
-    schema:
-      one_row_per: account + tax year + taxing unit
-      money: zero-padded integers, 2 implied decimals (LEVY 00000002003 is $20.03)
-      suit: explicit SUIT column, values A / J / L
-      deferral: DEFERRAL column, value D
-      historical_years: live receivables back to 1974
-      distinguishes:
-        delinquent_balance: via DUE-DATE in the past plus a balance, which the county documents
-        current_year_balance: same file, not separated
-        deferred_balance: 'yes'
-        tax_suit: yes, confirmed
-        judgment: J in SUIT
-    adapter_template:
-      adapter: fixed_width
-      stream: true
-      implied_decimals: 2
-      delinquent_rule: past_due_date_with_balance
-      flag_values:
-        suit:
-        - A
-        - J
-        - L
-      verified_by: 'Dallas: 5,245,709 records, 3,752,212 matched, $538,514,097.74'
-    bulk_route_known: true
-    evidence:
-    - url: https://www.dallascounty.org/departments/tax/tax-roll.php
-      checked: '2026-09-10'
-      saw: '''information related to current and delinquent accounts collected by the Dallas County Tax
-        Office'', weekly on Fridays, with the file layout, FAQ, entities list and a sample file'
-    notes: null
-    file_signatures:
-    - trwfile.<n>.zip
-    - a SUIT column valued A, J or L
   travis_opendata:
     key: travis_opendata
     name: Travis delinquent open-data CSV (county-built)
@@ -468,3 +410,81 @@ vendors:
       saw: '''Pay Your Taxes Online'' resolves to https://webb.go2gov.net/faces/search.jsp and ''E-Notification
         Paperless Billing'' to enotification.go2gov.net'
     notes: First sighting. One county so far, so nothing is generalised from it yet.
+  act_trw:
+    key: act_trw
+    name: ACT 'trwfile' delinquent export
+    product: ACT (acttax.com) tax-roll extract, shipped as trwfile.<date>.zip
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'The file this project spent two rounds calling ''Dallas''s own weekly ASCII extract''.
+      It is not: Angelina publishes the same thing, its zip members sit under usr2/spool/act/, and the
+      layout document shipped INSIDE the zip (trwfile_layout.txt) is the Dallas TRW layout field for field.
+      534-byte records, one row per account per tax year per jurisdiction, SUIT valued ''A,J,L'', DEFERRAL
+      ''D'', DUE-DATE YYYYMMDD, LEVY and LEVY-BALANCE with assumed decimals, TAX-UNIT-ACCT carrying the
+      appraisal district number that joins a parcel.'
+    is_a_delinquency_source: true
+    verified_on:
+    - Dallas
+    - Angelina
+    document_confirmed_for: []
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - '*/trwfile.<date or serial>.zip'
+    - dallascounty.org/Assets/uploads/docs/tax/trw/
+    - angelinacounty.net/files/pdf/tax/Delinquent/
+    download_patterns:
+    - trwfile.<MMDDYY>.zip
+    - trwfile.<serial>.zip
+    - member flat404.<COUNTY>.<YYYYMMDD>
+    - member trwfile_layout.txt — THE LAYOUT IS IN THE ZIP
+    - member Important_Read_Me stating the as-of date
+    file_formats:
+    - fixed_width_ascii_in_zip
+    schema:
+      one_row_per: account + tax year + taxing unit
+      money: zero-padded integers, 2 implied decimals (LEVY 00000002003 is $20.03)
+      suit: explicit SUIT column, values A / J / L
+      deferral: DEFERRAL column, value D
+      historical_years: live receivables back to 1974
+      distinguishes:
+        delinquent_balance: via DUE-DATE in the past plus a balance, which the county documents
+        current_year_balance: same file, not separated
+        deferred_balance: 'yes'
+        tax_suit: yes, confirmed
+        judgment: J in SUIT
+    adapter_template:
+      adapter: fixed_width
+      stream: true
+      implied_decimals: 2
+      delinquent_rule: past_due_date_with_balance
+      flag_values:
+        suit:
+        - A
+        - J
+        - L
+      verified_by: 'Dallas: 5,245,709 records, 3,752,212 matched, $538,514,097.74. Angelina: 93,174 records,
+        0 rejects, 68.69% matched, 4,592 parcels — on Dallas''s config UNCHANGED, which is the proof that
+        this is a product and not a county''s habit.'
+    bulk_route_known: true
+    evidence:
+    - url: https://www.dallascounty.org/departments/tax/tax-roll.php
+      checked: '2026-09-10'
+      saw: '''information related to current and delinquent accounts collected by the Dallas County Tax
+        Office'', weekly on Fridays, with the file layout, FAQ, entities list and a sample file'
+    - url: https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip
+      checked: '2026-09-11'
+      saw: zip members under usr2/spool/act/ — the vendor's own spool path — plus trwfile_layout.txt describing
+        41 fields identical to Dallas's TRW layout, and a Read_Me giving the as-of date
+    notes: 'THE OPEN LEAD THIS CREATES IS THE BIGGEST IN THE PROGRAMME. Seven counties were classified
+      as ''ACT portal, no bulk route'' on the strength of their own web pages not linking one: Bexar,
+      Fort Bend, Galveston, McLennan, Jefferson, Ellis, Kaufman. Angelina''s page did not link its trwfile
+      prominently either — the sweep found it at /files/pdf/tax/Delinquent/. Every ACT county needs a
+      targeted hunt for ''trwfile'' before its no-bulk classification stands.
+
+      Dallas and Angelina use different paths, so the signal is the FILENAME, not the directory.'
+    file_signatures:
+    - zip members under usr2/spool/act/
+    - 534-byte fixed-width records
+    - a SUIT column valued A, J or L
+    - a DEFERRAL column valued D

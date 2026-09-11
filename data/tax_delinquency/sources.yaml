@@ -11265,7 +11265,7 @@ counties:
   Tarrant:
     county_name: Tarrant
     county_fips: '48439'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: Tarrant County Tax Assessor-Collector
       type: county_tax_office
@@ -11363,7 +11363,19 @@ counties:
 
 
       OVERLAP: Tarrant collects for slices of Denton, Ellis, Johnson, Parker and Wise; 96,397 records
-      carry an Overlap County Code and are excluded, because that property is in that county.'
+      carry an Overlap County Code and are excluded, because that property is in that county.
+
+      INGESTING. 13,716,250 records parsed, 0 rejected, 0 invalid, 0 duplicates, 0 ambiguous;
+      3,802,465 rows matched a parcel, every one EXACT through the crosswalk; 3,180,959 established
+      delinquent; 15,393 parcels carry a delinquency or deferral; $155,100,694.90 delinquent across
+      tax years 1939-2025. QA PASS.
+
+      WHY parcel_match_rate IS 0.2772 AND WHY THAT IS NOT A DEFECT. It is the share of ROWS, and this
+      file is a full tax roll rather than a delinquent-only one: 13.7M receivables covering every
+      account, every taxing unit and every year, most of them paid. The unmatched majority is
+      business personal property, mineral accounts and accounts with no map number - none of which is
+      a land parcel. The figure comparable to Collin''s 0.7674 is the crosswalk''s own coverage, 90.29%
+      of ACRE''s Tarrant parcels. Both are recorded because they answer different questions.'
     ingestion:
       adapter: fixed_width
       expect: zip_or_xlsx
@@ -11427,9 +11439,9 @@ counties:
           them to a Tarrant parcel would be a false match at scale.
     quality:
       access_status: BULK_DOWNLOAD
-      automation_status: BUILDABLE
+      automation_status: AUTOMATED
       semantic_confidence: HIGH
-      parcel_match_rate: null
+      parcel_match_rate: 0.2772
       financial_reconciliation: PARTIAL
       current_year_policy: EXCLUDED_NOT_ASSERTED
       tax_suit_confidence: CONFIRMED

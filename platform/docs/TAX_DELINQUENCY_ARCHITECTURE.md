@@ -517,10 +517,14 @@ a reason to add an adapter, not to hand-roll a script.
 
 - **Coverage is 4 of 254 counties.** Everything else is `NOT_RESEARCHED` and
   the product must say so rather than implying taxes are current.
-- **Tarrant is blocked on an identifier crosswalk.** Its roll keys on an
-  11-digit tax account; ACRE's Tarrant apn is `14437-2-1` style. The crosswalk
-  has to be built from `MASTER.DAT`'s Appraisal District Number before
-  ingestion.
+- ~~**Tarrant is blocked on an identifier crosswalk.**~~ Built and ingesting.
+  `Master.dat`'s map number, block and lot (1-based 169/177/182) reconstruct
+  StratMap's parcel id: 641,476 accounts to 622,849 parcels, 90.29% of ACRE's
+  Tarrant total, zero ambiguous. 13,716,250 records parsed with 0 rejected,
+  3,180,959 delinquent, 15,393 parcels, $155,100,694.90 across tax years
+  1939-2025. Its receivable sum reconciles to the county's own published total
+  within 0.004%, the first county in the programme where that check is
+  possible at all.
 - **Dallas's file URL rotates weekly** (`trwfile.<n>.zip`), so the landing page
   must be re-read rather than the URL hard-coded. Not yet automated.
 - **Penalty and interest are not separable in Dallas.** The file publishes a

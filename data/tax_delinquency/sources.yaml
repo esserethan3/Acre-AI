@@ -10557,7 +10557,7 @@ counties:
   Montague:
     county_name: Montague
     county_fips: '48337'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -10567,32 +10567,72 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
+      source_type: printed_roll_pdf
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.montague.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: true
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: the tax roll Montague publishes is a printed PDF of the certified levy, not delinquency
+      and not machine-readable
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    automation_notes: PIA request to the Montague County tax assessor-collector for the existing ELECTRONIC
+      delinquent tax roll. Account lookup runs on Southwest Data Solutions (montaguetax.southwestdatasolutions.com),
+      one account at a time. The county's own filenames carry its collections-system report codes (A02-A08),
+      so the electronic form exists; only the printout is published.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.montague.tx.us
+      checked: '2026-09-11'
+      saw: 14 pages fetched and read, all 14 about property tax. One downloadable archive is offered,
+        labelled by the county '2025 Tax Roll'. Account lookup runs on a hosted portal (montaguetax.southwestdatasolutions.com)
+        which shows one account at a time and offers no bulk route. No delinquent roll, unpaid-account
+        file or struck-off list is published.
+    - url: https://www.co.montague.tx.us/upload/page/12609/docs/2025 MONTAGUE TAXROLL.zip
+      checked: '2026-09-11'
+      saw: '62,862,317 bytes, downloaded and opened. Eight members, every one a PDF: TAXROLL_A02_1991,
+        A03_1996, A04_1901, A05_1818, A06_1922, A07_0868, one split by account range, and TAXROLL SUMMARY_A08_0001.
+        No CSV, no fixed-width file, no layout document — nothing machine-readable.'
+    - url: 'https://www.co.montague.tx.us/upload/page/12609/docs/2025 MONTAGUE TAXROLL.zip (member: 2025
+        MONTAGUE TAXROLL_TAXROLL SUMMARY_A08_0001.pdf)'
+      checked: '2026-09-11'
+      saw: 'columns in the county''s own words: YEAR, TAXING ENTITY, #PROPS, TAXABLE, TAX, PAID, BALANCE,
+        P&I, ATTY FEE, OTHER FEES, TOTAL DUE. Print date 10/13/2025. All seven taxing units show PAID
+        0.00 and BALANCE = TAX; footer totals 109,565 property-units, $21,174,070.86 tax, $0.00 paid,
+        $21,189,835.49 total due. The certified levy, not a collections snapshot.'
+    last_verified: '2026-09-11'
+    notes: 'The same product Callahan publishes, from an unrelated county on an unrelated host — see the
+      printed_taxroll_pdf vendor family. The 2025 archive was downloaded and opened: 62.9 MB, eight PDFs,
+      no data file. Members TAXROLL_A02 through A07, one split by account range, and TAXROLL SUMMARY A08.
+
+      It is the certified levy, not a collections position. The A08 summary, printed 2025-10-13, reports
+      PAID 0.00 and BALANCE equal to TAX for all seven taxing units — 109,565 property-units, $4,865,223,799
+      taxable, $21,174,070.86 levied, $21,174,070.86 outstanding. Reading those balances as delinquency
+      would infer debt from an unpaid bill.
+
+      Recovered only by re-probing: the original sweep reached one page of this county and classified
+      it NO_SIGNAL. The re-probe read fourteen, all of them about property tax.'
     discovery:
       classification: DISCOVERY_HIGH
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: DOWNLOAD
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: LEVY_ONLY
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: CURRENT_YEAR_ONLY
+      tax_suit_confidence: UNKNOWN
   Montgomery:
     county_name: Montgomery
     county_fips: '48339'

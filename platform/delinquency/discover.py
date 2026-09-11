@@ -34,8 +34,9 @@ THE CLASSES, worst news first:
                   delinquent / current-and-prior / tax roll data
 """
 from __future__ import annotations
-import html, json, os, re, ssl, sys, time
+import html, json, os, re, ssl, sys, threading, time
 import urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,7 +48,21 @@ UA = "acre-ai-tax-delinquency/1.0 (Texas parcel research; contact via repository
 MIN_INTERVAL_S = 2.0
 MAX_PAGES = 22                      # per county, hard
 MAX_BYTES = 3_000_000
+# Counties are probed CONCURRENTLY, because the two-second courtesy is owed to
+# a HOST and every county is a different county's web server. Serially, 223
+# counties is five and a half hours; six at a time it is under an hour, and no
+# single server sees traffic any faster than before. The throttle is keyed by
+# host and guarded by a lock, so two workers that do land on one host — a
+# shared vendor portal, a county running its CAD on the same box — still queue.
+WORKERS = 6
+# Requests are cheap and pages are what we are counting. Guessed entry paths
+# mostly 404, and charging them against the page budget meant Ector spent all
+# 22 on guesses and never followed a single real link off its home page — two
+# "pages read" for a county with a full tax-office menu. So the two are now
+# separate budgets.
+MAX_REQUESTS = 45
 _last: dict = {}
+_last_lock = threading.Lock()
 
 # Words that make a LINK worth following from a tax-office page.
 FOLLOW = re.compile(r"delinq|tax\s*roll|taxroll|tax\s*file|data\s*file|download|bulk|export|"
@@ -78,10 +93,13 @@ def _ctx():
 
 
 def _throttle(host: str) -> None:
-    wait = MIN_INTERVAL_S - (time.time() - _last.get(host, 0.0))
-    if wait > 0:
+    while True:
+        with _last_lock:
+            wait = MIN_INTERVAL_S - (time.time() - _last.get(host, 0.0))
+            if wait <= 0:
+                _last[host] = time.time()
+                return
         time.sleep(wait)
-    _last[host] = time.time()
 
 
 def get(u: str, timeout: int = 45) -> tuple:
@@ -155,38 +173,75 @@ def _entry_points(site: str) -> list:
         "/forms", "/open-records", "/public-information")]
 
 
-def probe(county: str, site: str, *, max_pages: int = MAX_PAGES) -> dict:
-    """One county. Returns a lead record; never raises."""
+def probe(county: str, site: str, *, max_pages: int = MAX_PAGES, also: list | None = None) -> dict:
+    """One county. Returns a lead record; never raises.
+
+    `also` is a list of extra starting points tried AFTER the collector's own
+    site — the appraisal district, usually. A CAD publishes the appraisal roll
+    and not the collector's delinquency, so a CAD hit is never a delinquency
+    source; it is read because a small county's tax office often lives on the
+    CAD's site, and because a county where BOTH are silent is a much stronger
+    negative than one where only the collector was checked.
+    """
     out = {"county": county, "site": site, "checked": date.today().isoformat(),
-           "classification": "NO_SIGNAL", "pages_read": 0, "blocked": [], "files": [],
-           "arcgis": [], "arcgis_unrelated": [], "ftp": [], "portals": [], "sale_only": [],
-           "vendor_hints": [], "notes": []}
+           "classification": "NO_SIGNAL", "pages_read": 0, "tax_pages": 0, "fetched": [], "blocked": [],
+           "files": [], "arcgis": [], "arcgis_unrelated": [], "ftp": [], "portals": [],
+           "sale_only": [], "vendor_hints": [], "notes": []}
     if not site:
         out["classification"] = "NO_SIGNAL"
         out["notes"].append("no collector website in the Comptroller directory")
         return out
-    queue, seen, budget = list(_entry_points(site)), set(), max_pages
+    queue, seen = list(_entry_points(site)), set()
+    for extra in (also or []):
+        if extra:
+            queue += _entry_points(extra)[:6]
     root_host = urllib.parse.urlparse(site).netloc.lower().replace("www.", "")
     depth = {u: 0 for u in queue}
     hints, found_files, sale_hits = set(), {}, []
-    while queue and budget > 0:
+    bodies = set()                      # content hashes, to catch soft 404s
+    requests_left = MAX_REQUESTS
+    while queue and out["pages_read"] < max_pages and requests_left > 0:
         u = queue.pop(0)
         if u in seen:
             continue
         seen.add(u)
         st, body, final = get(u)
-        budget -= 1
+        requests_left -= 1
         if st in (401, 403, 407, 429):
             out["blocked"].append({"url": u, "status": st})
             # An edge that refuses one path refuses them all; stop knocking.
             if st in (403, 401) and urllib.parse.urlparse(u).netloc.lower().endswith(root_host):
-                out["notes"].append(f"host refuses this environment (HTTP {st}); not bypassed, "
-                                    f"and no further paths tried")
-                break
+                out["notes"].append(f"{urllib.parse.urlparse(u).netloc} refuses this environment "
+                                    f"(HTTP {st}); not bypassed, and no further paths tried on it")
+                # Drop the rest of THAT host and carry on with any others —
+                # abandoning the whole county because its collector's edge said
+                # no loses the appraisal district we were about to try.
+                queue = [q for q in queue
+                         if not urllib.parse.urlparse(q).netloc.lower().endswith(root_host)]
+                if not queue:
+                    break
             continue
         if st != 200 or not body:
             continue
+        # A site that answers 200 to every guessed path (a single-page app, or
+        # a CMS with a soft 404) reported 22 "pages read" for Brazos when it
+        # had served one page twenty-two times. Identical content is one page.
+        digest = hash(body[:20000])
+        if digest in bodies:
+            continue
+        bodies.add(digest)
         out["pages_read"] += 1
+        # Whether we reached anything actually about property tax, which is a
+        # far better gate on "we searched this county" than a raw page count:
+        # a collector home page plus an appraisal-district home page is two
+        # pages and no search at all.
+        if re.search(r"tax|assessor|collector|propert|delinq", final, re.I) or \
+                re.search(r"delinquent|tax\s*roll|property\s*tax", body[:40000], re.I):
+            out["tax_pages"] = out.get("tax_pages", 0) + 1
+        # The list, not just the count. A status that rests on "we read the
+        # collector's site and it had no data" is only checkable if it says
+        # WHICH pages were read.
+        out["fetched"].append(final)
         hints |= set(vendor_hints(body))
         for a in links(body, final):
             href, text, label = a["url"], a["text"], f"{a['url']} {a['text']}"
@@ -217,9 +272,12 @@ def probe(county: str, site: str, *, max_pages: int = MAX_PAGES) -> dict:
                 continue
             if SALE.search(label) and not STRONG.search(label):
                 sale_hits.append(a)
-            if depth.get(u, 0) < 1 and FOLLOW.search(label) and href not in seen:
+            if depth.get(u, 0) < 2 and FOLLOW.search(label) and href not in seen:
                 depth[href] = depth.get(u, 0) + 1
-                queue.append(href)
+                # FRONT of the queue. A link the county actually publishes is
+                # worth more than the next path we invented, and appending put
+                # every real link behind nineteen guesses.
+                queue.insert(0, href)
     for href, a in list(found_files.items())[:40]:
         a = dict(a, **head(href))
         a["strong"] = bool(STRONG.search(f"{href} {a['text']}"))
@@ -227,6 +285,37 @@ def probe(county: str, site: str, *, max_pages: int = MAX_PAGES) -> dict:
     out["sale_only"] = sale_hits[:12]
     out["vendor_hints"] = sorted(hints)
     out["classification"] = classify(out)
+    return out
+
+
+def _empty(county: str, note: str) -> dict:
+    return {"county": county, "site": "", "checked": date.today().isoformat(),
+            "classification": "NO_SIGNAL", "pages_read": 0, "tax_pages": 0, "fetched": [], "blocked": [],
+            "files": [], "arcgis": [], "arcgis_unrelated": [], "ftp": [], "portals": [],
+            "sale_only": [], "vendor_hints": [], "notes": [note]}
+
+
+def probe_many(jobs, *, workers: int = WORKERS, on_done=None) -> dict:
+    """Probe several counties at once. `jobs` is [(county, site, [fallbacks])].
+
+    Results are handed to `on_done` AS THEY FINISH, so a sweep that is
+    interrupted has already written everything it completed. Completion order
+    is not submission order and nothing downstream may depend on it.
+    """
+    out = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(probe, c, s, also=a): c for c, s, a in jobs}
+        for fut in as_completed(futures):
+            county = futures[fut]
+            try:
+                rec = fut.result()
+            except Exception as e:                            # noqa: BLE001
+                # One county's exception must not end the sweep; it becomes a
+                # recorded non-result that the classifier sends to review.
+                rec = _empty(county, f"probe raised {type(e).__name__}: {e}")
+            out[county] = rec
+            if on_done:
+                on_done(rec)
     return out
 
 
@@ -262,7 +351,8 @@ def save(leads: dict, path: str = LEADS) -> None:
 
 
 def summarise(rec: dict) -> str:
-    bits = [f"{rec['classification']:<17} {rec['county']:<12} pages={rec['pages_read']}"]
+    bits = [f"{rec['classification']:<17} {rec['county']:<12} "
+            f"pages={rec['pages_read']}/{rec.get('tax_pages', 0)}tax"]
     if rec["vendor_hints"]:
         bits.append("vendor=" + ",".join(rec["vendor_hints"]))
     strong = [f for f in rec["files"] if f.get("strong")]

@@ -2,7 +2,19 @@
 
 Generated 2026-09-11 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
 
-**31 of 254 counties researched** (12.2%). ACRE holds parcels in 253 counties.
+## The milestone
+
+Two measurements, and they are not the same measurement. A county that is portal-only is fully RESEARCHED and not yet MACHINE-READABLE; quoting one figure as the other is the mistake this split exists to prevent.
+
+| | Counties | Share | ACRE parcels | Share |
+|---|---:|---:|---:|---:|
+| **Researched** | 31 / 254 | 12.2% | 7,766,004 | 64.1% |
+| Machine-readable (download/API) | 8 | 3.1% | 3,125,602 | 25.8% |
+| Ingesting here today | 4 | 1.6% | 1,637,443 | 13.5% |
+
+**NOT_RESEARCHED: 223** — the target is zero. 223 counties remain unexamined.
+
+ACRE holds parcels in 253 counties.
 
 | Status | Counties | Means |
 |---|---:|---|

@@ -1,4 +1,145 @@
 {
+ "Angelina": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_HIGH",
+  "county": "Angelina",
+  "fetched": [
+   "https://www.angelinacounty.net",
+   "https://www.angelinacounty.net/orrhome/",
+   "https://www.angelinacounty.net/propfaq/",
+   "https://www.angelinacounty.net/tax/",
+   "https://www.angelinacounty.net/tax-office-contact-form/",
+   "https://www.angelinacad.org",
+   "https://www.angelinacad.org/tax-office"
+  ],
+  "files": [
+   {
+    "bytes": 6447662,
+    "modified": "Wed, 05 Nov 2025 20:57:24 GMT",
+    "status": 200,
+    "strong": true,
+    "text": "Delinquent Tax Roll",
+    "type": "application/zip",
+    "url": "https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 7,
+  "portals": [
+   {
+    "text": "Pay Property Taxes",
+    "url": "https://actweb.acttax.com/angelina/angelina/index.jsp"
+   },
+   {
+    "text": "Property Search",
+    "url": "https://actweb.acttax.com/angelina/angelina/index.jsp"
+   },
+   {
+    "text": "SIT",
+    "url": "https://actweb.acttax.com/angelina/angelina/webpay/sit/entry.jsp"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.angelinacounty.net",
+  "tax_pages": 7,
+  "vendor_hints": [
+   "act"
+  ]
+ },
+ "Bowie": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Bowie",
+  "fetched": [
+   "https://www.bowiecounty.org/",
+   "https://www.bowieappraisal.com"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.bowie.tx.us",
+  "tax_pages": 0,
+  "vendor_hints": []
+ },
+ "Brazos": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Brazos",
+  "fetched": [
+   "https://www.brazostax.org",
+   "https://brazoscad.org"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Brazos Central Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.brazostax.org",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis"
+  ]
+ },
+ "Ector": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Ector",
+  "fetched": [
+   "https://www.ectorcountytx.gov/",
+   "https://www.ectorcad.org"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [
+   {
+    "text": "Credit Card Payments",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "Collection Record Search",
+    "url": "https://actweb.acttax.com/ectorcad/ectorcad/index.jsp"
+   },
+   {
+    "text": "Collection Records Search",
+    "url": "https://actweb.acttax.com/ectorcad/ectorcad/index.jsp"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.ector.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "act",
+   "certified_payments"
+  ]
+ },
  "Ellis": {
   "arcgis": [],
   "blocked": [],
@@ -155,6 +296,57 @@
   "site": "https://www.co.grayson.tx.us",
   "vendor_hints": []
  },
+ "Gregg": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Gregg",
+  "fetched": [
+   "https://gcad.org/",
+   "https://greggcounty.texas.gov/departments/tax-assessor-collector",
+   "https://greggcounty.texas.gov/departments/tax-assessor-collector/tax-statement-information",
+   "https://greggcounty.texas.gov/departments/tax-assessor-collector/property-tax-calendar",
+   "https://greggcounty.texas.gov/forms/property-tax-forms",
+   "https://greggcounty.texas.gov/services/birth-death-records",
+   "https://greggcounty.texas.gov/departments/historical-commission/commission-annual-reports"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 7,
+  "portals": [
+   {
+    "text": "Truth in Taxation Information",
+    "url": "https://gcad.org/truth-in-taxation-information/"
+   },
+   {
+    "text": "Make a Property Tax Payment",
+    "url": "https://actweb.acttax.com/act_webdev/gregg/index.jsp"
+   },
+   {
+    "text": "Property Tax Search",
+    "url": "https://actweb.acttax.com/act_webdev/gregg/index.jsp"
+   },
+   {
+    "text": "FAQs",
+    "url": "https://actweb.acttax.com/act_webdev/gregg/faq.jsp"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Tax Resale Property",
+    "url": "https://greggcounty.texas.gov/assets/main/tax-assessor-collector/tax-resale-property-03062026.pdf"
+   }
+  ],
+  "site": "https://www.greggcounty.texas.gov",
+  "tax_pages": 4,
+  "vendor_hints": [
+   "act",
+   "truth_in_taxation"
+  ]
+ },
  "Guadalupe": {
   "arcgis": [],
   "arcgis_unrelated": [
@@ -179,15 +371,61 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "PORTAL_ONLY",
   "county": "Henderson",
+  "fetched": [
+   "https://www.henderson-county.com",
+   "https://henderson-cad.org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [
+   {
+    "text": "",
+    "url": "https://propaccess.trueautomation.com/clientdb/?cid=83"
+   },
+   {
+    "text": "Property Search",
+    "url": "https://propaccess.trueautomation.com/clientdb/?cid=83"
+   },
+   {
+    "text": "Property Tax Database",
+    "url": "https://henderson-cad.org/property-tax-database-truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.henderson-county.com/",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis",
+   "true_automation",
+   "truth_in_taxation"
+  ]
+ },
+ "Hunt": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Hunt",
+  "fetched": [
+   "https://www.hunt-cad.org"
+  ],
   "files": [],
   "ftp": [],
   "notes": [],
   "pages_read": 1,
   "portals": [],
   "sale_only": [],
-  "site": "https://www.henderson-county.com/",
+  "site": "https://www.hunt-cad.org",
+  "tax_pages": 0,
   "vendor_hints": []
  },
  "Jefferson": {
@@ -400,6 +638,43 @@
   "site": "https://www.co.liberty.tx.us",
   "vendor_hints": []
  },
+ "Midland": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Midland",
+  "fetched": [
+   "https://midcad.org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [
+   {
+    "text": "PROPERTY SEARCH",
+    "url": "https://www.southwestdatasolution.com/webindex.aspx?dbkey=MIDLANDCAD"
+   },
+   {
+    "text": "PAY TAXES ONLINE",
+    "url": "https://midlandcad.propertytaxpayments.net/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.midland.tx.us",
+  "tax_pages": 0,
+  "vendor_hints": [
+   "bis",
+   "propertytaxpayments",
+   "southwest_data"
+  ]
+ },
  "Nueces": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -434,6 +709,255 @@
   "site": "https://www.parkercountytx.gov",
   "vendor_hints": []
  },
+ "Polk": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Polk",
+  "fetched": [
+   "https://polkcad.org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.polk.tx.us",
+  "tax_pages": 0,
+  "vendor_hints": []
+ },
+ "Randall": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Randall",
+  "fetched": [
+   "https://www.randallcounty.gov",
+   "https://www.randallcounty.gov/187/Tax-Office",
+   "https://www.randallcounty.gov/339/Mobile-Home-Statement",
+   "https://www.randallcounty.gov/332/Property-Tax",
+   "https://www.randallcounty.gov/formcenter/Tax-Office-4/Tax-Comment-Form-46",
+   "https://www.prad.org"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 6,
+  "portals": [
+   {
+    "text": "Taxes",
+    "url": "https://randallcounty.propertytaxpayments.net/search"
+   },
+   {
+    "text": "Taxes",
+    "url": "https://randallcounty.propertytaxpayments.net/search"
+   },
+   {
+    "text": "Taxes",
+    "url": "https://randallcounty.propertytaxpayments.net/search"
+   },
+   {
+    "text": "Taxes",
+    "url": "https://randallcounty.propertytaxpayments.net/search"
+   },
+   {
+    "text": "Taxes",
+    "url": "https://randallcounty.propertytaxpayments.net/search"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Sheriff Sale",
+    "url": "https://www.randallcounty.gov/293/Sheriff-Sale"
+   }
+  ],
+  "site": "https://www.randallcounty.gov",
+  "tax_pages": 4,
+  "vendor_hints": [
+   "propertytaxpayments",
+   "truth_in_taxation"
+  ]
+ },
+ "Taylor": {
+  "arcgis": [],
+  "arcgis_unrelated": [
+   "https://abilene.maps.arcgis.com/home/index.html"
+  ],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Taylor",
+  "fetched": [
+   "https://www.taylorcounty.texas.gov",
+   "https://www.taylorcounty.texas.gov/725/District-County-Records",
+   "https://www.taylorcounty.texas.gov/562/Taylor-County-Property-Tax-Information",
+   "https://www.taylorcounty.texas.gov/124/Requesting-Records-Information",
+   "https://www.taylorcounty.texas.gov/384/Search-Probate-Records",
+   "https://www.taylorcounty.texas.gov/281/Official-Public-Real-Property-Records",
+   "https://www.taylorcounty.texas.gov/402/Search-Guardianship-Records",
+   "https://taylor-cad.org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 8,
+  "portals": [
+   {
+    "text": "https://taylorcountytx-web.tylerhost.net/web/",
+    "url": "https://taylorcountytx-web.tylerhost.net/web/"
+   },
+   {
+    "text": "Truth In Taxation",
+    "url": "https://taylor-cad.org/truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Taylor Central Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.taylorcounty.texas.gov",
+  "tax_pages": 2,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation",
+   "tyler"
+  ]
+ },
+ "Tom Green": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Tom Green",
+  "fetched": [
+   "https://www.tomgreencountytx.gov",
+   "https://www.tomgreencountytx.gov/page/dcl.JurorInfo",
+   "https://www.southwestdatasolution.com/webindex.aspx?dbkey=TOMGREENCAD&time=202609111100029"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 3,
+  "portals": [
+   {
+    "text": "Tom Green County Appraisal District office hours are from 8:30am to 4:30pm, Monday Through Friday.",
+    "url": "https://www.southwestdatasolution.com/webindex.aspx?dbkey=TOMGREENCAD"
+   },
+   {
+    "text": "Property Address",
+    "url": "https://www.southwestdatasolution.com/webSearchAddress.aspx?dbkey=TOMGREENCAD"
+   },
+   {
+    "text": "Legal Description",
+    "url": "https://www.southwestdatasolution.com/webSearchLegal.aspx?dbkey=TOMGREENCAD"
+   },
+   {
+    "text": "Geographic ID",
+    "url": "https://www.southwestdatasolution.com/webSearchGeoID.aspx?dbkey=TOMGREENCAD"
+   },
+   {
+    "text": "Property ID",
+    "url": "https://www.southwestdatasolution.com/webSearchID.aspx?dbkey=TOMGREENCAD"
+   },
+   {
+    "text": "Home",
+    "url": "https://www.southwestdatasolution.com/webIndex.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Tax Estimator",
+    "url": "https://www.southwestdatasolution.com/taxestimator/tomgreencad/TaxEstimator.html"
+   },
+   {
+    "text": "Truth In Tax & Events",
+    "url": "https://www.southwestdatasolution.com/webtruthintax.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Protest Process",
+    "url": "https://www.southwestdatasolution.com/webProtestProcess.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Protest Database",
+    "url": "https://www.southwestdatasolution.com/webProtestDatabase.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Agriculture",
+    "url": "https://www.southwestdatasolution.com/webAgriculture.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Electronic Communication",
+    "url": "https://www.southwestdatasolution.com/webElectronicCommunication.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "News & Events",
+    "url": "https://www.southwestdatasolution.com/webNews.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Links",
+    "url": "https://www.southwestdatasolution.com/webLinks.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Downloads and Forms",
+    "url": "https://www.southwestdatasolution.com/webDownloads.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "public information",
+    "url": "https://www.southwestdatasolution.com/webPubs.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Job Openings",
+    "url": "https://www.southwestdatasolution.com/webJob.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "FAQ",
+    "url": "https://www.southwestdatasolution.com/webFaq.aspx?dbkey=TOMGREENCAD"
+   },
+   {
+    "text": "Contact Us",
+    "url": "https://www.southwestdatasolution.com/webContact.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Board of Directors",
+    "url": "https://www.southwestdatasolution.com/webBod.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "ARB Members",
+    "url": "https://www.southwestdatasolution.com/webArb.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "Taxpayer Liaison",
+    "url": "https://www.southwestdatasolution.com/webTaxpayerLiaison.aspx?dbkey=TOMGREENCAD&time=202609111100030"
+   },
+   {
+    "text": "2027 Budget PROPOSED",
+    "url": "http://www.southwestdatasolution.com/misc/tomgreencad/2027_budget_PROPOSED_online.pdf"
+   },
+   {
+    "text": "FY 2027 PROPOSED BUDGET Impact Statement",
+    "url": "http://www.southwestdatasolution.com/misc/tomgreencad/FY_2027_PROPOSED_BUDGET_impact_statement.pdf"
+   },
+   {
+    "text": "HS Cap Explanation - Form",
+    "url": "http://www.southwestdatasolution.com/pubs/TOMGREENCAD/HS%20Cap%20Explanation/HS_Cap_Explanation_(Value_Adjustment).pdf"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.tomgreencountytx.gov",
+  "tax_pages": 3,
+  "vendor_hints": [
+   "southwest_data"
+  ]
+ },
  "Webb": {
   "arcgis": [],
   "blocked": [],
@@ -454,6 +978,40 @@
   "site": "https://www.webbcountytx.gov",
   "vendor_hints": [
    "govtech"
+  ]
+ },
+ "Wichita": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [
+   {
+    "status": 403,
+    "url": "https://www.wichitatax.com"
+   }
+  ],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Wichita",
+  "fetched": [
+   "https://wadtx.com/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [
+   "www.wichitatax.com refuses this environment (HTTP 403); not bypassed, and no further paths tried on it"
+  ],
+  "pages_read": 1,
+  "portals": [
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.wichitatax.com",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis"
   ]
  }
 }

@@ -599,5 +599,26 @@ _applied, _rev = CL.apply(_counties, {"Test": _lead(pages_read=9, tax_pages=5)},
 check(_applied == [] and _counties["Test"]["research_status"] == "CONFIRMED_PORTAL",
       "a county a human already classified is left exactly as it was")
 
+section("the leads file survives two sweeps running at once")
+# A statewide sweep saves after every county so an interruption keeps its work.
+# Done naively — dump this process's dictionary — the file becomes a
+# last-writer-wins snapshot, and a second sweep deletes the first one's
+# counties. That is not hypothetical: it cost this project 22 probed counties.
+import discover as DSC              # noqa: E402
+with tempfile.TemporaryDirectory() as _d:
+    _leads = os.path.join(_d, "discovery.json")
+    DSC.save({"Alpha": {"county": "Alpha"}, "Bravo": {"county": "Bravo"}}, _leads)
+    # A second process that loaded the file BEFORE Alpha and Bravo landed, and
+    # has since probed one county of its own.
+    DSC.save({"Charlie": {"county": "Charlie"}}, _leads)
+    _back = DSC.load(_leads)
+    check(sorted(_back) == ["Alpha", "Bravo", "Charlie"],
+          "a writer that never saw the other's counties does not delete them")
+    DSC.save({"Alpha": {"county": "Alpha", "pages_read": 9}}, _leads)
+    check(DSC.load(_leads)["Alpha"]["pages_read"] == 9,
+          "and a county probed twice takes the newer record")
+    check(not [f for f in os.listdir(_d) if f.endswith(".tmp")],
+          "the write is atomic: no temp file is left behind")
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

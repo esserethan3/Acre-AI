@@ -80,11 +80,23 @@
   "county": "Aransas",
   "fetched": [
    "https://www.aransascountytx.gov",
+   "https://www.aransascountytx.gov/tax-office",
+   "https://www.aransascountytx.gov/departments/tax-office",
+   "https://www.aransascountytx.gov/tax-assessor",
+   "https://www.aransascountytx.gov/property-tax",
+   "https://www.aransascountytx.gov/property-taxes",
    "https://www.aransascountytx.gov/property-tax-information",
    "https://www.aransascountytx.gov/tax-office/property-tax",
    "https://www.aransascountytx.gov/tax-office/reports",
+   "https://www.aransascountytx.gov/reports",
+   "https://www.aransascountytx.gov/reports-data",
    "https://www.aransascountytx.gov/data",
+   "https://www.aransascountytx.gov/downloads",
+   "https://www.aransascountytx.gov/tax-rolls",
+   "https://www.aransascountytx.gov/tax-roll",
    "https://www.aransascountytx.gov/delinquent-taxes",
+   "https://www.aransascountytx.gov/forms",
+   "https://www.aransascountytx.gov/open-records",
    "https://www.aransascountytx.gov/public-information",
    "https://aransascad.org/"
   ],
@@ -110,7 +122,7 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 8,
+  "pages_read": 20,
   "portals": [
    {
     "text": "Truth In Taxation Information",
@@ -127,7 +139,7 @@
   ],
   "sale_only": [],
   "site": "https://www.aransascountytx.gov",
-  "tax_pages": 4,
+  "tax_pages": 11,
   "vendor_hints": [
    "bis",
    "truth_in_taxation"
@@ -175,21 +187,73 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Austin",
   "fetched": [
    "https://www.austincounty.com",
-   "https://www.austincounty.com/page/austin.Treasurer.Quarter.Reports"
+   "https://www.austincounty.com/page/austin.Cemetery.Records",
+   "https://www.austincounty.com/page/Austin.Treasurer.Payrol",
+   "https://www.austincounty.com/page/austin.Treasurer.Quarter.Reports",
+   "https://www.austincounty.com/page/austin.Treas.State.QuarterlyReports",
+   "https://austincad.org/",
+   "https://austincad.org/tax-office/"
   ],
-  "files": [],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "3rd",
+    "type": "",
+    "url": "https://www.austincounty.com/upload/page/0141/3rd  Quarter State Reports 2021.xlsx"
+   },
+   {
+    "bytes": 8463106,
+    "modified": "Wed, 26 Aug 2026 14:38:56 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "2026 Mineral Notices",
+    "type": "application/x-7z-compressed",
+    "url": "https://austincad.org/wp-content/uploads/2026/08/AUSTIN-CAD-2026-MINERAL-NOTICES-FOR-WEBSITE.7z"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 2,
-  "portals": [],
+  "pages_read": 7,
+  "portals": [
+   {
+    "text": "Truth in Taxation",
+    "url": "https://austincad.org/wp-content/uploads/2025/10/Truth-In-Taxation-Summary-2025-1.doc"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Austin County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "Truth in Taxation",
+    "url": "https://austincad.org/wp-content/uploads/2025/10/Truth-In-Taxation-Summary-2025-1.doc"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Austin County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.austincounty.com",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
+  ]
  },
  "Bandera": {
   "arcgis": [],
@@ -260,6 +324,46 @@
    "bis"
   ]
  },
+ "Bosque": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Bosque",
+  "fetched": [
+   "https://www.bosquecountytaxoffice.com",
+   "https://www.bosquecountytaxoffice.com/privacy-policy",
+   "https://www.bosquecountytaxoffice.com/TaxEstimator",
+   "https://www.bosquecountytaxoffice.com/search",
+   "https://www.bosquecountytaxoffice.com/landing-page-es-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-en-us",
+   "https://www.bosquecountytaxoffice.com/Checkout/Index",
+   "https://www.bosquecountytaxoffice.com/landing-page-en-us",
+   "https://www.bosquecountytaxoffice.com/contact-us-en-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-es-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-en-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-es-us",
+   "https://www.bosquecountytaxoffice.com/politica-de-privacidad",
+   "https://www.bosquecountytaxoffice.com/landing-page-es-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-en-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-es-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-en-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-es-us",
+   "https://www.bosquecountytaxoffice.com/landing-page-en-us"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 19,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.bosquecountytaxoffice.com",
+  "tax_pages": 19,
+  "vendor_hints": [
+   "propertytaxpayments"
+  ]
+ },
  "Bowie": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -313,6 +417,43 @@
    "bis"
   ]
  },
+ "Brewster": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Brewster",
+  "fetched": [
+   "https://www.brewstercounty.gov",
+   "https://brewstercotad.org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [
+   {
+    "text": "Property Search",
+    "url": "https://propaccess.trueautomation.com/clientdb/?cid=7"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Brewster County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.brewstercounty.gov",
+  "tax_pages": 0,
+  "vendor_hints": [
+   "bis",
+   "true_automation"
+  ]
+ },
  "Brown": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -339,6 +480,39 @@
   "tax_pages": 0,
   "vendor_hints": [
    "bis"
+  ]
+ },
+ "Burleson": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Burleson",
+  "fetched": [
+   "https://www.burlesoncountytx.gov/",
+   "https://burlesonappraisal.com/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [
+   {
+    "text": "TNT INFO",
+    "url": "https://burlesonappraisal.com/truth-in-taxation-information/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.burleson.tx.us",
+  "tax_pages": 2,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
   ]
  },
  "Burnet": {
@@ -531,47 +705,15 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "DISCOVERY_MEDIUM",
+  "classification": "PORTAL_ONLY",
   "county": "Cass",
   "fetched": [
-   "https://www.co.cass.tx.us",
-   "https://www.co.cass.tx.us/page/cass.Treasurer.Reports",
-   "https://www.co.cass.tx.us/page/cass.UtilityReports",
-   "https://www.co.cass.tx.us/page/cass.Financial.Reports",
    "https://casscad.org/"
   ],
-  "files": [
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "FY2025 UTILITY EXPENSE REPORT",
-    "type": "",
-    "url": "https://www.co.cass.tx.us/upload/page/11820/FY2025 UTILITY EXPENSE REPORT.xlsx"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "FY 2023 UTILITY EXPENSE REPORT",
-    "type": "",
-    "url": "https://www.co.cass.tx.us/upload/page/11820/FY 2023 UTILITY REPORTS.xlsx"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "FY 2024 UTILITY EXPENSE REPORT",
-    "type": "",
-    "url": "https://www.co.cass.tx.us/upload/page/11820/FY 2024 UTILITY REPORTS.xlsx"
-   }
-  ],
+  "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 5,
+  "pages_read": 1,
   "portals": [
    {
     "text": "",
@@ -618,7 +760,7 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "PORTAL_ONLY",
   "county": "Cherokee",
   "fetched": [
    "http://www.co.cherokee.tx.us/ips/cms/index.html",
@@ -631,17 +773,37 @@
    "http://www.co.cherokee.tx.us/ips/cms/Financial_Reports/index.html",
    "http://www.co.cherokee.tx.us/ips/cms/download_forms/index.html",
    "http://www.co.cherokee.tx.us/ips/cms/countyoffices/taxAssessorCollector.html",
-   "http://www.co.cherokee.tx.us/ips/cms/countyoffices/truth-in-taxation.html"
+   "http://www.co.cherokee.tx.us/ips/cms/countyoffices/truth-in-taxation.html",
+   "https://cherokeecad.com/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 11,
-  "portals": [],
+  "pages_read": 12,
+  "portals": [
+   {
+    "text": "Truth in Taxation",
+    "url": "https://cherokeecad.com/truth-in-taxation-information/"
+   },
+   {
+    "text": "PAY TAXES ONLINE",
+    "url": "https://cherokeecad.propertytaxpayments.net/"
+   },
+   {
+    "text": "TRUTH IN TAXATION",
+    "url": "https://cherokeecad.com/truth-in-taxation-information/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.cherokee.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
+   "bis",
+   "propertytaxpayments",
    "truth_in_taxation"
   ]
  },
@@ -653,14 +815,12 @@
   "classification": "PORTAL_ONLY",
   "county": "Colorado",
   "fetched": [
-   "https://www.co.colorado.tx.us",
-   "https://www.co.colorado.tx.us/page/Colorado.FinancialTransparency",
    "https://coloradocad.org/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 3,
+  "pages_read": 1,
   "portals": [
    {
     "text": "Pay Taxes Online",
@@ -685,7 +845,7 @@
   ],
   "sale_only": [],
   "site": "https://www.co.colorado.tx.us",
-  "tax_pages": 2,
+  "tax_pages": 1,
   "vendor_hints": [
    "bis",
    "certified_payments",
@@ -701,16 +861,12 @@
   "county": "Cooke",
   "fetched": [
    "https://www.co.cooke.tx.us",
-   "https://www.co.cooke.tx.us/page/cooke.Utility.Reports",
-   "https://www.co.cooke.tx.us/page/cooke.Treasurer.Report",
-   "https://www.co.cooke.tx.us/page/cooke.CAFR",
-   "https://www.co.cooke.tx.us/page/cooke.GTUAReports",
-   "https://www.cookecad.org"
+   "https://www.co.cooke.tx.us/page/cooke.Treasurer.Report"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 6,
+  "pages_read": 2,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.cooke.tx.us",
@@ -1055,17 +1211,21 @@
   "fetched": [
    "https://www.co.fannin.tx.us",
    "https://www.co.fannin.tx.us/page/fannin.Weekly.Bills",
-   "https://www.co.fannin.tx.us/page/fannin.Treasurer.Reports"
+   "https://www.co.fannin.tx.us/page/fannin.Auditor.reports",
+   "https://www.co.fannin.tx.us/page/fannin.Public.Records.Search",
+   "https://fannincad.southwestdatasolutions.com/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 3,
+  "pages_read": 5,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.fannin.tx.us",
   "tax_pages": 0,
-  "vendor_hints": []
+  "vendor_hints": [
+   "southwest_data"
+  ]
  },
  "Freestone": {
   "arcgis": [],
@@ -1076,18 +1236,23 @@
   "county": "Freestone",
   "fetched": [
    "https://www.co.freestone.tx.us",
+   "https://www.co.freestone.tx.us/page/freestone.DownloadablePermits",
    "https://www.co.freestone.tx.us/page/freestone.FinancialReports",
-   "https://www.co.freestone.tx.us/page/freestone.Treasurer.Reports"
+   "https://www.co.freestone.tx.us/page/freestone.Treasurer.Reports",
+   "https://www.co.freestone.tx.us/page/freestone.Utility.Reports",
+   "https://www.freestonecad.org"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 3,
+  "pages_read": 6,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.freestone.tx.us",
   "tax_pages": 0,
-  "vendor_hints": []
+  "vendor_hints": [
+   "custom_arcgis"
+  ]
  },
  "Gonzales": {
   "arcgis": [],
@@ -1252,12 +1417,13 @@
   "classification": "PORTAL_ONLY",
   "county": "Hardin",
   "fetched": [
+   "https://www.hardincountytx.gov/",
    "https://hardin-cad.org/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 2,
   "portals": [
    {
     "text": "Truth in Taxation",
@@ -1281,15 +1447,128 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Harrison",
   "fetched": [
+   "https://www.harrisoncountytexas.gov",
+   "https://www.harrisoncountytexas.gov/page/CountyClerk",
+   "https://www.harrisoncountytexas.gov/page/CountyTreasurer",
+   "https://www.harrisoncountytexas.gov/page/FinancialTransparency",
    "https://www.harrisoncad.net"
   ],
-  "files": [],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Adopted Budget Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2025/Final Adopted Budget FY 2025 Raw Data.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Adopted Budget Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2024/Adopted Budget 2023-2024 Final for Website.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Check Register Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2024/Check Register Raw Data FY2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Adopted Budget Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2023/Adopted Budget 2022-2023 Excel Format.xlsx"
+   },
+   {
+    "bytes": 632309,
+    "modified": "Mon, 02 Dec 2024 16:50:04 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "Check Register Raw Data",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2023/CheckRegisterFY23.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Adopted Budget Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2022/Adopted Budget 2021-2022- Excel Format.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Check Register Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2022/CheckRegisterFY22.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Adopted Budget Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2021/BUDGET 2020-2021 Adopted Filed.xlsx"
+   },
+   {
+    "bytes": 576702,
+    "modified": "Mon, 02 Dec 2024 17:29:45 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "Check Register Raw Data",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2021/CheckRegisterFY21.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Adopted Budget Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2020/BUDGET 2019-2020 Adopted Filed.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Check Register Raw Data",
+    "type": "",
+    "url": "https://www.harrisoncountytexas.gov/upload/page/0092/2020/CheckRegisterFY20.xlsx"
+   },
+   {
+    "bytes": 2845693,
+    "modified": "Mon, 02 Dec 2024 20:59:11 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "http://www.harrisoncountytexas.gov/upload/page/0092/Transparency%20Website%20Data%20Graphs.xlsx"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 5,
   "portals": [],
   "sale_only": [],
   "site": "https://www.harrisoncountytexas.gov",
@@ -1352,12 +1631,13 @@
    "https://www.hilltax.org/duties-of-the-tax-office/",
    "https://www.hilltax.org/welcome-to-the-new-website-of-the-hill-county-tax-office-2/",
    "https://www.hilltax.org/property-tax-information/",
-   "https://www.hilltax.org/forms/"
+   "https://www.hilltax.org/forms/",
+   "https://hillcad.org/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 7,
+  "pages_read": 8,
   "portals": [
    {
     "text": "",
@@ -1414,6 +1694,18 @@
    {
     "text": "\u00a9 2024 Copyright Hill County Tax Office - Official Site - Web Design By: BIS Consultants",
     "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "VIEW NOW",
+    "url": "https://hillcad.org/property-truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Hill County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
    }
   ],
   "sale_only": [
@@ -1455,7 +1747,7 @@
    }
   ],
   "site": "https://www.hilltax.org",
-  "tax_pages": 7,
+  "tax_pages": 8,
   "vendor_hints": [
    "bis",
    "truth_in_taxation"
@@ -1483,6 +1775,393 @@
   "tax_pages": 0,
   "vendor_hints": []
  },
+ "Hopkins": {
+  "arcgis": [],
+  "arcgis_unrelated": [
+   "https://survey123.arcgis.com/share/eb1ab4928205490182896d86783447d3?fbclid=IwAR0DtY-7eZrIncoZYGEQDbw_GyqDzIQ6OngmkG3MbtEcHYHbE5GHl7DSXV4"
+  ],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Hopkins",
+  "fetched": [
+   "https://www.hopkinscountytx.org",
+   "https://www.hopkinscountytx.org/page/hopkins.Utility",
+   "https://www.hopkinscountytx.org/page/hopkins.Archived.Utility.Reports",
+   "https://www.hopkinscountytx.org/page/hopkins.FinancialStatements",
+   "https://iswdataclient.azurewebsites.net/webindex.aspx?dbkey=HOPKINSCAD&time=202609111118019"
+  ],
+  "files": [
+   {
+    "bytes": 26624,
+    "modified": "Fri, 25 Apr 2025 03:06:03 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "January",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2025/jan25_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Fri, 25 Apr 2025 03:18:18 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "February",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2025/feb25_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Fri, 25 Apr 2025 03:18:33 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "March",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2025/mar25_utilities.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "January",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/jan24_utilities.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "February",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/feb24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Wed, 24 Jul 2024 13:14:58 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "March",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/mar24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Wed, 24 Jul 2024 13:14:58 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "April",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/apr24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Wed, 24 Jul 2024 13:17:18 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "May",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/may24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Wed, 24 Jul 2024 13:17:17 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "June",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/jun24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Thu, 19 Sep 2024 16:35:34 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "July",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/july24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Thu, 19 Sep 2024 16:36:13 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "August",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/august24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Fri, 25 Apr 2025 01:16:48 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "September",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2024/sept25_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Fri, 25 Apr 2025 03:06:22 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "October",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2025/oct25_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Fri, 25 Apr 2025 03:06:42 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "November",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2025/nov24_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Fri, 25 Apr 2025 03:06:58 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "December",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2025/dec24_utilities.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "January",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/jan23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:46:01 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "February",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/feb23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:46:01 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "March",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/mar23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:46:01 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "April",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/apr23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:47:39 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "May",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/may23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:47:39 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "June",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/jun23_utilities.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "July",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/jul23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:47:39 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "August",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/aug23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:49:51 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "September",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/sep23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:49:51 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "October",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/oct23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:49:51 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "November",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/nov23_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Tue, 23 Jul 2024 20:49:51 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "December",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2023/dec23_utilities.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/8684/2021/Jan21%20Utilities.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "February",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/Feb22 Utilities.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "March",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/Mar22 Utilities.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "April",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/April 22 Utilities.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "May",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/May22 Utilities.xlsx"
+   },
+   {
+    "bytes": 8894,
+    "modified": "Mon, 28 Aug 2023 14:36:22 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "June",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/june22_utilities.xlsx"
+   },
+   {
+    "bytes": 8912,
+    "modified": "Fri, 19 Jan 2024 22:16:12 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "July",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/july22_utilities.xlsx"
+   },
+   {
+    "bytes": 8906,
+    "modified": "Fri, 19 Jan 2024 22:16:12 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "August",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/aug22_utilities.xlsx"
+   },
+   {
+    "bytes": 8903,
+    "modified": "Fri, 19 Jan 2024 22:47:24 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "September",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/sept22_utilities.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "October",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/oct22_utilities.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "November",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/nov22_utilities.xls"
+   },
+   {
+    "bytes": 26624,
+    "modified": "Fri, 19 Jan 2024 22:47:24 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "December",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2022/dec22_utilities.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "January",
+    "type": "",
+    "url": "https://www.hopkinscountytx.org/upload/page/8684/2021/Jan21 Utilities.xls"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 5,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.hopkinscountytx.org",
+  "tax_pages": 1,
+  "vendor_hints": []
+ },
  "Houston": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -1508,7 +2187,8 @@
    "https://houstoncountytaxoffice.com/cut-off-time-for-vehicle-title-transfers-as-well-as-boat-and-motor-is-400pm/",
    "https://houstoncountytaxoffice.com/category/news/",
    "https://houstoncountytaxoffice.com/notice-all-parties-interested-in-bidding-at-a-houston-county-tax-sale-must-be-pre-registered/",
-   "https://houstoncountytaxoffice.com/links/"
+   "https://houstoncountytaxoffice.com/links/",
+   "https://www.houstoncad.org"
   ],
   "files": [
    {
@@ -1559,7 +2239,7 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 18,
+  "pages_read": 19,
   "portals": [
    {
     "text": "",
@@ -1704,6 +2384,10 @@
    {
     "text": "\u00a9 Copyright Houston County Texas - Official Site - Web Design By: BIS Consultants",
     "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "Pay Taxes Online - Certified Payments",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=4482058"
    }
   ],
   "sale_only": [
@@ -1760,6 +2444,8 @@
   "tax_pages": 18,
   "vendor_hints": [
    "bis",
+   "certified_payments",
+   "custom_arcgis",
    "truth_in_taxation"
   ]
  },
@@ -1814,12 +2500,13 @@
   "classification": "PORTAL_ONLY",
   "county": "Hudspeth",
   "fetched": [
+   "https://www.co.hudspeth.tx.us",
    "https://hudspethcad.org/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 2,
   "portals": [
    {
     "text": "",
@@ -1868,7 +2555,8 @@
    "https://www.co.jasper.tx.us",
    "https://www.co.jasper.tx.us/page/AuditedFinancialReport",
    "https://www.co.jasper.tx.us/page/Utility.Reports",
-   "https://www.co.jasper.tx.us/page/Treasurer.Reports"
+   "https://www.co.jasper.tx.us/page/Treasurer.Reports",
+   "https://jaspercad.org/"
   ],
   "files": [
    {
@@ -1989,12 +2677,12 @@
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Jasper%20March%20Utility%20List%202020.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
+    "bytes": 320512,
+    "modified": "Mon, 29 Jun 2020 18:28:36 GMT",
+    "status": 200,
     "strong": false,
     "text": "(from page source, not a rendered link)",
-    "type": "",
+    "type": "application/vnd.ms-excel",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%202020%20May.xls"
    },
    {
@@ -2007,12 +2695,12 @@
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%202020.xls"
    },
    {
-    "bytes": 283136,
-    "modified": "Mon, 19 Oct 2020 16:49:53 GMT",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
     "text": "(from page source, not a rendered link)",
-    "type": "application/vnd.ms-excel",
+    "type": "",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Sept-Current%20Utility%20List%202020.xls"
    },
    {
@@ -2025,12 +2713,12 @@
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%20202012.xls"
    },
    {
-    "bytes": 292864,
-    "modified": "Wed, 13 Jan 2021 18:48:32 GMT",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
     "text": "(from page source, not a rendered link)",
-    "type": "application/vnd.ms-excel",
+    "type": "",
     "url": "https://www.co.jasper.tx.us/upload/page/0113/2020/Current%20Utility%20List%202020-%20dec.xls"
    },
    {
@@ -2081,12 +2769,32 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
-  "portals": [],
+  "pages_read": 5,
+  "portals": [
+   {
+    "text": "Truth In Taxation",
+    "url": "https://jaspercad.org/truth-in-taxation-information/"
+   },
+   {
+    "text": "VIEW NOW",
+    "url": "https://jaspercad.org/truth-in-taxation-information/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Jasper County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.jasper.tx.us",
   "tax_pages": 0,
-  "vendor_hints": []
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
+  ]
  },
  "Jefferson": {
   "arcgis": [],
@@ -2140,16 +2848,17 @@
   "county": "Jim Wells",
   "fetched": [
    "https://www.co.jim-wells.tx.us",
+   "https://www.co.jim-wells.tx.us/page/homepage_news",
    "https://www.jimwellscad.org"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 2,
+  "pages_read": 3,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.jim-wells.tx.us",
-  "tax_pages": 1,
+  "tax_pages": 2,
   "vendor_hints": []
  },
  "Johnson": {
@@ -2442,6 +3151,70 @@
    "truth_in_taxation"
   ]
  },
+ "Lavaca": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Lavaca",
+  "fetched": [
+   "https://lavacacad.com/"
+  ],
+  "files": [
+   {
+    "bytes": 50754373,
+    "modified": "Thu, 28 May 2026 21:37:27 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://lavacacad.com/wp-content/uploads/2026/05/Mineral-Notices-2026-1.zip"
+   },
+   {
+    "bytes": 125866541,
+    "modified": "Wed, 21 May 2025 19:47:11 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://lavacacad.com/wp-content/uploads/2025/05/Lavaca-CAD-2025-Mineral-Notices.zip"
+   },
+   {
+    "bytes": 44947322,
+    "modified": "Mon, 24 Jun 2024 21:45:42 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://lavacacad.com/wp-content/uploads/2024/06/Mineral-Notices.zip"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [
+   {
+    "text": "Property Truth in Taxation",
+    "url": "https://lavacacad.com/property-truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Lavaca County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.lavaca.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
+  ]
+ },
  "Leon": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -2450,16 +3223,12 @@
   "classification": "NO_SIGNAL",
   "county": "Leon",
   "fetched": [
-   "https://www.co.leon.tx.us",
-   "https://www.co.leon.tx.us/page/leon.ConflictDisclosureStatements",
-   "https://www.co.leon.tx.us/page/leon.FinancialReportsAudits",
-   "https://www.co.leon.tx.us/page/leon.UtilityReports",
    "https://www.leoncad.org"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 5,
+  "pages_read": 1,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.leon.tx.us",
@@ -2521,6 +3290,137 @@
    "truth_in_taxation"
   ]
  },
+ "Marion": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Marion",
+  "fetched": [
+   "https://marioncountytaxoffice.com/",
+   "https://marioncountytaxoffice.com/faq/",
+   "https://marioncountytaxoffice.com/tax-sales/",
+   "https://marioncountytaxoffice.com/contact-us/",
+   "https://marioncountytaxoffice.com/general-information/",
+   "https://marioncountytaxoffice.com/vehicle/",
+   "https://marioncountytaxoffice.com/property/",
+   "https://marioncountytaxoffice.com/news/",
+   "https://marioncountytaxoffice.com/more-news/",
+   "https://marioncountytaxoffice.com/truth-in-taxation/",
+   "https://marioncountytaxoffice.com/tax-notices/",
+   "https://marioncountytaxoffice.com/elections/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 12,
+  "portals": [
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Marion County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.marioncountytaxoffice.com",
+  "tax_pages": 12,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
+  ]
+ },
  "Matagorda": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -2529,13 +3429,12 @@
   "classification": "PORTAL_ONLY",
   "county": "Matagorda",
   "fetched": [
-   "https://www.matagordatx.gov/",
    "https://matagorda-cad.org/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 2,
+  "pages_read": 1,
   "portals": [
    {
     "text": "BIS Consultants",
@@ -2724,19 +3623,161 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_HIGH",
   "county": "Montague",
   "fetched": [
+   "https://www.co.montague.tx.us",
+   "https://www.co.montague.tx.us/page/montague.OpenRecords",
+   "https://www.co.montague.tx.us/page/montague.TAC.TaxRoll",
+   "https://www.co.montague.tx.us/page/montague.TAC.TaxSales",
+   "https://www.co.montague.tx.us/page/montague.TAC.OpenRecords",
+   "https://www.co.montague.tx.us/page/montague.TAC.PropertyTax",
+   "https://www.co.montague.tx.us/page/montague.UtilityReports",
+   "https://www.co.montague.tx.us/page/montague.TreasurerReports",
+   "https://www.co.montague.tx.us/page/montague.AnnualFinancialReport",
+   "https://www.co.montague.tx.us/page/montague.ElectionsCFR",
    "https://iswdatacorp.azurewebsites.net/"
   ],
-  "files": [],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": true,
+    "text": "2025 Tax Roll",
+    "type": "",
+    "url": "https://www.co.montague.tx.us/upload/page/12609/docs/2025 MONTAGUE TAXROLL.zip"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
-  "portals": [],
-  "sale_only": [],
+  "pages_read": 11,
+  "portals": [
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   }
+  ],
   "site": "https://www.co.montague.tx.us",
-  "tax_pages": 1,
+  "tax_pages": 11,
   "vendor_hints": [
    "southwest_data"
   ]
@@ -2793,14 +3834,12 @@
    "https://www.co.navarro.tx.us/page/County.Clerk",
    "https://www.co.navarro.tx.us/page/Open.Records.Request",
    "https://www.co.navarro.tx.us/page/Utility.Reports",
-   "https://www.co.navarro.tx.us/page/Financial.CAFR",
-   "https://www.co.navarro.tx.us/page/District.ClerkApptsandFees",
    "https://www.navarrocad.com"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 7,
+  "pages_read": 5,
   "portals": [
    {
     "text": "Download A DBA Form",
@@ -2880,94 +3919,93 @@
    "https://www.co.orange.tx.us",
    "https://www.co.orange.tx.us/taxoffice",
    "https://www.co.orange.tx.us/departments/tax-office",
-   "https://www.co.orange.tx.us/property-taxes",
-   "https://www.co.orange.tx.us/TruthinTaxation",
-   "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/property-tax-faqs",
-   "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/PropertyTaxSales"
+   "https://www.co.orange.tx.us/forms",
+   "https://www.co.orange.tx.us/departments/countyclerk/OnlineRecordsSearch",
+   "https://orangecad.net/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 7,
+  "pages_read": 6,
   "portals": [
    {
-    "text": "Truth-in-Taxation for Taxpayers",
-    "url": "https://comptroller.texas.gov/taxes/property-tax/truth-in-taxation/index.php"
+    "text": "Tax Records/Payment",
+    "url": "https://orange.propertytaxpayments.net/landing-page-en-us"
+   },
+   {
+    "text": "VIEW NOW",
+    "url": "https://orangecad.net/truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Orange County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
    }
   ],
-  "sale_only": [
-   {
-    "text": "Property Tax Sales",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/PropertyTaxSales"
-   },
-   {
-    "text": "Property Tax Sale FAQs",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/property-tax-sale-faqs"
-   },
-   {
-    "text": "Property Tax Sales",
-    "url": "https://www.co.orange.tx.us/media/TaxAssessorCollector/2022/tax%20sale.pdf"
-   },
-   {
-    "text": "Trust Property Tax Sales",
-    "url": "https://www.co.orange.tx.us/media/TaxAssessorCollector/2026/02.26.2026_UPDATED TRUST PROPERTY LIST.pdf"
-   },
-   {
-    "text": "Property Tax Sales",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/PropertyTaxSales"
-   },
-   {
-    "text": "Property Tax Sale FAQs",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/property-tax-sale-faqs"
-   },
-   {
-    "text": "Property Tax Sales",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/PropertyTaxSales"
-   },
-   {
-    "text": "Property Tax Sale FAQs",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/property-tax-sale-faqs"
-   },
-   {
-    "text": "Property Tax Sales",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/PropertyTaxSales"
-   },
-   {
-    "text": "Property Tax Sale FAQs",
-    "url": "https://www.co.orange.tx.us/departments/TaxAssessor-Collector/property-tax-sale-faqs"
-   },
-   {
-    "text": "Property Tax Sale Listing",
-    "url": "https://www.co.orange.tx.us/media/TaxAssessorCollector/2022/tax sale.pdf"
-   },
-   {
-    "text": "Trust Property Tax Sales",
-    "url": "https://www.co.orange.tx.us/media/TaxAssessorCollector/2026/02.26.2026_UPDATED TRUST PROPERTY LIST.pdf"
-   }
-  ],
+  "sale_only": [],
   "site": "https://www.co.orange.tx.us",
-  "tax_pages": 6,
+  "tax_pages": 3,
   "vendor_hints": [
+   "bis",
+   "propertytaxpayments",
    "truth_in_taxation"
   ]
  },
  "Palo Pinto": {
   "arcgis": [],
-  "arcgis_unrelated": [],
+  "arcgis_unrelated": [
+   "https://experience.arcgis.com/experience/b64b1725fdc442d6919f05e3e4471365"
+  ],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "PORTAL_ONLY",
   "county": "Palo Pinto",
-  "fetched": [],
+  "fetched": [
+   "https://www.co.palo-pinto.tx.us",
+   "https://www.co.palo-pinto.tx.us/page/FinancialReports",
+   "https://www.co.palo-pinto.tx.us/page/Utility.Reports",
+   "https://www.co.palo-pinto.tx.us/page/UnclaimedFunds",
+   "https://www.co.palo-pinto.tx.us/page/Treasurer.Reports"
+  ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
-  "portals": [],
+  "pages_read": 5,
+  "portals": [
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "Click here to view/pay Palo Pinto County Property Tax",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&amp;d=DwMFaQ&amp;c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&amp;m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&amp;s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&amp;e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.palo-pinto.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 5,
+  "vendor_hints": [
+   "southwest_data"
+  ]
  },
  "Parker": {
   "arcgis": [],
@@ -3137,31 +4175,19 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "DISCOVERY_MEDIUM",
+  "classification": "NO_SIGNAL",
   "county": "Rusk",
   "fetched": [
-   "https://www.ruskcountytx.gov",
-   "https://www.ruskcountytx.gov/page/County.Assessor.Collector",
    "https://www.ruskcad.org"
   ],
-  "files": [
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2019 Annual Local Debt Report",
-    "type": "",
-    "url": "https://www.ruskcountytx.gov/upload/page/0067/docs/Annual Local Debt Report Rusk County 2019.xlsx"
-   }
-  ],
+  "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 3,
+  "pages_read": 1,
   "portals": [],
   "sale_only": [],
   "site": "https://www.ruskcountytx.gov",
-  "tax_pages": 1,
+  "tax_pages": 0,
   "vendor_hints": [
    "custom_arcgis"
   ]
@@ -3169,28 +4195,44 @@
  "San Jacinto": {
   "arcgis": [],
   "arcgis_unrelated": [],
-  "blocked": [],
+  "blocked": [
+   {
+    "status": 403,
+    "url": "https://www.co.san-jacinto.tx.us/page/sanjacinto.DebtServiceReport"
+   }
+  ],
   "checked": "2026-09-11",
   "classification": "PORTAL_ONLY",
   "county": "San Jacinto",
   "fetched": [
    "https://www.co.san-jacinto.tx.us",
-   "https://www.co.san-jacinto.tx.us/page/sanjacinto.CAFR"
+   "https://sjcad.org/"
   ],
   "files": [],
   "ftp": [],
-  "notes": [],
+  "notes": [
+   "www.co.san-jacinto.tx.us refuses this environment (HTTP 403); not bypassed, and no further paths tried on it"
+  ],
   "pages_read": 2,
   "portals": [
    {
     "text": "True Automation - SJC Appraisal District",
     "url": "http://www.trueautomation.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright San Jacinto County - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
    }
   ],
   "sale_only": [],
   "site": "https://www.co.san-jacinto.tx.us",
   "tax_pages": 0,
   "vendor_hints": [
+   "bis",
    "true_automation"
   ]
  },
@@ -3236,6 +4278,33 @@
    "truth_in_taxation"
   ]
  },
+ "Shelby": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Shelby",
+  "fetched": [
+   "https://www.shelbycad.com"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [
+   {
+    "text": "Truth in Taxation",
+    "url": "https://www.shelbycad.com/truth-in-taxation"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.shelby.tx.us",
+  "tax_pages": 0,
+  "vendor_hints": [
+   "truth_in_taxation"
+  ]
+ },
  "Starr": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -3247,7 +4316,8 @@
    "https://www.co.starr.tx.us",
    "https://www.co.starr.tx.us/page/County.Auditor",
    "https://www.co.starr.tx.us/page/County.Treasurer",
-   "https://www.co.starr.tx.us/page/Election.Campaign.Report"
+   "https://www.co.starr.tx.us/page/Utility.Reports",
+   "https://starrcad.org/"
   ],
   "files": [
    {
@@ -3289,12 +4359,23 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
-  "portals": [],
+  "pages_read": 5,
+  "portals": [
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2025 Copyright Starr Central Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.starr.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis"
+  ]
  },
  "Taylor": {
   "arcgis": [],
@@ -3344,6 +4425,48 @@
    "bis",
    "truth_in_taxation",
    "tyler"
+  ]
+ },
+ "Titus": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Titus",
+  "fetched": [
+   "https://www.co.titus.tx.us",
+   "https://www.co.titus.tx.us/page/coauditor.annualaudit-financialstatements",
+   "https://www.co.titus.tx.us/page/coauditor.utilityusage",
+   "https://www.co.titus.tx.us/page/coauditor.investmentreports",
+   "https://www.co.titus.tx.us/page/coauditor.monthlyfinancials",
+   "https://www.co.titus.tx.us/page/co.taxoffice",
+   "https://titus-cad.org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 7,
+  "portals": [
+   {
+    "text": "VIEW NOW",
+    "url": "https://titus-cad.org/property-truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 Copyright Titus County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.titus.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
   ]
  },
  "Tom Green": {
@@ -3476,15 +4599,27 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "PORTAL_ONLY",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Trinity",
   "fetched": [
+   "https://www.co.trinity.tx.us",
+   "https://www.co.trinity.tx.us/page/trinity.County.News",
    "https://trinitycad.net"
   ],
-  "files": [],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "TRUTH IN TAXATION SUMMARY",
+    "type": "",
+    "url": "https://www.co.trinity.tx.us/upload/page/3743/2024/Truth in Taxation Summary 2024.xlsx"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 3,
   "portals": [
    {
     "text": "",
@@ -3495,7 +4630,16 @@
     "url": "https://bisconsultants.com"
    }
   ],
-  "sale_only": [],
+  "sale_only": [
+   {
+    "text": "County Tax Sales",
+    "url": "https://www.co.trinity.tx.us/page/trinity.County.News"
+   },
+   {
+    "text": "County Tax Sales",
+    "url": "https://www.co.trinity.tx.us/page/trinity.County.News"
+   }
+  ],
   "site": "https://www.co.trinity.tx.us",
   "tax_pages": 0,
   "vendor_hints": [
@@ -3510,13 +4654,28 @@
   "classification": "PORTAL_ONLY",
   "county": "Tyler",
   "fetched": [
+   "https://www.co.tyler.tx.us",
+   "https://www.co.tyler.tx.us/page/tyler.OfficialPublicRecords",
+   "https://www.co.tyler.tx.us/page/tyler.Financial.OpenRecordsRequest",
+   "https://www.co.tyler.tx.us/page/tyler.Financial.Utilities",
+   "https://www.co.tyler.tx.us/page/tyler.AnnualFinancialReports",
+   "https://www.co.tyler.tx.us/page/tyler.RecordedDocumentPaymentInstructions",
+   "https://www.co.tyler.tx.us/page/tyler.CriminalRecordsRequestInstructions",
    "https://tylercad.net/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 8,
   "portals": [
+   {
+    "text": "(click here)",
+    "url": "http://certifiedpayments.net/index.aspx?BureauCode=2773394"
+   },
+   {
+    "text": "(click here)",
+    "url": "http://certifiedpayments.net/index.aspx?BureauCode=2773394"
+   },
    {
     "text": "Tax Information",
     "url": "https://tylercad.net/tax-information/"
@@ -3555,6 +4714,7 @@
   "tax_pages": 0,
   "vendor_hints": [
    "bis",
+   "certified_payments",
    "tyler"
   ]
  },
@@ -3566,8 +4726,8 @@
   "classification": "PORTAL_ONLY",
   "county": "Upshur",
   "fetched": [
-   "https://www.countyofupshur.com/error/servererror404.htm",
-   "https://upshur-cad.org/"
+   "https://www.countyofupshur.com",
+   "https://www.countyofupshur.com/page/treasurer_reports"
   ],
   "files": [],
   "ftp": [],
@@ -3575,19 +4735,36 @@
   "pages_read": 2,
   "portals": [
    {
-    "text": "",
-    "url": "https://bisconsultants.com"
+    "text": "County Clerk Records",
+    "url": "https://upshurcountytx-web.tylerhost.net/web/"
    },
    {
-    "text": "\u00a9 2024 Copyright - Upshur CAD - Official Site - Web Design By: BIS Consultants",
-    "url": "https://bisconsultants.com/"
+    "text": "Online Tax Payments",
+    "url": "https://actweb.acttax.com/act_webdev/upshur/index.jsp"
+   },
+   {
+    "text": "Online Tax Inquiry",
+    "url": "https://actweb.acttax.com/act_webdev/upshur/index.jsp"
+   },
+   {
+    "text": "County Clerk Records",
+    "url": "https://upshurcountytx-web.tylerhost.net/web/"
+   },
+   {
+    "text": "Online Tax Payments",
+    "url": "https://actweb.acttax.com/act_webdev/upshur/index.jsp"
+   },
+   {
+    "text": "Online Tax Inquiry",
+    "url": "https://actweb.acttax.com/act_webdev/upshur/index.jsp"
    }
   ],
   "sale_only": [],
   "site": "https://www.countyofupshur.com",
   "tax_pages": 0,
   "vendor_hints": [
-   "bis"
+   "act",
+   "tyler"
   ]
  },
  "Uvalde": {
@@ -3799,18 +4976,21 @@
  },
  "Waller": {
   "arcgis": [],
-  "arcgis_unrelated": [],
+  "arcgis_unrelated": [
+   "https://lja-eng.maps.arcgis.com/apps/dashboards/e0bc3ea9dce646b5b14b79afa9866873"
+  ],
   "blocked": [],
   "checked": "2026-09-11",
   "classification": "PORTAL_ONLY",
   "county": "Waller",
   "fetched": [
+   "https://www.co.waller.tx.us",
    "https://waller-cad.org/"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 2,
   "portals": [
    {
     "text": "https://actweb.acttax.com/act_webdev/fbc/index.jsp",
@@ -3850,39 +5030,27 @@
   "classification": "PORTAL_ONLY",
   "county": "Washington",
   "fetched": [
-   "https://washingtoncad.org/"
+   "https://www.co.washington.tx.us",
+   "https://www.co.washington.tx.us/page/washington.Utility.Reports"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 2,
   "portals": [
    {
     "text": "Truth in Taxation",
-    "url": "https://washingtoncad.org/truth-in-taxation"
-   },
-   {
-    "text": "CLICK HERE",
     "url": "https://washingtoncad.org/truth-in-taxation/"
    },
    {
-    "text": "View Here",
+    "text": "Truth in Taxation",
     "url": "https://washingtoncad.org/truth-in-taxation/"
-   },
-   {
-    "text": "",
-    "url": "https://bisconsultants.com"
-   },
-   {
-    "text": "\u00a9 2026 Copyright Washington County Appraisal District - Official Site - Web Design By: BIS Consultants",
-    "url": "https://bisconsultants.com/"
    }
   ],
   "sale_only": [],
   "site": "https://www.co.washington.tx.us",
   "tax_pages": 0,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -3919,7 +5087,7 @@
    "https://www.co.wharton.tx.us",
    "https://www.co.wharton.tx.us/page/wharton.CAFR",
    "https://www.co.wharton.tx.us/page/wharton.Treasurer.Reports",
-   "https://www.co.wharton.tx.us/page/wharton.Utility.Reports"
+   "https://www.whartoncad.net"
   ],
   "files": [],
   "ftp": [],

@@ -80,6 +80,10 @@ ADMIN = re.compile(r"tax[-_ ]?rate|rate[-_ ]?history|exemption|budget|form|agend
     r"employment|rendition|depreciation[-_ ]?table|\bdepbp\b|"
     r"year[-_ ]?rates|rates[-_ ]?for[-_ ]?all|supporting[-_ ]?documentation|"
     r"electric[-_ ]?water|water[-_ ]?usage|partial[-_ ]?exemption|"
+    # Terry publishes "2025 HB 2338 Required Posting" — downloaded and
+    # read: the statutory truth-in-taxation table of adopted, NNR, M&O,
+    # debt and VAR rates by taxing entity. Administrative, not a roll.
+    r"hb[-_ ]?\d{3,4}|required[-_ ]?posting|"
     r"truth[-_ ]?in[-_ ]?taxation|worksheet|newsletter|depreciation|"
                    r"utilit|staxfull|mtrffull|petrofull|iftafull|all-reports", re.I)
 

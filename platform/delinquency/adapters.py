@@ -136,6 +136,19 @@ def check_config(cfg: dict) -> None:
                              "words about what the sentinel means. Suppressing a "
                              "delinquency claim is a decision, and a decision with no "
                              "citation is indistinguishable from a bug")
+    for key in ("undetermined_when", "exclude_when"):
+        rule = cfg.get(key)
+        if rule is None:
+            continue
+        if not isinstance(rule, dict) or not rule.get("field") or not rule.get("values"):
+            raise ValueError(f"{key} needs `field` and `values`")
+        if rule["field"] not in (cfg.get("fields") or {}):
+            raise ValueError(f"{key} names {rule['field']!r}, which this config "
+                             f"does not map to a column")
+        if not str(rule.get("because") or "").strip():
+            raise ValueError(f"{key} needs `because` — the COUNTY'S OWN words. "
+                             f"Dropping or muting rows is a decision, and a decision "
+                             f"with no citation is indistinguishable from a bug")
 
 
 # A sentinel date meaning "none". Collin's layout states it outright: "NOTE:
@@ -289,6 +302,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
     produces rejects by the thousand, and that must stop the run, not thin it.
     """
     check_config(cfg)
+    exc = cfg.get("exclude_when") or {}
     this_year = this_year or date.today().year
     fmap = dict(cfg.get("fields") or {})
     rows_are_delinquent = bool(cfg.get("rows_are_delinquent"))
@@ -349,6 +363,19 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             pt = str(g("property_type") or "").strip().upper()
             if pt not in ptypes:
                 excluded.append({"line": rid, "reason": f"property type {pt or '(blank)'!r} not in {sorted(ptypes)} — not real property"})
+                continue
+        if exc:
+            # A ROW THAT IS NOT THIS COUNTY'S PROPERTY. Tarrant collects for
+            # slices of five neighbouring counties and stamps each such
+            # receivable with an Overlap County Code (DC/EC/JC/PC/WC); 96,397
+            # of its 13.8M records are other counties' parcels. Attaching them
+            # to a Tarrant parcel would be a false match at scale, so they are
+            # EXCLUDED BY DESIGN rather than rejected — the parser read them
+            # correctly, they simply are not ours.
+            val = str(g(exc["field"]) or "").strip()
+            if val in {str(v) for v in exc["values"]}:
+                excluded.append({"line": rid,
+                                 "reason": f"{exc['field']}={val!r} — {exc.get('because') or 'excluded by config'}"})
                 continue
         if N.looks_scientific(acct_raw):
             # Unrecoverable: the low-order digits are gone. The file has to be

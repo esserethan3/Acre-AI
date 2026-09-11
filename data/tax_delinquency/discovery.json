@@ -8877,18 +8877,22 @@
    {
     "bytes": 0,
     "modified": "",
+    "section": "Truth in Taxation Summary",
     "status": 0,
     "strong": false,
     "text": "2025",
+    "text_source": "https://www.harrisoncountytexas.gov/page/TaxAssessorCollector",
     "type": "",
     "url": "https://www.harrisoncountytexas.gov/upload/page/0076/docs/2025 Truth and Taxation Spreadsheet.xlsx"
    },
    {
     "bytes": 0,
     "modified": "",
+    "section": "Truth in Taxation Summary",
     "status": 0,
     "strong": false,
     "text": "2024",
+    "text_source": "https://www.harrisoncountytexas.gov/page/TaxAssessorCollector",
     "type": "",
     "url": "https://www.harrisoncountytexas.gov/upload/page/0076/2024 Truth and Taxation Spreadsheet.xlsx"
    },
@@ -9721,81 +9725,99 @@
    {
     "bytes": 47440,
     "modified": "Fri, 30 Jan 2026 23:04:32 GMT",
+    "section": "Debt Transparency Report",
     "status": 200,
     "strong": false,
     "text": "2025",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/2025_debtreportform_3.xlsx"
    },
    {
     "bytes": 45892,
     "modified": "Mon, 13 Jan 2025 20:18:00 GMT",
+    "section": "Debt Transparency Report",
     "status": 200,
     "strong": false,
     "text": "2024",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/2024/2024_debtreportform_2.xlsx"
    },
    {
     "bytes": 0,
     "modified": "",
+    "section": "Debt Transparency Report",
     "status": 0,
     "strong": false,
     "text": "2023",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/docs/Debt%20Report/2023_debtreportform_1.xlsx"
    },
    {
     "bytes": 47871,
     "modified": "Mon, 13 Jan 2025 20:23:35 GMT",
+    "section": "Debt Transparency Report",
     "status": 200,
     "strong": false,
     "text": "2022",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/docs/FY2022%20debt-report-form.xlsx"
    },
    {
     "bytes": 0,
     "modified": "",
+    "section": "Debt Transparency Report",
     "status": 0,
     "strong": false,
     "text": "2020",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/docs/FY2020%20debt-report-form.xlsx"
    },
    {
     "bytes": 127438,
     "modified": "Fri, 14 Feb 2020 17:59:44 GMT",
+    "section": "Debt Transparency Report",
     "status": 200,
     "strong": false,
     "text": "2019",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/docs/Debt%20Report/FY2019%20debt-report-form.xlsx"
    },
    {
     "bytes": 127566,
     "modified": "Mon, 13 Jan 2025 20:29:46 GMT",
+    "section": "Debt Transparency Report",
     "status": 200,
     "strong": false,
     "text": "2018",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/docs/debt-report%20Hockley%20County%202018.xlsx"
    },
    {
     "bytes": 0,
     "modified": "",
+    "section": "Debt Transparency Report",
     "status": 0,
     "strong": false,
     "text": "2017",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/docs/Debt%20Report/Hockley%20County%202017%20Debt%20Report.xlsx"
    },
    {
     "bytes": 22275,
     "modified": "Mon, 13 Jan 2025 20:30:45 GMT",
+    "section": "Debt Transparency Report",
     "status": 200,
     "strong": false,
     "text": "2016",
+    "text_source": "https://www.co.hockley.tx.us/page/DebtReport",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://www.co.hockley.tx.us/upload/page/0089/docs/HB%201378%20Template_County%202016.xlsx"
    },

@@ -7172,42 +7172,79 @@ counties:
   Harrison:
     county_name: Harrison
     county_fips: '48203'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Elizabeth Cook
+      type: county_tax_office
+      official_url: https://www.harrisoncountytexas.gov
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.harrisoncad.net
+    taxing_units_collected:
+    - 10 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.harrisoncountytexas.gov
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.harrisoncountytexas.gov
+      checked: '2026-09-11'
+      saw: 7 pages of the county's official web presence fetched and read, 2 of them about property tax.
+        14 downloadable file(s) were linked and every one of them is named by the county as something
+        other than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency
+        export was linked from any page. Account lookup runs on a hosted portal (https://www.southwestdatasolution.com/webindex.aspx?dbkey=HARRISONTAX),
+        which shows one account at a time and offers no bulk route. Tax-SALE material is published (https://www.harrisoncountytexas.gov/upload/page/0076/Harrison
+        County Sale List.p); a sale list is the tail of delinquency that has reached foreclosure and is
+        not countywide coverage.
+    - url: https://www.harrisoncountytexas.gov; https://www.harrisoncountytexas.gov/page/TaxAssessorCollector;
+        https://www.harrisoncountytexas.gov/page/TaxRates; https://www.harrisoncountytexas.gov/page/FinancialTransparency;
+        https://www.harrisoncountytexas.gov/page/CountyTreasurer; https://www.harrisoncountytexas.gov/page/CountyClerk
+      checked: '2026-09-11'
+      saw: the pages actually read (7 of them, first six listed)
+    - url: https://www.harrisoncountytexas.gov/upload/page/0076/docs/2025 Truth and Taxation Spreadsheet.xlsx;
+        https://www.harrisoncountytexas.gov/upload/page/0076/2024 Truth and Taxation Spreadsheet.xlsx;
+        https://www.harrisoncountytexas.gov/upload/page/0092/2025/Final Adopted Budget FY 2025 Raw Data.xlsx;
+        https://www.harrisoncountytexas.gov/upload/page/0092/2024/Adopted Budget 2023-2024 Final for Website.xlsx
+      checked: '2026-09-11'
+      saw: 14 file(s) identified from the county's own published name as administrative material (tax
+        rates, exemptions, budgets, forms, notices) (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: southwest_data
+      name: southwest_data
+      version: null
+      proof: SUSPECTED
   Hartley:
     county_name: Hartley
     county_fips: '48205'
@@ -9549,42 +9586,79 @@ counties:
   Lamar:
     county_name: Lamar
     county_fips: '48277'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Brooke Hill
+      type: county_tax_office
+      official_url: https://www.co.lamar.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.lamarcad.org
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.lamar.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.lamar.tx.us
+      checked: '2026-09-11'
+      saw: 8 pages of the county's official web presence fetched and read, 7 of them about property tax.
+        3 downloadable file(s) were linked and every one of them is named by the county as something other
+        than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency export
+        was linked from any page. Account lookup runs on a hosted portal (https://bisconsultants.com),
+        which shows one account at a time and offers no bulk route. Tax-SALE material is published (https://lamarcad.org/tax-sales/);
+        a sale list is the tail of delinquency that has reached foreclosure and is not countywide coverage.
+    - url: https://www.lamarcountytx.gov/; https://lamarcad.org/; https://lamarcad.org/tax-sales/; https://lamarcad.org/tax-information/;
+        https://lamarcad.org/property-tax-process/; https://lamarcad.org/tax-payment/
+      checked: '2026-09-11'
+      saw: the pages actually read (8 of them, first six listed)
+    - url: https://lamarcad.org/wp-content/uploads/2023/11/Copy-of-5-yr-HISTORY-TAX-RATES-FOR-WEBSITE-002.xlsx;
+        https://lamarcad.org/wp-content/uploads/2024/10/Copy-of-partial-exemption-data-list-2024-4-1.xlsx
+      checked: '2026-09-11'
+      saw: 2 file(s) identified from the county's own published name as administrative material (tax rates,
+        exemptions, budgets, forms, notices) (first four listed)
+    - url: https://lamarcad.org/wp-content/uploads/2026/04/4.21.2026-lamar.zip
+      checked: '2026-09-11'
+      saw: 1 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: certified_payments
+      name: certified_payments
+      version: null
+      proof: CONFIRMED
   Lamb:
     county_name: Lamb
     county_fips: '48279'
@@ -16926,42 +17000,74 @@ counties:
   Yoakum:
     county_name: Yoakum
     county_fips: '48501'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Ann Saxon
+      type: county_tax_office
+      official_url: https://www.co.yoakum.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.yoakumcad.org
+    taxing_units_collected:
+    - 6 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.yoakum.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.yoakum.tx.us
+      checked: '2026-09-11'
+      saw: 5 pages of the county's official web presence fetched and read, 2 of them about property tax.
+        10 downloadable file(s) were linked and every one of them is named by the county as something
+        other than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency
+        export was linked from any page. Account lookup runs on a hosted portal (https://yoakum.propertytaxpayments.net/),
+        which shows one account at a time and offers no bulk route.
+    - url: https://yoakumcad.org/; https://yoakumcad.org/data-downloads/; https://yoakumcad.org/tax-information/;
+        https://yoakumcad.org/tax-transparency/; https://yoakumcad.org/public-information/
+      checked: '2026-09-11'
+      saw: the pages actually read (5 of them, first six listed)
+    - url: https://yoakumcad.org/wp-content/uploads/2023/10/2022-Certified-Roll.zip; https://yoakumcad.org/wp-content/uploads/2023/10/2022-Certfied-Mineral-Roll.zip;
+        https://yoakumcad.org/wp-content/uploads/2023/12/2023-Certified-Roll-zip.zip; https://yoakumcad.org/wp-content/uploads/2024/12/2023-Mineral.zip
+      checked: '2026-09-11'
+      saw: 10 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: propertytaxpayments
+      name: propertytaxpayments.net tax-office platform
+      version: null
+      proof: CONFIRMED
   Young:
     county_name: Young
     county_fips: '48503'

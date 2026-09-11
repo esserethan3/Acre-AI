@@ -163,6 +163,13 @@ COUNTY_ACCOUNT_RULES: dict[str, dict] = {
     # cosmetic. Verified against cad_local/index/Bexar.parquet, whose apn column
     # carries the dashed form on all 703,258 rows.
     "Bexar": {"upper": True, "strip_separators": True, "zero_pad": None},
+    # Collin's CAD account is an R-number the two offices write differently:
+    # the appraisal district dashes it ("R-8753-003-0250-1") and the tax
+    # office does not ("R006600N00042"). Both are 13 characters once the
+    # dashes go, and stripping them lifts the match from 0 to 63.4% of the
+    # county's real-property delinquent accounts. Verified against
+    # cad_local/index/Collin.parquet.
+    "Collin": {"upper": True, "strip_separators": True, "zero_pad": None},
 }
 
 

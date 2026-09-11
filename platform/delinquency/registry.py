@@ -75,6 +75,38 @@ def acre_counties() -> set:
     return {f[:-8] for f in os.listdir(INDEX_DIR) if f.endswith(".parquet")}
 
 
+_PARCELS: dict | None = None
+
+
+def parcel_counts() -> dict:
+    """How many parcels ACRE holds per county, from the index's parquet footers.
+
+    253 of the 254 counties hold parcels, so "does ACRE cover it" cannot order
+    the queue on its own — it ties almost everything. The count does order it:
+    a delinquency source is worth most where the product has most to attach it
+    to. Read from the footer, so 253 counties cost about two seconds and no
+    memory."""
+    global _PARCELS
+    if _PARCELS is not None:
+        return _PARCELS
+    out = {}
+    try:
+        import duckdb
+        con = duckdb.connect()
+        for f in os.listdir(INDEX_DIR) if os.path.isdir(INDEX_DIR) else []:
+            if not f.endswith(".parquet"):
+                continue
+            try:
+                out[f[:-8]] = con.execute(
+                    "select num_rows from parquet_file_metadata(?)", [os.path.join(INDEX_DIR, f)]).fetchone()[0]
+            except Exception:                       # noqa: BLE001 — an unreadable index file is not a reason to fail the queue
+                out[f[:-8]] = 0
+    except ImportError:
+        pass
+    _PARCELS = out
+    return out
+
+
 def blank(name: str, fips: str) -> dict:
     """A county's row before anyone has looked at it. Every field the schema
     knows is present and empty, so a half-filled row is visibly half-filled
@@ -198,15 +230,17 @@ def counts(counties: dict) -> dict:
 def next_counties(counties: dict, n: int = 10, acre_first: bool = True) -> list:
     """What to research next. ACRE's own counties before the rest, then by the
     priority order, then alphabetically so a run is reproducible."""
-    mine = acre_counties() if acre_first else set()
+    counts = parcel_counts() if acre_first else {}
     def key(item):
         name, c = item
         st = c.get("research_status", "NOT_RESEARCHED")
         try:
             rank = PRIORITY_RESEARCH_ORDER.index(st)
         except ValueError:
-            return (9, 9, name)
-        return (0 if name in mine else 1, rank, name)
+            return (9, 9, 0, name)
+        # status first, then the most parcels, then alphabetically so a run is
+        # reproducible when two counties are the same size.
+        return (0 if name in counts else 1, rank, -counts.get(name, 0), name)
     todo = [(n_, c) for n_, c in counties.items() if c.get("research_status") in PRIORITY_RESEARCH_ORDER]
     return [n_ for n_, _ in sorted(todo, key=key)[:n]]
 

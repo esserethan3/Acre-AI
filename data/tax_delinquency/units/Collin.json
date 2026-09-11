@@ -1,0 +1,695 @@
+{
+ "_about": "Collin County Tax Assessor-Collector taxing-unit codes, from the TU file shipped inside the county's own delinquent tax roll download.",
+ "_source": "https://www.collincountytx.gov/docs/default-source/tax-assessor/tax-rolls/delinquent-tax-roll.zip (member TU<MMDDYY>.DAT)",
+ "_retrieved": "2026-09-11",
+ "units": {
+  "000": {
+   "name": "COLLIN COUNTY",
+   "type": "county"
+  },
+  "001": {
+   "name": "Collin County",
+   "type": "county"
+  },
+  "005": {
+   "name": "PROSPER TOWN",
+   "type": "city"
+  },
+  "006": {
+   "name": "ALLEN CITY",
+   "type": "city"
+  },
+  "007": {
+   "name": "ANNA CITY",
+   "type": "city"
+  },
+  "008": {
+   "name": "BLUE RIDGE CITY",
+   "type": "city"
+  },
+  "009": {
+   "name": "CELINA CITY",
+   "type": "city"
+  },
+  "010": {
+   "name": "NEW HOPE TOWN",
+   "type": "city"
+  },
+  "011": {
+   "name": "FARMERSVILLE CITY",
+   "type": "city"
+  },
+  "012": {
+   "name": "FRISCO CITY",
+   "type": "city"
+  },
+  "013": {
+   "name": "LUCAS CITY",
+   "type": "city"
+  },
+  "014": {
+   "name": "MCKINNEY CITY",
+   "type": "city"
+  },
+  "015": {
+   "name": "WESTMINSTER CITY",
+   "type": "city"
+  },
+  "016": {
+   "name": "MELISSA CITY",
+   "type": "city"
+  },
+  "017": {
+   "name": "JOSEPHINE CITY",
+   "type": "city"
+  },
+  "018": {
+   "name": "LAVON CITY",
+   "type": "city"
+  },
+  "019": {
+   "name": "FRISCO MUD#1",
+   "type": "municipal_utility_district"
+  },
+  "020": {
+   "name": "FAIRVIEW TOWN",
+   "type": "city"
+  },
+  "021": {
+   "name": "MURPHY CITY",
+   "type": "city"
+  },
+  "022": {
+   "name": "PARKER CITY",
+   "type": "city"
+  },
+  "023": {
+   "name": "PLANO CITY",
+   "type": "city"
+  },
+  "024": {
+   "name": "PRINCETON CITY",
+   "type": "city"
+  },
+  "025": {
+   "name": "COUNTY NSF EE",
+   "type": "county"
+  },
+  "026": {
+   "name": "ST PAUL TOWN",
+   "type": "city"
+  },
+  "027": {
+   "name": "WYLIE CITY",
+   "type": "city"
+  },
+  "029": {
+   "name": "SACHSE CITY",
+   "type": "city"
+  },
+  "030": {
+   "name": "COMMUNITY CED",
+   "type": "special_district"
+  },
+  "031": {
+   "name": "COMMUNITY ISD",
+   "type": "school_district"
+  },
+  "034": {
+   "name": "MELISSA CED",
+   "type": "special_district"
+  },
+  "035": {
+   "name": "MELISSA ISD",
+   "type": "school_district"
+  },
+  "038": {
+   "name": "ALLEN CED",
+   "type": "special_district"
+  },
+  "039": {
+   "name": "ALLEN ISD",
+   "type": "school_district"
+  },
+  "041": {
+   "name": "LOWRY CROSSING CITY",
+   "type": "city"
+  },
+  "042": {
+   "name": "ANNA CED",
+   "type": "special_district"
+  },
+  "043": {
+   "name": "ANNA ISD",
+   "type": "school_district"
+  },
+  "046": {
+   "name": "BLUE RIDGE CED",
+   "type": "special_district"
+  },
+  "047": {
+   "name": "BLUE RIDGE ISD",
+   "type": "school_district"
+  },
+  "050": {
+   "name": "CELINA  CED",
+   "type": "special_district"
+  },
+  "051": {
+   "name": "CELINA ISD",
+   "type": "school_district"
+  },
+  "054": {
+   "name": "FARMERSVILLE ISD/CED",
+   "type": "school_district"
+  },
+  "055": {
+   "name": "FARMERSVILLE ISD",
+   "type": "school_district"
+  },
+  "060": {
+   "name": "COLLIN COLLEGE",
+   "type": "college_district"
+  },
+  "061": {
+   "name": "NEVADA CITY",
+   "type": "city"
+  },
+  "064": {
+   "name": "LOVEJOY CED",
+   "type": "special_district"
+  },
+  "065": {
+   "name": "LOVEJOY ISD",
+   "type": "school_district"
+  },
+  "068": {
+   "name": "MCKINNEY CED",
+   "type": "special_district"
+  },
+  "069": {
+   "name": "MCKINNEY ISD",
+   "type": "school_district"
+  },
+  "072": {
+   "name": "PLANO CED",
+   "type": "special_district"
+  },
+  "073": {
+   "name": "PLANO ISD",
+   "type": "school_district"
+  },
+  "074": {
+   "name": "PLANO ISD - I&S ONLY",
+   "type": "school_district"
+  },
+  "076": {
+   "name": "PRINCETON CED",
+   "type": "special_district"
+  },
+  "077": {
+   "name": "PRINCETON ISD",
+   "type": "school_district"
+  },
+  "080": {
+   "name": "PROSPER CED",
+   "type": "special_district"
+  },
+  "081": {
+   "name": "PROSPER ISD",
+   "type": "school_district"
+  },
+  "084": {
+   "name": "WYLIE CED",
+   "type": "special_district"
+  },
+  "085": {
+   "name": "WYLIE ISD",
+   "type": "school_district"
+  },
+  "087": {
+   "name": "WESTON TOWN",
+   "type": "city"
+  },
+  "088": {
+   "name": "SEIS LAGOS UTILITY DISTRICT",
+   "type": "special_district"
+  },
+  "089": {
+   "name": "FRISCO ISD",
+   "type": "school_district"
+  },
+  "090": {
+   "name": "DALLAS CITY",
+   "type": "city"
+  },
+  "091": {
+   "name": "VAN ALSTYNE ISD",
+   "type": "school_district"
+  },
+  "092": {
+   "name": "RICHARDSON CITY",
+   "type": "city"
+  },
+  "093": {
+   "name": "FRISCO CED",
+   "type": "special_district"
+  },
+  "094": {
+   "name": "COLLIN CO WATER DISTRICT #3",
+   "type": "special_district"
+  },
+  "095": {
+   "name": "BLAND ISD",
+   "type": "school_district"
+  },
+  "096": {
+   "name": "CARROLLTON CITY",
+   "type": "city"
+  },
+  "097": {
+   "name": "COLLIN COUNTY MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "098": {
+   "name": "GARLAND CITY",
+   "type": "city"
+  },
+  "099": {
+   "name": "GUNTER ISD",
+   "type": "school_district"
+  },
+  "100": {
+   "name": "LEONARD ISD",
+   "type": "school_district"
+  },
+  "101": {
+   "name": "MCKINNEY MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "102": {
+   "name": "ROCKWALL ISD",
+   "type": "school_district"
+  },
+  "103": {
+   "name": "ROYSE CITY",
+   "type": "city"
+  },
+  "104": {
+   "name": "ROYSE CITY ISD",
+   "type": "school_district"
+  },
+  "105": {
+   "name": "TRENTON ISD",
+   "type": "school_district"
+  },
+  "106": {
+   "name": "VAN ALSTYNE CITY",
+   "type": "city"
+  },
+  "107": {
+   "name": "WHITEWRIGHT ISD",
+   "type": "school_district"
+  },
+  "108": {
+   "name": "CREEKS OF LEGACY PID",
+   "type": "special_district"
+  },
+  "109": {
+   "name": "GLEN CROSSING PID",
+   "type": "special_district"
+  },
+  "110": {
+   "name": "THE LAKES AT MUSTANG RANCH PID",
+   "type": "special_district"
+  },
+  "111": {
+   "name": "OWNSBY FARMS PID",
+   "type": "special_district"
+  },
+  "112": {
+   "name": "WELLS NORTH PID",
+   "type": "special_district"
+  },
+  "113": {
+   "name": "WELLS SOUTH PID",
+   "type": "special_district"
+  },
+  "114": {
+   "name": "PARKS AT WILSON CREEK PID",
+   "type": "special_district"
+  },
+  "115": {
+   "name": "MAGNOLIA POINTE MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "116": {
+   "name": "CHALK HILL PID",
+   "type": "special_district"
+  },
+  "117": {
+   "name": "THE COLUMNS PID",
+   "type": "special_district"
+  },
+  "118": {
+   "name": "ARCADIA FARMS PID",
+   "type": "special_district"
+  },
+  "119": {
+   "name": "CROSSROADS PID",
+   "type": "special_district"
+  },
+  "120": {
+   "name": "BROOKSIDE PID",
+   "type": "special_district"
+  },
+  "121": {
+   "name": "HURRICANE CREEK MIA PID",
+   "type": "special_district"
+  },
+  "122": {
+   "name": "HURRICANE CREEK IA#1 PID",
+   "type": "special_district"
+  },
+  "123": {
+   "name": "LAKEPOINTE MIA PID",
+   "type": "special_district"
+  },
+  "124": {
+   "name": "LAKEPOINTE IA#1 PID",
+   "type": "special_district"
+  },
+  "125": {
+   "name": "CAMBRIDGE CROSSING PID",
+   "type": "special_district"
+  },
+  "126": {
+   "name": "COLLIN COUNTY MUD #2",
+   "type": "municipal_utility_district"
+  },
+  "127": {
+   "name": "COLLIN CO ROAD DIST TRLS BL RG",
+   "type": "special_district"
+  },
+  "128": {
+   "name": "HERITAGE PID 1 ZONE 1",
+   "type": "special_district"
+  },
+  "129": {
+   "name": "HERITAGE PID 1 ZONE 2",
+   "type": "special_district"
+  },
+  "130": {
+   "name": "HERITAGE PID 1 ZONE 3",
+   "type": "special_district"
+  },
+  "131": {
+   "name": "HERITAGE PID 1 ZONE 4",
+   "type": "special_district"
+  },
+  "132": {
+   "name": "WINCHESTER PID",
+   "type": "special_district"
+  },
+  "133": {
+   "name": "VAN ALSTYNE MUD #2",
+   "type": "municipal_utility_district"
+  },
+  "134": {
+   "name": "WHITEWING TRAILS #2 PID",
+   "type": "special_district"
+  },
+  "135": {
+   "name": "EDGEWOOD CREEK PID",
+   "type": "special_district"
+  },
+  "136": {
+   "name": "GLEN CROSSING WEST PID",
+   "type": "special_district"
+  },
+  "137": {
+   "name": "COLLIN CREEK EAST PID",
+   "type": "special_district"
+  },
+  "138": {
+   "name": "COLLIN CREEK WEST PID",
+   "type": "special_district"
+  },
+  "139": {
+   "name": "SHERLEY TRACT MIA PID",
+   "type": "special_district"
+  },
+  "140": {
+   "name": "SHERLEY TRACT IA#1 PID",
+   "type": "special_district"
+  },
+  "141": {
+   "name": "LAKEPOINTE IA #2-3 PID",
+   "type": "special_district"
+  },
+  "142": {
+   "name": "EAST FORK FWSD #1A",
+   "type": "special_district"
+  },
+  "143": {
+   "name": "ELEVON MUD #1A",
+   "type": "municipal_utility_district"
+  },
+  "144": {
+   "name": "LAKEHAVEN MUD",
+   "type": "municipal_utility_district"
+  },
+  "145": {
+   "name": "COLLIN CO MUD CR 412",
+   "type": "municipal_utility_district"
+  },
+  "146": {
+   "name": "NORTH PARKWAY MMD #1",
+   "type": "special_district"
+  },
+  "147": {
+   "name": "UPTOWN MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "148": {
+   "name": "COLLIN COUNTY MUD #4",
+   "type": "municipal_utility_district"
+  },
+  "149": {
+   "name": "ELEVON IA#1 PID",
+   "type": "special_district"
+  },
+  "150": {
+   "name": "ELEVON Z1RA PID",
+   "type": "special_district"
+  },
+  "151": {
+   "name": "HILLSIDE VILLAGE PID",
+   "type": "special_district"
+  },
+  "152": {
+   "name": "CELINA HILLS PID",
+   "type": "special_district"
+  },
+  "153": {
+   "name": "LEGACY HILLS PID",
+   "type": "special_district"
+  },
+  "154": {
+   "name": "EASTRIDGE PID",
+   "type": "special_district"
+  },
+  "155": {
+   "name": "WINCHESTER #2 PID",
+   "type": "special_district"
+  },
+  "156": {
+   "name": "ANACAPRI IA #1 PID",
+   "type": "special_district"
+  },
+  "157": {
+   "name": "ANACAPRI IA #2A PID",
+   "type": "special_district"
+  },
+  "158": {
+   "name": "LC MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "159": {
+   "name": "RIVERFIELD MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "160": {
+   "name": "RAINTREE MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "161": {
+   "name": "COLLIN COUNTY MUD #5",
+   "type": "municipal_utility_district"
+  },
+  "162": {
+   "name": "NORTH SKY PID",
+   "type": "special_district"
+  },
+  "163": {
+   "name": "HARPER ESTATES PID",
+   "type": "special_district"
+  },
+  "164": {
+   "name": "WILSON CREEK MEADOWS PID",
+   "type": "special_district"
+  },
+  "165": {
+   "name": "TEN MILE CREEK PID",
+   "type": "special_district"
+  },
+  "166": {
+   "name": "MOSAIC PID",
+   "type": "special_district"
+  },
+  "167": {
+   "name": "MUSTANG LAKES ANNEX PID",
+   "type": "special_district"
+  },
+  "168": {
+   "name": "TRAILS OF LAVON PID",
+   "type": "special_district"
+  },
+  "169": {
+   "name": "SIMPSON ROAD PID",
+   "type": "special_district"
+  },
+  "170": {
+   "name": "SIMPSON ROAD O&M PID",
+   "type": "special_district"
+  },
+  "171": {
+   "name": "SICILY PID",
+   "type": "special_district"
+  },
+  "172": {
+   "name": "THE WOODS AT LINDSAY PL PID",
+   "type": "special_district"
+  },
+  "173": {
+   "name": "HURRICANE CREEK IA#2 PID",
+   "type": "special_district"
+  },
+  "174": {
+   "name": "VAN ALSTYNE MUD #3",
+   "type": "municipal_utility_district"
+  },
+  "175": {
+   "name": "NPMMD#1 ASSMNT",
+   "type": "special_district"
+  },
+  "176": {
+   "name": "BLUE MEADOW MUD #3",
+   "type": "municipal_utility_district"
+  },
+  "177": {
+   "name": "COLLIN COUNTY MUD #10",
+   "type": "municipal_utility_district"
+  },
+  "178": {
+   "name": "DOWNTOWN PLANO PID",
+   "type": "special_district"
+  },
+  "179": {
+   "name": "HAGGARD FARM MIA PID",
+   "type": "special_district"
+  },
+  "180": {
+   "name": "HAGGARD FARM IA#1 PID",
+   "type": "special_district"
+  },
+  "181": {
+   "name": "PARVIN PID",
+   "type": "special_district"
+  },
+  "182": {
+   "name": "CROSS CREEK MEADOWS PID",
+   "type": "special_district"
+  },
+  "183": {
+   "name": "ELEVON IA #2-A PID",
+   "type": "special_district"
+  },
+  "184": {
+   "name": "ELEVON IA #2-B PID",
+   "type": "special_district"
+  },
+  "185": {
+   "name": "TRAILS OF LAVON IA #2 PID",
+   "type": "special_district"
+  },
+  "186": {
+   "name": "SIMPSON ROAD IA #2 PID",
+   "type": "special_district"
+  },
+  "187": {
+   "name": "MEADOW VISTA IA1 PID",
+   "type": "special_district"
+  },
+  "188": {
+   "name": "WOODS AT LNDSEY PL IA2 A-B PID",
+   "type": "special_district"
+  },
+  "189": {
+   "name": "WINDMORE PID",
+   "type": "special_district"
+  },
+  "190": {
+   "name": "WINCHESTER #3 PID",
+   "type": "special_district"
+  },
+  "191": {
+   "name": "SOUTHRIDGE PID",
+   "type": "special_district"
+  },
+  "192": {
+   "name": "TRAILS OF LAVON IA#3 PID",
+   "type": "special_district"
+  },
+  "193": {
+   "name": "WEST PRESTON MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "194": {
+   "name": "RAINWATER CROSSING MMD",
+   "type": "special_district"
+  },
+  "195": {
+   "name": "CELINA MMD #2",
+   "type": "special_district"
+  },
+  "196": {
+   "name": "CHAMBERS GROVE MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "197": {
+   "name": "NORTH COLLIN COUNTY MUD #1",
+   "type": "municipal_utility_district"
+  },
+  "198": {
+   "name": "PARKS AT WILSON CREEK ANNEX",
+   "type": "special_district"
+  },
+  "199": {
+   "name": "COLLIN COUNTY MUD #6",
+   "type": "municipal_utility_district"
+  },
+  "200": {
+   "name": "BLUE RIDGE CROSSING PID",
+   "type": "special_district"
+  },
+  "201": {
+   "name": "WESTRIDGE PID",
+   "type": "special_district"
+  },
+  "203": {
+   "name": "SIMPSON ROAD IA #3 PID",
+   "type": "special_district"
+  }
+ }
+}

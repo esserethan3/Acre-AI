@@ -154,12 +154,13 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
         return _run_streaming(county, fips, cfg, ing, source, snap, dry=dry)
 
     try:
-        records, rejects = A.parse(snap["path"], ing, county=county, county_fips=fips, source=source)
+        records, rejects, excluded = A.parse(snap["path"], ing, county=county, county_fips=fips, source=source)
     except Exception as e:                                  # noqa: BLE001 — any parse fault is this county's failure, not the sweep's
         log(fips, county, f"PARSE FAILED: {type(e).__name__}: {e}")
         C.record_run(county, dict(snap, ok=False, error=f"parse: {e}"))
         return 1
-    log(fips, county, f"{len(records):,} records parsed, {len(rejects):,} rejected")
+    log(fips, county, f"{len(records):,} records parsed, {len(rejects):,} rejected"
+                      + (f", {len(excluded):,} excluded as not real property" if excluded else ""))
 
     records, dupes = M.dedupe(records)
     if dupes:
@@ -213,7 +214,8 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
             crosswalk=M.load_crosswalk(county), member=ing.get("zip_member"),
             records_out=fh, progress=lambda n: log(fips, county, f"  {n:,} rows read"))
     log(fips, county, f"{report['records']:,} records parsed, {counters['rejects']:,} rejected, "
-                      f"{counters['bad_length']:,} wrong-length lines")
+                      f"{counters['bad_length']:,} wrong-length lines"
+                      + (f", {counters['excluded']:,} excluded as not real property" if counters.get("excluded") else ""))
     log(fips, county, f"{report['attached']:,} rows matched a parcel ({report['match_rate']:.2%} of rows), "
                       f"{report['unmatched']:,} unmatched")
     log(fips, county, f"{len(acc.parcels):,} parcels carry a delinquency or a deferral")
@@ -224,6 +226,7 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
           "sha256": snap.get("sha256"), "parser": source["parser"],
           "source_record_count": counters["lines"], "parsed_record_count": report["records"],
           "invalid_record_count": counters["rejects"] + counters["bad_length"],
+          "excluded_not_real_property": counters.get("excluded", 0),
           "reject_reasons": [{"reason": k, "count": v} for k, v in sorted(counters["reject_reasons"].items(), key=lambda x: -x[1])[:5]],
           "duplicate_count": 0, "match_rate": report["match_rate"], "attached": report["attached"],
           "unmatched": report["unmatched"], "ambiguous": report["ambiguous"],

@@ -355,3 +355,127 @@ county collects its own taxes — no delinquency there.
 
 Paid aggregators advertise delinquent lists for both counties. A paid vendor is
 not taken as a source for this layer.
+
+
+---
+
+# Round 3 — the ten-county queue, and the first real vendor families
+
+Ten counties in order, with the discovery probe ranking each one first and a
+person reading the actual pages afterwards. **Nothing in this round produced a
+new bulk source**, and the reason is itself the finding: seven of the ten run
+hosted account portals with no data product behind them, and the pattern is
+predictable from the vendor rather than from the county.
+
+## Ellis County — RECORDS_REQUEST_REQUIRED (the best outcome in the ten)
+Ellis publishes a page literally titled **Delinquent Tax Roll**:
+
+> "This roll provides delinquent information on properties collected by our
+> office." … "The fee is $40.00, We cannot accept credit/debit cards for this
+> transaction type."
+
+with a DELINQUENT LIST REQUEST FORM as a PDF. That is a county naming the
+record, its coverage and its price — exactly the condition under which a
+records request is a considered move rather than a shot in the dark. Queue:
+READY_TO_SEND, fee $40.00. Account search runs on ACT.
+
+Unknown until the product is in hand: format, identifier, whether it separates
+current-year from prior-year, whether it carries suit or deferral.
+
+*The probe missed this page* — the link sits in a submenu that is not in the
+crawled markup — which is the clearest single argument for why discovery ranks
+and people confirm.
+
+## Jefferson County — CONFIRMED_PORTAL
+Whole Property Tax menu read: Payment Options, Hotel Occupancy, Vehicle
+Inventory, Tax Certificates, Delinquent Tax **Sale**, Tax Rates PDF, FAQ,
+Property Resources, Rate Worksheets. No data file of any kind. Account search
+is ACT.
+
+## Kaufman, Parker — RECORDS_REQUEST_REQUIRED
+Kaufman: ten pages read, ACT portal, tax sales, rate information, nothing
+else. Parker: the collector hosts no roll at all and refers property questions
+to the appraisal district — a CAD publishes the appraisal roll, not the
+collector's delinquency, so that redirection is not a source.
+
+## Johnson County — RECORDS_REQUEST_REQUIRED, and the thread that led somewhere
+Johnson's whole site is a hosted product: `/search`, `/links-en-us`,
+`/TaxEstimator`, `/faq`, `/Locations-Hours`, `/Login`. No data, no reports, no
+records wording. **But that URL shape is the same one Smith County runs**
+(`publictax.smith-county.com/truth-in-taxation-summary-en-us`), and the same
+one Grayson, Comal and Bastrop run on `*.propertytaxpayments.net`. One county's
+dead end identified a five-county family — see below.
+
+## Webb County — RECORDS_REQUEST_REQUIRED
+No bulk file. Account search and payment on **go2gov.net**, a vendor not seen
+before here. Worth noting for the request: Webb runs a GovQA open-records
+portal, so the PIA route is a web form rather than a letter.
+
+## Nueces, Liberty, Grayson, Guadalupe — BLOCKED, at our end
+Every one of these refused this environment on the collector's own pages —
+403s from Nueces and Liberty, 403 from the whole `propertytaxpayments.net`
+platform that Grayson's tax office runs on, 404/connection-reset on
+Guadalupe's tax section. Reachable pages carried only tax-RATE material.
+
+**Nothing is claimed about what any of them publishes, and no records request
+is prepared for any of them.** Asking an office for records it may already
+publish spends a public servant's time on our network problem. These four plus
+Brazoria and Lubbock are the cheapest counties in the programme to finish from
+a different network.
+
+# Vendor families: the actual scaling result
+
+## EZ-TAX (CONFIRMED, verified on Cameron)
+The layout workbook's only sheet is named "EZ-TAX 3.6" — the product naming
+itself. Signatures: a `WKLDEL*.TXT` member, twenty repeating ENTITY blocks, a
+`Txtrwt5000_<date>` summary with DELDUE and CURDUE columns.
+
+**The open lead worth more than any single new county:** Travis County's own
+reports page says *"On May 13, 2024 we changed our file layout for Current and
+Prior Year Delinquent Tax Reports"* — the same product name Cameron uses — and
+a ~198 MB zipped file of that name is described there. ACRE currently ingests
+Travis from an 8,258-row **account-level** CSV. If that larger file is EZ-TAX,
+Travis gains per-taxing-unit and per-year detail it does not have today, on a
+county already at a 90.5% match rate. Verify the layout document first, then
+the bytes.
+
+## AM/AR receivable family (PROBABLE; verified on Collin)
+Tarrant, Collin and Denton ship byte-identical four-member zips — Master,
+Receivable, Statistic, TaxUnit — with a 224-byte receivable record, an
+`01/01/9999` null date and MMDDYYYY dates. Denton is the only one that names
+the members: AM/AR is the **attorney (delinquent)** set, MM/MR the mortgage
+full roll. No county names the software, so the family is keyed on its file
+signature rather than a vendor name nobody publishes. Bell is assumed only.
+
+Tarrant and Denton are blocked on an identifier crosswalk, not on parsing.
+**~1.2M ACRE parcels sit behind that one unsolved join** — still the highest-
+value single unblock in the programme.
+
+## ACT (acttax.com) — seven counties, and a warning rather than a lead
+Bexar, Fort Bend, Galveston, McLennan, Jefferson, Ellis, Kaufman. Not one of
+them publishes bulk delinquency. That consistency is the finding: an ACT
+fingerprint should route a county straight to the records-request queue
+instead of to another hour of browsing. The one open question — does an ACT
+account view label PRIOR-YEAR delinquency? — belongs to the vendor and covers
+all seven at once.
+
+## propertytaxpayments.net (PROBABLE) — five counties and one shared blocker
+Smith, Johnson, Grayson, Comal, Bastrop. Signature: `-en-us` content routes
+and a `/TaxEstimator` path, on a `<county>.propertytaxpayments.net` subdomain
+or behind the county's own domain.
+
+**Every `*.propertytaxpayments.net` host answers 403 to this environment,
+while the same product behind a county's own domain reads fine.** An unknown
+number of Texas counties will therefore read as BLOCKED from here for one
+shared reason. Whoever runs the next sweep from an ordinary network should do
+this family first: it is one access problem, not N county problems. Comal is
+the county to test it on — its tax office publishes a page literally named
+`DelinquentTaxRoll.html` that has never been read.
+
+## Recorded so they are never chased again
+**Truth-in-Taxation** sites (`*.truthintaxes.com`) publish RATES under Tax Code
+26.17 and carry no delinquency. **GovEase** is a tax-SALE auction platform.
+**go2gov** is an account portal. A hit on any of these should *lower* a
+county's discovery rank, not raise it — and Parker's "Tyler" hit turned out to
+be a **jury management** portal, which is why the Tyler fingerprint no longer
+matches bare `tylerapp.com`.

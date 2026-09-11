@@ -370,19 +370,48 @@ check(sum(r.total_due for r in recs) == Decimal("512.50"),
 check(len({r.dedupe_key() for r in recs}) == 2,
       "two units on one account/year are two identities, not a collision")
 
-section("the current year is not delinquent because the county has not said so")
+section("semantic quarantine: the current year is characterised, never called delinquent")
 cur, _, _ = A.rows_to_records(A.fixed_width_dicts(cam("R00002", "R", "2025", [("GCC", 50000, 0, 0)]), CAMCFG, 1),
                               CAMCFG, county="Cameron", county_fips="48061", source=SRC)
-check(cur[0].delinquent_status == S.STATUS_UNKNOWN,
-      f"a current-year row owing $500 stays UNKNOWN ({cur[0].delinquent_status})")
+check(cur[0].delinquent_status == S.STATUS_CURRENT_BALANCE,
+      f"a current-year row owing $500 is CURRENT_BALANCE, not delinquent ({cur[0].delinquent_status})")
+check(not cur[0].is_delinquent() and not cur[0].reaches_parcel(),
+      "CURRENT_BALANCE is neither delinquent nor allowed to reach a parcel — "
+      "rounding it up is the error this whole layer refuses")
+curpaid, _, _ = A.rows_to_records(A.fixed_width_dicts(cam("R00005", "R", "2025", [("GCC", 50000, 50000, 0)]), CAMCFG, 6),
+                                  CAMCFG, county="Cameron", county_fips="48061", source=SRC)
+check(curpaid[0].delinquent_status == S.STATUS_PAID,
+      f"a current-year row settled in full is PAID, not UNKNOWN ({curpaid[0].delinquent_status})")
 old, _, _ = A.rows_to_records(A.fixed_width_dicts(cam("R00002", "R", "2024", [("GCC", 50000, 0, 0)]), CAMCFG, 2),
                               CAMCFG, county="Cameron", county_fips="48061", source=SRC)
-check(old[0].delinquent_status == S.STATUS_DELINQUENT,
-      f"the same balance one year earlier is delinquent ({old[0].delinquent_status})")
+check(old[0].delinquent_status == S.STATUS_DELINQUENT and old[0].reaches_parcel(),
+      f"the same balance one year earlier is delinquent and does reach a parcel ({old[0].delinquent_status})")
 paid, _, _ = A.rows_to_records(A.fixed_width_dicts(cam("R00003", "R", "2024", [("GCC", 50000, 50000, 0)]), CAMCFG, 3),
                                CAMCFG, county="Cameron", county_fips="48061", source=SRC)
-check(paid[0].delinquent_status == S.STATUS_UNKNOWN,
-      "a prior year paid in full is not delinquent")
+check(paid[0].delinquent_status == S.STATUS_PAID,
+      "a prior year settled in full is PAID, not delinquent")
+check(S.worst_status([S.STATUS_CURRENT_BALANCE, S.STATUS_PAID]) == S.STATUS_CURRENT_BALANCE
+      and S.worst_status([S.STATUS_CURRENT_BALANCE, S.STATUS_DELINQUENT]) == S.STATUS_DELINQUENT,
+      "the ordering puts CURRENT_BALANCE above PAID and below every delinquent state")
+
+section("a cause number is evidence of a suit, not a suit")
+SUITCFG = dict(CAMCFG, suit_evidence="possible",
+               columns=dict(CAMCFG["columns"], suit_flag=[12, 0]))
+poss = A.rows_to_records(A.fixed_width_dicts(cam("R00006", "R", "2024", [("GCC", 50000, 0, 0)]), CAMCFG, 7),
+                         dict(CAMCFG, suit_evidence="possible", flag_nonempty=["suit_flag"],
+                              fields=dict(CAMCFG["fields"], suit_flag="taxing_unit")),
+                         county="Cameron", county_fips="48061", source=SRC)[0][0]
+check(poss.tax_suit_evidence == S.SUIT_POSSIBLE and poss.tax_suit_status is False
+      and poss.delinquent_status == S.STATUS_DELINQUENT,
+      f"a `possible` suit signal records TAX_SUIT_POSSIBLE, leaves the boolean false, and does NOT "
+      f"produce DELINQUENT_TAX_SUIT ({poss.tax_suit_evidence}/{poss.delinquent_status})")
+conf = A.rows_to_records(A.fixed_width_dicts(cam("R00007", "R", "2024", [("GCC", 50000, 0, 0)]), CAMCFG, 8),
+                         dict(CAMCFG, flag_nonempty=["suit_flag"],
+                              fields=dict(CAMCFG["fields"], suit_flag="taxing_unit")),
+                         county="Cameron", county_fips="48061", source=SRC)[0][0]
+check(conf.tax_suit_evidence == S.SUIT_CONFIRMED and conf.tax_suit_status is True
+      and conf.delinquent_status == S.STATUS_SUIT,
+      f"the same signal declared confirmed does produce a suit ({conf.tax_suit_evidence}/{conf.delinquent_status})")
 try:
     A.rows_to_records(A.fixed_width_dicts(cam("R00004", "R", "2024", [("GCC", 100, 0, 0)]), CAMCFG, 4),
                       dict(CAMCFG, current_tax_year=None), county="Cameron", county_fips="48061", source=SRC)
@@ -404,6 +433,110 @@ section("a line with no populated block is still seen")
 none_rows = A.fixed_width_dicts(cam("R00020", "R", "2024", []), CAMCFG, 9)
 check(len(none_rows) == 1 and none_rows[0]["__line__"] == "9",
       "an account/year record with no unit block yields one row, so it cannot vanish between the counts")
+
+# ------------------------------------------------- the statewide seed
+section("the Comptroller directory seed")
+import directory as DIR
+check(DIR.slug("El Paso") == "elpaso" and DIR.slug("Fort Bend") == "fortbend"
+      and DIR.slug("Deaf Smith") == "deafsmith",
+      "two-word counties run together — the hyphenated guess 404s on all eighteen")
+check(DIR.slug("Dimmit") == "dimmitt", "the state's own spelling wins where it differs from the county's")
+check(DIR.url("www.nuecesco.com") == "https://www.nuecesco.com" and DIR.url("") == ""
+      and DIR.url("https://x.tx.us") == "https://x.tx.us",
+      "a bare host is turned into a URL; nothing is invented from an empty one")
+_page = ("Appraisal District Chief Appraiser: A B Phone: 1 Email: cad@x.gov Website: www.cad.org "
+         "Mailing Address 1 St Active Taxing Units 100-000-00 Test County "
+         "Tax Assessor/Collector Last Updated: 01/01/2026 Tax Assessor-Collector: C D Phone: 2 "
+         "Email: tax@x.gov Website: www.taxoffice.org Mailing Address 2 St Collecting Unit Test County "
+         "Consolidated Taxing Units Served 100-000-00 Test County 100-901-02 Test ISD Required Applications:")
+_d = DIR.parse(_page)
+check(_d["collector_website"] == "www.taxoffice.org" and _d["cad_website"] == "www.cad.org",
+      f"each labelled field stops at the next label, colon or not ({_d['collector_website']})")
+check(_d["collecting_unit"] == "Test County" and len(_d["units_served"]) == 2
+      and _d["units_served"][-1]["name"] == "Test ISD",
+      f"the units-served list stops at the page furniture ({_d['units_served']})")
+
+# ------------------------------------------------- discovery ranks, never decides
+section("discovery produces leads, and a tax sale is not coverage")
+import discover as DSC
+check(DSC.classify({"files": [{"strong": True, "status": 200}], "arcgis": [], "ftp": [],
+                    "portals": [], "sale_only": [], "blocked": [], "pages_read": 3}) == "DISCOVERY_HIGH",
+      "a file whose own name says delinquent is the only thing that ranks HIGH")
+check(DSC.classify({"files": [], "arcgis": [], "ftp": [], "portals": [],
+                    "sale_only": [{"url": "x"}], "blocked": [], "pages_read": 3}) == "SALE_ONLY",
+      "tax-sale material gets its own class — it is the tail of delinquency, never the population")
+check(DSC.classify({"files": [], "arcgis": [], "ftp": [], "portals": [], "sale_only": [],
+                    "blocked": [{"status": 403}], "pages_read": 0}) == "BLOCKED",
+      "a host that refuses us is BLOCKED, not NO_SIGNAL — we learned nothing about the county")
+check(not DSC.SALE.search("Constable Precinct 2 - RUOK Program")
+      and bool(DSC.SALE.search("Constable tax sale notices")),
+      "a constable's office is not a tax sale; three counties misclassified before this was narrowed")
+check(DSC.vendor_hints("https://juror-txparker.ejm.tylerapp.com/") == [],
+      "a jury-management portal is not tax software")
+check(DSC.vendor_hints("https://actweb.acttax.com/x/") == ["act"], "ACT still fingerprints")
+
+# ------------------------------------------------- vendor families
+section("a vendor family is a place to look, never a licence to parse")
+import vendors as VEN
+_v = VEN.blank("fam", "Fam")
+_v.update(confidence="CONFIRMED", evidence=[{"url": "u", "checked": "d", "saw": "s"}],
+          url_patterns=["x"], adapter_template={"adapter": "csv"})
+check(any("no county's bytes have been parsed" in p for p in VEN.validate({"fam": _v})),
+      "an adapter template on a family with no verified county is REJECTED — that is the mistake "
+      "that publishes a neighbour's debt")
+_v["verified_on"] = ["Test"]
+check(VEN.validate({"fam": _v}) == [], "...and accepted once a county's real bytes have been through it")
+_v["assumed_for"] = ["Test"]
+check(any("exactly one level of proof" in p for p in VEN.validate({"fam": _v})),
+      "a county cannot be both verified and assumed")
+_v["assumed_for"] = []
+_v["evidence"] = []
+check(any("CONFIRMED with no evidence" in p for p in VEN.validate({"fam": _v})),
+      "naming a product is a claim and needs evidence")
+check(VEN.for_county("Cameron", {"fam": dict(_v, assumed_for=["Cameron"], verified_on=[])}) is None,
+      "for_county never returns an ASSUMED family — a caller asking what parses a county "
+      "must not be handed a guess")
+
+# ------------------------------------------------- availability vs usefulness
+section("availability is not usefulness")
+_reg = {"Test": dict(R.blank("Test", "48999"), research_status="CONFIRMED_AUTOMATED",
+                     last_verified="2026-01-01",
+                     evidence=[{"url": "u", "checked": "2026-01-01", "saw": "a delinquent roll"}],
+                     delinquency_source=dict(R.blank("Test", "48999")["delinquency_source"],
+                                             source_url="https://x/roll.zip"))}
+_reg["Test"]["quality"] = dict(R.blank_quality(), automation_status="AUTOMATED",
+                               parcel_match_rate=0.9, semantic_confidence="HIGH",
+                               current_year_policy="UNKNOWN")
+check(any("current_year_policy is UNKNOWN" in p for p in R.validate(_reg)),
+      "HIGH semantic confidence with an unknown current-year policy is REJECTED — Cameron's lesson, "
+      "made structural")
+_reg["Test"]["quality"]["current_year_policy"] = "SOURCE_IS_DELINQUENT_ONLY"
+# The registry validator also asserts all 254 counties are present; a one-county
+# fixture is not that, so only this county's own findings are examined.
+_own = lambda reg: [p for p in R.validate(reg) if p.startswith("Test:")]
+check(_own(_reg) == [], f"...and accepted once the county's own treatment of the current year is known ({_own(_reg)})")
+_reg["Test"]["quality"]["automation_status"] = "NOT_BUILT"
+check(any("without an AUTOMATED pipeline" in p for p in _own(_reg)),
+      "a parcel_match_rate is measured by a run, never estimated")
+
+# ------------------------------------------------- the request queues
+section("a records request is prepared only where we established there is nothing to download")
+import cli as CLI
+_blocked = dict(R.blank("B", "48001"), research_status="BLOCKED")
+_blocked["quality"] = dict(R.blank_quality(), access_status="BLOCKED")
+check(CLI.request_queue(_blocked) == "DO_NOT_REQUEST_YET",
+      "a county whose site refuses US is never asked for records it may already publish")
+_portal = dict(R.blank("P", "48002"), research_status="RECORDS_REQUEST_REQUIRED")
+_portal["quality"] = dict(R.blank_quality(), access_status="PORTAL")
+check(CLI.request_queue(_portal) == "READY_TO_SEND",
+      "a portal with no bulk route, read from the county's own pages, is ready to ask")
+_bulk = dict(R.blank("D", "48003"), research_status="CONFIRMED_DOWNLOAD")
+_bulk["quality"] = dict(R.blank_quality(), access_status="BULK_DOWNLOAD")
+check(CLI.request_queue(_bulk) == "DO_NOT_REQUEST_YET", "a published file is not asked for by letter")
+import requests_gen as RQ2
+check(RQ2.response_due("2026-09-11") == "2026-09-25",
+      f"ten business days skips weekends ({RQ2.response_due('2026-09-11')})")
+check(RQ2.response_due("") == "", "an unsent request has no due date")
 
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

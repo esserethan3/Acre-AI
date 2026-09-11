@@ -543,6 +543,19 @@ counties:
       appraisal district collects, and the delinquent roll is published on the CAD''s data portal, not
       the assessor-collector''s site. Source quality is HIGH; only the account-to-parcel crosswalk is
       missing.'
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: ar_receivable
+      name: AM/AR receivable family
+      version: null
+      proof: SUSPECTED
   Bexar:
     county_name: Bexar
     county_fips: '48029'
@@ -594,6 +607,19 @@ counties:
       exist, but it is not yet verified that the portal labels prior-year delinquency, and no bulk route
       was found. Bexar is ACRE's largest county (703,258 parcels), so it is the highest-value county still
       open.
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
   Blanco:
     county_name: Blanco
     county_fips: '48031'
@@ -793,6 +819,14 @@ counties:
     last_verified: '2026-09-11'
     notes: Second-largest unresearched county in ACRE. The blocker is network-side, not legal or technical,
       so this is the highest-value county to retry from another environment.
+    quality:
+      access_status: BLOCKED
+      automation_status: UNKNOWN
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Brazos:
     county_name: Brazos
     county_fips: '48041'
@@ -1218,18 +1252,25 @@ counties:
 
       ADAMT 2-5 are zero on all 336,881 rows; only ADAMT 1 is used (48,133 non-zero, $2,301,424.02).
 
-      SUIT IS NOT SET. The file has a CAUSE NUMBER (14,709 rows) and a JUDGEMENT DATE that is empty on
-      every row. Travis''s own layout warns that a cause number ''does not guarantee suit has been or
-      will be filed''; Cameron publishes no statement either way, so a bare cause number is not read as
-      litigation and those parcels stay DELINQUENT rather than DELINQUENT_TAX_SUIT. Under-claiming, not
-      over-claiming — this is the open question to put to the county.
+      SUIT IS RECORDED AS POSSIBLE, NEVER CONFIRMED. The file has a CAUSE NUMBER on 14,709 rows (court
+      docket numbers, ''2013-DCL-878'') and a JUDGEMENT DATE that is empty on all 336,881. Travis''s own
+      layout warns that a cause number ''does not guarantee suit has been or will be filed''; Cameron
+      publishes no statement either way. So the config declares `suit_evidence: possible`: those rows
+      carry TAX_SUIT_POSSIBLE, the tax_suit boolean stays false, and the status stays DELINQUENT rather
+      than DELINQUENT_TAX_SUIT. The evidence is kept instead of discarded, and the claim is still not
+      made. Asking the county what the field means is the open item.
 
       INSTALLMENT CODE carries undocumented collection codes (AUC, BNK, DQI, LAW, NSF, RAC, QTR). Without
       the county''s code list none of them is mapped.
 
       The weekly URL carries its own date (TXTRWT-WEEKLY-TXT-M-D-YYYY.zip), so the landing page has to
       be re-read for the current link rather than the URL being hard-coded — the same limitation Dallas
-      has.'
+      has.
+
+      CURRENT-YEAR ROWS ARE CHARACTERISED, NOT DISCARDED. 202,014 settled 2025 rows are PAID and 20,886
+      owing 2025 rows are CURRENT_BALANCE. Neither reaches a parcel (schema.REACHES_PARCEL), so no parcel-level
+      claim changes; what changes is that the file''s own statement is preserved instead of being flattened
+      into UNKNOWN.'
     records_request_required: false
     evidence:
     - url: https://www.cameroncountytx.gov/property-taxes-reports-data/
@@ -1280,6 +1321,7 @@ counties:
       - R
       flag_nonempty:
       - deferred_flag
+      - suit_flag
       columns:
         account:
         - 0
@@ -1293,6 +1335,9 @@ counties:
         tax_year:
         - 696
         - 4
+        suit_flag:
+        - 619
+        - 15
       repeat_block:
         start: 722
         stride: 118
@@ -1328,6 +1373,21 @@ counties:
         penalty_interest: penalty_interest
         attorney_fee: attorney_fee
         other_fee: other_fee
+        suit_flag: suit_flag
+      suit_evidence: possible
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: AUTOMATED
+      semantic_confidence: HIGH
+      parcel_match_rate: 0.9945
+      financial_reconciliation: PARTIAL
+      current_year_policy: EXCLUDED_NOT_ASSERTED
+      tax_suit_confidence: POSSIBLE
+    vendor:
+      key: ez_tax
+      name: EZ-TAX
+      version: '3.6'
+      proof: CONFIRMED
   Camp:
     county_name: Camp
     county_fips: '48063'
@@ -1851,6 +1911,19 @@ counties:
         delinquency_date: delinquency_date
         suit_flag: suit_flag
         installment_flag: installment_flag
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: AUTOMATED
+      semantic_confidence: HIGH
+      parcel_match_rate: 0.7674
+      financial_reconciliation: PASSED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: ar_receivable
+      name: AM/AR receivable family
+      version: null
+      proof: PROBABLE
   Collingsworth:
     county_name: Collingsworth
     county_fips: '48087'
@@ -1965,6 +2038,19 @@ counties:
     last_verified: '2026-09-11'
     notes: PARTIAL pending a successful fetch. Explicitly not promoted on a page title — the whole point
       of the evidence rule.
+    quality:
+      access_status: UNKNOWN
+      automation_status: UNKNOWN
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: propertytaxpayments
+      name: propertytaxpayments.net tax-office platform
+      version: null
+      proof: PROBABLE
   Comanche:
     county_name: Comanche
     county_fips: '48093'
@@ -2490,6 +2576,19 @@ counties:
         - H
         - D
         - Y
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: AUTOMATED
+      semantic_confidence: HIGH
+      parcel_match_rate: 0.7153
+      financial_reconciliation: NO_AGGREGATE_PUBLISHED
+      current_year_policy: INCLUDED_COUNTY_ASSERTS
+      tax_suit_confidence: CONFIRMED
+    vendor:
+      key: dallas_trw
+      name: Dallas TRW (county-built)
+      version: null
+      proof: CONFIRMED
   Dawson:
     county_name: Dawson
     county_fips: '48115'
@@ -2713,6 +2812,19 @@ counties:
       roll with full per-year per-unit detail and the county''s own reconciliation totals. Ingestion is
       blocked only on the account-to-parcel crosswalk. The AR layout is already implemented (Collin uses
       the identical one), so this county becomes automated the day a verified crosswalk exists.'
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: MEDIUM
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: ar_receivable
+      name: AM/AR receivable family
+      version: null
+      proof: PROBABLE
   Dickens:
     county_name: Dickens
     county_fips: '48125'
@@ -3011,41 +3123,89 @@ counties:
     notes: El Paso is a CONSOLIDATED tax office, not a county assessor-collector — the collector for the
       city, county and several districts together. A single request therefore covers more units than in
       a split-collector county.
+    quality:
+      access_status: RECORDS_REQUEST
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Ellis:
     county_name: Ellis
     county_fips: '48139'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Ellis County Tax Assessor-Collector (Richard Rozier)
+      type: county_tax_office
+      official_url: https://ellistaxoffice.com/
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Ellis Appraisal District
+      official_url: https://www.elliscad.com/
+    taxing_units_collected:
+    - 32 units listed by the Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      source_type: records_request_product
+      official: true
+      source_url: https://ellistaxoffice.com/wp-content/uploads/2023/06/TAX-DATA-REQUESTS.pdf
+      landing_page_url: https://ellistaxoffice.com/delinquent-tax-role-list/
+      file_format: not stated on the page; the product is named but its format is not
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+    account_identifier: not established — the product has not been obtained
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    confidence: MEDIUM
+    public_access: the roll exists as a named product for a $40 cost-recovery fee; not downloadable
+    usage_terms_url: https://ellistaxoffice.com/delinquent-tax-role-list/
+    redistribution_notes: Public record obtained for a cost-recovery fee. Owner columns remain restricted
+      by ACRE policy.
+    automation_notes: 'THE BEST OUTCOME IN THIS QUEUE. Ellis does not publish a file, but it names one:
+      a ''Delinquent Tax Roll'' page states ''This roll provides delinquent information on properties
+      collected by our office'', with a DELINQUENT LIST REQUEST FORM (PDF) and ''The fee is $40.00, We
+      cannot accept credit/debit cards for this transaction type.'' That is a county telling us the record
+      exists, what it covers and what it costs — which is exactly the condition under which a records
+      request is the right move rather than a guess. Account search runs on ACT (actweb.acttax.com/ellis).
+
+      NOT YET KNOWN, because the product has not been obtained: its format, its identifier, whether it
+      separates current-year from prior-year balances, and whether it carries suit or deferral flags.'
+    records_request_required: true
+    evidence:
+    - url: https://ellistaxoffice.com/delinquent-tax-role-list/
+      checked: '2026-09-11'
+      saw: 'a page titled ''Delinquent Tax Roll'': ''This roll provides delinquent information on properties
+        collected by our office.'' Links a DELINQUENT LIST REQUEST FORM PDF. States ''The fee is $40.00,
+        We cannot accept credit/debit cards for this transaction type.'' Payment and form in person at
+        302 N Monroe St, Waxahachie, or by mail to P.O. Box 188'
+    - url: https://ellistaxoffice.com/
+      checked: '2026-09-11'
+      saw: 'the full Property menu: Payment Agreement Information, Tax Rates, Tax Rate Calculation Data,
+        Tax Sales, Search and Pay Taxes (actweb.acttax.com/ellis/ellis/index.jsp), Special Inventory Tax,
+        TABC, Delinquent Tax Roll. No downloadable data file anywhere on the site'
+    last_verified: '2026-09-11'
+    notes: Fee is cost recovery under the PIA, not a vendor licence, so this stays inside the free-source
+      rule.
+    quality:
+      access_status: RECORDS_REQUEST
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: the probe found the ACT portal and the tax-sale page but missed the Delinquent Tax Roll page,
+        whose link sits in a submenu — read by hand afterwards
   Erath:
     county_name: Erath
     county_fips: '48143'
@@ -3338,6 +3498,19 @@ counties:
     last_verified: '2026-09-11'
     notes: PARTIAL — actweb.acttax.com/act_webdev/fbc/index.jsp. Delinquency exposure unverified; no bulk
       route found. PIA request generated.
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
   Franklin:
     county_name: Franklin
     county_fips: '48159'
@@ -3527,6 +3700,19 @@ counties:
     last_verified: '2026-09-11'
     notes: PARTIAL — acttax portal linked from the county's Lookup/Pay Property Taxes page. Delinquency
       exposure unverified; no bulk route found. PIA request generated.
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
   Garza:
     county_name: Garza
     county_fips: '48169'
@@ -3740,11 +3926,11 @@ counties:
   Grayson:
     county_name: Grayson
     county_fips: '48181'
-    research_status: NOT_RESEARCHED
+    research_status: BLOCKED
     primary_collector:
       name: null
-      type: null
-      official_url: null
+      type: county_tax_office
+      official_url: https://grayson.propertytaxpayments.net/landing-page-en-us
     appraisal_district:
       name: null
       official_url: null
@@ -3753,7 +3939,7 @@ counties:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://grayson.propertytaxpayments.net/landing-page-en-us
       file_format: null
       requires_login: null
       requires_captcha: null
@@ -3764,14 +3950,49 @@ counties:
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
     confidence: UNKNOWN
-    public_access: null
+    public_access: unknown — the collector's own pages are not readable from this environment
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'AN ACCESS BARRIER AT OUR END, NOT A FINDING ABOUT THE COUNTY. The collector''s
+      pages refuse this environment, so NOTHING is claimed about what is or is not published, and no records
+      request is prepared — asking an office for records it may already publish is the wrong first move.
+      The block is left alone: no alternate user agent, no proxy, no retry loop. Retry from a different
+      network; these are the cheapest counties in the queue to finish.
+
+      VENDOR IDENTIFIED EVEN THOUGH THE SITE IS NOT READABLE: Grayson''s tax office runs on *.propertytaxpayments.net,
+      the same platform as Comal, Bastrop, Smith and Johnson. The whole platform 403s this environment
+      except where a county fronts it with its own domain (Johnson''s does, and was read). That is a class-wide
+      blocker, not a Grayson one.'
     records_request_required: false
-    evidence: []
-    last_verified: null
+    evidence:
+    - url: https://grayson.propertytaxpayments.net/landing-page-en-us
+      checked: '2026-09-11'
+      saw: 'HTTP 403 Forbidden to this environment. This is the county''s actual tax-office site: the
+        county home page links ''Tax Assessor-Collector'' and ''General Information / Paying My Taxes''
+        straight to it. Not bypassed'
+    - url: https://www.co.grayson.tx.us/
+      checked: '2026-09-11'
+      saw: the county home page is readable and carries only tax-RATE material — abatement guidelines,
+        TIRZ reports, Comptroller links. Every property-tax link points at grayson.propertytaxpayments.net
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: BLOCKED
+      automation_status: UNKNOWN
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    discovery:
+      classification: NO_SIGNAL
+      checked: '2026-09-11'
+      note: reachable pages carried nothing; the tax-office section itself was refused
+    vendor:
+      key: propertytaxpayments
+      name: propertytaxpayments.net tax-office platform
+      version: null
+      proof: CONFIRMED
   Gregg:
     county_name: Gregg
     county_fips: '48183'
@@ -3845,11 +4066,11 @@ counties:
   Guadalupe:
     county_name: Guadalupe
     county_fips: '48187'
-    research_status: NOT_RESEARCHED
+    research_status: BLOCKED
     primary_collector:
       name: null
-      type: null
-      official_url: null
+      type: county_tax_office
+      official_url: https://www.co.guadalupe.tx.us
     appraisal_district:
       name: null
       official_url: null
@@ -3858,7 +4079,7 @@ counties:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.guadalupe.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
@@ -3869,14 +4090,40 @@ counties:
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
     confidence: UNKNOWN
-    public_access: null
+    public_access: unknown — the collector's own pages are not readable from this environment
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'AN ACCESS BARRIER AT OUR END, NOT A FINDING ABOUT THE COUNTY. The collector''s
+      pages refuse this environment, so NOTHING is claimed about what is or is not published, and no records
+      request is prepared — asking an office for records it may already publish is the wrong first move.
+      The block is left alone: no alternate user agent, no proxy, no retry loop. Retry from a different
+      network; these are the cheapest counties in the queue to finish.'
     records_request_required: false
-    evidence: []
-    last_verified: null
+    evidence:
+    - url: https://www.co.guadalupe.tx.us/
+      checked: '2026-09-11'
+      saw: the county home page, readable. Every tax link on it is a RATE document — Form 50-212 rate
+        notices, 50-856 rate calculation worksheets, 50-876 hearing notice, 2020/2022 rate notices, a
+        Truth in Taxation Summary PDF — plus a tax drive-through page. No roll, no delinquency, no data
+        file
+    - url: https://www.co.guadalupe.tx.us/tax/tax.php
+      checked: '2026-09-11'
+      saw: 404; /tax/ also 404 and /tax/index.php reset the connection. The tax office's own section was
+        not reached
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: BLOCKED
+      automation_status: UNKNOWN
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    discovery:
+      classification: NO_SIGNAL
+      checked: '2026-09-11'
+      note: reachable pages carried nothing; the tax-office section itself was refused
   Hale:
     county_name: Hale
     county_fips: '48189'
@@ -4135,6 +4382,14 @@ counties:
     last_verified: '2026-09-10'
     notes: Delinquency IS exposed per account, so the source is confirmed as a portal; countywide bulk
       coverage is not. PIA request generated.
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Harrison:
     county_name: Harrison
     county_fips: '48203'
@@ -4282,6 +4537,14 @@ counties:
     last_verified: '2026-09-11'
     notes: Nothing published; a request to the assessor-collector is the route. Hays is Hill Country and
       ACRE-relevant, so worth a follow-up call rather than only a written request.
+    quality:
+      access_status: RECORDS_REQUEST
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Hemphill:
     county_name: Hemphill
     county_fips: '48211'
@@ -4395,6 +4658,14 @@ counties:
     last_verified: '2026-09-11'
     notes: 'Weakly researched: the tax assessor-collector''s own site was not reached directly. Re-check
       before relying on this classification; the status reflects what was actually seen.'
+    quality:
+      access_status: RECORDS_REQUEST
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Hill:
     county_name: Hill
     county_fips: '48217'
@@ -4888,38 +5159,72 @@ counties:
   Jefferson:
     county_name: Jefferson
     county_fips: '48245'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_PORTAL
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Jefferson County Tax Assessor-Collector (Kate Carroll)
+      type: county_tax_office
+      official_url: https://www.jeffcotax.com/
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Jefferson Central Appraisal District
+      official_url: https://www.jcad.org/
+    taxing_units_collected:
+    - 30 units listed by the Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+      source_type: account_portal
+      official: true
+      source_url: https://actweb.acttax.com/act_webdev/jefferson/index.jsp
+      landing_page_url: https://jeffcotax.com/property-tax/
+      file_format: web pages, per account
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: false
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      total_due: true
+    account_identifier: not established — no bulk file to read an identifier out of
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    confidence: MEDIUM
+    public_access: public account lookup, no login, no fee; no bulk route published
+    usage_terms_url: https://jeffcotax.com/property-tax/
+    redistribution_notes: Public record. Per-account pages only; walking a portal account by account is
+      not a collection method and is not done here.
+    automation_notes: 'The whole Property Tax menu was read: Payment Options, Hotel Occupancy Tax, Vehicle
+      Inventory Tax, Tax Certificates, Delinquent Tax Sale, Tax Rates (a PDF of rates), Property Tax FAQ,
+      Property Resources, Tax Rate Calculation Worksheets. There is no data file of any kind. The only
+      delinquency product is the Delinquent Tax SALE — the tail, not the population.
+
+      Account search is ACT, the same contracted portal as Bexar, Fort Bend, Galveston, McLennan, Ellis
+      and Kaufman. The unanswered question is identical across all seven and belongs to the vendor, not
+      to seven counties: does an ACT account view label PRIOR-YEAR delinquency?'
+    records_request_required: true
+    evidence:
+    - url: https://www.jeffcotax.com/
+      checked: '2026-09-11'
+      saw: 'the complete site menu. Property Tax submenu: Payment Options, Hotel Occupancy Tax, Vehicle
+        Inventory Tax, Tax Certificates, Delinquent Tax Sale, Tax Rates (PDF), Property Tax FAQ, Property
+        Resources, Tax Rate Calculation Worksheets. No downloadable tax roll, delinquent roll or bulk
+        data anywhere; the account search is https://actweb.acttax.com/act_webdev/jefferson/index.jsp'
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: 7 pages read, ACT fingerprint, no files
   Jim Hogg:
     county_name: Jim Hogg
     county_fips: '48247'
@@ -4993,38 +5298,69 @@ counties:
   Johnson:
     county_name: Johnson
     county_fips: '48251'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Johnson County Tax Assessor-Collector (Scott Porter)
+      type: county_tax_office
+      official_url: https://www.johnsoncountytaxoffice.org/
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Johnson County Appraisal District
+      official_url: https://www.johnsoncad.com/
+    taxing_units_collected:
+    - 29 units listed by the Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
+      source_type: account_portal
+      official: true
+      source_url: https://www.johnsoncountytaxoffice.org/search
+      landing_page_url: https://www.johnsoncountytaxoffice.org/
+      file_format: web pages, per account
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+    account_identifier: not established — no bulk file to read an identifier out of
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    confidence: MEDIUM
+    public_access: public account search; no bulk route published
+    usage_terms_url: https://www.johnsoncountytaxoffice.org/
+    redistribution_notes: Public record. Nothing collected.
+    automation_notes: 'The entire site is a hosted tax-office product: /search, /links-en-us, /TaxEstimator,
+      /faq, /Locations-Hours, /contact-us-en, /about-us-en, /Login. There is no downloadable tax roll,
+      delinquent roll, data file, bulk export or reports page, and no wording about obtaining records.
+
+      VENDOR FAMILY: that URL shape — the ''-en-us'' suffix and /TaxEstimator — is the same product Smith
+      County runs (publictax.smith-county.com/truth-in-taxation-summary-en-us) and the same one Grayson,
+      Comal and Bastrop run on *.propertytaxpayments.net. Johnson is the only instance of it this environment
+      can actually read; see the propertytaxpayments family in vendors.yaml.'
+    records_request_required: true
+    evidence:
+    - url: https://www.johnsoncountytaxoffice.org/
+      checked: '2026-09-11'
+      saw: 'the complete menu: Property Tax > Search & Pay (/search), Info & Links (/links-en-us), Tax
+        Estimator (/TaxEstimator), FAQ (/faq); Vehicles; Boats; Locations & Hours; Contact; Log in. No
+        downloadable tax roll, delinquent tax roll, data file, bulk export or reports page, and no language
+        about obtaining data files or open records'
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: propertytaxpayments
+      name: propertytaxpayments.net tax-office platform
+      version: null
+      proof: PROBABLE
+    discovery:
+      classification: NO_SIGNAL
+      checked: '2026-09-11'
+      note: 2-3 pages; the site is an app, so its menu is not link-crawlable
   Jones:
     county_name: Jones
     county_fips: '48253'
@@ -5098,38 +5434,66 @@ counties:
   Kaufman:
     county_name: Kaufman
     county_fips: '48257'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Kaufman County Tax Assessor-Collector (Teressa Floyd)
+      type: county_tax_office
+      official_url: https://www.kaufmancounty.net/247/Tax-Assessor
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Kaufman County Appraisal District
+      official_url: https://www.kaufman-cad.org/
+    taxing_units_collected:
+    - 32 units listed by the Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      source_type: account_portal
+      official: true
+      source_url: https://actweb.acttax.com/kaufman/kaufman/index.jsp
+      landing_page_url: https://www.kaufmancounty.net/247/Tax-Assessor
+      file_format: web pages, per account
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+    account_identifier: not established — no bulk file to read an identifier out of
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    confidence: MEDIUM
+    public_access: public account lookup; no bulk route published
+    usage_terms_url: https://www.kaufmancounty.net/247/Tax-Assessor
+    redistribution_notes: 'Public record. Nothing collected: no bulk source exists to collect from.'
+    automation_notes: 'Ten pages read. The Tax Assessor page offers FAQ, Motor Vehicle Forms, Pay Taxes
+      Online (ACT), Tax Sales/Auctions, Breakdown of Local Property Taxes, Tax Rate Information and contact
+      details. No data file, no request form, no reports page. The page''s only substantive property statement
+      points away from the collector: ''The Kaufman Central Appraisal District (the KCAD) determines the
+      taxable value of your real property'' — appraisal, not collection, and so not delinquency.'
+    records_request_required: true
+    evidence:
+    - url: https://www.kaufmancounty.net/247/Tax-Assessor
+      checked: '2026-09-11'
+      saw: 'the full Tax Assessor page: FAQ, Motor Vehicle Forms, Pay Taxes Online, Motor Vehicle Questions,
+        Tax Sales/Auctions, Breakdown of Local Property Taxes, Tax Office Customer Survey, Tax Rate Information,
+        Elections, Contact Us. No downloadable tax roll, delinquent roll, bulk file or data request form.
+        Payment runs through actweb.acttax.com/kaufman'
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: 10 pages read, ACT fingerprint, no files
   Kendall:
     county_name: Kendall
     county_fips: '48259'
@@ -5693,11 +6057,11 @@ counties:
   Liberty:
     county_name: Liberty
     county_fips: '48291'
-    research_status: NOT_RESEARCHED
+    research_status: BLOCKED
     primary_collector:
       name: null
-      type: null
-      official_url: null
+      type: county_tax_office
+      official_url: https://www.co.liberty.tx.us
     appraisal_district:
       name: null
       official_url: null
@@ -5706,7 +6070,7 @@ counties:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.liberty.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
@@ -5717,14 +6081,37 @@ counties:
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
     confidence: UNKNOWN
-    public_access: null
+    public_access: unknown — the collector's own pages are not readable from this environment
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'AN ACCESS BARRIER AT OUR END, NOT A FINDING ABOUT THE COUNTY. The collector''s
+      pages refuse this environment, so NOTHING is claimed about what is or is not published, and no records
+      request is prepared — asking an office for records it may already publish is the wrong first move.
+      The block is left alone: no alternate user agent, no proxy, no retry loop. Retry from a different
+      network; these are the cheapest counties in the queue to finish.'
     records_request_required: false
-    evidence: []
-    last_verified: null
+    evidence:
+    - url: https://www.co.liberty.tx.us/page/liberty.TaxAssessor
+      checked: '2026-09-11'
+      saw: HTTP 403 Forbidden to this environment; likewise /page/liberty.taxoffice. Not bypassed
+    - url: https://www.co.liberty.tx.us/
+      checked: '2026-09-11'
+      saw: one page reachable, carrying no tax-roll or delinquency material. The tax office's own section
+        was never read
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: BLOCKED
+      automation_status: UNKNOWN
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    discovery:
+      classification: NO_SIGNAL
+      checked: '2026-09-11'
+      note: reachable pages carried nothing; the tax-office section itself was refused
   Limestone:
     county_name: Limestone
     county_fips: '48293'
@@ -5945,6 +6332,14 @@ counties:
     last_verified: '2026-09-11'
     notes: Paid aggregators advertise a Lubbock delinquent list; a paid vendor is not taken as a source
       for this layer.
+    quality:
+      access_status: BLOCKED
+      automation_status: UNKNOWN
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Lynn:
     county_name: Lynn
     county_fips: '48305'
@@ -6279,6 +6674,19 @@ counties:
     last_verified: '2026-09-11'
     notes: GovEase handles the county's tax SALES. A tax-sale list is a small subset of delinquency and
       is not countywide coverage, so it is not taken as a source.
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
   McMullen:
     county_name: McMullen
     county_fips: '48311'
@@ -6603,6 +7011,14 @@ counties:
     last_verified: '2026-09-11'
     notes: No bulk delinquent roll found on the tax office site. Classified on the explicit rule that
       tax-sale and struck-off lists are supplemental signals, never full delinquency coverage.
+    quality:
+      access_status: RECORDS_REQUEST
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Moore:
     county_name: Moore
     county_fips: '48341'
@@ -6851,11 +7267,11 @@ counties:
   Nueces:
     county_name: Nueces
     county_fips: '48355'
-    research_status: NOT_RESEARCHED
+    research_status: BLOCKED
     primary_collector:
       name: null
-      type: null
-      official_url: null
+      type: county_tax_office
+      official_url: https://www.nuecesco.com
     appraisal_district:
       name: null
       official_url: null
@@ -6864,7 +7280,7 @@ counties:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.nuecesco.com
       file_format: null
       requires_login: null
       requires_captcha: null
@@ -6875,14 +7291,45 @@ counties:
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
     confidence: UNKNOWN
-    public_access: null
+    public_access: unknown — the collector's own pages are not readable from this environment
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'AN ACCESS BARRIER AT OUR END, NOT A FINDING ABOUT THE COUNTY. The collector''s
+      pages refuse this environment, so NOTHING is claimed about what is or is not published, and no records
+      request is prepared — asking an office for records it may already publish is the wrong first move.
+      The block is left alone: no alternate user agent, no proxy, no retry loop. Retry from a different
+      network; these are the cheapest counties in the queue to finish.'
     records_request_required: false
-    evidence: []
-    last_verified: null
+    evidence:
+    - url: https://www.nuecesco.com/departments/tax-assessor-collector
+      checked: '2026-09-11'
+      saw: HTTP 403 Forbidden to this environment, on two attempts and on the trailing-slash form. Not
+        bypassed
+    - url: https://www.nuecesco.com/
+      checked: '2026-09-11'
+      saw: the discovery probe reached three pages of the county site before the host began refusing;
+        none carried tax-roll or delinquency material. The only fingerprint was a truth-in-taxation rate
+        site, which is not a delinquency source. The tax office's OWN section was never read, so nothing
+        is claimed about what Nueces publishes
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: BLOCKED
+      automation_status: UNKNOWN
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    discovery:
+      classification: NO_SIGNAL
+      checked: '2026-09-11'
+      note: reachable pages carried nothing; the tax-office section itself was refused
+    vendor:
+      key: truth_in_taxation
+      name: Truth-in-Taxation rate site (NOT a delinquency source)
+      version: null
+      proof: SUSPECTED
   Ochiltree:
     county_name: Ochiltree
     county_fips: '48357'
@@ -7061,38 +7508,69 @@ counties:
   Parker:
     county_name: Parker
     county_fips: '48367'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Parker County Tax Assessor-Collector (Jenny Gentry)
+      type: county_tax_office
+      official_url: https://www.parkercountytx.gov/154/Tax-Assessor-Collector
     appraisal_district:
-      name: null
-      official_url: null
+      name: Parker County Appraisal District
+      official_url: http://www.parkercad.org/
     taxing_units_collected: []
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.parkercountytx.gov/154/Tax-Assessor-Collector
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+    account_identifier: not established
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    confidence: LOW
+    public_access: no tax roll or delinquency data published by the collector
+    usage_terms_url: https://www.parkercountytx.gov/154/Tax-Assessor-Collector
+    redistribution_notes: Nothing collected.
+    automation_notes: 'The collector''s page carries motor-vehicle and inventory forms and links out to
+      the appraisal district, the DMV, TPWD, TABC, DPS and the Comptroller. It hosts NO tax roll, delinquent
+      roll or bulk file, and states plainly that the office ''does not appraise properties'', directing
+      property inquiries to parkercad.org. A CAD publishes the appraisal roll, not the collector''s delinquency,
+      so that redirection is not a source.
+
+      FALSE POSITIVE CORRECTED: the discovery probe fingerprinted Parker as Tyler, from juror-txparker.ejm.tylerapp.com
+      — a JURY MANAGEMENT portal. The fingerprint has been narrowed so tylerapp.com alone no longer counts
+      as a tax-software hit.'
+    records_request_required: true
+    evidence:
+    - url: https://www.parkercountytx.gov/154/Tax-Assessor-Collector
+      checked: '2026-09-11'
+      saw: 'the full page. Links: Parker County Appraisal District, Texas DMV, TPWD, TABC, Texas DPS,
+        State Comptroller, Judicial Records Search. Downloadable forms are motor-vehicle and heavy- equipment
+        inventory declarations only. ''Property appraisals and assessments come from the Parker County
+        Appraisal District.'' No tax roll, delinquent roll or bulk data'
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: probe hit was a juror portal, not tax software; corrected by hand
   Parmer:
     county_name: Parmer
     county_fips: '48369'
@@ -8091,6 +8569,19 @@ counties:
         what the portal shows. Not bypassed
     last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: RECORDS_REQUEST
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: propertytaxpayments
+      name: propertytaxpayments.net tax-office platform
+      version: null
+      proof: PROBABLE
   Somervell:
     county_name: Somervell
     county_fips: '48425'
@@ -8409,6 +8900,19 @@ counties:
     notes: Best-documented delinquency source found so far — an explicit Delinquency Date, lawsuit number,
       judgment date, bankruptcy number, deferral window and instalment flag, i.e. every distinction the
       data model needs. Blocked only on the account-identifier crosswalk to ACRE's parcel key.
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: MEDIUM
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: ar_receivable
+      name: AM/AR receivable family
+      version: null
+      proof: PROBABLE
   Taylor:
     county_name: Taylor
     county_fips: '48441'
@@ -8721,6 +9225,19 @@ counties:
         suit_flag: Judgement Date
       flag_nonempty:
       - suit_flag
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: AUTOMATED
+      semantic_confidence: MEDIUM
+      parcel_match_rate: 0.9053
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: INCLUDED_COUNTY_ASSERTS
+      tax_suit_confidence: CONFIRMED
+    vendor:
+      key: travis_opendata
+      name: Travis delinquent open-data CSV
+      version: null
+      proof: CONFIRMED
   Trinity:
     county_name: Trinity
     county_fips: '48455'
@@ -9144,38 +9661,68 @@ counties:
   Webb:
     county_name: Webb
     county_fips: '48479'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Webb County Tax Assessor-Collector (Patricia Barrera)
+      type: county_tax_office
+      official_url: https://www.webbcountytx.gov/319/Tax-Assessor-Collector
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Webb County Appraisal District
+      official_url: https://www.webbcad.org/
+    taxing_units_collected:
+    - 5 units listed by the Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
+      source_type: account_portal
+      official: true
+      source_url: https://webb.go2gov.net/faces/search.jsp
+      landing_page_url: https://www.webbcountytx.gov/319/Tax-Assessor-Collector
+      file_format: web pages, per account
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+    account_identifier: not established — no bulk file to read an identifier out of
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    confidence: MEDIUM
+    public_access: public account lookup; no bulk route published
+    usage_terms_url: https://www.webbcountytx.gov/319/Tax-Assessor-Collector
+    redistribution_notes: Public record. Nothing collected.
+    automation_notes: 'No downloadable tax roll, delinquent roll or bulk file anywhere on the Tax Assessor-Collector
+      page. Account search and payment run on go2gov.net — a vendor not previously seen in this project
+      — with paperless billing on enotification.go2gov.net.
+
+      WORTH NOTING FOR THE REQUEST: Webb runs a GovQA open-records portal at https://webbcountytx.govqa.us/,
+      so the PIA route here is a web form rather than a letter, which makes this one of the cheaper requests
+      to actually submit.'
+    records_request_required: true
+    evidence:
+    - url: https://www.webbcountytx.gov/319/Tax-Assessor-Collector
+      checked: '2026-09-11'
+      saw: 'the full page: Pay Your Taxes Online (https://webb.go2gov.net/faces/search.jsp), E-Notification
+        Paperless Billing, Payment Options, Tax Exemption Forms, Special Inventory Tax, Open Records Request
+        (https://webbcountytx.govqa.us/), Online Payments, Forms & Applications. No downloadable tax roll,
+        delinquent tax roll or bulk data file is listed'
+    last_verified: '2026-09-11'
     notes: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: go2gov
+      name: go2gov.net
+      version: null
+      proof: CONFIRMED
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: the probe's govos hit was the county CLERK's record search, not tax
   Wharton:
     county_name: Wharton
     county_fips: '48481'
@@ -9409,6 +9956,14 @@ counties:
     last_verified: '2026-09-11'
     notes: 'CONFIRMED_DOWNLOAD on a verified file that was actually fetched and opened. Ingestion deferred:
       the layout PDF must be read first rather than offsets inferred from sample rows.'
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Wilson:
     county_name: Wilson
     county_fips: '48493'

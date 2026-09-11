@@ -80,9 +80,11 @@ class Accumulator:
     def add(self, rec) -> None:
         """Fold one attached record in — but ONLY if it establishes something.
 
-        A record whose status is UNKNOWN says nothing about the parcel: the
-        tax was billed and the source does not assert delinquency. Keeping
-        those made Dallas's parcel file 690,295 entries and 612 MB, of which
+        A record the source does not place in REACHES_PARCEL says nothing a
+        parcel may claim: UNKNOWN (the source cannot characterise it), PAID,
+        NO_DELINQUENCY_FOUND, or CURRENT_BALANCE — money owed on a year the
+        county has NOT called delinquent. Keeping merely-billed rows made
+        Dallas's parcel file 690,295 entries and 612 MB, of which
         664,000 were "no delinquency found" — a fact that belongs to the
         COUNTY (this source covers Dallas) and not to each parcel separately.
         Worse, the detail file reached 5.1 GB and filled the disk. Absence of
@@ -90,19 +92,20 @@ class Accumulator:
         a parcel is written here only when there is debt or a deferral to
         describe.
         """
-        if rec.delinquent_status == S.STATUS_UNKNOWN:
+        if not rec.reaches_parcel():
             return
         p = self.parcels.setdefault(rec.parcel_id, {
             "statuses": [], "years": set(), "units": set(), "unit_types": set(),
             "base": None, "pi": None, "fees": None, "total": None,
             "deferred": False, "suit": False, "foreclosure": False, "sale": False,
-            "records": 0, "match": [], "conf": []})
+            "records": 0, "match": [], "conf": [], "suit_evidence": []})
         p["records"] += 1
         p["statuses"].append(rec.delinquent_status)
         p["match"].append(rec.match_confidence)
         p["conf"].append(rec.source_confidence)
         p["deferred"] = p["deferred"] or bool(rec.deferred_status)
         p["suit"] = p["suit"] or bool(rec.tax_suit_status)
+        p["suit_evidence"].append(rec.tax_suit_evidence)
         p["foreclosure"] = p["foreclosure"] or bool(rec.foreclosure_status)
         p["sale"] = p["sale"] or bool(rec.tax_sale_status)
         if not rec.is_delinquent():
@@ -135,6 +138,7 @@ class Accumulator:
                 total_base_tax_due=p["base"], total_penalty_interest=p["pi"],
                 total_fees=p["fees"], total_amount_due=p["total"],
                 has_deferred_tax=p["deferred"], has_tax_suit=p["suit"],
+                tax_suit_evidence=S._strongest(p["suit_evidence"], S.SUIT_ORDER),
                 has_foreclosure=p["foreclosure"], has_tax_sale=p["sale"],
                 record_count=p["records"],
                 match_confidence=_weakest(p["match"], S.MATCH_LEVELS),
@@ -199,7 +203,7 @@ def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
               "by_method": {}, "by_confidence": {}, "parcels_in_county": keys.parcel_count}
     counters = {"lines": 0, "bad_length": 0, "rejects": 0, "excluded": 0, "reject_reasons": {},
                 "years": {}, "sum_base": Decimal(0), "sum_total": Decimal(0),
-                "delinquent": 0, "deferred": 0, "unknown": 0}
+                "delinquent": 0, "deferred": 0, "unknown": 0, "paid": 0, "current_balance": 0}
     chunk = []
     seen = 0
     for row in _rows(iter_lines(path, member=member, encoding=cfg.get("encoding", "latin-1")), cfg, counters):
@@ -238,6 +242,14 @@ def _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report
             counters["years"][r.tax_year] = counters["years"].get(r.tax_year, 0) + 1
         if r.delinquent_status == S.STATUS_DEFERRED:
             counters["deferred"] += 1
+        elif r.delinquent_status == S.STATUS_PAID:
+            counters["paid"] += 1
+        elif r.delinquent_status == S.STATUS_CURRENT_BALANCE:
+            # COUNTED SEPARATELY ON PURPOSE. These are the rows a careless
+            # pipeline would call delinquent; putting them in their own column
+            # of the QA report is how a reviewer can see, at a glance, how much
+            # money was deliberately NOT claimed.
+            counters["current_balance"] += 1
         elif r.is_delinquent():
             counters["delinquent"] += 1
             if r.base_tax_due is not None:
@@ -246,7 +258,7 @@ def _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report
                 counters["sum_total"] += r.total_due
         else:
             counters["unknown"] += 1
-        if r.parcel_id and r.delinquent_status != S.STATUS_UNKNOWN:
+        if r.parcel_id and r.reaches_parcel():
             acc.add(r)
             if records_out is not None:
                 records_out.write(json.dumps(detail(r), sort_keys=True) + "\n")

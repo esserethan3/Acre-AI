@@ -42,16 +42,55 @@ from typing import Any
 # aggregate takes the WORST standing among a parcel's records, never the best,
 # for the same reason the county-rules standing does: one delinquent unit makes
 # the parcel delinquent whatever the others say.
-STATUS_UNKNOWN = "UNKNOWN"                          # no source covers this county
+STATUS_UNKNOWN = "UNKNOWN"                          # no source covers this county, or the source cannot say
+STATUS_PAID = "PAID"                                # the SOURCE states this year is settled
 STATUS_NONE_FOUND = "NO_DELINQUENCY_FOUND"          # source covers it; this parcel is not on the roll
+STATUS_CURRENT_BALANCE = "CURRENT_BALANCE"          # money owed for a year the county has NOT called delinquent
 STATUS_DEFERRED = "DEFERRED"                        # Tax Code 33.06/33.065 deferral — collection suspended by law
 STATUS_DELINQUENT = "DELINQUENT"
 STATUS_SUIT = "DELINQUENT_TAX_SUIT"
 STATUS_FORECLOSURE = "DELINQUENT_FORECLOSURE"
 STATUS_SALE = "DELINQUENT_TAX_SALE"
-STATUS_ORDER = [STATUS_UNKNOWN, STATUS_NONE_FOUND, STATUS_DEFERRED,
-                STATUS_DELINQUENT, STATUS_SUIT, STATUS_FORECLOSURE, STATUS_SALE]
+# Ordered least-informative to worst; `worst_status` reports the highest.
+STATUS_ORDER = [STATUS_UNKNOWN, STATUS_PAID, STATUS_NONE_FOUND, STATUS_CURRENT_BALANCE,
+                STATUS_DEFERRED, STATUS_DELINQUENT, STATUS_SUIT, STATUS_FORECLOSURE, STATUS_SALE]
 STATUSES = set(STATUS_ORDER)
+
+# SEMANTIC QUARANTINE. The vocabulary above exists so that a row the source
+# cannot characterise is never rounded toward debt, and so that a row it CAN
+# characterise is not thrown away either.
+#
+# Cameron is the worked example. Its file carries 222,900 current-year rows:
+# 202,014 settled and 20,886 owing. Under the old vocabulary all 222,900
+# collapsed to UNKNOWN, which threw away a fact the county does publish. They
+# are now PAID and CURRENT_BALANCE — true statements, made by the county,
+# about a year the county has NOT called delinquent.
+#
+# CURRENT_BALANCE IS NOT A SOFTER DELINQUENT. It is money owed on a year whose
+# delinquency the source does not assert, and it is the single most dangerous
+# status in this file, because rounding it up is precisely the error the whole
+# layer refuses. So:
+REACHES_PARCEL = (STATUS_DEFERRED, STATUS_DELINQUENT, STATUS_SUIT,
+                  STATUS_FORECLOSURE, STATUS_SALE)
+# Only those reach a ParcelDelinquency. UNKNOWN, PAID, NO_DELINQUENCY_FOUND and
+# CURRENT_BALANCE stay at the RECORD level, where provenance can show them,
+# and never become a parcel-level claim. Keeping merely-billed rows made
+# Dallas's parcel file 690,295 entries and 612 MB and filled the disk; keeping
+# CURRENT_BALANCE rows would do the same to Cameron while also implying a
+# standing the county never stated.
+
+# What the source says about litigation, which is NOT the same question as
+# whether a cause number exists. Dallas writes an explicit SUIT column ('A',
+# 'J', 'L') and that is CONFIRMED. Cameron writes a CAUSE NUMBER on 14,709
+# rows and nothing else — and Travis's own layout warns a cause number "does
+# not guarantee suit has been or will be filed" — so that is POSSIBLE, and a
+# POSSIBLE never produces DELINQUENT_TAX_SUIT.
+SUIT_CONFIRMED = "TAX_SUIT_CONFIRMED"
+SUIT_POSSIBLE = "TAX_SUIT_POSSIBLE"
+SUIT_NONE = "NO_TAX_SUIT_EVIDENCE"
+SUIT_UNKNOWN = "UNKNOWN"
+SUIT_ORDER = [SUIT_UNKNOWN, SUIT_NONE, SUIT_POSSIBLE, SUIT_CONFIRMED]
+SUIT_LEVELS = set(SUIT_ORDER)
 
 MATCH_EXACT, MATCH_HIGH, MATCH_MEDIUM, MATCH_LOW, MATCH_UNMATCHED = "EXACT", "HIGH", "MEDIUM", "LOW", "UNMATCHED"
 MATCH_LEVELS = (MATCH_EXACT, MATCH_HIGH, MATCH_MEDIUM, MATCH_LOW, MATCH_UNMATCHED)
@@ -112,7 +151,8 @@ class DelinquentRecord:
     deferred_status: bool | None = None
     abatement_status: bool | None = None
     installment_status: bool | None = None
-    tax_suit_status: bool | None = None
+    tax_suit_status: bool | None = None          # TRUE only where the source CONFIRMS a suit
+    tax_suit_evidence: str = SUIT_UNKNOWN        # what the source actually supports
     foreclosure_status: bool | None = None
     tax_sale_status: bool | None = None
 
@@ -150,6 +190,11 @@ class DelinquentRecord:
     def is_delinquent(self) -> bool:
         return self.delinquent_status in (STATUS_DELINQUENT, STATUS_SUIT, STATUS_FORECLOSURE, STATUS_SALE)
 
+    def reaches_parcel(self) -> bool:
+        """Whether this record may become part of a parcel-level claim. See
+        REACHES_PARCEL — a billed-but-not-delinquent row does not."""
+        return self.delinquent_status in REACHES_PARCEL
+
 
 @dataclass
 class ParcelDelinquency:
@@ -173,7 +218,8 @@ class ParcelDelinquency:
     total_fees: Decimal | None = None
     total_amount_due: Decimal | None = None
     has_deferred_tax: bool = False
-    has_tax_suit: bool = False
+    has_tax_suit: bool = False                   # confirmed suits only
+    tax_suit_evidence: str = SUIT_UNKNOWN        # strongest evidence among this parcel's records
     has_foreclosure: bool = False
     has_tax_sale: bool = False
     record_count: int = 0
@@ -232,6 +278,7 @@ def summarise(parcel_id: str, county: str, county_fips: str, records: list) -> P
         out.total_amount_due = _add(out.total_amount_due, r.total_due)
     out.has_deferred_tax = any(r.deferred_status for r in records)
     out.has_tax_suit = any(r.tax_suit_status for r in records)
+    out.tax_suit_evidence = _strongest([r.tax_suit_evidence for r in records], SUIT_ORDER)
     out.has_foreclosure = any(r.foreclosure_status for r in records)
     out.has_tax_sale = any(r.tax_sale_status for r in records)
     # The parcel is only as good as its WEAKEST attaching record: a summary
@@ -242,6 +289,17 @@ def summarise(parcel_id: str, county: str, county_fips: str, records: list) -> P
     out.source_name, out.source_url = first.source_name, first.source_url
     out.source_date, out.retrieved_at, out.parser = first.source_date, first.retrieved_at, first.parser
     return out
+
+
+def _strongest(values, order) -> str:
+    """The strongest value present, by the order given (weakest first). Used
+    for suit evidence, where one confirmed suit among four rows is the answer
+    — the opposite of the match-confidence rule, where the weakest wins."""
+    rank = -1
+    for v in values:
+        if v in order:
+            rank = max(rank, order.index(v))
+    return order[rank] if rank >= 0 else order[0]
 
 
 def _weakest(values, order) -> str:

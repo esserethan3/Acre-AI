@@ -23,8 +23,47 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 REQUESTS = os.path.join(ROOT, "records_requests")
 TRACKER = os.path.join(ROOT, "data", "tax_delinquency", "records_requests.csv")
 COLUMNS = ["county", "county_fips", "office", "contact_page", "request_generated", "request_file",
-           "request_sent", "date_sent", "response_received", "response_date", "file_received",
-           "format", "status", "notes"]
+           "queue", "fee_estimate", "request_sent", "date_sent", "response_due_date",
+           "response_received", "response_date", "file_received", "format", "responsive_records",
+           "appeal_needed", "status", "notes"]
+
+# WHICH QUEUE A COUNTY IS IN, and the point is that most are not in the first.
+#
+#   READY_TO_SEND        we have established, from the county's own pages, that
+#                        no usable public bulk source exists. The letter is
+#                        written and a person can send it today.
+#   NEEDS_MORE_RESEARCH  a plausible route has not been exhausted — a portal
+#                        whose account view was never read, a vendor question
+#                        that covers several counties at once.
+#   DO_NOT_REQUEST_YET   we have NOT established that the records are
+#                        unpublished. Every BLOCKED county is here: the county's
+#                        site refuses this environment, so asking an office for
+#                        records it may already publish would be careless and
+#                        would spend the office's time on our network problem.
+QUEUES = ("READY_TO_SEND", "NEEDS_MORE_RESEARCH", "DO_NOT_REQUEST_YET")
+
+# Gov't Code 552.221(d): "promptly" and, if the records cannot be produced
+# within ten business days, a written date. Ten business days is the working
+# expectation a tracker should show, and it is a REMINDER TO A PERSON, not a
+# deadline this code enforces on anyone.
+RESPONSE_BUSINESS_DAYS = 10
+
+
+def response_due(sent: str, business_days: int = RESPONSE_BUSINESS_DAYS) -> str:
+    """The tenth business day after a date, ISO. Weekends only — state holidays
+    are not modelled, so treat this as the earliest date to follow up, never as
+    a legal deadline."""
+    from datetime import date as _d, timedelta
+    try:
+        d = _d.fromisoformat(str(sent)[:10])
+    except ValueError:
+        return ""
+    left = business_days
+    while left:
+        d += timedelta(days=1)
+        if d.weekday() < 5:
+            left -= 1
+    return d.isoformat()
 
 TEMPLATE = """PUBLIC INFORMATION ACT REQUEST — DELINQUENT TAX ROLL
 County: {county} County, Texas
@@ -114,7 +153,7 @@ def generate(county: str, county_fips: str, *, office: str | None = None,
 
 def track(county: str, county_fips: str, *, office: str | None = None, contact_page: str | None = None,
           request_file: str | None = None, status: str = "GENERATED", notes: str = "",
-          path: str = TRACKER) -> None:
+          queue: str = "NEEDS_MORE_RESEARCH", fee_estimate: str = "", path: str = TRACKER) -> None:
     """Upsert the county's row. NEVER sets request_sent — only a person does
     that, by editing this file or passing it explicitly elsewhere."""
     rows, seen = [], False
@@ -127,14 +166,21 @@ def track(county: str, county_fips: str, *, office: str | None = None, contact_p
                       "contact_page": contact_page or r.get("contact_page", ""),
                       "request_generated": date.today().isoformat(),
                       "request_file": request_file or r.get("request_file", ""),
+                      "queue": queue or r.get("queue", ""),
+                      "fee_estimate": fee_estimate or r.get("fee_estimate", ""),
                       "status": status, "notes": notes or r.get("notes", "")})
+            # A person's own entries are never overwritten by a regeneration.
+            if r.get("date_sent") and not r.get("response_due_date"):
+                r["response_due_date"] = response_due(r["date_sent"])
             seen = True
     if not seen:
         rows.append({"county": county, "county_fips": county_fips, "office": office or "",
                      "contact_page": contact_page or "", "request_generated": date.today().isoformat(),
-                     "request_file": request_file or "", "request_sent": "no", "date_sent": "",
-                     "response_received": "no", "response_date": "", "file_received": "no",
-                     "format": "", "status": status, "notes": notes})
+                     "request_file": request_file or "", "queue": queue,
+                     "fee_estimate": fee_estimate, "request_sent": "no", "date_sent": "",
+                     "response_due_date": "", "response_received": "no", "response_date": "",
+                     "file_received": "no", "format": "", "responsive_records": "",
+                     "appeal_needed": "no", "status": status, "notes": notes})
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="") as fh:

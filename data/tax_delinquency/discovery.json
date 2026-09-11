@@ -1,0 +1,459 @@
+{
+ "Ellis": {
+  "arcgis": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Ellis",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 5,
+  "portals": [
+   {
+    "text": "Search and Pay Taxes",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "Pay/View Taxes Online",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "Ennis",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Ellis County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "Search and Pay Taxes",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Ellis County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "Search and Pay Taxes",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Ellis County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "Search and Pay Taxes",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "Pay/View Taxes Online",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "Ennis",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Ellis County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "Search and Pay Taxes",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "Pay/View Taxes Online",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "Ennis",
+    "url": "https://actweb.acttax.com/ellis/ellis/index.jsp"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Ellis County Tax Office - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Tax Sales",
+    "url": "https://ellistaxoffice.com/tax-sales-2/"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://ellistaxoffice.com/tax-sales-2/"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://ellistaxoffice.com/tax-sales-2/"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://ellistaxoffice.com/tax-sales-2/"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://ellistaxoffice.com/tax-sales-2/"
+   }
+  ],
+  "site": "https://www.ellistaxoffice.com",
+  "vendor_hints": [
+   "act",
+   "bis"
+  ]
+ },
+ "Grayson": {
+  "arcgis": [],
+  "arcgis_unrelated": [
+   "https://graysoncotx.maps.arcgis.com/apps/instant/sidebar/index.html?appid=57a80a435ca149dc9f625ef7c25ae4a5",
+   "https://graysoncotx.maps.arcgis.com/apps/instant/sidebar/index.html?appid=ae02abe8df6749a3a6be99223ed34e29",
+   "https://graysoncotx.maps.arcgis.com/apps/instant/sidebar/index.html?appid=ae02abe8df6749a3a6be99223ed34e29"
+  ],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Grayson",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.grayson.tx.us",
+  "vendor_hints": []
+ },
+ "Guadalupe": {
+  "arcgis": [],
+  "arcgis_unrelated": [
+   "https://survey123.arcgis.com/share/344d59d323fd47b3bab8e8cd60b64585?field:incident_id=24-0014%2026APR%20Severe%20Weather",
+   "https://survey123.arcgis.com/share/344d59d323fd47b3bab8e8cd60b64585?lang=es&field:incident_id=24-0014%2026APR%20Severe%20Weather"
+  ],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Guadalupe",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.guadalupe.tx.us",
+  "vendor_hints": []
+ },
+ "Henderson": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Henderson",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.henderson-county.com/",
+  "vendor_hints": []
+ },
+ "Jefferson": {
+  "arcgis": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Jefferson",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 7,
+  "portals": [
+   {
+    "text": "Search Account / Pay Property Tax",
+    "url": "https://actweb.acttax.com/act_webdev/jefferson/index.jsp"
+   },
+   {
+    "text": "Search Account / Pay Property Tax",
+    "url": "https://actweb.acttax.com/act_webdev/jefferson/index.jsp"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "CANCELLATION OF OCTOBER 6TH SHERIFF SALE",
+    "url": "https://jeffcotax.com/cancellation-of-october-6th-sheriff-sale/"
+   },
+   {
+    "text": "[Read More...]",
+    "url": "https://jeffcotax.com/cancellation-of-october-6th-sheriff-sale/"
+   },
+   {
+    "text": "CANCELLATION OF OCTOBER 6TH SHERIFF SALE",
+    "url": "https://jeffcotax.com/cancellation-of-october-6th-sheriff-sale/"
+   },
+   {
+    "text": "[Read More...]",
+    "url": "https://jeffcotax.com/cancellation-of-october-6th-sheriff-sale/"
+   }
+  ],
+  "site": "https://www.jeffcotax.com",
+  "vendor_hints": [
+   "act"
+  ]
+ },
+ "Johnson": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Johnson",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.johnsoncountytaxoffice.org",
+  "vendor_hints": []
+ },
+ "Kaufman": {
+  "arcgis": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Kaufman",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 10,
+  "portals": [
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay online via the Kaufman County Tax Office",
+    "url": "https://actweb.acttax.com/kaufman/kaufman/index.jsp"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://actweb.acttax.com/kaufman"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   },
+   {
+    "text": "Tax Sales/Auctions",
+    "url": "https://www.kaufmancounty.net/532/Tax-SalesAuctions"
+   }
+  ],
+  "site": "https://www.kaufmancounty.net/247/Tax-Assessor",
+  "vendor_hints": [
+   "act"
+  ]
+ },
+ "Liberty": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Liberty",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.liberty.tx.us",
+  "vendor_hints": []
+ },
+ "Nueces": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Nueces",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 3,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.nuecesco.com",
+  "vendor_hints": [
+   "truth_in_taxation"
+  ]
+ },
+ "Parker": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Parker",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.parkercountytx.gov",
+  "vendor_hints": []
+ },
+ "Webb": {
+  "arcgis": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Webb",
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [
+   {
+    "text": "Public Record Search",
+    "url": "https://countyfusion13.govos.com/countyweb/loginDisplay.action?countyname=WebbTX"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.webbcountytx.gov",
+  "vendor_hints": [
+   "govtech"
+  ]
+ }
+}

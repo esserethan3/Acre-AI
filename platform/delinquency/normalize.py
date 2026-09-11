@@ -29,8 +29,21 @@ from decimal import Decimal, InvalidOperation
 # Dallas's roll carries live receivables back to 1974 — a real property tax lien
 # is not extinguished by the passage of time the way a personal-property suit is,
 # so a 1970s year on a cumulative roll is data, not corruption. The floor exists
-# only to catch a column that is not a year at all, and 1950 still does that.
-MIN_TAX_YEAR = 1950
+# only to catch a column that is not a year at all.
+#
+# IT WAS 1950, CHOSEN WHEN 1974 WAS THE OLDEST YEAR ANYBODY HAD SEEN, AND THAT
+# WAS TOO HIGH. Tarrant's receivable file carries 47 rows for tax years 1939 to
+# 1949, each with a balance and each with a delinquency date of 1 February in
+# the following year — 1939 levied, 02/01/1940 delinquent, $5.60 still owed.
+# That is the shape of a real receivable, not a misread column, and the floor
+# was silently dropping the tax year off every one of them: the record still
+# became DELINQUENT (the rule reads the date, not the year) but lost the year,
+# so a parcel's oldest_delinquent_year could be a decade wrong.
+#
+# 1900 still does the job the floor exists for. A column that is not a year
+# reads as 0701 (a date's first four digits), 1234, or a levy amount, and all
+# of those fail either the four-digit match or this bound.
+MIN_TAX_YEAR = 1900
 MAX_TAX_YEAR_AHEAD = 1          # next year's roll can exist before 1 January
 
 _MONEY_STRIP = re.compile(r"[\s$,]")

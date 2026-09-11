@@ -585,8 +585,18 @@ Three facts about the file worth carrying forward:
   `Stats.txt` — 0.004% apart, and the record count matches exactly. This is the
   first county whose total can be checked against a number the county itself
   published.
-- **Tax years run back to 1939.** Older than Dallas's 1974. The no-modern-floor
-  rule keeps earning its place.
+- **Tax years run back to 1939 — and the parser was quietly refusing them.**
+  47 receivables for 1939-1949, each with a balance and a delinquency date of
+  1 February the following year (1939 levied, 02/01/1940 delinquent, $5.60 still
+  owed). That is the shape of a real receivable, not a misread column. But
+  `MIN_TAX_YEAR` was **1950**, and its own comment gave the reason: the floor
+  was set when Dallas's 1974 was the oldest year anybody had seen, and "1950
+  still does that". Tarrant is the counter-example. The rows still became
+  DELINQUENT — the rule reads the delinquency date, not the year — but each
+  lost its tax year, so a parcel's `oldest_delinquent_year` could come out a
+  decade wrong. Floor lowered to 1900, which still refuses every shape a
+  not-a-year column actually takes (`0701` from a date, `1234`, `9999`, and any
+  two-digit year). Dallas and Cameron re-folded and PASSED unchanged.
 - **96,397 records are not Tarrant property.** Tarrant collects for slices of
   Denton, Ellis, Johnson, Parker and Wise and stamps each with an Overlap
   County Code. Excluded by design.

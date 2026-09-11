@@ -311,6 +311,13 @@ def cmd_import(args) -> int:
 
 
 def main() -> int:
+    # `cli.py status | head` closes stdout early; without this the CLI dies with
+    # a BrokenPipeError traceback instead of simply stopping.
+    import signal
+    try:
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    except (AttributeError, ValueError):                    # not POSIX, or not the main thread
+        pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status"); s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_status)

@@ -215,6 +215,11 @@ def cmd_discover(args) -> int:
     # Carry each lead onto its county so the registry shows where to start.
     # This is a POINTER, not a status: classify.py is what turns a lead into a
     # research state, and only where the probe read enough to support one.
+    #
+    # RE-READ FIRST. A statewide sweep runs for hours, and writing back the
+    # registry it loaded at the start would silently undo every county
+    # classified by hand while it ran. Only the discovery pointer is written.
+    counties = R.load()
     for n in names:
         rec = leads.get(n)
         if rec and n in counties:

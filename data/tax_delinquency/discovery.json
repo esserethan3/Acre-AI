@@ -103,6 +103,46 @@
    "bis"
   ]
  },
+ "Burnet": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Burnet",
+  "fetched": [
+   "https://www.burnetcountytexas.org",
+   "https://www.burnetcountytexas.org/m/newsflash/home/detail/25",
+   "https://www.burnetcountytexas.org/FormCenter/General-Forms-4/Report-a-Concern-46",
+   "https://www.burnetcountytexas.org/m/newsflash/Home/Detail/27",
+   "https://burnet-cad.org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 5,
+  "portals": [
+   {
+    "text": "Truth in Taxation",
+    "url": "https://burnet-cad.org/property-truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Burnet CAD - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.burnetcountytexas.org",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
+  ]
+ },
  "Ector": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -407,6 +447,28 @@
    "true_automation",
    "truth_in_taxation"
   ]
+ },
+ "Hood": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Hood",
+  "fetched": [
+   "https://www.hoodcounty.texas.gov",
+   "https://hoodcounty.texas.gov/government/open_record_requests.php",
+   "https://www.hoodcounty.texas.gov/courts/county_clerk/birth_death_and_marriage_records/marriage_licenses/index.php"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 3,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.hoodcounty.texas.gov",
+  "tax_pages": 0,
+  "vendor_hints": []
  },
  "Hunt": {
   "arcgis": [],
@@ -729,6 +791,27 @@
   "tax_pages": 0,
   "vendor_hints": []
  },
+ "Potter": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Potter",
+  "fetched": [
+   "https://www.co.potter.tx.us",
+   "https://www.prad.org"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.potter.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": []
+ },
  "Randall": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -781,6 +864,58 @@
   "vendor_hints": [
    "propertytaxpayments",
    "truth_in_taxation"
+  ]
+ },
+ "Rockwall": {
+  "arcgis": [],
+  "arcgis_unrelated": [
+   "https://county-rockwallcounty.hub.arcgis.com/"
+  ],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Rockwall",
+  "fetched": [
+   "https://www.rockwallcountytexas.com",
+   "https://www.rockwallcountytexas.com/m/newsflash/home/detail/940",
+   "https://www.rockwallcountytexas.com/205/Tax-Office",
+   "https://www.rockwallcountytexas.com/m/newsflash/home/detail/1080",
+   "https://www.rockwallcountytexas.com/1407/Records-and-Transparency",
+   "https://www.rockwallcountytexas.com/1335/Records",
+   "https://www.rockwallcad.com"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 7,
+  "portals": [
+   {
+    "text": "Official Public Records",
+    "url": "https://rockwalltx-web.tylerhost.net/web/"
+   },
+   {
+    "text": "TNT Information - Rockwall Central Appraisal District (rockwallcad.com)",
+    "url": "https://www.rockwallcad.com/truth-in-taxation"
+   },
+   {
+    "text": "Public Access Records",
+    "url": "https://rockwalltx-web.tylerhost.net/web/user/disclaimer"
+   },
+   {
+    "text": "Public Access Records",
+    "url": "https://rockwalltx-web.tylerhost.net/web/user/disclaimer"
+   },
+   {
+    "text": "",
+    "url": "https://rockwalltx-web.tylerhost.net/web/user/disclaimer"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.rockwallcountytexas.com",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "truth_in_taxation",
+   "tyler"
   ]
  },
  "Taylor": {
@@ -1012,6 +1147,51 @@
   "tax_pages": 1,
   "vendor_hints": [
    "bis"
+  ]
+ },
+ "Wise": {
+  "arcgis": [],
+  "arcgis_unrelated": [
+   "https://survey123.arcgis.com/share/ffb15620dfe140948a696cab1f192aed?portalUrl=https://wisegis.co.wise.tx.us/portal",
+   "https://survey123.arcgis.com/share/ffb15620dfe140948a696cab1f192aed?portalUrl=https://wisegis.co.wise.tx.us/portal"
+  ],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Wise",
+  "fetched": [
+   "https://www.co.wise.tx.us",
+   "https://wise-cad.com/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 2,
+  "portals": [
+   {
+    "text": "Hotel Occupancy Tax",
+    "url": "https://actweb.acttax.com/hot/login.jsp?county_id=164000000"
+   },
+   {
+    "text": "Truth in Taxation",
+    "url": "https://wise-cad.com/truth-in-taxation/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2026 Copyright Wise County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.wise.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "act",
+   "bis",
+   "truth_in_taxation"
   ]
  }
 }

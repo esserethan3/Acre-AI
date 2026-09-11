@@ -144,3 +144,130 @@ tax website is not a status.
 
 `cli.py next` gives the queue, ACRE's own counties first. The registry is the
 checkpoint; a session resumes rather than restarting.
+
+---
+
+# Session 2 — 2026-09-11
+
+## Travis County — CONFIRMED_AUTOMATED
+Collector: Travis County Tax Office. Source: the tax office's own open-data CSV,
+`tax-office.traviscountytx.gov/voterdata/TaxDelqOpenData.csv`, Last-Modified
+2026-09-09, with a published field-by-field layout PDF.
+
+8,258 delinquent accounts, one row each. **7,401 parcels matched (90.5% of
+records, 90.0% of source dollars — the two rates agreeing is the check that
+matters).** $73.2M of $81.4M. 120 parcels in tax suit. Years 1990–2024.
+
+*Identifier, derived from the layout then verified:* the 14-digit account is
+`0` + a 9-digit property id + a 4-digit sequence (trailing `0000` on 95.6%),
+and the 9-digit id is ACRE's Travis apn.
+
+*Two caveats the county states itself:* a Cause # "does not guarantee suit has
+been or will be filed", so suit comes from Judgement Date instead; and a blank
+1st-Year-Delinquent means "fees only, no taxes", which is why 56% of records
+carry no year.
+
+*Completeness NOT independently verified* — no county-published delinquent
+count exists to check 8,258 against, and the open-data portal's Delinquent
+Parcels page is marked Expired.
+
+## Collin County — CONFIRMED_AUTOMATED
+Collector: Collin County Tax Assessor-Collector. Source: a dedicated
+`delinquent-tax-roll.zip`, four members — AM master, AR receivable, AS a
+year-by-year summary the county computes itself, TU the taxing-unit codes.
+
+**RECONCILES TO THE CENT.** The AS member totals 240,712 receivables and
+$55,662,412.95, and every year from 1989 to 2025 agrees exactly with the AR
+detail. (A first attempt showed a suspicious exact 2× discrepancy; that was my
+own error — the AS file ends with an `ALL` grand-total row I had summed
+alongside the per-year rows.)
+
+72,078 real-property rows, 55,312 matched (76.7%), **6,137 parcels**, 396 in
+suit, $30.1M, years 1989–2025. 168,634 personal-property and mineral rows
+excluded by design.
+
+*Identifier:* the account prefix is the property type — `P` personal (12,222)
+and `M` mineral (669) match **zero** ACRE parcels, which is exactly what a
+business's personal-property debt should do against a land parcel; `R` real
+(9,689) matches once separators are stripped.
+
+*Limitation:* deferral is not captured — the deferral dates live in the AM
+master and this layer reads AR, so a Collin deferral currently reads as
+ordinary delinquency.
+
+## Denton County — CONFIRMED_DOWNLOAD (identifier blocked)
+Page titled "Tax Roll Data – Current & Delinquent"; the county cites Tax Code
+1.10 as the mandate. Two dated archives on a public HTTPS directory:
+`AM/AR/AS/TU` is the **attorney (delinquent)** file, `MM/MR/MS/TU` the
+**mortgage (full)** roll. 223,564 receivable rows, all exactly 224 bytes.
+
+**Its AR layout is byte-identical to Collin's** — the same tax-software vendor
+ships Master/Receivable/Statistic/TaxUnit to Tarrant, Collin and Denton, so one
+adapter shape already serves three counties.
+
+*Blocker:* the master's "Appraisal District Number" was tested as a crosswalk
+and rejected — it is heterogeneous (`0181710-0172652-RI`, `637940DEN`,
+`M1057-000F32-2005`) and matches 2.5%.
+
+*Security note:* the county prints SFTP credentials on its own page. They are
+**not** stored here; the HTTPS directory serves the same files without them.
+
+## Bell County — CONFIRMED_DOWNLOAD (identifier blocked)
+**The collector is the appraisal district** — Bell County contracts collection
+to the Tax Appraisal District of Bell County, so the delinquent roll lives on
+the CAD's data portal, not the assessor-collector's site. A good illustration
+of why the collector must be identified rather than assumed.
+
+`BellCAD_Delinquent_Roll_Condensed_20260717.xlsx`, 18,867 rows, opened and
+inspected. An explicit `prop_type` column splits Real Property 8,307 /
+Personal 5,074 / Auto 3,114 / MH 2,372, and the 10,559 non-real ids match zero
+ACRE parcels.
+
+*Blocker:* `prop_id` matched ACRE's Bell apn 0% raw and 0% zero-padded to
+8/9/10/11/12 characters. ACRE's Bell key is a geo id — agreeing with the note
+already in `data/taxroll/sources.yaml`. The 144 raw coincidental matches
+(1.7%) are numeric collisions and are not used.
+
+*New format:* `years_owed` is a **range string** on 8,466 rows (`2016-2021`).
+
+## Williamson County — CONFIRMED_DOWNLOAD (not yet parsed)
+"Current Year and Prior Taxes Due", zip and Excel, dated 2026-09-08, plus a
+Tax File Layout PDF. Fetched and opened: 109,659,678 bytes of fixed-width text.
+Offsets deliberately **not** inferred from sample rows — the layout PDF is read
+first or not at all.
+
+## El Paso County — RECORDS_REQUEST_REQUIRED
+An **El Paso Consolidated Tax Office** (city, county and districts together, so
+one request covers more units than in a split-collector county). A complete
+Delinquent Tax Roll exists as a named product for a **$73.20** cost-recovery
+fee, Excel or zipped text, ~2 business days. Source quality is fine; it simply
+cannot be fetched.
+
+## Fort Bend, Galveston — PARTIAL (shared vendor question)
+Both link the **ACT (acttax.com)** contracted portal as their public tax
+system, as Bexar does. The portal's landing page documents only its search
+interface and says nothing about whether an account view labels prior-year
+delinquency. All three stay PARTIAL on that same unanswered question; walking
+accounts to answer it would be abusive.
+
+## Montgomery County — RECORDS_REQUEST_REQUIRED
+The only delinquency-adjacent products are **Tax Trust Listings** and
+foreclosure-sale information. Those are not full delinquency coverage — a
+tax-trust list is property already struck off, the far end of the process, and
+a parcel can be delinquent for years without appearing on it.
+
+## Hidalgo County — RECORDS_REQUEST_REQUIRED (weakly researched)
+Search surfaced the appraisal district's portals, not the assessor-collector's
+own data products. The collector holds the delinquent roll, so the request is
+addressed there. **Re-check before relying on this** — the tax office's own
+site was not reached directly.
+
+## Hays County — RECORDS_REQUEST_REQUIRED
+Nothing published beyond the statutory delinquency explanation and links to
+search tools. ACRE-relevant Hill Country, so worth a call as well as a letter.
+
+## Comal County — PARTIAL
+The tax office publishes a page named `DelinquentTaxRoll.html` — a promising
+signal — but the fetch returned HTTP 503 and **the contents were not seen**.
+Not promoted on a page title; that is the whole point of the evidence rule.
+Retry is the next step.

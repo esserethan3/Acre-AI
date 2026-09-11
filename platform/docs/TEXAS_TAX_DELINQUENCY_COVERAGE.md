@@ -8,24 +8,24 @@ Two measurements, and they are not the same measurement. A county that is portal
 
 | | Counties | Share | ACRE parcels | Share |
 |---|---:|---:|---:|---:|
-| **Researched** | 31 / 254 | 12.2% | 7,766,004 | 64.1% |
-| Machine-readable (download/API) | 8 | 3.1% | 3,125,602 | 25.8% |
-| Ingesting here today | 4 | 1.6% | 1,637,443 | 13.5% |
+| **Researched** | 32 / 254 | 12.6% | 7,820,184 | 64.5% |
+| Machine-readable (download/API) | 9 | 3.5% | 3,179,782 | 26.2% |
+| Ingesting here today | 5 | 2.0% | 1,691,623 | 14.0% |
 
-**NOT_RESEARCHED: 223** — the target is zero. 223 counties remain unexamined.
+**NOT_RESEARCHED: 222** — the target is zero. 222 counties remain unexamined.
 
 ACRE holds parcels in 253 counties.
 
 | Status | Counties | Means |
 |---|---:|---|
-| CONFIRMED_AUTOMATED | 4 | a verified delinquency source AND ingestion running against it here |
+| CONFIRMED_AUTOMATED | 5 | a verified delinquency source AND ingestion running against it here |
 | CONFIRMED_DOWNLOAD | 4 | a verified bulk file of delinquent accounts; ingestion not yet built |
 | CONFIRMED_API | 0 | a verified API that returns delinquent tax information |
 | CONFIRMED_PORTAL | 3 | the official portal shows delinquency per account; no bulk route confirmed |
 | PARTIAL | 4 | some delinquency information exists; countywide completeness unverified |
 | RECORDS_REQUEST_REQUIRED | 10 | no usable public electronic bulk source found; PIA request prepared |
 | BLOCKED | 6 | a technical or access barrier prevents responsible collection |
-| NOT_RESEARCHED | 223 | not yet examined |
+| NOT_RESEARCHED | 222 | not yet examined |
 
 A county is only above NOT_RESEARCHED when a URL was actually fetched and what was seen in it is recorded in the registry's `evidence`. Finding a tax website is not a status; establishing that a source exposes DELINQUENCY is.
 
@@ -35,6 +35,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 
 | County | Access | Automation | Semantic | Match | Reconciled | Current year | Tax suit | Vendor |
 |---|---|---|---|---:|---|---|---|---|
+| Angelina | BULK_DOWNLOAD | AUTOMATED | MEDIUM | 68.7% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT 'trwfile' delinquent export (CONFIRMED) |
 | Cameron | BULK_DOWNLOAD | AUTOMATED | HIGH | 99.5% | PARTIAL | EXCLUDED_NOT_ASSERTED | POSSIBLE | EZ-TAX 3.6 (CONFIRMED) |
 | Collin | BULK_DOWNLOAD | AUTOMATED | HIGH | 76.7% | PASSED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
 | Dallas | BULK_DOWNLOAD | AUTOMATED | HIGH | 71.5% | NO_AGGREGATE_PUBLISHED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Dallas TRW (county-built) (CONFIRMED) |
@@ -73,6 +74,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 
 | County | FIPS | Collector | Source type | Bulk | API | Delinquency confirmed | Status | Confidence | Update | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Angelina | 48005 | Angelina County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | UNKNOWN | Discovered by the statewide sweep: the only DISCOVERY_HIGH in the first 63 counties probed |
 | Bell | 48027 | Tax Appraisal District of Bell County (the CAD collects; the county contracts collection to it) | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | HIGH | UNKNOWN | A good illustration of why the collector must be identified rather than assumed: in Bell the appraisal district collects, and the delinquent |
 | Bexar | 48029 | Bexar County Tax Assessor-Collector | contracted_portal | no | no | partial | PARTIAL | LOW | UNKNOWN | PARTIAL — the contracted portal is the county's public tax system and per-account balances exist, but it is not yet verified that the portal |
 | Brazoria | 48039 | Brazoria County Tax Assessor-Collector | — | — | no | no | BLOCKED | UNKNOWN | UNKNOWN | Second-largest unresearched county in ACRE |
@@ -105,14 +107,14 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Webb | 48479 | Webb County Tax Assessor-Collector (Patricia Barrera) | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Williamson | 48491 | Williamson County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | MEDIUM | UNKNOWN | CONFIRMED_DOWNLOAD on a verified file that was actually fetched and opened |
 
-## Not yet researched (223)
+## Not yet researched (222)
 
-222 of them hold ACRE parcels and are worked first. `cli.py next` gives the queue; the registry is the checkpoint, so a run resumes rather than restarting.
+221 of them hold ACRE parcels and are worked first. `cli.py next` gives the queue; the registry is the checkpoint, so a run resumes rather than restarting.
 
-Next twenty: Henderson, Ector, Brazos, Midland, Hunt, Taylor, Randall, Tom Green, Gregg, Wichita, Polk, Angelina, Bastrop, Potter, Bowie, Rockwall, Hood, Burnet, Wise, Harrison
+Next twenty: Henderson, Ector, Brazos, Midland, Hunt, Taylor, Randall, Tom Green, Gregg, Wichita, Polk, Bastrop, Potter, Bowie, Rockwall, Hood, Burnet, Wise, Harrison, Orange
 
 <details><summary>All unresearched counties</summary>
 
-Anderson, Andrews, Angelina, Aransas, Archer, Armstrong, Atascosa, Austin, Bailey, Bandera, Bastrop, Baylor, Bee, Blanco, Borden, Bosque, Bowie, Brazos, Brewster, Briscoe, Brooks, Brown, Burleson, Burnet, Caldwell, Calhoun, Callahan, Camp, Carson, Cass, Castro, Chambers, Cherokee, Childress, Clay, Cochran, Coke, Coleman, Collingsworth, Colorado, Comanche, Concho, Cooke, Coryell, Cottle, Crane, Crockett, Crosby, Culberson, Dallam, Dawson, DeWitt, Deaf Smith, Delta, Dickens, Dimmit, Donley, Duval, Eastland, Ector, Edwards, Erath, Falls, Fannin, Fayette, Fisher, Floyd, Foard, Franklin, Freestone, Frio, Gaines, Garza, Gillespie, Glasscock, Goliad, Gonzales, Gray, Gregg, Grimes, Hale, Hall, Hamilton, Hansford, Hardeman, Hardin, Harrison, Hartley, Haskell, Hemphill, Henderson, Hill, Hockley, Hood, Hopkins, Houston, Howard, Hudspeth, Hunt, Hutchinson, Irion, Jack, Jackson, Jasper, Jeff Davis, Jim Hogg, Jim Wells, Jones, Karnes, Kendall, Kenedy, Kent, Kerr, Kimble, King, Kinney, Kleberg, Knox, La Salle, Lamar, Lamb, Lampasas, Lavaca, Lee, Leon, Limestone, Lipscomb, Live Oak, Llano, Loving, Lynn, Madison, Marion, Martin, Mason, Matagorda, Maverick, McCulloch, McMullen, Medina, Menard, Midland, Milam, Mills, Mitchell, Montague, Moore, Morris, Motley, Nacogdoches, Navarro, Newton, Nolan, Ochiltree, Oldham, Orange, Palo Pinto, Panola, Parmer, Pecos, Polk, Potter, Presidio, Rains, Randall, Reagan, Real, Red River, Reeves, Refugio, Roberts, Robertson, Rockwall, Runnels, Rusk, Sabine, San Augustine, San Jacinto, San Patricio, San Saba, Schleicher, Scurry, Shackelford, Shelby, Sherman, Somervell, Starr, Stephens, Sterling, Stonewall, Sutton, Swisher, Taylor, Terrell, Terry, Throckmorton, Titus, Tom Green, Trinity, Tyler, Upshur, Upton, Uvalde, Val Verde, Van Zandt, Victoria, Walker, Waller, Ward, Washington, Wharton, Wheeler, Wichita, Wilbarger, Willacy, Wilson, Winkler, Wise, Wood, Yoakum, Young, Zapata, Zavala
+Anderson, Andrews, Aransas, Archer, Armstrong, Atascosa, Austin, Bailey, Bandera, Bastrop, Baylor, Bee, Blanco, Borden, Bosque, Bowie, Brazos, Brewster, Briscoe, Brooks, Brown, Burleson, Burnet, Caldwell, Calhoun, Callahan, Camp, Carson, Cass, Castro, Chambers, Cherokee, Childress, Clay, Cochran, Coke, Coleman, Collingsworth, Colorado, Comanche, Concho, Cooke, Coryell, Cottle, Crane, Crockett, Crosby, Culberson, Dallam, Dawson, DeWitt, Deaf Smith, Delta, Dickens, Dimmit, Donley, Duval, Eastland, Ector, Edwards, Erath, Falls, Fannin, Fayette, Fisher, Floyd, Foard, Franklin, Freestone, Frio, Gaines, Garza, Gillespie, Glasscock, Goliad, Gonzales, Gray, Gregg, Grimes, Hale, Hall, Hamilton, Hansford, Hardeman, Hardin, Harrison, Hartley, Haskell, Hemphill, Henderson, Hill, Hockley, Hood, Hopkins, Houston, Howard, Hudspeth, Hunt, Hutchinson, Irion, Jack, Jackson, Jasper, Jeff Davis, Jim Hogg, Jim Wells, Jones, Karnes, Kendall, Kenedy, Kent, Kerr, Kimble, King, Kinney, Kleberg, Knox, La Salle, Lamar, Lamb, Lampasas, Lavaca, Lee, Leon, Limestone, Lipscomb, Live Oak, Llano, Loving, Lynn, Madison, Marion, Martin, Mason, Matagorda, Maverick, McCulloch, McMullen, Medina, Menard, Midland, Milam, Mills, Mitchell, Montague, Moore, Morris, Motley, Nacogdoches, Navarro, Newton, Nolan, Ochiltree, Oldham, Orange, Palo Pinto, Panola, Parmer, Pecos, Polk, Potter, Presidio, Rains, Randall, Reagan, Real, Red River, Reeves, Refugio, Roberts, Robertson, Rockwall, Runnels, Rusk, Sabine, San Augustine, San Jacinto, San Patricio, San Saba, Schleicher, Scurry, Shackelford, Shelby, Sherman, Somervell, Starr, Stephens, Sterling, Stonewall, Sutton, Swisher, Taylor, Terrell, Terry, Throckmorton, Titus, Tom Green, Trinity, Tyler, Upshur, Upton, Uvalde, Val Verde, Van Zandt, Victoria, Walker, Waller, Ward, Washington, Wharton, Wheeler, Wichita, Wilbarger, Willacy, Wilson, Winkler, Wise, Wood, Yoakum, Young, Zapata, Zavala
 
 </details>

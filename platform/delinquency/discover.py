@@ -54,13 +54,18 @@ MAX_BYTES = 3_000_000
 # single server sees traffic any faster than before. The throttle is keyed by
 # host and guarded by a lock, so two workers that do land on one host — a
 # shared vendor portal, a county running its CAD on the same box — still queue.
-WORKERS = 6
+WORKERS = 10
+# TIMEOUTS ARE THE WHOLE COST OF A STATEWIDE SWEEP. Most county sites answer in
+# under a second; the handful that are dead or unreachable answered nowhere and
+# held a worker for 45 seconds each, which turned 223 counties into seven hours.
+# A county web server that cannot respond in eighteen seconds is not a source we
+# could depend on anyway, and the probe records the failure honestly either way.
 # Requests are cheap and pages are what we are counting. Guessed entry paths
 # mostly 404, and charging them against the page budget meant Ector spent all
 # 22 on guesses and never followed a single real link off its home page — two
 # "pages read" for a county with a full tax-office menu. So the two are now
 # separate budgets.
-MAX_REQUESTS = 45
+MAX_REQUESTS = 32
 _last: dict = {}
 _last_lock = threading.Lock()
 
@@ -102,7 +107,7 @@ def _throttle(host: str) -> None:
         time.sleep(wait)
 
 
-def get(u: str, timeout: int = 45) -> tuple:
+def get(u: str, timeout: int = 18) -> tuple:
     """(status, text, final_url). Status 0 means the request never landed."""
     host = urllib.parse.urlparse(u).netloc
     _throttle(host)
@@ -119,7 +124,7 @@ def get(u: str, timeout: int = 45) -> tuple:
         return 0, "", u
 
 
-def head(u: str, timeout: int = 25) -> dict:
+def head(u: str, timeout: int = 12) -> dict:
     """Size and type WITHOUT downloading. A 900 MB delinquent roll should not
     be pulled by a discovery pass — the point here is to find it, not to eat
     the disk finding it."""

@@ -84,38 +84,181 @@ counties:
   Angelina:
     county_name: Angelina
     county_fips: '48005'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Angelina County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.angelinacounty.net/tax/
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Angelina County Appraisal District
+      official_url: https://www.angelinacad.org/
+    taxing_units_collected:
+    - the units listed in the file's own JURISDICTION column
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+      source_type: bulk_download
+      official: true
+      source_url: https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip
+      landing_page_url: https://www.angelinacounty.net
+      file_format: fixed-width ASCII in ZIP (534-byte records, ACT 'trwfile' export)
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      owner_name: true
+      mailing_address: true
+      tax_year: true
+      taxing_unit: true
+      base_tax: true
+      total_due: true
+      delinquent_indicator: true
+      deferred_indicator: true
+      suit_indicator: true
+      installment_indicator: true
+      attorney_fee: true
+      court_cost: true
+      homestead_exemption: true
+      bankruptcy: true
+    account_identifier: field 4 TAX-UNIT-ACCT (Appraisal District No.), 15 bare digits; ACRE's Angelina
+      apn is the same digits dashed 4-3-3-3-2
+    automation_feasibility: EASY
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+    confidence: HIGH
+    public_access: public download, no login, no fee
+    usage_terms_url: https://www.angelinacounty.net
+    redistribution_notes: Texas tax roll is a public record (Tax Code 25.02/33.03). Owner and mailing
+      columns remain restricted by ACRE policy.
+    automation_notes: 'THE FINDING THAT MATTERS IS NOT ANGELINA. This file is ''trwfile.<date>.zip'' and
+      its members sit under usr2/spool/act/ — it is ACT''s product, shipped with its own layout document
+      inside the zip (trwfile_layout.txt). Field for field it IS the Dallas TRW layout: 534-byte records,
+      SUIT valued ''A,J,L'', DEFERRAL ''D'', DUE-DATE YYYYMMDD, LEVY-BALANCE with assumed decimals, TAX-UNIT-ACCT
+      as the appraisal district number. Dallas''s production config parses it unchanged.
+
+      So ACT is not the dead end this project recorded two rounds ago. Seven other ACT counties — Bexar,
+      Fort Bend, Galveston, McLennan, Jefferson, Ellis, Kaufman — were classified as having no bulk route
+      on the strength of their own pages not linking one. Every one of them needs re-checking for a trwfile,
+      and that is now the highest-value open lead in the programme.
+
+      THE SNAPSHOT IS STALE. The file''s own Read_Me says ''Amounts due are current as of 11/04/2025''
+      and the URL carries that date, so this is ten months old. Whether Angelina publishes a newer one
+      is unknown; the probe found only this.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip
+      checked: '2026-09-11'
+      saw: '6,447,662 bytes, link text ''Delinquent Tax Roll''. Members: usr2/spool/act/flat404.ANGELINACOUNTY.20251104
+        (49,848,090 bytes), usr2/spool/act/tcs404p..., usr2/spool/act/trwfile_layout.txt, and Important_Read_Me
+        stating ''Amounts due are current as of 11/04/2025''. 93,174 records, every one 534 bytes; 7,305
+        distinct appraisal-district accounts; tax years 1981-2024 (44 years); 13,099 rows suit-flagged
+        A or J; 7,131 deferrals'
+    - url: https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip#trwfile_layout.txt
+      checked: '2026-09-11'
+      saw: 'the layout document shipped inside the zip: 41 fields, ACCOUNT 1/34, YEAR 35/4, JURISDICTION
+        39/4, TAX-UNIT-ACCT 43/34 ''Appraisal District No.'', LEVY 77/11 assumed decimal, DATE-PAID 93/8,
+        DUE-DATE 101/8, LEVY-BALANCE 111/11, SUIT 122/1 "''A,J,L'' if suit is pending", CAUSENO, BANKCODE,
+        ATTORNEY 204/1 ''33.07 date is set'', DEFERRAL 219/1 "''D'' if deferred", SPLIT-PMTFLAG, TOT_AMT_DUE
+        490/11. Identical to Dallas''s TRW layout'
+    last_verified: '2026-09-11'
+    notes: 'Discovered by the statewide sweep: the only DISCOVERY_HIGH in the first 63 counties probed.'
+    quality:
+      access_status: BULK_DOWNLOAD
+      automation_status: AUTOMATED
+      semantic_confidence: MEDIUM
+      parcel_match_rate: 0.6869
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: INCLUDED_COUNTY_ASSERTS
+      tax_suit_confidence: CONFIRMED
+    vendor:
+      key: act_trw
+      name: ACT 'trwfile' delinquent export
+      version: null
+      proof: CONFIRMED
+    discovery:
+      classification: DISCOVERY_HIGH
+      checked: '2026-09-11'
+      note: the probe found the file; a person read the layout inside it
+    ingestion:
+      adapter: fixed_width
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      record_length: 534
+      implied_decimals: 2
+      delinquent_rule: past_due_date_with_balance
+      taxing_unit_type: unknown
+      source_date: null
+      columns:
+        account:
+        - 42
+        - 34
+        source_account:
+        - 0
+        - 34
+        tax_year:
+        - 34
+        - 4
+        taxing_unit:
+        - 38
+        - 4
+        base_tax:
+        - 76
+        - 11
+        due_date:
+        - 100
+        - 8
+        total_due:
+        - 489
+        - 11
+        suit_flag:
+        - 121
+        - 1
+        deferred_flag:
+        - 218
+        - 1
+        attorney_fee:
+        - 204
+        - 7
+        other_fee:
+        - 211
+        - 7
+        installment_flag:
+        - 488
+        - 1
+        owner:
+        - 225
+        - 40
+        mailing:
+        - 265
+        - 40
+      fields:
+        account: account
+        tax_year: tax_year
+        taxing_unit: taxing_unit
+        base_tax: base_tax
+        due_date: due_date
+        total_due: total_due
+        suit_flag: suit_flag
+        deferred_flag: deferred_flag
+        attorney_fee: attorney_fee
+        other_fee: other_fee
+        installment_flag: installment_flag
+        owner: owner
+        mailing: mailing
+      unit_code_map: true
+      flag_values:
+        suit:
+        - A
+        - J
+        - L
+        deferred:
+        - D
+        installment:
+        - Q
+        - H
+        - D
+        - Y
+      zip_member: null
   Aransas:
     county_name: Aransas
     county_fips: '48007'

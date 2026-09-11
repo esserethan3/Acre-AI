@@ -536,10 +536,30 @@ Across 206 probed counties the fingerprint counts are:
     act 17 · propertytaxpayments 16 · southwest_data 9 · harris_govern 5
     true_automation 5 · tyler 5 · go2gov 4
 
-**BIS is on 103 counties and has no entry in `vendors.yaml` at all.** It is the
-largest single lever in the programme and nothing is known about it. Whether
-BIS has any bulk route is the highest-value unanswered question here — bigger
-than the ACT `trwfile` lead, because it is four times as many counties.
+**BIS was not a lever. It was the largest false positive in the registry, and
+this paragraph originally said the opposite.**
+
+Written first as "the largest single lever in the programme ... bigger than the
+ACT trwfile lead, because it is four times as many counties". Then the URLs
+were actually looked at. All 106 counties link the same bare host, with no
+county-specific path, and the link text says what it is:
+
+> © 2024 Copyright Bandera CAD - Official Site - **Web Design By: BIS Consultants**
+
+BIS Consultants is a web design firm. Every hit was a footer credit on an
+appraisal district's website and said nothing whatever about who runs the
+county's tax system. Zero counties matched the `bistax` half of the pattern.
+The fingerprint is now `bistax` alone, the hint has been stripped from all 106
+leads, and the eight counties whose registry vendor had been set to `bis` on
+the strength of it have had that removed.
+
+This is the Parker-jury-portal error again — a fingerprint matching something
+that merely shares a vendor's name — at one hundred and six counties instead of
+one. The lesson worth keeping is not "check BIS": it is that **a fingerprint
+that fires on a footer is worse than no fingerprint**, because it manufactures
+a pattern across a hundred counties and invites exactly the reasoning above.
+Any hint appearing on a large fraction of counties should be read as evidence
+that the pattern is wrong, not that a giant has been found.
 
 ## Travis: the rule could not read the footnote
 Travis's open-data CSV has 8,258 accounts, every one with a positive

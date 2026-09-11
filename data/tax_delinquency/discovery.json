@@ -173,7 +173,6 @@
   "site": "https://www.andrewscountytax.com",
   "tax_pages": 5,
   "vendor_hints": [
-   "bis",
    "harris_govern",
    "propertytaxpayments",
    "truth_in_taxation"
@@ -278,7 +277,6 @@
   "tax_pages": 5,
   "vendor_hints": [
    "act",
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -681,7 +679,6 @@
   "site": "https://www.atascosacounty.texas.gov",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -784,7 +781,6 @@
   "site": "https://www.austincounty.com",
   "tax_pages": 6,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -833,9 +829,7 @@
   "sale_only": [],
   "site": "https://www.co.bailey.tx.us",
   "tax_pages": 2,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Bandera": {
   "arcgis": [],
@@ -1033,7 +1027,6 @@
   "site": "https://www.banderacounty.org",
   "tax_pages": 8,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments"
   ]
  },
@@ -1291,9 +1284,7 @@
   "sale_only": [],
   "site": "https://www.co.bastrop.tx.us",
   "tax_pages": 5,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Baylor": {
   "arcgis": [],
@@ -1468,7 +1459,6 @@
   "site": "https://www.co.bee.tx.us",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -1519,7 +1509,6 @@
   "site": "https://www.co.blanco.tx.us",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -1580,7 +1569,6 @@
   "site": "https://www.co.borden.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation"
   ]
@@ -1674,7 +1662,6 @@
   "site": "https://www.bosquecountytaxoffice.com",
   "tax_pages": 20,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "truth_in_taxation"
   ]
@@ -2035,9 +2022,7 @@
   "sale_only": [],
   "site": "https://www.brazostax.org",
   "tax_pages": 10,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Brewster": {
   "arcgis": [],
@@ -2130,7 +2115,6 @@
   "site": "https://www.brewstercounty.gov",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "true_automation",
    "truth_in_taxation"
   ]
@@ -2190,9 +2174,7 @@
   "sale_only": [],
   "site": "https://www.co.brooks.tx.us",
   "tax_pages": 1,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Brown": {
   "arcgis": [
@@ -2280,7 +2262,6 @@
   "site": "https://www.browncountytx.org",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "harris_govern"
   ]
  },
@@ -2314,7 +2295,6 @@
   "site": "https://www.co.burleson.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -2476,7 +2456,6 @@
   "site": "https://www.burnetcountytexas.org",
   "tax_pages": 16,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -2571,9 +2550,7 @@
   ],
   "site": "https://www.caldwellcad.org",
   "tax_pages": 4,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Calhoun": {
   "arcgis": [],
@@ -2669,7 +2646,6 @@
   "site": "https://www.calhouncotx.org",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -2800,9 +2776,7 @@
   "sale_only": [],
   "site": "https://www.co.callahan.tx.us",
   "tax_pages": 2,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Camp": {
   "arcgis": [],
@@ -3002,7 +2976,6 @@
   "site": "https://www.co.camp.tx.us",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation"
   ]
@@ -3185,7 +3158,6 @@
   "site": "https://www.co.castro.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -3485,7 +3457,6 @@
   "site": "https://www.co.cherokee.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "truth_in_taxation"
   ]
@@ -4117,7 +4088,6 @@
   "site": "https://www.co.colorado.tx.us",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation"
   ]
@@ -4215,7 +4185,6 @@
   "site": "https://www.co.comanche.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -4269,7 +4238,6 @@
   "site": "https://www.co.concho.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  },
@@ -4369,7 +4337,6 @@
   "site": "https://www.coryellcountytax.com",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "truth_in_taxation"
   ]
@@ -4679,7 +4646,6 @@
   "site": "https://www.dallam.org",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -4931,7 +4897,6 @@
   "site": "https://www.co.deaf-smith.tx.us",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  },
@@ -5061,7 +5026,6 @@
   "site": "https://www.deltacountytx.com",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -5466,7 +5430,6 @@
   "tax_pages": 2,
   "vendor_hints": [
    "act",
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -6012,7 +5975,6 @@
   "site": "https://www.co.erath.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -6053,7 +6015,6 @@
   "site": "https://www.co.falls.tx.us",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "truth_in_taxation"
   ]
@@ -6158,7 +6119,6 @@
   "site": "https://www.co.fayette.tx.us",
   "tax_pages": 0,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  },
@@ -6850,7 +6810,6 @@
   "site": "https://www.co.gaines.tx.us",
   "tax_pages": 12,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation"
   ]
@@ -7037,7 +6996,6 @@
   "site": "https://www.garzacounty.net",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation"
   ]
@@ -7484,9 +7442,7 @@
   "sale_only": [],
   "site": "https://www.co.gray.tx.us",
   "tax_pages": 3,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Gregg": {
   "arcgis": [],
@@ -7900,9 +7856,7 @@
   "sale_only": [],
   "site": "https://www.halecounty.org",
   "tax_pages": 3,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Hall": {
   "arcgis": [],
@@ -8301,7 +8255,6 @@
   "site": "https://www.co.hardin.tx.us",
   "tax_pages": 10,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -8519,7 +8472,6 @@
   "site": "https://www.co.hartley.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -8692,7 +8644,6 @@
   "site": "https://www.henderson-county.com/",
   "tax_pages": 8,
   "vendor_hints": [
-   "bis",
    "true_automation",
    "truth_in_taxation"
   ]
@@ -8938,7 +8889,6 @@
   "site": "https://www.hilltax.org",
   "tax_pages": 15,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -9365,7 +9315,6 @@
   "site": "https://www.co.hockley.tx.us",
   "tax_pages": 5,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "truth_in_taxation"
   ]
@@ -10213,7 +10162,6 @@
   "site": "https://www.houstoncountytaxoffice.com",
   "tax_pages": 19,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "custom_arcgis",
    "truth_in_taxation"
@@ -10311,7 +10259,6 @@
   "site": "https://www.co.howard.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -10385,7 +10332,6 @@
   "site": "https://www.co.hudspeth.tx.us",
   "tax_pages": 6,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  },
@@ -10817,9 +10763,7 @@
   "sale_only": [],
   "site": "https://www.co.jackson.tx.us",
   "tax_pages": 1,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Jasper": {
   "arcgis": [],
@@ -11107,7 +11051,6 @@
   "site": "https://www.co.jasper.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -11867,7 +11810,6 @@
   "site": "https://www.co.kendall.tx.us",
   "tax_pages": 8,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation"
   ]
@@ -11966,7 +11908,6 @@
   "site": "https://www.kenedycountytx.gov",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -12267,7 +12208,6 @@
   "site": "https://www.co.kerr.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -12537,7 +12477,6 @@
   "site": "https://www.co.kimble.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -12640,7 +12579,6 @@
   "site": "https://www.co.kinney.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -12716,7 +12654,6 @@
   "site": "https://www.knoxcountytexas.org",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -12794,9 +12731,7 @@
   "sale_only": [],
   "site": "https://www.lasallecountytxtax.org",
   "tax_pages": 5,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Lamar": {
   "arcgis": [],
@@ -12950,7 +12885,6 @@
   "site": "https://www.co.lamar.tx.us",
   "tax_pages": 7,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation"
   ]
@@ -12997,7 +12931,6 @@
   "site": "https://www.co.lamb.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -13133,7 +13066,6 @@
   "site": "https://www.co.lampasas.tx.us",
   "tax_pages": 8,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -13258,7 +13190,6 @@
   "site": "https://www.leetax.org",
   "tax_pages": 5,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  },
@@ -14069,7 +14000,6 @@
   "site": "https://www.co.llano.tx.us",
   "tax_pages": 7,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -14348,9 +14278,7 @@
   "sale_only": [],
   "site": "https://www.madisontax.org",
   "tax_pages": 9,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Marion": {
   "arcgis": [],
@@ -14569,7 +14497,6 @@
   "site": "https://www.marioncountytaxoffice.com",
   "tax_pages": 22,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -14798,7 +14725,6 @@
   "site": "https://www.co.mason.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -14957,9 +14883,7 @@
   "sale_only": [],
   "site": "https://www.co.matagorda.tx.us",
   "tax_pages": 1,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Maverick": {
   "arcgis": [],
@@ -15224,7 +15148,6 @@
   "tax_pages": 2,
   "vendor_hints": [
    "act",
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -15264,9 +15187,7 @@
   "sale_only": [],
   "site": "https://www.medinacountytexas.org",
   "tax_pages": 1,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Menard": {
   "arcgis": [],
@@ -15721,7 +15642,6 @@
   "site": "https://www.co.midland.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "southwest_data",
    "truth_in_taxation"
@@ -15916,9 +15836,7 @@
   ],
   "site": "https://www.co.mills.tx.us",
   "tax_pages": 6,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Mitchell": {
   "arcgis": [],
@@ -16041,7 +15959,6 @@
   "site": "https://www.co.mitchell.tx.us",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -16143,7 +16060,6 @@
   "site": "https://www.co.moore.tx.us",
   "tax_pages": 6,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -16471,7 +16387,6 @@
   "site": "https://www.co.nacogdoches.tx.us",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -17059,7 +16974,6 @@
   "site": "https://www.co.oldham.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -17530,7 +17444,6 @@
   "site": "https://www.co.orange.tx.us",
   "tax_pages": 21,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "truth_in_taxation"
   ]
@@ -17658,7 +17571,6 @@
   "site": "https://www.parmercounty.texas.gov",
   "tax_pages": 5,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -17862,7 +17774,6 @@
   "site": "https://www.co.presidio.tx.us",
   "tax_pages": 5,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments",
    "truth_in_taxation"
   ]
@@ -17983,7 +17894,6 @@
   "site": "https://www.co.rains.tx.us",
   "tax_pages": 10,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  },
@@ -18125,7 +18035,6 @@
   "site": "https://www.co.real.tx.us",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -18454,7 +18363,6 @@
   "site": "https://www.co.robertson.tx.us",
   "tax_pages": 5,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -19087,7 +18995,6 @@
   "site": "https://www.co.san-jacinto.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "true_automation"
   ]
  },
@@ -19212,7 +19119,6 @@
   "tax_pages": 7,
   "vendor_hints": [
    "act",
-   "bis",
    "harris_govern",
    "truth_in_taxation"
   ]
@@ -19359,9 +19265,7 @@
   "sale_only": [],
   "site": "https://www.schleichercounty.gov",
   "tax_pages": 5,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Scurry": {
   "arcgis": [],
@@ -19521,7 +19425,6 @@
   "site": "https://www.co.scurry.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "true_automation",
    "truth_in_taxation"
   ]
@@ -19676,9 +19579,7 @@
   "sale_only": [],
   "site": "https://www.shackelfordcounty.org",
   "tax_pages": 4,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Shelby": {
   "arcgis": [],
@@ -20122,7 +20023,6 @@
   "tax_pages": 7,
   "vendor_hints": [
    "act",
-   "bis",
    "go2gov"
   ]
  },
@@ -20568,9 +20468,7 @@
   "sale_only": [],
   "site": "https://www.co.sutton.tx.us",
   "tax_pages": 2,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Swisher": {
   "arcgis": [],
@@ -20619,7 +20517,6 @@
   "site": "https://www.co.swisher.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -20894,7 +20791,6 @@
   "site": "https://www.taylorcounty.texas.gov",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -20957,7 +20853,6 @@
   "site": "https://www.co.terrell.tx.us",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  },
@@ -20989,7 +20884,6 @@
   "site": "https://www.co.terry.tx.us",
   "tax_pages": 1,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -21346,7 +21240,6 @@
   "site": "https://www.co.titus.tx.us",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -21648,9 +21541,7 @@
   ],
   "site": "https://www.co.trinity.tx.us",
   "tax_pages": 4,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Tyler": {
   "arcgis": [],
@@ -21944,7 +21835,6 @@
   "site": "https://www.co.tyler.tx.us",
   "tax_pages": 4,
   "vendor_hints": [
-   "bis",
    "certified_payments",
    "truth_in_taxation",
    "tyler"
@@ -22073,7 +21963,6 @@
   "tax_pages": 3,
   "vendor_hints": [
    "act",
-   "bis",
    "tyler"
   ]
  },
@@ -22257,7 +22146,6 @@
   "site": "https://www.uvaldecounty.gov",
   "tax_pages": 10,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -22961,7 +22849,6 @@
   "tax_pages": 13,
   "vendor_hints": [
    "act",
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -23046,7 +22933,6 @@
   "site": "https://www.co.walker.tx.us",
   "tax_pages": 3,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -23118,7 +23004,6 @@
   "tax_pages": 1,
   "vendor_hints": [
    "act",
-   "bis",
    "go2gov"
   ]
  },
@@ -23370,7 +23255,6 @@
   "site": "https://www.co.washington.tx.us",
   "tax_pages": 5,
   "vendor_hints": [
-   "bis",
    "harris_govern",
    "truth_in_taxation"
   ]
@@ -23638,9 +23522,7 @@
   "sale_only": [],
   "site": "https://www.wichitatax.com",
   "tax_pages": 3,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Wilbarger": {
   "arcgis": [],
@@ -23825,7 +23707,6 @@
   "site": "https://www.co.willacy.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -23913,7 +23794,6 @@
   "site": "https://www.wilsoncountytx.gov",
   "tax_pages": 15,
   "vendor_hints": [
-   "bis",
    "true_automation",
    "truth_in_taxation"
   ]
@@ -24234,7 +24114,6 @@
   "tax_pages": 6,
   "vendor_hints": [
    "act",
-   "bis",
    "harris_govern",
    "truth_in_taxation"
   ]
@@ -24447,9 +24326,7 @@
   "sale_only": [],
   "site": "https://www.woodcountytax.com",
   "tax_pages": 20,
-  "vendor_hints": [
-   "bis"
-  ]
+  "vendor_hints": []
  },
  "Yoakum": {
   "arcgis": [],
@@ -24590,7 +24467,6 @@
   "site": "https://www.co.yoakum.tx.us",
   "tax_pages": 2,
   "vendor_hints": [
-   "bis",
    "propertytaxpayments"
   ]
  },
@@ -24885,7 +24761,6 @@
   "site": "https://www.co.zapata.tx.us",
   "tax_pages": 6,
   "vendor_hints": [
-   "bis",
    "truth_in_taxation"
   ]
  },
@@ -24980,7 +24855,6 @@
   "site": "https://www.co.zavala.tx.us",
   "tax_pages": 6,
   "vendor_hints": [
-   "bis",
    "certified_payments"
   ]
  }

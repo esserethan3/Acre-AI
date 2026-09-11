@@ -58,7 +58,15 @@ FINGERPRINTS = {
     "certified_payments": r"certifiedpayments\.net",
     "govtech":          r"govtechtaxpro|govos\.com",
     "southwest_data":   r"\bswdata\b|southwestdata",
-    "bis":              r"bisconsultants|bistax",
+    # NOT bisconsultants.com. BIS Consultants is a WEB DESIGN firm — "The Best
+    # Technology Solutions for Government" — and every Texas appraisal district
+    # it builds a site for carries a footer reading "© Copyright <X> CAD -
+    # Official Site - Web Design By: BIS Consultants". That footer link made
+    # BIS the most common vendor fingerprint in the entire sweep, on 106 of 222
+    # counties, and it says nothing whatever about who runs the county's tax
+    # system. Zero counties matched the bistax half. This was the same error as
+    # Parker's jury portal reading as Tyler, one hundred and six counties wide.
+    "bis":              r"bistax",
     "govease":          r"govease\.com",
     "propertytaxpayments": r"propertytaxpayments\.net|/truth-in-taxation-summary-en-us|/landing-page-en-us",
     "go2gov":           r"go2gov\.net",

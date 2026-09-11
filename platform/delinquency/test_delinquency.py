@@ -617,6 +617,39 @@ for _href, _text in [("/treasurer", "County Treasurer"), ("/sheriff", "Sheriff's
     check(not DSC.FOLLOW.search(f"{_href} {_text}"),
           f"but {_text!r} is not — widening the net is not the same as dropping it")
 
+section("a fingerprint that fires on a footer is worse than no fingerprint")
+# BIS Consultants is a WEB DESIGN firm. Its credit line sits in the footer of
+# every appraisal district site it builds, and the fingerprint matched it on
+# 106 of 222 counties — making it the most common vendor hint in the entire
+# sweep while saying nothing about who runs anybody's tax system. The same
+# error as Parker's jury portal reading as Tyler, a hundred counties wide.
+import vendors as VEN               # noqa: E402
+_footer = ('<footer>© 2024 Copyright Bandera CAD - Official Site - '
+           'Web Design By: <a href="https://bisconsultants.com/">BIS Consultants</a></footer>')
+check("bis" not in VEN.fingerprint(_footer),
+      "a web-design credit in a footer is not a tax vendor")
+check("bis" in VEN.fingerprint("https://bistax.example.gov/search"),
+      "the actual product path still fingerprints")
+check("tyler" not in VEN.fingerprint("https://jury.tylerapp.com/parker"),
+      "and the case this rhymes with stays fixed: a jury portal is not a tax vendor")
+
+section("an unknown date format is refused, not silently treated as another one")
+# _ymd understood "MMDDYYYY" and quietly treated anything else as YYYYMMDD.
+# Tarrant's config said "MM/DD/YYYY" — what its own layout document calls the
+# format, and the obvious thing to write — so every date in a 13.8M-record
+# file parsed to None, past_due_date_with_balance established nothing, and the
+# run looked like a county with no delinquency instead of a typo.
+check(A.date_format({"date_format": "MM/DD/YYYY"}) == "MMDDYYYY",
+      "the punctuated spelling a county's own layout uses is accepted")
+check(A._ymd("07/01/2026", "MMDDYYYY") == "2026-07-01", "and it parses")
+check(A._ymd("01/01/9999", "MMDDYYYY") is None, "while a null sentinel stays None")
+try:
+    A.check_config({"date_format": "DD.MM.YY", "fields": {}})
+    check(False, "an unknown date format is refused")
+except ValueError as _e:
+    check("nulls every date" in str(_e),
+          "an unknown date format is refused, and says what it would have cost")
+
 section("a county's own 'we cannot tell you' sentinel outranks the rule")
 # Travis publishes a delinquent file whose 1st Year Delinquent is "0000" or
 # blank on 4,606 of 8,258 rows carrying $27.4M, and its layout says what that

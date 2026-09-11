@@ -14036,7 +14036,7 @@ counties:
   Titus:
     county_name: Titus
     county_fips: '48449'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -14046,32 +14046,64 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
+      source_type: scanned_struck_off_list
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://titus-cad.org/
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: the only delinquency-adjacent document Titus publishes is a scanned struck-off list,
+      which is neither machine-readable nor countywide coverage
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    automation_notes: 'PIA request to the Titus County tax assessor-collector for the existing electronic
+      delinquent tax roll. Do NOT treat the struck-off list as coverage: it names only property that reached
+      foreclosure and was bid off to the taxing units, which is the far tail of delinquency, and it is
+      a scan.'
+    records_request_required: true
+    evidence:
+    - url: https://titus-cad.org/
+      checked: '2026-09-11'
+      saw: 'front page links six documents: a change-of-address form, an open-records request form, an
+        ARB application, exemption information, the Public Information Act, and one labelled ''Tax Properties
+        Struck Off''. No delinquent tax roll, unpaid-account file or bulk export is offered, and there
+        is no data or downloads page.'
+    - url: https://titus-cad.org/wp-content/uploads/2026/06/struck-off-list.pdf
+      checked: '2026-09-11'
+      saw: 384,238 bytes, 4 pages. pdfimages reports one 850x1100 rgb JPEG per page at 100 ppi and pdffonts
+        reports no embedded fonts, so there is no text layer; pdftotext returns nothing. A scan of a printed
+        struck-off list.
+    last_verified: '2026-09-11'
+    notes: 'Titus CAD''s front page links six documents. Five are forms and notices. The sixth is labelled
+      by the district ''Tax Properties Struck Off'' and points at struck-off-list.pdf.
+
+      Downloaded and examined: 384,238 bytes, four pages, and every page is a single 850x1100 JPEG at
+      100 ppi. pdffonts reports no embedded font and pdftotext extracts nothing, so the document has no
+      text layer at all — it is a photocopy, not a file.
+
+      Even if it were text it would not be coverage. A struck-off list names property that has already
+      been through foreclosure and been bid off to the taxing units; it is the far tail of delinquency,
+      not the population.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: DOWNLOAD
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: SALE_TAIL_ONLY
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Tom Green:
     county_name: Tom Green
     county_fips: '48451'

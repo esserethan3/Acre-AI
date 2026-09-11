@@ -233,5 +233,43 @@ def main(argv: list) -> int:
     return 0
 
 
+def record(names=None) -> int:
+    """Write every stored hunt into the registry as evidence.
+
+    A hunt never sets a status. A county whose hunt found a candidate file is
+    REPORTED, loudly, because if it already reads RECORDS_REQUEST_REQUIRED then
+    that status is wrong and a person has to open the file. A county whose hunt
+    found nothing gets a row saying exactly what was asked for, which is what
+    turns "no page linked a file" into a finding somebody can defend."""
+    import record as REC
+    doc = REC.load()
+    hunts = load_hunts()
+    added, flagged = 0, []
+    for n, r in sorted(hunts.items()):
+        if names and n not in names:
+            continue
+        if n not in doc["counties"]:
+            print(f"{n:<16} not in the registry — skipped")
+            continue
+        rows = evidence(r, r.get("checked") or "")
+        if not rows:
+            continue
+        got = REC.add_evidence(doc, n, rows, checked=r.get("checked") or "")
+        added += got
+        if r.get("files"):
+            st = doc["counties"][n].get("research_status")
+            flagged.append((n, st, len(r["files"])))
+    REC.save(doc)
+    print(f"{added} evidence row(s) added across {len(hunts)} hunted counties")
+    if flagged:
+        print("\nCANDIDATE FILES FOUND — these need a person to open the bytes:")
+        for n, st, k in flagged:
+            mark = "  <- status says nothing is published" if st == "RECORDS_REQUEST_REQUIRED" else ""
+            print(f"   {n:<16} {st:<26} {k} file(s){mark}")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--record" in sys.argv:
+        raise SystemExit(record([a for a in sys.argv[1:] if not a.startswith("-")] or None))
     raise SystemExit(main(sys.argv[1:]))

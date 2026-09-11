@@ -2198,18 +2198,68 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Briscoe",
-  "fetched": [],
-  "files": [],
+  "fetched": [
+   "https://www.briscoecad.org",
+   "https://www.briscoecad.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.briscoecad.org/home/DataRecords",
+   "https://www.briscoecad.org/forms"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.briscoecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784563062_2026+Briscoe+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_151239.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.briscoecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752783866_2025+Briscoe+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250717_133125.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.briscoecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721752123_2024+Briscoe+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240722_123035.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.briscoecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1690997709_2023+Briscoe+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230720_174957.csv"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
-  "portals": [],
+  "pages_read": 4,
+  "portals": [
+   {
+    "text": "Click Here to Pay Taxes Online",
+    "url": "https://certifiedpayments.net/Index.aspx?BureauCode=7593627"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.briscoecad.org",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 2,
+  "vendor_hints": [
+   "certified_payments",
+   "custom_arcgis"
+  ]
  },
  "Brooks": {
   "arcgis": [],
@@ -20926,7 +20976,8 @@
     "modified": "Tue, 30 Jun 2026 21:00:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Appraisal Roll Layout Files \u2013 Updated June 4, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/06/TaylorCAD_AppraisalData_Export_Layout_files_04Jun26.zip"
    },
@@ -20935,7 +20986,8 @@
     "modified": "Fri, 31 Jul 2026 14:22:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Appraisal Roll as of Certification July 31, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/07/TaylorCAD_2026_Certified_Appr_Roll_as_of_Certification_31Jul26.zip"
    },
@@ -20944,7 +20996,8 @@
     "modified": "Mon, 17 Aug 2026 15:42:58 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Adjusted Appraisal Roll as of August 17, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_2026_Certified_Adjusted_Appraisal_Roll_17Aug26.zip"
    },
@@ -20953,7 +21006,8 @@
     "modified": "Mon, 27 Jul 2026 19:39:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Adjusted Certified Appraisal Roll as of July 27, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/07/TaylorCAD_2025_Certified_Adjusted_Appr_Roll-27Jul26.zip"
    },
@@ -20962,7 +21016,8 @@
     "modified": "Fri, 31 Jul 2026 14:41:11 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Appraisal Roll as of Certification July 31, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/07/TaylorCAD_2026_Certified_Mineral_Appr_Roll_as_of_Certification_31Jul26.zip"
    },
@@ -20971,7 +21026,8 @@
     "modified": "Fri, 04 Sep 2026 18:29:05 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export as of September 4, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/09/TaylorCAD_CollData_04Sep26.zip"
    },
@@ -20980,7 +21036,8 @@
     "modified": "Fri, 28 Aug 2026 17:21:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export as of August 28, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_CollData_28Aug26.zip"
    },
@@ -20989,7 +21046,8 @@
     "modified": "Thu, 20 Aug 2026 16:40:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export as of August 20, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_CollData_20Aug26.zip"
    },
@@ -21007,7 +21065,8 @@
     "modified": "Fri, 04 Sep 2026 18:29:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export: Current Year with Paid Bills as of September 4, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/09/TaylorCAD_CollData_PaidBills_04Sep26.zip"
    },
@@ -21016,7 +21075,8 @@
     "modified": "Fri, 28 Aug 2026 17:22:03 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export: Current Year with Paid Bills as of August 28, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_CollData_PaidBills_28Aug26.zip"
    },
@@ -21025,7 +21085,8 @@
     "modified": "Thu, 20 Aug 2026 16:40:18 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export: Current Year with Paid Bills as of August 20, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_CollData_PaidBills_20Aug26.zip"
    },
@@ -21043,7 +21104,8 @@
     "modified": "Fri, 04 Sep 2026 18:29:28 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export: Delinquent Taxes as of September 4, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/09/TaylorCAD_CollData_Delinquent_04Sep26.zip"
    },
@@ -21052,7 +21114,8 @@
     "modified": "Fri, 28 Aug 2026 17:22:15 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export: Delinquent Taxes as of August 28, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_CollData_Delinquent_28Aug26.zip"
    },
@@ -21061,7 +21124,8 @@
     "modified": "Thu, 20 Aug 2026 16:40:27 GMT",
     "status": 200,
     "strong": true,
-    "text": "(from page source, not a rendered link)",
+    "text": "Collections Data Export: Delinquent Taxes as of August 20, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_CollData_Delinquent_20Aug26.zip"
    },
@@ -21079,7 +21143,8 @@
     "modified": "Mon, 27 Jul 2026 19:40:22 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "GIS Shapefiles as of July 20, 2026",
+    "text_source": "https://taylor-cad.org/data-downloads/",
     "type": "application/zip",
     "url": "https://taylor-cad.org/wp-content/uploads/2026/07/TaylorCAD_GIS_Shapefile_as_of_20Jul26.zip"
    }
@@ -21352,7 +21417,8 @@
     "modified": "Thu, 20 Aug 2026 20:04:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Information",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL.zip"
    },
@@ -21361,7 +21427,8 @@
     "modified": "Wed, 19 Nov 2025 15:38:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified Roll",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2025/11/2025-CERTIFIED-ROLL.zip"
    },
@@ -21370,7 +21437,8 @@
     "modified": "Mon, 09 Mar 2026 15:17:00 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certified as of Last Supp",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/03/2025-CERTIFIED-AS-OF-LAST-SUPP.zip"
    },
@@ -21379,7 +21447,8 @@
     "modified": "Fri, 18 Aug 2023 23:52:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download GIS Data",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/Download_GIS_Data-2.zip"
    },
@@ -21388,7 +21457,8 @@
     "modified": "Fri, 18 Aug 2023 20:40:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "County Subdivision Plats",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/COUNTY-SUBDIVISION-PLATS.zip"
    },
@@ -21397,7 +21467,8 @@
     "modified": "Fri, 18 Aug 2023 20:44:06 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "County Abstract Plats",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/COUNTY-ABSTRACT-PLATS.zip"
    },
@@ -21406,7 +21477,8 @@
     "modified": "Fri, 18 Aug 2023 20:45:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mt. Pleasant City Subdivision Plats",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/MT-PLEASANT-CITY-SUBDIVISIONS.zip"
    },
@@ -21415,7 +21487,8 @@
     "modified": "Fri, 18 Aug 2023 20:46:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Mt. Pleasant City Blocks",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/MT-PLEASANT-CITY-BLOCKS.zip"
    },
@@ -21424,7 +21497,8 @@
     "modified": "Fri, 18 Aug 2023 20:49:30 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Talco Original Township Plats",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/TALCO-ORIGINAL-TOWNSHIP-PLATS.zip"
    },
@@ -21433,7 +21507,8 @@
     "modified": "Fri, 18 Aug 2023 20:53:58 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Talco Subdivision Plats",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/TALCO-SUBDIVISION-PLATS.zip"
    },
@@ -21442,7 +21517,8 @@
     "modified": "Fri, 18 Aug 2023 20:55:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Winfield Original Township Plats",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/WINFIELD-ORIGINAL-CITY-PLATS.zip"
    },
@@ -21451,7 +21527,8 @@
     "modified": "Fri, 18 Aug 2023 20:56:59 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Winfield City Subdivision Plats",
+    "text_source": "https://titus-cad.org/download-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2023/08/WINFIELD-CITY-SUBDIVISION-PLATS.zip"
    },
@@ -21460,7 +21537,8 @@
     "modified": "Thu, 30 Jul 2026 13:28:51 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/07/TITUS-COUNTY.zip"
    },
@@ -21469,7 +21547,8 @@
     "modified": "Fri, 31 Jul 2026 13:59:11 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/07/HARTS-BLUFF-ISD.zip"
    },
@@ -21478,7 +21557,8 @@
     "modified": "Thu, 30 Jul 2026 15:36:41 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/07/CITY-OF-WINFIELD.zip"
    },
@@ -21487,7 +21567,8 @@
     "modified": "Thu, 30 Jul 2026 15:36:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/07/CITY-OF-TALCO.zip"
    },
@@ -21496,7 +21577,8 @@
     "modified": "Thu, 30 Jul 2026 15:36:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/07/CHAPEL-HILL-ISD.zip"
    },
@@ -21505,7 +21587,8 @@
     "modified": "Thu, 30 Jul 2026 13:28:54 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/07/CITY-OF-MOUNT-PLEASANT.zip"
    },
@@ -21514,7 +21597,8 @@
     "modified": "Thu, 30 Jul 2026 13:28:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/07/MOUNT-PLEASANT-ISD.zip"
    },
@@ -21523,7 +21607,8 @@
     "modified": "Tue, 04 Aug 2026 22:09:49 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/08/TITUS-COUNTY-HOSPITAL-DISTRICT-SUPPORTING-DOCUMENTATION.zip"
    },
@@ -21532,7 +21617,8 @@
     "modified": "Fri, 14 Aug 2026 17:38:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Download",
+    "text_source": "https://titus-cad.org/tax-rate-calculation-data/",
     "type": "application/zip",
     "url": "https://titus-cad.org/wp-content/uploads/2026/08/RIVERCREST-ISD-SUPPORTING-DOCUMENTATION.zip"
    }
@@ -21948,7 +22034,8 @@
     "modified": "Thu, 13 Jun 2024 19:22:45 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Abstracts",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2024/06/Abstracts.zip"
    },
@@ -21957,7 +22044,8 @@
     "modified": "Mon, 06 Oct 2025 17:19:16 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "City Limits",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2025/10/CityLimits.zip"
    },
@@ -21966,7 +22054,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:46 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Commissioner Precincts",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/Commissioner.zip"
    },
@@ -21975,7 +22064,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Elevations",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/elevations.zip"
    },
@@ -21984,7 +22074,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:42 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "FEMA Flood Zones",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/Fema-Flood-Zones.zip"
    },
@@ -21993,7 +22084,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:45 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Oil Gas Units",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/oil_gas_units.zip"
    },
@@ -22002,7 +22094,8 @@
     "modified": "Fri, 14 Nov 2025 17:35:41 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Parcels",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2025/11/Parcels.zip"
    },
@@ -22011,7 +22104,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:44 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Pipelines",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/pipelines.zip"
    },
@@ -22020,7 +22114,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:39 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Roads",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/roads.zip"
    },
@@ -22029,7 +22124,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "School Districts",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/School_Districts.zip"
    },
@@ -22038,7 +22134,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:35 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Streams",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/streams.zip"
    },
@@ -22047,7 +22144,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Voter Precincts",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/voter_precincts.zip"
    },
@@ -22056,7 +22154,8 @@
     "modified": "Wed, 04 Oct 2023 09:33:36 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "ESD",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/ESDS_9-8-2022.zip"
    },
@@ -22065,7 +22164,8 @@
     "modified": "Tue, 26 Mar 2024 16:54:54 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Lake Amanda Water District",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2024/03/LakeAmandaWaterDistrict.zip"
    },
@@ -22074,7 +22174,8 @@
     "modified": "Wed, 04 Oct 2023 09:40:15 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Commissioner",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/Commissioner-1.zip"
    },
@@ -22083,7 +22184,8 @@
     "modified": "Wed, 04 Oct 2023 09:40:13 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Oil Gas Units",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/Oil_Gas_Units-1.zip"
    },
@@ -22092,7 +22194,8 @@
     "modified": "Mon, 15 Dec 2025 22:40:47 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Parcels",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2025/12/Parcels.zip"
    },
@@ -22101,7 +22204,8 @@
     "modified": "Wed, 04 Oct 2023 09:39:57 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Roads",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/Roads6-15-23.zip"
    },
@@ -22110,7 +22214,8 @@
     "modified": "Wed, 04 Oct 2023 09:40:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "School Districts",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/School_Districts-1.zip"
    },
@@ -22119,7 +22224,8 @@
     "modified": "Wed, 04 Oct 2023 09:40:10 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Streams",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/streams.shp_.zip"
    },
@@ -22128,7 +22234,8 @@
     "modified": "Wed, 04 Oct 2023 09:40:11 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "ESD",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/ESDS_9-8-2022-1.zip"
    },
@@ -22137,7 +22244,8 @@
     "modified": "Wed, 04 Oct 2023 09:39:52 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "FEMA Flood Data",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/FemaFloodData.zip"
    },
@@ -22146,7 +22254,8 @@
     "modified": "Wed, 04 Oct 2023 09:40:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Voter Precinct Data",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2023/10/Voter_Precincts-1.zip"
    },
@@ -22155,7 +22264,8 @@
     "modified": "Tue, 26 Mar 2024 16:08:24 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Lake Amanda Water District",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2024/03/LakeAmandaWaterDistrictOwners.zip"
    },
@@ -22164,7 +22274,8 @@
     "modified": "Tue, 19 Aug 2025 17:14:38 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Parcels",
+    "text_source": "https://tylercad.net/map-downloads/",
     "type": "application/zip",
     "url": "https://tylercad.net/wp-content/uploads/2025/08/Parcels.zip"
    }
@@ -22648,7 +22759,8 @@
     "modified": "Mon, 02 Jun 2025 16:31:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Pritchard and Abbott 2025 Notices",
+    "text_source": "https://victoriacad.org/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2025/06/VICTORIA-CAD-2025-MINERAL-NOTICES.zip"
    },
@@ -22657,7 +22769,8 @@
     "modified": "Tue, 28 Jul 2026 20:39:11 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2026/07/VCAD-2026-CERTIFIED-ROLL-1.zip"
    },
@@ -22666,7 +22779,8 @@
     "modified": "Tue, 29 Jul 2025 13:41:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2025/07/2025-VCAD-CERT-ROLL-OPEN-RECORDS.zip"
    },
@@ -22675,7 +22789,8 @@
     "modified": "Fri, 26 Jul 2024 21:26:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2024/07/2024-CERTIFIED-ROLL.zip"
    },
@@ -22684,7 +22799,8 @@
     "modified": "Fri, 13 Oct 2023 21:50:40 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2023-CERTIFIED-ROLL_OPEN-RECORDS-REQUEST-2.zip"
    },
@@ -22693,7 +22809,8 @@
     "modified": "Fri, 13 Oct 2023 21:50:50 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2022-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22702,7 +22819,8 @@
     "modified": "Fri, 13 Oct 2023 21:51:07 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2021-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22711,7 +22829,8 @@
     "modified": "Fri, 13 Oct 2023 21:50:29 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2020-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22720,7 +22839,8 @@
     "modified": "Fri, 13 Oct 2023 21:51:12 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2019-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22729,7 +22849,8 @@
     "modified": "Fri, 13 Oct 2023 21:50:23 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2018 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2018-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22738,7 +22859,8 @@
     "modified": "Fri, 13 Oct 2023 21:50:45 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2017 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2017-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22747,7 +22869,8 @@
     "modified": "Fri, 13 Oct 2023 21:50:02 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2016 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2016-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22756,7 +22879,8 @@
     "modified": "Fri, 13 Oct 2023 21:50:34 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2015 VCAD Certified Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2015-VCAD-CERTIFIED-APPRAISAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22765,7 +22889,8 @@
     "modified": "Mon, 27 Jul 2026 15:42:57 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2026/07/VICTORIA-CAD-2026-CERTIFIED-MINERAL-OPEN-RECORDS-1.zip"
    },
@@ -22774,7 +22899,8 @@
     "modified": "Tue, 29 Jul 2025 13:43:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2025 Certifies Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2025/07/VICTORIA-CAD-2025-CERTIFIED-MINERAL-APPRAISAL-ROLLS.zip"
    },
@@ -22783,7 +22909,8 @@
     "modified": "Mon, 19 Aug 2024 21:07:28 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2024 Certifies Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2024/08/VICTORIA-CAD-2024-CERTIFIED-MINERALS.zip"
    },
@@ -22792,7 +22919,8 @@
     "modified": "Fri, 13 Oct 2023 21:48:18 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2023 Certifies Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2023-CERTIFIED-ROLL_-PA-OPEN-RECORDS.zip"
    },
@@ -22801,7 +22929,8 @@
     "modified": "Fri, 13 Oct 2023 21:48:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2022 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/VCAD-WEBSITE-2022-CERTIFIED-MINERAL-ROLL_-OPEN-RECORDS.zip"
    },
@@ -22810,7 +22939,8 @@
     "modified": "Fri, 13 Oct 2023 21:48:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2021 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2021-CERTIFIED-MINERAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22819,7 +22949,8 @@
     "modified": "Fri, 13 Oct 2023 21:48:17 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2020 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2020-CERTIFIED-MINERAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22828,7 +22959,8 @@
     "modified": "Fri, 13 Oct 2023 21:48:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2019 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2019-CERTIFIED-MINERAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22837,7 +22969,8 @@
     "modified": "Fri, 13 Oct 2023 21:48:09 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2018 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2018-CERTIFIED-MINERAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22846,7 +22979,8 @@
     "modified": "Fri, 13 Oct 2023 21:47:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2017 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2017-CERTIFIED-MINERAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22855,7 +22989,8 @@
     "modified": "Fri, 13 Oct 2023 21:48:08 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2016 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2016-CERTIFIED-MINERAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22864,7 +22999,8 @@
     "modified": "Fri, 13 Oct 2023 21:47:32 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2015 Certified Mineral Roll Open Records",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2023/10/2015-CERTIFIED-MINERAL-ROLL_OPEN-RECORDS.zip"
    },
@@ -22882,7 +23018,8 @@
     "modified": "Fri, 21 Jun 2024 22:53:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "Pritchard and Abbott 2024 Notices",
+    "text_source": "https://victoriacad.org/downloads/",
     "type": "application/zip",
     "url": "https://victoriacad.org/wp-content/uploads/2024/06/VICTORIA_CAD_2024_MINERAL_NOTICES.zip"
    }
@@ -23254,7 +23391,8 @@
     "modified": "Sun, 05 Jul 2026 20:07:56 GMT",
     "status": 200,
     "strong": false,
-    "text": "(from page source, not a rendered link)",
+    "text": "2026 Mineral/Industrial Value Notices",
+    "text_source": "https://walkercad.org",
     "type": "application/zip",
     "url": "https://walkercad.org/wp-content/uploads/2026/07/Combined-7-3-26.zip"
    }

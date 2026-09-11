@@ -304,6 +304,55 @@ def validate(counties: dict) -> list:
     return problems
 
 
+# THE MILESTONE. Two numbers, and they are not the same number.
+#
+#   RESEARCH COMPLETENESS   254/254 counties in a defensible state, zero
+#                           NOT_RESEARCHED. Harris being portal-only does not
+#                           stop Texas from being fully researched; it means
+#                           Harris still needs a better acquisition path.
+#   MACHINE-READABLE        automated + downloadable + API, as a share of
+#                           counties AND of ACRE's parcels. This is what the
+#                           product can actually screen on.
+#
+# Reporting one as the other is the failure this split exists to prevent.
+MACHINE_READABLE = ("CONFIRMED_AUTOMATED", "CONFIRMED_DOWNLOAD", "CONFIRMED_API")
+INGESTING = ("CONFIRMED_AUTOMATED",)
+
+
+def milestone(counties: dict) -> dict:
+    """Research completeness and machine-readable coverage, county-weighted
+    and parcel-weighted. Parcel weighting is the one that matters
+    commercially: a county with 700,000 parcels is not one county's worth."""
+    c = counts(counties)
+    total = len(counties)
+    researched = total - c.get("NOT_RESEARCHED", 0)
+    parcels = parcel_counts()
+    all_parcels = sum(parcels.values()) or 1
+
+    def _parcels(statuses):
+        return sum(parcels.get(n, 0) for n, v in counties.items()
+                   if v.get("research_status") in statuses)
+
+    mr = sum(c.get(k, 0) for k in MACHINE_READABLE)
+    return {
+        "counties": total,
+        "researched": researched,
+        "not_researched": c.get("NOT_RESEARCHED", 0),
+        "research_complete_pct": researched / total,
+        "machine_readable_counties": mr,
+        "machine_readable_pct": mr / total,
+        "ingesting_counties": sum(c.get(k, 0) for k in INGESTING),
+        "acre_parcels": all_parcels,
+        "parcels_researched": _parcels(set(STATUSES) - {"NOT_RESEARCHED"}),
+        "parcels_researched_pct": _parcels(set(STATUSES) - {"NOT_RESEARCHED"}) / all_parcels,
+        "parcels_machine_readable": _parcels(MACHINE_READABLE),
+        "parcels_machine_readable_pct": _parcels(MACHINE_READABLE) / all_parcels,
+        "parcels_ingesting": _parcels(INGESTING),
+        "parcels_ingesting_pct": _parcels(INGESTING) / all_parcels,
+        "status_counts": c,
+    }
+
+
 def counts(counties: dict) -> dict:
     out = {s: 0 for s in STATUSES}
     for c in counties.values():

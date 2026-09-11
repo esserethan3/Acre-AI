@@ -862,6 +862,10 @@ counties:
     evidence: []
     last_verified: null
     notes: null
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: null
   Brewster:
     county_name: Brewster
     county_fips: '48043'
@@ -3035,6 +3039,10 @@ counties:
     evidence: []
     last_verified: null
     notes: null
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: null
   Edwards:
     county_name: Edwards
     county_fips: '48137'
@@ -4615,6 +4623,10 @@ counties:
     evidence: []
     last_verified: null
     notes: null
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: null
   Hidalgo:
     county_name: Hidalgo
     county_fips: '48215'
@@ -4946,6 +4958,10 @@ counties:
     evidence: []
     last_verified: null
     notes: null
+    discovery:
+      classification: NO_SIGNAL
+      checked: '2026-09-11'
+      note: null
   Hutchinson:
     county_name: Hutchinson
     county_fips: '48233'
@@ -6827,6 +6843,10 @@ counties:
     evidence: []
     last_verified: null
     notes: null
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: null
   Milam:
     county_name: Milam
     county_fips: '48331'
@@ -7816,6 +7836,10 @@ counties:
     evidence: []
     last_verified: null
     notes: null
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: null
   Reagan:
     county_name: Reagan
     county_fips: '48383'
@@ -8948,6 +8972,10 @@ counties:
     evidence: []
     last_verified: null
     notes: null
+    discovery:
+      classification: PORTAL_ONLY
+      checked: '2026-09-11'
+      note: null
   Terrell:
     county_name: Terrell
     county_fips: '48443'

@@ -49,7 +49,8 @@ def cmd_status(args) -> int:
     led = C.read_ledger()
     healthy = sum(1 for c in led.values() if c.get("latest_attempt_status") == "ok")
     attention = sum(1 for c in led.values() if c.get("latest_attempt_status") == "failed")
-    payload = {"total_counties": len(counties), "status_counts": counts,
+    payload = {"milestone": R.milestone(counties),
+               "total_counties": len(counties), "status_counts": counts,
                "acre_counties_with_parcels": len(R.acre_counties()),
                "pipelines_healthy": healthy, "pipelines_needing_attention": attention,
                "records_requests_generated": _request_count(),
@@ -57,10 +58,25 @@ def cmd_status(args) -> int:
     if args.json:
         print(json.dumps(payload, indent=2))
         return 0
-    print(f"Texas Tax Delinquency Coverage — {len(counties)} counties\n")
+    m = R.milestone(counties)
+    print("TEXAS DELINQUENCY COVERAGE\n")
+    print(f"  Counties researched:        {m['researched']} / {m['counties']}"
+          f"   ({m['research_complete_pct']:.1%})")
+    print(f"  NOT_RESEARCHED:             {m['not_researched']}"
+          + ("   <- the milestone is zero" if m["not_researched"] else "   <- MILESTONE MET"))
+    print()
     for k in ("CONFIRMED_AUTOMATED", "CONFIRMED_DOWNLOAD", "CONFIRMED_API", "CONFIRMED_PORTAL",
               "PARTIAL", "RECORDS_REQUEST_REQUIRED", "BLOCKED", "NOT_RESEARCHED"):
         print(f"  {k:<26} {counts.get(k, 0):>4}")
+    print(f"\n  Machine-readable counties:  {m['machine_readable_counties']} / {m['counties']}"
+          f"   ({m['machine_readable_pct']:.1%})   automated + download + API")
+    print(f"  Of those, ingesting here:   {m['ingesting_counties']}")
+    print(f"\n  ACRE parcels researched:    {m['parcels_researched']:,} / {m['acre_parcels']:,}"
+          f"   ({m['parcels_researched_pct']:.1%})")
+    print(f"  ACRE parcels machine-read:  {m['parcels_machine_readable']:,}"
+          f"   ({m['parcels_machine_readable_pct']:.1%})")
+    print(f"  ACRE parcels ingesting:     {m['parcels_ingesting']:,}"
+          f"   ({m['parcels_ingesting_pct']:.1%})")
     print(f"\n  pipelines healthy          {healthy:>4}")
     print(f"  pipelines needing attention{attention:>4}")
     print(f"  records requests generated {_request_count():>4}")
@@ -164,16 +180,44 @@ def cmd_discover(args) -> int:
     import directory as DIR
     import discover as DSC
     counties = R.load()
-    names = args.counties or R.next_counties(counties, args.n)
     dirs, leads = DIR.load(), DSC.load()
+    if args.counties:
+        names = args.counties
+    elif args.all:
+        # THE STATEWIDE SWEEP. Every county nobody has looked at, worked in the
+        # same priority order as the manual queue — ACRE's own parcel counts
+        # first — so a sweep that is interrupted has still done the counties
+        # that matter most.
+        names = [n for n in R.next_counties(counties, 254)
+                 if counties[n]["research_status"] == "NOT_RESEARCHED"]
+        if args.skip_probed:
+            names = [n for n in names if n not in leads]
+    else:
+        names = R.next_counties(counties, args.n)
+    print(f"probing {len(names)} counties, {DSC.WORKERS} at a time", flush=True)
+    def _sites(n):
+        d = dirs.get(n) or {}
+        collector, cad = d.get("collector_website", ""), d.get("cad_website", "")
+        # Where the Comptroller lists no collector site, the appraisal district
+        # becomes the starting point rather than the county being skipped — a
+        # small county's tax office very often lives on the CAD's site.
+        return (collector or cad, [cad] if collector else [])
+    jobs = [(n, *_sites(n)) for n in names]
+    done = [0]
+
+    def record(rec):
+        done[0] += 1
+        leads[rec["county"]] = rec
+        print(f"  [{done[0]}/{len(names)}] " + DSC.summarise(rec), flush=True)
+        DSC.save(leads)              # written as they land: an interrupted sweep keeps its work
+
+    DSC.probe_many(jobs, on_done=record)
+    # Carry each lead onto its county so the registry shows where to start.
+    # This is a POINTER, not a status: classify.py is what turns a lead into a
+    # research state, and only where the probe read enough to support one.
     for n in names:
-        site = (dirs.get(n) or {}).get("collector_website", "")
-        rec = DSC.probe(n, site)
-        leads[n] = rec
-        print("  " + DSC.summarise(rec), flush=True)
-        DSC.save(leads)
-        # Carry the lead onto the county so the registry shows where to start.
-        if n in counties:
+        rec = leads.get(n)
+        if rec and n in counties:
             counties[n]["discovery"] = {"classification": rec["classification"],
                                         "checked": rec["checked"],
                                         "note": (rec["notes"] or [None])[0]}
@@ -451,7 +495,10 @@ def main() -> int:
     s = sub.add_parser("import"); s.add_argument("--county", required=True); s.set_defaults(fn=cmd_import)
     s = sub.add_parser("directory"); s.add_argument("counties", nargs="*"); s.set_defaults(fn=cmd_directory)
     s = sub.add_parser("discover"); s.add_argument("counties", nargs="*")
-    s.add_argument("--n", type=int, default=10); s.set_defaults(fn=cmd_discover)
+    s.add_argument("--n", type=int, default=10)
+    s.add_argument("--all", action="store_true", help="every NOT_RESEARCHED county, in priority order")
+    s.add_argument("--skip-probed", action="store_true", help="skip counties already in discovery.json")
+    s.set_defaults(fn=cmd_discover)
     sub.add_parser("vendors").set_defaults(fn=cmd_vendors)
     s = sub.add_parser("regress"); s.add_argument("counties", nargs="*")
     s.add_argument("--require", action="store_true"); s.set_defaults(fn=cmd_regress)

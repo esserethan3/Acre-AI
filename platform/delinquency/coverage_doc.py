@@ -29,8 +29,28 @@ def write(counties: dict, path: str = OUT) -> str:
     L.append("# Texas property-tax delinquency: statewide coverage\n")
     L.append(f"Generated {date.today().isoformat()} from `data/tax_delinquency/sources.yaml` "
              f"by `platform/delinquency/cli.py coverage`. Do not edit by hand.\n")
-    L.append(f"**{done} of {len(counties)} counties researched** "
-             f"({done / len(counties):.1%}). ACRE holds parcels in {len(mine)} counties.\n")
+    m = R.milestone(counties)
+    L.append("## The milestone\n")
+    L.append("Two measurements, and they are not the same measurement. A county that is "
+             "portal-only is fully RESEARCHED and not yet MACHINE-READABLE; quoting one figure as "
+             "the other is the mistake this split exists to prevent.\n")
+    L.append("| | Counties | Share | ACRE parcels | Share |")
+    L.append("|---|---:|---:|---:|---:|")
+    L.append(f"| **Researched** | {m['researched']} / {m['counties']} | "
+             f"{m['research_complete_pct']:.1%} | {m['parcels_researched']:,} | "
+             f"{m['parcels_researched_pct']:.1%} |")
+    L.append(f"| Machine-readable (download/API) | {m['machine_readable_counties']} | "
+             f"{m['machine_readable_pct']:.1%} | {m['parcels_machine_readable']:,} | "
+             f"{m['parcels_machine_readable_pct']:.1%} |")
+    L.append(f"| Ingesting here today | {m['ingesting_counties']} | "
+             f"{m['ingesting_counties'] / m['counties']:.1%} | {m['parcels_ingesting']:,} | "
+             f"{m['parcels_ingesting_pct']:.1%} |")
+    L.append("")
+    L.append(f"**NOT_RESEARCHED: {m['not_researched']}** — the target is zero. "
+             + ("Every Texas county is now in a defensible state.\n"
+                if not m["not_researched"] else
+                f"{m['not_researched']} counties remain unexamined.\n"))
+    L.append(f"ACRE holds parcels in {len(mine)} counties.\n")
     L.append("| Status | Counties | Means |")
     L.append("|---|---:|---|")
     for k in ORDER:

@@ -193,6 +193,37 @@ silence — when the roll advances, the newly prior year stops qualifying and a
 year of debt would disappear with nothing failing — so a file carrying a year
 beyond it is a hard QA stop, not a warning.
 
+## The milestone: 254 researched, zero NOT_RESEARCHED
+
+**Statewide means statewide.** Delinquency V1 is not finished when the big
+markets are done; it is finished when every one of the 254 counties has been
+looked at and ends in a state somebody can defend:
+
+    CONFIRMED_AUTOMATED · CONFIRMED_DOWNLOAD · CONFIRMED_API
+    CONFIRMED_PORTAL · PARTIAL · RECORDS_REQUEST_REQUIRED · BLOCKED
+
+Every county carries a documented source trail, a vendor classification, an
+acquisition method, a usefulness assessment and a next action. **NOT_RESEARCHED
+= 0** is the target, and nothing else is a substitute for it.
+
+That is deliberately NOT the same as the county being ingestible, so the
+dashboard reports two numbers that must never be quoted as one:
+
+    RESEARCH COMPLETENESS   researched / 254. Harris being portal-only does
+                            not stop Texas from being fully researched — it
+                            means Harris needs a better acquisition path.
+    MACHINE-READABLE        automated + download + API, as a share of counties
+                            AND of ACRE's parcels.
+
+The parcel-weighted figure is the commercially meaningful one and the two
+diverge sharply: working the largest counties first means a small share of
+counties can be a large share of the state's parcels. `cli.py status` prints
+both, and the coverage doc leads with them.
+
+Once NOT_RESEARCHED reaches zero the project changes shape — from discovery to
+**conversion**: turning PORTAL, PARTIAL, RECORDS_REQUEST_REQUIRED and BLOCKED
+counties into automated sources, which is where the vendor families pay off.
+
 ## Making each county cheaper than the last
 
 Twenty-one counties researched one browser tab at a time is a rate that never

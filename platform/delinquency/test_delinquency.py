@@ -538,5 +538,66 @@ check(RQ2.response_due("2026-09-11") == "2026-09-25",
       f"ten business days skips weekends ({RQ2.response_due('2026-09-11')})")
 check(RQ2.response_due("") == "", "an unsent request has no due date")
 
+# ------------------------------------------------- the statewide milestone
+section("research completeness and machine-readable coverage are different numbers")
+_m = R.milestone(R.load())
+check(_m["researched"] + _m["not_researched"] == _m["counties"] == 254,
+      f"every county is in exactly one bucket ({_m['researched']} + {_m['not_researched']})")
+check(_m["machine_readable_counties"] >= _m["ingesting_counties"],
+      "a county cannot be ingesting without being machine-readable")
+check(_m["parcels_researched"] >= _m["parcels_machine_readable"] >= _m["parcels_ingesting"],
+      "the parcel-weighted figures nest the same way")
+check(_m["parcels_researched_pct"] > _m["research_complete_pct"],
+      f"working the biggest counties first means a small share of counties is a large share of "
+      f"parcels ({_m['research_complete_pct']:.1%} of counties, "
+      f"{_m['parcels_researched_pct']:.1%} of parcels) — quoting one as the other is the mistake "
+      f"the split exists to prevent")
+
+# ------------------------------------------------- what the classifier may claim
+section("the classifier can say BLOCKED or 'nothing published', and nothing else")
+import classify as CL
+
+
+def _lead(**kw):
+    base = {"county": "Test", "site": "https://x.tx.us", "checked": "2026-09-11",
+            "classification": "NO_SIGNAL", "pages_read": 0, "tax_pages": 0, "fetched": [],
+            "blocked": [], "files": [], "arcgis": [], "ftp": [], "portals": [], "sale_only": [],
+            "vendor_hints": [], "notes": []}
+    base.update(kw)
+    return base
+
+
+_p = CL.proposal(_lead(classification="DISCOVERY_HIGH", pages_read=5, tax_pages=3,
+                       files=[{"url": "u", "text": "delinquent roll", "strong": True}]))
+check(_p["status"] == CL.REVIEW,
+      "a promising FILE is never auto-confirmed — CONFIRMED_* asserts that a source exposes "
+      "delinquency, and only a person reading the county's own words establishes that")
+_p = CL.proposal(_lead(classification="PORTAL_ONLY", pages_read=6, tax_pages=4,
+                       portals=[{"url": "https://actweb.acttax.com/x/", "text": "Pay"}],
+                       vendor_hints=["act"]))
+check(_p["status"] == "RECORDS_REQUEST_REQUIRED" and _p["records_request_required"] is True,
+      f"a portal with no bulk route, after a real read, is a defensible research outcome ({_p['status']})")
+check(_p["quality"]["access_status"] == "PORTAL" and _p["quality"]["semantic_confidence"] == "UNKNOWN",
+      "it records HOW the data is reachable and refuses to guess what the data means")
+check(_p["vendor"]["key"] == "act" and _p["vendor"]["proof"] == "CONFIRMED",
+      "a vendor host in the page is carried onto the county")
+_p = CL.proposal(_lead(classification="BLOCKED", blocked=[{"url": "https://x.tx.us", "status": 403}]))
+check(_p["status"] == "BLOCKED" and _p["records_request_required"] is False,
+      "a county that refuses US gets no records request — we have not established anything is "
+      "unpublished, only that we cannot look")
+check("Not bypassed" in _p["evidence"][0]["saw"], "and the evidence says so on its face")
+check(CL.proposal(_lead(pages_read=1, tax_pages=0))["status"] == CL.REVIEW,
+      "one page is a home page, not a search")
+check(CL.proposal(_lead(pages_read=5, tax_pages=0))["status"] == CL.REVIEW,
+      "five pages that never reached the tax office prove nothing about the tax office")
+check(CL.proposal(_lead(site=""))["status"] == CL.REVIEW,
+      "a county with no collector website has not been searched at all")
+
+section("the classifier never overwrites a person's work")
+_counties = {"Test": dict(R.blank("Test", "48999"), research_status="CONFIRMED_PORTAL")}
+_applied, _rev = CL.apply(_counties, {"Test": _lead(pages_read=9, tax_pages=5)}, {})
+check(_applied == [] and _counties["Test"]["research_status"] == "CONFIRMED_PORTAL",
+      "a county a human already classified is left exactly as it was")
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

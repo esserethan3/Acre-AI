@@ -1523,6 +1523,68 @@
    "truth_in_taxation"
   ]
  },
+ "Borden": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Borden",
+  "fetched": [
+   "https://www.co.borden.tx.us",
+   "https://www.co.borden.tx.us/page/Local.Tax.Abatement",
+   "https://www.co.borden.tx.us/page/County.Assessor.Collector",
+   "https://bordencad.org/",
+   "https://bordencad.org/adopted-tax-rates/",
+   "https://bordencad.org/reports-and-plans/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 6,
+  "portals": [
+   {
+    "text": "Online Payments",
+    "url": "http://www.certifiedpayments.net"
+   },
+   {
+    "text": "PAY HERE",
+    "url": "https://certifiedpayments.net/Index.aspx?BureauCode=5853726"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Borden County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Borden County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Borden County Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.borden.tx.us",
+  "tax_pages": 3,
+  "vendor_hints": [
+   "bis",
+   "certified_payments",
+   "truth_in_taxation"
+  ]
+ },
  "Bosque": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -5050,6 +5112,279 @@
   "tax_pages": 2,
   "vendor_hints": []
  },
+ "Donley": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Donley",
+  "fetched": [
+   "https://www.co.donley.tx.us",
+   "https://www.co.donley.tx.us/page/Open.Records",
+   "https://www.co.donley.tx.us/page/Utility.Reports",
+   "https://www.co.donley.tx.us/page/Treasurer.Reports",
+   "https://www.donleycad.org",
+   "https://www.donleycad.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.donleycad.org/home/DataRecords"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "June",
+    "type": "",
+    "url": "https://www.co.donley.tx.us/upload/page/0102/utility reports/DC UTILITY JUNE 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "July",
+    "type": "",
+    "url": "https://www.co.donley.tx.us/upload/page/0102/utility reports/DC UTILITY JULY 25.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "August",
+    "type": "",
+    "url": "https://www.co.donley.tx.us/upload/page/0102/utility reports/DC UTILITY AUG 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "October",
+    "type": "",
+    "url": "https://www.co.donley.tx.us/upload/page/0102/docs/Utility/DC UTILITY OCT.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "November",
+    "type": "",
+    "url": "https://www.co.donley.tx.us/upload/page/0102/DC UTILITY NOV.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "December",
+    "type": "",
+    "url": "https://www.co.donley.tx.us/upload/page/0102/DC UTILITY DEC.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Tax Rates",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1769017699_2025+TAX+RATES.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Tax Rates",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1694724399_2022+TAX+RATES.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Utility Usage Report",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1769017458_2025+HOUSE+BILL+3696+REPORT.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Utility Usage Report",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1708618723_2023+HOUSE+BILL+3693+REPORT.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Utility Usage Report",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1694722259_2022+HOUSE+BILL+3696+REPORT.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1783523849_2026+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260706_141025.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1783696592_Donley+CAD+2026+Certified+Mineral+Open+Records.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752183742_2025+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250709_133514.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1753733723_DONLEY+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1720621456_2024+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240708_170534.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722882657_DONLEY+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691516378_2023+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230707_092550.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691518331_DONLEY+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691520496_2022+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220630_172845.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691520818_DONLEY+CAD+2022+CERTIFIED+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691591885_2021+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210711_185447.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691592063_2021+MINERAL+OPEN+RECORDS+FILES.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691609556_2020+DONLEY+CAD+REAL+AND+PERSONAL+CERTIFIED+APPRAISAL+ROLL+-+EXCEL.XLS"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691609591_2020+DONLEY+CAD+CERTIFIED+MINERAL+ROLL.ZIP"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 7,
+  "portals": [],
+  "sale_only": [
+   {
+    "text": "Foreclosure & Sheriff Sales",
+    "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
+   },
+   {
+    "text": "Foreclosures",
+    "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
+   },
+   {
+    "text": "Foreclosure & Sheriff Sales",
+    "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
+   },
+   {
+    "text": "Foreclosure & Sheriff Sales",
+    "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
+   },
+   {
+    "text": "Foreclosure & Sheriff Sales",
+    "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
+   }
+  ],
+  "site": "https://www.co.donley.tx.us",
+  "tax_pages": 0,
+  "vendor_hints": []
+ },
  "Duval": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -6729,6 +7064,38 @@
   "tax_pages": 1,
   "vendor_hints": [
    "truth_in_taxation"
+  ]
+ },
+ "Glasscock": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Glasscock",
+  "fetched": [
+   "https://www.co.glasscock.tx.us",
+   "https://www.co.glasscock.tx.us/page/County.Assessor.Collector",
+   "https://www.co.glasscock.tx.us/page/TaxWorksheets",
+   "https://www.co.glasscock.tx.us/page/Tax.Rate",
+   "https://www.co.glasscock.tx.us/page/Treasurer.Reports",
+   "https://www.co.glasscock.tx.us/page/Financial.Reports"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 6,
+  "portals": [
+   {
+    "text": "Pay Your Glasscock County Property Taxes Online",
+    "url": "https://certifiedpayments.net/index.aspx"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.glasscock.tx.us",
+  "tax_pages": 3,
+  "vendor_hints": [
+   "certified_payments"
   ]
  },
  "Goliad": {
@@ -11505,6 +11872,337 @@
    "truth_in_taxation"
   ]
  },
+ "Kenedy": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Kenedy",
+  "fetched": [
+   "https://www.kenedycountytx.gov",
+   "https://www.kenedycountytx.gov/page/kenedy.County.Treasurer",
+   "https://kenedycad.org/",
+   "https://kenedycad.org/forms-2/",
+   "https://kenedycad.org/tax-information/",
+   "https://kenedycad.org/truth-in-taxation/"
+  ],
+  "files": [
+   {
+    "bytes": 1224055,
+    "modified": "Mon, 20 Jul 2026 20:00:38 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://kenedycad.org/wp-content/uploads/2026/07/Certified-Mineral-Appraisal-Roll.zip"
+   },
+   {
+    "bytes": 1794852,
+    "modified": "Mon, 20 Jul 2026 20:00:34 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://kenedycad.org/wp-content/uploads/2026/07/Certified-Appraisal-Roll-Export-all-Properties.zip"
+   },
+   {
+    "bytes": 1638193,
+    "modified": "Tue, 19 May 2026 20:55:56 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://kenedycad.org/wp-content/uploads/2026/05/Preliminary-Appraisal-Roll-Export-all-prop-types.zip"
+   },
+   {
+    "bytes": 1079709,
+    "modified": "Tue, 19 May 2026 20:59:20 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://kenedycad.org/wp-content/uploads/2026/05/Preliminary-Appraisal-Roll-Export-Mineral.zip"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 6,
+  "portals": [
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Kenedy County Central Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Kenedy County Central Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Kenedy County Central Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   },
+   {
+    "text": "",
+    "url": "https://bisconsultants.com"
+   },
+   {
+    "text": "\u00a9 2024 Copyright Kenedy County Central Appraisal District - Official Site - Web Design By: BIS Consultants",
+    "url": "https://bisconsultants.com/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.kenedycountytx.gov",
+  "tax_pages": 4,
+  "vendor_hints": [
+   "bis",
+   "truth_in_taxation"
+  ]
+ },
+ "Kent": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Kent",
+  "fetched": [
+   "https://www.kentcad.org",
+   "https://www.kentcad.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.kentcad.org/home/DataRecords",
+   "https://certifiedpayments.net/paymentwizard_2.aspx"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784219011_2026+Kent+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_080417.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral Appraisal Roll",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785166977_KENT+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785188913_KENT+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752670733_2025+Kent+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250715_090714.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754415481_KENT+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721223418_2024+Kent+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240716_113237.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722605325_KENT+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1695217880_2023+KENT+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230718_102918.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1695217932_KENT+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1695218001_2022+KENT+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220713_094124.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1695218025_2022+Certified+Mineral+Zip+File.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1695218091_2021+KENT+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210716_100140.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1695218128_2021+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1695218250_2020+KENT+CAD+REAL+AND+PERSONAL+CERTIFIED+APPRAISAL+ROLL+-+EXCEL.XLS"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1695218269_2020+KENT+CAD+CERTIFIED+MINERAL+ROLL.ZIP"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2019 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1695219127_2019+KENT+CAD+REAL+%26+PERSONAL+CERTIFIED+APPRAISAL+ROLL+-+EXCEL.XLS"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2019 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1695219346_2019+Kent+CAD+Certified+Mineral+Roll.zip"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 4,
+  "portals": [
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9552630"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9552630"
+   },
+   {
+    "text": "Pay Taxes Online",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9552630"
+   },
+   {
+    "text": "",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "HOME",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "FAQ",
+    "url": "https://certifiedpayments.net/faq.aspx"
+   },
+   {
+    "text": "MAKE PAYMENT",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "SEARCH PAYMENTS",
+    "url": "https://certifiedpayments.net/Consumer/Payments"
+   },
+   {
+    "text": "BUREAU LOGIN",
+    "url": "https://reports.certifiedpayments.net/"
+   },
+   {
+    "text": "CONTACT",
+    "url": "https://certifiedpayments.net/ContactUs.aspx"
+   },
+   {
+    "text": "FAQ",
+    "url": "https://certifiedpayments.net/FAQ.aspx"
+   },
+   {
+    "text": "PRIVACY",
+    "url": "https://certifiedpayments.net/PrivacyStatement.aspx"
+   },
+   {
+    "text": "LEGAL",
+    "url": "https://certifiedpayments.net/LegalNotices.aspx"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.kent.tx.us",
+  "tax_pages": 0,
+  "vendor_hints": [
+   "certified_payments",
+   "custom_arcgis"
+  ]
+ },
  "Kerr": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -11842,6 +12540,36 @@
    "bis",
    "truth_in_taxation"
   ]
+ },
+ "King": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "King",
+  "fetched": [
+   "https://www.co.king.tx.us/page/king.Assessor.Collector"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Debt Report FY21",
+    "type": "",
+    "url": "https://www.co.king.tx.us/upload/page/9613/KC REPORT OF DEBT  MARCH 31 2021.xlsx"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 1,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.king.tx.us/page/king.Assessor.Collector",
+  "tax_pages": 1,
+  "vendor_hints": []
  },
  "Kinney": {
   "arcgis": [],
@@ -12713,6 +13441,389 @@
   "tax_pages": 0,
   "vendor_hints": []
  },
+ "Lipscomb": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Lipscomb",
+  "fetched": [
+   "https://www.co.lipscomb.tx.us",
+   "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+   "https://www.co.lipscomb.tx.us/page/lipscomb.Tax.Rate"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 5 YEAR RATES FOR ALL ENTITIES",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2024 5 YEAR RATES FOR ALL ENTITIES.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Booker City",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/cbobooker_city_2023.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Darrouzett City",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/cdadarrouzett_city_2023 1.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Higgins City",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/chihiggins_city_2023.xls"
+   },
+   {
+    "bytes": 457728,
+    "modified": "Mon, 07 Aug 2023 20:33:00 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Follett City",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/cfofollett_city_2023.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Lipscomb County",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/glilipscomb_county_2023 8.12.xls"
+   },
+   {
+    "bytes": 451072,
+    "modified": "Mon, 07 Aug 2023 20:41:50 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - North Plains Water District",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/wnpnorth_plains_water_district_2023.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Farm Market Road",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/rfmfarm_market_road_2023 23.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet -Special Road",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/rspspecial_road_2023 23.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Booker Hospital District",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/hbobooker_hospital_district_2023.xls"
+   },
+   {
+    "bytes": 458240,
+    "modified": "Mon, 07 Aug 2023 20:44:00 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Darrouzett Hospital District",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/hdadarrouzett_hospital_2023.xls"
+   },
+   {
+    "bytes": 461824,
+    "modified": "Mon, 07 Aug 2023 20:44:00 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Follett Hospital District",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/hfofollett_hospital_2023.xls"
+   },
+   {
+    "bytes": 458240,
+    "modified": "Mon, 07 Aug 2023 20:44:00 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "2023 Tax Rate Calculation Worksheet - Higgins Lipscomb Hospital",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/hhihiggins_lipscomb_hospital_2023.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Lipscomb County Tax Rates for Last 5 years",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/docs/2023 5 YEAR RATES FOR ALL ENTITIES.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Tax Rates per TNT Worksheets and Adopted Tax Rates",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023 RATES PER TNT WORKSHEET AND ADOPTED TAX RATES.xlsx"
+   },
+   {
+    "bytes": 465408,
+    "modified": "Wed, 16 Nov 2022 16:49:28 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/cbobooker_city_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/cdadarrouzett_city_2022.xls"
+   },
+   {
+    "bytes": 465920,
+    "modified": "Wed, 16 Nov 2022 16:49:26 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/chihiggins_city_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/cfofollett_city_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/glilipscomb_county_2022.xls"
+   },
+   {
+    "bytes": 465408,
+    "modified": "Wed, 16 Nov 2022 17:12:40 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/wnpnorth_plains_water_district_2022.xls"
+   },
+   {
+    "bytes": 453632,
+    "modified": "Wed, 16 Nov 2022 17:12:40 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/shicanadian_isd_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/rfmfarm_market_road_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/rspspecial_road_2022.xls"
+   },
+   {
+    "bytes": 453632,
+    "modified": "Wed, 16 Nov 2022 17:24:19 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/sbobooker_isd_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/sdadarrouzett_isd_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/sfofollett_isd_2022.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/hbobooker_hospital_district_2022.xls"
+   },
+   {
+    "bytes": 516608,
+    "modified": "Wed, 16 Nov 2022 17:32:19 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/hdadarrouzett_hospital_2022.xls"
+   },
+   {
+    "bytes": 465408,
+    "modified": "Wed, 16 Nov 2022 17:32:19 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/hfofollett_hospital_2022.xls"
+   },
+   {
+    "bytes": 465408,
+    "modified": "Wed, 16 Nov 2022 17:32:19 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/hhihiggins_lipscomb_hospital_2022.xls"
+   },
+   {
+    "bytes": 15546,
+    "modified": "Wed, 16 Nov 2022 17:07:36 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/2022_5_year_rates_for_all_entities.xlsx"
+   },
+   {
+    "bytes": 439296,
+    "modified": "Tue, 17 Aug 2021 14:40:13 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_glilipscomb_county_worksheet_2021.xls"
+   },
+   {
+    "bytes": 436224,
+    "modified": "Tue, 17 Aug 2021 14:54:05 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_rfmfarm_market_road_worksheet2021.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_rspspecial_road_worksheet_2021.xls"
+   },
+   {
+    "bytes": 447488,
+    "modified": "Tue, 17 Aug 2021 15:02:13 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_cfofollett_city_tnt_worksheet_2021.xls"
+   },
+   {
+    "bytes": 439296,
+    "modified": "Tue, 17 Aug 2021 15:01:47 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_cdadarrouzett_city_tnt_worksheet_2021.xls"
+   },
+   {
+    "bytes": 435712,
+    "modified": "Wed, 18 Aug 2021 20:58:12 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "CHI-CITY OF HIGGINS",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/docs/2021_chihiggins_city_tnt_worksheet_2021.xls"
+   },
+   {
+    "bytes": 439296,
+    "modified": "Wed, 18 Aug 2021 21:22:33 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "HBO-BOOKER HOSPITAL DISTRICT",
+    "type": "application/vnd.ms-excel",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/docs/2021_hbobooker_hospital_district_tnt_worksheet_2021.xls"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "HHI-HIGGINS HOSPITAL DISTRICT",
+    "type": "",
+    "url": "https://www.co.lipscomb.tx.us/upload/page/4344/docs/Financials/2021_hhihiggins_lipscomb_hospital_tnt_worksheet_2021.xls"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 3,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.lipscomb.tx.us",
+  "tax_pages": 3,
+  "vendor_hints": []
+ },
  "Live Oak": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -12961,6 +14072,24 @@
    "bis",
    "truth_in_taxation"
   ]
+ },
+ "Loving": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Loving",
+  "fetched": [],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 0,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.loving.tx.us",
+  "tax_pages": 0,
+  "vendor_hints": []
  },
  "Lynn": {
   "arcgis": [],
@@ -16902,6 +18031,31 @@
    "truth_in_taxation"
   ]
  },
+ "Reagan": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Reagan",
+  "fetched": [
+   "https://www.co.reagan.tx.us",
+   "https://www.co.reagan.tx.us/page/reagan.County.Tax.Assessor",
+   "https://www.co.reagan.tx.us/page/reagan.TreasurerReports",
+   "https://www.reagancad.org"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 4,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.reagan.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "custom_arcgis"
+  ]
+ },
  "Real": {
   "arcgis": [],
   "arcgis_unrelated": [
@@ -17220,6 +18374,36 @@
   "vendor_hints": [
    "act",
    "custom_arcgis"
+  ]
+ },
+ "Roberts": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Roberts",
+  "fetched": [
+   "https://www.co.roberts.tx.us",
+   "https://www.co.roberts.tx.us/page/roberts.Tax.Assessor",
+   "https://robertscad.southwestdatasolutions.com/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 3,
+  "portals": [
+   {
+    "text": "Pay Property Taxes Online",
+    "url": "https://certifiedpayments.net/"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.co.roberts.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "certified_payments",
+   "southwest_data"
   ]
  },
  "Robertson": {
@@ -19165,6 +20349,157 @@
   "vendor_hints": [
    "certified_payments",
    "southwest_data"
+  ]
+ },
+ "Sterling": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Sterling",
+  "fetched": [
+   "https://www.sterlingcotx.gov/",
+   "https://www.sterlingcad.org",
+   "https://www.sterlingcad.org/home/DataRecords"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784127257_2026+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260714_081707.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785190055_STERLING+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752948157_2025+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250718_110347.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754416339_STERLING+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721397461_2024+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240717_141925.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722881230_STERLING+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1690985636_2023+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230718_180859.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1690986342_STERLING+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1670963157_2022+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220708_115818.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1670963238_STERLING+CAD+2022+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1670963594_2021+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210715_172059.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1670963656_2021+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1670963986_2020+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20200723_121315ReList_Landscape.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.sterlingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1670964032_2020+STERLING+CAD+CERTIFIED+MINERAL+ROLL.ZIP"
+   }
+  ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 3,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.sterling.tx.us",
+  "tax_pages": 1,
+  "vendor_hints": [
+   "custom_arcgis"
   ]
  },
  "Stonewall": {

@@ -479,3 +479,108 @@ the county to test it on — its tax office publishes a page literally named
 county's discovery rank, not raise it — and Parker's "Tyler" hit turned out to
 be a **jury management** portal, which is why the Tyler fingerprint no longer
 matches bare `tylerapp.com`.
+
+---
+
+# Round 4 — the probe was the bottleneck, and Tarrant came unblocked
+
+## The finding that invalidated most of Round 3's sweep
+Thirty-six of 91 probed counties landed in the review queue saying *"the tax
+office's own section was never reached"*. That reads as a fact about
+small-county websites. It was a fact about the probe: its follow pattern
+required the literal phrases "tax office" or "property tax" and therefore
+never followed **"Tax Assessor-Collector"** — the office's name in statute and
+the most prominent link on a Texas county home page — while "Open Records
+Request" and "Annual Financial Reports" both matched.
+
+Two further defects compounded it. The crawl put followed links at the FRONT
+of the queue in page order, making it depth-first in reverse: Hood County spent
+its whole budget in the clerk's menu. And only one host counted as "ours", so
+links found on the appraisal district — the fallback that exists *because* a
+small county's tax office often lives there — were classed as external.
+
+Measured on counties that had failed:
+
+| county | pages before | pages after | tax pages after |
+|---|---|---|---|
+| Leon | 1 | 12 | 3 (15 candidate files) |
+| Midland | 1 | 13 | 3 (35 files, DISCOVERY_HIGH) |
+| Kerr | 1 | 7 | 2 |
+| San Jacinto | 0 | 5 | 1 |
+| Hood | 3 | 3 | 0 → 2 |
+
+Across the re-run sweep the share of counties reaching at least one page about
+property tax went from **46% to 87%**.
+
+**Every lead the old probe produced without reaching a tax page was deleted.**
+A lead from a probe that could not find the tax office says nothing about the
+county, and keeping it would have bought coverage with rows that mean nothing.
+
+## The ACT hunt: a bounded negative, then a much bigger board
+All seven ACT portal counties were deep-crawled for a `trwfile` — 202 pages,
+every href and every file-shaped string in page source. **Zero hits.** Four hit
+the page budget, so the absence is bounded, not proven. Angelina's file was
+linked, which is the only reason a crawl ever found one; a county that produces
+the export without linking it is invisible to this method by construction.
+
+Then the repaired probe fingerprinted ACT on **seventeen more counties** the
+old one never reached: Aransas, Cass, Duval, Ector, Goliad, Gregg, Kleberg,
+McMullen, Navarro, Refugio, San Patricio, Starr, Upshur, Val Verde, Victoria,
+Waller, Wise. The `act_trw` lead now covers **twenty-four** counties. All are
+fingerprint-only.
+
+## The family nobody has characterised yet
+Across 206 probed counties the fingerprint counts are:
+
+    bis 103 · truth_in_taxation 84 · custom_arcgis 37 · certified_payments 27
+    act 17 · propertytaxpayments 16 · southwest_data 9 · harris_govern 5
+    true_automation 5 · tyler 5 · go2gov 4
+
+**BIS is on 103 counties and has no entry in `vendors.yaml` at all.** It is the
+largest single lever in the programme and nothing is known about it. Whether
+BIS has any bulk route is the highest-value unanswered question here — bigger
+than the ACT `trwfile` lead, because it is four times as many counties.
+
+## Travis: the rule could not read the footnote
+Travis's open-data CSV has 8,258 accounts, every one with a positive
+`Delinquent Total`, so `positive_delinquent_total` called every one delinquent.
+But 4,606 of them — $27,359,447.75, median $2,439.93, max $1,658,028.55 — set
+`1st Year Delinquent` to `0000` or blank, and the county's own layout says that
+means *fees only (no taxes)* **or** *paid off in the previous 24 hours*.
+Opposite readings, undistinguished in the file. They are UNKNOWN now. Travis
+parcels carrying a claim: **3,295**. Only 6.1% of rows carry a cause number, so
+this is not a suit list — it is a delinquent file whose majority is unreadable.
+
+## Tarrant: unblocked, and the first county we can check
+The crosswalk the architecture doc has demanded since this layer began is
+built. Master.dat's map number, block and lot (1-based 169/177/182)
+reconstruct StratMap's parcel id. **641,476 accounts → 622,849 parcels, 90.29%
+of ACRE's Tarrant total**, with ZERO records where two spellings of the key
+named two different parcels.
+
+Three facts about the file worth carrying forward:
+
+- **It reconciles.** Summing Amount Due over all 13,812,647 receivables gives
+  $161,353,265.52 against the $161,346,527.72 Tarrant publishes in its own
+  `Stats.txt` — 0.004% apart, and the record count matches exactly. This is the
+  first county whose total can be checked against a number the county itself
+  published.
+- **Tax years run back to 1939.** Older than Dallas's 1974. The no-modern-floor
+  rule keeps earning its place.
+- **96,397 records are not Tarrant property.** Tarrant collects for slices of
+  Denton, Ellis, Johnson, Parker and Wise and stamps each with an Overlap
+  County Code. Excluded by design.
+
+Its layout PDF says "Record Size: 233" and is stale; the field table in the
+same document runs to position 267 and is correct. The table was trusted, the
+header was not — and the first run still failed QA on a wrong record length,
+which is the QA layer working.
+
+## Two harness bugs that would have hidden failures for ever
+`DELINQUENT_RULES` was a list nothing enforced, so a mistyped rule name fell
+through every branch and produced a run with zero delinquent records and no
+error. And `regress.py --update` pointed at a non-streaming county rejected all
+8,259 lines and wrote a fixture pinning **zero records, zero parcels** — a
+golden file recording the harness's own failure, which would have passed on
+every future run. Both refuse now. A fixture that pins a bug is worse than no
+fixture.

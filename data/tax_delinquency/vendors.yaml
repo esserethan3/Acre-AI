@@ -476,13 +476,33 @@ vendors:
       checked: '2026-09-11'
       saw: zip members under usr2/spool/act/ — the vendor's own spool path — plus trwfile_layout.txt describing
         41 fields identical to Dallas's TRW layout, and a Read_Me giving the as-of date
-    notes: 'THE OPEN LEAD THIS CREATES IS THE BIGGEST IN THE PROGRAMME. Seven counties were classified
-      as ''ACT portal, no bulk route'' on the strength of their own web pages not linking one: Bexar,
-      Fort Bend, Galveston, McLennan, Jefferson, Ellis, Kaufman. Angelina''s page did not link its trwfile
-      prominently either — the sweep found it at /files/pdf/tax/Delinquent/. Every ACT county needs a
-      targeted hunt for ''trwfile'' before its no-bulk classification stands.
+    - url: https://www.bexar.org/tax
+      checked: '2026-09-11'
+      saw: 'Targeted trwfile hunt across all seven ACT portal counties, 202 pages read in total: Bexar
+        20, Kaufman 45, Fort Bend 45, Galveston 45, Ellis 28, McLennan 14, Jefferson 5. Zero hits on
+        trwfile, trw, wkldel, txtrwt or any delinquent/tax-roll archive. The only downloadable files
+        found were tax-rate spreadsheets (Ellis), motor-vehicle dealer templates (Fort Bend) and
+        Comptroller documents linked from county pages. Four counties hit the page budget, so absence
+        is bounded, not proven'
+    notes: 'Dallas and Angelina publish this from completely different directories, so the signal is the
+      FILENAME, not the directory. That is what made the hunt below possible at all.
 
-      Dallas and Angelina use different paths, so the signal is the FILENAME, not the directory.'
+      THE HUNT HAS NOW BEEN RUN on the seven counties that were classified ''ACT portal, no bulk route''
+      — Bexar, Fort Bend, Galveston, McLennan, Jefferson, Ellis, Kaufman — with a deep crawl of each
+      tax office''s own estate (45 pages, depth 2, every href and every file-shaped string in the page
+      source, matching trwfile / trw / wkldel / txtrwt / taxroll.zip / delinq*.zip). NOT ONE of the seven
+      links a trwfile or any bulk delinquency file. Four counties exhausted the page budget (Kaufman,
+      Fort Bend, Galveston at 45; Ellis at 28), so their estates were not read to the end.
+
+      THIS IS A NEGATIVE FINDING AND IT IS NOT THE SAME AS ''NO SUCH FILE EXISTS''. Angelina''s trwfile
+      was linked, which is why a crawl could find it; a county that produces the export and does not
+      link it is invisible to this method by construction. The seven stay RECORDS_REQUEST_REQUIRED.
+
+      WHAT THE HUNT CHANGED IS THE QUESTION. The records request for an ACT county is no longer a
+      generic ''do you publish bulk delinquent data''. It is: ''Does your office produce the ACT tax-roll
+      extract distributed as trwfile.<date>.zip, and on what terms is it available?'' — naming a product
+      the vendor already ships to at least two Texas counties. That is one precise question, and it is
+      the same question for all seven.'
     file_signatures:
     - zip members under usr2/spool/act/
     - 534-byte fixed-width records

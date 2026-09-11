@@ -349,10 +349,30 @@ def load(path: str = LEADS) -> dict:
 
 
 def save(leads: dict, path: str = LEADS) -> None:
+    """Write the leads file WITHOUT erasing anybody else's work.
+
+    The sweep saves after every county so an interrupted run keeps what it
+    found. That is right, but the naive form of it — dump this process's whole
+    dictionary — makes the file a last-writer-wins snapshot, and two sweeps
+    running at once silently delete each other's counties. That happened here:
+    111 probed counties became 89 when the second process saved a dictionary
+    it had loaded before the first one's counties existed.
+
+    So the file on disk is the authority for counties this process has not
+    probed, and this process is the authority for the ones it has. Re-read,
+    union, write. A county probed twice takes the newer record.
+
+    The rename is atomic and the temp name carries the pid, so two writers
+    cannot land on one another's partial file either.
+    """
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(leads, fh, indent=1, sort_keys=True)
+    merged = load(path)
+    merged.update(leads)
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(merged, fh, indent=1, sort_keys=True)
         fh.write("\n")
+    os.replace(tmp, path)
 
 
 def summarise(rec: dict) -> str:

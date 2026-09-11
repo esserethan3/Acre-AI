@@ -728,3 +728,45 @@ looked and there is nothing". It raises `NoHosts` now and falls back to the
 official URLs the registry already holds. This is the fourth time in this
 programme that a component's failure mode was to return a confident nothing;
 each one is now an explicit refusal.
+
+## The delinquent roll is a statutory duty, not a courtesy
+
+Searched the web rather than only crawling counties, which turned up a claim
+worth checking, and checked it against the Legislature's own text
+(`tcss.legis.texas.gov/resources/TX/htm/TX.33.htm`, read 2026-09-11):
+
+> **Sec. 33.03. DELINQUENT TAX ROLL.** (a) Each year the collector for each
+> taxing unit shall prepare a current and a cumulative delinquent tax roll for
+> the taxing unit.
+>
+> (b) The collector for a taxing unit shall indicate on each delinquent tax
+> roll for the taxing unit that a delinquent tax included on the roll is
+> deferred or abated under Section 33.06 or 33.065, if applicable.
+
+Subsection (b) is new — S.B. 539, 88th Legislature, effective 1 January 2024.
+
+Every county at RECORDS_REQUEST_REQUIRED is therefore a county where the record
+EXISTS and is unpublished, not one where its existence is in question. The
+request letter now quotes 33.03 directly, which forecloses the cheapest refusal
+available to an office that does not want to look.
+
+And (b) is a semantic gift: the deferral the roll must indicate is the
+elderly / disabled / disabled-veteran homestead deferral under 33.06 and the
+appreciating-homestead deferral under 33.065 — precisely the DELINQUENT versus
+DEFERRED line this project already draws, and precisely what ACT's `DEFERRAL 'D'`
+and True Automation's `deferral_begin`/`deferral_end` carry. A roll for 2024 or
+later should have that flag.
+
+## A search result is a lead, not a finding
+
+The same search asserted that Hood CAD publishes a "Prior Year Delinquent Tax
+Roll". Hood is recorded RECORDS_REQUEST_REQUIRED, so if true that status was
+wrong and had to be fixed. Fetched `hoodcad.net/data-downloads/` and read its
+links: two files, "Certified Appraisal Roll Download as 10/0/2026" and
+"Certified Appraisal Roll Download as of 10/30/2025". No delinquent roll, no
+prior-year delinquent roll, no data page offering one. The claim came from a
+commercial list-broker's blog post, not from Hood. **The status stands.**
+
+Worth stating plainly because the temptation ran the other way: a third-party
+page saying a county publishes something is not evidence that it does, and
+would have produced a CONFIRMED_DOWNLOAD backed by nothing.

@@ -7,8 +7,8 @@
   "classification": "NO_SIGNAL",
   "county": "Anderson",
   "fetched": [
-   "https://www.andersoncad.net",
-   "https://www.andersoncountytx.gov/"
+   "https://www.andersoncountytx.gov/",
+   "https://www.andersoncad.net"
   ],
   "files": [],
   "ftp": [],
@@ -4064,7 +4064,9 @@
   "county": "Coleman",
   "fetched": [
    "https://www.colemancad.net",
-   "https://www.colemancad.net/home/DataRecords"
+   "https://www.colemancad.net/home/Custom?custurl=/home/DataRecords",
+   "https://www.colemancad.net/home/DataRecords",
+   "https://www.colemancounty.gov/"
   ],
   "files": [
    {
@@ -4088,12 +4090,20 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 2,
+  "pages_read": 4,
   "portals": [],
   "sale_only": [
    {
     "text": "Tax Sales",
     "url": "https://www.colemancad.net/home/Custom?custurl=/home/taxsales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.colemancad.net/home/Custom?custurl=/home/taxsales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.colemancad.net/home/home/Custom?custurl=/home/taxsales"
    },
    {
     "text": "Tax Sales",
@@ -4493,36 +4503,232 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Cottle",
-  "fetched": [],
-  "files": [],
+  "fetched": [
+   "https://www.cottlecountytx.gov/",
+   "https://www.cottlecad.org",
+   "https://www.cottlecad.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.cottlecad.org/home/DataRecords"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784577276_2026+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_104108.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785192057_COTTLE+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752843328_2025+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250717_093044.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754415226_COTTLE+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721320740_2024+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240717_100354.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1723139922_COTTLE+CAD+2024+CERTIFIED+MIINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real & Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1690214174_2023+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230717_161813.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1690214228_COTTLE+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Real & Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1689176880_2022+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220714_132128.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1689176919_COTTLE+CAD+2022+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Real & Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1689181550_2021+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210715_141636.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1689181596_2021+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Real & Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1689181699_2020+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20200717_145322ReList_Landscape.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.cottlecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1689181723_2020+COTTLE+CAD+CERTIFIED+MINERAL+ROLL.ZIP"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
+  "pages_read": 4,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.cottle.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 1,
+  "vendor_hints": [
+   "custom_arcgis"
+  ]
  },
  "Crane": {
   "arcgis": [],
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Crane",
-  "fetched": [],
-  "files": [],
+  "fetched": [
+   "https://www.co.crane.tx.us",
+   "https://www.co.crane.tx.us/page/crane.County.Assessor.Collector",
+   "https://www.co.crane.tx.us/page/crane.Tax.Rate",
+   "https://www.co.crane.tx.us/page/crane.Financial.AnnualReports",
+   "https://www.cranecad.org",
+   "https://www.cranecad.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.cranecad.org/home/DataRecords"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cranecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784721768_2026+Crane+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_204247.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cranecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1753055231_2025+Crane+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250711_140701.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cranecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1722435465_2024+Crane+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240712_100720.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.cranecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1700161836_2023+Crane+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230626_134225.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.cranecad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1700162203_CRANE-CAD-2023-CERTIFIED-MINERAL-OPEN-RECORDS.zip"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
-  "portals": [],
+  "pages_read": 7,
+  "portals": [
+   {
+    "text": "https://urldefense.proofpoint.com/v2/url?u=https-3A__certifiedpayments.net_index.aspx-3Fbureaucode-3D5374438-26privatela",
+    "url": "https://certifiedpayments.net/PaymentWizard_3.aspx"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.crane.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 5,
+  "vendor_hints": [
+   "certified_payments",
+   "custom_arcgis"
+  ]
  },
  "Crockett": {
   "arcgis": [],
@@ -4551,18 +4757,129 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Crosby",
-  "fetched": [],
-  "files": [],
+  "fetched": [
+   "https://www.co.crosby.tx.us",
+   "https://www.co.crosby.tx.us/page/crosby.County.Assessor.Collector",
+   "https://www.co.crosby.tx.us/page/crosby.Tax.Rate",
+   "https://www.co.crosby.tx.us/page/crosby.Utility.Reports",
+   "https://www.crosbycentral.org",
+   "https://www.crosbycentral.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.crosbycentral.org/home/DataRecords",
+   "https://certifiedpayments.net/paymentwizard_2.aspx"
+  ],
+  "files": [
+   {
+    "bytes": 1833120,
+    "modified": "Wed, 06 Jan 2021 15:55:30 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "Tax Rates 2020",
+    "type": "application/x-zip-compressed",
+    "url": "https://www.co.crosby.tx.us/upload/page/8088/2020/attach_request_100043000004207315.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.crosbycentral.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784555049_2026+Crosby+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260714_091028.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.crosbycentral.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752517346_2025+Crosby+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250711_153758.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.crosbycentral.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721057803_2024+Crosby+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240708_113835.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.crosbycentral.org/Forms/ExcelDownload?subPath=Data Records&fileName=1696878895_2023+Crosby+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230713_171130.csv"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
-  "portals": [],
+  "pages_read": 8,
+  "portals": [
+   {
+    "text": "Pay Taxes Online - Certified Payments",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9610509"
+   },
+   {
+    "text": "Pay Taxes Online - Certified Payments",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9610509"
+   },
+   {
+    "text": "Pay Taxes Online - Certified Payments",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9610509"
+   },
+   {
+    "text": "",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "HOME",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "FAQ",
+    "url": "https://certifiedpayments.net/faq.aspx"
+   },
+   {
+    "text": "MAKE PAYMENT",
+    "url": "https://certifiedpayments.net/"
+   },
+   {
+    "text": "SEARCH PAYMENTS",
+    "url": "https://certifiedpayments.net/Consumer/Payments"
+   },
+   {
+    "text": "BUREAU LOGIN",
+    "url": "https://reports.certifiedpayments.net/"
+   },
+   {
+    "text": "CONTACT",
+    "url": "https://certifiedpayments.net/ContactUs.aspx"
+   },
+   {
+    "text": "FAQ",
+    "url": "https://certifiedpayments.net/FAQ.aspx"
+   },
+   {
+    "text": "PRIVACY",
+    "url": "https://certifiedpayments.net/PrivacyStatement.aspx"
+   },
+   {
+    "text": "LEGAL",
+    "url": "https://certifiedpayments.net/LegalNotices.aspx"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.crosby.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 3,
+  "vendor_hints": [
+   "certified_payments",
+   "custom_arcgis"
+  ]
  },
  "Culberson": {
   "arcgis": [],
@@ -5595,227 +5912,20 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "DISCOVERY_MEDIUM",
+  "classification": "NO_SIGNAL",
   "county": "Eastland",
   "fetched": [
-   "https://www.eastlandcounty.gov/",
-   "https://www.eastlandcad.org",
-   "https://www.eastlandcad.org/home/Custom?custurl=/home/DataRecords",
-   "https://www.eastlandcad.org/home/DataRecords"
+   "https://www.eastlandcounty.gov/"
   ],
-  "files": [
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "As of 8/31/2026 (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1788191392_EastlandCADGISData20260831.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "As of 2/11/2026 (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1770847112_EastlandGISData20260211.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "As of 10/1/2025 (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1759327028_EastlandGISData20251001.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Non ISD Worksheets",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785156770_2026+Non+ISD+Worksheets.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Certified Real and Personal Appraisal Roll - Excel",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784311442_2026+Eastland+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_093414.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785242300_EASTLAND+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Real Appraisal Roll - Excel",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752669770_2025+Eastland+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250715_121028.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754338840_EASTLAND+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721317724_2024+Eastland+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240717_101534.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722371415_EASTLAND+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2023 Certified Real & Personal Appraisal Roll - Excel",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1702419224_2023+EASTLAND+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230712_133113.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2023 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1702419323_EASTLAND+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Certified Real & Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1702419709_2022+Certified+Appraisal+Roll+-+Alpha.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1702419885_EASTLAND+CAD+2022+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2021 Certified Real & Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1702420022_2021+EASTLAND+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210713_123947.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2021 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1702420129_2021+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2020 Certified Real & Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1702420274_EASTLAND+CAD+CERTIFIED+APPRAISAL+ROLL+-+ALPHA.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2020 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1702420378_2020+Eastland+CAD+Certified+Mineral+Roll.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2019 Certified Real & Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1702420694_2019+EASTLAND+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2019 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.eastlandcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1702420779_2019+Eastland+CAD+Certified+Mineral+Roll.zip"
-   }
-  ],
+  "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
+  "pages_read": 1,
   "portals": [],
-  "sale_only": [
-   {
-    "text": "Tax Sale Information",
-    "url": "https://www.eastlandcad.org/home/Custom?custurl=/Home/TaxSaleInformation/"
-   },
-   {
-    "text": "Tax Sale Information",
-    "url": "https://www.eastlandcad.org/home/Custom?custurl=/Home/TaxSaleInformation/"
-   },
-   {
-    "text": "Tax Sale Information",
-    "url": "https://www.eastlandcad.org/home/home/Custom?custurl=/Home/TaxSaleInformation/"
-   },
-   {
-    "text": "Tax Sale Information",
-    "url": "https://www.eastlandcad.org/home/Custom?custurl=/Home/TaxSaleInformation/"
-   },
-   {
-    "text": "Tax Sale Information",
-    "url": "https://www.eastlandcad.org/home/home/Custom?custurl=/Home/TaxSaleInformation/"
-   }
-  ],
+  "sale_only": [],
   "site": "https://www.eastlandcountytexas.com",
   "tax_pages": 0,
-  "vendor_hints": [
-   "truth_in_taxation"
-  ]
+  "vendor_hints": []
  },
  "Ector": {
   "arcgis": [],
@@ -6313,15 +6423,22 @@
   "checked": "2026-09-11",
   "classification": "NO_SIGNAL",
   "county": "Floyd",
-  "fetched": [],
+  "fetched": [
+   "https://www.co.floyd.tx.us",
+   "https://www.co.floyd.tx.us/page/floyd.County.Assessor.Collector",
+   "https://www.co.floyd.tx.us/page/floyd.Tax.Rate",
+   "https://www.co.floyd.tx.us/page/floyd.Utility.Reports",
+   "https://www.co.floyd.tx.us/page/floyd.Audit",
+   "https://www.co.floyd.tx.us/page/floyd.Treasurer.Reports"
+  ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
+  "pages_read": 6,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.floyd.tx.us",
-  "tax_pages": 0,
+  "tax_pages": 2,
   "vendor_hints": []
  },
  "Foard": {
@@ -8276,18 +8393,29 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "PORTAL_ONLY",
   "county": "Hardeman",
-  "fetched": [],
+  "fetched": [
+   "https://www.co.hardeman.tx.us",
+   "https://www.co.hardeman.tx.us/page/hardeman.Assessor.Collector",
+   "https://www.co.hardeman.tx.us/page/hardeman.TaxRate"
+  ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
-  "portals": [],
+  "pages_read": 3,
+  "portals": [
+   {
+    "text": "Pay Taxes Online/Certified Payments",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9795247"
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.hardeman.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 2,
+  "vendor_hints": [
+   "certified_payments"
+  ]
  },
  "Hardin": {
   "arcgis": [],
@@ -8705,19 +8833,19 @@
   "classification": "NO_SIGNAL",
   "county": "Hemphill",
   "fetched": [
-   "https://hemphillcad.org"
+   "https://www.co.hemphill.tx.us",
+   "https://www.co.hemphill.tx.us/page/hemphill.County.Assessor.Collector",
+   "https://www.co.hemphill.tx.us/page/hemphill.Tax.Rate"
   ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 3,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.hemphill.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": [
-   "custom_arcgis"
-  ]
+  "tax_pages": 2,
+  "vendor_hints": []
  },
  "Henderson": {
   "arcgis": [],
@@ -10732,73 +10860,15 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "DISCOVERY_MEDIUM",
+  "classification": "NO_SIGNAL",
   "county": "Irion",
   "fetched": [
-   "https://www.co.irion.tx.us",
-   "https://www.irioncad.org",
-   "https://www.irioncad.org/home/Custom?custurl=/home/DataRecords",
-   "https://www.irioncad.org/home/DataRecords"
+   "https://www.co.irion.tx.us"
   ],
-  "files": [
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.irioncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784751672_2026+Irion+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_094849.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 CERTIFIED MINERAL APPRAISAL ROLL",
-    "type": "",
-    "url": "https://www.irioncad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785170573_2026+MINERAL+ROLL.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.irioncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1753053554_2025+Irion+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250711_143149.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.irioncad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754058588_2025+MINERAL+APPRAISAL+ROLL.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.irioncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1720627572_2024+Irion+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240709_095825.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.irioncad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722881034_IRION+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   }
-  ],
+  "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
+  "pages_read": 1,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.irion.tx.us",
@@ -12759,7 +12829,9 @@
   "classification": "DISCOVERY_MEDIUM",
   "county": "King",
   "fetched": [
-   "https://www.co.king.tx.us/page/king.Assessor.Collector"
+   "https://www.kingcad.org",
+   "https://www.kingcad.org/home/Custom?custurl=/home/DataRecords",
+   "https://www.kingcad.org/home/DataRecords"
   ],
   "files": [
    {
@@ -12767,19 +12839,138 @@
     "modified": "",
     "status": 0,
     "strong": false,
-    "text": "Debt Report FY21",
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
     "type": "",
-    "url": "https://www.co.king.tx.us/upload/page/9613/KC REPORT OF DEBT  MARCH 31 2021.xlsx"
+    "url": "https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784307307_2026+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_084848.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785193090_KING+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752420511_2025+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250710_153319.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1753984929_KING+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721158903_2024+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240715_165352.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722532833_KING+CAD+2024+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691079822_2023+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230717_092009.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691079954_KING+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1670443329_2022+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220714_161152.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1670443616_KING+CAD+2022+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1670444850_2021+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210715_114111.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1670445082_2021+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Real and Personal Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1670445713_2020+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20200709_144541ReList_Landscape.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Mineral Roll (Zip)",
+    "type": "",
+    "url": "https://www.kingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1670445763_2020+KING+CAD+CERTIFIED+MINERAL+ROLL.ZIP"
    }
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
+  "pages_read": 3,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.king.tx.us/page/king.Assessor.Collector",
   "tax_pages": 1,
-  "vendor_hints": []
+  "vendor_hints": [
+   "custom_arcgis"
+  ]
  },
  "Kinney": {
   "arcgis": [],
@@ -14294,18 +14485,206 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Loving",
-  "fetched": [],
-  "files": [],
+  "fetched": [
+   "https://www.co.loving.tx.us",
+   "https://www.co.loving.tx.us/page/loving.County.TAC",
+   "https://www.lovingcad.org",
+   "https://www.lovingcad.org/home/DataRecords"
+  ],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784635463_2026+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_112104.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785193258_LOVING+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Location Code Jurisdiction Information",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1747068109_1715864408_Location+Code+Jurisdiction+Information.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752698468_2025+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250710_115827.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754396929_LOVING+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Location Code Jurisdiction Information",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1715864408_Location+Code+Jurisdiction+Information.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1720714504_2024+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240710_092652.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722372100_LOVING+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Location Code Jurisdiction Information",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1690383062_1673275516_Loving+Location+Jurisdiction+Information.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1689082141_2023+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230710_170211.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2023 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1689600281_LOVING+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Location Code Jurisdiction Information",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1673448726_Loving+Location+Jurisdiction+Information.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1672929121_2022+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220713_134345.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2022 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1672929601_LOVING+CAD+2022+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Location Code Jurisdiction Information",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1673275516_Loving+Location+Jurisdiction+Information.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1672929929_2021+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210714_131059.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2021 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1672930035_LOVING+CAD+2021+CERTIFIED+OPEN+RECORDS+IN+CSV.ZIP"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "Location Code Jurisdiction Information",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1673448754_Loving+Location+Jurisdiction+Information.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Appraisal Roll - Excel",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1672932225_2020+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20200721_081656ReList_Landscape.csv"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2020 Certified Mineral Appraisal Roll (Zip)",
+    "type": "",
+    "url": "https://www.lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1672932630_2020+Loving+CAD+Certified+Mineral+Roll.zip"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
+  "pages_read": 4,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.loving.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 2,
+  "vendor_hints": [
+   "custom_arcgis"
+  ]
  },
  "Lynn": {
   "arcgis": [],
@@ -16309,21 +16688,199 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "DISCOVERY_HIGH",
   "county": "Montague",
   "fetched": [
+   "https://www.co.montague.tx.us",
+   "https://www.co.montague.tx.us/page/montague.TAC.OpenRecords",
+   "https://www.co.montague.tx.us/page/montague.TAC.TaxRoll",
+   "https://www.co.montague.tx.us/page/montague.TAC.PropertyTax",
+   "https://www.co.montague.tx.us/page/montague.TruthInTaxation",
+   "https://www.co.montague.tx.us/page/montague.TAC.Exemptions",
+   "https://www.co.montague.tx.us/page/montague.TAC.TaxSales",
+   "https://www.co.montague.tx.us/page/montague.TAC.TaxCode",
+   "https://www.co.montague.tx.us/page/montague.AppointmentandFeeReports",
+   "https://www.co.montague.tx.us/page/montague.ElectionsCFR",
+   "https://www.co.montague.tx.us/page/montague.TreasurerReports",
+   "https://www.co.montague.tx.us/page/montague.UtilityReports",
+   "https://www.co.montague.tx.us/page/montague.OpenRecords",
    "https://iswdatacorp.azurewebsites.net/"
   ],
-  "files": [],
+  "files": [
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": true,
+    "text": "2025 Tax Roll",
+    "type": "",
+    "url": "https://www.co.montague.tx.us/upload/page/12609/docs/2025 MONTAGUE TAXROLL.zip"
+   }
+  ],
   "ftp": [],
   "notes": [],
-  "pages_read": 1,
-  "portals": [],
-  "sale_only": [],
+  "pages_read": 14,
+  "portals": [
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Search & Pay Taxes",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   },
+   {
+    "text": "Statements & Receipts",
+    "url": "https://montaguetax.southwestdatasolutions.com/"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.co.montague.tx.us/page/montague.TAC.TaxSales"
+   }
+  ],
   "site": "https://www.co.montague.tx.us",
-  "tax_pages": 1,
+  "tax_pages": 14,
   "vendor_hints": [
-   "southwest_data"
+   "southwest_data",
+   "truth_in_taxation"
   ]
  },
  "Moore": {
@@ -17824,21 +18381,71 @@
  },
  "Palo Pinto": {
   "arcgis": [],
-  "arcgis_unrelated": [],
+  "arcgis_unrelated": [
+   "https://experience.arcgis.com/experience/b64b1725fdc442d6919f05e3e4471365"
+  ],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "NO_SIGNAL",
+  "classification": "PORTAL_ONLY",
   "county": "Palo Pinto",
-  "fetched": [],
+  "fetched": [
+   "https://www.co.palo-pinto.tx.us",
+   "https://www.co.palo-pinto.tx.us/page/County.Assessor.Collector",
+   "https://www.co.palo-pinto.tx.us/page/palopinto.Tax.Truth.In.Taxation",
+   "https://www.co.palo-pinto.tx.us/page/PropertyTax",
+   "https://www.co.palo-pinto.tx.us/page/PropertyPayments",
+   "https://www.co.palo-pinto.tx.us/page/PropertyFAQ",
+   "https://www.co.palo-pinto.tx.us/page/TaxCalendar",
+   "https://www.co.palo-pinto.tx.us/page/FinancialReports"
+  ],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 0,
-  "portals": [],
+  "pages_read": 8,
+  "portals": [
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "Click here to view/pay Palo Pinto County Property Tax",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&amp;d=DwMFaQ&amp;c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&amp;m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&amp;s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&amp;e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   },
+   {
+    "text": "View/Pay My Property Taxes",
+    "url": "https://urldefense.proofpoint.com/v2/url?u=https-3A__www.southwestdatasolution.com_webindex.aspx-3Fdbkey-3DPALOPINTOTAX&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=SvHlarpMbUtCQFuobYtiS_93knmCw-yuE4CjsMQuqcc&m=tTF9wZZEVmrKK1lyjTbnWEazQfUbEiT02lkehWCwIT2miEeUCX71IOddwX9fxL3f&s=8OuY1K1nugKSewuWXBC6Z4O4DH69ODGULBWS2nRLWHA&e="
+   }
+  ],
   "sale_only": [],
   "site": "https://www.co.palo-pinto.tx.us",
-  "tax_pages": 0,
-  "vendor_hints": []
+  "tax_pages": 8,
+  "vendor_hints": [
+   "southwest_data"
+  ]
  },
  "Panola": {
   "arcgis": [],
@@ -21305,28 +21912,31 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "PORTAL_ONLY",
+  "classification": "DISCOVERY_MEDIUM",
   "county": "Terry",
   "fetched": [
+   "https://www.co.terry.tx.us",
+   "https://www.co.terry.tx.us/page/terry.County.Assessor.Collector",
    "https://terrycoad.org"
   ],
-  "files": [],
-  "ftp": [],
-  "notes": [],
-  "pages_read": 1,
-  "portals": [
+  "files": [
    {
-    "text": "",
-    "url": "https://bisconsultants.com"
-   },
-   {
-    "text": "\u00a9 2024 Copyright Terry County Appraisal District - Official Site - Web Design By: BIS Consultants",
-    "url": "https://bisconsultants.com/"
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "2025 HB 2338 Required Posting",
+    "type": "",
+    "url": "https://www.co.terry.tx.us/upload/page/4573/2025 HB 2338 Required Posting.xlsx"
    }
   ],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 3,
+  "portals": [],
   "sale_only": [],
   "site": "https://www.co.terry.tx.us",
-  "tax_pages": 1,
+  "tax_pages": 3,
   "vendor_hints": [
    "truth_in_taxation"
   ]

@@ -284,9 +284,14 @@ either:
     DELINQUENT
     DELINQUENT_TAX_SUIT / _FORECLOSURE / _TAX_SALE
 
-Cameron carries 222,900 current-year rows. Under the old vocabulary all of
-them collapsed to UNKNOWN, which threw away a fact the county does publish;
-they are now 202,014 PAID and 20,886 CURRENT_BALANCE. **CURRENT_BALANCE is not
+Cameron carries 222,900 current-year LINES — 202,014 settled and 20,886 owing
+— which expand through the repeating blocks into 1,214,741 records. Under the
+old vocabulary every one of those records collapsed to UNKNOWN, throwing away
+a fact the county does publish; they are now **1,125,477 PAID and 89,264
+CURRENT_BALANCE**, and Cameron's UNKNOWN count is zero: every row in the file
+is characterised. (Lines and records are different units and the fixture pins
+both, which is the whole reason `input_lines` and `parsed_records` are
+separate figures.) **CURRENT_BALANCE is not
 a softer DELINQUENT** — it is the single most dangerous status in the file,
 because rounding it up is exactly the error this layer refuses. So only
 DEFERRED and worse (`schema.REACHES_PARCEL`) ever reach a `ParcelDelinquency`;

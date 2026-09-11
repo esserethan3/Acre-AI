@@ -6161,53 +6161,383 @@
   "classification": "DISCOVERY_MEDIUM",
   "county": "Fayette",
   "fetched": [
+   "https://www.co.fayette.tx.us",
+   "https://www.co.fayette.tx.us/page/fayette.County.Assessor.Collector",
+   "https://www.co.fayette.tx.us/page/fayette.Financial.CAFR",
+   "https://www.co.fayette.tx.us/page/fayette.Utility",
    "https://fayettecad.org/",
    "https://fayettecad.org/appraisal-roll-download",
    "https://fayettecad.org/gis-data-downloads"
   ],
   "files": [
    {
-    "bytes": 13446364,
-    "modified": "Mon, 04 Aug 2025 16:48:16 GMT",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
-    "text": "Shapefile Downloads",
-    "text_source": "https://fayettecad.org/gis-data-downloads",
-    "type": "application/zip",
-    "url": "https://fayettecad.org/wp-content/uploads/2025/08/FayetteCadGISData2025.zip"
+    "text": "January",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2026/Utility Consumption - January_ 2026.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "February",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2026/Utility Consumption - February_ 2026.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "March",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2026/Utility Consumption - March_ 2026.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "January",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - January_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "February",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - February_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "March",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - March_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "April",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - April_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "May",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - May_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "June",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - June_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "July",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - July_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "August",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - August_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "September",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - September_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "October",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - October_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "November",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - November_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "December",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2025/Utility Consumption - December_ 2025.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "January",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - January_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "February",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - February_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "March",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - March_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "April",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - April_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "May",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - May_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "June",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - June_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "July",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - July_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "August",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - August_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "September",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - September_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "October",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - October_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "November",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - November_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "December",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2024/Utility Consumption - December_ 2024.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "January",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - January_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "February",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - February_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "March",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - March_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "April",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - April_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "May",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - May_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "June",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - June_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "July",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - July_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "August",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - August_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "September",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - September_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "October",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - October_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "November",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - November_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "December",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2023/Utility Consumption - December_ 2023.xlsx"
+   },
+   {
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
+    "strong": false,
+    "text": "January",
+    "type": "",
+    "url": "https://www.co.fayette.tx.us/upload/page/8681/2022/Utility Consumption - January_ 2022.xlsx"
    }
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 3,
+  "pages_read": 7,
   "portals": [
    {
     "text": "PAY HERE",
     "url": "https://certifiedpayments.net/Index.aspx?BureauCode=5690984"
-   },
-   {
-    "text": "",
-    "url": "https://bisconsultants.com"
-   },
-   {
-    "text": "\u00a9 2025 Copyright Fayette County - Official Site - Web Design By: BIS Consultants",
-    "url": "https://bisconsultants.com/"
-   },
-   {
-    "text": "",
-    "url": "https://bisconsultants.com"
-   },
-   {
-    "text": "\u00a9 2025 Copyright Fayette County - Official Site - Web Design By: BIS Consultants",
-    "url": "https://bisconsultants.com/"
-   },
-   {
-    "text": "",
-    "url": "https://bisconsultants.com"
-   },
-   {
-    "text": "\u00a9 2025 Copyright Fayette County - Official Site - Web Design By: BIS Consultants",
-    "url": "https://bisconsultants.com/"
    }
   ],
   "sale_only": [
@@ -6225,7 +6555,7 @@
    }
   ],
   "site": "https://www.co.fayette.tx.us",
-  "tax_pages": 0,
+  "tax_pages": 2,
   "vendor_hints": [
    "certified_payments"
   ]
@@ -6237,16 +6567,11 @@
   "checked": "2026-09-11",
   "classification": "NO_SIGNAL",
   "county": "Fisher",
-  "fetched": [
-   "https://www.fishercounty.org",
-   "https://www.fishercounty.org/page/fisher.Financial.CheckReg",
-   "https://www.fishercounty.org/page/fisher.Treasurer.Reports",
-   "https://www.fishercounty.org/page/fisher.StatementofFinancialCondition"
-  ],
+  "fetched": [],
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
+  "pages_read": 0,
   "portals": [],
   "sale_only": [],
   "site": "https://www.fishercounty.org",
@@ -8034,42 +8359,23 @@
  },
  "Hamilton": {
   "arcgis": [],
-  "arcgis_unrelated": [
-   "https://experience.arcgis.com/experience/bf70783338ea445ebd8d22a4928393e4"
-  ],
+  "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "DISCOVERY_MEDIUM",
+  "classification": "NO_SIGNAL",
   "county": "Hamilton",
   "fetched": [
-   "https://www.hamiltoncountytx.gov/",
    "https://hamiltoncad.southwestdatasolutions.com/"
   ],
-  "files": [
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "Salary Increases for Elected Officials-Public Notice",
-    "type": "",
-    "url": "https://www.hamiltoncountytx.gov/upload/page/8768/Salary Increases for Elected Officials-Public Notice.xlsx"
-   }
-  ],
+  "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 2,
-  "portals": [
-   {
-    "text": "Online Payments - Justice of Peace",
-    "url": "https://secure.go2gov.net/pay/public/hamiltonjp1/welcome.faces"
-   }
-  ],
+  "pages_read": 1,
+  "portals": [],
   "sale_only": [],
   "site": "https://www.co.hamilton.tx.us",
   "tax_pages": 0,
   "vendor_hints": [
-   "go2gov",
    "southwest_data"
   ]
  },
@@ -12073,10 +12379,9 @@
   "classification": "DISCOVERY_MEDIUM",
   "county": "Kent",
   "fetched": [
+   "https://www.co.kent.tx.us",
    "https://www.kentcad.org",
-   "https://www.kentcad.org/home/Custom?custurl=/home/DataRecords",
-   "https://www.kentcad.org/home/DataRecords",
-   "https://certifiedpayments.net/paymentwizard_2.aspx"
+   "https://www.kentcad.org/home/DataRecords"
   ],
   "files": [
    {
@@ -12235,7 +12540,7 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
+  "pages_read": 3,
   "portals": [
    {
     "text": "Pay Taxes Online",
@@ -12244,50 +12549,6 @@
    {
     "text": "Pay Taxes Online",
     "url": "https://certifiedpayments.net/index.aspx?BureauCode=9552630"
-   },
-   {
-    "text": "Pay Taxes Online",
-    "url": "https://certifiedpayments.net/index.aspx?BureauCode=9552630"
-   },
-   {
-    "text": "",
-    "url": "https://certifiedpayments.net/"
-   },
-   {
-    "text": "HOME",
-    "url": "https://certifiedpayments.net/"
-   },
-   {
-    "text": "FAQ",
-    "url": "https://certifiedpayments.net/faq.aspx"
-   },
-   {
-    "text": "MAKE PAYMENT",
-    "url": "https://certifiedpayments.net/"
-   },
-   {
-    "text": "SEARCH PAYMENTS",
-    "url": "https://certifiedpayments.net/Consumer/Payments"
-   },
-   {
-    "text": "BUREAU LOGIN",
-    "url": "https://reports.certifiedpayments.net/"
-   },
-   {
-    "text": "CONTACT",
-    "url": "https://certifiedpayments.net/ContactUs.aspx"
-   },
-   {
-    "text": "FAQ",
-    "url": "https://certifiedpayments.net/FAQ.aspx"
-   },
-   {
-    "text": "PRIVACY",
-    "url": "https://certifiedpayments.net/PrivacyStatement.aspx"
-   },
-   {
-    "text": "LEGAL",
-    "url": "https://certifiedpayments.net/LegalNotices.aspx"
    }
   ],
   "sale_only": [],
@@ -14532,6 +14793,10 @@
   "classification": "DISCOVERY_MEDIUM",
   "county": "Lynn",
   "fetched": [
+   "https://www.co.lynn.tx.us",
+   "https://www.co.lynn.tx.us/page/lynn.County.Assessor.Collector",
+   "https://www.co.lynn.tx.us/page/lynn.Tax.Rate",
+   "https://www.co.lynn.tx.us/page/lynn.Utility.Reports",
    "https://www.lynncad.org",
    "https://www.lynncad.org/home/Custom?custurl=/home/DataRecords",
    "https://www.lynncad.org/home/DataRecords"
@@ -14693,11 +14958,11 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 3,
+  "pages_read": 7,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.lynn.tx.us",
-  "tax_pages": 0,
+  "tax_pages": 2,
   "vendor_hints": [
    "custom_arcgis"
   ]
@@ -15428,8 +15693,12 @@
   "classification": "DISCOVERY_MEDIUM",
   "county": "McCulloch",
   "fetched": [
+   "https://www.co.mcculloch.tx.us",
+   "https://www.co.mcculloch.tx.us/page/mcculloch.County.Assessor.Collector",
+   "https://www.co.mcculloch.tx.us/page/mcculloch.CivilFeesReport",
+   "https://www.co.mcculloch.tx.us/page/mcculloch.CivilAppointmentsReport",
+   "https://www.co.mcculloch.tx.us/page/mcculloch.Treasurer.Reports",
    "https://www.mccullochcad.org",
-   "https://www.mccullochcad.org/home/Custom?custurl=/home/DataRecords",
    "https://www.mccullochcad.org/home/DataRecords"
   ],
   "files": [
@@ -15580,11 +15849,11 @@
   ],
   "ftp": [],
   "notes": [],
-  "pages_read": 3,
+  "pages_read": 7,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.mcculloch.tx.us",
-  "tax_pages": 0,
+  "tax_pages": 1,
   "vendor_hints": [
    "custom_arcgis"
   ]
@@ -24249,145 +24518,16 @@
   "arcgis_unrelated": [],
   "blocked": [],
   "checked": "2026-09-11",
-  "classification": "DISCOVERY_MEDIUM",
+  "classification": "NO_SIGNAL",
   "county": "Wheeler",
   "fetched": [
-   "https://www.wheelercounty.texas.gov/",
    "https://www.wheelercad.org",
-   "https://www.wheelercad.org/home/Custom?custurl=/home/DataRecords",
-   "https://www.wheelercad.org/home/DataRecords"
+   "https://www.wheelercad.org/home/Custom?custurl=/home/DataRecords"
   ],
-  "files": [
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784310191_2026+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_125833.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Certified Mineral Appraisal Roll (ZIP)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1784840323_WHEELER+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752947150_2025+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250716_133059.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754431082_WHEELER+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1721310553_2024+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240716_090950.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722605399_WHEELER+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691154981_2023+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230717_132143.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2023 Certified Mineral Roll (Zip)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691155989_WHEELER+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Certified Real and Personal Appraisal Roll - Excel",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1676388703_2022+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220715_124831.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Certified Mineral Roll (Zip)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1676388953_WHEELER+CAD+2022+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2021 Certified Real and Personal Appraisal Roll - Excel",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1676400566_2021+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210715_154244.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2021 Certified Mineral Roll (Zip)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1676400729_WHEELER+CAD+2021+CERTIFIED+MINERAL+FILES.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2020 Certified Real and Personal Appraisal Roll - Excel",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1676400989_2020+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20200717_122727ReList_Landscape.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2020 Certified Mineral Roll (Zip)",
-    "type": "",
-    "url": "https://www.wheelercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1676401028_2020+Wheeler+CAD+Certified+Mineral+Roll.zip"
-   }
-  ],
+  "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
+  "pages_read": 2,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.wheeler.tx.us",

@@ -599,6 +599,67 @@ _applied, _rev = CL.apply(_counties, {"Test": _lead(pages_read=9, tax_pages=5)},
 check(_applied == [] and _counties["Test"]["research_status"] == "CONFIRMED_PORTAL",
       "a county a human already classified is left exactly as it was")
 
+section("the probe follows the office it is looking for")
+# The office is the "Tax Assessor-Collector" — that is its name in statute and
+# on every county home page in Texas. A follow pattern that required the exact
+# words "tax office" or "property tax" missed it, and 36 counties were queued
+# for human review with "the tax office's own section was never reached" while
+# the probe read their Annual Financial Reports instead.
+import discover as DSC              # noqa: E402
+for _href, _text in [("/page/tyler.TaxAssessor", "Tax Assessor-Collector"),
+                     ("/departments/tax-assessor-collector", "Tax Assessor / Collector"),
+                     ("/163/Taxes", "Taxes"),
+                     ("/tax", "County Tax Assessor Collector")]:
+    check(bool(DSC.FOLLOW.search(f"{_href} {_text}")),
+          f"a link reading {_text!r} is followed")
+for _href, _text in [("/treasurer", "County Treasurer"), ("/sheriff", "Sheriff's Office"),
+                     ("/jobs", "Employment Opportunities")]:
+    check(not DSC.FOLLOW.search(f"{_href} {_text}"),
+          f"but {_text!r} is not — widening the net is not the same as dropping it")
+
+section("a collector that refuses us does not cost us the appraisal district")
+# This branch had no test, and a refactor of the probe's queue left it
+# referencing a variable that no longer existed. Because it only runs when a
+# county's OWN edge returns 403, every test passed and San Jacinto silently
+# went from five pages read to zero. A branch that only fires on other
+# people's infrastructure is exactly the branch that needs a test.
+_pages = {
+    "https://collector.example.gov": (403, "", "https://collector.example.gov"),
+    "https://cad.example.org": (200, '<a href="/tax-roll">Delinquent Tax Roll</a>',
+                                "https://cad.example.org"),
+    "https://cad.example.org/tax-roll": (200, "<html>no files here</html>",
+                                         "https://cad.example.org/tax-roll"),
+}
+_real_get = DSC.get
+try:
+    DSC.get = lambda u, timeout=18: _pages.get(u, (404, "", u))
+    _r = DSC.probe("Test", "https://collector.example.gov", also=["https://cad.example.org"])
+finally:
+    DSC.get = _real_get
+check(_r["pages_read"] >= 2,
+      "the appraisal district is still read after the collector's edge says 403")
+check(any("cad.example.org" in u for u in _r["fetched"]), "and it is the CAD that was read")
+check(_r["blocked"] and _r["blocked"][0]["status"] == 403,
+      "the refusal is recorded rather than retried")
+check(not [u for u in _r["fetched"] if "collector.example.gov" in u],
+      "no further path is tried on the host that refused — not bypassed")
+
+section("the probe reads the tax office before the marriage licences")
+# A page budget means the probe reads SOME of a county's menu. Which part was
+# effectively decided by page order — links went to the front of the queue as
+# they were parsed, so the crawl burrowed depth-first into whatever sat last
+# on the home page. Hood County spent its budget on Open Records Requests and
+# marriage licences and reached zero pages about property tax; with links
+# ranked it reaches its Tax Assessor-Collector on the second fetch.
+check(DSC.priority("Delinquent Tax Roll") == 3, "a link that might BE the data ranks first")
+check(DSC.priority("Current and Prior Year Tax Data") == 3, "so does the product's own name")
+check(DSC.priority("Tax Assessor-Collector") == 2, "the office that holds it ranks second")
+check(DSC.priority("Open Records Request") == 1, "and a records menu ranks last")
+check(DSC.priority("Marriage Licenses") == 1, "as does everything else the follow pattern admitted")
+check(DSC.priority("Delinquent Tax Roll") > DSC.priority("Tax Assessor-Collector")
+      > DSC.priority("Annual Financial Reports"),
+      "the ordering is strict, which is the only property the queue actually relies on")
+
 section("the leads file survives two sweeps running at once")
 # A statewide sweep saves after every county so an interruption keeps its work.
 # Done naively — dump this process's dictionary — the file becomes a

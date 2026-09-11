@@ -9,11 +9,15 @@
  "county": "Travis",
  "county_fips": "48453",
  "deferred_records": 0,
- "delinquent_records": 8258,
+ "delinquent_records": 3652,
  "duplicate_count": 0,
  "findings": [
   {
    "message": "4606 of 8258 records carry no tax year (56%)",
+   "severity": "WARN"
+  },
+  {
+   "message": "4606 of 8258 records have no established delinquency and will not reach a parcel",
    "severity": "WARN"
   },
   {
@@ -35,6 +39,6 @@
  "source_url": "https://tax-office.traviscountytx.gov/voterdata/TaxDelqOpenData.csv",
  "sum_base_tax": "0",
  "sum_total_due": "81414235.88",
- "unknown_status_records": 0,
+ "unknown_status_records": 4606,
  "unmatched": 782
 }

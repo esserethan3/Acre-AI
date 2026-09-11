@@ -48,6 +48,34 @@ def save(doc: dict, path: str = SOURCES) -> None:
     os.replace(tmp, path)
 
 
+def add_evidence(doc: dict, county: str, rows: list, *, checked: str = "") -> int:
+    """Append evidence to a county WITHOUT touching its status.
+
+    A second search that finds nothing is not a new status; it is a stronger
+    version of the finding already recorded. Eighteen ACT counties were closed
+    on "no page linked a file", and asking for the same counties' bulk paths by
+    name either finds a file — in which case the status is wrong and a person
+    must look — or makes the original finding much harder to argue with. Either
+    way the county's own record has to show what was asked for.
+
+    Returns how many rows were added. Rows already present are not duplicated,
+    so this is safe to re-run."""
+    c = doc["counties"][county]
+    for r in rows:
+        for k in ("url", "checked", "saw"):
+            if not str(r.get(k) or "").strip():
+                raise ValueError(f"{county}: every evidence row needs url, checked and saw; "
+                                 f"missing {k!r} in {r!r}")
+    have = {(e.get("url"), e.get("saw")) for e in (c.get("evidence") or [])}
+    fresh = [r for r in rows if (r["url"], r["saw"]) not in have]
+    if not fresh:
+        return 0
+    c["evidence"] = (c.get("evidence") or []) + fresh
+    if checked:
+        c["last_verified"] = checked
+    return len(fresh)
+
+
 def apply(doc: dict, county: str, *, status: str, evidence: list, notes: str = "",
           source=None, ingestion=None, quality=None, vendor=None,
           public_access: str = "", automation_notes: str = "",

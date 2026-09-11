@@ -35,6 +35,11 @@ import schema as S
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 INDEX_DIR = os.path.join(ROOT, "cad_local", "index")
 CROSSWALK_DIR = os.path.join(ROOT, "data", "tax_delinquency", "crosswalks")
+# A crosswalk BUILT FROM THE PARCEL INDEX enumerates StratMap-derived apns and
+# is therefore licensed-derived data, which never enters git. Those live under
+# cad_local and are searched first. The repo directory stays for the other kind
+# — a mapping a county itself publishes — which is ours to commit.
+DERIVED_CROSSWALK_DIR = os.path.join(ROOT, "cad_local", "crosswalks")
 
 # What each method is worth. A method absent here cannot attach at all.
 METHOD_CONFIDENCE = {
@@ -108,12 +113,13 @@ def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> dict:
     """A county's collector-account -> CAD-account map, when one has been
     established. {} where none exists — never a guess."""
     import json
-    path = os.path.join(directory, f"{county}.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as fh:
-        doc = json.load(fh)
-    return doc.get("map") or {}
+    for d in (DERIVED_CROSSWALK_DIR, directory):
+        path = os.path.join(d, f"{county}.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+            return doc.get("map") or {}
+    return {}
 
 
 def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = None,

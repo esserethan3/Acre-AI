@@ -184,13 +184,30 @@ vendors:
     verified_on: []
     document_confirmed_for: []
     assumed_for:
+    - Aransas
     - Bexar
+    - Cass
+    - Duval
+    - Ector
     - Ellis
     - Fort Bend
     - Galveston
+    - Goliad
+    - Gregg
     - Jefferson
     - Kaufman
+    - Kleberg
     - McLennan
+    - McMullen
+    - Navarro
+    - Refugio
+    - San Patricio
+    - Starr
+    - Upshur
+    - Val Verde
+    - Victoria
+    - Waller
+    - Wise
     ruled_out_for: []
     url_patterns:
     - actweb.acttax.com/<county>/<county>/index.jsp
@@ -219,7 +236,18 @@ vendors:
       The portal (actweb.acttax.com) and the trwfile export are two different ACT products, and a county
       can run the portal while also publishing the file. See act_trw. The portal itself still offers no
       bulk route and the open question about it is unchanged: does an account view label PRIOR-YEAR delinquency?
-      That is one question to a vendor, not seven to counties.'
+      That is one question to a vendor, not seven to counties.
+
+      SEVEN BECAME TWENTY-FOUR. The repaired discovery probe — which now follows "Tax Assessor-Collector"
+      and reads a county''s appraisal-district menu as well as its collector''s — fingerprinted ACT on
+      SEVENTEEN further counties that the old probe never reached: Aransas, Cass, Duval, Ector, Goliad,
+      Gregg, Kleberg, McMullen, Navarro, Refugio, San Patricio, Starr, Upshur, Val Verde, Victoria,
+      Waller and Wise. None of them was in the original seven, and none has been searched for a trwfile.
+      Every one is a candidate for the act_trw lead, and the single vendor question now covers
+      twenty-four counties rather than seven.
+
+      ALL TWENTY-FOUR ARE FINGERPRINT-ONLY. assumed_for means a URL matched. No county here has had its
+      bytes read, and none may be promoted on this entry alone.'
   truth_in_taxation:
     key: truth_in_taxation
     name: Truth-in-Taxation sites (truthintaxes.com and kin)

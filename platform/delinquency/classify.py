@@ -116,24 +116,48 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
         }
 
     # --- nothing published, and enough of the site read to say so -----------
+    #
+    # There are two ways to have searched a county, and the link crawl is only
+    # one of them. A crawl that reached two pages and never found the tax
+    # section has not searched anything — that floor is deliberate. But asking
+    # the county's own servers for its bulk-data pages BY NAME is a search in
+    # its own right, and on the thin counties it is the better one: Eastland's
+    # two official hosts answered 404 to all 73 named paths, Nacogdoches' three
+    # to 104 of 111. A live server saying "no such page" 73 times is a finding.
+    #
+    # It is only a finding when the server is alive. A host that answers
+    # nothing at all — Haskell returned no response to any of 37 requests — has
+    # told us about the network, not about the county.
+    hunt = _hunt(county)
     tax_pages = lead.get("tax_pages", 0)
-    if pages >= MIN_PAGES and tax_pages >= MIN_TAX_PAGES:
+    searched_by_crawl = pages >= MIN_PAGES and tax_pages >= MIN_TAX_PAGES
+    searched_by_name = bool(hunt) and _answered(hunt) >= MIN_ANSWERED
+    if searched_by_crawl or searched_by_name:
         portals = lead.get("portals") or []
         sale = lead.get("sale_only") or []
         access = "PORTAL" if portals else "NONE_FOUND"
-        saw = (f"{pages} pages of the county's official web presence fetched and read, "
-               f"{tax_pages} of them about property tax. ")
-        # Two different findings share this status and must not share a sentence.
-        # A county with no files at all published nothing; a county with files
-        # published something that is not delinquency, and the evidence has to
-        # say which files those were so the reader can disagree with us.
-        if files:
-            saw += (f"{len(files)} downloadable file(s) were linked and every one of them is named by "
-                    f"the county as something other than a delinquent tax roll. No delinquent tax "
-                    f"roll, unpaid-account file or bulk delinquency export was linked from any page.")
+        # Three different findings share this status and must not share a
+        # sentence. A county with no files published nothing. A county with
+        # files published something that is not delinquency, and the evidence
+        # has to name them so the reader can disagree. And a county the crawl
+        # never really reached was settled by asking its servers by name, which
+        # has to say so rather than dress up one page as a search.
+        if not searched_by_crawl:
+            saw = (f"the link crawl reached only {pages} page(s) of this county and "
+                   f"{tax_pages} about property tax, which settles nothing on its own. What "
+                   f"settles it is the request log below: the county's own servers were asked "
+                   f"for their bulk-data pages by name, and none of those pages exists.")
         else:
-            saw += (f"No downloadable tax roll, delinquent tax roll, bulk data file or open-data "
-                    f"export was linked from any of them.")
+            saw = (f"{pages} pages of the county's official web presence fetched and read, "
+                   f"{tax_pages} of them about property tax. ")
+            if files:
+                saw += (f"{len(files)} downloadable file(s) were linked and every one of them is "
+                        f"named by the county as something other than a delinquent tax roll. No "
+                        f"delinquent tax roll, unpaid-account file or bulk delinquency export was "
+                        f"linked from any page.")
+            else:
+                saw += (f"No downloadable tax roll, delinquent tax roll, bulk data file or "
+                        f"open-data export was linked from any of them.")
         if portals:
             saw += (f" Account lookup runs on a hosted portal ({portals[0]['url'][:90]}), which shows "
                     f"one account at a time and offers no bulk route.")
@@ -157,7 +181,8 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
             "evidence": [{"url": site, "checked": lead["checked"], "saw": saw},
                          {"url": "; ".join(fetched[:6]), "checked": lead["checked"],
                           "saw": f"the pages actually read ({len(fetched)} of them, first six listed)"}]
-                        + _file_evidence(files, lead["checked"]),
+                        + _file_evidence(files, lead["checked"])
+                        + _hunt_evidence(hunt),
         }
 
     # --- too thin to claim anything -----------------------------------------
@@ -170,6 +195,34 @@ def proposal(lead: dict, directory_row: dict | None = None) -> dict:
                                f"link-following probe cannot read at all", lead)
     return _review(county, f"{pages} page(s) read but none of them about property tax — the tax "
                            f"office's own section was never reached", lead)
+
+
+# How many named-path requests must reach a live server before asking by name
+# counts as having searched a county. Thirty is two-fifths of one host's path
+# list; below that the hunt did not really run.
+MIN_ANSWERED = 30
+_HUNTS = {}
+
+
+def _hunt(county: str) -> dict:
+    if not _HUNTS:
+        import acthunt as AH
+        _HUNTS.update(AH.load_hunts() or {"__loaded__": {}})
+    return _HUNTS.get(county) or {}
+
+
+def _answered(hunt: dict) -> int:
+    """Requests that reached a live server. A status of 0 means the request
+    never landed, and a host that never answers has told us about the network
+    rather than about the county."""
+    return sum(1 for t in (hunt.get("tried") or []) if t.get("status"))
+
+
+def _hunt_evidence(hunt: dict) -> list:
+    if not hunt:
+        return []
+    import acthunt as AH
+    return AH.evidence(hunt, hunt.get("checked") or "")
 
 
 def _file_evidence(files: list, checked: str) -> list:

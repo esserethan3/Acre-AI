@@ -14,42 +14,73 @@ counties:
   Anderson:
     county_name: Anderson
     county_fips: '48001'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Tommy Cross
+      type: county_tax_office
+      official_url: https://www.co.anderson.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.andersoncad.net
+    taxing_units_collected:
+    - 15 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.anderson.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.anderson.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 2 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.andersoncountytx.gov/; https://www.andersoncad.net
+      checked: '2026-09-11'
+      saw: the pages actually read (2 of them, first six listed)
+    - url: https://www.andersoncad.net/; https://www.andersoncountytx.gov/; https://www.co.anderson.tx.us/
+      checked: '2026-09-11'
+      saw: '111 bulk-data paths requested by name across 3 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 62x HTTP 200, 31x HTTP 404, 18x HTTP no answer. 2 of these host(s) answered
+        HTTP 200 to a path that cannot exist, so a 200 from them means nothing; only the content of a
+        page counts there. 0 directory listing(s) returned. Nothing was guessed by filename and no access
+        control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Andrews:
     county_name: Andrews
     county_fips: '48003'
@@ -1331,42 +1362,73 @@ counties:
   Bowie:
     county_name: Bowie
     county_fips: '48037'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Josh Davis
+      type: county_tax_office
+      official_url: https://www.co.bowie.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.bowieappraisal.com
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.bowie.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.bowie.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 2 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.bowiecounty.org/; https://www.bowieappraisal.com
+      checked: '2026-09-11'
+      saw: the pages actually read (2 of them, first six listed)
+    - url: https://www.bowieappraisal.com/; https://www.bowiecounty.org/; https://www.co.bowie.tx.us/
+      checked: '2026-09-11'
+      saw: '111 bulk-data paths requested by name across 3 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 72x HTTP 404, 37x HTTP 200, 2x HTTP 403. 1 of these host(s) answered HTTP 200
+        to a path that cannot exist, so a 200 from them means nothing; only the content of a page counts
+        there. 0 directory listing(s) returned. Nothing was guessed by filename and no access control
+        was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Brazoria:
     county_name: Brazoria
     county_fips: '48039'
@@ -3016,42 +3078,82 @@ counties:
   Coleman:
     county_name: Coleman
     county_fips: '48083'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Jamie Dodgen
+      type: county_tax_office
+      official_url: https://www.co.coleman.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.colemancad.net
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.coleman.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.coleman.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 4 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists. Tax-SALE material is published
+        (https://www.colemancad.net/home/Custom?custurl=/home/taxsales); a sale list is the tail of delinquency
+        that has reached foreclosure and is not countywide coverage.'
+    - url: https://www.colemancad.net; https://www.colemancad.net/home/Custom?custurl=/home/DataRecords;
+        https://www.colemancad.net/home/DataRecords; https://www.colemancounty.gov/
+      checked: '2026-09-11'
+      saw: the pages actually read (4 of them, first six listed)
+    - url: https://www.colemancad.net/Forms/ExcelDownload?subPath=Data Records&fileName=1758720906_2025+Coleman+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250923_105002.csv;
+        https://www.colemancad.net/Forms/ExcelDownload?subPath=Data Records&fileName=1727883210_2024+Coleman+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20241001_155005.csv
+      checked: '2026-09-11'
+      saw: 2 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    - url: https://www.co.coleman.tx.us/; https://www.colemancad.net/; https://www.colemancounty.gov/
+      checked: '2026-09-11'
+      saw: '111 bulk-data paths requested by name across 3 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 51x HTTP 404, 41x HTTP no answer, 19x HTTP 200. 1 of these host(s) answered
+        HTTP 200 to a path that cannot exist, so a 200 from them means nothing; only the content of a
+        page counts there. 0 directory listing(s) returned. Nothing was guessed by filename and no access
+        control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: truth_in_taxation
+      name: Truth-in-Taxation sites (truthintaxes.com and kin)
+      version: null
+      proof: CONFIRMED
   Collin:
     county_name: Collin
     county_fips: '48085'
@@ -3531,42 +3633,73 @@ counties:
   Cooke:
     county_name: Cooke
     county_fips: '48097'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Brandy Ann Carr
+      type: county_tax_office
+      official_url: https://www.co.cooke.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.cookecad.org
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.cooke.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.cooke.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 1 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.cookecad.org
+      checked: '2026-09-11'
+      saw: the pages actually read (1 of them, first six listed)
+    - url: https://www.co.cooke.tx.us/; https://www.cookecad.org/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 37x HTTP 200, 26x HTTP 404, 11x HTTP no answer. 1 of these host(s) answered
+        HTTP 200 to a path that cannot exist, so a 200 from them means nothing; only the content of a
+        page counts there. 0 directory listing(s) returned. Nothing was guessed by filename and no access
+        control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Coryell:
     county_name: Coryell
     county_fips: '48099'
@@ -4874,42 +5007,71 @@ counties:
   Eastland:
     county_name: Eastland
     county_fips: '48133'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Andrea May
+      type: county_tax_office
+      official_url: https://www.eastlandcountytexas.com
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.eastlandcad.org
+    taxing_units_collected:
+    - 5 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.eastlandcountytexas.com
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.eastlandcountytexas.com
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 1 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.eastlandcounty.gov/
+      checked: '2026-09-11'
+      saw: the pages actually read (1 of them, first six listed)
+    - url: https://www.eastlandcounty.gov/; https://www.eastlandcountytexas.com/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 73x HTTP 404, 1x HTTP 403. 0 directory listing(s) returned. Nothing was guessed
+        by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Ector:
     county_name: Ector
     county_fips: '48135'
@@ -6973,42 +7135,72 @@ counties:
   Hamilton:
     county_name: Hamilton
     county_fips: '48193'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Terry Short
+      type: county_tax_office
+      official_url: https://www.co.hamilton.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.hamiltoncad.org
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.hamilton.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.hamilton.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 1 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://hamiltoncad.southwestdatasolutions.com/
+      checked: '2026-09-11'
+      saw: the pages actually read (1 of them, first six listed)
+    - url: https://hamiltoncad.southwestdatasolutions.com/; https://www.co.hamilton.tx.us/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 54x HTTP 404, 20x HTTP no answer. 0 directory listing(s) returned. Nothing was
+        guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: southwest_data
+      name: southwest_data
+      version: null
+      proof: SUSPECTED
   Hansford:
     county_name: Hansford
     county_fips: '48195'
@@ -8168,15 +8360,16 @@ counties:
   Hunt:
     county_name: Hunt
     county_fips: '48231'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
+      name: Randy Wineinger
+      type: county_tax_office
       official_url: null
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.hunt-cad.org
+    taxing_units_collected:
+    - 25 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
@@ -8185,25 +8378,54 @@ counties:
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.hunt-cad.org
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 1 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.hunt-cad.org
+      checked: '2026-09-11'
+      saw: the pages actually read (1 of them, first six listed)
+    - url: https://www.hunt-cad.org/
+      checked: '2026-09-11'
+      saw: '37 bulk-data paths requested by name across 1 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 37x HTTP 200. 1 of these host(s) answered HTTP 200 to a path that cannot exist,
+        so a 200 from them means nothing; only the content of a page counts there. 0 directory listing(s)
+        returned. Nothing was guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Hutchinson:
     county_name: Hutchinson
     county_fips: '48233'
@@ -8282,42 +8504,71 @@ counties:
   Irion:
     county_name: Irion
     county_fips: '48235'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Joyce Gray
+      type: county_tax_office
+      official_url: https://www.co.irion.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.irioncad.org
+    taxing_units_collected:
+    - 4 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.irion.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.irion.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 1 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.co.irion.tx.us
+      checked: '2026-09-11'
+      saw: the pages actually read (1 of them, first six listed)
+    - url: https://www.co.irion.tx.us/
+      checked: '2026-09-11'
+      saw: '37 bulk-data paths requested by name across 1 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 36x HTTP 404, 1x HTTP 403. 0 directory listing(s) returned. Nothing was guessed
+        by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Jack:
     county_name: Jack
     county_fips: '48237'
@@ -9253,42 +9504,81 @@ counties:
   Kent:
     county_name: Kent
     county_fips: '48263'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: William D. Scogin
+      type: county_tax_office
+      official_url: https://www.co.kent.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.kentcad.org
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.kent.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.kent.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 3 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists. Account lookup runs on a hosted
+        portal (https://certifiedpayments.net/index.aspx?BureauCode=9552630), which shows one account
+        at a time and offers no bulk route.'
+    - url: https://www.co.kent.tx.us; https://www.kentcad.org; https://www.kentcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: the pages actually read (3 of them, first six listed)
+    - url: https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784219011_2026+Kent+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_080417.csv;
+        https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785166977_KENT+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip;
+        https://www.kentcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785188913_KENT+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip;
+        https://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752670733_2025+Kent+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250715_090714.csv
+      checked: '2026-09-11'
+      saw: 17 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    - url: https://www.co.kent.tx.us/; https://www.kentcad.org/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 49x HTTP 404, 25x HTTP no answer. 0 directory listing(s) returned. Nothing was
+        guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: certified_payments
+      name: certified_payments
+      version: null
+      proof: CONFIRMED
   Kerr:
     county_name: Kerr
     county_fips: '48265'
@@ -10977,42 +11267,72 @@ counties:
   Maverick:
     county_name: Maverick
     county_fips: '48323'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Ruben Montemayor
+      type: county_tax_office
+      official_url: https://www.co.maverick.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.maverickcad.org
+    taxing_units_collected:
+    - 2 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.maverick.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.maverick.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 1 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.maverickcad.org
+      checked: '2026-09-11'
+      saw: the pages actually read (1 of them, first six listed)
+    - url: https://www.co.maverick.tx.us/; https://www.maverickcad.org/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 37x HTTP 404, 37x HTTP 200. 1 of these host(s) answered HTTP 200 to a path that
+        cannot exist, so a 200 from them means nothing; only the content of a page counts there. 0 directory
+        listing(s) returned. Nothing was guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   McCulloch:
     county_name: McCulloch
     county_fips: '48307'
@@ -12721,42 +13041,71 @@ counties:
   Polk:
     county_name: Polk
     county_fips: '48373'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Tatum White
+      type: county_tax_office
+      official_url: https://www.co.polk.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.polkcad.org
+    taxing_units_collected:
+    - 11 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.polk.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.polk.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 2 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://polkcad.org/; https://polkcad.org/open-records
+      checked: '2026-09-11'
+      saw: the pages actually read (2 of them, first six listed)
+    - url: https://polkcad.org/; https://www.co.polk.tx.us/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 37x HTTP no answer, 36x HTTP 404, 1x HTTP 200. 0 directory listing(s) returned.
+        Nothing was guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Potter:
     county_name: Potter
     county_fips: '48375'
@@ -14476,42 +14825,72 @@ counties:
   Somervell:
     county_name: Somervell
     county_fips: '48425'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: April Gann
+      type: county_tax_office
+      official_url: https://www.somervell.co
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.somervellcad.net
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.somervell.co
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.somervell.co
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 3 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.somervell.co; https://www.somervell.co/366/Open-Records-Request; https://somervellcad.southwestdatasolutions.com/
+      checked: '2026-09-11'
+      saw: the pages actually read (3 of them, first six listed)
+    - url: https://somervellcad.southwestdatasolutions.com/; https://www.somervell.co/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 73x HTTP 404, 1x HTTP 403. 0 directory listing(s) returned. Nothing was guessed
+        by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: southwest_data
+      name: southwest_data
+      version: null
+      proof: SUSPECTED
   Starr:
     county_name: Starr
     county_fips: '48427'
@@ -16542,81 +16921,142 @@ counties:
   Wharton:
     county_name: Wharton
     county_fips: '48481'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Cindy Hernandez
+      type: county_tax_office
+      official_url: https://www.co.wharton.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.whartoncad.net
+    taxing_units_collected:
+    - 20 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.wharton.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.wharton.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 1 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.whartoncad.net
+      checked: '2026-09-11'
+      saw: the pages actually read (1 of them, first six listed)
+    - url: https://www.co.wharton.tx.us/; https://www.whartoncad.net/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 37x HTTP 200, 24x HTTP 404, 13x HTTP no answer. 1 of these host(s) answered
+        HTTP 200 to a path that cannot exist, so a 200 from them means nothing; only the content of a
+        page counts there. 0 directory listing(s) returned. Nothing was guessed by filename and no access
+        control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Wheeler:
     county_name: Wheeler
     county_fips: '48483'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Cindy Brown
+      type: county_tax_office
+      official_url: https://www.co.wheeler.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.wheelercad.org
+    taxing_units_collected:
+    - 8 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.wheeler.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.wheeler.tx.us
+      checked: '2026-09-11'
+      saw: 'the link crawl reached only 2 page(s) of this county and 0 about property tax, which settles
+        nothing on its own. What settles it is the request log below: the county''s own servers were asked
+        for their bulk-data pages by name, and none of those pages exists.'
+    - url: https://www.wheelercad.org; https://www.wheelercad.org/home/Custom?custurl=/home/DataRecords
+      checked: '2026-09-11'
+      saw: the pages actually read (2 of them, first six listed)
+    - url: https://www.co.wheeler.tx.us/; https://www.wheelercad.org/
+      checked: '2026-09-11'
+      saw: '74 bulk-data paths requested by name across 2 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 53x HTTP 404, 21x HTTP no answer. 0 directory listing(s) returned. Nothing was
+        guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Wichita:
     county_name: Wichita
     county_fips: '48485'

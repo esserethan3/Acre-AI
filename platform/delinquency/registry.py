@@ -47,6 +47,47 @@ CONFIDENCES = {"HIGH", "MEDIUM", "LOW", "UNKNOWN"}
 FEASIBILITY = {"EASY", "MODERATE", "DIFFICULT", "MANUAL", "RECORDS_REQUEST", "UNKNOWN"}
 FREQUENCIES = {"DAILY", "WEEKLY", "MONTHLY", "QUARTERLY", "ANNUALLY", "UNKNOWN"}
 
+# AVAILABILITY IS NOT USEFULNESS, AND ONE WORD CANNOT CARRY BOTH.
+#
+# `research_status` answers "can we get at this county's data". It says nothing
+# about whether the data, once got, means what a reader will assume. Cameron and
+# Dallas are both CONFIRMED_AUTOMATED and they are not equally certain: Cameron's
+# totals reconcile to the county's own published figure on 99.0% of accounts and
+# match 99.4% of ACRE's parcels, while Dallas has no published aggregate to
+# reconcile against and matches 71.53%. Collapsing that into one word is how a
+# "confirmed" county comes to imply that every field inside it is equally sound.
+#
+# So each county carries a second block, and every dimension in it is allowed to
+# be UNKNOWN independently of the others.
+ACCESS_STATUS = {"BULK_DOWNLOAD", "API", "PORTAL", "RECORDS_REQUEST", "BLOCKED",
+                 "NONE_FOUND", "UNKNOWN"}
+AUTOMATION_STATUS = {"AUTOMATED",        # ingesting here, on a schedule a person can re-run
+                     "BUILDABLE",        # a usable file exists; the config is not written
+                     "NOT_BUILT",        # nothing to build against yet
+                     "NOT_POSSIBLE",     # no route that does not involve walking a portal
+                     "UNKNOWN"}
+SEMANTIC_CONFIDENCE = {"HIGH", "MEDIUM", "LOW", "UNKNOWN"}
+RECONCILIATION = {"PASSED",              # our total matches an aggregate the county itself publishes
+                  "PARTIAL",             # matches most of it, with the residual explained
+                  "FAILED",
+                  "NO_AGGREGATE_PUBLISHED",   # nothing to check against — NOT the same as passing
+                  "NOT_ATTEMPTED"}
+CURRENT_YEAR_POLICY = {"SOURCE_IS_DELINQUENT_ONLY",   # the file contains nothing but delinquency
+                       "INCLUDED_COUNTY_ASSERTS",     # current year counted, because the county says so
+                       "EXCLUDED_NOT_ASSERTED",       # current year present and held out (Cameron)
+                       "UNKNOWN"}
+TAX_SUIT_CONFIDENCE = {"CONFIRMED",      # the source states litigation
+                       "POSSIBLE",       # a cause number and nothing else
+                       "NONE_IN_SOURCE", # the source carries no litigation signal at all
+                       "UNKNOWN"}
+
+
+def blank_quality() -> dict:
+    return {"access_status": "UNKNOWN", "automation_status": "UNKNOWN",
+            "semantic_confidence": "UNKNOWN", "parcel_match_rate": None,
+            "financial_reconciliation": "NOT_ATTEMPTED",
+            "current_year_policy": "UNKNOWN", "tax_suit_confidence": "UNKNOWN"}
+
 # The order counties are worked in. ACRE's own coverage first — a delinquency
 # layer is worth nothing on a county holding no parcels — then the rest.
 PRIORITY_RESEARCH_ORDER = ("NOT_RESEARCHED", "PARTIAL", "RECORDS_REQUEST_REQUIRED", "BLOCKED")
@@ -133,6 +174,13 @@ def blank(name: str, fips: str) -> dict:
         "redistribution_notes": None,
         "automation_notes": None,
         "records_request_required": False,
+        "quality": blank_quality(),
+        # What software is behind this county, if known. `key` points into
+        # data/tax_delinquency/vendors.yaml; `proof` says how well we know it.
+        "vendor": {"key": None, "name": None, "version": None, "proof": "UNKNOWN"},
+        # What the discovery probe last saw, so a person starts from a lead
+        # rather than from a blank browser.
+        "discovery": {"classification": None, "checked": None, "note": None},
         "evidence": [],
         "last_verified": None,
         "notes": None,
@@ -217,6 +265,42 @@ def validate(counties: dict) -> list:
             problems.append(f"{name}: records_request_required but {st} already has a bulk route")
         if st == "RECORDS_REQUEST_REQUIRED" and not c.get("records_request_required"):
             problems.append(f"{name}: status RECORDS_REQUEST_REQUIRED but records_request_required is not set")
+
+        # ---- the quality block: availability separated from usefulness ----
+        q = c.get("quality") or {}
+        for field, allowed in (("access_status", ACCESS_STATUS),
+                               ("automation_status", AUTOMATION_STATUS),
+                               ("semantic_confidence", SEMANTIC_CONFIDENCE),
+                               ("financial_reconciliation", RECONCILIATION),
+                               ("current_year_policy", CURRENT_YEAR_POLICY),
+                               ("tax_suit_confidence", TAX_SUIT_CONFIDENCE)):
+            if q.get(field) is not None and q[field] not in allowed:
+                problems.append(f"{name}: quality.{field} {q[field]!r} is not one of {sorted(allowed)}")
+        rate = q.get("parcel_match_rate")
+        if rate is not None and not (0.0 <= float(rate) <= 1.0):
+            problems.append(f"{name}: quality.parcel_match_rate {rate!r} is not a fraction")
+        # A match rate is a MEASUREMENT. It exists only where a run produced it.
+        if rate is not None and q.get("automation_status") != "AUTOMATED":
+            problems.append(f"{name}: carries a parcel_match_rate without an AUTOMATED pipeline — "
+                            f"a match rate is measured by a run, not estimated")
+        if q.get("automation_status") == "AUTOMATED":
+            if st != "CONFIRMED_AUTOMATED":
+                problems.append(f"{name}: quality says AUTOMATED but research_status is {st}")
+            if rate is None:
+                problems.append(f"{name}: AUTOMATED with no parcel_match_rate — the run measured one")
+        # THE CAMERON RULE. Not knowing how a source treats the current tax
+        # year is a semantic hole big enough to swallow a whole year of debt in
+        # either direction, so it caps confidence no matter how clean the parse.
+        if q.get("semantic_confidence") == "HIGH" and q.get("current_year_policy") == "UNKNOWN":
+            problems.append(f"{name}: semantic_confidence HIGH while current_year_policy is UNKNOWN — "
+                            f"how the source treats the current year is part of what the data means")
+
+        # ---- vendor ----
+        v = c.get("vendor") or {}
+        if v.get("proof") not in (None, "UNKNOWN", "CONFIRMED", "PROBABLE", "SUSPECTED"):
+            problems.append(f"{name}: vendor.proof {v.get('proof')!r} unknown")
+        if v.get("key") and not v.get("proof"):
+            problems.append(f"{name}: names a vendor with no proof level")
     return problems
 
 

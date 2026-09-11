@@ -39,6 +39,33 @@ def write(counties: dict, path: str = OUT) -> str:
     L.append("A county is only above NOT_RESEARCHED when a URL was actually fetched and what was seen "
              "in it is recorded in the registry's `evidence`. Finding a tax website is not a status; "
              "establishing that a source exposes DELINQUENCY is.\n")
+    # THE TABLE THAT SEPARATES "CAN WE GET IT" FROM "WHAT DOES IT MEAN".
+    # A single status word made Cameron and Dallas look equally certain; they
+    # are not, and this is where a reader sees why.
+    L.append("## What each county's data is worth\n")
+    L.append("Availability and usefulness are different questions. `Access` and `Automation` answer the "
+             "first; `Semantic`, `Match`, `Reconciled`, `Current year` and `Tax suit` answer the second, "
+             "and any of them may be UNKNOWN on a county whose file we ingest daily.\n")
+    L.append("| County | Access | Automation | Semantic | Match | Reconciled | Current year | Tax suit | Vendor |")
+    L.append("|---|---|---|---|---:|---|---|---|---|")
+    ranked = sorted(((n, c) for n, c in counties.items() if c.get("research_status") != "NOT_RESEARCHED"),
+                    key=lambda x: (ORDER.index(x[1]["research_status"]), x[0]))
+    for n, c in ranked:
+        q = c.get("quality") or {}
+        v = c.get("vendor") or {}
+        rate = q.get("parcel_match_rate")
+        L.append(f"| {n} | {q.get('access_status') or '—'} | {q.get('automation_status') or '—'} "
+                 f"| {q.get('semantic_confidence') or '—'} "
+                 f"| {f'{float(rate):.1%}' if rate is not None else '—'} "
+                 f"| {q.get('financial_reconciliation') or '—'} | {q.get('current_year_policy') or '—'} "
+                 f"| {q.get('tax_suit_confidence') or '—'} "
+                 f"| {(v.get('name') or '—')}{(' ' + v['version']) if v.get('version') else ''} "
+                 f"({v.get('proof') or 'UNKNOWN'}) |")
+    L.append("")
+    L.append("`NO_AGGREGATE_PUBLISHED` is not a pass — it means the county publishes nothing to check our "
+             "total against. `EXCLUDED_NOT_ASSERTED` means the source carries a current-year balance that "
+             "the county does not call delinquent, and we hold it out rather than claim it. A tax suit is "
+             "`POSSIBLE` where the only signal is a cause number.\n")
     L.append("## Researched counties\n")
     L.append("| County | FIPS | Collector | Source type | Bulk | API | Delinquency confirmed | Status | Confidence | Update | Notes |")
     L.append("|---|---|---|---|---|---|---|---|---|---|---|")

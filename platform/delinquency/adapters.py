@@ -385,6 +385,11 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
 
         # THE ONE DECISION THAT MATTERS.
         established = False
+        # ...and a second, much smaller one: whether the source says ENOUGH
+        # about a non-delinquent row to characterise it at all. Only a rule
+        # that has read the county's own split between delinquent and current
+        # may set this; everything else leaves the row UNKNOWN.
+        characterised = False
         if flag is True or (rows_are_delinquent and flag is not False):
             established = True
         elif cfg.get("delinquent_rule") == "positive_delinquent_total":
@@ -398,6 +403,10 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
                                  "the boundary is the county's, not this parser's")
             owed = total if total is not None else base
             established = bool(year is not None and year < int(cy) and owed is not None and owed > 0)
+            # The county publishes the current year in the same file and its
+            # own summary separates the two (Cameron's DELDUE vs CURDUE), so a
+            # current-year row is characterisable: owing, or settled.
+            characterised = year is not None and not established
         elif cfg.get("delinquent_rule") == "past_due_date_with_balance":
             # Only where the COUNTY documents this reading of its own file.
             due = _ymd(g("due_date"), dfmt)
@@ -405,10 +414,35 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             established = bool(due and due < str(date.today()) and owed is not None and owed > 0)
             if due:
                 delinquency_date = due
+        # WHAT THE SOURCE SUPPORTS ABOUT LITIGATION, which is not the same as
+        # whether a suit exists. A county declares `suit_evidence: possible`
+        # when its only signal is a cause number — Cameron writes one on
+        # 14,709 rows, its JUDGEMENT DATE is empty on every row, and Travis's
+        # layout warns a cause number "does not guarantee suit has been or
+        # will be filed". POSSIBLE never becomes DELINQUENT_TAX_SUIT.
+        level = str(cfg.get("suit_evidence", "confirmed")).lower()
+        if suit is None:
+            suit_evidence = S.SUIT_UNKNOWN
+        elif not suit:
+            suit_evidence = S.SUIT_NONE
+        else:
+            suit_evidence = S.SUIT_POSSIBLE if level == "possible" else S.SUIT_CONFIRMED
+        confirmed_suit = suit_evidence == S.SUIT_CONFIRMED
+        # The boolean stays the CONFIRMED-only answer: None where the source is
+        # silent, False where it says no, True only where it actually confirms.
+        suit_flag_out = None if suit is None else (confirmed_suit if suit else False)
+
         if deferred:
             status = S.STATUS_DEFERRED             # a deferral is not ordinary delinquency
         elif established:
-            status = S.STATUS_SUIT if suit else S.STATUS_DELINQUENT
+            status = S.STATUS_SUIT if confirmed_suit else S.STATUS_DELINQUENT
+        elif characterised:
+            # The source CAN speak about this row, it just does not call it
+            # delinquent. Saying so beats collapsing it to UNKNOWN, and saying
+            # so is not the same as saying it is owed delinquently: see
+            # schema.REACHES_PARCEL — neither of these becomes a parcel claim.
+            owed = total if total is not None else base
+            status = S.STATUS_CURRENT_BALANCE if (owed is not None and owed > 0) else S.STATUS_PAID
         else:
             status = S.STATUS_UNKNOWN              # unpaid is not the same as delinquent
 
@@ -429,7 +463,8 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             base_tax_due=base, penalty_due=pen, interest_due=inter,
             attorney_fee_due=atty, other_fee_due=other, total_due=total,
             delinquent_status=status, delinquency_date=delinquency_date,
-            deferred_status=deferred, tax_suit_status=suit,
+            deferred_status=deferred, tax_suit_status=suit_flag_out,
+            tax_suit_evidence=suit_evidence,
             installment_status=_set("installment_flag"),
             source_name=source.get("source_name"), source_url=source.get("source_url"),
             source_file=source.get("path"), source_record_id=str(i),

@@ -11,13 +11,17 @@ cli — the tax-delinquency pipeline's one entry point.
     python3 platform/delinquency/cli.py update --county Bexar [--dry-run]
     python3 platform/delinquency/cli.py update --all
     python3 platform/delinquency/cli.py import --county Kerr    # adopt incoming/tax_delinquency/Kerr/
+    python3 platform/delinquency/cli.py directory               # refresh the statewide collector seed
+    python3 platform/delinquency/cli.py discover --n 10         # rank the next counties by lead strength
+    python3 platform/delinquency/cli.py vendors                 # the software families and their proof
+    python3 platform/delinquency/cli.py regress                 # golden fixtures against stored snapshots
 
 `update` is fetch -> parse -> dedupe -> match -> validate -> aggregate, and it
 STOPS AT VALIDATE when the run is not publishable: the previous snapshot's
 parcel file stays exactly as it was and the ledger records the failure.
 """
 from __future__ import annotations
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,20 +97,117 @@ def cmd_coverage(args) -> int:
     return 0
 
 
+def request_queue(c: dict) -> str:
+    """Which of the three queues a county belongs in.
+
+    The distinction that matters is between "we established there is no public
+    bulk source" and "we could not look". A BLOCKED county is the second, and
+    sending its office a request would be spending a public servant's time on
+    our own network problem.
+    """
+    q = (c.get("quality") or {})
+    if c.get("research_status") == "BLOCKED" or q.get("access_status") == "BLOCKED":
+        return "DO_NOT_REQUEST_YET"
+    if q.get("access_status") in ("BULK_DOWNLOAD", "API"):
+        return "DO_NOT_REQUEST_YET"          # it is already published; go and read it
+    # Established, from the county's own pages, that no bulk route exists.
+    if c.get("research_status") in ("RECORDS_REQUEST_REQUIRED", "CONFIRMED_PORTAL") \
+            and q.get("access_status") in ("RECORDS_REQUEST", "PORTAL", "NONE_FOUND"):
+        return "READY_TO_SEND"
+    return "NEEDS_MORE_RESEARCH"
+
+
 def cmd_requests(args) -> int:
     counties = R.load()
-    made = 0
+    made, by_queue = 0, {}
     for name, c in sorted(counties.items()):
         if c.get("research_status") != "RECORDS_REQUEST_REQUIRED" and not c.get("records_request_required"):
             continue
+        queue = request_queue(c)
+        by_queue[queue] = by_queue.get(queue, 0) + 1
         office = (c.get("primary_collector") or {}).get("name")
         contact = (c.get("primary_collector") or {}).get("official_url")
         p = RQ.generate(name, c["county_fips"], office=office, contact_page=contact,
                         notes=c.get("notes") and f"- {c['notes']}")
-        RQ.track(name, c["county_fips"], office=office, contact_page=contact, request_file=p)
+        fee = ""
+        for e in c.get("evidence") or []:
+            m = re.search(r"\$[\d,]+\.\d{2}", str(e.get("saw") or ""))
+            if m:
+                fee = m.group(0)
+                break
+        RQ.track(name, c["county_fips"], office=office, contact_page=contact, request_file=p,
+                 queue=queue, fee_estimate=fee)
         made += 1
     print(f"generated {made} request templates in {RQ.REQUESTS} (NOT SENT — a person sends these)")
+    for q in RQ.QUEUES:
+        print(f"  {q:<22} {by_queue.get(q, 0)}")
     return 0
+
+
+def cmd_directory(args) -> int:
+    """Refresh the statewide collector seed from the Comptroller's directory."""
+    import directory as DIR
+    counties = R.load()
+    names = args.counties or sorted(counties)
+    got = DIR.harvest(names)
+    have = sum(1 for n in names if got.get(n, {}).get("collector_name"))
+    print(f"{have}/{len(names)} counties have a collector on file")
+    return 0
+
+
+def cmd_discover(args) -> int:
+    """Rank counties by how strong a data lead their tax office shows.
+
+    LEADS ONLY. Nothing here promotes a county's status — the classification
+    says where a person should look first, and a person reads the page.
+    """
+    import directory as DIR
+    import discover as DSC
+    counties = R.load()
+    names = args.counties or R.next_counties(counties, args.n)
+    dirs, leads = DIR.load(), DSC.load()
+    for n in names:
+        site = (dirs.get(n) or {}).get("collector_website", "")
+        rec = DSC.probe(n, site)
+        leads[n] = rec
+        print("  " + DSC.summarise(rec), flush=True)
+        DSC.save(leads)
+        # Carry the lead onto the county so the registry shows where to start.
+        if n in counties:
+            counties[n]["discovery"] = {"classification": rec["classification"],
+                                        "checked": rec["checked"],
+                                        "note": (rec["notes"] or [None])[0]}
+    R.save(counties)
+    tally = {}
+    for r in leads.values():
+        tally[r["classification"]] = tally.get(r["classification"], 0) + 1
+    print("\n  " + "  ".join(f"{k}={tally.get(k, 0)}" for k in DSC.ORDER))
+    return 0
+
+
+def cmd_vendors(args) -> int:
+    import vendors as VEN
+    vs = VEN.load()
+    problems = VEN.validate(vs)
+    c = VEN.counts(vs)
+    print(f"{c['families']} families — {c['verified_counties']} counties verified on real bytes, "
+          f"{c['document_confirmed_counties']} on a layout document, {c['assumed_counties']} on a "
+          f"fingerprint alone")
+    for k, v in sorted(vs.items()):
+        src = "delinquency source" if v.get("is_a_delinquency_source") else (
+            "NOT a delinquency source" if v.get("is_a_delinquency_source") is False else "unverified")
+        print(f"\n  {k:<22} {v['confidence']:<10} {src}")
+        for tier in ("verified_on", "document_confirmed_for", "assumed_for"):
+            if v.get(tier):
+                print(f"      {tier:<24} {', '.join(v[tier])}")
+    for p in problems:
+        print("  PROBLEM:", p)
+    return 1 if problems else 0
+
+
+def cmd_regress(args) -> int:
+    import regress as REG
+    return REG.run(args.counties or None, require=args.require)
 
 
 def cmd_update(args) -> int:
@@ -206,7 +307,12 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
     from decimal import Decimal
     keys = M.ParcelKeys.from_index(county)
     source = dict(source, parser=A.parser_name(ing.get("adapter", "fixed_width"), county))
-    out_path = AG.records_file(county) + ".jsonl.tmp"
+    # PROCESS-UNIQUE. A fixed temp name means two runs of the same county race
+    # on it: the first to finish renames it away and the second dies on a
+    # rename of a file that is no longer there, after doing all the work. Runs
+    # of one county should not normally overlap, but the cost of making that
+    # safe is one pid in a filename.
+    out_path = f"{AG.records_file(county)}.jsonl.{os.getpid()}.tmp"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
         acc, report, counters = ST.fold(
@@ -219,6 +325,9 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
     log(fips, county, f"{report['attached']:,} rows matched a parcel ({report['match_rate']:.2%} of rows), "
                       f"{report['unmatched']:,} unmatched")
     log(fips, county, f"{len(acc.parcels):,} parcels carry a delinquency or a deferral")
+    if counters.get("current_balance") or counters.get("paid"):
+        log(fips, county, f"{counters.get('current_balance', 0):,} rows owe on a year the county does NOT "
+                          f"call delinquent and are held out; {counters.get('paid', 0):,} are settled")
 
     years = sorted(counters["years"])
     qa = {"county": county, "county_fips": fips, "checked_at": date.today().isoformat(),
@@ -234,6 +343,8 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
           "min_tax_year": years[0] if years else None, "max_tax_year": years[-1] if years else None,
           "sum_base_tax": str(counters["sum_base"]), "sum_total_due": str(counters["sum_total"]),
           "delinquent_records": counters["delinquent"], "deferred_records": counters["deferred"],
+          "paid_records": counters.get("paid", 0),
+          "current_balance_records": counters.get("current_balance", 0),
           "unknown_status_records": counters["unknown"], "parcels_with_delinquency_or_deferral": len(acc.parcels),
           "findings": [], "publishable": True}
     prev = AG.previous_qa(fips)
@@ -338,6 +449,12 @@ def main() -> int:
     s = sub.add_parser("update"); s.add_argument("--county"); s.add_argument("--all", action="store_true")
     s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_update)
     s = sub.add_parser("import"); s.add_argument("--county", required=True); s.set_defaults(fn=cmd_import)
+    s = sub.add_parser("directory"); s.add_argument("counties", nargs="*"); s.set_defaults(fn=cmd_directory)
+    s = sub.add_parser("discover"); s.add_argument("counties", nargs="*")
+    s.add_argument("--n", type=int, default=10); s.set_defaults(fn=cmd_discover)
+    sub.add_parser("vendors").set_defaults(fn=cmd_vendors)
+    s = sub.add_parser("regress"); s.add_argument("counties", nargs="*")
+    s.add_argument("--require", action="store_true"); s.set_defaults(fn=cmd_regress)
     args = ap.parse_args()
     return args.fn(args)
 

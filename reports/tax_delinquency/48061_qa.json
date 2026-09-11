@@ -8,6 +8,7 @@
  "checked_at": "2026-09-11",
  "county": "Cameron",
  "county_fips": "48061",
+ "current_balance_records": 89264,
  "deferred_records": 71421,
  "delinquent_records": 513356,
  "duplicate_count": 0,
@@ -17,6 +18,7 @@
  "match_rate": 0.7485,
  "max_tax_year": 2025,
  "min_tax_year": 1988,
+ "paid_records": 1125477,
  "parcels_with_delinquency_or_deferral": 11272,
  "parsed_record_count": 1799518,
  "parser": "tx_cameron_fixed_width_v1",
@@ -28,6 +30,6 @@
  "source_url": "https://www.cameroncountytx.gov/wp-content/uploads/2026/09/TXTRWT-WEEKLY-TXT-9-4-2026.zip",
  "sum_base_tax": "17724776.34",
  "sum_total_due": "37908812.69",
- "unknown_status_records": 1214741,
+ "unknown_status_records": 0,
  "unmatched": 452566
 }

@@ -193,6 +193,147 @@ silence — when the roll advances, the newly prior year stops qualifying and a
 year of debt would disappear with nothing failing — so a file carrying a year
 beyond it is a hard QA stop, not a warning.
 
+## Making each county cheaper than the last
+
+Twenty-one counties researched one browser tab at a time is a rate that never
+finishes 254. Three pieces exist to change the slope, and none of them is
+allowed to decide anything:
+
+**`directory.py` — the statewide seed.** The Texas Comptroller publishes, for
+every county, the tax assessor-collector's name, phone, email and website, the
+appraisal district, the collecting unit, and the full list of consolidated
+taxing units served. One harvest fills that in for **all 254 counties and
+2,253 taxing units**, which is most of what a person used to spend the first
+twenty minutes of a county finding. (The URL form is lowercase with every
+separator removed — `elpaso`, `fortbend` — and Dimmit's page doubles the T.)
+
+**`discover.py` — leads, not answers.** It reads a county's tax-office entry
+points and the data-shaped links on them, at most 22 pages, one every two
+seconds, and classifies what it saw:
+
+    DISCOVERY_HIGH    a downloadable file whose own name says delinquent
+    DISCOVERY_MEDIUM  a data-ish file or endpoint that does not
+    PORTAL_ONLY       an account-search portal, no bulk route seen
+    SALE_ONLY         tax-sale material only — the tail, never coverage
+    BLOCKED           the host refuses this environment
+    NO_SIGNAL         reachable, nothing resembling tax data
+
+It never downloads the candidate files (a HEAD gives size and type), never
+follows a paywall or a login, and treats a 403 as a full stop for that host —
+the same rule people follow here. **It also gets things wrong, which is why it
+only produces leads**: on its first run it classified three counties SALE_ONLY
+because their *constable's office* was reachable from the home page, and
+fingerprinted Parker as Tyler from a jury-management portal. Both patterns are
+now narrowed; the general lesson is that the probe ranks a queue and a person
+reads the page.
+
+**`vendors.py` + `vendors.yaml` — the compounding bet.** Cameron's real value
+was never one county: its file is a vendor product, and the repeating-block
+support written for it is a property of the product. The registry records each
+family at the level of proof it has actually earned:
+
+    verified_on             a county's real bytes were parsed and passed QA
+    document_confirmed_for  the county's own layout document was read
+    assumed_for             only the fingerprint matched; nothing was read
+
+A county in `assumed_for` gets no ingestion config and no status promotion.
+`adapter_template` is a skeleton of the OPTIONS a family needs, never offsets —
+the validator refuses a template on a family with no verified county, because
+pointing Cameron's offsets at another EZ-TAX county and watching the parse
+"succeed" is how you publish somebody's neighbour's debt.
+
+## Availability is not usefulness
+
+`research_status` answers *can we get at this county's data*. It says nothing
+about whether the data, once got, means what a reader will assume. Cameron and
+Dallas are both CONFIRMED_AUTOMATED and they are not equally certain — Cameron
+reconciles against a figure the county itself publishes and joins 99.4% of
+ACRE's parcels; Dallas has no published aggregate to check $538 million
+against and joins 71.53%. So every county carries a second block, and every
+dimension in it may be UNKNOWN independently:
+
+    access_status             BULK_DOWNLOAD / API / PORTAL / RECORDS_REQUEST / BLOCKED / NONE_FOUND
+    automation_status         AUTOMATED / BUILDABLE / NOT_BUILT / NOT_POSSIBLE
+    semantic_confidence       HIGH / MEDIUM / LOW
+    parcel_match_rate         measured by a run, never estimated
+    financial_reconciliation  PASSED / PARTIAL / FAILED / NO_AGGREGATE_PUBLISHED / NOT_ATTEMPTED
+    current_year_policy       SOURCE_IS_DELINQUENT_ONLY / INCLUDED_COUNTY_ASSERTS / EXCLUDED_NOT_ASSERTED
+    tax_suit_confidence       CONFIRMED / POSSIBLE / NONE_IN_SOURCE
+
+Two of those are enforced rather than advisory. A `parcel_match_rate` without
+an AUTOMATED pipeline is rejected, because a match rate is a measurement. And
+**semantic_confidence HIGH with current_year_policy UNKNOWN is rejected** —
+Cameron's lesson, made structural: not knowing how a source treats the current
+tax year is a hole big enough to swallow a year of debt in either direction,
+however clean the parse.
+
+`NO_AGGREGATE_PUBLISHED` deserves its own name for the same reason. It is not
+a pass. It means there was nothing to check against.
+
+## Semantic quarantine
+
+The vocabulary exists so that a row the source cannot characterise is never
+rounded toward debt, and so that a row it CAN characterise is not thrown away
+either:
+
+    UNKNOWN              the source cannot say
+    PAID                 the source states this year is settled
+    NO_DELINQUENCY_FOUND source covers the county; this parcel is not on the roll
+    CURRENT_BALANCE      money owed on a year the county has NOT called delinquent
+    DEFERRED             Tax Code 33.06/33.065 — collection suspended by law
+    DELINQUENT
+    DELINQUENT_TAX_SUIT / _FORECLOSURE / _TAX_SALE
+
+Cameron carries 222,900 current-year rows. Under the old vocabulary all of
+them collapsed to UNKNOWN, which threw away a fact the county does publish;
+they are now 202,014 PAID and 20,886 CURRENT_BALANCE. **CURRENT_BALANCE is not
+a softer DELINQUENT** — it is the single most dangerous status in the file,
+because rounding it up is exactly the error this layer refuses. So only
+DEFERRED and worse (`schema.REACHES_PARCEL`) ever reach a `ParcelDelinquency`;
+the rest stay at record level where provenance can show them. Cameron's parcel
+file is 11,272 entries either way. What changed is honesty, not output.
+
+Litigation gets the same treatment as a separate axis, because *is there a
+cause number* and *is there a suit* are different questions:
+
+    TAX_SUIT_CONFIRMED   the source states litigation (Dallas's SUIT column, A/J/L)
+    TAX_SUIT_POSSIBLE    a cause number and nothing else (Cameron, 34,353 records)
+    NO_TAX_SUIT_EVIDENCE
+    UNKNOWN
+
+A POSSIBLE never produces DELINQUENT_TAX_SUIT. A county declares
+`suit_evidence: possible` when that is all its file supports, and the evidence
+is kept instead of discarded.
+
+## Golden fixtures
+
+`regress.py` re-folds a stored snapshot and compares every headline figure
+against a number a human checked once — `data/tax_delinquency/expected.yaml`.
+Two counties, chosen because they fail in opposite ways: **Dallas** is the
+scale-and-history test (5.2M rows, 52 tax years, a 71.53% match rate that must
+not quietly drift), **Cameron** the semantics test (repeating blocks,
+levy-minus-payment money, a current year held out, a 99.4% join).
+
+The snapshots are gitignored — they carry owner names — so on a machine
+without them this reports SKIPPED, loudly, and never as a pass. `--require`
+turns a skip into a failure on a runner that is supposed to hold the data.
+
+## Records requests: three queues
+
+    READY_TO_SEND        established from the county's own pages that no usable
+                         public bulk source exists; the letter is written
+    NEEDS_MORE_RESEARCH  a plausible route is not exhausted
+    DO_NOT_REQUEST_YET   we have NOT established the records are unpublished —
+                         every BLOCKED county is here
+
+That last one is the point. A county whose site refuses this environment is
+our network problem, not theirs, and asking a public servant for records they
+may already publish spends their time on it. The tracker carries
+`fee_estimate` (read out of the county's own words — Ellis $40.00, El Paso
+$73.20), `date_sent`, `response_due_date` (ten business days, a reminder and
+not a legal deadline), `response_received`, `responsive_records` and
+`appeal_needed`. Nothing here sends anything.
+
 ## Validation: suspicious data is not published
 
 `validate.py` refuses a run rather than thinning it. FAIL stops publication and

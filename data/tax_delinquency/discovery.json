@@ -1734,6 +1734,336 @@
   "tax_pages": 0,
   "vendor_hints": []
  },
+ "Brazoria": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [
+   {
+    "status": 403,
+    "url": "https://www.brazoriacountytx.gov/how-do-i/pay/property-taxes"
+   }
+  ],
+  "checked": "2026-09-11",
+  "classification": "DISCOVERY_MEDIUM",
+  "county": "Brazoria",
+  "fetched": [
+   "https://www.brazoriacountytx.gov/departments/tax-office",
+   "https://www.brazoriacountytx.gov/departments/county-courts-at-law/downloadable-forms",
+   "https://www.brazoriacountytx.gov/departments/district-courts/downloadable-forms",
+   "https://www.brazoriacountytx.gov/departments/floodplain/downloadable-forms",
+   "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/delinquent-tax-roll",
+   "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes",
+   "https://www.brazoriacountytx.gov/departments/tax-office/motor-vehicle",
+   "https://www.brazoriacountytx.gov/departments/tax-office/dealer-compliance",
+   "https://www.brazoriacountytx.gov/departments/tax-office/boat-motor-registration",
+   "https://www.brazoriacountytx.gov/departments/tax-office/tax-office-branches",
+   "https://www.brazoriacountytx.gov/departments/district-attorney/public-information-request",
+   "https://www.brazoriacountytx.gov/departments/tax-office/helpful-links",
+   "https://www.brazoriacountytx.gov/departments/tax-office/contact-us",
+   "https://www.brazoriacountytx.gov/government/commissioners-court/county-judge/tax-abatement",
+   "https://brazoriacad.org/public-gis-and-property-data-downloads/",
+   "https://brazoriacad.org/property-tax-videos/",
+   "https://brazoriacad.org/property-tax-forms/",
+   "https://brazoriacad.org/property-tax-exemption-forms/",
+   "https://brazoriacad.org/historical-tax-rates/",
+   "https://brazoriacad.org/2023-tax-rates-3/",
+   "https://brazoriacad.org/tax-assessor-collectors-ofbrazoria-county-taxing-jurisdictions/",
+   "https://brazoriacad.org/reports/"
+  ],
+  "files": [
+   {
+    "bytes": 2461239,
+    "modified": "Wed, 06 May 2026 17:57:19 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://brazoriacad.org/wp-content/uploads/2026/05/2026-PRELIM-TOTALS-TIRZ.zip"
+   },
+   {
+    "bytes": 30280192,
+    "modified": "Tue, 26 May 2026 19:20:21 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2026/05/Notices-05.26.2026.xlsx"
+   },
+   {
+    "bytes": 271567371,
+    "modified": "Fri, 24 Jul 2026 15:35:50 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://brazoriacad.org/wp-content/uploads/2026/07/Protax_07242026.zip"
+   },
+   {
+    "bytes": 4043808,
+    "modified": "Thu, 16 Apr 2026 18:00:28 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2026/04/Property-use-04162026.xlsx"
+   },
+   {
+    "bytes": 23154,
+    "modified": "Thu, 20 Nov 2025 17:13:02 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2025/11/2024-Tax-Rates-Spreadsheet.xlsx"
+   },
+   {
+    "bytes": 22357,
+    "modified": "Tue, 06 Feb 2024 17:42:51 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2023_tax_rates_spreadsheet.xlsx"
+   },
+   {
+    "bytes": 22428,
+    "modified": "Fri, 02 Feb 2024 17:27:20 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2022_tax_rates_v1.2.xlsx"
+   },
+   {
+    "bytes": 21416,
+    "modified": "Fri, 02 Feb 2024 17:45:18 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2020_tax_rates_3.xlsx"
+   },
+   {
+    "bytes": 57856,
+    "modified": "Fri, 02 Feb 2024 17:50:39 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2019_tax_rates_final_1.xls"
+   },
+   {
+    "bytes": 23513,
+    "modified": "Fri, 02 Feb 2024 17:55:49 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2018_tax_rates.xlsx"
+   },
+   {
+    "bytes": 24094,
+    "modified": "Fri, 02 Feb 2024 18:19:29 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2017_tax_rates_excel.xlsx"
+   },
+   {
+    "bytes": 22214,
+    "modified": "Fri, 02 Feb 2024 18:30:00 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2016_tax_rates_comp.xlsx"
+   },
+   {
+    "bytes": 43520,
+    "modified": "Fri, 02 Feb 2024 18:34:49 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2015_tax_rates.xls"
+   },
+   {
+    "bytes": 42496,
+    "modified": "Fri, 02 Feb 2024 18:40:23 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2014_tax_rates.xls"
+   },
+   {
+    "bytes": 46080,
+    "modified": "Fri, 02 Feb 2024 18:47:43 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2013_tax_rates.xls"
+   },
+   {
+    "bytes": 46080,
+    "modified": "Fri, 02 Feb 2024 18:52:11 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/2012_tax_rates.xls"
+   },
+   {
+    "bytes": 41472,
+    "modified": "Fri, 02 Feb 2024 18:57:39 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/taxratehistory11-06.xls"
+   },
+   {
+    "bytes": 23053,
+    "modified": "Thu, 15 Jan 2026 20:54:51 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2026/01/2025-Tax-Rates-Spreadsheet.xlsx"
+   },
+   {
+    "bytes": 2718309,
+    "modified": "Thu, 06 Aug 2026 21:03:30 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/zip",
+    "url": "https://brazoriacad.org/wp-content/uploads/2026/08/2026-Certified-Totals-TIRZ.zip"
+   },
+   {
+    "bytes": 13844,
+    "modified": "Thu, 08 Feb 2024 18:16:05 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/brazoria_cad_utility_consumption_2017.xlsx"
+   },
+   {
+    "bytes": 13220,
+    "modified": "Thu, 08 Feb 2024 19:08:21 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/brazoria_cad_utility_consumption_2015.xlsx"
+   },
+   {
+    "bytes": 13218,
+    "modified": "Thu, 08 Feb 2024 19:08:21 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/brazoria_cad_utility_consumption_2016.xlsx"
+   },
+   {
+    "bytes": 13844,
+    "modified": "Thu, 08 Feb 2024 19:08:21 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/brazoria_cad_utility_consumption_2017-1.xlsx"
+   },
+   {
+    "bytes": 15338,
+    "modified": "Thu, 08 Feb 2024 19:08:21 GMT",
+    "status": 200,
+    "strong": false,
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://brazoriacad.org/wp-content/uploads/2024/02/brazoria_cad_utility_consumption_2018.xlsx"
+   }
+  ],
+  "ftp": [],
+  "notes": [
+   "www.brazoriacountytx.gov refuses this environment (HTTP 403); not bypassed, and no further paths tried on it"
+  ],
+  "pages_read": 22,
+  "portals": [
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   },
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   },
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   },
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   },
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   },
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   },
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   },
+   {
+    "text": "Link To Property Map",
+    "url": "https://propaccess.trueautomation.com/mapSearch/?cid=51"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Sheriff Sale & Tax Resales",
+    "url": "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/sheriff-sale-tax-resales"
+   },
+   {
+    "text": "Sheriff Sale & Tax Resales",
+    "url": "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/sheriff-sale-tax-resales"
+   },
+   {
+    "text": "Sheriff Sale & Tax Resales",
+    "url": "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/sheriff-sale-tax-resales"
+   },
+   {
+    "text": "Sheriff Sale & Tax Resales",
+    "url": "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/sheriff-sale-tax-resales"
+   },
+   {
+    "text": "Sheriff Sale & Tax Resales",
+    "url": "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/sheriff-sale-tax-resales"
+   },
+   {
+    "text": "Sheriff Sale & Tax Resales",
+    "url": "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/sheriff-sale-tax-resales"
+   },
+   {
+    "text": "Sheriff Sale & Tax Resales",
+    "url": "https://www.brazoriacountytx.gov/departments/tax-office/property-taxes/sheriff-sale-tax-resales"
+   }
+  ],
+  "site": "https://www.brazoriacountytx.gov/departments/tax-office",
+  "tax_pages": 22,
+  "vendor_hints": [
+   "true_automation",
+   "truth_in_taxation"
+  ]
+ },
  "Brazos": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -4246,6 +4576,63 @@
   "vendor_hints": [
    "certified_payments",
    "truth_in_taxation"
+  ]
+ },
+ "Comal": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Comal",
+  "fetched": [
+   "https://www.comalcounty.gov",
+   "https://www.comalcounty.gov/180/Tax-Office",
+   "https://www.comalcounty.gov/373/Delinquent-Tax-Roll",
+   "https://www.comalcounty.gov/372/Tax-Rates",
+   "https://www.comalcounty.gov/371/Tax-Sales",
+   "https://www.comalcounty.gov/368/Locations"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 6,
+  "portals": [
+   {
+    "text": "Pay the fee through Certified Payments",
+    "url": "https://certifiedpayments.net/PaymentWizard_3.aspx"
+   }
+  ],
+  "sale_only": [
+   {
+    "text": "Tax Sales",
+    "url": "https://www.comalcounty.gov/371/Tax-Sales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.comalcounty.gov/371/Tax-Sales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.comalcounty.gov/371/Tax-Sales"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.comalcounty.gov/371/Tax-Sales"
+   },
+   {
+    "text": "Comal County Online Tax Sale Rules (PDF)",
+    "url": "https://www.comalcounty.gov/DocumentCenter/View/2821/Comal-County-Tax-Sale-Rules-02-16-2022-PDF"
+   },
+   {
+    "text": "Tax Sales",
+    "url": "https://www.comalcounty.gov/371/Tax-Sales"
+   }
+  ],
+  "site": "https://www.comalcounty.gov",
+  "tax_pages": 4,
+  "vendor_hints": [
+   "certified_payments"
   ]
  },
  "Comanche": {
@@ -14365,12 +14752,12 @@
     "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2024 5 YEAR RATES FOR ALL ENTITIES.xlsx"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
+    "bytes": 458752,
+    "modified": "Mon, 07 Aug 2023 20:32:59 GMT",
+    "status": 200,
     "strong": false,
     "text": "2023 Tax Rate Calculation Worksheet - Booker City",
-    "type": "",
+    "type": "application/vnd.ms-excel",
     "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/cbobooker_city_2023.xls"
    },
    {
@@ -14383,12 +14770,12 @@
     "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/cdadarrouzett_city_2023 1.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
+    "bytes": 457728,
+    "modified": "Mon, 07 Aug 2023 20:32:59 GMT",
+    "status": 200,
     "strong": false,
     "text": "2023 Tax Rate Calculation Worksheet - Higgins City",
-    "type": "",
+    "type": "application/vnd.ms-excel",
     "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/chihiggins_city_2023.xls"
    },
    {
@@ -14437,12 +14824,12 @@
     "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/rspspecial_road_2023 23.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
+    "bytes": 453120,
+    "modified": "Mon, 07 Aug 2023 20:44:01 GMT",
+    "status": 200,
     "strong": false,
     "text": "2023 Tax Rate Calculation Worksheet - Booker Hospital District",
-    "type": "",
+    "type": "application/vnd.ms-excel",
     "url": "https://www.co.lipscomb.tx.us/upload/page/4344/2023/hbobooker_hospital_district_2023.xls"
    },
    {
@@ -14493,252 +14880,208 @@
    {
     "bytes": 465408,
     "modified": "Wed, 16 Nov 2022 16:49:28 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Booker City",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/cbobooker_city_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 465920,
+    "modified": "Wed, 16 Nov 2022 16:49:27 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Darrouzett City",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/cdadarrouzett_city_2022.xls"
    },
    {
-    "bytes": 465920,
-    "modified": "Wed, 16 Nov 2022 16:49:26 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Higgins City",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "application/vnd.ms-excel",
+    "text": "(from page source, not a rendered link)",
+    "type": "",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/chihiggins_city_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 465920,
+    "modified": "Wed, 16 Nov 2022 16:49:27 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Follett City",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/cfofollett_city_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 466432,
+    "modified": "Wed, 16 Nov 2022 16:49:26 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Lipscomb County",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/glilipscomb_county_2022.xls"
    },
    {
     "bytes": 465408,
     "modified": "Wed, 16 Nov 2022 17:12:40 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - North Plains Water District",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/wnpnorth_plains_water_district_2022.xls"
    },
    {
     "bytes": 453632,
     "modified": "Wed, 16 Nov 2022 17:12:40 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Canadian ISD",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/shicanadian_isd_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 466432,
+    "modified": "Wed, 16 Nov 2022 17:18:48 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Farm Market Road",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/rfmfarm_market_road_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 465920,
+    "modified": "Wed, 16 Nov 2022 17:24:19 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet -Special Road",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/rspspecial_road_2022.xls"
    },
    {
-    "bytes": 453632,
-    "modified": "Wed, 16 Nov 2022 17:24:19 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Booker ISD",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "application/vnd.ms-excel",
+    "text": "(from page source, not a rendered link)",
+    "type": "",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/sbobooker_isd_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 465408,
+    "modified": "Wed, 16 Nov 2022 17:24:20 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Darrouzett ISD",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/sdadarrouzett_isd_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 453632,
+    "modified": "Wed, 16 Nov 2022 17:24:20 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Follett ISD",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/sfofollett_isd_2022.xls"
    },
    {
-    "bytes": 0,
-    "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 0,
+    "bytes": 465920,
+    "modified": "Wed, 16 Nov 2022 17:32:18 GMT",
+    "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Booker Hospital District",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "",
+    "text": "(from page source, not a rendered link)",
+    "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/hbobooker_hospital_district_2022.xls"
    },
    {
     "bytes": 516608,
     "modified": "Wed, 16 Nov 2022 17:32:19 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Darrouzett Hospital District",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/hdadarrouzett_hospital_2022.xls"
    },
    {
     "bytes": 465408,
     "modified": "Wed, 16 Nov 2022 17:32:19 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Follett Hospital District",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/hfofollett_hospital_2022.xls"
    },
    {
     "bytes": 465408,
     "modified": "Wed, 16 Nov 2022 17:32:19 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "2022 Tax Rate Calculation Worksheet - Higgins Lipscomb Hospital",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/hhihiggins_lipscomb_hospital_2022.xls"
    },
    {
     "bytes": 15546,
     "modified": "Wed, 16 Nov 2022 17:07:36 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "5 Year Rates",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/2022_5_year_rates_for_all_entities.xlsx"
    },
    {
     "bytes": 439296,
     "modified": "Tue, 17 Aug 2021 14:40:13 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 200,
     "strong": false,
-    "text": "GLI-LIPSCOMB COUNTY",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "application/vnd.ms-excel",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_glilipscomb_county_worksheet_2021.xls"
    },
    {
-    "bytes": 436224,
-    "modified": "Tue, 17 Aug 2021 14:54:05 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
-    "text": "RFM FARM TO MARKET ROAD",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "application/vnd.ms-excel",
+    "text": "(from page source, not a rendered link)",
+    "type": "",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_rfmfarm_market_road_worksheet2021.xls"
    },
    {
     "bytes": 0,
     "modified": "",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
     "status": 0,
     "strong": false,
-    "text": "RSP-SPECIAL ROAD",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
+    "text": "(from page source, not a rendered link)",
     "type": "",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_rspspecial_road_worksheet_2021.xls"
    },
    {
-    "bytes": 447488,
-    "modified": "Tue, 17 Aug 2021 15:02:13 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
-    "text": "CFO-CITY OF FOLLETT",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "application/vnd.ms-excel",
+    "text": "(from page source, not a rendered link)",
+    "type": "",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_cfofollett_city_tnt_worksheet_2021.xls"
    },
    {
-    "bytes": 439296,
-    "modified": "Tue, 17 Aug 2021 15:01:47 GMT",
-    "section": "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
-    "text": "CDA-CITY OF DARROUZETT",
-    "text_source": "https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector",
-    "type": "application/vnd.ms-excel",
+    "text": "(from page source, not a rendered link)",
+    "type": "",
     "url": "https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_cdadarrouzett_city_tnt_worksheet_2021.xls"
    },
    {
-    "bytes": 435712,
-    "modified": "Wed, 18 Aug 2021 20:58:12 GMT",
-    "status": 200,
+    "bytes": 0,
+    "modified": "",
+    "status": 0,
     "strong": false,
     "text": "CHI-CITY OF HIGGINS",
-    "type": "application/vnd.ms-excel",
+    "type": "",
     "url": "https://www.co.lipscomb.tx.us/upload/page/4344/docs/2021_chihiggins_city_tnt_worksheet_2021.xls"
    },
    {
@@ -15224,6 +15567,41 @@
   "tax_pages": 2,
   "vendor_hints": [
    "custom_arcgis"
+  ]
+ },
+ "Lubbock": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Lubbock",
+  "fetched": [
+   "https://www.lubbockcounty.gov/department/index.php?structureid=38",
+   "https://www.lubbockcounty.gov/department/division.php?structureid=245",
+   "https://www.lubbockcounty.gov/department/division.php?structureid=200",
+   "https://www.lubbockcounty.gov/accessibility/",
+   "https://www.lubbockcad.org",
+   "https://www.lubbockcad.org/Property-and-Tax-Information",
+   "https://www.lubbockcad.org/Estimate-Taxes",
+   "https://www.lubbockcad.org/Reports"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 8,
+  "portals": [
+   {
+    "text": "here",
+    "url": "https://certifiedpayments.net/index.aspx?BureauCode=4203158"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.lubbockcounty.gov/department/index.php?structureid=38",
+  "tax_pages": 6,
+  "vendor_hints": [
+   "certified_payments",
+   "truth_in_taxation"
   ]
  },
  "Lynn": {

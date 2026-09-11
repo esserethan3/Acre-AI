@@ -8,11 +8,11 @@ Two measurements, and they are not the same measurement. A county that is portal
 
 | | Counties | Share | ACRE parcels | Share |
 |---|---:|---:|---:|---:|
-| **Researched** | 239 / 254 | 94.1% | 11,940,350 | 98.5% |
+| **Researched** | 254 / 254 | 100.0% | 12,122,481 | 100.0% |
 | Machine-readable (download/API) | 14 | 5.5% | 3,439,838 | 28.4% |
 | Ingesting here today | 6 | 2.4% | 2,381,461 | 19.6% |
 
-**NOT_RESEARCHED: 15** — the target is zero. 15 counties remain unexamined.
+**NOT_RESEARCHED: 0** — the target is zero. Every Texas county is now in a defensible state.
 
 ACRE holds parcels in 253 counties.
 
@@ -22,10 +22,10 @@ ACRE holds parcels in 253 counties.
 | CONFIRMED_DOWNLOAD | 8 | a verified bulk file of delinquent accounts; ingestion not yet built |
 | CONFIRMED_API | 0 | a verified API that returns delinquent tax information |
 | CONFIRMED_PORTAL | 3 | the official portal shows delinquency per account; no bulk route confirmed |
-| PARTIAL | 5 | some delinquency information exists; countywide completeness unverified |
-| RECORDS_REQUEST_REQUIRED | 211 | no usable public electronic bulk source found; PIA request prepared |
+| PARTIAL | 6 | some delinquency information exists; countywide completeness unverified |
+| RECORDS_REQUEST_REQUIRED | 225 | no usable public electronic bulk source found; PIA request prepared |
 | BLOCKED | 6 | a technical or access barrier prevents responsible collection |
-| NOT_RESEARCHED | 15 | not yet examined |
+| NOT_RESEARCHED | 0 | not yet examined |
 
 A county is only above NOT_RESEARCHED when a URL was actually fetched and what was seen in it is recorded in the registry's `evidence`. Finding a tax website is not a status; establishing that a source exposes DELINQUENCY is.
 
@@ -44,7 +44,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Bell | BULK_DOWNLOAD | BUILDABLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | AM/AR receivable family (SUSPECTED) |
 | Denton | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
 | Ector | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT 'trwfile' delinquent export tc404_file v1.41 (CONFIRMED) |
-| Kendall | DOWNLOAD | BUILDABLE | COUNTY_LABELLED_DELINQUENT | — | NOT_ATTEMPTED | PRIOR_AND_CURRENT | NOT_IN_FILE | True Automation PACS (SUSPECTED) |
+| Kendall | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | NONE_IN_SOURCE | True Automation PACS (SUSPECTED) |
 | Midland | BULK_DOWNLOAD | NOT_BUILT | MEDIUM | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Sabine | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NO_AGGREGATE_PUBLISHED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Taylor | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | True Automation Collection Transfer File 8.0.50.x / 8.1.0.x (CONFIRMED) |
@@ -57,7 +57,9 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Fort Bend | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
 | Galveston | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
 | Kimble | BULK_DOWNLOAD | NOT_BUILT | MEDIUM | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | True Automation Collection Transfer File (SUSPECTED) |
+| Morris | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NOT_ATTEMPTED | SOURCE_IS_LEVY_ONLY | NONE_IN_SOURCE | Collector tax roll CSV (Dpi / monthly-PI schema) (PROBABLE) |
 | Anderson | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
+| Andrews | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Aransas | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
 | Archer | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Armstrong | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
@@ -76,11 +78,12 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Brewster | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Briscoe | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Brooks | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
+| Brown | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Burleson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Burnet | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Caldwell | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Calhoun | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
-| Callahan | DOWNLOAD | NOT_POSSIBLE | LEVY_ONLY | — | NOT_ATTEMPTED | CURRENT_YEAR_ONLY | UNKNOWN | — (UNKNOWN) |
+| Callahan | NONE_FOUND | NOT_POSSIBLE | HIGH | — | NOT_ATTEMPTED | SOURCE_IS_LEVY_ONLY | UNKNOWN | — (UNKNOWN) |
 | Camp | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Carson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Cass | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
@@ -103,6 +106,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Crockett | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Crosby | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Culberson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
+| Dallam | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Dawson | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | DeWitt | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | propertytaxpayments.net tax-office platform (CONFIRMED) |
 | Deaf Smith | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
@@ -119,12 +123,13 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Falls | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | propertytaxpayments.net tax-office platform (CONFIRMED) |
 | Fannin | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | southwest_data (SUSPECTED) |
 | Fayette | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
+| Fisher | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Floyd | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Foard | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Franklin | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Freestone | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Frio | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
-| Gaines | DOWNLOAD | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
+| Gaines | NONE_FOUND | NOT_BUILT | HIGH | — | NOT_ATTEMPTED | SOURCE_IS_LEVY_ONLY | UNKNOWN | — (UNKNOWN) |
 | Garza | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Gillespie | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Glasscock | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
@@ -141,11 +146,13 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Hardin | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Harrison | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | southwest_data (SUSPECTED) |
 | Hartley | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
+| Haskell | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Hays | RECORDS_REQUEST | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Hemphill | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Henderson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Hidalgo | RECORDS_REQUEST | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Hill | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
+| Hockley | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Hood | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Hopkins | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Houston | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
@@ -171,6 +178,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Kinney | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Kleberg | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
 | Knox | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
+| La Salle | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Lamar | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Lamb | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Lampasas | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
@@ -178,12 +186,14 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Lee | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Leon | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Limestone | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
+| Lipscomb | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Live Oak | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Llano | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Loving | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Lynn | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Madison | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Marion | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
+| Martin | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Mason | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Matagorda | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Maverick | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
@@ -194,11 +204,14 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Milam | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Mills | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Mitchell | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
-| Montague | DOWNLOAD | NOT_POSSIBLE | LEVY_ONLY | — | NOT_ATTEMPTED | CURRENT_YEAR_ONLY | UNKNOWN | — (UNKNOWN) |
+| Montague | NONE_FOUND | NOT_POSSIBLE | HIGH | — | NOT_ATTEMPTED | SOURCE_IS_LEVY_ONLY | UNKNOWN | — (UNKNOWN) |
 | Montgomery | RECORDS_REQUEST | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Moore | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
+| Motley | NONE_FOUND | NOT_BUILT | HIGH | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | — (UNKNOWN) |
+| Nacogdoches | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Navarro | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
 | Newton | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
+| Nolan | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Ochiltree | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Oldham | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Orange | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | propertytaxpayments.net tax-office platform (CONFIRMED) |
@@ -220,6 +233,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Roberts | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Robertson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Rockwall | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
+| Runnels | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Rusk | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | San Augustine | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | San Jacinto | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | true_automation (SUSPECTED) |
@@ -233,6 +247,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Smith | RECORDS_REQUEST | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | propertytaxpayments.net tax-office platform (PROBABLE) |
 | Somervell | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | southwest_data (SUSPECTED) |
 | Starr | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
+| Stephens | PORTAL | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Sterling | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Stonewall | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Sutton | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
@@ -240,7 +255,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Terrell | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
 | Terry | NONE_FOUND | NOT_BUILT | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | Truth-in-Taxation sites (truthintaxes.com and kin) (CONFIRMED) |
 | Throckmorton | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
-| Titus | DOWNLOAD | NOT_POSSIBLE | SALE_TAIL_ONLY | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
+| Titus | NONE_FOUND | NOT_POSSIBLE | HIGH | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | — (UNKNOWN) |
 | Tom Green | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | southwest_data (SUSPECTED) |
 | Trinity | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Tyler | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | certified_payments (CONFIRMED) |
@@ -282,6 +297,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | County | FIPS | Collector | Source type | Bulk | API | Delinquency confirmed | Status | Confidence | Update | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Anderson | 48001 | Tommy Cross | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Andrews | 48003 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Angelina | 48005 | Angelina County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | UNKNOWN | Discovered by the statewide sweep: the only DISCOVERY_HIGH in the first 63 counties probed |
 | Aransas | 48007 | Anna Marshall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Archer | 48009 | Dawn Vieth | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -304,6 +320,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Brewster | 48043 | Sylvia Vega | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Briscoe | 48045 | Jon Etta Ziegler | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Brooks | 48047 | Sheriff Benny Martinez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Brown | 48049 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Burleson | 48051 | Jessica Lucero | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Burnet | 48053 | DeAnne Fisher | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Caldwell | 48055 | Debbie Sanders | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -334,6 +351,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Crockett | 48105 | Michelle Medley | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Crosby | 48107 | Michele Cook | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Culberson | 48109 | Aida Balcazar | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Dallam | 48111 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Dallas | 48113 | Dallas County Tax Office (Tax Assessor/Collector) | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | Delinquency is established by the COUNTY'S OWN documented rule (DUE-DATE in the past with a remaining balance), not by inferring debt from a |
 | Dawson | 48115 | Yvonne Moreno | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | DeWitt | 48123 | Ashley Mraz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -353,6 +371,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Falls | 48145 | Kayci Nehring | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Fannin | 48147 | Amber Sutherland | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Fayette | 48149 | Sylvia Mendoza | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Fisher | 48151 | Jonnye Lu Speck | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Floyd | 48153 | Priscilla De Hoyos | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Foard | 48155 | Perry Shaw | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Fort Bend | 48157 | Fort Bend County Tax Assessor-Collector | contracted_portal | no | no | partial | PARTIAL | LOW | UNKNOWN | PARTIAL — actweb |
@@ -380,11 +399,13 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Harris | 48201 | Harris County Tax Assessor-Collector | official_portal | no | no | yes | CONFIRMED_PORTAL | MEDIUM | UNKNOWN | Delinquency IS exposed per account, so the source is confirmed as a portal; countywide bulk coverage is not |
 | Harrison | 48203 | Elizabeth Cook | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hartley | 48205 | Chanze Fowler | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Haskell | 48207 | Connie Benton | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hays | 48209 | Hays County Tax Assessor-Collector | none_found | no | no | no | RECORDS_REQUEST_REQUIRED | LOW | UNKNOWN | Nothing published; a request to the assessor-collector is the route |
 | Hemphill | 48211 | Chris Jackson | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Henderson | 48213 | Peggy Goodall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hidalgo | 48215 | Hidalgo County Tax Assessor-Collector | none_found | no | no | no | RECORDS_REQUEST_REQUIRED | LOW | UNKNOWN | Weakly researched: the tax assessor-collector's own site was not reached directly |
 | Hill | 48217 | Krystal Hightower | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Hockley | 48219 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hood | 48221 | Andrea Ferguson | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hopkins | 48223 | Chasity Campbell | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Houston | 48225 | James Angerstein | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -413,6 +434,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Kinney | 48271 | Martha Pena-Padron | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Kleberg | 48273 | Maria Valadez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Knox | 48275 | Penny Eaton | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| La Salle | 48283 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lamar | 48277 | Brooke Hill | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lamb | 48279 | Tammy Kirkland | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lampasas | 48281 | Betty Salinas | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -421,6 +443,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Leon | 48289 | Victoria Willis | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Liberty | 48291 | — | — | — | no | no | BLOCKED | UNKNOWN | UNKNOWN |  |
 | Limestone | 48293 | Stacy Hall | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Lipscomb | 48295 | Raelene Copeland | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Live Oak | 48297 | Deanna Atkinson | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Llano | 48299 | Kris Fogelberg | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Loving | 48301 | David Landersman | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -428,6 +451,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Lynn | 48305 | Kathy Grant | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Madison | 48313 | Karen Lane | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Marion | 48315 | Karen Jones | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Martin | 48317 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Mason | 48319 | Sheriff Joe Lancaster | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Matagorda | 48321 | Becky Cook | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Maverick | 48323 | Ruben Montemayor | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -443,8 +467,12 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Montague | 48337 | — | printed_roll_pdf | yes | no | no | RECORDS_REQUEST_REQUIRED | HIGH | UNKNOWN | The same product Callahan publishes, from an unrelated county on an unrelated host — see the printed_taxroll_pdf vendor family |
 | Montgomery | 48339 | Montgomery County Tax Office | none_found | no | no | no | RECORDS_REQUEST_REQUIRED | LOW | UNKNOWN | No bulk delinquent roll found on the tax office site |
 | Moore | 48341 | Chris Rivera | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Morris | 48343 | — | BULK_FILE | yes | no | partial | PARTIAL | HIGH | UNKNOWN |  |
+| Motley | 48345 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Nacogdoches | 48347 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Navarro | 48349 | Mike Dowd | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Newton | 48351 | Tracy M Noble | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Nolan | 48353 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Nueces | 48355 | — | — | — | no | no | BLOCKED | UNKNOWN | UNKNOWN |  |
 | Ochiltree | 48357 | Angel Hernandez | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Oldham | 48359 | Adriana Cano | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -467,6 +495,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Roberts | 48393 | Hether Williams | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Robertson | 48395 | Michael Brewer | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Rockwall | 48397 | Kim Sweet | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Runnels | 48399 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Rusk | 48401 | Nesha Partin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Sabine | 48403 | — | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | MEDIUM | UNKNOWN | The county publishes no layout and no totals, so column meanings rest on their headers |
 | San Augustine | 48405 | Regina Barthol | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -481,6 +510,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Smith | 48423 | Smith County Tax Assessor-Collector | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Somervell | 48425 | April Gann | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Starr | 48427 | Ameida Salinas | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Stephens | 48429 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Sterling | 48431 | Ellen Clark | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Stonewall | 48433 | Lacy English | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Sutton | 48435 | Kathy Marshall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -521,14 +551,14 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Zapata | 48505 | Delia Mendoza | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Zavala | 48507 | Rosario Benavidez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 
-## Not yet researched (15)
+## Not yet researched (0)
 
-15 of them hold ACRE parcels and are worked first. `cli.py next` gives the queue; the registry is the checkpoint, so a run resumes rather than restarting.
+0 of them hold ACRE parcels and are worked first. `cli.py next` gives the queue; the registry is the checkpoint, so a run resumes rather than restarting.
 
-Next twenty: Nacogdoches, Brown, Hockley, Runnels, Nolan, Morris, Andrews, Stephens, Haskell, La Salle, Martin, Fisher, Dallam, Motley, Lipscomb, Bexar, Fort Bend, Galveston, Comal, Kimble
+Next twenty: Bexar, Fort Bend, Galveston, Comal, Morris, Kimble, El Paso, Hidalgo, Montgomery, Smith, Hays, Johnson, Webb, Ellis, Kaufman, Parker, Henderson, Brazos, Hunt, Randall
 
 <details><summary>All unresearched counties</summary>
 
-Andrews, Brown, Dallam, Fisher, Haskell, Hockley, La Salle, Lipscomb, Martin, Morris, Motley, Nacogdoches, Nolan, Runnels, Stephens
+
 
 </details>

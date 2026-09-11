@@ -73,6 +73,14 @@ RECONCILIATION = {"PASSED",              # our total matches an aggregate the co
                   "NO_AGGREGATE_PUBLISHED",   # nothing to check against — NOT the same as passing
                   "NOT_ATTEMPTED"}
 CURRENT_YEAR_POLICY = {"SOURCE_IS_DELINQUENT_ONLY",   # the file contains nothing but delinquency
+                       "SOURCE_IS_LEVY_ONLY",        # the file is the roll AS BILLED and carries no
+                                                     # collections position at all: Callahan's and
+                                                     # Montague's printed rolls show PAID 0.00 and
+                                                     # BALANCE = TAX, and Morris' CSV has 96% of the
+                                                     # levy outstanding with the delinquency date
+                                                     # unset on every row. Nothing in such a file may
+                                                     # be read as delinquency, and saying so is not
+                                                     # the same as saying we do not know.
                        "INCLUDED_COUNTY_ASSERTS",     # current year counted, because the county says so
                        "EXCLUDED_NOT_ASSERTED",       # current year present and held out (Cameron)
                        "UNKNOWN"}

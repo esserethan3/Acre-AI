@@ -1,0 +1,70 @@
+PUBLIC INFORMATION ACT REQUEST — DELINQUENT TAX ROLL
+County: Morris County, Texas
+Office: Morris County Tax Assessor-Collector
+Prepared: 2026-09-11
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+---
+
+To the Public Information Officer, Morris County Tax Assessor-Collector:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the current and cumulative delinquent tax
+roll maintained by your office for real-property accounts, covering the taxing
+units for which your office performs tax collection.
+
+Please provide the records in their existing native electronic format —
+CSV, XLSX, TXT, DBF, a database export, or any other machine-readable form
+your system already produces. A fixed-width or delimited extract is entirely
+acceptable, as is a copy of the file your office provides to its delinquent
+tax collection attorneys.
+
+I am requesting EXISTING RECORDS. I am not asking your office to create a new
+report, perform custom analysis, or answer questions about the data. If the
+information exists in more than one file, a copy of each is sufficient.
+
+Section 33.03 of the Tax Code provides that "[e]ach year the collector for
+each taxing unit shall prepare a current and a cumulative delinquent tax roll
+for the taxing unit", and, for tax years from 2024 onward, that the collector
+"shall indicate on each delinquent tax roll for the taxing unit that a
+delinquent tax included on the roll is deferred or abated under Section 33.06
+or 33.065, if applicable." I am asking for that roll, in the form your office
+already keeps it.
+
+Where your system maintains them, please include the fields associated with
+each delinquent account:
+
+  - property or account number, and any second identifier (geographic ID,
+    property ID, or the appraisal district's account number)
+  - legal description
+  - situs address
+  - taxing unit
+  - tax year
+  - base tax amount
+  - penalty and interest
+  - attorney or collection fees
+  - total amount due
+  - the date the account became delinquent
+  - any deferral, abatement, instalment agreement, tax suit, or pending tax
+    sale status your office records against the account
+
+If this information is already published as a bulk download or through a
+public data portal, please simply tell me where that file is; that would fully
+satisfy this request and cost your office nothing further.
+
+If any portion of the request is withheld, please cite the specific exception
+relied on. If responsive records exist in a format that would require a
+programming or manipulation charge under Section 552.231, please tell me
+before incurring it, and describe what standard export formats are available
+instead.
+
+If charges will exceed $40, please provide an itemized estimate before
+proceeding, as provided by Section 552.2615.
+
+Thank you for your assistance.
+
+---
+NOTES FOR THE SENDER
+- Confirm the office address or the online PIA form on the county's own site before sending.
+- Some counties collect only for the county itself; school and city taxes may sit with
+  separate collectors, each needing its own request.

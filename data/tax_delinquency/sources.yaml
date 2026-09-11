@@ -443,6 +443,15 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.archercad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 80 file(s), grouped under the district''s
+        own section headings (Misc. Important Information; Depreciation Schedules and Information; 2022
+        Certified Appraisal Rolls; 2021 Certified Appraisal Rolls; 2020 Certified Appraisal Rolls; Annual
+        Reports…). Classified from those headings and the filenames: 44 admin, 36 appraisal. The statewide
+        link crawl had reached only a handful of these, so this is the same finding on much more of the
+        county''s own publishing. No delinquent tax roll, unpaid-account file or collector export appears
+        in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -514,6 +523,14 @@ counties:
       checked: '2026-09-11'
       saw: 16 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://armstrongcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 217 file(s), grouped under the district''s
+        own section headings (Appraisal District Plans and Policies; Annual Reports; 2025 TNT TAX Worksheets;
+        2023 TNT Tax Worksheets; 2022 TNT  Tax Worksheets; 2021 TNT Tax Worksheets…). Classified from
+        those headings and the filenames: 123 admin, 54 appraisal, 22 gis, 18 unknown. The statewide link
+        crawl had reached only a handful of these, so this is the same finding on much more of the county''s
+        own publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -1719,6 +1736,14 @@ counties:
       checked: '2026-09-11'
       saw: 4 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.briscoecad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 47 file(s), grouped under the district''s
+        own section headings (Important Tax Payer Information; Budget Information; Annual Reports; Mass
+        Appraisal Report; Briscoe County Appraisal District; Reappraisal Plan…). Classified from those
+        headings and the filenames: 17 admin, 18 appraisal, 12 unknown. The statewide link crawl had reached
+        only a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -2198,12 +2223,12 @@ counties:
       checked: '2026-09-11'
       note: null
     quality:
-      access_status: DOWNLOAD
+      access_status: NONE_FOUND
       automation_status: NOT_POSSIBLE
-      semantic_confidence: LEVY_ONLY
+      semantic_confidence: HIGH
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: CURRENT_YEAR_ONLY
+      current_year_policy: SOURCE_IS_LEVY_ONLY
       tax_suit_confidence: UNKNOWN
   Cameron:
     county_name: Cameron
@@ -2541,6 +2566,14 @@ counties:
       checked: '2026-09-11'
       saw: 7 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.carsoncad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 151 file(s), grouped under the district''s
+        own section headings (2020 Board of Directors Agendas; 2019 Board of Directors Agendas; Depreciation
+        Schedules; Annual Reports; 2026 Tax Rate Calculation Worksheets; Budgets…). Classified from those
+        headings and the filenames: 113 admin, 30 appraisal, 2 gis, 6 unknown. The statewide link crawl
+        had reached only a handful of these, so this is the same finding on much more of the county''s
+        own publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -2749,6 +2782,15 @@ counties:
       checked: '2026-09-11'
       saw: 3 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
         roads, plats, flood zones (first four listed)
+    - url: https://www.chamberscad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 131 file(s), grouped under the district''s
+        own section headings (ARB Agendas; Ag Advisory Board Agendas and Minutes; Annual Reports; Mass
+        Appraisal Reports; Approval Of Appraisal Records; 2025 Certified Appraisal Rolls…). Classified
+        from those headings and the filenames: 30 admin, 84 appraisal, 3 gis, 14 unknown. The statewide
+        link crawl had reached only a handful of these, so this is the same finding on much more of the
+        county''s own publishing. No delinquent tax roll, unpaid-account file or collector export appears
+        in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -2952,6 +2994,16 @@ counties:
       checked: '2026-09-11'
       saw: 16 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.claycad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 376 file(s), grouped under the district''s
+        own section headings (2022 Board of Directors Agendas and Minutes; 2024 Board of Directors Agenda
+        and Minutes; 2023 Board of Directors Agendas and Minutes; 2021 Board of Directors Agendas and
+        Minutes; 2025 Board of Directors Agenda and Minutes; 2026 Board Of Directors Agenda And Minutes…).
+        Classified from those headings and the filenames: 293 admin, 54 appraisal, 14 gis, 15 unknown.
+        The statewide link crawl had reached only a handful of these, so this is the same finding on much
+        more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -3100,6 +3152,15 @@ counties:
       checked: '2026-09-11'
       saw: 16 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.cokecad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 113 file(s), grouped under the district''s
+        own section headings (Appraisal Review Board Agendas and Minutes; 2021 Board of Directors Agendas
+        and Minutes; 2022 Board of Directors Agendas and Minutes; Tax Rates; 2025 Board of Directors Agendas
+        and Minutes; 2024 Board of Directors Agendas and Minutes…). Classified from those headings and
+        the filenames: 73 admin, 34 appraisal, 6 unknown. The statewide link crawl had reached only a
+        handful of these, so this is the same finding on much more of the county''s own publishing. No
+        delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -3179,6 +3240,16 @@ counties:
         HTTP 200 to a path that cannot exist, so a 200 from them means nothing; only the content of a
         page counts there. 0 directory listing(s) returned. Nothing was guessed by filename and no access
         control was touched.'
+    - url: https://www.colemancad.net/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 241 file(s), grouped under the district''s
+        own section headings (2024 Appraisal Review Board Agendas and Minutes; 2025 Appraisal Review Board
+        Agendas and Minutes; 2023 Appraisal Review Board Agendas and Minutes; 2023 Board Of Directors
+        Agendas and Minutes; 2025 Board Of Directors Agendas and Minutes; 2022 Board Of Directors Agendas
+        and Minutes…). Classified from those headings and the filenames: 214 admin, 13 appraisal, 14 unknown.
+        The statewide link crawl had reached only a handful of these, so this is the same finding on much
+        more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -3862,6 +3933,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.cottlecad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 136 file(s), grouped under the district''s
+        own section headings (Annual Reports; 2025 Certifications of Value; 2023 Certifications of Value;
+        District Finance; 2024 Certifications of Value; Mass Appraisal Reports…). Classified from those
+        headings and the filenames: 65 admin, 34 appraisal, 37 unknown. The statewide link crawl had reached
+        only a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -3936,6 +4015,15 @@ counties:
       checked: '2026-09-11'
       saw: 5 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.cranecad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 162 file(s), grouped under the district''s
+        own section headings (2024 Board of Directors Agendas and Minutes; 2022 Board of Directors Agendas
+        and Minutes; Annual Reports; Budget Information; Partial Exemption Lists; 2023 Board of Directors
+        Agendas and Minutes…). Classified from those headings and the filenames: 97 admin, 61 appraisal,
+        4 unknown. The statewide link crawl had reached only a handful of these, so this is the same finding
+        on much more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -4077,6 +4165,15 @@ counties:
       checked: '2026-09-11'
       saw: 4 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.crosbycentral.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 74 file(s), grouped under the district''s
+        own section headings (Appraisal Review Board Agendas and Minutes; 2026 Board of Directors Agendas
+        and Minutes; Board of Directors Agendas and Minutes; Important Taxpayer Information; Mass Appraisal
+        Reports; Annual Reports…). Classified from those headings and the filenames: 43 admin, 24 appraisal,
+        7 unknown. The statewide link crawl had reached only a handful of these, so this is the same finding
+        on much more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -4150,6 +4247,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.culbersoncad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 79 file(s), grouped under the district''s
+        own section headings (Annual Reports; Mass Appraisal Reports; Partial Exemption Lists; 2023 TNT
+        Worksheets; Important Tax Payer Information; Utility Usage Reports…). Classified from those headings
+        and the filenames: 35 admin, 37 appraisal, 4 gis, 3 unknown. The statewide link crawl had reached
+        only a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -4545,6 +4650,14 @@ counties:
       checked: '2026-09-11'
       saw: 1 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
         roads, plats, flood zones (first four listed)
+    - url: https://www.dewittcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 108 file(s), grouped under the district''s
+        own section headings (2025 Board of Directors Agenda; 2026 Board of Directors Agenda; Mass Appraisal
+        Reports; Utility Reports; Annual Reports; Taxpayer Information…). Classified from those headings
+        and the filenames: 61 admin, 38 appraisal, 1 gis, 8 unknown. The statewide link crawl had reached
+        only a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -5794,42 +5907,83 @@ counties:
   Fisher:
     county_name: Fisher
     county_fips: '48151'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Jonnye Lu Speck
+      type: county_tax_office
+      official_url: https://www.fishercounty.org
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.fishercad.org
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.fishercounty.org
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.fishercounty.org
+      checked: '2026-09-11'
+      saw: 8 pages of the county's official web presence fetched and read, 2 of them about property tax.
+        8 downloadable file(s) were linked and every one of them is named by the county as something other
+        than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency export
+        was linked from any page. Account lookup runs on a hosted portal (https://certifiedpayments.net/index.aspx?BureauCode=4402570),
+        which shows one account at a time and offers no bulk route.
+    - url: https://www.fishercounty.org; https://www.fishercounty.org/page/fisher.Tax.Rate; https://www.fishercounty.org/page/fisher.Treasurer.Reports;
+        https://www.fishercounty.org/page/fisher.StatementofFinancialCondition; https://www.fishercad.org;
+        https://www.fishercad.org/home/Custom?custurl=/home/DataRecords
+      checked: '2026-09-11'
+      saw: the pages actually read (8 of them, first six listed)
+    - url: https://www.fishercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784054080_2026+Fisher+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_140708.csv;
+        https://www.fishercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1786482178_2026+Certified+Mineral-Utility+Appraisal+Roll.zip;
+        https://www.fishercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752842279_2025+Fisher+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250714_101029.csv;
+        https://www.fishercad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1753733895_FISHER+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip
+      checked: '2026-09-11'
+      saw: 8 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    - url: https://www.fishercounty.org/
+      checked: '2026-09-11'
+      saw: '37 bulk-data paths requested by name across 1 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 29x HTTP 404, 8x HTTP no answer. 0 directory listing(s) returned. Nothing was
+        guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: certified_payments
+      name: certified_payments
+      version: null
+      proof: CONFIRMED
   Floyd:
     county_name: Floyd
     county_fips: '48153'
@@ -5948,6 +6102,14 @@ counties:
       checked: '2026-09-11'
       saw: 15 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.foardcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 86 file(s), grouped under the district''s
+        own section headings (Important Taxpayer Information; Annual Reports; Mass Appraisal Reports;
+        2025 TNT Worksheets; 2023 TNT Worksheets; 2022 TNT Worksheets…). Classified from those headings
+        and the filenames: 46 admin, 37 appraisal, 3 unknown. The statewide link crawl had reached only
+        a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -6086,6 +6248,15 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.franklin-cad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 180 file(s), grouped under the district''s
+        own section headings (Annual Reports; 2025 Appraisal Review Board Agendas; 2021 Board of Directors
+        Agendas; 2024 Board of Directors Agendas; 2025 Board of Directors Agendas; 2026 Appraisal Review
+        Board Agendas…). Classified from those headings and the filenames: 114 admin, 41 appraisal, 25
+        unknown. The statewide link crawl had reached only a handful of these, so this is the same finding
+        on much more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -6297,12 +6468,12 @@ counties:
       checked: '2026-09-11'
       note: null
     quality:
-      access_status: DOWNLOAD
+      access_status: NONE_FOUND
       automation_status: NOT_BUILT
-      semantic_confidence: UNKNOWN
+      semantic_confidence: HIGH
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: UNKNOWN
+      current_year_policy: SOURCE_IS_LEVY_ONLY
       tax_suit_confidence: UNKNOWN
   Galveston:
     county_name: Galveston
@@ -6623,6 +6794,14 @@ counties:
       checked: '2026-09-11'
       saw: 2 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://goliadcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 47 file(s), grouped under the district''s
+        own section headings (Mass Appraisal Reports; Annual Reports; Reappraisal Plans; Low Income Cap
+        Rate; Public Notices; Tax Rates…). Classified from those headings and the filenames: 22 admin,
+        18 appraisal, 7 unknown. The statewide link crawl had reached only a handful of these, so this
+        is the same finding on much more of the county''s own publishing. No delinquent tax roll, unpaid-account
+        file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -6698,6 +6877,15 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.gonzalescad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 160 file(s), grouped under the district''s
+        own section headings (Annual Reports; 2022 Board of Directors Minutes; 2023 Board Of Directors
+        Minutes; 2024 Board of Directors Minutes; 2025 Board of Directors Minutes; Low Income Housing
+        Cap Rates and Lists…). Classified from those headings and the filenames: 99 admin, 42 appraisal,
+        19 unknown. The statewide link crawl had reached only a handful of these, so this is the same
+        finding on much more of the county''s own publishing. No delinquent tax roll, unpaid-account file
+        or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -7323,6 +7511,14 @@ counties:
       checked: '2026-09-11'
       saw: 11 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.hansfordcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 119 file(s), grouped under the district''s
+        own section headings (Utility Reports; Budget Information; Tax Rate Information; Annual Reports;
+        Plans and Procedures; Mass Appraisal Reports…). Classified from those headings and the filenames:
+        71 admin, 37 appraisal, 11 unknown. The statewide link crawl had reached only a handful of these,
+        so this is the same finding on much more of the county''s own publishing. No delinquent tax roll,
+        unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -7683,15 +7879,16 @@ counties:
   Haskell:
     county_name: Haskell
     county_fips: '48207'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
+      name: Connie Benton
+      type: county_tax_office
       official_url: null
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.haskellcad.com
+    taxing_units_collected:
+    - 0 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
@@ -7700,25 +7897,54 @@ counties:
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.haskellcountytx.gov
+      checked: '2026-09-11'
+      saw: 5 pages of the county's official web presence fetched and read, 1 of them about property tax.
+        No downloadable tax roll, delinquent tax roll, bulk data file or open-data export was linked from
+        any of them.
+    - url: https://www.haskellcountytx.gov; https://www.haskellcountytx.gov/page/haskell.Abatement; https://www.haskellcountytx.gov/page/haskell.Tax.Rate;
+        https://www.haskellcountytx.gov/page/haskell.Utility.Reports; https://www.haskellcountytx.gov/page/haskell.Treasurer.Reports
+      checked: '2026-09-11'
+      saw: the pages actually read (5 of them, first six listed)
+    - url: https://www.haskellcad.com/
+      checked: '2026-09-11'
+      saw: '37 bulk-data paths requested by name across 1 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 37x HTTP no answer. 0 directory listing(s) returned. Nothing was guessed by
+        filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Hays:
     county_name: Hays
     county_fips: '48209'
@@ -8034,7 +8260,7 @@ counties:
   Hockley:
     county_name: Hockley
     county_fips: '48219'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -8057,19 +8283,44 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.hockleycad.org/tax-information/
+      checked: '2026-09-11'
+      saw: eleven pages of the county's and the district's official web presence read, five of them about
+        property tax. The district's tax pages explain the property tax system and link no data file.
+    - url: https://www.co.hockley.tx.us/page/Utility.Reports
+      checked: '2026-09-11'
+      saw: 'the county publishes runs of files labelled only with a month name, which no filename test
+        can place. One was downloaded and read: its columns are Electric Provider, Period Covered, For
+        Location, Usage, Total, and its rows are Xcel Energy, Lamb County Electric, Atmos Energy, the
+        City of Levelland, for the Annex, Juvenile Probation and Precincts 3 and 4. These are the county
+        government''s own utility bills.'
+    - url: https://www.co.hockley.tx.us/page/Tax.Rate
+      checked: '2026-09-11'
+      saw: the remaining files are adopted tax rates (2015, 2020-2022, with the M&O and I&S split) and
+        Debt Transparency Reports (2022-2025). No delinquent tax roll, unpaid-account file, tax roll or
+        bulk export is linked from any of the eleven pages.
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Hood:
     county_name: Hood
     county_fips: '48221'
@@ -8264,6 +8515,14 @@ counties:
       checked: '2026-09-11'
       saw: 16 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.houstoncad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 178 file(s), grouped under the district''s
+        own section headings (2024 Board of Directors Agenda; 2023 Board of Directors Agenda; 2022 TNT
+        Worksheets; 2021 TNT Worksheets; 2026 TNT Worksheets; 2023 TNT Worksheets…). Classified from those
+        headings and the filenames: 112 admin, 40 appraisal, 26 unknown. The statewide link crawl had
+        reached only a handful of these, so this is the same finding on much more of the county''s own
+        publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -8545,6 +8804,15 @@ counties:
       checked: '2026-09-11'
       saw: 12 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.hutchinsoncad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 39 file(s), grouped under the district''s
+        own section headings (Low Income Housing Rates; 2026 Certified Appraisal Rolls; 2025 Certified
+        Appraisal Rolls; 2024 Certified Appraisal Rolls; 2019 Certified Appraisal Rolls; Depreciation
+        Schedules…). Classified from those headings and the filenames: 6 admin, 28 appraisal, 5 unknown.
+        The statewide link crawl had reached only a handful of these, so this is the same finding on much
+        more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -8684,6 +8952,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.jackcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 73 file(s), grouped under the district''s
+        own section headings (Misc. Important Information; Annual Reports; Utility Usage Reports; 2022
+        Certified Appraisal Rolls; 2021 Certified Appraisal Rolls; 2020 Certified Appraisal Rolls…). Classified
+        from those headings and the filenames: 35 admin, 35 appraisal, 3 unknown. The statewide link crawl
+        had reached only a handful of these, so this is the same finding on much more of the county''s
+        own publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -8895,6 +9171,14 @@ counties:
       checked: '2026-09-11'
       saw: 6 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.jeffdaviscad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 50 file(s), grouped under the district''s
+        own section headings (Important Information; Mass Appraisal Reports; Low Income Cap Rate; Annual
+        Reports; BPP Depreciation Schedules; 2026 Certified Appraisal Rolls…). Classified from those headings
+        and the filenames: 17 admin, 25 appraisal, 8 unknown. The statewide link crawl had reached only
+        a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -9037,6 +9321,14 @@ counties:
       checked: '2026-09-11'
       saw: 13 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.jimhogg-cad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 80 file(s), grouped under the district''s
+        own section headings (Annual Reports; 2026 Board of Directors Agendas; Important Information;
+        Depreciation Schedules; Tax Rates; Partial Exemption Listings…). Classified from those headings
+        and the filenames: 45 admin, 29 appraisal, 6 unknown. The statewide link crawl had reached only
+        a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -9242,6 +9534,16 @@ counties:
       checked: '2026-09-11'
       saw: 13 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.jonescad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 234 file(s), grouped under the district''s
+        own section headings (2024 Governing Bodies NNR and VAR Worksheets; 2023 Governing Bodies and
+        NNR and VAR Worksheets; 2022 Governing Bodies and NNR and VAR Worksheets; 2021 Governing Bodies
+        and NNR and VAR Worksheets; 2024 Board of Directors Meeting Agendas; 2024 Board of Directors Meeting
+        Minutes…). Classified from those headings and the filenames: 179 admin, 37 appraisal, 18 unknown.
+        The statewide link crawl had reached only a handful of these, so this is the same finding on much
+        more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -9317,6 +9619,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.karnescad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 57 file(s), grouped under the district''s
+        own section headings (Low Income Cap Rate; Depreciation Schedules; Partial Exemption Listings;
+        Annual Reports; 2026 Certified Appraisal Rolls; 2025 Certified Appraisal Rolls…). Classified from
+        those headings and the filenames: 18 admin, 32 appraisal, 7 unknown. The statewide link crawl
+        had reached only a handful of these, so this is the same finding on much more of the county''s
+        own publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -9479,13 +9789,13 @@ counties:
       checked: '2026-09-11'
       note: null
     quality:
-      access_status: DOWNLOAD
+      access_status: BULK_DOWNLOAD
       automation_status: BUILDABLE
-      semantic_confidence: COUNTY_LABELLED_DELINQUENT
+      semantic_confidence: HIGH
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: PRIOR_AND_CURRENT
-      tax_suit_confidence: NOT_IN_FILE
+      current_year_policy: INCLUDED_COUNTY_ASSERTS
+      tax_suit_confidence: NONE_IN_SOURCE
     vendor:
       key: true_automation
       name: True Automation PACS
@@ -9623,6 +9933,15 @@ counties:
         names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
         links. Responses: 49x HTTP 404, 25x HTTP no answer. 0 directory listing(s) returned. Nothing was
         guessed by filename and no access control was touched.'
+    - url: https://www.kentcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 136 file(s), grouped under the district''s
+        own section headings (Board of Directors Agendas and Minutes; Kent County General TNT Worksheets;
+        City of Jayton TNT Worksheets; Kent County LT RD TNT Worksheets; Annual Reports; Tax Rates…).
+        Classified from those headings and the filenames: 88 admin, 40 appraisal, 2 gis, 6 unknown. The
+        statewide link crawl had reached only a handful of these, so this is the same finding on much
+        more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -9834,6 +10153,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.kingcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 95 file(s), grouped under the district''s
+        own section headings (Local Reports; Budget Information; Mass Appraisal Plans; 2025 Truth In Taxation
+        Worksheets; 2023 Truth In Taxation Worksheets; 2021 Truth In Taxation Worksheets…). Classified
+        from those headings and the filenames: 44 admin, 36 appraisal, 15 unknown. The statewide link
+        crawl had reached only a handful of these, so this is the same finding on much more of the county''s
+        own publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -10509,6 +10836,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.leoncad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 111 file(s), grouped under the district''s
+        own section headings (Board of Directors Agendas; ARB Information and Agendas; Reappraisal Plans;
+        Appraisal Reports; Mass Appraisal Reports; Partial Exemption Listings…). Classified from those
+        headings and the filenames: 49 admin, 52 appraisal, 10 unknown. The statewide link crawl had reached
+        only a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -10653,42 +10988,83 @@ counties:
   Lipscomb:
     county_name: Lipscomb
     county_fips: '48295'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Raelene Copeland
+      type: county_tax_office
+      official_url: https://www.co.lipscomb.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.lipscombcad.com
+    taxing_units_collected:
+    - 14 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.lipscomb.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.lipscomb.tx.us
+      checked: '2026-09-11'
+      saw: 3 pages of the county's official web presence fetched and read, 3 of them about property tax.
+        40 downloadable file(s) were linked and every one of them is named by the county as something
+        other than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency
+        export was linked from any page.
+    - url: https://www.co.lipscomb.tx.us; https://www.co.lipscomb.tx.us/page/lipscomb.County.Assessor.Collector;
+        https://www.co.lipscomb.tx.us/page/lipscomb.Tax.Rate
+      checked: '2026-09-11'
+      saw: the pages actually read (3 of them, first six listed)
+    - url: https://www.co.lipscomb.tx.us/upload/page/4344/2024 5 YEAR RATES FOR ALL ENTITIES.xlsx; https://www.co.lipscomb.tx.us/upload/page/4344/2023/cbobooker_city_2023.xls;
+        https://www.co.lipscomb.tx.us/upload/page/4344/2023/cdadarrouzett_city_2023 1.xls; https://www.co.lipscomb.tx.us/upload/page/4344/2023/chihiggins_city_2023.xls
+      checked: '2026-09-11'
+      saw: 38 file(s) identified from the county's own published name as administrative material (tax
+        rates, exemptions, budgets, forms, notices) (first four listed)
+    - url: https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_rfmfarm_market_road_worksheet2021.xls;
+        https://newtools.cira.state.tx.us/upload/page/4364/docs/Financials/Tax/2021_rspspecial_road_worksheet_2021.xls
+      checked: '2026-09-11'
+      saw: 2 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
+        roads, plats, flood zones (first four listed)
+    - url: https://www.co.lipscomb.tx.us/
+      checked: '2026-09-11'
+      saw: '37 bulk-data paths requested by name across 1 official host(s) — the landing-page and directory
+        names the ACT publishers Dallas, Angelina and Ector actually use — rather than only following
+        links. Responses: 23x HTTP 404, 14x HTTP no answer. 0 directory listing(s) returned. Nothing was
+        guessed by filename and no access control was touched.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Live Oak:
     county_name: Live Oak
     county_fips: '48297'
@@ -10744,6 +11120,15 @@ counties:
       checked: '2026-09-11'
       saw: 3 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.liveoakappraisal.com/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 142 file(s), grouped under the district''s
+        own section headings (Board of Directors Agendas and Minutes; 2022 TNT Worksheets; 2021 TNT Worksheets;
+        Tax Rate Information; Low & Moderate Income Apartment Capitalization Rate; Business Personal Property
+        Information…). Classified from those headings and the filenames: 99 admin, 17 appraisal, 9 gis,
+        17 unknown. The statewide link crawl had reached only a handful of these, so this is the same
+        finding on much more of the county''s own publishing. No delinquent tax roll, unpaid-account file
+        or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -10894,6 +11279,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.lovingcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 124 file(s), grouped under the district''s
+        own section headings (Public Notices; Mass Appraisal Reports; General Public Information; Annual
+        Reports; Appraisal Review Board Information; Depreciation Schedules…). Classified from those headings
+        and the filenames: 37 admin, 70 appraisal, 17 unknown. The statewide link crawl had reached only
+        a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -11019,6 +11412,15 @@ counties:
       checked: '2026-09-11'
       saw: 17 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.lynncad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 68 file(s), grouped under the district''s
+        own section headings (Board of Directors Agendas and Minutes; 2021 Certified Appraisal Rolls;
+        2026 Certified Appraisal Rolls; 2025 Certified Appraisal Rolls; 2024 Certified Appraisal Rolls;
+        2023 Certified Appraisal Rolls…). Classified from those headings and the filenames: 28 admin,
+        36 appraisal, 1 collection, 3 unknown. The statewide link crawl had reached only a handful of
+        these, so this is the same finding on much more of the county''s own publishing. 1 collector-side
+        file(s) are published (1685642830_2021 LYNN COUNTY APPRAISAL DIST Taxroll Book - Combined.pdf).'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -11172,7 +11574,7 @@ counties:
   Martin:
     county_name: Martin
     county_fips: '48317'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -11195,19 +11597,42 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.martincad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 120 files under its own section headings.
+        40 are certified appraisal rolls (real, personal, mineral, 2018-2026), 78 are administrative —
+        rate worksheets, exemption and rendition material, statutory publications, audits. The two that
+        could not be placed from their names are ''Property Classification Codes'' and a ''Disaster /
+        Mitigation Plan''. No delinquent tax roll, unpaid-account file, collector export or tax roll appears
+        anywhere in it.'
+    - url: https://www.co.martin.tx.us
+      checked: '2026-09-11'
+      saw: the county's own site was read as well and links no tax roll, delinquent roll or bulk export.
+        The link crawl reached three of its pages and none about property tax, which settles nothing on
+        its own — what settles it is the district's full listing above, and 27 requests for bulk-data
+        paths by name that reached a live server and were answered 404.
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Mason:
     county_name: Mason
     county_fips: '48319'
@@ -11470,6 +11895,15 @@ counties:
       checked: '2026-09-11'
       saw: 16 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.mccullochcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 46 file(s), grouped under the district''s
+        own section headings (2022 Certified Appraisal Rolls; 2021 Certified Appraisal Rolls; Low Income
+        Housing Cap Rate; Depreciation Schedules; 2026 Certified Appraisal Rolls; 2025 Certified Appraisal
+        Rolls…). Classified from those headings and the filenames: 8 admin, 34 appraisal, 4 unknown. The
+        statewide link crawl had reached only a handful of these, so this is the same finding on much
+        more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -12093,12 +12527,12 @@ counties:
       checked: '2026-09-11'
       note: null
     quality:
-      access_status: DOWNLOAD
+      access_status: NONE_FOUND
       automation_status: NOT_POSSIBLE
-      semantic_confidence: LEVY_ONLY
+      semantic_confidence: HIGH
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: CURRENT_YEAR_ONLY
+      current_year_policy: SOURCE_IS_LEVY_ONLY
       tax_suit_confidence: UNKNOWN
   Montgomery:
     county_name: Montgomery
@@ -12288,6 +12722,16 @@ counties:
         'Collection Audits'. A sale list is the tail of delinquency that reached judgment and sale and
         is never countywide coverage; the collection audits are the collector's annual audit letters,
         not account data.
+    - url: https://www.morriscad.com/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 287 file(s), grouped under the district''s
+        own section headings (2024 Notices; 2025 Notices; 2026 Notices; 2022 Notices; 2023 Notices; Mass
+        Appraisal Reports…). Classified from those headings and the filenames: 173 admin, 63 appraisal,
+        2 collection, 10 gis, 4 sale, 35 unknown. The statewide link crawl had reached only a handful
+        of these, so this is the same finding on much more of the county''s own publishing. 4 foreclosure
+        sale notice(s) are published (MiscellaneousFiles\1782755546_august 26 tax sale list.pdf); a sale
+        list is the tail of delinquency that reached judgment and sale, never countywide coverage. 2 collector-side
+        file(s) are published (1760454850_Morris CAD 2025 Tax Roll.csv).'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -12300,7 +12744,7 @@ counties:
       semantic_confidence: MEDIUM
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: UNKNOWN
+      current_year_policy: SOURCE_IS_LEVY_ONLY
       tax_suit_confidence: NONE_IN_SOURCE
     vendor:
       key: collector_roll_csv_dpi
@@ -12310,7 +12754,7 @@ counties:
   Motley:
     county_name: Motley
     county_fips: '48345'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -12333,19 +12777,46 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the only delinquency material the county publishes is a notice of tax sale, which is
+      the foreclosure tail and never countywide coverage
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: 'PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. Do NOT treat the notice of sale as coverage: it names only property that reached judgment
+      and is being offered at sale.'
+    records_request_required: true
+    evidence:
+    - url: https://www.co.motley.tx.us/page/motley.Tax.AC
+      checked: '2026-09-11'
+      saw: 'the county''s tax assessor-collector page, which is the ONE tax link its home page carries.
+        Read in full. It publishes exactly one tax document: ''TAX SALE JANUARY 6, 2026 10:00 am'', a
+        notice of sale. No tax roll, delinquent roll, unpaid-account file or bulk export of any kind.'
+    - url: https://www.co.motley.tx.us/upload/page/9470/Notice%20of%20Sale%201.6.26.pdf
+      checked: '2026-09-11'
+      saw: the notice of sale itself — the foreclosure tail, property that reached judgment and is being
+        offered at a tax sale. It is delinquency, and it is the one shape of delinquency that is never
+        countywide coverage, so nothing about the county's delinquent roll follows from it.
+    - url: https://www.co.motley.tx.us/page/motley.Financial.Reports
+      checked: '2026-09-11'
+      saw: 'the other pages read on the county''s site publish holiday schedules, the county''s own energy
+        reports and the treasurer''s quarterly reports, and nothing about property tax accounts. Twelve
+        further section names used by neighbouring counties on the same state-run platform were requested
+        by name and the server answered 404/403 to every one: those pages do not exist for this county.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: HIGH
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: CONFIRMED
   Nacogdoches:
     county_name: Nacogdoches
     county_fips: '48347'
@@ -12463,6 +12934,14 @@ counties:
       checked: '2026-09-11'
       saw: 2 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.navarrocad.com/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 58 file(s), grouped under the district''s
+        own section headings (Certified Totals; Top Ten Taxpayers; Tax Rates; MAP Information; Public
+        Service Announcements; Reappraisal Plans…). Classified from those headings and the filenames:
+        20 admin, 15 appraisal, 23 unknown. The statewide link crawl had reached only a handful of these,
+        so this is the same finding on much more of the county''s own publishing. No delinquent tax roll,
+        unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -12547,7 +13026,7 @@ counties:
   Nolan:
     county_name: Nolan
     county_fips: '48353'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -12570,19 +13049,44 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.nolan-cad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 153 files. 41 certified appraisal rolls
+        (real, personal, mineral, 2020-2026), 96 administrative, 6 mapping. The ten that could not be
+        placed from their names were read from the district''s own headings: ''Required Publications''
+        (taxpayer assistance pamphlet, public relations plan, complaint procedures, board duties, appraisal
+        process, agricultural intensity manual) and ''Low Income Cap Rate'' notices. No delinquent tax
+        roll, unpaid-account file or collector export.'
+    - url: https://www.co.nolan.tx.us/page/nolan.Utility.Reports
+      checked: '2026-09-11'
+      saw: 'the county''s own site publishes a run of files labelled only with a quarter or a year. One
+        was downloaded and read: ''Q1, 2025'' is the treasurer''s quarterly report, and the rest are the
+        county government''s own utility bills — Reliant and Taylor Electric Cooperative for the courthouse,
+        jail, records house and the Roscoe, Sweetwater, Blackwell and Nolan precinct barns, with columns
+        COMPANY, PRODUCT, LOCATION, DATES OF SERVICE, AMOUNT, USED, AMOUNT PAID. County energy reporting,
+        not property tax.'
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Nueces:
     county_name: Nueces
     county_fips: '48355'
@@ -13173,6 +13677,15 @@ counties:
       checked: '2026-09-11'
       saw: 8 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.pecoscad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 172 file(s), grouped under the district''s
+        own section headings (Annual Reports; 2018 Board of Directors Agendas; 2026 Appraisal Review Board
+        Agendas; Low Income Housing Cap Rate; Mass Appraisal Reports; 2020 Appraisal Review Board Agendas…).
+        Classified from those headings and the filenames: 131 admin, 28 appraisal, 13 unknown. The statewide
+        link crawl had reached only a handful of these, so this is the same finding on much more of the
+        county''s own publishing. No delinquent tax roll, unpaid-account file or collector export appears
+        in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -13849,6 +14362,14 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.refugiocad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 77 file(s), grouped under the district''s
+        own section headings (Annual Reports; Mass Appraisal Reports; Low Income Housing Cap Rate; 2021
+        Certified Appraisal Rolls; 2020 Certified Appraisal Rolls; Important Public Information…). Classified
+        from those headings and the filenames: 34 admin, 38 appraisal, 5 unknown. The statewide link crawl
+        had reached only a handful of these, so this is the same finding on much more of the county''s
+        own publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -14190,6 +14711,14 @@ counties:
       checked: '2026-09-11'
       saw: 16 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.ruskcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 101 file(s), grouped under the district''s
+        own section headings (Public Notices; Annual Financial Reports; Local Annual Reports; Mass Appraisal
+        Reports; Depreciation Schedules; Low Income Housing Cap Rate…). Classified from those headings
+        and the filenames: 25 admin, 58 appraisal, 18 unknown. The statewide link crawl had reached only
+        a handful of these, so this is the same finding on much more of the county''s own publishing.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -14327,6 +14856,15 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.sanaugustinecad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 160 file(s), grouped under the district''s
+        own section headings (2025 Board of Directors Agendas & Minutes; 2026 Board of Directors Agendas
+        & Minutes; 2024 Board of Directors Agendas & Minutes; 2023 Board of Directors Agendas & Minutes;
+        Utility Usage Reports; Appraisal Review Board Information…). Classified from those headings and
+        the filenames: 97 admin, 48 appraisal, 15 unknown. The statewide link crawl had reached only a
+        handful of these, so this is the same finding on much more of the county''s own publishing. No
+        delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -14552,6 +15090,17 @@ counties:
       checked: '2026-09-11'
       saw: 4 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.sansabacad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 126 file(s), grouped under the district''s
+        own section headings (Board of Directors  Meeting Agenda and Minutes; Annual Reports; Partial
+        Exemption Compilations (Tax Code 11.46); BPP Depreciation Schedule; Tax Sale Notices; Adopted
+        Tax Rates…). Classified from those headings and the filenames: 92 admin, 13 appraisal, 11 gis,
+        6 sale, 4 unknown. The statewide link crawl had reached only a handful of these, so this is the
+        same finding on much more of the county''s own publishing. 6 foreclosure sale notice(s) are published
+        (1781022319_Tax Sale July 7.pdf); a sale list is the tail of delinquency that reached judgment
+        and sale, never countywide coverage. No delinquent tax roll, unpaid-account file or collector
+        export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -15147,7 +15696,7 @@ counties:
   Stephens:
     county_name: Stephens
     county_fips: '48429'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -15170,19 +15719,45 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.stephens.tx.us/page/stephens.County.Assessor.Collector
+      checked: '2026-09-11'
+      saw: eight pages of the county's official web presence read, three about property tax, including
+        the tax assessor-collector's own page and the tax worksheets page. No tax roll, delinquent roll
+        or bulk export is linked from any of them.
+    - url: https://www.co.stephens.tx.us/page/stephens.Utility.Reports
+      checked: '2026-09-11'
+      saw: 'twenty of the county''s twenty-one files are labelled only with a month name, under a heading
+        that is only the site''s own title, so nothing could place them. One was downloaded and read:
+        ''STEPHENS COUNTY / UTILITY POSTING'', columns SERVICE, UTILITY VENDOR, LOCATION, PERIOD, KWH,
+        AMOUNT, rows TXU ENERGY for the County Barn, Courthouse, County Extension Office and the airport
+        hangar and guard lights. The county government''s own utility bills.'
+    - url: https://stephenscad.southwestdatasolutions.com/
+      checked: '2026-09-11'
+      saw: account lookup runs on a hosted Southwest Data Solutions portal, which shows one account at
+        a time and offers no bulk route. The twenty-first file is a table of tax rates for Stephens County
+        entities.
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
   Sterling:
     county_name: Sterling
     county_fips: '48431'
@@ -15235,6 +15810,15 @@ counties:
       checked: '2026-09-11'
       saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.sterlingcad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 104 file(s), grouped under the district''s
+        own section headings (Board of Directors Agendas and Minutes 2023; Board of Directors Agendas
+        and Minutes 2022; Approved Budgets; Public Notices; Annual Reports; Mass Appraisal Reports…).
+        Classified from those headings and the filenames: 55 admin, 40 appraisal, 9 unknown. The statewide
+        link crawl had reached only a handful of these, so this is the same finding on much more of the
+        county''s own publishing. No delinquent tax roll, unpaid-account file or collector export appears
+        in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -15911,6 +16495,16 @@ counties:
       checked: '2026-09-11'
       saw: 1 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.throckmortoncad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 60 file(s), grouped under the district''s
+        own section headings (Annual Reports; Mass Appraisal Reports; Utility Usage Reports; Tax Sale
+        Information; Re-Appraisal Plans; Appraisal Review Board Information…). Classified from those headings
+        and the filenames: 32 admin, 16 appraisal, 6 sale, 6 unknown. The statewide link crawl had reached
+        only a handful of these, so this is the same finding on much more of the county''s own publishing.
+        6 foreclosure sale notice(s) are published (1781040369_UPDATED-Notice-of-ResaleThrockmorton-CAD-2024.pdf);
+        a sale list is the tail of delinquency that reached judgment and sale, never countywide coverage.
+        No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -15994,12 +16588,12 @@ counties:
       checked: '2026-09-11'
       note: null
     quality:
-      access_status: DOWNLOAD
+      access_status: NONE_FOUND
       automation_status: NOT_POSSIBLE
-      semantic_confidence: SALE_TAIL_ONLY
+      semantic_confidence: HIGH
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: UNKNOWN
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
       tax_suit_confidence: UNKNOWN
   Tom Green:
     county_name: Tom Green
@@ -17368,6 +17962,14 @@ counties:
       checked: '2026-09-11'
       saw: 7 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.wilbargerappraisal.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 66 file(s), grouped under the district''s
+        own section headings (Public Information; Tax Rates; Annual Reports; Mass Appraisal Reports; MAPs
+        Audits; BPP Depreciation Schedules…). Classified from those headings and the filenames: 18 admin,
+        30 appraisal, 18 unknown. The statewide link crawl had reached only a handful of these, so this
+        is the same finding on much more of the county''s own publishing. No delinquent tax roll, unpaid-account
+        file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -17648,6 +18250,14 @@ counties:
       checked: '2026-09-11'
       saw: 2 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://www.winklercad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: 'the district''s own Data Records listing read in full: 16 file(s), grouped under the district''s
+        own section headings (Low Income Cap Rate; 2026 Certified Appraisal Rolls; Annual Reports; Depreciation
+        Schedule; Reappraisal Plans; Tax Rates…). Classified from those headings and the filenames: 8
+        admin, 4 appraisal, 4 unknown. The statewide link crawl had reached only a handful of these, so
+        this is the same finding on much more of the county''s own publishing. No delinquent tax roll,
+        unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
     notes: null
     discovery:

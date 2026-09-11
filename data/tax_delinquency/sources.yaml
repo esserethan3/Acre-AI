@@ -1884,7 +1884,7 @@ counties:
   Callahan:
     county_name: Callahan
     county_fips: '48059'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: null
@@ -1894,32 +1894,68 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
+      source_type: printed_roll_pdf
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://callahancad.org/
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: true
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: the tax roll Callahan publishes is a printed PDF of the certified levy, not delinquency
+      and not machine-readable
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    automation_notes: PIA request to the Callahan County tax assessor-collector for the existing ELECTRONIC
+      delinquent tax roll. The county already produces this roll from a collections system whose report
+      codes (A01-A04) are visible in the filenames, so the electronic form exists; only the printout is
+      published.
+    records_request_required: true
+    evidence:
+    - url: https://callahancad.org/
+      checked: '2026-09-11'
+      saw: front-page menu listing '2020 Tax Roll' through '2025 Tax Roll' as six downloadable archives.
+        No delinquent tax roll, unpaid-account file or struck-off list is offered.
+    - url: https://callahancad.org/wp-content/uploads/2026/06/2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip
+      checked: '2026-09-11'
+      saw: '29.9 MB zip, downloaded and opened. Four members, all PDF: ''2025 CALLAHAN TAXROLL_TAXROLL_A01_2058.pdf''
+        (11.8 MB), ''A02_2054.pdf'' (11.8 MB), ''A03_1475.pdf'' (8.5 MB) and ''2025 CALLAHAN TAXROLL_TAXROLL
+        SUMMARY_A04_0001.pdf'' (54 KB). No CSV, no fixed-width file, no layout document — nothing machine-readable.'
+    - url: 'https://callahancad.org/wp-content/uploads/2026/06/2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip
+        (member: 2025 CALLAHAN TAXROLL_TAXROLL SUMMARY_A04_0001.pdf)'
+      checked: '2026-09-11'
+      saw: 'column headers in the county''s own words: YEAR, TAXING ENTITY, #PROPS, TAXABLE, TAX, PAID,
+        BALANCE, P&I, ATTY FEE, OTHER FEES, TOTAL DUE. Print date 3/10/2026. Every one of the eleven taxing
+        units shows PAID 0.00 and BALANCE = TAX; the footer totals 70,925 property-units, $6,892,053,942
+        taxable, $33,211,951.38 tax, $0.00 paid. This is the certified levy, not a collections snapshot.'
+    last_verified: '2026-09-11'
+    notes: 'Callahan CAD publishes a ''Tax Roll'' for each year 2020-2025 from its front-page menu. The
+      2025 archive was downloaded and opened: it contains four PDFs and no data file — TAXROLL_A01, A02
+      and A03 (the per-account roll, 32 MB in total) and TAXROLL SUMMARY A04. The per-account pages carry
+      ACCOUNT IDENTIFICATION, OWNERSHIP, LEGAL DESCRIPTION and a DLQ DATE per taxing unit, so this is
+      the collector''s roll rather than an appraisal roll. It is still not a delinquency source: the A04
+      summary, printed 2026-03-10, reports PAID 0.00 and BALANCE equal to TAX for all eleven taxing units
+      and 70,925 property-unit rows ($33,211,951.38 levied, $33,211,951.38 outstanding), which is the
+      roll AS CERTIFIED and not a collections position. Treating those balances as delinquency would infer
+      debt from an unpaid bill, which is the one thing this programme never does.'
     discovery:
       classification: DISCOVERY_HIGH
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: DOWNLOAD
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: LEVY_ONLY
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: CURRENT_YEAR_ONLY
+      tax_suit_confidence: UNKNOWN
   Cameron:
     county_name: Cameron
     county_fips: '48061'

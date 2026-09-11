@@ -321,5 +321,89 @@ acc2 = ST.Accumulator()
 acc2.add(mk(source_account_number="R9", parcel_id="R9", delinquent_status=S.STATUS_UNKNOWN))
 check(acc2.parcels == {}, "an UNKNOWN record is not folded — it would make the parcel file 664,000 rows of nothing")
 
+# ------------------------------------- repeating taxing-unit blocks (Cameron)
+section("a repeating taxing-unit block becomes one record per unit, not one flattened number")
+# A miniature of Cameron's EZ-TAX record: account, property type, tax year,
+# then three 30-byte entity blocks of code / basetax due / basetax paid /
+# penalty-interest balance, each amount 8 chars with two implied decimals.
+CAMCFG = {"adapter": "fixed_width", "implied_decimals": 2, "record_length": 62,
+          "delinquent_rule": "prior_year_with_balance", "current_tax_year": 2025,
+          "total_from_parts": True, "property_type_filter": ["R"],
+          "columns": {"account": [0, 6], "property_type": [6, 2], "tax_year": [8, 4]},
+          "repeat_block": {"start": 12, "stride": 30, "count": 3, "anchor": "taxing_unit",
+                           "fields": {"taxing_unit": [0, 6], "base_tax": [6, 8],
+                                      "base_tax_paid": [14, 8], "penalty_interest": [22, 8]}},
+          "fields": {"account": "account", "property_type": "property_type", "tax_year": "tax_year",
+                     "taxing_unit": "taxing_unit", "base_tax": "base_tax",
+                     "base_tax_paid": "base_tax_paid", "penalty_interest": "penalty_interest"}}
+SRC = {"source_name": "test", "path": "cam.txt"}
+
+
+def cam(acct, ptype, year, blocks):
+    """One 62-byte line: blocks is [(code, due, paid, pi), ...] in cents."""
+    line = f"{acct:<6}{ptype:<2}{year:<4}"
+    for i in range(3):
+        if i < len(blocks):
+            c, due, paid, pi = blocks[i]
+            line += f"{c:<6}{due:08d}{paid:08d}{pi:08d}"
+        else:
+            line += " " * 30
+    return line
+
+
+rows = A.fixed_width_dicts(cam("R00001", "R", "2023", [("GCC", 10000, 2500, 750), ("SS", 40000, 0, 3000)]),
+                           CAMCFG, 7)
+check(len(rows) == 2, f"two populated blocks became two rows ({len(rows)})")
+check([r["__line__"] for r in rows] == ["7.1", "7.2"],
+      "each row traces to its own block, not merely to the line")
+check(rows[0]["taxing_unit"] == "GCC" and rows[1]["taxing_unit"] == "SS",
+      "each row keeps its own taxing unit")
+
+recs, rej, exc = A.rows_to_records(rows, CAMCFG, county="Cameron", county_fips="48061", source=SRC)
+check(len(recs) == 2 and not rej, f"both blocks parsed ({len(recs)} records, {len(rej)} rejects)")
+check(recs[0].base_tax_due == Decimal("75.00"),
+      f"BASETAX DUE minus BASETAX PAID is the base still owed ({recs[0].base_tax_due})")
+check(recs[0].total_due == Decimal("82.50") and recs[1].total_due == Decimal("430.00"),
+      f"total_from_parts sums the parts the file publishes ({recs[0].total_due}, {recs[1].total_due})")
+check(sum(r.total_due for r in recs) == Decimal("512.50"),
+      "the account's balance is the sum of its unit rows — there is no account total to add on top")
+check(len({r.dedupe_key() for r in recs}) == 2,
+      "two units on one account/year are two identities, not a collision")
+
+section("the current year is not delinquent because the county has not said so")
+cur, _, _ = A.rows_to_records(A.fixed_width_dicts(cam("R00002", "R", "2025", [("GCC", 50000, 0, 0)]), CAMCFG, 1),
+                              CAMCFG, county="Cameron", county_fips="48061", source=SRC)
+check(cur[0].delinquent_status == S.STATUS_UNKNOWN,
+      f"a current-year row owing $500 stays UNKNOWN ({cur[0].delinquent_status})")
+old, _, _ = A.rows_to_records(A.fixed_width_dicts(cam("R00002", "R", "2024", [("GCC", 50000, 0, 0)]), CAMCFG, 2),
+                              CAMCFG, county="Cameron", county_fips="48061", source=SRC)
+check(old[0].delinquent_status == S.STATUS_DELINQUENT,
+      f"the same balance one year earlier is delinquent ({old[0].delinquent_status})")
+paid, _, _ = A.rows_to_records(A.fixed_width_dicts(cam("R00003", "R", "2024", [("GCC", 50000, 50000, 0)]), CAMCFG, 3),
+                               CAMCFG, county="Cameron", county_fips="48061", source=SRC)
+check(paid[0].delinquent_status == S.STATUS_UNKNOWN,
+      "a prior year paid in full is not delinquent")
+try:
+    A.rows_to_records(A.fixed_width_dicts(cam("R00004", "R", "2024", [("GCC", 100, 0, 0)]), CAMCFG, 4),
+                      dict(CAMCFG, current_tax_year=None), county="Cameron", county_fips="48061", source=SRC)
+    check(False, "the rule refuses to run without the county's own year boundary")
+except ValueError:
+    check(True, "the rule refuses to run without the county's own year boundary")
+
+section("property class excludes, and excluding is not rejecting")
+mixed = []
+for a, pt in (("R00010", "R"), ("P00011", "P"), ("M00012", "MH"), ("X00013", "M")):
+    mixed += A.fixed_width_dicts(cam(a, pt, "2024", [("GCC", 10000, 0, 0)]), CAMCFG, 5)
+recs, rej, exc = A.rows_to_records(mixed, CAMCFG, county="Cameron", county_fips="48061", source=SRC)
+check(len(recs) == 1 and len(exc) == 3 and not rej,
+      f"only the real-property row becomes a record ({len(recs)} records, {len(exc)} excluded, {len(rej)} rejects)")
+check("not real property" in exc[0]["reason"],
+      "business personal, mobile home and mineral rows are excluded by name, not counted as parse failures")
+
+section("a line with no populated block is still seen")
+none_rows = A.fixed_width_dicts(cam("R00020", "R", "2024", []), CAMCFG, 9)
+check(len(none_rows) == 1 and none_rows[0]["__line__"] == "9",
+      "an account/year record with no unit block yields one row, so it cannot vanish between the counts")
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

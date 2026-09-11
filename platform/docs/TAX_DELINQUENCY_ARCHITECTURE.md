@@ -117,6 +117,15 @@ dashes is right for Bexar's `04007-002-1920` and would merge `12-345` with
 file gets the conservative treatment (case only), which can never merge two
 distinct accounts.
 
+Real property is separated from the rest either by the account's own prefix
+(`account_prefix_filter` — Collin's R/P/M) or by the county's property-class
+column (`property_type_filter` — Cameron's R/P/MH/M/SPE). Both **exclude**
+rather than **reject**: a business's personal-property debt and a mineral
+account's debt must never attach to a land tract, and counting those rows as
+parse failures once made a working parser fail its own QA at a 70% reject
+rate. A mobile home is excluded with them — it is taxed as personalty, and its
+debt belongs to the home and not to the tract it stands on.
+
 ## Money
 
 `Decimal`, never float. A tax balance is a legal quantity and binary floating
@@ -124,6 +133,65 @@ point drifts by cents across 18,000 accounts. Counties that write amounts as
 zero-padded integers with implied decimals declare `implied_decimals`: Dallas's
 `LEVY` of `00000002003` is **$20.03**, and reading it as $2,003.00 would
 overstate every row in the file by a hundredfold.
+
+A source that publishes a **levy and a payment** rather than a balance declares
+`base_tax_paid`, and the base still owed is the subtraction its own layout sets
+up: Cameron heads its per-entity columns BASETAX DUE and BASETAX PAID while
+every other money column in the same block is headed BALANCE. An overpayment
+stays negative rather than being clamped — a credit is a real fact about an
+account.
+
+## One row per taxing unit, even when the county writes one row per account
+
+Two counties publish the same fact in opposite shapes. Collin writes one
+fixed-width record per account **per year per taxing unit**. Cameron writes one
+3,082-byte record per account **per year** and packs twenty fixed 118-byte
+taxing-unit blocks inside it — entity code, base tax due, base tax paid,
+penalty/interest balance, attorney-fee balance, five additional amounts —
+starting at offset 722. Six blocks is its commonest row; eleven is the most
+seen.
+
+A county config declares that shape with `repeat_block: {start, stride, count,
+anchor, fields}` and the fixed-width reader expands one line into one row per
+populated block. Two things follow, and both matter:
+
+- **Taxing-unit detail survives.** A parcel owing a school district and a
+  drainage district keeps both rows, and `dedupe_key` — which already includes
+  the unit — tells them apart.
+- **Nothing is double counted.** Cameron publishes no account-level total to
+  add on top of the blocks, so an account's balance simply *is* the sum of its
+  unit rows, computed once by the parcel fold. A file that *did* publish a
+  total would map `total_due` and leave `total_from_parts` off; the two are
+  mutually exclusive by design, because adding a published total to the parts
+  that make it up is the double count this layer exists to avoid.
+
+Line numbering follows: a record's `raw_record_reference` is `line.block`, so a
+disputed figure resolves to one byte range rather than to a line holding twenty
+of them. And `source_record_count` counts the county's LINES while
+`parsed_record_count` counts our records — Cameron's 336,882 lines become
+1,799,518 records, and reporting the second number as the first would quietly
+restate how much we made out of the file as how big the file is.
+
+## Which years a combined roll is allowed to call delinquent
+
+Cameron titles its file **"Tax Current Year and Prior Year Delinquent"**, and
+the file is exactly that: the prior years carry a balance on essentially 100%
+of their rows, while the current year is the whole roll with 91% of it paid.
+The `prior_year_with_balance` rule reads only the part the county calls
+delinquent — a row is delinquent when its tax year is strictly older than the
+config's declared `current_tax_year` *and* something is still owed. A
+current-year row owing money stays UNKNOWN, because the county has not called
+that year delinquent and this layer does not call it for them.
+
+The county's own summary workbook settles the question rather than leaving it
+to judgement: it publishes DELDUE and CURDUE per account, and the parser's
+prior-year total equals DELDUE **to the cent on 31,431 of its 31,753 accounts**.
+The 2025 balances are in CURDUE.
+
+`current_tax_year` is a declaration that goes stale in the direction of
+silence — when the roll advances, the newly prior year stops qualifying and a
+year of debt would disappear with nothing failing — so a file carrying a year
+beyond it is a hard QA stop, not a warning.
 
 ## Validation: suspicious data is not published
 

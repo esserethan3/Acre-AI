@@ -271,3 +271,87 @@ The tax office publishes a page named `DelinquentTaxRoll.html` — a promising
 signal — but the fetch returned HTTP 503 and **the contents were not seen**.
 Not promoted on a page title; that is the whole point of the evidence rule.
 Retry is the next step.
+
+## Cameron County — CONFIRMED_AUTOMATED
+Tenth-largest county in ACRE (175,338 parcels), and the **second distinct
+vendor layout** this project has met. The tax office's "Property Taxes Reports
+& Data" page publishes *Weekly* and *Monthly* "Tax Current Year and Prior Year
+Delinquent" files as zipped TXT and XLSX, a **Summary** workbook, and the
+layout workbook — one sheet, named **"EZ-TAX 3.6"**, 248 fields with an
+explicit `Decimals` column.
+
+*Shape:* one 3,082-byte record per **account and tax year**, with **twenty
+fixed 118-byte taxing-unit blocks** from offset 722 (entity, BASETAX DUE,
+BASETAX PAID, PENALTY/INTEREST BALANCE, ATTFEE BALANCE, five ADAMT balances).
+336,881 records, all exactly 3,082 bytes but one. Six blocks is the commonest
+row; eleven the most seen.
+
+*Identifier:* the 16-digit account is ACRE's Cameron apn with the dashes
+removed — **174,371 of 175,338 parcels (99.4%)**.
+
+*The delinquency line, and who drew it.* The county's title is the rule: prior
+years are "Delinquent", the current year is not. The data agrees — every year
+before 2025 carries a balance on ~100% of its rows, while 2025 is 222,900 rows
+of which only 20,886 owe anything. And the county's own Summary workbook
+settles it outright by publishing **DELDUE** and **CURDUE** per account:
+
+> the parser's prior-year total equals DELDUE **to the cent on 31,431 of the
+> summary's 31,753 accounts (99.0%)**, and the 2025 balances are in CURDUE.
+
+So 20,886 current-year rows with a live balance are held at UNKNOWN. In Texas
+law 2025 taxes were delinquent on 1 February 2026 and this file is dated
+September — but the county has not said so in this product, and inferring it is
+exactly what the rule forbids. It is the one open question to put to Cameron.
+
+*Also not claimed:* **tax suit**. CAUSE NUMBER is set on 14,709 rows and
+JUDGEMENT DATE is empty on all 336,881. Travis's own layout warns that a cause
+number "does not guarantee suit has been or will be filed"; Cameron publishes
+no statement either way, so those parcels stay DELINQUENT rather than
+DELINQUENT_TAX_SUIT. Under-claiming, deliberately.
+
+*New formats:* amounts are a **levy and a payment**, not a balance (BASETAX DUE
+minus BASETAX PAID), and there is **no account-level total column at all** —
+the account's balance is the sum of its unit rows. ADAMT 2-5 are zero on every
+row; only ADAMT 1 is ever used (48,133 rows, $2,301,424.02). INSTALLMENT CODE
+carries undocumented collection codes (AUC, BNK, DQI, LAW, NSF, RAC, QTR) and
+none of them is mapped without the county's code list.
+
+*Result:* 1,799,518 records parsed, 0 rejected, 249,350 excluded as not real
+property, 74.85% attached, **11,272 parcels** carrying delinquency or a
+deferral, 513,356 delinquent records, **$37,908,812.69** owed, base
+$17,724,776.34, years 1988-2025. Every one of those figures was reproduced by
+an independent script reading the same bytes.
+
+## McLennan County — CONFIRMED_PORTAL (records request prepared)
+The Tax Office page publishes **certified tax rolls as PDFs, 1991-2025**
+(2007-2014 listed unavailable) and nothing else: no CSV, no export, no
+delinquent roll. A certified tax roll is the appraisal roll as certified, not a
+delinquency list. Delinquency is visible one account at a time through the ACT
+`actweb` portal — the same vendor Bexar, Fort Bend and Galveston use. The
+county's tax **sales** run through GovEase; a tax-sale list is the far tail of
+delinquency, not countywide coverage.
+
+## Smith County — RECORDS_REQUEST_REQUIRED
+The Property Taxes page offers no bulk file of any kind. It links "Delinquent
+Tax Sales" and "Sheriff Sale Auctions" — again the tail, not the population.
+The tax office's own portal (`publictax.smith-county.com`) answers 403 to this
+environment, so whether an account view shows a prior-year delinquent balance
+is **unverified**, and the status is not promoted to CONFIRMED_PORTAL on that
+assumption.
+
+## Brazoria, Lubbock — BLOCKED (at our end, not theirs)
+Every path under `www.brazoriacountytx.gov` returns **403 from an Akamai edge**
+("Access Denied", reference 18.881c2117…), and both Lubbock County tax pages
+return 403 as well. These are access controls and they are left alone — no
+alternate user agent, no proxy, no retry loop — so **nothing is known about
+what either county publishes** and nothing is claimed. Both sites are probably
+fine from an ordinary browser, which makes these the cheapest counties to
+re-run from a different network; Brazoria especially, as the largest
+unresearched county in ACRE.
+
+Brazoria's *appraisal district* is reachable and publishes a "ProTax Export"
+and tax-roll supplements, but the CAD publishes the appraisal roll while the
+county collects its own taxes — no delinquency there.
+
+Paid aggregators advertise delinquent lists for both counties. A paid vendor is
+not taken as a source for this layer.

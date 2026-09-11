@@ -737,20 +737,20 @@ counties:
   Brazoria:
     county_name: Brazoria
     county_fips: '48039'
-    research_status: NOT_RESEARCHED
+    research_status: BLOCKED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Brazoria County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.brazoriacountytx.gov/departments/tax-office
     appraisal_district:
-      name: null
-      official_url: null
+      name: Brazoria County Appraisal District
+      official_url: https://brazoriacad.org/
     taxing_units_collected: []
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.brazoriacountytx.gov/departments/tax-office
       file_format: null
       requires_login: null
       requires_captcha: null
@@ -761,14 +761,38 @@ counties:
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
     confidence: UNKNOWN
-    public_access: null
+    public_access: unknown — the county's web site refuses this environment at the edge
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'NOT A COUNTY PROBLEM AND NOT A DEAD END — an access barrier at OUR end. Every path
+      under www.brazoriacountytx.gov answers 403 from an Akamai edge (''Access Denied'', reference 18.881c2117...),
+      so the tax office''s pages cannot be read from this environment at all. The block is an access control
+      and is left alone: no alternate user agent, no proxy, no retry loop. The county''s site is very
+      likely fine from an ordinary browser, so this status should be revisited from a different network
+      before a records request is sent.
+
+      The APPRAISAL DISTRICT is reachable and publishes ''Tax Roll and GIS Downloads'' including a ProTax
+      Export zip, but a CAD publishes the APPRAISAL roll; Brazoria County collects its own taxes, so the
+      CAD export carries no delinquency and is not a substitute.
+
+      NO RECORDS REQUEST IS PREPARED: we have not established that Brazoria lacks a public file, only
+      that we cannot read its site from here. Asking an office for records it may already publish is the
+      wrong first move.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.brazoriacountytx.gov/departments/tax-office
+      checked: '2026-09-11'
+      saw: 'HTTP 403 from an Akamai edge: ''<TITLE>Access Denied</TITLE> ... You don''t have permission
+        to access "http://www.brazoriacountytx.gov/departments/tax-office" on this server. Reference #18.881c2117...''.
+        Same for /departments/tax-office/tax-reports. Not bypassed'
+    - url: https://brazoriacad.org/public-gis-and-property-data-downloads/
+      checked: '2026-09-11'
+      saw: '''Public GIS and Property Data Downloads'' page, reachable: ''Tax Roll Supplements (All Years)''
+        (pCloud link) and a ''ProTax Export'' zip (Protax_07242026.zip). These are the appraisal district''s
+        roll products, not the collector''s delinquency'
+    last_verified: '2026-09-11'
+    notes: Second-largest unresearched county in ACRE. The blocker is network-side, not legal or technical,
+      so this is the highest-value county to retry from another environment.
   Brazos:
     county_name: Brazos
     county_fips: '48041'
@@ -1122,38 +1146,188 @@ counties:
   Cameron:
     county_name: Cameron
     county_fips: '48061'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Cameron County Tax Office (Tax Assessor-Collector)
+      type: county_tax_office
+      official_url: https://www.cameroncountytx.gov/property-tax/
     appraisal_district:
-      name: null
-      official_url: null
-    taxing_units_collected: []
+      name: Cameron Appraisal District
+      official_url: https://www.cameroncad.org/
+    taxing_units_collected:
+    - the entities the county collects for, carried as bare codes in the file's twenty ENTITY blocks (GCC,
+      SS, SC, S1, SB, CBR, IBR, ILO, SF and 40 more); the county publishes no code dictionary, so the
+      codes are kept as written and never expanded into invented names
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
-    update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
+      source_type: bulk_download
+      official: true
+      source_url: https://www.cameroncountytx.gov/wp-content/uploads/2026/09/TXTRWT-WEEKLY-TXT-9-4-2026.zip
+      landing_page_url: https://www.cameroncountytx.gov/property-taxes-reports-data/
+      file_format: fixed-width ASCII in ZIP (3,082-byte records, EZ-TAX 3.6 layout); the same data is
+        also published as XLSX
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: true
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      owner_name: true
+      mailing_address: true
+      situs_address: true
+      legal_description: true
+      tax_year: true
+      taxing_unit: true
+      base_tax: true
+      penalty_interest: true
+      total_due: false
+      delinquent_indicator: false
+      deferred_indicator: true
+      suit_indicator: false
+      installment_indicator: true
+      attorney_fee: true
+      property_type_code: true
+      cause_number: true
+      appraised_value: true
+    account_identifier: 16-digit account; ACRE's Cameron apn is the same 16 digits written 2-4-4-4-2 with
+      dashes. Stripping separators matches 174,371 of 175,338 ACRE parcels (99.4%).
+    automation_feasibility: EASY
+    update_frequency: WEEKLY
+    confidence: HIGH
+    public_access: public download, no login, no fee
+    usage_terms_url: https://www.cameroncountytx.gov/property-taxes-reports-data/
+    redistribution_notes: Texas tax roll is a public record (Tax Code 25.02/33.03). The page publishes
+      no terms. Owner, mailing, situs and legal columns remain restricted by ACRE policy and are not read
+      by this parser at all.
+    automation_notes: 'TWO THINGS MAKE THIS FILE UNUSUAL.
+
+      (1) REPEATING TAXING-UNIT BLOCKS. One 3,082-byte record per ACCOUNT AND TAX YEAR, carrying twenty
+      fixed 118-byte entity blocks from offset 722: entity code, BASETAX DUE, BASETAX PAID, PENALTY/INTEREST
+      BALANCE, ATTFEE BALANCE and five ADAMT balances. Six blocks is the commonest row, eleven the most
+      seen. The blocks are expanded into one normalised record each rather than summed, so taxing-unit
+      detail survives; there is NO account-level total column in the file to double count against, so
+      an account''s balance simply is the sum of its unit rows.
+
+      (2) THE CURRENT YEAR IS NOT DELINQUENT. The county titles the file ''Tax Current Year and Prior
+      Year Delinquent''. Its prior-year section carries a balance on essentially 100% of rows; its current-year
+      section (2025) is the whole roll, 91% of it paid. Only the prior years are taken as delinquent.
+      `current_tax_year` must be bumped when the county''s roll advances, and the QA gate fails the run
+      if the file carries a year beyond it.
+
+      BASETAX DUE is a levy, not a balance — every other money column in the block is headed BALANCE —
+      so the base still owed is DUE minus PAID.
+
+      ADAMT 2-5 are zero on all 336,881 rows; only ADAMT 1 is used (48,133 non-zero, $2,301,424.02).
+
+      SUIT IS NOT SET. The file has a CAUSE NUMBER (14,709 rows) and a JUDGEMENT DATE that is empty on
+      every row. Travis''s own layout warns that a cause number ''does not guarantee suit has been or
+      will be filed''; Cameron publishes no statement either way, so a bare cause number is not read as
+      litigation and those parcels stay DELINQUENT rather than DELINQUENT_TAX_SUIT. Under-claiming, not
+      over-claiming — this is the open question to put to the county.
+
+      INSTALLMENT CODE carries undocumented collection codes (AUC, BNK, DQI, LAW, NSF, RAC, QTR). Without
+      the county''s code list none of them is mapped.
+
+      The weekly URL carries its own date (TXTRWT-WEEKLY-TXT-M-D-YYYY.zip), so the landing page has to
+      be re-read for the current link rather than the URL being hard-coded — the same limitation Dallas
+      has.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.cameroncountytx.gov/property-taxes-reports-data/
+      checked: '2026-09-11'
+      saw: Cameron County Tax Office 'Property Taxes Reports & Data' page. Lists 'Monthly Tax Current
+        Year and Prior Year Delinquent' and 'Weekly Tax Current Year and Prior Year Delinquent' as XLSX
+        and TXT in .zip, a 'Tax Current Year and Prior Year Delinquent Summary' XLSX, and a 'Tax Current
+        Year and Prior Year Delinquent File Layout'. States the files are refreshed once weekly
+    - url: https://cameroncountytx.gov/wp-content/uploads/2021/08/TXTRWT_36_Layout_20130225.xls
+      checked: '2026-09-11'
+      saw: 'the official layout workbook, one sheet named ''EZ-TAX 3.6'', 248 fields with Field/Length/Decimals/Comment.
+        Cumulative offsets give a 3,082-byte record: ACCOUNT NUMBER 0/40, PROPERTY TYPE 86/3, CAUSE NUMBER
+        619/15, JUDGEMENT DATE 656/8, DEFFERAL START 672/8, TAX YEAR 696/4, then ENTITY 01 at 722 and
+        nineteen more at stride 118. Money fields declare Decimals=2. No taxing-unit code dictionary anywhere
+        in the workbook'
+    - url: https://www.cameroncountytx.gov/wp-content/uploads/2026/09/TXTRWT-WEEKLY-TXT-9-4-2026.zip
+      checked: '2026-09-11'
+      saw: '40,735,386 bytes; member ''WKLDEL (3).TXT'' of 1,038,941,005 bytes. 336,881 records, every
+        one exactly 3,082 bytes (one line was short). PROPERTY TYPE: R 297,456, P 26,701, MH 12,505, M
+        129, blank 89, SPE 1. Tax years 1988-2025. Every year before 2025 carries a balance on ~100% of
+        its rows; 2025 is 222,900 rows of which only 20,886 owe anything — the current-year roll, not
+        a delinquent list'
+    - url: https://www.cameroncountytx.gov/wp-content/uploads/2026/09/Txtrwt5000_20260902.zip
+      checked: '2026-09-11'
+      saw: 'the county''s own SUMMARY workbook, 31,753 accounts, columns ACCOUNT / LSTTAXRLYR / PTYPECD
+        / values / DELDUE / CURDUE. RECONCILIATION: the parser''s prior-year (<2025) balance equals the
+        county''s own DELDUE to the cent on 31,431 of 31,753 accounts (99.0%); $56,855,291.70 of the parser''s
+        $62,054,469.51 prior-year total sits on accounts the summary lists, the residual $5,199,177.81
+        on 982 accounts absent from this two-days-earlier snapshot. Of the 322 disagreements, $422,363.42
+        is the summary reading higher and $382.93 lower. This is the county separating delinquent from
+        current itself, and it puts the 2025 balances in CURDUE — confirming that the current year is
+        not delinquent in this file'
+    last_verified: '2026-09-11'
+    notes: 'Tenth-largest county in ACRE (175,338 parcels). Second distinct vendor layout after the Tarrant/Collin/Denton
+      family: ''EZ-TAX 3.6'', which other Texas collectors also use — the repeating-block support added
+      for it should carry to them.'
+    ingestion:
+      adapter: fixed_width
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      record_length: 3082
+      implied_decimals: 2
+      delinquent_rule: prior_year_with_balance
+      current_tax_year: 2025
+      total_from_parts: true
+      property_type_filter:
+      - R
+      flag_nonempty:
+      - deferred_flag
+      columns:
+        account:
+        - 0
+        - 40
+        property_type:
+        - 86
+        - 3
+        deferred_flag:
+        - 672
+        - 8
+        tax_year:
+        - 696
+        - 4
+      repeat_block:
+        start: 722
+        stride: 118
+        count: 20
+        anchor: taxing_unit
+        fields:
+          taxing_unit:
+          - 0
+          - 10
+          base_tax:
+          - 10
+          - 12
+          base_tax_paid:
+          - 22
+          - 12
+          penalty_interest:
+          - 34
+          - 12
+          attorney_fee:
+          - 46
+          - 12
+          other_fee:
+          - 58
+          - 12
+      fields:
+        account: account
+        property_type: property_type
+        tax_year: tax_year
+        deferred_flag: deferred_flag
+        taxing_unit: taxing_unit
+        base_tax: base_tax
+        base_tax_paid: base_tax_paid
+        penalty_interest: penalty_interest
+        attorney_fee: attorney_fee
+        other_fee: other_fee
   Camp:
     county_name: Camp
     county_fips: '48063'
@@ -5729,20 +5903,20 @@ counties:
   Lubbock:
     county_name: Lubbock
     county_fips: '48303'
-    research_status: NOT_RESEARCHED
+    research_status: BLOCKED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Lubbock County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.lubbockcounty.gov/department/index.php?structureid=38
     appraisal_district:
-      name: null
-      official_url: null
+      name: Lubbock Central Appraisal District
+      official_url: https://www.lubbockcad.org/
     taxing_units_collected: []
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.lubbockcounty.gov/department/division.php?structureid=200
       file_format: null
       requires_login: null
       requires_captcha: null
@@ -5753,14 +5927,24 @@ counties:
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
     confidence: UNKNOWN
-    public_access: null
+    public_access: unknown — the county's web site refuses this environment
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: 'An access barrier at OUR end, not a finding about the county. Both the Tax Assessor-Collector
+      page and the Property Tax Collections page answer 403 Forbidden here, so nothing about Lubbock''s
+      publishing is known and nothing is claimed. The block is left alone: no alternate user agent, no
+      proxy, no retry loop. Retry from a different network before spending a records request on it.'
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://www.lubbockcounty.gov/department/index.php?structureid=38
+      checked: '2026-09-11'
+      saw: HTTP 403 Forbidden to this environment. Not bypassed
+    - url: https://www.lubbockcounty.gov/department/division.php?structureid=200
+      checked: '2026-09-11'
+      saw: HTTP 403 Forbidden to this environment ('Property Tax Collections'). Not bypassed
+    last_verified: '2026-09-11'
+    notes: Paid aggregators advertise a Lubbock delinquent list; a paid vendor is not taken as a source
+      for this layer.
   Lynn:
     county_name: Lynn
     county_fips: '48305'
@@ -6044,38 +6228,57 @@ counties:
   McLennan:
     county_name: McLennan
     county_fips: '48309'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_PORTAL
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: McLennan County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.mclennan.gov/218/Tax-Office
     appraisal_district:
-      name: null
-      official_url: null
+      name: McLennan County Appraisal District
+      official_url: https://www.mclennanad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
-      requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
-    data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+      source_type: account_portal
+      official: true
+      source_url: https://actweb.acttax.com/mclennan/mclennan/index.jsp
+      landing_page_url: https://www.mclennan.gov/218/Tax-Office
+      file_format: web pages, per account (ACT 'actweb' vendor portal)
+      requires_login: false
+      requires_captcha: false
+      bulk_download_available: false
+      account_lookup_available: true
+    data_fields_available:
+      account_number: true
+      tax_year: true
+      total_due: true
+    account_identifier: not established — no bulk file to read an identifier out of
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    confidence: MEDIUM
+    public_access: public account lookup, no login, no fee; no bulk route published
+    usage_terms_url: https://www.mclennan.gov/218/Tax-Office
+    redistribution_notes: Public record. Per-account pages only; walking a portal account by account is
+      not a responsible collection method and is not done here.
+    automation_notes: The county's own archive publishes CERTIFIED TAX ROLLS as PDFs, 1991-2025 (with
+      2007-2014 listed as unavailable). A certified tax roll is the appraisal roll as certified, NOT a
+      delinquency list, so it is not a source for this layer. Delinquency is visible only one account
+      at a time through the ACT actweb portal. A PIA request for the existing electronic delinquent roll
+      is the route.
+    records_request_required: true
+    evidence:
+    - url: https://www.mclennan.gov/218/Tax-Office
+      checked: '2026-09-11'
+      saw: 'the Tax Office page in full. Links: 1882-1905 Tax Rolls, 1991-Present Tax Rolls, Property
+        Tax Information, Tax Rates, Historic Tax Rates, GovEase Registration Page (tax sales), Search
+        Property -> https://actweb.acttax.com/mclennan/mclennan/index.jsp, Taxpayer Resources. No bulk
+        file, no data export, no delinquent-roll download anywhere on the page'
+    - url: https://www.mclennan.gov/225/1991---Present-Tax-Rolls
+      checked: '2026-09-11'
+      saw: 'the tax-roll archive: one ''Certified Tax Roll (PDF)'' per year 1991-2025, PDFs only, no CSV
+        or Excel. 2007-2014 listed as currently unavailable. These are certified rolls, not delinquency'
+    last_verified: '2026-09-11'
+    notes: GovEase handles the county's tax SALES. A tax-sale list is a small subset of delinquency and
+      is not countywide coverage, so it is not taken as a source.
   McMullen:
     county_name: McMullen
     county_fips: '48311'
@@ -7838,37 +8041,55 @@ counties:
   Smith:
     county_name: Smith
     county_fips: '48423'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Smith County Tax Assessor-Collector
+      type: county_tax_office
+      official_url: https://www.smith-county.com/356/Property-Taxes
     appraisal_district:
-      name: null
-      official_url: null
+      name: Smith County Appraisal District
+      official_url: https://www.smithcad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
-      requires_login: null
+      source_type: account_portal
+      official: true
+      source_url: https://publictax.smith-county.com
+      landing_page_url: https://www.smith-county.com/356/Property-Taxes
+      file_format: web pages, per account
+      requires_login: false
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+    account_identifier: not established — no bulk file to read an identifier out of
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
-    usage_terms_url: null
-    redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    confidence: MEDIUM
+    public_access: county property-tax page is public; the tax office portal refuses this environment
+    usage_terms_url: https://www.smith-county.com/356/Property-Taxes
+    redistribution_notes: 'Public record. Nothing collected: no bulk source exists to collect from.'
+    automation_notes: The county's property-tax page publishes NO bulk file of any kind — no tax roll,
+      no delinquent roll, no CSV, no open-data export. It links a 'Delinquent Tax Sales' page and a 'Sheriff
+      Sale Auctions' page; a tax-sale list is the small tail of delinquency that has reached foreclosure
+      and is NOT countywide coverage, so neither is taken as a source. The tax office portal at publictax.smith-county.com
+      answers 403 to this environment, so whether it shows a per-account delinquent balance is UNVERIFIED
+      and the status is not promoted to CONFIRMED_PORTAL on an assumption. A PIA request for the existing
+      electronic delinquent roll is the route.
+    records_request_required: true
+    evidence:
+    - url: https://www.smith-county.com/356/Property-Taxes
+      checked: '2026-09-11'
+      saw: 'the full Property Taxes page. Links: Delinquent Tax Sales (/358), Property Tax FAQs (/357),
+        Property Tax Rates (publictax.smith-county.com/truth-in-taxation-summary-en-us), Related Links,
+        Sheriff Sale Auctions (/354), Smith County Appraisal District, Truth in Taxes (smith.truthintaxes.com),
+        Property Tax Website Information (PDF), Smith County Tax Office (publictax.smith-county.com),
+        Make a Payment. No downloadable tax roll, delinquent roll, data file or open-data export anywhere
+        on the page, and no wording about obtaining bulk records'
+    - url: https://publictax.smith-county.com/faq
+      checked: '2026-09-11'
+      saw: HTTP 403 Forbidden to this environment; the page could not be read, so nothing is claimed about
+        what the portal shows. Not bypassed
+    last_verified: '2026-09-11'
     notes: null
   Somervell:
     county_name: Somervell

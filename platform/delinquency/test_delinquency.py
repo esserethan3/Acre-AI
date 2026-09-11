@@ -786,8 +786,13 @@ section("a file is what the county calls IT, not what its directory is called")
 import filekind as FK               # noqa: E402
 _vendor = ("https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&"
            "fileName=1788984119_2026+Certified+Values.zip")
-check(FK.kind(_vendor, "2026 Certified Values") == "UNKNOWN",
+check(FK.kind(_vendor, "2026 Certified Values") == "APPRAISAL",
       "a directory called /Forms/ does not make a file administrative")
+# The same vendor path with a name nothing can place: still not ADMIN, and
+# still unplaceable, so its county stays in the queue.
+check(FK.kind("https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&"
+              "fileName=1774631267_ChambersCADParcels20260327x.zip", "") == "UNKNOWN",
+      "and an unplaceable file on that platform stays unplaceable, not administrative")
 check(FK.kind("https://x.org/Forms/ExcelDownload?fileName=2025+Archer+CAD+Certified+"
               "Appraisal+Roll+-+Real-Personal.csv", "") == "APPRAISAL",
       "but the filename in the parameter still decides")
@@ -812,6 +817,21 @@ check(FK.kind_of({"url": "https://x.org/f/2024.zip", "text": "2024",
 check(FK.kind_of({"url": "https://x.org/f/feb.xlsx", "text": "February",
                   "section": "Monthly Utility Reports"}) == "ADMIN",
       "and a heading settles the administrative ones too")
+
+# What the county SAYS beats what the file is CALLED — Delta publishes
+# "...APPRAISAL_ABSTRACT_SUBDV-2024-Certified-Tax-Roll.zip" under a heading
+# reading "Certified Appraisal Rolls". The filename carries collector
+# vocabulary; the heading is a description, and descriptions win.
+check(FK.kind_of({"url": "https://x.org/APPRAISAL_ABSTRACT-2024-Certified-Tax-Roll.zip",
+                  "text": "2024", "section": "Certified Appraisal Rolls"}) == "APPRAISAL",
+      "the county's own heading outranks collector vocabulary in the filename")
+# ...but reading the words first is only safe if it cannot dismiss delinquency.
+# This exact case regressed the moment words-first was added: a file under
+# /delinquent/ came back APPRAISAL because the heading placed it before the
+# path was ever read.
+check(FK.kind_of({"url": "https://x.org/delinquent/data.zip",
+                  "text": "2024", "section": "Certified Appraisal Rolls"}) == "DELINQUENT",
+      "and no heading can explain away a delinquency signal in the path")
 
 
 section("the county's own words are recovered, never invented")

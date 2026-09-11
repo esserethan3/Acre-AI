@@ -1508,7 +1508,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
   Brooks:
@@ -3453,7 +3453,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
   Crane:
@@ -3492,7 +3492,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
   Crockett:
@@ -3594,7 +3594,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
   Culberson:
@@ -4477,7 +4477,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: DISCOVERY_MEDIUM
+      classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
   Ector:
@@ -6408,7 +6408,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: DISCOVERY_MEDIUM
+      classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
   Hansford:
@@ -6525,7 +6525,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: PORTAL_ONLY
       checked: '2026-09-11'
       note: null
   Hardin:
@@ -7515,7 +7515,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: DISCOVERY_MEDIUM
+      classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
   Jack:
@@ -8288,7 +8288,7 @@ counties:
   Kendall:
     county_name: Kendall
     county_fips: '48259'
-    research_status: NOT_RESEARCHED
+    research_status: CONFIRMED_DOWNLOAD
     primary_collector:
       name: null
       type: null
@@ -8298,32 +8298,85 @@ counties:
       official_url: null
     taxing_units_collected: []
     delinquency_source:
-      source_type: null
-      official: null
-      source_url: null
-      landing_page_url: null
-      file_format: null
+      source_type: bulk_download
+      official: true
+      source_url: https://kendallad.org/wp-content/uploads/2026/09/KENDALL-COUNTY-AS-OF-8-31-26.xlsx
+      landing_page_url: https://kendallad.org/
+      file_format: xlsx
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: true
       account_lookup_available: null
+      source_name: Kendall CAD Delinquent Tax Roll
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: HIGH
+    public_access: open download, no login, no fee — the appraisal district publishes the delinquent tax
+      roll as a spreadsheet from its front page
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
+    automation_notes: Buildable. Single .xlsx, 890 rows, one row per account with a years_owed range rather
+      than one row per receivable, so a per-taxing-unit breakdown is NOT available from this file and
+      must not be invented from it. The file carries owner name, three mailing address lines, city, state,
+      zip, situs and legal description; all of those stop at DelinquentRecord and none may reach a ParcelDelinquency,
+      an export or a memo. Parcel matching will need a crosswalk from the PACS prop_id to the ACRE parcel
+      id.
     records_request_required: false
-    evidence: []
-    last_verified: null
-    notes: null
+    evidence:
+    - url: https://kendallad.org/
+      checked: '2026-09-11'
+      saw: front page links two spreadsheets. One is labelled 'Delinquent Tax Roll' and points at KENDALL-COUNTY-AS-OF-8-31-26.xlsx;
+        the other is a business personal property depreciation schedule. No login, no fee, no request
+        form.
+    - url: https://kendallad.org/wp-content/uploads/2026/09/KENDALL-COUNTY-AS-OF-8-31-26.xlsx
+      checked: '2026-09-11'
+      saw: 124,673 bytes, xlsx, downloaded and parsed. 890 data rows under the headers pacs_user_name,
+        prop_id, prop_type_cd, file_as_name, addr_line1-3, addr_city, addr_state, addr_zip, situs_display,
+        legal_desc, Base_tax_due, Tot_Due, years_owed. All 890 rows carry Tot_Due; they sum to $1,675,345.27
+        against $1,016,135.97 of base tax. years_owed spans 2006 to 2024 across 63 distinct patterns.
+        The file names owners and addresses, which stop at the record layer.
+    - url: https://kendallad.org/wp-content/uploads/2026/09/KENDALL-COUNTY-AS-OF-8-31-26.xlsx
+      checked: '2026-09-11'
+      saw: 'what this file does NOT contain, so nobody looks for it later: no taxing-unit column, no per-unit
+        amounts, no cause or suit number, no deferral flag, no payment history. One row per account with
+        a year RANGE, so per-unit detail and per-year amounts cannot be derived from it and must be requested
+        if they are needed.'
+    last_verified: '2026-09-11'
+    notes: 'Found only because relabel recovered the county''s own link text: the file is called KENDALL-COUNTY-AS-OF-8-31-26.xlsx,
+      which says nothing, and the anchor beside it on kendallad.org says ''Delinquent Tax Roll''. The
+      sweep had stored that link with the placeholder ''(from page source, not a rendered link)'' and
+      the county sat NOT_RESEARCHED.
+
+      Downloaded and read: 890 data rows, every one carrying Tot_Due. Base_tax_due sums to $1,016,135.97
+      and Tot_Due to $1,675,345.27, the difference being penalty, interest and fees. years_owed is an
+      explicit range per account — 63 distinct patterns spanning 2006 to 2024, the commonest being 2024-2024
+      (215 accounts), 2023-2024 (116) and 2022-2024 (64). That column is what makes this delinquency rather
+      than an unpaid bill: the county states which years are owed and titles the file a delinquent roll.
+
+      Column headers, in the file''s own words: pacs_user_name, prop_id, prop_type_cd, file_as_name, addr_line1,
+      addr_line2, addr_line3, addr_city, addr_state, addr_zip, situs_display, legal_desc, Base_tax_due,
+      Tot_Due, years_owed. The pacs_ prefix and prop_id/prop_type_cd/file_as_name naming are True Automation
+      PACS conventions, the same vendor whose collection transfer file Taylor and Kimble publish — SUSPECTED,
+      on naming alone, with no layout document read for this county.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: DOWNLOAD
+      automation_status: BUILDABLE
+      semantic_confidence: COUNTY_LABELLED_DELINQUENT
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: PRIOR_AND_CURRENT
+      tax_suit_confidence: NOT_IN_FILE
+    vendor:
+      key: true_automation
+      name: True Automation PACS
+      version: null
+      proof: SUSPECTED
   Kenedy:
     county_name: Kenedy
     county_fips: '48261'
@@ -9550,7 +9603,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
   Lubbock:
@@ -10537,7 +10590,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: DISCOVERY_HIGH
       checked: '2026-09-11'
       note: null
   Montgomery:
@@ -11227,7 +11280,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: NO_SIGNAL
+      classification: PORTAL_ONLY
       checked: '2026-09-11'
       note: null
   Panola:
@@ -13864,7 +13917,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: PORTAL_ONLY
+      classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
   Throckmorton:
@@ -15085,7 +15138,7 @@ counties:
     last_verified: null
     notes: null
     discovery:
-      classification: DISCOVERY_MEDIUM
+      classification: NO_SIGNAL
       checked: '2026-09-11'
       note: null
   Wichita:

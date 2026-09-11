@@ -36,7 +36,15 @@ APPRAISAL = re.compile(
     r"certified[-_ ]?export|public[-_ ]?download|as[-_ ]?of[-_ ]?certification|"
     r"(real|personal)[-_ ]?property[-_ ]?extract|top[-_ ]?ten[-_ ]?taxpayer|"
     r"export[-_ ]?layout|property[-_ ]?list|open[-_ ]?records|arb[-_ ]?|"
-    r"certified[-_ ]?report|value[-_ ]?export|ownership", re.I)
+    r"certified[-_ ]?report|value[-_ ]?export|ownership|"
+    # Fourth pass. Every one of these is a phrase a county wrote beside the
+    # file itself, recovered by relabel: Brazos "Download 2024 Certified Data",
+    # Scurry "2026 Certified Complete Roll", Titus "2025 Certified as of Last
+    # Supp", Garza "2026 Certified", Bastrop "2024 DATA EXPORT FILES",
+    # Shelby "Supplemental Roll #23 - 2025" and "(Appraisal Transfer Layout)".
+    r"certified[-_ ]?(data|complete|as[-_ ]?of)|certified[-_ ]?\w*[-_ ]?roll|"
+    r"\b\d{4}\s+certified\s*$|data[-_ ]?export|suppl?(emental)?[-_ ]?roll|"
+    r"appraisal[-_ ]?transfer|last[-_ ]?supp", re.I)
 
 # The collector's own delinquency product.
 DELINQUENT = re.compile(
@@ -57,7 +65,8 @@ DELINQUENT = re.compile(
 COLLECTION = re.compile(r"col{1,2}_dat|col{1,2}_tot|collection[-_ ]?(transfer|data)|"
                         r"colldata|coll[-_ ]?data|collector|"
                         r"tax[-_ ]?roll|taxroll|levy[-_ ]?roll|"
-                        r"orig(inal)?[-_ ]?tax|origtax", re.I)
+                        r"orig(inal)?[-_ ]?tax|origtax|"
+                        r"tax[-_ ]?statement|mineral[-_ ]?statement", re.I)
 
 # Administrative noise: rates, budgets, forms, minutes.
 ADMIN = re.compile(r"tax[-_ ]?rate|rate[-_ ]?history|exemption|budget|form|agenda|minutes|"
@@ -82,7 +91,9 @@ GIS = re.compile(r"parcels?[-_. ]|[-_. ]parcels?\b|^parcels?\b|boundar|"
                  r"original[-_ ]?(township|city)[-_ ]?plat|"
                  r"\broads?\b|streams?|pipelines?|elevations?|voter[-_ ]?precinct|"
                  r"school[-_ ]?district|commissioner|oil[-_ ]?gas[-_ ]?unit|"
-                 r"flood[-_ ]?(zone|data)|fema|maps?[-_ ]?(file|book)|\.gdb|\bshp\b", re.I)
+                 r"flood[-_ ]?(zone|data)|fema|maps?[-_ ]?(file|book)|\.gdb|\bshp\b|"
+                 r"\babstracts?\s*$|\bESD[S0-9]?\b|water[-_ ]?district|school[-_ ]?lines|"
+                 r"gis[-_ ]?file", re.I)
 
 ORDER = ("DELINQUENT", "COLLECTION", "APPRAISAL", "GIS", "ADMIN", "UNKNOWN")
 

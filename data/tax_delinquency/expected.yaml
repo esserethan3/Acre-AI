@@ -43,3 +43,23 @@ counties:
       sum_base_tax: '368869103.25'
       sum_total_due: '538514097.74'
     snapshot: trwfile.752039.zip
+  Tarrant:
+    expected:
+      input_lines: 13812647
+      bad_length_lines: 0
+      parsed_records: 13716250
+      rejected: 0
+      excluded_not_real_property: 96397
+      attached: 3802465
+      match_rate: 0.2772
+      parcels: 15393
+      delinquent_records: 3180959
+      deferred_records: 0
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 10535291
+      min_tax_year: 1939
+      max_tax_year: 2025
+      sum_base_tax: '196207261.72'
+      sum_total_due: '155100694.90'
+    snapshot: TaxRoll20260903.zip

@@ -34,7 +34,7 @@ THE CLASSES, worst news first:
                   delinquent / current-and-prior / tax roll data
 """
 from __future__ import annotations
-import html, json, os, re, ssl, sys, threading, time
+import heapq, html, json, os, re, ssl, sys, threading, time
 import urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
@@ -69,10 +69,49 @@ MAX_REQUESTS = 32
 _last: dict = {}
 _last_lock = threading.Lock()
 
-# Words that make a LINK worth following from a tax-office page.
-FOLLOW = re.compile(r"delinq|tax\s*roll|taxroll|tax\s*file|data\s*file|download|bulk|export|"
-                    r"open\s*data|reports?\b|records|current\s*and\s*prior|weekly|monthly|"
-                    r"tax\s*office|property\s*tax|tax\s*sale|struck.?off|statement", re.I)
+# Words that make a LINK worth following from a county or tax-office page.
+#
+# THE OFFICE ITSELF COMES FIRST. The original form of this pattern required the
+# exact phrases "tax office" or "property tax", and so did not follow "Tax
+# Assessor-Collector" — the single most important link on a Texas county home
+# page, and the name the office actually goes by in statute. The cost was not
+# subtle: Tyler County spent eight pages wandering its finance menu (Annual
+# Financial Reports and Open Records Request BOTH matched) and reached zero
+# pages about property tax, then landed in the review queue as "the tax
+# office's own section was never reached". Thirty-six counties failed the same
+# way. So "assessor", "collector" and a bare "tax" are first-class here.
+#
+# A bare "tax" also catches sales tax, hotel occupancy tax and motor-vehicle
+# registration, which are not what we want. That is the right trade: following
+# a wrong page costs one request against a bounded budget, and never reaching
+# the tax office costs the county.
+FOLLOW = re.compile(r"assessor|collector|\btaxe?s?\b|delinq|tax\s*roll|taxroll|tax\s*file|"
+                    r"data\s*file|download|bulk|export|open\s*data|reports?\b|records|"
+                    r"current\s*and\s*prior|weekly|monthly|tax\s*office|property\s*tax|"
+                    r"tax\s*sale|struck.?off|statement", re.I)
+# HOW GOOD A LINK IS, not just whether to follow it. A page budget means the
+# probe reads a county's menu in SOME order, and the order was effectively
+# random — links went to the front of the queue in page order, so the last
+# link on the home page was read first and the crawl then burrowed depth-first
+# into whatever that was. Hood County spent its budget on Open Records
+# Requests and marriage licences and never opened its tax page.
+#
+# So a followed link is scored, and the best unread link is always next.
+P_DATA = re.compile(r"delinq|tax\s*roll|taxroll|bulk|export|open\s*data|download|"
+                    r"current\s*and\s*prior|prior\s*year|data\b", re.I)
+P_OFFICE = re.compile(r"assessor|collector|tax\s*office|property\s*tax|\btaxe?s?\b", re.I)
+
+
+def priority(label: str) -> int:
+    """3 = might BE the data, 2 = the office that holds it, 1 = everything else
+    the follow pattern admitted (reports, records, forms)."""
+    if P_DATA.search(label):
+        return 3
+    if P_OFFICE.search(label):
+        return 2
+    return 1
+
+
 # Words that make a FILE a strong lead rather than a weak one.
 STRONG = re.compile(r"delinq|current.{0,4}(and|&).{0,4}prior|prior\s*year|tax\s*roll|taxroll|"
                     r"trw\b|wkldel|txtrwt", re.I)
@@ -196,17 +235,32 @@ def probe(county: str, site: str, *, max_pages: int = MAX_PAGES, also: list | No
         out["classification"] = "NO_SIGNAL"
         out["notes"].append("no collector website in the Comptroller directory")
         return out
-    queue, seen = list(_entry_points(site)), set()
+    # TWO QUEUES. `guesses` are the paths we invented, tried in order and only
+    # when nothing better is waiting. `found` is a heap of links the county
+    # actually publishes, best first — see priority(). Both roots come first so
+    # the collector's menu and the appraisal district's menu compete on merit
+    # rather than on which list they happened to sit in.
+    seen, found, seq = set(), [], 0
+    guesses = [site] + [e for e in (also or []) if e]
+    guesses += _entry_points(site)[1:]
     for extra in (also or []):
         if extra:
-            queue += _entry_points(extra)[:6]
-    root_host = urllib.parse.urlparse(site).netloc.lower().replace("www.", "")
-    depth = {u: 0 for u in queue}
+            guesses += _entry_points(extra)[1:6]
+    # EVERY STARTING HOST IS "OURS", not just the collector's. The probe used a
+    # single root host, so links found on the appraisal district's site — the
+    # fallback that exists precisely because a small county's tax office often
+    # lives there — were classed as external and never followed. The CAD could
+    # therefore only ever contribute its home page.
+    def _host(u):
+        return urllib.parse.urlparse(u).netloc.lower().replace("www.", "")
+    root_host = _host(site)
+    own_hosts = {h for h in (_host(site), *(_host(e) for e in (also or []) if e)) if h}
+    depth = {u: 0 for u in guesses}
     hints, found_files, sale_hits = set(), {}, []
     bodies = set()                      # content hashes, to catch soft 404s
     requests_left = MAX_REQUESTS
-    while queue and out["pages_read"] < max_pages and requests_left > 0:
-        u = queue.pop(0)
+    while (found or guesses) and out["pages_read"] < max_pages and requests_left > 0:
+        u = heapq.heappop(found)[2] if found else guesses.pop(0)
         if u in seen:
             continue
         seen.add(u)
@@ -221,9 +275,12 @@ def probe(county: str, site: str, *, max_pages: int = MAX_PAGES, also: list | No
                 # Drop the rest of THAT host and carry on with any others —
                 # abandoning the whole county because its collector's edge said
                 # no loses the appraisal district we were about to try.
-                queue = [q for q in queue
-                         if not urllib.parse.urlparse(q).netloc.lower().endswith(root_host)]
-                if not queue:
+                def _elsewhere(q):
+                    return not urllib.parse.urlparse(q).netloc.lower().endswith(root_host)
+                guesses = [q for q in guesses if _elsewhere(q)]
+                found = [e for e in found if _elsewhere(e[2])]
+                heapq.heapify(found)
+                if not guesses and not found:
                     break
             continue
         if st != 200 or not body:
@@ -269,8 +326,8 @@ def probe(county: str, site: str, *, max_pages: int = MAX_PAGES, also: list | No
                 else:
                     found_files[href] = a
                 continue
-            h = urllib.parse.urlparse(href).netloc.lower().replace("www.", "")
-            if h and h != root_host:
+            h = _host(href)
+            if h and h not in own_hosts:
                 if any(re.search(p, href, re.I) for k, p in VENDOR_HINTS if k != "custom_arcgis"):
                     out["portals"].append(a)
                     hints |= set(vendor_hints(href))
@@ -279,10 +336,11 @@ def probe(county: str, site: str, *, max_pages: int = MAX_PAGES, also: list | No
                 sale_hits.append(a)
             if depth.get(u, 0) < 2 and FOLLOW.search(label) and href not in seen:
                 depth[href] = depth.get(u, 0) + 1
-                # FRONT of the queue. A link the county actually publishes is
-                # worth more than the next path we invented, and appending put
-                # every real link behind nineteen guesses.
-                queue.insert(0, href)
+                # A link the county actually publishes outranks every path we
+                # invented, and among real links the tax office outranks the
+                # county clerk. seq keeps equal-priority links in page order.
+                seq += 1
+                heapq.heappush(found, (-priority(label), seq, href))
     for href, a in list(found_files.items())[:40]:
         a = dict(a, **head(href))
         a["strong"] = bool(STRONG.search(f"{href} {a['text']}"))

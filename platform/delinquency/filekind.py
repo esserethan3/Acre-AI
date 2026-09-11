@@ -36,7 +36,10 @@ APPRAISAL = re.compile(
     r"certified[-_ ]?export|public[-_ ]?download|as[-_ ]?of[-_ ]?certification|"
     r"(real|personal)[-_ ]?property[-_ ]?extract|top[-_ ]?ten[-_ ]?taxpayer|"
     r"export[-_ ]?layout|property[-_ ]?list|open[-_ ]?records|arb[-_ ]?|"
-    r"certified[-_ ]?report|value[-_ ]?export|ownership|"
+    r"certified[-_ ]?report|value[-_ ]?export|ownership|certified[-_ ]?values?|"
+    # Wise labels one "Pacs Layout Update" under "Data Downloads" — the
+    # record layout for the appraisal export, not a roll and not delinquency.
+    r"pacs[-_ ]?layout|layout[-_ ]?(update|change)|"
     # Fourth pass. Every one of these is a phrase a county wrote beside the
     # file itself, recovered by relabel: Brazos "Download 2024 Certified Data",
     # Scurry "2026 Certified Complete Roll", Titus "2025 Certified as of Last
@@ -84,6 +87,9 @@ ADMIN = re.compile(r"tax[-_ ]?rate|rate[-_ ]?history|exemption|budget|form|agend
     # read: the statutory truth-in-taxation table of adopted, NNR, M&O,
     # debt and VAR rates by taxing entity. Administrative, not a roll.
     r"hb[-_ ]?\d{3,4}|required[-_ ]?posting|"
+    # Houston labels one "2026 Download" under the heading "TNT
+    # Calculation Data" — TNT is Truth in Taxation, the rate worksheet.
+    r"\bTNT\b|rate[-_ ]?calculation|calculation[-_ ]?(data|work)|"
     r"truth[-_ ]?in[-_ ]?taxation|worksheet|newsletter|depreciation|"
                    r"utilit|staxfull|mtrffull|petrofull|iftafull|all-reports", re.I)
 
@@ -96,6 +102,7 @@ GIS = re.compile(r"parcels?[-_. ]|[-_. ]parcels?\b|^parcels?\b|boundar|"
                  r"\broads?\b|streams?|pipelines?|elevations?|voter[-_ ]?precinct|"
                  r"school[-_ ]?district|commissioner|oil[-_ ]?gas[-_ ]?unit|"
                  r"flood[-_ ]?(zone|data)|fema|maps?[-_ ]?(file|book)|\.gdb|\bshp\b|"
+                 r"shape[-_ ]?files?|mapping[-_ ]?shape|"
                  r"\babstracts?\s*$|\bESD[S0-9]?\b|water[-_ ]?district|school[-_ ]?lines|"
                  r"gis[-_ ]?file", re.I)
 
@@ -155,7 +162,33 @@ def words(f: dict) -> str:
 
 
 def kind_of(f: dict) -> str:
-    return kind(f.get("url", ""), words(f))
+    """What the county SAYS beats what the file happens to be called.
+
+    Delta publishes `...APPRAISAL_ABSTRACT_SUBDV-2024-Certified-Tax-Roll.zip`
+    under a heading reading "Certified Appraisal Rolls". The filename contains
+    "Tax-Roll", which is collector vocabulary, so the filename alone sends the
+    county to a person; the district's own heading says plainly that it is an
+    appraisal roll. Between the two, the county's words are the better
+    evidence — they are a description, and a filename is a filename.
+
+    So the county's own words are read first, on their own. Only if they place
+    nothing does the filename get a say. DELINQUENT still wins over everything
+    at both stages, so nothing here can explain away a delinquency signal."""
+    url, said = f.get("url", ""), words(f)
+    # DELINQUENT first, against EVERYTHING. Reading the county's words before
+    # the filename is only safe if it cannot dismiss a delinquency signal: a
+    # file at /delinquent/data.zip sitting under a heading that reads
+    # "Certified Appraisal Rolls" must still come back DELINQUENT, and without
+    # this line the words-first stage places it as an appraisal roll and the
+    # path is never read. That is exactly the failure this module exists to
+    # prevent, and it survived one test run before being caught.
+    if DELINQUENT.search(f"{url} {said}"):
+        return "DELINQUENT"
+    if said:
+        by_words = kind("", said)
+        if by_words != "UNKNOWN":
+            return by_words
+    return kind(url, said)
 
 
 def summarise(files: list) -> dict:

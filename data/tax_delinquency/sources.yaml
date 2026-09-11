@@ -2587,42 +2587,81 @@ counties:
   Chambers:
     county_name: Chambers
     county_fips: '48071'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Laurie Payton
+      type: county_tax_office
+      official_url: https://www.chamberscountytx.gov
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.chamberscad.org
+    taxing_units_collected:
+    - 10 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
       source_type: null
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.chamberscountytx.gov
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
+      bulk_download_available: false
       account_lookup_available: null
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.chamberscountytx.gov
+      checked: '2026-09-11'
+      saw: 5 pages of the county's official web presence fetched and read, 1 of them about property tax.
+        24 downloadable file(s) were linked and every one of them is named by the county as something
+        other than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency
+        export was linked from any page.
+    - url: https://www.chamberscountytx.gov; https://www.chamberscountytx.gov/444/Records; https://www.chamberscad.org;
+        https://www.chamberscad.org/home/Custom?custurl=/home/DataRecords; https://www.chamberscad.org/home/DataRecords
+      checked: '2026-09-11'
+      saw: the pages actually read (5 of them, first six listed)
+    - url: https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1788984119_2026+Certified+Values.zip;
+        https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1788984077_2025+CERTIFIED+VALUES.zip;
+        https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1788982845_2024+CERTIFIED+VALUES.zip;
+        https://www.chamberscad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784564471_2026+Chambers+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_162804.csv
+      checked: '2026-09-11'
+      saw: 21 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    - url: https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1774631267_ChambersCADTaxParcels20260327.zip;
+        https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1744126404_ChambersCADTaxParcels20250408.zip;
+        https://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722012160_ChambersCADTaxParcels20240726.zip
+      checked: '2026-09-11'
+      saw: 3 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
+        roads, plats, flood zones (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: null
+      name: null
+      version: null
+      proof: UNKNOWN
   Cherokee:
     county_name: Cherokee
     county_fips: '48073'
@@ -4252,42 +4291,83 @@ counties:
   DeWitt:
     county_name: DeWitt
     county_fips: '48123'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Ashley Mraz
+      type: county_tax_office
+      official_url: https://www.co.dewitt.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.dewittcad.org
+    taxing_units_collected:
+    - 15 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.dewitt.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.dewitt.tx.us
+      checked: '2026-09-11'
+      saw: 8 pages of the county's official web presence fetched and read, 2 of them about property tax.
+        15 downloadable file(s) were linked and every one of them is named by the county as something
+        other than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency
+        export was linked from any page. Account lookup runs on a hosted portal (https://dewitt.propertytaxpayments.net/search),
+        which shows one account at a time and offers no bulk route. Tax-SALE material is published (https://www.co.dewitt.tx.us/upload/page/1619/JULY
+        2026 TAX SALE SPREAD SHEET.xls); a sale list is the tail of delinquency that has reached foreclosure
+        and is not countywide coverage.
+    - url: https://www.co.dewitt.tx.us; https://www.co.dewitt.tx.us/page/dewitt.County.Assessor.Collector;
+        https://www.co.dewitt.tx.us/page/dewitt.Tax.Rate; https://www.co.dewitt.tx.us/page/dewitt.Utility.Reports;
+        https://www.co.dewitt.tx.us/page/dewitt.CheckRegister; https://www.dewittcad.org
+      checked: '2026-09-11'
+      saw: the pages actually read (8 of them, first six listed)
+    - url: https://www.dewittcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784752674_2026+DeWitt+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260721_083109.csv;
+        https://www.dewittcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785241872_DEWITT+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip;
+        https://www.dewittcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1753054458_2025+DeWitt+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250718_151416.csv;
+        https://www.dewittcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754428651_DEWITT+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip
+      checked: '2026-09-11'
+      saw: 14 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    - url: https://www.dewittcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1787341364_Parcels82026.zip
+      checked: '2026-09-11'
+      saw: 1 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
+        roads, plats, flood zones (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: propertytaxpayments
+      name: propertytaxpayments.net tax-office platform
+      version: null
+      proof: CONFIRMED
   Deaf Smith:
     county_name: Deaf Smith
     county_fips: '48117'
@@ -4355,43 +4435,77 @@ counties:
   Delta:
     county_name: Delta
     county_fips: '48119'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Dawn Moody
+      type: county_tax_office
+      official_url: https://www.deltacountytx.com
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.delta-cad.org
+    taxing_units_collected:
+    - 7 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.deltacountytx.com
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.deltacountytx.com
+      checked: '2026-09-11'
+      saw: 2 pages of the county's official web presence fetched and read, 2 of them about property tax.
+        9 downloadable file(s) were linked and every one of them is named by the county as something other
+        than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency export
+        was linked from any page. Account lookup runs on a hosted portal (https://bisconsultants.com),
+        which shows one account at a time and offers no bulk route. 1 further path(s) refused this environment
+        and were not retried.
+    - url: https://delta-cad.org/; https://delta-cad.org/data-and-reports/
+      checked: '2026-09-11'
+      saw: the pages actually read (2 of them, first six listed)
+    - url: https://delta-cad.org/wp-content/uploads/2025/12/1733946367_2024-10-02_000533_APPRAISAL_ABSTRACT_SUBDV-2024-Certified-Tax-Roll.zip;
+        https://delta-cad.org/wp-content/uploads/2025/12/1733947038_DELTA-CAD-2024-CERTIFIED-BPP-OPEN-RECORDS.zip;
+        https://delta-cad.org/wp-content/uploads/2025/12/1733947167_2023-07-25_000480_2023-CERT-APP-ROLL_100K-HS.zip;
+        https://delta-cad.org/wp-content/uploads/2025/12/1733947535_2022-08-16_CERTIFIED-APP-ROLL-2022.zip
+      checked: '2026-09-11'
+      saw: 9 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: www.deltacountytx.com refuses this environment (HTTP 403); not bypassed, and no further paths
         tried on it
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: truth_in_taxation
+      name: Truth-in-Taxation sites (truthintaxes.com and kin)
+      version: null
+      proof: CONFIRMED
   Denton:
     county_name: Denton
     county_fips: '48121'
@@ -7836,42 +7950,84 @@ counties:
   Houston:
     county_name: Houston
     county_fips: '48225'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: James Angerstein
+      type: county_tax_office
+      official_url: https://www.houstoncountytaxoffice.com
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.houstoncad.org
+    taxing_units_collected:
+    - 6 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.houstoncountytaxoffice.com
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.houstoncountytaxoffice.com
+      checked: '2026-09-11'
+      saw: 21 pages of the county's official web presence fetched and read, 19 of them about property
+        tax. 21 downloadable file(s) were linked and every one of them is named by the county as something
+        other than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency
+        export was linked from any page. Account lookup runs on a hosted portal (https://bisconsultants.com),
+        which shows one account at a time and offers no bulk route. Tax-SALE material is published (https://houstoncountytaxoffice.com/wp-content/uploads/2025/05/Tax-Sale-Bidder-Re);
+        a sale list is the tail of delinquency that has reached foreclosure and is not countywide coverage.
+    - url: https://houstoncountytaxoffice.com/; https://houstoncountytaxoffice.com/tnt-data/; https://houstoncountytaxoffice.com/property/;
+        https://houstoncountytaxoffice.com/vehicles/; https://houstoncountytaxoffice.com/general-information/;
+        https://houstoncountytaxoffice.com/customer-service-feedback/
+      checked: '2026-09-11'
+      saw: the pages actually read (21 of them, first six listed)
+    - url: https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/Houston-County-Supporting-Documentation.zip;
+        https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/ESD1-documents.zip; https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/ESD2-documents.zip;
+        https://houstoncountytaxoffice.com/wp-content/uploads/2026/08/Grapeland-Hospital-District.zip
+      checked: '2026-09-11'
+      saw: 5 file(s) identified from the county's own published name as administrative material (tax rates,
+        exemptions, budgets, forms, notices) (first four listed)
+    - url: https://www.houstoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784655257_2026+Houston+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_160514.csv;
+        https://www.houstoncad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785192938_HOUSTON+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip;
+        https://www.houstoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752841882_2025+Houston+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250717_121010.csv;
+        https://www.houstoncad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1753984862_HOUSTON+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip
+      checked: '2026-09-11'
+      saw: 16 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: certified_payments
+      name: certified_payments
+      version: null
+      proof: CONFIRMED
   Howard:
     county_name: Howard
     county_fips: '48227'
@@ -16895,42 +17051,74 @@ counties:
   Wise:
     county_name: Wise
     county_fips: '48497'
-    research_status: NOT_RESEARCHED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
-      name: null
-      type: null
-      official_url: null
+      name: Monte S. Shaw
+      type: county_tax_office
+      official_url: https://www.co.wise.tx.us
     appraisal_district:
       name: null
-      official_url: null
-    taxing_units_collected: []
+      official_url: https://www.wise-cad.com
+    taxing_units_collected:
+    - 28 units listed by the Texas Comptroller's county directory as served by this collector
     delinquency_source:
-      source_type: null
+      source_type: account_portal
       official: null
       source_url: null
-      landing_page_url: null
+      landing_page_url: https://www.co.wise.tx.us
       file_format: null
       requires_login: null
       requires_captcha: null
-      bulk_download_available: null
-      account_lookup_available: null
+      bulk_download_available: false
+      account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
-    automation_feasibility: UNKNOWN
+    automation_feasibility: RECORDS_REQUEST
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: null
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: null
-    records_request_required: false
-    evidence: []
-    last_verified: null
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The vendor question covers this county and its siblings at once — ask the vendor, not
+      seven counties.
+    records_request_required: true
+    evidence:
+    - url: https://www.co.wise.tx.us
+      checked: '2026-09-11'
+      saw: 7 pages of the county's official web presence fetched and read, 6 of them about property tax.
+        20 downloadable file(s) were linked and every one of them is named by the county as something
+        other than a delinquent tax roll. No delinquent tax roll, unpaid-account file or bulk delinquency
+        export was linked from any page. Account lookup runs on a hosted portal (https://actweb.acttax.com/hot/login.jsp?county_id=164000000),
+        which shows one account at a time and offers no bulk route.
+    - url: https://www.co.wise.tx.us; https://wise-cad.com/; https://wise-cad.com/data-downloads/; https://wise-cad.com/tax-rates/;
+        https://wise-cad.com/understanding-the-property-tax-system/; https://wise-cad.com/electric-water-usage-reports/
+      checked: '2026-09-11'
+      saw: the pages actually read (7 of them, first six listed)
+    - url: https://wise-cad.com/wp-content/uploads/2026/08/2026-Certified-Roll.zip; https://wise-cad.com/wp-content/uploads/2026/05/2026-Preliminary-BPP-Export-Roll.zip;
+        https://wise-cad.com/wp-content/uploads/2026/04/2026-PRELIMINARY-DATA-DOWNLOAD.zip; https://wise-cad.com/wp-content/uploads/2026/04/Layout-Changes-8_0_32.zip
+      checked: '2026-09-11'
+      saw: 20 file(s) identified from the county's own published name as an appraisal district value roll
+        — what property is worth, not what is owed (first four listed)
+    last_verified: '2026-09-11'
     notes: null
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
       note: null
+    quality:
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
+      semantic_confidence: UNKNOWN
+      parcel_match_rate: null
+      financial_reconciliation: NOT_ATTEMPTED
+      current_year_policy: UNKNOWN
+      tax_suit_confidence: UNKNOWN
+    vendor:
+      key: act
+      name: ACT (acttax.com)
+      version: null
+      proof: CONFIRMED
   Wood:
     county_name: Wood
     county_fips: '48499'

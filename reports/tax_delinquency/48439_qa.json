@@ -1,0 +1,40 @@
+{
+ "ambiguous": 0,
+ "attached": 3802465,
+ "by_match_confidence": {
+  "EXACT": 3802465,
+  "UNMATCHED": 9913785
+ },
+ "checked_at": "2026-09-11",
+ "county": "Tarrant",
+ "county_fips": "48439",
+ "current_balance_records": 0,
+ "deferred_records": 0,
+ "delinquent_records": 0,
+ "duplicate_count": 0,
+ "excluded_not_real_property": 96397,
+ "findings": [
+  {
+   "message": "no record could be established as delinquent \u2014 publishing would infer debt from an unpaid balance",
+   "severity": "FAIL"
+  }
+ ],
+ "invalid_record_count": 0,
+ "match_rate": 0.2772,
+ "max_tax_year": 2025,
+ "min_tax_year": 1950,
+ "paid_records": 0,
+ "parcels_with_delinquency_or_deferral": 0,
+ "parsed_record_count": 13716250,
+ "parser": "tx_tarrant_fixed_width_v1",
+ "publishable": false,
+ "reject_reasons": [],
+ "sha256": "50af78609e86ed373aba5e5aa52972ce9d5aa335b056d0cf8e2a060f88ad6a56",
+ "source_date": null,
+ "source_record_count": 13812647,
+ "source_url": "https://www.tarrantcountytx.gov/content/dam/main/tax/tax-rolls/2026/TaxRoll20260903.zip",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 13716250,
+ "unmatched": 9913785
+}

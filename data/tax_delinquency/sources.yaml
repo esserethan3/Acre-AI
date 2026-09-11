@@ -9369,16 +9369,44 @@ counties:
         yields 8,160 distinct keys of which 7,401 (90.7%) match an ACRE Travis apn, and ACRE''s Travis
         apns are all numeric and <=9 chars'
     last_verified: '2026-09-11'
-    notes: COMPLETENESS NOT INDEPENDENTLY VERIFIED. The layout describes the delinquent total as covering
+    notes: 'COMPLETENESS NOT INDEPENDENTLY VERIFIED. The layout describes the delinquent total as covering
       all jurisdictions and all years, but the county publishes no delinquent-account count to check 8,258
-      against, and the open-data portal's Delinquent Parcels page is marked Expired. Treated as the county's
+      against, and the open-data portal''s Delinquent Parcels page is marked Expired. Treated as the county''s
       delinquent file, not proven to be every delinquent account.
+
+      AND MORE THAN HALF OF IT IS NOT USABLE AS A DELINQUENCY CLAIM. 4,606 of the 8,258 rows carry a
+      positive Delinquent Total — $27,359,447.75, median $2,439.93, max $1,658,028.55 — with 1st Year
+      Delinquent set to 0000 or blank. Travis''s own layout says that value means the amount due is
+      fees only (no taxes) OR the account was paid off in the previous 24 hours. Those are opposite
+      readings and the file does not distinguish them, so the rows are UNKNOWN: not delinquent, not
+      cleared. Encoded as undetermined_when, which suppresses the delinquency claim on exactly those
+      rows. Parcels carrying a Travis delinquency claim fell from what the old reading produced to
+      3,295. The remaining 3,652 rows ($54,054,788.13) each name a real earliest delinquent year and
+      are the part of this file that supports the word.
+
+      THE QUESTION FOR THE COUNTY, and the reason this county belongs in the records queue despite
+      having an automated source: which of the two meanings does 0000 carry, and is there a field or
+      a companion file that separates fees-only from paid-off? Answering it would return up to 4,606
+      accounts to the delinquent population or remove them for good. Either is better than UNKNOWN.'
     ingestion:
       adapter: csv
       expect: text
       encoding: utf-8-sig
       stream: false
       delinquent_rule: positive_delinquent_total
+      undetermined_when:
+        field: tax_year
+        values:
+        - ''
+        - '0'
+        - '0000'
+        because: "Travis's own file layout: '1st Year delinquent: Earliest delinquent year. A blank
+          or 0 indicates either the amount due is fees only (no taxes) or that the account was paid
+          off in the previous 24 hours.' Fees-only is not delinquent tax and paid-off is not
+          delinquent at all, and the file does not say which of the two any given row is — so
+          neither reading is available and the row is UNKNOWN. This is 4,606 of 8,258 rows carrying
+          $27,359,447.75, so it is not a rounding decision: without it ACRE would assert delinquency
+          on more accounts than it can support."
       account_slice:
       - 1
       - 9
@@ -9399,7 +9427,7 @@ counties:
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
-      semantic_confidence: MEDIUM
+      semantic_confidence: LOW
       parcel_match_rate: 0.9053
       financial_reconciliation: NOT_ATTEMPTED
       current_year_policy: INCLUDED_COUNTY_ASSERTS

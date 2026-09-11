@@ -107,6 +107,37 @@ DELINQUENT_RULES = ("rows_are_delinquent", "flag_column", "past_due_date_with_ba
                     "positive_delinquent_total", "prior_year_with_balance")
 
 
+def check_config(cfg: dict) -> None:
+    """Refuse a county config that cannot mean what it says. Raises ValueError.
+
+    This list existed but nothing enforced it, so a mistyped rule name fell
+    through every branch and produced a run with zero delinquent records and
+    no error — the quietest possible way to publish nothing while looking
+    like it worked.
+    """
+    rule = cfg.get("delinquent_rule")
+    if rule is not None and rule not in DELINQUENT_RULES:
+        raise ValueError(f"delinquent_rule {rule!r} is not one of {DELINQUENT_RULES}. "
+                         f"A rule this parser does not implement would silently "
+                         f"establish nothing.")
+    # A config with NO rule is legitimate and stays legitimate: it parses a
+    # file whose semantics nobody has established, and every row comes out
+    # UNKNOWN. Requiring a rule here would push a researcher to assert one they
+    # do not have, which is the opposite of what this layer is for.
+    und = cfg.get("undetermined_when")
+    if und is not None:
+        if not isinstance(und, dict) or not und.get("field") or not und.get("values"):
+            raise ValueError("undetermined_when needs `field` and `values`")
+        if und["field"] not in (cfg.get("fields") or {}):
+            raise ValueError(f"undetermined_when names {und['field']!r}, which this "
+                             f"config does not map to a column")
+        if not str(und.get("because") or "").strip():
+            raise ValueError("undetermined_when needs `because` — the COUNTY'S OWN "
+                             "words about what the sentinel means. Suppressing a "
+                             "delinquency claim is a decision, and a decision with no "
+                             "citation is indistinguishable from a bug")
+
+
 # A sentinel date meaning "none". Collin's layout states it outright: "NOTE:
 # 1/1/9999 indicates a blank or NULL date." Read as a real date it is a
 # delinquency date eight thousand years in the future.
@@ -257,6 +288,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
     reject rate crosses a threshold — a parser reading the wrong column
     produces rejects by the thousand, and that must stop the run, not thin it.
     """
+    check_config(cfg)
     this_year = this_year or date.today().year
     fmap = dict(cfg.get("fields") or {})
     rows_are_delinquent = bool(cfg.get("rows_are_delinquent"))
@@ -383,6 +415,26 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
         deferred = _set("deferred_flag")
         suit = _set("suit_flag")
 
+        # A COUNTY'S OWN "WE CANNOT TELL YOU" SENTINEL, declared in config.
+        #
+        # Travis publishes a delinquent file whose 1st Year Delinquent is
+        # "0000" or blank on 4,606 of 8,258 rows carrying $27.4M, and its own
+        # layout says what that means: "A blank or 0 indicates either the
+        # amount due is fees only (no taxes) or that the account was paid off
+        # in the previous 24 hours." Fees-only is not delinquent tax, and paid
+        # off is not delinquent at all — but the file does not say which of the
+        # two a given row is, so neither reading is available to us.
+        #
+        # The rule below would otherwise call every one of those rows
+        # DELINQUENT on the strength of a positive balance, which is the exact
+        # inference this layer exists to refuse. A sentinel row is UNKNOWN: not
+        # delinquent, and not cleared either.
+        und = cfg.get("undetermined_when") or {}
+        undetermined = False
+        if und:
+            raw = str(g(und["field"]) or "").strip()
+            undetermined = raw in {str(v) for v in und["values"]}
+
         # THE ONE DECISION THAT MATTERS.
         established = False
         # ...and a second, much smaller one: whether the source says ENOUGH
@@ -414,6 +466,11 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             established = bool(due and due < str(date.today()) and owed is not None and owed > 0)
             if due:
                 delinquency_date = due
+        if undetermined:
+            # Whatever the rule concluded, the county has told us it cannot be
+            # concluded. UNKNOWN is the honest answer and the only safe one.
+            established = characterised = False
+
         # WHAT THE SOURCE SUPPORTS ABOUT LITIGATION, which is not the same as
         # whether a suit exists. A county declares `suit_evidence: possible`
         # when its only signal is a cause number — Cameron writes one on

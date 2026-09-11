@@ -34,6 +34,14 @@ jobs:
         run: python platform/bulk/smoke_app.py
       - name: Engine regression suite
         run: python landbacktest.py
+      # The delinquency suite guards the rules this programme cannot get wrong:
+      # the PII wall between DelinquentRecord and ParcelDelinquency, the
+      # semantic quarantine that keeps an unpaid balance from becoming a debt
+      # claim, and every refusal added because a component once returned a
+      # confident nothing. It was not running here, so a green CI said nothing
+      # about any of it.
+      - name: Tax-delinquency suite
+        run: python platform/delinquency/test_delinquency.py
       - name: Portal suite
         run: python platform/portal/test_portal.py
       - name: Portal browser smoke (uvicorn on the two-parcel index, headless Chromium through every page)

@@ -224,6 +224,25 @@ Once NOT_RESEARCHED reaches zero the project changes shape — from discovery to
 **conversion**: turning PORTAL, PARTIAL, RECORDS_REQUEST_REQUIRED and BLOCKED
 counties into automated sources, which is where the vendor families pay off.
 
+**It reached zero.** 254 / 254 researched, 100% of ACRE's 12,122,481 parcels;
+14 counties machine-readable (5.5% of counties, 28.4% of parcels), 6 ingesting.
+225 RECORDS_REQUEST_REQUIRED, 8 CONFIRMED_DOWNLOAD, 6 CONFIRMED_AUTOMATED,
+6 PARTIAL, 6 BLOCKED, 3 CONFIRMED_PORTAL. The two numbers are 100% and 5.5%,
+they are far apart on purpose, and neither is the other.
+
+**And the vocabulary is enforced now.** Running the registry's own validator at
+the end of that work returned 13 problems across five counties — hand-written
+values like `DOWNLOAD` for `BULK_DOWNLOAD`, and invented words (`LEVY_ONLY`,
+`SALE_TAIL_ONLY`, `NOT_IN_FILE`) that no other county could carry. The quality
+block exists so counties can be COMPARED, so a word only one county can hold is
+worthless, and nothing had ever failed on them. Most were saying something the
+vocabulary already said. One named a real gap and is now a word:
+`SOURCE_IS_LEVY_ONLY`, the counterpart of `SOURCE_IS_DELINQUENT_ONLY`, for a
+source that is the roll as BILLED with no collections position in it at all.
+`access_status` also means one thing now — a route to a machine-readable bulk
+file — so a county publishing only PDFs is `NONE_FOUND` whatever else it prints.
+The suite asserts the committed registry validates clean.
+
 ## Making each county cheaper than the last
 
 Twenty-one counties researched one browser tab at a time is a rate that never

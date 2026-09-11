@@ -545,6 +545,24 @@ check(RQ2.response_due("2026-09-11") == "2026-09-25",
 check(RQ2.response_due("") == "", "an unsent request has no due date")
 
 # ------------------------------------------------- the statewide milestone
+section("the registry's own vocabulary is enforced, not decorative")
+# Thirteen invalid quality values sat in the registry across five counties —
+# 'DOWNLOAD' for BULK_DOWNLOAD, and invented words like 'LEVY_ONLY',
+# 'SALE_TAIL_ONLY', 'COUNTY_LABELLED_DELINQUENT', 'NOT_IN_FILE' — because every
+# one of them was written by hand and nothing ever failed on them. The quality
+# block exists so counties can be COMPARED; a county carrying a word no other
+# county can carry is not comparable, and silence about it is the bug.
+_bad = R.validate(R.load())
+check(not _bad, f"the committed registry validates clean ({len(_bad)} problem(s): {_bad[:3]})")
+# One of those words named something the vocabulary genuinely lacked: a source
+# that is the roll AS BILLED, carrying no collections position at all. It is the
+# counterpart of SOURCE_IS_DELINQUENT_ONLY and it is now a word.
+check("SOURCE_IS_LEVY_ONLY" in R.CURRENT_YEAR_POLICY,
+      "a source that is levy-only can say so, instead of saying UNKNOWN")
+check("SOURCE_IS_DELINQUENT_ONLY" in R.CURRENT_YEAR_POLICY,
+      "and its counterpart still stands")
+
+
 section("research completeness and machine-readable coverage are different numbers")
 _m = R.milestone(R.load())
 check(_m["researched"] + _m["not_researched"] == _m["counties"] == 254,
@@ -564,11 +582,31 @@ if not _m["parcels_measured"]:
          "and is not in the repository, so every parcel figure is zero. The county-weighted "
          "checks above still ran.")
 else:
-    check(_m["parcels_researched_pct"] > _m["research_complete_pct"],
-      f"working the biggest counties first means a small share of counties is a large share of "
-      f"parcels ({_m['research_complete_pct']:.1%} of counties, "
-      f"{_m['parcels_researched_pct']:.1%} of parcels) — quoting one as the other is the mistake "
-      f"the split exists to prevent")
+    # This asserted parcels_researched_pct STRICTLY ahead of research_complete_pct,
+    # and it failed the moment research completeness reached 254/254 — because
+    # both weightings of the SAME measurement are then 100% and equal. The
+    # assertion had encoded a transient state of the project (partial coverage,
+    # biggest counties first) as an invariant. What is actually invariant is
+    # that the parcel weighting never LAGS the county weighting while the big
+    # counties are worked first, and that still catches the regression it was
+    # written for: a large county slipping back to NOT_RESEARCHED drops the
+    # parcel share below the county share.
+    check(_m["parcels_researched_pct"] >= _m["research_complete_pct"],
+          f"the parcel weighting never lags the county weighting "
+          f"({_m['research_complete_pct']:.1%} of counties, "
+          f"{_m['parcels_researched_pct']:.1%} of parcels)")
+    # And the point the split exists to make is still strictly true, on the
+    # measurement where it is durable: 254 counties are researched and 14 are
+    # machine-readable, which is 5.5% of counties and 28.4% of the parcels.
+    # Quoting either of those as the other is the mistake.
+    check(_m["parcels_machine_readable_pct"] > _m["machine_readable_pct"],
+          f"machine-readable coverage is a different number from research, and weighs differently "
+          f"again ({_m['machine_readable_pct']:.1%} of counties, "
+          f"{_m['parcels_machine_readable_pct']:.1%} of parcels)")
+    check(_m["research_complete_pct"] > _m["machine_readable_pct"],
+          f"researched is not machine-readable ({_m['research_complete_pct']:.1%} vs "
+          f"{_m['machine_readable_pct']:.1%} of counties) — one is what we have looked at, the "
+          f"other is what we can load")
 
 # ------------------------------------------------- what the classifier may claim
 section("the classifier can say BLOCKED or 'nothing published', and nothing else")

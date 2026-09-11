@@ -946,3 +946,54 @@ host the Comptroller directory names — is down, answering 503 or nothing.
 The lesson is the threshold's, not the counties': a county whose host did not
 answer has told us about the network. The fix is to ask again, from every host
 that answers, and never to lower the bar so that silence counts as a search.
+
+## Thirteen invalid values nothing was failing on
+
+Running the registry's own validator at the end of this round returned **13
+problems across five counties** — every one of them written by hand in earlier
+rounds, and none of them ever reported, because nothing ran `validate` and
+failed on it. `DOWNLOAD` where the word is `BULK_DOWNLOAD`; and invented words
+— `LEVY_ONLY`, `SALE_TAIL_ONLY`, `CURRENT_YEAR_ONLY`,
+`COUNTY_LABELLED_DELINQUENT`, `PRIOR_AND_CURRENT`, `NOT_IN_FILE`.
+
+The quality block exists so counties can be **compared**. A county carrying a
+word no other county can carry is not comparable, and the silence about it was
+the actual defect. Most of the invented words were saying something the
+vocabulary already said: `NOT_IN_FILE` is `NONE_IN_SOURCE` word for word;
+`COUNTY_LABELLED_DELINQUENT` is the *reason* for confidence, not its level;
+`PRIOR_AND_CURRENT` is what `INCLUDED_COUNTY_ASSERTS` means.
+
+One of them named something the vocabulary genuinely lacked, and it is now a
+word: **`SOURCE_IS_LEVY_ONLY`** — the source is the roll *as billed* and carries
+no collections position at all. That is the counterpart of
+`SOURCE_IS_DELINQUENT_ONLY`, and it is exactly what Callahan's and Montague's
+printed rolls (PAID 0.00, BALANCE = TAX) and Morris' CSV (96% of the levy
+outstanding, delinquency date unset on every row) are. Saying so is not the same
+as saying UNKNOWN.
+
+`access_status` was also being used loosely. It now means one thing: **a route
+to a machine-readable bulk file.** A county publishing only PDFs has no such
+route, whatever else it prints, so Callahan, Montague, Gaines and Titus are
+`NONE_FOUND` and Kendall and Morris are `BULK_DOWNLOAD`.
+
+The suite now asserts the committed registry validates clean, so the next
+hand-written county fails loudly instead of sitting there.
+
+# 254 of 254
+
+| | Counties | Share | ACRE parcels | Share |
+|---|---:|---:|---:|---:|
+| **Researched** | 254 / 254 | **100.0%** | 12,122,481 | **100.0%** |
+| Machine-readable | 14 | 5.5% | 3,439,838 | 28.4% |
+| Ingesting here today | 6 | 2.4% | 2,381,461 | 19.6% |
+
+**NOT_RESEARCHED: 0.**
+
+By status: 225 RECORDS_REQUEST_REQUIRED, 8 CONFIRMED_DOWNLOAD, 6
+CONFIRMED_AUTOMATED, 6 PARTIAL, 6 BLOCKED, 3 CONFIRMED_PORTAL. 233 request
+templates are generated and none is sent — 228 READY_TO_SEND, 3
+NEEDS_MORE_RESEARCH, 2 DO_NOT_REQUEST_YET.
+
+The two numbers are deliberately far apart and neither is the other. Texas is
+fully researched. Texas is 5.5% machine-readable. The second number is what the
+228 requests are for, and the first is what makes it honest to say so.

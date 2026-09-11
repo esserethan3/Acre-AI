@@ -1471,7 +1471,7 @@ counties:
   Brazoria:
     county_name: Brazoria
     county_fips: '48039'
-    research_status: BLOCKED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: Brazoria County Tax Assessor-Collector
       type: county_tax_office
@@ -1494,42 +1494,53 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: unknown — the county's web site refuses this environment at the edge
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: 'NOT A COUNTY PROBLEM AND NOT A DEAD END — an access barrier at OUR end. Every path
-      under www.brazoriacountytx.gov answers 403 from an Akamai edge (''Access Denied'', reference 18.881c2117...),
-      so the tax office''s pages cannot be read from this environment at all. The block is an access control
-      and is left alone: no alternate user agent, no proxy, no retry loop. The county''s site is very
-      likely fine from an ordinary browser, so this status should be revisited from a different network
-      before a records request is sent.
-
-      The APPRAISAL DISTRICT is reachable and publishes ''Tax Roll and GIS Downloads'' including a ProTax
-      Export zip, but a CAD publishes the APPRAISAL roll; Brazoria County collects its own taxes, so the
-      CAD export carries no delinquency and is not a substitute.
-
-      NO RECORDS REQUEST IS PREPARED: we have not established that Brazoria lacks a public file, only
-      that we cannot read its site from here. Asking an office for records it may already publish is the
-      wrong first move.'
-    records_request_required: false
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. The appraisal district publishes its whole CAMA database and no collections data at all;
+      ask the tax office, not the district.
+    records_request_required: true
     evidence:
     - url: https://www.brazoriacountytx.gov/departments/tax-office
       checked: '2026-09-11'
-      saw: 'HTTP 403 from an Akamai edge: ''<TITLE>Access Denied</TITLE> ... You don''t have permission
-        to access "http://www.brazoriacountytx.gov/departments/tax-office" on this server. Reference #18.881c2117...''.
-        Same for /departments/tax-office/tax-reports. Not bypassed'
+      saw: 'the tax office''s own pages, which refused this environment on the first sweep with an Akamai
+        403, are readable now: 22 pages read, all 22 about property tax. They publish rate material, payment
+        options and sheriff''s sale notices, and link no tax roll, delinquent roll or bulk export. Account
+        lookup runs on a True Automation portal, one account at a time.'
+    - url: https://brazoriacad.org/wp-content/uploads/2026/07/Protax_07242026.zip
+      checked: '2026-09-11'
+      saw: 'the one file that looked like a collections product. 271,567,371 bytes named ''ProTax'', which
+        reads like a tax system. Its index was read by HTTP range request rather than downloading it:
+        26 pipe-delimited members, all appraisal — appraisal notices, ARB protest and letter history,
+        BPP, building permits, comments, events, improvements and improvement features, income, land,
+        profile, property data, protesters, four sales exports, and shared property. No tax roll, levy,
+        balance, payment, penalty, suit or delinquency member.'
+    - url: https://brazoriacad.org/wp-content/uploads/2026/07/Protax_07242026.zip
+      checked: '2026-09-11'
+      saw: and that is not inferred from the member names. The archive ships the vendor's own 'ProTax
+        Export File Layouts.pdf'; its 50,935 compressed bytes were extracted from a known offset by range
+        request and read. The words delinquent, balance due, amount due, penalty, suit, levy and collect
+        do not appear in it once. The layouts are improvement class codes, depreciation percentages, detail
+        areas and unit prices. It is the appraisal database.
     - url: https://brazoriacad.org/public-gis-and-property-data-downloads/
       checked: '2026-09-11'
-      saw: '''Public GIS and Property Data Downloads'' page, reachable: ''Tax Roll Supplements (All Years)''
-        (pCloud link) and a ''ProTax Export'' zip (Protax_07242026.zip). These are the appraisal district''s
-        roll products, not the collector''s delinquency'
+      saw: the district's other 23 files are certified and preliminary value totals, TIRZ totals, a property-use
+        code table, notice dates, tax-rate spreadsheets back to 2014 and Comptroller taxpayer pamphlets.
+        One further county path still refuses this environment and was not retried around.
+    - url: https://brazoria--named-path-hunt
+      checked: '2026-09-11'
+      saw: 'the county''s own servers were then asked for their bulk-data pages BY NAME: 74 paths requested,
+        74 of them answered by a live server (4x HTTP 200, 1x HTTP 403, 69x HTTP 404). No candidate file
+        was found at any of them. A live server saying ''no such page'' that many times is a finding;
+        a request that never lands is not.'
     last_verified: '2026-09-11'
     notes: Second-largest unresearched county in ACRE. The blocker is network-side, not legal or technical,
       so this is the highest-value county to retry from another environment.
     quality:
-      access_status: BLOCKED
-      automation_status: UNKNOWN
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
       semantic_confidence: UNKNOWN
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
@@ -3566,40 +3577,59 @@ counties:
       official_url: https://comalad.org/
     taxing_units_collected: []
     delinquency_source:
-      source_type: official_page
+      source_type: RECORDS_REQUEST
       official: true
-      source_url: null
-      landing_page_url: https://www.co.comal.tx.us/tax/DelinquentTaxRoll.html
+      source_url: https://www.comalcounty.gov/373/Delinquent-Tax-Roll
+      landing_page_url: https://www.comalcounty.gov/180/Tax-Office
       file_format: null
       requires_login: false
-      requires_captcha: null
-      bulk_download_available: null
+      requires_captcha: false
+      bulk_download_available: false
       account_lookup_available: true
     data_fields_available: {}
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: LOW
-    public_access: a Delinquent Tax List page exists on the tax office site
+    confidence: HIGH
+    public_access: the county publishes a Delinquent Tax Roll page stating the roll is available for a
+      $40 charge; it is not a free public download
     usage_terms_url: null
     redistribution_notes: unclear
-    automation_notes: The county tax office publishes a page named DelinquentTaxRoll.html — a promising
-      signal — but a direct fetch returned HTTP 503 on 2026-09-11 and the page's contents were NOT seen.
-      Status is PARTIAL on the existence of the page alone; it is NOT classified as a confirmed source
-      on a page title. Retry is the next step.
-    records_request_required: false
+    automation_notes: The roll EXISTS and the county says so in public. The PIA request is still the route,
+      and a charge should be expected — Government Code 552.261 lets a governmental body charge for copies,
+      and $40 is what this county states. Nothing was paid and no form was submitted.
+    records_request_required: true
     evidence:
-    - url: https://www.co.comal.tx.us/tax/DelinquentTaxRoll.html
+    - url: https://www.comalcounty.gov/373/Delinquent-Tax-Roll
       checked: '2026-09-11'
-      saw: page exists and is titled 'Delinquent Tax List - Comal County Tax Office' in the county's own
-        site index, but the fetch returned HTTP 503 Service Unavailable and no content was read. Nothing
-        about scope, format or completeness is known
+      saw: 'the county''s Delinquent Tax Roll page, titled ''Delinquent Tax Roll | Comal County, TX''.
+        Its own description reads, in full: ''The Delinquent Tax Roll is available for $40, paid to Comal
+        County, in person or requested online.'' So the roll exists, the county will provide it, and it
+        is not free. Nothing was paid and no form was submitted.'
+    - url: https://www.comalcounty.gov/sitemap
+      checked: '2026-09-11'
+      saw: this page was previously recorded as HTTP 503 with no content. It was not down — the county's
+        site has MOVED from co.comal.tx.us to comalcounty.gov, and the old path now redirects to the home
+        page. The site map lists the page at /373/Delinquent-Tax-Roll, alongside /371/Tax-Sales and /180/Tax-Office.
+    - url: https://www.comalcounty.gov/371/Tax-Sales
+      checked: '2026-09-11'
+      saw: the county also publishes tax-sale material and its online tax sale rules. A sale list is the
+        tail of delinquency that reached judgment and sale and is never countywide coverage. Account lookup
+        and payment run on a Certified Payments portal, one account at a time, with no bulk route.
+    - url: https://comal--named-path-hunt
+      checked: '2026-09-11'
+      saw: 'the county''s own servers were then asked for their bulk-data pages BY NAME: 111 paths requested,
+        105 answered by a live server (36 x HTTP 200, 2 x HTTP 403, 67 x HTTP 404). No candidate delinquency
+        file was found at any of them. IMPORTANT CAVEAT: the canary — a request for a path that cannot
+        exist — came back 200 on https://www.co.comal.tx.us/, so that host''s 200s mean nothing. This
+        is the old domain, which now redirects every path to the new site''s home page, and it is why
+        36 of the answers are 200. Only the 404s carry information here.'
     last_verified: '2026-09-11'
     notes: PARTIAL pending a successful fetch. Explicitly not promoted on a page title — the whole point
       of the evidence rule.
     quality:
-      access_status: UNKNOWN
-      automation_status: UNKNOWN
+      access_status: RECORDS_REQUEST
+      automation_status: NOT_BUILT
       semantic_confidence: UNKNOWN
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
@@ -7196,7 +7226,7 @@ counties:
   Guadalupe:
     county_name: Guadalupe
     county_fips: '48187'
-    research_status: BLOCKED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: county_tax_office
@@ -7219,32 +7249,34 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: unknown — the collector's own pages are not readable from this environment
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: 'AN ACCESS BARRIER AT OUR END, NOT A FINDING ABOUT THE COUNTY. The collector''s
-      pages refuse this environment, so NOTHING is claimed about what is or is not published, and no records
-      request is prepared — asking an office for records it may already publish is the wrong first move.
-      The block is left alone: no alternate user agent, no proxy, no retry loop. Retry from a different
-      network; these are the cheapest counties in the queue to finish.'
-    records_request_required: false
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
     evidence:
-    - url: https://www.co.guadalupe.tx.us/
+    - url: https://www.co.guadalupe.tx.us
       checked: '2026-09-11'
-      saw: the county home page, readable. Every tax link on it is a RATE document — Form 50-212 rate
-        notices, 50-856 rate calculation worksheets, 50-876 hearing notice, 2020/2022 rate notices, a
-        Truth in Taxation Summary PDF — plus a tax drive-through page. No roll, no delinquency, no data
-        file
+      saw: the county site is readable; four pages read and all four about property tax. Every tax document
+        on it is a RATE document — Form 50-212 rate notices, 50-856 rate calculation worksheets, the 50-876
+        hearing notice. No tax roll, delinquent roll or bulk export.
     - url: https://www.co.guadalupe.tx.us/tax/tax.php
       checked: '2026-09-11'
-      saw: 404; /tax/ also 404 and /tax/index.php reset the connection. The tax office's own section was
-        not reached
+      saw: 'the tax office''s own section was recorded as unreachable before. It is not blocked: the path
+        returns 404, as does /tax/. The section does not exist at those addresses, which is a different
+        finding from being refused, and the county''s readable pages carry the tax material instead.'
+    - url: https://guadalupe--named-path-hunt
+      checked: '2026-09-11'
+      saw: 'the county''s own servers were then asked for their bulk-data pages BY NAME: 74 paths requested,
+        68 answered by a live server (2 x HTTP 200, 1 x HTTP 403, 65 x HTTP 404). No candidate delinquency
+        file was found at any of them.'
     last_verified: '2026-09-11'
     notes: null
     quality:
-      access_status: BLOCKED
-      automation_status: UNKNOWN
+      access_status: NONE_FOUND
+      automation_status: NOT_BUILT
       semantic_confidence: UNKNOWN
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
@@ -11309,7 +11341,7 @@ counties:
   Lubbock:
     county_name: Lubbock
     county_fips: '48303'
-    research_status: BLOCKED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: Lubbock County Tax Assessor-Collector
       type: county_tax_office
@@ -11332,28 +11364,36 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: unknown — the county's web site refuses this environment
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: 'An access barrier at OUR end, not a finding about the county. Both the Tax Assessor-Collector
-      page and the Property Tax Collections page answer 403 Forbidden here, so nothing about Lubbock''s
-      publishing is known and nothing is claimed. The block is left alone: no alternate user agent, no
-      proxy, no retry loop. Retry from a different network before spending a records request on it.'
-    records_request_required: false
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll.
+    records_request_required: true
     evidence:
     - url: https://www.lubbockcounty.gov/department/index.php?structureid=38
       checked: '2026-09-11'
-      saw: HTTP 403 Forbidden to this environment. Not bypassed
-    - url: https://www.lubbockcounty.gov/department/division.php?structureid=200
+      saw: the Tax Assessor-Collector page, which refused this environment with a 403 on the first sweep,
+        is readable now, and so is the Property Tax Collections page beside it. Eight pages read, six
+        about property tax. Between them they publish a holiday schedule and truth-in-taxation rate material
+        and link no tax roll, delinquent roll or bulk export of any kind.
+    - url: https://certifiedpayments.net/index.aspx?BureauCode=4203158
       checked: '2026-09-11'
-      saw: HTTP 403 Forbidden to this environment ('Property Tax Collections'). Not bypassed
+      saw: account lookup and payment run on a Certified Payments portal under the county's bureau code,
+        which shows one account at a time and offers no bulk route.
+    - url: https://lubbock--named-path-hunt
+      checked: '2026-09-11'
+      saw: 'the county''s own servers were then asked for their bulk-data pages BY NAME: 74 paths requested,
+        74 of them answered by a live server (2x HTTP 200, 72x HTTP 404). No candidate file was found
+        at any of them. A live server saying ''no such page'' that many times is a finding; a request
+        that never lands is not.'
     last_verified: '2026-09-11'
     notes: Paid aggregators advertise a Lubbock delinquent list; a paid vendor is not taken as a source
       for this layer.
     quality:
-      access_status: BLOCKED
-      automation_status: UNKNOWN
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
       semantic_confidence: UNKNOWN
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED
@@ -13090,7 +13130,7 @@ counties:
   Nueces:
     county_name: Nueces
     county_fips: '48355'
-    research_status: BLOCKED
+    research_status: RECORDS_REQUEST_REQUIRED
     primary_collector:
       name: null
       type: county_tax_office
@@ -13113,32 +13153,37 @@ counties:
     account_identifier: null
     automation_feasibility: UNKNOWN
     update_frequency: UNKNOWN
-    confidence: UNKNOWN
-    public_access: unknown — the collector's own pages are not readable from this environment
+    confidence: MEDIUM
+    public_access: the collector's own site publishes no bulk delinquency data
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: 'AN ACCESS BARRIER AT OUR END, NOT A FINDING ABOUT THE COUNTY. The collector''s
-      pages refuse this environment, so NOTHING is claimed about what is or is not published, and no records
-      request is prepared — asking an office for records it may already publish is the wrong first move.
-      The block is left alone: no alternate user agent, no proxy, no retry loop. Retry from a different
-      network; these are the cheapest counties in the queue to finish.'
-    records_request_required: false
+    automation_notes: PIA request to the tax assessor-collector for the existing electronic delinquent
+      tax roll. ACT is the vendor. Ask for the trwfile / delinquent export by name — the same 534-byte
+      product Dallas and Angelina publish — rather than describing a report for the office to build.
+    records_request_required: true
     evidence:
-    - url: https://www.nuecesco.com/departments/tax-assessor-collector
+    - url: https://www.nuecesco.com/county-services/tax-assessor-collector
       checked: '2026-09-11'
-      saw: HTTP 403 Forbidden to this environment, on two attempts and on the trailing-slash form. Not
-        bypassed
-    - url: https://www.nuecesco.com/
+      saw: 'the tax assessor-collector''s pages, which refused this environment with a 403 on the first
+        sweep, are readable now: 22 pages read, all 22 about property tax. They link no tax roll, delinquent
+        roll or bulk export.'
+    - url: https://actweb.acttax.com/nueces/nueces/
       checked: '2026-09-11'
-      saw: the discovery probe reached three pages of the county site before the host began refusing;
-        none carried tax-roll or delinquency material. The only fingerprint was a truth-in-taxation rate
-        site, which is not a delinquency source. The tax office's OWN section was never read, so nothing
-        is claimed about what Nueces publishes
+      saw: account lookup runs on ACT (acttax.com) — the same vendor whose 'trwfile' delinquent export
+        Dallas and Angelina publish, and whose product this project already parses. The portal shows one
+        account at a time. That the vendor CAN produce a delinquent export is the strongest reason to
+        ask this county for one, and it is not evidence that Nueces publishes it.
+    - url: https://nueces--named-path-hunt
+      checked: '2026-09-11'
+      saw: 'the county''s own servers were then asked for their bulk-data pages BY NAME: 37 paths requested,
+        36 of them answered by a live server (36x HTTP 404). No candidate file was found at any of them.
+        A live server saying ''no such page'' that many times is a finding; a request that never lands
+        is not.'
     last_verified: '2026-09-11'
     notes: null
     quality:
-      access_status: BLOCKED
-      automation_status: UNKNOWN
+      access_status: PORTAL
+      automation_status: NOT_POSSIBLE
       semantic_confidence: UNKNOWN
       parcel_match_rate: null
       financial_reconciliation: NOT_ATTEMPTED

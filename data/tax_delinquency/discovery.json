@@ -8934,6 +8934,34 @@
    "truth_in_taxation"
   ]
  },
+ "Guadalupe": {
+  "arcgis": [],
+  "arcgis_unrelated": [
+   "https://survey123.arcgis.com/share/344d59d323fd47b3bab8e8cd60b64585?field:incident_id=24-0014%2026APR%20Severe%20Weather",
+   "https://survey123.arcgis.com/share/344d59d323fd47b3bab8e8cd60b64585?lang=es&field:incident_id=24-0014%2026APR%20Severe%20Weather"
+  ],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "NO_SIGNAL",
+  "county": "Guadalupe",
+  "fetched": [
+   "https://www.co.guadalupe.tx.us",
+   "https://guadalupead.org/",
+   "https://guadalupead.org/tax-forms-applications/",
+   "https://guadalupead.org/if-you-would-like-to-request-electronic-communication-please-contact-openrecordsguadalupead-org/"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 4,
+  "portals": [],
+  "sale_only": [],
+  "site": "https://www.co.guadalupe.tx.us",
+  "tax_pages": 4,
+  "vendor_hints": [
+   "truth_in_taxation"
+  ]
+ },
  "Hale": {
   "arcgis": [],
   "arcgis_unrelated": [],
@@ -18548,6 +18576,63 @@
   "tax_pages": 1,
   "vendor_hints": [
    "custom_arcgis"
+  ]
+ },
+ "Nueces": {
+  "arcgis": [],
+  "arcgis_unrelated": [],
+  "blocked": [],
+  "checked": "2026-09-11",
+  "classification": "PORTAL_ONLY",
+  "county": "Nueces",
+  "fetched": [
+   "https://www.nuecesco.com/county-services/tax-assessor-collector",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/schedule-appointment",
+   "https://www.nuecesco.com/county-services/payments/pay-property-tax",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/vehicle-registration",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/locations",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/documents",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/voter-registration",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/voter-registration/register-to-vote",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/voter-registration/where-to-get-an-application",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/voter-registration/useful-links",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/5-year-truth-in-taxation",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/external-agencies",
+   "https://www.nuecesco.com/county-services/payments/pay-property-tax",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/faq-property-tax",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/description-of-office",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/faq-property-tax",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/permit-coin-operated-machine",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/faq-motor-vehicle",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/tax-office-facts",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/tax-rates-1402",
+   "https://www.nuecesco.com/county-services/tax-assessor-collector/truth-in-taxation-1406"
+  ],
+  "files": [],
+  "ftp": [],
+  "notes": [],
+  "pages_read": 22,
+  "portals": [
+   {
+    "text": "",
+    "url": "https://actweb.acttax.com/nueces/nueces/"
+   },
+   {
+    "text": "",
+    "url": "https://actweb.acttax.com/nueces/nueces/"
+   },
+   {
+    "text": "search for and find your property",
+    "url": "https://actweb.acttax.com/act_webdev/nueces/index.jsp"
+   }
+  ],
+  "sale_only": [],
+  "site": "https://www.nuecesco.com/county-services/tax-assessor-collector",
+  "tax_pages": 22,
+  "vendor_hints": [
+   "act",
+   "truth_in_taxation"
   ]
  },
  "Ochiltree": {

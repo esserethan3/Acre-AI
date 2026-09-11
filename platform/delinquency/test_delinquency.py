@@ -803,6 +803,15 @@ check(FK.verdict([{"url": "https://x.org/2025-certified-appraisal-roll.zip", "te
       "a county publishing only value rolls and rate sheets has been searched")
 check(FK.verdict([{"url": "https://x.org/Data.zip", "text": ""}])[0] == "review",
       "and one publishing a file called Data.zip has not")
+# A bare year is not a description. The heading above it is.
+check(FK.kind_of({"url": "https://x.org/f/2024.zip", "text": "2024"}) == "UNKNOWN",
+      "a link labelled only '2024' cannot be placed")
+check(FK.kind_of({"url": "https://x.org/f/2024.zip", "text": "2024",
+                  "section": "Delinquent Tax Roll Reports"}) == "DELINQUENT",
+      "the same link under the county's own heading can")
+check(FK.kind_of({"url": "https://x.org/f/feb.xlsx", "text": "February",
+                  "section": "Monthly Utility Reports"}) == "ADMIN",
+      "and a heading settles the administrative ones too")
 
 
 section("the county's own words are recovered, never invented")

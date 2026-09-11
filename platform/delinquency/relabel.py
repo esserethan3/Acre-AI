@@ -39,26 +39,46 @@ WS = re.compile(r"\s+")
 MAX_LABEL = 160
 
 
+HEADINGS = {"h1", "h2", "h3", "h4", "h5", "legend", "caption", "summary"}
+# A label that is only a year, a month, a quarter or the word "download" says
+# nothing on its own. The county's meaning is in the heading above it.
+BARE = re.compile(r"^\s*(?:(?:19|20)\d{2}|q[1-4]|jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|"
+                  r"jun(e)?|jul(y)?|aug(ust)?|sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?|"
+                  r"download|downloads|view\s*now|click\s*here|here|excel|zip|pdf|csv|txt|"
+                  r"[-–,.\s])+\s*$", re.I)
+
+
 class Anchors(HTMLParser):
-    """href -> the text inside that anchor. Nested markup is flattened; an
-    anchor that contains only an image or an icon yields nothing, which is the
-    correct answer for it."""
+    """href -> the text inside that anchor, and the heading it sits under.
+
+    Nested markup is flattened; an anchor that contains only an image or an
+    icon yields nothing, which is the correct answer for it."""
 
     def __init__(self, base: str):
         super().__init__(convert_charrefs=True)
         self.base, self.out, self._stack = base, {}, []
+        self.sections, self._head, self._in_head = {}, "", None
 
     def handle_starttag(self, tag, attrs):
+        if tag in HEADINGS:
+            self._in_head, self._head = tag, ""
+            return
         if tag != "a":
             return
         href = dict(attrs).get("href")
         self._stack.append([urljoin(self.base, href) if href else None, []])
 
     def handle_data(self, data):
+        if self._in_head:
+            self._head += data
         if self._stack:
             self._stack[-1][1].append(data)
 
     def handle_endtag(self, tag):
+        if tag == self._in_head:
+            self._in_head = None
+            self._head = WS.sub(" ", self._head).strip()[:MAX_LABEL]
+            return
         if tag != "a" or not self._stack:
             return
         href, parts = self._stack.pop()
@@ -68,15 +88,26 @@ class Anchors(HTMLParser):
         # whole menu. Keep the innermost, non-empty label.
         if href and text and (href not in self.out or len(text) < len(self.out[href])):
             self.out[href] = text[:MAX_LABEL]
+        if href and self._head and href not in self.sections:
+            self.sections[href] = self._head
 
 
 def labels(url: str, body: str) -> dict:
+    return _parse(url, body).out
+
+
+def sections(url: str, body: str) -> dict:
+    """href -> the heading the link sits under."""
+    return _parse(url, body).sections
+
+
+def _parse(url: str, body: str) -> Anchors:
     p = Anchors(url)
     try:
         p.feed(body)
     except Exception:                                        # noqa: BLE001
         pass                       # a broken page yields whatever it parsed
-    return p.out
+    return p
 
 
 def _same(a: str, b: str) -> bool:
@@ -93,8 +124,13 @@ def county(lead: dict, get=None, maxpages: int = 40) -> int:
     files gained one."""
     import discover as DSC
     get = get or DSC.get
+    # A file wants work if it has no words at all, or if the words it has say
+    # nothing — "2024", "February", "VIEW NOW". Delta, Morris, Harrison,
+    # Hockley, Stephens, Houston, Nolan and Lamar were all held in the review
+    # queue by labels of exactly that kind.
     want = [f for f in (lead.get("files") or [])
-            if not (f.get("text") or "").strip() or f.get("text") == PLACEHOLDER]
+            if not (f.get("text") or "").strip() or f.get("text") == PLACEHOLDER
+            or (BARE.match(f.get("text") or "") and not f.get("section"))]
     if not want:
         return 0
     found = 0
@@ -104,15 +140,22 @@ def county(lead: dict, get=None, maxpages: int = 40) -> int:
         st, body, final = get(page)
         if st != 200 or not body:
             continue
-        got = labels(final or page, body)
+        p = _parse(final or page, body)
         for f in list(want):
-            for href, text in got.items():
-                if _same(href, f["url"]):
+            for href in list(p.out) + list(p.sections):
+                if not _same(href, f["url"]):
+                    continue
+                text, head = p.out.get(href, ""), p.sections.get(href, "")
+                if text and (not (f.get("text") or "").strip()
+                             or f.get("text") == PLACEHOLDER):
                     f["text"] = text
+                if head:
+                    f["section"] = head
+                if text or head:
                     f["text_source"] = page
                     want.remove(f)
                     found += 1
-                    break
+                break
     return found
 
 

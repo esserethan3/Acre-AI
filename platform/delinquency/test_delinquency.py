@@ -38,6 +38,12 @@ def section(t):
     print(f"\n{t}")
 
 
+def note(t):
+    """Visible, not a failure. For a property that cannot be MEASURED here —
+    never for one that can be measured and came out wrong."""
+    print(f"  [note] {t}")
+
+
 # ------------------------------------------------------------------- money
 section("money, at the precision a tax bill is owed in")
 check(N.parse_money("$1,234.56") == Decimal("1234.56"), "a formatted dollar amount")
@@ -547,7 +553,18 @@ check(_m["machine_readable_counties"] >= _m["ingesting_counties"],
       "a county cannot be ingesting without being machine-readable")
 check(_m["parcels_researched"] >= _m["parcels_machine_readable"] >= _m["parcels_ingesting"],
       "the parcel-weighted figures nest the same way")
-check(_m["parcels_researched_pct"] > _m["research_complete_pct"],
+# The parcel weighting is read from the parquet index, which is licensed parcel
+# data and is deliberately not in the repository. Where it is absent — CI, a
+# fresh clone — every parcel figure is zero, and this check FAILED there while
+# passing locally, which is a test asserting about data its environment does
+# not have. It refuses to claim instead, loudly: a note is visible in the run
+# and is not a pass.
+if not _m["parcels_measured"]:
+    note("parcel weighting not measured here — the parquet index holds licensed parcel data "
+         "and is not in the repository, so every parcel figure is zero. The county-weighted "
+         "checks above still ran.")
+else:
+    check(_m["parcels_researched_pct"] > _m["research_complete_pct"],
       f"working the biggest counties first means a small share of counties is a large share of "
       f"parcels ({_m['research_complete_pct']:.1%} of counties, "
       f"{_m['parcels_researched_pct']:.1%} of parcels) — quoting one as the other is the mistake "

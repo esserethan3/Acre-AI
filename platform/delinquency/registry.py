@@ -327,7 +327,14 @@ def milestone(counties: dict) -> dict:
     total = len(counties)
     researched = total - c.get("NOT_RESEARCHED", 0)
     parcels = parcel_counts()
-    all_parcels = sum(parcels.values()) or 1
+    # The `or 1` keeps the ratios from dividing by zero, and it also hides the
+    # difference between "ACRE holds no parcels" and "the parquet index is not
+    # here". The index is licensed parcel data and is deliberately absent from
+    # the repository, so in CI and in any fresh clone every parcel figure is
+    # zero — and a test asserting on those figures FAILED there while passing
+    # locally. Say plainly whether anything was measured.
+    measured = sum(parcels.values())
+    all_parcels = measured or 1
 
     def _parcels(statuses):
         return sum(parcels.get(n, 0) for n, v in counties.items()
@@ -343,6 +350,7 @@ def milestone(counties: dict) -> dict:
         "machine_readable_pct": mr / total,
         "ingesting_counties": sum(c.get(k, 0) for k in INGESTING),
         "acre_parcels": all_parcels,
+        "parcels_measured": bool(measured),
         "parcels_researched": _parcels(set(STATUSES) - {"NOT_RESEARCHED"}),
         "parcels_researched_pct": _parcels(set(STATUSES) - {"NOT_RESEARCHED"}) / all_parcels,
         "parcels_machine_readable": _parcels(MACHINE_READABLE),

@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+filekind — say what a county's published file IS, from what the county calls it.
+
+THE PROBLEM THIS SOLVES. The statewide sweep collected 1,338 candidate files
+across 127 counties and classified every one of those counties DISCOVERY_MEDIUM,
+meaning "a person must read these". But 1,232 of the 1,338 carry the word
+"certified" and 878 carry "appraisal": they are appraisal-district VALUE rolls,
+and an appraisal roll is not a delinquency source. It says what property is
+worth, not what is owed and unpaid. Reading 127 counties by hand to rediscover
+that 127 times is the kind of work this layer exists to avoid.
+
+WHAT IT IS NOT. This does not decide that a county has no delinquency data. It
+decides what a NAMED FILE is, and only where the name is unambiguous. A file it
+cannot place comes back UNKNOWN and its county stays in the review queue. The
+asymmetry is deliberate: calling an appraisal roll "not delinquency" is safe
+because the county titled it; calling an unrecognised file "not delinquency"
+would be a guess.
+"""
+from __future__ import annotations
+import re
+from urllib.parse import unquote_plus
+
+# A value roll published by an appraisal district. Certified, preliminary,
+# supplemental, mineral, BPP — all of them are what property is WORTH.
+APPRAISAL = re.compile(
+    r"certified[-_ ]?(real|personal|mineral|bpp|apprais|adjusted|roll)|"
+    r"apprais(al|ed)[-_ ]?(roll|data|export|info|header)|"
+    r"(mineral|bpp|personal[-_ ]propert|real[-_ ]propert)[-_ ]?(roll|appraisal|data)|"
+    r"prelim(inary)?[-_ ]?(value|roll|data|real|bpp|mineral|record|total)|"
+    r"cert[-_ ]?roll|cert_roll|certified[-_ ]?roll|"
+    r"mass[-_ ]?appraisal|appraisal[-_ ]?notice|notices|"
+    r"parcel[-_ ]?cama|shapefile|gis[-_ ]?data|\bplat\b|"
+    # Second pass, from the 277 files the first pass could not place. These are
+    # the same appraisal exports under the names their districts happen to use.
+    r"certified[-_ ]?export|public[-_ ]?download|as[-_ ]?of[-_ ]?certification|"
+    r"(real|personal)[-_ ]?property[-_ ]?extract|top[-_ ]?ten[-_ ]?taxpayer|"
+    r"export[-_ ]?layout|property[-_ ]?list|open[-_ ]?records|arb[-_ ]?|"
+    r"certified[-_ ]?report|value[-_ ]?export|ownership", re.I)
+
+# The collector's own delinquency product.
+DELINQUENT = re.compile(
+    r"delinq|past[-_ ]?due|unpaid[-_ ]?(balance|account|tax)|"
+    r"struck[-_ ]?off|tax[-_ ]?suit|attorney[-_ ]?file|trwfile|wkldel|txtrwt", re.I)
+
+# The COLLECTOR's own product: the collection-transfer pair, a levy or tax
+# roll, an "original tax amounts" export. Every one of these carries what was
+# BILLED, and some of them also carry what is still owed — which is the only
+# thing that makes a delinquency source. None of them can be settled from a
+# filename, so each one sends its county to a person. This pattern therefore
+# never closes a county; it opens one.
+#
+# Found by reading the sweep's own unplaced filenames: Midland publishes
+# "2026-MIDLAND-CERTIFIED-COLLECTORS-3.zip" and "2023-COLLECTOR-FILE.zip",
+# Callahan "2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip", Morris "Morris CAD
+# 2025 Tax Roll.csv", Ector "ORIGINAL_TAX_AMOUNTS_RE-BPP-2025-10-25.ZIP".
+COLLECTION = re.compile(r"col{1,2}_dat|col{1,2}_tot|collection[-_ ]?(transfer|data)|"
+                        r"colldata|coll[-_ ]?data|collector|"
+                        r"tax[-_ ]?roll|taxroll|levy[-_ ]?roll|"
+                        r"orig(inal)?[-_ ]?tax|origtax", re.I)
+
+# Administrative noise: rates, budgets, forms, minutes.
+ADMIN = re.compile(r"tax[-_ ]?rate|rate[-_ ]?history|exemption|budget|form|agenda|minutes|"
+                   r"calendar|salary|policy|report[-_ ]?card|annual[-_ ]?report|"
+                   r"hearing|notice[-_ ]?of[-_ ]?meeting|reappraisal[-_ ]?plan|"
+    r"holiday|schedule|gis[-_ ]?map|tax[-_ ]?calc|effective[-_ ]?rate|"
+    # Third pass, from the sweep's unplaced list: county finance
+    # publishing that has nothing to do with the tax roll.
+    r"check[-_ ]?register|debt[-_ ]?report|report[-_ ]?of[-_ ]?debt|"
+    r"local[-_ ]?debt|transparency|contact[-_ ]?list|\bjobs\b|"
+    r"employment|rendition|depreciation[-_ ]?table|\bdepbp\b|"
+    r"year[-_ ]?rates|rates[-_ ]?for[-_ ]?all|supporting[-_ ]?documentation|"
+    r"electric[-_ ]?water|water[-_ ]?usage|partial[-_ ]?exemption|"
+    r"truth[-_ ]?in[-_ ]?taxation|worksheet|newsletter|depreciation|"
+                   r"utilit|staxfull|mtrffull|petrofull|iftafull|all-reports", re.I)
+
+# Mapping layers. A county that publishes its parcel boundaries, roads, plats
+# and flood zones has published geography, not money owed. Tyler publishes
+# twenty-five of these and not one of them is a tax file.
+GIS = re.compile(r"parcels?[-_. ]|[-_. ]parcels?\b|^parcels?\b|boundar|"
+                 r"abstracts?[-_. ]?plat|subdivision[-_ ]?plat|city[-_ ]?(limits|blocks)|"
+                 r"original[-_ ]?(township|city)[-_ ]?plat|"
+                 r"\broads?\b|streams?|pipelines?|elevations?|voter[-_ ]?precinct|"
+                 r"school[-_ ]?district|commissioner|oil[-_ ]?gas[-_ ]?unit|"
+                 r"flood[-_ ]?(zone|data)|fema|maps?[-_ ]?(file|book)|\.gdb|\bshp\b", re.I)
+
+ORDER = ("DELINQUENT", "COLLECTION", "APPRAISAL", "GIS", "ADMIN", "UNKNOWN")
+
+
+# Vendor download endpoints carry the real filename in a query parameter and a
+# meaningless verb in the path: chamberscad.org/Forms/ZipFileDownload?subPath=
+# Data Records&fileName=2026+Certified+Values.zip. Matching the whole URL let
+# the path decide — every file on that platform matched ADMIN's "form" from
+# "/Forms/", which quietly turned files this module cannot place into files it
+# had placed, and closed counties that should have stayed in review.
+_FILENAME_PARAM = re.compile(r"(?:^|[?&])(?:file_?name|file|f|name|doc)=([^&]+)", re.I)
+
+
+def _called(url: str) -> str:
+    """What the county calls this file: the fileName parameter if the host uses
+    one, else the last path segment. Never the directory path.
+
+    The name arrives URL-encoded, so "2025+Certified+Appraisal+Roll.csv" has to
+    become "2025 Certified Appraisal Roll.csv" before any pattern sees it —
+    otherwise every word boundary in the name is a "+" that no pattern matches,
+    and a plainly-titled appraisal roll comes back unplaceable."""
+    m = _FILENAME_PARAM.search(url or "")
+    raw = m.group(1) if m else (url or "").split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+    return unquote_plus(raw)
+
+
+def kind(url: str, text: str = "") -> str:
+    """What this file is. DELINQUENT wins over everything: a file naming
+    delinquency is the one thing we must never explain away."""
+    text = text or ""
+    # A delinquency signal counts wherever it appears, path included — a file
+    # under /delinquent/ is a lead even when its own name is data.zip.
+    if DELINQUENT.search(f"{url} {text}"):
+        return "DELINQUENT"
+    # Everything that DISMISSES a file must read only the file's own name and
+    # the county's own link text, so a directory name can never dismiss it.
+    label = f"{_called(url)} {text}"
+    if COLLECTION.search(label):
+        return "COLLECTION"
+    if APPRAISAL.search(label):
+        return "APPRAISAL"
+    if GIS.search(label):
+        return "GIS"
+    if ADMIN.search(label):
+        return "ADMIN"
+    return "UNKNOWN"
+
+
+def summarise(files: list) -> dict:
+    """{kind: [urls]} for a county's candidate files."""
+    out = {}
+    for f in files or []:
+        k = kind(f.get("url", ""), f.get("text", ""))
+        out.setdefault(k, []).append(f.get("url", ""))
+    return out
+
+
+def verdict(files: list) -> tuple:
+    """(resolution, why). resolution is 'no_delinquency_file' when every file
+    is accounted for and none of them is delinquency or an unread collection
+    export; 'review' otherwise."""
+    s = summarise(files)
+    if s.get("DELINQUENT"):
+        return "delinquency_file_present", (
+            f"{len(s['DELINQUENT'])} file(s) whose own published name states delinquency")
+    if s.get("COLLECTION"):
+        return "review", (
+            f"{len(s['COLLECTION'])} collector-side file(s) — a collection-transfer export, levy "
+            f"roll or tax roll carries what was billed and may or may not carry what is still "
+            f"owed; a person reads the county's own description of it")
+    if s.get("UNKNOWN"):
+        return "review", f"{len(s['UNKNOWN'])} file(s) this cannot place from their names"
+    if not files:
+        return "no_files", "the probe found no downloadable file at all"
+    bits = ", ".join(f"{len(v)} {k.lower()}" for k, v in sorted(s.items()))
+    return "no_delinquency_file", (
+        f"every downloadable file the probe found is identified by its own published name as "
+        f"something other than delinquency ({bits})")
+
+
+# What each kind MEANS, in words an auditor can check against the file itself.
+MEANS = {
+    "DELINQUENT": "the collector's delinquent / unpaid-account product",
+    "COLLECTION": "a vendor collection-transfer export, which carries bills and may or may not "
+                  "separate delinquent ones",
+    "APPRAISAL": "an appraisal district value roll — what property is worth, not what is owed",
+    "GIS": "a mapping layer — parcel boundaries, roads, plats, flood zones",
+    "ADMIN": "administrative material (tax rates, exemptions, budgets, forms, notices)",
+    "UNKNOWN": "a file whose published name does not say what it contains",
+}

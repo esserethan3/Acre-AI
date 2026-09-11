@@ -5558,12 +5558,12 @@
   "county": "Donley",
   "fetched": [
    "https://www.co.donley.tx.us",
+   "https://www.co.donley.tx.us/page/County.Assessor.Collector",
+   "https://www.co.donley.tx.us/page/Tax.Rate",
+   "https://www.co.donley.tx.us/page/Tax.Rate.Archive",
    "https://www.co.donley.tx.us/page/Open.Records",
    "https://www.co.donley.tx.us/page/Utility.Reports",
-   "https://www.co.donley.tx.us/page/Treasurer.Reports",
-   "https://www.donleycad.org",
-   "https://www.donleycad.org/home/Custom?custurl=/home/DataRecords",
-   "https://www.donleycad.org/home/DataRecords"
+   "https://www.donleycad.org"
   ],
   "files": [
    {
@@ -5619,177 +5619,6 @@
     "text": "December",
     "type": "",
     "url": "https://www.co.donley.tx.us/upload/page/0102/DC UTILITY DEC.xlsx"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Tax Rates",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1769017699_2025+TAX+RATES.xls"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Tax Rates",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1694724399_2022+TAX+RATES.xls"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Utility Usage Report",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1769017458_2025+HOUSE+BILL+3696+REPORT.xlsx"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2023 Utility Usage Report",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1708618723_2023+HOUSE+BILL+3693+REPORT.xlsx"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Utility Usage Report",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1694722259_2022+HOUSE+BILL+3696+REPORT.xlsx"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1783523849_2026+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260706_141025.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2026 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1783696592_Donley+CAD+2026+Certified+Mineral+Open+Records.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752183742_2025+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250709_133514.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2025 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1753733723_DONLEY+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1720621456_2024+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240708_170534.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2024 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722882657_DONLEY+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691516378_2023+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230707_092550.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2023 Certified Mineral Roll (Zip)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691518331_DONLEY+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691520496_2022+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220630_172845.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2022 Certified Mineral Roll (Zip)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691520818_DONLEY+CAD+2022+CERTIFIED+OPEN+RECORDS.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2021 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691591885_2021+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210711_185447.csv"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2021 Certified Mineral Appraisal Roll (Zip)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691592063_2021+MINERAL+OPEN+RECORDS+FILES.zip"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2020 Certified Real and Personal Appraisal Roll (Excel)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1691609556_2020+DONLEY+CAD+REAL+AND+PERSONAL+CERTIFIED+APPRAISAL+ROLL+-+EXCEL.XLS"
-   },
-   {
-    "bytes": 0,
-    "modified": "",
-    "status": 0,
-    "strong": false,
-    "text": "2020 Certified Mineral Roll (Zip)",
-    "type": "",
-    "url": "https://www.donleycad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1691609591_2020+DONLEY+CAD+CERTIFIED+MINERAL+ROLL.ZIP"
    }
   ],
   "ftp": [],
@@ -5816,10 +5645,18 @@
    {
     "text": "Foreclosure & Sheriff Sales",
     "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
+   },
+   {
+    "text": "Foreclosure & Sheriff Sales",
+    "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
+   },
+   {
+    "text": "Foreclosure & Sheriff Sales",
+    "url": "https://www.co.donley.tx.us/page/ForeclosureandSheriffSales"
    }
   ],
   "site": "https://www.co.donley.tx.us",
-  "tax_pages": 0,
+  "tax_pages": 3,
   "vendor_hints": []
  },
  "Duval": {
@@ -13832,6 +13669,7 @@
   "county": "Limestone",
   "fetched": [
    "https://www.co.limestone.tx.us",
+   "https://www.co.limestone.tx.us/page/limestone.County.Assessor.Collector",
    "https://www.co.limestone.tx.us/page/limestone.seniors.landing.activity",
    "https://www.co.limestone.tx.us/page/limestone.CountyCourtApptandFeesReport",
    "https://www.limestonecad.com"
@@ -13839,11 +13677,11 @@
   "files": [],
   "ftp": [],
   "notes": [],
-  "pages_read": 4,
+  "pages_read": 5,
   "portals": [],
   "sale_only": [],
   "site": "https://www.co.limestone.tx.us",
-  "tax_pages": 0,
+  "tax_pages": 1,
   "vendor_hints": []
  },
  "Lipscomb": {

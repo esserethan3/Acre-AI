@@ -617,6 +617,49 @@ for _href, _text in [("/treasurer", "County Treasurer"), ("/sheriff", "Sheriff's
     check(not DSC.FOLLOW.search(f"{_href} {_text}"),
           f"but {_text!r} is not — widening the net is not the same as dropping it")
 
+section("a county's own 'we cannot tell you' sentinel outranks the rule")
+# Travis publishes a delinquent file whose 1st Year Delinquent is "0000" or
+# blank on 4,606 of 8,258 rows carrying $27.4M, and its layout says what that
+# means: "A blank or 0 indicates either the amount due is fees only (no taxes)
+# or that the account was paid off in the previous 24 hours." Fees-only is not
+# delinquent tax; paid off is not delinquent at all; and the file does not say
+# which of the two any row is. positive_delinquent_total would have called all
+# of them DELINQUENT on the strength of a positive balance.
+_cfg = {
+    "delinquent_rule": "positive_delinquent_total",
+    "fields": {"account": "acct", "tax_year": "first_yr", "total_due": "delq"},
+    "undetermined_when": {"field": "tax_year", "values": ["", "0", "0000"],
+                          "because": "the county's layout says 0000 means fees-only or paid off"},
+}
+_rows = [{"acct": "A1", "first_yr": "2021", "delq": "5000.00"},
+         {"acct": "A2", "first_yr": "0000", "delq": "2439.93"},
+         {"acct": "A3", "first_yr": "", "delq": "1658028.55"}]
+_recs, _rej, _exc = A.rows_to_records(_rows, _cfg, county="Travis", county_fips="48453", source={})
+_by = {r.source_account_number: r for r in _recs}
+check(_rej == [], "every row still parses — a sentinel is not a reject")
+check(_by["A1"].delinquent_status == S.STATUS_DELINQUENT, "a row with a real first delinquent year is delinquent")
+check(_by["A2"].delinquent_status == S.STATUS_UNKNOWN
+      and _by["A3"].delinquent_status == S.STATUS_UNKNOWN,
+      "a sentinel row is UNKNOWN however large its balance")
+check(not _by["A2"].reaches_parcel() and not _by["A3"].reaches_parcel(),
+      "and so it never becomes a claim against a parcel")
+check(_by["A3"].total_due == Decimal("1658028.55"),
+      "the money is still recorded — the amount is not in doubt, its meaning is")
+
+_bad = dict(_cfg, undetermined_when={"field": "tax_year", "values": ["0000"]})
+try:
+    A.rows_to_records(_rows, _bad, county="X", county_fips="48000", source={})
+    check(False, "a sentinel with no citation is refused")
+except ValueError as _e:
+    check("because" in str(_e), "a sentinel with no citation is refused, and says why")
+try:
+    A.rows_to_records(_rows, dict(_cfg, delinquent_rule="positive_delinquent_totals"),
+                      county="X", county_fips="48000", source={})
+    check(False, "a mistyped delinquent_rule is refused")
+except ValueError as _e:
+    check("not one of" in str(_e),
+          "a mistyped delinquent_rule is refused rather than silently establishing nothing")
+
 section("a collector that refuses us does not cost us the appraisal district")
 # This branch had no test, and a refactor of the probe's queue left it
 # referencing a variable that no longer existed. Because it only runs when a

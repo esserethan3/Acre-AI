@@ -62,11 +62,25 @@ def latest_snapshot(fips: str) -> str | None:
     return hits[-1] if hits else None
 
 
+class Unstreamable(RuntimeError):
+    """This harness cannot fold this county, and will not guess."""
+
+
 def measure(county: str, fips: str, ing: dict, snapshot: str) -> dict:
     """Fold the snapshot and return the figures a fixture pins."""
     import adapters as A, match as M, stream as ST
     keys = M.ParcelKeys.from_index(county)
     src = {"source_name": county, "parser": A.parser_name(ing.get("adapter", "fixed_width"), county)}
+    if not ing.get("stream"):
+        # A NON-STREAMING COUNTY MUST BE FOLDED THE WAY THE PIPELINE FOLDS IT.
+        # ST.fold walks a file line by line, which is right for Dallas's and
+        # Cameron's fixed-width streams and wrong for a CSV: pointed at Travis
+        # it rejected all 8,259 lines and wrote a fixture claiming zero records
+        # and zero parcels — a "golden" file that pinned the harness's own
+        # failure and would have passed for ever after.
+        raise Unstreamable(
+            f"{county} is configured stream: false, and this harness only folds "
+            f"streaming sources. Pinning it would pin the harness, not the county.")
     acc, rep, cnt = ST.fold(snapshot, ing, county=county, county_fips=fips, source=src, keys=keys,
                             crosswalk=M.load_crosswalk(county), member=ing.get("zip_member"),
                             records_out=None, progress=None)
@@ -132,7 +146,15 @@ def run(names=None, *, require: bool = False, update: bool = False) -> int:
             print(f"  {name}: SKIPPED — {why}")
             skipped += 1
             continue
-        got = measure(name, fips, ing, snap)
+        try:
+            got = measure(name, fips, ing, snap)
+        except Unstreamable as e:
+            # Counted as a skip, never as a pass, and --require still turns it
+            # into a failure — so an unfoldable county is visible rather than
+            # quietly absent from the regression.
+            print(f"  {name}: SKIPPED — {e}")
+            skipped += 1
+            continue
         if update:
             fx["expected"] = got
             fx["snapshot"] = os.path.basename(snap)

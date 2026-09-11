@@ -258,6 +258,43 @@ fingerprinted Parker as Tyler from a jury-management portal. Both patterns are
 now narrowed; the general lesson is that the probe ranks a queue and a person
 reads the page.
 
+Its worst failure was not a false positive but a silent false negative, and it
+took 91 probed counties to see it. Thirty-six of them landed in the review
+queue saying *the tax office's own section was never reached*, which read like
+a statement about small-county websites and was a statement about the probe:
+
+* **The follow pattern did not match "Tax Assessor-Collector".** It required
+  the literal phrases "tax office" or "property tax", so the most important
+  link on every Texas county home page — and the office's name in statute —
+  was never followed, while "Open Records Request" and "Annual Financial
+  Reports" both were. Tyler read eight pages of its finance menu and zero
+  about property tax.
+* **The crawl was depth-first in reverse page order.** Followed links went to
+  the front of the queue as they were parsed, so the last link on a home page
+  was read first and the probe burrowed into whatever that was. Hood spent its
+  budget on open records and marriage licences. Links are now **scored** — 3
+  if the link might BE the data, 2 for the office that holds it, 1 for
+  everything else — and the best unread link is always next.
+* **The appraisal district could only contribute its home page.** One host was
+  "ours", so links found on the CAD — the fallback that exists *because* a
+  small county's tax office often lives there — were classed as external.
+
+Measured on counties that had failed: Leon 1 → 12 pages read, Midland 1 → 13
+(and DISCOVERY_HIGH, 35 candidate files), Kerr 1 → 7, San Jacinto 0 → 5,
+Hood 0 → 2 tax pages. Across the re-run sweep the share of counties reaching
+at least one page about property tax went from **46% to 87%**.
+
+Every lead the old probe produced without reaching a tax page was **deleted**
+rather than kept. A lead from a probe that could not find the tax office says
+nothing about the county, and leaving it in place would have bought coverage
+with rows that do not mean anything — which is the one thing the 254-county
+milestone is not allowed to do.
+
+The leads file itself had a matching bug: `save()` dumped the calling
+process's whole dictionary, making it last-writer-wins, and two sweeps running
+at once took the count *backwards* from 111 probed counties to 89. It now
+re-reads, unions and renames a pid-unique temp file into place.
+
 **`vendors.py` + `vendors.yaml` — the compounding bet.** Cameron's real value
 was never one county: its file is a vendor product, and the repeating-block
 support written for it is a property of the product. The registry records each
@@ -341,6 +378,40 @@ A POSSIBLE never produces DELINQUENT_TAX_SUIT. A county declares
 `suit_evidence: possible` when that is all its file supports, and the evidence
 is kept instead of discarded.
 
+### When the county's own sentinel outranks the rule
+
+A delinquency rule reads a file's structure. It cannot read a footnote. Travis
+publishes an open-data CSV of 8,258 accounts, every one carrying a positive
+`Delinquent Total`, and `positive_delinquent_total` therefore called every one
+of them delinquent. But 4,606 of those rows — $27,359,447.75, median
+$2,439.93, max $1,658,028.55 — set `1st Year Delinquent` to `0000` or blank,
+and Travis's own layout says what that means:
+
+> A blank or 0 indicates either the amount due is fees only (no taxes) or that
+> the account was paid off in the previous 24 hours.
+
+Fees-only is not delinquent tax. Paid off is not delinquent at all. They are
+opposite readings, the file does not distinguish them, and so **neither is
+available to us**. `undetermined_when` lets a county declare the field and the
+values its own documentation calls undetermined; a matching row is UNKNOWN
+whatever the rule concluded, and never reaches a parcel. It requires a
+`because` carrying the county's own words, because suppressing a delinquency
+claim is a decision and a decision with no citation is indistinguishable from
+a bug.
+
+Travis parcels carrying a delinquency claim: **3,295**. The 3,652 rows that
+name a real earliest delinquent year ($54,054,788.13) are the part of that
+file that supports the word. This is why Travis is a county with an automated
+source AND an open question in the records queue.
+
+`check_config` also enforces `DELINQUENT_RULES`, which existed as a list that
+nothing checked. A mistyped rule name fell through every branch and produced a
+run with zero delinquent records and no error — the quietest possible way to
+publish nothing while looking like it worked. A config with NO rule stays
+legal: that is how a county whose semantics nobody has established parses to
+UNKNOWN, and requiring one would push a researcher to assert a rule they do
+not have.
+
 ## Golden fixtures
 
 `regress.py` re-folds a stored snapshot and compares every headline figure
@@ -353,6 +424,14 @@ levy-minus-payment money, a current year held out, a 99.4% join).
 The snapshots are gitignored — they carry owner names — so on a machine
 without them this reports SKIPPED, loudly, and never as a pass. `--require`
 turns a skip into a failure on a runner that is supposed to hold the data.
+
+The harness folds a file line by line, which is right for Dallas's and
+Cameron's fixed-width streams and wrong for a CSV. Pointed at Travis it
+rejected all 8,259 lines and wrote a fixture claiming zero records and zero
+parcels — a golden file pinning the harness's own failure, which would have
+passed for ever after. It now **refuses** a `stream: false` county rather than
+guess, and counts that as a skip, which `--require` still turns into a
+failure. A fixture that pins a bug is worse than no fixture.
 
 ## Records requests: three queues
 

@@ -997,3 +997,126 @@ NEEDS_MORE_RESEARCH, 2 DO_NOT_REQUEST_YET.
 The two numbers are deliberately far apart and neither is the other. Texas is
 fully researched. Texas is 5.5% machine-readable. The second number is what the
 228 requests are for, and the first is what makes it honest to say so.
+
+# Four of the six BLOCKED counties were never blocked
+
+The rule on a refusal is right and stays: a host that says 403 is left alone,
+and nothing about the county is claimed from it. What that rule does not settle
+is whether the refusal is **permanent**. Fisher, Motley and Haskell had all read
+zero pages on the first sweep and all three answer now. So the same question was
+put to the six BLOCKED counties — once more each, from the same environment,
+with no headers, cookies or tricks.
+
+Four of them answer.
+
+**Brazoria**'s tax office pages, previously an Akamai `Access Denied`, now read:
+22 pages, all 22 about property tax. **Lubbock**'s Tax Assessor-Collector and
+Property Tax Collections pages both return 200 where both were 403. **Nueces**'
+tax assessor-collector section reads, 22 pages. **Guadalupe** was never blocked
+at all in the way recorded — its `/tax/` paths return **404**, not 403, which is
+a different finding: the section does not exist at those addresses, and the
+county's readable pages carry the tax material instead.
+
+**Grayson and Liberty still refuse**, on the same paths, and are left exactly as
+they were. Two BLOCKED counties, not six.
+
+## Comal's 503 was a house move
+
+Comal was recorded PARTIAL on the strength of a page its own site index titled
+"Delinquent Tax List", which returned HTTP 503 with no content. It was not down.
+The county's site has **moved** from `co.comal.tx.us` to `comalcounty.gov`, and
+the old path now redirects to the home page. Its site map lists the page at
+`/373/Delinquent-Tax-Roll`, and that page says, in full:
+
+> The Delinquent Tax Roll is available for $40, paid to Comal County, in person
+> or requested online.
+
+So the roll exists, the county says so publicly, and it is not a free download.
+Comal stays PARTIAL and its evidence now records that instead of a 503. The PIA
+request is still the route and a charge should be expected — Government Code
+552.261 permits one. **Nothing was paid and no form was submitted.**
+
+## ProTax is not a tax product
+
+Brazoria's appraisal district publishes `Protax_07242026.zip`, 271,567,371
+bytes. The name reads like a collections system, which is exactly why it needed
+opening rather than assuming.
+
+Its index was read by HTTP range request rather than downloading a quarter of a
+gigabyte: 26 pipe-delimited members, every one appraisal — appraisal notices,
+ARB protest and letter history, BPP, building permits, comments, events,
+improvements and improvement features, income, land, profile, property data,
+protesters, four sales exports, shared property. No tax roll, levy, balance,
+payment, penalty, suit or delinquency member.
+
+And that is not inferred from the member names. The archive ships the vendor's
+own **`ProTax Export File Layouts.pdf`**, 50,935 compressed bytes at a known
+offset; it was extracted with one more range request and read. The words
+*delinquent*, *balance due*, *amount due*, *penalty*, *suit*, *levy* and
+*collect* do not appear in it once. The layouts are improvement class codes,
+depreciation percentages, detail areas and unit prices.
+
+Recorded as the `protax_cama_export` family, `is_a_delinquency_source: false`,
+so the next county publishing a "ProTax" file costs nobody a second day. The
+whole finding cost three range requests.
+
+## Nueces runs ACT and does not publish the ACT file
+
+Nueces' account lookup runs on `actweb.acttax.com` — the same vendor whose
+`trwfile` delinquent export Dallas and Angelina publish and this project already
+parses. So its servers were asked for the bulk paths by name: **37 requested, 36
+answered by a live server, every one 404, no candidate file.** Brazoria's were
+asked too (74 requested, 74 answered) and Lubbock's (74 requested, 74 answered),
+with the same result.
+
+That the vendor CAN produce a delinquent export is the strongest possible reason
+to ask Nueces for one — and it is not evidence that Nueces publishes it. The
+request for that county names the product.
+
+| | before | after |
+|---|---:|---:|
+| BLOCKED | 6 | **2** |
+| RECORDS_REQUEST_REQUIRED | 225 | 229 |
+| Researched | 254 | 254 |
+
+## Three counties' tax levies were sitting in the queue as fee estimates
+
+The records-request tracker carries a `fee_estimate` per county, derived by
+taking the first dollar amount in any of that county's evidence rows. Reading
+the generated queue after this round:
+
+| County | "fee estimate" | what it actually is |
+|---|---|---|
+| Callahan | $33,211,951.38 | the county's annual tax levy |
+| Montague | $21,174,070.86 | the county's annual tax levy |
+| Morris | $16,949,212.20 | the 2025 roll's billed total |
+| El Paso | $73.20 | a real fee — "the DTR file costs $73.20" |
+| Ellis | $40.00 | a real fee — "The fee is $40.00" |
+
+Whoever worked that queue would have read a county's annual levy as the price
+of a public-information request. And the pattern required cents, so it missed
+the genuine whole-dollar ones — including Comal's "available for $40", the
+clearest stated price in the state.
+
+**A fee is a fee only when the county calls it one.** The amount now has to sit
+beside a word that makes it a price — *fee, charge, cost, payable, available
+for, per page* — and not beside one that makes it a tax total — *levy, levied,
+outstanding, owed, balance, taxable, total*. Not the bare word "tax": every one
+of these sentences is about the delinquent tax roll, so "tax" is always nearby,
+and excluding on it threw out El Paso's and Comal's real ones.
+
+Four fees remain in the tracker and each is a price a county states: Bexar $10
+(the statutory written-statement fee), Comal $40, El Paso $73.20, Ellis $40.00.
+
+### And a derived field has to be correctable
+
+Re-deriving the three bad ones as "no fee" **left the wrong numbers in place**.
+The tracker's upsert read an empty string as "no opinion, keep what is there" —
+sensible protection for a person's own hand-entered figure, and it made the
+derived field impossible to correct. `None` now means *not supplied, keep it*
+and `""` means *the caller looked and there is no fee*. Both are tested.
+
+This is the second time this round that a guard written for one good reason
+turned out to prevent a correction. The other was a milestone assertion that
+encoded partial coverage as an invariant. Both were found by running the thing
+and reading the output rather than by re-reading the code.

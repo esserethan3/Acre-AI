@@ -179,9 +179,17 @@ def generate(county: str, county_fips: str, *, office: str | None = None,
 
 def track(county: str, county_fips: str, *, office: str | None = None, contact_page: str | None = None,
           request_file: str | None = None, status: str = "GENERATED", notes: str = "",
-          queue: str = "NEEDS_MORE_RESEARCH", fee_estimate: str = "", path: str = TRACKER) -> None:
+          queue: str = "NEEDS_MORE_RESEARCH", fee_estimate: str | None = None,
+          path: str = TRACKER) -> None:
     """Upsert the county's row. NEVER sets request_sent — only a person does
-    that, by editing this file or passing it explicitly elsewhere."""
+    that, by editing this file or passing it explicitly elsewhere.
+
+    `fee_estimate` distinguishes NOT SUPPLIED (None — keep whatever is there,
+    which may be a person's own entry) from SUPPLIED AS NOTHING ("" — the
+    caller looked and there is no fee, so clear it). Without that distinction a
+    derived field cannot be corrected: three counties' tax LEVIES were recorded
+    as fee estimates, and re-deriving them as empty left the wrong numbers in
+    place because empty read as "no opinion"."""
     rows, seen = [], False
     if os.path.exists(path):
         with open(path, encoding="utf-8", newline="") as fh:
@@ -193,7 +201,8 @@ def track(county: str, county_fips: str, *, office: str | None = None, contact_p
                       "request_generated": date.today().isoformat(),
                       "request_file": request_file or r.get("request_file", ""),
                       "queue": queue or r.get("queue", ""),
-                      "fee_estimate": fee_estimate or r.get("fee_estimate", ""),
+                      "fee_estimate": (r.get("fee_estimate", "") if fee_estimate is None
+                                       else fee_estimate),
                       "status": status, "notes": notes or r.get("notes", "")})
             # A person's own entries are never overwritten by a regeneration.
             if r.get("date_sent") and not r.get("response_due_date"):
@@ -203,7 +212,7 @@ def track(county: str, county_fips: str, *, office: str | None = None, contact_p
         rows.append({"county": county, "county_fips": county_fips, "office": office or "",
                      "contact_page": contact_page or "", "request_generated": date.today().isoformat(),
                      "request_file": request_file or "", "queue": queue,
-                     "fee_estimate": fee_estimate, "request_sent": "no", "date_sent": "",
+                     "fee_estimate": fee_estimate or "", "request_sent": "no", "date_sent": "",
                      "response_due_date": "", "response_received": "no", "response_date": "",
                      "file_received": "no", "format": "", "responsive_records": "",
                      "appeal_needed": "no", "status": status, "notes": notes})

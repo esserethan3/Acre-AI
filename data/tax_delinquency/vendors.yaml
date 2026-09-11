@@ -594,6 +594,51 @@ vendors:
       PDF taxroll books, and Jones publishes a "Tax Levy" PDF; those belong to printed_taxroll_pdf.
       No county may be given this family on the platform alone — the platform is a website vendor and
       the roll is a collections-system export, and forty-four counties on it publish no roll at all.
+  protax_cama_export:
+    key: protax_cama_export
+    name: ProTax CAMA export (appraisal, despite the name)
+    product: A single large zip named Protax_<MMDDYYYY>.zip holding 26 pipe-delimited ProTax_*.txt
+      members plus the vendor's own layout documents
+    versions: []
+    confidence: CONFIRMED
+    what_it_is: 'A NEGATIVE finding recorded because the NAME is the trap. "ProTax" reads like a tax
+      collection product and is the appraisal district''s CAMA and ARB export. Brazoria publishes
+      271,567,371 bytes of it. Its 26 members are ApprNoticeExport, ARBExport, ARBInquiryExport,
+      ARBInquiryLetterHistoryExport, ARBLetterHistory, ARBOnlineOfferExport, BPPExport,
+      BPPRealLinkExport, BuildingPermitExport, BuildingPermitPropertyExport, CommentsExport,
+      EventsExport, ImprovementExport, ImprovementFeaturesExport, IncomeExport, LandExport,
+      ProfileExport, PropDataExport, ProtesterExport, four SalesExport variants,
+      SalesImprovementExport, SalesLandExport and SharedPropExport.
+
+      There is no collections member: no tax roll, no levy, no balance, no payment, no penalty, no
+      suit, no delinquency. That is not inferred from the filenames. The zip ships the vendor''s own
+      "ProTax Export File Layouts.pdf", which was extracted by HTTP range request rather than
+      downloading 271 MB, and read: the word delinquent does not appear in it, nor balance due,
+      amount due, penalty, suit, levy or collect — not once in the whole document. The layouts are
+      improvement class codes, depreciation percentages, detail areas and unit prices.
+
+      A county publishing this has published its appraisal database, which is worth having and is not
+      what this registry is for.'
+    is_a_delinquency_source: false
+    verified_on:
+    - Brazoria
+    document_confirmed_for:
+    - Brazoria
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - /public-gis-and-property-data-downloads/
+    download_patterns:
+    - Protax_<MMDDYYYY>.zip
+    file_formats:
+    - pipe_delimited_txt_in_zip
+    file_signatures:
+    - members named ProTax_*Export.txt
+    - an ARBExport member, which is protest data and belongs to the appraisal side
+    - the zip carries 'ProTax Export File Layouts.pdf' next to the data
+    notes: The layout PDF is 50,935 compressed bytes at a known offset inside the archive, so the
+      whole finding cost three range requests and no bulk download. Anyone re-checking this should
+      do the same rather than pulling the archive.
   printed_taxroll_pdf:
     key: printed_taxroll_pdf
     name: Printed certified tax roll (A0x report set)

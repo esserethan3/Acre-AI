@@ -243,6 +243,16 @@ source that is the roll as BILLED with no collections position in it at all.
 file — so a county publishing only PDFs is `NONE_FOUND` whatever else it prints.
 The suite asserts the committed registry validates clean.
 
+**A refusal is not necessarily permanent.** The rule on a 403 stands: the host
+is left alone and nothing about the county is claimed from it. But that rule
+does not say whether the refusal will still be there tomorrow, and three
+counties that read ZERO pages on the first sweep all answer now. Asked once
+more — same environment, no headers, no tricks — four of the six BLOCKED
+counties answer as well, and Comal's 503 turns out to have been a site move
+rather than an outage. BLOCKED is 2, not 6, and the two that remain refuse on
+the same paths they refused before. Re-asking is not working around a refusal;
+it is finding out whether there is still one.
+
 ## Making each county cheaper than the last
 
 Twenty-one counties researched one browser tab at a time is a rate that never

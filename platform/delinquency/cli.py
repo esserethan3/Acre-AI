@@ -133,6 +133,39 @@ def request_queue(c: dict) -> str:
     return "NEEDS_MORE_RESEARCH"
 
 
+# A FEE IS A FEE ONLY WHEN THE COUNTY CALLS IT ONE.
+#
+# This took the first dollar amount in any evidence row, which put three
+# counties' TAX LEVIES in the records-request tracker as what a public
+# information request would cost: Callahan $33,211,951.38, Montague
+# $21,174,070.86, Morris $16,949,212.20. Whoever works that queue would be
+# reading a county's annual levy as a price. It also missed the real ones that
+# are whole dollars — Comal's page says the roll "is available for $40".
+#
+# So the amount has to sit next to a word that makes it a price, and not next
+# to one that makes it a tax total. El Paso's "the DTR file costs $73.20",
+# Ellis' "The fee is $40.00" and Bexar's "$10 statutory fee" still read.
+# Grouped, and ending on a digit: "[$]40, paid to Comal County" must yield $40
+# and not "$40," — the comma belongs to the sentence.
+_MONEY = re.compile(r"\$\s?\d{1,3}(?:,\d{3})*(?:\.\d{2})?")
+_A_PRICE = re.compile(r"fee|charge|cost|payable|available for|price|per page|deposit", re.I)
+# Not the bare word "tax": every one of these sentences is ABOUT the delinquent
+# tax roll, so "tax" is always nearby and excluding on it rejected El Paso's
+# real "the DTR file costs $73.20" and Comal's "available for $40". What marks
+# a tax TOTAL is the arithmetic around it.
+_A_TAX_TOTAL = re.compile(r"levy|levied|outstanding|owed|balance|taxable|total", re.I)
+
+
+def _fee_the_county_states(county: dict) -> str:
+    for e in county.get("evidence") or []:
+        saw = str(e.get("saw") or "")
+        for m in _MONEY.finditer(saw):
+            near = saw[max(0, m.start() - 80):m.end() + 40]
+            if _A_PRICE.search(near) and not _A_TAX_TOTAL.search(near):
+                return m.group(0)
+    return ""
+
+
 def cmd_requests(args) -> int:
     counties = R.load()
     made, by_queue = 0, {}
@@ -145,12 +178,7 @@ def cmd_requests(args) -> int:
         contact = (c.get("primary_collector") or {}).get("official_url")
         p = RQ.generate(name, c["county_fips"], office=office, contact_page=contact,
                         notes=c.get("notes") and f"- {c['notes']}")
-        fee = ""
-        for e in c.get("evidence") or []:
-            m = re.search(r"\$[\d,]+\.\d{2}", str(e.get("saw") or ""))
-            if m:
-                fee = m.group(0)
-                break
+        fee = _fee_the_county_states(c)
         RQ.track(name, c["county_fips"], office=office, contact_page=contact, request_file=p,
                  queue=queue, fee_estimate=fee)
         made += 1

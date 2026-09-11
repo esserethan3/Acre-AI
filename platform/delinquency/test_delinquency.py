@@ -20,6 +20,20 @@ import match as M             # noqa: E402
 import normalize as N         # noqa: E402
 import registry as R          # noqa: E402
 import requests_gen as RQ     # noqa: E402
+import csv as _csv               # noqa: E402
+import tempfile as _tempfile     # noqa: E402
+
+_TMP = _tempfile.mkdtemp(prefix="acre-delinq-test-")
+
+
+def _fee_of(path, county):
+    with open(path, encoding="utf-8", newline="") as fh:
+        for row in _csv.DictReader(fh):
+            if row.get("county") == county:
+                return row.get("fee_estimate", "")
+    return None
+
+
 import schema as S            # noqa: E402
 import stream as ST           # noqa: E402
 import validate as V          # noqa: E402
@@ -543,6 +557,46 @@ import requests_gen as RQ2
 check(RQ2.response_due("2026-09-11") == "2026-09-25",
       f"ten business days skips weekends ({RQ2.response_due('2026-09-11')})")
 check(RQ2.response_due("") == "", "an unsent request has no due date")
+
+# A FEE IS A FEE ONLY WHEN THE COUNTY CALLS IT ONE. The queue took the first
+# dollar amount in any evidence row, so three counties' annual TAX LEVIES were
+# sitting in the records-request tracker as what a public information request
+# would cost — Callahan $33,211,951.38, Montague $21,174,070.86, Morris
+# $16,949,212.20. Whoever worked that queue would have read a county's levy as
+# a price. It also missed the real whole-dollar ones.
+import cli as CLI2                  # noqa: E402
+
+
+def _saw(text):
+    return {"evidence": [{"url": "u", "checked": "2026-09-11", "saw": text}]}
+
+
+check(CLI2._fee_the_county_states(_saw(
+    "footer totals 70,925 property-units, $6,892,053,942 taxable, $33,211,951.38 tax")) == "",
+    "a levy total is not a fee, however many dollar signs it has")
+check(CLI2._fee_the_county_states(_saw(
+    "Tax_Amount positive on 49,167 rows totalling $16,949,212.20")) == "",
+    "nor is a roll's billed total")
+check(CLI2._fee_the_county_states(_saw(
+    "the DTR file costs $73.20, is processed on request")) == "$73.20",
+    "a price the county states is a fee")
+check(CLI2._fee_the_county_states(_saw(
+    "The Delinquent Tax Roll is available for $40, paid to Comal County")) == "$40",
+    "including a whole-dollar one, and the sentence's comma is not part of it")
+check(CLI2._fee_the_county_states(_saw("a $10 statutory fee")) == "$10",
+      "and one the statute sets")
+
+# A DERIVED FIELD MUST BE CORRECTABLE. Re-deriving those three as "no fee" left
+# the wrong numbers in the tracker, because an empty string read as "no
+# opinion, keep what is there". None means keep; "" means the caller looked.
+_t = os.path.join(_TMP, "fees.csv")
+RQ2.track("Testville", "48999", queue="READY_TO_SEND", fee_estimate="$999.99", path=_t)
+RQ2.track("Testville", "48999", queue="READY_TO_SEND", path=_t)
+check(_fee_of(_t, "Testville") == "$999.99",
+      "a fee nobody re-derived survives a regeneration — it may be a person's own entry")
+RQ2.track("Testville", "48999", queue="READY_TO_SEND", fee_estimate="", path=_t)
+check(_fee_of(_t, "Testville") == "",
+      "but a caller that looked and found none clears it, so a wrong fee can be corrected")
 
 # ------------------------------------------------- the statewide milestone
 section("the registry's own vocabulary is enforced, not decorative")

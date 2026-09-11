@@ -522,10 +522,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Bandera:
     county_name: Bandera
     county_fips: '48019'
@@ -1315,10 +1315,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Brown:
     county_name: Brown
     county_fips: '48049'
@@ -5307,10 +5307,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Hall:
     county_name: Hall
     county_fips: '48191'
@@ -6450,10 +6450,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Jasper:
     county_name: Jasper
     county_fips: '48241'
@@ -8068,10 +8068,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Marion:
     county_name: Marion
     county_fips: '48315'
@@ -8524,10 +8524,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Menard:
     county_name: Menard
     county_fips: '48327'
@@ -11193,10 +11193,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Swisher:
     county_name: Swisher
     county_fips: '48437'
@@ -13028,10 +13028,10 @@ counties:
       current_year_policy: UNKNOWN
       tax_suit_confidence: UNKNOWN
     vendor:
-      key: bis
-      name: bis
+      key: null
+      name: null
       version: null
-      proof: SUSPECTED
+      proof: UNKNOWN
   Yoakum:
     county_name: Yoakum
     county_fips: '48501'

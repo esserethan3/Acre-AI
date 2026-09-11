@@ -107,6 +107,22 @@ DELINQUENT_RULES = ("rows_are_delinquent", "flag_column", "past_due_date_with_ba
                     "positive_delinquent_total", "prior_year_with_balance")
 
 
+# The date spellings _ymd understands. A format outside this set fell through
+# to the YYYYMMDD branch and nulled EVERY date in the file — and because
+# past_due_date_with_balance needs a date, the run then established nothing
+# delinquent and looked like a county with no delinquency rather than a typo.
+# Tarrant's config said "MM/DD/YYYY", which is what its layout document calls
+# the format and the obvious thing to write.
+DATE_FORMATS = {"YYYYMMDD", "MMDDYYYY"}
+DATE_ALIASES = {"MM/DD/YYYY": "MMDDYYYY", "MM-DD-YYYY": "MMDDYYYY",
+                "YYYY-MM-DD": "YYYYMMDD", "YYYY/MM/DD": "YYYYMMDD"}
+
+
+def date_format(cfg: dict) -> str:
+    raw = str(cfg.get("date_format", "YYYYMMDD")).strip().upper()
+    return DATE_ALIASES.get(raw, raw)
+
+
 def check_config(cfg: dict) -> None:
     """Refuse a county config that cannot mean what it says. Raises ValueError.
 
@@ -115,6 +131,11 @@ def check_config(cfg: dict) -> None:
     no error — the quietest possible way to publish nothing while looking
     like it worked.
     """
+    fmt = date_format(cfg)
+    if fmt not in DATE_FORMATS:
+        raise ValueError(f"date_format {cfg.get('date_format')!r} is not one of "
+                         f"{sorted(DATE_FORMATS)} (or an accepted punctuated spelling). "
+                         f"An unknown format nulls every date in the file silently.")
     rule = cfg.get("delinquent_rule")
     if rule is not None and rule not in DELINQUENT_RULES:
         raise ValueError(f"delinquent_rule {rule!r} is not one of {DELINQUENT_RULES}. "
@@ -314,7 +335,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
     # bankruptcy number. Declared per county so a date column is never treated
     # as truthy by accident.
     nonempty = set(cfg.get("flag_nonempty") or ())
-    dfmt = cfg.get("date_format", "YYYYMMDD")
+    dfmt = date_format(cfg)
     # A documented slice of the source account used as the MATCH key. Travis
     # writes a 14-digit account that is "0" + a 9-digit property id + a 4-digit
     # sequence; ACRE's Travis apn is that 9-digit id. The slice is declared per

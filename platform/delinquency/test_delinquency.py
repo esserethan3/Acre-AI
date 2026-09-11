@@ -851,6 +851,74 @@ check(FK.kind_of({"url": "https://x.org/delinquent/data.zip",
       "and no heading can explain away a delinquency signal in the path")
 
 
+section("an office's name and a taxing unit's name are not descriptions of a file")
+# Lipscomb publishes twenty-two truth-in-taxation rate worksheets under a
+# banner reading "ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR
+# COUNTY TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED". That banner placed every
+# one of them as a collector product and held the county in the review queue
+# on the strength of a mailing address.
+_banner = ("ALL PUBLIC INFORMATION REQUESTS SHOULD BE SUBMITTED TO OUR COUNTY "
+           "TAX ASSESSOR-COLLECTOR BY MAIL OR EMAILED")
+check(FK.kind_of({"url": "https://x.org/u/cbobooker_city_2022.xls",
+                  "text": "2022 Tax Rate Calculation Worksheet - Booker City",
+                  "section": _banner}) == "ADMIN",
+      "the officer's title in a page banner does not make a rate worksheet a collector file")
+check(FK.kind("https://x.org/f/2023-COLLECTOR-FILE.zip", "") == "COLLECTION",
+      "the collector's actual product still reads as one")
+check(FK.kind_of({"url": "https://x.org/f/rates.pdf",
+                  "text": "2024 Adopted Tax Rates with Collector Information"}) == "ADMIN",
+      "and a rate sheet carrying the collectors' contact details is still a rate sheet")
+
+# A label shaped "<what it is> - <whose it is>" describes on the left and names
+# a taxing unit on the right. Reading the whole label placed these as mapping
+# layers off "Road" and "Water District".
+check(FK.kind_of({"url": "https://x.org/u/rfmfarm_market_road_2023.xls",
+                  "text": "2023 Tax Rate Calculation Worksheet - Farm Market Road"}) == "ADMIN",
+      "a taxing unit called Farm Market Road does not make its rate worksheet a road layer")
+check(FK.kind_of({"url": "https://x.org/u/wnp.xls",
+                  "text": "2023 Tax Rate Calculation Worksheet - North Plains Water District"})
+      == "ADMIN", "nor does one called a Water District")
+check(FK.kind_of({"url": "https://x.org/f/s.zip", "text": "Supplemental Roll #23 - 2025"})
+      == "APPRAISAL", "a head that does describe still decides")
+check(FK.kind_of({"url": "https://x.org/f/a.zip", "text": "2024 - Certified Appraisal Roll"})
+      == "APPRAISAL", "and a head that says nothing hands back to the whole label")
+check(FK.kind_of({"url": "https://x.org/f/d.zip", "text": "Delinquent Roll - Booker ISD"})
+      == "DELINQUENT", "delinquency is settled before any of this and cannot be split off")
+
+# Loving and Wilbarger publish a taxing-unit code table beside their appraisal
+# rolls. It was placed only because "INFORMATION" contains "form".
+check(FK.kind_of({"url": "https://x.org/Forms/ExcelDownload?fileName=Location+Code+"
+                         "Jurisdiction+Information.csv",
+                  "text": "Location Code Jurisdiction Information"}) == "ADMIN",
+      "a taxing-unit code table is named for what it is, not for a substring of 'information'")
+
+
+section("the foreclosure tail is delinquency, and it is never countywide")
+# Morris publishes "Tax Sale - August 4, 2026"; San Saba six sale notices;
+# Throckmorton a notice of resale. San Saba's were reading as APPRAISAL because
+# "Notice_of_Sale_.pdf" matched that pattern's "notices", and Morris' was
+# unplaceable. None of the three was named right.
+check(FK.kind_of({"url": "https://x.org/f/1748622375_Notice_ of_ Sale_.pdf",
+                  "text": "July 1, 2025  Tax Sale"}) == "SALE",
+      "a tax-sale notice is not an appraisal notice")
+check(FK.kind_of({"url": "https://x.org/f/august 26 tax sale list.pdf",
+                  "text": "Tax Sale - August 4, 2026"}) == "SALE",
+      "and a sale list is placed, not left unplaceable")
+check(FK.kind_of({"url": "https://x.org/f/UPDATED-Notice-of-Resale-2024.pdf",
+                  "text": "November 20, 2024"}) == "SALE",
+      "a resale notice too, from the filename when the label is a date")
+check(FK.kind_of({"url": "https://x.org/f/STRUCK_OFF_2025.zip", "text": ""}) == "SALE",
+      "struck-off inventory is the same tail, and is no longer promised as a countywide roll")
+check(FK.kind_of({"url": "https://x.org/f/trwfile.100.zip", "text": "Delinquent Tax Roll"})
+      == "DELINQUENT", "while the collector's countywide roll keeps its own name")
+_sale = FK.verdict([{"url": "https://x.org/f/2025-certified-appraisal-roll.zip", "text": ""},
+                    {"url": "https://x.org/f/tax sale list.pdf", "text": "Tax Sale"}])
+check(_sale[0] == "sale_list_only",
+      "a county whose only delinquency material is a sale notice gets its own resolution")
+check("never a countywide roll" in _sale[1],
+      "and the reason says why that is not coverage")
+
+
 section("the county's own words are recovered, never invented")
 # The sweep scraped most hrefs out of page source and recorded them with a
 # placeholder instead of a label, so "2025-Gaines-Real-Certified.zip" arrived

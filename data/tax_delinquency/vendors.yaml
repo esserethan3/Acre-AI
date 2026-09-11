@@ -537,6 +537,63 @@ vendors:
     - 534-byte fixed-width records
     - a SUIT column valued A, J or L
     - a DEFERRAL column valued D
+  collector_roll_csv_dpi:
+    key: collector_roll_csv_dpi
+    name: Collector tax roll CSV (Dpi / monthly-PI schema)
+    product: A single flat CSV, one row per ACCOUNT AND TAXING UNIT, named "<COUNTY> CAD <YEAR> Tax
+      Roll.csv" and published beside the appraisal rolls on the district's Data Records page
+    versions: []
+    confidence: PROBABLE
+    what_it_is: 'The collections system''s own roll, and the first machine-readable one found on this
+      web platform. It is the collector''s product, not the appraisal district''s: one row per account
+      per taxing unit, carrying Tax_Rate and Jurisdiction per unit, Tax_Amount (levied) and Tax_Due
+      (outstanding), Penalty, Additional_Penalty, Discount and a month-by-month penalty-and-interest
+      schedule (Oct_PI ... Jun_PI).
+
+      Its schema is DELINQUENCY-CAPABLE and that is why it is recorded. It carries Delinquent_Start_Date,
+      Delinquent_Work_Month_Adj and Delinquent_Work_Year_Adj (plus _Additional variants); Has_Suit,
+      Suit_Code and Suit_Number; Has_Bankruptcy, Has_Judgement, Has_Other; Is_Tax_Deferred with
+      Tax_Deferral_Beginning_Date and Tax_Deferral_Ending_Date — which is exactly the deferral marking
+      Tax Code 33.03(b) requires on a delinquent roll; and Is_Ag_Rollback and ARB_Penalty_Amount.
+
+      IN THE ONE SNAPSHOT MEASURED IT CARRIES NO DELINQUENCY. Morris 2025: 58,655 taxing-unit rows,
+      16 units, Dpi_Year 2025 and Dpi_Month 10. Delinquent_Start_Date is EMPTY on all 58,655 rows;
+      Has_Suit is False and Suit_Code empty on all 58,655; Is_Tax_Deferred is True on 7. Tax_Amount
+      is positive on 49,167 rows totalling $16,949,212.20 and Tax_Due is positive on 45,988 totalling
+      $16,268,963.62 — 96.0% of the levy still outstanding. A roll with 96% of the levy unpaid and
+      the delinquency date unset everywhere is a capture taken AT BILLING, in October, before the
+      February 1 delinquency date. Every unpaid line in it is a current bill.
+
+      So the file is not a delinquency source, and reading Tax_Due as debt would be the exact error
+      of inferring delinquency from an unpaid bill. What it establishes is better than a negative: the
+      electronic roll exists, the vendor''s export already has the delinquency columns, and the district
+      publishes it openly. The action a county in this family deserves is a request for the SAME export
+      refreshed after February 1 — not a records request built from nothing.'
+    is_a_delinquency_source: false
+    verified_on:
+    - Morris
+    document_confirmed_for: []
+    assumed_for: []
+    ruled_out_for: []
+    url_patterns:
+    - /home/DataRecords
+    - /Forms/ExcelDownload?subPath=Data Records&fileName=<epoch>_<COUNTY> CAD <YEAR> Tax Roll.csv
+    download_patterns:
+    - <COUNTY> CAD <YEAR> Tax Roll.csv
+    file_formats:
+    - csv
+    file_signatures:
+    - a header carrying Tax_Amount and Tax_Due beside Delinquent_Start_Date
+    - Has_Suit / Suit_Code / Suit_Number columns
+    - Is_Tax_Deferred with Tax_Deferral_Beginning_Date and Tax_Deferral_Ending_Date
+    - a monthly penalty-and-interest schedule Oct_PI through Jun_PI
+    - Dpi_Year / Dpi_Month naming the month the roll was captured
+    notes: Found by reading the Data Records listing of all 45 counties on this CAD web platform —
+      5,440 files, against the 200 the link crawl had reached. Morris is the ONLY one of the 45
+      publishing a machine-readable collector roll. Lynn's "2021 Tax Roll" and Morris' own 2024 are
+      PDF taxroll books, and Jones publishes a "Tax Levy" PDF; those belong to printed_taxroll_pdf.
+      No county may be given this family on the platform alone — the platform is a website vendor and
+      the roll is a collections-system export, and forty-four counties on it publish no roll at all.
   printed_taxroll_pdf:
     key: printed_taxroll_pdf
     name: Printed certified tax roll (A0x report set)

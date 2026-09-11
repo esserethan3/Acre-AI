@@ -146,12 +146,23 @@ def kind(url: str, text: str = "") -> str:
     return "UNKNOWN"
 
 
+def words(f: dict) -> str:
+    """Everything the county wrote about this file: the link's own text and the
+    heading it sits under. A label of "2024" says nothing; the same link under
+    a heading reading "Delinquent Tax Roll Reports" says everything, and the
+    heading is as much the county's own description as the anchor is."""
+    return f"{f.get('text') or ''} {f.get('section') or ''}".strip()
+
+
+def kind_of(f: dict) -> str:
+    return kind(f.get("url", ""), words(f))
+
+
 def summarise(files: list) -> dict:
     """{kind: [urls]} for a county's candidate files."""
     out = {}
     for f in files or []:
-        k = kind(f.get("url", ""), f.get("text", ""))
-        out.setdefault(k, []).append(f.get("url", ""))
+        out.setdefault(kind_of(f), []).append(f.get("url", ""))
     return out
 
 

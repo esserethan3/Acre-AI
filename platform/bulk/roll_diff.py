@@ -512,9 +512,64 @@ def tenure(path: str, vintages: tuple = TENURE_VINTAGES, dry: bool = False, keep
     return summary
 
 
+def recount(path: str, dry: bool = False) -> dict:
+    """Re-derive the within-a-mile roll fields from what is already stamped.
+
+    The per-record facts — parcel.roll_new and parcel.roll_owner_changed — were
+    settled when the older roll was compared, and they do not change. Only the
+    NEIGHBOUR arithmetic over them was wrong, because it counted quarantined
+    shells as neighbours (county_repair marks those: geometry-only records
+    filed under a county that does not contain them, clustered just across the
+    line where the real border parcels are).
+
+    So this recomputes the two aggregates locally from the stamped flags with
+    the shells left out, and needs no network: a full re-run would re-download
+    and re-convert a StratMap vintage per county to re-derive facts that are
+    already on disk and already correct.
+    """
+    lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.roll_new",
+                                      "parcel.roll_owner_changed", "parcel.roll_prev",
+                                      cadio.QUARANTINE))
+    keys, lons, lats, new_mask, both_mask, chg_mask = [], [], [], [], [], []
+    shells = 0
+    for apn, r in lite.items():
+        if cadio.quarantined(r):
+            shells += 1
+            continue
+        if r.get("parcel.roll_prev") is None:
+            continue                  # never diffed: nothing to recount
+        lon, lat = r.get("location.lon"), r.get("location.lat")
+        if lon is None or lat is None:
+            continue
+        is_new = bool(r.get("parcel.roll_new"))
+        keys.append(apn); lons.append(lon); lats.append(lat)
+        new_mask.append(is_new); both_mask.append(not is_new)
+        chg_mask.append(bool(r.get("parcel.roll_owner_changed")))
+    if not keys:
+        return {"parcels": 0, "shells": shells, "status": "nothing diffed"}
+    lat0 = sum(lats) / len(lats)
+    new_1mi, _ = counts(lons, lats, new_mask, new_mask, lat0)
+    both_1mi, chg_1mi = counts(lons, lats, both_mask, chg_mask, lat0)
+    updates = {}
+    for i, apn in enumerate(keys):
+        u = {"parcel.roll_new_1mi": int(new_1mi[i])}
+        if both_1mi[i] > 0:
+            u["parcel.roll_turnover_1mi_pct"] = round(100.0 * float(chg_1mi[i]) / float(both_1mi[i]), 1)
+        updates[apn] = u
+    if not dry:
+        # drop= clears both fields from EVERY record first, so a shell that
+        # used to carry a count stops carrying one.
+        cadio.stamp(path, updates, st, drop=("parcel.roll_new_1mi",
+                                             "parcel.roll_turnover_1mi_pct"))
+    return {"parcels": len(keys), "shells": shells, "status": "ok"}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--recount", action="store_true",
+                    help="re-derive the within-a-mile fields from the stamped flags, "
+                         "excluding quarantined shells; no download")
     ap.add_argument("--tenure", action="store_true", help=f"the tenure bracket against the {TENURE_VINTAGES} vintages instead of the roll diff")
     ap.add_argument("--counties", help="comma-separated list (with --tenure or the roll diff)")
     ap.add_argument("--skip-done", action="store_true", help="with --tenure: skip counties already in the tenure ledger")
@@ -528,6 +583,16 @@ def main() -> None:
     paths = ([os.path.join(a.cad_dir, f"{a.county}.json")] if a.county else
              [os.path.join(a.cad_dir, f"{c.strip()}.json") for c in a.counties.split(",") if c.strip()] if a.counties else
              cadio.county_paths(a.cad_dir))
+    if a.recount:
+        for p in paths:
+            c = os.path.basename(p)[:-5]
+            try:
+                s = recount(p, dry=a.dry_run)
+            except (OSError, ValueError, cadio.Clobbered) as e:
+                print(f"{c:<14} {e}"); continue
+            print(f"{c:<14} recounted {s['parcels']:>8,} parcels, "
+                  f"{s['shells']:>5,} shells left out  ({s['status']})", flush=True)
+        return
     if a.tenure:
         done = {}
         if a.skip_done and os.path.exists(TENURE_LEDGER):

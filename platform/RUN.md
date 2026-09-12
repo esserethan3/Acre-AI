@@ -102,6 +102,9 @@ python3 platform/bulk/ccn_bulk.py --all             # water + sewer CCN (fast, l
 # local layers the passes read (each pulled once from its public source):
 python3 platform/bulk/build_cities.py               # city limits
 python3 platform/bulk/build_county_bounds.py        # county lines at containment resolution → data/boundaries/tx_counties.geojson (county_shapes, county_audit, county_repair and the launch gate read it; the display layer in app/tx cannot answer containment)
+python3 platform/bulk/county_audit.py --classes      # which parcels are filed under a county that does not contain them, segmented by evidence (writes cad_local/county_audit.json)
+python3 platform/bulk/county_repair.py --apply       # stamp the verdict onto the counties already loaded: parcel.county_offset_m, parcel.county_geom, and _quarantine on the geometry-only shells
+python3 platform/bulk/roll_diff.py --all --recount   # re-derive the within-a-mile roll fields with the shells left out (no download)
 python3 platform/bulk/build_overlays.py <src_dir>   # agency boundary shapefiles → data/overlays/*.geojson (the generic converter)
 python3 platform/bulk/build_ccn.py <src_dir>        # PUC water and sewer CCN service areas → ccn_water/ccn_sewer.geojson (ccn_bulk stamps them)
 python3 platform/bulk/build_districts.py            # every Texas water and utility district, fourteen kinds, as one overlay

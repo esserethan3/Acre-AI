@@ -282,7 +282,7 @@ def check_data_integrity() -> None:
             _shapes = _county_shapes()
             if _shapes:
                 outside, unmarked, worst = 0, 0, 0.0
-                for _cty in sorted(_shapes):
+                for _cty in sorted(_shapes.shapes()):
                     rows = con.execute(
                         'select "location.lon", "location.lat",'
                         ' "parcel.gross_acres", "parcel.county_offset_m" from ' + V +
@@ -303,7 +303,7 @@ def check_data_integrity() -> None:
                        f"or the index predates the check. Run platform/bulk/county_repair.py "
                        f"--apply, then rebuild the index"
                        if unmarked else
-                       f"{len(_shapes)} county boundaries measured at 20 m; every parcel "
+                       f"{len(_shapes.shapes())} county boundaries measured at 20 m; every parcel "
                        f"outside its own county carries its offset and the county its "
                        f"geometry falls in")
                 report("every parcel sits in the county it is filed under", ADVISORY,
@@ -418,7 +418,22 @@ def check_data_integrity() -> None:
                f"and the rest are unevidenced; none is reported as a measured size",
                time.time() - t0)
     except Exception as e:                        # noqa: BLE001
-        report("index internal consistency", ADVISORY, False, f"not measured: {type(e).__name__}: {str(e)[:160]}")
+        # CRITICAL, AND THE EVIDENCE IS THIS GATE'S OWN RUN. A TypeError in the
+        # middle of this block — introduced while replacing the county
+        # containment check — took every check AFTER it out of the report:
+        # duplicates, coordinates inside Texas, fraction bounds, a parcel's
+        # share of its county, the county totals, the negative-measurement
+        # scan. The gate then printed "LAUNCH READY — all 18 critical checks
+        # passed" and listed the crash as one advisory line. 18 was the whole
+        # problem: the checks that did not run also did not count, so the
+        # denominator shrank with the numerator and nothing looked wrong.
+        #
+        # An index whose internal consistency could not be measured is not an
+        # index known to be consistent, and a gate that reports the difference
+        # as an advisory is teaching its reader to skim it.
+        report("index internal consistency", CRITICAL, False,
+               f"not measured: {type(e).__name__}: {str(e)[:160]} — every check after "
+               f"the failure was skipped, so the critical count above is short")
 
 
 def check_optional_data() -> None:

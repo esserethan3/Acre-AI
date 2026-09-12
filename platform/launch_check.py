@@ -248,58 +248,71 @@ def check_data_integrity() -> None:
             #
             # TWO CHECKS, BECAUSE THERE ARE TWO FINDINGS.
             #
-            # CRITICAL: a parcel outside its county with no identity the index
-            # can see — no land value, and keyed by the converter's bare Prop_ID
-            # fallback rather than a district GEO_ID. These are geometry-only
-            # shells the source carried past the county line, and 67% of
-            # Comanche's are the same ground the NEIGHBOUR's file already holds
-            # properly. That is not a gap in a record; it is a phantom parcel
-            # returned by a county screen, counted a second time in a county
-            # total, and scored against the wrong county's medians, tax rate,
-            # growth and ordinance gates. A developer acting on a shortlist
-            # cannot see it. Promoted on that evidence, and zero is reachable:
-            # county_repair marks them and build_index keeps them out.
+            # CRITICAL: a parcel outside its county that is not MARKED as one.
+            # The mark is parcel.county_offset_m, written by county_repair (and
+            # at ingest by stratmap_convert) on exactly the records this test
+            # finds, and its absence means one of two things, both of which
+            # corrupt production: the county was never checked, so the
+            # geometry-only shells are still sitting in the index as
+            # independent parcels — phantom results in a county screen, counted
+            # again in a county total, scored against the wrong county's
+            # medians, tax rate, growth and ordinance gates — or the index was
+            # built from a county file older than the check. Either way a
+            # developer reading a shortlist cannot see it. Zero is reachable,
+            # which is what makes it a gate.
+            #
+            # THIS WAS A PROXY FIRST, AND THE PROXY WAS WRONG. The first cut
+            # asked the index for the shell signature it could see without the
+            # identity fields — no land value, keyed by a bare Prop_ID — since
+            # owner, legal and situs are deliberately not indexed. Measured
+            # against the real rule it flagged 231 parcels that have an owner, a
+            # legal description and an address, mostly small border lots in
+            # Rusk, Chambers and Randall. A gate that fires on real parcels is
+            # not a stricter gate, it is a broken one. So the identity test
+            # stays where the identity is, in the county file, and the index
+            # carries the verdict as a number the gate can check.
             #
             # ADVISORY: outside its county at all. A parcel whose deed is in one
-            # county and whose geometry crosses into the next is a real thing,
-            # and the honest handling is to carry the offset as provenance
-            # rather than to reassign a parcel on a bounding-box midpoint or
-            # delete it. Zero is not the target here, so this is not a gate.
+            # county and whose geometry crosses into the next is a real thing —
+            # 2,064 of these carry an owner and a legal description and sit a
+            # median 59 m out — and the honest handling is to carry the offset
+            # as provenance rather than reassign a parcel on a bounding-box
+            # midpoint or delete it. Zero is not the target, so this is not a
+            # gate.
             _shapes = _county_shapes()
             if _shapes:
-                outside, shells, worst = 0, 0, 0.0
+                outside, unmarked, worst = 0, 0, 0.0
                 for _cty in sorted(_shapes):
                     rows = con.execute(
-                        'select apn, "location.lon", "location.lat",'
-                        ' "parcel.gross_acres", "parcel.land_value" from ' + V +
+                        'select "location.lon", "location.lat",'
+                        ' "parcel.gross_acres", "parcel.county_offset_m" from ' + V +
                         ' where county = ? and "location.lon" is not null',
                         [_cty]).fetchall()
-                    for apn, lon, lat, ac, lv in rows:
+                    for lon, lat, ac, mark in rows:
                         over = _shapes.beyond_uncertainty(_cty, lon, lat, ac)
                         if over is None:
                             continue
                         outside += 1
                         worst = max(worst, over)
-                        a = str(apn)
-                        if not (isinstance(lv, (int, float)) and lv > 0) \
-                                and a.isdigit() and len(a) <= 8:
-                            shells += 1
-                report("no parcel with no identity sits outside its own county",
-                       CRITICAL, shells == 0,
-                       f"{shells:,} parcels are outside the county they are filed under, "
-                       f"carry no land value, and are keyed by a bare Prop_ID rather than "
-                       f"a district account number — run platform/bulk/county_repair.py "
-                       f"--apply and rebuild the index"
-                       if shells else
-                       f"{len(_shapes)} county boundaries measured at 20 m; every indexed "
-                       f"parcel outside its county carries an account number or a value")
+                        if mark is None:
+                            unmarked += 1
+                report("every misfiled parcel in the index is marked as one",
+                       CRITICAL, unmarked == 0,
+                       f"{unmarked:,} parcels sit outside the county they are filed under "
+                       f"and carry no parcel.county_offset_m — the county was never checked "
+                       f"or the index predates the check. Run platform/bulk/county_repair.py "
+                       f"--apply, then rebuild the index"
+                       if unmarked else
+                       f"{len(_shapes)} county boundaries measured at 20 m; every parcel "
+                       f"outside its own county carries its offset and the county its "
+                       f"geometry falls in")
                 report("every parcel sits in the county it is filed under", ADVISORY,
                        outside == 0,
                        f"{outside:,} parcels sit outside their filed county by more than the "
                        f"boundary's measured 20.4 m and their own bounding-box slack can "
-                       f"explain (worst {worst / 1000:.1f} km); each carries _county_offset_m "
-                       f"and _county_geom as provenance — a cross-county parcel is not "
-                       f"reassigned on a box midpoint"
+                       f"explain (worst {worst / 1000:.1f} km) — provenance, not reassignment: "
+                       f"a cross-county parcel is a real thing and is not moved on a box "
+                       f"midpoint. platform/bulk/county_audit.py segments them"
                        if outside else
                        "every parcel is inside the county it is filed under")
 

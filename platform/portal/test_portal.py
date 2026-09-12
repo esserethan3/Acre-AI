@@ -2199,6 +2199,53 @@ def main() -> None:
     A._ready["at"] = 0.0
     check(c.get("/health").status_code == 200, "and ready again once that error is cleared")
 
+    # ------------------------- readiness and the store under real concurrency --
+    #
+    # The single-threaded checks above prove each index state in isolation. A
+    # deployment does not meet them one at a time: several people search while
+    # a probe asks and the monitor writes. Two things are asserted here that a
+    # sequential test cannot see — that concurrent probes never disagree with
+    # each other, and that concurrent writers never surface SQLite's "database
+    # is locked" to a customer.
+    print("\nconcurrency: probes agree and the store does not lock")
+    _probe_out: list = []
+    _probe_err: list = []
+
+    def _probe():
+        try:
+            r = c.get("/health")
+            _probe_out.append((r.status_code, r.json().get("ready")))
+        except Exception as e:                    # noqa: BLE001
+            _probe_err.append(repr(e))
+
+    _ts = [threading.Thread(target=_probe) for _ in range(24)]
+    for t in _ts:
+        t.start()
+    for t in _ts:
+        t.join(60)
+    check(not _probe_err, f"24 concurrent /health probes all answered ({len(_probe_err)} raised)")
+    check(len(set(_probe_out)) == 1 and _probe_out[0] == (200, True),
+          f"and every one gave the SAME answer — a probe that flickers under load is a probe that lies ({set(_probe_out)})")
+
+    _w_err: list = []
+    _w_ok: list = []
+
+    def _writer(i: int):
+        try:
+            r = c.post("/api/projects", json={"name": f"concurrent project {i}", "use": "data_center"})
+            (_w_ok if r.status_code == 200 else _w_err).append(r.status_code)
+        except Exception as e:                    # noqa: BLE001
+            _w_err.append(repr(e))
+
+    _ts = [threading.Thread(target=_writer, args=(i,)) for i in range(16)]
+    for t in _ts:
+        t.start()
+    for t in _ts:
+        t.join(120)
+    check(not _w_err and len(_w_ok) == 16, f"16 people creating a project at once all succeeded ({len(_w_ok)}/16, errors {_w_err[:3]})")
+    check(A.q1("select count(*) as n from projects where name like 'concurrent project %'")["n"] == 16,
+          "and all sixteen rows are in the store — no write was lost to a lock")
+
     # ------------------------------- restore: a backup put back is the store as it was --
     #
     # THE SECOND DEFECT THE DEPLOYMENT RUN FOUND. The store runs in WAL mode,

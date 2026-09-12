@@ -82,6 +82,26 @@ into the store on the way out, so after a clean stop the `.sqlite` file on disk 
 the whole store. A portal that was *killed* has not, which is exactly the state the
 script is built for.
 
+## Proving a deployment before it carries a customer
+
+```bash
+python3 deploy/deploytest.py              # state under ./.deploytest, nothing else touched
+```
+
+Runs the portal with exactly the environment the image sets, against whatever
+`ACRE_INDEX` points at, and measures six things: start-up timed the way the
+container's `HEALTHCHECK` asks it, eight people searching at once on eight
+different asks, a memo on a real Tier 1 parcel and its share link, a restart
+under them, a backup taken while serving and restored, and the readiness gate
+with the county mount taken away. It exits non-zero if any check fails.
+
+It is in the repository because both defects fixed alongside `deploy/restore.sh`
+were found by it and by nothing else — `/health` blocking behind the index
+warm-up, and a restore a stale write-ahead log silently undid. Neither is
+reachable from a unit test on a two-parcel fixture. Measured on the full
+253-county index: start-up ready in 1.8 s, eight concurrent searches answered
+in 13.4 s wall, a memo in 5.1 s.
+
 ## Upgrade
 
 ```bash

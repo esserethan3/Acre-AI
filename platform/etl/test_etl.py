@@ -5135,6 +5135,138 @@ _bk = json.load(open(os.path.join(_tmp, "BlankKept.json"), encoding="utf-8"))
 check(json.load(open(os.path.join(_tmp, "Blank.json"), encoding="utf-8")) == {} and set(_bk) == {"_row:0", "_row:1", "_row:2"}
       and _bk["_row:2"].get("location.lat") is not None and _bk["_row:2"]["parcel.gross_acres"] == 2.5,
       "rows without a GEO_ID or Prop_ID are dropped from a county file and kept as _row:N for the roll diff — Denton's 2022 vintage has no id on any row")
+# ---- identity: several rows can share a key, and none of them may vanish
+#
+# `out[apn] = row` kept whichever row came last and deleted the rest. On
+# Comanche's real download that is 3,025 of 17,354 keyed rows, 2,844 of them
+# distinct ground, and 15% of the county's land. Nothing below names a parcel:
+# each test states a PROPERTY of the identity model, so a future converter that
+# reintroduces silent deduplication fails here whatever the data looks like.
+def _idzip(path, rows, id_field="GEO_ID"):
+    """rows = [(id, owner, legal, acres, (dlon, dlat))] — one square each."""
+    ws, wx, wd = _io.BytesIO(), _io.BytesIO(), _io.BytesIO()
+    with _shp.Writer(shp=ws, shx=wx, dbf=wd, shapeType=_shp.POLYGON) as w:
+        w.field(id_field, "C", 24); w.field("OWNER_NAME", "C", 40)
+        w.field("LEGAL_DESC", "C", 40); w.field("GIS_AREA", "N", 14, 6)
+        for pid, owner, legal, acres, (dlon, dlat) in rows:
+            x, y = -98.0 + dlon, 30.0 + dlat
+            w.poly([[[x, y], [x, y + 0.01], [x + 0.01, y + 0.01], [x + 0.01, y], [x, y]]])
+            w.record(pid, owner, legal, acres)
+    with _zf.ZipFile(path, "w") as z:
+        z.writestr("f.shp", ws.getvalue()); z.writestr("f.shx", wx.getvalue()); z.writestr("f.dbf", wd.getvalue())
+
+def _conv(name, rows, **kw):
+    zp = os.path.join(_tmp, name + ".zip")
+    _idzip(zp, rows, **{k: v for k, v in kw.items() if k == "id_field"})
+    _sc.convert(name, zp, os.path.join(_tmp, name + ".json"))
+    return json.load(open(os.path.join(_tmp, name + ".json"), encoding="utf-8"))
+
+# 1. Two truly identical rows are one parcel, and the record says so.
+_same = _conv("Idsame", [("A1", "SMITH", "LOT 1", 2.5, (0, 0)),
+                         ("A1", "SMITH", "LOT 1", 2.5, (0, 0))])
+check(len(_same) == 1 and _same["A1"]["parcel.source_row_count"] == 2,
+      f"two identical source rows are one parcel carrying the count, not one "
+      f"parcel and a deletion ({len(_same)} parcel(s))")
+
+# 2. One key over two pieces of ground keeps both.
+_two = _conv("Idtwo", [("A1", "SMITH", "LOT 1", 2.5, (0, 0)),
+                       ("A1", "JONES", "LOT 9", 3.5, (0.5, 0.5))])
+check(len(_two) == 2 and set(_two) == {"A1", "A1~1"},
+      f"one key over two different drawings is two parcels, not one and a "
+      f"deletion ({sorted(_two)})")
+check(all(v["parcel.source_apn"] == "A1" for v in _two.values()),
+      "...and both still carry the county's own number, which is the only "
+      "identifier the district ever issued")
+check(sum(v["parcel.gross_acres"] for v in _two.values()) == 6.0,
+      "...and the land is counted once each, not once in total")
+
+# 3. Same key, same ground, different owners: merged as accounts on one tract,
+#    and the fields they disagree about are left unknown rather than picked.
+_acc = _conv("Idacc", [("A1", "SMITH", "LOT 1", 2.5, (0, 0)),
+                       ("A1", "JONES", "LOT 1", 2.5, (0, 0))])
+check(len(_acc) == 1 and _acc["A1"]["parcel.source_row_count"] == 2,
+      "the same ground under two accounts is ONE tract — Texas districts open "
+      "an account per undivided interest, and two parcels here would count the "
+      "same acres twice")
+check("_owner" not in _acc["A1"] and "identity_note" in " ".join(_acc["A1"]),
+      f"...and the owner is not silently taken from whichever row came last: "
+      f"a disputed field is dropped and the record says why "
+      f"({_acc['A1'].get('parcel.identity_note')})")
+check(_acc["A1"]["parcel.gross_acres"] == 2.5,
+      "...while what the rows agree on — the acreage, the tract — survives")
+
+# 4. A parcel drawn in several PARTS is one shapefile record and stays one
+#    parcel: multipart geometry must not be mistaken for a duplicate key.
+_mp_ws, _mp_wx, _mp_wd = _io.BytesIO(), _io.BytesIO(), _io.BytesIO()
+with _shp.Writer(shp=_mp_ws, shx=_mp_wx, dbf=_mp_wd, shapeType=_shp.POLYGON) as _w:
+    _w.field("GEO_ID", "C", 24); _w.field("OWNER_NAME", "C", 40)
+    _w.field("LEGAL_DESC", "C", 40); _w.field("GIS_AREA", "N", 14, 6)
+    _w.poly([[[-98.0, 30.0], [-98.0, 30.01], [-97.99, 30.01], [-97.99, 30.0], [-98.0, 30.0]],
+             [[-97.5, 30.5], [-97.5, 30.51], [-97.49, 30.51], [-97.49, 30.5], [-97.5, 30.5]]])
+    _w.record("M1", "SMITH", "TRACT 1 AND 2", 5.0)
+_mzp = os.path.join(_tmp, "Idmulti.zip")
+with _zf.ZipFile(_mzp, "w") as _z:
+    _z.writestr("f.shp", _mp_ws.getvalue()); _z.writestr("f.shx", _mp_wx.getvalue()); _z.writestr("f.dbf", _mp_wd.getvalue())
+_sc.convert("Idmulti", _mzp, os.path.join(_tmp, "Idmulti.json"))
+_mp = json.load(open(os.path.join(_tmp, "Idmulti.json"), encoding="utf-8"))
+check(len(_mp) == 1 and set(_mp) == {"M1"} and _mp["M1"]["parcel.gross_acres"] == 5.0,
+      f"a tract drawn in two parts is one row and stays one parcel with its "
+      f"acreage once ({sorted(_mp)})")
+
+# 5. Rows with no id at all do not collide into one another.
+_blank = _conv("Idblank", [("", "SMITH", "LOT 1", 2.5, (0, 0)),
+                           ("", "JONES", "LOT 9", 3.5, (0.5, 0.5))])
+check(_blank == {}, "a row with no id is dropped from the county file, and counted")
+_bzp = os.path.join(_tmp, "Idblank.zip")
+_sc.convert("Idblank2", _bzp, os.path.join(_tmp, "Idblank2.json"), keep_unkeyed=True)
+_bk2 = json.load(open(os.path.join(_tmp, "Idblank2.json"), encoding="utf-8"))
+check(len(_bk2) == 2 and set(_bk2) == {"_row:0", "_row:1"},
+      f"...and when they are kept for the roll diff they are kept SEPARATELY — "
+      f"an absent id is not an id they share ({sorted(_bk2)})")
+
+# 6. A placeholder key cannot collapse unrelated parcels.
+_ph = _conv("Idph", [("0", "", "", 2.5, (0, 0)),
+                     ("0", "", "", 3.5, (0.5, 0.5)),
+                     ("0", "SMITH", "LOT 1", 1.5, (0.8, 0.8))])
+check(len(_ph) == 3,
+      f"three parcels numbered '0' are three parcels — Bexar's real file has 99 "
+      f"of them, spanning 70 km, and they were one record ({len(_ph)})")
+check(all(v.get("parcel.identity_note") == "placeholder source key"
+          or "accounts share" in str(v.get("parcel.identity_note")) for v in _ph.values()),
+      "...each labelled, because '0' is the absence of a district number and no "
+      "search result should imply the district issued one")
+_phq = [v for v in _ph.values() if v.get("_quarantine") == "placeholder_key_shell"]
+check(len(_phq) == 2 and all(v.get("_owner") for v in _ph.values() if v not in _phq),
+      f"...and the two with no owner, no legal and no value are held out of the "
+      f"index while the one with an owner is kept as a parcel the district "
+      f"failed to number ({len(_phq)} quarantined)")
+
+# 7. The internal id is deterministic between runs and independent of row order.
+_d1 = _conv("Iddet1", [("A1", "S", "L1", 2.5, (0, 0)), ("A1", "J", "L9", 3.5, (0.5, 0.5))])
+_d2 = _conv("Iddet2", [("A1", "J", "L9", 3.5, (0.5, 0.5)), ("A1", "S", "L1", 2.5, (0, 0))])
+check(set(_d1) == set(_d2) == {"A1", "A1~1"},
+      f"the suffix comes from the geometry, not the row order, so the same "
+      f"source converts to the same keys however it is ordered "
+      f"({sorted(_d1)} vs {sorted(_d2)})")
+check({v["parcel.gross_acres"] for v in _d1.values()} == {v["parcel.gross_acres"] for v in _d2.values()},
+      "...and the same parcels come out either way")
+
+# 8. Nothing is keyed with a character the product cannot carry in a URL.
+#    The key travels in an unencoded path segment (/api/site/{county}/{apn}).
+check(all("#" not in k and "?" not in k and "/" not in k for k in _two),
+      "an internal suffix uses no character that a URL path segment would eat — "
+      "`#` would be read as a fragment, and four counties publish real APNs "
+      "that already contain one")
+
+# 9. The conversion balances its own books, out loud.
+_led = json.load(open(_sc.LEDGER, encoding="utf-8"))["counties"]["Idtwo"]
+check(_led["merged_into_shared_ground"] + _led["parcels"] == _led["keyed_rows"]
+      and _led["source_rows"] == _led["keyed_rows"] + _led["unkeyed_dropped"],
+      f"every source row is accounted for in writing: merged + parcels = keyed "
+      f"rows, and keyed + unkeyed = source rows ({_led})")
+check(_led["keys_with_several_grounds"] == 1,
+      "...and the ledger says how many keys covered more than one piece of ground")
+
 _zp3 = os.path.join(_tmp, "NoShp.zip")
 with _zf.ZipFile(_zp3, "w") as _z:
     _z.writestr("fgdb/x.gdb/a00000001.gdbtable", b"\0")

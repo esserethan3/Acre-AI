@@ -76,9 +76,15 @@ def render() -> tuple[str, int, int, int]:
         seen.update(f for f, _ in rows)
         if rows:
             sections.append((p, os.path.basename(path), rows))
+    # Modules that stamp a parcel.* field without being an intake pass. The
+    # sweep below finds every *_bulk.py; a repair is not a pass and does not
+    # carry that suffix, and its fields are no less real for it —
+    # county_repair writes the county-geometry verdict onto records already
+    # loaded, and the launch gate reads it out of the index.
+    EXTRA = ("county_repair.py",)
     others = []
-    for path in sorted(glob.glob(os.path.join(BULK, "*_bulk.py"))):
-        if os.path.basename(path) in module_of.values():
+    for path in [os.path.join(BULK, e) for e in EXTRA] + sorted(glob.glob(os.path.join(BULK, "*_bulk.py"))):
+        if os.path.basename(path) in module_of.values() or not os.path.exists(path):
             continue
         rows = [(f, d) for f, d in fields_of(path) if f not in seen]
         seen.update(f for f, _ in rows)

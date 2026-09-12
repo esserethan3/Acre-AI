@@ -68,6 +68,32 @@ PLAIN_ENV = "CADIO_PLAIN"
 _COUNTY_NAMES: frozenset[str] | None = None
 
 
+QUARANTINE = "_quarantine"
+
+
+def quarantined(rec) -> bool:
+    """Is this record something no pass should count as a parcel?
+
+    Written by county_repair and by etl/stratmap_convert at ingest: a
+    geometry-only shell, filed under a county that does not contain it and
+    carrying no owner, no legal description, no situs, no land value and no
+    district account number. build_index keeps these out of the statewide
+    index, so nothing a customer sees is built from one.
+
+    They stay in the county file, which means every pass that reads the file
+    still sees them — harmless for a pass that stamps a field ONTO a record,
+    and not harmless for a pass that counts a record as somebody else's
+    NEIGHBOUR. Comanche's shells sit in Erath and Eastland; the real Comanche
+    parcels near that line had them in their platted-lot count. Measured
+    statewide: 3,074 shells are under two acres, which is the only size
+    activity_bulk counts, and they inflate the lot count of 17,435 real
+    parcels across 29 counties.
+
+    One definition, here, so a pass cannot half-remember it.
+    """
+    return isinstance(rec, dict) and bool(rec.get(QUARANTINE))
+
+
 def carries(path: str, field: str, sample: int = 40) -> bool:
     """True when this county's first records already carry `field`.
 

@@ -1183,6 +1183,12 @@ TEA_YEAR = "2024-25"
 # render the same lines from the vet file without re-reading cad_local.
 SITE_FIELDS = (
     "parcel.county",                      # injected by the callers that know it; the tax line keys on it
+    # The county-geometry verdict (county_repair). Carried because a parcel
+    # whose stored coordinate lies kilometres outside the county it is filed
+    # under is a fact a buyer should be able to see, and because the launch
+    # gate reads the offset back out of the index. Absent on the 12.1M parcels
+    # inside their own county, which is the normal case.
+    "parcel.county_offset_m", "parcel.county_geom",
     "parcel.exemptions", "parcel.homestead", "parcel.tax_exempt", "parcel.special_appraisal", "parcel.ag_use_value",
     "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof",
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",

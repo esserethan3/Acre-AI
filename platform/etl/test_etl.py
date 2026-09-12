@@ -4450,6 +4450,7 @@ check(_mo1.value > _mo0.value > _mo2.value and any("builders are active" in d fo
 print()
 print("activity: lots within a mile")
 import activity_bulk as _ab
+import cadio as _cadioq
 _lon0, _lat0 = -98.6, 30.7
 _dlon = 1.0 / (111320.0 * __import__("math").cos(__import__("math").radians(_lat0)))
 _lons = [_lon0, _lon0 + 500 * _dlon, _lon0 + 1200 * _dlon, _lon0 + 5000 * _dlon, _lon0 + 100 * _dlon]
@@ -4462,6 +4463,53 @@ check(not _ab.tenure_is_real([1.6] * 40, [True] * 40) and _ab.tenure_is_real([0.
       "a per-county tenure constant is not tenure; a spread of deed dates is")
 check(all(f in _sl.SITE_FIELDS for f in _ab.FIELDS) and "activity" in __import__("intake_chain").PASSES,
       "the activity fields travel with the vet file and the pass is in the chain")
+# A QUARANTINED SHELL IS NOT SOMEBODY ELSE'S NEIGHBOUR. county_repair marks
+# geometry-only records filed under a county that does not contain them; they
+# stay in the county file, so every pass still reads them, and the two passes
+# that count a record as another parcel's NEIGHBOUR are the ones where that
+# matters. Measured statewide: 3,074 of the 5,350 shells are under two acres —
+# exactly what this pass calls a platted lot — and they inflated the lot count
+# of 17,435 real parcels across 29 counties, worst in Bell, Atascosa and Duval.
+# Not a threshold and not a distance: the shells cluster just across a county
+# line, which is where the real border parcels are.
+import tempfile as _tfq, json as _jq, os as _osq
+_qd = _tfq.mkdtemp()
+_qp = _osq.path.join(_qd, "Testcounty.json")
+_qlon, _qlat = -98.6, 30.7
+_qd_lon = 1.0 / (111320.0 * __import__("math").cos(__import__("math").radians(_qlat)))
+_qrecs = {
+    "real-a": {"location.lon": _qlon, "location.lat": _qlat, "parcel.gross_acres": 1.0,
+               "ownership.tenure_years": 4.0},
+    "real-b": {"location.lon": _qlon + 400 * _qd_lon, "location.lat": _qlat,
+               "parcel.gross_acres": 1.0, "ownership.tenure_years": 11.0},
+    "shell":  {"location.lon": _qlon + 100 * _qd_lon, "location.lat": _qlat,
+               "parcel.gross_acres": 1.0, "ownership.tenure_years": 2.0,
+               "_quarantine": "county_shell", "parcel.county_offset_m": 1800.0,
+               "parcel.county_geom": "Elsewhere"},
+}
+with open(_qp, "w", encoding="utf-8") as _fh:
+    _jq.dump(_qrecs, _fh)
+_qstat = _ab.run(_qp)
+with open(_qp, encoding="utf-8") as _fh:
+    _qout = _jq.load(_fh)
+check(_qout["real-a"]["parcel.lots_1mi"] == 1 and _qout["real-b"]["parcel.lots_1mi"] == 1,
+      f"a real lot's within-a-mile count sees the other real lot and not the "
+      f"shell 100 m away (a={_qout['real-a'].get('parcel.lots_1mi')}, "
+      f"b={_qout['real-b'].get('parcel.lots_1mi')})")
+check("parcel.lots_1mi" not in _qout["shell"],
+      "...and nothing is stamped onto the shell either — it is not a parcel "
+      "this pass has an answer for")
+check(len(_qout) == 3 and _qout["shell"]["_quarantine"] == "county_shell",
+      "...and the shell is still in the county file with its reason: excluded "
+      "from the arithmetic, never deleted")
+check(_qstat["parcels"] == 2,
+      f"the pass reports the population it actually counted ({_qstat['parcels']}), "
+      f"so a county full of shells cannot read as a county full of lots")
+check(_cadioq.quarantined({"_quarantine": "county_shell"})
+      and not _cadioq.quarantined({}) and not _cadioq.quarantined(None)
+      and not _cadioq.quarantined({"_quarantine": ""}),
+      "the predicate lives in cadio, once, so a pass cannot half-remember it")
+
 check("312 lots under 2 ac within a mile" in _sl.growth_line({"parcel.lots_1mi": 312})
       and "sold" not in _sl.growth_line({"parcel.lots_1mi": 312})
       and "(40 sold in the last 3 yrs)" in _sl.growth_line({"parcel.lots_1mi": 312, "parcel.new_lots_1mi": 40}),
@@ -4554,6 +4602,23 @@ check(_stamped["A1"]["parcel.roll_turnover_1mi_pct"] is not None and _stamped["A
       "turnover within a mile is the share of neighbours in both rolls that changed hands; the county summary counts new, gone and changed")
 check(all("_owner" not in r or True for r in _stamped.values()) and all(k in _sl.SITE_FIELDS for k in _rd.FIELDS),
       "the roll fields travel with the site document")
+# The same exclusion the activity pass needs, for the same reason and at the
+# same radius: a quarantined shell — a geometry-only record filed under a
+# county that does not contain it — is not a neighbour whose arrival or sale
+# says anything about the ground around a real parcel. N3 below sits between
+# N1 and N2 and must not raise anyone's count.
+_curq = {**_cur, "N3": {"parcel.gross_acres": 1.0, "location.lon": -98.51015,
+                        "location.lat": 30.51015, "_quarantine": "county_shell",
+                        "parcel.county_offset_m": 1800.0, "parcel.county_geom": "Elsewhere"}}
+_stq, _sumq = _rd.diff({k: dict(v) for k, v in _curq.items()}, _old, "2024-02")
+check(_stq["N1"]["parcel.roll_new_1mi"] == _stamped["N1"]["parcel.roll_new_1mi"]
+      and _stq["A2"]["parcel.roll_new_1mi"] == _stamped["A2"]["parcel.roll_new_1mi"],
+      f"a quarantined shell between two new accounts changes nobody's "
+      f"within-a-mile count (N1 {_stq['N1']['parcel.roll_new_1mi']}, "
+      f"A2 {_stq['A2']['parcel.roll_new_1mi']})")
+check("parcel.roll_new_1mi" not in _stq["N3"] and _stq["N3"]["_quarantine"] == "county_shell",
+      "...and the shell is neither counted nor given a count of its own, and it "
+      "is still there with its reason")
 _gl = _sl.growth_line({"parcel.growth_score": 61, "parcel.roll_prev": "2024-02", "parcel.roll_owner_changed": True,
                        "parcel.roll_acres_prev": 40.0, "parcel.roll_new_1mi": 37, "parcel.roll_turnover_1mi_pct": 4.2})
 check("since the 2024-02 roll: changed hands on the roll, was 40.0 ac, 37 new accounts within a mile, 4.2% of neighbours changed hands" in _gl

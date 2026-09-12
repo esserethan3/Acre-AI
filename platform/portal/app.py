@@ -183,6 +183,78 @@ def index_status() -> dict:
             "latest": max((v.get("indexed", "") for v in done.values()), default=None)}
 
 
+# ------------------------------------------------------------- readiness --
+#
+# LIVE IS NOT READY. The portal answers on :8300 the moment uvicorn binds, and
+# it answered /health with {"ok": true} whether or not the parcel index was
+# under it. So a deployment whose read-only county mount was absent, empty or
+# half-copied came up green: the container reported healthy, Caddy served it,
+# and the first person to search got a 500 from DuckDB. The index is not
+# optional scenery — it IS the product — so a host without a usable one is not
+# ready and now says so.
+#
+# WHAT IS CHECKED, cheapest first, stopping at the first failure:
+#   1. the index directory exists
+#   2. it holds at least one county parquet
+#   3. .meta.json is there, parses, and names at least one county
+#   4. DuckDB can open the view and read one row
+#
+# (4) is what "unusable" means and the others cannot catch: a truncated file,
+# a version DuckDB will not read, a mount that lists but does not read. It is
+# a real query, so it is cached — the container's HEALTHCHECK asks every 30 s.
+READY_TTL = 20.0
+_ready: dict = {"at": 0.0, "state": None}
+
+
+def index_ready(force: bool = False) -> dict:
+    """Whether this deployment can answer a search. Cached for READY_TTL."""
+    if not force and _ready["state"] is not None and now() - _ready["at"] < READY_TTL:
+        return _ready["state"]
+    why: list = []
+    counties = 0
+    if not os.path.isdir(INDEX):
+        why.append(f"the parcel index directory is not there ({INDEX})")
+    else:
+        parquets = [f for f in os.listdir(INDEX) if f.endswith(".parquet")]
+        if not parquets:
+            why.append(f"the parcel index holds no county files ({INDEX})")
+        meta_path = os.path.join(INDEX, ".meta.json")
+        if not why:
+            try:
+                with open(meta_path, encoding="utf-8") as fh:
+                    meta = json.load(fh)
+                counties = len(meta.get("counties") or {})
+                if not counties:
+                    why.append("the parcel index's .meta.json names no counties")
+            except FileNotFoundError:
+                why.append("the parcel index has no .meta.json — it was never finished")
+            except (OSError, ValueError) as e:
+                why.append(f"the parcel index's .meta.json cannot be read ({type(e).__name__})")
+        if not why:
+            try:
+                with _index_lock:
+                    index_con().execute("select county, apn from parcels limit 1").fetchone()
+            except Exception as e:                      # noqa: BLE001 — ANY failure to read the index is unreadiness
+                why.append(f"the parcel index cannot be queried ({type(e).__name__}: {str(e)[:160]})")
+    state = {"ready": not why, "why": why, "counties": counties,
+             "index": INDEX, "checked": round(now(), 3)}
+    _ready.update({"at": now(), "state": state})
+    return state
+
+
+def require_index(where: str = "this") -> None:
+    """Refuse a request that needs the index when there is no usable one.
+
+    A 503 naming the reason, not a 500 from three layers down: "the parcel
+    index cannot be queried" is something an operator can act on, and
+    "KeyError" is not.
+    """
+    st = index_ready()
+    if not st["ready"]:
+        raise HTTPException(503, f"{where} needs the parcel index, which is not ready: " + "; ".join(st["why"]),
+                            headers={"Retry-After": "30"})
+
+
 _meta_counties: dict = {}
 
 
@@ -585,6 +657,10 @@ def scenario_label(ov: dict) -> str:
 
 
 def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int | None = None, overrides: dict | None = None, area: dict | None = None) -> dict:
+    # Callers validate the project id against the caller (client_project_id);
+    # the pipeline read below ALSO scopes to this workspace, so a caller that
+    # forgets cannot reach across accounts. Two locks on one door, because the
+    # first one was missing for the whole life of this route.
     p = cr.parse(text)
     if not p.get("use_stated"):
         p["use"] = ws.get("default_use") or "data_center"
@@ -618,7 +694,9 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
             _search_cache.pop(next(iter(_search_cache)))
     f["where"] = None
     if project_id:
-        have = {(s["county"].lower(), s["apn"]): s["stage"] for s in q("select county, apn, stage from sites where project_id=?", (project_id,))}
+        have = {(s["county"].lower(), s["apn"]): s["stage"]
+                for s in q("select county, apn, stage from sites where project_id=? and workspace_id=?",
+                           (project_id, ws.get("id")))}
         for row in f["tier1"] + f["qualified_rows"]:
             row["stage"] = have.get((row["county"].lower(), row["apn"]))
     return f
@@ -690,6 +768,50 @@ def project_for(u: dict, project_id: int) -> dict:
     if u["role"] == "external" and not q1("select 1 as ok from project_members where project_id=? and user_id=?", (project_id, u["id"])):
         raise HTTPException(403, "you are not on this project")
     return p
+
+
+def client_project_id(u: dict, value, field: str = "project_id") -> int | None:
+    """A project id a CLIENT sent, checked against the signed-in customer.
+
+    THE RULE THIS EXISTS TO ENFORCE: an id in a request body is a request, not
+    a permission. Every /api/projects/{pid} route already ran project_for on
+    its path id; the routes that take a project id in the BODY did not, and an
+    integer is trivially guessable. A customer who posted somebody else's
+    project id got that project's pipeline stages back from /api/search, that
+    project's name and target rendered into a memo from /api/reports, and a
+    saved search of their own permanently bound to it.
+
+    project_for answers 404 for a project in another workspace — the same
+    answer as a project that does not exist, which is the right one: whether a
+    given id exists in someone else's account is itself information.
+    """
+    if value is None:
+        return None
+    if not (isinstance(value, int) and not isinstance(value, bool)):
+        raise HTTPException(400, f"{field} is a project's id")
+    project_for(u, int(value))
+    return int(value)
+
+
+def client_site(u: dict, value, field: str = "site_id") -> dict | None:
+    """A site id a CLIENT sent, resolved within the signed-in customer only.
+
+    Same rule, same reason: /api/reports took a site_id from its body, read
+    that site's project, and then wrote a report row and a site_events row
+    against it. A site in another workspace is a 404, and a site in a project
+    this person is not on is refused by project_for exactly as it is on the
+    site's own route.
+    """
+    if value is None:
+        return None
+    if not (isinstance(value, int) and not isinstance(value, bool)):
+        raise HTTPException(400, f"{field} is a site's id")
+    row = q1("select * from sites where id=? and workspace_id=?", (int(value), u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such site")
+    if row.get("project_id"):
+        project_for(u, row["project_id"])
+    return row
 
 
 def visible_projects_sql(u: dict) -> tuple[str, tuple]:
@@ -987,9 +1109,11 @@ async def search(request: Request):
     text = _s(d.get("text"))
     if not text:
         raise HTTPException(400, "say what you are trying to find")
+    require_index("a search")
     t0 = now()
     ov = scenario_overrides(d.get("overrides")); ar = search_area(d.get("area"))
-    f = run_search(text, u["workspace"], limit=_limit(d.get("limit"), SEARCH_LIMIT), project_id=d.get("project_id") if isinstance(d.get("project_id"), int) else None, overrides=ov or None, area=ar)
+    f = run_search(text, u["workspace"], limit=_limit(d.get("limit"), SEARCH_LIMIT),
+                   project_id=client_project_id(u, d.get("project_id")), overrides=ov or None, area=ar)
     f["seconds"] = round(now() - t0, 1)
     mark_pipeline(u, f)
     if not u.get("api"):
@@ -3296,9 +3420,7 @@ async def search_save(request: Request):
     if not text:
         raise HTTPException(400, "nothing to save")
     p = cr.parse(text)
-    pid_ = d.get("project_id")
-    if pid_ is not None and not (isinstance(pid_, int) and not isinstance(pid_, bool)):
-        raise HTTPException(400, "project_id is a project's id")
+    pid_ = client_project_id(u, d.get("project_id"))
     ar = search_area(d.get("area"))
     sid = x("insert into saved_searches (workspace_id, project_id, name, text, profile_json, created_by, created, monitor, area_json) values (?,?,?,?,?,?,?,?,?)",
             (u["workspace_id"], pid_, _s(d.get("name"), 120) or text[:60], text, json.dumps(p), u["id"], now(), 1 if d.get("monitor", True) else 0, json.dumps(ar) if ar else None))
@@ -3504,11 +3626,12 @@ async def report_create(request: Request):
         raise HTTPException(400, "county and apn")
     t0 = now()
     target = target_from(u["workspace"], d)
-    site_id = d.get("site_id")
-    project = q1("select * from projects where id=?", (d.get("project_id"),)) if d.get("project_id") else None
-    if site_id and not project:
-        s = q1("select project_id from sites where id=?", (site_id,))
-        project = q1("select * from projects where id=?", (s["project_id"],)) if s and s.get("project_id") else None
+    site_row = client_site(u, d.get("site_id"))
+    site_id = site_row["id"] if site_row else None
+    pid_ = client_project_id(u, d.get("project_id"))
+    project = project_for(u, pid_) if pid_ else None
+    if site_row and not project and site_row.get("project_id"):
+        project = project_for(u, site_row["project_id"])
     if project and project.get("target_json") and not d.get("use"):
         target = db.loads(project["target_json"]) or target
     out = site_payload(county, apn, target, u["workspace_id"])
@@ -4449,8 +4572,11 @@ async def team_invite(request: Request):
             nu = db.create_user(_dbcon, u["workspace_id"], email, _s(d.get("name"), 120) or email.split("@")[0], role, None, must_change=True)
         except ValueError as e:
             raise HTTPException(400, str(e))
-    if isinstance(d.get("project_id"), int) and role == "external":
-        x("insert or ignore into project_members (project_id, user_id) values (?,?)", (int(d["project_id"]), nu["id"]))
+    if d.get("project_id") is not None and role == "external":
+        # a consultant is put on ONE of this workspace's projects, never on a
+        # project id that happens to exist in somebody else's account
+        x("insert or ignore into project_members (project_id, user_id) values (?,?)",
+          (client_project_id(u, d.get("project_id")), nu["id"]))
     db.log(_dbcon, u["workspace_id"], u["id"], f"invited {email} as {role}")
     return nu
 
@@ -4864,11 +4990,35 @@ def index():
     return _static("index.html")
 
 
-@app.get("/health")
-def health():
+def _health_payload() -> dict:
     m = monitor_status()
-    return {"ok": True, "index": index_status(), "index_warm": {k: v for k, v in _index_warm.items() if k != "at"},
+    rd_ = index_ready()
+    return {"ok": rd_["ready"], "ready": rd_["ready"], "why": rd_["why"],
+            "index": index_status(), "index_warm": {k: v for k, v in _index_warm.items() if k != "at"},
             "reports": bool(CHROME), "monitor_last": m["last"], "monitor_stale": m["stale"]}
+
+
+@app.get("/health")
+def health(response: Response):
+    """Liveness AND readiness, because this is the endpoint the container's
+    HEALTHCHECK already asks. A deployment with no usable parcel index answers
+    503 here, so `docker compose ps` shows it unhealthy instead of green —
+    which was the whole failure: a host that came up serving nothing looked
+    exactly like a host that came up serving Texas."""
+    payload = _health_payload()
+    if not payload["ready"]:
+        response.status_code = 503
+    return payload
+
+
+@app.get("/ready")
+def ready(response: Response):
+    """Readiness alone, for an orchestrator that wants it separate from
+    liveness. Same answer, smaller body."""
+    st = index_ready()
+    if not st["ready"]:
+        response.status_code = 503
+    return st
 
 
 def _mountable(mount: str, d: str) -> bool:

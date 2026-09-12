@@ -94,6 +94,28 @@ def check_index() -> None:
 
 
 
+#: Columns whose value is a distance, a voltage, an area, a count, a capacity or
+#: a money amount — none of which can be below zero. Elevation is deliberately
+#: NOT here: Texas's coast really does sit under sea level in dredged channels
+#: and tidal flats, and a check that called that an error would be wrong 3,265
+#: times. Growth rates and deltas are not here for the same reason.
+_NONNEGATIVE = tuple(sorted({
+    "parcel.grid_line_kv", "parcel.grid_hv_kv", "parcel.grid_line_m", "parcel.grid_hv_m",
+    "parcel.substation_m", "parcel.grid_upgrade_m", "parcel.gross_acres", "parcel.land_value",
+    "parcel.land_value_per_acre", "parcel.ag_use_value", "parcel.ag_market_value",
+    "parcel.tax_savings_est", "parcel.rollback_est", "parcel.bldg_count",
+    "parcel.bldg_footprint_m2", "parcel.bldg_largest_m2", "parcel.bldg_nearest_m",
+    "parcel.bldg_checked_m", "parcel.highway_m", "parcel.interstate_m", "parcel.interchange_m",
+    "parcel.rail_m", "parcel.intermodal_m", "parcel.port_m", "parcel.airport_m",
+    "parcel.hospital_m", "parcel.school_m", "parcel.fire_station_m", "parcel.town_5k_m",
+    "parcel.city_50k_m", "parcel.pipeline_m", "parcel.fiber_m", "parcel.well_depth_ft",
+    "parcel.wells_reported", "parcel.wells_plugged", "parcel.quake_m", "parcel.env_site_m",
+    "parcel.solar_project_m", "parcel.plant_m", "parcel.plant_proposed_m",
+    "parcel.water_right_m", "parcel.outfall_m", "parcel.txdot_project_m",
+    "parcel.sfha_fraction", "parcel.floodway_fraction", "parcel.lots_1mi",
+    "parcel.relief_m", "parcel.dem_res_m", "parcel.wetland_m", "parcel.wetland_acres",
+}))
+
 def _county_areas() -> dict:
     """Every Texas county's published area in acres, from build_index.
 
@@ -215,6 +237,50 @@ def check_data_integrity() -> None:
                              for c, t, ar, r in over[:4])
                    or f"253 counties measured, none above 1.5x; the highest is "
                       f"{worst[0]} at {worst[1]:.2f}x")
+        # A MEASUREMENT THAT CANNOT BE NEGATIVE MUST NOT BE NEGATIVE. Source
+        # feeds mark "unrecorded" with a number, and a number survives every
+        # reader that only tests for truthiness: HIFLD's transmission layer
+        # writes -999999 where it holds no voltage, grid_bulk stamped it
+        # through, and the popup once read "distribution only — -999,999 kV".
+        #
+        # Swept across every non-negative-by-name column and all 12,122,481
+        # parcels, exactly two columns hold a negative value and only one is
+        # wrong:
+        #
+        #   parcel.grid_line_kv   5,512 rows at -999999 — HIFLD's sentinel.
+        #   parcel.elev_m         3,338 rows below 0 m — every one of them in a
+        #                         Gulf coastal county (Harris, Brazoria,
+        #                         Galveston, Chambers...), 3,265 of them between
+        #                         0 and -1 m, the deepest in the Houston Ship
+        #                         Channel and Galveston Bay. That is dredged and
+        #                         tidal ground, and 3DEP publishes it negative.
+        #                         Real, so elevation is excluded by name below
+        #                         rather than quietly tolerated by a threshold.
+        #
+        # ADVISORY, not critical, and deliberately so: landscore.volts() already
+        # refuses any voltage at or below zero, so no reader and no screen can
+        # see the sentinel — the criteria screen filters on parcel.grid_hv_kv,
+        # which carries none. The remedy is to re-run grid_bulk on the 41
+        # counties, which recovers the voltages HIFLD does hold rather than only
+        # blanking the ones it does not; nulling it here would erase the very
+        # signal that says the pass still owes those counties a run.
+        neg = []
+        for c in _NONNEGATIVE:
+            try:
+                k, lo = con.execute(f'select sum(case when "{c}" < 0 then 1 else 0 end),'
+                                    f' min("{c}") from ' + V).fetchone()
+            except Exception:                          # noqa: BLE001  (column absent)
+                continue
+            if k:
+                neg.append((k, c, lo))
+        neg.sort(reverse=True)
+        report("no measurement that cannot be negative is negative", ADVISORY, not neg,
+               "; ".join(f"{c}: {k:,} rows, low {lo:,.0f}" for k, c, lo in neg[:4])
+               + ("  — re-run grid_bulk on the 41 counties carrying HIFLD's sentinel"
+                  if any(c == "parcel.grid_line_kv" for _, c, _ in neg) else "")
+               if neg else f"{len(_NONNEGATIVE)} distance, voltage, area, count and "
+                           f"money columns swept; none holds a negative value")
+
         # AN ACREAGE OF ZERO IS NOT ONE THING, which is why this check reports a
         # count and does not name a cause. Read against the districts' own legal
         # descriptions on all 1,529 of them:

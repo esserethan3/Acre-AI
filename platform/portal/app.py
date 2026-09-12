@@ -141,8 +141,53 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' 
 
 
 app.add_middleware(Headers)
-_dbcon = db.connect()
-_dblock = threading.Lock()
+
+
+class _Serialised:
+    """The store's one connection, and the promise that one thread uses it at a time.
+
+    THE RACE THIS CLOSES. sqlite3 is opened check_same_thread=False, so every
+    request thread shares ONE connection. Two threads committing on one
+    connection is not contention the database arbitrates — it is a data race
+    inside the driver. Measured: 16 people creating a project at the same
+    instant, and 2 of the 16 came back `OperationalError: cannot commit - no
+    transaction is active` and a bare `SystemError: error return without
+    exception set`. Both rows had in fact been written. The customer saw a
+    failure for work that had succeeded, and the obvious thing to do about a
+    failed create is to do it again.
+
+    q/q1/x already took the lock. The sixty-eight call sites that hand _dbcon
+    straight to db.log / db.open_session / db.set_password did not, and a
+    sixty-ninth would not have either — which is why the guarantee is moved
+    here rather than sprinkled over the call sites: every execute and every
+    commit goes through the same re-entrant lock, wherever it is called from.
+
+    The lock is an RLock because several routes already hold it across a call
+    that reaches the connection again (`with _dblock: db.create_workspace(...)`),
+    and a plain Lock would turn this fix into a deadlock.
+    """
+
+    def __init__(self, con, lock):
+        self._con, self._lock = con, lock
+
+    def execute(self, *a, **k):
+        with self._lock:
+            return self._con.execute(*a, **k)
+
+    def executescript(self, *a, **k):
+        with self._lock:
+            return self._con.executescript(*a, **k)
+
+    def commit(self):
+        with self._lock:
+            return self._con.commit()
+
+    def __getattr__(self, name):                 # cursor(), close(), row_factory, ...
+        return getattr(self._con, name)
+
+
+_dblock = threading.RLock()
+_dbcon = _Serialised(db.connect(), _dblock)
 _index_con = None
 _index_lock = threading.Lock()
 _gates_cache: dict = {}

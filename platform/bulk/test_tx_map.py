@@ -1002,6 +1002,20 @@ if _ARROW:
           "the real 172,331-acre King Ranch tract is kept — the largest parcel "
           "in Texas is not the same thing as an impossible one")
 
+    # THE TWO FIXES MUST NOT UNDO EACH OTHER. acres_repair nulls an impossible
+    # acreage in the county file itself and records what it claimed in
+    # _acres_impossible. A county repaired that way then arrives here with a
+    # NULL acreage — nothing trips the cap — and without the second clause the
+    # nineteen fields measured at the impossible size would come straight back
+    # into the index looking perfectly ordinary.
+    _meta4, _got4, _rows4 = _built("Dawson", {**_ordinary,
+                                   "6877": {"parcel.gross_acres": None,
+                                            "_acres_impossible": 491_500.0, **_base}})
+    _left4 = {f for f in _bi.ACREAGE_WINDOWED if _rows4["6877"][f] is not None}
+    check(not _left4 and _meta4.get("acreage_refused") == 1,
+          f"a parcel already repaired at source still loses everything measured "
+          f"at the size it no longer claims (left standing: {sorted(_left4)})")
+
     # A county the layer cannot name refuses nothing, however the roll reads.
     _meta3, _got3, _rows3 = _built("Testcounty", {"1": {"parcel.gross_acres": 9_000_000.0, **_base}})
     check(_got3["1"] == 9_000_000.0 and "acreage_refused" not in _meta3,

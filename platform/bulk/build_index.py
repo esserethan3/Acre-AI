@@ -328,38 +328,32 @@ SQ_M_PER_ACRE = 4046.8564224
 def county_acres(name: str) -> float | None:
     """A county's published area in acres, or None if the layer does not name it.
 
-    Read from the county layer the map already ships, so there is no second
-    table of 254 numbers to drift out of step with the first one. None means
-    no denominator, and no denominator means no evidence — a county this
-    cannot measure has nothing refused in it.
+    Asked of acreage_audit, which already derives it from the county layer the
+    map ships, so there is no second table of 254 numbers to drift out of step
+    with the first one. None means no denominator, and no denominator means no
+    evidence — a county this cannot measure has nothing refused in it.
     """
     global _ACRES
     if _ACRES is None:
         _ACRES = {}
         _BOX.clear()
         try:
+            import acreage_audit                              # noqa: PLC0415
+            _ACRES = {c: a for c, (a, _lat) in acreage_audit.county_acres().items()}
             with open(COUNTY_LAYER, encoding="utf-8") as fh:
                 layer = json.load(fh)
-        except (OSError, ValueError):
+        except (OSError, ValueError, ImportError):
+            _ACRES = _ACRES or {}
             return None
-        import math
         for feat in layer.get("features", []):
             g = feat.get("geometry") or {}
             polys = [g.get("coordinates")] if g.get("type") == "Polygon" else (g.get("coordinates") or [])
-            lats = [pt[1] for p in polys for ring in p for pt in ring]
-            if not lats:
+            pts = [pt for p in polys for ring in p for pt in ring]
+            if not pts:
                 continue
-            scale = math.cos(math.radians((min(lats) + max(lats)) / 2))
-            total = 0.0
-            for p in polys:                      # outer ring only; Texas counties have no holes
-                ring, a = p[0], 0.0
-                for i in range(len(ring) - 1):
-                    a += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
-                total += abs(a) * 0.5 * (M_PER_DEG ** 2) * scale
-            nm = feat.get("properties", {}).get("name", "")
-            _ACRES[nm] = total / SQ_M_PER_ACRE
-            lons = [pt[0] for p in polys for ring in p for pt in ring]
-            _BOX[nm] = (min(lons), min(lats), max(lons), max(lats))
+            lons = [pt[0] for pt in pts]; lats = [pt[1] for pt in pts]
+            _BOX[feat.get("properties", {}).get("name", "")] = (
+                min(lons), min(lats), max(lons), max(lats))
     return _ACRES.get(name)
 
 
@@ -425,7 +419,12 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
             continue
         if acre_cap is not None:
             a = _num(rec.get("parcel.gross_acres"))
-            if a is not None and a > acre_cap:
+            # _acres_impossible is acres_repair's record of a value it already
+            # refused at source. Without this clause the two fixes would undo
+            # each other: a county repaired first arrives here with a null
+            # acreage, nothing trips the cap, and the nineteen fields measured
+            # at the impossible size come back into the index looking fine.
+            if (a is not None and a > acre_cap) or rec.get("_acres_impossible"):
                 rec = dict(rec)
                 rec["parcel.gross_acres"] = None    # unknown: not clamped, not guessed
                 for wf in ACREAGE_WINDOWED:         # ...and so is everything measured at that size

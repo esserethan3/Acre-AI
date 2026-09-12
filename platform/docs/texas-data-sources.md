@@ -22,7 +22,8 @@ they previously lived. Measured between June and August 2026.
 | GLO ArcGIS **Services Directory** (HTML index) | **403** | Cannot browse the service list. |
 | GLO ArcGIS **layer query** endpoints | **works** | Individual `…/MapServer/<n>/query` answers normally once you know the layer number. `maxRecordCount` is 2000; page with `resultOffset`. |
 | `feature.geographic.texas.gov/…/stratmap_land_parcels_48_most_recent` | **advertised, refuses** | Lists Query as supported and rejects every query op. Map tiles only. Do not build a live connector against it — see [`free-parcel-data.md`](free-parcel-data.md). |
-| Census TIGERweb `State_County/MapServer/13/query` | **works** | County boundaries, no key, public domain. What `build_tx_map.py` uses. |
+| Census TIGERweb `State_County/MapServer/13/query` | **works** | County boundaries, no key, public domain. The GENERALIZED service, for display. What `build_tx_map.py` uses. |
+| Census TIGERweb `State_County/MapServer/1/query` | **works** | The same counties at full resolution — 605,010 vertices against layer 13's 18,384. Public domain, no key. What `build_county_bounds.py` uses, because containment cannot be tested against a cartographic generalization. |
 
 **The 2000-row cap is silent.** An unpaged GLO pull returns exactly 1000 or 2000
 features and looks complete. Four of the early downloads landed on exactly 1,000

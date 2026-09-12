@@ -182,12 +182,26 @@ GLO layer holds and how full each StratMap column actually is — lives in
 |---|---|---|
 | Mineral / energy leases | Texas GLO ArcGIS services | public record |
 | Parcels | TxGIO / TNRIS StratMap Land Parcels | StratMap terms — see [`docs/data-licensing.md`](../../docs/data-licensing.md) |
-| County boundaries | US Census TIGERweb | public domain |
+| County boundaries (display) | US Census TIGERweb layer 13 | public domain |
+| County boundaries (containment) | US Census TIGERweb layer 1 | public domain |
 
 `app/tx/parcels/` carries **raw owner names** and is gitignored. It stays on the
 machine that built it — do not forward it. Only `counties.geojson` and the
 manifest are committed, which is what lets a fresh clone open on a working map of
 Texas rather than a black rectangle.
+
+**Two county layers, and they are not interchangeable.** `app/tx/counties.geojson`
+is the one the browser downloads: TIGERweb's generalized service simplified again
+at 200 m and held under 2 MB, which is right for drawing a line and wrong for
+asking whether a point is inside it — Atascosa is 10 vertices there against 1,449
+in the authoritative geometry, and the display line sits a measured median 191 m
+and maximum 204 m from the real one. `data/boundaries/tx_counties.geojson` is the
+containment authority: TIGERweb layer 1 at full resolution, simplified once at
+20 m, 94,555 vertices, 2.0 MB, with the displacement that simplification cost
+measured on all 254 counties and recorded in its `.meta.json`. Read it through
+`bulk/county_shapes.py`, never by hand — the module subtracts both that measured
+displacement and the parcel's own bounding-box slack before it will call anything
+misfiled.
 
 ---
 

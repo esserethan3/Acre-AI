@@ -101,6 +101,7 @@ ledger so it can be stopped and restarted:
 python3 platform/bulk/ccn_bulk.py --all             # water + sewer CCN (fast, local)
 # local layers the passes read (each pulled once from its public source):
 python3 platform/bulk/build_cities.py               # city limits
+python3 platform/bulk/build_county_bounds.py        # county lines at containment resolution → data/boundaries/tx_counties.geojson (county_shapes, county_audit, county_repair and the launch gate read it; the display layer in app/tx cannot answer containment)
 python3 platform/bulk/build_overlays.py <src_dir>   # agency boundary shapefiles → data/overlays/*.geojson (the generic converter)
 python3 platform/bulk/build_ccn.py <src_dir>        # PUC water and sewer CCN service areas → ccn_water/ccn_sewer.geojson (ccn_bulk stamps them)
 python3 platform/bulk/build_districts.py            # every Texas water and utility district, fourteen kinds, as one overlay

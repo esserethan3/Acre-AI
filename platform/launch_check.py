@@ -133,15 +133,19 @@ def _county_areas() -> dict:
 
 
 
-def _county_boxes() -> dict:
-    """Every county's (west, south, east, north), from the same layer as the areas."""
+def _county_shapes():
+    """The containment authority, or None when the layer is absent.
+
+    Absent means no opinion, never "everything is outside": a gate that fails
+    because a data file is missing teaches people to ignore the gate.
+    """
     try:
         sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
-        import build_index                                   # noqa: PLC0415
-        build_index.county_box("Travis")                     # fills the cache
-        return dict(build_index._BOX or {})
+        import county_shapes                                 # noqa: PLC0415
+        return county_shapes if county_shapes.shapes() else None
     except Exception:                                        # noqa: BLE001
-        return {}
+        return None
+
 
 def _top_share(con) -> float:
     row = con.execute("select max(p.ac / a.acres) from _p p join _area a using (county)"
@@ -221,47 +225,83 @@ def check_data_integrity() -> None:
             # above only asks whether a parcel is in the state; this asks whether
             # it is in its own county, and the two answers differ.
             #
-            # Measured on the real index: 1,822 parcels of 12,121,440 (0.015%)
-            # sit outside the county they are filed under, every one of them in an
-            # ADJACENT county — Atascosa filed over Medina, Bell over McLennan,
-            # Scurry over Kent, Carson over Gray. They are not boundary cases: the
-            # median is 4.6 km past their own county line, the 90th percentile
-            # 9.7 km, the furthest 22.8 km, and only 7 of the 1,822 lie within a
-            # kilometre. A display-simplified county outline does not move 4 km.
+            # MEASURED AGAINST A BOUNDARY THAT CAN ANSWER THE QUESTION.
+            # This check used to be a BOUNDING-BOX test, because the only county
+            # layer in the repo was the browser's display layer — TIGERweb's
+            # generalized service simplified again at 200 m, Atascosa reduced to
+            # 10 vertices from 1,449 — and a border that cuts kilometres across
+            # real bends cannot be asked "is this point inside". A rectangle at
+            # least never lies: everything it flags really is outside. What it
+            # cannot see is the far larger set inside the rectangle and outside
+            # the county, and it reported 1,822 where the county line reports
+            # 15,660.
             #
-            # 1,707 of them — 94% — carry NO appraisal-roll identity at all: no
-            # owner, no legal description, no situs. They are geometry-only
-            # records filed under a county whose polygon does not contain them,
-            # and nothing in any district's records vouches for them.
+            # data/boundaries/tx_counties.geojson is now the authority: TIGERweb
+            # layer 1 at full resolution, simplified once at 20 m, with the
+            # displacement that cost MEASURED on all 254 counties (worst vertex
+            # 20.4 m). county_shapes tests against it and subtracts two known
+            # measurement errors before calling anything a finding — that 20.4 m,
+            # and the parcel's own bounding-box slack, since the stored
+            # coordinate is a box midpoint and a border-hugging tract's midpoint
+            # can legitimately sit across the line by up to half its own
+            # diagonal.
             #
-            # ADVISORY rather than critical, on the gate's own rule: the product
-            # is not broken for a customer. It is 0.015% of the index, the
-            # affected rows carry no owner or legal to misreport, and a search
-            # that returns one returns a parcel with unknowns rather than a wrong
-            # answer. It is real and it is bounded, and the remedy — tracing that
-            # ingest path and either re-filing or dropping the shells — needs the
-            # source, not a threshold.
+            # TWO CHECKS, BECAUSE THERE ARE TWO FINDINGS.
             #
-            # The box is a NECESSARY condition, not a sufficient one: a parcel
-            # inside its county's rectangle but outside the county is not caught
-            # here. That is deliberate — a rectangle test over 12.1 million rows
-            # costs a second, and every parcel it does flag is genuinely misfiled.
-            boxes = _county_boxes()
-            if boxes:
-                con.execute("create table _box (county varchar, x0 double, y0 double,"
-                            " x1 double, y1 double)")
-                con.executemany("insert into _box values (?, ?, ?, ?, ?)",
-                                [(c,) + tuple(v) for c, v in boxes.items()])
-                stray = con.execute(
-                    'select count(*) from ' + V + ' p join _box b on p.county = b.county'
-                    ' where p."location.lon" is not null and ('
-                    ' p."location.lon" < b.x0 - 0.01 or p."location.lon" > b.x1 + 0.01'
-                    ' or p."location.lat" < b.y0 - 0.01 or p."location.lat" > b.y1 + 0.01)').fetchone()[0] or 0
-                report("every parcel sits in the county it is filed under", ADVISORY, stray == 0,
-                       f"{stray:,} parcels sit outside their own county — measured at a median "
-                       f"4.6 km past the county line, and 94% of them carry no owner, no legal "
-                       f"description and no situs"
-                       if stray else "253 counties measured, every parcel inside its own county")
+            # CRITICAL: a parcel outside its county with no identity the index
+            # can see — no land value, and keyed by the converter's bare Prop_ID
+            # fallback rather than a district GEO_ID. These are geometry-only
+            # shells the source carried past the county line, and 67% of
+            # Comanche's are the same ground the NEIGHBOUR's file already holds
+            # properly. That is not a gap in a record; it is a phantom parcel
+            # returned by a county screen, counted a second time in a county
+            # total, and scored against the wrong county's medians, tax rate,
+            # growth and ordinance gates. A developer acting on a shortlist
+            # cannot see it. Promoted on that evidence, and zero is reachable:
+            # county_repair marks them and build_index keeps them out.
+            #
+            # ADVISORY: outside its county at all. A parcel whose deed is in one
+            # county and whose geometry crosses into the next is a real thing,
+            # and the honest handling is to carry the offset as provenance
+            # rather than to reassign a parcel on a bounding-box midpoint or
+            # delete it. Zero is not the target here, so this is not a gate.
+            _shapes = _county_shapes()
+            if _shapes:
+                outside, shells, worst = 0, 0, 0.0
+                for _cty in sorted(_shapes):
+                    rows = con.execute(
+                        'select apn, "location.lon", "location.lat",'
+                        ' "parcel.gross_acres", "parcel.land_value" from ' + V +
+                        ' where county = ? and "location.lon" is not null',
+                        [_cty]).fetchall()
+                    for apn, lon, lat, ac, lv in rows:
+                        over = _shapes.beyond_uncertainty(_cty, lon, lat, ac)
+                        if over is None:
+                            continue
+                        outside += 1
+                        worst = max(worst, over)
+                        a = str(apn)
+                        if not (isinstance(lv, (int, float)) and lv > 0) \
+                                and a.isdigit() and len(a) <= 8:
+                            shells += 1
+                report("no parcel with no identity sits outside its own county",
+                       CRITICAL, shells == 0,
+                       f"{shells:,} parcels are outside the county they are filed under, "
+                       f"carry no land value, and are keyed by a bare Prop_ID rather than "
+                       f"a district account number — run platform/bulk/county_repair.py "
+                       f"--apply and rebuild the index"
+                       if shells else
+                       f"{len(_shapes)} county boundaries measured at 20 m; every indexed "
+                       f"parcel outside its county carries an account number or a value")
+                report("every parcel sits in the county it is filed under", ADVISORY,
+                       outside == 0,
+                       f"{outside:,} parcels sit outside their filed county by more than the "
+                       f"boundary's measured 20.4 m and their own bounding-box slack can "
+                       f"explain (worst {worst / 1000:.1f} km); each carries _county_offset_m "
+                       f"and _county_geom as provenance — a cross-county parcel is not "
+                       f"reassigned on a box midpoint"
+                       if outside else
+                       "every parcel is inside the county it is filed under")
 
             # THE WHOLE COUNTY AGAINST ITSELF. The check above sees one parcel at
             # a time and is blind to a county inflated a little everywhere — a

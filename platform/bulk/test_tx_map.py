@@ -879,23 +879,6 @@ check(_bi.county_acres("Nowhere") is None,
       "a name the layer does not carry has no denominator — and no denominator "
       "is no evidence, so nothing in it is refused")
 
-# The same single parse also answers where a county IS, so the launch gate can
-# ask whether a parcel sits in the county it is filed under without reading the
-# layer a second time. Measured on the real index, 1,822 parcels do not — a
-# median 4.6 km past their own county line, 94% of them carrying no owner and no
-# legal description at all.
-_abox = _bi.county_box("Atascosa")
-check(_abox is not None and _abox[0] < -98.5 < _abox[2] and _abox[1] < 28.9 < _abox[3],
-      f"a county's box comes from the same layer as its area, and Atascosa's "
-      f"contains a point in Atascosa ({_abox})")
-check(_bi.county_box("Nowhere") is None,
-      "...and a name the layer does not carry has no box either, rather than an "
-      "empty rectangle that would contain nothing and flag everything")
-_kbox = _bi.county_box("Kenedy")
-check(_kbox is not None and not (_kbox[0] < -98.5 < _kbox[2] and _kbox[1] < 28.9 < _kbox[3]),
-      "...and a point in Atascosa is NOT inside Kenedy's box, so the test can "
-      "actually fail")
-
 try:
     import pyarrow                                                   # noqa: F401,E402
     _ARROW = True
@@ -1030,6 +1013,148 @@ if _ARROW:
     check(_bi.IMPLAUSIBLE_COUNTY_SHARE > 0.138 * 1.5,
           "and it clears the largest REAL Texas parcel (13.8% of Kenedy) by "
           "half again, so the margin is deliberate rather than incidental")
+
+print()
+print("a parcel is filed under a county that does not contain it")
+
+# WHY THIS EXISTS. 253 county files are built by handing stratmap_convert a
+# county NAME and a StratMap ZIP, and the name is whatever the person who
+# downloaded it typed. The source cannot check it: its FIPS and COUNTY columns
+# are file-level constants, identical on all 17,581 rows of Comanche's download
+# and all 709,541 of Bexar's, so they identify the file and say nothing about
+# any row. Comanche's real download carries 458 rows whose geometry lies in
+# Erath or Eastland, every one stamped COUNTY=COMANCHE, and 398 of those have no
+# GEO_ID, no owner, no legal description and no situs.
+#
+# The invariant, not the incident. Nothing below names a parcel id, a county
+# pair or a count from the current data: the tests are that the authority is
+# the right authority, that the uncertainty subtracted is measured rather than
+# chosen, that a record with no identity of its own is separable from a real
+# border parcel, and that the index refuses the first and keeps the second.
+import county_shapes as _cs                                           # noqa: E402
+
+check(len(_cs.shapes()) == 254,
+      f"the containment authority carries all 254 Texas counties "
+      f"({len(_cs.shapes())}) — a missing county would report every parcel in "
+      f"it as belonging nowhere")
+
+# THE BAND IS MEASURED, NOT CHOSEN. build_county_bounds computes the worst
+# vertex displacement its own simplification caused, on every county, against
+# the unsimplified Census geometry, and writes it beside the layer. If that
+# number ever stops being written, county_shapes falls back to something LARGER
+# rather than to zero: an unmeasured boundary must not be allowed to accuse a
+# parcel.
+_BROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_bmeta = json.load(open(os.path.join(_BROOT, "data", "boundaries",
+                                     "tx_counties.meta.json"), encoding="utf-8"))
+check(_bmeta.get("counties_measured") == _bmeta.get("counties") == 254,
+      f"the displacement is measured on every county, not sampled "
+      f"({_bmeta.get('counties_measured')} of {_bmeta.get('counties')})")
+check(0 < _cs.BAND_M <= 60,
+      f"the band is a real measured displacement ({_cs.BAND_M} m), neither zero "
+      f"— which would make the simplification itself a finding — nor wide "
+      f"enough to swallow the defect")
+check(abs(_cs.BAND_M - _bmeta["max_displacement_m"]) < 1e-9,
+      "and county_shapes reads that measurement rather than restating it")
+
+# THE SECOND HALF OF THE UNCERTAINTY IS THE PARCEL'S OWN COORDINATE.
+# stratmap_convert stores the shape's BOUNDING-BOX MIDPOINT, not a centroid. For
+# a tract hugging the county line that midpoint can legitimately sit on the far
+# side of it, and how far is bounded by the tract's own size.
+check(_cs.bbox_slack_m(None) == 0.0 and _cs.bbox_slack_m(0) == 0.0,
+      "an unsized record earns no slack — inventing some for a record with no "
+      "acreage would hide exactly the shells this measurement exists to find")
+check(400 < _cs.bbox_slack_m(100) < 500,
+      f"a 100-acre tract is ~636 m square, so its midpoint can be ~450 m off "
+      f"({_cs.bbox_slack_m(100):.0f} m)")
+check(_cs.bbox_slack_m(0.25) < 30,
+      f"a quarter-acre lot earns almost none ({_cs.bbox_slack_m(0.25):.0f} m), "
+      f"so the slack cannot be used as a blanket excuse")
+check(_cs.bbox_slack_m(1000) > _cs.bbox_slack_m(100) > _cs.bbox_slack_m(1),
+      "and it rises with the parcel, because that is what it is derived from")
+
+# CONTAINMENT ITSELF, on real places rather than fixtures. These are city-hall
+# coordinates: if the layer, the ray casting or the axis order were wrong, a
+# county seat would not be in its own county.
+for _cty, _lon, _lat in (("Travis", -97.7431, 30.2672),        # Austin
+                         ("Bexar", -98.4936, 29.4241),         # San Antonio
+                         ("El Paso", -106.4850, 31.7619),      # El Paso
+                         ("Cameron", -97.4975, 25.9018)):      # Brownsville
+    check(_cs.contains(_cty, _lon, _lat) is True and _cs.county_of(_lon, _lat) == _cty,
+          f"{_cty}'s county seat is inside {_cty}, and no other county claims it")
+check(_cs.contains("Travis", -98.4936, 29.4241) is False,
+      "...and San Antonio is NOT in Travis County, so the test can fail")
+check(_cs.contains("Nowhere", -97.7431, 30.2672) is None,
+      "a county the layer cannot name gets no opinion, rather than a False that "
+      "would accuse every parcel in it")
+check(_cs.county_of(-90.0, 30.0) is None,
+      "a point outside Texas belongs to no Texas county, and is not rounded "
+      "into the nearest one")
+
+# A LEGITIMATE BORDER PARCEL MUST SURVIVE. Counties really do contain parcels
+# whose geometry crosses the line, and a fix that swept those up would delete
+# the large rural tracts this product exists to find.
+_bex = _cs.shapes()["Bexar"]
+_edge_lon, _edge_lat = _bex.minx - 0.0015, (_bex.miny + _bex.maxy) / 2   # ~140 m out
+check(_cs.beyond_uncertainty("Bexar", _edge_lon, _edge_lat, 100.0) is None,
+      "a 100-acre tract whose midpoint falls ~140 m outside its county is "
+      "inside its own bounding-box slack and is not a finding")
+check(_cs.beyond_uncertainty("Bexar", _bex.minx - 0.30, _edge_lat, 100.0) is not None,
+      "...and the same tract 30 km out is, so the slack is a bound and not an "
+      "amnesty")
+check(_cs.beyond_uncertainty("Bexar", (_bex.minx + _bex.maxx) / 2,
+                             (_bex.miny + _bex.maxy) / 2, None) is None,
+      "a parcel inside its county is never a finding, whatever its acreage says")
+
+# WHAT MAKES A RECORD A SHELL is identity, not distance. Imported from the
+# converter so the ingest check and the repair cannot drift apart.
+sys.path.insert(0, os.path.join(_BROOT, "platform", "etl"))
+from stratmap_convert import _no_identity as _noid                    # noqa: E402
+
+check(_noid({"_owner": "SMITH JOHN"}, "12345") is False,
+      "a record with an owner name is not a shell, wherever its geometry is")
+check(_noid({"_legal": "T&P BLK 22 SEC 62"}, "12345") is False,
+      "nor is one with a legal description")
+check(_noid({"parcel.land_value": 4200.0}, "12345") is False,
+      "nor is one the district has valued")
+check(_noid({"_situs": " , "}, "12345") is True,
+      "a situs made only of the punctuation left when number, street and city "
+      "are all absent is not an address")
+check(_noid({"_situs": "101 MAIN ST"}, "12345") is False,
+      "...and a real one is")
+check(_noid({}, "131-1300-004-01-0-0-0-00") is False,
+      "a district-issued account number is identity by itself — an empty row "
+      "under a real GEO_ID is a gap in the roll, not a phantom parcel")
+check(_noid({}, "12345") is True,
+      "a bare short Prop_ID is the converter's own fallback having fired, which "
+      "means the row reached the shapefile with no account attached")
+
+if _ARROW:
+    # THE INDEX REFUSES A SHELL AND KEEPS EVERYTHING ELSE. Marked in the county
+    # file by county_repair (or at ingest by stratmap_convert); kept out of the
+    # statewide index because the defect is the record's identity, not any one
+    # value; and never deleted — the record and its reason stay on disk.
+    _mq, _gq, _rq = _built("Dawson", {**_ordinary,
+                           "999": {"parcel.gross_acres": 12.0, **_base,
+                                   "_quarantine": "county_shell",
+                                   "_county_offset_m": 4200.0,
+                                   "_county_geom": "Lynn"}})
+    check("999" not in _gq,
+          "a quarantined shell is absent from the statewide index")
+    check(_mq.get("quarantined") == 1,
+          f"...and the build says how many it kept out "
+          f"({_mq.get('quarantined')}) rather than shrinking quietly")
+    check(len(_gq) == len(_ordinary) and all(_gq[k] == 640.0 for k in _ordinary),
+          "...and every other parcel in the county is indexed untouched")
+    _mk, _gk, _rk = _built("Dawson", {**_ordinary,
+                           "998": {"parcel.gross_acres": 12.0, **_base,
+                                   "_county_offset_m": 4200.0,
+                                   "_county_geom": "Lynn"}})
+    check("998" in _gk and "quarantined" not in _mk,
+          "a record that is merely OUTSIDE its county — with an owner, a legal "
+          "description, a value — is indexed with its provenance, not refused: "
+          "a cross-county parcel is a real thing and the offset is evidence "
+          "about the coordinate, not a verdict on the parcel")
 
 print()
 print("boundary recovery")

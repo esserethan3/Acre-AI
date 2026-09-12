@@ -320,7 +320,6 @@ def fingerprint(fields: list) -> str:
 IMPLAUSIBLE_COUNTY_SHARE = 0.25
 COUNTY_LAYER = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
 _ACRES: dict[str, float] | None = None
-_BOX: dict[str, tuple] = {}
 M_PER_DEG = 111_320.0
 SQ_M_PER_ACRE = 4046.8564224
 
@@ -332,39 +331,25 @@ def county_acres(name: str) -> float | None:
     map ships, so there is no second table of 254 numbers to drift out of step
     with the first one. None means no denominator, and no denominator means no
     evidence — a county this cannot measure has nothing refused in it.
+
+    This reads the DISPLAY layer, and for an AREA that is fine: a 200 m
+    simplification changes a county's area by a fraction of a per cent, and the
+    threshold it feeds is a quarter of the county. Containment is a different
+    question and needs a different layer — county_shapes, over
+    data/boundaries/tx_counties.geojson. A bounding box derived from this one
+    used to stand in for containment here; it reported 1,822 misfiled parcels
+    where the real county line reports 15,660, and it is gone.
     """
     global _ACRES
     if _ACRES is None:
         _ACRES = {}
-        _BOX.clear()
         try:
             import acreage_audit                              # noqa: PLC0415
             _ACRES = {c: a for c, (a, _lat) in acreage_audit.county_acres().items()}
-            with open(COUNTY_LAYER, encoding="utf-8") as fh:
-                layer = json.load(fh)
         except (OSError, ValueError, ImportError):
             _ACRES = _ACRES or {}
             return None
-        for feat in layer.get("features", []):
-            g = feat.get("geometry") or {}
-            polys = [g.get("coordinates")] if g.get("type") == "Polygon" else (g.get("coordinates") or [])
-            pts = [pt for p in polys for ring in p for pt in ring]
-            if not pts:
-                continue
-            lons = [pt[0] for pt in pts]; lats = [pt[1] for pt in pts]
-            _BOX[feat.get("properties", {}).get("name", "")] = (
-                min(lons), min(lats), max(lons), max(lats))
     return _ACRES.get(name)
-
-
-def county_box(name: str) -> tuple | None:
-    """A county's (west, south, east, north) in degrees, or None if unknown.
-
-    The same single parse as county_acres, for the same reason: one reading of
-    the county layer, so nothing downstream can measure against a second copy.
-    """
-    county_acres(name)                                   # fills both caches
-    return _BOX.get(name)
 
 
 # WHEN THE SIZE IS NOT THIS PARCEL'S, NOTHING MEASURED AT THAT SIZE IS EITHER.
@@ -405,7 +390,7 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
     conv = {f: (_num if kind(f) == "double" else _bool if kind(f) == "bool" else _str) for f in fields}
     dest = os.path.join(out_dir, f"{county}.parquet"); tmp = dest + ".tmp"
     writer = pq.ParquetWriter(tmp, schema, compression="zstd")
-    cols: dict = {f: [] for f in fields}; apns: list = []; n = 0; bad = 0; refused = 0
+    cols: dict = {f: [] for f in fields}; apns: list = []; n = 0; bad = 0; refused = 0; quarantined = 0
     def flush():
         table = pa.table({"county": pa.array([county] * len(apns), pa.string()), "apn": pa.array(apns, pa.string()),
                           **{f: pa.array(cols[f], schema.field(f).type) for f in fields}}, schema=schema)
@@ -416,6 +401,21 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
     for apn, rec in cadio.iter_records(path):
         if not isinstance(rec, dict):
             bad += 1
+            continue
+        # A geometry-only shell filed under a county that does not contain it.
+        # county_repair (and stratmap_convert, at ingest) marks these: no owner,
+        # no legal description, no situs, no land value, a bare Prop_ID rather
+        # than a GEO_ID, and a centroid outside the filed county by more than
+        # the boundary's measured simplification and the parcel's own
+        # bounding-box slack can explain. Comanche's file carries 370, of which
+        # 252 are already held properly by Eastland under Eastland's own keys.
+        #
+        # Kept OUT of the index rather than nulled field by field, because the
+        # defect is the record's identity and not any one of its values, and
+        # kept out rather than deleted: the record and its reason stay in the
+        # county file, and the count is reported here.
+        if rec.get("_quarantine"):
+            quarantined += 1
             continue
         if acre_cap is not None:
             a = _num(rec.get("parcel.gross_acres"))
@@ -445,6 +445,8 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
            "indexed": time.strftime("%Y-%m-%d %H:%M"), "schema": fingerprint(fields)}
     if refused:
         out["acreage_refused"] = refused       # said out loud, never silently dropped
+    if quarantined:
+        out["quarantined"] = quarantined       # likewise: absent from the index, not from the record
     return out
 
 

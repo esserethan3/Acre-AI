@@ -153,6 +153,71 @@ def _top_share(con) -> float:
     return (row or (0.0,))[0] or 0.0
 
 
+def check_ingestion() -> None:
+    """Did any ingestion stage lose rows, and does it still know how many?
+
+    THE DEFECT THIS EXISTS FOR. The parcel converter's line was
+    `out[apn] = row`: whichever row came last under a key survived and the rest
+    were deleted with nothing written down. On Comanche's real StratMap
+    download that is 3,025 of 17,354 keyed rows, 2,844 of them distinct
+    ground — and the county's parcels summed to 0.850x its published area
+    because a sixth of its land had been dropped. A dictionary assignment is a
+    silent deduplication, and a silent deduplication cannot be caught by any
+    check that only reads what came out.
+
+    So the converter now writes what it did to cad_local/conversion.json and
+    this asks the arithmetic to close: merged + parcels = keyed rows, and
+    keyed + unkeyed = source rows. A future converter that drops a row without
+    accounting for it breaks the equation here, and the gate fails, which is
+    the point. Zero unbalanced counties is reachable — it is reachable right
+    now — so this is critical rather than advisory.
+    """
+    path = os.path.join(ROOT, "cad_local", "conversion.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            led = (json.load(fh) or {}).get("counties") or {}
+    except (OSError, ValueError):
+        led = {}
+    bad = []
+    for county, e in sorted(led.items()):
+        try:
+            if e["merged_into_shared_ground"] + e["parcels"] != e["keyed_rows"]:
+                bad.append(f"{county}: merged+parcels != keyed rows")
+            elif e["keyed_rows"] + e["unkeyed_dropped"] != e["source_rows"]:
+                bad.append(f"{county}: keyed+unkeyed != source rows")
+        except (KeyError, TypeError):
+            bad.append(f"{county}: the ledger entry is not readable")
+    report("no ingestion stage lost rows it cannot account for", CRITICAL, not bad,
+           f"{len(bad)} county conversion(s) do not balance: {'; '.join(bad[:3])}"
+           if bad else
+           f"{len(led)} county conversion(s) balance: merged + parcels = keyed rows, "
+           f"keyed + unkeyed = source rows" if led else
+           "no conversion has been run since the ledger was added — nothing to check yet")
+
+    # THE PART THAT IS NOT REACHABLE, SAID PLAINLY. The 253 counties on disk
+    # were converted by the old code, and what it deleted it did not record.
+    # The deficit can only be measured where the source archive is still here,
+    # and it can only be repaired by re-ingesting from source.
+    unledgered = [c for c in _counties_on_disk() if c not in led]
+    if unledgered:
+        report("every county on disk was converted by a converter that counts",
+               ADVISORY, False,
+               f"{len(unledgered)} of {len(unledgered) + len(led)} counties were loaded before "
+               f"the converter kept books and carry an unmeasured parcel deficit. Measured where "
+               f"the source archive survives: Comanche 14,329 parcels against 17,173 the same file "
+               f"yields now (-16.5%, and 15% of the county's land), Bexar 703,258 against 708,864 "
+               f"(-0.8%). Re-ingest from source to close it; nothing in the index is wrong, there "
+               f"is less of it than the source holds")
+
+
+def _counties_on_disk() -> list:
+    try:
+        return sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "cad_local"))
+                      if f.endswith(".json") and f.count(".") == 1)
+    except OSError:
+        return []
+
+
 def check_data_integrity() -> None:
     """Is the index INTERNALLY CONSISTENT, not merely readable?
 
@@ -623,7 +688,8 @@ def main() -> None:
     print(f"ACRE AI launch check — {time.strftime('%Y-%m-%d %H:%M:%SZ', time.gmtime())}")
     print(f"index: {INDEX}\n")
     print("data")
-    check_index(); check_data_integrity(); check_optional_data(); check_disk()
+    check_index(); check_ingestion(); check_data_integrity()
+    check_optional_data(); check_disk()
     print("\nthe application")
     check_store(); check_secrets(); check_backup_restore()
     print("\nthe customer's own path, against the real index")

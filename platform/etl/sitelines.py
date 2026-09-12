@@ -1189,6 +1189,11 @@ SITE_FIELDS = (
     # gate reads the offset back out of the index. Absent on the 12.1M parcels
     # inside their own county, which is the normal case.
     "parcel.county_offset_m", "parcel.county_geom",
+    # The identity fields (stratmap_convert). source_apn is the district's own
+    # number and must reach a buyer whatever ACRE keyed the record by;
+    # source_row_count and identity_note say when a record is one tract under
+    # several accounts, or carries a key the district never issued.
+    "parcel.source_apn", "parcel.source_row_count", "parcel.identity_note",
     "parcel.exemptions", "parcel.homestead", "parcel.tax_exempt", "parcel.special_appraisal", "parcel.ag_use_value",
     "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof",
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",

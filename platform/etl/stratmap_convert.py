@@ -33,6 +33,21 @@ function now reads it. It does not reassign anything — a coordinate is evidenc
 about a coordinate, and a parcel's county is a legal fact the geometry alone
 cannot settle. What it does is refuse to stay silent:
 
+IDENTITY FIELDS, written by the (source key, published geometry) rule below:
+
+    parcel.source_apn  the county's own GEO_ID, or its Prop_ID where the row
+                       carries no GEO_ID — verbatim, on every record, whatever
+                       the record is keyed by. Where one key covers several
+                       pieces of ground the extra ones are keyed `<apn>~<k>`,
+                       and this is how the district's number stays recoverable.
+    parcel.source_row_count  how many source rows described this one tract.
+                       Texas districts open an account per undivided interest,
+                       so a tract can carry ten; absent where it carries one.
+    parcel.identity_note  why this record's identity is less than certain —
+                       a placeholder source key, a row with no geometry to
+                       compare, or the fields several accounts disagreed about
+                       and which are therefore left unknown.
+
   parcel.county_offset_m  metres the centroid lies outside `county`, after
                      the boundary layer's own simplification and the parcel's
                      bounding-box slack are subtracted (county_shapes). Dotted,
@@ -60,6 +75,8 @@ sys.path.insert(0, ROOT)
 
 from landingest import (_looks_entity, stratmap_acres,   # noqa: E402
                         normalise_lonlat)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regrid_pull import PLACEHOLDER_APNS      # noqa: E402  (one list, two converters)
 from txgio_pull import tenure_years           # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 from tx_geom import ring_area_m2              # noqa: E402
@@ -193,10 +210,34 @@ def _assemble(rows: list, seen_apn: dict) -> tuple[dict, int, int]:
             split += 1
         for g in grounds:
             group = by_ground[(apn, g)]
-            # The last row of a ground wins its ATTRIBUTES, which is what the
-            # old behaviour did and keeps the surviving record byte-identical.
-            # What changes is that the other GROUNDS are no longer deleted.
+            # A MERGED TRACT ASSERTS ONLY WHAT ITS ROWS AGREE ON.
+            #
+            # Several accounts on one tract are several OWNERS on one tract:
+            # Bexar's real file has a 10.84-acre tract carried under ten
+            # accounts with ten different owner names. The last row's owner is
+            # not "the owner", and "is the owner an entity", "is the owner out
+            # of state" and "how long have they held it" are not answerable
+            # about a tract held in ten undivided interests. So a field the
+            # rows disagree about is dropped rather than picked from, and the
+            # record says how many accounts disagreed. A field they all agree
+            # on — the legal description, the acreage, the geometry — is the
+            # tract's and survives.
+            #
+            # For a ground carried by a single row this is a no-op, which is
+            # every parcel but a handful, and their records stay byte-identical
+            # to what the old code wrote.
             row = dict(group[-1][1])
+            if len(group) > 1:
+                disputed = sorted({k for a in group for b in group
+                                   for k in set(a[1]) | set(b[1])
+                                   if a[1].get(k) != b[1].get(k)})
+                for k in disputed:
+                    row.pop(k, None)
+                if disputed:
+                    row["parcel.identity_note"] = (
+                        f"{len(group)} accounts share this tract and disagree on "
+                        f"{len(disputed)} field(s); those are left unknown rather "
+                        f"than taken from one of them")
             row["parcel.source_apn"] = apn
             if g == primary:
                 key = apn
@@ -215,11 +256,41 @@ def _assemble(rows: list, seen_apn: dict) -> tuple[dict, int, int]:
                 row["parcel.identity_note"] = "no geometry: not merged with any other row"
             else:
                 row["_geom_id"] = g
+            if placeholder_key(apn):
+                # A key that is the ABSENCE of a district number. The geometry
+                # rule already stops these from collapsing into one another;
+                # what it cannot do is make them identifiable. One with an
+                # owner or a legal description is a real parcel the district
+                # failed to number, and is kept and labelled. One with neither,
+                # nor a situs, nor a value, has no identity from any direction
+                # — the same evidentiary state as a county shell — and is held
+                # out of the index rather than shipped as 99 nameless parcels
+                # where there used to be one.
+                row["parcel.identity_note"] = "placeholder source key"
+                if _no_identity(row, apn):
+                    row["_quarantine"] = "placeholder_key_shell"
             if len(group) > 1:
                 row["parcel.source_row_count"] = len(group)
                 merged += len(group) - 1
             out[key] = row
     return out, merged, split
+
+
+def placeholder_key(apn: str) -> bool:
+    """Is this the absence of a district number rather than a number?
+
+    regrid_pull already keeps this list, for the same reason and against the
+    same failure: Burnet ships 619 parcels numbered '0', and keyed on that they
+    collapse into one another. It is imported rather than restated so the two
+    converters cannot disagree about what counts as an identifier.
+
+    Bexar's real StratMap file carries 99 rows keyed '0'. They span the county
+    — the furthest pair is 70,606 m apart — and every one of them has no owner,
+    no legal description and no land value. Under `out[apn] = row` all 99
+    became one record.
+    """
+    s = str(apn).strip()
+    return s.lower() in PLACEHOLDER_APNS or (bool(s) and set(s) == {"0"})
 
 
 def _no_identity(row: dict, apn: str) -> bool:

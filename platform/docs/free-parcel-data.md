@@ -48,6 +48,76 @@ reading the data.
    `_acres_impossible`, and `build_index` refuses the same value and every
    field measured over a window sized by it.
 
+### One key can cover several parcels, and `out[apn] = row` kept one of them
+
+The converter keyed parcels by the district's APN and assigned. Whichever row
+came last under a key survived; the rest were deleted with nothing written
+down. Measured on the two counties whose source archive is still on disk:
+
+| | source rows | keyed | parcels then | parcels now | recovered |
+|---|---:|---:|---:|---:|---:|
+| Comanche | 17,581 | 17,354 | 14,329 | 17,173 | **2,844** |
+| Bexar | 709,541 | 709,541 | 703,258 | 708,864 | **5,606** |
+
+They are not duplicates. Of Comanche's 3,025 lost rows, **2,844 are distinct
+ground** — 1,565 keys cover more than one drawing — and exactly ONE key in the
+county is an exact repeat of the same row. The independent check is the
+county's own area: the surviving parcels summed to 0.850× Comanche's published
+607,894 acres, because a sixth of its land had been deleted; grouped by (key,
+published geometry) they sum to 1.014×, which is what parcels tiling a county
+do. Treating every row as a parcel gives 1.038× — the double count that
+grouping avoids.
+
+The two counties differ in kind, which is why both were measured. Comanche's
+duplicate keys are mostly **distinct ground**: its GEO_IDs are plat-style
+references (`SCO-08-163`) that several tracts can share. Bexar's are mostly
+**the same ground under several accounts**: 519 of its 630 duplicate keys have
+zero separation, and one 10.84-acre tract is carried under ten accounts with
+ten different owner names — Texas districts open an account per undivided
+interest. A rule that split Bexar's would count the same acres ten times; a
+rule that merged Comanche's would delete land. Grouping by (key, published
+geometry) does the right thing in both without a distance threshold.
+
+Bexar also publishes **99 rows keyed `0`**, spread across the county with the
+furthest pair 70,606 m apart and none carrying an owner, a legal description
+or a value. Under the old line they were one parcel.
+
+See `etl/stratmap_convert.py` for the identity model, `bulk/parcel_recover.py`
+for putting back what was lost without disturbing what survived, and
+`cad_local/conversion.json` for the per-county arithmetic the launch gate now
+checks.
+
+**The other 251 counties carry an unmeasured deficit.** What the old converter
+deleted it did not record, and only a re-ingest from source can measure or
+close it. Nothing in the index is wrong; there is less of it than the source
+holds.
+
+### `keyed_no_identity`: 240 records with a number and nothing behind it
+
+These carry a district-format GEO_ID but no owner, no legal description, no
+situs and no value, and sit a median 4.3 km outside the county they are filed
+under. They are not shells — the district issued a number — and they are not
+key duplicates: **none of the 240 keys appears in the county its geometry
+falls in**. What the evidence does show:
+
+* **150 (62%)** have a same-size parcel at the same spot in the neighbouring
+  county under that county's own key — the same ground held twice, once as an
+  alias with no attributes.
+* **194 of the 240 are Carson filed over Gray**, and their key shape
+  (`DDDD.DDDDDDDD`) matches **Carson's** own minority numbering, not Gray's
+  (`D-DD-DDDDDDDDDDDDDDDDDD`). Carson issued these numbers; it is the geometry
+  that is in the wrong county, which the county-offset provenance already
+  records.
+* A further 23, Martin→Midland and San Augustine→Sabine, are keyed `AAA DD` —
+  three letters and two digits — a shape neither county uses for accounts and
+  which reads as a survey or abstract label standing in for one.
+* The remaining **90 are unresolved**: no twin, and no entry in any district
+  roll held here.
+
+No district roll on disk contains any of them, and resolving them needs
+records only the appraisal districts hold. They are left in place with their
+provenance; nothing is deleted and no attribute is invented.
+
 ### The `county` column names the file, not the row
 
 `county` and `fips` are **file-level constants**: every one of Comanche's

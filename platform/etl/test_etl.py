@@ -5258,8 +5258,17 @@ check(all("#" not in k and "?" not in k and "/" not in k for k in _two),
       "`#` would be read as a fragment, and four counties publish real APNs "
       "that already contain one")
 
-# 9. The conversion balances its own books, out loud.
-_led = json.load(open(_sc.LEDGER, encoding="utf-8"))["counties"]["Idtwo"]
+# 9. The conversion balances its own books, out loud — beside the file it
+#    wrote, so a scratch conversion is never mistaken for a production one.
+_ledp = os.path.join(_tmp, "conversion.json")
+check(os.path.exists(_ledp) and not any(c.startswith("Id") for c in
+      (json.load(open(_sc.LEDGER, encoding="utf-8")).get("counties", {})
+       if os.path.exists(_sc.LEDGER) else {})),
+      "the ledger lands beside the converted file, and a conversion into a "
+      "scratch directory leaves no trace in the production one — the first "
+      "version wrote every test fixture into cad_local and the launch gate "
+      "counted fourteen conversions where two had happened")
+_led = json.load(open(_ledp, encoding="utf-8"))["counties"]["Idtwo"]
 check(_led["merged_into_shared_ground"] + _led["parcels"] == _led["keyed_rows"]
       and _led["source_rows"] == _led["keyed_rows"] + _led["unkeyed_dropped"],
       f"every source row is accounted for in writing: merged + parcels = keyed "

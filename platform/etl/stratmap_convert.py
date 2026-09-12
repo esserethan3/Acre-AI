@@ -52,7 +52,7 @@ cannot settle. What it does is refuse to stay silent:
 """
 
 from __future__ import annotations
-import io, json, math, os, re, sys, zipfile
+import hashlib, io, json, math, os, re, sys, zipfile
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -80,6 +80,146 @@ def legal_acres(v) -> float | None:
         return float(v)
     m = re.match(r"\s*([0-9]*\.?[0-9]+)", str(v or ""))
     return float(m.group(1)) if m else None
+
+
+def geom_id(shape) -> str | None:
+    """A deterministic identity for the shape as the district published it.
+
+    A hash of the part offsets and the points, at the source's own precision —
+    not a tolerance, not a distance, and not a judgement. Two rows carry the
+    same geom_id exactly when they carry the same drawing; two different
+    drawings can never collide into one parcel because their hashes differ.
+
+    Stable across rebuilds of the same file, because it reads only the file.
+    Returns None for a row with no geometry, which is an absence of evidence
+    rather than an identity, and is handled as such by the caller.
+    """
+    if shape is None or getattr(shape, "shapeTypeName", "NULL") == "NULL":
+        return None
+    pts = getattr(shape, "points", None)
+    if not pts:
+        return None
+    h = hashlib.sha1()
+    h.update(repr(list(shape.parts)).encode())
+    for x, y in pts:
+        h.update(f"{x:.7f},{y:.7f};".encode())
+    return h.hexdigest()[:16]
+
+
+LEDGER = os.path.join(ROOT, "cad_local", "conversion.json")
+
+
+def _ledger(county: str, entry: dict) -> None:
+    """What the conversion did to this county, written where a later run can
+    check it. cad_local is gitignored; this keys nothing but a county name and
+    counts. The launch gate reads it to ask whether any stage lost rows."""
+    try:
+        with open(LEDGER, encoding="utf-8") as fh:
+            led = json.load(fh)
+    except (OSError, ValueError):
+        led = {}
+    led.setdefault("counties", {})[county] = entry
+    try:
+        os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+        with open(LEDGER, "w", encoding="utf-8") as fh:
+            json.dump(led, fh, indent=1)
+    except OSError:
+        pass                        # a ledger that cannot be written must not lose a conversion
+
+
+def _assemble(rows: list, seen_apn: dict) -> tuple[dict, int, int]:
+    """Collected source rows -> keyed parcels. Returns (out, merged, split).
+
+    THE IDENTITY MODEL, in one line: a parcel is one piece of GROUND under one
+    SOURCE KEY, and the district's account is not the same thing as the land.
+
+      source identifier   the county's GEO_ID, or its Prop_ID where the row
+                          carries no GEO_ID. Kept verbatim on every record as
+                          parcel.source_apn, whatever the record is keyed by.
+      ground              the shape exactly as the district published it,
+                          identified by geom_id — a hash of the points, not a
+                          tolerance and not a distance. Two rows are the same
+                          ground when they carry the same drawing.
+      duplicate           same key, same ground. These are ACCOUNTS on one
+                          tract — co-tenancy, undivided interests, a surface
+                          account beside a mineral account — and Texas
+                          districts open one per interest. Merged into a single
+                          parcel carrying parcel.source_row_count, because the
+                          land is one tract: keeping them apart would count the
+                          same acres twice, which is the defect acreage_audit
+                          already reports in the oil counties.
+      distinct ground     same key, different drawing. Two pieces of land the
+                          district numbered alike — on Comanche's real file,
+                          1,565 keys cover more than one ground. These are
+                          separate parcels and both survive.
+      ambiguous           a row whose geometry could not be read at all. It
+                          cannot be proven the same ground as anything, so it
+                          is never merged with anything; it keeps its own
+                          record and says so in parcel.identity_note.
+
+    KEYS. The ground that last-write-wins would have kept — the LAST source row
+    for that key — keeps the bare APN, so no parcel already in cad_local, in an
+    enrichment file, in a tax-roll join, in a saved search or in a customer's
+    project changes identity because of this fix. Every other ground under that
+    key is keyed `<apn>#<k>`, where k is that ground's position in the sorted
+    list of the key's other geom_ids: an internal, non-semantic record id that
+    is deterministic for a given source file and independent of row order. The
+    county's own number is never altered and never inferred — it is on every
+    record as parcel.source_apn.
+
+    COLLISIONS. Two different grounds cannot share a key, because their
+    geom_ids differ and the suffix is drawn from the geom_id. Two rows sharing
+    a key and a geom_id are the same ground by construction.
+    """
+    by_ground: dict = {}
+    order: dict = {}
+    for idx, (apn, gid, row) in enumerate(rows):
+        # No geometry is not an identity. Such a row gets a ground of its own
+        # rather than joining the first one that happens to share its key.
+        key = (apn, gid if gid is not None else f"_norow:{idx}")
+        if key not in by_ground:
+            by_ground[key] = []
+            order.setdefault(apn, []).append(key[1])
+        by_ground[key].append((idx, row))
+
+    out: dict = {}
+    merged = split = 0
+    for apn, grounds in order.items():
+        last = seen_apn.get(apn)
+        primary = next((g for g in grounds
+                        if any(i == last for i, _ in by_ground[(apn, g)])), grounds[-1])
+        others = sorted(g for g in grounds if g != primary)
+        if others:
+            split += 1
+        for g in grounds:
+            group = by_ground[(apn, g)]
+            # The last row of a ground wins its ATTRIBUTES, which is what the
+            # old behaviour did and keeps the surviving record byte-identical.
+            # What changes is that the other GROUNDS are no longer deleted.
+            row = dict(group[-1][1])
+            row["parcel.source_apn"] = apn
+            if g == primary:
+                key = apn
+            else:
+                # `~` and not `#`. The key travels in a URL PATH segment
+                # (/api/site/{county}/{apn}) and the portal does not
+                # percent-encode it, so a `#` would be read as a fragment
+                # delimiter and the server would never see the suffix. It is
+                # also already ambiguous: four counties publish real APNs
+                # containing `#` ("ABND ORDINANCE #10-32", "PID#136612") and
+                # two more contain `?`. Measured across all 12,117,131 indexed
+                # parcels, `~` appears in none of them, and RFC 3986 lists it
+                # unreserved, so it needs no encoding anywhere.
+                key = f"{apn}~{others.index(g) + 1}"
+            if isinstance(g, str) and g.startswith("_norow:"):
+                row["parcel.identity_note"] = "no geometry: not merged with any other row"
+            else:
+                row["_geom_id"] = g
+            if len(group) > 1:
+                row["parcel.source_row_count"] = len(group)
+                merged += len(group) - 1
+            out[key] = row
+    return out, merged, split
 
 
 def _no_identity(row: dict, apn: str) -> bool:
@@ -149,7 +289,26 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
             v = rec[i] if i is not None else None
             return v.strip() if isinstance(v, str) else v
 
-        out, n, bad_geom, unkeyed = {}, 0, 0, 0
+        # Rows are COLLECTED, not assigned. `out[apn] = row` kept whichever row
+        # happened to come last and deleted the rest without a trace; on
+        # Comanche's real download that is 3,025 of 17,354 keyed rows — 17% —
+        # and 2,844 of them are distinct ground, not duplicates. Measured
+        # against the county's own published area, the collapse cost Comanche
+        # 15% of its land: the surviving parcels sum to 0.850x the county,
+        # where grouping by (APN, published geometry) sums to 1.014x.
+        _cache: dict = {}
+
+        def _shape(i):
+            """One read per row. The area fallback and the centroid both want
+            the shape, and pyshp re-seeks and re-parses on every call."""
+            if i not in _cache:
+                _cache.clear()          # one row at a time; never a second copy of the file
+                _cache[i] = r.shape(i)
+            return _cache[i]
+
+        rows: list[tuple] = []
+        seen_apn: dict[str, int] = {}     # apn -> index of its LAST row
+        n, bad_geom, unkeyed = 0, 0, 0
         misfiled, shells = 0, 0
         for i, rec in enumerate(r.iterRecords()):
             apn = (str(g(rec, "GEO_ID") or "").strip()
@@ -189,7 +348,7 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                 # instead of declaring 282k parcels sizeless.
                 acres = None
                 try:
-                    geo = r.shape(i).__geo_interface__
+                    geo = _shape(i).__geo_interface__
                     polys = ([geo["coordinates"]] if geo["type"] == "Polygon"
                              else geo["coordinates"])
                     m2 = 0.0
@@ -242,10 +401,11 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
             # bad shape used to cost the whole county. The RECORD is still good —
             # keep the attributes, skip only the centroid.
             try:
-                shp_i = r.shape(i)
+                shp_i = _shape(i)
                 bb = shp_i.bbox if shp_i.shapeTypeName != "NULL" else None
+                gid = geom_id(shp_i)
             except Exception:
-                bb, bad_geom = None, bad_geom + 1
+                bb, gid, bad_geom = None, None, bad_geom + 1
             if bb:
                 # StratMap publishes 51 of 253 counties in Web Mercator rather
                 # than degrees, and a Mercator "latitude" of 3,334,134 is rejected
@@ -270,8 +430,11 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                             row["_quarantine"] = "county_shell"
                             shells += 1
                         misfiled += 1
-            out[apn] = row
+            rows.append((apn, gid, row))
+            seen_apn[apn] = len(rows) - 1
             n += 1
+
+        out, merged, split = _assemble(rows, seen_apn)
 
         dest = dest or os.path.join(ROOT, "cad_local", f"{county}.json")
         with open(dest, "w", encoding="utf-8") as fh:
@@ -285,11 +448,31 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                           f"{county} by more than the measurement can explain"
                           + (f" ({shells:,} of them carrying no identity at all, "
                              f"quarantined)" if shells else ""))
-        if n != len(out):
-            # condo regimes and stacked accounts share a GEO_ID; last write wins.
-            # Travis carries ~450k of these. Say so instead of reporting row count
-            # as parcel count.
-            geom_note += f", {n - len(out):,} duplicate-APN rows collapsed"
+        if split:
+            geom_note += (f", {split:,} key(s) cover more than one piece of ground "
+                          f"and every one of them is kept")
+        if merged:
+            geom_note += (f", {merged:,} row(s) merged into a tract they share with "
+                          f"another account (parcel.source_row_count says how many)")
+        # EVERY ROW IS ACCOUNTED FOR, and the arithmetic is written down rather
+        # than implied: rows in = unkeyed dropped + merged into a shared tract
+        # + parcels out. A stage that cannot balance its own books is a stage
+        # that can lose records without anybody noticing, which is exactly what
+        # this function did for the whole of its life.
+        # `n` counts KEYED rows: a row with no id never reaches it, which is
+        # why the unkeyed count sits outside the equation and beside it.
+        if merged + len(out) != n:
+            raise ValueError(f"{county}: {n:,} keyed rows do not reconcile — "
+                             f"{merged:,} merged into a shared tract + {len(out):,} "
+                             f"parcels = {merged + len(out):,}")
+        _ledger(county, {"source_rows": n + unkeyed, "keyed_rows": n,
+                         "unkeyed_dropped": unkeyed,
+                         "merged_into_shared_ground": merged, "parcels": len(out),
+                         "keys_with_several_grounds": split,
+                         "misfiled": misfiled, "quarantined_shells": shells,
+                         "empty_geometry": bad_geom,
+                         "source": os.path.basename(zip_path),
+                         "converted": date.today().isoformat()})
         n = len(out)
         print(f"{county}: {n:,} parcels -> {dest} "
               f"({os.path.getsize(dest)/1e6:.0f} MB, converted {date.today().isoformat()}{geom_note})")

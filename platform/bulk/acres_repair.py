@@ -133,13 +133,29 @@ def fix_ft2(path: str, k: float) -> int:
 
 
 def drop_impossible(path: str, area: float) -> int:
-    """Null any acreage larger than the whole county.
+    """Null any acreage that is an implausible share of the whole county.
 
     A parcel cannot be bigger than the county containing it, so a value that
     says otherwise is not a big parcel — it is a broken polygon in the source.
     Wheeler carries one claiming 1,438,475 acres whose own legal description
     reads "9.22AC OF SW/4 SE/4"; Hall carries one at 6.9 million inside a county
     of 578,000.
+
+    THE THRESHOLD WAS 100% OF THE COUNTY, AND THAT IS WHY SIX SURVIVED IT.
+    "Bigger than the whole county" is the one bound that needs no evidence, so
+    it was the one chosen — and a parcel at 85% of its county is not bigger than
+    its county. Dawson apn 6877 (491,500 ac against 579,321), Lynn 11411
+    (483,438 against 574,258), Frio 6072, Nolan 20968 and 28422, and Kent 4895
+    all passed this test, and Lynn and Nolan carry this function's own
+    `_impossible_acres_dropped` marker saying it had run and found nothing.
+
+    What was missing was the other half of the measurement: what share a REAL
+    Texas parcel can be. It is 13.8% — a King Ranch tract in Kenedy County at
+    172,331 acres, whose own legal states "ACRES 173277.3" and agrees to half a
+    percent. With that measured, a quarter of the county is a defensible bound
+    rather than an arbitrary one, and the constant is imported from build_index
+    so the source repair and the index refusal cannot be set to different
+    numbers.
 
     NULLED RATHER THAN GUESSED. The legal description often states the real
     figure, but parsing acreage out of free-text metes and bounds to replace a
@@ -148,18 +164,24 @@ def drop_impossible(path: str, area: float) -> int:
     is silently consumed by yield, $/acre and every radius that scales with
     parcel size, and a single record distorts a county's whole distribution.
     """
+    from build_index import IMPLAUSIBLE_COUNTY_SHARE          # one constant, not two
+    cap = area * IMPLAUSIBLE_COUNTY_SHARE
     data, stamp = cadio.read(path)
-    if data.get(IMPOSSIBLE_MARK):
-        return 0
     n = 0
     for r in data.values():
         if not isinstance(r, dict):
             continue
         a = r.get("parcel.gross_acres")
-        if isinstance(a, (int, float)) and a > area:
+        if isinstance(a, (int, float)) and a > cap:
             r["parcel.gross_acres"] = None
             r["_acres_impossible"] = round(a, 1)     # keep what it claimed
             n += 1
+    # The marker records that the pass has RUN; it no longer short-circuits it.
+    # It used to, and that is how Lynn and Nolan came to carry a marker saying
+    # "checked, nothing impossible" over a parcel at 85% of the county: once the
+    # threshold can be corrected, a county that passed the old one has to be
+    # offered the new one. Re-running is safe by construction — a value already
+    # nulled is no longer a number, so nothing is nulled twice or compounded.
     data[IMPOSSIBLE_MARK] = True
     if n:
         cadio.write(path, data, stamp)

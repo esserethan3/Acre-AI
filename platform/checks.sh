@@ -35,6 +35,7 @@ run "app smoke"               python3 platform/bulk/smoke_app.py
 run "engine regression suite" python3 landbacktest.py
 run "tax-delinquency suite"   python3 platform/delinquency/test_delinquency.py
 run "portal suite"            python3 platform/portal/test_portal.py
+run "tenancy suite"           python3 platform/portal/test_tenancy.py
 run "portal browser smoke"    python3 platform/portal/smoke_portal.py
 
 if [ "$1" = "--pyright" ]; then

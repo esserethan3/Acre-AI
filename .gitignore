@@ -71,3 +71,6 @@ data/wildfire/.whp2023_cls_conus.tif
 # drop is ours and travels.
 incoming/*
 !incoming/README.md
+
+# deploy/deploytest.py writes its throwaway state here (a portal store, reports, backups)
+.deploytest/

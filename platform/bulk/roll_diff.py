@@ -322,7 +322,11 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
                     r["parcel.roll_acres_prev"] = round(float(a0) * scale, 3)
             except (TypeError, ValueError):
                 pass
-        if lon is not None and lat is not None:
+        # Same exposure as activity_bulk's lot count, same exclusion: a
+        # quarantined shell is a geometry-only record on the wrong side of a
+        # county line, and counting it as a neighbour puts phantom accounts in
+        # a real parcel's within-a-mile roll movement.
+        if lon is not None and lat is not None and not cadio.quarantined(r):
             lons.append(lon); lats.append(lat); keys.append(apn)
             new_mask.append(is_new); both_mask.append(not is_new); chg_mask.append(changed)
     if lons:

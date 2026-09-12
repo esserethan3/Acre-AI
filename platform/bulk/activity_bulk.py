@@ -83,8 +83,17 @@ def tenure_is_real(tenures, small_mask) -> bool:
 
 
 def run(path: str, dry: bool = False) -> dict:
-    lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres", "ownership.tenure_years"))   # streamed
-    apns = [apn for apn, r in lite.items() if r.get("location.lon") is not None]
+    lite, st = cadio.read_lite(path, ("location.lon", "location.lat", "parcel.gross_acres",
+                                      "ownership.tenure_years", cadio.QUARANTINE))   # streamed
+    # A quarantined shell is not somebody else's neighbour. These are
+    # geometry-only records filed under a county that does not contain them
+    # (county_repair), so they sit across the county line in a cluster, and
+    # under two acres they are exactly what this pass counts as a platted lot.
+    # Measured: 3,074 of them are under two acres and they inflated the lot
+    # count of 17,435 real parcels across 29 counties. Out of the population
+    # AND out of the results — nothing is stamped onto a shell either.
+    apns = [apn for apn, r in lite.items()
+            if r.get("location.lon") is not None and not cadio.quarantined(r)]
     recs = [lite[a] for a in apns]
     if not recs:
         raise SystemExit("no coordinates")

@@ -109,21 +109,41 @@ class ParcelKeys:
                 table[k] = apn
 
 
-def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> dict:
+class Crosswalk(dict):
+    """A crosswalk and the strength of the evidence that built it.
+
+    NOT EVERY CROSSWALK IS EXACT. Ector's is: the appraisal district publishes
+    the collector's account and the parcel's GIS id in the same row, so the two
+    identifiers are STATED to be the same property. Bell's is not: BellCAD's
+    export carries no parcel key at all, and the join runs through a legal
+    description that names one account on one side and one parcel on the other.
+    That is the same evidence as match level 3, and level 3 is HIGH.
+
+    Both attach — the product behaves identically — but a summary that says
+    EXACT is making a claim about where the join came from, and for a
+    text-matched county that claim would be false.
+    """
+
+    def __init__(self, mapping=None, confidence: str = S.MATCH_EXACT):
+        super().__init__(mapping or {})
+        self.confidence = confidence if confidence in S.MATCH_LEVELS else S.MATCH_EXACT
+
+
+def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> Crosswalk:
     """A county's collector-account -> CAD-account map, when one has been
-    established. {} where none exists — never a guess."""
+    established. Empty where none exists — never a guess."""
     import json
     for d in (DERIVED_CROSSWALK_DIR, directory):
         path = os.path.join(d, f"{county}.json")
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
                 doc = json.load(fh)
-            return doc.get("map") or {}
-    return {}
+            return Crosswalk(doc.get("map") or {}, doc.get("confidence") or S.MATCH_EXACT)
+    return Crosswalk()
 
 
 def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = None,
-                  attach_below_high: bool = False) -> dict:
+                  attach_below_high: bool = False, crosswalk_only: bool = False) -> dict:
     """Attach records to parcels. Mutates parcel_id / match_method /
     match_confidence on each record and returns the match report.
 
@@ -138,17 +158,38 @@ def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = N
               "by_method": defaultdict(int), "by_confidence": defaultdict(int),
               "ambiguous": 0, "unmatched": 0, "attached": 0}
 
+    cw_conf = getattr(crosswalk, "confidence", S.MATCH_EXACT)
+
     for r in records:
         apn = method = None
         acct = r.normalized_account_number or N.normalize_account(r.source_account_number, keys.county)
 
-        if acct and acct in keys.by_account:
+        # A COUNTY WHOSE ACCOUNT IS NOT A PARCEL KEY AT ALL.
+        #
+        # Bell's collector writes a PACS prop_id (453860); ACRE's Bell apn is
+        # the appraisal district's 10-digit geo id (0382801010). They are
+        # different identifier systems, so any equality between them is a
+        # coincidence of digits — and 144 of Bell's 8,307 real-property
+        # accounts do coincidentally equal an apn. Left to the ordinary rules
+        # those 144 attached at level 1 and were labelled EXACT: 144 parcels
+        # told they owe somebody else's money, with the strongest confidence
+        # this layer can print.
+        #
+        # So a county may declare that identifier evidence comes only from its
+        # crosswalk. It is a claim about the county's identifier systems, made
+        # in its config with its measurement behind it, not a threshold.
+        if crosswalk_only:
+            if acct and acct in crosswalk:
+                cw = N.normalize_account(crosswalk[acct], keys.county)
+                if cw and cw in keys.by_account:
+                    apn, method = keys.by_account[cw], "crosswalk"
+        elif acct and acct in keys.by_account:
             apn, method = keys.by_account[acct], "account"
         elif acct and acct in crosswalk:
             cw = N.normalize_account(crosswalk[acct], keys.county)
             if cw and cw in keys.by_account:
                 apn, method = keys.by_account[cw], "crosswalk"
-        if apn is None and r.source_property_id:
+        if apn is None and r.source_property_id and not crosswalk_only:
             pid = N.normalize_account(r.source_property_id, keys.county)
             if pid and pid in keys.by_account:
                 apn, method = keys.by_account[pid], "account"
@@ -178,7 +219,9 @@ def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = N
             report["by_confidence"][S.MATCH_UNMATCHED] += 1
             continue
 
-        conf = METHOD_CONFIDENCE[method]
+        # A crosswalk carries its OWN declared strength; every other method's
+        # strength is a property of the method.
+        conf = cw_conf if method == "crosswalk" else METHOD_CONFIDENCE[method]
         r.match_method, r.match_confidence = method, conf
         report["by_method"][method] += 1
         report["by_confidence"][conf] += 1

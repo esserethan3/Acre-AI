@@ -210,7 +210,17 @@ def build_ector(zip_path: str, apns: set) -> tuple:
     return out, stats
 
 
-def write(county: str, mapping: dict, *, source: str, method: str, stats: dict) -> str:
+def write(county: str, mapping: dict, *, source: str, method: str, stats: dict,
+          confidence: str = "EXACT", because: str = "") -> str:
+    """Persist a crosswalk WITH the strength of the evidence that built it.
+
+    A crosswalk built from two identifiers the county printed in one row is
+    EXACT — the county states they are one property. A crosswalk built by
+    matching a legal description on each side is HIGH: the same evidence as
+    match level 3, and no stronger for having been precomputed. Writing both
+    as EXACT would let a text match arrive at a parcel wearing a label that
+    says a county vouched for it.
+    """
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, f"{county}.json")
     doc = {
@@ -218,6 +228,8 @@ def write(county: str, mapping: dict, *, source: str, method: str, stats: dict) 
         "built": date.today().isoformat(),
         "source": source,
         "method": method,
+        "confidence": confidence,
+        "confidence_because": because,
         "stats": stats,
         "map": mapping,
     }
@@ -288,15 +300,28 @@ def build_bell(zip_path: str, apns: set) -> tuple:
     return build_pacs_legal(zip_path, apns, county="Bell")
 
 
+# county -> (builder, fips, snapshot glob, method, confidence, why that confidence)
 BUILDERS = {
     "Tarrant": (build_tarrant, "48439", "*.zip",
-                "Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id"),
+                "Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id",
+                "EXACT",
+                "the county's own master record carries the map, block and lot that ARE the "
+                "StratMap parcel id; nothing is inferred from text"),
     "Bell": (build_bell, "48027", "*Certified-Export*.zip",
              "BellCAD PACS externallegal.tab: a legal description naming exactly one PACS "
-             "account and exactly one ACRE parcel joins the two"),
+             "account and exactly one ACRE parcel joins the two",
+             "HIGH",
+             "the join runs through a legal description that names exactly one PACS account on "
+             "one side and exactly one ACRE parcel on the other. That is match level 3 evidence, "
+             "and level 3 is HIGH. Neither file states that prop_id and this apn are the same "
+             "property."),
     "Ector": (build_ector, "48135", "*CERTIFIED_RE_APPRAISAL_ROLL*.ZIP",
               "Ector CAD certified roll: ACCOUNT_NUMBER (separators removed) == the "
-              "collector's ACCOUNT, and GIS_IDENTIFICATION_NUM == the StratMap parcel id"),
+              "collector's ACCOUNT, and GIS_IDENTIFICATION_NUM == the StratMap parcel id",
+              "EXACT",
+              "Ector CAD publishes the collector's ACCOUNT and the parcel's "
+              "GIS_IDENTIFICATION_NUM in the same row of its certified roll, so the county "
+              "itself states that the two identify one property"),
 }
 
 
@@ -308,7 +333,7 @@ if __name__ == "__main__":
         raise SystemExit(f"no builder for {county} — a crosswalk is a county's own "
                          f"file saying both identifiers, not a pattern to generalise. "
                          f"Have: {sorted(BUILDERS)}")
-    build, fips, glob_pat, method = BUILDERS[county]
+    build, fips, glob_pat, method, conf, because = BUILDERS[county]
     snap = sys.argv[2] if len(sys.argv) > 2 else None
     if not snap:
         hits = sorted(glob.glob(os.path.join(
@@ -326,5 +351,6 @@ if __name__ == "__main__":
         print(f"  {k:24s} {v:,}" if isinstance(v, int) else f"  {k:24s} {v}")
     print(f"  parcel coverage          {100*cover:.2f}% of ACRE's {county} parcels")
     stats["parcel_coverage"] = round(cover, 4)
-    path = write(county, mapping, source=os.path.basename(snap), method=method, stats=stats)
-    print(f"wrote {path}")
+    path = write(county, mapping, source=os.path.basename(snap), method=method, stats=stats,
+                 confidence=conf, because=because)
+    print(f"wrote {path} ({conf})")

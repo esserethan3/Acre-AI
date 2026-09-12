@@ -383,7 +383,8 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
 
     keys = M.ParcelKeys.from_index(county)
     report = M.match_records(records, keys, crosswalk=M.load_crosswalk(county),
-                             attach_below_high=bool(ing.get("attach_below_high")))
+                             attach_below_high=bool(ing.get("attach_below_high")),
+                             crosswalk_only=bool(ing.get("crosswalk_only")))
     report["duplicates"] = dupes
     log(fips, county, f"{report['attached']:,} parcel matches, {report['unmatched']:,} unmatched "
                       f"({report['match_rate']:.2%} of {report['records']:,})")

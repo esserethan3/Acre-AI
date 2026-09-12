@@ -1,4 +1,4 @@
-_about: Five CONFIRMED_DOWNLOAD counties converted to running ingestion
+_about: Bell matches only through its crosswalk — prop_id is not an apn
 _statuses:
   CONFIRMED_AUTOMATED: a verified delinquency source AND ingestion running against it here
   CONFIRMED_DOWNLOAD: a verified bulk file of delinquent accounts; ingestion not yet built
@@ -1163,6 +1163,7 @@ counties:
         mailing: Ownr_Addr
         situs: situs_address
         legal: legal_desc
+      crosswalk_only: true
   Bexar:
     county_name: Bexar
     county_fips: '48029'

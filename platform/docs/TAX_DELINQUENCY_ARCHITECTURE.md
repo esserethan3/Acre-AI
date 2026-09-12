@@ -443,6 +443,72 @@ the validator refuses a template on a family with no verified county, because
 pointing Cameron's offsets at another EZ-TAX county and watching the parse
 "succeed" is how you publish somebody's neighbour's debt.
 
+## Conversion: eight CONFIRMED_DOWNLOAD counties, five converted
+
+A county whose file is *reachable* is not a county the product can answer for.
+The eight counties standing at CONFIRMED_DOWNLOAD were each taken as far as
+their own evidence allowed, which turned out to be five counties into running
+ingestion and three counties into a documented refusal.
+
+| County | Parcels | Vendor family | Reused or new | Match rate | Reconciliation |
+|---|---:|---|---|---:|---|
+| Ector | 75,704 | `act_trw` | **reused** (Angelina's) | **95.70%** | not attempted |
+| Bell | 165,576 | `pacs_condensed_delinquent` | new family | **82.89%** | none published |
+| Midland | 72,126 | `export_dlqatty` | new family | **92.19%** | levy = value × rate, 34,769 / 36,010 units (96.6%) |
+| Taylor | 67,751 | `true_automation_collections` | new family | **90.03%** | EXACT, 447 / 447 groups, all five figures |
+| Sabine | 15,915 | `export_dlqatty` | **reused** (Midland's) | **79.14%** | levy = value × rate, 52,415 rows |
+
+**Not one of them needed a new parser.** Every one is an `ingestion:` block
+over an adapter that already existed — `fixed_width` for Ector and Taylor,
+`excel` for Bell and Sabine, `csv` for Midland — which is the whole point of
+the adapter set. Two of the five needed no new family either: **Ector is
+Angelina's `act_trw` product** and **Sabine is Midland's `export_dlqatty`**,
+both converted by writing a config against a family that was already there.
+Sabine is the cleanest demonstration — a fifth of Midland's size, same
+product, same afternoon.
+
+Four families were added to `vendors.yaml`, taking it from 11 to 15. One of
+them,
+`true_automation_fixed_export`, is recorded with
+`is_a_delinquency_source: None` — it is a *shape* that a county may publish as
+delinquency or as a current roll, and the family is not allowed to answer that
+question for the county.
+
+### The three that were not converted, and why
+
+These are the interesting ones, because each could have been made to "pass".
+
+**Williamson** parses cleanly, matches 78.4% of ACRE's parcels, and reconciles
+against the county's own control totals on both entity count (129 / 129) and
+record count. It is not ingesting because **the county never uses the word
+delinquent** — not on the file, not in the link text, not on the page. Reading
+a roll that does not claim to be delinquency as delinquency is exactly the
+reinterpretation the rules forbid, and a 78% match rate is not a reason to do
+it. The file, the layout and the reconciliation are all recorded, so the day
+the county labels it the conversion is an afternoon.
+
+**Denton** confirmed a vendor family on a second county — Collin's
+`ar_receivable` config parses Denton's `AR090826.DAT` unchanged — and still
+cannot be ingested, because no published file reaches ACRE's StratMap-style
+`apn`. The legal-description bridge covers 16.0% of non-mineral, non-personal
+accounts, well under the 50% floor. **The unmatched identifiers are the
+finding.** Forcing them would have produced a high-looking match rate over
+parcels that are not those parcels.
+
+**Kendall** has no bridge to build: the district publishes no appraisal export,
+and the collector's `prop_id` reaches 2 of 890 ACRE parcels.
+
+### What it moved
+
+Parcel-weighted coverage is the measurement that matters, and it moved by the
+exact sum of the five counties: **2,381,461 → 2,778,533 ACRE parcels with a
+delinquency source ingesting (19.65% → 22.92%)**, +397,072. Counties ingesting
+went 6 → 11. The machine-readable figure did not move at all
+(3,439,838 parcels, 28.38%) — and that is correct: these counties were already
+machine-readable, and what changed is that the machine now reads them. Quoting
+the machine-readable number as the coverage number is the mistake the two-part
+milestone exists to prevent.
+
 ## Availability is not usefulness
 
 `research_status` answers *can we get at this county's data*. It says nothing
@@ -681,8 +747,13 @@ a reason to add an adapter, not to hand-roll a script.
 
 ## Limitations, stated
 
-- **Coverage is 4 of 254 counties.** Everything else is `NOT_RESEARCHED` and
-  the product must say so rather than implying taxes are current.
+- ~~**Coverage is 4 of 254 counties.** Everything else is `NOT_RESEARCHED` and
+  the product must say so rather than implying taxes are current.~~ All 254 are
+  researched and none is `NOT_RESEARCHED`. The live limitation is the one below
+  it: **11 counties are ingesting, covering 2,778,533 of ACRE's 12,122,481
+  parcels (22.92%)**. For the other 77% the product must say it does not know,
+  and must never let "no delinquent record found" be read as "taxes are
+  current" — the distinction this whole layer is built around.
 - ~~**Tarrant is blocked on an identifier crosswalk.**~~ Built and ingesting.
   `Master.dat`'s map number, block and lot (1-based 169/177/182) reconstruct
   StratMap's parcel id: 641,476 accounts to 622,849 parcels, 90.29% of ACRE's
@@ -699,3 +770,18 @@ a reason to add an adapter, not to hand-roll a script.
   filled with a subtraction the county does not publish.
 - **The tax distress score is designed for, not implemented.** A score without
   transparent methodology is worse than no score.
+- **Three CONFIRMED_PORTAL and six PARTIAL counties have an exact named
+  blocker each, and none of them is solvable by more crawling.** Harris,
+  Jefferson and McLennan expose delinquency one account at a time and publish
+  no bulk route. Comal will sell the roll for $40 — no county fee is paid here.
+  Kimble's format is already solved (it is Taylor's vendor product) and the
+  newest export it publishes covers **2022**; re-checked 2026-09-12, nothing
+  newer exists. Morris publishes its collector's roll as a CSV carrying every
+  delinquency column, captured in **October, at billing** — 96.0% of the levy
+  outstanding and `Delinquent_Start_Date` empty on all 58,655 rows — so the
+  promotion action is the same file captured after 1 February, not a different
+  source; re-checked 2026-09-12, still the October capture. Bexar, Fort Bend
+  and Galveston run the ACT portal per account, and their appraisal districts
+  publish appraisal rolls, which say what property is worth and never what is
+  owed. Each of these is written in the registry as the specific thing that
+  would promote it, so nobody re-derives it.

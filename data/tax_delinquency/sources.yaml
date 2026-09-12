@@ -1,4 +1,6 @@
-_about: Bell matches only through its crosswalk — prop_id is not an apn
+_about: 'Where each Texas county''s DELINQUENT property-tax information lives, and how far the research
+  on it has got. Seeded from county_rules.yaml so the county list and FIPS cannot drift. A status above
+  NOT_RESEARCHED requires evidence: a URL actually fetched and what was seen in it. See platform/docs/TAX_DELINQUENCY_ARCHITECTURE.md.'
 _statuses:
   CONFIRMED_AUTOMATED: a verified delinquency source AND ingestion running against it here
   CONFIRMED_DOWNLOAD: a verified bulk file of delinquent accounts; ingestion not yet built
@@ -10168,6 +10170,16 @@ counties:
       saw: 183,369 bytes, Last-Modified 14 March 2024. Members col_dat.txt and col_tot.txt - the same
         data/totals pair as Taylor's True Automation collection transfer export, so this is that vendor
         product. The export covers 2022 and nothing newer is published.
+    - url: https://kimblecad.org/downloads/
+      checked: '2026-09-12'
+      saw: 'RE-CHECKED for currency, which is this county''s only blocker — the format is already solved
+        (True Automation collection transfer files, the same product Taylor ingests). The Downloads page
+        still lists exactly what it listed before: ''Delinquent Tax Roll Export 2022'' pointing at DelinquentTaxRollExport.zip
+        (uploaded 2024/03), ''Delinquent Tax Roll Report 2023'' and ''... 2022'' as PDFs, and ''2021 Collection
+        Transfer Files'' (coll_tot.zip). Nothing delinquent is published for 2023, 2024, 2025 or 2026
+        in machine-readable form. The newest thing on the page is the 2026 certified APPRAISAL roll, which
+        carries no balances. So the county stays PARTIAL on currency: a four-year-old export cannot say
+        who is delinquent now.'
     last_verified: '2026-09-11'
     notes: PARTIAL rather than CONFIRMED_DOWNLOAD because what is published is FOUR YEARS OLD. A 2022
       delinquent export cannot say who is delinquent now, and publishing it as current coverage would
@@ -12897,6 +12909,14 @@ counties:
         sale notice(s) are published (MiscellaneousFiles\1782755546_august 26 tax sale list.pdf); a sale
         list is the tail of delinquency that reached judgment and sale, never countywide coverage. 2 collector-side
         file(s) are published (1760454850_Morris CAD 2025 Tax Roll.csv).'
+    - url: https://www.morriscad.com/home/DataRecords
+      checked: '2026-09-12'
+      saw: 'RE-CHECKED for a later capture, which is this county''s only blocker. The Tax Rolls section
+        still holds the same two files — ''2025'' = 1760454850_Morris CAD 2025 Tax Roll.csv (the same
+        file already read: Dpi_Year 2025, Dpi_Month 10, Delinquent_Start_Date empty on all 58,655 rows,
+        96.0% of the levy outstanding because it is a capture taken at BILLING) and ''2024'' as a PDF.
+        No newer CSV has been published. The same CSV taken after 1 February WOULD be a delinquency file
+        — the columns are all there — so the promotion action is a later capture, not a different source.'
     last_verified: '2026-09-11'
     notes: null
     discovery:

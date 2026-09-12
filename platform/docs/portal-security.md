@@ -172,3 +172,31 @@ something an operator can act on and `KeyError` is not.
 Compose restarts on exit, not on unhealthy, so an unready portal shows
 unhealthy and stays up rather than crash-looping — the index can be finished
 under it and the next probe turns it green.
+
+### The probe is bounded — found by running the deployment, 2026-09-12
+
+The first version of step 4 took `_index_lock`, the lock that serialises every
+reader of the one DuckDB connection. The start-up warm holds that lock for its
+whole first pass over the county files, so the probe did not answer until the
+pass finished. Measured against the real 253-county index, `/health` first
+answered after **173.6 seconds**; the image's `HEALTHCHECK` allows 5 s and
+three tries. A deployment doing exactly what it is supposed to do at start-up
+reported itself unhealthy, and a host configured to restart on that would have
+killed it and started the warm again, forever. The readiness fix had introduced
+an availability bug of its own.
+
+Now step 4 waits `READY_PROBE_WAIT` (2 s) for the lock and no longer. Failing
+to get it is not silence: it means another thread is reading the index *right
+now*, which is the very thing step 4 sets out to establish, so the honest
+answer is ready, marked `probe: "deferred: the index is in use by another
+thread"` and cached for three seconds rather than twenty, so the real read
+resumes as soon as the lock frees. The one exception is a warm that has already
+**failed** — that error is unreadiness and is reported whether the lock is free
+or not, so a busy lock can never become a way for a broken index to look
+healthy. Opening the connection (~30 s of view-building over 253 Parquet files)
+was also moved onto the start-up thread in every configuration, so it can never
+land on a probe either.
+
+`test_portal.py` holds the lock from a thread and asserts the bound, the
+answer, the `deferred` marker, the return to a real read, and the
+failed-warm case.

@@ -27,7 +27,7 @@ place a workspace writes a name — its own contacts on its own deal — and
 those rows are read by the acquisition routes alone, for that workspace.
 """
 from __future__ import annotations
-import argparse, calendar, io, json, math, os, re, secrets, subprocess, sys, threading, time
+import argparse, calendar, contextlib, io, json, math, os, re, secrets, subprocess, sys, threading, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.join(ROOT, "platform", "etl"), HERE):
@@ -85,7 +85,33 @@ DEMO_EMAIL = "demo@acreai.com"
 DEMO_CRITERIA = ("Data center site 200 to 600 acres in Central Texas, 345 kV within 3 miles, under 5% floodplain, "
                  "no floodway, an interstate within 15 miles, 150 MW, strong groundwater")
 
-app = FastAPI(title="Acre AI portal", docs_url=None, redoc_url=None)
+
+@contextlib.asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Fold the write-ahead log back into the store on the way out.
+
+    THE RESTORE THIS EXISTS FOR. The store runs in WAL mode, so a live
+    deployment's rows are split between portal.sqlite and portal.sqlite-wal,
+    and a portal killed without checkpointing leaves nearly all of them in the
+    log — measured on a real stop, a 233 KB store with a 931 KB log beside it
+    and 4 KB in the file itself. Two things go wrong then, and both were seen:
+    a `cp` of portal.sqlite alone is not a copy of the store, and a restore
+    that puts a good store back WITHOUT clearing the log has that stale log
+    replayed over it, so the restore silently un-restores itself and the rows
+    an operator meant to roll back come straight back. deploy/restore.sh
+    handles the second case for a deployment that died; this handles the first
+    for one that was asked to stop, which is the ordinary case: after a clean
+    SIGTERM the file on disk IS the whole store and the log is empty.
+    """
+    yield
+    try:
+        with _dblock:
+            _dbcon.execute("pragma wal_checkpoint(truncate)")
+    except Exception:                            # noqa: BLE001 — never let a stop fail on the way out
+        pass
+
+
+app = FastAPI(title="Acre AI portal", docs_url=None, redoc_url=None, lifespan=lifespan)
 COOKIE_SECURE = os.environ.get("ACRE_COOKIE_SECURE", "").lower() in ("1", "true", "yes")
 LOGIN_WINDOW, LOGIN_LOCK = 600, 600                              # bad passwords within ten minutes lock for ten: five on an email, twenty on an address (an office shares one)
 LOGIN_FAILS = {"e": 5, "a": 20}
@@ -163,10 +189,34 @@ def warm_index() -> dict:
     return _index_warm
 
 
+def open_index() -> None:
+    """Build the DuckDB view off the request path.
+
+    Opening the connection is itself work — 253 Parquet files become one view,
+    about half a minute on this hardware — and whoever asks first pays it.
+    That used to be the first searcher, who was going to wait anyway. With a
+    readiness probe in the picture it could instead be the container's
+    HEALTHCHECK, which allows five seconds. So the open happens here, on the
+    start-up thread, in every configuration: ACRE_INDEX_WARM=0 turns off the
+    column read below, not the open.
+    """
+    try:
+        with _index_lock:
+            index_con()
+    except Exception as e:                       # a missing or half-built index must not stop the portal
+        _index_warm.update({"state": "cold", "at": now(), "error": str(e)[:200]})
+
+
 def start_warm() -> None:
-    if os.environ.get("ACRE_INDEX_WARM") == "0" or not os.path.isdir(INDEX):
+    if not os.path.isdir(INDEX):
         return
-    threading.Thread(target=warm_index, name="acre-index-warm", daemon=True).start()
+
+    def run() -> None:
+        open_index()
+        if os.environ.get("ACRE_INDEX_WARM") != "0":
+            warm_index()
+
+    threading.Thread(target=run, name="acre-index-warm", daemon=True).start()
 
 
 def index_status() -> dict:
@@ -202,16 +252,23 @@ def index_status() -> dict:
 # (4) is what "unusable" means and the others cannot catch: a truncated file,
 # a version DuckDB will not read, a mount that lists but does not read. It is
 # a real query, so it is cached — the container's HEALTHCHECK asks every 30 s.
+#
+# AND IT IS BOUNDED. See the note on READY_PROBE_WAIT below: a readiness probe
+# that can block is not a readiness probe.
 READY_TTL = 20.0
-_ready: dict = {"at": 0.0, "state": None}
+READY_PROBE_WAIT = 2.0         # how long step 4 waits for the index lock, and no longer
+READY_BUSY_TTL = 3.0           # ...and how briefly a deferred answer is cached, so the real read resumes
+_ready: dict = {"at": 0.0, "state": None, "read_at": None}
 
 
 def index_ready(force: bool = False) -> dict:
     """Whether this deployment can answer a search. Cached for READY_TTL."""
-    if not force and _ready["state"] is not None and now() - _ready["at"] < READY_TTL:
-        return _ready["state"]
+    cached = _ready["state"]
+    if not force and cached is not None and now() - _ready["at"] < cached.get("ttl", READY_TTL):
+        return cached
     why: list = []
     counties = 0
+    probe = "not reached — an earlier check failed"
     if not os.path.isdir(INDEX):
         why.append(f"the parcel index directory is not there ({INDEX})")
     else:
@@ -231,13 +288,42 @@ def index_ready(force: bool = False) -> dict:
             except (OSError, ValueError) as e:
                 why.append(f"the parcel index's .meta.json cannot be read ({type(e).__name__})")
         if not why:
-            try:
-                with _index_lock:
+            # STEP 4 MUST NOT QUEUE BEHIND THE WARM-UP.
+            #
+            # `_index_lock` serialises every reader of the one DuckDB
+            # connection, and the start-up warm holds it for the whole first
+            # pass over the county files. A probe that simply took the lock
+            # therefore did not answer until that pass finished — measured on
+            # the real 253-county index, /health first answered after 173.6 s,
+            # while the image's HEALTHCHECK allows 5 s and three tries. A
+            # deployment doing exactly what it is supposed to do at start-up
+            # was reported unhealthy, and an orchestrator set to restart on
+            # that would have killed it and started the warm again, forever.
+            #
+            # So the probe waits READY_PROBE_WAIT for the lock and no longer.
+            # Not getting it is not silence: it means ANOTHER THREAD IS READING
+            # THE INDEX RIGHT NOW, which is the very thing this step sets out
+            # to establish. The deferred answer is cached for seconds rather
+            # than the usual TTL, so the real read resumes the moment the warm
+            # or the search that held the lock is done.
+            probe = "read"
+            if _index_lock.acquire(timeout=READY_PROBE_WAIT):
+                try:
                     index_con().execute("select county, apn from parcels limit 1").fetchone()
-            except Exception as e:                      # noqa: BLE001 — ANY failure to read the index is unreadiness
-                why.append(f"the parcel index cannot be queried ({type(e).__name__}: {str(e)[:160]})")
-    state = {"ready": not why, "why": why, "counties": counties,
-             "index": INDEX, "checked": round(now(), 3)}
+                    _ready["read_at"] = round(now(), 3)
+                except Exception as e:                  # noqa: BLE001 — ANY failure to read the index is unreadiness
+                    why.append(f"the parcel index cannot be queried ({type(e).__name__}: {str(e)[:160]})")
+                finally:
+                    _index_lock.release()
+            elif _index_warm.get("error"):
+                # the lock is busy AND the warm already failed on this index:
+                # that error is the answer, and it is unreadiness.
+                why.append(f"the parcel index could not be read ({_index_warm['error'][:160]})")
+            else:
+                probe = "deferred: the index is in use by another thread"
+    state = {"ready": not why, "why": why, "counties": counties, "index": INDEX,
+             "probe": probe, "read_at": _ready["read_at"], "checked": round(now(), 3),
+             "ttl": READY_TTL if probe == "read" else READY_BUSY_TTL}
     _ready.update({"at": now(), "state": state})
     return state
 

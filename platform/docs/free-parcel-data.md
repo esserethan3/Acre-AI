@@ -40,9 +40,40 @@ reading the data.
    boundaries: as published, median 1.3047× truth; multiplied by cos²(lat),
    median 1.0001×. Repaired in place by `bulk/acres_repair.py` (527,352
    parcels) and prevented at the converter, which now reads the `.prj`.
-3. **Individually impossible values.** 22 parcels statewide claim more acreage
-   than their entire county, one of them 10.2 million acres inside a county of
-   578,000. Not yet repaired; excluded from the audit's sums.
+3. **Individually impossible values.** Parcels claiming a large share of their
+   entire county, one of them 10.2 million acres inside a county of 578,000.
+   Repaired: `acres_repair.drop_impossible` nulls any acreage above a quarter
+   of the county's published area — a bound set by the largest REAL Texas
+   parcel, a King Ranch tract at 13.8% of Kenedy — keeps the claim in
+   `_acres_impossible`, and `build_index` refuses the same value and every
+   field measured over a window sized by it.
+
+### The `county` column names the file, not the row
+
+`county` and `fips` are **file-level constants**: every one of Comanche's
+17,581 rows says `48093 / COMANCHE`, every one of Bexar's 709,541 says
+`48029 / BEXAR`. They identify the download and say nothing about any
+individual record — which matters because the download itself is not clean.
+458 of Comanche's rows carry geometry lying in **Erath or Eastland**, all
+stamped COMANCHE, and 398 of those have no `geo_id`, no owner, no legal
+description and no situs. Statewide, measured against the full-resolution
+county line (`data/boundaries/tx_counties.geojson`) after subtracting the
+boundary's own 20.4 m simplification and each parcel's bounding-box slack:
+
+| class | n | what it is |
+|---|---:|---|
+| `shell_duplicate` | 3,984 | no identity of any kind, and the neighbouring county's own file already holds the same ground |
+| `attributed_stray` | 2,064 | an owner, a legal description, a median 59 m out — a real parcel on a county line |
+| `shell_orphan` | 1,366 | the same absence of identity, and nobody else holds the ground |
+| `keyed_no_identity` | 240 | a district account number and nothing behind it, median 4.3 km |
+| `outside_texas` | 13 | attributed, in no Texas county — the Red River and the Rio Grande, not a defect |
+
+The two shell classes are marked `_quarantine` by `bulk/county_repair.py`
+(and at ingest by `etl/stratmap_convert.py`) and kept out of the statewide
+index; nothing is deleted, nothing is reassigned on a centroid, and
+`bulk/county_audit.py` re-segments the finding on demand. See
+[`texas-map.md`](texas-map.md) for why the display county layer cannot answer
+this and `data/boundaries/` exists.
 
 `legal_area` is a **character** field — `'68.691 a'`, not `68.691` — so it
 needs parsing, and it is a different measurement (the district's stated legal

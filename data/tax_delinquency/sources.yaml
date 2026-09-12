@@ -1,6 +1,4 @@
-_about: 'Where each Texas county''s DELINQUENT property-tax information lives, and how far the research
-  on it has got. Seeded from county_rules.yaml so the county list and FIPS cannot drift. A status above
-  NOT_RESEARCHED requires evidence: a URL actually fetched and what was seen in it. See platform/docs/TAX_DELINQUENCY_ARCHITECTURE.md.'
+_about: Five CONFIRMED_DOWNLOAD counties converted to running ingestion
 _statuses:
   CONFIRMED_AUTOMATED: a verified delinquency source AND ingestion running against it here
   CONFIRMED_DOWNLOAD: a verified bulk file of delinquent accounts; ingestion not yet built
@@ -1051,7 +1049,7 @@ counties:
   Bell:
     county_name: Bell
     county_fips: '48027'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: Tax Appraisal District of Bell County (the CAD collects; the county contracts collection to
         it)
@@ -1084,23 +1082,27 @@ counties:
       total_due: false
       delinquent_indicator: true
       property_type_code: true
-    account_identifier: prop_id (e.g. 453860). ACRE's Bell apn is a 10-digit GEO ID (0000020000) — a different
-      identifier.
+    account_identifier: prop_id (PACS account, e.g. 453860), bridged to ACRE's 10-digit geo id by BellCAD's
+      own PACS legal descriptions
     automation_feasibility: MODERATE
     update_frequency: UNKNOWN
     confidence: HIGH
     public_access: public download, no login, no fee
     usage_terms_url: https://bellcad.org/data-portal/
     redistribution_notes: unclear — no terms published on the portal
-    automation_notes: 'IDENTIFIER MISMATCH, UNRESOLVED. prop_id was tested against ACRE''s Bell apn raw
-      and zero-padded to 8/9/10/11/12 characters: every variant matched 0. The 144 raw coincidental matches
-      (1.7%) are numeric collisions and are NOT used. ACRE''s Bell key is a geo id, which agrees with
-      the note already carried in data/taxroll/sources.yaml. TWO CONFIG FEATURES ARE STILL NEEDED before
-      this county can run, and are deliberately not written speculatively: a value-based property-type
-      filter (Bell has an explicit prop_type COLUMN rather than an account prefix), and a newest-year
-      read for years_owed, which is a RANGE STRING (''2016-2021'') on 8,466 of 18,867 rows. The existing
-      tax-year parser already takes the first year in such a range, which is the OLDEST and therefore
-      the correct single value.'
+    automation_notes: 'INGESTING — the identifier mismatch that blocked this county is bridged. BellCAD''s
+      certified PACS export carries prop_id but no geo id, so there is no column to join on; externallegal.tab
+      gives each prop_id its legal description, and a legal description naming EXACTLY ONE PACS account
+      and EXACTLY ONE ACRE parcel names that parcel. 148,132 accounts map one-to-one onto 148,132 parcels,
+      89.46% of ACRE''s Bell parcels; 1,196 accounts sharing a legal text with another are dropped on
+      both sides rather than guessed between. 8,307 real-property records parsed, 0 rejected, 10,560 excluded
+      (Personal Property, Auto, MH), 7,030 attached (84.63%). SEMANTIC LIMITATION, STATED: this is a CONDENSED
+      roll — one row per ACCOUNT with a single Base_Tax_Due and a years_owed RANGE (''2016-2021'' on 8,466
+      of 18,867 rows), not one row per taxing unit per year. So no per-unit breakdown exists to preserve
+      and none is invented; the record takes the OLDEST year the county names, which makes oldest_delinquent_year
+      exact and makes delinquent_year_count 1 by construction rather than a count of years owed. A consumer
+      wanting the count needs a per-bill source, which Bell does not publish. Nothing in the file speaks
+      about tax suits, so tax_suit_confidence is NONE_IN_SOURCE.'
     records_request_required: false
     evidence:
     - url: https://bellcad.org/data-portal/
@@ -1127,17 +1129,40 @@ counties:
       missing.'
     quality:
       access_status: BULK_DOWNLOAD
-      automation_status: BUILDABLE
-      semantic_confidence: UNKNOWN
-      parcel_match_rate: null
-      financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: UNKNOWN
-      tax_suit_confidence: UNKNOWN
+      automation_status: AUTOMATED
+      semantic_confidence: MEDIUM
+      parcel_match_rate: 0.8463
+      financial_reconciliation: NO_AGGREGATE_PUBLISHED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: NONE_IN_SOURCE
     vendor:
-      key: ar_receivable
-      name: AM/AR receivable family
+      key: pacs_condensed_delinquent
+      name: PACS condensed delinquent roll (workbook)
       version: null
-      proof: SUSPECTED
+      proof: CONFIRMED
+    ingestion:
+      adapter: excel
+      stream: true
+      expect: zip_or_xlsx
+      rows_are_delinquent: true
+      property_type_filter:
+      - REAL PROPERTY
+      taxing_unit_name: Bell County Tax Appraisal District (all collected units combined)
+      taxing_unit_type: unknown
+      source_date: null
+      max_age_days: 120
+      latest:
+        page: https://bellcad.org/data-portal/
+        match: BellCAD_Delinquent_Roll_Condensed_(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})\.xlsx
+      fields:
+        account: prop_id
+        property_type: prop_type
+        tax_year: years_owed
+        base_tax: Base_Tax_Due
+        owner: Ownr_Name
+        mailing: Ownr_Addr
+        situs: situs_address
+        legal: legal_desc
   Bexar:
     county_name: Bexar
     county_fips: '48029'
@@ -5281,7 +5306,7 @@ counties:
   Ector:
     county_name: Ector
     county_fips: '48135'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: null
       type: null
@@ -5302,19 +5327,25 @@ counties:
       account_lookup_available: true
       source_name: Ector CAD Unpaid Balance File (ACT TRW)
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
-    update_frequency: UNKNOWN
+    account_identifier: ACCOUNT (layout field 1, positions 1-34) — the collector's own 15-digit property
+      number, bridged to ACRE's apn by Ector CAD's certified roll
+    automation_feasibility: EASY
+    update_frequency: MONTHLY
     confidence: HIGH
     public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: 'Parses on Dallas''s ACT TRW config unchanged: 1,425,946 records, 247 rejected,
-      0 wrong-length lines, 536,006 established delinquent. BLOCKED ON AN IDENTIFIER CROSSWALK, exactly
-      as Tarrant was: the file''s TAX-UNIT-ACCT is a CAD account (''R100057233'') while ACRE''s Ector
-      apn is a 17-character geo id (''26790-00501-01100''), and no transformation of one produces the
-      other. Ector CAD publishes certified appraisal roll exports that should carry both identifiers;
-      that is the bridge to build.'
+    automation_notes: INGESTING — the identifier crosswalk that blocked this county is built. THE ZIP
+      CONTAINS ITS OWN FIELD LAYOUT (Field_layout.txt), which confirms the ACT TRW positions Dallas's
+      config already used and names field 1 ACCOUNT 'a unique number that identifies a property' and field
+      4 TAX-UNIT-ACCT 'Appraisal District No.'. Neither is ACRE's apn. Ector CAD's certified real-property
+      appraisal roll publishes ACCOUNT_NUMBER ('00050.00010.00000') beside GIS_IDENTIFICATION_NUM ('00050-00401-00100'),
+      and ACCOUNT_NUMBER is the collector's ACCOUNT with the district's separators in it — so the county
+      states both halves of the join in its own export. The crosswalk maps 85,801 accounts onto 74,590
+      distinct parcels, 98.53% of ACRE's Ector parcels, with zero accounts naming two parcels. 622,278
+      real-property records parsed from 1,426,193 rows, 0 rejected, 0 wrong-length lines, 803,915 excluded
+      by ROLL-CODE (N mineral, M mobile home, P personal, U, E), 595,520 rows attached to 10,000 parcels
+      (95.70%, up from 0%).
     records_request_required: false
     evidence:
     - url: https://www.ectorcad.org/home/downloads
@@ -5330,6 +5361,12 @@ counties:
         per jurisdiction per year from 1987), and UNPAID ACCOUNTS.txt (763,013,255 bytes, 535-byte lines).
         Summary header reads ''TRW UNPAID ACCOUNTS SUMMARY WITH 2025 PAID'' and ''Program:tc404_file v1.41''
         — ACT''s own program name.'
+    - url: https://www.ectorcad.org/downloads/car/2026_CERTIFIED_RE_APPRAISAL_ROLL-7222026.ZIP
+      checked: '2026-09-12'
+      saw: The bridge, published by the same office. 93,599 rows of the 2026 certified real-property appraisal
+        roll carry ACCOUNT_NUMBER and GIS_IDENTIFICATION_NUM side by side; 85,801 of them name a GIS id
+        that is an ACRE Ector parcel. Built with platform/delinquency/crosswalk.py Ector into cad_local/crosswalks/
+        — gitignored, because the apn side is derived from licensed parcel attributes.
     last_verified: '2026-09-11'
     notes: 'ACT TRW, PUBLISHED UNDER A DIFFERENT NAME. This county is why the trwfile hunt failed. Ector
       publishes the ACT bulk delinquency export as UNPAID_BALANCE_FILE_<date>.ZIP, not trwfile.<date>.zip,
@@ -5414,8 +5451,14 @@ counties:
         mailing:
         - 265
         - 40
+        roll_code:
+        - 439
+        - 1
+        adn:
+        - 42
+        - 34
       fields:
-        account: account
+        account: source_account
         tax_year: tax_year
         taxing_unit: taxing_unit
         base_tax: base_tax
@@ -5428,6 +5471,8 @@ counties:
         installment_flag: installment_flag
         owner: owner
         mailing: mailing
+        property_id: adn
+        property_type: roll_code
       unit_code_map: true
       flag_values:
         suit:
@@ -5443,18 +5488,24 @@ counties:
         - Y
       taxing_unit_name: Ector County Tax Office (ACT TRW jurisdictions)
       zip_member: UNPAID ACCOUNTS.txt
+      property_type_filter:
+      - R
+      max_age_days: 60
+      latest:
+        page: https://www.ectorcad.org/home/downloads
+        match: UNPAID_BALANCE_FILE_(?P<y>\d{4})-(?P<m>\d{2})-(?P<d>\d{2})
     quality:
       access_status: BULK_DOWNLOAD
-      automation_status: BUILDABLE
+      automation_status: AUTOMATED
       semantic_confidence: HIGH
-      parcel_match_rate: null
+      parcel_match_rate: 0.957
       financial_reconciliation: NOT_ATTEMPTED
       current_year_policy: INCLUDED_COUNTY_ASSERTS
       tax_suit_confidence: CONFIRMED
     vendor:
       key: act_trw
-      name: ACT 'trwfile' delinquent export
-      version: tc404_file v1.41
+      name: ACT TRW unpaid-balance file
+      version: null
       proof: CONFIRMED
   Edwards:
     county_name: Edwards
@@ -12235,7 +12286,7 @@ counties:
   Midland:
     county_name: Midland
     county_fips: '48329'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: null
       type: null
@@ -12256,15 +12307,25 @@ counties:
       account_lookup_available: true
       source_name: Midland CAD Delinquent Attorney File
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
-    update_frequency: UNKNOWN
+    account_identifier: id (R/N/P/M/I prefixed collector account) for identity; geoid for the parcel join
+      — geoid equals ACRE's Midland apn on 2,934 of 3,187 real-property accounts (92.1%)
+    automation_feasibility: EASY
+    update_frequency: ANNUALLY
     confidence: MEDIUM
     public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: CSV and XLSX of the same content, plus a _matrix.txt. Buildable once the column
-      meanings are read; no layout document is published.
+    automation_notes: 'INGESTING. THE LAYOUT DOCUMENT IS INSIDE THE ZIP: _matrix.txt is the export''s
+      own summary report, naming the routine (export_dlqatty), the creation date (12/31/2025) and all
+      57 columns with their types and lengths. That document defines Sabine''s columns too — the two counties
+      publish the identical schema, which is what makes this a vendor family rather than two county parsers.
+      36,059 real-property records parsed from 493,384 rows, 0 rejected, 457,325 excluded, 33,241 rows
+      attached to 2,934 parcels (92.19%). The id prefix is the property class and Midland is the reason
+      it matters: N is mineral (364,076 rows, legal descriptions are leases and wells) and dominates the
+      file, while R real is 36,260 rows and is the only class whose geoid is an ACRE parcel. LIMITATION:
+      the file is not linked from any landing page this layer can read, so source_date is pinned from
+      the export''s own summary report rather than read from a dated link; max_age_days is set to 400
+      so an unreplaced annual file warns.'
     records_request_required: false
     evidence:
     - url: https://midcad.org/wp-content/uploads/2026/01/2024-and-Prior-Years-Delinquent-Attorney-File-2.zip
@@ -12278,6 +12339,12 @@ counties:
       saw: The appraisal district's own pages do NOT mention the delinquent attorney file, describe its
         contents, or link it from a data page - it was found only in page source. So the file is public
         and reachable but undocumented by its publisher.
+    - url: https://midcad.org/wp-content/uploads/2026/01/2024-and-Prior-Years-Delinquent-Attorney-File-2.zip
+      checked: '2026-09-12'
+      saw: 'RECONCILED. The family ships no totals file but ships the three numbers that make each other:
+        taxable value, rate and tax. Recomputing the published tax from the published value and rate agrees
+        on 34,769 of 36,010 checkable real-property rows (96.6%); the 250 rows carrying no taxable value
+        are old accounts whose value was not carried forward and are reported, not failed.'
     last_verified: '2026-09-11'
     notes: 'The file exists, is current to January 2026, and is named unambiguously. What is missing is
       the publisher''s description: nothing on midcad.org says what the columns mean, which taxing units
@@ -12291,12 +12358,59 @@ counties:
       note: null
     quality:
       access_status: BULK_DOWNLOAD
-      automation_status: NOT_BUILT
-      semantic_confidence: MEDIUM
-      parcel_match_rate: null
-      financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: UNKNOWN
-      tax_suit_confidence: UNKNOWN
+      automation_status: AUTOMATED
+      semantic_confidence: HIGH
+      parcel_match_rate: 0.9219
+      financial_reconciliation: PASSED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: CONFIRMED
+    ingestion:
+      adapter: csv
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      zip_member: 2024 and Prior Years Delinquent Attorney File/2025 DELINQUENT ATTORNEY FILE.csv
+      rows_are_delinquent: true
+      suit_evidence: confirmed
+      account_prefix_filter:
+      - R
+      exclude_when: &id001
+        field: tax_year
+        values:
+        - '9999'
+        because: 'the county writes 9999 as the tax year on cost-only rows — abstract fees, publication
+          costs and court costs. Those are the costs of collection, not a tax levied for a year, and a
+          delinquent TAX claim must not be made out of them. Verified: every non-tax code in the file
+          carries 9999 and no tax row does.'
+      taxing_unit_type: unknown
+      source_date: '2025-12-31'
+      max_age_days: 400
+      reconcile:
+        kind: levy_equals_value_times_rate
+        value: txbl
+        rate: rate
+        tax: tax
+        tolerance: '0.02'
+        min_agreement: 0.95
+      fields:
+        account: id
+        property_id: geoid
+        tax_year: yr
+        taxing_unit: code
+        original_levy: tax
+        base_tax: tax
+        base_tax_paid: paid
+        suit_flag: issuit
+        deferred_flag: isdefer
+        installment_flag: isinstall
+        owner: owner_name
+        mailing: owner_line1
+        legal: legal
+    vendor:
+      key: export_dlqatty
+      name: Collection-system delinquent attorney export (export_dlqatty)
+      version: null
+      proof: CONFIRMED
   Milam:
     county_name: Milam
     county_fips: '48331'
@@ -14796,7 +14910,7 @@ counties:
   Sabine:
     county_name: Sabine
     county_fips: '48403'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: null
       type: null
@@ -14817,16 +14931,24 @@ counties:
       account_lookup_available: null
       source_name: Sabine County Delinquent Tax Roll Listing
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
+    account_identifier: id (R/P/M prefixed collector account) for identity; geoid for the parcel join
+      — geoid equals ACRE's Sabine apn on 2,466 of 3,041 real-property accounts
+    automation_feasibility: EASY
     update_frequency: UNKNOWN
     confidence: MEDIUM
     public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: 'Buildable: a single-sheet xlsx, 58 columns, one row per property per taxing unit.
-      geoid is the join candidate. No layout document is published, so column meanings rest on their headers
-      alone.'
+    automation_notes: 'INGESTING. The county names the product itself: the workbook is ''DELINQUENT ROLL
+      07-27-2026'' and its sheet is ''DELINQUENT ROLL 06-24-2026'', so rows_are_delinquent rests on the
+      county''s own label and not on a balance. 52,417 real-property records parsed, 0 rejected, 6,396
+      excluded, 41,482 rows attached to 2,470 parcels (79.14%). The id prefix is the property class —
+      R real (3,041 accounts, 81.1% reach an ACRE parcel), P personal (488, 0.2%), M mobile home (257,
+      0%) — and it is a better filter than the file''s own ispersonal column, which marks only part of
+      the non-real property. Cost-only rows carry tax year 9999 and are excluded: abstract fees, publication
+      and court costs are the costs of collection, not a tax levied for a year. latefee is NOT mapped
+      to any money field: the column''s definition is not published, and guessing it would put an unnamed
+      charge into a debt total.'
     records_request_required: false
     evidence:
     - url: https://www.co.sabine.tx.us/page/sabine.County.Assessor.Collector
@@ -14853,12 +14975,53 @@ counties:
       note: null
     quality:
       access_status: BULK_DOWNLOAD
-      automation_status: BUILDABLE
-      semantic_confidence: MEDIUM
-      parcel_match_rate: null
-      financial_reconciliation: NO_AGGREGATE_PUBLISHED
-      current_year_policy: UNKNOWN
-      tax_suit_confidence: UNKNOWN
+      automation_status: AUTOMATED
+      semantic_confidence: HIGH
+      parcel_match_rate: 0.7914
+      financial_reconciliation: PASSED
+      current_year_policy: SOURCE_IS_DELINQUENT_ONLY
+      tax_suit_confidence: CONFIRMED
+    ingestion:
+      adapter: excel
+      stream: true
+      expect: zip_or_xlsx
+      rows_are_delinquent: true
+      suit_evidence: confirmed
+      account_prefix_filter:
+      - R
+      exclude_when: *id001
+      taxing_unit_type: unknown
+      source_date: null
+      max_age_days: 400
+      latest:
+        page: https://www.co.sabine.tx.us/page/sabine.County.Assessor.Collector
+        match: DELINQUENT(?:%20|\s)+ROLL(?:%20|\s)+(?P<m>\d{2})-(?P<d>\d{2})-(?P<y>\d{4})\.xlsx
+      reconcile:
+        kind: levy_equals_value_times_rate
+        value: txbl
+        rate: rate
+        tax: tax
+        tolerance: '0.02'
+        min_agreement: 0.95
+      fields:
+        account: id
+        property_id: geoid
+        tax_year: yr
+        taxing_unit: code
+        original_levy: tax
+        base_tax: tax
+        base_tax_paid: paid
+        suit_flag: issuit
+        deferred_flag: isdefer
+        installment_flag: isinstall
+        owner: owner_name
+        mailing: owner_line1
+        legal: legal
+    vendor:
+      key: export_dlqatty
+      name: Collection-system delinquent attorney export (export_dlqatty)
+      version: null
+      proof: CONFIRMED
   San Augustine:
     county_name: San Augustine
     county_fips: '48405'
@@ -16275,7 +16438,7 @@ counties:
   Taylor:
     county_name: Taylor
     county_fips: '48441'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: null
       type: null
@@ -16296,16 +16459,28 @@ counties:
       account_lookup_available: true
       source_name: 'Taylor CAD Collections Data Export: Delinquent Taxes'
     data_fields_available: {}
-    account_identifier: null
-    automation_feasibility: UNKNOWN
-    update_frequency: UNKNOWN
+    account_identifier: geo_id (layout positions 18-67) — identical to ACRE's Taylor apn on 1,448 of the
+      file's 1,699 real-property geo ids
+    automation_feasibility: EASY
+    update_frequency: WEEKLY
     confidence: HIGH
     public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: 'Buildable now: 1,459-byte fixed-width, positions documented by the vendor. Blocked
-      on nothing but adapter work. geo_id (pos 18-67) is the join candidate and must be checked against
-      ACRE''s Taylor apn before ingestion.'
+    automation_notes: 'INGESTING. 1,457-byte fixed-width, every documented position verified against real
+      records. prop_type_cd (13-17) is R real / P personal / MN mineral / MH mobile home; only R may reach
+      a land parcel, and the county''s own entity codes corroborate the split (every P-prefixed entity
+      code — PGTA, PCAD, PCAB — appears only on prop_type P). 13,047 real-property records parsed, 0 rejected,
+      0 wrong-length lines, 24,174 excluded as not real property, 11,746 rows attached to 1,402 parcels
+      (90.03%). The 251 unmatched real-property geo ids are accounts in taxing units Taylor CAD collects
+      for that extend into neighbouring counties (Jim Ned CISD, Eula, Wylie, Merkel, Trent, Winters);
+      that is a QA result, not something to force. IMPLIED DECIMALS ARE VERIFIED, NOT ASSUMED: read with
+      two places, the 2024 median M&O rate is 0.5140% for GTA, 0.5951% for CAB and 0.6890% for SAB, which
+      are the county''s, the City of Abilene''s and Abilene ISD''s published rates; read as whole dollars
+      they would be a hundredfold overstatement. base_mno/base_ins are the ORIGINAL levy and are kept
+      as original_levy, separate from base_mno_due/base_ins_due which are what remains owed — the levy
+      is in no total and reaches no parcel. Suit evidence is POSSIBLE, never CONFIRMED: the file carries
+      a suit number on 7,415 rows and its judgement date is empty on every one.'
     records_request_required: false
     evidence:
     - url: https://taylor-cad.org/data-downloads/
@@ -16330,6 +16505,13 @@ counties:
         the published layout: 37,221 records, 37,150 carrying an amount due, every record carrying an
         effective_due_dt, 7,415 with a suit number, 3,861 with an Over-65 deferral, tax years 1997-2024.
         Max year 2024 against a 2026 file is the county''s own delinquent/current split showing through.'
+    - url: https://taylor-cad.org/wp-content/uploads/2026/09/TaylorCAD_CollData_Delinquent_11Sep26.zip
+      checked: '2026-09-12'
+      saw: 'RECONCILED EXACTLY. coll_tot.txt is the vendor''s documented totals layout — entity_id(12)
+        entity_cd(5) entity_tax_yr(5) bill_count(12) base_mno(16) base_ins(16) mno_due(16) ins_due(16),
+        98 bytes. All 447 entity/year groups agree with coll_dat.txt on all five figures: 37,221 bills,
+        $4,399,840.83 original M&O, $972,117.88 original I&S, $3,623,827.36 M&O due, $789,044.85 I&S due.
+        A field offset one byte out breaks this, so it is a layout proof and not a plausibility check.'
     last_verified: '2026-09-11'
     notes: 'A NEW VENDOR FAMILY, NOT JUST A COUNTY. The layout document is titled for the VENDOR - True
       Automation - not for Taylor, so this is a product other True Automation collection counties can
@@ -16349,17 +16531,118 @@ counties:
       note: null
     quality:
       access_status: BULK_DOWNLOAD
-      automation_status: BUILDABLE
+      automation_status: AUTOMATED
       semantic_confidence: HIGH
-      parcel_match_rate: null
-      financial_reconciliation: NOT_ATTEMPTED
+      parcel_match_rate: 0.9003
+      financial_reconciliation: PASSED
       current_year_policy: SOURCE_IS_DELINQUENT_ONLY
-      tax_suit_confidence: CONFIRMED
+      tax_suit_confidence: POSSIBLE
     vendor:
       key: true_automation_collections
       name: True Automation Collection Transfer File
-      version: 8.0.50.x / 8.1.0.x
+      version: 8.0.50.x / 8_1_0_x
       proof: CONFIRMED
+    ingestion:
+      adapter: fixed_width
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      zip_member: coll_dat.txt
+      record_length: 1457
+      implied_decimals: 2
+      date_format: MMDDYYYY
+      delinquent_rule: past_due_date_with_balance
+      suit_evidence: possible
+      property_type_filter:
+      - R
+      taxing_unit_type: unknown
+      source_date: null
+      latest:
+        page: https://taylor-cad.org/data-downloads/
+        match: TaylorCAD_CollData_Delinquent_(?P<d>\d{2})(?P<m>[A-Za-z]{3})(?P<y>\d{2})\.zip
+      reconcile:
+        kind: true_automation_collections
+        data_member: coll_dat.txt
+        totals_member: coll_tot.txt
+      columns:
+        prop_id:
+        - 0
+        - 12
+        prop_type_cd:
+        - 12
+        - 5
+        geo_id:
+        - 17
+        - 50
+        owner_name:
+        - 79
+        - 70
+        addr_line1:
+        - 149
+        - 60
+        legal_desc:
+        - 485
+        - 255
+        bill_id:
+        - 760
+        - 12
+        entity_cd:
+        - 784
+        - 5
+        entity_tax_yr:
+        - 789
+        - 4
+        effective_due_dt:
+        - 835
+        - 25
+        base_mno:
+        - 860
+        - 16
+        base_ins:
+        - 876
+        - 16
+        base_mno_due:
+        - 892
+        - 16
+        base_ins_due:
+        - 908
+        - 16
+        suit_num:
+        - 934
+        - 50
+        deferral_begin:
+        - 1187
+        - 25
+        pay_type:
+        - 1287
+        - 1
+      fields:
+        account: geo_id
+        property_id: prop_id
+        property_type: prop_type_cd
+        tax_year: entity_tax_yr
+        taxing_unit: entity_cd
+        due_date: effective_due_dt
+        original_levy:
+        - base_mno
+        - base_ins
+        base_tax:
+        - base_mno_due
+        - base_ins_due
+        suit_flag: suit_num
+        deferred_flag: deferral_begin
+        installment_flag: pay_type
+        owner: owner_name
+        mailing: addr_line1
+        legal: legal_desc
+      flag_nonempty:
+      - suit_flag
+      - deferred_flag
+      flag_values:
+        installment:
+        - H
+        - Q
+      bill_id_field: bill_id
   Terrell:
     county_name: Terrell
     county_fips: '48443'

@@ -1085,5 +1085,309 @@ except AH.NoHosts:
     check(True, "a county with no host to ask refuses instead of reporting nothing found")
 
 
+# ============================================================= V2 CONVERSION
+# The machinery the eight CONFIRMED_DOWNLOAD counties needed, and the rules it
+# must not bend. Every fixture below is BUILT from a published layout — Taylor's
+# "True Automation Collection Transfer File Layout", Williamson's "Fixed-Width
+# Data Export layout", Midland's own `export_dlqatty` summary report — never cut
+# from a real roll.
+
+import reconcile as RCN         # noqa: E402
+import zipfile as _zip          # noqa: E402
+
+# --------------------------------------------------- money in documented parts
+section("an amount a county publishes in parts")
+
+# Taylor's layout splits every bill's tax into M&O and I&S — the statutory split
+# of one taxing unit's rate, not two units — so a unit's balance is the sum.
+_TA = {
+    "adapter": "fixed_width", "encoding": "latin-1", "implied_decimals": 2,
+    "date_format": "MMDDYYYY", "delinquent_rule": "past_due_date_with_balance",
+    "property_type_filter": ["R"],
+    "columns": {"prop_id": [0, 12], "prop_type_cd": [12, 5], "geo_id": [17, 50],
+                "entity_cd": [784, 5], "entity_tax_yr": [789, 4],
+                "effective_due_dt": [835, 25],
+                "base_mno": [860, 16], "base_ins": [876, 16],
+                "base_mno_due": [892, 16], "base_ins_due": [908, 16]},
+    "fields": {"account": "geo_id", "property_id": "prop_id", "property_type": "prop_type_cd",
+               "tax_year": "entity_tax_yr", "taxing_unit": "entity_cd",
+               "due_date": "effective_due_dt",
+               "original_levy": ["base_mno", "base_ins"],
+               "base_tax": ["base_mno_due", "base_ins_due"]},
+}
+
+
+def _ta_line(*, prop="000000010002", ptype="R", geo="19500016800", ent="GTA", yr="2024",
+             due="01312025", mno="0000000000007037", ins="0000000000000474",
+             mno_due="0000000000001454", ins_due="0000000000000098", length=1457):
+    """One 1,457-byte record written at the vendor's documented offsets."""
+    line = [" "] * length
+    def put(at, text):
+        line[at:at + len(text)] = list(text)
+    put(0, prop.ljust(12)); put(12, ptype.ljust(5)); put(17, geo.ljust(50))
+    put(784, ent.ljust(5)); put(789, yr); put(835, due.ljust(25))
+    put(860, mno); put(876, ins); put(892, mno_due); put(908, ins_due)
+    return "".join(line)[:length]
+
+
+_recs, _rej, _exc = A.rows_to_records(
+    [A.fixed_width_dicts(_ta_line(), _TA, 0)[0]], _TA,
+    county="Taylor", county_fips="48441", source={"source_name": "x"})
+check(len(_recs) == 1 and not _rej, "a record written at the published offsets parses")
+check(_recs[0].base_tax_due == Decimal("15.52"),
+      "the balance is M&O + I&S ($14.54 + $0.98), not one half of it")
+check(_recs[0].original_levy == Decimal("75.11"),
+      "and the ORIGINAL levy is its own number ($70.37 + $4.74), not the balance")
+check(_recs[0].total_due is None,
+      "a file that publishes no total gets no total — summing the parts would invent one")
+check(_recs[0].delinquent_status == S.STATUS_DELINQUENT and _recs[0].delinquency_date == "2025-01-31",
+      "a due date the county documents as past, plus a balance, establishes delinquency")
+
+_p = S.summarise("19500016800", "Taylor", "48441", _recs)
+check(not hasattr(_p, "original_levy"),
+      "ParcelDelinquency HAS NO SLOT for an original levy — a levy is not a debt")
+check(_p.total_base_tax_due == Decimal("15.52") and _p.total_amount_due is None,
+      "and the parcel's totals carry the balance only; the levy is nowhere in them")
+check(S.carries_pii(_p) == set(), "the wall still holds on the new field path")
+
+# A component whose siblings are absent is still absent.
+_blank = A.fixed_width_dicts(_ta_line(mno=" " * 16, ins=" " * 16), _TA, 0)[0]
+_r2, _, _ = A.rows_to_records([_blank], _TA, county="Taylor", county_fips="48441",
+                              source={"source_name": "x"})
+check(_r2[0].original_levy is None,
+      "a field whose every component is blank is None, not $0.00 — zero reads as a paid bill")
+
+# Only money may be summed.
+try:
+    A.check_config(dict(_TA, fields=dict(_TA["fields"], account=["geo_id", "prop_id"])))
+    _ok = False
+except ValueError as e:
+    _ok = "money" in str(e)
+check(_ok, "adding up two identifier columns is refused — summing is arithmetic the county defined, "
+           "and only about money")
+
+# --------------------------------------------------------- malformed records
+section("records that are not records")
+_short = _ta_line(length=1400)
+_ctr = {"lines": 0, "bad_length": 0}
+check(list(ST._rows([_short], dict(_TA, record_length=1457), _ctr)) == [] and _ctr["bad_length"] == 1,
+      "a wrong-length line is COUNTED as a reject, never parsed at the wrong offsets")
+_ctr2 = {"lines": 0, "bad_length": 0}
+check(len(list(ST._rows([_ta_line()], dict(_TA, record_length=1457), _ctr2))) == 1
+      and _ctr2["bad_length"] == 0, "and a right-length line passes the same gate")
+
+_junk = A.fixed_width_dicts(_ta_line(mno_due="000000000ABCDEF"), _TA, 0)[0]
+_r3, _rej3, _ = A.rows_to_records([_junk], _TA, county="Taylor", county_fips="48441",
+                                  source={"source_name": "x"})
+check(not _r3 and len(_rej3) == 1,
+      "a money cell that is not a number REJECTS the row rather than becoming zero")
+
+_future = A.fixed_width_dicts(_ta_line(yr="9999"), _TA, 0)[0]
+_r4, _, _ = A.rows_to_records([_future], _TA, county="Taylor", county_fips="48441",
+                              source={"source_name": "x"}, this_year=2026)
+check(_r4[0].tax_year is None, "a sentinel year of 9999 is not a tax year")
+
+_baddate = A.fixed_width_dicts(_ta_line(due="13322025"), _TA, 0)[0]
+_r5, _, _ = A.rows_to_records([_baddate], _TA, county="Taylor", county_fips="48441",
+                              source={"source_name": "x"})
+check(_r5[0].delinquency_date is None and _r5[0].delinquent_status == S.STATUS_UNKNOWN,
+      "an impossible date is None, and with no date the due-date rule establishes NOTHING")
+
+# ------------------------------------------------------- property-type gating
+section("what is real property, asked before anything else")
+_mineral = A.fixed_width_dicts(_ta_line(ptype="MN", geo=" " * 50), _TA, 0)[0]
+_r6, _rej6, _exc6 = A.rows_to_records([_mineral], _TA, county="Taylor", county_fips="48441",
+                                      source={"source_name": "x"})
+check(not _r6 and not _rej6 and len(_exc6) == 1,
+      "a mineral row with no geo id is EXCLUDED BY DESIGN, not counted as a parse failure — "
+      "a reject rate is a statement about the parser, not about the county")
+_realblank = A.fixed_width_dicts(_ta_line(ptype="R", geo=" " * 50), _TA, 0)[0]
+_r7, _rej7, _ = A.rows_to_records([_realblank], _TA, county="Taylor", county_fips="48441",
+                                  source={"source_name": "x"})
+check(not _r7 and len(_rej7) == 1,
+      "...while a REAL-property row with no account is still a reject, because that one is wrong")
+
+# ------------------------------------------------------------- reconciliation
+section("the county's own control totals")
+
+
+def _ta_zip(path, lines, totals):
+    with _zip.ZipFile(path, "w") as z:
+        z.writestr("coll_dat.txt", "\r\n".join(lines) + "\r\n")
+        z.writestr("coll_tot.txt", "\r\n".join(totals) + "\r\n")
+
+
+def _ta_total(eid="000000000025", cd="GTA", yr="2024", n=2,
+              mno="0000000000014074", ins="0000000000000948",
+              mno_due="0000000000002908", ins_due="0000000000000196"):
+    """One 98-byte totals line at the vendor's documented widths."""
+    return (eid + cd.ljust(5) + str(yr).zfill(5) + str(n).zfill(12) + mno + ins + mno_due + ins_due)
+
+
+_RC = dict(_TA, record_length=1457, zip_member="coll_dat.txt",
+           reconcile={"kind": "true_automation_collections",
+                      "data_member": "coll_dat.txt", "totals_member": "coll_tot.txt"})
+_zpath = os.path.join(_TMP, "taylor.zip")
+_ta_zip(_zpath, [_ta_line(), _ta_line()], [_ta_total()])
+_rc = RCN.check(_zpath, _RC)
+check(_rc["ok"] and _rc["keys"] == 1 and _rc["mismatched"] == 0,
+      "two records sum to the totals line the county shipped beside them")
+
+# The whole point: a config reading one byte to the left must FAIL here.
+_shifted = dict(_RC, columns=dict(_RC["columns"], base_mno_due=[891, 16]))
+_rc_bad = RCN.check(_zpath, _shifted)
+check(not _rc_bad["ok"] and _rc_bad["mismatched"] == 1,
+      "an offset off by ONE BYTE breaks the reconciliation — this is a layout proof, "
+      "not a plausibility check")
+check(any(f["severity"] == "FAIL" for f in V.reconciliation_findings(_rc_bad)),
+      "and a broken reconciliation FAILS the run: if the offsets are wrong, every amount is")
+check(V.reconciliation_findings(_rc) == [], "a clean reconciliation adds no finding at all")
+check(V.reconciliation_findings(None) == [],
+      "a county that ships no totals is not penalised for it")
+try:
+    RCN.check(_zpath, dict(_RC, reconcile={"kind": "no_such_reconciler"}))
+    _ok = False
+except ValueError:
+    _ok = True
+check(_ok, "a reconciler name this module does not implement RAISES — a typo that silently "
+           "skipped the strongest check in the file is the worst kind of pass")
+
+# Williamson's in-file totals and record count.
+_W = {
+    "adapter": "fixed_width", "encoding": "latin-1", "record_length": 1038,
+    "record_type": {"at": 887, "data": "2"},
+    "columns": {"entity": [0, 5], "prop_id": [15, 10], "tax_mno": [546, 10], "tax_ins": [556, 10]},
+    "fields": {"account": "prop_id", "taxing_unit": "entity",
+               "original_levy": ["tax_mno", "tax_ins"]},
+    "reconcile": {"kind": "true_automation_fixed_export"},
+}
+
+
+def _w_line(ent="RFM", pid="R527983", mno="0000001892", ins="0000001387"):
+    line = [" "] * 1038
+    def put(at, t): line[at:at + len(t)] = list(t)
+    put(0, ent.ljust(5)); put(15, pid.ljust(10)); put(546, mno); put(556, ins); put(887, "2")
+    return "".join(line)
+
+
+_w_totals = "TOTALS " + "RFM  " + "000000000003784" + "000000000002774" + "000000000006558"
+_w_count = ("2".ljust(10) + "2".rjust(10) + "4").ljust(1038)
+_wpath = os.path.join(_TMP, "wilco.txt")
+with open(_wpath, "w", encoding="latin-1") as fh:
+    fh.write("\r\n".join([_w_line(), _w_line(), _w_totals, _w_count]) + "\r\n")
+_wrc = RCN.check(_wpath, _W)
+check(_wrc["ok"], "Williamson's record-type-3 entity totals reconcile against its type-2 rows")
+check(_wrc.get("stated_record_count") == 2 and _wrc.get("read_record_count") == 2,
+      "and its record-type-4 line states a row count that is checked, not trusted")
+with open(_wpath, "w", encoding="latin-1") as fh:
+    fh.write("\r\n".join([_w_line(), _w_totals, _w_count]) + "\r\n")
+check(not RCN.check(_wpath, _W)["ok"],
+      "a file one record short of what its own count line claims does not reconcile")
+
+# The export_dlqatty family ships no totals file; it ships the arithmetic.
+_DQ = {"adapter": "csv", "encoding": "latin-1", "account_prefix_filter": ["R"],
+       "fields": {"account": "id"},
+       "reconcile": {"kind": "levy_equals_value_times_rate", "value": "txbl",
+                     "rate": "rate", "tax": "tax", "min_agreement": 0.95}}
+_dq = os.path.join(_TMP, "dlqatty.csv")
+with open(_dq, "w", encoding="utf-8", newline="") as fh:
+    w = _csv.writer(fh)
+    w.writerow(["id", "txbl", "rate", "tax"])
+    for _ in range(20):
+        w.writerow(["R00001", "50000", "0.00341882", "170.94"])
+    w.writerow(["R00002", "0", "0.00341882", "62.62"])       # value not carried forward
+    w.writerow(["P00003", "50000", "0.00341882", "99999.99"])  # personal property, not ours
+_dqr = RCN.check(_dq, _DQ)
+check(_dqr["ok"] and _dqr["keys"] == 20 and _dqr["rows_without_a_taxable_value"] == 1,
+      "the published tax recomputes from the published value and rate; rows carrying no value "
+      "are reported, not failed; and a personal-property row is not ours to check")
+with open(_dq, "a", encoding="utf-8", newline="") as fh:
+    for _ in range(20):
+        _csv.writer(fh).writerow(["R00004", "50000", "0.00341882", "17.09"])
+check(not RCN.check(_dq, _DQ)["ok"],
+      "and a file where half the rows do not recompute fails rather than being averaged away")
+
+# ------------------------------------------------------------------ freshness
+section("a source that has stopped moving")
+from datetime import date as _date      # noqa: E402
+check(V.freshness_findings("2026-09-01", 21, today=_date(2026, 9, 12)) == [],
+      "a file inside its own cadence says nothing")
+_f = V.freshness_findings("2026-01-01", 21, today=_date(2026, 9, 12))
+check(len(_f) == 1 and _f[0]["severity"] == "WARN",
+      "a file long past it WARNS — the old data is still true as of its own date")
+check(V.freshness_findings(None, 21)[0]["severity"] == "WARN",
+      "and a run that cannot say how old its source is is warned about too")
+check(V.freshness_findings("2026-01-01", None) == [],
+      "a county that has declared no cadence is not judged against one")
+
+# --------------------------------------------------------- the latest link
+section("a county whose file name carries its own date")
+check(C._as_date({"d": "11", "m": "Sep", "y": "26"}) == _date(2026, 9, 11),
+      "11Sep26 is 2026, not 1926 — reading it as 1926 makes the newest file the oldest")
+check(C._as_date({"m": "9", "d": "8", "y": "2026"}) == _date(2026, 9, 8), "and 9-8-2026 too")
+check(C._as_date({"d": "31", "m": "02", "y": "26"}) is None, "31 February is not a date")
+check(C._as_date({"d": "11", "y": "26"}) is None, "a pattern missing a group yields no date")
+
+# ----------------------------------------------------------- streaming shapes
+section("the fold reads whatever shape the county publishes")
+_c = {"lines": 0, "bad_length": 0}
+check(len(list(ST.rows_of(_dq, {"adapter": "csv", "encoding": "utf-8"}, _c))) == 42
+      and _c["lines"] == 42,
+      "a delimited file streams row by row rather than being materialised whole")
+_c2 = {"lines": 0, "bad_length": 0}
+check(len(list(ST.rows_of(_zpath, dict(_TA, record_length=1457), _c2, member="coll_dat.txt"))) == 2,
+      "a fixed-width member inside a zip streams without the zip ever being extracted")
+try:
+    list(ST.rows_of(_dq, {"adapter": "html_table"}, {"lines": 0, "bad_length": 0}))
+    _ok = False
+except ValueError:
+    _ok = True
+check(_ok, "and a shape the fold has no reader for says so instead of yielding nothing")
+
+# ------------------------------------------------ semantics that must not move
+section("what a balance is not")
+_nodate = dict(_TA)
+_r8, _, _ = A.rows_to_records([A.fixed_width_dicts(_ta_line(due=" " * 8), _TA, 0)[0]], _nodate,
+                              county="Taylor", county_fips="48441", source={"source_name": "x"})
+check(_r8[0].base_tax_due == Decimal("15.52") and _r8[0].delinquent_status == S.STATUS_UNKNOWN,
+      "a nonzero balance with no county statement behind it is UNKNOWN, not DELINQUENT")
+check(not _r8[0].reaches_parcel(),
+      "and an UNKNOWN record reaches no parcel — the whole point of the quarantine")
+_poss = dict(_TA, suit_evidence="possible", flag_nonempty=["suit_flag"],
+             columns=dict(_TA["columns"], suit_num=[934, 50]),
+             fields=dict(_TA["fields"], suit_flag="suit_num"))
+_line = list(_ta_line()); _line[934:934 + 6] = list("C12345"); _line = "".join(_line)
+_r9, _, _ = A.rows_to_records([A.fixed_width_dicts(_line, _poss, 0)[0]], _poss,
+                              county="Taylor", county_fips="48441", source={"source_name": "x"})
+check(_r9[0].tax_suit_evidence == S.SUIT_POSSIBLE and _r9[0].tax_suit_status is False
+      and _r9[0].delinquent_status == S.STATUS_DELINQUENT,
+      "a cause number alone is POSSIBLE and never becomes DELINQUENT_TAX_SUIT")
+
+# --------------------------------------------------- the configs as shipped
+section("every county config this layer ships can mean what it says")
+_reg = R.load()
+for _name, _c in sorted(_reg.items()):
+    _ing = _c.get("ingestion") or {}
+    if not _ing:
+        continue
+    try:
+        A.check_config(_ing)
+        _ok = True
+    except ValueError as e:
+        _ok = False
+        print(f"        {_name}: {e}")
+    check(_ok, f"{_name}'s ingestion config is coherent")
+    _rk = (_ing.get("reconcile") or {}).get("kind")
+    if _rk:
+        check(_rk in RCN.RECONCILERS, f"{_name} names a reconciler that exists ({_rk})")
+    _lt = _ing.get("latest") or {}
+    if _lt:
+        import re as _re
+        _groups = set(_re.compile(_lt["match"]).groupindex)
+        check(bool(_groups & {"y", "yr", "year"}) and bool(_groups & {"m", "mon", "month"})
+              and bool(_groups & {"d", "day"}),
+              f"{_name}'s latest-link pattern captures a full date")
+
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

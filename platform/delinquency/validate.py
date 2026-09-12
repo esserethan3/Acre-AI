@@ -47,7 +47,8 @@ def _sum(records, attr) -> Decimal:
 
 def check_run(county: str, records: list, rejects: list, match_report: dict, *,
               previous: dict | None = None, source: dict | None = None,
-              this_year: int | None = None) -> dict:
+              this_year: int | None = None, reconciliation: dict | None = None,
+              max_age_days: int | None = None) -> dict:
     """Every check, as a QA record with findings. `previous` is the last
     successful run's QA record for this county, or None on a first run."""
     this_year = this_year or date.today().year
@@ -76,11 +77,15 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
         "unmatched": match_report.get("unmatched"),
         "ambiguous": match_report.get("ambiguous"),
         "by_match_confidence": match_report.get("by_confidence"),
+        "reconciliation": reconciliation,
         "min_tax_year": None, "max_tax_year": None,
         "sum_base_tax": None, "sum_total_due": None,
         "delinquent_records": 0, "deferred_records": 0, "unknown_status_records": 0,
         "findings": findings, "publishable": True,
     }
+
+    findings.extend(reconciliation_findings(reconciliation))
+    findings.extend(freshness_findings(source.get("source_date"), max_age_days))
 
     if n == 0:
         fail("the run produced zero records — a delinquent roll with no accounts is a broken fetch, not an empty county")
@@ -160,6 +165,65 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
 
     qa["publishable"] = not any(f["severity"] == "FAIL" for f in findings)
     return qa
+
+
+def reconciliation_findings(rec: dict | None) -> list:
+    """What the county's own control totals say about our reading of its file.
+
+    A MISMATCH IS A FAIL, NOT A WARNING. The reconciler compares the data file
+    against the totals record shipped inside the same file, at the byte offsets
+    this parser uses. When they disagree, the offsets are wrong — every amount
+    in the run is wrong with them — and there is no reading under which
+    publishing is the right answer.
+
+    A county that ships no totals gets no finding at all. A county whose config
+    DECLARES a reconciler that then finds nothing to reconcile gets a warning,
+    because that is either a changed export or a wrong declaration, and both
+    want a human.
+    """
+    if rec is None:
+        return []
+    if not rec.get("available"):
+        return [{"severity": "WARN", "message":
+                 f"reconciliation ({rec.get('kind')}) was declared but could not run: {rec.get('note')}"}]
+    if rec.get("ok"):
+        return []
+    lines = ", ".join(f"{d['key']} {d['field']} control={d['control']} file={d['data']}"
+                      for d in (rec.get("detail") or [])[:3])
+    return [{"severity": "FAIL", "message":
+             f"the county's own control totals do not reconcile: {rec.get('mismatched')} of "
+             f"{rec.get('keys')} groups disagree ({lines}) — the field offsets are wrong, "
+             f"and every amount in this run is wrong with them"}]
+
+
+def freshness_findings(source_date, max_age_days, *, today=None) -> list:
+    """Whether the county has published recently enough to be worth believing.
+
+    A source that has stopped moving is the quiet failure this catches: the
+    fetch keeps succeeding, the parse keeps passing, and the product keeps
+    presenting a year-old snapshot as the county's position. It is a WARNING
+    and not a failure because the old file is still true as of its own date,
+    which travels with it — but a run that cannot say how old its source is
+    gets a warning too, since an unknown age cannot be checked at all.
+    """
+    if not max_age_days:
+        return []
+    if not source_date:
+        return [{"severity": "WARN", "message":
+                 "the run carries no source_date, so its freshness cannot be checked — "
+                 "give the county a `latest` block so the date is read from the file the "
+                 "county published"}]
+    today = today or date.today()
+    try:
+        y, m, d = (int(x) for x in str(source_date)[:10].split("-"))
+        age = (today - date(y, m, d)).days
+    except Exception:                                       # noqa: BLE001 — an unreadable date is itself the finding
+        return [{"severity": "WARN", "message": f"source_date {source_date!r} is not a date this layer can read"}]
+    if age > int(max_age_days):
+        return [{"severity": "WARN", "message":
+                 f"the source is {age} days old against an expected {max_age_days}-day cadence "
+                 f"— the county may have stopped publishing"}]
+    return []
 
 
 def _top_reasons(rejects: list, n: int = 5) -> list:

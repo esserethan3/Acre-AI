@@ -21,7 +21,7 @@ latest_attempt_status=failed beside latest_successful_source_date, and the
 product goes on showing the older data with its own date attached.
 """
 from __future__ import annotations
-import hashlib, json, os, ssl, time, urllib.error, urllib.request
+import hashlib, json, os, re, ssl, time, urllib.error, urllib.request
 from datetime import date, datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -168,6 +168,97 @@ def _same_bytes(directory: str, sha: str, size: int) -> str | None:
         if h.hexdigest() == sha:
             return p
     return None
+
+
+# ---------------------------------------------------------------- latest link
+
+# A county whose file name carries its own date. Taylor publishes
+# TaylorCAD_CollData_Delinquent_11Sep26.zip weekly and keeps four vintages;
+# Williamson publishes .../Current-Year-and-Prior-Taxes-Due-zip-9-8-2026.
+# A registry that hardcodes one of those URLs is stale the week after it is
+# written, and — worse — keeps fetching an OLD file successfully, so nothing
+# fails and the product quietly ages. So the county config names the LANDING
+# PAGE and a pattern with date groups, and this resolves the newest.
+#
+# THE DATE IS READ, NOT ASSUMED. Picking "the first link on the page" would
+# depend on the county's ordering; parsing the date the county put in the file
+# name makes the choice explicit and gives the run its true source_date at the
+# same time — the field that was previously a string typed into the config by
+# hand and could not follow a weekly file.
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
+_HREF = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.I)
+
+
+def _as_date(g: dict) -> date | None:
+    """The date a link pattern captured, or None when it cannot be read.
+
+    A two-digit year is this century: these are file names a county wrote in
+    the 2020s, and reading 26 as 1926 would make the newest file the oldest.
+    """
+    y = g.get("y") or g.get("yr") or g.get("year")
+    m = g.get("m") or g.get("mon") or g.get("month")
+    d = g.get("d") or g.get("day")
+    if not (y and m and d):
+        return None
+    y = int(y)
+    y = 2000 + y if y < 100 else y
+    m = _MONTHS.get(str(m)[:3].lower()) if not str(m).isdigit() else int(m)
+    if not m:
+        return None
+    try:
+        return date(y, m, int(d))
+    except ValueError:
+        return None
+
+
+def latest_link(page_url: str, pattern: str, *, timeout: int = 120) -> dict:
+    """The newest dated file linked from a landing page.
+
+    `pattern` is a regex with named date groups (y/m/d, or year/month/day)
+    matched against each href. Returns the winning absolute URL and the date
+    the COUNTY put in its name, which becomes the run's source_date.
+    """
+    import urllib.parse
+    out = {"url": None, "source_date": None, "candidates": 0, "ok": False, "error": None}
+    host = page_url.split("/")[2] if "://" in page_url else page_url
+    try:
+        _throttle(host)
+        req = urllib.request.Request(page_url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
+        with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
+            html = r.read().decode("utf-8", "replace")
+    except Exception as e:                                   # noqa: BLE001 — the caller falls back to the pinned URL and says so
+        out["error"] = f"{type(e).__name__}: {e}"
+        return out
+    rx = re.compile(pattern)
+    best: tuple | None = None
+    seen = set()
+    for href in _HREF.findall(html):
+        href = href.replace("&amp;", "&")
+        if href in seen:
+            continue
+        seen.add(href)
+        m = rx.search(href)
+        if not m:
+            continue
+        out["candidates"] += 1
+        when = _as_date(m.groupdict())
+        if when is None:
+            continue
+        # A county that writes literal spaces in its own hrefs. Sabine links
+        # "DELINQUENT ROLL 07-27-2026.xlsx" unencoded; handing that to urlopen
+        # raises InvalidURL on the control character rather than fetching. The
+        # safe set keeps % so an already-encoded href is not encoded twice.
+        url = urllib.parse.quote(urllib.parse.urljoin(page_url, href),
+                                 safe="%:/?#[]@!$&'()*+,;=~")
+        if best is None or when > best[0]:
+            best = (when, url)
+    if best is None:
+        out["error"] = (f"no link on {page_url} matched the pattern with a readable date "
+                        f"({out['candidates']} matched the pattern itself)")
+        return out
+    out["url"], out["source_date"], out["ok"] = best[1], best[0].isoformat(), True
+    return out
 
 
 def snapshots(county_fips: str) -> list:

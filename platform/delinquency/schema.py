@@ -138,6 +138,21 @@ class DelinquentRecord:
     legal_description: str | None = None
 
     # money — Decimal or None, never float, never 0 standing in for absent --
+    # THE BILL AS LEVIED, where the source publishes it separately from what
+    # remains owed. Taylor's vendor layout names four money columns and splits
+    # them exactly this way: base_mno/base_ins are "original Bill M&O/I&S
+    # amount" while base_mno_due/base_ins_due are what is still due. Williamson
+    # does the same with Tax M&O/I&S against Tax Due M&O/I&S.
+    #
+    # IT IS NOT PART OF ANY TOTAL AND NEVER REACHES A PARCEL. A levy is what
+    # was billed, not what is owed; adding it to a balance would double the
+    # debt, and reporting it as a balance would claim a paid-down bill is
+    # still outstanding in full. ParcelDelinquency has no slot for it by
+    # design — it exists so the distinction the county publishes survives into
+    # the record layer instead of being flattened away, and so a reconciliation
+    # against a county control total that totals the LEVY has something true
+    # to compare against.
+    original_levy: Decimal | None = None
     base_tax_due: Decimal | None = None
     penalty_due: Decimal | None = None
     interest_due: Decimal | None = None

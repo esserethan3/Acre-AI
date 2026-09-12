@@ -1,0 +1,109 @@
+{
+ "ambiguous": 0,
+ "attached": 41482,
+ "by_match_confidence": {
+  "EXACT": 41482,
+  "UNMATCHED": 10935
+ },
+ "checked_at": "2026-09-12",
+ "county": "Sabine",
+ "county_fips": "48403",
+ "current_balance_records": 0,
+ "deferred_records": 335,
+ "delinquent_records": 52082,
+ "duplicate_count": 0,
+ "excluded_not_real_property": 6396,
+ "findings": [],
+ "invalid_record_count": 0,
+ "match_rate": 0.7914,
+ "max_tax_year": 2025,
+ "min_tax_year": 1999,
+ "paid_records": 0,
+ "parcels_with_delinquency_or_deferral": 2470,
+ "parsed_record_count": 52417,
+ "parser": "tx_sabine_excel_v1",
+ "publishable": true,
+ "reconciliation": {
+  "agreement": 0.9944,
+  "available": true,
+  "control_total": null,
+  "data_total": null,
+  "detail": [
+   {
+    "control": "373.25",
+    "data": "295.06",
+    "field": "tax",
+    "key": "R000006311"
+   },
+   {
+    "control": "254.34",
+    "data": "246.6",
+    "field": "tax",
+    "key": "R000129221"
+   },
+   {
+    "control": "1171.74",
+    "data": "788.03",
+    "field": "tax",
+    "key": "R006000151"
+   },
+   {
+    "control": "205.74",
+    "data": "183.04",
+    "field": "tax",
+    "key": "R000129951"
+   },
+   {
+    "control": "150.22",
+    "data": "131.11",
+    "field": "tax",
+    "key": "R000129951"
+   },
+   {
+    "control": "244.53",
+    "data": "183.04",
+    "field": "tax",
+    "key": "R000129951"
+   },
+   {
+    "control": "166.41",
+    "data": "131.11",
+    "field": "tax",
+    "key": "R000129951"
+   },
+   {
+    "control": "289.53",
+    "data": "183.04",
+    "field": "tax",
+    "key": "R000129951"
+   },
+   {
+    "control": "186.76",
+    "data": "131.11",
+    "field": "tax",
+    "key": "R000129951"
+   },
+   {
+    "control": "214.41",
+    "data": "183.04",
+    "field": "tax",
+    "key": "R000129951"
+   }
+  ],
+  "keys": 52415,
+  "kind": "levy_equals_value_times_rate",
+  "mismatched": 291,
+  "note": "52,124 of 52,415 rows recompute to the published tax (needed 95%); 103 rows carry no taxable value and were not checked",
+  "ok": true,
+  "rows_without_a_taxable_value": 103
+ },
+ "reject_reasons": [],
+ "sha256": "92ba324fe5580f07e15a3396ce1fdf3f868d3a19175be19657349db1cf6e6752",
+ "source_date": "2026-07-27",
+ "source_record_count": 58813,
+ "source_url": "https://www.co.sabine.tx.us/upload/page/3457/DELINQUENT%20ROLL%2007-27-2026.xlsx",
+ "sum_base_tax": "2334939.06",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 10935
+}

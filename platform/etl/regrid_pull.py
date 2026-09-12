@@ -246,7 +246,9 @@ def main():
     for apn, rec in rows:
         if apn in records:
             collisions += 1
-            apn = f"{apn}#{collisions}"      # keep both, flag the ambiguity in the key
+            # `~`, matching stratmap_convert: the key travels in an unencoded
+            # URL path segment, and real district APNs already contain `#`.
+            apn = f"{apn}~{collisions}"      # keep both, flag the ambiguity in the key
         records[apn] = rec
     if not records:
         sys.exit("no parcels converted — check the file is a Regrid standard export")

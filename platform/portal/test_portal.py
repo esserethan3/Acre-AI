@@ -35,6 +35,7 @@ os.environ["ACRE_DOCS"] = os.path.join(TMP, "docs")
 os.environ["ACRE_DEMO_PASSWORD"] = "portal-test-pw"
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE)
 import readiness as rd                                                        # noqa: E402
+import db                                                                     # noqa: E402
 import memo as memo_mod                                                       # noqa: E402
 import build_index as bi                                                      # noqa: E402
 
@@ -1992,6 +1993,159 @@ def main() -> None:
     check("registry distances and the facility compliance histories" in _cbh,
           "the county rate points the reader back to the parcel-level facts rather "
           "than standing in for them")
+
+    # ================================================== TENANCY: A CANNOT SEE B
+    #
+    # Two customers on one deployment. Customer B's project id, site id and
+    # pipeline are ordinary small integers, so the only thing between A and
+    # them is a check — and the routes that take an id in the BODY were not
+    # making it. Everything below is written from A's session against B's real
+    # ids, read straight out of the database, so a regression cannot be hidden
+    # by guessing the wrong number.
+    print("\ntenant isolation: one customer cannot reach another's")
+    _b = db.create_workspace(A._dbcon, "Customer B Holdings", "b-admin@example.com", "B Admin", "b-password-1")
+    _bws = _b["id"]
+    _bproj = A.x("insert into projects (workspace_id, name, description, criteria_text, use, created_by, created, updated) values (?,?,?,?,?,?,?,?)",
+                 (_bws, "Project Cardinal — confidential", "B's secret 900 MW assemblage", "900 MW near Abilene",
+                  "data_center", _b["admin"]["id"], A.now(), A.now()))
+    _bsite = A.x("insert into sites (workspace_id, project_id, county, apn, stage, added_by, added, updated) values (?,?,?,?,?,?,?,?)",
+                 (_bws, _bproj, "Bell", "DEMO-1", "loi", _b["admin"]["id"], A.now(), A.now()))
+    _bsearch = A.x("insert into saved_searches (workspace_id, project_id, name, text, created_by, created) values (?,?,?,?,?,?)",
+                   (_bws, _bproj, "B's search", "300 acres in Bell", _b["admin"]["id"], A.now()))
+
+    # A is the demo admin, signed in on `c` since the top of this suite.
+    _r = c.post("/api/search", json={"text": "300 acres in Bell County", "project_id": _bproj})
+    check(_r.status_code == 404,
+          f"/api/search with another customer's project_id is 404, not that project's pipeline (got {_r.status_code})")
+    _body = _r.text
+    check("Cardinal" not in _body and "loi" not in _body,
+          "and the refusal leaks neither the project's name nor the stage of its sites")
+
+    _r = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "project_id": _bproj})
+    check(_r.status_code == 404 and "Cardinal" not in _r.text,
+          f"/api/reports cannot render another customer's project into a memo (got {_r.status_code})")
+    _r = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": _bsite})
+    check(_r.status_code == 404 and "Cardinal" not in _r.text,
+          f"...nor reach it through another customer's site_id (got {_r.status_code})")
+    check(not A.q1("select id from reports where site_id=?", (_bsite,)),
+          "and no report row was written against B's site by the attempt")
+    check(not A.q1("select id from site_events where site_id=?", (_bsite,)),
+          "and no event was written onto B's site either")
+
+    _r = c.post("/api/searches", json={"text": "300 acres in Bell", "name": "A's search", "project_id": _bproj})
+    check(_r.status_code == 404,
+          f"a saved search cannot be bound to another customer's project (got {_r.status_code})")
+    check(not A.q1("select id from saved_searches where project_id=? and workspace_id<>?", (_bproj, _bws)),
+          "...so no saved search of A's is attached to B's project")
+
+    for _path in (f"/api/projects/{_bproj}", f"/api/sites/{_bsite}"):
+        check(c.get(_path).status_code == 404, f"GET {_path} — another customer's row is 404")
+    for _path, _kw in ((f"/api/projects/{_bproj}", {"json": {"name": "taken"}}),):
+        check(c.patch(_path, **_kw).status_code == 404, f"PATCH {_path} is refused")
+    check(c.post(f"/api/projects/{_bproj}/report").status_code == 404, "a pipeline memo of B's project is refused")
+    check(c.post(f"/api/projects/{_bproj}/rescore").status_code == 404, "a rescore of B's project is refused")
+    check(c.post("/api/export", json={"format": "csv", "project_id": _bproj}).status_code == 404,
+          "an export of B's pipeline is refused")
+    check(c.post(f"/api/searches/{_bsearch}/run").status_code == 404, "B's saved search cannot be run by A")
+    _r = c.post("/api/team", json={"email": "consultant@example.com", "role": "external", "project_id": _bproj})
+    check(_r.status_code == 404 and not A.q1("select 1 as ok from project_members where project_id=?", (_bproj,)),
+          f"an admin cannot put a consultant onto another customer's project (got {_r.status_code})")
+    check(A.q1("select name from projects where id=?", (_bproj,))["name"] == "Project Cardinal — confidential",
+          "B's project is untouched by every one of those attempts")
+
+    # THE OTHER HALF: none of this may have broken the legitimate case.
+    _ap = c.post("/api/projects", json={"name": "A's own project"}).json()
+    _r = c.post("/api/search", json={"text": "300 acres in Bell County", "project_id": _ap["id"]})
+    check(_r.status_code == 200 and _r.json()["qualified"] >= 1,
+          f"A's own project id still scopes A's own search ({_r.status_code})")
+    _r = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "project_id": _ap["id"]})
+    check(_r.status_code == 200 and _r.json().get("token"), "A's own project still renders into A's memo")
+    _r = c.post("/api/searches", json={"text": "300 acres in Bell", "name": "mine", "project_id": _ap["id"]})
+    check(_r.status_code == 200, "A can still save a search against A's own project")
+    check(c.post("/api/search", json={"text": "300 acres in Bell County"}).status_code == 200,
+          "and a search with no project at all is unaffected")
+    check(c.post("/api/search", json={"text": "x", "project_id": "1"}).status_code == 400
+          and c.post("/api/search", json={"text": "x", "project_id": True}).status_code == 400,
+          "a project_id that is not an integer is a 400, and True is not 1")
+    check(c.post("/api/search", json={"text": "300 acres in Bell County", "project_id": 99999}).status_code == 404,
+          "a project id that exists nowhere is the same 404 as one in another account — whether an id "
+          "exists elsewhere is itself information")
+
+    # B's own session sees B's own data, which is what the isolation is FOR.
+    cb = TestClient(A.app)
+    cb.post("/api/login", json={"email": "b-admin@example.com", "password": "b-password-1"})
+    _bp = cb.get(f"/api/projects/{_bproj}")
+    check(_bp.status_code == 200 and _bp.json()["name"] == "Project Cardinal — confidential",
+          "B still reads B's own project")
+    check(cb.get(f"/api/projects/{_ap['id']}").status_code == 404, "and B cannot read A's, symmetrically")
+
+    # ============================================ READINESS: NO INDEX, NOT READY
+    print("\nreadiness: a deployment with no usable parcel index says so")
+    _r = c.get("/health")
+    check(_r.status_code == 200 and _r.json()["ready"] is True and _r.json()["why"] == [],
+          "with the index in place /health is 200 and ready")
+    check(c.get("/ready").status_code == 200, "and /ready agrees")
+
+    _idx = os.environ["ACRE_INDEX"]
+    _meta = os.path.join(_idx, ".meta.json")
+    _saved_meta = open(_meta, "rb").read()
+
+    os.remove(_meta)
+    A.index_ready(force=True)
+    _r = c.get("/health")
+    check(_r.status_code == 503 and _r.json()["ready"] is False and any("never finished" in w for w in _r.json()["why"]),
+          f"an index with no .meta.json is NOT ready, and /health answers 503 ({_r.status_code}) — the container's "
+          f"HEALTHCHECK reads this endpoint, so the host shows unhealthy instead of green")
+    check(c.get("/ready").status_code == 503, "and /ready answers 503 too")
+    _r = c.post("/api/search", json={"text": "300 acres in Bell County"})
+    check(_r.status_code == 503 and "parcel index" in _r.text,
+          f"a search on an unready deployment is a 503 naming the reason, not a 500 from three layers down ({_r.status_code})")
+
+    with open(_meta, "w", encoding="utf-8") as fh:
+        json.dump({"counties": {}, "fields": []}, fh)
+    A.index_ready(force=True)
+    check(c.get("/health").status_code == 503 and any("no counties" in w for w in c.get("/health").json()["why"]),
+          "a .meta.json naming no counties is not ready either")
+
+    with open(_meta, "w", encoding="utf-8") as fh:
+        fh.write("{not json")
+    A.index_ready(force=True)
+    check(c.get("/health").status_code == 503 and any("cannot be read" in w for w in c.get("/health").json()["why"]),
+          "an unreadable .meta.json is not ready")
+
+    open(_meta, "wb").write(_saved_meta)
+    _bad_dir = os.path.join(TMP, "empty-index")
+    os.makedirs(_bad_dir, exist_ok=True)
+    _was_index = A.INDEX
+    A.INDEX = _bad_dir
+    A.index_ready(force=True)
+    check(c.get("/health").status_code == 503 and any("no county files" in w for w in c.get("/health").json()["why"]),
+          "an index directory with no county parquet is not ready")
+    A.INDEX = os.path.join(TMP, "no-such-directory-at-all")
+    A.index_ready(force=True)
+    check(c.get("/health").status_code == 503 and any("not there" in w for w in c.get("/health").json()["why"]),
+          "and a missing index directory is not ready")
+
+    # "unusable" is the one the file checks cannot catch: the files are there and DuckDB will not read them.
+    A.INDEX = os.path.join(TMP, "broken-index")
+    os.makedirs(A.INDEX, exist_ok=True)
+    with open(os.path.join(A.INDEX, "Bell.parquet"), "wb") as fh:
+        fh.write(b"PAR1 this is not a parquet file " * 40)
+    with open(os.path.join(A.INDEX, ".meta.json"), "w", encoding="utf-8") as fh:
+        json.dump({"counties": {"Bell": {"rows": 2, "bytes": 1, "indexed": "test"}}, "fields": []}, fh)
+    A._index_con = None
+    A.index_ready(force=True)
+    _r = c.get("/health")
+    check(_r.status_code == 503 and any("cannot be queried" in w for w in _r.json()["why"]),
+          f"a corrupt parcel index is UNUSABLE and not ready — the file checks all pass and the query does not ({_r.json()['why']})")
+
+    A.INDEX = _was_index
+    A._index_con = None
+    A.index_ready(force=True)
+    check(c.get("/health").status_code == 200 and c.get("/health").json()["ready"] is True,
+          "and the deployment reports ready again once the index is back")
+    check(c.post("/api/search", json={"text": "300 acres in Bell County"}).status_code == 200,
+          "...with searches answering as before")
 
     print("all portal tests passed" if not _fails else f"{_fails} portal test(s) failed")
     sys.exit(1 if _fails else 0)

@@ -89,3 +89,86 @@ The data room (`diligence.py`, `platform/docs/data-room.md`) takes documents the
 ### The verification workflow's attachments
 
 The verification workflow (`verify.py`, `platform/docs/verification.md`) is the portal's only upload. An attachment arrives as JSON (`{name, content_b64}`) on `POST /api/requests/{id}/files`, from an admin or analyst of the request's own workspace; the base64 is validated, the decoded size is capped at 8 MB, and the file is written under `ACRE_REQUEST_FILES/<workspace>/<request>/<timestamp>-<name>` with the name reduced to its last path segment and to letters, digits, dash, dot, underscore and space, leading dots stripped — so `../x` cannot leave the folder and a name cannot be a path. Downloads are served as `application/octet-stream` attachments to members of the workspace, never inline, so a browser does not render an uploaded HTML or SVG. The content is never parsed by the portal. A recipient's name, the response text and who answered stay in the workspace's tables; the site payload and the memo carry the authority, the status, the date and the structured answer only.
+
+## Tenant isolation, 2026-09-12
+
+Two customers on one deployment. A project id, a site id and a saved-search id
+are small consecutive integers, so the only thing between customer A and
+customer B's pipeline is a check that the id belongs to the signed-in
+customer. Every `/api/projects/{pid}` route ran that check on its path id from
+the day it was written. **The routes that took an id in the request BODY did
+not.**
+
+What a customer with a valid session could reach by posting an id they did not
+own:
+
+| Route | Body field | What came back |
+|---|---|---|
+| `POST /api/search` | `project_id` | which of the searched parcels are in that project's pipeline, and the stage of each |
+| `POST /api/reports` | `project_id` | the project's name, description and target rendered into a memo under a share token |
+| `POST /api/reports` | `site_id` | the same, reached through the site — and a `reports` row and a `site_events` row **written onto the other customer's site** |
+| `POST /api/searches` | `project_id` | a saved search of their own permanently bound to the other customer's project, re-leaking its stages on every run |
+| `POST /api/team` | `project_id` | a new external user made a member of the other customer's project |
+
+Read routes were never the hole. `/api/projects/{pid}`, `/api/sites/{sid}`,
+the pipeline memo, the rescore and the export all scoped correctly; so did
+every write on a site's own route. The hole was exactly the set of routes that
+accepted an id as data rather than as a path.
+
+**The fix** is two helpers next to `project_for`, and every body-supplied id
+now goes through one of them:
+
+- `client_project_id(u, value)` — type-checks, then `project_for`, which
+  answers **404** for a project in another workspace. A 404 and not a 403:
+  whether a given id exists in someone else's account is itself information,
+  so an id that exists elsewhere and an id that exists nowhere answer
+  identically.
+- `client_site(u, value)` — resolves the site **within the signed-in
+  workspace only**, then applies the same project-membership rule an external
+  consultant meets on the site's own route.
+
+`run_search` also scopes its pipeline read by workspace now, so a future
+caller that forgets the helper still cannot cross accounts. Two locks on one
+door, because the first was missing for the life of the route.
+
+`platform/portal/test_portal.py` proves it from A's session against B's real
+ids, read out of the database rather than guessed: 25 assertions covering
+every route in the table, that B's rows are unchanged after each attempt, that
+no report or event was written onto B's site, that B still reads B's own data,
+and that A's own project id still works everywhere it did before.
+
+**Verified failing before the fix**: run the new tests against the previous
+`app.py` and ten of them fail, `/api/reports` with B's `site_id` returning 200
+with the memo rendered.
+
+## Readiness, 2026-09-12
+
+`/health` answered `{"ok": true}` whether or not the parcel index was under
+it, and the container's `HEALTHCHECK` reads that endpoint. So a deployment
+whose read-only county mount was absent, empty or half-copied came up green:
+`docker compose ps` said healthy, Caddy served it, and the first person to
+search got a 500 out of DuckDB. A host serving nothing looked exactly like a
+host serving Texas.
+
+`index_ready()` checks four things, cheapest first, stopping at the first
+failure:
+
+1. the index directory exists
+2. it holds at least one county parquet
+3. `.meta.json` is there, parses, and names at least one county
+4. **DuckDB can open the view and read a row**
+
+(4) is what *unusable* means and what the file checks cannot catch — a
+truncated file, a version DuckDB will not read, a mount that lists but does
+not read. It is a real query, so the result is cached for 20 seconds; the
+container asks every 30.
+
+`/health` returns **503** when not ready, carrying `ready: false` and `why`.
+`/ready` answers the same for an orchestrator that wants readiness separate
+from liveness. `/api/search` answers **503 naming the reason** rather than a
+500 from three layers down — "the parcel index cannot be queried" is
+something an operator can act on and `KeyError` is not.
+
+Compose restarts on exit, not on unhealthy, so an unready portal shows
+unhealthy and stays up rather than crash-looping — the index can be finished
+under it and the next probe turns it green.

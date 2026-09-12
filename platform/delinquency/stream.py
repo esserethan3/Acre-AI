@@ -49,6 +49,64 @@ def _largest_member(z: zipfile.ZipFile) -> str:
     return max(z.infolist(), key=lambda i: i.file_size).filename
 
 
+def rows_of(path: str, cfg: dict, counters: dict, *, member: str | None = None):
+    """Row dicts from a source, one at a time, whatever shape it is.
+
+    The fold was written for fixed-width because the counties that needed it
+    were fixed-width. Midland's delinquent-attorney export is 493,384 CSV rows
+    and 247 MB inside a zip: `csv.DictReader` over the whole file materialises
+    a list of half a million 57-key dicts before the first record is made, and
+    the container does not have the memory for it. The fold already solves
+    that; it simply could not be pointed at a delimited file.
+
+    So the row SOURCE is chosen by the county's adapter and the fold stays the
+    same. Every county gets the identical matching, QA and refusal to publish
+    whichever shape its file arrives in.
+    """
+    kind = cfg.get("adapter", "fixed_width")
+    enc = cfg.get("encoding", "latin-1")
+    if kind == "fixed_width":
+        yield from _rows(iter_lines(path, member=member, encoding=enc), cfg, counters)
+    elif kind == "csv":
+        import csv
+        rd = csv.DictReader(iter_lines(path, member=member, encoding=enc),
+                            delimiter=cfg.get("delimiter", ","))
+        for n, row in enumerate(rd):
+            counters["lines"] += 1
+            row["__line__"] = str(n)
+            yield row
+    elif kind == "excel":
+        yield from _excel_rows(path, cfg, counters)
+    else:
+        raise ValueError(f"the streaming path has no row source for adapter {kind!r}; "
+                         f"run this county without `stream: true`")
+
+
+def _excel_rows(path: str, cfg: dict, counters: dict):
+    """A workbook read one row at a time, every cell forced to text.
+
+    read_only mode is what makes this streaming at all: openpyxl otherwise
+    builds the whole sheet in memory, which is the thing being avoided.
+    """
+    from openpyxl import load_workbook
+    wb = load_workbook(path, read_only=True, data_only=True)
+    try:
+        ws = wb[cfg["sheet"]] if cfg.get("sheet") else wb[wb.sheetnames[0]]
+        it = ws.iter_rows(values_only=True)
+        header = [str(c) if c is not None else "" for c in next(it, [])]
+        for _ in range(int(cfg.get("skip_rows", 0))):
+            next(it, None)
+        for n, r in enumerate(it):
+            if not any(c is not None for c in r):
+                continue
+            counters["lines"] += 1
+            row = dict(zip(header, ["" if c is None else str(c) for c in r]))
+            row["__line__"] = str(n)
+            yield row
+    finally:
+        wb.close()
+
+
 def _rows(lines, cfg: dict, counters: dict):
     """Fixed-width rows as dicts, one at a time.
 
@@ -206,7 +264,7 @@ def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
                 "delinquent": 0, "deferred": 0, "unknown": 0, "paid": 0, "current_balance": 0}
     chunk = []
     seen = 0
-    for row in _rows(iter_lines(path, member=member, encoding=cfg.get("encoding", "latin-1")), cfg, counters):
+    for row in rows_of(path, cfg, counters, member=member):
         chunk.append(row)
         seen += 1
         if len(chunk) >= CHUNK:

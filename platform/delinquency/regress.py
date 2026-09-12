@@ -57,7 +57,23 @@ def load_expected(path: str = EXPECTED) -> dict:
         return (yaml.safe_load(fh) or {}).get("counties") or {}
 
 
-def latest_snapshot(fips: str) -> str | None:
+def latest_snapshot(county: str, fips: str) -> str | None:
+    """The file the last good run of THIS county actually read.
+
+    Globbing the county's raw directory and taking the last name was fine while
+    a county's directory held only its delinquency snapshots. It stops being
+    fine the moment anything else lands there: building Ector's identifier
+    crosswalk put the appraisal district's certified roll beside the
+    unpaid-balance file, and the glob picked the roll — so the fixture would
+    have folded an appraisal roll and pinned whatever came out of it.
+
+    The ledger records the exact path of every successful run, so ask it first.
+    """
+    import collect as C
+    led = C.read_ledger().get(county) or {}
+    path = led.get("path")
+    if path and os.path.exists(path):
+        return path
     hits = sorted(glob.glob(os.path.join(RAW, str(fips), "*", "*")))
     return hits[-1] if hits else None
 
@@ -140,7 +156,7 @@ def run(names=None, *, require: bool = False, update: bool = False) -> int:
         cfg = counties.get(name) or {}
         ing = cfg.get("ingestion")
         fips = cfg.get("county_fips")
-        snap = latest_snapshot(fips) if fips else None
+        snap = latest_snapshot(name, fips) if fips else None
         if not ing or not snap:
             why = "no ingestion config" if not ing else f"no snapshot under cad_local/raw/tax_delinquency/{fips}/"
             print(f"  {name}: SKIPPED — {why}")

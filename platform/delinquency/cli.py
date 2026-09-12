@@ -35,6 +35,7 @@ import match as M               # noqa: E402
 import registry as R            # noqa: E402
 import requests_gen as RQ       # noqa: E402
 import validate as V            # noqa: E402
+import reconcile as RC       # noqa: E402
 
 
 def log(county_fips: str, county: str, msg: str) -> None:
@@ -316,6 +317,23 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
         log(fips, county, "confirmed source but no ingestion config — nothing to run")
         return 0
 
+    # A COUNTY WHOSE FILE NAME CARRIES ITS OWN DATE. Resolving the newest link
+    # off the landing page is what makes "fetches repeatably" true for a weekly
+    # publisher; without it the pinned URL keeps succeeding on an ageing file
+    # and nothing ever fails. A resolution failure is logged and falls back to
+    # the pinned URL — a reachable old file beats no run — but it is never
+    # silent, and the source_date then stays the config's.
+    source_date = ing.get("source_date")
+    latest = ing.get("latest") or {}
+    if latest.get("page") and latest.get("match"):
+        got = C.latest_link(latest["page"], latest["match"])
+        if got["ok"]:
+            if got["url"] != url:
+                log(fips, county, f"latest on {latest['page']}: {got['url']} (as of {got['source_date']})")
+            url, source_date = got["url"], got["source_date"]
+        else:
+            log(fips, county, f"could not resolve the latest link ({got['error']}) — falling back to the pinned URL")
+
     log(fips, county, f"fetching {url}")
     snap = C.fetch(url, fips, expect=ing.get("expect"))
     if not snap.get("ok"):
@@ -325,11 +343,30 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
     log(fips, county, f"{snap['bytes']:,} bytes, sha256 {snap['sha256'][:12]}, saved to {os.path.relpath(snap['path'], ROOT)}")
 
     source = {"source_name": src.get("source_type") or "county delinquent roll", "source_url": url,
-              "source_date": ing.get("source_date"), "retrieved_at": snap["retrieved_at"],
+              "source_date": source_date, "retrieved_at": snap["retrieved_at"],
               "sha256": snap["sha256"], "path": snap["path"],
               "source_confidence": cfg.get("confidence", "UNKNOWN")}
+    # THE COUNTY'S OWN ANSWER KEY, read before anything else is believed. Both
+    # paths get the identical check because both read the identical bytes.
+    try:
+        recon = RC.check(snap["path"], ing)
+    except Exception as e:                                  # noqa: BLE001 — a broken reconciler is this county's failure
+        log(fips, county, f"RECONCILIATION FAILED TO RUN: {type(e).__name__}: {e}")
+        C.record_run(county, dict(snap, ok=False, error=f"reconcile: {e}"))
+        return 1
+    if recon:
+        if not recon.get("available"):
+            said = f"unavailable — {recon.get('note')}"
+        elif recon.get("note"):
+            said = ("PASS — " if recon.get("ok") else "FAIL — ") + recon["note"]
+        elif recon.get("ok"):
+            said = f"PASS — the county's own control totals agree on all {recon['keys']:,} groups"
+        else:
+            said = f"FAIL — {recon['mismatched']:,} of {recon['keys']:,} groups disagree"
+        log(fips, county, f"reconciliation ({recon['kind']}): {said}")
+
     if ing.get("stream"):
-        return _run_streaming(county, fips, cfg, ing, source, snap, dry=dry)
+        return _run_streaming(county, fips, cfg, ing, source, snap, dry=dry, recon=recon)
 
     try:
         records, rejects, excluded = A.parse(snap["path"], ing, county=county, county_fips=fips, source=source)
@@ -352,7 +389,8 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
                       f"({report['match_rate']:.2%} of {report['records']:,})")
 
     qa = V.check_run(county, records, rejects, report,
-                     previous=AG.previous_qa(fips), source=source)
+                     previous=AG.previous_qa(fips), source=source,
+                     reconciliation=recon, max_age_days=ing.get("max_age_days"))
     for line in V.format_findings(qa).splitlines():
         log(fips, county, line)
     if not qa["publishable"]:
@@ -376,7 +414,8 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
     return 0
 
 
-def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, snap: dict, *, dry: bool) -> int:
+def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, snap: dict, *,
+                   dry: bool, recon: dict | None = None) -> int:
     """The large-county path. Same steps, same gates, folded instead of held —
     a county whose file does not fit in memory gets the identical QA and the
     identical refusal to publish, not a relaxed version of them."""
@@ -427,6 +466,9 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
     prev = AG.previous_qa(fips)
     # The same structural gates the in-memory path applies, on the folded counts.
     f = qa["findings"]
+    qa["reconciliation"] = recon
+    f.extend(V.reconciliation_findings(recon))
+    f.extend(V.freshness_findings(source.get("source_date"), ing.get("max_age_days")))
     total = qa["parsed_record_count"] + qa["invalid_record_count"]
     if qa["parsed_record_count"] == 0:
         f.append({"severity": "FAIL", "message": "zero records parsed"})

@@ -22,7 +22,7 @@ regenerated from the county's published file in a few minutes and never needs
 to travel.
 """
 from __future__ import annotations
-import json, os, sys, zipfile
+import json, os, re, sys, zipfile
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -129,6 +129,87 @@ def build_tarrant(zip_path: str, apns: set) -> tuple:
     return out, stats
 
 
+# Ector's bridge is a SECOND FILE FROM THE SAME OFFICE, not a transformation.
+#
+# The collector's unpaid-balance file keys on its own ACCOUNT ("002000410500000",
+# 15 digits) and carries the appraisal district number in TAX-UNIT-ACCT
+# ("R100057233"). ACRE's Ector apn is a GIS identification number
+# ("26790-00501-01100"). None of the three is derivable from another.
+#
+# Ector CAD's certified real-property appraisal roll publishes ACCOUNT_NUMBER
+# ("00050.00010.00000") beside GIS_IDENTIFICATION_NUM ("00050-00401-00100"),
+# and ACCOUNT_NUMBER is the collector's ACCOUNT with the district's dots in it.
+# So the county states both halves of the join in its own export, which is the
+# only kind of bridge this module is allowed to build.
+ECTOR = {
+    "member": "2026_Certified_RE_Appraisal_Roll.xlsx",
+    "account_column": "ACCOUNT_NUMBER",
+    "gis_column": "GIS_IDENTIFICATION_NUM",
+}
+
+
+def _ector_key(value) -> str:
+    """The collector's spelling of a CAD account: its digits, no separators."""
+    return re.sub(r"[^0-9A-Za-z]", "", str(value or "").strip())
+
+
+def build_ector(zip_path: str, apns: set) -> tuple:
+    """{collector account: ACRE apn} from Ector CAD's certified roll.
+
+    Reads the workbook member out of the zip in read-only mode rather than
+    extracting it — the roll is 156 MB unpacked and the container's disk is not
+    the place to put it.
+    """
+    import shutil
+    import tempfile
+    from openpyxl import load_workbook
+    stats = {"roll_rows": 0, "no_gis": 0, "gis_not_an_acre_parcel": 0,
+             "ambiguous_account": 0, "matched": 0}
+    out, seen = {}, {}
+    with zipfile.ZipFile(zip_path) as z:
+        name = ECTOR["member"] if ECTOR["member"] in z.namelist() else max(
+            z.infolist(), key=lambda i: i.file_size).filename
+        # openpyxl needs a seekable file; a zip member stream is not one.
+        with tempfile.NamedTemporaryFile(suffix=".xlsx") as tmp:
+            with z.open(name) as fh:
+                shutil.copyfileobj(fh, tmp, 1 << 22)
+            tmp.flush()
+            wb = load_workbook(tmp.name, read_only=True, data_only=True)
+            try:
+                ws = wb[wb.sheetnames[0]]
+                it = ws.iter_rows(values_only=True)
+                header = [str(c) if c is not None else "" for c in next(it, [])]
+                ia = header.index(ECTOR["account_column"])
+                ig = header.index(ECTOR["gis_column"])
+                for row in it:
+                    if not any(c is not None for c in row):
+                        continue
+                    stats["roll_rows"] += 1
+                    acct, gis = _ector_key(row[ia]), str(row[ig] or "").strip()
+                    if not acct or not gis:
+                        stats["no_gis"] += 1
+                        continue
+                    if gis not in apns:
+                        stats["gis_not_an_acre_parcel"] += 1
+                        continue
+                    # ONE ACCOUNT NAMING TWO PARCELS IS NOT A JOIN. It is the
+                    # county's own file disagreeing with itself, and an EXACT
+                    # crosswalk row built on it would attach one property's
+                    # debt to another's.
+                    if acct in seen and seen[acct] != gis:
+                        stats["ambiguous_account"] += 1
+                        out.pop(acct, None)
+                        continue
+                    seen[acct] = gis
+                    out[acct] = gis
+                    stats["matched"] += 1
+            finally:
+                wb.close()
+    stats["matched"] = len(out)
+    stats["distinct_parcels"] = len(set(out.values()))
+    return out, stats
+
+
 def write(county: str, mapping: dict, *, source: str, method: str, stats: dict) -> str:
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, f"{county}.json")
@@ -147,33 +228,103 @@ def write(county: str, mapping: dict, *, source: str, method: str, stats: dict) 
     return path
 
 
+# A PACS county whose two offices share no identifier.
+#
+# Bell's collections export keys on prop_id (453860); ACRE's Bell apn is the
+# appraisal district's 10-digit geo id (0382801010). BellCAD's own certified
+# PACS export carries prop_id but NOT the geo id, so there is no column to join
+# on — which is exactly the case the tax-roll importer already solved for the
+# same county: externallegal.tab gives each prop_id its legal description, and
+# a legal description that names EXACTLY ONE parcel in the county file names
+# that parcel.
+#
+# ONE-TO-ONE OR NOTHING. A legal text shared by two accounts, or by two
+# parcels, is dropped on both sides. "ABST 1 A ANDERSON" describes a survey,
+# not a tract, and joining on it would hand one owner's debt to another's land.
+# The count of what that discards is reported, not hidden.
+def build_pacs_legal(zip_path: str, apns: set, *, county: str) -> tuple:
+    """{PACS prop_id: ACRE apn} through each side's legal description."""
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+    import taxroll_import as TI
+
+    legals = TI.county_legals(county)                 # {normalised legal: apn}, already one-to-one
+    stats = {"county_legals_unique": len(legals), "export_accounts": 0,
+             "legal_shared_by_two_accounts": 0, "legal_not_in_county_file": 0, "matched": 0}
+    if not legals:
+        return {}, dict(stats, note=f"no cad_local/{county}.json to read legal descriptions from")
+    with zipfile.ZipFile(zip_path) as z:
+        lgl = TI._find(z, "externallegal.tab")
+        if not lgl:
+            return {}, dict(stats, note="no externallegal.tab in the export — not a PACS roll")
+        lines: dict = {}
+        for r in TI._tab_rows(z, lgl):
+            pid = (r.get("parcel_id") or r.get("PARCEL ID") or "").strip()
+            if pid:
+                lines.setdefault(pid, []).append((r.get("lgl_dscr") or "").strip())
+    stats["export_accounts"] = len(lines)
+    texts: dict = {}
+    for pid, ls in lines.items():
+        texts[pid] = TI.norm_legal(" ".join(ls))
+    shared: dict = {}
+    for t in texts.values():
+        shared[t] = shared.get(t, 0) + 1
+    out = {}
+    for pid, t in texts.items():
+        if shared[t] > 1:
+            stats["legal_shared_by_two_accounts"] += 1
+            continue
+        apn = legals.get(t)
+        if not apn or apn not in apns:
+            stats["legal_not_in_county_file"] += 1
+            continue
+        out[pid] = apn
+    stats["matched"] = len(out)
+    stats["distinct_parcels"] = len(set(out.values()))
+    return out, stats
+
+
+def build_bell(zip_path: str, apns: set) -> tuple:
+    return build_pacs_legal(zip_path, apns, county="Bell")
+
+
+BUILDERS = {
+    "Tarrant": (build_tarrant, "48439", "*.zip",
+                "Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id"),
+    "Bell": (build_bell, "48027", "*Certified-Export*.zip",
+             "BellCAD PACS externallegal.tab: a legal description naming exactly one PACS "
+             "account and exactly one ACRE parcel joins the two"),
+    "Ector": (build_ector, "48135", "*CERTIFIED_RE_APPRAISAL_ROLL*.ZIP",
+              "Ector CAD certified roll: ACCOUNT_NUMBER (separators removed) == the "
+              "collector's ACCOUNT, and GIS_IDENTIFICATION_NUM == the StratMap parcel id"),
+}
+
+
 if __name__ == "__main__":
+    import glob
     import pandas as pd
     county = sys.argv[1] if len(sys.argv) > 1 else "Tarrant"
-    if county != "Tarrant":
+    if county not in BUILDERS:
         raise SystemExit(f"no builder for {county} — a crosswalk is a county's own "
-                         f"file saying both identifiers, not a pattern to generalise")
+                         f"file saying both identifiers, not a pattern to generalise. "
+                         f"Have: {sorted(BUILDERS)}")
+    build, fips, glob_pat, method = BUILDERS[county]
     snap = sys.argv[2] if len(sys.argv) > 2 else None
     if not snap:
-        import glob
         hits = sorted(glob.glob(os.path.join(
-            ROOT, "cad_local", "raw", "tax_delinquency", "48439", "*", "*.zip")))
+            ROOT, "cad_local", "raw", "tax_delinquency", fips, "*", glob_pat)))
         snap = hits[-1] if hits else None
     if not snap:
-        raise SystemExit("no Tarrant snapshot under cad_local/raw/tax_delinquency/48439/")
-    apns = set(pd.read_parquet(os.path.join(ROOT, "cad_local", "index", "Tarrant.parquet"),
+        raise SystemExit(f"no {county} snapshot matching {glob_pat} under "
+                         f"cad_local/raw/tax_delinquency/{fips}/")
+    apns = set(pd.read_parquet(os.path.join(ROOT, "cad_local", "index", f"{county}.parquet"),
                                columns=["apn"])["apn"].astype(str))
-    print(f"ACRE Tarrant parcels: {len(apns):,}")
-    mapping, stats = build_tarrant(snap, apns)
+    print(f"ACRE {county} parcels: {len(apns):,}")
+    mapping, stats = build(snap, apns)
     cover = stats["distinct_parcels"] / len(apns)
-    print(f"master records      : {stats['records']:,}")
-    print(f"  no map number     : {stats['no_map']:,}")
-    print(f"  key not an ACRE parcel: {stats['no_acre_parcel']:,}")
-    print(f"  accounts mapped   : {stats['matched']:,}")
-    print(f"  distinct parcels  : {stats['distinct_parcels']:,} "
-          f"({100*cover:.2f}% of ACRE's Tarrant parcels)")
+    for k, v in stats.items():
+        print(f"  {k:24s} {v:,}" if isinstance(v, int) else f"  {k:24s} {v}")
+    print(f"  parcel coverage          {100*cover:.2f}% of ACRE's {county} parcels")
     stats["parcel_coverage"] = round(cover, 4)
-    path = write(county, mapping, source=os.path.basename(snap),
-                 method="Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id",
-                 stats=stats)
+    path = write(county, mapping, source=os.path.basename(snap), method=method, stats=stats)
     print(f"wrote {path}")

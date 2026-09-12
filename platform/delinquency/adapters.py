@@ -48,6 +48,7 @@ ALIASES = {
     "tax_year": ("taxyear", "year", "levyyear", "ty"),
     "taxing_unit": ("taxingunit", "jurisdiction", "entity", "entityname", "taxunit", "unit", "jurisdictionname"),
     "base_tax": ("basetax", "basetaxdue", "taxdue", "basedue", "levy", "taxamount", "originaltax"),
+    "original_levy": ("originallevy", "baselevy", "levyamount", "originalbill", "taxlevied"),
     "base_tax_paid": ("basetaxpaid", "taxpaid", "basepaid", "amountpaid", "paid"),
     "penalty": ("penalty", "penaltydue", "pen"),
     "interest": ("interest", "interestdue", "int"),
@@ -68,6 +69,22 @@ ALIASES = {
     "legal": ("legal", "legaldescription", "legaldesc", "description", "propertydescription"),
 }
 _TRUEISH = {"y", "yes", "t", "true", "1", "d", "delinquent", "del", "x"}
+
+# The fields that hold money. Only these may be mapped to a LIST of columns.
+#
+# A COUNTY THAT PUBLISHES ONE AMOUNT IN DOCUMENTED PARTS. True Automation's
+# collection exports write a bill's tax as M&O and I&S in separate columns —
+# the statutory split of a single unit's rate under Tax Code 26.04, not two
+# taxing units — so a unit's base still owed is base_mno_due + base_ins_due.
+# Writing `base_tax: [base_mno_due, base_ins_due]` in a county's field map
+# says so explicitly; the alternative is reading one half and under-reporting
+# every balance in the county by whatever share is debt service.
+#
+# This is arithmetic the COUNTY defines, and it is confined to money on
+# purpose: summing two identifier or flag columns would be meaningless, and
+# allowing it anywhere would be the beginning of an expression language.
+MONEY_FIELDS = ("base_tax", "base_tax_paid", "penalty", "interest", "penalty_interest",
+                "attorney_fee", "other_fee", "total_due", "original_levy")
 
 # How a county's file says "this account is delinquent". Each is a NAMED rule
 # whose justification lives in the registry's evidence for that county — there
@@ -145,6 +162,16 @@ def check_config(cfg: dict) -> None:
     # file whose semantics nobody has established, and every row comes out
     # UNKNOWN. Requiring a rule here would push a researcher to assert one they
     # do not have, which is the opposite of what this layer is for.
+    for field, col in (cfg.get("fields") or {}).items():
+        if not isinstance(col, (list, tuple)):
+            continue
+        if field not in MONEY_FIELDS:
+            raise ValueError(f"{field!r} is mapped to a list of columns, but only money "
+                             f"fields may be ({sorted(MONEY_FIELDS)}). Adding up an "
+                             f"identifier or a flag is not arithmetic the county defined.")
+        if not col or not all(isinstance(c, str) and c.strip() for c in col):
+            raise ValueError(f"{field!r} maps to {col!r}; a component list must be "
+                             f"non-empty column names")
     und = cfg.get("undetermined_when")
     if und is not None:
         if not isinstance(und, dict) or not und.get("field") or not und.get("values"):
@@ -367,8 +394,34 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
         rid = str(row.get("__line__", i))
         def g(f):
             col = fmap.get(f)
+            if isinstance(col, (list, tuple)):
+                # A component list is money and is read by `money_of`. Returning
+                # one of the parts here would silently halve the amount.
+                return None
             return row.get(col) if col else None
 
+        def raw_parts(f):
+            """The raw cells behind a money field: one, or the county's own
+            documented components."""
+            col = fmap.get(f)
+            if col is None:
+                return []
+            if isinstance(col, (list, tuple)):
+                return [row.get(c) for c in col]
+            return [row.get(col)]
+
+        # WHAT KIND OF PROPERTY THIS IS, ASKED BEFORE ANYTHING ELSE. Whether a
+        # row is real property does not depend on whether its account column is
+        # populated, and asking in the other order turned 236 of Taylor's
+        # mineral and personal rows — which have no geo id because they are not
+        # land — into "parse failures". A reject rate is a statement about the
+        # parser; filling it with rows the config deliberately drops makes it
+        # one about the county instead.
+        if ptypes:
+            pt = str(g("property_type") or "").strip().upper()
+            if pt not in ptypes:
+                excluded.append({"line": rid, "reason": f"property type {pt or '(blank)'!r} not in {sorted(ptypes)} — not real property"})
+                continue
         acct_raw = g("account")
         if acct_raw is None or not str(acct_raw).strip():
             rejects.append({"line": rid, "reason": "no account number in the mapped column"})
@@ -380,11 +433,6 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             # reject rate 70% and failed the county's QA on a working parser.
             excluded.append({"line": rid, "reason": f"account prefix not in {list(prefixes)} — not real property"})
             continue
-        if ptypes:
-            pt = str(g("property_type") or "").strip().upper()
-            if pt not in ptypes:
-                excluded.append({"line": rid, "reason": f"property type {pt or '(blank)'!r} not in {sorted(ptypes)} — not real property"})
-                continue
         if exc:
             # A ROW THAT IS NOT THIS COUNTY'S PROPERTY. Tarrant collects for
             # slices of five neighbouring counties and stamps each such
@@ -405,15 +453,28 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             continue
         places = cfg.get("implied_decimals")
         money = (lambda v, field: N.parse_implied_decimal(v, places, field=field)) if places else N.parse_money
+
+        def money_of(f):
+            """One money field, summed over the county's documented components.
+
+            None stays None: a field whose every component is absent is absent,
+            not zero. A field with SOME components present totals the ones that
+            are, because a blank I&S column on a unit with no debt service is a
+            real zero and not a missing measurement."""
+            vals = [money(v, field=f) for v in raw_parts(f)]
+            got = [v for v in vals if v is not None]
+            return sum(got, Decimal(0)) if got else None
+
         try:
-            base = money(g("base_tax"), field="base_tax")
-            pen = money(g("penalty"), field="penalty")
-            inter = money(g("interest"), field="interest")
-            pi = money(g("penalty_interest"), field="penalty_interest")
-            atty = money(g("attorney_fee"), field="attorney_fee")
-            other = money(g("other_fee"), field="other_fee")
-            total = money(g("total_due"), field="total_due")
-            paid = money(g("base_tax_paid"), field="base_tax_paid")
+            base = money_of("base_tax")
+            pen = money_of("penalty")
+            inter = money_of("interest")
+            pi = money_of("penalty_interest")
+            atty = money_of("attorney_fee")
+            other = money_of("other_fee")
+            total = money_of("total_due")
+            paid = money_of("base_tax_paid")
+            levy = money_of("original_levy")
         except N.MoneyParseError as e:
             rejects.append({"line": rid, "reason": str(e)})
             continue
@@ -444,7 +505,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
         # line, not a debt. Without this a file's footer row becomes a parcel
         # marked DELINQUENT with no year and no amount — a claim that someone
         # owes taxes, made out of an empty line.
-        if all(v is None for v in (base, pen, inter, pi, atty, other, total, paid)) and not any(
+        if all(v is None for v in (base, pen, inter, pi, atty, other, total, paid, levy)) and not any(
                 str(g(f) or "").strip() for f in ("tax_year", "taxing_unit", "delinquent_flag", "deferred_flag", "suit_flag")):
             rejects.append({"line": rid, "reason": "account present but every data column empty — a blank or trailer row"})
             continue
@@ -565,6 +626,7 @@ def rows_to_records(rows, cfg: dict, *, county: str, county_fips: str, source: d
             owner_mailing_address=N.normalize_text(g("mailing")),
             situs_address=N.normalize_text(g("situs")),
             legal_description=N.normalize_text(g("legal")),
+            original_levy=levy,
             base_tax_due=base, penalty_due=pen, interest_due=inter,
             attorney_fee_due=atty, other_fee_due=other, total_due=total,
             delinquent_status=status, delinquency_date=delinquency_date,

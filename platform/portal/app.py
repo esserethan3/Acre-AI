@@ -3578,6 +3578,8 @@ async def search_patch(request: Request, sid: int):
 @app.delete("/api/searches/{sid}")
 def search_delete(request: Request, sid: int):
     u = current(request); require(u, "admin", "analyst")
+    if not q1("select id from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"])):
+        raise HTTPException(404, "no such search")            # not {"ok": true} for a search that is not this customer's
     x("delete from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"]))
     return {"ok": True}
 
@@ -4704,9 +4706,27 @@ async def team_patch(request: Request, uid: int):
 
 @app.delete("/api/team/{uid}")
 def team_remove(request: Request, uid: int):
+    """Remove a person from THIS workspace.
+
+    THE TARGET IS RESOLVED BEFORE ANYTHING IS DELETED, and that ordering is the
+    whole fix. This route used to delete the sessions and the project
+    memberships FIRST, keyed on the user id alone, and only then run a
+    workspace-scoped delete of the user row. So the row survived — and every
+    session and every project membership of a person in ANOTHER customer's
+    account did not. An admin of any workspace could walk the integers and sign
+    out every user on the platform, and strip every consultant off every
+    project, as often as they liked, and the route answered {"ok": true} each
+    time because nothing checked what the deletes had actually matched.
+
+    Proved before the fix: B's admin went from one live session to none and
+    B's own /api/me answered 401; B's consultant lost the project membership
+    that was their entire access. Nothing in the response said so.
+    """
     u = current(request); require(u, "admin")
     if uid == u["id"]:
         raise HTTPException(400, "you cannot remove yourself")
+    if not q1("select id from users where id=? and workspace_id=?", (uid, u["workspace_id"])):
+        raise HTTPException(404, "no such person")            # the same answer for another account's id as for none
     x("delete from sessions where user_id=?", (uid,)); x("delete from project_members where user_id=?", (uid,))
     x("delete from users where id=? and workspace_id=?", (uid, u["workspace_id"]))
     return {"ok": True}
@@ -4790,6 +4810,8 @@ async def key_create(request: Request):
 @app.delete("/api/keys/{kid}")
 def key_revoke(request: Request, kid: int):
     u = current(request); require(u, "admin")
+    if not q1("select id from api_keys where id=? and workspace_id=?", (kid, u["workspace_id"])):
+        raise HTTPException(404, "no such key")               # likewise: a key of another account's is not ours to report on
     x("update api_keys set revoked=1 where id=? and workspace_id=?", (kid, u["workspace_id"]))
     return {"ok": True}
 

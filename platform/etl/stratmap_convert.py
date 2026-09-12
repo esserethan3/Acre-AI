@@ -16,6 +16,35 @@ Two deliberate differences from the fiona path:
     connector that consumes it; noted in the record confidence, not hidden.
   * parcel.land_value rides along (LAND_VALUE), because the NO_ATTRIBUTE_DATA
     gate and the financial sub-score read it and the fiona path predates both.
+
+THE COUNTY NAME IS AN ARGUMENT, AND THAT IS WHERE MISFILING BEGINS.
+
+`county` comes from the caller — whoever downloaded the ZIP typed it. The
+shapefile's own FIPS and COUNTY columns cannot check it: they are file-level
+constants, identical on all 17,581 rows of Comanche's file and on all 709,541
+of Bexar's, so they say which file this is and nothing about which county any
+individual row belongs to. Measured on Comanche's real StratMap download: 458
+of its rows carry geometry that lies in Erath or Eastland, every one of them
+stamped FIPS=48093 COUNTY=COMANCHE, and 398 of those have no GEO_ID, no owner,
+no legal description and no situs at all.
+
+So the only evidence available per record is where its geometry is, and this
+function now reads it. It does not reassign anything — a coordinate is evidence
+about a coordinate, and a parcel's county is a legal fact the geometry alone
+cannot settle. What it does is refuse to stay silent:
+
+  _county_offset_m   metres the centroid lies outside `county`, after the
+                     boundary layer's own simplification and the parcel's
+                     bounding-box slack are subtracted (county_shapes)
+  _county_geom       the county that does contain the centroid, "" for none
+  _quarantine        "county_shell" when the record ALSO carries no identity
+                     of any kind — no owner, no legal description, no situs,
+                     no land value, and a bare Prop_ID rather than a GEO_ID.
+                     A geometry with no identity, filed under a county that
+                     does not contain it, is not a parcel anyone can screen;
+                     build_index keeps it out of the statewide index and says
+                     how many it kept out. The record itself is never dropped,
+                     never edited, and never given data it did not have.
 """
 
 from __future__ import annotations
@@ -30,6 +59,7 @@ from landingest import (_looks_entity, stratmap_acres,   # noqa: E402
 from txgio_pull import tenure_years           # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 from tx_geom import ring_area_m2              # noqa: E402
+import county_shapes                          # noqa: E402
 
 SQM_PER_ACRE = 4046.8564224
 
@@ -46,6 +76,29 @@ def legal_acres(v) -> float | None:
         return float(v)
     m = re.match(r"\s*([0-9]*\.?[0-9]+)", str(v or ""))
     return float(m.group(1)) if m else None
+
+
+def _no_identity(row: dict, apn: str) -> bool:
+    """True when nothing in this record identifies a property.
+
+    Four attribute fields and the key. `_situs` needs the alphanumeric test
+    rather than a truthiness test: 371 of Comanche's shells carry a situs three
+    characters long made entirely of the punctuation left over when street
+    number, name and city are all absent, and read as truthy that placeholder
+    dressed every shell in the county as an addressed parcel.
+
+    The key matters as much as the fields. A GEO_ID is a district-issued
+    account number; a bare short integer is stratmap_convert's own fallback to
+    Prop_ID having fired, which happens when the row reached the shapefile with
+    no appraisal-roll account attached to it.
+    """
+    if any(any(c.isalnum() for c in str(row.get(k) or ""))
+           for k in ("_owner", "_legal", "_situs")):
+        return False
+    if isinstance(row.get("parcel.land_value"), (int, float)) and row["parcel.land_value"] > 0:
+        return False
+    s = str(apn)
+    return s.startswith("_row:") or (s.isdigit() and len(s) <= 8)
 
 
 def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: bool = False) -> str:
@@ -93,6 +146,7 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
             return v.strip() if isinstance(v, str) else v
 
         out, n, bad_geom, unkeyed = {}, 0, 0, 0
+        misfiled, shells = 0, 0
         for i, rec in enumerate(r.iterRecords()):
             apn = (str(g(rec, "GEO_ID") or "").strip()
                    or str(g(rec, "Prop_ID") or "").strip())
@@ -201,6 +255,17 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                         row["parcel.gross_acres"] = round(
                             row["parcel.gross_acres"]
                             * math.cos(math.radians(_lat)) ** 2, 3)
+                    # Acreage last, so the bounding-box slack is computed from
+                    # the acreage this record will actually carry.
+                    over = county_shapes.beyond_uncertainty(
+                        county, _lon, _lat, row.get("parcel.gross_acres"))
+                    if over is not None:
+                        row["_county_offset_m"] = over
+                        row["_county_geom"] = county_shapes.county_of(_lon, _lat) or ""
+                        if _no_identity(row, apn):
+                            row["_quarantine"] = "county_shell"
+                            shells += 1
+                        misfiled += 1
             out[apn] = row
             n += 1
 
@@ -211,6 +276,11 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
         if unkeyed:
             geom_note += (f", {unkeyed:,} row(s) without a GEO_ID or Prop_ID kept as _row:N" if keep_unkeyed
                           else f", {unkeyed:,} row(s) without a GEO_ID or Prop_ID dropped")
+        if misfiled:
+            geom_note += (f", {misfiled:,} record(s) whose geometry is outside "
+                          f"{county} by more than the measurement can explain"
+                          + (f" ({shells:,} of them carrying no identity at all, "
+                             f"quarantined)" if shells else ""))
         if n != len(out):
             # condo regimes and stacked accounts share a GEO_ID; last write wins.
             # Travis carries ~450k of these. Say so instead of reporting row count

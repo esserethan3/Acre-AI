@@ -1,6 +1,6 @@
 # Texas property-tax delinquency: statewide coverage
 
-Generated 2026-09-11 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
+Generated 2026-09-12 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
 
 ## The milestone
 
@@ -10,7 +10,7 @@ Two measurements, and they are not the same measurement. A county that is portal
 |---|---:|---:|---:|---:|
 | **Researched** | 254 / 254 | 100.0% | 12,122,481 | 100.0% |
 | Machine-readable (download/API) | 14 | 5.5% | 3,439,838 | 28.4% |
-| Ingesting here today | 6 | 2.4% | 2,381,461 | 19.6% |
+| Ingesting here today | 11 | 4.3% | 2,778,533 | 22.9% |
 
 **NOT_RESEARCHED: 0** — the target is zero. Every Texas county is now in a defensible state.
 
@@ -18,8 +18,8 @@ ACRE holds parcels in 253 counties.
 
 | Status | Counties | Means |
 |---|---:|---|
-| CONFIRMED_AUTOMATED | 6 | a verified delinquency source AND ingestion running against it here |
-| CONFIRMED_DOWNLOAD | 8 | a verified bulk file of delinquent accounts; ingestion not yet built |
+| CONFIRMED_AUTOMATED | 11 | a verified delinquency source AND ingestion running against it here |
+| CONFIRMED_DOWNLOAD | 3 | a verified bulk file of delinquent accounts; ingestion not yet built |
 | CONFIRMED_API | 0 | a verified API that returns delinquent tax information |
 | CONFIRMED_PORTAL | 3 | the official portal shows delinquency per account; no bulk route confirmed |
 | PARTIAL | 6 | some delinquency information exists; countywide completeness unverified |
@@ -36,18 +36,18 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | County | Access | Automation | Semantic | Match | Reconciled | Current year | Tax suit | Vendor |
 |---|---|---|---|---:|---|---|---|---|
 | Angelina | BULK_DOWNLOAD | AUTOMATED | MEDIUM | 68.7% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT 'trwfile' delinquent export (CONFIRMED) |
+| Bell | BULK_DOWNLOAD | AUTOMATED | MEDIUM | 84.6% | NO_AGGREGATE_PUBLISHED | SOURCE_IS_DELINQUENT_ONLY | NONE_IN_SOURCE | PACS condensed delinquent roll (workbook) (CONFIRMED) |
 | Cameron | BULK_DOWNLOAD | AUTOMATED | HIGH | 99.5% | PARTIAL | EXCLUDED_NOT_ASSERTED | POSSIBLE | EZ-TAX 3.6 (CONFIRMED) |
 | Collin | BULK_DOWNLOAD | AUTOMATED | HIGH | 76.7% | PASSED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
 | Dallas | BULK_DOWNLOAD | AUTOMATED | HIGH | 71.5% | NO_AGGREGATE_PUBLISHED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Dallas TRW (county-built) (CONFIRMED) |
+| Ector | BULK_DOWNLOAD | AUTOMATED | HIGH | 95.7% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT TRW unpaid-balance file (CONFIRMED) |
+| Midland | BULK_DOWNLOAD | AUTOMATED | HIGH | 92.2% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
+| Sabine | BULK_DOWNLOAD | AUTOMATED | HIGH | 79.1% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
 | Tarrant | BULK_DOWNLOAD | AUTOMATED | HIGH | 27.7% | PARTIAL | EXCLUDED_NOT_ASSERTED | CONFIRMED | AM/AR receivable family (PROBABLE) |
+| Taylor | BULK_DOWNLOAD | AUTOMATED | HIGH | 90.0% | PASSED | SOURCE_IS_DELINQUENT_ONLY | POSSIBLE | True Automation Collection Transfer File 8.0.50.x / 8_1_0_x (CONFIRMED) |
 | Travis | BULK_DOWNLOAD | AUTOMATED | LOW | 90.5% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Travis delinquent open-data CSV (CONFIRMED) |
-| Bell | BULK_DOWNLOAD | BUILDABLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | AM/AR receivable family (SUSPECTED) |
 | Denton | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
-| Ector | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT 'trwfile' delinquent export tc404_file v1.41 (CONFIRMED) |
 | Kendall | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | NONE_IN_SOURCE | True Automation PACS (SUSPECTED) |
-| Midland | BULK_DOWNLOAD | NOT_BUILT | MEDIUM | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
-| Sabine | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NO_AGGREGATE_PUBLISHED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
-| Taylor | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | True Automation Collection Transfer File 8.0.50.x / 8.1.0.x (CONFIRMED) |
 | Williamson | BULK_DOWNLOAD | BUILDABLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Harris | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Jefferson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
@@ -309,7 +309,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Bastrop | 48021 | Ms. Ellen Owens | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Baylor | 48023 | Jeanette Holub | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Bee | 48025 | Michelle Matus | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Bell | 48027 | Tax Appraisal District of Bell County (the CAD collects; the county contracts collection to it) | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | HIGH | UNKNOWN | A good illustration of why the collector must be identified rather than assumed: in Bell the appraisal district collects, and the delinquent |
+| Bell | 48027 | Tax Appraisal District of Bell County (the CAD collects; the county contracts collection to it) | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | UNKNOWN | A good illustration of why the collector must be identified rather than assumed: in Bell the appraisal district collects, and the delinquent |
 | Bexar | 48029 | Bexar County Tax Assessor-Collector | contracted_portal | no | no | partial | PARTIAL | LOW | UNKNOWN | PARTIAL — the contracted portal is the county's public tax system and per-account balances exist, but it is not yet verified that the portal |
 | Blanco | 48031 | Kristen Spies | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Borden | 48033 | Benny Allison | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -363,7 +363,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Donley | 48129 | Kristy Christopher | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Duval | 48131 | Robert Elizondo | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Eastland | 48133 | Andrea May | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Ector | 48135 | — | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | HIGH | UNKNOWN | ACT TRW, PUBLISHED UNDER A DIFFERENT NAME |
+| Ector | 48135 | — | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | MONTHLY | ACT TRW, PUBLISHED UNDER A DIFFERENT NAME |
 | Edwards | 48137 | Mistee Splawn | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | El Paso | 48141 | El Paso Consolidated Tax Office | paid_records_request | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | El Paso is a CONSOLIDATED tax office, not a county assessor-collector — the collector for the city, county and several districts together |
 | Ellis | 48139 | Ellis County Tax Assessor-Collector (Richard Rozier) | records_request_product | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | Fee is cost recovery under the PIA, not a vendor licence, so this stays inside the free-source rule |
@@ -460,7 +460,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | McMullen | 48311 | Bessilia Guerrero | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Medina | 48325 | Melissa Lutz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Menard | 48327 | Tim Powell | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Midland | 48329 | — | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | MEDIUM | UNKNOWN | The file exists, is current to January 2026, and is named unambiguously |
+| Midland | 48329 | — | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | MEDIUM | ANNUALLY | The file exists, is current to January 2026, and is named unambiguously |
 | Milam | 48331 | Melissa Fritz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Mills | 48333 | Lori King | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Mitchell | 48335 | Teresa Hughes | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -497,7 +497,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Rockwall | 48397 | Kim Sweet | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Runnels | 48399 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Rusk | 48401 | Nesha Partin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Sabine | 48403 | — | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | MEDIUM | UNKNOWN | The county publishes no layout and no totals, so column meanings rest on their headers |
+| Sabine | 48403 | — | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | MEDIUM | UNKNOWN | The county publishes no layout and no totals, so column meanings rest on their headers |
 | San Augustine | 48405 | Regina Barthol | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | San Jacinto | 48407 | Betty Davis | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | San Patricio | 48409 | Marcela Thormaehlen | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -516,7 +516,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Sutton | 48435 | Kathy Marshall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Swisher | 48437 | Deborah Lemons | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Tarrant | 48439 | Tarrant County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | Best-documented delinquency source found so far — an explicit Delinquency Date, lawsuit number, judgment date, bankruptcy number, deferral w |
-| Taylor | 48441 | — | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | HIGH | UNKNOWN | A NEW VENDOR FAMILY, NOT JUST A COUNTY |
+| Taylor | 48441 | — | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | A NEW VENDOR FAMILY, NOT JUST A COUNTY |
 | Terrell | 48443 | Thad Cleveland | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Terry | 48445 | Rexann Wilkes Furlow | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Throckmorton | 48447 | Glen Whitfield | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |

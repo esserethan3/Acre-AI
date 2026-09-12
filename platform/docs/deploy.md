@@ -57,11 +57,30 @@ bash deploy/backup.sh /srv/acre/backups          # a consistent SQLite copy + th
 Put it in cron at 03:00. The archive holds `reports/`, `requests/` (the verification
 workflow's attachments) and `docs/` (the data room's documents) from the state volume;
 the per-parcel caches (`aerials/`, `outlines/`, `geometry/`, `changes/`) are left out,
-since the portal fetches them again on the next look. Restore: stop the stack, delete
-`/state/portal.sqlite-wal` and `/state/portal.sqlite-shm` if they are there (the store runs
-in WAL mode, and SQLite would replay the old journal over the restored file), copy the
-`.sqlite` over `/state/portal.sqlite` in the `acre-state` volume, untar the archive into
-`/state`, start.
+since the portal fetches them again on the next look.
+
+```bash
+bash deploy/restore.sh /srv/acre/backups/portal-20260912-0300.sqlite \
+                       /srv/acre/backups/reports-20260912-0300.tgz
+```
+
+That stops `portal` and `monitor`, runs `deploy/restore.py` inside the image against
+the `acre-state` volume, and starts them again. **Do not restore by hand with `cp`.**
+The store runs in WAL mode, so its rows live in `portal.sqlite` *and*
+`portal.sqlite-wal`: copy a backup over the first and leave the second in place, and
+SQLite replays that stale log on the next open, so the rows you meant to roll back
+come straight back and the restore silently un-restores itself. This was measured on
+a real deployment run here — a project created after the backup survived its own
+restore — which is why it is a script and not a paragraph. The script moves the store
+and both sidecars aside together, checks the restored file with `pragma
+integrity_check` before anything opens it, and prints what it holds. Nothing is
+deleted: what it displaces goes to `/state/superseded/<stamp>/`, and the last line
+says how to put it back.
+
+A portal asked to stop (`docker compose stop`, or any SIGTERM) folds its log back
+into the store on the way out, so after a clean stop the `.sqlite` file on disk is
+the whole store. A portal that was *killed* has not, which is exactly the state the
+script is built for.
 
 ## Upgrade
 

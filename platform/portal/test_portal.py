@@ -11,7 +11,7 @@ Skips (exit 0, one line) when the optional stack — fastapi, duckdb, pyarrow �
 is not installed, so the pinned CI suite is not held to it.
 """
 from __future__ import annotations
-import json, os, sys, tempfile, time
+import json, os, shutil, sqlite3, subprocess, sys, tarfile, tempfile, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 try:
@@ -2146,6 +2146,147 @@ def main() -> None:
           "and the deployment reports ready again once the index is back")
     check(c.post("/api/search", json={"text": "300 acres in Bell County"}).status_code == 200,
           "...with searches answering as before")
+
+    # --------------------- readiness: a health check must not queue behind the warm-up --
+    #
+    # THE DEFECT THIS PINS, found by running the deployment for real. The first
+    # version of this probe took _index_lock — the same lock the start-up warm
+    # holds for its whole first pass over the county files. Against the real
+    # 253-county index, /health did not answer until that pass finished: 173.6
+    # seconds. The image's HEALTHCHECK allows five seconds and three tries, so
+    # a deployment doing exactly what it is supposed to do at start-up reported
+    # itself unhealthy, and a host set to restart on that would have killed it
+    # and started the warm again, forever. A probe that can block is not a
+    # probe, so this asserts the bound and not merely the answer.
+    print("\nreadiness: a health check must not queue behind the index warm-up")
+    A.index_ready(force=True)
+    _holding, _release = threading.Event(), threading.Event()
+
+    def _hold_the_index():
+        with A._index_lock:                       # exactly what warm_index() does, for as long as we say
+            _holding.set()
+            _release.wait(60)
+
+    _t = threading.Thread(target=_hold_the_index, daemon=True)
+    _t.start()
+    check(_holding.wait(10), "a thread is holding the index lock, as the start-up warm does")
+    A._ready["at"] = 0.0                          # expire the cache so this really re-probes
+    _t0 = time.time()
+    _r = c.get("/health")
+    _took = time.time() - _t0
+    check(_took < A.READY_PROBE_WAIT + 2.0,
+          f"/health answers in {_took:.2f}s while the lock is held — bounded by READY_PROBE_WAIT ({A.READY_PROBE_WAIT}s), not by the warm")
+    check(_r.status_code == 200 and _r.json()["ready"] is True,
+          "and it answers READY: another thread reading the index is evidence for readiness, not against")
+    check(A.index_ready()["probe"].startswith("deferred"),
+          f"...and says so honestly rather than claiming a read it did not do ({A.index_ready()['probe']!r})")
+    _release.set(); _t.join(5)
+    A._ready["at"] = 0.0
+    check(A.index_ready()["probe"] == "read" and A.index_ready()["ready"] is True,
+          "once the lock is free the probe goes back to reading a row for itself")
+
+    # A warm that FAILED is still unreadiness, even while the lock is busy: the
+    # deferred answer must not become a way for a broken index to look healthy.
+    _t2 = threading.Thread(target=_hold_the_index, daemon=True)
+    _holding.clear(); _release.clear(); _t2.start(); _holding.wait(10)
+    A._index_warm["error"] = "IOException: Bell.parquet is not a parquet file"
+    A._ready["at"] = 0.0
+    _r = c.get("/health")
+    check(_r.status_code == 503 and any("could not be read" in w for w in _r.json()["why"]),
+          "a busy lock plus a warm that already failed is NOT ready — the index's own error is the answer")
+    A._index_warm["error"] = None
+    _release.set(); _t2.join(5)
+    A._ready["at"] = 0.0
+    check(c.get("/health").status_code == 200, "and ready again once that error is cleared")
+
+    # ------------------------------- restore: a backup put back is the store as it was --
+    #
+    # THE SECOND DEFECT THE DEPLOYMENT RUN FOUND. The store runs in WAL mode,
+    # so its rows live in portal.sqlite AND portal.sqlite-wal. Restoring by
+    # copying a backup over portal.sqlite alone leaves the log behind, SQLite
+    # replays it on the next open, and the rows the operator meant to roll back
+    # come straight back — measured: a project created after the backup
+    # survived its own restore. deploy/restore.py moves the store and both
+    # sidecars aside together; this proves both halves, the failure and the fix.
+    print("\nrestore: putting a backup back actually puts it back")
+    sys.path.insert(0, os.path.join(ROOT, "deploy"))
+    import restore as restore_mod                                             # noqa: E402
+
+    _st = os.path.join(TMP, "restore-state")
+    os.makedirs(os.path.join(_st, "reports"), exist_ok=True)
+    with open(os.path.join(_st, "reports", "memo.html"), "w", encoding="utf-8") as fh:
+        fh.write("<p>a memo that existed at backup time</p>")
+    _dbp = os.path.join(_st, "portal.sqlite")
+    # a writer that is KILLED rather than asked to stop, which is what leaves a
+    # full write-ahead log on disk beside a nearly empty store
+    _prog = ("import os, sqlite3, time\n"
+             f"con = sqlite3.connect({_dbp!r}); con.execute('pragma journal_mode=wal')\n"
+             "con.execute('create table projects(name text)')\n"
+             "con.execute(\"insert into projects values ('at backup time')\"); con.commit()\n"
+             f"open({os.path.join(_st, 'ready')!r}, 'w').write('1')\n"
+             f"while not os.path.exists({os.path.join(_st, 'go')!r}): time.sleep(0.02)\n"
+             "con.execute(\"insert into projects values ('created after the backup')\"); con.commit()\n"
+             f"open({os.path.join(_st, 'done')!r}, 'w').write('1')\n"
+             "time.sleep(300)\n")
+    _w = subprocess.Popen([sys.executable, "-c", _prog])
+    for _ in range(400):
+        if os.path.exists(os.path.join(_st, "ready")):
+            break
+        time.sleep(0.02)
+    _bk = os.path.join(TMP, "portal-backup.sqlite")
+    _src = sqlite3.connect(_dbp); _dst = sqlite3.connect(_bk)                 # sqlite's own online backup, as deploy/backup.sh runs it
+    _src.backup(_dst); _dst.close(); _src.close()
+    _tgz = os.path.join(TMP, "reports-backup.tgz")
+    subprocess.run(["tar", "czf", _tgz, "-C", _st, "reports"], check=True)
+    open(os.path.join(_st, "go"), "w").write("1")
+    for _ in range(400):
+        if os.path.exists(os.path.join(_st, "done")):
+            break
+        time.sleep(0.02)
+    _w.kill(); _w.wait(30)
+    check(os.path.exists(_dbp + "-wal") and os.path.getsize(_dbp + "-wal") > 0,
+          f"a killed writer leaves a write-ahead log beside the store ({os.path.getsize(_dbp + '-wal'):,} bytes in the log, {os.path.getsize(_dbp):,} in the store)")
+
+    # the naive restore first, so the test says WHY the script exists
+    _naive = os.path.join(TMP, "naive-state")
+    shutil.copytree(_st, _naive)
+    shutil.copyfile(_bk, os.path.join(_naive, "portal.sqlite"))
+    _con = sqlite3.connect(os.path.join(_naive, "portal.sqlite"))
+    _rows = [r[0] for r in _con.execute("select name from projects")]
+    _con.close()
+    check("created after the backup" in _rows,
+          "copying the backup over the store alone does NOT restore it — the stale log is replayed and the rolled-back row returns")
+
+    # and now the script
+    shutil.rmtree(os.path.join(_st, "reports"))
+    _res = restore_mod.restore(_st, _bk, _tgz, stamp="test")
+    # checked BEFORE anything opens the store: a WAL-mode database makes a fresh
+    # (empty) log the moment it is opened, so "no log on disk" is only a fact
+    # about the restore in the instant after it.
+    check(not os.path.exists(_dbp + "-wal") and not os.path.exists(_dbp + "-shm"),
+          "the restore leaves the store alone on disk — the stale log and its index are gone from beside it")
+    check(os.path.exists(os.path.join(_res["aside"], "portal.sqlite-wal")),
+          "and they were MOVED, not deleted — a restore never destroys what it displaced")
+    _con = sqlite3.connect(_dbp)
+    _rows = [r[0] for r in _con.execute("select name from projects")]
+    _con.close()
+    check(_rows == ["at backup time"], f"deploy/restore.py restores the store to the backup and no further ({_rows})")
+    check(os.path.exists(os.path.join(_st, "reports", "memo.html")),
+          "and the reports archive is unpacked beside it")
+    check(_res["counts"].get("projects") == 1, f"it reports what it restored ({_res['counts']})")
+
+    _bad = os.path.join(TMP, "not-a-store.sqlite")
+    with open(_bad, "wb") as fh:
+        fh.write(b"this is not a database")
+    try:
+        restore_mod.restore(_st, _bad)
+        check(False, "a file that is not a SQLite store is refused")
+    except SystemExit as e:
+        check("not a SQLite database" in str(e), f"a file that is not a SQLite store is refused before anything moves ({e})")
+    _con = sqlite3.connect(_dbp)
+    _still = [r[0] for r in _con.execute("select name from projects")]
+    _con.close()
+    check(_still == ["at backup time"], "...and the store it refused to overwrite is untouched")
 
     print("all portal tests passed" if not _fails else f"{_fails} portal test(s) failed")
     sys.exit(1 if _fails else 0)

@@ -265,15 +265,138 @@ def fingerprint(fields: list) -> str:
     return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
 
 
+# A PARCEL CANNOT BE A LARGE SHARE OF THE COUNTY IT SITS IN. Parcels tile a
+# county, so a record claiming a quarter of its county's published area is not a
+# big ranch — it is a record whose geometry is not its own.
+#
+# WHAT WENT WRONG. Six rows in the 12,122,481-parcel statewide index carried an
+# acreage larger than their county can hold, and each one's own district record
+# says so:
+#
+#   Dawson  6877    491,500 ac   legal "...OUT OF SW/4 144.870 ACRES"   85% of the county
+#   Lynn    11411   483,438 ac   legal "PT 6, ALL 5 67 OT TAHOKA"       85%   (a town lot)
+#   Frio    6072    396,854 ac   legal "FRIO --2674.2 ACRES"            54%
+#   Nolan   20968   197,289 ac   legal "T&P BLK 22 SEC 062" (a section) 34%
+#   Kent    4895    153,139 ac   legal "AB 139 BLK 7 SEC 57 H&GN"       26%
+#   Nolan   28422   154,343 ac   legal "MEADOW ACRES BLK 1 LOT 1"       26%   (a platted lot)
+#
+# The buildings pass corroborates every one: Dawson 6877 carries 7,750 buildings
+# (the city of Lamesa), Nolan 20968 carries 10,688 (Sweetwater), Lynn 11411
+# carries 4,221 and sits in Tahoka. Whatever polygon produced those numbers, it
+# was not the parcel the account describes — so the acreage derived from it is
+# not this parcel's acreage either.
+#
+# WHY THE DENOMINATOR IS THE PUBLISHED COUNTY AREA AND NOT THE COUNTY'S OWN SUM.
+# The first cut measured each parcel against the summed acreage of its county,
+# and that denominator is made of the very field under suspicion: a corrupt
+# parcel inflates the sum it is being judged against, and in Frio, Nolan and Kent
+# it inflated it enough to hide — three of the six escaped. The county layer the
+# map already ships is independent of the roll, is a published figure, and was
+# measured against the Census gazetteer at better than 0.6% on every county
+# checked. It cannot be moved by the data it is checking.
+#
+# WHERE THE THRESHOLD COMES FROM. Texas's largest LEGITIMATE parcel is a King
+# Ranch tract in Kenedy County: apn 131-1300-004-01-0-0-0-00, 172,331 acres,
+# 13.8% of Kenedy's published area — and the district's own legal states
+# "ACRES 173277.3", which agrees with the indexed figure to half a percent. The
+# other Kenedy divisions (156,063 ac, 44,059 ac) agree to five decimal places and
+# to 0.6%. So a real Texas parcel reaches 13.8% of its county and no further,
+# while the smallest corruption found sits at 26%. A quarter falls in that gap
+# with room on both sides — and it errs toward keeping, because deleting a real
+# King Ranch tract would remove exactly the parcels this product exists to find.
+#
+# IT IS A FLOOR, NOT A DETECTOR. A parcel wrong by 3x rather than 3,000x sails
+# through, and nothing here would notice. acreage_audit.py owns the county-level
+# alarm for that; this one exists to stop a single record from claiming more land
+# than exists to claim.
+#
+# WHAT IT DOES AND DOES NOT DO. It does not clamp, scale, or read a replacement
+# out of the legal description: the acreage becomes UNKNOWN, which is what the
+# pipeline already means by "nobody measured this", and the count is written into
+# the index metadata so a rebuild says out loud how many it refused. Guessing
+# 144.870 from prose would be reading a sentence as a measurement. A parcel ACRE
+# cannot size is one ACRE should decline to rank — not one it should rank on a
+# number it invented.
+IMPLAUSIBLE_COUNTY_SHARE = 0.25
+COUNTY_LAYER = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
+_ACRES: dict[str, float] | None = None
+M_PER_DEG = 111_320.0
+SQ_M_PER_ACRE = 4046.8564224
+
+
+def county_acres(name: str) -> float | None:
+    """A county's published area in acres, or None if the layer does not name it.
+
+    Read from the county layer the map already ships, so there is no second
+    table of 254 numbers to drift out of step with the first one. None means
+    no denominator, and no denominator means no evidence — a county this
+    cannot measure has nothing refused in it.
+    """
+    global _ACRES
+    if _ACRES is None:
+        _ACRES = {}
+        try:
+            with open(COUNTY_LAYER, encoding="utf-8") as fh:
+                layer = json.load(fh)
+        except (OSError, ValueError):
+            return None
+        import math
+        for feat in layer.get("features", []):
+            g = feat.get("geometry") or {}
+            polys = [g.get("coordinates")] if g.get("type") == "Polygon" else (g.get("coordinates") or [])
+            lats = [pt[1] for p in polys for ring in p for pt in ring]
+            if not lats:
+                continue
+            scale = math.cos(math.radians((min(lats) + max(lats)) / 2))
+            total = 0.0
+            for p in polys:                      # outer ring only; Texas counties have no holes
+                ring, a = p[0], 0.0
+                for i in range(len(ring) - 1):
+                    a += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
+                total += abs(a) * 0.5 * (M_PER_DEG ** 2) * scale
+            _ACRES[feat.get("properties", {}).get("name", "")] = total / SQ_M_PER_ACRE
+    return _ACRES.get(name)
+
+
+# WHEN THE SIZE IS NOT THIS PARCEL'S, NOTHING MEASURED AT THAT SIZE IS EITHER.
+# The acreage is not only an output of the pipeline — it is an INPUT to four
+# passes, each of which samples a circle whose radius it computes from
+# parcel.gross_acres. So a wrong acreage does not sit quietly in one column; it
+# decides how much ground every one of those passes looks at.
+#
+# Dawson 6877 is the proof. Its acreage of 491,499.962 gave the buildings pass a
+# radius of 25,162 METRES, and inside a 25 km circle centred on that parcel is
+# the city of Lamesa — which is why the index says 7,750 buildings, 2,183,780 m2
+# of footprint and 20% developed on a tract whose deed says 144.870 acres. Those
+# numbers are not a second, separate corruption. They are the first one,
+# amplified by a factor of the radius.
+#
+# So the refusal travels with the cause. A parcel whose acreage is refused loses
+# every field that was sampled over a window sized by it, because a radius
+# computed from a wrong number sampled the wrong ground and nothing about the
+# result describes this parcel. The fields are taken from the passes themselves
+# rather than copied here: a second list is a list that drifts, and the drift
+# would be silent.
+from buildings_bulk import FIELDS as _BLDG                        # noqa: E402
+from fuels_bulk import FIELDS as _FUEL                            # noqa: E402
+from landcover_bulk import FIELDS as _COVER                       # noqa: E402
+from slope_bulk import FIELDS as _SLOPE                           # noqa: E402
+
+#: Every field whose value was sampled over a circle sized by parcel.gross_acres.
+ACREAGE_WINDOWED: tuple[str, ...] = tuple(sorted(set(_BLDG) | set(_FUEL) | set(_COVER) | set(_SLOPE)))
+
+
 def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
     import pyarrow as pa, pyarrow.parquet as pq
     county = os.path.basename(path).split(".")[0]
     os.makedirs(out_dir, exist_ok=True)
+    area = county_acres(county)
+    acre_cap = area * IMPLAUSIBLE_COUNTY_SHARE if area else None
     schema = schema_for(fields)
     conv = {f: (_num if kind(f) == "double" else _bool if kind(f) == "bool" else _str) for f in fields}
     dest = os.path.join(out_dir, f"{county}.parquet"); tmp = dest + ".tmp"
     writer = pq.ParquetWriter(tmp, schema, compression="zstd")
-    cols: dict = {f: [] for f in fields}; apns: list = []; n = 0; bad = 0
+    cols: dict = {f: [] for f in fields}; apns: list = []; n = 0; bad = 0; refused = 0
     def flush():
         table = pa.table({"county": pa.array([county] * len(apns), pa.string()), "apn": pa.array(apns, pa.string()),
                           **{f: pa.array(cols[f], schema.field(f).type) for f in fields}}, schema=schema)
@@ -285,6 +408,15 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
         if not isinstance(rec, dict):
             bad += 1
             continue
+        if acre_cap is not None:
+            a = _num(rec.get("parcel.gross_acres"))
+            if a is not None and a > acre_cap:
+                rec = dict(rec)
+                rec["parcel.gross_acres"] = None    # unknown: not clamped, not guessed
+                for wf in ACREAGE_WINDOWED:         # ...and so is everything measured at that size
+                    if wf in rec:
+                        rec[wf] = None
+                refused += 1
         apns.append(str(apn))
         for f in fields:
             cols[f].append(conv[f](rec.get(f)))
@@ -295,8 +427,11 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
         flush()
     writer.close()
     os.replace(tmp, dest)
-    return {"county": county, "rows": n, "skipped": bad, "bytes": os.path.getsize(dest),
-            "indexed": time.strftime("%Y-%m-%d %H:%M"), "schema": fingerprint(fields)}
+    out = {"county": county, "rows": n, "skipped": bad, "bytes": os.path.getsize(dest),
+           "indexed": time.strftime("%Y-%m-%d %H:%M"), "schema": fingerprint(fields)}
+    if refused:
+        out["acreage_refused"] = refused       # said out loud, never silently dropped
+    return out
 
 
 def is_stale(path: str, meta: dict, schema: str | None = None) -> bool:

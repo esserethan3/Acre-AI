@@ -846,6 +846,161 @@ with tempfile.TemporaryDirectory() as _td:
           "...and its acreage is untouched")
 
 print()
+print("index build: a parcel cannot be a large share of its own county")
+
+# WHY THIS EXISTS. Six rows in the 12,122,481-parcel statewide index carried an
+# acreage larger than their county can hold, and every one of them was
+# contradicted by its own district record. Dawson apn 6877 was indexed at
+# 491,499.962 acres — 85% of Dawson County — against a legal description reading
+# "...OUT OF SW/4 144.870 ACRES"; the buildings pass had found 7,750 buildings
+# "on" it, which is the city of Lamesa. Nolan 20968 (197,289 ac, legal "T&P BLK
+# 22 SEC 062" — one section) carries 10,688 buildings, which is Sweetwater.
+# Whatever polygon produced those figures was not the parcel the account
+# describes, so the acreage taken from it is not this parcel's acreage.
+#
+# The invariant, not the incident: parcels TILE a county, so a parcel claiming a
+# quarter of its county's PUBLISHED area is a record whose geometry is not its
+# own. That is true of any county and any vendor, which is why it is tested this
+# way and not by listing six apns.
+import build_index as _bi                                            # noqa: E402
+import tempfile as _tf3                                              # noqa: E402
+
+# The denominator must not be the thing under suspicion. The first cut measured
+# each parcel against its own county's SUMMED acreage — a total the corrupt
+# parcel is itself part of — and Frio, Nolan and Kent inflated their own
+# denominators enough to hide in them: three of the six escaped. The published
+# county area cannot be moved by the roll.
+_kenedy = _bi.county_acres("Kenedy")
+check(_kenedy is not None and abs(_kenedy / 640.0 - 1945) / 1945 < 0.02,
+      f"county areas come from the county layer the map already ships, and "
+      f"Kenedy measures {(_kenedy or 0) / 640.0:,.0f} sq mi against a published "
+      f"1,945 (<2%)")
+check(_bi.county_acres("Nowhere") is None,
+      "a name the layer does not carry has no denominator — and no denominator "
+      "is no evidence, so nothing in it is refused")
+
+try:
+    import pyarrow                                                   # noqa: F401,E402
+    _ARROW = True
+except ImportError:                                                  # pragma: no cover
+    _ARROW = False
+check(_ARROW, "pyarrow is present to build an index (CI installs it before this "
+              "suite; without it the index build cannot be tested at all)")
+
+if _ARROW:
+    import pyarrow.parquet as _pq                                    # noqa: E402
+
+    # parcel.land_value comes from the appraisal roll and is tied to the
+    # ACCOUNT, not to a polygon, so it must survive a refusal untouched — the
+    # rule is "what was measured at the wrong size", not "everything on the row".
+    _FIELDS = ["parcel.gross_acres", "location.lat", "location.lon",
+               "parcel.land_value"] + list(_bi.ACREAGE_WINDOWED)
+
+    def _cols(t, names):
+        return {n: t.column(n).to_pylist() for n in names}
+
+    def _built(county, records):
+        """Build a one-county index from records and read the acreage back."""
+        d = _tf3.mkdtemp()
+        src = os.path.join(d, county + ".json")
+        with open(src, "w", encoding="utf-8") as fh:
+            json.dump(records, fh)
+        meta = _bi.build_county(src, _FIELDS, out_dir=d)
+        t = _pq.read_table(os.path.join(d, county + ".parquet"))
+        apns = [str(x) for x in t.column("apn").to_pylist()]
+        rows = {a: {} for a in apns}
+        for f in _FIELDS:
+            for a, v in zip(apns, t.column(f).to_pylist()):
+                rows[a][f] = v
+        return meta, {a: r["parcel.gross_acres"] for a, r in rows.items()}, rows
+
+    # The windowed fields are given real values on every parcel, so "cleared"
+    # and "never stamped" cannot be confused with one another.
+    _WINDOWED_VALS = {"parcel.bldg_checked_m": 700.0, "parcel.bldg_count": 3.0,
+                      "parcel.bldg_footprint_m2": 400.0, "parcel.bldg_largest_m2": 200.0,
+                      "parcel.bldg_nearest_m": 50.0, "parcel.bldg_source": "OpenStreetMap",
+                      "parcel.burnable_pct": 90.0, "parcel.dem_res_m": 10.0,
+                      "parcel.dem_slope_p90_pct": 3.0, "parcel.dem_slope_pct": 1.5,
+                      "parcel.developed_pct": 2.0, "parcel.elev_m": 900.0,
+                      "parcel.fuel_group": "grass", "parcel.fuel_model": "GR2 — low-load",
+                      "parcel.high_fuel_pct": 1.0, "parcel.landcover": "pasture/hay",
+                      "parcel.landcover_mix": "{}", "parcel.relief_m": 12.0,
+                      "parcel.tree_pct": 4.0}
+    _base = {"location.lat": 32.7, "location.lon": -101.9,
+             "parcel.land_value": 123_456.0, **_WINDOWED_VALS}
+    _ordinary = {str(i): {"parcel.gross_acres": 640.0, **_base} for i in range(100)}
+    _meta, _got, _rows = _built("Dawson", {**_ordinary,
+                                    "6877": {"parcel.gross_acres": 491_499.962, **_base}})
+    check(_got["6877"] is None,
+          "the parcel that claimed 85% of Dawson County indexes as UNKNOWN")
+    # NOT CLAMPED, AND NOT READ OUT OF THE LEGAL TEXT. Either would write a
+    # number nobody measured, and every screen downstream would read it as a
+    # measurement. Unknown is the one honest value.
+    check(all(_got[k] == 640.0 for k in _ordinary),
+          "...and every other parcel in the county is untouched")
+    check(_meta.get("acreage_refused") == 1,
+          f"...and the rebuild says out loud how many it refused "
+          f"({_meta.get('acreage_refused')})")
+
+    # THE REFUSAL TRAVELS WITH THE CAUSE. The acreage is an INPUT to four passes,
+    # each of which samples a circle whose radius it computes from the acreage.
+    # 491,499.962 acres gave the buildings pass a 25,162-METRE radius, and inside
+    # a 25 km circle around Dawson 6877 is the city of Lamesa — which is why the
+    # index said 7,750 buildings on a tract whose deed says 144.870 acres. Those
+    # numbers are the same corruption, multiplied by the radius, so they go with
+    # it rather than being left behind to describe the wrong ground.
+    _left = {f: _rows["6877"][f] for f in _bi.ACREAGE_WINDOWED if _rows["6877"][f] is not None}
+    check(not _left,
+          f"every field sampled over a window sized by that acreage goes with it "
+          f"— a radius computed from a wrong number sampled the wrong ground "
+          f"(left standing: {sorted(_left)})")
+    check(len(_bi.ACREAGE_WINDOWED) >= 19
+          and "parcel.bldg_count" in _bi.ACREAGE_WINDOWED
+          and "parcel.developed_pct" in _bi.ACREAGE_WINDOWED
+          and "parcel.dem_slope_pct" in _bi.ACREAGE_WINDOWED
+          and "parcel.fuel_model" in _bi.ACREAGE_WINDOWED,
+          f"the windowed set is taken from the four passes themselves, so adding "
+          f"a field to one of them cannot leave it behind here "
+          f"({len(_bi.ACREAGE_WINDOWED)} fields)")
+    # ...AND NO FURTHER. The roll's own valuation belongs to the account, not to
+    # a polygon, so a geometry failure is no reason to stop reporting it.
+    check(_rows["6877"]["parcel.land_value"] == 123_456.0,
+          "the appraisal roll's land value survives — it was never measured off "
+          "the geometry that failed")
+    check(all(_rows[k]["parcel.bldg_count"] == 3.0 for k in _ordinary),
+          "...and no other parcel in the county loses anything")
+
+    # THE FALSE POSITIVE THIS MUST NOT HAVE. Texas's largest legitimate parcel
+    # is a King Ranch tract in Kenedy County — 172,331 acres, 13.8% of the
+    # county — and the district's own legal states "ACRES 173277.3", agreeing
+    # with the index to half a percent. Refusing that would delete exactly the
+    # tracts this product exists to find. The threshold sits at twice its share.
+    _meta2, _got2, _rows2 = _built("Kenedy", {**_ordinary,
+                                      "131-1300-004-01-0-0-0-00": {
+                                          "parcel.gross_acres": 172_331.466829,
+                                          **{**_base, "location.lat": 26.9,
+                                             "location.lon": -97.7}}})
+    check(_got2["131-1300-004-01-0-0-0-00"] == 172_331.466829
+          and "acreage_refused" not in _meta2,
+          "the real 172,331-acre King Ranch tract is kept — the largest parcel "
+          "in Texas is not the same thing as an impossible one")
+
+    # A county the layer cannot name refuses nothing, however the roll reads.
+    _meta3, _got3, _rows3 = _built("Testcounty", {"1": {"parcel.gross_acres": 9_000_000.0, **_base}})
+    check(_got3["1"] == 9_000_000.0 and "acreage_refused" not in _meta3,
+          "without a published area there is nothing to measure against, and a "
+          "missing denominator never becomes a verdict")
+
+    # The threshold read as a rule rather than a number, so changing the
+    # constant has to change a test that says what it means.
+    check(0 < _bi.IMPLAUSIBLE_COUNTY_SHARE < 1,
+          f"the share is a fraction of the county's area, not a percentage or "
+          f"an acre count ({_bi.IMPLAUSIBLE_COUNTY_SHARE})")
+    check(_bi.IMPLAUSIBLE_COUNTY_SHARE > 0.138 * 1.5,
+          "and it clears the largest REAL Texas parcel (13.8% of Kenedy) by "
+          "half again, so the margin is deliberate rather than incidental")
+
+print()
 print("boundary recovery")
 
 import rings_bulk as _rb                                           # noqa: E402

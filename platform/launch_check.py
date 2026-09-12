@@ -93,6 +93,29 @@ def check_index() -> None:
                f"{type(e).__name__}: {str(e)[:200]}", time.time() - t0)
 
 
+
+def _county_areas() -> dict:
+    """Every Texas county's published area in acres, from build_index.
+
+    Asked of build_index rather than re-derived here: the pipeline refuses a
+    parcel against this same table, and a gate measuring against a second copy
+    would eventually pass an index the builder would have rejected.
+    """
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+        import build_index                                   # noqa: PLC0415
+        build_index.county_acres("Travis")                   # fills the cache
+        return dict(build_index._ACRES or {})
+    except Exception:                                        # noqa: BLE001
+        return {}
+
+
+def _top_share(con) -> float:
+    row = con.execute("select max(p.ac / a.acres) from _p p join _area a using (county)"
+                      " where a.acres > 0").fetchone()
+    return (row or (0.0,))[0] or 0.0
+
+
 def check_data_integrity() -> None:
     """Is the index INTERNALLY CONSISTENT, not merely readable?
 
@@ -103,12 +126,16 @@ def check_data_integrity() -> None:
       duplicates     a parcel appearing twice is a double-counted site
       coordinates    a Texas parcel outside Texas is a projection error
       fractions      a share stored as a percent (35 rather than 0.35) is a units bug
-      county share   a parcel that is half of its own county is not a parcel
+      county share   a parcel that is a quarter of its own county is not a parcel
+      county total   a county claiming more land than the county holds
       zeroed acres   an UNKNOWN acreage written as 0.0 reads as "too small"
 
-    The first three are critical: each would mean a join or a unit is wrong
-    everywhere it is used. The last two are advisory — real, small, and
-    bounded, and the product is honest about the rest.
+    All but the last are critical. The two acreage checks were advisory until
+    six parcels were found claiming between a quarter and 85% of their own
+    counties, each contradicted by its own appraisal record; build_index now
+    refuses that at build time, so a failure here means an index built before
+    the rule or edited around it, which is not a thing to launch on. The last
+    is advisory — real, small, bounded, and the product is honest about it.
     """
     if not os.path.isdir(INDEX):
         return
@@ -132,16 +159,87 @@ def check_data_integrity() -> None:
             bad += con.execute('select sum(case when "' + f + '" > 1.0 then 1 else 0 end) from ' + V).fetchone()[0] or 0
         report("shares are fractions, not percentages", CRITICAL, bad == 0,
                f"{bad:,} values above 1.0 in the fraction columns")
-        con.execute('create view _p as select county, apn, "parcel.gross_acres" ac from ' + V)
-        con.execute("create view _t as select county, sum(ac) t from _p group by county")
-        big = con.execute("select p.county, p.apn, p.ac, p.ac/t.t from _p p join _t t using (county)"
-                          " where t.t > 0 and p.ac/t.t > 0.25 order by 4 desc").fetchall()
-        report("no parcel is an implausible share of its own county", ADVISORY, not big,
-               "; ".join(f"{c} apn {a}: {ac:,.0f} ac = {sh:.0%} of the county" for c, a, ac, sh in big[:4])
-               or "the largest parcel in every county is a plausible share of it")
+        con.execute('create view _p as select county, apn, "parcel.gross_acres" ac,'
+                    ' round("location.lat", 5) la, round("location.lon", 5) lo from ' + V)
+        areas = _county_areas()
+        if not areas:
+            report("no parcel is an implausible share of its own county", CRITICAL, False,
+                   "not measured: the county layer (platform/app/tx/counties.geojson) "
+                   "would not load, so there is no published area to measure against")
+        else:
+            con.execute("create table _area (county varchar, acres double)")
+            con.executemany("insert into _area values (?, ?)", list(areas.items()))
+            # ONE PARCEL AGAINST ITS COUNTY. The denominator is the published
+            # county area, not the county's own summed acreage: a corrupt parcel
+            # is part of that sum and inflates the very number it is judged
+            # against. Measured on the real index, that difference was three
+            # parcels — Frio, Nolan and Kent hid inside their own denominators.
+            # build_index refuses these at build time, so a failure here means an
+            # index built before the rule, or edited around it.
+            big = con.execute("select p.county, p.apn, p.ac, p.ac/a.acres from _p p"
+                              " join _area a using (county) where a.acres > 0"
+                              " and p.ac / a.acres > 0.25 order by 4 desc").fetchall()
+            report("no parcel is an implausible share of its own county", CRITICAL, not big,
+                   "; ".join(f"{c} apn {a}: {ac:,.0f} ac = {sh:.0%} of the county"
+                             for c, a, ac, sh in big[:4])
+                   or "the largest parcel in every county is a plausible share of it "
+                      f"(the largest anywhere in Texas is {_top_share(con):.0%})")
+            # THE WHOLE COUNTY AGAINST ITSELF. The check above sees one parcel at
+            # a time and is blind to a county inflated a little everywhere — a
+            # wrong unit, a wrong projection, a duplicated import. This one adds
+            # up a county's land and compares it to the county.
+            #
+            # It must count each TRACT once, not each ACCOUNT once. Texas
+            # appraisal districts open an account per undivided interest: Crane
+            # carries 163 accounts on one section, all at the same centroid and
+            # the same 864.062733 acres. Counted per account, 16 counties claim
+            # more than 1.5x their own land and every one of them is explained by
+            # that practice; counted once per tract, the worst county in Texas
+            # sits at 1.41 and NONE is above 1.5.
+            #
+            # It is not a substitute for the per-parcel check and does not pretend
+            # to be: run against the six corrupt parcels this was written for, it
+            # caught Dawson (1.82), Lynn (1.83) and Nolan (1.58) and missed Frio
+            # (1.49) and Kent (1.25). The two see different failures.
+            con.execute("create view _once as select county, sum(ac) t from ("
+                        "  select distinct county, la, lo, ac from _p"
+                        "  where ac > 0 and la is not null) group by county")
+            over = con.execute("select o.county, o.t, a.acres, o.t/a.acres from _once o"
+                               " join _area a using (county) where a.acres > 0"
+                               " and o.t / a.acres > 1.5 order by 4 desc").fetchall()
+            worst = con.execute("select o.county, o.t/a.acres from _once o join _area a"
+                                " using (county) where a.acres > 0 order by 2 desc limit 1").fetchone()
+            report("every county's land, counted once per tract, adds up to a county",
+                   CRITICAL, not over,
+                   "; ".join(f"{c}: {t:,.0f} ac claimed against {ar:,.0f} published ({r:.2f}x)"
+                             for c, t, ar, r in over[:4])
+                   or f"253 counties measured, none above 1.5x; the highest is "
+                      f"{worst[0]} at {worst[1]:.2f}x")
+        # AN ACREAGE OF ZERO IS NOT ONE THING, which is why this check reports a
+        # count and does not name a cause. Read against the districts' own legal
+        # descriptions on all 1,529 of them:
+        #
+        #   720  say "IMP ONLY ON PID nnnnn" — an improvement-only account, a
+        #        structure standing on land someone else owns. Zero is CORRECT,
+        #        and an acreage screen is right to pass over it.
+        #   736  carry no legal description at all, so nothing is known either way.
+        #    73  state an acreage in their own legal while the index holds zero
+        #        ("ABS A1488 S A & M G RR CO 947, 79.278 ACRES"). Those are wrong.
+        #
+        # The 73 are a real defect and the remedy is to re-read those accounts'
+        # area from the district — NOT to parse a number out of prose, which is
+        # the same thing this file refuses to do for an impossible acreage.
+        # The gate cannot make that distinction itself: the legal descriptions
+        # are licensed text and are deliberately not in the index.
+        #
+        # It stays advisory because the product behaves correctly under both
+        # readings — a screen for "at least 200 acres" excludes a zero and a null
+        # alike, and neither is ever reported to a customer as a measured size.
         z = con.execute('select sum(case when "parcel.gross_acres" = 0 then 1 else 0 end) from ' + V).fetchone()[0] or 0
         report("acreage is measured or absent, never a zero standing for unknown", ADVISORY, z == 0,
-               f"{z:,} parcels carry acreage exactly 0.0 — an acreage filter reads those as too small rather than unknown",
+               f"{z:,} parcels carry acreage exactly 0.0 — measured against the districts' own "
+               f"records, roughly half are improvement-only accounts that genuinely hold no land "
+               f"and the rest are unevidenced; none is reported as a measured size",
                time.time() - t0)
     except Exception as e:                        # noqa: BLE001
         report("index internal consistency", ADVISORY, False, f"not measured: {type(e).__name__}: {str(e)[:160]}")

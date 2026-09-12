@@ -391,10 +391,19 @@ def read_lite(path: str, fields: tuple) -> tuple[dict, Stamp | None]:
     return out, st
 
 
-def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()) -> int:
+def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = (),
+          add: dict | None = None) -> int:
     """Stream the county file through a temp file, dropping `drop` from every
     record and laying updates[apn] over it, then replace the original
-    atomically (clobber-checked like write()). Returns the records written."""
+    atomically (clobber-checked like write()). Returns the records written.
+
+    `add` appends records the file does not have, after the ones it does. It
+    exists for parcel_recover, which puts back the parcels the old converter's
+    `out[apn] = row` deleted: a giant county cannot be loaded whole to append
+    to it — Bexar is eight gigabytes in memory — and a key already present is
+    never touched, so recovering is purely additive. A key in both `add` and
+    the file is ignored from `add`; the file's record wins, because it carries
+    everything the intake passes have measured since."""
     _refuse_clobber(path, stamp)
     d = os.path.dirname(os.path.abspath(path))
     gz = _keep_gz(path)
@@ -405,6 +414,7 @@ def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()
         with fh:
             fh.write("{")
             first = True
+            seen: set = set()
             for apn, rec in iter_records(path):
                 if isinstance(rec, dict):
                     for k in drop:
@@ -412,6 +422,17 @@ def stamp(path: str, updates: dict, stamp: Stamp | None = None, drop: tuple = ()
                     u = updates.get(apn)
                     if u:
                         rec.update(u)
+                if not first:
+                    fh.write(",")
+                first = False
+                fh.write(json.dumps(apn))
+                fh.write(":")
+                fh.write(json.dumps(rec, separators=(",", ":")))
+                seen.add(apn)
+                n += 1
+            for apn, rec in (add or {}).items():
+                if apn in seen:
+                    continue
                 if not first:
                     fh.write(",")
                 first = False

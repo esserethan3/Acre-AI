@@ -126,19 +126,26 @@ def geom_id(shape) -> str | None:
 LEDGER = os.path.join(ROOT, "cad_local", "conversion.json")
 
 
-def _ledger(county: str, entry: dict) -> None:
+def _ledger(county: str, entry: dict, dest: str) -> None:
     """What the conversion did to this county, written where a later run can
     check it. cad_local is gitignored; this keys nothing but a county name and
-    counts. The launch gate reads it to ask whether any stage lost rows."""
+    counts. The launch gate reads it to ask whether any stage lost rows.
+
+    It lives BESIDE THE FILE THE CONVERSION WROTE, not at a fixed path. A
+    conversion into a scratch directory — a roll diff comparing vintages, a
+    test — is not a fact about production, and the first version of this
+    wrote one there anyway: the ETL suite's fixture counties turned up in the
+    real ledger and the gate counted fourteen conversions where two had
+    happened."""
+    path = os.path.join(os.path.dirname(os.path.abspath(dest)), "conversion.json")
     try:
-        with open(LEDGER, encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             led = json.load(fh)
     except (OSError, ValueError):
         led = {}
     led.setdefault("counties", {})[county] = entry
     try:
-        os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
-        with open(LEDGER, "w", encoding="utf-8") as fh:
+        with open(path, "w", encoding="utf-8") as fh:
             json.dump(led, fh, indent=1)
     except OSError:
         pass                        # a ledger that cannot be written must not lose a conversion
@@ -543,7 +550,7 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                          "misfiled": misfiled, "quarantined_shells": shells,
                          "empty_geometry": bad_geom,
                          "source": os.path.basename(zip_path),
-                         "converted": date.today().isoformat()})
+                         "converted": date.today().isoformat()}, dest)
         n = len(out)
         print(f"{county}: {n:,} parcels -> {dest} "
               f"({os.path.getsize(dest)/1e6:.0f} MB, converted {date.today().isoformat()}{geom_note})")

@@ -211,11 +211,20 @@ def check_ingestion() -> None:
 
 
 def _counties_on_disk() -> list:
+    """County files, by the boundary layer's own list of county names.
+
+    Not "every .json whose stem has no dot": cad_local also holds the tools'
+    own reports — conversion.json, county_audit.json, county_geometry.json —
+    and counting those gave 269 counties in a state that has 254.
+    """
+    shapes = _county_shapes()
+    known = set(shapes.shapes()) if shapes else None
     try:
-        return sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "cad_local"))
-                      if f.endswith(".json") and f.count(".") == 1)
+        names = [f[:-5] for f in os.listdir(os.path.join(ROOT, "cad_local"))
+                 if f.endswith(".json") and f.count(".") == 1]
     except OSError:
         return []
+    return sorted(n for n in names if known is None or n in known)
 
 
 def check_data_integrity() -> None:

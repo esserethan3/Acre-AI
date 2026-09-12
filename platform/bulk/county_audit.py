@@ -229,9 +229,13 @@ def main() -> None:
     if not cshapes.shapes():
         sys.exit("no boundary authority: run platform/bulk/build_county_bounds.py first")
 
+    # Names the boundary layer knows, not "every .json with no dot in it":
+    # that glob swept up this tool's OWN report and the repair's ledger, and
+    # reported 255 counties in a state that has 254.
+    known = set(cshapes.shapes())
     paths = ([os.path.join(CAD, f"{c}.json") for c in args.counties] if args.counties
              else sorted(p for p in glob.glob(os.path.join(CAD, "*.json"))
-                         if "." not in os.path.basename(p)[:-5]))
+                         if os.path.basename(p)[:-5] in known))
     print(f"boundary: data/boundaries/tx_counties.geojson, "
           f"band {cshapes.BAND_M:.1f} m measured + bounding-box slack per parcel")
 

@@ -894,7 +894,8 @@ if _ARROW:
     # ACCOUNT, not to a polygon, so it must survive a refusal untouched — the
     # rule is "what was measured at the wrong size", not "everything on the row".
     _FIELDS = ["parcel.gross_acres", "location.lat", "location.lon",
-               "parcel.land_value"] + list(_bi.ACREAGE_WINDOWED)
+               "parcel.land_value", "parcel.county_offset_m",
+               "parcel.county_geom"] + list(_bi.ACREAGE_WINDOWED)
 
     def _cols(t, names):
         return {n: t.column(n).to_pylist() for n in names}
@@ -1137,8 +1138,8 @@ if _ARROW:
     _mq, _gq, _rq = _built("Dawson", {**_ordinary,
                            "999": {"parcel.gross_acres": 12.0, **_base,
                                    "_quarantine": "county_shell",
-                                   "_county_offset_m": 4200.0,
-                                   "_county_geom": "Lynn"}})
+                                   "parcel.county_offset_m": 4200.0,
+                                   "parcel.county_geom": "Lynn"}})
     check("999" not in _gq,
           "a quarantined shell is absent from the statewide index")
     check(_mq.get("quarantined") == 1,
@@ -1148,8 +1149,21 @@ if _ARROW:
           "...and every other parcel in the county is indexed untouched")
     _mk, _gk, _rk = _built("Dawson", {**_ordinary,
                            "998": {"parcel.gross_acres": 12.0, **_base,
-                                   "_county_offset_m": 4200.0,
-                                   "_county_geom": "Lynn"}})
+                                   "parcel.county_offset_m": 4200.0,
+                                   "parcel.county_geom": "Lynn"}})
+    check(_bi.kind("parcel.county_offset_m") == "double"
+          and _bi.kind("parcel.county_geom") == "string"
+          and "parcel.county_offset_m" in _bi.field_set(),
+          "the offset is an INDEXED field, typed as a number. The launch gate's "
+          "critical check is that every misfiled parcel in the index is marked "
+          "as one, and it cannot read the identity fields — owner, legal and "
+          "situs are deliberately not indexed — so the verdict has to travel "
+          "as a column. A proxy built from land value and key shape was tried "
+          "and flagged 231 real parcels")
+    check(_rk["998"]["parcel.county_offset_m"] == 4200.0
+          and _rk["998"]["parcel.county_geom"] == "Lynn",
+          "...and it arrives in the index intact, so a stale county file or an "
+          "unchecked county shows up as a missing mark rather than as silence")
     check("998" in _gk and "quarantined" not in _mk,
           "a record that is merely OUTSIDE its county — with an owner, a legal "
           "description, a value — is indexed with its provenance, not refused: "

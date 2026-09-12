@@ -33,10 +33,14 @@ function now reads it. It does not reassign anything — a coordinate is evidenc
 about a coordinate, and a parcel's county is a legal fact the geometry alone
 cannot settle. What it does is refuse to stay silent:
 
-  _county_offset_m   metres the centroid lies outside `county`, after the
-                     boundary layer's own simplification and the parcel's
-                     bounding-box slack are subtracted (county_shapes)
-  _county_geom       the county that does contain the centroid, "" for none
+  parcel.county_offset_m  metres the centroid lies outside `county`, after
+                     the boundary layer's own simplification and the parcel's
+                     bounding-box slack are subtracted (county_shapes). Dotted,
+                     so it reaches the statewide index and the launch gate can
+                     check that a misfiled parcel is MARKED as one — a proxy
+                     built from land value and key shape flagged 231 real
+                     parcels when it was tried.
+  parcel.county_geom the county that does contain the centroid, "" for none
   _quarantine        "county_shell" when the record ALSO carries no identity
                      of any kind — no owner, no legal description, no situs,
                      no land value, and a bare Prop_ID rather than a GEO_ID.
@@ -260,8 +264,8 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                     over = county_shapes.beyond_uncertainty(
                         county, _lon, _lat, row.get("parcel.gross_acres"))
                     if over is not None:
-                        row["_county_offset_m"] = over
-                        row["_county_geom"] = county_shapes.county_of(_lon, _lat) or ""
+                        row["parcel.county_offset_m"] = over
+                        row["parcel.county_geom"] = county_shapes.county_of(_lon, _lat) or ""
                         if _no_identity(row, apn):
                             row["_quarantine"] = "county_shell"
                             shells += 1

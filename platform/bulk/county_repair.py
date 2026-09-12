@@ -26,10 +26,11 @@ the repair is local.
 WHAT IT WRITES, AND WHAT IT REFUSES TO WRITE. Three provenance fields, no
 edits, no deletions, no reassignment:
 
-    _county_offset_m   metres outside the filed county, after the boundary
-                       layer's measured simplification and the parcel's own
-                       bounding-box slack are subtracted (county_shapes)
-    _county_geom       the county that does contain the centroid, "" for none
+    parcel.county_offset_m  metres outside the filed county, after the
+                       boundary layer's measured simplification and the
+                       parcel's own bounding-box slack are subtracted
+                       (county_shapes). Dotted so it reaches the index.
+    parcel.county_geom the county that does contain the centroid, "" for none
     _quarantine        "county_shell" when the record also carries no identity
                        of any kind
 
@@ -62,7 +63,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from stratmap_convert import _no_identity as no_identity           # noqa: E402
 
 LEDGER = os.path.join(ROOT, "cad_local", "county_geometry.json")
-FIELDS = ("_county_offset_m", "_county_geom", "_quarantine")
+FIELDS = ("parcel.county_offset_m", "parcel.county_geom", "_quarantine")
 READ = ("location.lon", "location.lat", "parcel.gross_acres",
         "parcel.land_value", "_owner", "_legal", "_situs")
 
@@ -90,8 +91,8 @@ def plan(path: str) -> dict | None:
                                           _num(r.get("parcel.gross_acres")))
         if over is None:
             continue
-        u = {"_county_offset_m": over,
-             "_county_geom": cshapes.county_of(lon, lat) or ""}
+        u = {"parcel.county_offset_m": over,
+             "parcel.county_geom": cshapes.county_of(lon, lat) or ""}
         if no_identity(r, apn):
             u["_quarantine"] = "county_shell"
             shells += 1

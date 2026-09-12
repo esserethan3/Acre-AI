@@ -161,6 +161,28 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | `parcel.county_net_migration_per_1k` |  | households the county gained on net per 1,000 residents in the IRS's latest filing pair — the whole migration record (people, income, where they came from) stays in data/migration and is read by the county brief rather than copied onto twelve million parcels |
 | `parcel.county_permits_per_1k` | ✓ | housing units permitted in the county in the latest Building Permits Survey year per 1,000 residents (build_permits); absent where the county has no permit-issuing place in the survey — not covered, not zero |
 
+## county identity — `county_repair.py` (and `etl/stratmap_convert.py` at ingest)
+
+A county file is built by handing the converter a county NAME and a StratMap
+ZIP, and the source cannot check the name: its FIPS and COUNTY columns are
+file-level constants, identical on every row. These two fields say, per record,
+what the geometry says about that claim. They are provenance, not a verdict: a
+parcel is never moved to the county its centroid lands in, because a centroid
+is evidence about a coordinate and the county a property sits in is a fact the
+appraisal roll settles.
+
+| field | site | what it is |
+|---|:---:|---|
+| `parcel.county_offset_m` | ✓ | metres the parcel's stored coordinate lies outside the county it is filed under, AFTER two measured errors are subtracted: the boundary layer's own simplification (20.4 m, measured on all 254 counties by `build_county_bounds`) and the parcel's bounding-box slack, since the coordinate is a box midpoint and a border-hugging tract's midpoint can sit half its own diagonal across the line. Absent for the 12.1M parcels inside their own county — the overwhelming normal case |
+| `parcel.county_geom` | ✓ | the county whose boundary does contain that coordinate; `""` when no Texas county does, which at the Red River and the Rio Grande is the state line rather than a defect |
+
+Records that are outside their county AND carry no identity of any kind — no
+owner, no legal description, no situs with a letter or digit in it, no land
+value, and the converter's bare Prop_ID fallback instead of a district account
+number — are marked `_quarantine: "county_shell"` and kept OUT of the statewide
+index by `build_index`, which reports the count. They stay in the county file
+with their reason; nothing is deleted and nothing is invented.
+
 ## activity — `activity_bulk.py`
 
 | field | site | what it is |

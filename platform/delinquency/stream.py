@@ -285,8 +285,9 @@ def _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report
     for r in rejects:
         k = str(r.get("reason", "")).split("(")[0].strip()
         counters["reject_reasons"][k] = counters["reject_reasons"].get(k, 0) + 1
-    rep = M.match_records(recs, keys, crosswalk=crosswalk or {},
-                          attach_below_high=bool(cfg.get("attach_below_high")))
+    rep = M.match_records(recs, keys, crosswalk=crosswalk if crosswalk is not None else M.Crosswalk(),
+                          attach_below_high=bool(cfg.get("attach_below_high")),
+                          crosswalk_only=bool(cfg.get("crosswalk_only")))
     report["records"] += rep["records"]
     report["attached"] += rep["attached"]
     report["unmatched"] += rep["unmatched"]

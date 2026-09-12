@@ -1,9 +1,9 @@
 {
  "ambiguous": 0,
- "attached": 7030,
+ "attached": 6886,
  "by_match_confidence": {
-  "EXACT": 7030,
-  "UNMATCHED": 1277
+  "HIGH": 6886,
+  "UNMATCHED": 1421
  },
  "checked_at": "2026-09-12",
  "county": "Bell",
@@ -15,11 +15,11 @@
  "excluded_not_real_property": 10560,
  "findings": [],
  "invalid_record_count": 0,
- "match_rate": 0.8463,
+ "match_rate": 0.8289,
  "max_tax_year": 2025,
  "min_tax_year": 2004,
  "paid_records": 0,
- "parcels_with_delinquency_or_deferral": 7030,
+ "parcels_with_delinquency_or_deferral": 6886,
  "parsed_record_count": 8307,
  "parser": "tx_bell_excel_v1",
  "publishable": true,
@@ -32,5 +32,5 @@
  "sum_base_tax": "19647664.17",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 1277
+ "unmatched": 1421
 }

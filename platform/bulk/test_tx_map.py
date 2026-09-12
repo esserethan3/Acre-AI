@@ -879,6 +879,23 @@ check(_bi.county_acres("Nowhere") is None,
       "a name the layer does not carry has no denominator — and no denominator "
       "is no evidence, so nothing in it is refused")
 
+# The same single parse also answers where a county IS, so the launch gate can
+# ask whether a parcel sits in the county it is filed under without reading the
+# layer a second time. Measured on the real index, 1,822 parcels do not — a
+# median 4.6 km past their own county line, 94% of them carrying no owner and no
+# legal description at all.
+_abox = _bi.county_box("Atascosa")
+check(_abox is not None and _abox[0] < -98.5 < _abox[2] and _abox[1] < 28.9 < _abox[3],
+      f"a county's box comes from the same layer as its area, and Atascosa's "
+      f"contains a point in Atascosa ({_abox})")
+check(_bi.county_box("Nowhere") is None,
+      "...and a name the layer does not carry has no box either, rather than an "
+      "empty rectangle that would contain nothing and flag everything")
+_kbox = _bi.county_box("Kenedy")
+check(_kbox is not None and not (_kbox[0] < -98.5 < _kbox[2] and _kbox[1] < 28.9 < _kbox[3]),
+      "...and a point in Atascosa is NOT inside Kenedy's box, so the test can "
+      "actually fail")
+
 try:
     import pyarrow                                                   # noqa: F401,E402
     _ARROW = True

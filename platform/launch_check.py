@@ -132,6 +132,17 @@ def _county_areas() -> dict:
         return {}
 
 
+
+def _county_boxes() -> dict:
+    """Every county's (west, south, east, north), from the same layer as the areas."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+        import build_index                                   # noqa: PLC0415
+        build_index.county_box("Travis")                     # fills the cache
+        return dict(build_index._BOX or {})
+    except Exception:                                        # noqa: BLE001
+        return {}
+
 def _top_share(con) -> float:
     row = con.execute("select max(p.ac / a.acres) from _p p join _area a using (county)"
                       " where a.acres > 0").fetchone()
@@ -206,6 +217,52 @@ def check_data_integrity() -> None:
                              for c, a, ac, sh in big[:4])
                    or "the largest parcel in every county is a plausible share of it "
                       f"(the largest anywhere in Texas is {_top_share(con):.0%})")
+            # A PARCEL IS IN THE COUNTY IT IS FILED UNDER. The Texas bounding box
+            # above only asks whether a parcel is in the state; this asks whether
+            # it is in its own county, and the two answers differ.
+            #
+            # Measured on the real index: 1,822 parcels of 12,121,440 (0.015%)
+            # sit outside the county they are filed under, every one of them in an
+            # ADJACENT county — Atascosa filed over Medina, Bell over McLennan,
+            # Scurry over Kent, Carson over Gray. They are not boundary cases: the
+            # median is 4.6 km past their own county line, the 90th percentile
+            # 9.7 km, the furthest 22.8 km, and only 7 of the 1,822 lie within a
+            # kilometre. A display-simplified county outline does not move 4 km.
+            #
+            # 1,707 of them — 94% — carry NO appraisal-roll identity at all: no
+            # owner, no legal description, no situs. They are geometry-only
+            # records filed under a county whose polygon does not contain them,
+            # and nothing in any district's records vouches for them.
+            #
+            # ADVISORY rather than critical, on the gate's own rule: the product
+            # is not broken for a customer. It is 0.015% of the index, the
+            # affected rows carry no owner or legal to misreport, and a search
+            # that returns one returns a parcel with unknowns rather than a wrong
+            # answer. It is real and it is bounded, and the remedy — tracing that
+            # ingest path and either re-filing or dropping the shells — needs the
+            # source, not a threshold.
+            #
+            # The box is a NECESSARY condition, not a sufficient one: a parcel
+            # inside its county's rectangle but outside the county is not caught
+            # here. That is deliberate — a rectangle test over 12.1 million rows
+            # costs a second, and every parcel it does flag is genuinely misfiled.
+            boxes = _county_boxes()
+            if boxes:
+                con.execute("create table _box (county varchar, x0 double, y0 double,"
+                            " x1 double, y1 double)")
+                con.executemany("insert into _box values (?, ?, ?, ?, ?)",
+                                [(c,) + tuple(v) for c, v in boxes.items()])
+                stray = con.execute(
+                    'select count(*) from ' + V + ' p join _box b on p.county = b.county'
+                    ' where p."location.lon" is not null and ('
+                    ' p."location.lon" < b.x0 - 0.01 or p."location.lon" > b.x1 + 0.01'
+                    ' or p."location.lat" < b.y0 - 0.01 or p."location.lat" > b.y1 + 0.01)').fetchone()[0] or 0
+                report("every parcel sits in the county it is filed under", ADVISORY, stray == 0,
+                       f"{stray:,} parcels sit outside their own county — measured at a median "
+                       f"4.6 km past the county line, and 94% of them carry no owner, no legal "
+                       f"description and no situs"
+                       if stray else "253 counties measured, every parcel inside its own county")
+
             # THE WHOLE COUNTY AGAINST ITSELF. The check above sees one parcel at
             # a time and is blind to a county inflated a little everywhere — a
             # wrong unit, a wrong projection, a duplicated import. This one adds

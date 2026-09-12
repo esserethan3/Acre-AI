@@ -320,6 +320,7 @@ def fingerprint(fields: list) -> str:
 IMPLAUSIBLE_COUNTY_SHARE = 0.25
 COUNTY_LAYER = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
 _ACRES: dict[str, float] | None = None
+_BOX: dict[str, tuple] = {}
 M_PER_DEG = 111_320.0
 SQ_M_PER_ACRE = 4046.8564224
 
@@ -335,6 +336,7 @@ def county_acres(name: str) -> float | None:
     global _ACRES
     if _ACRES is None:
         _ACRES = {}
+        _BOX.clear()
         try:
             with open(COUNTY_LAYER, encoding="utf-8") as fh:
                 layer = json.load(fh)
@@ -354,8 +356,21 @@ def county_acres(name: str) -> float | None:
                 for i in range(len(ring) - 1):
                     a += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
                 total += abs(a) * 0.5 * (M_PER_DEG ** 2) * scale
-            _ACRES[feat.get("properties", {}).get("name", "")] = total / SQ_M_PER_ACRE
+            nm = feat.get("properties", {}).get("name", "")
+            _ACRES[nm] = total / SQ_M_PER_ACRE
+            lons = [pt[0] for p in polys for ring in p for pt in ring]
+            _BOX[nm] = (min(lons), min(lats), max(lons), max(lats))
     return _ACRES.get(name)
+
+
+def county_box(name: str) -> tuple | None:
+    """A county's (west, south, east, north) in degrees, or None if unknown.
+
+    The same single parse as county_acres, for the same reason: one reading of
+    the county layer, so nothing downstream can measure against a second copy.
+    """
+    county_acres(name)                                   # fills both caches
+    return _BOX.get(name)
 
 
 # WHEN THE SIZE IS NOT THIS PARCEL'S, NOTHING MEASURED AT THAT SIZE IS EITHER.

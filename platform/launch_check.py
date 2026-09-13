@@ -29,7 +29,7 @@ gets ignored, and a gate that gets ignored protects nobody.
 Every check reports what it MEASURED, never what it assumes.
 """
 from __future__ import annotations
-import argparse, json, os, shutil, sqlite3, subprocess, sys, tempfile, time
+import argparse, glob, json, os, shutil, sqlite3, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORTAL = os.path.join(ROOT, "platform", "portal")
@@ -193,6 +193,60 @@ def check_ingestion() -> None:
            f"{len(led)} county conversion(s) balance: merged + parcels = keyed rows, "
            f"keyed + unkeyed = source rows" if led else
            "no conversion has been run since the ledger was added — nothing to check yet")
+
+
+def check_taxroll_ingestion() -> None:
+    """Did the tax-roll import lose source accounts it cannot account for?
+
+    The same defect as the parcel converter's, in the stage that carries
+    money. Thirteen readers ended `out[key] = _rec(...)` and reported
+    `accounts = n` where n counted the ROWS they had just overwritten: 59 roll
+    files claimed 7,331,932 accounts over 7,329,168 keys, so 2,764 source rows
+    were gone and the artifact's own books said otherwise.
+
+    What makes this worse than a count is what the rows carry — market value,
+    the productivity value under an open-space appraisal, exemptions — and
+    what reads them: tax_savings_est, rollback_est, the value screen and the
+    price card. Johnson's account R000055121 arrives twice saying 209,383 and
+    78,467; the old importer published whichever loaded last.
+
+    The repair must also not go the other way. Those rows are one account
+    joined to its buildings and agents, so counting each as an account would
+    have overstated Johnson's land market value by 5.7%. The invariant is
+    therefore not "rows == records" but that every row is ACCOUNTED for:
+    source = keyed + not keyed, keyed = merged + records, with the reason a
+    row was not keyed written down. This asks that arithmetic to close.
+    """
+    path = os.path.join(ROOT, "cad_local", "taxroll_ledger.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            led = (json.load(fh) or {}).get("counties") or {}
+    except (OSError, ValueError):
+        led = {}
+    bad = []
+    for county, e in sorted(led.items()):
+        try:
+            if e["rows_merged_into_a_record"] + e["records"] != e["keyed_rows"]:
+                bad.append(f"{county}: merged+records != keyed rows")
+            elif e["keyed_rows"] + e["rows_not_keyed"] != e["source_rows"]:
+                bad.append(f"{county}: keyed+not-keyed != source rows")
+            elif e["records"] != e["records_written"]:
+                bad.append(f"{county}: {e['records']:,} records read but {e['records_written']:,} written")
+        except (KeyError, TypeError):
+            bad.append(f"{county}: the ledger entry is not readable")
+    rolls = len(glob.glob(os.path.join(ROOT, "cad_local", "*.taxroll.json")))
+    report("no tax-roll import lost source accounts it cannot account for", CRITICAL, not bad,
+           f"{len(bad)} county roll import(s) do not balance: {'; '.join(bad[:3])}"
+           if bad else
+           f"{len(led)} county roll import(s) balance: merged + records = keyed rows, "
+           f"keyed + not keyed = source rows" if led else
+           "no roll has been imported since the ledger was added — nothing to check yet")
+    unmeasured = rolls - len(led)
+    if unmeasured > 0:
+        report("every tax-roll artifact on hand can prove its own books", ADVISORY, False,
+               f"{unmeasured} of {rolls} roll file(s) predate the ledger, so what their import "
+               f"dropped is not measurable without re-importing them "
+               f"(python3 platform/etl/taxroll_sweep.py --all --redo)")
 
     # THE PART THAT IS NOT REACHABLE, SAID PLAINLY. The 253 counties on disk
     # were converted by the old code, and what it deleted it did not record.
@@ -697,7 +751,7 @@ def main() -> None:
     print(f"ACRE AI launch check — {time.strftime('%Y-%m-%d %H:%M:%SZ', time.gmtime())}")
     print(f"index: {INDEX}\n")
     print("data")
-    check_index(); check_ingestion(); check_data_integrity()
+    check_index(); check_ingestion(); check_taxroll_ingestion(); check_data_integrity()
     check_optional_data(); check_disk()
     print("\nthe application")
     check_store(); check_secrets(); check_backup_restore()

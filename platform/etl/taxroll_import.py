@@ -140,6 +140,7 @@ class Roll:
         self.skipped: dict = {}            # why a row never reached a key
         self.disputed = 0                  # records that had to drop a field
         self.multi = 0                     # keys carrying several district accounts
+        self.merged = 0                    # rows that folded into a key already seen
 
     def skip(self, why: str, n: int = 1) -> None:
         self.skipped[why] = self.skipped.get(why, 0) + n
@@ -147,7 +148,9 @@ class Roll:
     def add(self, key: str, rec: dict, acct: str = "") -> None:
         """Offer one source row's record under `key`, from district account `acct`."""
         self.rows += 1
-        seen = self.accts.setdefault(key, {})
+        if key in self.accts:
+            self.merged += 1               # counted here, not derived from the answer:
+        seen = self.accts.setdefault(key, {})   # a grouping bug must break the equation
         seen[acct] = _agree(seen[acct], rec) if acct in seen else dict(rec)
 
     def finish(self) -> tuple[dict, dict]:
@@ -175,7 +178,7 @@ class Roll:
             if ids:
                 rec["acct"] = ids[0] if len(ids) == 1 else ids
             out[key] = rec
-        merged = self.rows - len(out)
+        merged = self.merged
         not_keyed = sum(self.skipped.values())
         led = {"source_rows": self.rows + not_keyed, "keyed_rows": self.rows, "rows_not_keyed": not_keyed,
                "why_not_keyed": dict(sorted(self.skipped.items())) or None,

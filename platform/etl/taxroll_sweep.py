@@ -84,7 +84,13 @@ def plain_download(url: str, dest: str) -> bool:
         return False
 
 
-def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False) -> dict:
+def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
+        keys_dir: str | None = None, stamp: bool = True) -> dict:
+    """cad_dir is where the artifact is WRITTEN; keys_dir is where the county's
+    own parcel keys are READ from. They differ only for a measurement run
+    (taxroll_recheck), which must choose the export's key column against the
+    real county file while writing nowhere near production. stamp=False leaves
+    the county file alone for the same reason."""
     from statewide_pull import fetch
     t0 = time.time()
     district = src.get("district", "auto")
@@ -115,9 +121,10 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False) -> dict:
                 path = ti.unnest(path, workdir); district = ti.sniff(path)
             if district in ("unknown", "nested"):
                 return {"status": "unknown_format", "why": "no export this reads inside (externalnal.tab, APPRAISAL_INFO.TXT, export_webprop.txt or a Property Data Export); an adapter is needed"}
-        keys = ti.county_keys(county, cad_dir)
+        kd = keys_dir or cad_dir
+        keys = ti.county_keys(county, kd)
         if district == "pacs":
-            recs, meta = ti.read_pacs(path, keys, ti.county_legals(county, cad_dir))
+            recs, meta = ti.read_pacs(path, keys, ti.county_legals(county, kd))
         elif district in ti.KEYED:
             recs, meta = ti.READERS[district](path, keys)
             meta["district"] = f"{county} County Appraisal District ({meta['district'].split(chr(39))[-1].strip()})"
@@ -128,7 +135,7 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False) -> dict:
             return {"status": "keys_do_not_match", "why": f"the export's ids match {share:.0%} of the county's keys (column {meta.get('key_column')})",
                     "accounts": meta["accounts"], "district": district}
         ti.write(county, recs, meta, cad_dir)
-        s = tb.run(county, cad_dir=cad_dir)
+        s = tb.run(county, cad_dir=cad_dir) if stamp else {"status": "ok", "stamped": None}
         s.update({"district": district, "key_share": round(share, 3), "accounts": meta["accounts"], "roll_year": meta.get("roll_year"), "source": src["url"], "secs": round(time.time() - t0)})
         return s
     except SystemExit as e:

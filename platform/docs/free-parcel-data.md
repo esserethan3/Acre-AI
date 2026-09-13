@@ -185,6 +185,67 @@ For sale dates, exemptions, and the freshest values, request the roll directly
   info@burnetad.org · (512) 756-8291
 - **Llano CAD** — https://esearch.llanocad.net/ · (325) 247-3065
 
+### The roll's rows are not accounts
+
+The same shape as `out[apn] = row`, one stage further on, in the file that
+carries money. Thirteen readers in `taxroll_import.py` ended
+`out[key] = _rec(...)` and then published `accounts = n` where `n` counted the
+rows they had just overwritten. Measured across the 59 roll files on disk:
+**7,331,932 accounts claimed, 7,329,168 keys kept, 2,764 rows gone** with the
+artifact's own books saying otherwise.
+
+The obvious reading of that — several taxable accounts colliding on one
+geographic id — is wrong, and it was worth proving rather than assuming. The
+four affected counties' exports were downloaded again and read row by row:
+
+| county | source rows | keys | district accounts | keys carrying >1 account |
+|---|---|---|---|---|
+| Johnson | 111,072 | 108,530 | 108,508 | **0** |
+| Bastrop | 71,521 | 71,390 | 71,390 | **0** |
+| Smith | 144,373 | 144,312 | (the key *is* the account) | 0 |
+| Bell | 166,812 | 166,777 | (the pid *is* the account) | 0 |
+
+A PACS export joins each account to its buildings, its agents and its situs and
+legal lines, so an account arrives on as many rows as it has of those. Of
+Johnson's 2,516 duplicate keys, 1,315 differ only on `YEAR_BUILT`, 759 only on
+the agent's name and address, 399 are byte-identical, and **two** disagree
+about money.
+
+Which makes the obvious repair the dangerous one. Counting each row as an
+account would have overstated Johnson's land market value by **5.7%**
+(12.72bn against 12.03bn) and Bastrop's by **2.8%** — a property priced once
+per building it happens to carry. Nothing is summed.
+
+**The model.** One record per parcel key, built from rows grouped by the
+district's own account. A record asserts only what its rows agree on: a field
+they disagree about is dropped rather than taken from whichever loaded last,
+and the record says why. Exemptions go to *unknown* rather than to a union no
+district published. Where a key carries several distinct accounts — undivided
+interests, a tract split across accounts — every account id is kept and the
+count is stated, because choosing one of them would be this defect wearing a
+different hat. The district's own account id rides on every record whatever
+key ACRE files it under, so the source identity is never lost.
+
+Johnson's account `R000055121` appears twice, saying 209,383 and 78,467. The
+old importer published 78,467 because that row loaded last; the record now
+says the market value is unknown and names the reason.
+
+**The books.** Every reader feeds one accumulator, which raises unless
+`source rows = keyed + not keyed` and `keyed = merged + records`, with the
+reason a row was not keyed written down. Six of the thirteen readers were
+silently *keep-first* rather than keep-last: their counts balanced by
+construction while they dropped rows just the same, which is why the ledger
+had to be built into the read rather than inferred from the artifact.
+`platform/etl/taxroll_recheck.py` re-imports a county from the district's own
+export and reports what changed without touching production, because a county
+whose records come out identical does not need a rebuild.
+
+**Downstream.** `taxroll_bulk` no longer reads an absent field as a measured
+no. An unknown `sa` was becoming `"none"` — turning "the roll cannot settle
+whether this land is appraised at productivity value" into the confident claim
+that it is not. `parcel.taxroll_note` carries the reason to the site document
+and the tax row.
+
 ## The wired flow
 
 ```

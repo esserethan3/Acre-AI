@@ -5609,6 +5609,125 @@ check(_cr_["001-0279-1269-001-00-00"]["sa"] == "open-space" and _cr_["001-0279-1
 check(_cr_["001-0279-1269-000-00-00"]["tot"] and _cr_["001-0308-1267-015-00-00"]["mkt"] == 45479 and "OWNER NEVER READ" not in json.dumps(_cr_), "an XV class is totally exempt; market reads from field 205; the owner column is never read")
 check("pacs_report" in _ti.KEYED and "pacs_csv" in _ti.KEYED, "both readers take the county's keys in the sweep")
 
+# ---- tax-account identity: the rows of a roll export are not accounts ----------
+# Every case below is a SHAPE the districts' real exports contain, written as a
+# concept rather than as an account number: nothing here names a parcel that
+# must exist, so the suite cannot be satisfied by a hard-coded exception.
+_NAL_HDR = ("ACCOUNT\tGEO ACCOUNT NUM\tLAND PTD\tLAND MKT VALUE\tPROD LAND VAL\tLAND ASSESSED VALUE\t"
+            "MKT VAL\tASSESSED VALUE\tYEAR_BUILT\tAGENT NAME\n")
+
+def _nal(rows, exrows=(), name="roll.zip"):
+    """A PACS tab export holding exactly these rows."""
+    path = os.path.join(_tmp, name)
+    with _zf.ZipFile(path, "w") as z:
+        z.writestr("externalnal.tab", _NAL_HDR + "".join("\t".join(str(c) for c in r) + "\n" for r in rows))
+        if exrows:
+            z.writestr("externalexemptions.tab",
+                       "ACCOUNT\tGEO ACCOUNT\tEXEMPT CD\tEXEMPT CD DESC\tJURISDICTION\tTAX DIST EXEMPT VAL\n"
+                       + "".join("\t".join(str(c) for c in r) + "\n" for r in exrows))
+    return path
+
+def _row(acct, geo, mkt, cls="A1", land=None, prod=0, landass=None, ass=None, yr="1998", agent="AGENT A"):
+    land = mkt if land is None else land
+    landass = land if landass is None else landass
+    return [acct, geo, cls, land, prod, landass, mkt, mkt if ass is None else ass, yr, agent]
+
+# 1. rows that are truly identical: one account, one record, nothing lost but the repeat
+_r, _m = _ti.read_pacs(_nal([_row("R1", "G-1", 100000), _row("R1", "G-1", 100000)], name="dup_exact.zip"), {"G-1"})
+_l = _m["ledger"]
+check(len(_r) == 1 and _r["G-1"]["mkt"] == 100000 and _r["G-1"].get("note") is None
+      and _l["keyed_rows"] == 2 and _l["rows_merged_into_a_record"] == 1 and _l["records"] == 1
+      and _l["records_with_disputed_fields"] == 0,
+      "two byte-identical source rows are one account said twice: one record, the repeat counted, nothing disputed")
+
+# 2. the join fan-out: one account, several buildings. The money must be counted ONCE.
+_r, _m = _ti.read_pacs(_nal([_row("R1", "G-1", 500000, yr="1998"), _row("R1", "G-1", 500000, yr="2011"),
+                             _row("R2", "G-2", 250000)], name="dup_bld.zip"), {"G-1", "G-2"})
+check(len(_r) == 2 and _r["G-1"]["mkt"] == 500000 and sum(v["mkt"] for v in _r.values()) == 750000
+      and _m["ledger"]["rows_merged_into_a_record"] == 1,
+      "an account joined to two buildings is ONE account at its own value — summing the rows would price the property twice")
+
+# 3. conflicting money on one account: the winner is nobody, and the record says so
+_r, _m = _ti.read_pacs(_nal([_row("R1", "G-1", 209383), _row("R1", "G-1", 78467)], name="dup_money.zip"), {"G-1"})
+check("mkt" not in _r["G-1"] and _r["G-1"]["note"] and _m["ledger"]["records_with_disputed_fields"] == 1
+      and _r["G-1"]["acct"] == "R1",
+      "two rows for one account that disagree about market value leave it unknown, not set to whichever loaded last")
+
+# 4. conflicting exemption/ag facts: unknown, never a union nobody published
+_r, _m = _ti.read_pacs(_nal([_row("R1", "G-1", 300000, cls="D1", prod=600, landass=600, ass=600),
+                             _row("R1", "G-1", 300000, cls="A1")], name="dup_ag.zip"),
+                       {"G-1"})
+check(_r["G-1"].get("sa") is None and _r["G-1"].get("cls") is None and _r["G-1"]["note"],
+      "rows that disagree whether the land is appraised at productivity value leave the special appraisal UNKNOWN")
+_r2, _ = _ti.read_pacs(_nal([_row("R1", "G-1", 100000), _row("R1", "G-1", 100000)],
+                            [["R1", "G-1", "HS", "Homestead", "126", "33000"]], name="dup_ex_same.zip"), {"G-1"})
+check(_r2["G-1"]["ex"] == ["HS"], "...while rows that agree keep what they agree on")
+
+# 5. several DISTINCT accounts on one parcel key: kept, counted, never summed
+_r, _m = _ti.read_pacs(_nal([_row("R1", "G-1", 400000), _row("R2", "G-1", 400000), _row("R3", "G-2", 90000)],
+                            name="cotenancy.zip"), {"G-1", "G-2"})
+check(_r["G-1"]["accounts"] == 2 and _r["G-1"]["acct"] == ["R1", "R2"] and _r["G-1"]["mkt"] == 400000
+      and _m["ledger"]["keys_with_several_accounts"] == 1,
+      "two district accounts on one parcel key are both recorded and the value is stated ONCE — co-tenancy is not two properties")
+_r, _ = _ti.read_pacs(_nal([_row("R1", "G-1", 400000), _row("R2", "G-1", 111111)], name="cotenancy_diff.zip"), {"G-1"})
+check("mkt" not in _r["G-1"] and _r["G-1"]["accounts"] == 2 and "disagree" in _r["G-1"]["note"],
+      "...and where those accounts disagree the figure is unknown rather than one of them")
+
+# 6. row order cannot change the answer
+_a, _ = _ti.read_pacs(_nal([_row("R1", "G-1", 5), _row("R2", "G-1", 7), _row("R3", "G-2", 9)], name="ord1.zip"), {"G-1", "G-2"})
+_b, _ = _ti.read_pacs(_nal([_row("R3", "G-2", 9), _row("R2", "G-1", 7), _row("R1", "G-1", 5)], name="ord2.zip"), {"G-1", "G-2"})
+check(_a == _b, "the same export in a different row order produces the same records, byte for byte")
+
+# 7. a row with no id is not keyed, and the ledger says why rather than losing it
+_r, _m = _ti.read_pacs(_nal([_row("R1", "G-1", 10), _row("R2", "", 20)], name="blank.zip"), {"G-1"})
+_l = _m["ledger"]
+check(len(_r) == 1 and _l["rows_not_keyed"] == 1 and _l["why_not_keyed"]
+      and _l["source_rows"] == _l["keyed_rows"] + _l["rows_not_keyed"],
+      "a row carrying no id is counted as not keyed, with the reason, instead of vanishing")
+
+# 8. the books balance, and the meta reports RECORDS rather than the rows it dropped
+_r, _m = _ti.read_pacs(_nal([_row("R1", "G-1", 10), _row("R1", "G-1", 10), _row("R2", "G-2", 20), _row("R3", "", 30)],
+                            name="ledger.zip"), {"G-1", "G-2"})
+_l = _m["ledger"]
+check(_m["accounts"] == len(_r) == 2 and _l["source_rows"] == 4 and _l["keyed_rows"] == 3 and _l["rows_not_keyed"] == 1
+      and _l["rows_merged_into_a_record"] + _l["records"] == _l["keyed_rows"],
+      "the ledger balances both equations and meta.accounts counts records kept, not source rows seen")
+
+# 9. an unbalanced accumulator must RAISE rather than publish a number it cannot justify
+_bad = _ti.Roll(); _bad.add("K", {"mkt": 1}, "R1"); _bad.rows = 99   # a row counted but never grouped
+try:
+    _bad.finish(); _raised = False
+except ValueError:
+    _raised = True
+check(_raised, "books that do not balance stop the import instead of being written out")
+
+# 10. a scratch import leaves no trace in the production ledger
+_scratch = os.path.join(_tmp, "scratchcad"); os.makedirs(_scratch, exist_ok=True)
+_before = os.path.exists(os.path.join(_ti.CAD, "taxroll_ledger.json")) and open(os.path.join(_ti.CAD, "taxroll_ledger.json"), encoding="utf-8").read()
+_ti.write("Fixtureville", _r, _m, cad_dir=_scratch)
+_after_l = os.path.exists(os.path.join(_ti.CAD, "taxroll_ledger.json")) and open(os.path.join(_ti.CAD, "taxroll_ledger.json"), encoding="utf-8").read()
+check(os.path.exists(os.path.join(_scratch, "taxroll_ledger.json")) and _before == _after_l
+      and "Fixtureville" not in (_after_l or ""),
+      "an import into a scratch directory writes its ledger there and never into the production one")
+
+# 11. downstream: an unknown field is not stamped as a measured "no"
+import sitelines as _sitelines
+_amb = {"sa": "none", "ex": [], "note": "the district's own rows for this account disagree"}
+_st = _tb.stamps_for({}, _amb, 2.5, "X roll")
+_unknown = _tb.stamps_for({}, {"ex": [], "note": "n"}, 2.5, "X roll")
+check(_st["parcel.special_appraisal"] == "none" and "parcel.taxroll_note" in _st
+      and "parcel.special_appraisal" not in _unknown and "parcel.tax_exempt" not in _unknown
+      and "parcel.taxroll_note" in _unknown,
+      "a record that cannot say whether the land is open-space leaves the field unstamped — absent is not 'none'")
+check("disagree" in (_sitelines.exemption_clause({"parcel.exemptions": "", "parcel.taxroll_note": "the district's own rows for this account disagree"}) or ""),
+      "and the reason reaches the reader on the tax row rather than showing as a silent gap")
+
+# 12. no reader still ends in a bare overwrite
+import re as _re
+_src = open(_ti.__file__, encoding="utf-8").read()
+check(_src.count("roll.finish()") == len(_ti.READERS) and not _re.search(r"^\s+out\[\w+\] = _rec\(", _src, _re.M),
+      f"every one of the {len(_ti.READERS)} readers accounts for its rows; none assigns a record straight into a dict")
+
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))
 import geometry as _geo

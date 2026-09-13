@@ -230,6 +230,41 @@ Johnson's account `R000055121` appears twice, saying 209,383 and 78,467. The
 old importer published 78,467 because that row loaded last; the record now
 says the market value is unknown and names the reason.
 
+**And a second population, in a different reader.** The fixed-width PACS
+export (`pacs_fixed`, the flavour most small districts post) was *keep-first*
+rather than keep-last, so its counts balanced by construction while it dropped
+rows just the same — which is why it had to be re-imported to be seen at all.
+There, one parcel key really does carry several district accounts: Bandera 171
+of 34,060, Bandera's export read directly:
+
+```
+geo_id 00286-09420-0021, 310.13 acres, three accounts
+  139009   market 1,170,025   ag use 12,490      <- the whole tract
+  195941   market   585,013   ag use  6,245      <- an undivided half
+  195942   market   585,013   ag use  6,245      <- the other half
+```
+
+585,013 + 585,013 = 1,170,026, and 6,245 + 6,245 = 12,490 exactly: the parent
+account and its two fractional interests are all in the same file. Summing
+them would price a 1.17m tract at 2.34m. Keeping the first would say 1,170,025
+and keeping the last 585,013, and the old importer's answer depended on
+nothing but file order.
+
+The population is not one thing, which is why no single arithmetic is right:
+
+| shape | evidence | Bandera |
+|---|---|---|
+| fractional interests, values are shares | shares sum to the parent account | — |
+| undivided interests, each account states the whole | rows identical, legal says "Und" | — |
+| genuinely different tracts under one district geo key | different acreage and state class | 23 |
+| same ground, several accounts | same legal acreage on every account | 148 |
+
+So the record keeps every account id, states how many, and leaves what they
+disagree on unknown. Where the acreage differs the accounts are different
+tracts sharing a district survey-and-tract key, and which one the county
+parcel is cannot be settled without the district's own parcel-to-account
+mapping — so ACRE says that rather than choosing.
+
 **The books.** Every reader feeds one accumulator, which raises unless
 `source rows = keyed + not keyed` and `keyed = merged + records`, with the
 reason a row was not keyed written down. Six of the thirteen readers were

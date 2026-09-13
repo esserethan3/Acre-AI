@@ -37,10 +37,12 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "etl")); sys.path.insert(0, os
 import taxroll_import as ti                                        # noqa: E402
 import taxroll_sweep as ts                                         # noqa: E402
 import taxroll_bulk as tb                                          # noqa: E402
+import jobrun                                                      # noqa: E402
 
 CAD = os.path.join(ROOT, "cad_local")
 REPORT = os.path.join(CAD, "taxroll_recheck.json")
 PROVENANCE = ("acct", "accounts", "note")      # fields the repair adds; not a change in what the roll says
+MAX_TRIES = 3                                  # bounded: a district that refuses three times is blocked, not retried forever
 
 
 def body(rec: dict) -> dict:
@@ -80,10 +82,25 @@ def compare(new: dict, county: str, meta: dict, cad_dir: str = CAD) -> dict:
 
 
 def one(county: str, src: dict, apply: bool, workroot: str) -> dict:
-    """Download, re-read, compare. Promotes only with --apply, only if changed."""
+    """Download, re-read, compare. Promotes only with --apply, only if changed.
+
+    The county is held for the duration. Two runs rewriting one county's roll,
+    its ledger and its parcel file at the same time would interleave two
+    correct answers into one wrong one, and neither would know."""
     t0 = time.time()
     scratch = os.path.join(workroot, county.replace(" ", "_"))
     os.makedirs(scratch, exist_ok=True)
+    try:
+        with jobrun.lock_unit(f"taxroll-{county}"):
+            return _read_and_maybe_apply(county, src, apply, scratch, t0)
+    except jobrun.Held as e:
+        return {"status": "blocked", "why": f"another writer holds this county ({e})",
+                "secs": round(time.time() - t0)}
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
+def _read_and_maybe_apply(county: str, src: dict, apply: bool, scratch: str, t0: float) -> dict:
     try:
         # taxroll_sweep.one does the download-and-read; point its output at the
         # scratch directory so nothing here can touch a production artifact.
@@ -122,8 +139,6 @@ def one(county: str, src: dict, apply: bool, workroot: str) -> dict:
         return out
     except Exception as e:                                          # noqa: BLE001 — one county must not stop the sweep
         return {"status": "failed", "why": f"{type(e).__name__}: {str(e)[:240]}", "secs": round(time.time() - t0)}
-    finally:
-        shutil.rmtree(scratch, ignore_errors=True)
 
 
 def _ledgered(county: str) -> bool:
@@ -188,6 +203,7 @@ def main() -> None:
     ap.add_argument("--report", action="store_true", help="summarise what has been measured so far")
     ap.add_argument("--redo", action="store_true", help="re-measure counties already in the report")
     ap.add_argument("--workdir", default=os.path.join(CAD, "src", "recheck"))
+    ap.add_argument("--run-id", dest="run_id", help="resume a previous run: its completed counties are not redone")
     a = ap.parse_args()
     rep = load()
     if a.report:
@@ -198,12 +214,35 @@ def main() -> None:
     if not want:
         ap.error("--all or --only")
     os.makedirs(a.workdir, exist_ok=True)
+    todo = [c for c in want if a.redo or rep.get(c, {}).get("status") != "ok"]
+    run = jobrun.Run("taxroll_recheck" + ("-apply" if a.apply else ""), run_id=a.run_id,
+                     total=len(todo), outputs=(REPORT, os.path.join(CAD, "taxroll_ledger.json")))
+    done_already = set(run.done_units())
+    print(f"run {run.id}  ({len(todo)} county/counties"
+          + (f", resuming past {len(done_already)} already finished" if done_already else "") + ")", flush=True)
+    failed = []
     for i, county in enumerate(want, 1):
         if county in rep and not a.redo and rep[county].get("status") == "ok":
             continue
+        if county in done_already:
+            continue                       # a completed checkpoint is never redone on resume
+        run.stage(f"reading {county}")
         print(f"[{i}/{len(want)}] {county} …", flush=True)
-        rep[county] = one(county, srcs[county], a.apply, a.workdir)
+        for attempt in range(1, MAX_TRIES + 1):
+            rep[county] = one(county, srcs[county], a.apply, a.workdir)
+            if rep[county].get("status") in ("ok", "blocked") or attempt == MAX_TRIES:
+                break
+            n = run.retry(county)
+            print(f"    attempt {attempt} failed ({str(rep[county].get('why'))[:60]}); "
+                  f"retrying ({n}/{MAX_TRIES})", flush=True)
+            time.sleep(min(30 * attempt, 120))
         e = rep[county]
+        if e.get("status") == "ok":
+            run.completed(county, checkpoint=os.path.join(CAD, f"{county}.taxroll.json"))
+        elif e.get("status") in ("blocked", "download_failed", "unknown_format", "keys_do_not_match"):
+            run.blocked(county, f"{e.get('status')}: {str(e.get('why'))[:200]}")
+        else:
+            failed.append(county); run.beat()
         if e.get("status") == "ok":
             led, cp = e["ledger"], e["compare"]
             print(f"    {led['source_rows']:,} rows -> {led['records']:,} records "
@@ -213,7 +252,29 @@ def main() -> None:
         else:
             print(f"    {e.get('status')}: {str(e.get('why'))[:120]}  ({e.get('secs')}s)", flush=True)
         save(rep)
+
+    def outputs_are_usable() -> tuple:
+        """Terminal success has to mean the artifacts are good, not that the
+        loop reached its end: a run that wrote an unbalanced ledger has failed
+        however cleanly it exited."""
+        try:
+            with open(os.path.join(CAD, "taxroll_ledger.json"), encoding="utf-8") as fh:
+                led = (json.load(fh) or {}).get("counties") or {}
+        except (OSError, ValueError) as err:
+            return False, f"the ledger is unreadable: {err}"
+        bad = [c for c, x in led.items()
+               if x.get("rows_merged_into_a_record", 0) + x.get("records", 0) != x.get("keyed_rows")
+               or x.get("keyed_rows", 0) + x.get("rows_not_keyed", 0) != x.get("source_rows")]
+        if bad:
+            return False, f"{len(bad)} county ledger(s) do not balance: {', '.join(bad[:3])}"
+        return True, f"{len(led)} county ledger(s) balance"
+
+    state = run.finish(ok=not failed, exit_code=1 if failed else 0,
+                       why=f"{len(failed)} county/counties failed: {', '.join(failed[:4])}" if failed else None,
+                       validate=outputs_are_usable)
+    print(f"\nrun {run.id}: {state.upper()}")
     summarise(rep)
+    raise SystemExit(0 if state == jobrun.SUCCEEDED else 1)
 
 
 if __name__ == "__main__":

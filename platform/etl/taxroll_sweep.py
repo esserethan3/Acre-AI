@@ -125,9 +125,10 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
         keys = ti.county_keys(county, kd)
         if district == "pacs":
             recs, meta = ti.read_pacs(path, keys, ti.county_legals(county, kd))
+            meta["district"] = ti.district_label(county, meta["district"])
         elif district in ti.KEYED:
             recs, meta = ti.READERS[district](path, keys)
-            meta["district"] = f"{county} County Appraisal District ({meta['district'].split(chr(39))[-1].strip()})"
+            meta["district"] = ti.district_label(county, meta["district"])
         else:
             recs, meta = ti.READERS[district](path)
         share = (sum(1 for k in keys if k in recs) / len(keys)) if keys else 0.0

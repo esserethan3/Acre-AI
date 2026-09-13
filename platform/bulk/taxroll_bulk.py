@@ -44,7 +44,7 @@ rates and values of each of the three years, and a homestead's school-tax
 ceiling and cap are not modelled.
 """
 from __future__ import annotations
-import argparse, glob, json, os, sys, time
+import argparse, glob, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +63,23 @@ def rate_for(county: str, in_city, school_district) -> float | None:
     """The parcel's known units' total rate per $100, or None where landtax has no county."""
     t = landtax.rates_for(county, in_city, school_district)
     return t["total"] if t else None
+
+
+def source_line(meta: dict) -> str:
+    """Where a stamp came from, in words, for the customer: which district's
+    file, which roll year, and the date of the file itself.
+
+    One shape for every district, so nothing reads as "spreadsheet roll roll
+    2026" and nothing has to be guessed at:
+
+        HCAD, 2026 roll, file of 2026-07-22
+        PACS export, fixed width, 2026 roll, file of 2026-07-19
+    """
+    d = meta.get("district") or "the district"
+    m = re.match(r"(?i)^.*?appraisal district\s*\((.*)\)\s*$", d)
+    label = (m.group(1) if m else d).strip()
+    year = f", {meta['roll_year']} roll" if meta.get("roll_year") else ""
+    return f"{label}{year}, file of {meta.get('as_of', '?')}"
 
 
 def stamps_for(rec: dict, tr: dict, rate: float | None, asof: str) -> dict:
@@ -108,7 +125,7 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
     with open(roll, encoding="utf-8") as fh:
         tax = json.load(fh)
     meta = tax.pop("_meta", {})
-    asof = f"{meta.get('district', 'district').split(' (')[-1].rstrip(')')} roll" + (f" {meta['roll_year']}" if meta.get("roll_year") else "") + f", file of {meta.get('as_of', '?')}"
+    asof = source_line(meta)
     was_gz = cadio.is_gzipped(path)
     data, st = cadio.read_lite(path, ("parcel.in_city", "parcel.school_district"))
     updates, n_sa, n_tot, n_hs, n_roll, unmatched, n_amb = {}, 0, 0, 0, 0, 0, 0

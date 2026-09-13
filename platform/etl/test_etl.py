@@ -5446,8 +5446,20 @@ finally:
 _after = json.load(open(os.path.join(_td, "Fakeco.json"), encoding="utf-8"))
 check(_sum["status"] == "ok" and _sum["stamped"] == 2 and _sum["unmatched"] == 1 and _sum["open_space"] == 1 and _sum["homestead"] == 1
       and _after["R005453"]["parcel.rollback_est"] == round((1527191 - 43813) * 0.025 * 3.3) and "parcel.exemptions" not in _after["R999999"]
-      and _after["R005457"]["parcel.taxroll_asof"].startswith("WCAD roll"),
+      and _after["R005457"]["parcel.taxroll_asof"] == "WCAD, file of 2026-07-30",
       "the pass stamps every parcel the export holds at the parcel's own rate and leaves the one it does not hold alone")
+check(_tb.source_line({"district": "Ector County Appraisal District (spreadsheet roll)", "roll_year": "2026", "as_of": "2026-07-22"})
+      == "spreadsheet roll, 2026 roll, file of 2026-07-22"
+      and _tb.source_line({"district": "Harris Central Appraisal District (HCAD)", "roll_year": "2025", "as_of": "2026-09-06"})
+      == "HCAD, 2025 roll, file of 2026-09-06"
+      and " roll roll" not in _tb.source_line({"district": "X County Appraisal District (PACS export, fixed width)", "roll_year": "2026", "as_of": "2026-01-01"}),
+      "the provenance a customer reads names the district's own file and its date, and never doubles a word")
+_dl = _ti.district_label
+check(_dl("Ector", "the appraisal district's spreadsheet roll") == "Ector County Appraisal District (spreadsheet roll)"
+      and _dl("Harris", "Harris Central Appraisal District (HCAD)") == "Harris Central Appraisal District (HCAD)"
+      and _dl("Travis", "the appraisal district's PACS export (fixed width)") == "Travis County Appraisal District (PACS export, fixed width)"
+      and _dl("Travis", _dl("Travis", "the appraisal district's PACS export (fixed width)")) == _dl("Travis", "the appraisal district's PACS export (fixed width)"),
+      "the district label is readable, leaves a district's own name alone, and is idempotent over its own output")
 # the tax row
 _row = _sl.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "AG", "parcel.special_appraisal": "open-space", "parcel.ag_use_value": 43813.0, "parcel.ag_market_value": 1527191.0,
                      "parcel.tax_savings_est": 29668, "parcel.rollback_est": 97904, "parcel.taxroll_asof": "WCAD roll, file of 2026-07-30"})

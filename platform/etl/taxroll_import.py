@@ -180,9 +180,18 @@ class Roll:
             out[key] = rec
         merged = self.merged
         not_keyed = sum(self.skipped.values())
+        # Five counts that are NOT the same number and must never be reported
+        # as one. `records` is parcel aggregates; `district_accounts` is how
+        # many accounts the district actually published behind them. Equality
+        # between a metadata field and a record count proves that the file was
+        # written whole — it proves nothing at all about accounts.
+        accts = set()
+        for key, seen in self.accts.items():
+            accts.update(a for a in seen if a)
         led = {"source_rows": self.rows + not_keyed, "keyed_rows": self.rows, "rows_not_keyed": not_keyed,
                "why_not_keyed": dict(sorted(self.skipped.items())) or None,
                "rows_merged_into_a_record": merged, "records": len(out),
+               "district_accounts": len(accts),
                "keys_with_several_accounts": self.multi, "records_with_disputed_fields": self.disputed}
         if merged + len(out) != self.rows:
             raise ValueError(f"tax-roll books do not balance: {self.rows:,} keyed rows != "
@@ -727,11 +736,18 @@ def read_webprop(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
     keyfn = KEY_FORMS[form]
     roll = Roll()
     for r in rows:
+        # WHAT the account is, before WHETHER it has an id. The other order
+        # counts a personal-property account with no geo id as a missing
+        # identifier, and Midland's audit then showed 14,879 "lost" rows where
+        # 8,923 are P accounts the district bills on chattels and 5,946 are
+        # mobile homes billed apart from any land. Eight were real property.
+        wid = (r.get("webprop_id") or "").strip()
+        if not wid.startswith(("R", "M")):
+            roll.skip("not a real or mobile-home account"); continue
         raw = (r.get(keycol) or "").strip()
         if not raw:
-            roll.skip("no id in the export's key column"); continue
-        if not (r.get("webprop_id") or "").startswith(("R", "M")):
-            roll.skip("not a real or mobile-home account"); continue
+            roll.skip("a real or mobile-home account with no geo id" if wid.startswith("R")
+                      else "a separately-billed mobile home with no geo id"); continue
         key = keyfn(raw)
         codes = list(WEB_HS.get((r.get("webprop_hscode") or "").strip().upper(), []))
         dv = (r.get("webprop_dvcode") or "0").strip()
@@ -982,11 +998,11 @@ def read_xlsx(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
     keyfn = KEY_FORMS[form]
     roll = Roll()
     for r in rows:
+        if r["cls"][:1] in ("L", "J", "G", "M") and not r["cls"].startswith("M1"):
+            roll.skip("personal, utility or mineral class, not a parcel"); continue
         raw = r[keycol]
         if not raw:
             roll.skip("no id in the export's key column"); continue
-        if r["cls"][:1] in ("L", "J", "G", "M") and not r["cls"].startswith("M1"):
-            roll.skip("personal, utility or mineral class, not a parcel"); continue
         key = keyfn(raw)
         codes = [pacs_code(c) for c in re.split(r"[,; /]+", r["ex"]) if c.strip() and c.strip().upper() != "NONE"]
         ag = r["cls"].upper().startswith("D1")
@@ -1212,6 +1228,33 @@ def fetch_district(district: str, dest_dir: str, year: int) -> str:
     raise SystemExit(f"no fetcher for {district}")
 
 
+def district_label(county: str, generic: str) -> str:
+    """"Ector County Appraisal District (spreadsheet roll)" — a sentence a
+    customer can read, from the generic label a reader returns.
+
+    The first version split on the apostrophe, so "the appraisal district's
+    spreadsheet roll" became "s spreadsheet roll", and eleven counties told
+    their customers the data came from "s spreadsheet roll roll 2026". A
+    provenance line nobody can read is not provenance.
+
+    Idempotent, because it has to run over labels this function already
+    produced: nested parentheses are flattened to a comma rather than left to
+    accumulate, and a district's own name (HCAD, DCAD, TAD) passes through."""
+    g = (generic or "").strip()
+    m = re.match(r"(?i)^(.*?appraisal district)\s*\((.*)\)\s*$", g)
+    if m:
+        inner = re.sub(r"^s\s+", "", m.group(2).strip())
+        inner = re.sub(r"\s*\(([^()]*)\)", r", \1", inner).strip(" ,")
+        return f"{m.group(1)} ({inner})" if inner else m.group(1)
+    for marker in ("appraisal district's ", "district's ", "'s "):
+        if marker in g:
+            g = g.split(marker, 1)[1].strip(); break
+    else:
+        g = re.sub(r"^the\s+", "", g)
+    g = re.sub(r"\s*\(([^()]*)\)", r", \1", g).strip(" ,")
+    return f"{county} County Appraisal District ({g})" if g else f"{county} County Appraisal District"
+
+
 def ledger(county: str, entry: dict, dest: str) -> str | None:
     """What the import did to this county's roll, beside the file it wrote.
 
@@ -1245,7 +1288,15 @@ def write(county: str, recs: dict, meta: dict, cad_dir: str = CAD) -> str:
                          total_exempt=sum(1 for r in recs.values() if r.get("tot")),
                          homestead=sum(1 for r in recs.values() if "HS" in (r.get("ex") or [])),
                          exemptions_known=sum(1 for r in recs.values() if r.get("ex") is not None),
-                         ambiguous=sum(1 for r in recs.values() if r.get("note")))
+                         ambiguous=sum(1 for r in recs.values() if r.get("note")),
+                         # `accounts` has always been the number of RECORDS in this file, not the
+                         # number of district accounts behind them; it is kept under that name so
+                         # every existing reader still works, and the two honest names sit beside it.
+                         parcel_records=len(recs),
+                         district_accounts=(meta.get("ledger") or {}).get("district_accounts"),
+                         counts_note=("`accounts` counts parcel records in this file. One record can "
+                                      "carry several district accounts (see `acct`), and "
+                                      "`district_accounts` is how many there are."))
     os.makedirs(cad_dir, exist_ok=True)
     tmp = dest + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -1278,7 +1329,7 @@ def main() -> None:
             raise SystemExit(f"{src}: no PACS export inside (neither externalnal.tab nor APPRAISAL_INFO.TXT)")
     if district in KEYED:
         recs, meta = READERS[district](src, county_keys(a.county, a.cad_dir))
-        meta["district"] = f"{a.county} County Appraisal District ({meta['district'].split(chr(39))[-1].strip()})"
+        meta["district"] = district_label(a.county, meta["district"])
     else:
         recs, meta = READERS[district](src)
     dest = write(a.county, recs, meta, a.cad_dir)

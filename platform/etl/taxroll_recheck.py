@@ -100,16 +100,39 @@ def one(county: str, src: dict, apply: bool, workroot: str) -> dict:
         led = meta.get("ledger") or {}
         out = {"status": "ok", "district": res.get("district"), "ledger": led,
                "compare": compare(new, county, meta), "secs": round(time.time() - t0)}
-        if apply and out["compare"].get("old_records") is not None and (
-                out["compare"]["added"] or out["compare"]["removed"] or out["compare"]["changed"]):
+        cp = out["compare"]
+        moved = bool(cp.get("added") or cp.get("removed") or cp.get("changed"))
+        # A county whose records come out identical can still be carrying an
+        # artifact that cannot prove its own books: Bastrop, Bell and Smith are
+        # byte-identical in every record and their metadata still reports the
+        # SOURCE ROW count, which is the original discrepancy. Rewriting the
+        # artifact fixes that and writes the ledger; re-stamping 7.3M parcels
+        # with values identical to the ones already there would not.
+        unprovable = (cp.get("old_meta_accounts") is not None
+                      and cp.get("old_meta_accounts") != cp.get("old_records")) or not _ledgered(county)
+        if apply and cp.get("old_records") is not None and (moved or unprovable):
             ti.write(county, new, meta)
-            out["stamped"] = tb.run(county)
             out["applied"] = True
+            if moved:
+                out["stamped"] = tb.run(county)
+            else:
+                out["stamped"] = {"status": "skipped",
+                                  "why": "every record is identical; the artifact and its ledger were "
+                                         "rewritten, the parcels were not re-stamped"}
         return out
     except Exception as e:                                          # noqa: BLE001 — one county must not stop the sweep
         return {"status": "failed", "why": f"{type(e).__name__}: {str(e)[:240]}", "secs": round(time.time() - t0)}
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
+
+
+def _ledgered(county: str) -> bool:
+    """Does this county's import already keep books the gate can read?"""
+    try:
+        with open(os.path.join(CAD, "taxroll_ledger.json"), encoding="utf-8") as fh:
+            return county in ((json.load(fh) or {}).get("counties") or {})
+    except (OSError, ValueError):
+        return False
 
 
 def load() -> dict:

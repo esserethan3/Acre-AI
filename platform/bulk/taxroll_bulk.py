@@ -30,6 +30,11 @@ For every parcel whose account is in the district's export:
                                at today's values and rate — an estimate
     parcel.taxroll_asof        the district, roll year and file date the
                                stamps came from
+    parcel.taxroll_note        why something above is missing: the district's
+                               own rows for the account disagreed, or several
+                               accounts share the parcel key. A field they do
+                               not agree on is left unstamped rather than
+                               taken from whichever row loaded last
 A county without a district export on hand is left as it is and the pass
 says so — nothing is inferred from StratMap's state class, which is blank
 in most counties and misses open-space land where it is filled. A parcel in
@@ -48,7 +53,7 @@ import landtax                                                     # noqa: E402
 
 CAD = os.path.join(ROOT, "cad_local")
 FIELDS = ("parcel.exemptions", "parcel.homestead", "parcel.tax_exempt", "parcel.special_appraisal", "parcel.ag_use_value",
-          "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof")
+          "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof", "parcel.taxroll_note")
 ROLLBACK_YEARS = 3          # Tax Code 23.55(a): the three tax years preceding the change of use
 ROLLBACK_INTEREST = 0.05    # 23.55(a): 5% a year from the date each year's tax would have been due
 ROLLBACK_FACTOR = sum(1.0 + ROLLBACK_INTEREST * y for y in range(1, ROLLBACK_YEARS + 1))   # 3.30 × one year's difference
@@ -61,12 +66,28 @@ def rate_for(county: str, in_city, school_district) -> float | None:
 
 
 def stamps_for(rec: dict, tr: dict, rate: float | None, asof: str) -> dict:
-    """The parcel's stamps from its tax-roll record."""
+    """The parcel's stamps from its tax-roll record.
+
+    A field the record does not carry is NOT stamped. That matters since the
+    importer began dropping fields its source rows disagree about: reading an
+    absent `sa` as "none" would turn "the district's rows do not agree
+    whether this land is appraised at productivity value" into the confident
+    claim that it is not, and an absent `tot` into "not exempt". Both are
+    exactly the fabrication this whole repair exists to stop, so an absent
+    field stays unstamped and the parcel keeps whatever is known about it —
+    which is nothing.
+    """
     ex = tr.get("ex")
-    out = {"parcel.tax_exempt": bool(tr.get("tot")), "parcel.special_appraisal": tr.get("sa") or "none", "parcel.taxroll_asof": asof}
+    out = {"parcel.taxroll_asof": asof}
+    if "tot" in tr:
+        out["parcel.tax_exempt"] = bool(tr["tot"])
+    if "sa" in tr:
+        out["parcel.special_appraisal"] = tr["sa"] or "none"
+    if tr.get("note"):
+        out["parcel.taxroll_note"] = str(tr["note"])
     if ex is not None:                                           # None: the export names no exemptions at all — say nothing, not "none"
         out["parcel.exemptions"] = ",".join(ex); out["parcel.homestead"] = "HS" in ex
-    if out["parcel.special_appraisal"] == "open-space":
+    if out.get("parcel.special_appraisal") == "open-space":
         agu, agm = tr.get("agu"), tr.get("agm")
         if agu is not None:
             out["parcel.ag_use_value"] = float(agu)
@@ -90,7 +111,7 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
     asof = f"{meta.get('district', 'district').split(' (')[-1].rstrip(')')} roll" + (f" {meta['roll_year']}" if meta.get("roll_year") else "") + f", file of {meta.get('as_of', '?')}"
     was_gz = cadio.is_gzipped(path)
     data, st = cadio.read_lite(path, ("parcel.in_city", "parcel.school_district"))
-    updates, n_sa, n_tot, n_hs, n_roll, unmatched = {}, 0, 0, 0, 0, 0
+    updates, n_sa, n_tot, n_hs, n_roll, unmatched, n_amb = {}, 0, 0, 0, 0, 0, 0
     rates = {}
     for apn, r in data.items():
         tr = tax.get(apn)
@@ -102,10 +123,11 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
             rates[key] = rate_for(county, key[0], key[1])
         u = stamps_for(r, tr, rates[key], asof)
         updates[apn] = u
-        n_sa += u["parcel.special_appraisal"] == "open-space"; n_tot += u["parcel.tax_exempt"]; n_hs += bool(u.get("parcel.homestead"))
+        n_sa += u.get("parcel.special_appraisal") == "open-space"; n_tot += bool(u.get("parcel.tax_exempt")); n_hs += bool(u.get("parcel.homestead"))
         n_roll += "parcel.rollback_est" in u
+        n_amb += "parcel.taxroll_note" in u
     summary = {"status": "ok", "parcels": len(data), "stamped": len(updates), "unmatched": unmatched, "open_space": n_sa,
-               "rollback_estimated": n_roll, "total_exempt": n_tot, "homestead": n_hs, "asof": asof}
+               "rollback_estimated": n_roll, "total_exempt": n_tot, "homestead": n_hs, "ambiguous": n_amb, "asof": asof}
     if not dry:
         cadio.stamp(path, updates, st, drop=FIELDS)
         if was_gz:

@@ -110,6 +110,108 @@ def _rec(cls: str, mkt: float, land: float, assessed: float | None, agu: float, 
     return out
 
 
+class Roll:
+    """One record per parcel key, built from rows that are not accounts.
+
+    An appraisal export is not a list of accounts. PACS joins each account to
+    its buildings, its agents and its situs and legal lines, so one account
+    arrives on as many rows as it has of those — Johnson's 111,072 rows are
+    108,508 accounts, the extra 2,542 being second buildings and second
+    agents. `out[key] = _rec(...)` threw those rows away without a word and,
+    where two of them disagreed, kept whichever happened to load last.
+
+    So rows accumulate here instead. A record asserts only what its rows
+    agree on: a field they disagree about is dropped rather than taken from
+    one of them, and the disagreement is recorded. Nothing is summed —
+    several rows for one account are one account's value stated twice, and
+    adding them would inflate the roll (Johnson by 5.7%, Bastrop by 2.8%,
+    measured). Where a key carries several DISTINCT district accounts the
+    record says so and keeps every account's id, because that is a real
+    thing — undivided interests, a tract split across accounts — and picking
+    one of them would be the same defect wearing a different hat.
+
+    The district's own identifier is kept on the record (`acct`) whatever
+    internal key the county file uses, so the source identity is never lost.
+    """
+
+    def __init__(self) -> None:
+        self.accts: dict = {}              # key -> {district account id: record}
+        self.rows = 0                      # rows that yielded a key
+        self.skipped: dict = {}            # why a row never reached a key
+        self.disputed = 0                  # records that had to drop a field
+        self.multi = 0                     # keys carrying several district accounts
+
+    def skip(self, why: str, n: int = 1) -> None:
+        self.skipped[why] = self.skipped.get(why, 0) + n
+
+    def add(self, key: str, rec: dict, acct: str = "") -> None:
+        """Offer one source row's record under `key`, from district account `acct`."""
+        self.rows += 1
+        seen = self.accts.setdefault(key, {})
+        seen[acct] = _agree(seen[acct], rec) if acct in seen else dict(rec)
+
+    def finish(self) -> tuple[dict, dict]:
+        out: dict = {}
+        for key, seen in self.accts.items():
+            ids = sorted(a for a in seen if a)
+            recs = list(seen.values())
+            rec = dict(recs[0])
+            for other in recs[1:]:
+                rec = _agree(rec, other)
+            rec = dict(rec)
+            fell_out = bool(rec.pop("_dropped", False))
+            if len(seen) > 1:
+                self.multi += 1
+                rec["accounts"] = len(seen)
+                rec["note"] = (f"{len(seen)} district accounts share this parcel key"
+                               + (f"; what they disagree on is left unknown rather than taken from one of "
+                                  f"them, and no value is summed" if fell_out else
+                                  f" and agree on every field this reads"))
+            elif fell_out:
+                rec["note"] = ("the district's own rows for this account disagree; what they disagree on "
+                               "is left unknown rather than taken from whichever loaded last")
+            if fell_out:
+                self.disputed += 1
+            if ids:
+                rec["acct"] = ids[0] if len(ids) == 1 else ids
+            out[key] = rec
+        merged = self.rows - len(out)
+        not_keyed = sum(self.skipped.values())
+        led = {"source_rows": self.rows + not_keyed, "keyed_rows": self.rows, "rows_not_keyed": not_keyed,
+               "why_not_keyed": dict(sorted(self.skipped.items())) or None,
+               "rows_merged_into_a_record": merged, "records": len(out),
+               "keys_with_several_accounts": self.multi, "records_with_disputed_fields": self.disputed}
+        if merged + len(out) != self.rows:
+            raise ValueError(f"tax-roll books do not balance: {self.rows:,} keyed rows != "
+                             f"{merged:,} merged + {len(out):,} records")
+        return out, led
+
+
+_MISSING = object()
+
+
+def _agree(a: dict, b: dict) -> dict:
+    """What two rows for the same thing both say. A field they disagree on is
+    removed — an unknown value is honest where an arbitrary one is not — and
+    the record remembers that something was dropped. `ex` is a list: two rows
+    naming different exemptions have not both been believed, so it goes to
+    None (unknown) rather than to a union no district published."""
+    if a == b:
+        return a
+    out: dict = {}
+    dropped = bool(a.get("_dropped")) or bool(b.get("_dropped"))
+    for k in (set(a) | set(b)) - {"_dropped", "note"}:
+        av, bv = a.get(k, _MISSING), b.get(k, _MISSING)
+        if av == bv:
+            out[k] = av
+        elif k == "ex":
+            out[k] = None; dropped = True                 # unknown, never a union
+        else:
+            dropped = True
+    out["_dropped"] = dropped
+    return out
+
+
 def _hcad_code(c: str) -> str:
     """HCAD's partial veteran codes carry the rating band in the code (V11–V24)
     and the survivor's in VS1–VS4; the rest map one to one."""
@@ -134,7 +236,7 @@ def read_hcad(src_dir: str) -> tuple[dict, dict]:
             parts = line.rstrip("\n").split("\t")
             if len(parts) >= 2:
                 codes[parts[0].strip()] = [_hcad_code(c) for c in parts[1].split()]
-    out, n, year, asof = {}, 0, None, None
+    roll, year, asof = Roll(), None, None
     with zipfile.ZipFile(acct_zip) as z:
         asof = date(*z.getinfo("real_acct.txt").date_time[:3]).isoformat()
         with io.TextIOWrapper(z.open("real_acct.txt"), encoding="latin-1") as fh:
@@ -142,19 +244,20 @@ def read_hcad(src_dir: str) -> tuple[dict, dict]:
             for line in fh:
                 f = line.rstrip("\n").split("\t")
                 if len(f) < len(hdr):
-                    continue
+                    roll.skip("short line"); continue
                 acct = f[ix["acct"]].strip()
                 if not acct:
-                    continue
-                n += 1; year = year or f[ix["yr"]].strip()
+                    roll.skip("no account number"); continue
+                year = year or f[ix["yr"]].strip()
                 cls = f[ix["state_class"]].strip()
                 ex = list(codes.get(acct, []))
                 if cls.startswith("X") and "TOT" not in ex:
                     ex.append("TOT")
-                out[acct] = _rec(cls, _f(f[ix["tot_mkt_val"]]), _f(f[ix["land_val"]]), _f(f[ix["assessed_val"]]),
-                                 _f(f[ix["ag_val"]]), ex)
+                roll.add(acct, _rec(cls, _f(f[ix["tot_mkt_val"]]), _f(f[ix["land_val"]]), _f(f[ix["assessed_val"]]),
+                                    _f(f[ix["ag_val"]]), ex), acct)
+    out, led = roll.finish()
     meta = {"district": "Harris Central Appraisal District (HCAD)", "source": "download.hcad.org/data/CAMA real_acct.txt + jur_exempt_cd.txt",
-            "roll_year": year, "as_of": asof, "accounts": n}
+            "roll_year": year, "as_of": asof, "accounts": len(out), "ledger": led}
     return out, meta
 
 
@@ -182,19 +285,22 @@ def read_dcad(zip_path: str) -> tuple[dict, dict]:
     for r in rows("LAND.CSV"):
         if (r.get("AG_USE_IND") or "").strip().upper() == "Y":
             a = r["ACCOUNT_NUM"].strip(); agm[a] = agm.get(a, 0.0) + _f(r.get("VAL_AMT"))
-    out, n, year = {}, 0, None
+    roll, year = Roll(), None
     asof = date(*z.getinfo("ACCOUNT_APPRL_YEAR.CSV").date_time[:3]).isoformat()
     for r in rows("ACCOUNT_APPRL_YEAR.CSV"):
         a = r["ACCOUNT_NUM"].strip()
-        if not a or (r.get("DIVISION_CD") or "").strip() == "BPP":
-            continue                                             # business personal property is not a parcel
-        n += 1; year = year or r.get("APPRAISAL_YR")
+        if not a:
+            roll.skip("no account number"); continue
+        if (r.get("DIVISION_CD") or "").strip() == "BPP":
+            roll.skip("business personal property, not a parcel"); continue
+        year = year or r.get("APPRAISAL_YR")
         agu = _f(r.get("AG_USE_VAL"))
-        out[a] = _rec((r.get("SPTD_CODE") or "").strip(), _f(r.get("TOT_VAL")), _f(r.get("LAND_VAL")), None, agu,
-                      ex.get(a, []), ag_flag=a in agm, agm=agm.get(a) if a in agm else None)
+        roll.add(a, _rec((r.get("SPTD_CODE") or "").strip(), _f(r.get("TOT_VAL")), _f(r.get("LAND_VAL")), None, agu,
+                         ex.get(a, []), ag_flag=a in agm, agm=agm.get(a) if a in agm else None), a)
+    out, led = roll.finish()
     z.close()
     meta = {"district": "Dallas Central Appraisal District (DCAD)", "source": f"dallascad.org DCAD{year}_CURRENT.ZIP (ACCOUNT_APPRL_YEAR, LAND, ACCT_EXEMPT_VALUE, TOTAL_EXEMPTION)",
-            "roll_year": year, "as_of": asof, "accounts": n}
+            "roll_year": year, "as_of": asof, "accounts": len(out), "ledger": led}
     return out, meta
 
 
@@ -221,21 +327,21 @@ def read_wcad(src_dir: str) -> tuple[dict, dict]:
             sc = (r.get("StateCode") or "").strip()
             if sc and pid not in cls_pid:
                 cls_pid[pid] = sc
-    out, n = {}, 0
+    roll = Roll()
     with open(os.path.join(src_dir, "wcad_property.csv"), encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh):
             key, pid = (r.get("QuickRefID") or "").strip(), r["PropertyID"].strip()
             if not key:
-                continue
-            n += 1
-            out[key] = _rec(cls_pid.get(pid, ""), _f(r.get("CurrMarketValue")), _f(r.get("CurrLandValue")), _f(r.get("CurrAssessedValue")),
-                            _f(r.get("CurrAgValue")), ex.get(pid, []), ag_flag=pid in ag_pid)
+                roll.skip("no QuickRefID"); continue
+            roll.add(key, _rec(cls_pid.get(pid, ""), _f(r.get("CurrMarketValue")), _f(r.get("CurrLandValue")), _f(r.get("CurrAssessedValue")),
+                               _f(r.get("CurrAgValue")), ex.get(pid, []), ag_flag=pid in ag_pid), pid)
             by_pid[pid] = key
+    out, led = roll.finish()
     if asof:
         m = re.match(r"(\d\d)/(\d\d)/(\d{4})", asof)
         asof = f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else asof
     meta = {"district": "Williamson Central Appraisal District (WCAD)", "source": "data.wcad.org Property, Land and Exemptions exports",
-            "roll_year": None, "as_of": asof, "accounts": n}
+            "roll_year": None, "as_of": asof, "accounts": len(out), "ledger": led}
     return out, meta
 
 
@@ -365,27 +471,27 @@ def read_pacs(zip_path: str, keys: set | None = None, legals: dict | None = None
                 if h.strip().upper() == n:
                     return r.get(h)
         return None
-    out, n = {}, 0
+    roll = Roll()
     for r in rows:
         raw = (r.get(keycol) or "").strip() if keycol else ""
         if not raw:
-            continue
+            roll.skip("no id in the export's key column"); continue
         key = keyfn(raw)
         if not key:
-            continue                                             # no legal of its own in the county file
-        n += 1
+            roll.skip("no legal description of its own in the county file"); continue
         acct = (r.get(acctcol) or "").strip() if acctcol else ""
         codes = set(ex.get(acct, ())) | set(ex.get(raw, ()))
         land, prod, land_ass = _f(col(r, "LAND MKT VALUE")), _f(col(r, "PROD LAND VAL", "LAND SPECIAL USE VALUE")), _f(col(r, "LAND ASSESSED VALUE"))
         mkt, ass = _f(col(r, "MKT VAL", "MARKET VALUE")), _f(col(r, "ASSESSED VALUE", "ASSESSED VAL"))
         cls = (col(r, "LAND PTD", "STATE CD", "STATE CODE", "USE CODE") or "").strip()
         agm = max(0.0, land - (land_ass - prod)) if prod > 0 else None
-        out[key] = _rec(cls, mkt, land, ass, prod, sorted(codes), ag_flag=prod > 0, agm=agm)
+        roll.add(key, _rec(cls, mkt, land, ass, prod, sorted(codes), ag_flag=prod > 0, agm=agm), acct)
+    out, led = roll.finish()
     asof = date(*z.getinfo(nal).date_time[:3]).isoformat()
     z.close()
     m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
     meta = {"district": "the appraisal district's PACS export", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})" + (" — joined by legal description, one to one" if by_legal is not None else "")}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})" + (" — joined by legal description, one to one" if by_legal is not None else "")}
     return out, meta
 
 
@@ -465,7 +571,7 @@ def read_pacs_fixed(zip_path: str, keys: set | None = None, layout: dict | None 
     def g(line, f):
         a, b = sl[f]
         return line[a:b].strip()
-    out, n, bad, year = {}, 0, 0, None
+    roll, bad, year = Roll(), 0, None
     keycol = "geo_id"
     with z.open(name) as raw:
         sample = [next(io.TextIOWrapper(raw, encoding="latin-1", newline=""), "") for _ in range(1)]
@@ -493,13 +599,13 @@ def read_pacs_fixed(zip_path: str, keys: set | None = None, layout: dict | None 
     with io.TextIOWrapper(z.open(name), encoding="latin-1", newline="") as fh:
         for line in fh:
             if len(line) < 2800:
-                bad += 1; continue
+                bad += 1; roll.skip("short line"); continue
             if g(line, "prop_type_cd") not in ("R", "MH", "M"):
-                continue                                         # personal, mineral and auto accounts are not parcels
+                roll.skip("personal, mineral or auto account, not a parcel"); continue
             key = keyfn(g(line, keycol))
-            if not key or key in out:
-                continue                                         # one record per owner: the first stands
-            n += 1; year = year or g(line, "prop_val_yr").lstrip("0")
+            if not key:
+                roll.skip("no id in the export's key column"); continue
+            year = year or g(line, "prop_val_yr").lstrip("0")
             codes = [code for f, code in FIXED_FLAGS.items() if f in sl and g(line, f) == "T"]
             if any(f in sl and g(line, f) == "T" for f in sl if f.startswith("ex_x")):
                 codes.append("TOT")
@@ -511,12 +617,16 @@ def read_pacs_fixed(zip_path: str, keys: set | None = None, layout: dict | None 
             mkt = _f(g(line, "market_value")) if "market_value" in sl else 0.0
             if mkt <= 0:
                 mkt = _f(g(line, "appraised_val"))
-            out[key] = _rec(g(line, "land_state_cd"), mkt, land, _f(g(line, "assessed_val")), agu + tu, sorted(set(codes)),
-                            ag_flag=(agu + tu) > 0, agm=(agm + tm) if (agm + tm) > 0 else None)
+            # the fixed-width export writes one line per OWNER of an account, so a
+            # co-tenancy arrives several times: those lines are one account said
+            # several times, never several accounts to be added up.
+            roll.add(key, _rec(g(line, "land_state_cd"), mkt, land, _f(g(line, "assessed_val")), agu + tu, sorted(set(codes)),
+                               ag_flag=(agu + tu) > 0, agm=(agm + tm) if (agm + tm) > 0 else None), g(line, "prop_id"))
+    out, led = roll.finish()
     asof = date(*z.getinfo(name).date_time[:3]).isoformat()
     z.close()
     meta = {"district": "the appraisal district's PACS export (fixed width)", "source": os.path.basename(zip_path), "roll_year": year,
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "layout": layout["version"], "short_lines": bad}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})", "layout": layout["version"], "short_lines": bad}
     return out, meta
 
 
@@ -562,28 +672,32 @@ def read_tad(src_dir: str) -> tuple[dict, dict]:
                 code = tad_code(f[ix["Exemption"]])
                 if code:
                     ex.setdefault(f[ix["GIS_Link"]].strip(), set()).add(code)
-    out, n, year = {}, 0, None
+    roll, year = Roll(), None
     fh, dt = opener(main)
     with fh:
         hdr = fh.readline().rstrip("\n").split("|"); ix = {h: i for i, h in enumerate(hdr)}
         for line in fh:
             f = line.rstrip("\n").split("|")
-            if len(f) < len(hdr) or f[ix["RP"]] not in ("R", "C"):
-                continue
+            if len(f) < len(hdr):
+                roll.skip("short line"); continue
+            if f[ix["RP"]] not in ("R", "C"):
+                roll.skip("not a real or commercial account"); continue
             key = f[ix["GIS_Link"]].strip()
-            if not key or key in out:
-                continue
-            n += 1; year = year or f[ix["Appraisal_Year"]].strip()
+            if not key:
+                roll.skip("no GIS link"); continue
+            year = year or f[ix["Appraisal_Year"]].strip()
             agv, land, tot = _f(f[ix["Ag_Value"]]), _f(f[ix["Land_Value"]]), _f(f[ix["Total_Value"]])
             codes = set(ex.get(key, ()))
             cls = f[ix["State_Use_Code"]].strip()
             if cls.startswith("X"):
                 codes.add("TOT")
             # TAD's Ag_Value is the productivity value; the market value of the ag land is the land value
-            out[key] = _rec(cls, tot, land, None, agv, sorted(codes), ag_flag=agv > 0, agm=land if agv > 0 and land > 0 else None)
+            roll.add(key, _rec(cls, tot, land, None, agv, sorted(codes), ag_flag=agv > 0,
+                               agm=land if agv > 0 and land > 0 else None), f[ix["Account_Num"]].strip() if "Account_Num" in ix else key)
+    out, led = roll.finish()
     asof = date(*dt).isoformat() if dt else time.strftime("%Y-%m-%d")
     meta = {"district": "Tarrant Appraisal District (TAD)", "source": f"tad.org data downloads {main}" + (f" + {exz}" if exz else ""),
-            "roll_year": year, "as_of": asof, "accounts": n}
+            "roll_year": year, "as_of": asof, "accounts": len(out), "ledger": led}
     return out, meta
 
 
@@ -608,15 +722,14 @@ def read_webprop(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
         if enough(hits, len(rows)):
             keycol = col
     keyfn = KEY_FORMS[form]
-    out, n = {}, 0
+    roll = Roll()
     for r in rows:
         raw = (r.get(keycol) or "").strip()
-        if not raw or not (r.get("webprop_id") or "").startswith(("R", "M")):
-            continue
+        if not raw:
+            roll.skip("no id in the export's key column"); continue
+        if not (r.get("webprop_id") or "").startswith(("R", "M")):
+            roll.skip("not a real or mobile-home account"); continue
         key = keyfn(raw)
-        if key in out:
-            continue
-        n += 1
         codes = list(WEB_HS.get((r.get("webprop_hscode") or "").strip().upper(), []))
         dv = (r.get("webprop_dvcode") or "0").strip()
         if dv in ("1", "2", "3", "4"):
@@ -627,13 +740,14 @@ def read_webprop(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
             codes.append("TOT")
         prd, prdmkt = _f(r.get("webprop_prd")), _f(r.get("webprop_prdmkt"))
         land = _f(r.get("webprop_lndmkt")) + prdmkt
-        out[key] = _rec((r.get("webprop_ptdlnd") or "").strip(), _f(r.get("webprop_mkt")), land, None, prd, sorted(set(codes)),
-                        ag_flag=prd > 0, agm=prdmkt if prd > 0 and prdmkt > 0 else None)
+        roll.add(key, _rec((r.get("webprop_ptdlnd") or "").strip(), _f(r.get("webprop_mkt")), land, None, prd, sorted(set(codes)),
+                           ag_flag=prd > 0, agm=prdmkt if prd > 0 and prdmkt > 0 else None), (r.get("webprop_id") or "").strip())
+    out, led = roll.finish()
     asof = date(*z.getinfo(name).date_time[:3]).isoformat()
     z.close()
     m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
     meta = {"district": "the appraisal district's web export", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})"}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})"}
     return out, meta
 
 
@@ -681,23 +795,22 @@ def read_pde(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
         if enough(hits, len(rows)):
             keycol = col
     keyfn = KEY_FORMS[form]
-    out, n = {}, 0
+    roll = Roll()
     for r in rows:
         raw = (r.get(keycol) or "").strip()
         if not raw:
-            continue
+            roll.skip("no id in the export's key column"); continue
         key = keyfn(raw); pid = (r.get("PropertyID") or "").strip()
-        if key in out:
-            continue
-        n += 1
         codes = ex.get(pid) if exm else None
-        out[key] = _rec(cls_pid.get(pid, ""), _f(r.get("CurrMarketValue") or r.get("MarketValue")), _f(r.get("CurrLandValue") or r.get("LandValue")),
-                        _f(r.get("CurrAssessedValue") or r.get("AssessedValue")), _f(r.get("CurrAgValue") or r.get("AgValue")), codes, ag_flag=pid in ag_pid)
+        roll.add(key, _rec(cls_pid.get(pid, ""), _f(r.get("CurrMarketValue") or r.get("MarketValue")), _f(r.get("CurrLandValue") or r.get("LandValue")),
+                           _f(r.get("CurrAssessedValue") or r.get("AssessedValue")), _f(r.get("CurrAgValue") or r.get("AgValue")), codes,
+                           ag_flag=pid in ag_pid), pid)
+    out, led = roll.finish()
     asof = date(*z.getinfo(prop).date_time[:3]).isoformat()
     z.close()
     m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
     meta = {"district": "the appraisal district's Property Data Export", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "exemptions_table": bool(exm)}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})", "exemptions_table": bool(exm)}
     return out, meta
 
 
@@ -745,24 +858,24 @@ def read_orion(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
         if enough(hits, len(rows)):
             keycol = col
     keyfn = KEY_FORMS[form]
-    out, n, year = {}, 0, None
+    roll, year = Roll(), None
     for r in rows:
         if (r.get("PROPERTYTYPECODE") or "R").strip() not in ("R", "M", "MH"):
-            continue
+            roll.skip("not a real or mobile-home property"); continue
         raw = (r.get(keycol) or "").strip()
         if not raw:
-            continue
+            roll.skip("no id in the export's key column"); continue
         key = keyfn(raw)
-        if key in out:
-            continue
-        n += 1; year = year or (r.get("TAXYEAR") or "").strip() or None
+        year = year or (r.get("TAXYEAR") or "").strip() or None
         v = owners.get((r.get("PROPERTYQUICKREFID") or "").strip(), {"agu": 0.0, "agm": 0.0, "land": 0.0, "ex": set(), "mkt": 0.0, "ass": 0.0})
         codes = sorted(c for c in v["ex"] if c)
-        out[key] = _rec((r.get("STATECODELAND") or "").strip(), v["mkt"], v["land"], v["ass"] if ent else None, v["agu"], codes if exm else None,
-                        ag_flag=v["agu"] > 0, agm=v["agm"] if v["agm"] > 0 else None)
+        roll.add(key, _rec((r.get("STATECODELAND") or "").strip(), v["mkt"], v["land"], v["ass"] if ent else None, v["agu"], codes if exm else None,
+                           ag_flag=v["agu"] > 0, agm=v["agm"] if v["agm"] > 0 else None), (r.get("PROPERTYQUICKREFID") or "").strip())
+    out, led = roll.finish()
     asof = date(*z.getinfo(prop).date_time[:3]).isoformat()
     z.close()
-    meta = {"district": "the appraisal district's Orion export", "source": os.path.basename(zip_path), "roll_year": year, "as_of": asof, "accounts": n,
+    meta = {"district": "the appraisal district's Orion export", "source": os.path.basename(zip_path), "roll_year": year, "as_of": asof,
+            "accounts": len(out), "ledger": led,
             "key_column": f"{keycol} ({form})", "exemptions_table": bool(exm)}
     return out, meta
 
@@ -802,26 +915,25 @@ def read_dbf(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
         if enough(hits, len(rows)):
             keycol = col
     keyfn = KEY_FORMS[form]
-    out, n = {}, 0
+    roll = Roll()
     for r in rows:
         if r.get("prop_type_", "R") not in ("R", "MH", "M", ""):
-            continue
+            roll.skip("not a real or mobile-home account"); continue
         raw = r.get(keycol, "")
         if not raw:
-            continue
+            roll.skip("no id in the export's key column"); continue
         key = keyfn(raw)
-        if key in out:
-            continue
-        n += 1
         pre = "cert_" if _f(r.get("cert_marke")) > 0 else "curr_"
         codes = [pacs_code(c) for c in re.split(r"[,; ]+", r.get("exemptions", "")) if c.strip()]
         agu, agm = _f(r.get(pre + "ag_us")), _f(r.get(pre + "ag_ma"))
         land = _f(r.get(pre + "land_")) + _f(r.get(pre + "land1")) + agm
-        out[key] = _rec(r.get("state_cd", ""), _f(r.get(pre + "marke")), land, _f(r.get(pre + "asses")), agu, sorted(set(codes)), ag_flag=agu > 0, agm=agm if agm > 0 else None)
+        roll.add(key, _rec(r.get("state_cd", ""), _f(r.get(pre + "marke")), land, _f(r.get(pre + "asses")), agu, sorted(set(codes)),
+                           ag_flag=agu > 0, agm=agm if agm > 0 else None), r.get("PROP_ID", ""))
+    out, led = roll.finish()
     asof = date(*z.getinfo(name).date_time[:3]).isoformat()
     z.close()
     meta = {"district": "the appraisal district's parcel layer with appraisal data", "source": os.path.basename(zip_path), "roll_year": None,
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})"}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})"}
     return out, meta
 
 
@@ -865,21 +977,22 @@ def read_xlsx(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
         if enough(hits, len(rows)):
             keycol = col
     keyfn = KEY_FORMS[form]
-    out, n = {}, 0
+    roll = Roll()
     for r in rows:
         raw = r[keycol]
         if not raw:
-            continue
+            roll.skip("no id in the export's key column"); continue
+        if r["cls"][:1] in ("L", "J", "G", "M") and not r["cls"].startswith("M1"):
+            roll.skip("personal, utility or mineral class, not a parcel"); continue
         key = keyfn(raw)
-        if key in out or r["cls"][:1] in ("L", "J", "G", "M") and not r["cls"].startswith("M1"):
-            continue
-        n += 1
         codes = [pacs_code(c) for c in re.split(r"[,; /]+", r["ex"]) if c.strip() and c.strip().upper() != "NONE"]
         ag = r["cls"].upper().startswith("D1")
-        out[key] = _rec(r["cls"], r["tot"], r["land"], r["tax"], 0.0, sorted(set(codes)), ag_flag=ag, agm=r["land"] if ag and r["land"] > 0 else None)
+        roll.add(key, _rec(r["cls"], r["tot"], r["land"], r["tax"], 0.0, sorted(set(codes)), ag_flag=ag,
+                           agm=r["land"] if ag and r["land"] > 0 else None), r["acct"])
+    out, led = roll.finish()
     m = re.search(r"(20[12]\d)", os.path.basename(zip_path))
     meta = {"district": "the appraisal district's spreadsheet roll", "source": os.path.basename(zip_path), "roll_year": m.group(1) if m else None,
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "productivity_value": False}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})", "productivity_value": False}
     return out, meta
 
 
@@ -973,25 +1086,24 @@ def read_pacs_report(path: str, keys: set | None = None) -> tuple[dict, dict]:
         if enough(hits, len(raw)):
             keycol = col
     keyfn = KEY_FORMS[form]
-    out, n = {}, 0
+    roll = Roll()
     for pid, geo, cls, vals, ex in raw:
         k = geo if keycol == "geo_id" else pid
         if not k:
-            continue
+            roll.skip("the block carries no id"); continue
         key = keyfn(k)
-        if key in out:
-            continue
-        n += 1
-        g = lambda name: vals.get(name, 0.0)
+        g = lambda name: vals.get(name, 0.0)                      # noqa: E731
         agu, agm = g("AGUSE") + g("TIMUSE"), g("AGMKT") + g("TIMMKT")
         land = g("LANDHS") + g("LANDNHS") + agm
         mkt = land + g("IMPHS") + g("IMPNHS")
         codes = sorted({pacs_code(REPORT_CODES.get(c, c)) for c, amt in ex.items() if c not in REPORT_NOT_EX and amt > 0})
-        out[key] = _rec(cls, mkt, land, vals.get("ASSESSED"), agu, codes, ag_flag=agu > 0 or cls.startswith("D1"), agm=agm if agu > 0 and agm > 0 else None)
+        roll.add(key, _rec(cls, mkt, land, vals.get("ASSESSED"), agu, codes, ag_flag=agu > 0 or cls.startswith("D1"),
+                           agm=agm if agu > 0 and agm > 0 else None), pid)
+    out, led = roll.finish()
     m = re.search(r"(20[12]\d)", os.path.basename(path))
     asof = date.fromtimestamp(os.path.getmtime(path)).isoformat()
     meta = {"district": "the district's certified roll report", "source": os.path.basename(path), "roll_year": m.group(1) if m else None,
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})"}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})"}
     return out, meta
 
 
@@ -1022,22 +1134,20 @@ def read_pacs_csv(path: str, keys: set | None = None) -> tuple[dict, dict]:
         if enough(hits, len(raw)):
             keycol = col
     keyfn = KEY_FORMS[form]
-    out, n = {}, 0
+    roll = Roll()
     for r in raw:
         geo = r[CSV262_GEO].strip()
         if not geo:
-            continue
+            roll.skip("no geo id"); continue
         key = keyfn(geo)
-        if key in out:
-            continue
-        n += 1
         cls = r[CSV262_CLASS].strip(); agu, agm = _f(r[CSV262_AGUSE]), _f(r[CSV262_AGMKT])
-        out[key] = _rec(cls, _f(r[CSV262_MKT]), _f(r[CSV262_LAND]), _f(r[CSV262_ASSESSED]), agu, None,
-                        ag_flag=agu > 0 and cls.startswith("D1"), agm=agm if agu > 0 and agm > 0 else None)
+        roll.add(key, _rec(cls, _f(r[CSV262_MKT]), _f(r[CSV262_LAND]), _f(r[CSV262_ASSESSED]), agu, None,
+                           ag_flag=agu > 0 and cls.startswith("D1"), agm=agm if agu > 0 and agm > 0 else None), geo)
+    out, led = roll.finish()
     m = re.search(r"(20[12]\d)", os.path.basename(path)) or (re.search(r"^(20[12]\d)", raw[0][2]) if raw else None)
     asof = date.fromtimestamp(os.path.getmtime(path)).isoformat()
     meta = {"district": "the district's property CSV (262 fields)", "source": os.path.basename(path), "roll_year": (m.group(1) if m else None),
-            "as_of": asof, "accounts": n, "key_column": f"{keycol} ({form})", "exemptions_table": False}
+            "as_of": asof, "accounts": len(out), "ledger": led, "key_column": f"{keycol} ({form})", "exemptions_table": False}
     return out, meta
 
 
@@ -1099,6 +1209,30 @@ def fetch_district(district: str, dest_dir: str, year: int) -> str:
     raise SystemExit(f"no fetcher for {district}")
 
 
+def ledger(county: str, entry: dict, dest: str) -> str | None:
+    """What the import did to this county's roll, beside the file it wrote.
+
+    Beside it, not at a fixed path: an import into a scratch directory — a
+    measurement run, a test — is not a fact about production. The parcel
+    converter learned that the expensive way, when its fixture counties
+    turned up in the real ledger and the gate counted conversions that had
+    never happened.
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(dest)), "taxroll_ledger.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            led = json.load(fh)
+    except (OSError, ValueError):
+        led = {}
+    led.setdefault("counties", {})[county] = entry
+    try:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(led, fh, indent=1, sort_keys=True)
+        return path
+    except OSError:
+        return None                 # a ledger that cannot be written must not lose an import
+
+
 def write(county: str, recs: dict, meta: dict, cad_dir: str = CAD) -> str:
     dest = os.path.join(cad_dir, f"{county}.taxroll.json")
     body = dict(recs)
@@ -1107,12 +1241,17 @@ def write(county: str, recs: dict, meta: dict, cad_dir: str = CAD) -> str:
                          open_space=sum(1 for r in recs.values() if r.get("sa") == "open-space"),
                          total_exempt=sum(1 for r in recs.values() if r.get("tot")),
                          homestead=sum(1 for r in recs.values() if "HS" in (r.get("ex") or [])),
-                         exemptions_known=sum(1 for r in recs.values() if r.get("ex") is not None))
+                         exemptions_known=sum(1 for r in recs.values() if r.get("ex") is not None),
+                         ambiguous=sum(1 for r in recs.values() if r.get("note")))
     os.makedirs(cad_dir, exist_ok=True)
     tmp = dest + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(body, fh, separators=(",", ":"))
     os.replace(tmp, dest)
+    led = meta.get("ledger")
+    if led:
+        ledger(county, dict(led, records_written=len(recs), source=meta.get("source"),
+                            district=meta.get("district"), imported=date.today().isoformat()), dest)
     return dest
 
 
@@ -1141,8 +1280,14 @@ def main() -> None:
         recs, meta = READERS[district](src)
     dest = write(a.county, recs, meta, a.cad_dir)
     m = json.load(open(dest, encoding="utf-8"))["_meta"]
-    print(f"{a.county}: {m['accounts']:,} accounts from {m['district']} (roll {m.get('roll_year') or '—'}, as of {m['as_of']}) -> {dest}  "
+    led = m.get("ledger") or {}
+    print(f"{a.county}: {m['accounts']:,} records from {m['district']} (roll {m.get('roll_year') or '—'}, as of {m['as_of']}) -> {dest}  "
           f"open-space {m['open_space']:,}  totally exempt {m['total_exempt']:,}  homestead {m['homestead']:,}  ({time.time() - t0:.0f}s)")
+    if led:
+        print(f"  {led['source_rows']:,} source rows = {led['keyed_rows']:,} keyed + {led['rows_not_keyed']:,} not keyed; "
+              f"{led['keyed_rows']:,} keyed = {led['rows_merged_into_a_record']:,} merged into a record + {led['records']:,} records"
+              + (f"; {led['keys_with_several_accounts']:,} key(s) carry several district accounts" if led['keys_with_several_accounts'] else "")
+              + (f"; {led['records_with_disputed_fields']:,} record(s) left a disputed field unknown" if led['records_with_disputed_fields'] else ""))
 
 
 if __name__ == "__main__":

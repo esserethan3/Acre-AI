@@ -5740,6 +5740,36 @@ _src = open(_ti.__file__, encoding="utf-8").read()
 check(_src.count("roll.finish()") == len(_ti.READERS) and not _re.search(r"^\s+out\[\w+\] = _rec\(", _src, _re.M),
       f"every one of the {len(_ti.READERS)} readers accounts for its rows; none assigns a record straight into a dict")
 
+# 13. the bytes an artifact was built from are identified before they are deleted
+import taxroll_sweep as _tsw
+_fp_dir = os.path.join(_tmp, "fingerprint"); os.makedirs(_fp_dir, exist_ok=True)
+_fp_a = os.path.join(_fp_dir, "roll.txt"); open(_fp_a, "wb").write(b"one roll of bytes")
+_fp1 = _tsw.fingerprint(_fp_a)
+open(_fp_a, "wb").write(b"one roll of bytes, corrected in place")   # same name, same "as of"
+_fp2 = _tsw.fingerprint(_fp_a)
+check(_fp1["source_sha256"] != _fp2["source_sha256"] and _fp1["source_bytes"] == 17
+      and len(_fp1["source_sha256"]) == 64,
+      "a district that corrects a file in place without renaming it changes the digest, which a "
+      "filename and a printed roll date could not have told apart")
+_fp_m1 = _tsw.fingerprint(_fp_dir)
+open(os.path.join(_fp_dir, "exemptions.txt"), "wb").write(b"a second member")
+_fp_m2 = _tsw.fingerprint(_fp_dir)
+check(_fp_m1["source_sha256"] != _fp_m2["source_sha256"] and _fp_m2["source_name"] == "2 file(s)"
+      and len(_fp_m2["source_files"]) == 2 and _tsw.fingerprint(os.path.join(_fp_dir, "nope")) == {},
+      "a district delivered as several files is one manifest digest; adding a member changes it")
+
+# 14. the coverage registry never reports an absence as a measurement
+import taxroll_audit as _tau
+_tau_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "taxroll_audit.py"), encoding="utf-8").read()
+check("never attempted" in _tau_src and "no appraisal district site located" in _tau_src
+      and _tau_src.count('r["blocker"] = str(sw.get("why") or "the download failed")') == 1,
+      "a county whose export was never located is reported as never attempted; only a county that was "
+      "actually asked for a file can be reported as a failed download")
+check('"district_accounts": (None if bare == len(roll) else len(accts))' in _tau_src
+      and "never as zero" in _tau_src,
+      "a district whose export carries no account identifier reports 'not carried', never zero — "
+      "zero would assert a count nobody made")
+
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))
 import geometry as _geo

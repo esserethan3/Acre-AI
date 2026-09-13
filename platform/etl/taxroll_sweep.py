@@ -13,7 +13,7 @@ largest exports unpack to gigabytes of text and are streamed, never
 extracted. build_index --stale afterwards puts the stamps in the index.
 """
 from __future__ import annotations
-import argparse, json, os, sys, time, zipfile
+import argparse, hashlib, json, os, sys, time, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl")); sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import taxroll_import as ti                                          # noqa: E402
@@ -84,6 +84,46 @@ def plain_download(url: str, dest: str) -> bool:
         return False
 
 
+def fingerprint(path: str) -> dict:
+    """sha256 and byte count of what was actually read, taken before it is deleted.
+
+    The sweep does not keep the district's file — 59 rolls is tens of gigabytes
+    and the disk is finite. That was a reasonable call and it had a cost nobody
+    priced: once the bytes are gone, no later run can prove which bytes an
+    artifact came from. Matching a filename and a roll date is not the same
+    claim; two downloads a fortnight apart carry the same name and the same
+    printed as-of, and a district may correct a file in place without renaming
+    it. So the bytes get fingerprinted on the way past, and the digest is small
+    enough to keep forever.
+
+    A district delivered as several files (Harris, Tarrant) is one manifest:
+    every member name with its own digest, folded into a digest of that list,
+    so adding, dropping or changing any member changes the answer.
+    """
+    def digest(f: str) -> tuple:
+        h, n = hashlib.sha256(), 0
+        with open(f, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk); n += len(chunk)
+        return h.hexdigest(), n
+    if os.path.isfile(path):
+        sha, n = digest(path)
+        return {"source_name": os.path.basename(path), "source_sha256": sha, "source_bytes": n}
+    if not os.path.isdir(path):
+        return {}
+    parts = []
+    for name in sorted(os.listdir(path)):
+        f = os.path.join(path, name)
+        if os.path.isfile(f):
+            sha, n = digest(f)
+            parts.append({"name": name, "sha256": sha, "bytes": n})
+    if not parts:
+        return {}
+    roll = hashlib.sha256("\n".join(f"{q['name']} {q['sha256']} {q['bytes']}" for q in parts).encode()).hexdigest()
+    return {"source_name": f"{len(parts)} file(s)", "source_sha256": roll,
+            "source_bytes": sum(q["bytes"] for q in parts), "source_files": parts}
+
+
 def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
         keys_dir: str | None = None, stamp: bool = True) -> dict:
     """cad_dir is where the artifact is WRITTEN; keys_dir is where the county's
@@ -121,6 +161,7 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
                 path = ti.unnest(path, workdir); district = ti.sniff(path)
             if district in ("unknown", "nested"):
                 return {"status": "unknown_format", "why": "no export this reads inside (externalnal.tab, APPRAISAL_INFO.TXT, export_webprop.txt or a Property Data Export); an adapter is needed"}
+        fp = fingerprint(path)            # taken before the finally block deletes it
         kd = keys_dir or cad_dir
         keys = ti.county_keys(county, kd)
         if district == "pacs":
@@ -131,13 +172,16 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
             meta["district"] = ti.district_label(county, meta["district"])
         else:
             recs, meta = ti.READERS[district](path)
+        meta.update(fp)                   # so the ledger the import writes can name its own bytes
         share = (sum(1 for k in keys if k in recs) / len(keys)) if keys else 0.0
         if share < MIN_MATCH:
             return {"status": "keys_do_not_match", "why": f"the export's ids match {share:.0%} of the county's keys (column {meta.get('key_column')})",
                     "accounts": meta["accounts"], "district": district}
         ti.write(county, recs, meta, cad_dir)
         s = tb.run(county, cad_dir=cad_dir) if stamp else {"status": "ok", "stamped": None}
-        s.update({"district": district, "key_share": round(share, 3), "accounts": meta["accounts"], "roll_year": meta.get("roll_year"), "source": src["url"], "secs": round(time.time() - t0)})
+        s.update({"district": district, "key_share": round(share, 3), "accounts": meta["accounts"],
+                   "roll_year": meta.get("roll_year"), "source": src["url"], "secs": round(time.time() - t0)})
+        s.update(fp)
         return s
     except SystemExit as e:
         return {"status": "failed", "why": str(e)[:300]}

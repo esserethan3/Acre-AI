@@ -112,29 +112,54 @@ def rows(led: dict) -> list:
     return out
 
 
-def accounts_and_matches(county: str) -> tuple:
-    """Read the artifact itself for the two counts the ledger cannot hold:
-    distinct district accounts, and records that reach a real parcel."""
+def read_artifact(county: str) -> dict | None:
+    """Everything the artifact itself can say about accounts versus parcels.
+
+    The ledger holds neither of the two counts that matter here. It cannot
+    hold `district_accounts` for a county imported before that field existed,
+    and it can never hold `matched`, which is a fact about ACRE's parcel file
+    rather than about the district's export. Both are read back off disk.
+
+    `no_acct_id` is the honest name for a district whose export carries no
+    account identifier at all. Reporting that county as "0 district accounts"
+    would assert a measurement nobody made: the accounts exist, the file just
+    never names them, and the two must not read the same.
+    """
     try:
         with open(os.path.join(CAD, f"{county}.taxroll.json"), encoding="utf-8") as fh:
             roll = json.load(fh)
     except (OSError, ValueError):
-        return None, None, None
+        return None
     roll.pop("_meta", None)
-    accts = set()
-    for r in roll.values():
+    accts, several, widest, widest_key, bare = set(), 0, 0, None, 0
+    for key, r in roll.items():
         a = r.get("acct") if isinstance(r, dict) else None
         if isinstance(a, list):
             accts.update(a)
+            several += 1
+            if len(a) > widest:
+                widest, widest_key = len(a), key
         elif a:
             accts.add(a)
+        else:
+            bare += 1
+    out = {"records": len(roll), "keys_with_several": several, "widest": widest,
+           "widest_key": widest_key, "records_without_acct": bare,
+           "district_accounts": (None if bare == len(roll) else len(accts)),
+           "no_acct_id": bare == len(roll), "matched": None}
     sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
     import cadio                                                     # noqa: E402
     p = os.path.join(CAD, f"{county}.json")
-    if not os.path.exists(p) and not os.path.exists(p + ".gz"):
-        return len(roll), len(accts), None
-    keys = {str(k) for k, _ in cadio.iter_records(p)}
-    return len(roll), len(accts), sum(1 for k in roll if k in keys)
+    if os.path.exists(p) or os.path.exists(p + ".gz"):
+        keys = {str(k) for k, _ in cadio.iter_records(p)}
+        out["matched"] = sum(1 for k in roll if k in keys)
+    return out
+
+
+def accounts_and_matches(county: str) -> tuple:
+    """Back-compatible view of read_artifact: (records, accounts, matched)."""
+    a = read_artifact(county)
+    return (None, None, None) if a is None else (a["records"], a["district_accounts"], a["matched"])
 
 
 def table(led: dict, md: bool = False) -> str:
@@ -176,12 +201,162 @@ def reasons(led: dict) -> dict:
     return agg
 
 
+STAGES = ("discovered", "retrieved", "parsed", "reconciled", "matched", "fields", "fresh")
+
+
+def registry() -> list:
+    """Every Texas county and how far this ONE dataset got with it.
+
+    Seven stages, kept apart because they fail for different reasons and a
+    single "covered / not covered" hides which: a district whose site we
+    cannot even find is a different problem from one whose export downloads
+    and then parses into nothing, and both differ again from a county whose
+    roll parses cleanly but keys to none of its parcels.
+
+    This is the tax-roll dataset ONLY. ACRE's other layers — parcels, flood,
+    slope, roads — have their own coverage and are not mixed in here; a county
+    can be complete in every other dataset and absent from this one.
+    """
+    import yaml
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    import taxroll_sweep as ts                                       # noqa: E402
+    with open(os.path.join(ROOT, "data", "taxroll", "sources.yaml"), encoding="utf-8") as fh:
+        srcs = (yaml.safe_load(fh) or {}).get("counties") or {}
+    try:
+        with open(os.path.join(ROOT, "data", "taxroll", "districts.json"), encoding="utf-8") as fh:
+            districts = json.load(fh)
+    except (OSError, ValueError):
+        districts = {}
+    sweep = ts.ledger()
+    led = ledger()
+    shapes = None
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+        import county_shapes                                          # noqa: E402
+        shapes = sorted(county_shapes.shapes())
+    except Exception:                                                 # noqa: BLE001
+        shapes = sorted(set(list(srcs) + list(led)))
+    out = []
+    for county in shapes:
+        e = led.get(county) or {}
+        sw = sweep.get(county) or {}
+        has_roll = os.path.exists(os.path.join(CAD, f"{county}.taxroll.json"))
+        art = read_artifact(county) if has_roll else None
+        r = {"county": county,
+             "discovered": bool(districts.get(county, {}).get("site") or srcs.get(county)),
+             "listed": county in srcs,
+             "attempted": county in sweep,
+             "retrieved": bool(srcs.get(county)) and sw.get("status") not in (None, "download_failed"),
+             "parsed": has_roll,
+             "reconciled": county in led,
+             "matched": (art or {}).get("matched"),
+             "records": (art or {}).get("records"),
+             "district_accounts": (art or {}).get("district_accounts"),
+             "no_acct_id": bool((art or {}).get("no_acct_id")),
+             "widest": (art or {}).get("widest"), "widest_key": (art or {}).get("widest_key"),
+             "fields": None, "fresh": None, "blocker": None}
+        if has_roll:
+            try:
+                with open(os.path.join(CAD, f"{county}.taxroll.json"), encoding="utf-8") as fh:
+                    meta = (json.load(fh) or {}).get("_meta") or {}
+                r["fresh"] = meta.get("as_of")
+                known = meta.get("exemptions_known")
+                r["fields"] = ("values + exemptions" if known else "values only") if known is not None else None
+            except (OSError, ValueError):
+                pass
+        # A blocker has to name what actually happened. "download failed" on a
+        # county nobody ever asked for a file from is a measured-sounding
+        # sentence about an event that never occurred, and it hides the real
+        # state of 193 counties: no export has been located for them yet.
+        if not r["discovered"]:
+            r["blocker"] = "no appraisal district site located"
+        elif not r["listed"]:
+            r["blocker"] = "district site known; no downloadable roll export located yet — never attempted"
+        elif not r["attempted"]:
+            r["blocker"] = "in the source list; not yet attempted from here"
+        elif not r["retrieved"]:
+            r["blocker"] = str(sw.get("why") or "the download failed")[:140]
+        elif not r["parsed"]:
+            r["blocker"] = str(sw.get("why") or "downloaded, then parsed to nothing")[:140]
+        elif not r["reconciled"]:
+            r["blocker"] = ("the artifact predates the balancing ledger and the district's file no longer "
+                            "downloads, so what that import dropped stays unmeasured")
+        elif r["no_acct_id"]:
+            r["blocker"] = "the export carries no account identifier, so accounts cannot be told from parcels here"
+        out.append(r)
+    return out
+
+
+def write_registry(path: str) -> tuple:
+    rs = registry()
+    n = len(rs)
+    got = lambda k: sum(1 for r in rs if r[k])
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("# Tax-roll coverage, county by county\n\n")
+        fh.write("Generated by `platform/etl/taxroll_audit.py --registry`. **This table is the tax-roll "
+                 "dataset only.** ACRE's other layers — the parcel base, flood, slope, roads, soils — have "
+                 "their own coverage; a county complete everywhere else can be absent here, and the two must "
+                 "not be read as one number.\n\n")
+        fh.write("Eight stages, kept apart because they fail for different reasons. A single "
+                 "covered/not-covered column would hide which: a district whose export we have never located "
+                 "is a different problem from one whose file downloads and parses into nothing, and both "
+                 "differ again from a roll that parses cleanly and keys to none of its parcels.\n\n"
+                 "| stage | what it means |\n|---|---|\n"
+                 "| discovered | an appraisal district site for the county has been located |\n"
+                 "| listed | a specific downloadable roll export has been identified and recorded |\n"
+                 "| retrieved | that file downloads from here |\n"
+                 "| parsed | a reader understands it and wrote an artifact |\n"
+                 "| reconciled | the import kept books that balance (source rows = kept + dropped, with reasons) |\n"
+                 "| matched | records that land on a parcel in ACRE's own county file |\n"
+                 "| fields | what the export actually carries |\n"
+                 "| fresh | the date on the district's file |\n\n")
+        fh.write(f"**{got('discovered')} of {n} counties discovered · {got('listed')} with an export located · "
+                 f"{got('retrieved')} retrieved · {got('parsed')} parsed · {got('reconciled')} reconciled.**\n\n")
+        fh.write("The gap between *discovered* and *listed* is the honest shape of this dataset: for most "
+                 "Texas counties we know the district exists and have not yet found a bulk export to ask for. "
+                 "Those counties are not failures — nothing was attempted for them, and the blocker column "
+                 "says so rather than claiming a download that never ran.\n\n")
+        acct = [r for r in rs if r["district_accounts"] is not None]
+        wider = [r for r in acct if r["district_accounts"] > r["records"]]
+        none = [r for r in rs if r["records"] is not None and r["district_accounts"] is None]
+        fh.write(f"**Accounts are not parcels.** Of the {len(acct) + len(none)} counties with an "
+                 f"artifact, {len(wider)} publish more district accounts than there are parcel records "
+                 f"behind them — that surplus is real co-tenancy and undivided interest, and no value of "
+                 f"theirs is ever summed. {len(none)} carry no account identifier at all; they are shown as "
+                 f"*not carried*, never as zero.\n\n")
+        fh.write("| county | discovered | listed | retrieved | parsed | reconciled | records | district accounts | "
+                 "matched | widest key | fields | fresh | blocker |"
+                 "\n|---|:-:|:-:|:-:|:-:|:-:|---:|---:|---:|---:|---|---|---|\n")
+        y = lambda b: "yes" if b else "—"
+        num = lambda v: f"{v:,}" if isinstance(v, int) else "—"
+        for r in rs:
+            flags = f"| {r['county']} | {y(r['discovered'])} | {y(r['listed'])} | {y(r['retrieved'])} | " \
+                    f"{y(r['parsed'])} | {y(r['reconciled'])} |"
+            if r["records"] is None:
+                fh.write(flags + f" — | — | — | — | — | — | {r['blocker'] or ''} |\n")
+                continue
+            accts = "not carried" if r["district_accounts"] is None else f"{r['district_accounts']:,}"
+            widest = f"{r['widest']:,}" if r.get("widest") else "1"
+            fh.write(flags + f" {num(r['records'])} | {accts} | {num(r['matched'])} | {widest} | "
+                             f"{r['fields'] or '—'} | {r['fresh'] or '—'} | {r['blocker'] or ''} |\n")
+        fh.write("\n*widest key* is the most district accounts found behind any one parcel key in that "
+                 "county. A large number is not an error in the import — every account is kept and nothing "
+                 "is summed — but it does mean the district's own key is coarser than a parcel there, and "
+                 "those counties head the remediation queue.\n")
+    return n, {k: got(k) for k in ("discovered", "listed", "retrieved", "parsed", "reconciled")}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--county")
     ap.add_argument("--queue", action="store_true", help="the recoverable population, biggest first")
     ap.add_argument("--md", help="write the table as markdown to this path")
+    ap.add_argument("--registry", help="write the 254-county coverage registry to this path")
     a = ap.parse_args()
+    if a.registry:
+        n, got = write_registry(a.registry)
+        print(f"{a.registry}: {n} counties — " + ", ".join(f"{k} {v}" for k, v in got.items()))
+        return
     led = ledger()
     if not led:
         raise SystemExit("no tax-roll ledger yet — run taxroll_recheck --all --apply")

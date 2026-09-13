@@ -183,6 +183,8 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
                    "roll_year": meta.get("roll_year"), "source": src["url"], "secs": round(time.time() - t0)})
         s.update(fp)
         return s
+    except ti.Unreachable as e:
+        return {"status": "download_failed", "why": str(e)[:300]}
     except SystemExit as e:
         return {"status": "failed", "why": str(e)[:300]}
     except Exception as e:                                        # noqa: BLE001 — one county's bad file must not stop the sweep

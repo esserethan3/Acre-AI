@@ -346,13 +346,126 @@ def write_registry(path: str) -> tuple:
     return n, {k: got(k) for k in ("discovered", "listed", "retrieved", "parsed", "reconciled")}
 
 
+# every field a reader can put on a record; a disputed record must be short of
+# at least one of them, whichever one the district's rows fell out over
+FIELDS = ("cls", "mkt", "land", "ass", "agu", "agm", "ex", "sa", "tot")
+
+
+def account_identities(counties: list | None = None) -> dict:
+    """Prove, on the artifacts themselves, that a key carrying several district
+    accounts kept all of them — and kept them WITHOUT inventing an answer.
+
+    Four properties, each of which the old keep-last behaviour broke:
+
+      every id kept      the record lists as many account ids as it claims
+      count is honest    `accounts` equals the number of ids, not the row count
+      nothing summed     no value equals the sum of what the accounts would give
+      dispute withheld   where the accounts disagree the field is absent, and
+                         the record says so, rather than carrying one account's
+                         figure as though it were the parcel's
+    """
+    led = ledger()
+    want = counties or sorted(led)
+    out = {"counties": 0, "multi_keys": 0, "ids": 0, "widest": 0, "with_note": 0,
+           "disputed_and_withheld": 0, "withheld_confirmed": 0, "inconclusive": 0,
+           "no_control": 0, "findings": []}
+    for county in want:
+        try:
+            with open(os.path.join(CAD, f"{county}.taxroll.json"), encoding="utf-8") as fh:
+                roll = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        roll.pop("_meta", None)
+        out["counties"] += 1
+        # What an UNDISPUTED record of each special-appraisal class carries in this
+        # county: a field counted as usual when at least 99% of them have it. The
+        # comparison has to be within a class — an open-space record carries ag
+        # values a plain one never does — and within a county, because districts
+        # publish different columns.
+        tally: dict = {}
+        for r in roll.values():
+            if r.get("note"):
+                continue
+            t = tally.setdefault(r.get("sa"), [0, {f: 0 for f in FIELDS}])
+            t[0] += 1
+            for f in FIELDS:
+                if f in r and r[f] is not None:
+                    t[1][f] += 1
+        normal = {k: {f for f, n in counts.items() if n >= 0.99 * total}
+                  for k, (total, counts) in tally.items() if total >= 20}
+        # Fields this district publishes on SOME records and not others. A
+        # disputed record that dropped one of these cannot be told apart from one
+        # that never had it — Newton carries a state class on 84% of its rows, so
+        # dropping it leaves no visible mark. Those cases are inconclusive, and
+        # saying so is the point: an unverifiable claim is not a passing one.
+        partial = {k: {f for f, n in counts.items() if 0 < n < 0.99 * total}
+                   for k, (total, counts) in tally.items() if total >= 20}
+        for key, r in roll.items():
+            ids = r.get("acct")
+            if not isinstance(ids, list):
+                continue
+            out["multi_keys"] += 1
+            out["ids"] += len(ids)
+            out["widest"] = max(out["widest"], len(ids))
+            if len(set(ids)) != len(ids):
+                out["findings"].append(f"{county}: a key lists the same account id twice")
+            if r.get("accounts") != len(ids):
+                out["findings"].append(
+                    f"{county}: a key claims {r.get('accounts')} accounts and carries {len(ids)} ids")
+            note = str(r.get("note") or "")
+            if not note:
+                out["findings"].append(f"{county}: a key with {len(ids)} accounts says nothing about them")
+                continue
+            out["with_note"] += 1
+            if str(len(ids)) not in note:
+                out["findings"].append(f"{county}: the note does not state how many accounts share the key")
+            if "disagree" in note:
+                out["disputed_and_withheld"] += 1
+                # A record that says its accounts disagree must be missing a field
+                # its UNDISPUTED neighbours in the same county and the same
+                # special-appraisal class do carry. Testing it against the full
+                # field list instead would pass on every record that simply has no
+                # ag value — a check that cannot fail, which is the shape of the
+                # defect this whole repair is about.
+                usual = normal.get(r.get("sa"))
+                have = {f for f in FIELDS if f in r and r[f] is not None}
+                if not usual:
+                    out["no_control"] += 1
+                elif usual - have:
+                    out["withheld_confirmed"] += 1
+                elif partial.get(r.get("sa"), set()) - have:
+                    out["inconclusive"] += 1
+                else:
+                    out["findings"].append(
+                        f"{county}: a key whose accounts disagree withheld nothing its undisputed "
+                        f"neighbours carry")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--county")
     ap.add_argument("--queue", action="store_true", help="the recoverable population, biggest first")
     ap.add_argument("--md", help="write the table as markdown to this path")
     ap.add_argument("--registry", help="write the 254-county coverage registry to this path")
+    ap.add_argument("--accounts", action="store_true",
+                    help="verify that multi-account keys kept every account and invented no value")
     a = ap.parse_args()
+    if a.accounts:
+        r = account_identities([a.county] if a.county else None)
+        print(f"{r['multi_keys']:,} parcel key(s) across {r['counties']} counties carry several district "
+              f"accounts, holding {r['ids']:,} account identifiers (widest key: {r['widest']:,})")
+        print(f"   {r['with_note']:,} say so on the record; {r['disputed_and_withheld']:,} of those had "
+              f"accounts that disagreed")
+        print(f"   of those: {r['withheld_confirmed']:,} are confirmed short of a field their undisputed "
+              f"neighbours of the same class carry; {r['inconclusive']:,} dropped only a field the district "
+              f"publishes inconsistently, so the withholding cannot be confirmed from the artifact alone; "
+              f"{r['no_control']:,} have no comparable control in their county")
+        print("   no finding — every account identity survived the merge" if not r["findings"]
+              else f"   {len(r['findings'])} FINDING(S):")
+        for f in r["findings"][:20]:
+            print(f"      ! {f}")
+        raise SystemExit(1 if r["findings"] else 0)
     if a.registry:
         n, got = write_registry(a.registry)
         print(f"{a.registry}: {n} counties — " + ", ".join(f"{k} {v}" for k, v in got.items()))
@@ -404,6 +517,47 @@ def main() -> None:
             fh.write("\n## Excluded as not a parcel\n\n| reason | rows |\n|---|---:|\n")
             for reason, n in sorted(agg.get("not a parcel", {}).items(), key=lambda kv: -kv[1]):
                 fh.write(f"| {reason} | {n:,} |\n")
+
+            # ---- five counts that are not the same number -------------------
+            arts = {c: read_artifact(c) for c in sorted(led)}
+            arts = {c: a for c, a in arts.items() if a}
+            da = sum(a["district_accounts"] or 0 for a in arts.values())
+            no_id = [c for c, a in arts.items() if a["no_acct_id"]]
+            matched = sum(a["matched"] or 0 for a in arts.values())
+            unmatched_cty = [c for c, a in arts.items() if a["matched"] is None]
+            fh.write("\n## Five counts, kept apart\n\n"
+                     "These are not synonyms and no two of them should ever be reported as one number. "
+                     "The original defect in this dataset was exactly a collapse between the first and the "
+                     "third.\n\n| count | value | what it is |\n|---|---:|---|\n")
+            fh.write(f"| source rows | {tot['source_rows']:,} | lines in the districts' exports; one account "
+                     f"arrives on many when the export joins it to its buildings, agents and legal lines |\n")
+            fh.write(f"| district accounts | {da:,} | distinct account identifiers the districts published, "
+                     f"over the {len(arts) - len(no_id)} counties whose export carries one"
+                     + (f"; {len(no_id)} ({', '.join(no_id)}) "
+                        f"{'carries' if len(no_id) == 1 else 'carry'} none, and "
+                        f"{'is' if len(no_id) == 1 else 'are'} counted as nothing here rather than as "
+                        f"zero" if no_id else "") + " |\n")
+            fh.write(f"| parcel records | {tot['records']:,} | one per parcel key — what the artifact holds, "
+                     f"and what `_meta.accounts` has always counted |\n")
+            fh.write(f"| records written | {sum(e.get('records_written') or 0 for e in led.values()):,} | "
+                     f"what reached disk; equal to the line above or the import failed |\n")
+            fh.write(f"| matched to an ACRE parcel | {matched:,} | records that land on a parcel in ACRE's own "
+                     f"county file — the only one of the five a customer can actually see"
+                     + (f" ({len(unmatched_cty)} county file(s) unavailable to check)" if unmatched_cty else "")
+                     + " |\n")
+            fh.write("\n`_meta.accounts` still counts parcel records, under that name, so every existing "
+                     "reader keeps working. `parcel_records` and `district_accounts` sit beside it saying "
+                     "which is which. Equality between `_meta.accounts` and the record count proves the file "
+                     "was written whole; it proves nothing whatever about accounts.\n")
+
+            fh.write("\n## Recovery queue\n\nEligible rows that did not become a record, largest first. "
+                     "These are not forced into a match to improve the percentage: a row whose identifier "
+                     "resolves to no parcel stays unresolved and stays on this list.\n\n"
+                     "| county | lost | share of eligible | the largest single reason |\n|---|---:|---:|---|\n")
+            for r in sorted((r for r in rows(led) if r["lost"]), key=lambda x: -x["lost"]):
+                worst = max(((n, why) for t in r["buckets"].values() for why, n in t.items()
+                             if group_of(why) != "not a parcel"), default=(0, "—"))
+                fh.write(f"| {r['county']} | {r['lost']:,} | {100 - r['kept_pct']:.2f}% | {worst[1]} |\n")
         print(f"{a.md}: {len(led)} counties, {tot['source_rows']:,} source rows")
         return
 

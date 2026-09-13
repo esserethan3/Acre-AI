@@ -134,6 +134,20 @@ def ledger(rec: dict, market: dict | None, card: dict | None, residual: dict | N
     yr, pasture = fl.get("Pasture", (None, None))
     if pasture and acres:
         es.append(_entry("modeled", f"USDA {yr} Texas pasture average (the raw-dirt floor)", float(pasture) * acres, acres, per_acre=float(pasture), source="USDA NASS land values", basis="the state average an acre of pasture trades at — the floor raw dirt fetches, not a development comp", verified=True))
+    # A figure the roll can no longer state must be VISIBLY withheld, not
+    # quietly absent. Every entry above is guarded by `if value:`, which is the
+    # right guard — an unknown must never arrive as zero — but on its own it
+    # deletes the evidence line and says nothing, and the reader cannot tell an
+    # open-space parcel whose market value is genuinely not applicable from one
+    # whose district published rows that disagree. The note the import wrote is
+    # the explanation, so it is carried onto the price card too.
+    withheld = []
+    why = str(rec.get("parcel.taxroll_note") or "")
+    if why:
+        if not lv:
+            withheld.append({"label": "Assessed land value", "why": why})
+        if not mv and str(rec.get("parcel.special_appraisal") or "") == "open-space":
+            withheld.append({"label": "District market value (open-space land)", "why": why})
     es.sort(key=lambda e: ORDER.index(e["kind"]))
     by_kind: dict = {k: [e for e in es if e["kind"] == k] for k in ORDER}
     # the summary: the tier the card chose, and where the price stands against the residual
@@ -149,13 +163,13 @@ def ledger(rec: dict, market: dict | None, card: dict | None, residual: dict | N
     headline = ("no price on file beyond the roll — the figures are the roll's and Acre's; a listing or a closed sale is what a bid rests on" if not (asking or ls or comps) else
                 f"{'asking ' + _money(asking) if asking else ''}{' · ' if asking and (ls or comps) else ''}{'last sale ' + _money(ls) + (' (' + str(market.get('last_sale_date'))[:7] + ')' if market.get('last_sale_date') else '') if ls else ''}{' · ' if ls and comps else ''}{str(len(comps)) + ' closed comps' if comps else ''}"
                 + (f" — evidence tier {tier}" if tier else ""))
-    return {"acres": acres, "entries": es, "by_kind": by_kind, "kinds": has, "summary": {"tier": tier, "headline": headline, "against_residual": against, "asking": asking, "last_sale": ls, "comps": len(comps),
+    return {"acres": acres, "entries": es, "by_kind": by_kind, "kinds": has, "withheld": withheld, "summary": {"tier": tier, "headline": headline, "against_residual": against, "asking": asking, "last_sale": ls, "comps": len(comps),
                                                                                          "verified_transaction": bool(ls and verified(market.get("last_sale_source"), market.get("last_sale_licence")))},
             "note": "Four kinds of figure, kept apart: the roll's, a listing's, closed sales', and Acre's own — each with its source; the memo names which is which and never averages them."}
 
 
 def facts(L: dict | None) -> list[str]:
-    if not L or not L.get("entries"):
+    if not L or not (L.get("entries") or L.get("withheld")):
         return []
     out = []
     bk = L.get("by_kind") or {}
@@ -173,6 +187,8 @@ def facts(L: dict | None) -> list[str]:
             bits.append(b)
         if bits:
             out.append(f"{k}: " + "; ".join(bits) + f" — {KIND_MEANS[k]}")
+    for w in L.get("withheld") or []:
+        out.append(f"withheld: {w['label'].lower()} is not stated — {w['why']}")
     s = L.get("summary") or {}
     if s.get("against_residual"):
         out.append(s["against_residual"])

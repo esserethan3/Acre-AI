@@ -257,7 +257,14 @@ def main() -> None:
         print(f"[{i}/{len(want)}] {county} …", flush=True)
         for attempt in range(1, MAX_TRIES + 1):
             rep[county] = one(county, srcs[county], a.apply, a.workdir)
-            if rep[county].get("status") in ("ok", "blocked") or attempt == MAX_TRIES:
+            # Retry what might be different next time, not what will not be.
+            # The downloader already retries three times inside itself, so a
+            # district that has said no three times gets nothing by being asked
+            # three more; Williamson cost six minutes of a bounded retry budget
+            # producing the same answer. A format we cannot read and keys that
+            # do not match are settled facts about the file too.
+            if attempt == MAX_TRIES or rep[county].get("status") in (
+                    "ok", "blocked", "download_failed", "unknown_format", "keys_do_not_match"):
                 break
             n = run.retry(county)
             print(f"    attempt {attempt} failed ({str(rep[county].get('why'))[:60]}); "

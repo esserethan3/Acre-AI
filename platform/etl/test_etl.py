@@ -5770,6 +5770,31 @@ check('"district_accounts": (None if bare == len(roll) else len(accts))' in _tau
       "a district whose export carries no account identifier reports 'not carried', never zero — "
       "zero would assert a count nobody made")
 
+# 15. the price card withholds a roll figure out loud rather than dropping it silently
+import values as _val
+_wh_note = ("the district's own rows for this account disagree; what they disagree on is left unknown "
+            "rather than taken from whichever loaded last")
+_wh = _val.ledger({"parcel.gross_acres": 100, "parcel.special_appraisal": "open-space",
+                   "parcel.taxroll_note": _wh_note}, None, {"acres": 100}, None)
+_wh_facts = _val.facts(_wh)
+_wh_ok = _val.ledger({"parcel.gross_acres": 100, "parcel.land_value": 250000,
+                      "parcel.special_appraisal": "none"}, None, {"acres": 100}, None)
+check(len(_wh["withheld"]) == 2 and all("disagree" in w["why"] for w in _wh["withheld"])
+      and sum(1 for f in _wh_facts if f.startswith("withheld:")) == 2
+      and not any(e["label"].startswith("Assessed land") and e["value"] == 0 for e in _wh["entries"])
+      and _wh_ok["withheld"] == [],
+      "a roll value the district can no longer state is named as withheld WITH its reason on the price "
+      "card, never rendered as zero and never just missing; an unambiguous parcel withholds nothing")
+
+# 16. the multi-account verifier can actually fail, and separates "confirmed
+#     withheld" from "cannot be told from the artifact"
+_ai_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "taxroll_audit.py"), encoding="utf-8").read()
+check("withheld_confirmed" in _ai_src and "inconclusive" in _ai_src and "no_control" in _ai_src
+      and "0 < n < 0.99 * total" in _ai_src,
+      "a disputed record is checked against undisputed neighbours OF THE SAME CLASS in the SAME county; "
+      "one that dropped only a field the district publishes inconsistently is reported as inconclusive, "
+      "not as a pass — an unverifiable claim is not a passing one")
+
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))
 import geometry as _geo

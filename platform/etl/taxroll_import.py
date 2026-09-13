@@ -1206,6 +1206,18 @@ READERS = {"hcad": read_hcad, "dcad": read_dcad, "wcad": read_wcad, "pacs": read
 KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion", "pacs_report", "pacs_csv")   # readers that take the county's keys
 
 
+class Unreachable(SystemExit):
+    """The district did not serve its file. Not a failure of this code.
+
+    It matters which one it is. A failure means something here is wrong and a
+    person should read a traceback; unreachable means the district's server
+    said no, and the only useful response is to try again later and say so.
+    Reporting the second as the first sends someone hunting a bug that is not
+    theirs, and — worse for this dataset — it lets a run call itself FAILED
+    when every county it could reach succeeded.
+    """
+
+
 def fetch_district(district: str, dest_dir: str, year: int) -> str:
     """Download the district's files into dest_dir; returns the path the reader wants."""
     from statewide_pull import fetch
@@ -1213,17 +1225,17 @@ def fetch_district(district: str, dest_dir: str, year: int) -> str:
     if district == "hcad":
         for name, url in HCAD_FILES.items():
             if not fetch(url.format(year=year), os.path.join(dest_dir, name)):
-                raise SystemExit(f"{name} would not download")
+                raise Unreachable(f"{name} would not download")
         return dest_dir
     if district == "dcad":
         p = os.path.join(dest_dir, f"DCAD{year}_CURRENT.zip")
         if not fetch(DCAD_URL.format(year=year), p):
-            raise SystemExit("the DCAD product would not download")
+            raise Unreachable("the DCAD product would not download")
         return p
     if district == "wcad":
         for name, sid in WCAD_SETS.items():
             if not fetch(WCAD_URL.format(id=sid), os.path.join(dest_dir, name)):
-                raise SystemExit(f"{name} would not download")
+                raise Unreachable(f"{name} would not download")
         return dest_dir
     raise SystemExit(f"no fetcher for {district}")
 

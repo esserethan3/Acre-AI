@@ -262,6 +262,27 @@ def check_taxroll_ingestion() -> None:
                f"dropped is not measurable without re-importing them "
                f"(python3 platform/etl/taxroll_sweep.py --all --redo)")
 
+    # The balance above is computed by the same accumulator that produced the
+    # numbers. It cannot notice that a corrected roll never reached the index a
+    # customer's search reads — and after the last repair, 49 counties had not.
+    # A stale index is a customer being shown a figure the district withdrew, so
+    # this is CRITICAL and its denominator is every county with a roll.
+    cad = os.path.join(ROOT, "cad_local")
+    behind = []
+    for roll in sorted(glob.glob(os.path.join(cad, "*.taxroll.json"))):
+        county = os.path.basename(roll)[: -len(".taxroll.json")]
+        cf = os.path.join(cad, f"{county}.json")
+        cf = cf if os.path.exists(cf) else cf + ".gz"
+        ix = os.path.join(cad, "index", f"{county}.parquet")
+        if os.path.exists(cf) and os.path.exists(ix) and os.path.getmtime(cf) > os.path.getmtime(ix):
+            behind.append(county)
+    report("the corrected rolls have reached the index customers search", CRITICAL, not behind,
+           f"{len(behind)} county file(s) are newer than their index, so a search still answers from the "
+           f"data before the repair: {', '.join(behind[:6])}"
+           f"{'…' if len(behind) > 6 else ''} (python3 platform/bulk/build_index.py --stale)"
+           if behind else
+           f"every one of the {rolls} counties with a roll has an index at least as new as its parcel file")
+
 
 def _counties_on_disk() -> list:
     """County files, by the boundary layer's own list of county names.

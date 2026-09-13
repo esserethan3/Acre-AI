@@ -411,6 +411,11 @@ def exemption_clause(r: dict) -> str | None:
         bits.append(s)
     elif r.get("parcel.special_appraisal") == "none" and not r.get("parcel.tax_exempt"):
         bits.append("no special appraisal — no rollback on a change of use")
+    note = r.get("parcel.taxroll_note")
+    if note:
+        # the roll could not settle something about this account, and a reader
+        # who is not told that would read the gaps above as measured noes
+        bits.append(str(note))
     asof = r.get("parcel.taxroll_asof")
     return " · ".join(bits) + (f" ({asof})" if asof else "")
 
@@ -1195,7 +1200,7 @@ SITE_FIELDS = (
     # several accounts, or carries a key the district never issued.
     "parcel.source_apn", "parcel.source_row_count", "parcel.identity_note",
     "parcel.exemptions", "parcel.homestead", "parcel.tax_exempt", "parcel.special_appraisal", "parcel.ag_use_value",
-    "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof",
+    "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof", "parcel.taxroll_note",
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.interchange_m", "parcel.interchange",

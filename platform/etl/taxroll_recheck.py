@@ -49,8 +49,15 @@ def body(rec: dict) -> dict:
     return {k: v for k, v in rec.items() if k not in PROVENANCE}
 
 
-def compare(new: dict, county: str, cad_dir: str = CAD) -> dict:
-    """What the repaired import says that the artifact on disk does not."""
+def compare(new: dict, county: str, meta: dict, cad_dir: str = CAD) -> dict:
+    """What the repaired import says that the artifact on disk does not.
+
+    `source` and `as_of` travel with the answer because a district that has
+    republished its roll since the artifact was written will show added and
+    removed records that have nothing to do with this repair. Attributing a
+    new roll vintage to a code change would be exactly the kind of tidy,
+    wrong story this work exists to avoid.
+    """
     path = os.path.join(cad_dir, f"{county}.taxroll.json")
     try:
         with open(path, encoding="utf-8") as fh:
@@ -63,6 +70,10 @@ def compare(new: dict, county: str, cad_dir: str = CAD) -> dict:
     changed = [k for k in new if k in old and body(new[k]) != body(old[k])]
     lost_money = sum(1 for k in changed if "mkt" in old[k] and "mkt" not in new[k])
     return {"old_records": len(old), "old_meta_accounts": oldmeta.get("accounts"),
+            "old_as_of": oldmeta.get("as_of"), "new_as_of": meta.get("as_of"),
+            "old_source": oldmeta.get("source"), "new_source": meta.get("source"),
+            "same_vintage": (oldmeta.get("as_of") == meta.get("as_of")
+                             and oldmeta.get("source") == meta.get("source")),
             "new_records": len(new), "added": len(added), "removed": len(gone), "changed": len(changed),
             "now_unknown_market_value": lost_money,
             "example_changed": [{"key": k, "old": old[k], "new": new[k]} for k in changed[:2]]}
@@ -88,7 +99,7 @@ def one(county: str, src: dict, apply: bool, workroot: str) -> dict:
         meta = new.pop("_meta", {})
         led = meta.get("ledger") or {}
         out = {"status": "ok", "district": res.get("district"), "ledger": led,
-               "compare": compare(new, county), "secs": round(time.time() - t0)}
+               "compare": compare(new, county, meta), "secs": round(time.time() - t0)}
         if apply and out["compare"].get("old_records") is not None and (
                 out["compare"]["added"] or out["compare"]["removed"] or out["compare"]["changed"]):
             ti.write(county, new, meta)
@@ -129,11 +140,16 @@ def summarise(rep: dict) -> None:
     print(f"  {multi:,} parcel key(s) carry several district accounts; {disp:,} record(s) left a disputed field unknown")
     moved = {c: e for c, e in ok.items() if e.get("compare", {}).get("changed") or e.get("compare", {}).get("added")
              or e.get("compare", {}).get("removed")}
+    fresh = {c for c, e in moved.items() if e["compare"].get("same_vintage") is False}
     print(f"  {len(moved)} county artifact(s) actually change; {len(ok) - len(moved)} come out identical")
+    if fresh:
+        print(f"  of those, {len(fresh)} read a NEWER roll than the artifact on disk, so their differences "
+              f"are the district's republication as well as this repair: {', '.join(sorted(fresh))}")
     for c, e in sorted(moved.items(), key=lambda kv: -(kv[1]["compare"]["changed"] + kv[1]["compare"]["added"])):
         cp = e["compare"]
         print(f"    {c:<14} +{cp['added']:,} -{cp['removed']:,} ~{cp['changed']:,}"
               f"  (market value now unknown on {cp['now_unknown_market_value']:,})"
+              + ("" if cp.get("same_vintage") else f"  [roll {cp.get('old_as_of')} -> {cp.get('new_as_of')}]")
               + ("  APPLIED" if e.get("applied") else ""))
     bad = {c: e for c, e in rep.items() if e.get("status") not in ("ok",)}
     if bad:

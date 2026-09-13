@@ -275,6 +275,31 @@ had to be built into the read rather than inferred from the artifact.
 export and reports what changed without touching production, because a county
 whose records come out identical does not need a rebuild.
 
+**What the statewide re-read found.** 57 of the 59 districts' exports were
+downloaded again and re-read (Gregg's site serves a challenge page instead of
+the zip; Williamson's open-data pull failed — both stay unmeasured, and the
+gate says so rather than counting them clean):
+
+```
+9,696,934 source rows = 2,623,263 not keyed + 125,634 merged + 6,948,037 records
+37,433 parcel keys carry several district accounts
+30,302 records leave a field unknown because those accounts disagree
+```
+
+The visible 2,764 was the tip. 125,634 rows folded into a record, and 37,433
+parcel keys had a published value decided by nothing but the order of lines in
+a file. Gillespie has a key carrying 98 accounts and Travis one carrying 24 —
+those keys are survey abstracts rather than parcels.
+
+The artifacts were also five days old, so the differences had to be
+attributed rather than assumed. Nine counties come out of the accumulator as a
+pure pass-through — no rows merged, no key with several accounts, nothing
+disputed — so this repair provably changed no record in them; two of those nine
+differ from disk anyway, Fort Bend by 44,410 records, which is code drift that
+predates this work. Both Fort Bend and Ector re-read the *same file* they were
+built from, so neither is a new roll vintage. The split: **32,056 records
+differ because of this repair, 44,414 because of changes before it.**
+
 **Downstream.** `taxroll_bulk` no longer reads an absent field as a measured
 no. An unknown `sa` was becoming `"none"` — turning "the roll cannot settle
 whether this land is appraised at productivity value" into the confident claim

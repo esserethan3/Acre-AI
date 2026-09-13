@@ -253,7 +253,7 @@ def main():
     if not records:
         sys.exit("no parcels converted — check the file is a Regrid standard export")
     if collisions:
-        print(f"WARNING: {collisions:,} duplicate parcel id(s); kept both, suffixed '#n'")
+        print(f"WARNING: {collisions:,} duplicate parcel id(s); kept both, suffixed '~n'")
 
     records["_license"] = REGRID_LICENSE      # non-dict: every reader skips it as a parcel
     out = os.path.abspath(os.path.join(args.out_dir, f"{args.county}.json"))

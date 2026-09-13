@@ -110,9 +110,25 @@ def tenure_years(date_acq):
 
 
 def convert(gdb: str, county: str) -> dict:
+    """THIS PATH DOES NOT KEEP DUPLICATE KEYS, AND SAYS SO RATHER THAN LOSING
+    THEM QUIETLY.
+
+    `out[str(apn)] = rec` is the same line that cost Comanche 3,025 source rows
+    and 15% of its land through etl/stratmap_convert — 2,844 of them distinct
+    ground under a shared plat-style key. That converter now groups by (source
+    key, published geometry) and keeps every piece of ground; this one, the
+    legacy fiona path, cannot reach a shape's raw points through fiona's
+    mapping the same way and has no equivalent.
+
+    So it counts what it would drop and refuses the conversion rather than
+    returning a county quietly short of parcels. A county whose rows share keys
+    must go through etl/stratmap_convert, which reads the same shapefile with
+    pyshp and needs no GDAL. Rows without an id are counted too, where they
+    used to be skipped in silence.
+    """
     import fiona
     layer = fiona.listlayers(gdb)[0]
-    out, n = {}, 0
+    out, n, unkeyed, collided = {}, 0, 0, 0
     with fiona.open(gdb, layer=layer) as src:
         for f in src:
             p = f["properties"]
@@ -120,6 +136,7 @@ def convert(gdb: str, county: str) -> dict:
                    or str(p.get("Prop_ID") or "").strip()
                    or str(p.get("PROP_ID") or "").strip())
             if not apn:
+                unkeyed += 1
                 continue
             # _legal rides along for platform/etl/enrich_legal.py — the legal
             # description is the only column that says which PLAT a lot came
@@ -143,9 +160,21 @@ def convert(gdb: str, county: str) -> dict:
             cen = centroid(f.get("geometry"))
             if cen:
                 rec["location.lon"], rec["location.lat"] = cen
+            if str(apn) in out:
+                collided += 1
             out[str(apn)] = rec
             n += 1
-    print(f"converted {n} parcels")
+    if collided:
+        raise SystemExit(
+            f"{county}: {collided:,} of {n:,} rows share a key with an earlier row, and "
+            f"this path would keep only the last of each. Convert with "
+            f"platform/etl/stratmap_convert.py instead — it groups by (source key, "
+            f"published geometry), keeps every piece of ground, and needs no GDAL.")
+    # n is the ROW count and len(out) the PARCEL count; they are equal here only
+    # because the refusal above guarantees it. Reporting rows as parcels is how
+    # this line read for its whole life.
+    print(f"converted {len(out):,} parcels from {n:,} rows"
+          + (f"; {unkeyed:,} row(s) had no GEO_ID or Prop_ID and were dropped" if unkeyed else ""))
     return out
 
 

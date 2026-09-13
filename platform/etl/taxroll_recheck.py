@@ -127,7 +127,15 @@ def _read_and_maybe_apply(county: str, src: dict, apply: bool, scratch: str, t0:
         # with values identical to the ones already there would not.
         unprovable = (cp.get("old_meta_accounts") is not None
                       and cp.get("old_meta_accounts") != cp.get("old_records")) or not _ledgered(county)
-        if apply and cp.get("old_records") is not None and (moved or unprovable):
+        # A third reason to promote, and the one the reader-order fix needed:
+        # the records can come out identical while the ACCOUNTING of what was
+        # dropped changes. Midland's 14,879 rows "with no id in the export's key
+        # column" were really 8,923 personal-property accounts and 5,946 mobile
+        # homes — the same records either way, a different and truthful reason.
+        # If the ledger is not rewritten, the audit keeps quoting the old reason
+        # and the queue keeps listing recoverable rows that are not recoverable.
+        accounting = _accounting_differs(county, led)
+        if apply and cp.get("old_records") is not None and (moved or unprovable or accounting):
             ti.write(county, new, meta)
             out["applied"] = True
             if moved:
@@ -136,9 +144,28 @@ def _read_and_maybe_apply(county: str, src: dict, apply: bool, scratch: str, t0:
                 out["stamped"] = {"status": "skipped",
                                   "why": "every record is identical; the artifact and its ledger were "
                                          "rewritten, the parcels were not re-stamped"}
+            if accounting and not moved:
+                out["reaccounted"] = True
         return out
     except Exception as e:                                          # noqa: BLE001 — one county must not stop the sweep
         return {"status": "failed", "why": f"{type(e).__name__}: {str(e)[:240]}", "secs": round(time.time() - t0)}
+
+
+def _accounting_differs(county: str, led: dict) -> bool:
+    """Has this import changed WHY rows were dropped, or how many, or what bytes
+    it read — even though every record came out the same?"""
+    try:
+        with open(os.path.join(CAD, "taxroll_ledger.json"), encoding="utf-8") as fh:
+            old = ((json.load(fh) or {}).get("counties") or {}).get(county)
+    except (OSError, ValueError):
+        return True
+    if not old:
+        return True
+    for k in ("source_rows", "keyed_rows", "rows_not_keyed", "rows_merged_into_a_record",
+              "district_accounts", "keys_with_several_accounts", "records_with_disputed_fields"):
+        if old.get(k) != led.get(k):
+            return True
+    return (old.get("why_not_keyed") or {}) != (led.get("why_not_keyed") or {})
 
 
 def _ledgered(county: str) -> bool:

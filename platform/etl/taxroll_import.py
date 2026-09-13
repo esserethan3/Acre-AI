@@ -1304,7 +1304,12 @@ def write(county: str, recs: dict, meta: dict, cad_dir: str = CAD) -> str:
     os.replace(tmp, dest)
     led = meta.get("ledger")
     if led:
+        # The digest is the only durable proof of WHICH bytes this artifact came
+        # from. The district's file is not kept, and a filename plus a printed
+        # roll date cannot distinguish two downloads of the same name.
         ledger(county, dict(led, records_written=len(recs), source=meta.get("source"),
+                            source_name=meta.get("source_name"), source_sha256=meta.get("source_sha256"),
+                            source_bytes=meta.get("source_bytes"),
                             district=meta.get("district"), imported=date.today().isoformat()), dest)
     return dest
 

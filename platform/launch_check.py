@@ -193,6 +193,20 @@ def check_ingestion() -> None:
            f"{len(led)} county conversion(s) balance: merged + parcels = keyed rows, "
            f"keyed + unkeyed = source rows" if led else
            "no conversion has been run since the ledger was added — nothing to check yet")
+    # THE PART THAT IS NOT REACHABLE, SAID PLAINLY. The 253 counties on disk
+    # were converted by the old code, and what it deleted it did not record.
+    # The deficit can only be measured where the source archive is still here,
+    # and it can only be repaired by re-ingesting from source.
+    unledgered = [c for c in _counties_on_disk() if c not in led]
+    if unledgered:
+        report("every county on disk was converted by a converter that counts",
+               ADVISORY, False,
+               f"{len(unledgered)} of {len(unledgered) + len(led)} counties were loaded before "
+               f"the converter kept books and carry an unmeasured parcel deficit. Measured where "
+               f"the source archive survives: Comanche 14,329 parcels against 17,173 the same file "
+               f"yields now (-16.5%, and 15% of the county's land), Bexar 703,258 against 708,864 "
+               f"(-0.8%). Re-ingest from source to close it; nothing in the index is wrong, there "
+               f"is less of it than the source holds")
 
 
 def check_taxroll_ingestion() -> None:
@@ -247,21 +261,6 @@ def check_taxroll_ingestion() -> None:
                f"{unmeasured} of {rolls} roll file(s) predate the ledger, so what their import "
                f"dropped is not measurable without re-importing them "
                f"(python3 platform/etl/taxroll_sweep.py --all --redo)")
-
-    # THE PART THAT IS NOT REACHABLE, SAID PLAINLY. The 253 counties on disk
-    # were converted by the old code, and what it deleted it did not record.
-    # The deficit can only be measured where the source archive is still here,
-    # and it can only be repaired by re-ingesting from source.
-    unledgered = [c for c in _counties_on_disk() if c not in led]
-    if unledgered:
-        report("every county on disk was converted by a converter that counts",
-               ADVISORY, False,
-               f"{len(unledgered)} of {len(unledgered) + len(led)} counties were loaded before "
-               f"the converter kept books and carry an unmeasured parcel deficit. Measured where "
-               f"the source archive survives: Comanche 14,329 parcels against 17,173 the same file "
-               f"yields now (-16.5%, and 15% of the county's land), Bexar 703,258 against 708,864 "
-               f"(-0.8%). Re-ingest from source to close it; nothing in the index is wrong, there "
-               f"is less of it than the source holds")
 
 
 def _counties_on_disk() -> list:

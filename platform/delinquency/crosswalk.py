@@ -464,6 +464,120 @@ def build_kendall(xlsx_path: str, apns: set) -> tuple:
 
 
 # county -> (builder, fips, snapshot glob, method, confidence, why that confidence)
+# ------------------------------------------------ the district's own roll export
+#
+# A SECOND KIND OF COUNTY FILE THAT STATES BOTH IDENTIFIERS. Most appraisal
+# districts' certified roll exports (imported by the tax-roll layer into
+# cad_local/<County>.taxroll.json, keyed by the district's geo_id — ACRE's apn)
+# print the district's ACCOUNT (the PACS prop_id: 138001, R42781, 20046310)
+# in the same row as the geo_id. That is the county's own file saying the two
+# identify one property, the same evidence as Ector's, so it is EXACT.
+#
+# WHY IT MATTERS. The delinquent-tax counsel's sale lists write the collector's
+# account, and in these counties that is the prop_id, not the geo_id: measured
+# on 2026-09-14, Hill's 58 listed accounts, Bandera's 10, Brown's 24 and
+# Midland's 17 of 19 are prop_ids the district's export names, and none is an
+# apn. Without this bridge those listings can attach only by a coincidence of
+# digits, which the gate rightly refuses.
+#
+# WHAT IT DOES NOT DEFINE. The roll's reach. A county whose delinquent roll keys
+# on the geo_id already (Angelina's ACT file) reaches every parcel, and a
+# crosswalk keyed on prop_ids says nothing about which parcels that roll could
+# have named — so the crosswalk is written with defines_roll_reach False and
+# the stamping pass keeps stamping "checked" on every parcel. Only a crosswalk
+# whose builder declares the roll's reach (Tarrant's Master.dat, Ector's, Bell's,
+# Kendall's) narrows it.
+TAXROLL_METHOD = ("the appraisal district's certified roll export prints its account (prop_id) beside the "
+                  "parcel's geo_id in the same row; the geo_id is ACRE's apn")
+TAXROLL_BECAUSE = ("the district's own roll export states the account and the geo_id of one property in one "
+                   "row (cad_local/<County>.taxroll.json, a public record under Tax Code 25.02 and 25.025); "
+                   "nothing is inferred from text, and an account printed against two parcels is dropped")
+
+
+def taxroll_keys(acct) -> list:
+    """Every spelling of a district account the sale list might write: as
+    printed, upper-cased, and with the zeros after any letter prefix removed
+    ('000000138001' -> '138001', 'R000042781' -> 'R42781'). The list writes the
+    short form; the export writes the padded one. Both point at one apn."""
+    s = str(acct or "").strip().upper()
+    if not s:
+        return []
+    out = [s]
+    m = re.match(r"^([A-Z]*)0*(\d+)$", s)
+    if m:
+        short = f"{m.group(1)}{int(m.group(2))}"
+        if short != s:
+            out.append(short)
+    return out
+
+
+def taxroll_path(county: str) -> str:
+    return os.path.join(ROOT, "cad_local", f"{county}.taxroll.json")
+
+
+def build_from_taxroll(county: str, apns: set, *, path: str | None = None) -> tuple:
+    """{district account (both spellings): ACRE apn} from the county's
+    imported tax-roll export. Returns (mapping, stats, extra)."""
+    path = path or taxroll_path(county)
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    meta = doc.get("_meta") or {}
+    parcels = doc.get("parcels") or {k: v for k, v in doc.items() if k != "_meta"}
+    stats = {"taxroll_parcels": len(parcels), "with_account": 0, "apn_not_an_acre_parcel": 0,
+             "ambiguous_account": 0, "matched": 0, "distinct_parcels": 0}
+    seen, out, dropped = {}, {}, set()
+    for apn, row in parcels.items():
+        acct = (row or {}).get("acct") if isinstance(row, dict) else None
+        if not acct:
+            continue
+        stats["with_account"] += 1
+        apn = str(apn)
+        if apn not in apns:
+            stats["apn_not_an_acre_parcel"] += 1
+            continue
+        # A parcel the district lists under several accounts (a geo_id with
+        # two prop_ids) is one parcel with several keys; each key must still
+        # name only this parcel.
+        accts = list(acct) if isinstance(acct, (list, tuple)) else [acct]
+        for k in [k for a in accts for k in taxroll_keys(a)]:
+            if k in dropped:
+                continue
+            # ONE ACCOUNT NAMING TWO PARCELS IS NOT A JOIN (see build_ector).
+            if k in seen and seen[k] != apn:
+                stats["ambiguous_account"] += 1
+                out.pop(k, None)
+                dropped.add(k)
+                continue
+            seen[k] = apn
+            out[k] = apn
+    stats["matched"] = len({k for k in out if not re.match(r"^[A-Z]*0+\d", k)}) or len(out)
+    stats["distinct_parcels"] = len(set(out.values()))
+    extra = {"defines_roll_reach": False,
+             "reach_because": ("keyed on the district's prop_id, which says nothing about which parcels a roll keyed "
+                               "on the geo_id could have named; the stamping pass keeps its own reach"),
+             "taxroll_source": meta.get("source"), "taxroll_as_of": meta.get("as_of"),
+             "taxroll_licence": meta.get("licence"), "keys": "the district's account as printed and with leading zeros removed"}
+    return out, stats, extra
+
+
+def build_taxroll_crosswalk(county: str, *, apns: set | None = None, path: str | None = None) -> tuple:
+    """Build and write one county's crosswalk from its tax-roll export.
+    Returns (written path, stats). Refuses a county without the export."""
+    path = path or taxroll_path(county)
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{county}: no tax-roll export on hand at {os.path.relpath(path, ROOT)}")
+    if apns is None:
+        import pandas as pd
+        apns = set(pd.read_parquet(os.path.join(ROOT, "cad_local", "index", f"{county}.parquet"),
+                                   columns=["apn"])["apn"].astype(str))
+    mapping, stats, extra = build_from_taxroll(county, apns, path=path)
+    stats["parcel_coverage"] = round(stats["distinct_parcels"] / len(apns), 4) if apns else 0.0
+    doc_src = (extra.get("taxroll_source") or os.path.basename(path))
+    out = write(county, mapping, source=f"{doc_src} via {os.path.relpath(path, ROOT)}", method=TAXROLL_METHOD,
+                stats=stats, confidence="EXACT", because=TAXROLL_BECAUSE, extra=extra)
+    return out, stats
+
+
 BUILDERS = {
     "Tarrant": (build_tarrant, "48439", "*.zip",
                 "Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id, and the appraisal "
@@ -501,6 +615,12 @@ BUILDERS = {
 if __name__ == "__main__":
     import glob
     import pandas as pd
+    if len(sys.argv) > 2 and sys.argv[1] == "--from-taxroll":
+        for county in sys.argv[2:]:
+            path, stats = build_taxroll_crosswalk(county)
+            print(f"{county:14} " + ", ".join(f"{k} {v:,}" if isinstance(v, int) else f"{k} {v}" for k, v in stats.items())
+                  + f" -> {os.path.relpath(path, ROOT)} (EXACT; defines_roll_reach False)")
+        raise SystemExit(0)
     county = sys.argv[1] if len(sys.argv) > 1 else "Tarrant"
     if county not in BUILDERS:
         raise SystemExit(f"no builder for {county} — a crosswalk is a county's own "

@@ -299,9 +299,10 @@ def check_delinquency_reach() -> None:
     collector's own file no longer says, so this is CRITICAL, and its
     denominator is every county with an artifact.
 
-    The tax-sale list's artifact (cad_local/<County>.delinquency.sales.json,
-    with reports/tax_delinquency/<fips>_sales_qa.json beside it) is held to
-    the same chain: a listing that says "scheduled for tax sale on <date>"
+    The tax-sale lists' artifacts (cad_local/<County>.delinquency.sales.json
+    and .delinquency.mvba.json, one per publisher, with
+    reports/tax_delinquency/<fips>_sales_qa.json / _mvba_qa.json beside them)
+    are held to the same chain: a listing that says "scheduled for tax sale on <date>"
     must reach the index before the date, and must leave it when the list
     withdraws it.
 
@@ -314,8 +315,9 @@ def check_delinquency_reach() -> None:
     arts = {}                                          # county -> [(artifact path, qa suffix)]
     for path in sorted(glob.glob(os.path.join(cad, "*.delinquency.json"))):
         arts.setdefault(os.path.basename(path)[: -len(".delinquency.json")], []).append((path, "qa"))
-    for path in sorted(glob.glob(os.path.join(cad, "*.delinquency.sales.json"))):
-        arts.setdefault(os.path.basename(path)[: -len(".delinquency.sales.json")], []).append((path, "sales_qa"))
+    for kind in ("sales", "mvba"):
+        for path in sorted(glob.glob(os.path.join(cad, f"*.delinquency.{kind}.json"))):
+            arts.setdefault(os.path.basename(path)[: -len(f".delinquency.{kind}.json")], []).append((path, f"{kind}_qa"))
     behind, unstamped, ungated, n_arts = [], [], [], 0
     for county, items in sorted(arts.items()):
         cf = os.path.join(cad, f"{county}.json")
@@ -332,7 +334,14 @@ def check_delinquency_reach() -> None:
             n_arts += 1
             try:
                 with open(art, encoding="utf-8") as fh:
-                    fips = str(((json.load(fh) or {}).get("_meta") or {}).get("county_fips") or "")
+                    meta = (json.load(fh) or {}).get("_meta") or {}
+                fips = str(meta.get("county_fips") or "")
+                # A WITHDRAWN artifact is empty by design — the list stopped
+                # naming the county, or its identifier basis failed — and its
+                # QA report may since have recorded a failed gate on a replay;
+                # it publishes nothing, so it is not an ungated publication.
+                if meta.get("withdrawn") and not meta.get("parcels"):
+                    continue
                 with open(os.path.join(reports, f"{fips}_{suffix}.json"), encoding="utf-8") as fh:
                     if (json.load(fh) or {}).get("publishable") is not True:
                         ungated.append(os.path.basename(art))

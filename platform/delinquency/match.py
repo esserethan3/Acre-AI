@@ -124,12 +124,21 @@ class Crosswalk(dict):
     text-matched county that claim would be false.
     """
 
-    def __init__(self, mapping=None, confidence: str = S.MATCH_EXACT, real_accounts=None):
+    def __init__(self, mapping=None, confidence: str = S.MATCH_EXACT, real_accounts=None,
+                 *, defines_roll_reach: bool = True, method: str | None = None):
         super().__init__(mapping or {})
         self.confidence = confidence if confidence in S.MATCH_LEVELS else S.MATCH_EXACT
         # The county's master roll, where the crosswalk's builder read one: the
         # accounts it calls REAL property. None where no builder says so.
         self.real_accounts = frozenset(real_accounts) if real_accounts else None
+        # Whether this crosswalk is the set of parcels the county's delinquent
+        # ROLL could have named. True for a bridge the roll itself runs through
+        # (Tarrant, Ector, Bell, Kendall); False for one built from the
+        # district's roll export to resolve a sale list's prop_ids in a county
+        # whose roll, if any, keys on the apn — that crosswalk must not narrow
+        # the roll's "checked" stamps (delinquency_bulk.checkable).
+        self.defines_roll_reach = bool(defines_roll_reach)
+        self.method = method
 
 
 def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> Crosswalk:
@@ -142,7 +151,8 @@ def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> Crosswalk:
             with open(path, encoding="utf-8") as fh:
                 doc = json.load(fh)
             return Crosswalk(doc.get("map") or {}, doc.get("confidence") or S.MATCH_EXACT,
-                             real_accounts=doc.get("real_accounts"))
+                             real_accounts=doc.get("real_accounts"),
+                             defines_roll_reach=doc.get("defines_roll_reach", True), method=doc.get("method"))
     return Crosswalk()
 
 

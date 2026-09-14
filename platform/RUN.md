@@ -219,7 +219,9 @@ python3 platform/etl/taxroll_sweep.py --status; python3 platform/etl/taxroll_swe
 python3 platform/delinquency/cli.py update --county Williamson                     # the tax collector's delinquent file: fetch, reconcile, parse, match, QA → cad_local/Williamson.delinquency.json
 python3 platform/bulk/delinquency_bulk.py --county Williamson [--dry-run]          # stamp parcel.tax_delinquent / _status / _years / _base_due / _deferred / _suit / _checked from the artifact (last pass in the chain)
 python3 platform/delinquency/cli.py status                                         # the seven statewide counts, kept apart; `coverage` writes platform/docs/TEXAS_TAX_DELINQUENCY_COVERAGE.md
-python3 platform/delinquency/cli.py sales [--county Dallas] [--dry-run]           # the delinquent-tax counsel's tax-sale list (taxsales.lgbs.com) → cad_local/<County>.delinquency.sales.json; a partial signal, counted apart from the seven, never a checked stamp
+python3 platform/delinquency/cli.py sales [--county Dallas] [--dry-run]           # Linebarger's tax-sale list (taxsales.lgbs.com) → cad_local/<County>.delinquency.sales.json; a partial signal, counted apart from the seven, never a checked stamp
+python3 platform/delinquency/cli.py sales --provider mvba [--county Hill]           # MVBA's monthly bid sheets and in-trust lists (mvbalaw.com, ten seconds between fetches) → cad_local/<County>.delinquency.mvba.json; a minimum bid is never a balance
+python3 platform/delinquency/crosswalk.py --from-taxroll Hill Bandera Midland      # EXACT prop_id → apn crosswalk from the district's own roll export (cad_local/<County>.taxroll.json); never narrows a roll's reach
 python3 platform/etl/site_memo.py --county Llano --from-leads industrial --top 10   # one buy memo per lead, contacts/memos/
 python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.json --answers answers.csv   # the broker's buckets vs the key
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures

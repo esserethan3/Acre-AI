@@ -847,7 +847,15 @@ what it is:
   order of strength: the county's crosswalk, a measured account rule in
   `normalize.py`, the registry's research statement of the collector's
   account, or verbatim equality of the listing's account and ACRE's apn; the
-  QA report carries `identifier_basis`. Levels 1 and 2 are the only matches
+  QA report carries `identifier_basis`. Where the list writes the appraisal
+  district's PACS prop_id and ACRE's apn is the district's geo_id, the
+  district's own certified roll export prints both in one row, and
+  `crosswalk.py --from-taxroll <County>` builds an EXACT crosswalk from it
+  (`cad_local/crosswalks/<County>.json`, `defines_roll_reach: false` so it
+  never narrows a roll's "checked" stamps). On 2026-09-14 that resolved
+  Angelina, Atascosa, Bee, Caldwell, Camp, Kaufman, San Patricio and Shelby
+  for Linebarger's list (217 parcels, every match corroborated by proximity)
+  and Midland, Bandera, Hill, Newton and Brown for MVBA's. Levels 1 and 2 are the only matches
   (the record carries no address). Under the verbatim basis nothing but the
   listings themselves establishes the namespace, so at least five
   proximity-corroborated matches are required before the county publishes.
@@ -885,7 +893,55 @@ what it is:
   years stand, and `parcel.tax_sale_stage` / `parcel.tax_sale_asof` carry
   the listing's stage and provenance. A parcel only the list names gets the
   listing's standing with the list as its as-of. When the list stops naming a
-  county, its artifact is rewritten empty so the stamps clear.
+  county, its artifact is rewritten empty so the stamps clear. A second
+  publisher's list (below) is written under its own kind
+  (`.delinquency.mvba.json`, `_mvba_qa.json`); a parcel on both keeps both
+  reads in `parcel.tax_sale_asof` and each distinct stage once.
+
+### A second publisher: MVBA's monthly bid sheets and in-trust lists
+
+McCreary, Veselka, Bragg & Allen (MVBA) posts at mvbalaw.com/tax-sales/ one
+PDF bid sheet per county it sells in person each month, under a heading that
+names the sale date, and one in-trust list per county holding land struck
+off at earlier sales. `mvba.py` (`cli.py sales --provider mvba`) reads both
+pages, fetches every county PDF ten seconds apart (the site's stated
+Crawl-delay), converts each with `pdftotext -layout`, and runs the same
+county pipeline and gate as Linebarger's list through `salelist.run_county`
+with a `Provider` naming the firm and the artifact kind. What differs:
+
+- **What is taken from a sheet.** The tract number, the suit number, the
+  account number(s), the judgment's last tax year and the sale date. The
+  style (the defendant), the legal description and the address are read
+  past and never written anywhere but the retained PDF. **The minimum bid is
+  never a balance**: the sheet says it is the judgment plus costs and "may
+  not include tax years subsequent to the judgment year"; no money field is
+  set from it, and the judgment year is counted in the QA report, not
+  written as a tax year.
+- **What a listing establishes.** A tract on a bid sheet is
+  `DELINQUENT_TAX_SALE`, suit `CONFIRMED`, stage *scheduled for tax sale on
+  <date>*; a tract marked "Bid in Trust <date>" is a resale of county-held
+  land and says so with both dates; a row on an in-trust list is *struck off
+  … held in trust; available for resale* with the struck-off date where the
+  list states one. Rows whose suit column says Gift or N/A are excluded: the
+  county holds them, but not from a tax sale.
+- **Removal is not resolution.** Next month's sheet is a new sale; a county
+  that leaves the pages is withdrawn with the reason *the pages do not say
+  whether the tracts sold, were redeemed, cancelled, postponed or paid*, and
+  nothing is ever written as paid.
+- **The read is verified.** Both pages must fetch; every linked county PDF
+  must fetch, convert and parse; tracts must run 1..N without a gap with an
+  account on every tract; the sale date must be read from the sheet and agree
+  with the page. A county whose document fails is NOT ACCEPTED — nothing
+  published or withdrawn for it, the failure on the manifest under
+  `cad_local/raw/tax_delinquency/mvba/<date>/` — and withdrawal needs both
+  pages complete on a fresh read. A replay keeps the original read's date.
+- **No point, so the crosswalk is the basis.** The sheets carry no
+  coordinates, so proximity cannot corroborate a verbatim match; every county
+  measured writes the district's prop_id (Hill 58 of 58, Bandera 10 of 10,
+  Brown 24 of 24, Midland 17 of 19 named in the district's export), and the
+  taxroll crosswalk above is what attaches them. Mason, Freestone, Lampasas
+  and Runnels have no export on hand and no basis; the gate refuses them and
+  their QA files say why.
 - **The tax line says it in the list's terms**: *delinquent property taxes —
   scheduled for tax sale on 2026-10-06 (Linebarger … tax-sale list … read
   2026-09-14)*, or *… a tax suit is on the account; in the delinquent-tax
@@ -916,7 +972,9 @@ python3 platform/delinquency/cli.py update --all
 python3 platform/bulk/delinquency_bulk.py --county Williamson [--dry-run]   # stamp the county file from the artifact
 python3 platform/bulk/delinquency_bulk.py --all; python3 platform/bulk/build_index.py --stale   # ...then the index a search reads
 python3 platform/delinquency/cli.py import --county Kerr   # adopt a records-request response
-python3 platform/delinquency/cli.py sales [--county Dallas] [--dry-run]   # the delinquent-tax counsel's tax-sale list, a partial signal per county
+python3 platform/delinquency/cli.py sales [--county Dallas] [--dry-run]   # Linebarger's statewide tax-sale list, a partial signal per county
+python3 platform/delinquency/cli.py sales --provider mvba [--county Hill]   # MVBA's monthly bid sheets and in-trust lists, the same signal under its own kind
+python3 platform/delinquency/crosswalk.py --from-taxroll Hill Bandera       # EXACT prop_id -> apn crosswalk from the district's own roll export
 ```
 
 ## Adding a county whose file arrives by records request
@@ -948,14 +1006,18 @@ a reason to add an adapter, not to hand-roll a script.
   1939-2025. Its receivable sum reconciles to the county's own published total
   within 0.004%, the first county in the programme where that check is
   possible at all.
-- **The tax-sale list is a signal, not coverage.** It reaches 39 counties
-  (2,621 parcels in the index on 2026-09-14) and names properties in 57 more
-  whose collector's account is not ACRE's apn in any spelling and has no
-  crosswalk; those stay unpublished with the identifier question written in
-  their QA files. A parcel absent from the list is not thereby current, and
-  no county is counted as ingested, checked or available because of it.
-- **Dallas's file URL rotates weekly** (`trwfile.<n>.zip`), so the landing page
-  must be re-read rather than the URL hard-coded. Not yet automated.
+- **The tax-sale lists are a signal, not coverage.** Two publishers are read;
+  the coverage page (`TEXAS_TAX_DELINQUENCY_COVERAGE.md`) carries the current
+  count of counties and parcels per publisher and the counties whose
+  collector's account is not ACRE's apn in any spelling and has no crosswalk;
+  those stay unpublished with the identifier question written in their QA
+  files. A parcel absent from a list is not thereby current, a minimum bid is
+  never a balance, and no county is counted as ingested, checked or
+  available because of a list.
+- **Dallas's file URL rotates weekly** (`trwfile.<n>.zip`). The registry's
+  `latest` block orders the landing page's links by that sequence number and
+  `source_date_member` reads the county's own date from the archive member
+  (`flat404.DALLASCOUNTY.<yyyymmdd>.<n>`); the number itself is never a date.
 - **Penalty and interest are not separable in Dallas.** The file publishes a
   levy and a total; the difference is penalty, interest, court cost and
   abstract fee together, so `total_penalty_interest` is left null rather than

@@ -33,6 +33,10 @@ UA = "acre-ai-tax-delinquency/1.0 (Texas parcel research; contact via repository
 # Polite by default. A county tax office runs one server; a bulk file is one
 # request and a portal is not to be walked at speed.
 MIN_INTERVAL_S = 2.0
+# A host whose robots.txt states a Crawl-delay gets it, not the default.
+# mvbalaw.com says 10 (read 2026-09-14); its PDFs are fetched one every ten
+# seconds or slower.
+HOST_INTERVAL_S = {"mvbalaw.com": 10.0, "www.mvbalaw.com": 10.0}
 _last_request: dict = {}
 
 # An HTML error page served with a .csv name is the classic silent corruption:
@@ -55,7 +59,7 @@ def _ctx():
 
 def _throttle(host: str) -> None:
     last = _last_request.get(host, 0.0)
-    wait = MIN_INTERVAL_S - (time.time() - last)
+    wait = HOST_INTERVAL_S.get(host, MIN_INTERVAL_S) - (time.time() - last)
     if wait > 0:
         time.sleep(wait)
     _last_request[host] = time.time()

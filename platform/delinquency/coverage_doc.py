@@ -81,36 +81,48 @@ def write(counties: dict, path: str = OUT) -> str:
     # and its parcels are not thereby checked.
     sl = pc["sale_list"]
     L.append("### The sale-list signal, kept apart from the seven\n")
-    L.append("The taxing units' delinquent-tax counsel publishes the properties it has in the foreclosure process "
-             "(scheduled for a tax sale or resale, struck off and held for resale, or listed for a future sale) at "
-             "taxsales.lgbs.com. `cli.py sales` reads it statewide and, for each county it names, matches the listings "
-             "to parcels and checks every match against the listing's own point. That is the *tail* of delinquency: a "
-             "parcel absent from the list is not thereby current, no county is counted as ingested or checked because "
-             "of it, and it carries no money and no tax year.\n")
+    L.append("Two delinquent-tax counsel firms publish the properties they have in the foreclosure process. Linebarger "
+             "Goggan Blair & Sampson lists statewide at taxsales.lgbs.com (scheduled for a tax sale or resale, struck off "
+             "and held for resale, or listed for a future sale); `cli.py sales` reads it and, for each county it names, "
+             "matches the listings to parcels and checks every match against the listing's own point. McCreary, Veselka, "
+             "Bragg & Allen (MVBA) posts a PDF bid sheet per county sold in person each month and an in-trust list per "
+             "county holding struck-off land at mvbalaw.com; `cli.py sales --provider mvba` reads those, matching on the "
+             "district's own prop_id crosswalk (the sheets carry no point). Either is the *tail* of delinquency: a parcel "
+             "absent from a list is not thereby current, no county is counted as ingested or checked because of it, a "
+             "minimum bid is never a balance, and neither carries a tax year. A parcel on both lists is one parcel here.\n")
     L.append("| Signal | Counties | Parcels named | Means |")
     L.append("|---|---:|---:|---|")
     L.append(f"| Sale list names parcels, gate passed | {sl['counties']} | {sl['parcels_named']:,} | {sl['means'][R.SALE_STAGE]} |")
     L.append(f"| …and the stage is in the ACRE index | {'not measured here' if not sl['measured_in_acre'] else sl['in_acre']} "
              f"| — | {sl['means'][R.SALE_IN_ACRE]} |")
     L.append("")
-    lf = sl.get("last_fetch")
-    if lf:
-        L.append(f"Last complete statewide read: {str(lf['succeeded_at'] or '—')[:10]}"
-                 + (f". **The last attempt ({str(lf['last_attempt_at'] or '')[:10]}) failed and published nothing:** "
-                    f"{lf['error']}. Every county's signal stands on its previous read." if lf["last_attempt"] == "failed" else ".")
-                 + " A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim "
-                 "equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the "
-                 "matched parcel's centroid — which can only detach a match, never make one.\n")
+    reads = []
+    for k, pv in (sl.get("providers") or {}).items():
+        lf = pv.get("last_fetch")
+        if not lf:
+            reads.append(f"{pv['provider']}: never read")
+            continue
+        reads.append(f"{pv['provider']}: last complete read {str(lf['succeeded_at'] or '—')[:10]}, {pv['counties']} counties, "
+                     f"{pv['parcels_named']:,} parcels"
+                     + (f" — **the last attempt ({str(lf['last_attempt_at'] or '')[:10]}) failed and published nothing:** "
+                        f"{lf['error']}; every county's signal stands on its previous read" if lf["last_attempt"] == "failed" else ""))
+    if reads:
+        L.append("; ".join(reads) + ". A match is made on the county's identifier basis (crosswalk, measured rule, registry "
+                 "statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded "
+                 "point against the matched parcel's centroid — which can only detach a match, never make one, and is blank "
+                 "where a publisher's list carries no point.\n")
     srows = [(n, s) for n, s in sorted(pc["by_county"].items()) if s.get("sale_list")]
     if srows:
-        L.append("| County | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |")
-        L.append("|---|---:|---:|---:|---|---:|---|---|---|")
+        L.append("| County | Source | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |")
+        L.append("|---|---|---:|---:|---:|---|---:|---|---|---|")
         for n, s in srows:
             q = s["sale_list"]
             agree = "—" if q.get("geo_agreement") is None else f"{float(q['geo_agreement']):.0%}"
             in_acre = "yes" if s[R.SALE_IN_ACRE] else f"no: {s['sale_list_why']}"
-            L.append(f"| {n} | {q.get('listings') if q.get('listings') is not None else '—'} | {q.get('attached') if q.get('attached') is not None else '—'} "
-                     f"| {q.get('parcels') if q.get('parcels') is not None else '—'} | {q.get('basis') or '—'} | {agree} | {'passed' if q.get('publishable') else 'not published'} "
+            gate = "passed" if q.get("signal") else ("withdrawn" if any(p.get("withdrawn") for p in q["providers"].values()) else "not published")
+            src = q.get("sources") or ", ".join(p["provider"] for p in q["providers"].values())
+            L.append(f"| {n} | {src} | {q.get('listings') if q.get('listings') is not None else '—'} | {q.get('attached') if q.get('attached') is not None else '—'} "
+                     f"| {q.get('parcels') if q.get('parcels') is not None else '—'} | {q.get('basis') or '—'} | {agree} | {gate} "
                      f"| {in_acre} | {q.get('source_date') or '—'} |")
         L.append("")
     # WHERE EACH COUNTY WITH BYTES ON HAND STANDS, WITH FRESHNESS BESIDE STATUS.

@@ -1887,6 +1887,182 @@ check(_bf2["counties"]["Anderson"]["publishable"] and json.load(open(_wart))["_m
       "five corroborated matches establish the verbatim basis and the QA says that is all it rests on")
 C2.RAW, C2.LEDGER = _RAW_WAS, _LEDGER_WAS
 
+# ------------------------------------------ an identical artifact is not rewritten
+section("a replay of the same evidence leaves the artifact, and its mtime, alone")
+import aggregate as AG                     # noqa: E402
+_ua_dir = os.path.join(_TMP, "unchanged"); os.makedirs(_ua_dir, exist_ok=True)
+_ua_pay = {"_meta": {"county": "Fixture", "county_fips": "48999", "kind": "sales", "source_date": "2026-09-14",
+                     "retrieved_at": "2026-09-14T18:13:17+00:00", "built": "2026-09-14", "replayed_at": None, "parcels": 1, "records": 1},
+           "parcels": {"A-1": {"parcel_id": "A-1", "county": "Fixture", "county_fips": "48999", "status": "DELINQUENT_TAX_SALE"}}}
+_ua_p, _ = AG.write("Fixture", _ua_pay, [], cad_dir=_ua_dir, kind="sales")
+os.utime(_ua_p, (1_600_000_000, 1_600_000_000))
+_ua_again = json.loads(json.dumps(_ua_pay)); _ua_again["_meta"]["built"] = "2026-09-15"; _ua_again["_meta"]["replayed_at"] = "2026-09-15T01:00:00+00:00"
+AG.write("Fixture", _ua_again, [], cad_dir=_ua_dir, kind="sales")
+check(os.path.getmtime(_ua_p) == 1_600_000_000, "the same parcels under a new built date and replay time are not rewritten")
+_ua_new = json.loads(json.dumps(_ua_pay)); _ua_new["parcels"]["A-2"] = dict(_ua_pay["parcels"]["A-1"], parcel_id="A-2")
+AG.write("Fixture", _ua_new, [], cad_dir=_ua_dir, kind="sales")
+check(os.path.getmtime(_ua_p) != 1_600_000_000 and "A-2" in json.load(open(_ua_p))["parcels"], "a new parcel is a new artifact and is written")
+_ua_src = json.loads(json.dumps(_ua_new)); _ua_src["_meta"]["source_date"] = "2026-09-21"
+os.utime(_ua_p, (1_600_000_000, 1_600_000_000))
+AG.write("Fixture", _ua_src, [], cad_dir=_ua_dir, kind="sales")
+check(os.path.getmtime(_ua_p) != 1_600_000_000, "the same parcels from a NEWER read are a new artifact — the date is evidence, not noise")
+
+# ------------------------------------ a crosswalk from the district's own roll export
+section("the appraisal district's roll export states the prop_id beside the geo_id")
+import crosswalk as XW                     # noqa: E402
+check(XW.taxroll_keys("000000138001") == ["000000138001", "138001"], "a padded account is keyed as printed and short")
+check(XW.taxroll_keys("R000042781") == ["R000042781", "R42781"], "a lettered prefix keeps its letter and loses its zeros")
+check(XW.taxroll_keys("15501-00004-0421") == ["15501-00004-0421"], "a dashed key is not a number and is left alone")
+check(XW.taxroll_keys("") == [] and XW.taxroll_keys(None) == [], "an empty account yields no key")
+_trp = os.path.join(_TMP, "Fixture.taxroll.json")
+with open(_trp, "w", encoding="utf-8") as fh:
+    json.dump({"_meta": {"source": "2026-CERTIFIED.zip", "as_of": "2026-08-05", "licence": "public record"},
+               "parcels": {"A-1": {"acct": "000000138001"},            # one account, one parcel
+                           "A-2": {"acct": ["000000138002", "000000138003"]},   # two accounts, one parcel
+                           "A-3": {"acct": "000000138009"},            # apn not in the index -> dropped
+                           "A-4": {"acct": "000000138004"},            # the same account on A-5 -> ambiguous, dropped
+                           "A-5": {"acct": "000000138004"},
+                           "A-6": {}}}, fh)                             # no account at all
+_m, _st, _ex = XW.build_from_taxroll("Fixture", {"A-1", "A-2", "A-4", "A-5", "A-6"}, path=_trp)
+check(_m.get("138001") == "A-1" and _m.get("000000138001") == "A-1", "both spellings of the account name the parcel")
+check(_m.get("138002") == "A-2" and _m.get("138003") == "A-2", "a parcel under two accounts is reached by either")
+check("138009" not in _m, "an account whose parcel ACRE does not carry is not mapped")
+check("138004" not in _m and "000000138004" not in _m and _st["ambiguous_account"] >= 1,
+      "an account printed against two parcels joins neither")
+check(_st["taxroll_parcels"] == 6 and _st["with_account"] == 5 and _st["apn_not_an_acre_parcel"] == 1,
+      "the accounting names every row: 6 parcels, 5 with an account, 1 not an ACRE parcel")
+check(_ex["defines_roll_reach"] is False, "a crosswalk from the district's export never defines the roll's reach")
+_xw = M.Crosswalk(_m, "EXACT", defines_roll_reach=_ex["defines_roll_reach"], method=XW.TAXROLL_METHOD)
+check(_xw.defines_roll_reach is False and "prop_id" in (_xw.method or ""), "the loaded crosswalk carries the flag and the method")
+check(M.Crosswalk({"x": "y"}).defines_roll_reach is True, "a crosswalk that says nothing defines the roll's reach, as before")
+_basis, _btxt = SLS.identifier_basis("Fixture", {}, _xw)
+check(_basis == "crosswalk" and "prop_id" in _btxt, "the sale list's identifier basis names the crosswalk's method")
+
+# --------------------------------- a second publisher's sheets, under their own kind
+section("MVBA's bid sheets: read, verified, matched on the district's crosswalk, never a balance")
+import mvba as MV                          # noqa: E402
+import hashlib                             # noqa: E402
+# A stacked bid sheet in the layout the firm prints (two tracts, the second
+# under two accounts, the style and description written past). Names and
+# legals here are invented.
+_sheet = """
+                                   DELINQUENT TAX SALE - FIXTURE COUNTY, TEXAS
+                                       October 6, 2026 at 10:00am
+                       PROPERTIES TO BE SOLD ON OCTOBER 6, 2026:
+                                                    PROPERTY DESCRIPTION, APPROXIMATE
+TRACT   SUIT #                 STYLE                                                                  MIN BID
+                                                                    ADDRESS, ACCT #
+                                                    Lot 1, Block 2, Nowhere Addition, Fixture County,
+                     Fixture County v Nobody                     Texas (Volume 1, Page 1), Account #000000138001
+   1    TX-1                                                     Judgment Through Tax Year: 2025              $4,000.00
+                                                              Approximate Address: 1 Main St
+                                                    Lots 3 and 4, Somewhere Addition, Fixture County, Texas
+                     Fixture County v Nobody Else              (Volume 2, Page 2), Account #138002/138003
+   2    TX-2                                                                                                  $10,000.00
+                                                                 Judgment Through Tax Year: 2024
+"""
+_ls, _pr, _hd = MV.parse_document(_sheet)
+check(_pr == [] and _hd["sale_date"] == "2026-10-06", "a well-formed sheet parses clean and states its sale date")
+check([x["tract"] for x in _ls] == [1, 2] and _ls[0]["accounts"] == ["000000138001"] and _ls[1]["accounts"] == ["138002", "138003"],
+      "tracts are numbered in order; a slash-joined pair is two accounts")
+check(_ls[0]["judgment_year"] == 2025 and _ls[1]["judgment_year"] == 2024 and _ls[0]["min_bid_stated"] and _ls[0]["suit"] == "TX-1",
+      "the judgment year, the suit and the presence of a minimum bid are read")
+_gap = _sheet.replace("   2    TX-2", "   3    TX-3")
+check("without a gap" in " ".join(MV.parse_document(_gap)[1]), "a sheet whose tracts skip a number is not accepted")
+_noacct = _sheet.replace("Account #138002/138003", "")
+check(any("tract 2 names no account" in x for x in MV.parse_document(_noacct)[1]), "a tract with no account number is a problem, not a silent miss")
+_nodate = _sheet.replace("PROPERTIES TO BE SOLD ON OCTOBER 6, 2026:", "PROPERTIES TO BE SOLD:").replace("October 6, 2026 at 10:00am", "")
+check(any("no sale date" in x for x in MV.parse_document(_nodate)[1]), "a sheet that states no sale date is not accepted")
+# The wide layout, the word Account at a line's end and its number two lines
+# later, after the bid and the style — and a number split across lines.
+_wide = """
+                       PROPERTIES TO BE SOLD ON OCTOBER 6, 2026:
+TRACT   SUIT #               STYLE                       PROPERTY DESCRIPTION, APPROXIMATE ADDRESS, ACCT #           MIN BID
+   1    T1-23     Fixture ISD v Nobody              Lot 1, Somewhere, Fixture County, Texas (V1/P1), Account #150074      $3,127.05
+   2    T2-23                                        Lot 2, Somewhere, Fixture County, Texas (V1/P1), Account          $2,907.56
+                  Fixture ISD v Nobody Else                              #00583-
+                                                                          00039-04000-000000 Bid in Trust 10/7/2025
+"""
+_wl, _wp, _wh = MV.parse_document(_wide)
+check(_wp == [] and _wl[0]["accounts"] == ["150074"] and _wl[1]["accounts"] == ["00583-00039-04000-000000"],
+      "an account printed after the bid, or split across lines, is still one number")
+check(_wl[1]["struck_off"] == "2025-10-07" and "resale" in MV.stage_text(_wl[1], "2026-10-06") and "2025-10-07" in MV.stage_text(_wl[1], "2026-10-06"),
+      "a tract marked Bid in Trust is a resale of county-held land, said so with both dates")
+check(MV.stage_text(_wl[0], "2026-10-06") == "scheduled for tax sale on 2026-10-06", "a first sale is scheduled on the sheet's date")
+# The in-trust tables: Runnels' one-line rows, Bandera's PID# rows with Gift land excluded.
+_run = """RUNNELS IN-TRUST PROPERTY
+Cause #     Styling                       Tax Account     Legal Description                     Market Value   Struck off Date   Vol Page
+  4945      The County vs. Nobody et al     R11676         a tract, Runnels County, Texas          $320.00        4-Apr-23        532/103
+"""
+_rl, _rp, _rh = MV.parse_document(_run)
+check(_rp == [] and _rl[0]["accounts"] == ["R11676"] and _rl[0]["struck_off"] == "2023-04-04" and _rh["in_trust"],
+      "an in-trust table row yields the account and the struck-off date")
+check("held in trust" in MV.stage_text(_rl[0], None) and "2023-04-04" in MV.stage_text(_rl[0], None), "and its stage says held in trust, with the date")
+_ban = """                         Land held in trust by Fixture County and School
+Subdivision Name        Section Blk               Lots                              PID#            Value       Court Cost   Suit #
+Avalon                     B     61B               1                               180286       $    9,030.00     N/A         Gift
+Hilltop Subdivision                                      203                       147650       $   17,100.00                   23-012
+Spring Creek Ranch            2                       152 (part)                   148424       $   15,230.00     $897.75       22-131
+Avalon Ranch Medina Lake      A     135         Lots 13-14, 0.103 Acre             173949       $    7,380.00        N/A         N/A
+"""
+_bl, _bp, _bh = MV.parse_document(_ban)
+check(_bp == [] and [x["accounts"][0] for x in _bl] == ["147650", "148424"] and _bh["excluded"] == {"suit:Gift": 1, "suit:N/A": 1},
+      "gifted and N/A land is excluded, not evidence; suited rows are listings")
+check(MV.parse_document("some information sheet")[1], "a document that is neither a sheet nor a table is a problem")
+# Pages: county links only, the sale date from the heading, information sheets skipped.
+_page = ('<h2>October Tax Sales (Tuesday, October 6, 2026)</h2>'
+         '<a href="https://mvbalaw.com/wp-content/TaxUploads/1026_Fixture.pdf">Fixture County</a>'
+         '<a href="https://www.mvbataxsales.com/auction/x/">Burnet County (MVBA Online Auction)</a>'
+         '<a href="https://mvbalaw.com/wp-content/TaxUploads/FixtureSaleInfo.pdf">Fixture County Sale Information</a>')
+_lk, _sd = MV.page_links(_page, "month")
+check(_sd == "2026-10-06" and [x["county_text"] for x in _lk] == ["Fixture"], "the page yields the county PDFs and the heading's sale date")
+# Records: no money, no year, suit confirmed, the stage in words; no point.
+_rows = MV.rows_for("Fixture", {"Fixture": {"accepted": True, "page": "month", "sale_date": "2026-10-06", "url": "u", "sha256": "s", "path": "p",
+                                            "listings": _ls}})
+check(len(_rows) == 3 and {r["account_nbr"] for r in _rows} == {"000000138001", "138002", "138003"}, "one row per tract and account")
+_recs, _rej, _exc, _pts = MV.records_for("Fixture", "48999", _rows, {"source_date": "2026-09-14", "retrieved_at": "2026-09-14T00:00:00+00:00"})
+check(len(_recs) == 3 and all(r.total_due is None and r.tax_year is None for r in _recs), "a minimum bid is never a balance and the judgment year is not a tax year")
+check(all(r.delinquent_status == S.STATUS_SALE and r.tax_suit_evidence == S.SUIT_CONFIRMED and r.tax_sale_status for r in _recs)
+      and _recs[0].tax_sale_stage == "scheduled for tax sale on 2026-10-06", "every record is a scheduled sale under a confirmed suit")
+check(_pts == {} and all(getattr(r, f, None) in (None, "", [], {}) for r in _recs for f in S.PII_FIELDS),
+      "no point, and no name, legal or address reaches a record")
+# The read: a failed document is not accepted and withdraws nothing; a
+# complete read is; a replay keeps its date.
+_mvraw = os.path.join(_TMP, "mvba_raw"); os.makedirs(_mvraw, exist_ok=True)
+_docs_pdf = {"https://mvbalaw.com/wp-content/TaxUploads/1026_Fixture.pdf": _sheet,
+             "https://mvbalaw.com/wp-content/TaxUploads/1026_Broken.pdf": _gap}
+_tpage = '<h2>Trust Properties</h2>'
+_mpage = (_page + '<a href="https://mvbalaw.com/wp-content/TaxUploads/1026_Broken.pdf">Broken County</a>')
+def _mvfetch(url, key, *, filename=None, expect=None):
+    body = {MV.PAGES["month"]: _mpage, MV.PAGES["trust"]: _tpage}.get(url) or _docs_pdf.get(url)
+    if body is None:
+        return {"ok": False, "error": "HTTP 404"}
+    pth = os.path.join(_mvraw, filename or "x")
+    with open(pth, "w", encoding="utf-8") as fh:
+        fh.write(body)
+    return {"ok": True, "path": pth, "sha256": hashlib.sha256(body.encode()).hexdigest(), "bytes": len(body)}
+_reg_fx = {"Fixture": {"county_fips": "48999"}, "Broken": {"county_fips": "48998"}}
+_C2RAW, _C2LED = C.RAW, C.LEDGER
+C.RAW, C.LEDGER = _mvraw, os.path.join(_mvraw, "ledger.json")
+try:
+    _snap = MV.fetch_statewide(fetch=_mvfetch, text_of=lambda p: open(p, encoding="utf-8").read(), registry=_reg_fx)
+    check(_snap["ok"] and _snap["complete"] is False and _snap["docs"]["Fixture"]["accepted"] and not _snap["docs"]["Broken"]["accepted"],
+          "a read with one broken county document is not complete; the good county is accepted, the broken one is not")
+    check(os.path.exists(_snap["manifest"]) and "Broken" in json.load(open(_snap["manifest"]))["docs"], "the manifest records the failed document")
+    _docs_pdf["https://mvbalaw.com/wp-content/TaxUploads/1026_Broken.pdf"] = _sheet
+    _snap2 = MV.fetch_statewide(fetch=_mvfetch, text_of=lambda p: open(p, encoding="utf-8").read(), registry=_reg_fx)
+    check(_snap2["complete"] is True and _snap2["fresh"], "every document accepted makes the read complete")
+    _rep = MV.fetch_statewide(from_manifest=_snap2["manifest"], text_of=lambda p: open(p, encoding="utf-8").read(), registry=_reg_fx)
+    check(_rep["fresh"] is False and _rep["retrieved_at"] == _snap2["retrieved_at"] and len(_rep["docs"]["Fixture"]["listings"]) == 2,
+          "a replay keeps the original read's date and re-reads the retained documents")
+    def _pfetch(url, key, *, filename=None, expect=None):
+        return {"ok": False, "error": "HTTP 503"}
+    _bad = MV.fetch_statewide(fetch=_pfetch, registry=_reg_fx)
+    check(not _bad["ok"] and not _bad["complete"], "neither page fetching is a read nobody may act on")
+finally:
+    C.RAW, C.LEDGER = _C2RAW, _C2LED
+check(C.HOST_INTERVAL_S.get("mvbalaw.com") == 10.0, "the firm's stated crawl delay of ten seconds is honoured")
+
 # ------------------------------------------- the county's own control totals, three more vendors
 section("three more counties' own control totals: ACT's TRW summary, Tarrant's Stats.txt, Collin's AS member")
 import reconcile as RC2, zipfile as _zf

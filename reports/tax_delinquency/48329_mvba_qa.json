@@ -1,0 +1,63 @@
+{
+ "ambiguous": 0,
+ "attached": 18,
+ "by_match_confidence": {
+  "EXACT": 18,
+  "UNMATCHED": 1
+ },
+ "by_sale_type": {
+  "SALE": 19
+ },
+ "by_status": {
+  "Scheduled for Auction": 19
+ },
+ "checked_at": "2026-09-14",
+ "county": "Midland",
+ "county_fips": "48329",
+ "deferred_records": 0,
+ "delinquent_records": 19,
+ "duplicate_count": 0,
+ "excluded": {},
+ "excluded_not_real_by_master": 0,
+ "findings": [],
+ "geo": {
+  "agreement": null,
+  "agrees": 0,
+  "conflicts": 0,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
+  "tolerance_m": 2000.0,
+  "unverifiable": 18
+ },
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 143,382 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "invalid_record_count": 0,
+ "kind": "sale_list",
+ "listings": 19,
+ "live_listings": 19,
+ "match_rate": 0.9474,
+ "max_tax_year": null,
+ "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
+ "min_tax_year": null,
+ "parcels_named": 18,
+ "parsed_record_count": 19,
+ "parser": "tx_mvba_bid_sheets_v1",
+ "partial_signal": true,
+ "provider": "McCreary, Veselka, Bragg & Allen, P.C.",
+ "provider_key": "mvba",
+ "publishable": true,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "eafa8357a2736578d4bf7c310d03faaf749abf8406992ba302658b8441eef4be",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-14/manifest.20260914T190208.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T19:02:08+00:00"
+ },
+ "source_date": "2026-09-14",
+ "source_record_count": 19,
+ "source_url": "https://mvbalaw.com/wp-content/TaxUploads/1026_Midland.pdf",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 1
+}

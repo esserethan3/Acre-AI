@@ -47,8 +47,10 @@ the bridge:
                                It is not a statement that taxes are current
 A SECOND ARTIFACT, MERGED KNOWING WHAT IT IS. cad_local/<County>.delinquency.sales.json
 (platform/delinquency/salelist.py) is the tax-sale list the taxing units'
-delinquent-tax counsel publishes — the TAIL of delinquency, never the roll.
-Where a parcel is on it:
+delinquent-tax counsel publishes — the TAIL of delinquency, never the roll —
+and cad_local/<County>.delinquency.mvba.json (platform/delinquency/mvba.py)
+is a second publisher's list of the same kind; a parcel on both keeps both
+stages and both reads, the same stage said once. Where a parcel is on one:
     parcel.tax_sale_stage      the listing's stage in the source's own terms:
                                scheduled for tax sale on a date, struck off
                                to the taxing units and held for resale, or
@@ -146,12 +148,25 @@ def stamps_for(p: dict, asof: str) -> dict:
     return out
 
 
+# The sale-list artifacts a county may carry, one per publisher; each is
+# merged knowing whose it is, and a parcel on both lists keeps both.
+SALE_KINDS = ("sales", "mvba")
+
+
 def sale_source_line(county: str, meta: dict) -> str:
-    """The list, whose it is, and when it was read. The list is live and has no
-    date of its own, so the date is the day it was fetched."""
+    """The list, whose it is, where, and when it was read. The list is live
+    and has no date of its own, so the date is the day it was fetched."""
     who = (meta.get("provider") or "the taxing units' delinquent-tax counsel").strip()
+    site = (meta.get("site") or "taxsales.lgbs.com").strip()
     when = meta.get("source_date") or (meta.get("retrieved_at") or "")[:10]
-    return f"{who} tax-sale list (taxsales.lgbs.com) for {county} County taxing units" + (f", read {when}" if when else "")
+    return f"{who} tax-sale list ({site}) for {county} County taxing units" + (f", read {when}" if when else "")
+
+
+def _join(existing, new: str) -> str:
+    parts = [x.strip() for x in str(existing or "").split("; ") if x.strip()]
+    if new and new not in parts:
+        parts.append(new)
+    return "; ".join(parts)
 
 
 def merge_sale(u: dict, s: dict, sale_asof: str) -> dict:
@@ -180,9 +195,11 @@ def merge_sale(u: dict, s: dict, sale_asof: str) -> dict:
     ev, mine = str(s.get("tax_suit_evidence") or ""), str(out.get("parcel.tax_suit_evidence") or "")
     if ev in SUIT_ORDER and SUIT_ORDER.index(ev) > (SUIT_ORDER.index(mine) if mine in SUIT_ORDER else -1):
         out["parcel.tax_suit_evidence"] = ev
+    # A parcel on two publishers' lists keeps both stages and both reads; the
+    # same stage said twice is said once.
     if s.get("tax_sale_stage"):
-        out["parcel.tax_sale_stage"] = str(s["tax_sale_stage"])
-    out["parcel.tax_sale_asof"] = sale_asof
+        out["parcel.tax_sale_stage"] = _join(out.get("parcel.tax_sale_stage"), str(s["tax_sale_stage"]))
+    out["parcel.tax_sale_asof"] = _join(out.get("parcel.tax_sale_asof"), sale_asof)
     return out
 
 
@@ -198,6 +215,11 @@ def checkable(county: str) -> set | None:
     xw = M.load_crosswalk(county)
     if not xw:
         return None
+    # A crosswalk built to resolve a sale list's prop_ids (crosswalk.py,
+    # build_from_taxroll) is not the roll's reach: the roll keys on the apn
+    # and could have named every parcel, so every parcel keeps "checked".
+    if not getattr(xw, "defines_roll_reach", True):
+        return None
     return {str(v) for v in xw.values()}
 
 
@@ -212,12 +234,13 @@ def _load(path: str) -> tuple[dict, dict] | None:
 def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
     path = os.path.join(cad_dir, f"{county}.json")
     roll = _load(os.path.join(cad_dir, f"{county}.delinquency.json"))
-    sale = _load(os.path.join(cad_dir, f"{county}.delinquency.sales.json"))
+    sales = [(k, _load(os.path.join(cad_dir, f"{county}.delinquency.{k}.json"))) for k in SALE_KINDS]
+    sales = [(k, v) for k, v in sales if v is not None]
+    sale = sales[0][1] if sales else None
     if roll is None and sale is None:
         return {"status": "no_artifact", "why": "no delinquency artifact on hand (platform/delinquency/cli.py update, or cli.py sales)"}
     t0 = time.time()
     meta, parcels = roll if roll is not None else ({}, {})
-    smeta, sparcels = sale if sale is not None else ({}, {})
     entry = None
     try:
         import registry as R
@@ -225,7 +248,8 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
     except Exception:                                              # noqa: BLE001 — a missing registry costs the collector's name, not the run
         entry = None
     asof = source_line(county, meta, entry) if roll is not None else None
-    sale_asof = sale_source_line(county, smeta) if sale is not None else None
+    sale_asofs = {k: sale_source_line(county, smeta) for k, (smeta, _sp) in sales}
+    sale_asof = "; ".join(sale_asofs[k] for k, _v in sales) if sales else None
     could = checkable(county) if roll is not None else None
     was_gz = cadio.is_gzipped(path)
     data, st = cadio.read_lite(path, ())
@@ -237,11 +261,16 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
             u = stamps_for(p, asof)
             if u:
                 u["parcel.tax_delinquency_checked"] = asof
-        s = sparcels.get(apn) if sale is not None else None
-        if s is not None:
-            merged = merge_sale(u, s, sale_asof)
-            n_sale += merged is not u and "parcel.tax_sale_asof" in merged
+        listed = False
+        for k, (_sm, sparcels) in sales:
+            s = sparcels.get(apn)
+            if s is None:
+                continue
+            merged = merge_sale(u, s, sale_asofs[k])
+            listed = listed or (merged is not u and "parcel.tax_sale_asof" in merged)
             u = merged
+        if listed:
+            n_sale += 1
             # A parcel the roll could have named and did not, that the sale
             # list names: the roll's checked stamp still holds — the
             # collector's file of that date did not list it — beside the
@@ -262,9 +291,10 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
     for apn in parcels:
         if apn not in data:
             not_in_file += 1
-    for apn in sparcels:
-        if apn not in data:
-            sale_not_in_file += 1
+    for _k, (_sm, sparcels) in sales:
+        for apn in sparcels:
+            if apn not in data:
+                sale_not_in_file += 1
     summary = {"status": "ok", "parcels": len(data), "delinquent": n_del, "deferred": n_def, "suit": n_suit,
                "sale_listed": n_sale, "checked_not_named": n_checked, "not_reachable_by_the_source": n_unreached,
                "named_but_not_in_county_file": not_in_file + sale_not_in_file,
@@ -286,7 +316,8 @@ def main() -> None:
     a = ap.parse_args()
     counties = [a.county] if a.county else sorted(
         {os.path.basename(p)[:-len(".delinquency.json")] for p in glob.glob(os.path.join(a.cad_dir, "*.delinquency.json"))}
-        | {os.path.basename(p)[:-len(".delinquency.sales.json")] for p in glob.glob(os.path.join(a.cad_dir, "*.delinquency.sales.json"))}
+        | {os.path.basename(p)[:-len(f".delinquency.{k}.json")] for k in SALE_KINDS
+           for p in glob.glob(os.path.join(a.cad_dir, f"*.delinquency.{k}.json"))}
     ) if a.all else []
     if not counties:
         ap.error("--county NAME or --all")

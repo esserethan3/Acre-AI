@@ -16,6 +16,44 @@ Two measurements, and they are not the same measurement. A county that is portal
 
 ACRE holds parcels in 253 counties.
 
+## Seven counts, kept apart
+
+Each row is measured from a different artifact, and a county may sit in several rows at once: Williamson is in the first six, and a county whose file has aged past its `max_age_days` is both ingested and *needing refresh*. No row is inferred from the row above it. The two rows that read licensed, gitignored artifacts (retained bytes, the search index) are marked when they could not be measured where this page was generated.
+
+| Stage | Counties | ACRE parcels | Means |
+|---|---:|---:|---|
+| Researched | 254 | 12,125,469 | research_status is not NOT_RESEARCHED: a person here fetched the county's official pages and wrote down what they saw |
+| Acquisition method verified | 17 | 4,209,451 | a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below |
+| Data acquired | 14 | 3,436,747 | bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/ |
+| Ingested | 12 | 3,058,012 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
+| Reconciled to the county's own total | 4 | 438,361 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
+| Parcel linkage verified | 12 | 3,058,012 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
+| Results available in ACRE | 12 | 3,058,012 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
+| Awaiting records, blocked or needing refresh | 231 | 6,534,421 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
+
+All 254 counties are accounted for: every county is in *Researched*, and the 237 that are not in *Acquisition method verified* are PARTIAL, RECORDS_REQUEST_REQUIRED or BLOCKED — the last two are the bulk of *Awaiting records*.
+
+### Where each county with data on hand stands
+
+Freshness is a separate column from status: a county can be fully published and stale.
+
+| County | Acquired | Ingested | Reconciled | Linkage | In ACRE | Source date | Days old | Limit | Fresh | Last fetch | Waiting because |
+|---|---|---|---|---|---|---|---:|---:|---|---|---|
+| Angelina | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
+| Bell | yes | yes | no | yes | yes | 2026-07-17 | 59 | 120 | yes | 2026-09-12 | — |
+| Cameron | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
+| Collin | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
+| Dallas | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
+| Denton | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | — | — | — | — | — | — |
+| Ector | yes | yes | no | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-12 | — |
+| Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 14 | 120 | yes | — | — |
+| Midland | yes | yes | yes | yes | yes | 2025-12-31 | 257 | 400 | yes | 2026-09-12 | — |
+| Sabine | yes | yes | yes | yes | yes | 2026-07-27 | 49 | 400 | yes | 2026-09-12 | — |
+| Tarrant | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
+| Taylor | yes | yes | yes | yes | yes | 2026-09-11 | 3 | — | — | 2026-09-12 | — |
+| Travis | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
+| Williamson | yes | yes | yes | yes | yes | 2026-09-08 | 6 | 60 | yes | 2026-09-14 | — |
+
 | Status | Counties | Means |
 |---|---:|---|
 | CONFIRMED_AUTOMATED | 12 | a verified delinquency source AND ingestion running against it here |
@@ -43,7 +81,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Ector | BULK_DOWNLOAD | AUTOMATED | HIGH | 95.7% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT TRW unpaid-balance file (CONFIRMED) |
 | Midland | BULK_DOWNLOAD | AUTOMATED | HIGH | 92.2% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
 | Sabine | BULK_DOWNLOAD | AUTOMATED | HIGH | 79.1% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
-| Tarrant | BULK_DOWNLOAD | AUTOMATED | HIGH | 27.7% | PARTIAL | EXCLUDED_NOT_ASSERTED | CONFIRMED | AM/AR receivable family (PROBABLE) |
+| Tarrant | BULK_DOWNLOAD | AUTOMATED | HIGH | 98.2% | PARTIAL | EXCLUDED_NOT_ASSERTED | CONFIRMED | AM/AR receivable family (PROBABLE) |
 | Taylor | BULK_DOWNLOAD | AUTOMATED | HIGH | 90.0% | PASSED | SOURCE_IS_DELINQUENT_ONLY | POSSIBLE | True Automation Collection Transfer File 8.0.50.x / 8_1_0_x (CONFIRMED) |
 | Travis | BULK_DOWNLOAD | AUTOMATED | LOW | 90.5% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Travis delinquent open-data CSV (CONFIRMED) |
 | Williamson | BULK_DOWNLOAD | AUTOMATED | HIGH | 86.4% | PASSED | EXCLUDED_NOT_ASSERTED | UNKNOWN | Fixed-Width Data Export (WTAXSaaS / ATC-Orion family) layout 08.21.19 (CONFIRMED) |

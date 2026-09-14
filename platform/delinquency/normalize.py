@@ -207,6 +207,21 @@ COUNTY_ACCOUNT_RULES: dict[str, dict] = {
     # crosswalk. ACRE's Tarrant apn is dashed text ("14437-2-1") that the pad
     # never touches, and an eleven-digit account is left as it is.
     "Tarrant": {"upper": True, "strip_separators": False, "zero_pad": 11},
+    # THE SALE LIST'S COUNTIES. The delinquent-tax counsel's list writes the
+    # collector's account as bare digits; ACRE's apn in these counties is the
+    # same digits with dashes. Each rule below was measured against the
+    # county's index before it was written (salelist.py's first statewide
+    # read, 2026-09-14): the share of the county's live listings whose bare
+    # account equals exactly one dash-stripped apn, with ambiguous keys
+    # dropped. Every match is then checked against the listing's own point.
+    "Galveston": {"upper": True, "strip_separators": True, "zero_pad": None},   # 165 of 173 (95%); apn 9999-9999-9999-999; 1 ambiguous key dropped
+    "Liberty": {"upper": True, "strip_separators": True, "zero_pad": None},     # 82 of 113 (73%); apn 999999-999999-999
+    "Val Verde": {"upper": True, "strip_separators": True, "zero_pad": None},   # 31 of 33 (94%); apn 9999-9999-9999
+    "Cass": {"upper": True, "strip_separators": True, "zero_pad": None},        # 42 of 43 (98%); apn 99999-99999-99999-999999
+    "Victoria": {"upper": True, "strip_separators": True, "zero_pad": None},    # 46 of 55 (84%); apn 99999-999-99999
+    # Jasper's apn is twelve digits; the list writes the same number without
+    # its leading zeros (ten or eleven digits). Zero-filling joins 143 of 143.
+    "Jasper": {"upper": True, "strip_separators": False, "zero_pad": 12},
 }
 
 

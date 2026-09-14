@@ -2716,6 +2716,16 @@ counties:
     - url: https://www.co.cass.tx.us; https://www.co.cass.tx.us/page/cass.County.Assessor.Collector; https://www.co.cass.tx.us/page/cass.Tax.Rate.Information
       checked: '2026-09-11'
       saw: the pages actually read (3 of them, first six listed)
+    - url: https://taxsales.lgbs.com/
+      checked: '2026-09-14'
+      saw: taxsales.lgbs.com, the tax-sale list the taxing units' delinquent-tax counsel (Linebarger Goggan
+        Blair & Sampson) publishes, names properties in this county in the foreclosure process — scheduled
+        for sale or resale, struck off and held for resale, or listed for a future sale — each with the
+        collector's account number, the cause number and a point. Read statewide through its public API
+        by cli.py sales and matched to parcels with every match checked against the listing's point; the
+        run's counts are in reports/tax_delinquency/48067_sales_qa.json. A PARTIAL signal about the parcels
+        it names — the tail of delinquency, never the roll — counted apart from the seven counts. Research
+        status unchanged.
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -6774,6 +6784,16 @@ counties:
         roll or delinquent data product offered on the page. A direct fetch of the property-tax page returned
         HTTP 403, so this rests on the county's own linked-portal description rather than a full page
         read
+    - url: https://taxsales.lgbs.com/
+      checked: '2026-09-14'
+      saw: taxsales.lgbs.com, the tax-sale list the taxing units' delinquent-tax counsel (Linebarger Goggan
+        Blair & Sampson) publishes, names properties in this county in the foreclosure process — scheduled
+        for sale or resale, struck off and held for resale, or listed for a future sale — each with the
+        collector's account number, the cause number and a point. Read statewide through its public API
+        by cli.py sales and matched to parcels with every match checked against the listing's point; the
+        run's counts are in reports/tax_delinquency/48167_sales_qa.json. A PARTIAL signal about the parcels
+        it names — the tail of delinquency, never the roll — counted apart from the seven counts. Research
+        status unchanged.
     last_verified: '2026-09-11'
     notes: PARTIAL — acttax portal linked from the county's Lookup/Pay Property Taxes page. Delinquency
       exposure unverified; no bulk route found. PIA request generated.
@@ -9398,6 +9418,16 @@ counties:
       checked: '2026-09-11'
       saw: 25 file(s) identified from the county's own published name as administrative material (tax
         rates, exemptions, budgets, forms, notices) (first four listed)
+    - url: https://taxsales.lgbs.com/
+      checked: '2026-09-14'
+      saw: taxsales.lgbs.com, the tax-sale list the taxing units' delinquent-tax counsel (Linebarger Goggan
+        Blair & Sampson) publishes, names properties in this county in the foreclosure process — scheduled
+        for sale or resale, struck off and held for resale, or listed for a future sale — each with the
+        collector's account number, the cause number and a point. Read statewide through its public API
+        by cli.py sales and matched to parcels with every match checked against the listing's point; the
+        run's counts are in reports/tax_delinquency/48241_sales_qa.json. A PARTIAL signal about the parcels
+        it names — the tail of delinquency, never the roll — counted apart from the seven counts. Research
+        status unchanged.
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -11317,6 +11347,16 @@ counties:
       saw: 'asked once more on this date from the same environment, with no headers, cookies or workarounds:
         still HTTP 403 Forbidden. Four of the six counties recorded BLOCKED answered on this re-check
         and this one did not, so the refusal is not a passing outage. Not bypassed.'
+    - url: https://taxsales.lgbs.com/
+      checked: '2026-09-14'
+      saw: taxsales.lgbs.com, the tax-sale list the taxing units' delinquent-tax counsel (Linebarger Goggan
+        Blair & Sampson) publishes, names properties in this county in the foreclosure process — scheduled
+        for sale or resale, struck off and held for resale, or listed for a future sale — each with the
+        collector's account number, the cause number and a point. Read statewide through its public API
+        by cli.py sales and matched to parcels with every match checked against the listing's point; the
+        run's counts are in reports/tax_delinquency/48291_sales_qa.json. A PARTIAL signal about the parcels
+        it names — the tail of delinquency, never the roll — counted apart from the seven counts. Research
+        status unchanged.
     last_verified: '2026-09-11'
     notes: null
     quality:
@@ -18013,6 +18053,16 @@ counties:
         https://www.valverdecounty.texas.gov/370/PROPERTY-RECORDS; https://www.valverdecounty.texas.gov/275/Livestock-Records
       checked: '2026-09-11'
       saw: the pages actually read (9 of them, first six listed)
+    - url: https://taxsales.lgbs.com/
+      checked: '2026-09-14'
+      saw: taxsales.lgbs.com, the tax-sale list the taxing units' delinquent-tax counsel (Linebarger Goggan
+        Blair & Sampson) publishes, names properties in this county in the foreclosure process — scheduled
+        for sale or resale, struck off and held for resale, or listed for a future sale — each with the
+        collector's account number, the cause number and a point. Read statewide through its public API
+        by cli.py sales and matched to parcels with every match checked against the listing's point; the
+        run's counts are in reports/tax_delinquency/48465_sales_qa.json. A PARTIAL signal about the parcels
+        it names — the tail of delinquency, never the roll — counted apart from the seven counts. Research
+        status unchanged.
     last_verified: '2026-09-11'
     notes: null
     discovery:
@@ -18152,6 +18202,16 @@ counties:
       checked: '2026-09-11'
       saw: 27 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
+    - url: https://taxsales.lgbs.com/
+      checked: '2026-09-14'
+      saw: taxsales.lgbs.com, the tax-sale list the taxing units' delinquent-tax counsel (Linebarger Goggan
+        Blair & Sampson) publishes, names properties in this county in the foreclosure process — scheduled
+        for sale or resale, struck off and held for resale, or listed for a future sale — each with the
+        collector's account number, the cause number and a point. Read statewide through its public API
+        by cli.py sales and matched to parcels with every match checked against the listing's point; the
+        run's counts are in reports/tax_delinquency/48469_sales_qa.json. A PARTIAL signal about the parcels
+        it names — the tail of delinquency, never the roll — counted apart from the seven counts. Research
+        status unchanged.
     last_verified: '2026-09-11'
     notes: null
     discovery:

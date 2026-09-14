@@ -1623,6 +1623,10 @@ check(S.summarise("A1", "Anderson", _sfips, [_by["A1"], _by["A3"]]).tax_sale_sta
       and S.summarise("A1", "Anderson", _sfips, [_by["A1"], _by["A3"]]).status == S.STATUS_SALE
       and not S.carries_pii(S.summarise("A1", "Anderson", _sfips, [_by["A1"]])),
       "a parcel with two listings carries both stages and the worse status; the summary carries no identity")
+check(N.normalize_account("4160-0001-0002-000", "Galveston") == "416000010002000" and N.normalize_account("416000010002000", "Galveston") == "416000010002000"
+      and N.normalize_account("1234567890", "Jasper") == "001234567890" and N.normalize_account("123456789012", "Jasper") == "123456789012"
+      and N.normalize_account("41645618", "Tarrant") == "00041645618" and N.normalize_account("14437-2-1", "Tarrant") == "14437-2-1",
+      "the sale list's counties join through measured rules: dashes stripped where the apn is the same digits dashed, zeros filled where the list drops them, and a dashed apn untouched")
 check(SLS.canon_county("DE WITT COUNTY", SLS.county_lookup(_sreg)) == "DeWitt"
       and SLS.canon_county("Jim Wells County", SLS.county_lookup(_sreg)) == "Jim Wells"
       and SLS.canon_county("PHILADELPHIA COUNTY", SLS.county_lookup(_sreg)) is None,

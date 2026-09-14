@@ -1,8 +1,9 @@
 {
  "ambiguous": 0,
- "attached": 0,
+ "attached": 42,
  "by_match_confidence": {
-  "UNMATCHED": 43
+  "EXACT": 42,
+  "UNMATCHED": 1
  },
  "by_sale_type": {
   "RESALE": 2,
@@ -21,15 +22,10 @@
  "duplicate_count": 0,
  "excluded": {},
  "excluded_not_real_by_master": 0,
- "findings": [
-  {
-   "message": "none of the 43 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
-   "severity": "FAIL"
-  }
- ],
+ "findings": [],
  "geo": {
-  "agreement": null,
-  "agrees": 0,
+  "agreement": 1.0,
+  "agrees": 42,
   "conflicts": 0,
   "tolerance_m": 2000.0,
   "unverifiable": 0
@@ -38,24 +34,24 @@
  "kind": "sale_list",
  "listings": 43,
  "live_listings": 43,
- "match_rate": 0.0,
+ "match_rate": 0.9767,
  "max_tax_year": null,
  "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
  "min_tax_year": null,
- "parcels_named": 0,
+ "parcels_named": 42,
  "parsed_record_count": 43,
  "parser": "tx_lgbs_tax_sales_v1",
  "partial_signal": true,
  "provider": "Linebarger Goggan Blair & Sampson, LLP",
- "publishable": false,
+ "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "006ddbbe7b29453140a173384eee0ddfd4819c3a410c7045e1dca9e7e2ba3ad2",
+ "sha256": "d26cc2db9798c5617b9658df8d2415fd4b5e63f05b60a0159f42a59d0c0b038e",
  "source_date": "2026-09-14",
  "source_record_count": 43,
  "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX",
  "sum_base_tax": "0",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 43
+ "unmatched": 1
 }

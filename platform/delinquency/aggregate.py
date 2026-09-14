@@ -73,15 +73,43 @@ def build(county: str, county_fips: str, records: list, *, meta: dict | None = N
             "parcels": out}
 
 
+# Keys of an artifact's _meta that change on every run without the evidence
+# changing: the day it was built and the moment a snapshot was replayed. An
+# artifact that differs only in these is the SAME artifact.
+VOLATILE_META = ("built", "replayed_at")
+
+
+def unchanged(existing_path: str, payload: dict) -> bool:
+    """Is the artifact on disk the same evidence as `payload`, ignoring the
+    volatile meta keys? A replay of the same snapshot, or a re-run over a file
+    the county has not changed, produces one; rewriting it would move the
+    artifact's mtime past the county file's and tell the launch gate the
+    pass is behind when nothing new exists to stamp."""
+    if not os.path.exists(existing_path):
+        return False
+    try:
+        with open(existing_path, encoding="utf-8") as fh:
+            old = json.load(fh)
+    except (OSError, ValueError):
+        return False
+    strip = lambda d: {k: v for k, v in (d.get("_meta") or {}).items() if k not in VOLATILE_META}   # noqa: E731
+    return strip(old) == strip(payload) and (old.get("parcels") or {}) == json.loads(json.dumps(payload.get("parcels") or {}))
+
+
 def write(county: str, payload: dict, records: list, *, cad_dir: str = CAD, kind: str | None = None) -> tuple:
     """Write both files atomically. Asserts the wall before writing the parcel
-    file — a summary that somehow carried an owner field never reaches disk."""
+    file — a summary that somehow carried an owner field never reaches disk.
+    An artifact identical to the one on disk (but for the volatile meta keys)
+    is left untouched, mtime and all: nothing new exists for the stamping
+    pass, and the freshness chain must not be told otherwise."""
     for apn, row in payload.get("parcels", {}).items():
         bad = S.carries_pii(row)
         if bad:
             raise ValueError(f"{county}/{apn}: parcel summary carries owner identity {sorted(bad)} — refusing to write")
     os.makedirs(cad_dir, exist_ok=True)
     p = parcel_file(county, cad_dir, kind)
+    if unchanged(p, payload):
+        return p, records_file(county, cad_dir, kind)
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=1, sort_keys=True)

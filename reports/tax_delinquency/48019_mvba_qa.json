@@ -1,0 +1,64 @@
+{
+ "ambiguous": 0,
+ "attached": 28,
+ "by_match_confidence": {
+  "EXACT": 28
+ },
+ "by_sale_type": {
+  "SALE": 10,
+  "STRUCK OFF": 18
+ },
+ "by_status": {
+  "Held in trust": 18,
+  "Scheduled for Auction": 10
+ },
+ "checked_at": "2026-09-14",
+ "county": "Bandera",
+ "county_fips": "48019",
+ "deferred_records": 0,
+ "delinquent_records": 28,
+ "duplicate_count": 0,
+ "excluded": {},
+ "excluded_not_real_by_master": 0,
+ "findings": [],
+ "geo": {
+  "agreement": null,
+  "agrees": 0,
+  "conflicts": 0,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
+  "tolerance_m": 2000.0,
+  "unverifiable": 28
+ },
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 63,276 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "invalid_record_count": 0,
+ "kind": "sale_list",
+ "listings": 28,
+ "live_listings": 28,
+ "match_rate": 1.0,
+ "max_tax_year": null,
+ "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
+ "min_tax_year": null,
+ "parcels_named": 28,
+ "parsed_record_count": 28,
+ "parser": "tx_mvba_bid_sheets_v1",
+ "partial_signal": true,
+ "provider": "McCreary, Veselka, Bragg & Allen, P.C.",
+ "provider_key": "mvba",
+ "publishable": true,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "04beb1a8f3dc13f6d365c37c4f8e9bc850309c5a78ec6e15eda577bf1bacb11c",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-14/manifest.20260914T190208.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T19:02:08+00:00"
+ },
+ "source_date": "2026-09-14",
+ "source_record_count": 28,
+ "source_url": "https://mvbalaw.com/wp-content/TaxUploads/1026_Bandera.pdf",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 0
+}

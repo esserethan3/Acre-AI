@@ -1,8 +1,9 @@
 {
  "ambiguous": 0,
- "attached": 0,
+ "attached": 30,
  "by_match_confidence": {
-  "UNMATCHED": 32
+  "EXACT": 30,
+  "UNMATCHED": 2
  },
  "by_sale_type": {
   "STRUCK OFF": 32
@@ -20,40 +21,45 @@
  "excluded_not_real_by_master": 0,
  "findings": [
   {
-   "message": "none of the 32 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
-   "severity": "FAIL"
+   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
+   "severity": "WARN"
+  },
+  {
+   "message": "2 listing(s) matched an account whose parcel centroid lies more than 2,000 m from the listing's geocoded point and were detached as probable coincidences",
+   "severity": "WARN"
   }
  ],
  "geo": {
-  "agreement": null,
-  "agrees": 0,
-  "conflicts": 0,
+  "agreement": 0.9375,
+  "agrees": 30,
+  "conflicts": 2,
   "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
- "identifier_basis": "rule",
- "identifier_basis_text": "a measured account rule in normalize.py (strip_separators, upper), written from a count against this county's index",
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 106,344 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 32,
  "live_listings": 32,
- "match_rate": 0.0,
+ "match_rate": 0.9375,
  "max_tax_year": null,
  "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
  "min_tax_year": null,
- "parcels_named": 0,
+ "parcels_named": 30,
  "parsed_record_count": 32,
  "parser": "tx_lgbs_tax_sales_v1",
  "partial_signal": true,
  "provider": "Linebarger Goggan Blair & Sampson, LLP",
- "publishable": false,
+ "provider_key": "lgbs",
+ "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
  "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
  "snapshot": {
   "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
-  "replayed_at": null,
+  "replayed_at": "2026-09-14T18:59:35+00:00",
   "retrieved_at": "2026-09-14T18:13:17+00:00"
  },
  "source_date": "2026-09-14",
@@ -62,5 +68,5 @@
  "sum_base_tax": "0",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 32
+ "unmatched": 2
 }

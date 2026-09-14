@@ -5925,6 +5925,54 @@ check(_bi17.kind("parcel.tax_sale_stage") == "string" and _bi17.kind("parcel.tax
       and "parcel.tax_sale_stage" in _sl17.SITE_FIELDS and "parcel.tax_sale_asof" in _sl17.SITE_FIELDS,
       "the stage and its as-of are text in the index and travel with the site fields")
 
+# a second publisher's list beside the first: both stages kept, the same stage said once
+_sb = "McCreary, Veselka, Bragg & Allen, P.C. tax-sale list (mvbalaw.com) for Somewhere County taxing units, read 2026-09-14"
+_m2 = _dq.merge_sale(_dq.merge_sale({}, {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "scheduled for tax sale on 2026-10-06"}, _sa),
+                     {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "scheduled for tax sale on 2026-10-06"}, _sb)
+check(_m2["parcel.tax_sale_stage"] == "scheduled for tax sale on 2026-10-06" and _m2["parcel.tax_sale_asof"] == f"{_sa}; {_sb}",
+      "a parcel both publishers list with the same stage carries the stage once and both reads")
+_m3 = _dq.merge_sale(_dq.merge_sale({}, {"status": "DELINQUENT_TAX_SUIT", "tax_sale_stage": "in the delinquent-tax counsel's inventory for a future tax sale; no sale date set"}, _sa),
+                     {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "scheduled for tax sale on 2026-10-06"}, _sb)
+check(_m3["parcel.tax_sale_stage"] == "in the delinquent-tax counsel's inventory for a future tax sale; no sale date set; scheduled for tax sale on 2026-10-06"
+      and _m3["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SALE",
+      "two different stages are both kept, and the standing is the worse of the two")
+check(_dq.sale_source_line("Somewhere", {"provider": "McCreary, Veselka, Bragg & Allen, P.C.", "site": "mvbalaw.com", "source_date": "2026-09-14"}) == _sb
+      and "taxsales.lgbs.com" in _dq.sale_source_line("Somewhere", {"provider": "Linebarger Goggan Blair & Sampson, LLP", "source_date": "2026-09-14"}),
+      "the source line names each publisher's own site, the first publisher's by default")
+json.dump({"_meta": {"kind": "mvba", "provider": "McCreary, Veselka, Bragg & Allen, P.C.", "site": "mvbalaw.com", "source_date": "2026-09-14", "county": "Somewhere"},
+           "parcels": {"A1": {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "scheduled for tax sale on 2026-10-06", "has_tax_suit": True,
+                              "tax_suit_evidence": "TAX_SUIT_CONFIRMED", "match_confidence": "EXACT"},
+                       "B2": {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "struck off to the taxing units at a tax sale and held in trust; available for resale",
+                              "has_tax_suit": True, "tax_suit_evidence": "TAX_SUIT_CONFIRMED", "match_confidence": "EXACT"}}},
+          open(os.path.join(_dq_dir, "Somewhere.delinquency.mvba.json"), "w"))
+_dq_s5 = _dq.run("Somewhere", cad_dir=_dq_dir)
+_dq_after5, _ = _cadio.read_lite(os.path.join(_dq_dir, "Somewhere.json"), tuple(_dq.FIELDS))
+check(_dq_s5["sale_listed"] == 3 and _dq_after5["A1"]["parcel.tax_sale_stage"] == "scheduled for tax sale on 2026-10-06"
+      and "mvbalaw.com" in _dq_after5["A1"]["parcel.tax_sale_asof"] and "taxsales.lgbs.com" in _dq_after5["A1"]["parcel.tax_sale_asof"]
+      and _dq_after5["B2"]["parcel.tax_sale_stage"].startswith("struck off") and "mvbalaw.com" in _dq_after5["B2"]["parcel.tax_sale_asof"]
+      and "taxsales.lgbs.com" not in _dq_after5["B2"]["parcel.tax_sale_asof"] and "; " in _dq_s5["sale_asof"],
+      "with both publishers' artifacts a parcel on both carries both reads, one on one list carries that list, and the pass counts parcels not listings")
+_dq_two_line = _sl17.delinquency_clause(dict(_dq_after5["A1"]))
+check("scheduled for tax sale on 2026-10-06 (" in _dq_two_line and "mvbalaw.com" in _dq_two_line and "taxsales.lgbs.com" in _dq_two_line,
+      "the tax line names both publishers' reads beside the one stage")
+os.remove(os.path.join(_dq_dir, "Somewhere.delinquency.mvba.json"))
+# a crosswalk that resolves a sale list's prop_ids never narrows the roll's reach
+import match as _dqm
+class _XW(dict):
+    pass
+_xw_sale = _XW({"138001": "A1"}); _xw_sale.defines_roll_reach = False
+_xw_roll = _XW({"x": "A1"}); _xw_roll.defines_roll_reach = True
+_lc0 = _dqm.load_crosswalk
+_dq.checkable = _dq.__dict__.get("_checkable_orig") or _dq.checkable
+import importlib as _il
+_dq = _il.reload(_dq)
+_dqm.load_crosswalk = lambda county, directory=None: _xw_sale
+check(_dq.checkable("Somewhere") is None, "a crosswalk built from the district's export (defines_roll_reach False) leaves every parcel checkable")
+_dqm.load_crosswalk = lambda county, directory=None: _xw_roll
+check(_dq.checkable("Somewhere") == {"A1"}, "a crosswalk the roll itself runs through still names the parcels it could reach")
+_dqm.load_crosswalk = _lc0
+_dq.checkable = lambda county: None
+
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))
 import geometry as _geo

@@ -436,6 +436,11 @@ DELINQUENCY_INDEX_COLUMN = "parcel.tax_delinquency_checked"
 SALE_STAGE = "sale_list_signal"
 SALE_IN_ACRE = "sale_list_in_acre"
 SALE_INDEX_COLUMN = "parcel.tax_sale_stage"
+# The sale-list publishers, by artifact kind: <County>.delinquency.<kind>.json,
+# <fips>_<kind>_qa.json, and the statewide read's ledger key. A county named
+# by both is one county in the signal; its parcels are the union.
+SALE_KINDS = {"sales": {"provider": "Linebarger", "ledger": "Linebarger:TX", "command": "cli.py sales"},
+              "mvba": {"provider": "MVBA", "ledger": "MVBA:TX", "command": "cli.py sales --provider mvba"}}
 SALE_MEANS = {
     SALE_STAGE: "the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed "
                 "(reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — "
@@ -487,13 +492,13 @@ def available_in_acre(county: str, cad_dir: str, index_dir: str, *, kind: str | 
     remedy is the next command and not a guess. `kind="sales"` asks the same
     of the sale list's artifact and its own index column."""
     art = os.path.join(cad_dir, f"{county}.delinquency{'.' + kind if kind else ''}.json")
-    column = SALE_INDEX_COLUMN if kind == "sales" else DELINQUENCY_INDEX_COLUMN
+    column = SALE_INDEX_COLUMN if kind in SALE_KINDS else DELINQUENCY_INDEX_COLUMN
     cf = os.path.join(cad_dir, f"{county}.json")
     cf = cf if os.path.exists(cf) else cf + ".gz"
     ix = os.path.join(index_dir, f"{county}.parquet")
     t_art, t_cf, t_ix = _mtime(art), _mtime(cf), _mtime(ix)
     if t_art is None:
-        return False, ("no sales artifact (platform/delinquency/cli.py sales)" if kind == "sales"
+        return False, (f"no {kind} artifact (platform/delinquency/{SALE_KINDS[kind]['command']})" if kind in SALE_KINDS
                        else "no delinquency artifact (platform/delinquency/cli.py update)")
     if t_cf is None:
         return False, "no county file to stamp"
@@ -504,6 +509,48 @@ def available_in_acre(county: str, cad_dir: str, index_dir: str, *, kind: str | 
     if t_ix < t_cf:
         return False, "index predates the county file: a search answers from before the stamp (build_index.py --stale)"
     return _stamped_in_index(ix, column)
+
+
+def _sale_list_status(county: str, fips: str, cad_dir: str, reports_dir: str) -> dict | None:
+    """Every publisher's QA report for the county, and the union of the parcels
+    their artifacts name (read from the artifacts where they are on hand; a
+    fresh clone has only the QA counts and says so). None where no publisher
+    has a report."""
+    providers, parcels, from_artifacts = {}, set(), True
+    for kind, v in SALE_KINDS.items():
+        try:
+            with open(os.path.join(reports_dir, f"{fips}_{kind}_qa.json"), encoding="utf-8") as fh:
+                q = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        signal = q.get("publishable") is True and (q.get("attached") or 0) > 0
+        providers[kind] = {"provider": v["provider"], "signal": signal, "listings": q.get("listings"), "attached": q.get("attached"),
+                           "parcels": q.get("parcels_named"), "publishable": q.get("publishable"), "source_date": q.get("source_date"),
+                           "checked_at": q.get("checked_at"), "geo_agreement": (q.get("geo") or {}).get("agreement"),
+                           "basis": q.get("identifier_basis"), "withdrawn": bool(q.get("withdrawn_because"))}
+        if signal:
+            art = os.path.join(cad_dir, f"{county}.delinquency.{kind}.json")
+            try:
+                with open(art, encoding="utf-8") as fh:
+                    parcels |= set((json.load(fh).get("parcels") or {}).keys())
+            except (OSError, ValueError):
+                from_artifacts = False
+    if not providers:
+        return None
+    live = [p for p in providers.values() if p["signal"]]
+    n_parcels = len(parcels) if (from_artifacts and parcels) else sum(p.get("parcels") or 0 for p in live)
+    dates = [p["source_date"] for p in live if p.get("source_date")]
+    checked = [p["checked_at"] for p in providers.values() if p.get("checked_at")]
+    geo = [p["geo_agreement"] for p in live if p.get("geo_agreement") is not None]
+    return {"signal": bool(live), "providers": providers,
+            "listings": sum(p.get("listings") or 0 for p in providers.values()),
+            "attached": sum(p.get("attached") or 0 for p in providers.values()),
+            "parcels": n_parcels, "parcels_from_artifacts": from_artifacts and bool(parcels),
+            "publishable": any(p.get("publishable") for p in providers.values()),
+            "source_date": max(dates) if dates else None, "checked_at": max(checked) if checked else None,
+            "geo_agreement": geo[0] if len(geo) == 1 else (min(geo) if geo else None),
+            "basis": "; ".join(sorted({str(p.get("basis")) for p in live if p.get("basis")})) or None,
+            "sources": ", ".join(p["provider"] for p in live)}
 
 
 def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: str | None = None,
@@ -549,21 +596,17 @@ def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: 
              "reconciled": bool(rec) and rec.get("ok") is True,
              "linkage_verified": bool(qa) and qa.get("publishable") is True and (qa.get("attached") or 0) > 0}
         s["available_in_acre"], s["available_why"] = available_in_acre(name, cad_dir, index_dir)
-        # The sale-list signal, measured from its own QA report and its own
-        # index column; nothing here feeds the seven.
-        sqa = None
-        try:
-            with open(os.path.join(reports_dir, f"{fips}_sales_qa.json"), encoding="utf-8") as fh:
-                sqa = json.load(fh)
-        except (OSError, ValueError):
-            sqa = None
-        s[SALE_STAGE] = bool(sqa) and sqa.get("publishable") is True and (sqa.get("attached") or 0) > 0
-        s[SALE_IN_ACRE], s["sale_list_why"] = available_in_acre(name, cad_dir, index_dir, kind="sales") if s[SALE_STAGE] else (False, "no sale-list signal")
-        s["sale_list"] = {"listings": (sqa or {}).get("listings"), "attached": (sqa or {}).get("attached"),
-                          "parcels": (sqa or {}).get("parcels_named"), "publishable": (sqa or {}).get("publishable"),
-                          "source_date": (sqa or {}).get("source_date"), "checked_at": (sqa or {}).get("checked_at"),
-                          "geo_agreement": ((sqa or {}).get("geo") or {}).get("agreement"),
-                          "basis": (sqa or {}).get("identifier_basis")} if sqa else None
+        # The sale-list signal, measured from each publisher's own QA report
+        # and the one index column they share; nothing here feeds the seven.
+        s["sale_list"] = _sale_list_status(name, fips, cad_dir, reports_dir)
+        s[SALE_STAGE] = bool(s["sale_list"]) and s["sale_list"]["signal"]
+        if s[SALE_STAGE]:
+            hits = [available_in_acre(name, cad_dir, index_dir, kind=k) for k in s["sale_list"]["providers"]
+                    if s["sale_list"]["providers"][k]["signal"]]
+            ok = [h for h in hits if h[0]]
+            s[SALE_IN_ACRE], s["sale_list_why"] = (True, ok[0][1]) if ok else (False, "; ".join(h[1] for h in hits))
+        else:
+            s[SALE_IN_ACRE], s["sale_list_why"] = False, "no sale-list signal"
         src = (qa or {}).get("source_date") or ing.get("source_date")
         age = None
         if src:
@@ -597,14 +640,21 @@ def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: 
     # The statewide read itself: when it last succeeded, and whether the last
     # attempt failed — a failed or incomplete read leaves every county's
     # signal standing on its previous date, and this is where that shows.
-    lf = ledger.get("Linebarger:TX") or {}
+    def _fetch(key):
+        lf = ledger.get(key) or {}
+        return {"succeeded_at": lf.get("latest_successful_at"), "source_date": lf.get("latest_successful_source_date"),
+                "last_attempt_at": lf.get("latest_attempt_at"), "last_attempt": lf.get("latest_attempt_status"),
+                "error": lf.get("latest_attempt_error")} if lf else None
+    by_provider = {k: {"provider": v["provider"], "last_fetch": _fetch(v["ledger"]),
+                       "counties": sum(1 for s in by.values() if s[SALE_STAGE] and s["sale_list"]["providers"].get(k, {}).get("signal")),
+                       "parcels_named": sum((s["sale_list"]["providers"].get(k) or {}).get("parcels") or 0
+                                            for s in by.values() if s[SALE_STAGE] and s["sale_list"]["providers"].get(k, {}).get("signal"))}
+                   for k, v in SALE_KINDS.items()}
     sale = {"counties": sum(1 for s in by.values() if s[SALE_STAGE]),
             "parcels_named": sum((s["sale_list"] or {}).get("parcels") or 0 for s in by.values() if s[SALE_STAGE]),
             "in_acre": sum(1 for s in by.values() if s[SALE_IN_ACRE]),
             "measured_in_acre": measured["available_in_acre"], "means": SALE_MEANS,
-            "last_fetch": {"succeeded_at": lf.get("latest_successful_at"), "source_date": lf.get("latest_successful_source_date"),
-                           "last_attempt_at": lf.get("latest_attempt_at"), "last_attempt": lf.get("latest_attempt_status"),
-                           "error": lf.get("latest_attempt_error")} if lf else None}
+            "last_fetch": _fetch("Linebarger:TX"), "providers": by_provider}
     return {"counties": len(counties), "counts": counts, "parcels": parcel_sums, "measured": measured,
             "parcels_measured": bool(sum(parcels.values())), "by_county": by, "means": STAGE_MEANS,
             "sale_list": sale}

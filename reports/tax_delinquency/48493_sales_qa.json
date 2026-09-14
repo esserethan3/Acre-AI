@@ -21,6 +21,10 @@
  "excluded_not_real_by_master": 0,
  "findings": [
   {
+   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
+   "severity": "WARN"
+  },
+  {
    "message": "only 75% of the attached listings are corroborated by proximity (point within 2,000 m of the matched parcel's centroid) \u2014 the account identifier is not this county's apn; nothing is published",
    "severity": "FAIL"
   },
@@ -52,13 +56,14 @@
  "parser": "tx_lgbs_tax_sales_v1",
  "partial_signal": true,
  "provider": "Linebarger Goggan Blair & Sampson, LLP",
+ "provider_key": "lgbs",
  "publishable": false,
  "reconciliation": null,
  "reject_reasons": [],
  "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
  "snapshot": {
   "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
-  "replayed_at": null,
+  "replayed_at": "2026-09-14T18:59:35+00:00",
   "retrieved_at": "2026-09-14T18:13:17+00:00"
  },
  "source_date": "2026-09-14",

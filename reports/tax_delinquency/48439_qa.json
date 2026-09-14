@@ -16,7 +16,7 @@
  "excluded_not_real_property": 9445919,
  "findings": [
   {
-   "message": "this config maps no total_due (the file's Amount Due is the unpaid BASE before penalty, interest and attorney fees \u2014 Tarrant's layout instructs the reader to compute those on top of it (Tax Code 33.01); on the sampled receivables Amount Due never exceeds the levy. Mapping it as the total would print penalty and interest the file does not state); the previous run's total (90,150,895.33) was read under an earlier mapping and is not compared \u2014 the base is",
+   "message": "the county's control totals reconcile only in part \u2014 the receivable record count reconciles exactly (13,812,647); the amount due summed over every row (161,353,265.52) differs from Stats.txt's Total Amount Due (161,346,527.72) by 6,737.80 (0.0042%), and Stats.txt does not state which receivables its total includes \u2014 NOT reconciled; the count proves the offsets",
    "severity": "WARN"
   }
  ],
@@ -29,7 +29,25 @@
  "parsed_record_count": 4366728,
  "parser": "tx_tarrant_fixed_width_v1",
  "publishable": true,
- "reconciliation": null,
+ "reconciliation": {
+  "available": true,
+  "control_total": "161346527.72",
+  "data_total": "161353265.52",
+  "detail": [
+   {
+    "control": "161346527.72",
+    "data": "161353265.52",
+    "field": "amount_due",
+    "key": "receivable"
+   }
+  ],
+  "keys": 1,
+  "kind": "tarrant_stats",
+  "mismatched": 1,
+  "note": "the receivable record count reconciles exactly (13,812,647); the amount due summed over every row (161,353,265.52) differs from Stats.txt's Total Amount Due (161,346,527.72) by 6,737.80 (0.0042%), and Stats.txt does not state which receivables its total includes \u2014 NOT reconciled; the count proves the offsets",
+  "ok": false,
+  "partial": true
+ },
  "reject_reasons": [],
  "sha256": "50af78609e86ed373aba5e5aa52972ce9d5aa335b056d0cf8e2a060f88ad6a56",
  "source_date": null,

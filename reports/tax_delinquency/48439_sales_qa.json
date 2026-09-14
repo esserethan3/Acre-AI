@@ -27,6 +27,10 @@
  "excluded_not_real_by_master": 2,
  "findings": [
   {
+   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
+   "severity": "WARN"
+  },
+  {
    "message": "1 listing(s) matched an account whose parcel centroid lies more than 2,000 m from the listing's geocoded point and were detached as probable coincidences",
    "severity": "WARN"
   }
@@ -40,7 +44,7 @@
   "unverifiable": 0
  },
  "identifier_basis": "crosswalk",
- "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 710,899 accounts) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 710,899 keys: Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id, and the appraisal district's own Account_Num beside its GIS_Link (tad.org PropertyData export); where both speak they must agree) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 407,
@@ -54,13 +58,14 @@
  "parser": "tx_lgbs_tax_sales_v1",
  "partial_signal": true,
  "provider": "Linebarger Goggan Blair & Sampson, LLP",
+ "provider_key": "lgbs",
  "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
  "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
  "snapshot": {
   "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
-  "replayed_at": null,
+  "replayed_at": "2026-09-14T18:59:35+00:00",
   "retrieved_at": "2026-09-14T18:13:17+00:00"
  },
  "source_date": "2026-09-14",

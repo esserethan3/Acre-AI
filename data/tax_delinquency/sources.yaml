@@ -229,7 +229,16 @@ counties:
     notes: 'Discovered by the statewide sweep: the only DISCOVERY_HIGH in the first 63 counties probed.
 
       RECONCILED (act_trw_summary, 2026-09-14): every one of 449 jurisdiction-and-year groups agrees on
-      count, levy and levy due, and the Final Totals do too: 93,174 rows, levy due 9,286,865.31'
+      count, levy and levy due, and the Final Totals do too: 93,174 rows, levy due 9,286,865.31
+
+
+      CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the delinquent-tax counsel''s sale list
+      writes the district''s prop_id (32 of 32 listed accounts are in Angelina CAD''s export, none an
+      apn); the crosswalk built from that export (EXACT, defines_roll_reach false) attaches 30 of 32 with
+      30 within 2 km; the roll''s own key is the geo number and its reach is unchanged. Built by crosswalk.py
+      --from-taxroll from cad_local/Angelina.taxroll.json (the appraisal district''s certified roll export,
+      which prints the account beside the geo_id in one row); written to cad_local/crosswalks/Angelina.json,
+      licensed-derived, never committed.'
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
@@ -618,7 +627,11 @@ counties:
       saw: 1 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the sale list writes the district''s
+      prop_id (63 of 64 in the CAD''s export); crosswalk EXACT from the export; 58 of 64 listings attached,
+      all 58 within 2 km. Built by crosswalk.py --from-taxroll from cad_local/Atascosa.taxroll.json (the
+      appraisal district''s certified roll export, which prints the account beside the geo_id in one row);
+      written to cad_local/crosswalks/Atascosa.json, licensed-derived, never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -825,7 +838,12 @@ counties:
       saw: 12 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): MVBA''s bid sheet (10 tracts) and
+      the county''s land-held-in-trust list (18 suited rows; 34 gifted and 1 N/A rows excluded) write
+      the district''s PID, the prop_id in the CAD''s export; crosswalk EXACT. Built by crosswalk.py --from-taxroll
+      from cad_local/Bandera.taxroll.json (the appraisal district''s certified roll export, which prints
+      the account beside the geo_id in one row); written to cad_local/crosswalks/Bandera.json, licensed-derived,
+      never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -1046,7 +1064,11 @@ counties:
       saw: 9 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the sale list writes the district''s
+      prop_id (4 of 4 in the CAD''s export); crosswalk EXACT; 3 of 4 attached, all within 2 km. Built
+      by crosswalk.py --from-taxroll from cad_local/Bee.taxroll.json (the appraisal district''s certified
+      roll export, which prints the account beside the geo_id in one row); written to cad_local/crosswalks/Bee.json,
+      licensed-derived, never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -1955,7 +1977,12 @@ counties:
         was not worked around. What can be said is what the county says it is: a map of parcels, not a
         tax file.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): MVBA''s in-trust list (27 tracts,
+      each struck off at an earlier sale on the date the sheet states) writes the district''s prop_id
+      (24 of 24 measured in Brown CAD''s export); crosswalk EXACT. Built by crosswalk.py --from-taxroll
+      from cad_local/Brown.taxroll.json (the appraisal district''s certified roll export, which prints
+      the account beside the geo_id in one row); written to cad_local/crosswalks/Brown.json, licensed-derived,
+      never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -2151,7 +2178,11 @@ counties:
       saw: 1 file(s) identified from the county's own published name as administrative material (tax rates,
         exemptions, budgets, forms, notices) (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the sale list writes the district''s
+      prop_id for 2 of its 4 listings (the other two are another namespace); crosswalk EXACT; 2 attached,
+      both within 2 km. Built by crosswalk.py --from-taxroll from cad_local/Caldwell.taxroll.json (the
+      appraisal district''s certified roll export, which prints the account beside the geo_id in one row);
+      written to cad_local/crosswalks/Caldwell.json, licensed-derived, never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -2591,7 +2622,11 @@ counties:
       saw: 8 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the sale list writes the district''s
+      prop_id (1 of 1); crosswalk EXACT; 1 attached, within 2 km. Built by crosswalk.py --from-taxroll
+      from cad_local/Camp.taxroll.json (the appraisal district''s certified roll export, which prints
+      the account beside the geo_id in one row); written to cad_local/crosswalks/Camp.json, licensed-derived,
+      never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -4615,11 +4650,18 @@ counties:
         it names — the tail of delinquency, never the roll — counted apart from the seven counts. Research
         status unchanged.
     last_verified: '2026-09-10'
-    notes: Delinquency is established by the COUNTY'S OWN documented rule (DUE-DATE in the past with a
-      remaining balance), not by inferring debt from an unpaid bill. 3,860,031 of 5,247,132 rows are correctly
-      left UNKNOWN. Most delinquent accounts (64,192 of 90,298) do not correspond to an ACRE parcel —
-      they are personal-property, mineral and mobile-home accounts, which is expected and is why the file's
-      72% account-match rate is not the parcel coverage figure.
+    notes: 'Delinquency is established by the COUNTY''S OWN documented rule (DUE-DATE in the past with
+      a remaining balance), not by inferring debt from an unpaid bill. 3,860,031 of 5,247,132 rows are
+      correctly left UNKNOWN. Most delinquent accounts (64,192 of 90,298) do not correspond to an ACRE
+      parcel — they are personal-property, mineral and mobile-home accounts, which is expected and is
+      why the file''s 72% account-match rate is not the parcel coverage figure.
+
+
+      RECONCILED (act_trw_summary, 2026-09-14): every one of 1,802 jurisdiction-and-year groups agrees
+      on count, levy and levy due, and the Final Totals do too — 5,245,863 rows, levy due 348,527,761.08
+      on the 2026-09-14 file (the 2026-09-08 file reconciled the same way: 5,247,132 rows, 351,131,511.35).
+      The weekly link is followed by its sequence number and the file''s date is read from the archive
+      member the county dated.'
     ingestion:
       adapter: fixed_width
       stream: true
@@ -4711,14 +4753,15 @@ counties:
       reconcile:
         kind: act_trw_summary
         because: the ACT TRW zip ships tcs404p.DALLASCOUNTY.<date>, the county's own per-jurisdiction
-          per-year count, levy and levy-due summary with Final Totals (5,247,132 rows, levy due 351,131,511.35
-          on 2026-09-08); compared over every row read
+          per-year count, levy and levy-due summary with Final Totals; compared over every row read (2026-09-08
+          file 5,247,132 rows, levy due 351,131,511.35; 2026-09-14 file 5,245,863 rows, levy due 348,527,761.08
+          — both to the cent across 1,802 groups)
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
       semantic_confidence: HIGH
       parcel_match_rate: 0.7153
-      financial_reconciliation: NO_AGGREGATE_PUBLISHED
+      financial_reconciliation: PASSED
       current_year_policy: INCLUDED_COUNTY_ASSERTS
       tax_suit_confidence: CONFIRMED
     vendor:
@@ -5115,7 +5158,27 @@ counties:
     notes: 'Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent
       roll with full per-year per-unit detail and the county''s own reconciliation totals. Ingestion is
       blocked only on the account-to-parcel crosswalk. The AR layout is already implemented (Collin uses
-      the identical one), so this county becomes automated the day a verified crosswalk exists.'
+      the identical one), so this county becomes automated the day a verified crosswalk exists.
+
+
+      FULL ROLL RETAINED (2026-09-14): TaxRoll_V1_20260908_084508.zip (104,737,718 bytes, sha256 71f6629aa62b3b90…)
+      from the county''s taxfiles directory, members MM090826.DAT (608,768,777 bytes), MR090826.DAT (386,486,894),
+      MS090826.DAT, TU090826.DAT — the master/receivable/statistics/taxing-unit set of the same vendor
+      family as Tarrant and Collin — is kept under cad_local/raw/tax_delinquency/48121/2026-09-14/. The
+      master member is the candidate source of the account-to-parcel crosswalk this county''s ingestion
+      is blocked on; the layout has not yet been read. Next action: read MM''s record layout against the
+      Tarrant Master.dat builder, build the crosswalk, configure ingestion.
+
+
+      MASTER LAYOUT, FIRST READ (2026-09-14): MM090826.DAT is 952 bytes per record (950 + CRLF), 4,000
+      sampled: account in columns 0-8 followed by a three-letter code (DEN, TAR), taxing unit in 30-36,
+      legal text from 36, acres at 160-173, and at column 173 a geo key in the county''s subdivision form
+      (SL2962A-000000E-0000-0030). Only 231 of 3,964 sampled keys equal an ACRE Denton apn verbatim: the
+      master writes the key without the ''-0000'' suffix the index carries (SL9362A-000000B-0000-0013-0000)
+      and writes abstract tracts as ''A1348   1A01'' where the index has ''A0168A-000-0021-00A1'', so
+      the spellings differ the way Tarrant''s did. A crosswalk needs the county''s layout for MM (the
+      taxfiles directory may publish one) and a key-spelling rule measured against the index, as crosswalk.tarrant_keys
+      does; it must not be guessed from 6%.'
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: BUILDABLE
@@ -6622,7 +6685,10 @@ counties:
       checked: '2026-09-11'
       saw: the pages actually read (6 of them, first six listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'MVBA SALE LIST (2026-09-14): MVBA''s October 2026 bid sheet names 22 tracts under 29 accounts
+      (46729000001, 00456-00039-04000-000000 …), none an ACRE apn; Freestone CAD''s export is not on hand,
+      so there is no identifier basis and the gate refuses the county. Next action: import Freestone CAD''s
+      roll export and build the crosswalk.'
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
@@ -8596,7 +8662,11 @@ counties:
       saw: 1 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
         roads, plats, flood zones (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): MVBA''s bid sheet writes the district''s
+      prop_id (58 of 58 in Hill CAD''s export); crosswalk EXACT; the sheet carries no point. Built by
+      crosswalk.py --from-taxroll from cad_local/Hill.taxroll.json (the appraisal district''s certified
+      roll export, which prints the account beside the geo_id in one row); written to cad_local/crosswalks/Hill.json,
+      licensed-derived, never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -10088,7 +10158,11 @@ counties:
         Elections, Contact Us. No downloadable tax roll, delinquent roll, bulk file or data request form.
         Payment runs through actweb.acttax.com/kaufman'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the sale list writes the district''s
+      prop_id (11 of 12 in the CAD''s export); crosswalk EXACT; 11 of 12 attached, all within 2 km. Built
+      by crosswalk.py --from-taxroll from cad_local/Kaufman.taxroll.json (the appraisal district''s certified
+      roll export, which prints the account beside the geo_id in one row); written to cad_local/crosswalks/Kaufman.json,
+      licensed-derived, never committed.'
     quality:
       access_status: PORTAL
       automation_status: NOT_POSSIBLE
@@ -11118,7 +11192,9 @@ counties:
       saw: 6 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'MVBA SALE LIST (2026-09-14): MVBA''s October 2026 bid sheet names 7 tracts under twelve-digit
+      zero-padded accounts (000000000068 …), the district''s prop_id form; Lampasas CAD''s export is not
+      on hand, so no basis. Next action: import the export and build the crosswalk.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -12189,7 +12265,11 @@ counties:
       saw: 1 file(s) identified from the county's own published name as administrative material (tax rates,
         exemptions, budgets, forms, notices) (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'MVBA SALE LIST (2026-09-14): MVBA''s October 2026 bid sheet names 5 tracts under 7 accounts
+      (2501, 10389, 1795 …); 4 of 7 equal an ACRE apn verbatim but the sheet carries no point and Mason
+      CAD''s export is not on hand, so the namespace is not established and the gate refuses the county
+      (reports/tax_delinquency/48319_mvba_qa.json). Next action: import Mason CAD''s roll export and build
+      the crosswalk.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -12765,7 +12845,15 @@ counties:
       are covered, or whether the current year is included. The name says ''2024 and Prior Years'' while
       the member inside says ''2025'', and that disagreement has to be resolved before any year is claimed.
       Recorded as CONFIRMED_DOWNLOAD because a bulk file of delinquent accounts is verifiably published;
-      semantic_confidence stays MEDIUM and current_year_policy UNKNOWN because the county has not said.'
+      semantic_confidence stays MEDIUM and current_year_policy UNKNOWN because the county has not said.
+
+
+      CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): MVBA''s bid sheet writes the R-prefixed
+      collector account (R42781), which is the district''s export''s R000042781; crosswalk EXACT from
+      the export keyed on both spellings; the sheets carry no point, so the crosswalk is the whole basis.
+      Built by crosswalk.py --from-taxroll from cad_local/Midland.taxroll.json (the appraisal district''s
+      certified roll export, which prints the account beside the geo_id in one row); written to cad_local/crosswalks/Midland.json,
+      licensed-derived, never committed.'
     discovery:
       classification: DISCOVERY_HIGH
       checked: '2026-09-11'
@@ -13154,8 +13242,16 @@ counties:
         publications are a Tax Trust Property page and Delinquent Tax P&I / foreclosure sale information
         — struck-off and sale lists, not a delinquent roll'
     last_verified: '2026-09-11'
-    notes: No bulk delinquent roll found on the tax office site. Classified on the explicit rule that
+    notes: 'No bulk delinquent roll found on the tax office site. Classified on the explicit rule that
       tax-sale and struck-off lists are supplemental signals, never full delinquency coverage.
+
+
+      SALE-LIST NAMESPACE (2026-09-14): Linebarger''s list names 87 Montgomery properties under thirteen-digit
+      accounts; ACRE''s Montgomery apn is an eleven-digit dashed key and no separator rule reconciles
+      the two, no crosswalk exists and no Montgomery CAD roll export is on hand. Nothing is published
+      under the identifier gate (reports/tax_delinquency/48339_sales_qa.json). Next action: import MCAD''s
+      roll export and measure the thirteen-digit account against its prop_id and geo_id columns before
+      any rule is written.'
     quality:
       access_status: RECORDS_REQUEST
       automation_status: NOT_BUILT
@@ -13529,7 +13625,13 @@ counties:
         so this is the same finding on much more of the county''s own publishing. No delinquent tax roll,
         unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-14): Linebarger''s list names 204 Navarro properties under five-digit
+      accounts; ACRE''s Navarro apn is a dotted map key, so no spelling rule joins them, no crosswalk
+      exists and no Navarro CAD roll export is on hand to build one from. Under the identifier gate nothing
+      is published (reports/tax_delinquency/48349_sales_qa.json). Next action: import Navarro CAD''s roll
+      export (cad_local/Navarro.taxroll.json) and run crosswalk.py --from-taxroll Navarro; the five-digit
+      account is most likely the district''s prop_id, as it proved to be in San Patricio, Atascosa and
+      Kaufman.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -13591,7 +13693,12 @@ counties:
       checked: '2026-09-11'
       saw: the pages actually read (2 of them, first six listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): MVBA''s bid sheet writes the geo_id
+      and the prop_id side by side (000565-001000/18953) or the prop_id alone; the geo form is the apn
+      and the prop_id reaches it through the crosswalk EXACT from the CAD''s export. Built by crosswalk.py
+      --from-taxroll from cad_local/Newton.taxroll.json (the appraisal district''s certified roll export,
+      which prints the account beside the geo_id in one row); written to cad_local/crosswalks/Newton.json,
+      licensed-derived, never committed.'
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
@@ -15291,7 +15398,9 @@ counties:
         the shape fields — unlabelled appraisal-database columns, with no column identifiable as a tax
         balance and no tax or delinquency layer anywhere in the organisation.
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'MVBA SALE LIST (2026-09-14): MVBA''s in-trust list names one struck-off property (struck off
+      2023-04-04) under an R-prefixed account; Runnels CAD''s export is not on hand, so no basis. Next
+      action: import the export and build the crosswalk.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -15716,7 +15825,12 @@ counties:
       saw: 1 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
         roads, plats, flood zones (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the sale list writes the district''s
+      prop_id (96 of 109 in the CAD''s export; the five-digit numbers that could not be placed before
+      are prop_ids); crosswalk EXACT; 100 of 109 attached, 100 within 2 km and 3 beyond. Built by crosswalk.py
+      --from-taxroll from cad_local/San Patricio.taxroll.json (the appraisal district''s certified roll
+      export, which prints the account beside the geo_id in one row); written to cad_local/crosswalks/San
+      Patricio.json, licensed-derived, never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -16101,7 +16215,11 @@ counties:
       saw: 3 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
         roads, plats, flood zones (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'CROSSWALK FROM THE DISTRICT''S OWN EXPORT (2026-09-14): the sale list writes the district''s
+      twelve-digit zero-padded prop_id (12 of 13); crosswalk EXACT; 12 of 13 attached, all within 2 km.
+      Built by crosswalk.py --from-taxroll from cad_local/Shelby.taxroll.json (the appraisal district''s
+      certified roll export, which prints the account beside the geo_id in one row); written to cad_local/crosswalks/Shelby.json,
+      licensed-derived, never committed.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -16899,7 +17017,18 @@ counties:
       every taxing unit and every year, most of them paid. The unmatched majority is business personal
       property, mineral accounts and accounts with no map number - none of which is a land parcel. The
       figure comparable to Collin''s 0.7674 is the crosswalk''s own coverage, 90.29% of ACRE''s Tarrant
-      parcels. Both are recorded because they answer different questions.'
+      parcels. Both are recorded because they answer different questions.
+
+
+      NEWER DISTRICT EXPORT (checked 2026-09-14): tad.org/resources/data-downloads now lists the 2026
+      PropertyData as ''Revised TBD'' and a new True Prodigy full-set extract, 000_Tarrant_All_Taxing_Units.zip
+      (747,553,308 bytes, last-modified 2026-09-09, ''Revised Daily''), with its layout at /content/data-download/TP_Legacy8.0.33-AppraisalExportLayout.zip
+      (the layout fetch was reset by the server on this attempt; the extract itself was not downloaded
+      — 748 MB against the 2.9 GB free here). The crosswalk in use is built from the 2025 certified PropertyData;
+      187,827 real-property receivable accounts it does not reach are the reason to read the new extract.
+      Next action: fetch the layout, confirm it prints the account beside the GIS link, stream the extract
+      for those two columns only, rebuild with crosswalk.py Tarrant and compare the reach (622,849 parcels
+      today).'
     ingestion:
       adapter: fixed_width
       expect: zip_or_xlsx

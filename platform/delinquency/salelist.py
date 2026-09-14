@@ -86,6 +86,7 @@ replay separately; a replay never withdraws a county.
 from __future__ import annotations
 import argparse, hashlib, json, math, os, sys
 from collections import Counter
+from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -154,8 +155,28 @@ LIVE_STATUSES = {"Available for Future Sale", "Scheduled for Auction", "Schedule
 NOT_LIVE = {"Cancelled", "Sold"}
 
 
-def log(county: str, msg: str) -> None:
-    print(f"[sales] {county:<14} {msg}", flush=True)
+@dataclass(frozen=True)
+class Provider:
+    """One publisher of a tax-sale list. The county pipeline (records ->
+    match -> corroboration -> gate -> artifact) is the same for every
+    provider; what differs is who publishes, how the rows are read into
+    records, and the artifact kind the result is written under, so two
+    providers naming the same county never overwrite each other and the
+    stamping pass merges them knowing which is which."""
+    key: str                  # raw snapshot directory under cad_local/raw/tax_delinquency/
+    kind: str                 # artifact and QA suffix: <County>.delinquency.<kind>.json, <fips>_<kind>_qa.json
+    name: str                 # the firm, as the QA report and the tax line name it
+    site: str                 # the host the tax line cites
+    source_name: str
+    parser: str
+    ledger_key: str           # the statewide read in cad_local/.delinquency.json
+    max_age_days: int
+    records_for: object       # (county, fips, rows, source) -> (records, rejects, excluded, points)
+    tag: str = "sales"        # the log prefix
+
+
+def log(county: str, msg: str, tag: str = "sales") -> None:
+    print(f"[{tag}] {county:<14} {msg}", flush=True)
 
 
 # --------------------------------------------------------------------- fetch
@@ -393,6 +414,10 @@ def records_for(county: str, fips: str, rows: list, source: dict) -> tuple[list,
     return records, rejects, excluded, points
 
 
+LINEBARGER = Provider(key=RAW_KEY, kind=KIND, name=PROVIDER, site="taxsales.lgbs.com", source_name=SOURCE_NAME,
+                      parser=PARSER, ledger_key=LEDGER_KEY, max_age_days=MAX_AGE_DAYS, records_for=records_for)
+
+
 # ---------------------------------------------------------------- geometry
 
 def identifier_basis(county: str, cfg: dict, crosswalk) -> tuple[str, str]:
@@ -402,8 +427,9 @@ def identifier_basis(county: str, cfg: dict, crosswalk) -> tuple[str, str]:
     account; and, failing all three, verbatim equality of the two strings —
     a basis the listings themselves must establish (MIN_CORROBORATED_DEFAULT_BASIS)."""
     if crosswalk:
+        how = f": {crosswalk.method}" if getattr(crosswalk, "method", None) else ""
         return "crosswalk", (f"a crosswalk from the collector's account to the parcel ({crosswalk.confidence}, "
-                             f"{len(crosswalk):,} accounts) — data/tax_delinquency/crosswalks or cad_local/crosswalks")
+                             f"{len(crosswalk):,} keys{how}) — data/tax_delinquency/crosswalks or cad_local/crosswalks")
     rule = N.COUNTY_ACCOUNT_RULES.get(county)
     if rule:
         how = ", ".join(k for k in ("strip_separators", "upper") if rule.get(k)) + (f", zero_pad {rule['zero_pad']}" if rule.get("zero_pad") else "")
@@ -479,12 +505,15 @@ def geo_check(records: list, points: dict, cent: dict, report: dict, *, toleranc
 
 def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = False,
                index_dir: str = M.INDEX_DIR, cad_dir: str = AG.CAD, reports_dir: str = AG.REPORTS,
-               ledger: bool = True) -> dict:
+               ledger: bool = True, provider: Provider = LINEBARGER) -> dict:
     """One county's listings through records, matching, the geometry check,
-    the gate, and — only if it passes — the sales artifact and QA report."""
+    the gate, and — only if it passes — the sales artifact and QA report.
+    `provider` says whose list this is and under which artifact kind the
+    result is written; the gate is the same for every provider."""
     fips = str(cfg["county_fips"])
     ing = cfg.get("ingestion") or {}
-    records, rejects, excluded, points = records_for(county, fips, rows, source)
+    kind, tag = provider.kind, provider.tag
+    records, rejects, excluded, points = provider.records_for(county, fips, rows, source)
     records, dupes = M.dedupe(records)
     keys = M.ParcelKeys.from_index(county, index_dir)
     crosswalk = M.load_crosswalk(county)
@@ -499,11 +528,11 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
     log(county, f"{len(rows):,} listings, {len(records):,} live records, {len(rejects)} rejected, "
                 f"{sum(excluded.values())} not live, {len(not_real)} not real property; "
                 f"{report['attached']:,} attached ({report['match_rate']:.1%}) on {basis}; proximity: {geo['agrees']} within "
-                f"{int(GEO_TOLERANCE_M):,} m, {geo['conflicts']} beyond, {geo['unverifiable']} without a point")
-    qa = V.check_run(county, records, rejects, report, previous=AG.previous_qa(fips, reports_dir, KIND),
-                     source=source, max_age_days=MAX_AGE_DAYS, require_year=False, require_money=False,
+                f"{int(GEO_TOLERANCE_M):,} m, {geo['conflicts']} beyond, {geo['unverifiable']} without a point", tag)
+    qa = V.check_run(county, records, rejects, report, previous=AG.previous_qa(fips, reports_dir, kind),
+                     source=source, max_age_days=provider.max_age_days, require_year=False, require_money=False,
                      kind="sale_list", min_match_rate=None)
-    qa.update({"partial_signal": True, "provider": PROVIDER, "geo": geo,
+    qa.update({"partial_signal": True, "provider": provider.name, "provider_key": provider.key, "geo": geo,
                "identifier_basis": basis, "identifier_basis_text": basis_text,
                "snapshot": {"retrieved_at": source.get("retrieved_at"), "replayed_at": source.get("replayed_at"),
                             "manifest": os.path.relpath(source["manifest"], ROOT) if source.get("manifest") else None},
@@ -564,45 +593,46 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
     basis_failed = any(f["severity"] == "FAIL" and ("identifier" in f["message"] or "nothing is published" in f["message"])
                        for f in qa["findings"])
     for line in V.format_findings(qa).splitlines():
-        log(county, line)
+        log(county, line, tag)
 
     summary = {"county": county, "fips": fips, "listings": len(rows), "records": len(records), "rejected": len(rejects),
                "attached": report["attached"], "unmatched": report["unmatched"], "match_rate": report["match_rate"],
                "parcels": qa["parcels_named"], "geo": geo, "publishable": qa["publishable"], "excluded": dict(excluded),
-               "identifier_basis": basis, "basis_failed": basis_failed}
+               "identifier_basis": basis, "basis_failed": basis_failed, "provider": provider.key}
     if not qa["publishable"]:
-        log(county, "NOT PUBLISHED — no sales artifact written for this county")
+        log(county, f"NOT PUBLISHED — no {kind} artifact written for this county", tag)
         if not dry:
-            AG.write_qa(fips, qa, reports_dir=reports_dir, kind=KIND)
+            AG.write_qa(fips, qa, reports_dir=reports_dir, kind=kind)
             if ledger:
-                C.record_run(f"{county}:sales", {"ok": False, "error": "qa failed",
-                                                 "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                C.record_run(f"{county}:{kind}", {"ok": False, "error": "qa failed",
+                                                  "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
         return summary
-    payload = AG.build(county, fips, records, meta={"kind": KIND, "partial_signal": True, "provider": PROVIDER,
-                                                    "source_name": SOURCE_NAME, "source_url": source.get("source_url"),
+    payload = AG.build(county, fips, records, meta={"kind": kind, "partial_signal": True, "provider": provider.name,
+                                                    "provider_key": provider.key, "site": provider.site,
+                                                    "source_name": provider.source_name, "source_url": source.get("source_url"),
                                                     "source_date": source.get("source_date"),
                                                     "retrieved_at": source.get("retrieved_at"), "replayed_at": source.get("replayed_at"),
                                                     "manifest": source.get("manifest"), "sha256": source.get("sha256"),
                                                     "identifier_basis": basis})
     if dry:
-        log(county, f"DRY RUN — would write {payload['_meta']['parcels']:,} parcel summaries")
+        log(county, f"DRY RUN — would write {payload['_meta']['parcels']:,} parcel summaries", tag)
         return summary
-    p, _r = AG.write(county, payload, records, cad_dir=cad_dir, kind=KIND)
-    AG.write_qa(fips, qa, reports_dir=reports_dir, kind=KIND)
+    p, _r = AG.write(county, payload, records, cad_dir=cad_dir, kind=kind)
+    AG.write_qa(fips, qa, reports_dir=reports_dir, kind=kind)
     if ledger:
-        C.record_run(f"{county}:sales", {"ok": True, "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                         "source_url": source.get("source_url"), "source_date": source.get("source_date"),
-                                         "sha256": source.get("sha256"), "parser": PARSER, "path": source.get("path"),
-                                         "records_ingested": len(records), "records_rejected": len(rejects),
-                                         "records_matched": report["attached"], "records_unmatched": report["unmatched"]})
-    log(county, f"wrote {payload['_meta']['parcels']:,} parcel summaries -> {os.path.relpath(p, ROOT)}")
+        C.record_run(f"{county}:{kind}", {"ok": True, "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                          "source_url": source.get("source_url"), "source_date": source.get("source_date"),
+                                          "sha256": source.get("sha256"), "parser": provider.parser, "path": source.get("path"),
+                                          "records_ingested": len(records), "records_rejected": len(rejects),
+                                          "records_matched": report["attached"], "records_unmatched": report["unmatched"]})
+    log(county, f"wrote {payload['_meta']['parcels']:,} parcel summaries -> {os.path.relpath(p, ROOT)}", tag)
     summary["path"] = p
     return summary
 
 
 def withdraw(county: str, cfg: dict, source: dict, *, dry: bool = False, cad_dir: str = AG.CAD,
              reports_dir: str = AG.REPORTS, ledger: bool = True,
-             reason: str = "the list names no property in this county now") -> dict:
+             reason: str = "the list names no property in this county now", provider: Provider = LINEBARGER) -> dict:
     """A county with a sales artifact that a FRESH, COMPLETE read of the list
     no longer supports — the list no longer names it, or the county's
     identifier basis failed the gate: the artifact is rewritten EMPTY, so the
@@ -611,10 +641,12 @@ def withdraw(county: str, cfg: dict, source: dict, *, dry: bool = False, cad_dir
     scheduled after the list stopped saying so. Never called on a replay or an
     unverified read (run_all's may_withdraw)."""
     fips = str(cfg["county_fips"])
-    prev = AG.previous_qa(fips, reports_dir, KIND) or {}
+    kind = provider.kind
+    prev = AG.previous_qa(fips, reports_dir, kind) or {}
     qa = {"kind": "sale_list", "county": county, "county_fips": fips, "checked_at": date.today().isoformat(),
           "source_url": source.get("source_url"), "source_date": source.get("source_date"), "sha256": source.get("sha256"),
-          "parser": PARSER, "partial_signal": True, "provider": PROVIDER, "listings": 0, "live_listings": 0,
+          "parser": provider.parser, "partial_signal": True, "provider": provider.name, "provider_key": provider.key,
+          "listings": 0, "live_listings": 0,
           "source_record_count": 0, "parsed_record_count": 0, "invalid_record_count": 0, "attached": 0, "unmatched": 0,
           "match_rate": None, "parcels_named": 0, "publishable": True,
           "withdrawn_because": reason,
@@ -622,17 +654,18 @@ def withdraw(county: str, cfg: dict, source: dict, *, dry: bool = False, cad_dir
                         f"{reason}; the previous run's {prev.get('parcels_named') or 0} "
                         f"parcel(s) are withdrawn and the artifact is empty"}]}
     if not dry:
-        AG.write(county, {"_meta": {"kind": KIND, "partial_signal": True, "provider": PROVIDER, "county": county,
+        AG.write(county, {"_meta": {"kind": kind, "partial_signal": True, "provider": provider.name, "provider_key": provider.key,
+                                    "site": provider.site, "county": county,
                                     "county_fips": fips, "parcels": 0, "records": 0, "withdrawn": True, "withdrawn_because": reason,
                                     "source_url": source.get("source_url"), "source_date": source.get("source_date"),
                                     "retrieved_at": source.get("retrieved_at"), "manifest": source.get("manifest"),
                                     "built": date.today().isoformat()},
-                          "parcels": {}}, [], cad_dir=cad_dir, kind=KIND)
-        AG.write_qa(fips, qa, reports_dir=reports_dir, kind=KIND)
+                          "parcels": {}}, [], cad_dir=cad_dir, kind=kind)
+        AG.write_qa(fips, qa, reports_dir=reports_dir, kind=kind)
         if ledger:
-            C.record_run(f"{county}:sales", {"ok": True, "retrieved_at": source.get("retrieved_at"), "records_ingested": 0,
-                                             "records_matched": 0, "records_unmatched": 0, "source_date": source.get("source_date")})
-    log(county, f"withdrawn — {reason}; artifact emptied, previous stamps will clear")
+            C.record_run(f"{county}:{kind}", {"ok": True, "retrieved_at": source.get("retrieved_at"), "records_ingested": 0,
+                                              "records_matched": 0, "records_unmatched": 0, "source_date": source.get("source_date")})
+    log(county, f"withdrawn — {reason}; artifact emptied, previous stamps will clear", provider.tag)
     return {"county": county, "fips": fips, "listings": 0, "records": 0, "attached": 0, "parcels": 0,
             "publishable": True, "withdrawn": True, "withdrawn_because": reason}
 
@@ -686,7 +719,7 @@ def run_all(counties: list | None = None, *, dry: bool = False, from_file: str |
                 log(name, "the list names no property here, but this is a replay or an unverified read — the artifact stands")
             continue
         res = run_county(name, cfg, rows, source, dry=dry, index_dir=index_dir,
-                         cad_dir=cad_dir, reports_dir=reports_dir, ledger=ledger)
+                         cad_dir=cad_dir, reports_dir=reports_dir, ledger=ledger, provider=LINEBARGER)
         out["counties"][name] = res
         # An artifact written under an earlier rule, now failing on the
         # identifier itself: withdrawn, on a fresh complete read only.
@@ -711,7 +744,7 @@ def run_all(counties: list | None = None, *, dry: bool = False, from_file: str |
     pub = [n for n, s in out["counties"].items() if s.get("publishable") and not s.get("withdrawn")]
     out["published"] = len(pub)
     out["fresh"], out["complete"], out["manifest"], out["source_date"] = snap.get("fresh"), snap.get("complete"), snap.get("manifest"), snap["source_date"]
-    out["parcels"] = sum(s.get("parcels", 0) for s in out["counties"].values())
+    out["parcels"] = sum(s.get("parcels", 0) for s in out["counties"].values() if s.get("publishable") and not s.get("withdrawn"))
     print(f"[sales] {len(pub)} counties published, {len(out['counties']) - len(pub)} not, "
           f"{out['parcels']:,} parcels named" + (" (DRY RUN)" if dry else ""), flush=True)
     return out

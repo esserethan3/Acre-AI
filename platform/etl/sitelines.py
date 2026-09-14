@@ -361,8 +361,12 @@ def tax_line(r: dict) -> str | None:
     on the assessed land value, which is not the taxable value of a project."""
     t = landtax.rates_for(r.get("parcel.county"), r.get("parcel.in_city"), r.get("parcel.school_district"))
     roll = exemption_clause(r)
+    dq = delinquency_clause(r)
     if not t:
-        return roll or None
+        # No rate table for this county: the roll's and the collector's
+        # clauses still speak. A delinquent parcel in a county whose rates
+        # were never matched was losing its whole tax line here.
+        return " · ".join(x for x in (roll, dq) if x) or None
     bits = [f"{t['total']:.2f}% — " + " + ".join(t["units"]) + f" ({t['year']}, per $100)"]
     lv = _num(r.get("parcel.land_value"))
     if lv:
@@ -370,7 +374,6 @@ def tax_line(r: dict) -> str | None:
     tail = f" — {t['not_counted']} not counted"
     if t["missing"]:
         tail += f"; {', '.join(t['missing'])} rate not matched"
-    dq = delinquency_clause(r)
     return " · ".join(bits) + tail + (f" · {roll}" if roll else "") + (f" · {dq}" if dq else "")
 
 

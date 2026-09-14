@@ -5800,6 +5800,7 @@ check("withheld_confirmed" in _ai_src and "inconclusive" in _ai_src and "no_cont
 
 # 17. the tax collector's file on the parcel: what may be stamped and what may not
 print("delinquency on the parcel")
+_sl17 = _mod("sitelines")          # by name: the taxroll block above rebinds _sl to a dict of layout slices
 import delinquency_bulk as _dq
 _dq_asof = "Somewhere County Tax Assessor-Collector, delinquent tax file, file of 2026-09-08"
 _dq_d = _dq.stamps_for({"status": "DELINQUENT", "tax_delinquent": True, "oldest_delinquent_year": 2019,
@@ -5841,19 +5842,23 @@ _dq_after2, _ = _cadio.read_lite(os.path.join(_dq_dir, "Somewhere.json"), tuple(
 check(_dq_s2["checked_not_named"] == 1 and _dq_s2["not_reachable_by_the_source"] == 1
       and "parcel.tax_delinquency_checked" not in _dq_after2["C3"] and _dq_after2["B2"]["parcel.tax_delinquency_checked"],
       "where a crosswalk was the bridge, only the parcels it reaches are stamped as checked — the rest were never looked up")
-_dq_line = _sl.delinquency_clause({"parcel.tax_delinquency_status": "DELINQUENT", "parcel.tax_delinquent_year_count": 7,
+_dq_line = _sl17.delinquency_clause({"parcel.tax_delinquency_status": "DELINQUENT", "parcel.tax_delinquent_year_count": 7,
                                    "parcel.tax_delinquent_years": "2019–2025", "parcel.tax_delinquent_base_due": 1234.56,
                                    "parcel.tax_delinquency_asof": _dq_asof})
 check("delinquent property taxes" in _dq_line and "7 tax years (2019–2025)" in _dq_line and "$1,235 base tax due" in _dq_line
       and "not stated in the file" in _dq_line and _dq_asof in _dq_line,
       "the tax line names the years, the base figure, that fees are not stated, and whose file said so")
-_dq_none = _sl.delinquency_clause({"parcel.tax_delinquency_checked": _dq_asof})
+_dq_none = _sl17.delinquency_clause({"parcel.tax_delinquency_checked": _dq_asof})
 check("no delinquent record on " + _dq_asof in _dq_none and "not a statement that taxes are current" in _dq_none
-      and _sl.delinquency_clause({}) is None,
+      and _sl17.delinquency_clause({}) is None,
       "an unnamed parcel says which file did not name it and that this is not 'taxes are current'; an unchecked parcel says nothing")
-check("no delinquent record" in _sl.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "", "parcel.special_appraisal": "none",
+check("no delinquent record" in _sl17.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "", "parcel.special_appraisal": "none",
                                                "parcel.tax_delinquency_checked": _dq_asof}),
       "the delinquency clause rides on the tax line beside the exemption clause")
+_dq_only = _sl17.tax_line({"parcel.tax_delinquency_status": "DELINQUENT", "parcel.tax_delinquent_year_count": 1,
+                           "parcel.tax_delinquent_years": "2025", "parcel.tax_delinquency_asof": _dq_asof})
+check(_dq_only is not None and _dq_only.startswith("delinquent property taxes") and _sl17.tax_line({}) is None,
+      "a delinquent parcel in a county with no rate table and no roll still gets a tax line — the collector's clause alone; a parcel with nothing gets none")
 
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))

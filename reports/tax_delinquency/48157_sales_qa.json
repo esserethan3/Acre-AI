@@ -20,10 +20,6 @@
  "excluded_not_real_by_master": 0,
  "findings": [
   {
-   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
-   "severity": "WARN"
-  },
-  {
    "message": "none of the 11 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
    "severity": "FAIL"
   }
@@ -36,8 +32,8 @@
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
- "identifier_basis": "default",
- "identifier_basis_text": "verbatim equality of the listing's account and ACRE's apn \u2014 no county rule, crosswalk or registry statement; the namespace is established only by the listings corroborated here",
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 365,199 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 11,
@@ -55,11 +51,11 @@
  "publishable": false,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
+ "sha256": "579e84d4bcce06cb7b178ef67df79d25a59cc882f5821d04ec864a1b0ffe9ffc",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
-  "replayed_at": "2026-09-14T18:59:35+00:00",
-  "retrieved_at": "2026-09-14T18:13:17+00:00"
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232218.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T23:22:18+00:00"
  },
  "source_date": "2026-09-14",
  "source_record_count": 11,

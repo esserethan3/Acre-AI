@@ -5045,7 +5045,12 @@ counties:
       saw: 9 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: '
+
+
+      SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the district''s export crosswalk
+      (cad_local/crosswalks/Delta.json, 5,999 prop_ids, 98.7% of parcels): the list''s account is neither
+      the apn nor the district''s prop_id in any spelling. Stays unpublished; identifier unknown.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -6675,8 +6680,13 @@ counties:
         number or fiduciary number; pay up to 50 accounts at once. NO bulk download, export or delinquent-account
         report offered, and the page does not state whether prior-year balances are shown'
     last_verified: '2026-09-11'
-    notes: PARTIAL — actweb.acttax.com/act_webdev/fbc/index.jsp. Delinquency exposure unverified; no bulk
-      route found. PIA request generated.
+    notes: 'PARTIAL — actweb.acttax.com/act_webdev/fbc/index.jsp. Delinquency exposure unverified; no
+      bulk route found. PIA request generated.
+
+
+      SALE-LIST CROSSWALK (2026-09-14): 0 of 11 live listings matched through the district''s export crosswalk
+      (365,199 prop_ids, 99.5% of parcels): the list''s account is neither the apn nor the district''s
+      prop_id. Stays unpublished; identifier unknown.'
     quality:
       access_status: PORTAL
       automation_status: NOT_POSSIBLE
@@ -8191,7 +8201,12 @@ counties:
       saw: 1 file(s) identified from the county's own published name as a mapping layer — parcel boundaries,
         roads, plats, flood zones (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: '
+
+
+      SALE-LIST CROSSWALK (2026-09-14): 11.1% of live listings matched through the district''s export
+      crosswalk (37,557 prop_ids, 97.9% of parcels) with 1 proximity-corroborated match, under the floor
+      of 20: too few to tell the identifier from a coincidence. Stays unpublished.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -17078,7 +17093,21 @@ counties:
       MONEY FIELDS CORRECTED (2026-09-14): the file''s Amount Due is the unpaid base, not a total with
       penalty and interest — never above the levy on the sampled receivables — so base_tax now reads it,
       the levy is kept as original_levy, and total_due is unmapped with the reason. The parcel line will
-      say penalty, interest and fees are not stated in this file, which is true.'
+      say penalty, interest and fees are not stated in this file, which is true.
+
+      NEWER DISTRICT EXTRACT READ (2026-09-14): 000_Tarrant_All_Taxing_Units.zip (747,553,308 bytes, sha256
+      c284aa7dd4f71534…, last-modified 2026-09-09, TrueProdigy legacy 8.0.32 layout; APPRAISAL_INFO.TXT
+      13,938,674,808 bytes, 1,404,542 records of 9,924 bytes, prop_id at 1-12, prop_type_cd at 13-17,
+      geo_id at 547-596 = the StratMap parcel id) was streamed for those three columns: 718,074 real-property
+      records, 717,723 distinct prop_ids, 0 naming two parcels, 703,008 naming an ACRE parcel and 14,715
+      naming a parcel ACRE lacks. Against the crosswalk in use it AGREES on 698,763 accounts, conflicts
+      on 24, and names only 1,329 of the 187,826 real-property receivable accounts the crosswalk does
+      not reach (parcel reach would move from 685,103 to 686,405 of 689,838). So the unreached accounts
+      are not a district-export gap: the tax office''s master lists 898,725 real accounts against the
+      district''s 717,723 live ones, i.e. most are accounts the district no longer carries (retired, merged
+      or re-platted parcels with old-year balances) that no current export can name. The extract was NOT
+      folded in (a 13.7-million-row re-run for 1,329 accounts) and was deleted after measurement; it is
+      revised daily and can be re-read with the same three columns when Tarrant is next rebuilt.'
     records_request_required: false
     evidence:
     - url: https://www.tarrantcountytx.gov/en/tax/property-tax/tarrant-county-tax-roll.html
@@ -17748,7 +17777,11 @@ counties:
 
       Even if it were text it would not be coverage. A struck-off list names property that has already
       been through foreclosure and been bid off to the taxing units; it is the far tail of delinquency,
-      not the population.'
+      not the population.
+
+
+      SALE-LIST CROSSWALK (2026-09-14): PUBLISHED (2026-09-14) through the district''s export crosswalk
+      (20,039 prop_ids, 99.5% of parcels): 4 parcels named by the list, gate PASS.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -19574,7 +19607,12 @@ counties:
       saw: 2 file(s) identified from the county's own published name as administrative material (tax rates,
         exemptions, budgets, forms, notices) (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: '
+
+
+      SALE-LIST CROSSWALK (2026-09-14): Through the district''s export crosswalk (27,325 prop_ids, 97.5%
+      of parcels) the listings match, but only 75% of the attached ones are corroborated by proximity
+      (one detached as a probable coincidence); under the corroboration floor, so nothing is published.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
